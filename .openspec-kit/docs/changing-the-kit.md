@@ -21,9 +21,14 @@ checkout is on another branch or has uncommitted changes in `.openspec-kit/`,
 
 Run the edited copy by path, never through `./osgk`:
 
-- `node .openspec-kit/bin/check-all.mjs` runs every checker (about five to six
-  minutes). While you work, run only the checker or group that covers the files
-  you changed, for example `node .openspec-kit/bin/check-session.mjs 37 38`.
+- `node .openspec-kit/bin/check-all.mjs --changed` runs only the check groups
+  that cover the files you changed, in parallel; use it while you work. Add
+  `--list` to see the selection first. A kit file with no entry in
+  `bin/check-map.json` runs every checker, so add the entry with the file.
+  `node .openspec-kit/bin/check-all.mjs` with no selection runs every checker
+  (about 6 minutes); the pre-integration check runs it at completion. Every
+  group has a budget in `bin/check-limits.json`
+  ([`docs/testing.md`](../../docs/testing.md#kit-check-limits-and-the-changed-files-run)).
 - `node .openspec-kit/bin/osgk.mjs <command>` runs one command of the edited
   copy.
 - `node .openspec-kit/bin/test-env.mjs build --source <project> --at <commit>

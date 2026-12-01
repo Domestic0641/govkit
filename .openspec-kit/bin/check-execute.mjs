@@ -18,6 +18,8 @@ import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, 
 import {execFileSync, spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
+import {fakePaseo} from './check-lib/fake-paseo.mjs';
+import {openspecMemo} from './check-lib/openspec-memo.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,6 +29,12 @@ const noTimeLimit = process.argv.slice(2).includes('--no-time-limit');
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-execute-'));
 // The scratch repositories need no automatic maintenance: git's gc and maintenance after each commit only cost time here.
 Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
+// No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
+const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
+// Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.
+const MEMO_OPENSPEC = openspecMemo(join(TMP, 'openspec-memo')).bin; if (MEMO_OPENSPEC) process.env.OSGK_OPENSPEC_CLI = MEMO_OPENSPEC;
+// Pi's session files are read from an empty fixture folder, never the real ~/.pi/agent/sessions (thousands of files): the default of every group, which a group's own PI_CODING_AGENT_SESSION_DIR replaces.
+const FAKE_SESSIONS = join(TMP, 'pi-sessions'); mkdirSync(FAKE_SESSIONS, {recursive: true}); process.env.PI_CODING_AGENT_SESSION_DIR = FAKE_SESSIONS;
 const started = Date.now();
 let failures = 0, cases = 0;
 async function group(n, name, fn) {
@@ -39,7 +47,7 @@ async function group(n, name, fn) {
 }
 const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
 const imp = f => import(pathToFileURL(join(K, f)).href);
-const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), OSGK_PASEO_CLI: FAKE_PASEO, ...(MEMO_OPENSPEC ? {OSGK_OPENSPEC_CLI: MEMO_OPENSPEC} : {}), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS, ...env});
 const nodeRun = (script, args, {env = {}, cwd = TMP} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)}); return {status: r.status, out: r.stdout, err: r.stderr}; };
 const GENV = {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
 const G = (repo, args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: GENV});

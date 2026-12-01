@@ -6,6 +6,8 @@
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, chmodSync, readdirSync, appendFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
+import {fakePaseo} from './check-lib/fake-paseo.mjs';
+import {openspecMemo} from './check-lib/openspec-memo.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {format} from 'node:util';
@@ -17,6 +19,12 @@ const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-interface-'));
+// No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
+const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
+// Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.
+const MEMO_OPENSPEC = openspecMemo(join(TMP, 'openspec-memo')).bin; if (MEMO_OPENSPEC) process.env.OSGK_OPENSPEC_CLI = MEMO_OPENSPEC;
+// Pi's session files are read from an empty fixture folder, never the real ~/.pi/agent/sessions (thousands of files): the default of every group, which a group's own PI_CODING_AGENT_SESSION_DIR replaces.
+const FAKE_SESSIONS = join(TMP, 'pi-sessions'); mkdirSync(FAKE_SESSIONS, {recursive: true}); process.env.PI_CODING_AGENT_SESSION_DIR = FAKE_SESSIONS;
 let failures = 0;
 const OUTPUTS = [];   // the output of every operation the groups ran, for group 9
 let currentGroup = 0;
@@ -80,7 +88,7 @@ process.stderr.write('stub: unknown call '+a.join(' ')+'\\n');process.exit(2);
   return {bin, data: () => JSON.parse(readFileSync(file, 'utf8')), set: x => writeFileSync(file, JSON.stringify({...JSON.parse(readFileSync(file, 'utf8')), ...x})),
     calls: () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : []};
 }
-export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|XDG_CONFIG_HOME$)/.test(k))), ...env});
+export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_|XDG_CONFIG_HOME$)/.test(k))), OSGK_PASEO_CLI: FAKE_PASEO, ...(MEMO_OPENSPEC ? {OSGK_OPENSPEC_CLI: MEMO_OPENSPEC} : {}), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS, ...env});
 // D7: the groups below call `bin/session.mjs`'s `main` in this process for a case whose claim is the operation's decision, packet or
 // effects; the first call of each operation in a group still runs as a process (argv, exit code, stdout and stderr as a command).
 // The call gets the same env, working directory and arguments; exit and console output are captured, and each is restored after.

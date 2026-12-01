@@ -7,6 +7,8 @@ import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync,
 import {execFileSync, spawnSync, spawn} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
+import {fakePaseo} from './check-lib/fake-paseo.mjs';
+import {openspecMemo} from './check-lib/openspec-memo.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
@@ -20,6 +22,12 @@ const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-actions-'));
+// No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
+const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
+// Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.
+const MEMO_OPENSPEC = openspecMemo(join(TMP, 'openspec-memo')).bin; if (MEMO_OPENSPEC) process.env.OSGK_OPENSPEC_CLI = MEMO_OPENSPEC;
+// Pi's session files are read from an empty fixture folder, never the real ~/.pi/agent/sessions (thousands of files): the default of every group, which a group's own PI_CODING_AGENT_SESSION_DIR replaces.
+const FAKE_SESSIONS = join(TMP, 'pi-sessions'); mkdirSync(FAKE_SESSIONS, {recursive: true}); process.env.PI_CODING_AGENT_SESSION_DIR = FAKE_SESSIONS;
 let failures = 0;
 async function group(n, name, fn) {
   if (only.length && !only.includes(n)) return;
@@ -65,7 +73,7 @@ process.exit(2);
   return {bin};
 }
 // ---- running a script as a session would: the calling session's PI_, PASEO_ and OSGK_ variables never reach a check
-const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), OSGK_PASEO_CLI: FAKE_PASEO, ...(MEMO_OPENSPEC ? {OSGK_OPENSPEC_CLI: MEMO_OPENSPEC} : {}), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS, ...env});
 // The trial: a route refuses an empty Self-check section, so a fixture that writes a record with `record.mjs write` also writes
 // the section's text, as the agent does after the helper.
 const SELF_CHECK = 'Checked: the list. Uncertain: none. Differs from the approval: no difference.';
@@ -561,7 +569,7 @@ function outputCases() {
 
 // Group 8: the helpers (D5, D6) on a scratch repository. OpenSpec's CLI is a stub (OSGK_OPENSPEC_CLI).
 const P = await imp('bin/lib/project.mjs'), CP = await imp('bin/lib/change-place.mjs');
-const cleanEnvG8 = () => Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+const cleanEnvG8 = () => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), OSGK_PASEO_CLI: FAKE_PASEO, ...(MEMO_OPENSPEC ? {OSGK_OPENSPEC_CLI: MEMO_OPENSPEC} : {}), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS});
 const revParse = (repo, ref) => { try { return G(repo, ['rev-parse', '--verify', '--quiet', ref]).trim(); } catch { return null; } };
 const ledgerOf = (name, idea) => `# Change ledger\n\n---\n\nrecord: change-ledger\nentry: 1\nkind: origin\nchange: ${name}\nidea: ${idea}\ndate: 2026-11-19\n`;
 await group(8, 'the helpers: active-changes, project-context, active-change-paths, openspec-show, target-creation-check and worktree on a scratch repository', async () => {
@@ -1812,8 +1820,9 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
 await group(21, 'the archive rehearsal: a dropped scenario and a repeated name fail; skip_specs with no deltas passes; drafts/ changes nothing; no copy left', async () => {
   const p = [], store = join(process.env.XDG_DATA_HOME || join(process.env.HOME, '.local/share'), 'osgk', 'rt');
   const gen = existsSync(store) ? readdirSync(store).find(d => d.startsWith('1.14.1-')) : null;
-  const real = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
-  if (!real || !existsSync(real)) return [`OpenSpec 1.14.1 is not in the runtime store ${store}; the rehearsal needs the pinned CLI`];
+  const pinned = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
+  if (!pinned || !existsSync(pinned)) return [`OpenSpec 1.14.1 is not in the runtime store ${store}; the rehearsal needs the pinned CLI`];
+  const real = openspecMemo(join(TMP, 'openspec-memo-rt'), pinned).bin ?? pinned;   // the pinned CLI answers `archive` and `validate`; a repeated read is answered once per run
   const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
   const delta = scen => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.\n\n${scen.map(s => `#### Scenario: ${s}\n- **WHEN** a\n- **THEN** b\n`).join('\n')}`;
   const mk = (n, specs) => {

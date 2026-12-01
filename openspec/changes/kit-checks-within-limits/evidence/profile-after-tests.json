@@ -1,0 +1,149 @@
+{
+ "method": "evidence/spawn-time.mjs preload on the groups profile.json names, after tasks 1.2-3.3, four at once",
+ "groups": {
+  "complete:22": {
+   "childProcessSeconds": 71.7,
+   "top": [
+    {
+     "command": "openspec archive",
+     "calls": 15,
+     "seconds": 10.662
+    },
+    {
+     "command": "openspec validate",
+     "calls": 9,
+     "seconds": 8.72
+    },
+    {
+     "command": "openspec instructions",
+     "calls": 7,
+     "seconds": 7.73
+    },
+    {
+     "command": "openspec list",
+     "calls": 32,
+     "seconds": 6.415
+    },
+    {
+     "command": "openspec status",
+     "calls": 17,
+     "seconds": 5.95
+    },
+    {
+     "command": "git rev-parse",
+     "calls": 473,
+     "seconds": 4.574
+    }
+   ],
+   "before": 132.3
+  },
+  "complete:26": {
+   "childProcessSeconds": 73.0,
+   "top": [
+    {
+     "command": "openspec archive",
+     "calls": 15,
+     "seconds": 11.581
+    },
+    {
+     "command": "openspec list",
+     "calls": 24,
+     "seconds": 9.883
+    },
+    {
+     "command": "openspec validate",
+     "calls": 9,
+     "seconds": 9.36
+    },
+    {
+     "command": "openspec instructions",
+     "calls": 9,
+     "seconds": 6.756
+    },
+    {
+     "command": "openspec status",
+     "calls": 18,
+     "seconds": 6.649
+    },
+    {
+     "command": "openspec --version",
+     "calls": 30,
+     "seconds": 5.03
+    }
+   ],
+   "before": 129.4
+  },
+  "complete:12": {
+   "childProcessSeconds": 64.6,
+   "top": [
+    {
+     "command": "openspec status",
+     "calls": 20,
+     "seconds": 9.957
+    },
+    {
+     "command": "openspec archive",
+     "calls": 10,
+     "seconds": 7.965
+    },
+    {
+     "command": "openspec validate",
+     "calls": 7,
+     "seconds": 7.7
+    },
+    {
+     "command": "openspec list",
+     "calls": 12,
+     "seconds": 7.076
+    },
+    {
+     "command": "openspec --version",
+     "calls": 38,
+     "seconds": 5.773
+    },
+    {
+     "command": "git rev-parse",
+     "calls": 429,
+     "seconds": 4.522
+    }
+   ],
+   "before": 106.9
+  },
+  "session:12": {
+   "childProcessSeconds": 27.8,
+   "top": [
+    {
+     "command": "paseo ls",
+     "calls": 145,
+     "seconds": 19.362
+    },
+    {
+     "command": "paseo inspect",
+     "calls": 90,
+     "seconds": 4.719
+    },
+    {
+     "command": "git rev-parse",
+     "calls": 411,
+     "seconds": 2.384
+    },
+    {
+     "command": "git for-each-ref",
+     "calls": 77,
+     "seconds": 0.444
+    },
+    {
+     "command": "git log",
+     "calls": 75,
+     "seconds": 0.437
+    },
+    {
+     "command": "git write-tree",
+     "calls": 5,
+     "seconds": 0.065
+    }
+   ],
+   "before": 30.2
+  }
+ }
+}

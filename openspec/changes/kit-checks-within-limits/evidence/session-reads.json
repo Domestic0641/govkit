@@ -1,0 +1,13 @@
+{
+ "finding": "No group read the real ~/.pi/agent/sessions. strace (openat, getdents64 on that path, signals excluded) over every check-session group on the committed kit: 0 reads in all 39 groups; also 0 for complete:12 on the committed kit and on the edited kit. check-session and check-interface already set PI_CODING_AGENT_SESSION_DIR in their command environments; check-complete and the others never reached the folder in the groups traced.",
+ "change": "Every checker now sets PI_CODING_AGENT_SESSION_DIR to a fixture folder under its own temporary folder in its process environment and in cleanEnv (check-session, check-complete, check-actions, check-interface, check-execute); a group's own value replaces it.",
+ "groups": {
+  "session:1-39": {
+   "baselineFolder": "not read (set per group)",
+   "newFolder": "<TMP>/pi-sessions by default, or the group's own",
+   "secondsBefore": "see after-tests.json baselineSeconds",
+   "secondsAfter": "see after-tests.json"
+  }
+ },
+ "timeSaved": "none measured: nothing was read from the real folder"
+}

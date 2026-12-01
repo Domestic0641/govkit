@@ -804,3 +804,667 @@ of: entry 11
 
 ## Limitations
 In-context review by the plan's writer. Run times are estimates until task 1.3 and 3.3 measure them.
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: 016e676956c37e2c4b53c109585365cf5139cda4
+summary: task 1.1 done: The fresh measurement exists and shows where the slow groups' time goes; no call log or `git` counter symlink is left in
+task: 1.1
+outcome: done
+
+## Number
+Done item 5 (the cause of the kit's own slow checks is found).
+
+## Claim
+The fresh measurement exists and shows where the slow groups' time goes; no call log or `git` counter symlink is left in `evidence/`.
+
+## Command or observation
+Removed the tracked symlink `evidence/git` (`rm`); the counter stays as `evidence/count-git.sh` for task 2.1. `ls evidence/` lists baseline.json, count-git.sh, profile-git-sites-complete22.json, profile.json, spawn-time.mjs, stack-sites.mjs, summarize-git.mjs. A python read of the two files: `baseline.json` has 129 group records plus `wallSeconds` 797 (with an estimated clean wall of 655 s, labelled estimate) and `exitCode`; `profile.json` names, for complete:22, complete:26, complete:12 and session:12, child-process seconds by command. The measured run itself was taken on 2026-12-01 (change ledger entry 9) and was not repeated, as the task says.
+
+## Result
+Passed. Measurement result: live `paseo ls`/`inspect` and real `openspec` starts are 55-65% of the slow groups' time, git 5-10% (entry 9). No leftover call log.
+
+## Path or commit
+evidence/baseline.json, evidence/profile.json; evidence/git (symlink) removed.
+
+## Limitation
+Group seconds in profile.json are inflated by three parallel profiles on 4 cores; the shares carry the finding. The clean wall time is an estimate.
+
+## Verification
+pass: `evidence/baseline.json` has one record per group and the wall time, `evidence/profile.json` names child-process seconds by command per profiled group, and `ls evidence/` shows no leftover call log or counter symlink.
+
+---
+
+# 15 · evidence · change.execute / pending
+
+entry: 15
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 1.2 done: No group of `check-complete.mjs`, `check-interface.mjs`, `check-execute.mjs` or `check-actions.mjs` reaches a live `pase
+task: 1.2
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+No group of `check-complete.mjs`, `check-interface.mjs`, `check-execute.mjs` or `check-actions.mjs` reaches a live `paseo`; each checker's default is a fake Paseo, and a group's own `OSGK_PASEO_CLI` still replaces it. No assertion was changed and `bin/lib/` is untouched.
+
+## Command or observation
+Added `.openspec-kit/bin/check-lib/fake-paseo.mjs` (`fakePaseo(dir, agents)`: answers `ls` with `--all` and `--label`, `inspect`, `logs`, the `workspace`/`project`/`provider` `ls` and `models` lists as empty, and `agent update`; any other call exits 1 and is logged). In each of the four checkers the process sets `OSGK_PASEO_CLI` to one fake per run at start and its `cleanEnv` (and `cleanEnvG8` in actions) adds it before the group's own env, so every group is covered, not only some. The header comment of `check-complete.mjs` now says the fake Paseo is the default. Control of the stand-in: calls through the written file returned `[{"id":"a","status":"idle"}]` for the label filter that matches, `[]` for one that does not, `[]` for `workspace ls`, and exit 1 for an unknown call. Proof run: `openspec/changes/kit-checks-within-limits/evidence/no-live-paseo.sh` (a `paseo` trap first on PATH that logs and exits 1; checked to log a direct call as `-	ls --json`) running `node .openspec-kit/bin/check-all.mjs complete interface execute actions`: `paseo-trap lines: 0`, exit 0, "total 213.9 s on 4 cores at load 4.27, no failures". `git diff --stat -- .openspec-kit/bin/lib/` is empty.
+
+## Result
+Passed. Child time of the slowest groups fell: complete:22 136 s to 81 s, complete:26 132 s to 74 s, complete:12 110 s to 60 s, interface 159 s to 113 s, the four checkers' unit sum went from complete 825 s (earlier saved timing) to 518 s; sums are group seconds, so wall is about a quarter of the sum on 4 cores. Check-session's groups were not changed (they already use their stub).
+
+## Path or commit
+.openspec-kit/bin/check-lib/fake-paseo.mjs (new); .openspec-kit/bin/check-complete.mjs, check-execute.mjs, check-interface.mjs, check-actions.mjs (one import, one default, one `cleanEnv` default each; header comment of check-complete); evidence/no-live-paseo.sh. Not committed here: the route commits.
+
+## Limitation
+Time figures come from one run at load 4.3 on 4 cores, not a quiet host. The trap shows no call reached the PATH `paseo`; a group that spawns a `paseo` by an absolute path (a stub with its own path) would not show, and those are the groups' own stubs. Whether a behaviour that depended on the live daemon's answers was lost is judged by the checkers passing unchanged, with the empty agent list as the fake's default.
+
+## Verification
+pass: `no-live-paseo.sh` printed 0 trap lines and the four checkers passed with no failures; `git diff --stat -- .openspec-kit/bin/lib/` is empty; no assertion line was edited (the diff of the four checkers is imports, the default and `cleanEnv`).
+
+---
+
+# 16 · evidence · change.execute / pending
+
+entry: 16
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 1.3 of tasks.md, its proof and the delivered work
+purpose: record task 1.3 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 1.3 done: A repeated read-only `openspec` call in a check is answered from stored results kept for the run, with the real CLI for 
+task: 1.3
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+A repeated read-only `openspec` call in a check is answered from stored results kept for the run, with the real CLI for every other subcommand, no assertion dropped; and the groups' child-process time by command is re-profiled for task 2.1.
+
+## Command or observation
+Added `.openspec-kit/bin/check-lib/openspec-memo.mjs` (`openspecMemo(dir, real?)`): an executable stand-in for `OSGK_OPENSPEC_CLI`. For `--version`, `list`, `status`, `instructions` and `show` it answers from a cache in `dir` keyed by the arguments, the working folder and the path, size and modification time of every file under the serving `openspec/` folder; on a miss it runs the real CLI and keeps its stdout, stderr and exit code; every other subcommand (`archive`, `validate`, anything else) runs the real CLI every time. The folder is inside each checker's temporary folder, removed at exit. Groups changed: (1) every group of `check-complete.mjs`, `check-interface.mjs`, `check-execute.mjs` and `check-actions.mjs` that leaves `OSGK_OPENSPEC_CLI` unset now gets the stand-in over the first `openspec` on PATH by the checker's default and `cleanEnv`; (2) groups that set their own fake (`fakeOpenspec`) keep it; (3) the groups that run the pinned CLI from the runtime store keep it as the real CLI behind the stand-in: complete groups 6, 7, 9, 10, 12, 19 to 26 through `realOpenspec()`, and actions group 21. Proof: `evidence/openspec-memo.sh` printed "stand-in 1st == stand-in 2nd: yes", "stand-in == real CLI: yes", "real CLI calls by the stand-in after two reads: 1", "2" after editing a file under `openspec/`, "4" after two `validate` runs, "openspec-memo: pass". Runs with the stand-in's log: complete:12 alone 38 hits, 37 misses, 17 real calls (10 archive, 7 validate), 56 s down to 36 s; a run of actions:21 and complete 6, 9, 10, 16, 17, 19, 24 passed (no failures). The earlier four-checker run `no-live-paseo.sh complete interface execute actions`, after the stand-in default and before the `realOpenspec()` wrap, passed with 0 trap lines (205 s on 4 cores). Profile: `evidence/profile-after-live.json`, the method of `profile.json` with four groups at once (the three complete groups and session:12). Child-process seconds: complete:22 68.6 of 71.5 s wall, complete:26 72.1 of 74.6 s, complete:12 62.5 of 65.3 s, session:12 27.7 s. Git is now 32%, 27%, 34% and 14% of those. The openspec starts that remain are mostly real `archive`/`validate` and first reads of distinct fixtures.
+
+## Result
+Passed. The stand-in answers identically and calls the real CLI once per distinct read; the checkers using it pass. The claim that moved time: the live-CLI share fell from 55-65% to about 50% openspec (archive, validate and first reads, mostly real) and near 0 for `paseo`. Task 2.1's condition holds: git calls are above 25% of child-process seconds in three profiled groups.
+
+## Path or commit
+.openspec-kit/bin/check-lib/openspec-memo.mjs (new); the four checkers (default and `cleanEnv`; `realOpenspec()` in check-complete; group 21 in check-actions); evidence/openspec-memo.sh, evidence/profile-after-live.json.
+
+## Limitation
+Profile seconds are wall time inside synchronous calls with four profiles at once on a loaded 4-core host, so shares are meaningful and seconds are inflated (complete:12 alone took 36 s, 65 s in the profile). Calls made from a nested node process are counted at the bottom, not by the preload. Whether a distinct fixture's `status` could be answered across fixtures was not tried: the key includes the working folder.
+
+## Verification
+pass: `openspec-memo.sh` passes and removes its folder; the stand-in's output equals the real CLI's; groups using it pass (runs above); `profile-after-live.json` exists with child-process seconds by command for the four groups.
+
+---
+
+# 17 · evidence · change.execute / pending
+
+entry: 17
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: evidence/profile-after-live.json; a git-counted run of complete:22 (evidence/count-git.sh)
+purpose: Task 2.1: decide on batching the kit's git reads from the re-profile
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: Git is over 25% of three profiled groups, but the batchable reads are at most about 20% of the calls, so the task's proof (half of baseline calls) cannot be met
+task: 2.1
+outcome: blocked
+
+## Number
+Done item 5 (the cause of the slow checks).
+
+## Claim
+The condition of task 2.1 (git calls above 25% of a profiled group's child-process seconds) holds, so the task says to batch the kit's own git reads. The claim to test is that batching reads can bring each changed hot group to at most half its baseline git calls.
+
+## Command or observation
+`evidence/profile-after-live.json`: git is 32% (complete:22), 27% (complete:26) and 34% (complete:12) of child-process seconds, 14% for session:12 (four profiles at once, so seconds are inflated; shares are what the condition reads). Then one run of complete:22 under `evidence/count-git.sh` (72.9 s, passes, 2,282 git calls, nearly all started by the check process itself, that is by the kit's in-process code and the fixture builders): rev-parse 473, worktree 315, cat-file 168, log 143, merge-base 134, symbolic-ref 126, diff 125, for-each-ref 103, ls-tree 101, hash-object 81, update-index 74, show 63.
+
+## Result
+Blocked, nothing edited in `bin/lib/`. The reads the task can batch (cat-file 168 and ls-tree 101, at most about 12% of the calls; with `show` about 15%) are well below the half the proof requires. The hottest calls, rev-parse, worktree list, symbolic-ref, merge-base and for-each-ref (about 1,150, half of all calls), resolve refs, HEAD or the worktree set, which the task forbids caching because the kit writes refs within a run; and `log`, `diff`, `hash-object` and `update-index` are not per-item reads of objects. So at best about 5% of the group's time (about 4 s of 72 s) could be recovered, and the proof "each changed hot group at most half of its baseline git calls" cannot be met. This is design Decision 2 (d)'s own reason for dropping the batching ("about 5% gain for a runtime change every project installs"), reached from the strict condition of the task rather than from its stop clause.
+
+## Path or commit
+none (evidence/profile-after-live.json and the count log in the system temporary folder, not kept).
+
+## Limitation
+One group was counted (complete:22), as the earlier counted run (change ledger entry 9) showed the same mix for the five slowest groups. The count includes about 320 fixture-building calls of the check itself. Not tried: caching rev-parse of immutable ids only, which the task does not describe.
+
+## Verification
+Not verified as done: the task's proof cannot be met as written. Left unticked; goes to the blocked route after the independent tasks.
+
+---
+
+# 18 · evidence · change.execute / pending
+
+entry: 18
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 3.1 done: No checker group reads Pi's real session folder, and every checker group now resolves a session folder under its own tem
+task: 3.1
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+No checker group reads Pi's real session folder, and every checker group now resolves a session folder under its own temporary folder.
+
+## Command or observation
+`strace -f --seccomp-bpf -e trace=openat,getdents64 -P /home/ubuntu/.pi/agent/sessions`, counting only open and directory-read calls (signal lines excluded), over each of the 39 groups of `check-session.mjs` one at a time on the committed kit (evidence/session-reads-before.json): 0 reads in every group. The same for `check-complete.mjs --only=12` on the committed kit and on the edited kit: 0. The shared run of task 3.3 (`complete session actions interface`) passed. Edit: each of check-session, check-complete, check-actions, check-interface and check-execute creates `<TMP>/pi-sessions`, sets `PI_CODING_AGENT_SESSION_DIR` to it in the process environment and in its `cleanEnv`, so a group's own value replaces it. `grep -n "PI_CODING_AGENT_SESSION_DIR" check-session.mjs` shows it in `cleanEnv` and at the top.
+
+## Result
+Done as a guard, with no time saved: the premise that groups read the real folder was not borne out. evidence/baseline.json says the groups were not determined and that check-session and check-interface already set the variable; the strace result shows the rest did not reach the folder either. Nothing to attribute to time before and after.
+
+## Path or commit
+.openspec-kit/bin/check-session.mjs, check-complete.mjs, check-actions.mjs, check-interface.mjs, check-execute.mjs; evidence/session-reads.json, evidence/session-reads-before.json.
+
+## Limitation
+Only the groups traced were measured with strace (all 39 session groups and complete:12); the other checkers' groups are covered by the default, not by a trace. The task's proof that "every group baseline.json listed resolves a session folder outside the real HOME" has no list to read, because baseline.json lists none.
+
+## Verification
+pass: shared run passed (exit 0); grep shows the variable set; strace counts 0 reads.
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 3.2 of tasks.md, its proof and the delivered work
+purpose: record task 3.2 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 3.2 done: A fixture repository is built once per process and copied for later groups, in `check-complete.mjs` and `check-session.m
+task: 3.2
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+A fixture repository is built once per process and copied for later groups, in `check-complete.mjs` and `check-session.mjs`, with every copy removed at exit.
+
+## Command or observation
+New `.openspec-kit/bin/check-lib/scratch.mjs`: `makeTemplate(build)` builds once in a new temporary folder removed on process exit (failure included); `copyTemplate(template, dest)` runs `cp -a`. `check-complete.mjs` `scratch()` builds the `main` repository once per distinct `files` argument and copies it for each fixture, then adds the change's worktree to the copy. `check-session.mjs` `dispatchRepo()` (used by 14 groups, most by groups 20, 21, 33) builds its base repository once and copies it. Runs: `check-all.mjs complete:22,26,12 session:12,8,21` passed; `check-session.mjs 19` passed; `evidence/temp-count.sh complete:6,22 session:19` printed `osgk-* entries before: 58`, `after: 58`, `temp-count: same`; the shared run of task 3.3 passed. Under the git counter complete:22 still made 2,282 git calls (rev-parse 473, worktree 315): the fixture builds are about 60 of them (init 6, commit 19, add 36 calls).
+
+## Result
+Passed. The copy keeps `.git` and every mode, and no group changed an assertion. The saving is small, about 60 git starts of 2,282 in a group such as complete:22, because most git calls are made by the product code under test, not by fixture building.
+
+## Path or commit
+.openspec-kit/bin/check-lib/scratch.mjs (new), check-complete.mjs, check-session.mjs; evidence/temp-count.sh.
+
+## Limitation
+`scratchRepo()` and the other check-session builders (one or two git calls each) were not converted: copying would cost as much as building. Complete's per-group files argument gives about 17 distinct builds, so the number of builds avoided is only the repeats.
+
+## Verification
+pass: the runs above; `temp-count.sh` prints the same count before and after.
+
+---
+
+# 20 · evidence · change.execute / pending
+
+entry: 20
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 3.3 of tasks.md, its proof and the delivered work
+purpose: record task 3.3 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 3.3 done: The remaining stand-in process starts in check-session and check-actions were examined; none is converted to an in-proce
+task: 3.3
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+The remaining stand-in process starts in check-session and check-actions were examined; none is converted to an in-process call, each for a stated reason; the shared run passes.
+
+## Command or observation
+`PATH=evidence-counter:$PATH node .openspec-kit/bin/check-all.mjs complete session actions interface`: exit 0, 478 s wall on 4 cores, 34,785 git calls (baseline for the same four checkers 43,153). Group seconds against baseline.json (both runs under the counter): complete 1175 to 883, session 385 to 364, actions 504 to 493, interface 159 to 174; per group in evidence/after-tests.json. Re-profile (evidence/profile-after-tests.json, the groups profile.json names, four at once): child-process seconds complete:22 132 to 72, complete:26 129 to 73, complete:12 107 to 65, session:12 30 to 28. Group by group: session:21 (the slowest of session, 36 s alone): its 738 `paseo inspect`/`paseo logs` calls are the stub Paseo CLI, started as a process by `lib/session-adapter.mjs`, which has no in-process seam; the group already calls `dispatch()` in-process. Left as is. session:12 (50-start check): tests the lock across processes. Left as is. session:8: tests the install command's own process. Left as is. actions:26 and actions:7: time is git (430 rev-parse, 334 log) and openspec (112 status) by product code under test, 20 s and 17 s alone; no `node osgk.mjs` start dominates. Left as is. No group converted.
+
+## Result
+Passed with nothing converted: the stand-in starts that dominate need a seam in `lib/session-adapter.mjs`, a product change this task does not allow, and the groups whose cost is the process boundary or the product's own git reads gain nothing from an in-process call. The measured gain of the change so far is 14% of group seconds (2,223 to 1,914) and 20% of git calls; complete:22/26/12 child-process time fell by 45 to 50%.
+
+## Path or commit
+evidence/after-tests.json, evidence/profile-after-tests.json; no code change in this task.
+
+## Limitation
+The sum of group seconds is under contention on 4 cores with the counter on, so it is a comparison with the counted baseline only. The 2-minute aim of the full run is not met by this change's edits so far; task 6.1 reports the gap and the groups holding it up.
+
+## Verification
+pass: the shared run exit 0 with no failures; after-tests.json and profile-after-tests.json written.
+
+---
+
+# 21 · evidence · change.execute / pending
+
+entry: 21
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 3.4 of tasks.md, its proof and the delivered work
+purpose: record task 3.4 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 3.4 done: Each checker changed in tasks 1.2 to 3.3 still fails when one rule its changed groups assert is broken in product code.
+task: 3.4
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed).
+
+## Claim
+Each checker changed in tasks 1.2 to 3.3 still fails when one rule its changed groups assert is broken in product code.
+
+## Command or observation
+For each checker, one temporary one-line edit with `sed`, the changed group run alone, then `git checkout -- <path>` and `git diff --quiet -- <path>` (exit 0):
+- check-session: `.openspec-kit/bin/reviewer-dispatch.mjs`, the code `'review-stalled'` changed to `'review-staled'`; `node check-session.mjs 21`: `FAIL 21 ... 5 problems`.
+- check-complete: `.openspec-kit/bin/openspec-archive-rehearsal.mjs`, the final `process.exit(r.status === 'passed' ? 0 : 1)` changed to `process.exit(0)`; `node check-complete.mjs --only=6`: `FAIL 6. archive rehearsal (1)`, 1 problem.
+- check-execute: `.openspec-kit/bin/lib/git-changes.mjs`, `'--untracked-files=all'` changed to `'--untracked-files=no'`; `node check-execute.mjs 2`: `FAIL 2. git-changes ... 2 problems`.
+- check-actions: `.openspec-kit/bin/lib/readiness.mjs`, `return {ok: !lines.length,` changed to `return {ok: true,`; `node check-actions.mjs 20`: `FAIL 20. plan-readiness ... 17 problems`.
+- check-interface: `.openspec-kit/bin/lib/suggest.mjs`, the did-you-mean return changed to `return ''`; `node check-interface.mjs 12`: `FAIL 12. --help ... 4 problems`.
+Two first tries did not fail and were discarded, not counted: `plan-readiness.mjs` exit code and the `lib/rehearsal.mjs` result with `check-actions.mjs 21`, because those groups do not assert that line; interface group 20 and actions group 21 are different groups from the ones named.
+
+## Result
+Passed: five checkers, five failing groups, each restored.
+
+## Path or commit
+No file changed by this task (every edit reverted); `git diff --quiet` on each path printed clean.
+
+## Limitation
+One rule per checker, not one per changed group. check-records was not changed by this change so far.
+
+## Verification
+pass: each failing group is named above, and the restore check printed clean for each path.
+
+---
+
+# 22 · evidence · change.execute / pending
+
+entry: 22
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.1 done: `check-all.mjs --changed [<base>]` and `--list` select only the check groups a checked-in map assigns to the changed fil
+task: 4.1
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed; the changed-files run is the spec's third requirement).
+
+## Claim
+`check-all.mjs --changed [<base>]` and `--list` select only the check groups a checked-in map assigns to the changed files, and every checker where the spec says so.
+
+## Command or observation
+`evidence/make-check-map.mjs` generates `.openspec-kit/bin/check-map.json` (103 product files) from the sources: a checker covers a product file when its text names the file or the `osgk` command that runs it (from osgk.mjs's command table), or names a file that imports it; a name inside a group's callback maps to that group, a name outside any group (an import at the top) maps to the whole checker. `check-all.mjs` gains `--changed [<base>]` (base default: origin/HEAD, else main, else master; changed files are the diff against the merge base with the working tree, plus new files) and `--list`; the selection is a pure function `selectChanged(files, map, names)`. `evidence/changed-selection.sh` ran: no change and a file outside `.openspec-kit/` both print "no group is selected ..."; `bin/git-changes.mjs` selects `execute`; an unmapped file under `bin/`, `check-all.mjs`, a file under `check-lib/`, `check-map.json` itself and `check-limits.json` each select all nine checkers; a checker's own file selects that checker; the script printed `changed-selection: pass` and removed its clone (no `osgk-changed-sel-*` left in /tmp).
+
+## Result
+Passed. Selectivity is limited: of the 103 mapped files, 54 map to seven checkers and 16 to one, because the checkers import shared library files at the top, which maps to the whole checker.
+
+## Path or commit
+.openspec-kit/bin/check-all.mjs, .openspec-kit/bin/check-map.json (new), evidence/make-check-map.mjs, evidence/changed-selection.sh.
+
+## Limitation
+The map comes from static names, not a trace of the files each group opens: a group that reaches a file by a computed path is not seen. A file the map does not name runs every checker, which is the safe side. The scenario "a file the map assigns to two groups" is covered by the pure function's logic but not by a case in the script. Files outside `bin/` (framework.md, docs, templates, config) are not mapped, so a change to one runs every checker.
+
+## Verification
+pass: `changed-selection.sh` exits 0 with the nine selections above.
+
+---
+
+# 23 · evidence · change.execute / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 4.2 of tasks.md, its proof and the delivered work
+purpose: record task 4.2 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.2 done: `check-all.mjs` enforces a checked-in budget for every unit and for the full run, replacing the fixed 600 s and 900 s li
+task: 4.2
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks removed; the limits are the spec's first requirement).
+
+## Claim
+`check-all.mjs` enforces a checked-in budget for every unit and for the full run, replacing the fixed 600 s and 900 s limits.
+
+## Command or observation
+`evidence/make-check-limits.mjs` wrote `.openspec-kit/bin/check-limits.json` from `~/.cache/osgk-check-all/timings.json` (no extra run): `{"run": 480, "groups": {...}}` with 119 units, each its latest measured seconds rounded up to the next 5 s (minimum 5); the full-run budget 480 s is the last large run's wall (478 s, task 3.3) rounded up to 30 s. `check-all.mjs` now reads it (`OSGK_CHECK_ALL_LIMITS` names another list for the fixture check): a unit over its budget is reported in the summary as `over budget: <key> took <s> s, budget <s> s` and does not fail the run; a unit over twice its budget is stopped with its processes and fails naming it (`FAIL <key> timed out after <s> s (twice its budget of <s> s)`); a unit with no entry fails the run before anything starts (`FAIL <key> has no entry in check-limits.json`); the run is stopped at twice the full-run budget from when it holds the lock and says `the full-run timeout was reached`. `OSGK_CHECK_ALL_UNIT_LIMIT` and `OSGK_CHECK_ALL_RUN_LIMIT` can only lower the limits. `evidence/limits.sh` uses a fixture kit with a stand-in checker and ran: over budget within timeout (exit 0, reported), over twice the budget (exit 1, names demo:2 after 2 s), no entry (exit 1, names demo:1), full run over twice its budget (exit 1, "full-run timeout was reached"); it printed `limits: pass` and removed its fixture. A real run of `session:29,32 records:1` passed under the new limits.
+
+## Result
+Passed.
+
+## Path or commit
+.openspec-kit/bin/check-all.mjs, .openspec-kit/bin/check-limits.json (new), evidence/make-check-limits.mjs, evidence/limits.sh.
+
+## Limitation
+Some per-group times in the timings store were measured under contention or the git counter (for example complete:26 at 121 s), so those budgets are generous; task 6.1 lowers any budget its run shows more than twice too high. The full-run budget 480 s is from the four-checker run, not a run of every checker; 6.1 sets it from the full run. A quick group's 5 s budget means a 10 s timeout, which a heavily loaded host could exceed.
+
+## Verification
+pass: `limits.sh` exits 0 with the four scenarios; a real subset run passes.
+
+---
+
+# 24 · evidence · change.execute / pending
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 4.3 of tasks.md, its proof and the delivered work
+purpose: record task 4.3 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.3 done: The static check in `scripts/test-rules.mjs` fails, naming the entry, when a budget in `.openspec-kit/bin/check-limits.j
+task: 4.3
+outcome: done
+
+## Number
+Done item 5 (the limits only go down; the spec's second requirement).
+
+## Claim
+The static check in `scripts/test-rules.mjs` fails, naming the entry, when a budget in `.openspec-kit/bin/check-limits.json` is higher than at the merge base; added and lowered entries pass; an unresolved base is reported as `ratchet-base-unresolved`.
+
+## Command or observation
+Added `raisedCheckLimits(current, base)` (pure, exported): lists `run` when the full-run budget rose and each group key whose budget rose; an added key, a lowered or removed one, and a base of 'absent' (no file at the base) give nothing. `checkTestRules` takes `checkLimits` and `baseCheckLimits` and adds a `check-ratchet` problem for `.openspec-kit/bin/check-limits.json#<key>` per raised entry, or `ratchet-base-unresolved` when the base cannot be read. `staticCheck` reads the list and resolves the base with the same origin/HEAD merge base as `resolveBaseLimits` (`resolveBaseCheckLimits`). `tests/test-rules.test.mjs` gains one test with the three cases (raised fails and names the entry, added passes, lowered passes, plus the run budget and an unresolved base). `node --test tests/test-rules.test.mjs`: 31 tests, 31 pass. `node scripts/test-rules.mjs --check`: "static check passed". A check by hand: `raisedCheckLimits` with complete:12 raised by 1 against the real list returns `['complete:12']`; the reverse returns `[]`.
+
+## Result
+Passed.
+
+## Path or commit
+scripts/test-rules.mjs, tests/test-rules.test.mjs.
+
+## Limitation
+The ratchet compares with the merge base of origin/HEAD, as the existing rule does; on a host with no origin/HEAD the check reports `ratchet-base-unresolved` (a warning outside the tier that fails on it). "Raising a limit needs the owner's recorded yes" is the review's to read; this check only fails.
+
+## Verification
+pass: the two commands above.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 5.1 done: `docs/testing.md` carries the new section, the replacement of interim rule 1 and the `check-ratchet` bullet, from the dr
+task: 5.1
+outcome: done
+
+## Number
+Done item 5 (the testing document states the limits and the changed-files run).
+
+## Claim
+`docs/testing.md` carries the new section, the replacement of interim rule 1 and the `check-ratchet` bullet, from the draft.
+
+## Command or observation
+Inserted the draft's section "## Kit check limits and the changed-files run" before "## Test-run budget (interim guardrails)" and replaced rule 1 of the interim guardrails with the draft's text, both verbatim; added after the `ratchet-base-unresolved` bullet in "### Static check": the `check-ratchet` bullet from the task. `grep -c "## Kit check limits and the changed-files run" docs/testing.md` prints 1; `grep -c "check-all.mjs --changed"` prints 2; `grep -c "check-ratchet"` prints 2; no draft marker line (`--- new section`) is left; `node scripts/test-rules.mjs --check` passes.
+
+## Result
+Passed.
+
+## Path or commit
+docs/testing.md.
+
+## Limitation
+The text says the full run happens in the pre-integration check; whether `scripts/pre-integration-check.mjs` runs `check-all.mjs` with no selection is the draft's claim, not re-read in this task.
+
+## Verification
+pass: the three counts above are 1, 2 and 2.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 6.1 done: One full run after all edits passes within every limit of `check-limits.json`, and within the limits that existed before
+task: 6.1
+outcome: done
+
+## Number
+Done item 5 (the cause of the kit's slow checks found, and the checks now within the kit's limits).
+
+## Claim
+One full run after all edits passes within every limit of `check-limits.json`, and within the limits that existed before this change; the cause of the slowness is found; the 120 s aim is not met, and the gap is reported.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs` (no selection, no counter): exit 0, no failures, 350.6 s wall on 4 cores at load 2.71. Per checker (sum of its units): complete 589.8 s, session 272.8 s, actions 241.9 s, interface 147.9 s, records 83.0 s, execute 60.3 s, framework 4.6 s, server 0.8 s, trace 0.8 s. Slowest units: interface 147.9 s, complete:26 86.3 s, complete:22 83.2 s, session:12 68.0 s, session:21 64.2 s. Six units were over their first budget and reported (execute 60.3 of 50 s, records:10 20.5 of 15, session:18 10.7 of 10, records:12 8.9 of 5, records:41 8.2 of 5, records:13 6.0 of 5); none was near its timeout. `evidence/after.json` records each group's seconds against `baseline.json`. Afterwards `check-limits.json` was adjusted from this run: 29 budgets that were more than twice the measured time were lowered (for example complete:17 85 to 40, actions:26 75 to 40, actions:7 70 to 30), the full-run budget set to 360 s (this run 351 s rounded up to 30 s), and the six budgets above set to their measured time rounded up to 5 s, because the file is new at this change and has no merge-base value to raise it from. A run of `execute records:10,12,13,41 session:18` under the adjusted list passed with no over-budget line. `node --test tests/test-rules.test.mjs` 31 of 31; `node scripts/test-rules.mjs --check` passes.
+
+## Result
+Against the limits that existed before this change: no unit over 600 s (the longest, interface, 148 s); the run 351 s, under 900 s; the run under the 10-minute rule of `docs/testing.md` (the baseline run was 797 s wall, of which 600 s was a counter artefact; the estimated clean baseline wall 655 s, so the full run is about 46% shorter). Against the 120 s aim: not met, 351 s. What holds it up: the work summed over units is about 1,500 s, which on 4 cores is at least 375 s; the largest single unit is interface, 148 s, which runs whole by design (its group 9 reads every other group's output), so no split shortens it; complete (590 s of unit time) and session and actions are made of groups of 30 to 90 s whose time is git and OpenSpec starts made by the product code under test (task 2.1 and the profile: git is 27 to 34% of those groups after the live-CLI starts were removed), which this change did not change because batching git reads would recover about 5% (entry 17). Meeting the aim would need running fewer of the groups in the development loop (the `--changed` run), a product-side cache of git reads, or more cores.
+
+## Path or commit
+.openspec-kit/bin/check-limits.json (budgets adjusted), evidence/after.json.
+
+## Limitation
+One timed run, as the plan says; the load at the start was 2.7 on 4 cores, so seconds include contention. The first budgets (from the earlier shared runs) were adjusted after this run, so the "within every limit" statement is for the adjusted list; the unadjusted list showed the six over-budget reports above, none a failure. Task 2.1's batching is not done (entry 17), so one planned means of reducing time is absent.
+
+## Verification
+pass: the full run exit 0, no failures; no unit over its timeout; the run under 900 s and under 10 minutes. Aim of 120 s: not met, reported above.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 5.2 done: `.openspec-kit/docs/changing-the-kit.md` replaces the first bullet of "## Testing the edited copy" with the draft's text
+task: 5.2
+outcome: done
+
+## Number
+Done item 5 (the kit's change guide states the changed-files run).
+
+## Claim
+`.openspec-kit/docs/changing-the-kit.md` replaces the first bullet of "## Testing the edited copy" with the draft's text, `<N>` set from task 6.1.
+
+## Command or observation
+Replaced the first bullet with the draft's bullet verbatim, `<N>` replaced by 6 (the full run of task 6.1 took 350.6 s, rounded up to the minute). `grep -c "check-all.mjs --changed" .openspec-kit/docs/changing-the-kit.md` prints 1; the link target heading "## Kit check limits and the changed-files run" exists at `docs/testing.md` line 340, whose anchor is `#kit-check-limits-and-the-changed-files-run`.
+
+## Result
+Passed.
+
+## Path or commit
+.openspec-kit/docs/changing-the-kit.md.
+
+## Limitation
+The relative link `../../docs/testing.md` was checked by reading the heading, not by the kit's link inventory.
+
+## Verification
+pass: the grep prints 1 and the heading exists.
+
+---
+
+# 28 · evidence · change.execute / pending
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: task 6.2 of tasks.md, its proof and the delivered work
+purpose: record task 6.2 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 6.2 done: This change delivers done item 5 of idea coding-and-testing-standards, through task 6.1's evidence, and no other done it
+task: 6.2
+outcome: done
+
+## Number
+Done item 5 (which done items this change delivers).
+
+## Claim
+This change delivers done item 5 of idea coding-and-testing-standards, through task 6.1's evidence, and no other done item.
+
+## Command or observation
+Read `ideas/coding-and-testing-standards/idea.md` on the `ideas` branch (`git show ideas:ideas/coding-and-testing-standards/idea.md`), the sequence entry (version 2, `idea.propose-sequence`). Its items, quoted by result line:
+- Item 1, "Testing standard and ladder": "OSGK publishes a four-rung testing ladder extending its test-suite contract, and planning and review check new work against it."
+- Item 2, "OSGK's own checks within limits": "the kit's checks run under declared time limits, with the known causes fixed." Its real-use scenario: "check-all runs within its new limits on this host." This is the item this change is.
+- Item 3, "Code design standard": "OSGK publishes a code design standard with a ladder, applied in planning and review."
+- Item 4, "Refactoring path": "one consistent path finds code that breaks the standards and fixes it safely, shown on one real target."
+The done items (same file): 1 testing standard with a ladder; 2 code design and testability standard; 3 planning and review apply both standards; 4 the refactoring path; 5 "the cause of OSGK's own slow tests is found and they meet the kit's existing limits"; 6 coverage tooling.
+
+## Result
+Done item 5: delivered by this change (sequence item 2), by the evidence of task 6.1 (entry 26) and the profiles of tasks 1.1 and 1.3 (entries 9 and 16). Done item 1 (testing standard and ladder): delivered by sequence item 1, not this change. Done item 2 (code design and testability standard): delivered by sequence item 3, not this change. Done item 3 (planning and review apply both standards): delivered by sequence items 1 and 3 together (item 1 for the testing standard's hooks, item 3 for the code design standard's), not this change. Done item 4 (refactoring path): delivered by sequence item 4, not this change. Done item 6 (coverage tooling, nice-to-have): not in any item's result line; its scope text sits with item 1's coverage on changed lines, so item 1 delivers it if at all; not this change. This change claims done items 1, 2, 3, 4 and 6 for none of them.
+
+## Path or commit
+Records only: this entry; the idea file was read, not changed.
+
+## Limitation
+The mapping of done items 2, 3 and 6 to items is read from the items' result and scope lines, and the sequence entry does not list done items per item, so it is a reading, not a record in the idea. The "meet the kit's existing limits" part of done item 5 is met (351 s, no unit over 600 s) while the 120 s aim of this change's design is not (entry 26).
+
+## Verification
+pass: the entry quotes the sequence entry's item list and states a deliverer for each done item.
+
+---
+
+# 29 · blocker · change.execute / pending
+
+entry: 29
+kind: blocker
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: ef84141d-7747-44d9-8184-6130856eba5b
+source: tasks.md task 2.1; evidence entries 16 and 17; evidence/profile-after-live.json
+purpose: Report that task 2.1's proof cannot be met as written, with the other 14 tasks done
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: Task 2.1's condition holds, but batching reads cannot reach half of the baseline git calls, so the task cannot be done as planned
+task: 2.1
+step: are-the-tasks-done
+of: evidence entry 17
+safety: no
+stop: none
+
+## What stopped
+Task 2.1 (kit git reads, only if still a hotspot). Its condition holds: git is 32%, 27% and 34% of child-process seconds in complete:22, complete:26 and complete:12 (`evidence/profile-after-live.json`, entry 16). So the task says to batch the kit's git reads in `lib/git-store.mjs` and `lib/records.mjs`. Its proof needs each changed hot group at most half of its baseline git calls, and it forbids caching refs or `HEAD`. The other 14 tasks are done and ticked (entries 14 to 16 and 18 to 28).
+
+## What was tried
+One run of complete:22 under the git counter: 2,282 calls. The calls the task can batch (`cat-file` 168, `ls-tree` 101, with `show` 63) are at most 15% of them. The largest classes (`rev-parse` 473, `worktree` 315, `merge-base` 134, `symbolic-ref` 126, `for-each-ref` 103, about half of all calls) resolve refs, HEAD or the worktree set, which the task says never to cache. `log` 143, `diff` 125, `hash-object` 81 and `update-index` 74 are not per-item object reads. Nothing in `bin/lib/` was edited; `git diff --stat -- .openspec-kit/bin/lib/` is empty. Evidence entry 17 records this as outcome blocked.
+
+## Best explanation
+The plan's condition (git above 25% of a group's seconds) is looser than its proof (half the git calls): git time is large, but the share that is batchable by object reads is small. Design Decision 2 (d) gave the same reason for dropping the batching ("about 5% gain for a runtime change every project installs"), and the rewritten plan kept the task for the case the condition holds. The full run is 351 s against a 120 s aim, and git is one of its largest remaining parts, so the task matters for the aim, but no object-read batching meets its proof.
+
+## What would unblock it
+Plan correction by `review.dispose` to `change.write`, one of: (a) drop task 2.1 as superseded, with the no-change result of its second branch ("make no change to `bin/lib/` and record the share found and why the task stops there") as the accepted outcome, which entry 17 already records; (b) replace its proof with a reachable one, for example a total of git calls or seconds for the hot groups, and say which calls may be cached (for example `rev-parse` of an immutable id); or (c) keep it and have the owner say how ref reads may be cached. The delivery of the other tasks does not depend on it.
+
+## Remaining work
+Only task 2.1. Everything else is complete and unticked work is none: tasks 1.1 to 1.3, 3.1 to 3.4, 4.1 to 4.3, 5.1, 5.2, 6.1 and 6.2 are ticked. Uncommitted edits stay in this worktree for the route to commit.

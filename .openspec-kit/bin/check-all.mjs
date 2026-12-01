@@ -2,15 +2,23 @@
 // every selected group exits 0 and prints its result line.
 // `execute` runs in the parallel set when the run has other checkers, with its 60 s limit off: the summary then prints
 // its time as a note. A run naming only `execute`, and a direct `check-execute.mjs`, keep the limit.
-// Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>] [--detach] [--status]
+// Usage: node bin/check-all.mjs [<checker>[:<group>,…] …] [--jobs <n>] [--detach] [--status] [--changed [<base>]] [--list]
+//   --changed [<base>] runs only the groups that bin/check-map.json assigns to the files changed since the merge base of
+//   <base> (default: the default branch), working-tree changes and new files included. A changed file under .openspec-kit/
+//   that the map does not name, and a change to check-all.mjs, check-map.json, check-limits.json or bin/check-lib/, run
+//   every checker; a changed check-<name>.mjs runs that checker; no changed file under .openspec-kit/ runs nothing and says so.
+//   --list prints the selection (one `<checker>` or `<checker>:<group>,…` a line) and runs nothing.
 //   <checker> is the short name: actions, complete, records, session, interface, execute, framework, server, trace
 //   (every bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a
 //   checker that runs its groups separately (not framework, server, trace, interface or execute).
 //   --jobs is the most units at once, by default the number of cores; units start longest first by the times the
 //   previous run saved. --detach starts the run in the background and returns at once, its log and status file in
 //   ~/.cache/osgk-check-all/<key>/; --status prints its progress, or its final summary after it ends.
-//   One run at a time: the run holds the host test lock, a unit is stopped after 600 s and the run after 15 minutes
-//   of holding it (waiting for the lock is not counted); a limit stops the unit and the processes it started.
+//   One run at a time: the run holds the host test lock. bin/check-limits.json gives every unit (a group, or a whole
+//   checker) a budget in seconds and the full run its own. A unit over its budget is reported in the summary; a unit over
+//   twice its budget is stopped with the processes it started and fails; a unit with no entry fails the run before it
+//   starts; the run is stopped at twice the full-run budget, counted from when it holds the lock (waiting is not counted).
+//   OSGK_CHECK_ALL_UNIT_LIMIT and OSGK_CHECK_ALL_RUN_LIMIT (seconds) can only lower those limits.
 //   --offload runs the units listed in bin/check-all-portable.txt on the home laptop through remote-test, at the same
 //   time as the rest here, and prints `[laptop]`, the counts for each host and when each part ended (design D2, D3).
 //   A laptop unit's result line is the laptop's own, matched here by the same rule as a local one. It is opt-in: without it
@@ -55,11 +63,16 @@ const LAPTOP = process.env.REMOTE_TEST_HOST || 'runner@jonathon-wsl';
 const SELF_REL = relative(REPO, SELF);
 const STATUS = join(STATE, 'status.json');
 const LOG = join(STATE, 'run.log');
-// The bounds on one run (design D6): 600 s per unit, matching docs/testing.md's check timeout, and 15 minutes for the
-// whole run. Either limit ends the run and releases the lock. The two variables exist only so the limits can be
-// checked without waiting for them (task 2.4).
-const UNIT_LIMIT_MS = Number(process.env.OSGK_CHECK_ALL_UNIT_LIMIT ?? 600) * 1000;
-let RUN_LIMIT_MS = Number(process.env.OSGK_CHECK_ALL_RUN_LIMIT ?? 900) * 1000;
+// The bounds on one run: bin/check-limits.json, a budget for each unit and for the full run, a timeout of twice the budget
+// (`OSGK_CHECK_ALL_LIMITS` names another list, for the check of this runner). The two variables only lower the limits, so
+// they can be checked without waiting (they stay from design D6 of the first runner).
+const LIMITS_FILE = process.env.OSGK_CHECK_ALL_LIMITS || join(bin, 'check-limits.json');
+let LIMITS = {run: null, groups: {}};
+try { LIMITS = JSON.parse(readFileSync(LIMITS_FILE, 'utf8')); } catch { /* reported below, with the units that have no entry */ }
+const lowered = (ms, envName) => process.env[envName] === undefined ? ms : Math.min(ms, Number(process.env[envName]) * 1000);
+const unitBudget = key => LIMITS.groups?.[key];
+const unitLimitMs = key => lowered(unitBudget(key) * 2 * 1000, 'OSGK_CHECK_ALL_UNIT_LIMIT');
+let RUN_LIMIT_MS = lowered((LIMITS.run ?? 450) * 2 * 1000, 'OSGK_CHECK_ALL_RUN_LIMIT');
 
 function readTimings() {
   try {
@@ -120,6 +133,7 @@ function printStatus() {
 
 const argv = process.argv.slice(2);
 let jobs = null, detach = false, status = false, offload = false;
+let changed = false, changedBase = null, listOnly = false;
 let offloadChild = null, offloadNonce = null, offloadRunLimit = null, offloadBundle = null, offloadBranch = null;
 const wanted = [];
 for (let i = 0; i < argv.length; i++) {
@@ -131,6 +145,12 @@ for (let i = 0; i < argv.length; i++) {
   if (argv[i] === '--detach') { detach = true; continue; }
   if (argv[i] === '--status') { status = true; continue; }
   if (argv[i] === '--offload') { offload = true; continue; }
+  if (argv[i] === '--list') { listOnly = true; continue; }
+  if (argv[i] === '--changed') {
+    changed = true;
+    if (argv[i + 1] && !argv[i + 1].startsWith('-') && !byName.has(argv[i + 1].split(':')[0])) changedBase = argv[++i];
+    continue;
+  }
   if (argv[i].startsWith('--offload-child=')) { offloadChild = argv[i].slice(16); continue; }
   if (argv[i].startsWith('--offload-nonce=')) { offloadNonce = argv[i].slice(16); continue; }
   if (argv[i].startsWith('--offload-run-limit=')) { offloadRunLimit = Number(argv[i].slice(20)); continue; }
@@ -150,6 +170,61 @@ for (let i = 0; i < argv.length; i++) {
   wanted.push({...c, groups});
 }
 if (status) printStatus();
+if (listOnly && !changed) refuse('--list needs --changed');
+if (changed && wanted.length) refuse('--changed picks the checkers itself; name none');
+
+// --changed: the files changed since the merge base, and the groups the map assigns to them (the spec's "A changed-files run
+// selects the covering check groups"). Pure: it takes the file list, the map and the checker names.
+function selectChanged(files, map, names) {
+  const whole = new Set(), groups = new Map(), reasons = [];
+  let every = null;
+  for (const f of files) {
+    if (!f.startsWith('.openspec-kit/')) continue;
+    const rel = f.slice('.openspec-kit/'.length);
+    if (['bin/check-all.mjs', 'bin/check-map.json', 'bin/check-limits.json'].includes(rel) || rel.startsWith('bin/check-lib/')) { every ??= `${rel} changed`; continue; }
+    const own = /^bin\/check-([\w-]+)\.mjs$/.exec(rel);
+    if (own && names.includes(own[1])) { whole.add(own[1]); continue; }
+    const hit = map[rel];
+    if (!hit) { every ??= `${rel} has no entry in check-map.json`; continue; }
+    for (const e of hit) {
+      const [c, list] = e.split(':');
+      if (!list) { whole.add(c); continue; }
+      const g = groups.get(c) ?? new Set(); groups.set(c, g);
+      for (const n of list.split(',')) g.add(Number(n));
+    }
+  }
+  if (every) return {every, entries: names.map(n => n)};
+  const entries = [];
+  for (const n of names) {
+    if (whole.has(n)) entries.push(n);
+    else if (groups.has(n)) entries.push(`${n}:${[...groups.get(n)].sort((a, b) => a - b).join(',')}`);
+  }
+  return {every: null, entries};
+}
+if (changed) {
+  const git = args => execFileSync('git', args, {cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
+  let base = changedBase;
+  if (!base) {
+    try { base = git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']); }
+    catch { base = ['main', 'master'].find(b => { try { git(['rev-parse', '--verify', '--quiet', `refs/heads/${b}`]); return true; } catch { return false; } }); }
+  }
+  if (!base) refuse('--changed: no default branch found; name a base');
+  let files;
+  try {
+    const mb = git(['merge-base', 'HEAD', base]);
+    files = [...new Set([...git(['diff', '--name-only', mb]).split('\n'), ...git(['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean))];
+  } catch (e) { refuse(`--changed: cannot find the changed files against ${base}: ${String(e.message).split('\n')[0]}`); }
+  let map = {};
+  try { map = JSON.parse(readFileSync(join(bin, 'check-map.json'), 'utf8')); } catch { refuse('--changed needs bin/check-map.json'); }
+  const sel = selectChanged(files, map, checkers.map(c => c.name));
+  if (!sel.entries.length) { console.log(`check-all: no group is selected: no changed file under .openspec-kit/ is covered (base ${base})`); process.exit(0); }
+  if (sel.every) console.log(`check-all: every checker is selected: ${sel.every}`);
+  if (listOnly) { for (const e of sel.entries) console.log(e); process.exit(0); }
+  for (const e of sel.entries) {
+    const [name, list] = e.split(':'), c = byName.get(name);
+    wanted.push({...c, groups: list && !NO_SPLIT.has(name) && !(name in SUBSET && SUBSET[name] === null) ? list.split(',').map(Number) : null});
+  }
+}
 const selected = wanted.length ? wanted : checkers.map(c => ({...c, groups: null}));
 
 // The groups a checker declares in its own source, in order: `await group(N, …)` or `section(N, …)` at the start of a line.
@@ -177,6 +252,16 @@ const units = selected.flatMap(unitsFor).sort((a, b) => {
   if (tb === undefined) return 1;
   return tb - ta;
 });
+
+// A unit with no entry in the limits list fails the run before anything starts, naming it.
+{
+  const noEntry = units.filter(u => typeof unitBudget(u.key) !== 'number');
+  if (noEntry.length) {
+    for (const u of noEntry) console.log(`FAIL ${u.key} has no entry in check-limits.json (${LIMITS_FILE})`);
+    console.log(`check-all: ${noEntry.length} unit(s) have no budget; nothing was run`);
+    process.exit(1);
+  }
+}
 
 // The remote half of --offload (design D2): check-all on the laptop, given the listed units by the parent. It deletes
 // its own result file first, so a stale one is never read back, and it stops itself at the parent's remaining run time.
@@ -247,7 +332,8 @@ function runUnit(u) {
     const p = spawn(process.execPath, [...(JITLESS.has(u.checker.name) ? ['--jitless', '--no-expose-wasm'] : []), ...args], {stdio: ['ignore', 'pipe', 'pipe'], cwd: KIT, detached: true});
     running.add(p);
     let timedOut = false;
-    const timer = setTimeout(() => { timedOut = true; killUnit(p); }, UNIT_LIMIT_MS);
+    const limitMs = unitLimitMs(u.key);
+    const timer = setTimeout(() => { timedOut = true; killUnit(p); }, limitMs);
     const take = chunk => {
       buf += chunk;
       let nl;
@@ -269,7 +355,7 @@ function runUnit(u) {
       running.delete(p);
       if (buf) lines.push({text: buf, group: null, secs: null});
       if (timedOut) {
-        lines.push({text: `FAIL timed out after ${Math.round(UNIT_LIMIT_MS / 1000)} s`, group: null, secs: null});
+        lines.push({text: `FAIL ${u.key} timed out after ${Math.round(limitMs / 1000)} s (twice its budget of ${unitBudget(u.key)} s)`, group: null, secs: null});
         code = 1;
       } else if (signal) {
         lines.push({text: `FAIL killed by ${signal}`, group: null, secs: null});
@@ -334,7 +420,7 @@ if (offload) {
 
 // check-execute's own claim is "runs alone in under 60 seconds". In a run with other checkers it joins the parallel set
 // with that limit off, and the summary prints its time as a note; a run naming only `execute` keeps the limit, and the
-// 600 s unit limit always applies (design D2).
+// limits in check-limits.json always apply (design D2).
 const withOthers = units.some(u => u.name !== 'execute');
 function printResult(r) {
   for (const l of r.lines) {
@@ -545,8 +631,12 @@ if (slowest.length) out.push(`slowest units: ${slowest.map(r => `${r.unit.key} $
 if (runTimedOut) {
   bad = Math.max(bad, 1);
   for (const u of units.filter(x => !results.some(r => r.unit === x))) out.push(`       FAIL ${u.key} did not run (the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s)`);
-  out.push(`FAIL the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s; the lock was released`);
+  out.push(`FAIL the full-run timeout was reached: the run timed out after ${Math.round(RUN_LIMIT_MS / 1000)} s; the lock was released`);
 }
+// A unit over its budget but within its timeout is reported, and does not fail the run.
+const over = results.filter(r => r.secs > unitBudget(r.unit.key)).sort((a, b) => b.secs - a.secs);
+for (const r of over) out.push(`over budget: ${r.unit.key} took ${r.secs.toFixed(1)} s, budget ${unitBudget(r.unit.key)} s`);
+if (!runTimedOut && LIMITS.run && (Date.now() - t0) / 1000 > LIMITS.run && !wanted.length && !changed) out.push(`over budget: the full run took ${((Date.now() - t0) / 1000).toFixed(1)} s, budget ${LIMITS.run} s`);
 out.push(`total ${((Date.now() - t0) / 1000).toFixed(1)} s on ${cores} cores at load ${load.toFixed(2)}, ${bad ? `${bad} checker(s) failed` : 'no failures'}`);
 // The offload's own lines: a fallback, a unit the laptop could not do, a stale list line (design D2). They never fail a run.
 for (const n of notes) out.push(n);
