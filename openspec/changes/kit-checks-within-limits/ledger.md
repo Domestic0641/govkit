@@ -431,3 +431,86 @@ of: change › design v1
 
 ## Limitations
 Run times are estimates; task 1.1 measures them.
+
+---
+
+# 8 · review · review.planning / pending
+
+entry: 8
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: the chain at plan commit e25cbd5f6
+purpose: bounded recheck of the corrected plan before execution
+authority: Appprve
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: corrected plan passes; execute now, apart
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2; review 7
+
+## Coverage and rigor
+Coverage bounded, as disposition 6 set it. The only change since the reviewed baseline 50f5f3a18 is in tasks.md (20 lines) plus ledger entries. Rigor Focused, kept from review 5. The checks repeated here are those the correction invalidated: done-items-reached and plan-faithful for tasks 1.1, 2.1, 3.1–3.4, 4.1 and 6.1, and the run budget. Round 2 of the count opened by entry 2.
+baseline: 50f5f3a187a074c2930b20f2a0ccc6fee438dbe9
+reviewed commit: e25cbd5f6fc6a97ccb218270b7e93c80df68254c
+
+## Isolation
+Not isolated: this is a correction round at bounded coverage (review.isolation). The review ran in the planner's own context, so this is the planner checking its own plan.
+
+## Lines
+### objective-sound · unchanged
+of: idea › intent v1
+- **Step and product**: objective-sound, at e25cbd5f6.
+- **Reference**: review 5 line 1.
+- **Result**: pass. The correction does not touch it. The idea summaries printed at this start show no new overlap; unit-guard-scope relates to execution-guards-own-workers, as noted in design Decision 5.
+
+### research-settled · unchanged
+of: research entries 1–16
+- **Step and product**: research-settled.
+- **Reference**: review 5 line 2.
+- **Result**: pass. Not invalidated.
+
+### solution-follows · proposal and design unchanged
+of: change › proposal v1; change › design v1
+- **Step and product**: solution-follows.
+- **Reference**: approval commit 545557c18.
+- **Result**: pass. proposal.md is unchanged. design.md differs only in its Execution direction section ("none"), which readiness check 2 allows.
+
+### done-items-reached · done item 5
+of: change › tasks v2
+- **Step and product**: task 6.1, at e25cbd5f6.
+- **Reference**: intent done item 5.
+- **Result**: pass. The proof now states the result against the limits that existed before this change (600 s per unit, 900 s per run, the 10-minute rule) as well as its own limits, so it is no longer only self-referential. Done items 1–4 and 6 stay assigned to other sequence items in task 6.2.
+
+### plan-faithful · corrected tasks
+of: change › tasks v2; change › specs v1
+- **Step and product**: tasks 1.1, 2.1, 3.1–3.4, 4.1, and the budget.
+- **Reference**: disposition 6 realizations; design Decisions 1–2; spec delta.
+- **Result**: pass.
+  - Task 2.1 keys the cache only by object id, resolves refs and HEAD fresh, and adds `evidence/read-after-write.mjs`.
+  - Task 3.1 is proved against the groups task 1.1 lists. The listing relies on the git wrapper logging the session environment that git calls inherit. Groups that read ~/.pi without any git call would be missed; that limitation belongs in task 1.1's evidence if it occurs.
+  - Task 4.1 covers the map, the limits list and the nothing-to-check cases, and the realization is recorded in the header.
+  - The budget is about 27 minutes, each run under 10 minutes.
+  - plan-readiness reports ready, and check 6b passes with every reviewed proof command kept.
+
+### envelope-and-sequence · unchanged
+of: change › design v1
+- **Step and product**: envelope-and-sequence.
+- **Reference**: review 5 line 10.
+- **Result**: pass. The added proof scripts stay in the change folder. No new effect.
+
+### execute-now-or-hold · execute now
+of: change-ledger entry 1; the amendment at 545557c18
+- **Step and product**: execute-now-or-hold.
+- **Reference**: owner approval of the meaning ("Agree to both"; amendment "Appprve"), with no "plan only".
+- **Result**: pass. Execute now, apart: the change is not simple, because it had an isolated review.
+
+## Limitations
+No runs were made. The run times are estimates.
