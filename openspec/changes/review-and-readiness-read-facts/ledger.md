@@ -551,3 +551,82 @@ of: change › design at b4ddb117d
 
 ## Limitations
 No checker was run: the plan's check cases are proved at execution.
+
+---
+
+# 8 · review · review.planning / pending
+
+entry: 8
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: the chain at plan commit 6412cecd8; review entry 5, disposition entry 6, self-check entry 7; model-roles resolution for this change
+purpose: review the plan correction of disposition 6 before execution
+authority: owner, 2026-12-01: "Appprve"
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan passed: the corrections of disposition 6 hold; delivery review on Opus 5.5 medium; execute now
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 5 to 7; change › tasks v2, change › drafts v2
+
+## Coverage and rigor
+coverage bounded (set by disposition entry 6): rechecked only decisions 3 and 7 as re-approved, tasks 3.1, 4.1, 6.1, 7.1, 8.1 to 8.4, drafts Edits 2 (b), 5, 9, 10, the Execution direction and the model layer; every other line of review entry 5 passed and its evidence is unchanged. Rigor Focused, as the first review.
+reviewed commit: 6412cecd8b6d7ebfd831aefe31cfa809c818a89c
+baseline: 6412cecd8b6d7ebfd831aefe31cfa809c818a89c
+
+## Isolation
+Not isolated: a bounded correction round, reviewed in context by the presiding planner session (Opus 5.5 medium), as `review.isolation` gives. Check (j) is the planner checking its own plan. The presiding session executed nothing.
+
+## Lines
+
+### objective-sound · intent v3
+of: idea › intent v3
+- **Step and product**: unchanged since review 5 line 1.
+- **Reference**: intent v3.
+- **Result**: pass (not invalidated by the correction).
+
+### research-settled · research entries 21 to 25
+of: research entries 21 to 25
+- **Step and product**: decision 3's open test is now settled by a route fact; nothing else changed.
+- **Reference**: review 5 line 2.
+- **Result**: pass.
+
+### solution-follows · decisions 3 and 7 at b4ddb117d
+of: change › design at b4ddb117d
+- **Step and product**: decision 3 reads only `delivery passed` entries; decision 7 states the removed 6b question and the "not already a proof item" condition; both approved by the owner ("Appprve"). Proposal and design unchanged since the approval commit apart from the Execution direction.
+- **Reference**: review 5 lines 4 and 5; disposition 6.
+- **Result**: pass. Entry 71 (route `findings`) can no longer be a baseline.
+
+### done-items-reached · done items 2 and 5
+of: change › tasks v2
+- **Step and product**: 8.3 (a) now quotes the owner's yes for the removed 6b question; 8.3 (b) keeps the three removed causes; 2.1, 3.1 and 7.1 name the cases.
+- **Reference**: intent v3 done items 2, 5; review 5 line 6.
+- **Result**: pass, as planned proof.
+
+### plan-faithful · tasks and drafts v2
+of: change › tasks v2, change › drafts v2, change › design
+- **Step and product**: 3.1 case (a) is shaped like entry 71; 4.1 reads the field only at a boundary and has case (c); 6.1 passes `--escalation-approval` with a refused/started case; 7.1 case (d); 8.4 lists over-budget groups and raises no limit; the run budget counts four `execute` runs. Edits 2 (b), 5, 9 (b) are the reviewer's rewrites; Edit 10 gains one clause; task 8.2's counts match the drafts (`Replaced proof:` once, `Proof after:` once). Check (j): the owner directions of entries 1 and 3 and the new direction for the change review are quoted apart from the realisation; disposition 6's Owner direction is none; the executor's pair is only on its line. `model-roles` for this change gives stage-1-change-review Opus 5.5 medium (from change), stage-1-plan-review Fable 5.2 low, executor Sonnet 5.5 medium, as 8.1 expects. Readiness trailer: ready.
+- **Reference**: review 5 lines 7 to 12; disposition 6.
+- **Result**: pass.
+
+### envelope-and-sequence · envelope and item 7
+of: change › design, idea › sequence v9
+- **Step and product**: no new effect; item 7's result met more strictly.
+- **Reference**: review 5 line 13.
+- **Result**: pass.
+
+### execute-now-or-hold · the approval
+of: change-ledger entries 1, 3
+- **Step and product**: the owner approved the corrected meaning ("Appprve"); no "plan only"; every finding fixed inside it.
+- **Reference**: origin entry 1 (planning-only none).
+- **Result**: execute now, apart (not a simple change: it had an isolated first review).
+
+## Limitations
+Not run: the plan's checker cases (proved at execution). Task 8.3's quoted Owner answers line and task 7.1's cases carry backslash escapes around backticks and quotes; read as raw text they are unambiguous, so not raised.
