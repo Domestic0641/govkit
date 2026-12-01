@@ -2075,3 +2075,38 @@ Done items 1–4 and 6: not applicable to this sequence item (entry 28); later i
 
 ## Realized
 Not asked: item 2 of 4; items 1, 3 and 4 remain.
+
+---
+
+# 42 · blocker · change.complete / pending
+
+entry: 42
+kind: blocker
+record: change-ledger
+change: kit-checks-within-limits
+action: change.complete
+route: blocked
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: completion worker return, commit fa6388eab
+purpose: record why change.complete stopped
+authority: Yes Appprve and record the follow up
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: pre-integration check fails on main merged: measure:1–5 have no budget
+of: entry 41
+stop: pre-integration check
+
+## What stopped
+change.complete stopped at ready-to-archive (commit fa6388eab): the pre-integration check fails on main (4f84a5a1f) merged with the change. main added check-measure.mjs with units measure:1 to measure:5; this change's check-limits.json has no budgets for them, so check-all stops: "5 unit(s) have no budget; nothing was run". The branch alone passes (261 s, exit 0).
+
+## What was tried
+The completion worker (session dcefa307) ran the pre-integration check on the branch and on the merged tree, the practice archive and the link inventory. The practice archive failed on the same gate; the one unresolved link is a precomputed archive rewrite.
+
+## Best explanation
+This change's new rule (a unit with no budget fails) met checks that main added after this change was planned. Both are correct alone.
+
+## What would unblock it
+Merge main into the branch, add budgets for measure:1 to measure:5 to check-limits.json from a measured run of check-measure, rerun the full check, then a bounded delivery recheck and completion again. Owner approved: "Yes Appprve and record the follow up".
+
+## Remaining work
+The archive, integration into main and cleanup, after the correction and its recheck.
