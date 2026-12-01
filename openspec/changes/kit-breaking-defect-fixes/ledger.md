@@ -3015,3 +3015,47 @@ of: change › design
 
 ## Limitations
 The readiness checks were not run: the route runs them. The plan's code realisations were checked against the source by reading, not by running. The trial merge was `git merge-tree` only.
+
+---
+
+# 55 · review disposition · review.dispose / pending
+
+entry: 55
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 54 line 6; disposition 53 line 8; design.md at e3cec98d8
+purpose: dispose of the file-list gap found at change.write's self-check
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: review 54 line 6 accepted: the design's file list adds .openspec-kit/trace/, as disposition 53 line 8 accepted; fidelity at the meaning; revise meaning
+of: review 54 line 6
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+new count: approved correction, the owner's message "I approve this" at change.propose (commit e3cec98d8), approving decision 1 as revised after disposition 53. Round 1 of that count; the limit was not reached.
+
+## Lines
+### meaning-still-holds · the design's file list omits the trace tables
+of: review 54 line 6
+- **Source**: change.write's self-check, step meaning-still-holds (entry 54).
+- **Assessment**: The claim holds. `grep -c "openspec-kit/trace/" design.md` prints 0 at e3cec98d8. Edits 13, 14 and 18 change text that `trace/table/actions.md` and `trace/table/rules.md` quote, so the trace check fails unless those tables change too. Ticked task 1.4 already changed them. Disposition 53 line 8 accepted this repair at the meaning reach, under the owner's "I approve all those decisions". Change.propose then left it out of the design. Nothing else in the meaning changes: no new behaviour, permission or effect. The two tables only mirror wording that the design already lists for change.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity: the design differs from what disposition 53 accepted and the owner approved. Reach: meaning (the file list in "Files and state it may change" is part of the approved meaning). Addressed to change.propose. Exact realisation: add `.openspec-kit/trace/` (the trace tables that quote changed text) to that list; nothing else changes.
+- **Affected surfaces and authority**: design.md, "Files and state it may change". It rests on the recorded approvals "I approve all those decisions" (disposition 53) and "I approve this" (e3cec98d8). A fidelity correction is rewritten under the existing approval and needs no new owner question.
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+revise meaning → change.propose, the earliest layer this line reaches. Coverage: bounded. No execution is live. No other open line of this change is waiting. After change.propose, change.write confirms the plan written at 92db2c109, and then the owner-requested isolated plan review follows.
+
+## Limitations
+None beyond entry 54's: the claim was checked by reading the design and the drafts, not by running the trace check.
