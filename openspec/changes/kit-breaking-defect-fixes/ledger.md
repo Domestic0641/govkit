@@ -1545,3 +1545,86 @@ of: review 29 lines 1-3; disposition 30
 
 ## Limitations
 The new tasks' commands were not run here; execution proves them.
+
+---
+
+# 32 · review · review.planning / pending
+
+entry: 32
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: plan commit a65cd21f0; disposition 30; tasks group 9
+purpose: bounded recheck of the plan corrected for disposition 30
+authority: owner: "Approve" (origin entry 1); correction "Yes" (approval commit 4a671066d)
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: bounded recheck: group 9 carries every disposition-30 correction; no open line; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v3; entries 30-31
+
+## Coverage and rigor
+Bounded, as disposition 30 set it: only group 9 and the proposal bullet changed. Focused rigor, as before. This is a plan review entered for a delivery finding, so it carries the delivery count.
+reviewed commit: a65cd21f0c228339ff0141673f7c9c5af72cd1d9
+baseline: f8de09f9b (the plan the earlier plan passed covered)
+
+## Isolation
+Not isolated: this corrects a reviewed plan, which review.isolation reviews in context. It is the planner checking its own plan. The presiding session executed none of the delivery.
+
+## Lines
+### objective-sound · unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound at a65cd21f0.
+- **Reference**: intent version 3.
+- **Result**: pass. The intent is untouched by this correction, so nothing is repeated.
+
+### research-settled · unchanged
+of: research reports 11-13
+- **Step and product**: research-settled.
+- **Reference**: the research reports.
+- **Result**: pass. No correction depends on new evidence.
+
+### solution-follows · proposal bullet
+of: change › proposal at 0ace017dd
+- **Step and product**: solution-follows, the proposal's What Changes bullet 4.
+- **Reference**: design decision 4.
+- **Result**: pass. The bullet now states the trial merge, which writes nothing; the design is unchanged.
+
+### done-items-reached · group 9 proofs
+of: change › tasks v3
+- **Step and product**: done-items-reached for tasks 9.1-9.6.
+- **Reference**: intent done items 3, 5 and 6; disposition 30.
+- **Result**: pass. Done item 5 (approval points hold) gains proof from 9.1 (the clash check sees the staged delivery), 9.3 (a negated mention cannot pass a gate) and 9.4 (a crashed check stops by the blocked route). Task 8.4's missed proof is recorded as not met (9.6), not as passed. No proof was removed.
+
+### plan-faithful · group 9
+of: change › tasks v3
+- **Step and product**: plan-faithful, tasks 9.1-9.6.
+- **Reference**: disposition 30 lines 1-3.
+- **Result**: pass.
+  - Each accepted item has one task, with code locations, behaviour and a check case; nothing is left to a conversation.
+  - Ticked tasks are not edited.
+  - Group 9 is ordered: 9.1 to 9.5 are independent, 9.6 runs last. No large test is added.
+  - The Execution direction is unchanged, and disposition 30 has no owner direction.
+  - Edits 3 and 4 need no new draft: they become true once 9.1 and 9.4 land.
+
+### envelope-and-sequence · envelope and item 3
+of: change › design Effect envelope; idea › sequence v5
+- **Step and product**: envelope-and-sequence.
+- **Reference**: the design's effect envelope; sequence version 5's item 3.
+- **Result**: pass. Every new task is a local edit and a check run in the worktree, inside the envelope. The change still fits item 3. The outdated item wording goes to idea action-framework through follow-up `2026-12-01-sequence-item-3-merge-wording`.
+
+### execute-now-or-hold · execute now
+of: entries 1, 30-31
+- **Step and product**: execute-now-or-hold.
+- **Reference**: origin entry 1 approval; the correction approval at 4a671066d; no "plan only".
+- **Result**: pass. Execute now, apart: the change is not simple, because it had isolated reviews.
+
+## Limitations
+The proofs of group 9 were not run; execution runs them.
