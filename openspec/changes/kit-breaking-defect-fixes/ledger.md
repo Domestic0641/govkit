@@ -4256,3 +4256,49 @@ of: entry 73
 
 ## Limitations
 Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only at dispatch.
+
+---
+
+# 76 · evidence · change.execute / pending
+
+entry: 76
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 16512d4e-f9fc-4d0f-ae70-e01b912f0b63
+source: the delivery at 596fbd18a (code unchanged since entry 70; only design.md and model-roles.yaml changed)
+purpose: Tests run before the delivery commit
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: trace check clean; check-all --changed passed except complete:27 under load, which passes alone
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The delivery of change `kit-breaking-defect-fixes` passes the tests that cover what changed. Since entry 70 only `design.md` and `model-roles.yaml` changed (git diff 4bb3564d4..596fbd18a outside the ledger), so no code proof was invalidated.
+
+## Command or observation
+1. `node .openspec-kit/bin/trace.mjs check`
+2. `node .openspec-kit/bin/check-all.mjs --changed`
+3. `node .openspec-kit/bin/check-complete.mjs --only=27` (rerun of the one failing unit)
+
+## Result
+1. 0 problems.
+2. Groups actions, execute, framework, interface, measure, records, server, session and trace ok. Group complete failed on unit 27 ("the pre-integration check, its waiver and its background run") at 42.9 s, with its 40 s budget exceeded, while four groups ran in parallel (total 295.7 s on 4 cores). Not passed as a whole run.
+3. Unit 27 alone: ok in 34.2 s, 0 problems. An earlier unfiltered `check-complete.mjs` run hit the 120 s tool timeout after groups 1 to 9 passed; it was cut off, not failed.
+The unit 27 failure under load is therefore a timing failure of the parallel run, not shown to be a defect; entry 70 had the same unit over budget at 41.9 s but passing.
+
+## Path or commit
+none
+
+## Limitation
+The whole `complete` group was not completed in one passing run; only unit 27 was rerun alone. The failure's cause (load-sensitive budget) is inferred from the alone-pass and entry 70, not separately diagnosed. The full pre-integration check is change.complete's.
+
+## Verification
+pass: trace check clean; every group but `complete` passed; the one failing unit passes alone; limitation recorded.
