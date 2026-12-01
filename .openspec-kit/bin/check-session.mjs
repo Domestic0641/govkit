@@ -1146,16 +1146,25 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
   {
     const ic = dispatchRepo(join(root, 'idea'), {name: 'withidea', idea: 'one'}), g = (...a) => spawnSync('git', ['-C', ic.repo, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
     const rec = (n, kind, rcd, tail) => `${n}\nkind: ${kind}\nrecord: ${rcd}\nidea: one\naction: x\nroute: x\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\n${tail}`;
-    const files = {'ideas/one/idea.md': `# Idea one\n\n---\n\n${rec('version: 1', 'intent', 'idea', 'summary: the intent\n\n## Objective\nThe objective line of idea one.\n')}`,
+    const files0 = {'ideas/one/idea.md': `# Idea one\n\n---\n\n${rec('version: 1', 'intent', 'idea', 'summary: the intent\n\n## Objective\nThe objective line of idea one.\n')}`,
       'ideas/one/research.md': `# Research\n\n---\n\n${rec('entry: 1', 'report', 'research', 'summary: the first report summary\nbasis: supplied\n\n## Answers\nx\n')}\n\n---\n\n${rec('entry: 2', 'report', 'research', 'summary: the second report summary\nbasis: supplied\n\n## Answers\ny\n')}`};
     g('checkout', '-q', '--orphan', 'ideas-tmp'); g('rm', '-rfq', '--cached', '.');
-    for (const [f, x] of Object.entries(files)) { mkdirSync(join(ic.repo, dirname(f)), {recursive: true}); writeFileSync(join(ic.repo, f), x); }
+    for (const [f, x] of Object.entries(files0)) { mkdirSync(join(ic.repo, dirname(f)), {recursive: true}); writeFileSync(join(ic.repo, f), x); }
     g('add', 'ideas'); g('commit', '-qm', 'ideas'); g('branch', '-M', 'ideas'); g('checkout', '-qf', 'main'); g('clean', '-fdq', '--', 'ideas');
-    const ip = DPm.buildPacket({repo: ic.repo, name: ic.name, d: DPm.decide({repo: ic.repo, wt: ic.wt, name: ic.name})}).text;
-    expect(p, /# 3\. The idea's intent and research\n\nsource idea: one /.test(ip) && ip.includes('The objective line of idea one.') && (ip.match(/\(ideas\/one\/research\.md\)/g) ?? []).length === 2 && ip.includes('the first report summary') && ip.includes('the second report summary'), `D3 case 1: the packet with a source idea: ${ip.slice(0, 2500)}`);
+    const id = DPm.decide({repo: ic.repo, wt: ic.wt, name: ic.name});
+    // without a readable copy of the idea's records the packet is incomplete: the reviewer is never sent to run git (fail closed)
+    let blind = null; try { DPm.buildPacket({repo: ic.repo, name: ic.name, d: id}); } catch (e) { blind = e.message; }
+    expect(p, /^packet-incomplete \(stop\): the packet has no The idea's intent and research/.test(blind ?? ''), `a packet without the idea's files: ${blind}`);
+    const rd = join(root, 'idea-records'), files = DPm.materialize({repo: ic.repo, d: id, dir: rd});
+    const ip = DPm.buildPacket({repo: ic.repo, name: ic.name, d: id, files}).text;
+    const tip = spawnSync('git', ['-C', ic.repo, 'rev-parse', 'ideas'], {encoding: 'utf8'}).stdout.trim();
+    // the reviewer reads files only: the whole ideas branch is written at its tip, and the packet names those files and no git command
+    expect(p, files.ideas?.tip === tip && readFileSync(join(rd, 'ideas-branch/ideas/one/research.md'), 'utf8') === files0['ideas/one/research.md'] && readFileSync(join(rd, 'ideas-branch/ideas/one/idea.md'), 'utf8') === files0['ideas/one/idea.md'], `the ideas branch as files: ${JSON.stringify(files)}`);
+    expect(p, !/\bgit (show|diff|log|cat-file)\b/.test(ip) && ip.includes(`The ideas branch at commit ${tip} is written as plain files in ${join(rd, 'ideas-branch')}`) && ip.includes(`each in full in ${join(rd, 'ideas-branch/ideas/one/research.md')}`), `the packet names the files and no git command: ${ip.slice(ip.indexOf('# 3.'), ip.indexOf('# 4.'))}`);
+    expect(p, /# 3\. The idea's intent and research\n\nsource idea: one\. /.test(ip) && ip.includes('The objective line of idea one.') && ip.includes('the first report summary') && ip.includes('the second report summary'), `D3 case 1: the packet with a source idea: ${ip.slice(0, 2500)}`);
   }
   // nothing but the structured fields: the same fields rebuild the same bytes
-  const again = DPm.buildPacket({repo: c.repo, name: c.name, d: DPm.decide({repo: c.repo, wt: c.wt, name: c.name})}).text;
+  const ad = DPm.decide({repo: c.repo, wt: c.wt, name: c.name}), again = DPm.buildPacket({repo: c.repo, name: c.name, d: ad, files: DPm.materialize({repo: c.repo, d: ad, dir: pf.replace(/\.md$/, '-records')})}).text;
   expect(p, again === pk, 'the packet is not the seven parts built from the structured fields');
   // nothing outside the seven parts: the text before part 1 is empty, and every line belongs to a part
   expect(p, pk.startsWith('# 1. The review contract\n'), 'text before the first part');
@@ -1595,7 +1604,10 @@ await group(26, 'reviewer-dispatch for review.delivery: isolated with the three 
   expect(p, args.includes('review.delivery entered for change alpha, step read-delivery (review.isolation)'), `covered-by: ${args.join(' ')}`);
   const steps = [...pk.matchAll(/^(\d+)\. ([a-z-]+): /gm)].map(m => m[2]);
   expect(p, JSON.stringify(steps) === JSON.stringify(['review-delivery', 'documents-match-plan', 'outcome-evidenced']), `the steps: ${JSON.stringify(steps)}`);
-  expect(p, pk.includes('review kind: delivery') && pk.includes(`delivery commit: ${c.delivery}`) && pk.includes(`git diff ${c.plan} ${c.delivery}`) && /- code\.txt/.test(pk), `the review part: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 3.'))}`);
+  expect(p, pk.includes('review kind: delivery') && pk.includes(`delivery commit: ${c.delivery}`) && !/\bgit (show|diff|log|cat-file)\b/.test(pk) && /- code\.txt/.test(pk), `the review part: ${pk.slice(pk.indexOf('# 2.'), pk.indexOf('# 3.'))}`);
+  // the reviewer cannot run git: the diff from the baseline to the delivery commit is written in full beside the packet, and the packet names it
+  const df = (/^the diff from the baseline to the delivery commit, in full: (.+)$/m.exec(pk) ?? [])[1], want = spawnSync('git', ['-C', c.repo, 'diff', c.plan, c.delivery], {encoding: 'utf8'}).stdout;
+  expect(p, df && existsSync(df) && readFileSync(df, 'utf8') === want && want.includes('code.txt'), `the delivery diff file: ${df}`);
   c = dispatchRepo(join(root, 'ctx'), {name: 'beta', delivery: {rigor: 'Verification'}}); r = run(c);
   expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
   c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);

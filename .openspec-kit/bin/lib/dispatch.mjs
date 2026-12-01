@@ -1,13 +1,12 @@
 // reviewer-dispatch's library (change change-write-and-planning-review, design D6, D7): the isolation decision, the guards
 // before a start, the packet built from structured fields only, the snapshot the post-check compares, and dispatch.json.
 // Node built-ins only. Refusals are Errors whose message is `<code> (<class>): <text>`.
-import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, rmSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {parseRecord, serializeEntry, get, numberOf, body, sectionLines} from './records.mjs';
 import {ideasRead} from './state.mjs';
-import {readAt} from './git-store.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
@@ -102,22 +101,52 @@ export function guards({name, d, env}) {
   return round;
 }
 
+// The reviewer reads files only (pi-reviewer: read, grep, find, ls): it cannot run git. So what it reviews against that lives only in
+// git is written as plain files beside the packet, fresh for each dispatch: the whole ideas branch at its tip (every idea's intent,
+// sequence, research and ledger, and the follow-ups), and for a delivery review the diff from the baseline to the delivery commit.
+// Fails closed: a review whose records cannot be written does not start.
+export function materialize({repo, d, dir}) {
+  const failed = why => refuse('records-unwritten', 'blocked', `${why}; the reviewer cannot read what it reviews against, so it is not started. Correct the cause and run reviewer-dispatch again.`);
+  rmSync(dir, {recursive: true, force: true}); mkdirSync(dir, {recursive: true, mode: 0o700});
+  let ideas = null; try { ideas = ideasRead(repo); } catch (e) { throw failed(`the ideas branch cannot be read: ${e.message.split('\n')[0]}`); }
+  const out = {dir, ideas: null, diff: null};
+  if (ideas) {
+    const root = join(dir, 'ideas-branch'), list = git(repo, ['ls-tree', '-r', '-z', '--name-only', ideas.tip], true);
+    if (list === null) throw failed(`the ideas branch's tree at ${ideas.tip.slice(0, 9)} cannot be listed`);
+    for (const f of list.split('\0').filter(Boolean)) {
+      const r = spawnSync('git', ['-C', repo, 'cat-file', 'blob', `${ideas.tip}:${f}`]);
+      if (r.status !== 0) throw failed(`ideas:${f} at ${ideas.tip.slice(0, 9)} cannot be read`);
+      mkdirSync(dirname(join(root, f)), {recursive: true}); writeFileSync(join(root, f), r.stdout);
+    }
+    out.ideas = {root, tip: ideas.tip};
+  }
+  if (d.action === 'review.delivery') {
+    const text = git(repo, ['diff', d.first.baseline, d.delivery], true);
+    if (text === null) throw failed(`the diff from ${d.first.baseline} to ${d.delivery.slice(0, 9)} cannot be made`);
+    out.diff = join(dir, 'delivery.diff'); writeFileSync(out.diff, text);
+  }
+  return out;
+}
+
 // K3 D3: the packet's part "The idea's intent and research": the change's source idea as its origin entry names it, the idea's latest
-// intent entry in full, and each research entry as its heading, summary and path. One line when the change has no source idea.
-export function ideaPart({repo, committed}) {
+// intent entry in full, and each research entry as its heading, summary and the file that holds it in full. One line when the change has
+// no source idea and no ideas branch exists.
+export function ideaPart({repo, committed, files = null}) {
   const origin = committed.find(e => get(e, 'kind') === 'origin'), slug = String(origin ? get(origin, 'idea') ?? '' : '').trim();
-  if (!slug || isNone(slug)) return 'none: this change has no source idea';
-  let ideas = null; try { ideas = ideasRead(repo); } catch { /* reported below */ }
-  const read = f => { try { return ideas ? readAt(repo, ideas.ref, `ideas/${slug}/${f}`) : null; } catch { return null; } };
+  const where = files?.ideas ? `The ideas branch at commit ${files.ideas.tip} is written as plain files in ${files.ideas.root}: every idea's records are in ${join(files.ideas.root, 'ideas')}/<idea>/ (idea.md holds the intent and any sequence, research.md the research, ledger.md the idea's ledger), and the follow-ups in ${join(files.ideas.root, 'follow-ups')}/.` : null;
+  if (!slug || isNone(slug)) return ['none: this change has no source idea', where].filter(Boolean).join('\n\n');
+  if (!files?.ideas) return '';   // no readable copy of the source idea's records: the packet is incomplete (fail closed)
+  const rel = f => `ideas/${slug}/${f}`, abs = f => join(files.ideas.root, rel(f));
+  const read = f => { try { return readFileSync(abs(f), 'utf8'); } catch { return null; } };
   const entries = f => { const t = read(f); try { return t ? parseRecord(t).entries : []; } catch { return []; } };
-  const ref = ideas?.ref ?? 'ideas', intent = entries('idea.md').filter(e => get(e, 'kind') === 'intent').at(-1), research = entries('research.md');
-  return [`source idea: ${slug} (its records are on ${ref}; read one with: git show ${ref}:<path>)`,
-    intent ? `the latest intent entry, in full (ideas/${slug}/idea.md):\n\n${serializeEntry(intent).trim()}` : `no intent entry could be read for idea ${slug} (ideas/${slug}/idea.md)`,
-    research.length ? `research entries (open any that bears on a review step):\n${research.map(e => `- entry ${numberOf(e)} · ${get(e, 'kind')}: summary: ${get(e, 'summary') ?? 'none'} (ideas/${slug}/research.md)`).join('\n')}` : 'research entries: none recorded'].join('\n\n');
+  const intent = entries('idea.md').filter(e => get(e, 'kind') === 'intent').at(-1), research = entries('research.md');
+  return [`source idea: ${slug}. ${where} Read this idea's records in ${join(files.ideas.root, 'ideas', slug)}/.`,
+    intent ? `the latest intent entry, in full (${abs('idea.md')}):\n\n${serializeEntry(intent).trim()}` : `no intent entry could be read for idea ${slug} (${abs('idea.md')})`,
+    research.length ? `research entries, each in full in ${abs('research.md')} (open any that bears on a review step):\n${research.map(e => `- entry ${numberOf(e)} · ${get(e, 'kind')}: summary: ${get(e, 'summary') ?? 'none'}`).join('\n')}` : 'research entries: none recorded'].join('\n\n');
 }
 
 // The packet, from structured fields only, in D6's six parts and K3 D3's seventh. Throws packet-incomplete when a part is empty.
-export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), followUps = null}) {
+export function buildPacket({repo, name, d, files = null, feedback = null, doc = load(KIT), followUps = null}) {
   const card = renderCard(doc, 'review.worker', join(KIT, 'templates'), {}).replace(/<!-- slot: [^>]*-->\n?/g, '').trim();
   const delivery = d.action === 'review.delivery', a = doc.actions.find(x => x.id === (delivery ? 'review.delivery' : 'review.planning'));
   const steps = a.steps.filter(s => s.type === 'review' || s.type === 'judge').filter(s => s.label !== 'execute-now-or-hold');
@@ -125,15 +154,16 @@ export function buildPacket({repo, name, d, feedback = null, doc = load(KIT), fo
   const parts = [
     ['The review contract', `${card}\n\nWrite your result between these two lines, and nothing else between them:\n${BEGIN}\n${END}\nThe result is numbered lines, one per review step and one per finding, each naming its step.`],
     ['The review', (delivery ? [`review kind: delivery`, `change: ${name}`, `branch: change/${name}`, `delivery commit: ${d.delivery}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`,
-      `read the diff from the baseline at the delivery commit: git diff ${d.first.baseline} ${d.delivery}`, `paths changed between them (${d.paths.length}):`, ...d.paths.map(x => `- ${x}`)]
+      files?.diff ? `the diff from the baseline to the delivery commit, in full: ${files.diff}` : '', `paths changed between them (${d.paths.length}):`, ...d.paths.map(x => `- ${x}`)]
       : [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`]).join('\n')],
-    ["The idea's intent and research", ideaPart({repo, committed: d.committed})],
+    ["The idea's intent and research", ideaPart({repo, committed: d.committed, files})],
     ['The review steps', steps.map((s, i) => `${i + 1}. ${s.label}: ${s.text}\n   Against: ${(s.against ?? []).map(x => `${x.id} › ${x.entry}`).join(', ') || 'none named'}`).join('\n\n')],
     ['Coverage and rigor', `coverage: ${d.first.coverage}\nrigor: ${d.first.rigor}`],
     ['Aligned proposed ideas', fu],
     ['Owner feedback', feedback === null ? 'none was passed' : feedback],
   ];
   const empty = parts.filter(([, t]) => !String(t ?? '').trim()).map(([h]) => h);
+  if (delivery && !files?.diff) empty.push('delivery diff file');
   if (empty.length || steps.length === 0) throw refuse('packet-incomplete', 'stop', `the packet has no ${empty.length ? empty.join(', ') : 'review steps'}; no reviewer is started without each part`);
   return {text: parts.map(([h, t], i) => `# ${i + 1}. ${h}\n\n${t}`).join('\n\n') + '\n', parts: parts.map(([h]) => h), steps: steps.map(s => s.label)};
 }

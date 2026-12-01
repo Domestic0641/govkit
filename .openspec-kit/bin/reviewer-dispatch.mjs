@@ -51,9 +51,10 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     if (!d.isolate) return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
     const round = DP.guards({name, d, env});
     const feedback = o['feedback-file'] !== undefined ? readFileSync(resolve(cwd, o['feedback-file']), 'utf8') : null;
-    const pk = DP.buildPacket({repo: primary, name, d, feedback});
     const dir = DP.dispatchDir(name, env); mkdirSync(dir, {recursive: true, mode: 0o700});
     const n = DP.readDispatch(name, env).dispatches.length + 1, packetFile = join(dir, `packet-${n}.md`);
+    const files = DP.materialize({repo: primary, d, dir: join(dir, `packet-${n}-records`)});   // what the reviewer reads, as files
+    const pk = DP.buildPacket({repo: primary, name, d, files, feedback});
     writeFileSync(packetFile, pk.text, {mode: 0o600});
     const snap = DP.snapshot(wt);
     const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent',
