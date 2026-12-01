@@ -165,6 +165,7 @@ reading added up to 6% to a card and took none over its limit, so
 the limits stand and the figures shown are the ones measured after them. It is a growth limit, not
 a claim of parity with v1. Each card has its own limit, so a small card
 cannot grow to the size of the largest without anyone seeing it.
+Change `execution-guards-own-workers` raised the `change.execute` limit to 76,000 bytes, by the owner's choice, when one clarification took that card 8 bytes over 75,000.
 
 | Limit | C1 | Measured | Limit |
 |---|---|---|---|
@@ -174,7 +175,7 @@ cannot grow to the size of the largest without anyone seeing it.
 | `idea.propose-sequence` | 131,359 | 39,251 | 43,000 |
 | `change.propose` | 164,986 | 57,599 | 64,000 |
 | `change.write` | 151,306 | 70,994 | 76,000 |
-| `change.execute` | 178,702 | 69,388 | 75,000 |
+| `change.execute` | 178,702 | 69,388 | 76,000 |
 | `execute.worker` | 105,127 | 24,523 | 27,000 |
 | `change.complete` | 192,978 | 81,786 | 89,000 |
 | `review.planning` | 210,928 | 88,876 | 96,000 |
@@ -242,7 +243,7 @@ change's design, D11); the figures shown are those after its corrections:
 | `idea.propose-sequence` | 63,647 | 39,251 | 43,000 |
 | `change.propose` | 86,264 | 53,865 | 57,000 |
 | `change.write` | 78,720 | 70,994 | 76,000 |
-| `change.execute` | 88,353 | 69,388 | 75,000 |
+| `change.execute` | 88,353 | 69,388 | 76,000 |
 | `execute.worker` | 33,741 | 24,523 | 27,000 |
 | `change.complete` | 93,505 | 81,786 | 89,000 |
 | `review.planning` | 107,456 | 88,876 | 96,000 |

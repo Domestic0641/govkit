@@ -202,7 +202,7 @@ export function changeRecordsMissing({repo, wt, name, slug, files, approval, ide
   const originText = approval ? git(wt, ['cat-file', 'blob', `${approval}:${ledger}`], {soft: true}) : (() => { try { return readFileSync(join(wt, ledger), 'utf8'); } catch { return null; } })();
   const hasOrigin = entriesOf(originText).some(e => get(e, 'kind') === 'origin' && get(e, 'idea') === slug);
   const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const drafted = new RegExp(`^target: change ${esc}$`, 'm'), filled = new RegExp(`^target: change ${esc} @ ${approval ?? '\\S+'}$`, 'm');
+  const drafted = new RegExp(`^target: change ${esc}$`, 'm'), filled = new RegExp(`^target: change ${esc} @ [0-9a-f]{7,40}$`, 'm'); // any approval commit of the change: a corrected meaning makes a later one
   const became = (text, re) => entriesOf(text).some(e => get(e, 'kind') === 'disposition' && get(e, 'outcome') === 'became' && re.test(serializeEntry(e)));
   const hasBecame = files.some(f => /\/ledger\.md$/.test(f.path) && became(f.after ?? f.text, drafted))
     || (approval && ideasRef && became(readAt(repo, ideasRef, `ideas/${slug}/ledger.md`), filled));

@@ -252,6 +252,121 @@ export function ownerMessages({file, after = null} = {}) {
   return entries.slice(from).filter(e => e.type === 'message' && e.message?.role === 'user').map(e => userText(e.message.content))
     .filter(t => t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT));
 }
+// ---- Usage records (command measure; design D2, D3): what each session's own record says it spent, read-only.
+// The session files whose header `cwd` is one of `places`, read once. A record is one session (its stored reference, profile and
+// "started by"), cut into segments at each change of its label (target and action); entries before the first label form a segment
+// with target `none`. Only counts, times and references are returned: no message text and no path.
+const PACKET_FROM = /^\[osgk session start\] from (\S+)/;
+const PACKET_TARGET = /^target: (.+)$/m;
+// An isolated reviewer stores no label and is sent the raw review packet (reviewer-dispatch, `--task-file`): its first message
+// starts with the review contract, and its review part names the change (`review kind: delivery|plan`, `change: <name>`).
+const REVIEW_PACKET_START = '# 1. The review contract';
+const reviewPacket = text => {
+  if (!text.startsWith(REVIEW_PACKET_START)) return null;
+  const part = text.slice(text.indexOf('\n# 2. The review\n') + 1), kind = /^review kind: (delivery|plan)$/m.exec(part)?.[1], name = /^change: (\S+)$/m.exec(part)?.[1];
+  return kind && name && part.startsWith('# 2.') ? {target: `change ${name}`, action: kind === 'delivery' ? 'review.delivery' : 'review.planning'} : null;
+};
+const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT) && !t.startsWith(REVIEW_PACKET_START);
+const emptySegment = (target, action) => ({target, action, from: null, to: null, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
+  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, byModel: {}});
+function summarise(path) {
+  let entries; try { entries = readEntries(path).filter(e => e.type !== 'session'); } catch { return null; }
+  const head = (() => { try { return JSON.parse(headerLine(path)); } catch { return null; } })();
+  const rec = {reference: head?.id ?? null, profile: null, startedBy: null, packetFrom: null, packetTarget: null, model: null, thinking: null, segments: []};
+  let seg = emptySegment('none', null);
+  const models = {};
+  const touch = e => { if (e.timestamp) { const t = e.timestamp; if (!seg.from || Date.parse(t) < Date.parse(seg.from)) seg.from = t; if (!seg.to || Date.parse(t) > Date.parse(seg.to)) seg.to = t; } };
+  const close = () => { if (seg.requests || seg.ownerMessages || seg.compactions) rec.segments.push(seg); };
+  let firstUser = true;
+  for (const e of entries) {
+    if (e.type === 'custom' && e.customType === ENTRY_TYPE && e.data) {
+      const d = e.data;
+      if (d.reference) rec.reference = d.reference;
+      if (d.profile) rec.profile = d.profile;
+      if (d.startedBy) rec.startedBy = d.startedBy;
+      const target = d.label?.target ?? 'none', action = d.label?.action ?? null;
+      if (target !== seg.target || action !== seg.action) { close(); seg = emptySegment(target, action); }
+      touch(e); continue;
+    }
+    if (e.type === 'thinking_level_change') { rec.thinking = e.thinkingLevel ?? rec.thinking; continue; }
+    if (e.type === 'compaction') { seg.compactions++; touch(e); continue; }
+    if (e.type !== 'message' || !e.message) continue;
+    const m = e.message;
+    touch(e);
+    if (m.role === 'user') {
+      const text = userText(m.content);
+      if (firstUser) {
+        firstUser = false;
+        const f = PACKET_FROM.exec(text); if (f) { rec.packetFrom = f[1]; rec.packetTarget = PACKET_TARGET.exec(text)?.[1]?.trim() ?? null; }
+        const rv = reviewPacket(text); if (rv) { rec.profile ??= 'reviewer'; seg.target = rv.target; seg.action = rv.action; }
+      }
+      if (isOwnerText(text)) seg.ownerMessages++;
+    } else if (m.role === 'assistant') {
+      seg.modelMs += Number(m.durationMs) || 0;
+      const u = m.usage; if (!u) continue;
+      const input = Number(u.input) || 0, output = Number(u.output) || 0, cacheRead = Number(u.cacheRead) || 0, cacheWrite = Number(u.cacheWrite) || 0;
+      seg.requests++; seg.input += input; seg.output += output; seg.cacheRead += cacheRead; seg.cacheWrite += cacheWrite;
+      seg.recordedCost += Number(u.cost?.total) || 0;
+      seg.largestRequest = Math.max(seg.largestRequest, input + cacheRead + cacheWrite);
+      const name = m.model ?? 'unknown', b = seg.byModel[name] ??= {requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0};
+      b.requests++; b.input += input; b.output += output; b.cacheRead += cacheRead; b.cacheWrite += cacheWrite;
+      models[name] = (models[name] ?? 0) + 1;
+    } else if (m.role === 'toolResult') seg.toolMs += Number(m.durationMs) || 0;
+  }
+  close();
+  rec.model = Object.entries(models).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  return rec;
+}
+// Every kit session record (one whose file holds a stored osgk.session entry, a start packet or a review packet) of the places, summarised once.
+function placeRecords(root, place) {
+  const key = `records:${root}\u0000${place}`;
+  if (cache?.has(key)) return cache.get(key);
+  const out = []; let dirs = []; try { dirs = readdirSync(root); } catch { return null; }
+  for (const d of dirs) {
+    let files = []; try { files = readdirSync(join(root, d)).filter(f => f.endsWith('.jsonl')).sort(); } catch { continue; }
+    let here = false;
+    for (const f of files) {
+      const path = join(root, d, f);
+      if (!here) { const first = headerLine(path); if (first === null) continue; try { if (JSON.parse(first).cwd !== place) break; } catch { continue; } here = true; }
+      let text; try { text = readFileSync(path, 'utf8'); } catch { continue; }
+      if (!text.includes(ENTRY_TYPE) && !text.includes(PACKET_START_TEXT) && !text.includes(REVIEW_PACKET_START)) continue;
+      const rec = summarise(path); if (rec) out.push(rec);
+    }
+  }
+  if (cache) cache.set(key, out);
+  return out;
+}
+const totalOf = segments => segments.reduce((t, s) => { for (const k of ['requests', 'input', 'output', 'cacheRead', 'cacheWrite', 'compactions', 'modelMs', 'toolMs', 'ownerMessages']) t[k] += s[k]; t.largestRequest = Math.max(t.largestRequest, s.largestRequest); return t; },
+  {requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, largestRequest: 0});
+// {places, names, seeds}: the sessions of a target (and its lineage) from the session records of its places: a record is kept when its
+// reference is one of `seeds`, a segment's label names one of `names`, or its start packet names one of `names`; then, repeatedly,
+// every record that a kept record started (its stored `startedBy`, or its packet's `from`). Returns {records, handOffs, readable}:
+// `readable` is false when the sessions folder cannot be read. Writes nothing, starts no process, calls no Paseo command.
+export function usageRecords({places, names = [], seeds = []}, env = process.env) {
+  const root = sessionsRoot(env), all = new Map(); let readable = true;
+  for (const place of places) {
+    const found = placeRecords(root, place);
+    if (found === null) { readable = false; continue; }
+    for (const r of found) {
+      const k = r.reference ?? `file-${all.size}`, have = all.get(k);
+      if (have) { have.segments.push(...r.segments); have.profile ??= r.profile; have.startedBy ??= r.startedBy; } else all.set(k, structuredClone(r));
+    }
+  }
+  const kept = new Map(), isSeed = new Set(seeds), isName = new Set(names);
+  for (const [ref, r] of all) if (isSeed.has(ref) || r.segments.some(s => isName.has(s.target)) || isName.has(r.packetTarget)) kept.set(ref, r);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [ref, r] of all) if (!kept.has(ref) && (kept.has(r.startedBy) || kept.has(r.packetFrom))) { kept.set(ref, r); grew = true; }
+  }
+  const shape = r => ({reference: r.reference, profile: r.profile, startedBy: r.startedBy ?? r.packetFrom, model: r.model, thinking: r.thinking, segments: r.segments, total: totalOf(r.segments)});
+  const handOffs = [];
+  for (const r of kept.values()) {
+    const by = r.startedBy ?? r.packetFrom;
+    if (r.profile === 'planner' && by && !kept.has(by) && !handOffs.some(h => h.reference === by)) handOffs.push(all.has(by) ? shape(all.get(by)) : {reference: by, missing: true});
+  }
+  return {readable, records: [...kept.values()].map(shape), handOffs};
+}
+
 // The words, with runs of whitespace as one space and straight and curly quotes alike, are a substring of one message treated
 // the same way, and at least 12 characters long.
 const flat = t => String(t ?? '').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"').replace(/\s+/g, ' ').trim();

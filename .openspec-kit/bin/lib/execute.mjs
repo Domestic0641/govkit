@@ -234,7 +234,7 @@ export function executionBlock({repo, wt, name, tip, plan, plans = [], env = pro
   out.push(`follow-ups for change ${name} (osgk follow-up list --for "change ${name}"): ${fus.length ? '' : 'none open'}`, ...fus.map(f => `- ${f.id} · ${named(f.id) ? 'named by a review disposition entry' : 'new: the check before tasks done refuses it (follow-up-new); take the blocked route'} · ${f.summary}`));
   const rs = reentryReading({repo, wt, name, plan, plans});
   out.push(renderReading(rs), renderTaskFields(rs));
-  let ss = []; try { ss = sessions().filter(s => ['executor', 'worker'].includes(s.profile)); } catch (e) { out.push(`sessions could not be read: ${e.message.split('\n')[0]}`); }
+  let ss = []; try { ss = ownSessions(sessions(), name).filter(s => ['executor', 'worker'].includes(s.profile)); } catch (e) { out.push(`sessions could not be read: ${e.message.split('\n')[0]}`); }
   out.push(`executor and worker sessions of change ${name} (osgk session find "change ${name}"): ${ss.length ? '' : 'none'}`,
     ...ss.map(s => `- ${s.reference} · ${s.profile}${s.unit ? ` · unit ${s.unit}` : ''} · ${s.state}${s.restartReason ? ` · restart: ${s.restartReason}` : ''}${s.profile !== 'worker' ? '' : s.state === 'running' ? ' · wait for it (osgk session wait), then the record check, before its unit is read; do not hand its unit out again' : s.state === 'closed' || s.state === 'missing' ? ' · closed: read its unit from its unit file only' : ' · collect it: the record check, then read its unit; do not hand its unit out again'}`));
   const restarts = ss.filter(s => s.profile === 'executor' && s.restartReason);   // C6 D9 return 1
@@ -324,7 +324,14 @@ export function renderRecordCheck(r) {
 // worktree, or the unit's entries are already in the committed change ledger (D4; a hand-drafted, uncommitted entry does not count). `wrote(s)` is for execution-stop, where a worker that has written nothing yet has no file to miss: it
 // narrows the check to a unit whose file is committed (and so deleted) or that the worker's record shows it wrote. Returns the
 // refusal text, or null.
+// The change's own sessions (change execution-guards-own-workers): the session lookup returns the whole lineage (the change and
+// its idea); a session whose stored label names another target, such as the idea's research worker, is not the change's. A
+// session whose label cannot be read is kept, so the guards stay as strict as before for it.
+export function ownSessions(sessions = [], name) {
+  return sessions.filter(s => { const t = s?.label?.target; return !(typeof t === 'string' && t && t !== `change ${name}`); });
+}
 export function unitFileMissing(wt, name, sessions = [], {wrote = null} = {}) {
+  sessions = ownSessions(sessions, name);
   let ledger = []; try { ledger = parseRecord(git(wt, ['show', `HEAD:${rel(name, 'ledger.md')}`], {soft: true}) ?? '').entries; } catch { /* none */ }
   const bad = [];
   for (const s of sessions.filter(x => x.profile === 'worker' && x.unit)) {

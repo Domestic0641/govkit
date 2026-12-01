@@ -788,7 +788,7 @@ executor
    - **Earlier evidence.** Keep valid earlier evidence and rerun only the proof a correction invalidated.
    - **The tests entry, before `tasks done`.** Before you take `tasks done`, with the delivery staged, run the tests that cover what changed and write their `change-ledger` › evidence entry, the tests run before the commit; the route refuses without it.
    - **When the answer is yes.** The answer is yes only when every tracked task is ticked and verified, the delivered behaviour agrees with the design's specification-impact statement (a delta for every capability whose behaviour changed; an accepted behaviour changed while the design says every contract is preserved is a blocked cause, never a delta written here), and the delivered documents' relationships have been re-read against the plan with the focused factual, structural, link, generation and behaviour checks recorded, and no open item addressed here remains; execution never asks the owner to perform work the system can reliably observe, calculate, restore or perform itself.
-   - **A unit file removed by hand.** The `tasks done` route refuses `unit-file-missing (stop)` when a unit handed to a worker session has neither its unit file nor its entries in the committed change ledger; it names the unit, the worker session and the restore command, and commits nothing.
+   - **A unit file removed by hand.** The `tasks done` route refuses `unit-file-missing (stop)` when a unit handed to a worker session of this change has neither its unit file nor its entries in the committed change ledger; it names the unit, the worker session and the restore command, and commits nothing.
    - **Uncommitted work and scope.** At entry the run block saves every file already uncommitted outside the change folder. `--tick` and `tasks done` refuse `dirt-touched (stop)` when one of those files has changed, printing each one's restore command, and `out-of-scope (retry-safe)` when a changed path is named neither in the design's files and state, nor in `tasks.md`, nor in an evidence entry's "Path or commit"; name an intended path there with its reason, or restore the stray path. A file made dirty after entry is not saved. Never revert files in bulk.
    - **Trailing whitespace.** The `tasks done` route and `--tick` remove trailing spaces and tabs and extra blank lines at the end of the change's Markdown files they write, change nothing else, and report each corrected file with its line count.
    - Options: yes / no
@@ -4675,7 +4675,7 @@ draft
 **Definition:**
 **On a correction that reaches the plan or earlier.** Named by `review.dispose`'s routes revise objective, more research, revise sequence, revise meaning and correct plan. When the change is being executed as the route is taken, the transition stops the live execution before the target action's command runs: it ends the executor's worker sessions and leaves the delivered work and its evidence entries as they stand; a ticked task is never undone here, since the revised plan adds the tasks that unwind delivered work.
 
-**A unit file removed by hand.** Before it closes anything, it refuses `unit-file-missing (stop)` for a worker's unit whose unit file was committed and is now deleted, or that the worker's record shows it wrote, when the committed change ledger holds none of the unit's entries; it names the restore command and changes nothing.
+**A unit file removed by hand.** Before it closes anything, it refuses `unit-file-missing (stop)` for the unit of a worker session of this change whose unit file was committed and is now deleted, or that the worker's record shows it wrote, when the committed change ledger holds none of the unit's entries; it names the restore command and changes nothing. A session of the parent idea, such as a research worker, is never closed or checked.
 
 **What it keeps.** It discards only the stopped units' own uncommitted edits, which are gone with their sessions; the delivered work, the ticks and the evidence entries, the stopped units' drafted entries included, stay as they stand, and the ordinary transition commit records them, each stopped unit's entry with the outcome it had and, where the revision changed or removed its task, a Result saying the plan revision superseded it; the disposition line names the stopped units. It reads whether the execution is live from the change's worker sessions, through `session` `find`. It has no effect when nothing is executing. The commit is the ordinary transition commit; this command adds only the stop.
 
@@ -4927,6 +4927,44 @@ Read-only; none.
 
 **Kit source:**
 Change `weight-design-catalogue` (roadmap `action-framework`, item W1), design D6, which defines it from RM's candidate H19 (`docs/rule-mechanics.md`, "Future helper candidates"; "Link inventory", added by the mechanics inventory and widened by audit item A9). Its state under decision J32 (`roadmaps/archive/2026-11-30-action-framework-conversion/workspace/conversion/mechanics/decisions.md`): "Added (principle 4)". The rows of `homes.md` that use it: M65, M71, M237. Built by change `change-complete-and-review-dispose` (roadmap `action-framework`, item C6) as `openspec-kit2/bin/link-inventory.mjs`, which removed the "Not built yet" paragraph: a small CommonMark-subset scanner, byte-span rewrites of the destination's path, and `--save` to the practice store's `links.json`.
+
+## measure · Measure
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+**What it is for.** `osgk measure "change <name>"` and `osgk measure "idea <slug>"` report where a target's time, tokens, estimated cost and owner involvement went, from the target's records and its sessions' own records. The owner or an agent runs it to see what a change cost, and to compare changes before and after a saving is adopted (measurement before adoption). It writes nothing.
+
+**What it counts.** Work is counted against the target it was done for. Each session's record is split into segments by its label (target and action) over time, and a segment counts for the target its label names. A change's report counts the change's segments. An idea's report counts the idea's own segments, split by action, then gives one summary line for each change the idea became (its `became` dispositions), and the total of both. Idea work done before a change existed is never shared out among changes, so nothing is counted twice.
+
+**Which sessions.** The target's sessions are those whose records hold a label naming the target or a kit packet that starts a session for it, found among the session records of the project's primary checkout and of the change's worktree folder, and every session that one of them started (the "started by" link each session stores). An isolated reviewer, which stores no label, is found by the review packet it was sent, whose review part names the change; its work counts for that change, under the action the packet names (`review.delivery` or `review.planning`). A session that started the target's planner without a label of its own (a hand-off) is listed apart and not counted in the totals.
+
+**What it prints.** One line per session (its reference, profile, model and reasoning, and the actions it worked on), then the totals, then the split by action:
+- requests, and tokens by kind: input, output, cache read, cache write;
+- estimated cost;
+- elapsed time (first to last entry) and active time (model and tool time);
+- context: the largest single request, and the number of compactions;
+- owner involvement: owner messages, approval stops and other questions.
+
+An owner message is a message to a session that the kit did not send (not a launch, packet, notice or review contract). An approval stop is a distinct owner decision for the target: owner words quoted in an entry's `authority` line that starts with `owner`, or in the design's `## Owner answers`, counted once however many entries repeat or cite them; the other owner messages count as questions, and a total's questions are its owner messages less its approval stops (never below zero). The smooth path is three approval stops for an idea with one change: the objective, then the change's meaning and its completion.
+
+`--json` prints the same data as JSON. The output holds counts, session references and action names only: no message text and no paths.
+
+**Cost is an estimate.** The harness may record cost as 0, so cost is estimated from the tokens and a dated price table: the kit's `config/prices.yaml`, replaced per model by the host file (`$XDG_CONFIG_HOME/osgk/prices.yaml` or `~/.config/osgk/prices.yaml`) and then by the project's `.osgk/prices.yaml`. The report prints the table's source and date. When a record carries a non-zero cost, it is shown beside the estimate. A model with no price shows its tokens and "no price" instead of a cost.
+
+**Limits.** The report reads only what the records hold. A compaction's own request may carry no usage, so its tokens are missing. Owner time spent reading cannot be told apart from an agent waiting on another session. When the sessions' records cannot be read on the host, the report says so, and its counts are empty, not zero work. A part's questions can include approvals given while the session was labelled for another target (an idea's planner answers the change's approval stops before it takes the change's label), so a part's questions can read high and its stops low; the total reconciles them.
+
+Refusals: a target that is neither `change <name>` nor `idea <slug>`, or that no record names, is refused and nothing is printed.
+
+**Effects:**
+Read-only: reads the repository's records and this host's session records; writes nothing.
+
+**Kit source:**
+Change `change-measurement-report` (idea `action-framework`, sequence item 2), design decisions 1 to 7; the method of idea research entry 5.
 
 ## model-roles · Model roles
 

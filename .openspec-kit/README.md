@@ -114,6 +114,7 @@ that makes it.
 | `bin/ledger-query.mjs` | Answers questions about a target's change and idea ledgers: rounds, kinds, next finding, coverage, acceptance, execution approval, open items (see "Records"). |
 | `bin/chain-reader.mjs` | Reads a target's chain of records at a commit in one call, each with its path and commit (see "Records"). |
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
+| `bin/measure.mjs` | Reports where a change's or an idea's time, tokens, estimated cost and owner involvement went, from the records and the sessions' own records (helper `measure`). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
 | `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick` and `--done`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--step`); admission, the card in parts, and the route's commit (see "Actions"). |
 | `bin/lib/execute.mjs` | `change.execute`'s admission, run block and re-entry reading, the tick, and `execute.worker`'s unit packet, unit files, record check and fold. |
