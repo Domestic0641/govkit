@@ -70,7 +70,7 @@ function newEntries(text, before) {
 // also: other sessions whose drafts the route commits as its own (K2 D9 item 3: change.complete's worker takes the drafts of
 // the change's planner sessions, open, replaced or closed).
 // owner-stops-by-turn, task 9.3: sessionState(ref) is the harness's state for a session ('missing' when it does not know it).
-export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = [], forChange = null, sessionState = ref => { try { return hostSession(ref, process.env, {listed: true}).state; } catch { return 'missing'; } }}) {
+export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = [], forChange = null, env = process.env, sessionState = ref => { try { const h = hostSession(ref, env, {listed: true}); return h.state === 'missing' && h.answered === false ? 'unknown' : h.state; } catch { return 'unknown'; } }}) {
   const ours = s => s === me || also.includes(s);
   const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
   const {drafts} = listDrafts({repo, remote});

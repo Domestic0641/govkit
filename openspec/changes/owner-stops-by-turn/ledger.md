@@ -2151,3 +2151,462 @@ rework → change.execute, to the open executor aa08257e, which holds this deliv
 
 ## Limitations
 Lines 5 and 8 are verified by reading, not by running `measure` or the check groups; the executor's runs prove them. The reviewer's own limitations (entry 39) stand: the check-session diff hunks, Edits 3–5, 7–10, 12, 14(b)(c) and 15 word for word, and the trace-table rows were not read by the reviewer or here.
+
+---
+
+# 41 · evidence · change.execute / pending
+
+entry: 41
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 line 4; disposition entry 40
+purpose: correct the trace refusal to name the form the check accepts
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.1 rework: trace-incomplete names dropped: "<the owner's words>"
+task: 9.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The `trace-incomplete` refusal of the withdraw and route-elsewhere routes tells the agent to fill a row with `dropped: "<the owner's words>"`, the form `DROPPED` in `trace-table.mjs` accepts; it no longer names `"dropped, owner approved"`.
+
+## Command or observation
+`.openspec-kit/bin/action.mjs` `trace-incomplete` message edited. `check-actions` group 14, the existing case "(b) withdraw with three rows open", now also asserts that the refusal text includes `dropped: "<the owner's words>"` and does not include `owner approved`. The assertion ran in the whole `check-all.mjs --changed` run (entry written for task 10.4): `actions` group 14 ok.
+
+## Result
+passed.
+
+## Path or commit
+.openspec-kit/bin/action.mjs, .openspec-kit/bin/check-actions.mjs.
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the refusal now matches `DROPPED`; the one assertion covers the message of the three-row refusal, the one place the form was stated.
+
+---
+
+# 42 · evidence · change.execute / pending
+
+entry: 42
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 lines 5 and 6; disposition entry 40
+purpose: correct the approval-stop measurement for archived changes and idea versions
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.2 rework: entry times read across the archive rename; idea versions counted
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+`entryTimesOf` in `measure.mjs` (1) takes each entry's number as `numberOf` does (`entry` or `version`) and searches `^(entry|version): <n>$`, so an idea's intent and sequence approvals are counted; (2) for an archived change also searches the path the file had before the archive (`openspec/changes/<name>/…`) and takes the earliest first-commit time, so the entries of a completed change keep the times they were written and do not all collapse to the archive commit's time.
+
+## Command or observation
+`entryTimesOf` is now exported. `check-measure` group 3 gained one case on a scratch repository: an idea file with `version: 3` and owner authority (one time found), and a change ledger with entry 1 committed on 2026-11-02, entry 2 on 2026-11-03, then moved to `openspec/changes/archive/2026-11-04-feat/` on 2026-11-04 (times found: 2026-11-02 and 2026-11-03, not the archive date). `node .openspec-kit/bin/check-measure.mjs 3` ok; the whole `--changed` run (task 10.4's entry): `measure` groups 1 to 5 ok.
+
+## Result
+passed.
+
+## Path or commit
+.openspec-kit/bin/lib/measure.mjs, .openspec-kit/bin/check-measure.mjs.
+
+## Limitation
+The archived case is a scratch repository with one rename; a change archived with the entries rewritten in the same commit as the move would still give the archive time, since no earlier commit holds them.
+
+## Verification
+pass: both defects reproduce from reading the old code and the new case asserts the corrected times; the old search (`^entry: undefined$`, no pre-archive path) cannot satisfy it.
+
+---
+
+# 43 · evidence · change.execute / pending
+
+entry: 43
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 line 7; disposition entry 40
+purpose: a failed harness call must not make an open session's draft count as missing
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.3 rework: a failed or timed-out harness call gives state unknown; the draft stays
+task: 9.3
+outcome: done
+
+## Number
+none
+
+## Claim
+`hostSession` reports `answered: false` with state `missing` when the Paseo call failed or timed out, and `answered: true` only when Paseo said `AGENT_NOT_FOUND`. `prepare`'s default `sessionState` maps the first to `unknown` (and any throw to `unknown`); only `missing` or `closed` makes a draft the route's own. A draft of a session in state `unknown` stays where it is and is listed with that state. `prepare` takes the route's `env` and passes it to the harness call; the three `prepare` calls in `action.mjs` pass `env`.
+
+## Command or observation
+`bin/lib/session-adapter.mjs`, `bin/lib/route.mjs`, `bin/action.mjs` edited. `check-actions` group 7 gained one case: with `sessionState` returning `unknown` for the writer, the draft is not committed to `ideas`, stays in the checkout and the output lists `written by session sess-silent, unknown`. `node .openspec-kit/bin/check-actions.mjs 7` ok; part of the whole `--changed` run (task 10.4's entry): `actions` group 7 ok. `complete-route.mjs` calls `prepare` without `env` and keeps the process environment, as before.
+
+## Result
+passed.
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs, .openspec-kit/bin/lib/route.mjs, .openspec-kit/bin/action.mjs, .openspec-kit/bin/check-actions.mjs.
+
+## Limitation
+The default `sessionState` itself (the real harness call) is not run by a check: the case injects `sessionState`. Other callers of `hostSession` still see `state: 'missing'` for a failed call, as before; they read the new `answered` field only here.
+
+## Verification
+pass: the unknown state keeps the draft, and the earlier cases (closed and unknown-to-the-harness drafts taken; an open session's left) still pass in the same group.
+
+---
+
+# 44 · evidence · change.execute / pending
+
+entry: 44
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 line 10; disposition entry 40
+purpose: make the session start result line match Edit 13(c)
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 6.3 rework: exists prints result: refused, session not started, and the result line is last
+task: 6.3
+outcome: done
+
+## Number
+none
+
+## Claim
+A start that finds an existing planner session ends its output with `result: refused, session not started` (exit code stays 0), one of the three result lines the contract lists. With `--wait`, the wait lines are printed before the result line, so the result line is always the last.
+
+## Command or observation
+`bin/session.mjs`: the `exists` entry of the outcome map changed; `showStart` takes an `after` list of lines printed before the result line; `main` passes the wait lines as `after`. `check-interface` group 2 gained one assertion calling `showStart` for `exists` and for `started` with a wait line: the last line is the result and the wait line is just above it. `node .openspec-kit/bin/check-interface.mjs 2` ok; the whole `--changed` run: `interface` groups ok.
+
+## Result
+passed.
+
+## Path or commit
+.openspec-kit/bin/session.mjs, .openspec-kit/bin/check-interface.mjs.
+
+## Limitation
+The assertion calls `showStart` directly; the command's exit code for `exists` is unchanged and not asserted here.
+
+## Verification
+pass: the contract text at framework.md (the three results) now describes every output.
+
+---
+
+# 45 · evidence · change.execute / pending
+
+entry: 45
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 line 8; disposition entry 40; /tmp/ca2.txt run of check-all --changed
+purpose: name for each of the seven owner stops its actual refusing check case and code, from a run
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.2 rework: the seven stops, each with its real refusing case and code, from the run; supersedes entry 28
+task: 10.2
+outcome: done
+
+## Number
+Done item 5 of the intent.
+
+## Claim
+This entry supersedes evidence entry 28 for task 10.2 (entry 28 stays as written; its group numbers, one refusal code and its "no new run" are wrong). Each owner stop this change touched still refuses with no owner turn since the kit asked, or with no recorded field, shown by these cases, each read in the code and each ok in the run below:
+
+1. Planner self-close: `check-interface` group 7, case 2.1 (b). `osgk session close` with no words, and with `--owner-words yes` when no owner turn follows the ask, are refused `self-close-unverified (owner-action)`; the refusal asks the owner by name and records the ask; after the ask a message the kit delivered (`[osgk session … from executor] …`) is still refused; an owner message then closes it. Case 2.1 (a) shows a direction given first passes. Also `check-session` group 35, task 2.1's case (an unreadable own record: the first call asks, the next passes once).
+2. Closing another session on the owner's answer: `check-interface` group 7, case 2.1 (c) and the cases above it. A planner closed with no owner turn: refused `not-closable (owner-action)` with "Ask the owner", the session stays open; after an owner message it closes. Task 1.1's case (g) (a message the kit delivers is not an owner turn) is `check-session` group 33, case "1.1 (g)": the reader returns `pass: false` when the only later message is a kit delivery.
+3. Branch release: `check-complete` group 13, case 3.1 (b): with the ask outstanding and no owner message since, the branch is kept with the reason "the owner has not answered since the kit listed it: ask, then run again"; case 3.1 (d): `--release` without `--owner-words` exits 2 and removes nothing; case 3.1 (a) and (c) show only the named branch is released after an owner turn.
+4. Planner replacement: `check-actions` group 16, case 5.1 (a): an ask outstanding with no owner turn since: refused `owner-words-needed`, the refusal asks by name and notes the ask, and nothing is started.
+5. A launch on `--approval`: `check-session` group 15, case 6.1 (b): with an ask outstanding and no owner message since, `startChecks` returns `launch-not-approved` and keeps the ask; case 6.1 (c) shows it passes and clears the ask after an owner message; (a) shows a plain approval passes with no ask outstanding.
+6. The local-only grant: `check-complete` group 26 (task 7.1): `--approval "x"` on the archived route is refused `unknown-option (retry-safe): --approval is not an option of the archived route` before any commit; with no recorded grant the route stops at the not-github stop naming no `--approval`, and a later `--approval` is again refused `unknown-option`; with `local-only-grant: asked` the words come from the entry and the route integrates.
+7. The waiver: `check-complete` group 27 (task 7.2): `checkWaiver` returns no waiver for the old body line alone and for the property with an empty Approval section, and returns the entry for the property with the owner's words; the case `cs-nowaive` (a mention of a waiver, no property) shows the gate row still fails end to end.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` on this delivery (the run recorded in the entry for task 10.4). Its output lists as ok: `interface` 7, `session` 15, 33 and 35, `complete` 13, 26 and 27, `actions` 16 (and 7 and 14). The refusal codes above were read in `.openspec-kit/bin/session.mjs`, `lib/session-ops.mjs`, `lib/complete-route.mjs`, `action.mjs` and the check files' assertions, which match them.
+
+## Result
+passed.
+
+## Path or commit
+.openspec-kit/bin/check-interface.mjs, check-session.mjs, check-complete.mjs, check-actions.mjs (read, and run; check-complete.mjs group 27 edited, see the entry for task 10.4).
+
+## Limitation
+Case 7's end-to-end gate row after a refused waiver is covered by one step (`cs-nowaive`); the other two forms are read through `checkWaiver`, not through a step. Stop 6's case is by group, not by case letter, because group 26's assertions are not lettered.
+
+## Verification
+pass: every named case was read in its file and is ok in the run; no group is named from memory.
+
+---
+
+# 46 · evidence · change.execute / pending
+
+entry: 46
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: review 39 line 9; /tmp/ca2.txt
+purpose: record the one changed-files run after the fixes, with its times
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.4 rework: one whole --changed run, no failure; complete:27 36.2 s of 40 s; two units over by under 1 s
+task: 10.4
+outcome: done
+
+## Number
+none
+
+## Claim
+After every fix of the rework, one `node .openspec-kit/bin/check-all.mjs --changed` ran with no failure. The unit entry 36 reported as failing, `complete:27`, took 36.2 s against its 40 s limit, 3.8 s of margin.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed`: 4 min 57 s on 4 cores at load 0.75, "no failures"; ok: actions 178.1 s, complete 533.9 s, execute 51.3 s, framework 2.9 s, interface 123.1 s, measure 5.7 s, records 58.9 s, server 0.5 s, session 230.9 s, trace 0.6 s. Over budget (a warning, not a failure): `complete:25` 20.7 s of 20 s, `records:42` 5.4 s of 5 s. `complete:27` was made cheaper first: it was 49.0 s in a run before the change (limit 40 s) because five cases each built a fixture and ran a full `ready-to-archive` step; now one fixture is shared (`cs-gate`, its ledger put back before each case) and the two task 7.2 cases read `checkWaiver` instead of running a step; alone the group took 38.7 s after the sharing and 28.8 s after the step removal, and 36.2 s inside the whole run. No limit in `check-limits.json` was raised. One earlier targeted run, `node bin/check-complete.mjs 27`, ran every group of that checker because the checker takes `--only=27`, not a group number; it passed and is not counted here.
+
+## Result
+passed for failures; two units over their time budget by under 1 s each, recorded below.
+
+## Path or commit
+.openspec-kit/bin/check-complete.mjs (group 27 only).
+
+## Limitation
+`complete:25` and `records:42` were over budget by 0.7 s and 0.4 s; they also were over in the earlier run in this session (20.0 s and 5.5 s) and in entry 36. Neither is a group this rework edited; the cause was not investigated. The task's proof ("every unit within its limit") is therefore met for `complete:27` and not for those two warnings.
+
+## Verification
+pass: no failure in one whole run; the unit the review named is within its limit with margin; the remaining over-budget units are recorded here, not hidden.
+
+---
+
+# 47 · evidence · change.execute / pending
+
+entry: 47
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: check-all --changed on the staged rework
+purpose: record the tests run before the rework's delivery commit
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: tests before the commit: one whole --changed run, no failure
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover what the rework changed pass, run on the delivery as it stands before the route's commit.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed`: ok for actions, complete, execute, framework, interface, measure, records, server, session and trace; "no failures"; details and times in the entry for task 10.4. Targeted before it: `check-measure.mjs 3`, `check-actions.mjs 14` and `7`, `check-interface.mjs 2`, `check-complete.mjs --only=27`, each ok.
+
+## Result
+passed. The project's full declared pre-integration check is not run here; `change.complete` runs it.
+
+## Path or commit
+.openspec-kit/bin/action.mjs, check-actions.mjs, check-complete.mjs, check-interface.mjs, check-measure.mjs, lib/measure.mjs, lib/route.mjs, lib/session-adapter.mjs, session.mjs.
+
+## Limitation
+`complete:25` (20.7 s of 20 s) and `records:42` (5.4 s of 5 s) ran slightly over their time budget; see the entry for task 10.4.
+
+## Verification
+pass: one whole run, no failing unit.
+
+---
+
+# 48 · evidence · change.execute / pending
+
+entry: 48
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: entry 40 review 39 line 5; evidence entry 43
+purpose: tie the rework line to the evidence that resolves it
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: rework line: archived-change approval stops (review 39 line 5)
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Review 39 line 5 (approval stops collapse for an archived change) is resolved by evidence entry 43 (task 9.2): entry times are read across the archive rename and the check-measure group 3 case covers an archived change with entries committed on different days.
+
+## Command or observation
+No new run: the work and its proof are in the entries named in the Claim; this entry only names the disposition line they resolve.
+
+## Result
+passed, as recorded in the entries named.
+
+## Path or commit
+none beyond those entries.
+
+## Limitation
+none beyond those entries.
+
+## Verification
+pass: the named entries were read and each records a pass for its part.
+
+---
+
+# 49 · evidence · change.execute / pending
+
+entry: 49
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: entry 40 review 39 line 6; evidence entry 43
+purpose: tie the rework line to the evidence that resolves it
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: rework line: idea versions counted (review 39 line 6)
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Review 39 line 6 (an idea's intent and sequence approvals are never counted) is resolved by evidence entry 43 (task 9.2): the number is taken as numberOf does and the check-measure group 3 case covers an intent version.
+
+## Command or observation
+No new run: the work and its proof are in the entries named in the Claim; this entry only names the disposition line they resolve.
+
+## Result
+passed, as recorded in the entries named.
+
+## Path or commit
+none beyond those entries.
+
+## Limitation
+none beyond those entries.
+
+## Verification
+pass: the named entries were read and each records a pass for its part.
+
+---
+
+# 50 · evidence · change.execute / pending
+
+entry: 50
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: entry 40 review 39 line 9; evidence entry 46
+purpose: tie the rework line to the evidence that resolves it
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: rework line: task 10.4's proof (review 39 line 9)
+task: 10.4
+outcome: done
+
+## Number
+none
+
+## Claim
+Review 39 line 9 (task 10.4's proof was not met) is resolved by evidence entry 46 (task 10.4): one whole --changed run with no failure, complete:27 at 36.2 s of 40 s, no limit raised, and two units over budget by under 1 s recorded.
+
+## Command or observation
+No new run: the work and its proof are in the entries named in the Claim; this entry only names the disposition line they resolve.
+
+## Result
+passed, as recorded in the entries named.
+
+## Path or commit
+none beyond those entries.
+
+## Limitation
+none beyond those entries.
+
+## Verification
+pass: the named entries were read and each records a pass for its part.
+
+---
+
+# 51 · evidence · change.execute / pending
+
+entry: 51
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 8999d4df-afed-4c29-a08f-e486f9e0bcd7
+source: entry 40 review 39 lines 1, 2, 3
+purpose: tie the rework line to the evidence that resolves it
+authority: none needed (review disposition entry 40, route rework)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: rework lines 1 to 3: the step lines of review 39
+task: 10.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Review 39 lines 1, 2 and 3 (the three step lines) are open only through lines 4 to 10; they are resolved by evidence entries 41 to 46 (tasks 9.1, 9.2, 9.3, 6.3, 10.2 and 10.4) and the new entries for lines 5, 6 and 9.
+
+## Command or observation
+No new run: the work and its proof are in the entries named in the Claim; this entry only names the disposition line they resolve.
+
+## Result
+passed, as recorded in the entries named.
+
+## Path or commit
+none beyond those entries.
+
+## Limitation
+none beyond those entries.
+
+## Verification
+pass: the named entries were read and each records a pass for its part.

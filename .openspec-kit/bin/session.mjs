@@ -404,7 +404,7 @@ export function startEffects({options: o, plan}, env = process.env) {
   else if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;
 }
-export function showStart(r, items, {env = process.env, cwd = process.cwd()} = {}) {
+export function showStart(r, items, {env = process.env, cwd = process.cwd(), after = []} = {}) {
   const lines = [r.result === 'exists' ? `exists: ${r.name ?? r.reference} (${r.reference}, ${r.state})` : r.result];
   if (r.result === 'exists') lines.push(`nothing was started: ${r.target} already has a planner session; send the work to it (osgk session send ${r.reference} …)`);
   if (r.result === 'started') lines.push(`reference: ${r.reference}`, `name: ${r.name}`, `place: ${r.place}`, `pair: ${r.pair}`,
@@ -429,7 +429,8 @@ export function showStart(r, items, {env = process.env, cwd = process.cwd()} = {
   }
   if (r.result !== 'started' && r.packet) lines.push('', 'packet (for the owner, to start the session by hand):', r.packet);
   // the last line says the outcome, so a packet printed above it is never read as a started session (owner-stops-by-turn, task 6.3)
-  const outcome = {started: 'result: started', exists: 'result: exists, session not started', refused: 'result: refused, session not started', uncertain: `result: uncertain, settle it with osgk session read ${r.reference ?? '<reference>'}`}[r.result];
+  const outcome = {started: 'result: started', exists: 'result: refused, session not started', refused: 'result: refused, session not started', uncertain: `result: uncertain, settle it with osgk session read ${r.reference ?? '<reference>'}`}[r.result];
+  lines.push(...after);   // the wait lines come before it, so the result is the last line
   if (outcome) lines.push(outcome);
   return lines.join('\n');
 }
@@ -509,7 +510,7 @@ function startMain(argv) {
   if (argv.includes('--help')) { console.log(withContract(`usage: ${START_USAGE}`, 'session')); process.exit(0); }
   const {c, r} = startRun(argv);
   if (r.result === 'started' && c.options.wait) r.wait = doWait([r.reference], {ceiling: c.options.ceiling ? Number(c.options.ceiling) : null});
-  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items, {env: process.env, cwd: process.cwd()}) + (r.wait ? '\n' + Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`).join('\n') : ''));
+  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items, {env: process.env, cwd: process.cwd(), after: r.wait ? Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`) : []}));
   process.exit(r.result === 'started' || r.result === 'exists' ? 0 : 1);
 }
 // ---- return, send, wait, close, branch (design D5, D7) ----

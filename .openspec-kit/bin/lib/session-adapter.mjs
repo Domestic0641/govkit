@@ -213,7 +213,8 @@ export function hostSession(id, env = process.env, {listed = false} = {}) {
   if (x) return {state: x.archived ? 'closed' : ['running', 'idle', 'closed'].includes(x.status) ? x.status : String(x.status ?? 'missing'),
     place: x.cwd, pair: `${x.provider}/${x.model} ${x.thinking}`.trim(), parent: x.labels['paseo.parent-agent-id'] ?? null};
   const r = paseo(['inspect', id, '--json'], env), d = r.ok ? json(r) : null;
-  if (!d) return {state: 'missing'};
+  // answered: false when the call failed or timed out (Paseo said nothing about this session); a refusal naming AGENT_NOT_FOUND is an answer
+  if (!d) { const nf = (() => { try { return JSON.parse(r.out)?.error?.code === 'AGENT_NOT_FOUND'; } catch { return false; } })(); return {state: 'missing', answered: nf}; }
   return {state: d.Archived ? 'closed' : d.Status === 'running' ? 'running' : d.Status === 'idle' ? 'idle' : String(d.Status ?? 'missing'),
     place: d.Cwd ?? null, pair: d.Model ? `${d.Provider}/${d.Model} ${d.Thinking ?? ''}`.trim() : null, parent: d.ParentAgentId ?? null};
 }

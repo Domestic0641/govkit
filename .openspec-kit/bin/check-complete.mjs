@@ -2037,15 +2037,17 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
   const step1 = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
   const step = async (fx, id, o = {}) => o.raw ? step1(fx, id, o) : settle(() => step1(fx, id, o));
   // task 2.2: a failed pre-integration check ends the output with the blocker entry to draft, the check's status and its log
-  { const ff = build('cs-failchk', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+  // review 39 line 9: the five cases below that read a failing declared check share one built fixture; each puts the ledger back first
+  const fb = build('cs-gate', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}}), LEDGER0 = readFileSync(join(fb.wt, `openspec/changes/${fb.name}/ledger.md`), 'utf8');
+  const accept = (extra, tail) => { const lp = join(fb.wt, `openspec/changes/${fb.name}/ledger.md`); writeFileSync(lp, LEDGER0 + `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', extra).replace('NAME', fb.name)}\n## Delivery commit\n${fb.delivery}\n\n${tail}`); };
+  { const ff = fb;
     const x = await step(ff, 'ready-to-archive');
-    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(x.output) && /pre-integration check ended fail/.test(x.output) && /openspec\/changes\/cs-failchk\/ledger\.md/.test(x.output), `a failed check names its blocker entry: ${x.message ?? x.refused ?? x.output?.slice(-700)}`);
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(x.output) && /pre-integration check ended fail/.test(x.output) && /openspec\/changes\/cs-gate\/ledger\.md/.test(x.output), `a failed check names its blocker entry: ${x.message ?? x.refused ?? x.output?.slice(-700)}`);
     // task 9.4 (same run, one fixture shared with the former cs-bgfail case): the blocker line names the log
     expect(p, /pre-integration check ended fail, log \S*check-run-\d+\.log/.test(x.output), `the blocker line names the log: ${x.output?.slice(-500)}`); }
   // task 2.3: an acceptance entry that exactly waives the pre-integration check turns the gate row to waived, and the drafted entry says waived
-  { const fw = build('cs-waive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
-    const LP = join(fw.wt, `openspec/changes/${fw.name}/ledger.md`);
-    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\npre-integration-check: waived\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Approval\n"yes, the check is known flaky here"\n`);
+  { const fw = fb;
+    accept('approved: yes\npre-integration-check: waived\n', '## Approval\n"yes, the check is known flaky here"\n');
     const x = await step(fw, 'ready-to-archive');
     expect(p, x.ok && /\| pre-integration gate [^|]*\| waived \|/.test(x.output) && !/--kind blocker --step ready-to-archive/.test(x.output), `a waived check: ${x.message ?? x.refused ?? x.output?.slice(-600)}`);
     const SS = await kmod('bin/lib/complete-steps.mjs'), cr = {practice: {status: 'passed', headCommit: 'h', defaultCommit: 'd', archivePath: 'x', integrationCheck: {status: 'fail', treeId: 't'}}, checked: {record: {status: 'fail', treeId: 't', runs: []}, integratedTree: 'i', tree: 'c', defaultCommit: 'd', links: {checked: 0}, validation: 'v'}};
@@ -2053,17 +2055,15 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
     expect(p, /pre-integration check: waived \(acceptance entry 4\)/.test(dc.text) && !/pre-integration check: pass/.test(dc.text) && /mode: (local-only|publishing)\./.test(dc.text), `the drafted entry: ${dc.text?.slice(-900)}`);
     const nm = SS.integrationModeOf(fw.repo); expect(p, nm === 'local-only', `a repository with no GitHub remote shows local-only: ${nm}`); }
   // task 9.3: a mention of "waiver" is not a waiver: only the structured line is
-  { const fn = build('cs-nowaive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
-    const LP = join(fn.wt, `openspec/changes/${fn.name}/ledger.md`);
-    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\npre-integration-check: not waived\n').replace('NAME', fn.name)}\n## Delivery commit\n${fn.delivery}\n\n## Approval\nyes. No waiver was recorded for the pre-integration check.\n`);
+  { const fn = fb;
+    accept('approved: yes\npre-integration-check: not waived\n', '## Approval\nyes. No waiver was recorded for the pre-integration check.\n');
     const x = await step(fn, 'ready-to-archive');
     expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `an acceptance that only mentions the waiver: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
-  // owner-stops-by-turn, task 7.2: the old body line alone no longer waives, and the property with an empty Approval section does not either
-  for (const [nm, extra, tail] of [['cs-oldline', 'approved: yes\n', '## Approval\nyes\npre-integration check: waived "the check is known flaky here"\n'], ['cs-nowords', 'approved: yes\npre-integration-check: waived\n', '## Approval\n']]) {
-    const fo = build(nm, {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
-    appendFileSync(join(fo.wt, `openspec/changes/${fo.name}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', extra).replace('NAME', fo.name)}\n## Delivery commit\n${fo.delivery}\n\n${tail}`);
-    const x = await step(fo, 'ready-to-archive');
-    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `7.2 ${nm}: not a waiver: ${x.message ?? x.refused ?? x.output?.slice(-400)}`);
+  // owner-stops-by-turn, task 7.2: the old body line alone no longer waives, and the property with an empty Approval section does not either.
+  // Read through checkWaiver on the shared fixture (the gate row of a refused waiver is the cs-nowaive case above), so no step is run for them.
+  for (const [nm, extra, tail, waives] of [['oldline', 'approved: yes\n', '## Approval\nyes\npre-integration check: waived "the check is known flaky here"\n', false], ['nowords', 'approved: yes\npre-integration-check: waived\n', '## Approval\n', false], ['property and words', 'approved: yes\npre-integration-check: waived\n', '## Approval\n"the check is known flaky here"\n', true]]) {
+    accept(extra, tail);
+    expect(p, (S.checkWaiver(fb.wt, fb.name) !== null) === waives, `7.2 ${nm}: ${waives ? 'the property with the owner\'s words is a waiver' : 'not a waiver'}`);
   }
   // task 3.1/3.2: a declared check that sleeps runs in the background: the first step returns at once with `running` and no next line
   { const fs3 = build('cs-bg', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),3000)"]\ntimeout: 30\n'}});

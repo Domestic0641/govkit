@@ -549,7 +549,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (action === 'idea.research' && r.name === 'findings' && !unitsFolded) {
     let fz = null; try { fz = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     if (fz) {
-      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz, env, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       const files = fp.files.filter(f => f.path === `ideas/${slug}/research.md`);
       const msg = message({action, route: {name: 'research units folded', to: action}, decided: [], slug, reference: me.reference, writes: files.flatMap(f => f.added)}).replace(/^[^\n]*/, `${action}: research unit files folded into research.md (research.execute ${fz.choice})`);
       let c; try { c = commit({repo, files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
@@ -580,7 +580,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     recordComputed(file, dc.number, {round: dc.round, reach: dc.reach});
     ideaDisposeLine = `review.dispose: disposition entry ${dc.number}, reach ${dc.reach}, ${roundText(dc)}.`;
   }
-  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, env, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
   // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
   // in one line that no disposition was committed.
@@ -609,7 +609,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     const disp = prep.files.flatMap(f => f.entries ?? []).find(e => e.kind === 'idea-ledger/disposition' && (r.name === 'withdraw' || ['absorbed', 'superseded'].includes(e.outcome)));
     if (disp) {
       const gaps = traceGaps(disp.text);
-      if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or "dropped, owner approved" and run the route again. Nothing was committed.`);
+      if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or dropped: "<the owner's words>" and run the route again. Nothing was committed.`);
       if (r.name === 'route elsewhere') {
         const open = listFollowUps({repo}).filter(x => x.for === `idea ${slug}` && /^to be closed:/.test(x.summary) && ['open', 'unconfirmed'].includes(x.status));
         const items = sectionLines(bodyOf(parseRecord(disp.text).entries[0]), 'Other open items').join('\n');
@@ -680,7 +680,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       }
     }
     if (made0 || (closing && followUp)) {
-      try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, ...(sessionState ? {sessionState} : {})}); }
+      try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, env, ...(sessionState ? {sessionState} : {})}); }
       catch (e) { if (made0) rmSync(made0.path, {force: true}); if (e.refusal) throw new Refusal(e.message); throw e; }
       if (ad.tip !== prep.tip) { if (made0) rmSync(made0.path, {force: true}); throw new Refusal(`changed (stop): the ideas tip moved while the route read its drafts. Run the command again. Nothing was committed.`); }
     }

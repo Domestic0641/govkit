@@ -9,7 +9,7 @@ import {fileURLToPath} from 'node:url';
 import {parseReadableYaml} from './yaml.mjs';
 import {readAt, readChangeFile, git} from './git-store.mjs';
 import {ideasRead} from './state.mjs';
-import {parseRecord, get} from './records.mjs';
+import {parseRecord, get, numberOf} from './records.mjs';
 import {primaryOf} from './project.mjs';
 import {usageRecords} from './session-adapter.mjs';
 import {trailerSessions} from '../session.mjs';
@@ -85,11 +85,14 @@ export function approvalStops(entryTimes, ownerTimes) {
   return found.size;
 }
 // The time each such entry of a record file was first committed, as `nextRound` reads it: the first commit that added its `entry: <n>` line.
-function entryTimesOf(repo, ref, path, text) {
+export function entryTimesOf(repo, ref, path, text) {
+  // an archived change's file sits at openspec/changes/archive/<date>-<name>/..., where its first commit adds every entry at once; the
+  // path it had before the archive is searched too, and the earliest commit wins. An idea's entries carry `version: <n>`, not `entry: <n>`.
+  const m = /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-(.+?)\/(.+)$/.exec(path), paths = m ? [path, `openspec/changes/${m[1]}/${m[2]}`] : [path];
   const out = [];
   for (const e of entriesOf(text)) {
     if (/^none\b/i.test(String(get(e, 'authority') ?? '').trim()) || !String(get(e, 'authority') ?? '').trim()) continue;
-    const n = get(e, 'entry'), t = (git(repo, ['log', '--reverse', '--format=%cI', '-G', `^entry: ${n}$`, ref, '--', path], {soft: true}) ?? '').split('\n').find(Boolean);
+    const n = numberOf(e), t = (git(repo, ['log', '--reverse', '--format=%cI', '-E', '-G', `^(entry|version): ${n}$`, ref, '--', ...paths], {soft: true}) ?? '').split('\n').filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
     if (t) out.push(t);
   }
   return out;

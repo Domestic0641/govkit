@@ -902,7 +902,7 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   expect(p, /^trace-incomplete \(retry-safe\): .*\(no trace table\)/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with no trace table: ${r.error ?? r.output}`);
   trace(s, [['Objective', ''], ['Boundaries', 'idea two @ abc12'], ['Done 1: x', 'idea two @ abc1234'], ['Question 1: y', '<target> @ <commit>, or dropped: "<the owner\'s words>"']]);
   r = route(s, 'idea.intent', 'withdraw');
-  expect(p, /^trace-incomplete \(retry-safe\): .* 3 row\(s\) .*: Objective; Boundaries; Question 1: y\./.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with three rows open: ${r.error ?? r.output}`);
+  expect(p, /^trace-incomplete \(retry-safe\): .* 3 row\(s\) .*: Objective; Boundaries; Question 1: y\./.test(r.error ?? '') && r.error.includes('dropped: "<the owner\'s words>"') && !r.error.includes('owner approved') && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with three rows open: ${r.error ?? r.output}`);
   trace(s, [], 'none'); const t0 = readFileSync(s.f('ledger.md'), 'utf8');
   writeFileSync(s.f('ledger.md'), t0.replace(/\| Objective \|  \|\n\| Boundaries \| idea two @ abc12 \|\n/, '| Objective | Dropped: "not needed now" |\n| Boundaries | change two-b @ ABC12345 |\n').replace(/\| Question 1: y \|[^\n]*\n/, '| Question 1: y | dropped: "not needed now" |\n'));
   r = route(s, 'idea.intent', 'withdraw');
@@ -1051,6 +1051,12 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
     expect(p, !rd.error && onIdeas.includes('follow-ups/2026-11-10-by-closed.md') && onIdeas.includes('follow-ups/2026-11-10-by-gone.md') && !onIdeas.includes('follow-ups/2026-11-10-by-open.md') && !onIdeas.includes('follow-ups/2026-11-10-other.md'), `9.3 drafts taken: ${rd.error ?? rd.output} ${onIdeas}`);
     expect(p, /other drafts, left where they are:[\s\S]*2026-11-10-by-open\.md[^\n]*written by session sess-open, running/.test(rd.output ?? ''), `9.3 the open draft is listed with its session: ${rd.output?.slice(-600)}`);
     expect(p, existsSync(join(sd.repo, 'follow-ups/2026-11-10-other.md')) && existsSync(join(sd.repo, 'follow-ups/2026-11-10-by-open.md')), '9.3 a draft left behind was changed'); }
+  // review 39 line 7: a call that failed says nothing about a session; its draft stays where it is, listed with the state unknown
+  { const sd = setup('drafts-unknown'); mkdirSync(join(sd.repo, 'follow-ups'), {recursive: true});
+    writeFileSync(join(sd.repo, 'follow-ups/2026-11-10-by-silent.md'), `entry: 2026-11-10-by-silent\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: route elsewhere\ndate: 2026-11-10\nsession: sess-silent\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: s\nfor: idea one\nstatus: open\nnote: \n\n## Note\nx\n`);
+    write(sd);
+    const ru = route(sd, {sessionState: () => 'unknown'}), onI = G(sd.repo, ['ls-tree', '-r', '--name-only', 'refs/heads/ideas']).split('\n');
+    expect(p, !ru.error && !onI.includes('follow-ups/2026-11-10-by-silent.md') && existsSync(join(sd.repo, 'follow-ups/2026-11-10-by-silent.md')) && /2026-11-10-by-silent\.md[^\n]*written by session sess-silent, unknown/.test(ru.output ?? ''), `9.3 an unknown state keeps the draft: ${ru.error ?? ru.output?.slice(-400)}`); }
   // change-records-missing (D9): the origin entry missing, the became disposition missing, a disposition with no target line;
   // nothing committed on either branch, the drafts unchanged; the route passes once the record is written
   const CRM = /^change-records-missing \(retry-safe\): the route "meaning written" needs the records that write-meaning writes, and one is missing\. Nothing was committed on either branch\.\n- /;

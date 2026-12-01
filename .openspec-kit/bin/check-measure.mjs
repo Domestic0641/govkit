@@ -174,6 +174,19 @@ await group(3, async () => {
   expect(p, r.total.approvalStops === r.own.totals.approvalStops + r.changes[0].totals.approvalStops, 'the total\'s approval stops');
   // the idea's one entry with owner authority rests on the latest owner turn before its commit
   expect(p, r.total.approvalStops === 1 && r.total.ownerMessages === 2 && r.total.questions === 1, `the total's owner steps: ${r.total.ownerMessages} messages, ${r.total.approvalStops} stops, ${r.total.questions} questions`);
+  // review 39 lines 5 and 6: an idea's versions are counted, and an archived change's entries keep the times they were first committed
+  { const dir = join(TMP, 'g3-times'), at = (d, ...a) => { const r = spawnSync('git', ['-C', dir, ...a], {encoding: 'utf8', env: cleanEnv({...ident, GIT_COMMITTER_DATE: d, GIT_AUTHOR_DATE: d})}); if (r.status) throw new Error(r.stderr); return r.stdout; };
+    mkdirSync(join(dir, 'ideas/one'), {recursive: true}); mkdirSync(join(dir, 'openspec/changes/feat'), {recursive: true});
+    at('2026-11-01T00:00:00Z', 'init', '-q', '-b', 'main');
+    const led = n => `# Ledger${Array.from({length: n}, (_, i) => `${SEP}${entry(i + 1, 'origin', 'authority: owner: "yes"\n', 'x')}`).join('')}`;
+    writeFileSync(join(dir, 'ideas/one/idea.md'), `# Idea${SEP}version: 3\nkind: intent\nauthority: owner: "yes"\n\nx\n`);
+    writeFileSync(join(dir, 'openspec/changes/feat/ledger.md'), led(1)); at('2026-11-02T00:00:00Z', 'add', '-A'); at('2026-11-02T00:00:00Z', 'commit', '-q', '-m', 'one');
+    writeFileSync(join(dir, 'openspec/changes/feat/ledger.md'), led(2)); at('2026-11-03T00:00:00Z', 'commit', '-q', '-am', 'two');
+    mkdirSync(join(dir, 'openspec/changes/archive'), {recursive: true}); at('2026-11-04T00:00:00Z', 'mv', 'openspec/changes/feat', 'openspec/changes/archive/2026-11-04-feat'); at('2026-11-04T00:00:00Z', 'commit', '-q', '-m', 'archive');
+    const arch = 'openspec/changes/archive/2026-11-04-feat/ledger.md', times = M.entryTimesOf(dir, 'HEAD', arch, readFileSync(join(dir, arch), 'utf8')).map(t => t.slice(0, 10));
+    expect(p, times.join() === '2026-11-02,2026-11-03', `an archived change's entries are not read across the archive rename: ${times}`);
+    const iv = M.entryTimesOf(dir, 'HEAD', 'ideas/one/idea.md', readFileSync(join(dir, 'ideas/one/idea.md'), 'utf8'));
+    expect(p, iv.length === 1, `an idea's version approval is not counted: ${iv.length}`); }
   return p;
 });
 

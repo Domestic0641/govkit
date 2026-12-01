@@ -266,6 +266,10 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   // owner-stops-by-turn, task 6.3: the last line of a refused start says it, also when a packet is printed above
   r = start(['--profile', 'executor', '--target', 'change add-x', '--action', 'change.execute', '--approval', 'go ahead', '--model', 'claude-bridge/nope', '--thinking', 'low', '--pair-source', 'plan']);
   expect(p, /packet \(for the owner/.test(r.out) && r.out.trimEnd().split('\n').at(-1) === 'result: refused, session not started', `6.3 the last line of a refused start with a packet: ${r.out.trimEnd().split('\n').slice(-3).join(' | ')}`);
+  // review 39 line 10: an existing planner is a refusal in the result line, and the result is last, after any wait lines
+  { const S = await imp('bin/session.mjs'), ex = S.showStart({result: 'exists', reference: 'r-1', name: 'n', state: 'idle', target: 'idea x'}, null, {after: ['wait r-1: idle']}).trimEnd().split('\n'),
+      st = S.showStart({result: 'started', reference: 'r-1', name: 'n', place: '/p', pair: 'm low', warnings: []}, null, {after: ['wait r-1: idle']}).trimEnd().split('\n');
+    expect(p, ex.at(-1) === 'result: refused, session not started' && ex.at(-2) === 'wait r-1: idle' && st.at(-1) === 'result: started' && st.at(-2) === 'wait r-1: idle', `the result line of exists and of a wait: ${ex.slice(-2)} | ${st.slice(-2)}`); }
   // A misspelling that two options are as near to is not corrected.
   r = start([...ok, '--tie', 'default']);
   expect(p, has(r, 'unknown-option') && /--tie is not an option; remove it/.test(r.out), `--tie: ${r.out.split('\n')[1]}`);
