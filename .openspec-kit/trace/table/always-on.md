@@ -59,6 +59,7 @@ Stays whole in the static text: every action writes an entry, and "A direction f
 | New text | Why | Source |
 |---|---|---|
 | "`--help` shows only the session form of the command, with each kind's required level-2 body headings in order; an `--idea`, `--change` or `--action` equal to the label's value is accepted and ignored, and the output says so, and a different value is refused." | A session sees the form it can use, and a flag that repeats the label is no error | change `cutover-proof` (C7a), design D7 |
+| "A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it." | Mechanical values are written by the command | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
 
 ## findings-route
 

@@ -16,17 +16,13 @@ date: 2026-11-24
 session: e1985e20-cf4a-4c39-b69a-957f6eacf8fb
 source: the open line of change-ledger entry 12 line 1 (owner feedback), the acceptance entries 9 and 11, the delivery review entry 8, evidence entry 6, and the delivered line 171 of docs/contract.md at 3038cc6a7
 purpose: Verify the owner's wording feedback against the whole change, decide it, and route the correction it needs.
-authority: the owner's words: "Not accepted. One wording correction: the sentence docs/contract.md gained for the new rule must end with the words "(the Windows name limit)". Nothing else changes."
+authority: the Owner direction section of this entry
 base: 6e4b4c4a9530d6f30140935857c639afe0312427
 summary: Accepted as a fidelity correction of the delivered wording, reaching the delivery only: the added clause in docs/contract.md gains "(the Windows name limit)" at its end, and nothing else changes.
 of: change-ledger entry 12 line 1
 reach: delivery
 coverage: bounded
-round: 1 of the current count; stopped at the limit: no
-
-## Round
-
-Round 1 of a new count. The count was opened by the owner's direction at the acceptance stop: the owner rejected the delivery's completion ("Not accepted. One wording correction: … Nothing else changes."), and owner direction — rejecting a correction and answering a question alike — starts a new count at one (`review.correction-routing`, "The round count"). This run is the first round of that count and does not reach the limit of three, so no owner stop is due here and nothing is routed past the limit.
+round: 1
 
 ## Lines
 

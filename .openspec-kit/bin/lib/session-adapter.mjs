@@ -123,6 +123,21 @@ export function findSessionFile(reference, place, env = process.env) {
   return index?.get(reference) ?? null;
 }
 
+// The record file that holds the calling session's own owner turns (task 13.7). Under Paseo `PI_SESSION_FILE` can name an older
+// session's record, so the file is the one that carries `me.reference`, looked up where the adapter looks up any session's record;
+// null when none is found. Elsewhere it is `me.file`.
+export function ownRecordFile(me, place, env = process.env) {
+  if (me?.adapter !== 'paseo') return me?.file ?? null;
+  if (!me.reference) return null;
+  return findSessionFile(me.reference, place !== undefined ? place : hostSession(me.reference, env).place ?? null, env);
+}
+// What the owner-turn count takes as `self`: the file above; under Paseo with none found, a path that does not exist, so the count
+// reports the record unreadable and never reads another session's.
+export function selfRecord(me, place, env = process.env) {
+  const f = ownRecordFile(me, place, env);
+  return f ?? (me?.adapter === 'paseo' && me.reference ? join(requestDir(me.reference, env), 'no-session-record') : null);
+}
+
 // Paseo. Each call returns {ok, out, err}.
 // Inside withPaseoCache(fn), a read-only call (a list, inspect or logs) with the same arguments reuses the first answer:
 // one session lookup asked `paseo ls` up to 19 times at about 1.3 s each (R2b u-2). Outside it nothing is cached. Any
@@ -268,7 +283,7 @@ const reviewPacket = text => {
 };
 const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT) && !t.startsWith(REVIEW_PACKET_START);
 const emptySegment = (target, action) => ({target, action, from: null, to: null, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
-  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, byModel: {}});
+  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, ownerTimes: [], byModel: {}});
 function summarise(path) {
   let entries; try { entries = readEntries(path).filter(e => e.type !== 'session'); } catch { return null; }
   const head = (() => { try { return JSON.parse(headerLine(path)); } catch { return null; } })();
@@ -300,7 +315,7 @@ function summarise(path) {
         const f = PACKET_FROM.exec(text); if (f) { rec.packetFrom = f[1]; rec.packetTarget = PACKET_TARGET.exec(text)?.[1]?.trim() ?? null; }
         const rv = reviewPacket(text); if (rv) { rec.profile ??= 'reviewer'; seg.target = rv.target; seg.action = rv.action; }
       }
-      if (isOwnerText(text)) seg.ownerMessages++;
+      if (isOwnerText(text)) { seg.ownerMessages++; if (e.timestamp) seg.ownerTimes.push(e.timestamp); }
     } else if (m.role === 'assistant') {
       seg.modelMs += Number(m.durationMs) || 0;
       const u = m.usage; if (!u) continue;
@@ -342,7 +357,7 @@ const totalOf = segments => segments.reduce((t, s) => { for (const k of ['reques
 // reference is one of `seeds`, a segment's label names one of `names`, or its start packet names one of `names`; then, repeatedly,
 // every record that a kept record started (its stored `startedBy`, or its packet's `from`). Returns {records, handOffs, readable}:
 // `readable` is false when the sessions folder cannot be read. Writes nothing, starts no process, calls no Paseo command.
-export function usageRecords({places, names = [], seeds = []}, env = process.env) {
+function keptRecords({places, names = [], seeds = []}, env = process.env) {
   const root = sessionsRoot(env), all = new Map(); let readable = true;
   for (const place of places) {
     const found = placeRecords(root, place);
@@ -358,6 +373,10 @@ export function usageRecords({places, names = [], seeds = []}, env = process.env
     grew = false;
     for (const [ref, r] of all) if (!kept.has(ref) && (kept.has(r.startedBy) || kept.has(r.packetFrom))) { kept.set(ref, r); grew = true; }
   }
+  return {readable, all, kept, root};
+}
+export function usageRecords(selection, env = process.env) {
+  const {readable, all, kept} = keptRecords(selection, env);
   const shape = r => ({reference: r.reference, profile: r.profile, startedBy: r.startedBy ?? r.packetFrom, model: r.model, thinking: r.thinking, segments: r.segments, total: totalOf(r.segments)});
   const handOffs = [];
   for (const r of kept.values()) {
@@ -366,12 +385,30 @@ export function usageRecords({places, names = [], seeds = []}, env = process.env
   }
   return {readable, records: [...kept.values()].map(shape), handOffs};
 }
+// The owner turns after a time (the round count of review.dispose; design decision 1): the owner messages later than `since` in the
+// kept records' segments whose target is one of `names` or `none`, and in every segment of the calling session's own record `self`
+// (wherever it lives; it is not counted twice). Only the time of a message is read, never its words. `readable` is false when `self`
+// is given and cannot be read, or when none is given and no record under `places` can be read; `looked` names what was looked for.
+export function ownerTurnsSince({places, names = [], seeds = [], self = null, since}, env = process.env) {
+  const {all, kept, root} = keptRecords({places, names, seeds}, env), from = Date.parse(since), isName = new Set(names);
+  const later = segs => segs.reduce((n, s) => n + (s.ownerTimes ?? []).filter(t => Date.parse(t) > from).length, 0);
+  let own = null;
+  if (self) { try { own = existsSync(self) ? summarise(self) : null; } catch { own = null; } }
+  if (self && !own) return {readable: false, turns: 0, looked: self};
+  if (!self && !all.size) return {readable: false, turns: 0, looked: root};
+  let turns = 0;
+  for (const r of kept.values()) if (!own || !own.reference || r.reference !== own.reference) turns += later(r.segments.filter(s => s.target === 'none' || isName.has(s.target)));
+  if (own) turns += later(own.segments);
+  return {readable: true, turns, looked: self ?? root};
+}
 
 // The words, with runs of whitespace as one space and straight and curly quotes alike, are a substring of one message treated
 // the same way, and at least 12 characters long.
 const flat = t => String(t ?? '').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"').replace(/\s+/g, ' ').trim();
 export const quoting = (words, messages) => { const w = flat(words); return w.length >= 12 ? (messages ?? []).filter(m => flat(m).includes(w)) : []; };
 export const quotes = (words, messages) => quoting(words, messages).length > 0;
+// The same, or the words are the whole of one message (a short owner answer such as "yes please"): no length floor for a whole message.
+export const quotesOrIsWhole = (words, messages) => quotes(words, messages) || (flat(words) !== '' && (messages ?? []).some(m => flat(m).toLowerCase() === flat(words).toLowerCase()));
 // Whether a message names the session: its reference, the first eight characters of it, or its name (C7a D2).
 export const namesSession = (message, reference, name = null) => { const m = flat(message); return [reference, String(reference ?? '').slice(0, 8), name].some(n => n && m.includes(flat(n))); };
 export function hostLastReply(id, file = null, env = process.env) {

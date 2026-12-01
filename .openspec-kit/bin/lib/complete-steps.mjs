@@ -10,7 +10,8 @@ import * as Store from './practice-store.mjs';
 import * as L from './link-inventory.mjs';
 import {rehearse, renderRehearsal, compareSynced, restoreSpecs} from './rehearsal.mjs';
 import {integratePaths, renderPaths} from './integrate-paths.mjs';
-import {runCheck, renderCheck} from './integration-check.mjs';
+import {renderCheck} from './integration-check.mjs';
+import {runCheckBackground} from './check-background.mjs';
 import {worktreeTree, integratedTree} from './integrated-tree.mjs';
 import {reviewBaseline, renderBaseline} from './git-changes.mjs';
 import {planProgress} from './change-start.mjs';
@@ -21,7 +22,7 @@ import {readTasks} from './chain.mjs';
 import {spawnSync} from 'node:child_process';
 import {notGitHub} from './publish.mjs';
 import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
-import {completionEntryAt} from './integrate.mjs';
+import {completionEntryAt, integrationMode} from './integrate.mjs';
 import {isEntryFile, isRegenerated, regenerateEntryFiles} from './entry-files.mjs';
 
 export const STEPS = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion'];
@@ -86,6 +87,10 @@ function draftSession(x) {
   const m = t.match(DRAFT_LINE); if (m) return m[2];
   return /^session: (\S+)$/m.exec(t)?.[1] ?? null;
 }
+// A pre-integration check that is not pass, reused or none-declared stops the change: the line names the blocker entry to draft and
+// what its "What stopped" section holds (the check's status and its log, when there is one).
+const checkBlockerLine = (wt, name, step, status, log) => `to record this stop, draft the blocker entry before the blocked route: ./osgk record-header --file ${ledgerPath(wt, name) ?? `openspec/changes/${name}/ledger.md`} --record change-ledger --kind blocker --step ${step} --body-file - ; for "What stopped": the pre-integration check ended ${status}${log ? `, log ${log}` : ', with no log file (the run was in the foreground; its output tail is above)'}.`;
+const CHECK_OK = ['pass', 'reused', 'none-declared', 'waived'];
 const row = (guard, verdict, why) => `| ${guard} | ${verdict} | ${why} |`;
 
 // ---- ready-to-archive (observe): the guard table; saves the practice result and the link inventory to the store.
@@ -107,13 +112,15 @@ async function readyToArchive({repo, wt, name, ad, defaultRef, env, sessions = n
   const amb = inv.refused ? [] : inv.links.filter(l => l.class === 'unsupported or ambiguous'), missing = inv.refused ? [] : inv.links.filter(l => l.class === 'repository-local relative path' && !l.exists);
   rows.push(row('no unresolved or ambiguous link target, archive-path collision or unsupported syntax', inv.refused || collision || amb.length || missing.length ? 'fail' : 'pass', inv.refused ? inv.refused : collision ? `${inv.archived} exists` : amb.length || missing.length ? `${amb.length} ambiguous, ${missing.length} unresolved` : `${inv.links.length} links, rewrites precomputed`));
   rows.push(row('every incoming dependency has a durable replacement', inv.refused ? 'fail' : inv.dependencies.length ? 'needs judgment' : 'pass', inv.refused ? 'no inventory' : `${inv.incoming.length} incoming links (rewrites precomputed), ${inv.dependencies.length} executable dependencies`));
-  const r = await rehearse({repo: wt, name, defaultCommit: def, gate: true, save: true, env});
+  const r = await rehearse({repo: wt, name, defaultCommit: def, gate: true, save: true, background: true, env});
+  if (r.status === 'check-running') return {ok: true, output: [...out, ...rows.map(x => x), '', `pre-integration check running (log ${r.integrationCheck.log}); run this step again to read it`].join('\n')};
   if (r.saved) Store.save(wt, name, 'practice', {...Store.load(wt, name, 'practice'), checkedWorktree: worktreeTree(wt)});
   const pa = r.status === 'passed' ? 'pass' : r.mechanical || (r.whitespace?.findings ?? []).every(f => f.hint?.kind === 'completion-correctable') && r.status === 'whitespace-failed' ? 'needs judgment' : 'fail';
   rows.push(row('the practice archive passes (never bypassed)', pa, `${r.status}${pa === 'needs judgment' ? ': every cause is classed mechanical; see --step resolve-before-archive' : ''}`));
   rows.push(row('the merged-tree specs equal the default\'s own specs with the delta', r.specCombination?.status === 'passed' ? 'pass' : 'fail', r.specCombination ? r.specCombination.status : 'not computed'));
   const gs = r.integrationCheck?.status;
-  rows.push(row('pre-integration gate is not fail or invalid-declaration (or exactly waived)', ['pass', 'none-declared'].includes(gs) ? 'pass' : 'fail', gs ?? 'not run (the practice archive did not pass)'));
+  const wv = checkWaiver(wt, name);
+  rows.push(row('pre-integration gate is not fail or invalid-declaration (or exactly waived)', ['pass', 'none-declared'].includes(gs) ? 'pass' : wv ? 'waived' : 'fail', wv && !['pass', 'none-declared'].includes(gs) ? `${gs ?? 'not run'}; waived by acceptance entry ${numberOf(wv)}` : gs ?? 'not run (the practice archive did not pass)'));
   const since = git(repo, ['merge-base', def, ad.tip], {soft: true})?.trim();
   const ip = integratePaths({repo, tip: ad.tip, base: since ?? ad.tip, since: since ?? undefined, name});
   rows.push(row('no change-owned drift that cannot be requalified', ip.specDrift?.paths?.length ? 'needs judgment' : 'pass', ip.status !== 'ok' ? `integrate-paths: ${ip.reason}` : ip.specDrift?.paths?.length ? `spec paths changed on the default since the branch point: ${ip.specDrift.paths.join(', ')}` : 'no touched spec path changed on the default'));
@@ -128,7 +135,9 @@ async function readyToArchive({repo, wt, name, ad, defaultRef, env, sessions = n
     ...(amb.length ? ['ambiguous links:', ...amb.map(l => `- ${l.source}:${l.line} ${l.reason}`)] : []),
     renderPaths(ip));
   const failed = rows.filter(x => x.includes('| fail |')).length;
-  out.push(failed ? `${failed} guard${failed === 1 ? '' : 's'} failed: resolve what --step resolve-before-archive may, else take the blocked route.` : 'no guard failed.', nextLine(name, 'ready-to-archive'));
+  out.push(failed ? `${failed} guard${failed === 1 ? '' : 's'} failed: resolve what --step resolve-before-archive may, else take the blocked route.` : 'no guard failed.');
+  if (gs && !CHECK_OK.includes(gs) && !wv) out.push(checkBlockerLine(wt, name, 'ready-to-archive', gs, r.integrationCheck?.log ?? r.integrationCheck?.record?.log));
+  out.push(nextLine(name, 'ready-to-archive'));
   return {ok: true, output: out.join('\n')};
 }
 
@@ -256,11 +265,13 @@ async function linksStep({repo, wt, name, defaultRef, env}) {
   out.push(`default: ${short(def)}; ${moved ? `moved since the practice archive (${short(cp.practice.defaultCommit)})` : 'unchanged since the practice archive'}`, `spec drift since the practice archive: ${ip.specDrift?.paths?.length ? ip.specDrift.paths.join(', ') : 'none'}`);
   const it = integratedTree(wt, {defaultCommit: def, tree, parent: head});
   if (!it.ok) return {ok: false, exit: 1, output: [...out, `integrated tree: conflicts ${it.conflicts.join(', ')} (${it.detail}); blocked unless mechanical: take the blocked route.`].join('\n')};
-  const rec = await runCheck({repo: wt, tree: it.tree, defaultCommit: def, parent: head, practice: cp.practice, env});
+  const rec = await runCheckBackground({repo: wt, name, tree: it.tree, defaultCommit: def, parent: head, practice: cp.practice, env});
+  if (rec.status === 'running') return {ok: true, exit: 0, output: [...out, `integrated tree: ${it.tree}`, `pre-integration check running (log ${rec.log}); run this step again to read it`].join('\n')};
   Store.save(wt, name, 'practice', {...cp.practice, checked: {tree, integratedTree: it.tree, defaultCommit: def, head, record: rec, links: {ok: v.ok, checked: v.checked}, validation: vs, at: new Date().toISOString()}});
   out.push(`checked tree: ${tree}; integrated tree: ${it.tree}`, renderCheck(rec));
-  const ok = v.ok && ['pass', 'reused', 'none-declared'].includes(rec.status) && !ip.specDrift?.paths?.length;
+  const ok = v.ok && (['pass', 'reused', 'none-declared'].includes(rec.status) || !!checkWaiver(wt, name)) && !ip.specDrift?.paths?.length;
   out.push(ok ? nextLine(name, 'links-and-integration-check') : 'blocked: a failed link verification, a pre-integration check that is not pass or reused, or spec drift; take the blocked route.');
+  if (!CHECK_OK.includes(rec.status) && !checkWaiver(wt, name)) out.push(checkBlockerLine(wt, name, 'links-and-integration-check', rec.status, rec.log));
   return {ok, exit: ok ? 0 : 1, output: out.join('\n')};
 }
 
@@ -284,6 +295,15 @@ export function acceptanceStands(wt, name) {
   es.forEach((e, i) => { if ((get(e, 'kind') === 'acceptance' && get(e, 'approved') !== 'yes') || get(e, 'route') === 'not accepted') no = i; else if (get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes') yes = i; });
   return yes > no ? es[yes] : null;
 }
+// The acceptance entry that exactly waives the pre-integration check: it stands (acceptanceStands) and its body has the line
+// `pre-integration check: waived "<the owner's words>"`. Null when there is none.
+export function checkWaiver(wt, name) {
+  const e = acceptanceStands(wt, name); if (!e) return null;
+  const t = body(e);
+  return /^[ \t]*pre-integration check: waived ["“][^"”\n]+["”][ \t]*$/mi.test(t) ? e : null;   // task 9.3: a structured line with the owner's quoted words; any other mention is no waiver
+}
+// The integration mode the acceptance stop shows: local-only on a remote that is not GitHub, else the installed policy's mode.
+export const integrationModeOf = repo => notGitHub(repo, 'origin') ? 'local-only' : integrationMode(repo).mode;
 export function acceptedYes(wt, name, delivery) {
   const lp = ledgerPath(wt, name); if (!lp || !delivery) return null;
   let es; try { es = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries; } catch { return null; }
@@ -298,7 +318,7 @@ export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, ac
   const drafted = es.find(e => get(e, 'kind') === 'completion' && !head.has(numberOf(e)));
   if (drafted) return {existing: true, number: numberOf(drafted), path: lp};
   const p = cr.practice, c = cr.checked, rec = c.record, n = Math.max(0, ...es.map(e => Number(numberOf(e)) || 0)) + 1, ic = p.integrationCheck;
-  const check = r => r.status === 'none-declared' ? 'pre-integration check: none declared' : r.status === 'reused' ? `pre-integration check: reused from ${r.reusedFrom}, on the integrated tree ${c.integratedTree} (${r.reason})` : `pre-integration check: ${r.status} on tree ${r.treeId}${r.runs?.length ? ` (${r.runs.map(x => `${x.declarationFrom ?? '?'} declaration: ${x.status}`).join('; ')})` : ''}${r.reuse ? `; reuse not applied: ${r.reuse.reason}` : ''}`;
+  const wv = checkWaiver(wt, name), check = r => wv && !['pass', 'reused', 'none-declared'].includes(r.status) ? `pre-integration check: waived (acceptance entry ${numberOf(wv)})` : r.status === 'none-declared' ? 'pre-integration check: none declared' : r.status === 'reused' ? `pre-integration check: reused from ${r.reusedFrom}, on the integrated tree ${c.integratedTree} (${r.reason})` : `pre-integration check: ${r.status} on tree ${r.treeId}${r.runs?.length ? ` (${r.runs.map(x => `${x.declarationFrom ?? '?'} declaration: ${x.status}`).join('; ')})` : ''}${r.reuse ? `; reuse not applied: ${r.reuse.reason}` : ''}`;
   const entry = [`# ${n} · completion · change.complete / pending`, '', `entry: ${n}`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: pending', `date: ${new Date().toISOString().slice(0, 10)}`, `session: ${session ?? 'unknown'}`,
     `source: the step outputs of change.complete for change ${name}`, 'purpose: Record completion before the archived route\'s commit', `authority: ${acceptance ?? '<the owner\'s yes at owner-acceptance>'}`, `base: ${revParse(wt, 'HEAD')}`,
     `summary: change ${name} archived at ${archiveState(wt, name).archived}; ${check(rec)}`, 'pending: <the success measures recorded pending, by number, or none>', '',
@@ -306,7 +326,7 @@ export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, ac
     '## Practice archive and corrections', `Practice archive: ${p.status} at ${p.headCommit} on the default ${p.defaultCommit}; archive path ${p.archivePath}; spec combination ${p.specCombination?.status ?? 'not computed'}. Saved practice result: ${Store.storePath(wt, name, 'practice')}. Corrections: <each correction proved mechanical, with its class, differences and verification, or none>.`, '',
     '## Archive', `Archived at ${archiveState(wt, name).archived}. Synchronized specs: ${Object.keys(p.syncedSpecs ?? {}).join(', ') || 'none'}; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (${c.links?.checked ?? 0} repository-local links). Validation: ${c.validation}.`, '',
     '## Pre-integration check', `Before the archive: ${check({...ic, treeId: ic?.treeId})}. Integrated tree ${c.integratedTree} (checked tree ${c.tree}): ${check(rec)}. It covers everything that is integrated except this ledger.`, '',
-    '## Integration', `Target: ${defaultRef} at ${c.defaultCommit}; mode: <the installed policy's mode, publishing or local-only>.`, '',
+    '## Integration', `Target: ${defaultRef} at ${c.defaultCommit}; mode: ${integrationModeOf(repo)}.`, '',
     '## Success measures', '<each success measure of the intent by its number: confirmed, with what confirmed it; or pending, with what real use will show and when it is read>', '',
     '## Recovery', 'Not applicable.', ''].join('\n');
   appendFileSync(join(wt, lp), `\n---\n\n${entry}`);
@@ -319,7 +339,7 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session, session
   const acc = acceptedYes(wt, name, ad.delivery);
   const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
   const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
-    'the agent adds: the success measures (confirmed or pending), the pending line, the corrections and the policy mode.'];
+    'the agent adds: the success measures (confirmed or pending), the pending line and the corrections.'];
   const fu = followUpRows(repo, name, {defaultRef}, sessions);
   if (fu.raised.length || fu.open.length) {
     out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);
@@ -346,6 +366,16 @@ export async function runStep({ad, repo, name, step, apply = false, defaultRef, 
   return r.ok === false && r.code ? r : {...r, output: `change.complete --step ${step} · change ${name}\n${r.output}`};
 }
 
+// The blocked route of change.complete needs a drafted blocker entry (kind blocker) not in HEAD, as the other actions' blocked routes
+// do (rule blocked-route). Returns the refusal text, or null.
+export function blockerCheck(wt, name) {
+  const lp = ledgerPath(wt, name); if (!lp) return null;
+  let now = [], was = []; try { now = parseRecord(readFileSync(join(wt, lp), 'utf8')).entries; } catch { /* the route's own draft check reports it */ }
+  try { was = parseRecord(readAt(wt, 'HEAD', lp) ?? readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) ?? '').entries; } catch { /* none */ }
+  const old = new Set(was.map(e => `${numberOf(e)}`));
+  if (now.some(e => get(e, 'kind') === 'blocker' && !old.has(`${numberOf(e)}`))) return null;
+  return `no-blocker-entry (retry-safe): ${lp} has no drafted blocker entry. Draft it, then take the route again: ./osgk record-header --file ${lp} --record change-ledger --kind blocker --step <the step that stopped> --body-file - (what stopped, what was tried, the best explanation, what would unblock it, the remaining work). Nothing was committed.`;
+}
 // ---- the blocked route after archive-change (D1): the commit carries the action's own effects as they are.
 export function ownDirtyPaths(wt, name) {
   const st = archiveState(wt, name), p = Store.load(wt, name, 'practice'), links = Store.load(wt, name, 'links');

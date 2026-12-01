@@ -25,6 +25,8 @@ const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-complete-'));
 // A private TMPDIR (R2-4): temporary-folder counts see only this run's folders, never a concurrent rehearsal elsewhere. Removed with TMP.
 process.env.TMPDIR = join(TMP, 'tmp'); mkdirSync(process.env.TMPDIR);
+// The caller's PI_ and PASEO_ variables never reach a group: the dispose check counts owner turns from the session it runs in (selfRecord), which under Paseo asks the live host and reads the caller's real record.
+for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_)/.test(k)) delete process.env[k];
 // No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
 const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
 // Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.
@@ -576,7 +578,11 @@ await group(8, 'link-inventory', async () => {
 });
 
 // A change carried to `delivery passed` (groups 9 and 10).
+// A completion step that answers `pre-integration check running` is repeated until it ends (task 3.1: the check runs in the background); the earlier outputs stay in front of the last.
+const settle = async one => { const text = x => `${x?.output ?? ''}${x?.out ?? ''}`; let x = await one(), seen = ''; for (let i = 0; i < 240 && /pre-integration check running \(log/.test(text(x)); i++) { seen += `${text(x)}\n`; await new Promise(r => setTimeout(r, 200)); x = await one(); } return seen ? {...x, ...('out' in x ? {out: `${seen}${x.out ?? ''}`} : {output: `${seen}${x.output ?? ''}`})} : x; };
 const hd = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
+// A drafted blocker entry (the change.complete blocked route needs one: task 2.1 of change kit-breaking-defect-fixes).
+const BLOCKER = (nm, n) => `\n---\n\n${hd(n, 'blocker', 'change.complete', 'blocked', 'task: none\nstep: ready-to-archive\nof: none\nsafety: no\nstop: pre-integration check\n').replace('NAME', nm)}\n## What stopped\nthe check failed\n\n## What was tried\nnone\n\n## Best explanation\nunknown\n\n## What would unblock it\nfix it\n\n## Remaining work\nnone\n`;
 const ORIGIN = nm => `# Change ledger · change ${nm}\n\n---\n\n${hd(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', nm)}\n## Planning only\nnone\n`;
 const EVID = (nm, n) => `\n---\n\n${hd(n, 'evidence', 'execute.worker', 'return', 'task: 1.1\noutcome: done\n').replace('NAME', nm)}\n## Claim\ntask 1.1\n`;
 const PASSED = (nm, n, reviewed, route = 'delivery passed') => `\n---\n\n${hd(n, 'review', 'review.delivery', route, 'result: pass\nof: 2\n').replace('NAME', nm)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
@@ -666,7 +672,9 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
   const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
   const mk = nm => build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN}});
-  const step = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
+  const step1 = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
+  // the completion steps run a declared check in the background (task 3.1): the cases read the finished result, so a `running` answer is repeated until it ends
+  const step = async (fx, id, o = {}) => { return o.raw ? step1(fx, id, o) : settle(() => step1(fx, id, o)); };
   const wtState = fx => JSON.stringify([G(fx.wt, ['rev-parse', 'HEAD']), G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']), G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']), G(fx.wt, ['diff', 'HEAD'])]);
   const twice = async (fx, id, what, ok, o) => { const r1 = await step(fx, id, o), s1 = wtState(fx), r2 = await step(fx, id, o), s2 = wtState(fx);
     expect(p, ok(r1), `${what}: ${r1.message ?? r1.refused ?? r1.output}`); expect(p, s1 === s2 && ok(r2), `${what} rerun changed something or failed: ${r2.message ?? r2.output}`); return r2; };
@@ -721,11 +729,15 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   // the blocked route after the archive: an unrelated dirty path refuses scope (stop); the action's own effects commit
   const head = G(fx.wt, ['rev-parse', 'HEAD']).trim();
   writeFileSync(join(fx.wt, 'z.txt'), 'z\n');
+  // task 2.1: the blocked route with no drafted blocker entry is refused, and nothing is committed
+  r = goRoute('blocked');
+  expect(p, /^no-blocker-entry \(retry-safe\)/.test(r.error ?? '') && /--kind blocker --step/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `blocked with no blocker entry: ${r.error ?? r.output}`);
+  appendFileSync(LA, BLOCKER(fx.name, 6));
   r = goRoute('blocked');
   expect(p, /^scope \(stop\): .*z\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === head, `blocked after the archive with z.txt: ${r.error ?? r.output}`);
   rmSync(join(fx.wt, 'z.txt'));
   // the drafted completion entry is not the blocked route's: put the ledger back to its committed state plus nothing
-  writeFileSync(join(fx.wt, arch, 'ledger.md'), L.slice(0, L.lastIndexOf('\n---\n\nentry: 4')) + '\n');
+  writeFileSync(join(fx.wt, arch, 'ledger.md'), L.slice(0, L.lastIndexOf('\n---\n\nentry: 4')) + '\n' + BLOCKER(fx.name, 4));
   r = goRoute('blocked');
   const files = r.commit ? G(fx.wt, ['show', '--no-renames', '--name-only', '--format=', r.commit]).trim().split('\n').sort() : [];
   expect(p, r.commit && files.includes('docs/index.md') && files.includes('openspec/specs/alpha/spec.md') && files.some(f => f.startsWith(`${arch}/`)) && files.includes(`openspec/changes/${fx.name}/proposal.md`) && /\nOsgk-From: change\.complete\nOsgk-Route: blocked\n/.test(G(fx.wt, ['log', '-1', '--format=%B', r.commit])) && G(fx.wt, ['status', '--porcelain']).trim() === '', `blocked after the archive: ${r.error ?? r.output} ${files.join(', ')}`);
@@ -744,9 +756,10 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   const fb = mk('cs-pre'), sb = await completeSession(fb, real);
   AC.start({action: 'change.complete', slug: fb.name, cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []})}); await readCard(sb, 'change.complete');
   writeFileSync(join(fb.wt, `openspec/changes/${fb.name}/notes.md`), 'n\n');
+  appendFileSync(join(fb.wt, `openspec/changes/${fb.name}/ledger.md`), BLOCKER(fb.name, 9));
   try { r = AC.route({action: 'change.complete', routeName: 'blocked', cwd: fb.wt, env: sb.env, me: sb.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { r = {error: e.message}; }
   const fbFiles = r.commit ? G(fb.wt, ['show', '--name-only', '--format=', r.commit]).trim() : '';
-  expect(p, r.commit && fbFiles === `openspec/changes/${fb.name}/notes.md` && !/not-built/.test(r.output) && /\nrun: review\.dispose · target change |start review\.dispose once the refusal is cleared/.test(r.output), `blocked before the archive (C6 D7: handed to review.dispose): ${r.error ?? r.output} [${fbFiles}]`);
+  expect(p, r.commit && fbFiles.split("\n").sort().join(",") === [`openspec/changes/${fb.name}/ledger.md`, `openspec/changes/${fb.name}/notes.md`].join(",") && !/not-built/.test(r.output) && /\nrun: review\.dispose · target change |start review\.dispose once the refusal is cleared/.test(r.output), `blocked before the archive (C6 D7: handed to review.dispose): ${r.error ?? r.output} [${fbFiles}]`);
   // Governed cutover 9.2 (Change Review round 1, findings 3 and 4): a change that edits a rule has the entry files regenerated right after
   // archive-change; the checked tree holds them, and no guard exempts them, so a later hand edit is stopped.
   {
@@ -880,7 +893,7 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
   const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
   const fx = build('ca-ok', {branch: {'openspec/changes/ca-ok/design.md': DESIGN}});
-  const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  const step = async id => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); return a.ok ? await settle(() => S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env})) : {refused: a.message}; };
   const s = await completeSession(fx, real);
   AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
   // K2 D9 migration: the archived route runs in a worker session and not accepted in the planner session. The session's card is
@@ -967,7 +980,7 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   expect(p, r.commit && /\nOsgk-From: change\.complete\nOsgk-Route: not accepted\n/.test(nm) && /review\.dispose/.test(r.output ?? ''), `not accepted: ${r.error ?? r.output}`);
   // a moved default: the completion commit is made and integrate stops; the re-run names the steps to the successor commit
   const fm = build('ca-mv', {branch: {'openspec/changes/ca-mv/design.md': DESIGN}}), sm = await completeSession(fm, real, 'worker');   // K2 D9 migration: a worker, after the yes
-  const stepM = async id => { const a = M.admitComplete({place: fm.place, name: fm.name, env}); return a.ok ? await S.runStep({ad: a, repo: fm.repo, name: fm.name, step: id, defaultRef: 'main', env}) : {refused: a.message}; };
+  const stepM = async id => { const a = M.admitComplete({place: fm.place, name: fm.name, env}); return a.ok ? await settle(() => S.runStep({ad: a, repo: fm.repo, name: fm.name, step: id, defaultRef: 'main', env})) : {refused: a.message}; };
   const goM = name => { try { return AC.route({action: 'change.complete', routeName: name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
   appendFileSync(join(fm.wt, 'openspec/changes/ca-mv/ledger.md'), accE(4, 'yes', fm.delivery).replace(/ca-ok/g, 'ca-mv')); fm.commit(fm.wt, {}, 'test: the owner\'s yes');
   AC.start({action: 'change.complete', slug: fm.name, cwd: fm.wt, env: sm.env, me: sm.me, find: () => ({planner: null, sessions: []})}); await readCard(sm, 'change.complete');
@@ -1145,18 +1158,18 @@ const DF = deliveredFixtures(TMP), A = await kmod('bin/lib/session-adapter.mjs')
 // Groups 15 and 16: a delivered change with a review.delivery
 // review entry holding one open line; a planner session labelled review.dispose (with a unit in its state when `unit`).
 const DISP = (name, n, {route, reach, round = '1 of the current count; stopped at the limit: no', of = 'review 3 line 1', coverage = 'bounded', heading = 'review 3 line 1 · the wording is wrong', roundText = 'Round 1.', ownerText = 'none', authority = 'none needed'}) =>
-  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\nreach: ${reach}\ncoverage: ${coverage}\nround: ${round}\n`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
+  `\n---\n\n${DF.head(n, 'review disposition', 'review.dispose', route, `of: ${of}\n${reach === null ? '' : `reach: ${reach}\n`}coverage: ${coverage}\n${round === null ? '' : `round: ${round}\n`}`).replace('NAME', name).replace('authority: none needed', `authority: ${authority}`)}\n## Round\n${roundText}\n\n## Lines\n\n### ${heading}\nof: ${of}\n- **Disposition**: accepted, the wording differs from the approved text\n- **Class and reach**: fidelity; ${reach}; bounded\n\n## Owner direction\n${ownerText}\n\n## Route\n${route}.\n`;
 const OPEN_REVIEW = (name, n, reviewed) => DF.REVIEW(name, n, 'review.delivery', 'findings', reviewed, '').replace('subject: specs and tasks', 'subject: implementation').replace('result: pass', 'result: findings')
   .replace('## Lines\n', '## Lines\n\n### the wording is wrong\nof: change › tasks v1\n- **Step and product**: the README\n- **Reference**: task 1.3\n- **Result**: open: the README wording differs; evidence: a.txt; smallest remedy: reword it\n');
 const ids3 = fx => [...readFileSync(join(fx.F, 'tasks.md'), 'utf8').matchAll(/^- \[ \] (\S+) /gm)].map(m => m[1]);
-function disposeFx({unit = null, approved = true} = {}) {
+function disposeFx({unit = null, approved = true, pre = '', reviewNo = 6} = {}) {
   const fx = DF.scratchExecution(), delivery = fx.deliver(ids3(fx));   // entries 3–5: the evidence
   if (!approved) fx.commit({[fx.rel('ledger.md')]: fx.ledger().replace(/execution-approved: yes/g, 'execution-approved: no')}, 'test: no execution approval');
-  fx.commit({[fx.rel('ledger.md')]: fx.ledger() + OPEN_REVIEW(fx.name, 6, delivery)}, DF.trailers('review.delivery', 'findings', fx.name));
+  fx.commit({[fx.rel('ledger.md')]: fx.ledger() + pre + OPEN_REVIEW(fx.name, reviewNo, delivery)}, DF.trailers('review.delivery', 'findings', fx.name));
   const k = DF.nextSession(), ref = `sess-d-${k}`, dir = join(TMP, `delivered-sessions-d-${k}`), label = {mode: 'GOVERNED', target: `change ${fx.name}`, action: 'review.dispose'};
   const env = {OSGK_OPENSPEC_CLI: fx.os.bin, PI_SESSION_ID: ref, PI_SESSION_FILE: DF.fixtureSession(dir, {cwd: fx.wt, reference: ref, states: [{label, profile: 'planner', ...(unit ? {unit} : {})}]}), TMPDIR: join(TMP, 'labelled-tmp')};
   const rd = A.requestDir(ref, env); mkdirSync(rd, {recursive: true}); writeFileSync(join(rd, 'ready'), 'osgk-session-store/1\n');
-  return {fx, s: {env, me: A.caller(env)}};
+  return {fx, s: {env, me: A.caller(env)}, n0: reviewNo};
 }
 const dgo = (x, routeName, o = {}) => { try { return AC.route({action: 'review.dispose', routeName, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none, launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused', problems: []}}), close: () => ({ok: true})}, ...o}); } catch (e) { return {error: e.message}; } };
 const dstart = x => { try { const r = AC.start({action: 'review.dispose', slug: x.fx.name, cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); DF.readAll(x.s, 'review.dispose'); return r; } catch (e) { return {error: e.message}; } };
@@ -1169,15 +1182,12 @@ await group(15, 'review.dispose: the start, no-disposition, the reach, the round
   let x = disposeFx(), r = dstart(x), card = r.error ? '' : DF.cardOf(x.s);
   expect(p, !r.error && /open lines addressed to review\.dispose for change alpha \(1\), by source:\nreview findings \(1\):\n- change-ledger entry 6 [^\n]*line 1, review\.delivery: the wording is wrong/.test(card) && /owner feedback written as a line \(0\)/.test(card)
     && /the records they concern:/.test(card) && /the approvals: origin entry 1/.test(card) && /ledger-query rounds:/.test(card) && /ledger-query execution-approval:/.test(card), `the start: ${r.error ?? card.slice(0, 600)}`);
-  // no-disposition; then reach-mismatch; then round-mismatch: each refused, nothing committed
+  // no-disposition: refused, nothing committed (the reach and the round are the route's, never read from the draft)
   let t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
   expect(p, /^no-disposition \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `no-disposition: ${r.error ?? r.output}`);
-  draft(x, {route: 'rework', reach: 'delivery'}); r = dgo(x, 'correct plan');
-  expect(p, /^reach-mismatch \(retry-safe\)/.test(r.error ?? '') && tipOf(x) === t0, `reach-mismatch: ${r.error ?? r.output}`);
-  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 1 of/, '$1round: 2 of')); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round-mismatch: ${r.error ?? r.output}`);
+  draft(x, {route: 'rework', reach: 'delivery'});
   // rework needs --where; with it, one commit with its trailers and the handoff to change.execute here, the line pasted as an open item
-  writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?)round: 2 of/, '$1round: 1 of')); r = dgo(x, 'rework');
+  r = dgo(x, 'rework');
   expect(p, /^missing-option \(retry-safe\): the route "rework" needs/.test(r.error ?? ''), `rework without --where: ${r.error ?? r.output}`);
   r = dgo(x, 'rework', {where: 'here'});
   const m = r.commit ? G(x.fx.wt, ['log', '-1', '--format=%B', r.commit]) : '';
@@ -1212,90 +1222,83 @@ await group(15, 'review.dispose: the start, no-disposition, the reach, the round
   { const started = []; x = disposeFx(); dstart(x); draft(x, {route: 'rework', reach: 'delivery'});
     r = dgo(x, 'rework', {where: 'apart', launch: {doReturn: () => ({result: 'delivered'}), startRun: (...a) => { started.push(a); return {r: {result: 'started', agent: 'ex-1'}}; }, close: () => ({ok: true})}});
     expect(p, r.commit && /\nOsgk-Route: rework\n/.test(G(x.fx.wt, ['log', '-1', '--format=%B', r.commit])) && started.length === 1 && /session start --profile executor --target "change alpha" --action change\.execute/.test(r.output) && /change\.execute continues in the executor session/.test(r.output), `rework --where apart: ${started.length} ${r.error ?? r.output?.slice(-700)}`); }
-  // --continue belongs to review.dispose
-  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cont: 'go on', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
-  expect(p, /^bad-option|label-elsewhere/.test(r.error ?? ''), `--continue elsewhere: ${r.error ?? r.output}`);
+  // --continue is removed: told so, nothing committed
+  r = (() => { try { return AC.main(['review.dispose', '--route', 'rework', '--continue', 'go on'], x.s.env); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option \(retry-safe\): --continue is removed: the owner's reply at the round limit is an owner turn/.test(r.error ?? ''), `--continue is removed: ${r.error ?? r.output}`);
   return p;
 });
 
-// Group 17: the round cases (Automated Evidence 6): a new count after owner feedback, the third
-// unattended round, the same finding returning, and --continue continuing the same count.
-await group(17, 'review.dispose round count: owner direction opens a new count; the third unattended round and a returning finding stop; --continue continues the count', async () => {
-  const p = [];
-  // two earlier dispositions of the count (rounds 1 and 2), committed, each naming a review line; then a new open line
-  const withRounds = (rounds, heading = 'review 9 line 1 · another wording') => {
-    const x = disposeFx(); let n = 6;
-    for (let k = 1; k <= rounds; k++) x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route: 'rework', reach: 'delivery', round: `${k} of the current count; stopped at the limit: no`, of: `review ${k === 1 ? 6 : n - 1} line 1`, heading: `review ${k === 1 ? 6 : n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', 'rework', x.fx.name));
-    x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+// Group 17: the round cases (design decision 1 as revised, task 12.3): the kit counts the correction rounds from the committed
+// dispositions and writes each disposition's round and reach; the owner's turn alone, read from the times of the session record,
+// starts the count again; nothing matches the owner's words.
+await group(17, 'review.dispose round count: the kit writes the round and the reach; two rounds run, the third stops until an owner turn; no word matching', async () => {
+  const p = [], {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
+  const T0 = '2026-12-01T10:00:00Z', AFTER = '2026-12-01T11:00:00Z', MINUTE = k => `2026-12-01T10:0${k}:00Z`;
+  // earlier dispositions of the target, committed one minute apart from T0, each naming a review line; then a new open review line
+  const withRounds = (rounds, {routes = []} = {}) => {
+    const x = disposeFx(); let n = 6, counted = 0;
+    DF.GENV.GIT_COMMITTER_DATE = T0;
+    try {
+      for (let k = 1; k <= rounds; k++) {
+        const route = routes[k - 1] ?? 'rework', correction = route !== 'blocked' && route !== 'resume'; if (correction) counted++;
+        DF.GENV.GIT_COMMITTER_DATE = MINUTE(k);
+        x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + DISP(x.fx.name, ++n, {route, reach: correction ? 'delivery' : 'none', round: correction ? `${counted} of the current count` : 'none (not a correction route)', of: `review ${n - 1} line 1`, heading: `review ${n - 1} line 1 · round ${k}`})}, DF.trailers('review.dispose', route, x.fx.name));
+      }
+      x.fx.commit({[x.fx.rel('ledger.md')]: x.fx.ledger() + OPEN_REVIEW(x.fx.name, ++n, tipOf(x))}, DF.trailers('review.delivery', 'findings', x.fx.name));
+    } finally { delete DF.GENV.GIT_COMMITTER_DATE; }
     x.n = n; return x;
   };
-  const d = (x, o) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
-  // the third unattended round: refused, owner-action, nothing committed
-  let x = withRounds(2), st = dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); let t0 = tipOf(x), r = dgo(x, 'rework', {where: 'here'});
-  expect(p, !st.error && /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round: ${st.error ?? ''} ${r.error ?? r.output}`);
-  // C7a D1 (Automated Evidence 1): --continue is accepted only when its words quote an owner message given after the refusal.
-  // The refusal is recorded as the planner's bash call and its tool result, as the harness records it.
-  const {appendRecord} = await kmod('bin/check-lib/session-record.mjs');
-  let callN = 0;
-  const call = (x, r, command = './osgk review.dispose --route rework') => { const id = `cl${++callN}`; appendRecord(x.s.me.file, [{call: id, command}, {result: id, text: r.error ?? r.output ?? ''}]); };
-  const says = (x, text) => appendRecord(x.s.me.file, [{user: text}]);
-  const UNV = /^continue-unverified \(owner-action\)/;
-  const unverified = (what, x, words, o = {}) => {
-    const b = DF.unchanged(x.fx, x.s), t = tipOf(x), q = dgo(x, 'rework', {where: 'here', cont: words, ...o});
-    expect(p, UNV.test(q.error ?? '') && /Nothing was committed\.$/.test(q.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `${what}: ${q.error ?? q.output?.slice(-300)}`);
-    return q;
-  };
-  // words in no later owner message (the owner has said nothing since the refusal), words only before the refusal, words found
-  // only in a packet or a notice, and a record that cannot be read
-  call(x, r); unverified('no owner message after the refusal', x, 'carry on with one more round');
-  // no readable record: the route's card check refuses first, so disposeCheck is called as the route calls it
-  { const DI = await kmod('bin/lib/dispose.mjs'), chk = record => DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name),
-      ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), continueWords: 'carry on with one more round', record});
-    for (const [what, rec] of [['no record named', null], ['no file', {file: null}], ['a file that does not exist', {file: join(TMP, 'no-such-record.jsonl')}]]) { const c = chk(rec);
-      expect(p, c.ok === false && /^continue-unverified \(owner-action\): the --continue words cannot be checked/.test(c.message ?? '') && /Nothing was committed\.$/.test(c.message), `${what}: ${JSON.stringify(c).slice(0, 300)}`); } }
-  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with one more round');
-  unverified('words only in a packet or notice', x, 'carry on with one more round');
-  says(x, 'Please do another round, the fixes look close.');
-  unverified('words not in the owner message', x, 'carry on with one more round');
-  // a later tool result that only mentions the code, and the refusal just given, do not move the bound
-  call(x, {output: 'the card says round-limit (owner-action) stops a round'}, './osgk ledger-query rounds');
-  call(x, {error: 'continue-unverified (owner-action): the --continue words were not found'});
-  r = dgo(x, 'rework', {where: 'here', cont: 'do another round, the fixes look close'});
-  expect(p, r.commit && /round 3, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('The owner continued the count past the limit: "do another round, the fixes look close" (--continue).'), `--continue: ${r.error ?? r.output?.slice(-500)}`);
-  // words only before the refusal
-  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); says(x, 'Carry on with one more round, please.'); r = dgo(x, 'rework', {where: 'here'}); call(x, r);
-  unverified('words only before the refusal', x, 'carry on with one more round');
-  // a session whose only owner message is the first one (the bound is the refusal; nothing after it)
-  x = withRounds(2); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); unverified('no refusal on record', x, 'hello there, carry on');
-  // round 4 of a continued count needs its own --continue (RF2): refused without it, committed with it
-  x = withRounds(3); dstart(x); d(x, {round: '4 of the current count; stopped at the limit: yes', heading: `review ${x.n} line 1 · a fourth wording`}); t0 = tipOf(x);
-  { const b = snapshot(x.fx.repo); r = dgo(x, 'rework', {where: 'here'});
-    expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `round 4 without --continue: ${r.error ?? r.output}`); }
-  call(x, r); says(x, 'Yes: one more, the fourth, and then stop.');
-  r = dgo(x, 'rework', {where: 'here', cont: 'one more, the fourth'});
-  expect(p, r.commit && /round 4, continued past the limit/.test(r.output) && G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]).includes('"one more, the fourth" (--continue)'), `round 4 with its own --continue: ${r.error ?? r.output?.slice(-500)}`);
-  // owner direction opens a new count at 1, when the message it quotes is an owner message of the session record (no bound)
-  x = withRounds(2); dstart(x); says(x, 'Please reword it as the owner said earlier.'); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'}); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, r.commit && /round 1/.test(r.output), `a new count after owner feedback: ${r.error ?? r.output?.slice(-500)}`);
-  // ...and runs on when the quote is in no owner message, is in a packet only, or no record can be read
-  for (const [what, setup] of [['a quote in no owner message', () => {}], ['a quote in a packet only', x => says(x, '[osgk session ab12cd34 from planner] reword it as the owner said')]]) {
-    x = withRounds(2); dstart(x); setup(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
-    const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
-    expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `a new count with ${what}: ${r.error ?? r.output?.slice(-300)}`);
-  }
-  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', roundText: 'new count: feedback "reword it as the owner said" (message 2026-11-24 10:02)'});
-    const c = DI.disposeCheck({repo: x.fx.repo, route: 'rework', ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), record: {file: null}});
-    expect(p, c.ok === false && /^round-mismatch \(form\)/.test(c.message ?? ''), `a new count with no readable record: ${JSON.stringify(c).slice(0, 300)}`); }
-  // C7a D3 (Automated Evidence 3): when Owner direction quotes the owner's words, the authority line must carry one of the quotes.
-  { x = withRounds(0); const OD = 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00) and \u201Cship it\u201D (message 2026-11-25 09:01).';
-    for (const [what, o, ok] of [['no owner direction', {}, true], ['a quote the authority line lacks', {ownerText: OD, authority: 'the owner asked for a rewording'}, false], ['a straight quote carried', {ownerText: OD, authority: 'reword it, but keep the first sentence'}, true],
-      ['the second (curly) quote carried', {ownerText: OD, authority: 'ship it'}, true], ['owner direction with no quotes', {ownerText: 'The owner asked for a rewording.', authority: 'none needed'}, true]]) {
-      x = withRounds(0); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no', ...o}); const t = tipOf(x), b = DF.unchanged(x.fx, x.s); r = dgo(x, 'rework', {where: 'here'});
-      if (ok) expect(p, !!r.commit && !/authority-not-quoted/.test(r.error ?? ''), `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`);
-      else expect(p, /^authority-not-quoted \(form\)/.test(r.error ?? '') && /reword it, but keep the first sentence/.test(r.error) && /entry \d+/.test(r.error) && tipOf(x) === t && DF.unchanged(x.fx, x.s) === b, `authority, ${what}: ${r.error ?? r.output?.slice(-300)}`); } }
-  // the same finding returns after its correction (round 2): refused
-  x = withRounds(1); dstart(x); d(x, {round: '2 of the current count; stopped at the limit: yes', heading: `review 6 line 1 · round 1`}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the same finding returns: ${r.error ?? r.output}`);
+  const d = (x, o = {}) => appendFileSync(join(x.fx.F, 'ledger.md'), DISP(x.fx.name, x.n + 1, {route: 'rework', reach: 'delivery', round: null, of: `review ${x.n} line 1`, heading: `review ${x.n} line 1 · a third wording`, ...o}));
+  const says = (x, text, at = AFTER) => appendRecord(x.s.me.file, [{user: text, at}]);
+  const headerOf = (x, r) => { const t = G(x.fx.wt, ['show', `${r.commit}:${x.fx.rel('ledger.md')}`]); return t.slice(t.lastIndexOf(`entry: ${x.n + 1}\n`)).split('\n## ')[0]; };
+  const fresh = (x, o) => { dstart(x); d(x, o); return [tipOf(x), snapshot(x.fx.repo)]; };
+  // (a) no earlier disposition: the route writes round 1 and the route's reach, though the draft carried neither
+  let x = withRounds(0); fresh(x); let r = dgo(x, 'rework', {where: 'here'}), h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 1\n/.test(h) && /\nreach: delivery\n/.test(h) && /round 1 \(no counted disposition\)/.test(r.output), `(a) no earlier disposition: ${r.error ?? r.output?.slice(-300)}`);
+  // (b) two committed corrections and no owner turn after the second: the third is refused, nothing is committed
+  x = withRounds(2); let [t0, b] = fresh(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && /take the same route again with no other option\. Nothing was committed\.$/.test(r.error ?? '') && /with no owner turn since disposition 8/.test(r.error) && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `(b) the third round: ${r.error ?? r.output}`);
+  // (e) only a kit packet after the second correction: still refused
+  says(x, '[osgk session ab12cd34 from planner] the owner said: carry on with another round'); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `(e) a kit packet is no owner turn: ${r.error ?? r.output}`);
+  // (c) then an owner message after it: the same route commits round 1, whatever the message says
+  says(x, 'ok'); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 1\n/.test(h) && /round 1 \(an owner turn since disposition 8: the count starts again\)/.test(r.output), `(c) after an owner turn: ${r.error ?? r.output?.slice(-300)}`);
+  // (d) a blocked disposition between corrections is not counted: round 2, not 3
+  x = withRounds(2, {routes: ['rework', 'blocked']}); fresh(x); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 2\n/.test(h) && /round 2 \(no owner turn since disposition 7\)/.test(r.output), `(d) a blocked disposition is no round: ${r.error ?? r.output?.slice(-300)}`);
+  // (f) a hand-written round and reach are replaced by the route's
+  x = withRounds(1); fresh(x, {round: '7 of the current count', reach: 'plan'}); r = dgo(x, 'rework', {where: 'here'}); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: 2\n/.test(h) && /\nreach: delivery\n/.test(h) && !/round: 7|reach: plan/.test(h), `(f) hand-written round and reach: ${r.error ?? r.output?.slice(-300)}\n${h}`);
+  // (g) --continue is removed
+  r = (() => { try { return AC.main(['review.dispose', '--route', 'rework', '--continue', 'go on'], x.s.env); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^bad-option \(retry-safe\): --continue is removed: the owner's reply at the round limit is an owner turn; take the route again without it\. Nothing was committed\.$/.test(r.error ?? ''), `(g) --continue: ${r.error ?? r.output}`);
+  // (h) a correction after the first review of the delivery, with no owner turn, continues the count; a plan review needs no reset
+  x = withRounds(1); fresh(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit && /round 2 \(no owner turn since disposition 7\)/.test(r.output), `(h) the count continues past the delivery review: ${r.error ?? r.output?.slice(-300)}`);
+  // (i) a line heading that repeats an earlier one at round 2 is not refused
+  x = withRounds(1); fresh(x, {heading: 'review 6 line 1 · round 1'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit, `(i) a returning heading: ${r.error ?? r.output?.slice(-300)}`);
+  // (k) an Owner direction that quotes words the authority line lacks is committed
+  x = withRounds(0); fresh(x, {ownerText: 'The owner said: "reword it, but keep the first sentence" (message 2026-11-25 09:00).', authority: 'the owner asked for a rewording'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit, `(k) a quote the authority line lacks: ${r.error ?? r.output?.slice(-300)}`);
+  // (j) round 3 with a record of the session that cannot be read: refused, naming it; (l) the blocked route is then not refused
+  // (the route's card check refuses an unreadable record first, so disposeCheck is called as the route calls it)
+  { const DI = await kmod('bin/lib/dispose.mjs'); x = withRounds(2); [t0, b] = fresh(x); const gone = join(TMP, 'no-such-self.jsonl');
+    const chk = (route, self) => DI.disposeCheck({repo: x.fx.repo, route, ledgerText: DI.readFileOr(DI.ledgerFile(x.fx.wt, x.fx.name)), committedText: DI.committedLedger(x.fx.wt, x.fx.name), ol: DI.openLines(x.fx.repo, `change ${x.fx.name}`), self});
+    let c = chk('rework', gone);
+    expect(p, c.ok === false && /^round-unreadable \(blocked\)/.test(c.message) && c.message.includes(gone) && /Take the blocked route/.test(c.message) && /Nothing was committed\.$/.test(c.message) && tipOf(x) === t0 && snapshot(x.fx.repo) === b, `(j) an unreadable record: ${JSON.stringify(c).slice(0, 300)}`);
+    c = chk('blocked', gone);
+    expect(p, c.ok === true && c.round === null, `(l) the blocked route with an unreadable record: ${JSON.stringify(c).slice(0, 300)}`);
+    r = dgo(x, 'blocked'); h = r.commit ? headerOf(x, r) : '';
+    expect(p, !!r.commit && /\nround: none \(not a correction route\)\n/.test(h), `(l) the blocked route commits: ${r.error ?? r.output?.slice(-300)}`); }
+  x = withRounds(2); fresh(x, {route: 'resume', reach: 'none', of: 'review 9 line 1'}); r = dgo(x, 'resume'); h = r.commit ? headerOf(x, r) : '';
+  expect(p, !!r.commit && /\nround: none \(not a correction route\)\n/.test(h), `(m) resume at the limit: ${r.error ?? r.output?.slice(-300)}`);
+  // ledger-query rounds, given the same session record, prints the round the route commits in (b) and (c)
+  { const L = await kmod('bin/lib/ledger.mjs'); x = withRounds(2); dstart(x);
+    let q = L.ledgerQuery(x.fx.repo, 'rounds', {target: `change ${x.fx.name}`, self: x.s.me.file}); const before = q.round;
+    says(x, 'go on'); q = L.ledgerQuery(x.fx.repo, 'rounds', {target: `change ${x.fx.name}`, self: x.s.me.file});
+    expect(p, before === 3 && q.round === 1 && q.previous?.number === 8 && /next round 1; previous counted disposition: entry 8 \(round 2\), committed .*; owner turns since: 1/.test(L.renderResult(q)), `ledger-query rounds: ${before} ${JSON.stringify(q).slice(0, 300)}`); }
   return p;
 });
 
@@ -1539,7 +1542,7 @@ process.exit(r.status === null ? 1 : r.status);
     fx.commit(fx.wt, {}, "test: the owner's yes");
     const s = await completeSession(fx, realOpenspecCli, 'worker'); s.env.OSGK_GH = gh;   // K2 D9 migration: the archived route runs in a worker
     ACm.start({action: 'change.complete', slug: nm, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []})}); await readCard(s, 'change.complete');
-    const step = async id => { const a = CP.admitComplete({place: fx.place, name: nm, env: s.env}); return a.ok ? await (await kmod('bin/lib/complete-steps.mjs')).runStep({ad: a, repo: fx.repo, name: nm, step: id, defaultRef: 'main', env: s.env}) : {refused: a.message}; };
+    const step = async id => { const a = CP.admitComplete({place: fx.place, name: nm, env: s.env}); return a.ok ? await settle(async () => (await kmod('bin/lib/complete-steps.mjs')).runStep({ad: a, repo: fx.repo, name: nm, step: id, defaultRef: 'main', env: s.env})) : {refused: a.message}; };
     for (const id of ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) { const x = await step(id); expect(p, x.ok, `${nm} ${id}: ${x.message ?? x.refused}`); }
     const goArchived = words => { try { return ACm.route({action: 'change.complete', routeName: 'archived', ownerWords: words ?? null, cwd: fx.wt, env: s.env, me: s.me, find: () => ({planner: null, sessions: []}), launch: {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: {result: 'refused'}})}}); } catch (e) { return {error: e.message}; } };
     return {...fx, bare, goArchived};
@@ -1688,7 +1691,8 @@ const d9launch = {doReturn: () => ({result: 'delivered'}), startRun: () => ({r: 
 const d9 = {
   start: async (AC, fx, s, find) => { try { AC.start({action: 'change.complete', slug: fx.name, cwd: fx.wt, env: s.env, me: s.me, find}); await readCard(s, 'change.complete');
     const D = await kmod('bin/lib/delivery.mjs'), dir = SA.requestDir(s.me.reference, s.env); return {output: readFileSync(join(dir, D.newestCard(dir)), 'utf8')}; } catch (e) { return {error: e.message}; } },
-  step: async (AC, fx, s, id) => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me, ...(d9current ? {find: d9current} : {})}); } catch (e) { return {error: e.message}; } },
+  step: async (AC, fx, s, id) => { const one = async () => { try { return await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', id], si: 1, env: s.env, cwd: fx.wt, me: s.me, ...(d9current ? {find: d9current} : {})}); } catch (e) { return {error: e.message}; } };
+    return settle(one); },
   route: (AC, fx, s, name, find, words = null) => { try { return AC.route({action: 'change.complete', routeName: name, ownerWords: words, cwd: fx.wt, env: s.env, me: s.me, find, launch: d9launch}); } catch (e) { return {error: e.message}; } },
   steps: async (AC, fx, s, ids = ['ready-to-archive', 'resolve-before-archive', 'archive-change', 'links-and-integration-check', 'record-completion']) => {
     const bad = []; for (const id of ids) { const x = await d9.step(AC, fx, s, id); if (x.error || x.exit) bad.push(`${id}: ${x.error ?? x.out}`); } return bad; },
@@ -1728,6 +1732,7 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   const FID = '2026-11-26-d9-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
   r = d9.route(AC, fx, W, 'archived', find);
   expect(p, /^follow-up-open \(stop\)/.test(r.error ?? ''), `the guard blocks in the worker: ${r.error ?? r.output?.slice(-300)}`);
+  { const lp = join(fx.wt, (await kmod('bin/lib/complete-steps.mjs')).ledgerPath(fx.wt, fx.name)); appendFileSync(lp, BLOCKER(fx.name, Math.max(...[...readFileSync(lp, 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1)); }
   r = d9.route(AC, fx, W, 'blocked', find);
   expect(p, r.commit && /\nOsgk-Route: blocked\n/.test(msgOf(fx.wt, r.commit)) && /^Osgk-Session: worker d9-worker-/m.test(msgOf(fx.wt, r.commit)), `the worker's blocked route: ${r.error ?? r.output?.slice(-400)}`);
   const W2 = D9.session(fx, 'worker'); find = d9find(fx, [P, {...W, state: 'closed'}, W2]);
@@ -1749,6 +1754,17 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   find = d9find(fx, [{...P0, state: 'closed'}, P1, W3]);
   r = await d9.start(AC, fx, W3, find); expect(p, r.output, `the GitHub worker's start: ${r.error}`);
   bad = await d9.steps(AC, fx, W3); expect(p, !bad.length, `the GitHub worker's steps: ${bad.join(' | ')}`);
+  // task 2.4: a draft written under another session id for this change is committed too; one changed on ideas since it was copied is listed, not committed
+  const F3 = '2026-11-26-d9-c', F4 = '2026-11-26-d9-d'; commitIdeas(fx.repo, {[`follow-ups/${F3}.md`]: FU(F3, fx.name, 'open'), [`follow-ups/${F4}.md`]: FU(F4, fx.name, 'open')});
+  const stranger = id => nodeRun('bin/follow-up.mjs', ['done', id, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...W3.env, PI_SESSION_ID: 'stranger-session'}, cwd: fx.wt});
+  a = stranger(F3); expect(p, a.status === 0, `a stranger session's answer: ${a.err}`);
+  a = stranger(F4); expect(p, a.status === 0, `a stranger session's second answer: ${a.err}`);
+  commitIdeas(fx.repo, {[`follow-ups/${F4}.md`]: FU(F4, fx.name, 'open').replace('summary: ', 'summary: edited later; ')});
+  // task 9.2: a matching follow-up draft written in the primary checkout is committed with the route; one that cannot be committed is a warning
+  const F5 = '2026-11-26-d9-e', F6 = '2026-11-26-d9-f';
+  mkdirSync(join(fx.repo, 'follow-ups'), {recursive: true});
+  writeFileSync(join(fx.repo, `follow-ups/${F5}.md`), FU(F5, fx.name, 'done'));
+  writeFileSync(join(fx.repo, `follow-ups/${F6}.md`), FU(F6, fx.name, 'done') + '\nentry: 99\nkind: broken\n');
   r = d9.route(AC, fx, W3, 'archived', find);
   const m3 = msgOf(fx.repo, r.commit);
   expect(p, r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === G(fx.repo, ['rev-parse', 'main']).trim(), `the GitHub full path: ${r.error ?? r.output?.slice(-900)}`);
@@ -1756,9 +1772,14 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   const ideasFu = id => Gsoft(fx.repo, ['show', `ideas:follow-ups/${id}.md`]) ?? '';
   expect(p, /^status: done$/m.test(ideasFu(F2)), `the planner's follow-up answer at acceptance, committed by the worker's route: ${ideasFu(F2).slice(0, 300)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
   expect(p, /^status: done$/m.test(ideasFu(F1)), `the replaced planner's follow-up answer, committed by the worker's route: ${ideasFu(F1).slice(0, 300)}`);
+  expect(p, /^status: done$/m.test(ideasFu(F3)), `task 2.4: the stranger session's draft is committed on ideas: ${ideasFu(F3).slice(0, 200)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
+  expect(p, !/^status: done$/m.test(ideasFu(F4)) && new RegExp(`^warning: follow-up draft ${F4} not committed: .*changed on ideas`, 'm').test(r.output ?? ''), `task 2.4: a draft changed on ideas is listed as not committed and the route still commits: ${r.output?.match(/^warning: .*$/gm)?.join(' / ')}`);
+  expect(p, /^status: done$/m.test(ideasFu(F5)), `task 9.2: the primary checkout's matching draft is committed on ideas: ${ideasFu(F5).slice(0, 200)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
+  expect(p, !ideasFu(F6) && new RegExp(`^warning: follow-up draft ${F6} not committed: `, 'm').test(r.output ?? ''), `task 9.2: a matching draft that cannot be committed is a warning: ${r.output?.match(/^warning: .*$/gm)?.join(' / ')}`);
   // the follow-up answer drafts stay in the worktree after the ideas commit, so cleanup keeps it (before D9 too; recorded for the planner)
   // 2b.6 (2b.5 Finding 8): the committed follow-up answer drafts no longer keep the worktree: cleanup removes it
-  expect(p, !existsSync(fx.wt) && /^remains: nothing kept by cleanup\.$/m.test(r.output ?? '') && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup removes the worktree after the follow-up answers, and the report names the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
+  // task 2.4: only the uncommitted draft of F4 keeps the worktree, and cleanup names it
+  expect(p, existsSync(fx.wt) && new RegExp(`^remains: kept by cleanup: change/d9-gh \\(kept: it holds a draft not committed on ideas: follow-ups/${F4}\\.md\\)\\.$`, 'm').test(r.output ?? '') && /^the planner session d9-planner-\d+: recommendation: close it/m.test(r.output ?? ''), `the cleanup keeps the worktree only for the F4 draft, and the report names the planner: ${existsSync(fx.wt)} ${r.output?.slice(-700)}`);
 
   // ---- not GitHub, fresh workers: one stops after the archive, a fresh one resumes, stops at the policy, and a third carries the grant
   D9.setGh({noRepo: true});
@@ -1844,10 +1865,10 @@ await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 te
   const FID = '2026-11-26-c24-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
   const by = ref => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...W.env, PI_SESSION_ID: ref}, cwd: fx.wt});
   let a = by('stranger-1'); expect(p, a.status === 0, `F6: the stranger's draft: ${a.err}`);
-  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  r = await settle(() => AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message})));
   expect(p, /\| no open follow-up for the change \| fail \| 2026-11-26-c24-fu \|/.test(r.out ?? ''), `F6: a stranger's draft overrides the open follow-up: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
   rmSync(join(fx.wt, 'follow-ups', `${FID}.md`)); a = by(P.ref); expect(p, a.status === 0, `F6: the planner's draft: ${a.err}`);
-  r = await AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message}));
+  r = await settle(() => AC.stepCommand({action: 'change.complete', rest: [fx.name, '--step', 'ready-to-archive'], si: 1, env: W.env, cwd: fx.wt, me: W.me, find}).catch(e => ({error: e.message})));
   expect(p, /\| no open follow-up for the change \| pass \| none \|/.test(r.out ?? ''), `F6: the planner's draft counts: ${(r.error ?? r.out ?? '').split('\n').find(l => /open follow-up/.test(l))}`);
   // Finding 5: D1's full test: a github.com URL that repositoryOf does not parse, with gh naming nothing, keeps the qualified default
   fx = D9.fixture('c24-five', {remote: 'other', head: true}); G(fx.repo, ['remote', 'set-url', 'origin', 'https://user@github.com/o/r.git']);
@@ -1977,6 +1998,59 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
   appendFileSync(join(f3.repo, G(f3.repo, ['ls-files']).split('\n')[0]), 'dirty\n');
   const r3 = d9.route(AC, f3, s3.W, 'archived', s3.find, WORDS);
   expect(p, !/^primary-dirty/.test(r3.error ?? '') && r3.commit && /integration stopped \(policy/.test(r3.output ?? ''), `a github.com URL gh does not name: ${r3.error ?? r3.output?.slice(-400)}`);
+  return p;
+});
+
+// ---- 27. the completion steps' check handling: a failed check names its blocker entry, a waiver, the check in the background (tasks 2.2, 2.3, 3.1 and 3.2 of change kit-breaking-defect-fixes).
+await group(27, 'change.complete: the pre-integration check, its waiver and its background run', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), ST = await kmod('bin/lib/practice-store.mjs'), real = realOpenspec();
+  if (!S) { pending.push('change.complete steps: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real});
+  const step1 = async (fx, id, o = {}) => { const a = M.admitComplete({place: fx.place, name: fx.name, env}); if (!a.ok) return {refused: a.message}; return S.runStep({ad: a, repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env, ...o}); };
+  const step = async (fx, id, o = {}) => o.raw ? step1(fx, id, o) : settle(() => step1(fx, id, o));
+  // task 2.2: a failed pre-integration check ends the output with the blocker entry to draft, the check's status and its log
+  { const ff = build('cs-failchk', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    const x = await step(ff, 'ready-to-archive');
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(x.output) && /pre-integration check ended fail/.test(x.output) && /openspec\/changes\/cs-failchk\/ledger\.md/.test(x.output), `a failed check names its blocker entry: ${x.message ?? x.refused ?? x.output?.slice(-700)}`);
+    // task 9.4 (same run, one fixture shared with the former cs-bgfail case): the blocker line names the log
+    expect(p, /pre-integration check ended fail, log \S*check-run-\d+\.log/.test(x.output), `the blocker line names the log: ${x.output?.slice(-500)}`); }
+  // task 2.3: an acceptance entry that exactly waives the pre-integration check turns the gate row to waived, and the drafted entry says waived
+  { const fw = build('cs-waive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    const LP = join(fw.wt, `openspec/changes/${fw.name}/ledger.md`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Owner words\nyes\npre-integration check: waived "the check is known flaky here"\n`);
+    const x = await step(fw, 'ready-to-archive');
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| waived \|/.test(x.output) && !/--kind blocker --step ready-to-archive/.test(x.output), `a waived check: ${x.message ?? x.refused ?? x.output?.slice(-600)}`);
+    const SS = await kmod('bin/lib/complete-steps.mjs'), cr = {practice: {status: 'passed', headCommit: 'h', defaultCommit: 'd', archivePath: 'x', integrationCheck: {status: 'fail', treeId: 't'}}, checked: {record: {status: 'fail', treeId: 't', runs: []}, integratedTree: 'i', tree: 'c', defaultCommit: 'd', links: {checked: 0}, validation: 'v'}};
+    const dc = SS.draftCompletion({repo: fw.repo, wt: fw.wt, name: fw.name, ad: {tip: 'a', delivery: fw.delivery, review: {number: 3}}, cr, defaultRef: 'main', session: 's'});
+    expect(p, /pre-integration check: waived \(acceptance entry 4\)/.test(dc.text) && !/pre-integration check: pass/.test(dc.text) && /mode: (local-only|publishing)\./.test(dc.text), `the drafted entry: ${dc.text?.slice(-900)}`);
+    const nm = SS.integrationModeOf(fw.repo); expect(p, nm === 'local-only', `a repository with no GitHub remote shows local-only: ${nm}`); }
+  // task 9.3: a mention of "waiver" is not a waiver: only the structured line is
+  { const fn = build('cs-nowaive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    const LP = join(fn.wt, `openspec/changes/${fn.name}/ledger.md`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fn.name)}\n## Delivery commit\n${fn.delivery}\n\n## Owner words\nyes. No waiver was recorded for the pre-integration check.\n`);
+    const x = await step(fn, 'ready-to-archive');
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `an acceptance that only mentions the waiver: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
+  // task 3.1/3.2: a declared check that sleeps runs in the background: the first step returns at once with `running` and no next line
+  { const fs3 = build('cs-bg', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),3000)"]\ntimeout: 30\n'}});
+    const t0 = Date.now(), x1 = await step(fs3, 'ready-to-archive', {raw: true}), took = Date.now() - t0;
+    expect(p, x1.ok && /pre-integration check running \(log [^)]+\); run this step again to read it/.test(x1.output) && !/^next: /m.test(x1.output) && took < 2000 + 1500, `the first ready-to-archive: ${took} ms ${x1.message ?? x1.refused ?? x1.output?.slice(-500)}`);
+    const again = await step(fs3, 'ready-to-archive', {raw: true});
+    expect(p, again.ok && /pre-integration check running/.test(again.output) && !/^next: /m.test(again.output), `a second call while it runs starts nothing new: ${again.output?.slice(-300)}`);
+    const x2 = await step(fs3, 'ready-to-archive');
+    expect(p, x2.ok && /\| pre-integration gate [^|]*\| pass \|/.test(x2.output) && /^next: /m.test(x2.output) && ST.load(fs3.wt, fs3.name, 'practice'), `the second ready-to-archive reads the finished run: ${x2.message ?? x2.refused ?? x2.output?.slice(-600)}`);
+    const run1 = ST.load(fs3.wt, fs3.name, 'check-run');
+    G(fs3.repo, ['update-ref', 'refs/heads/main', G(fs3.repo, ['commit-tree', G(fs3.repo, ['rev-parse', 'main^{tree}']).trim(), '-p', 'main', '-m', 'default moves']).trim()]);
+    const x3 = await step(fs3, 'ready-to-archive', {raw: true}), run2 = ST.load(fs3.wt, fs3.name, 'check-run');
+    expect(p, /pre-integration check running/.test(x3.output ?? '') && run2 && run1 && run2.pid !== run1.pid && run2.defaultCommit !== run1.defaultCommit, `a moved default starts a new run: ${x3.message ?? x3.refused ?? x3.output?.slice(-400)}`); }
+  // task 9.4: a checker that dies without a result gives `invalid` with its log, starts no second run and ends with the blocker command
+  { const fi = build('cs-bginvalid', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),20000)"]\ntimeout: 60\n'}});
+    const y1 = await step(fi, 'ready-to-archive', {raw: true}), run = ST.load(fi.wt, fi.name, 'check-run');
+    expect(p, y1.ok && run?.pid && /pre-integration check running/.test(y1.output), `the checker started: ${y1.message ?? y1.refused ?? y1.output?.slice(-300)}`);
+    try { process.kill(run.pid, 'SIGKILL'); } catch { /* gone */ }
+    await new Promise(r => setTimeout(r, 300)); writeFileSync(run.log, '');
+    const y2 = await step(fi, 'ready-to-archive', {raw: true}), run2 = ST.load(fi.wt, fi.name, 'check-run');
+    expect(p, y2.ok && /pre-integration check ended invalid, log \S*check-run-\d+\.log/.test(y2.output) && /--kind blocker --step ready-to-archive/.test(y2.output.split('\n').slice(-2).join('\n')) && run2.pid === run.pid, `a dead checker without a result: ${y2.message ?? y2.refused ?? y2.output?.slice(-700)}`); }
   return p;
 });
 rmSync(TMP, {recursive: true, force: true});

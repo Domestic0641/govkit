@@ -56,7 +56,7 @@ export function claimPlanner(repo, target, fn, {env = process.env} = {}) {   // 
 // ---- start: the call (design D4) ----
 export const START_VALUED = ['--direction', '--profile', '--target', '--action', '--title', '--model', '--thinking', '--pair-source', '--tier',
   '--escalation-approval', '--approval', '--covered-by', '--place', '--task-file', '--task-by', '--replaces', '--unit', '--reason',
-  '--ceiling', '--from-follow-up', '--fresh-for', '--slug', '--restart-reason'];
+  '--ceiling', '--from-follow-up', '--fresh-for', '--slug', '--restart-reason', '--key'];
 export const START_FLAGS = ['--wait', '--json'];
 export const PAIR_SOURCES = ['plan', 'orchestration', 'owner'];
 const RECOVERY = {form: 'retry-safe', approval: 'owner-action', state: 'stop'};
