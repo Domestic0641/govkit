@@ -1142,3 +1142,57 @@ of: entries 14–16; idea › intent v3
 
 ## Limitations
 The reviewer had no git or shell access, did not read the `ideas` branch, and reran no check. In context, I re-checked both findings against the code and the session records, but reran no test. The project's pre-integration check is not run here, under step (g).
+
+---
+
+# 25 · review disposition · review.dispose / rework
+
+entry: 25
+kind: review disposition
+record: change-ledger
+change: change-measurement-report
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: review 24 lines 1–3 (isolated reviewer ef836710's report, re-checked in context); the plan's drafts/framework-measure.md and design decisions 1–3, 5; evidence entries 12, 14, 15
+purpose: dispose the first delivery review's open lines
+authority: none needed: both corrections restore the approved plan (owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: two delivery fidelity corrections accepted (count isolated reviewers; reconcile owner-step totals); rework apart, round 2
+of: review 24 lines 1, 2, 3
+reach: delivery
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the count as the kit numbers it, continuing from disposition 22. Rule `review.correction-routing` says the first review of a complete delivery (review 24) starts a new count, which would make this round 1; the kit refused that as `round-mismatch`, a known defect noted in follow-up 2026-11-30-review-round-count. Either way the limit was not reached.
+
+## Lines
+
+### Isolated reviewers are neither found nor counted
+of: review 24 line 1 (finding 1), line 2, line 3
+- **Source**: review.delivery, steps review-delivery, documents-match-plan and outcome-evidenced, from isolated reviewer ef836710's report re-checked in context.
+- **Assessment**: The plan's contract draft (`drafts/framework-measure.md`, "Which sessions") says "An isolated reviewer, which stores no label, is found by the packet it was sent", and design decision 2 counts every session the target's sessions started. The delivery does not do this. reviewer-dispatch starts a reviewer with the raw packet file (`reviewer-dispatch.mjs`, `--task-file`), and the reviewer stores no `osgk.session` entry. `placeRecords` in `session-adapter.mjs` skips such records, and a reviewer's segments carry target `none`, which `measure` does not count. The records of reviewers 015e6221 and ef836710 exist on this host and are not in the self run (`evidence/real-use-self.txt`), which also says nothing about them. check-measure group 1 uses a packet form real reviewers never receive, so it pins the wrong behaviour. The consequence is current: done item 1 ("summed across all of a change's sessions") is not met, and the proposal names this very gap as a reason for the change. The response changes the adapter's record placement, `measure`'s target attribution for reviewer segments, group 1's fixture, and evidence entries 14 and 15 with their files. It changes no meaning, interface or price table.
+- **Disposition**: accepted. Realization: find a reviewer's record by the dispatch packet it was given (the packet's target lines or the reviewer's session name `reviewer · <action> · <target>`), attribute its work to that target, and count it; replace group 1's fixture with the real dispatch packet form. If the host's records cannot be attributed reliably, the executor stops and takes the blocked route rather than weakening the contract sentence, since dropping reviewers would change the approved meaning.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/session-adapter.mjs`, `.openspec-kit/bin/lib/measure.mjs`, `.openspec-kit/bin/check-measure.mjs` (group 1, and any fixture helper in `check-lib/session-record.mjs`), `.openspec-kit/framework.md` § `measure` only if its wording must follow the corrected behaviour; evidence for tasks 1.3, 2.1, 4.1 and 4.2 rerun and recorded in new evidence entries. Authority: the approval of the meaning (entry 1, owner: "approve.") and the passed plan (review 6, execution-approved yes); this restores the approved plan.
+- **Sequence impact**: none. The change's result and scope stay as approved; no other item of sequence version 4 is affected.
+
+### The owner-step totals do not add up
+of: review 24 line 1 (finding 2), line 3
+- **Source**: review.delivery, steps review-delivery and outcome-evidenced, from the isolated report re-checked in context.
+- **Assessment**: The draft contract says "the other owner messages count as questions". The idea-and-changes total in `evidence/real-use-self.txt` reads 11 owner messages, 9 approval stops and 6 other questions, because the total sums the parts' questions, and the change's approvals were answered while the planner was labelled for the idea (design decision 1 counts a message under its segment's label). The consequence is current: owner steps are the measure for done items 2 and 3 of the intent, and a total that contradicts its own definition misleads later items. The response changes the total's arithmetic and adds one Limits sentence stating that a part's questions can include approvals given under another target's label. Decisions 1 and 5 stay as they are; the alternative of moving stops between segments is not taken, as it would reopen decision 1.
+- **Disposition**: accepted. Realization: a total's questions are `max(0, total owner messages − total approval stops)`; the Limits sentence is added to the contract; check-measure group 3 pins the total.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/measure.mjs` (the part and total sums), `.openspec-kit/framework.md` § `measure` (Limits), `.openspec-kit/bin/check-measure.mjs` group 3, and the evidence for tasks 1.3, 3.1, 4.1 and 4.2. Authority: as for the line above. The Limits sentence states the approved behaviour's effect and changes no meaning, so execution applies it as wording checked against behaviour (rule `docs.one-owner`, "Planning drafts, execution applies").
+- **Sequence impact**: none.
+
+## Owner direction
+None during this correction.
+
+## Route
+rework, apart: both lines reach only the delivery, and the plan they restore passed review with `execution-approved: yes` (review 6; the latest execution approval, review 24). This change's execution runs in its own session, so the rework goes to executor f72550f9, which is open and holds the context. Coverage bounded: the delivery review that follows rechecks the corrected surfaces and the evidence that depends on them, in context. No live execution was stopped. No other open lines wait on this change.
+
+## Limitations
+I reran no test or check while disposing. I did not confirm whether the reviewer records on this host keep the packet's target lines in a form the adapter can read reliably; the realization above names the executor's stop if they do not.
