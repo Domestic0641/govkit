@@ -557,3 +557,87 @@ correct plan to change.write: every accepted line changes the plan (tasks, draft
 
 ## Limitations
 Finding 7's path was read in code, not run; the exact text Pi records for a delivered packet was not observed. Task 6.1's fixture-group list was not re-verified here.
+
+---
+
+# 8 · review · change.write / plan written
+
+entry: 8
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition entry 7; tasks, drafts and design at 5f2e73dd2
+purpose: Self-check of the corrected plan for change.write
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: The plan applies disposition 7's six corrections
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v3; change › drafts v3; review 6 lines 7-12
+
+## Coverage and rigor
+reviewed commit: the corrected plan in the worktree on 5f2e73dd2 (tasks.md, drafts/framework-edits.md, the design's Execution direction; uncommitted, the route commits them)
+Coverage bounded: disposition entry 7 routed six plan corrections within the approved meaning. Rigor Focused, a self-check of the corrected tasks, drafts and Execution direction.
+
+## Isolation
+none: a self-check of change.write, not isolated (rule review.isolation).
+
+## Lines
+
+### Incoming item · Kit message counted as owner
+of: review 6 line 7; disposition 7
+- **Step and product**: write-plan; new task 1.2, task 1.1 case (g), task 10.2; Edit 1.
+- **Reference**: disposition 7's realisation.
+- **Result**: applied. Task 1.2 places the close-now line after the packet head so every kit-delivered packet starts with `[osgk session `; its proof updates the check-session group 36 case. Task 1.1 case (g) and task 10.2 name the refusal. Edit 1 says a kit message is never an owner turn.
+
+### Incoming item · Ask bookkeeping
+of: review 6 line 8; disposition 7
+- **Step and product**: write-plan; tasks 1.1, 4.1, 6.2.
+- **Reference**: disposition 7's realisation.
+- **Result**: applied. `askedOwner` keeps an outstanding time (task 1.1 case h); the asks are recorded only by `bin/cleanup.mjs` and `report()`, not by the library or `cleanupLine` (task 4.1); task 6.2 validates form without the turn check.
+
+### Incoming item · Unreadable record
+of: review 6 line 9; disposition 7
+- **Step and product**: write-plan; task 1.1 cases (e) and (f), task 6.1; Edit 1.
+- **Reference**: design decision 1 (design.md line 33); disposition 7.
+- **Result**: applied. With the record unreadable, the first call asks and refuses naming the file, the next call passes. Task 6.1 states that the turn check reads the calling session's record. Tasks 2.1, 3.1 and 5.1 call the helper and inherit this without change.
+
+### Incoming item · Pre-filled close words
+of: review 6 line 10; disposition 7
+- **Step and product**: write-plan; task 4.1.
+- **Reference**: disposition 7.
+- **Result**: applied. The session command reads `--owner-words "<words>"`, asserted by the group 14 case.
+
+### Incoming item · Execution direction quotes
+of: review 6 line 11; disposition 7
+- **Step and product**: write-plan; design.md Execution direction.
+- **Reference**: entry 4 and entry 7 Owner direction.
+- **Result**: applied. Quotes "also chek th previous revewers findings first" and what "approve." answered (automatic start), cites entries 4 and 7; the realisation is kept apart.
+
+### Incoming item · Planner model
+of: review 6 line 12; disposition 7
+- **Step and product**: write-plan; design.md Execution direction.
+- **Reference**: disposition 7.
+- **Result**: applied. The realisation states the side effect and that any planner start names `claude-bridge/claude-opus-5-5` medium or stops for the owner.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v3; change › drafts v3
+- **Step and product**: review-plan-fidelity; all 22 tasks and the drafts re-read.
+- **Reference**: the list "A sound plan" (a) to (e).
+- **Result**: pass. No backticked proof item of the reviewed plan was removed (compared against 5f2e73dd2). The run budget is about 29 minutes, under 30. `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (6f34d8ad4)
+- **Step and product**: meaning-still-holds.
+- **Reference**: design.md, proposal.md.
+- **Result**: pass (yes). Every correction realises the design as approved, including its unreadable-record sentence.
+
+## Limitations
+No checker was run while writing the plan. Task 1.2 assumes no other reader relies on the close-now line being first; check-session group 36 is the one case found.
