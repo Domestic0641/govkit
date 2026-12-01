@@ -1449,3 +1449,66 @@ Targeted runs only, as the test-run budget requires.
 
 ## Verification
 pass: each command exited 0 after the last edit.
+
+---
+
+# 32 · review · review.delivery / pending
+
+entry: 32
+kind: review
+record: change-ledger
+change: change-measurement-report
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: delivery c3f637b76 against baseline ed72371a7 (the delivery review 24 reviewed); evidence entries 26–31
+purpose: bounded recheck of the delivery corrections that disposition 25 routed
+authority: none needed: rework restoring the approved plan (owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: delivery recheck (bounded, in context): both corrections applied; pass
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 26–31; review 24 lines 1–3; disposition 25
+
+## Coverage and rigor
+Coverage bounded, as disposition 25 set: the correction restores the approved plan and does not replace the result or its framing. The changed surfaces are `session-adapter.mjs`, `measure.mjs`, `check-measure.mjs`, the framework.md `measure` section and the two evidence files. Rigor stays Focused, as at review 24. The kit numbers this as the correction round after disposition 25.
+reviewed commit: c3f637b76492db1c99bb8d428e94ae79144bf094
+baseline: ed72371a7ca7b5bb54bba78bd6fb999e948e85a9 (the delivery review 24 reviewed)
+
+## Isolation
+In context, not isolated: a correction round (`review.isolation`, "Every correction round is reviewed in context by the presiding agent"). The presiding session did not execute the delivery; executors f72550f9 and 2abf6d55 did.
+
+## Lines
+
+### incoming · isolated reviewers are neither found nor counted
+of: review 24 line 1 (finding 1), lines 2 and 3; disposition 25
+- **Resolution**: applied. `session-adapter.mjs` now reads a record whose first message is the review packet (`# 1. The review contract`), and takes the target and action from the packet's review part (`review kind`, `change:`), which matches what `dispatch.mjs` builds (lines 126–129) and the real packet sent this round. It ignores the contract part's `change:` line, and check-measure group 1 pins that with a decoy. A reviewer's packet is not counted as an owner message. The framework sentence now describes this behaviour. The self run lists both reviewers of this change (5 and 38 requests), and the baseline run adds the two reviewers of guard-uncommitted-work-at-ticks.
+
+### incoming · the owner-step totals do not add up
+of: review 24 line 1 (finding 2), line 3; disposition 25
+- **Resolution**: applied. `measure.mjs` computes a total's questions as owner messages less approval stops, never below zero. The contract adds the sentence for the total and the Limits sentence on approvals answered under another target's label. Group 3 pins a total of 2 messages, 3 stops and 0 questions. The self run's idea total now reads 14 messages, 12 stops and 2 questions, and the baseline's reads 20, 9 and 11.
+
+### review-delivery · the corrected implementation
+of: entries 26–28, 31; change › tasks v2
+- **Step and product**: review-delivery; the diff ed72371a7..c3f637b76 in `.openspec-kit/`.
+- **Reference**: tasks 1.2, 1.3 and 3.1; design decisions 2, 3 and 5; disposition 25's realizations.
+- **Result**: pass. The diff is limited to the surfaces disposition 25 named. No new option, file or dependency was added, and no large test. The checks covering the changed files (check-measure, check-session 1, 3 and 5, check-interface 12 and 13, check-framework) passed after the last edit (entry 31). The project's pre-integration check is not run here, under step (g).
+
+### documents-match-plan · framework.md `measure`
+of: entry 28; change › drafts
+- **Step and product**: documents-match-plan; the `measure` section at c3f637b76.
+- **Reference**: drafts/framework-measure.md and disposition 25.
+- **Result**: pass. The section now states the review-packet attribution, the total's questions and the Limits sentence. Each is true of the code as read. The README row is unchanged and still matches.
+
+### outcome-evidenced · done items 1 and 8 (measuring half)
+of: entries 29, 30; idea › intent v3
+- **Step and product**: outcome-evidenced; the rerun real-use evidence.
+- **Reference**: intent v3 done items 1 and 8; the baseline of research entry 5.
+- **Result**: pass. Done item 1 is supported within tested conditions. The report now sums every session of a change, including isolated reviewers. Its owner steps reconcile. The baseline run stays within 5% of the prototype on requests, cache read, cost and compactions, and the 9% owner-message gap has its cause stated. The measuring half of done item 8 is unchanged and supported. The self figures are partial by nature, as entry 30 says, because the change's work continues after the run. The change still fits sequence item 2, and nothing learned changes the sequence.
+
+## Limitations
+I did not rerun the checks myself; I read entry 31's record and the diff. Reviewer references in the report are the harness's stored session ids, not the Paseo references the dispatch prints (entry 30 says so). This is a presentation limit, not a counting defect. Follow-ups for the change: none open.
