@@ -189,3 +189,77 @@ of: change › tasks v1 (tasks 10.1, 10.3); change › drafts v1 (Edits 1, 6, 8,
 
 ## Limitations
 From the reviewer: it had no shell, so `roadmap.relationship` was not printed and no checker ran; it did not read the follow-up notes or the framework passages that Edits 2 to 5, 7, 9 to 12 and 14 to 21 replace; it did not verify task 9.3 beyond the existing code paths; it could not check that proposal.md and design.md are unchanged since 97ef89d52 (the run block shows them unchanged); it could not see the owner conversation. The planner checked each finding against the plan and found all four hold.
+
+---
+
+# 4 · review disposition · review.dispose / pending
+
+entry: 4
+kind: review disposition
+record: change-ledger
+change: owner-stops-by-turn
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 3 lines 3 to 10; design.md, tasks.md, drafts at 1ae5e0732; the --approval callers in .openspec-kit/bin
+purpose: Dispose of the first plan review's findings
+authority: the Owner direction section of this entry
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: All findings accepted; decision 1 corrected so a stop passes on the owner's latest turn when the kit had not asked since; model selection recorded; routed to change.propose, bounded
+of: review 3 lines 3, 4, 5, 6, 7, 8, 9, 10
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### of: review 3 lines 3, 4, 5, 6
+- **Source**: review.planning (isolated reviewer, Opus 5.5 medium), steps solution-follows, done-items-reached, plan-faithful, envelope-and-sequence.
+- **Assessment**: each step line is open only by reference to the findings in lines 7 to 10; it makes no claim of its own.
+- **Disposition**: accepted as resolved through lines 7 to 10.
+- **Class and reach**: as lines 7 to 10.
+- **Affected surfaces and authority**: as lines 7 to 10.
+- **Sequence impact**: none.
+
+### of: review 3 line 7 (every launch on --approval gains a second stop)
+- **Source**: review.planning, isolated reviewer.
+- **Assessment**: verified. Task 6.1 sets `since` only for a change with a `plan passed` entry, and `ownerTurnAfterAsk` without an ask or `since` fails (task 1.1 case (a)); so every other `--approval` launch (action.mjs starts, session return, reviewer-dispatch, idea planners and research workers) refuses once and needs another turn, against done item 3 and design decision 1's own aim of no second stop. Existing check cases expecting a start on a bare `--approval` (check-interface group 2, several check-session groups, check-actions groups 16 and others) are touched by no task.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning (decision 1 says when a stop passes), then plan (task 6.1 lists every `--approval` caller and the affected cases and runs those groups). change.propose.
+- **Affected surfaces and authority**: design.md decision 1 and Risks; drafts Edits 1, 4 and 13(a); tasks 1.1, 5.1, 6.1 and their proofs; lib/session-ops.mjs, session.mjs start and return, action.mjs starts, reviewer-dispatch.mjs. Authority: the owner's approval of the corrected rule (Owner direction).
+- **Sequence impact**: none; item 4's result and scope unchanged.
+
+### of: review 3 line 8 (an unprompted owner direction never satisfies a stop)
+- **Source**: review.planning, isolated reviewer (the kit lists this line under owner feedback; it is the reviewer's finding).
+- **Assessment**: verified. With no recorded ask, task 2.1, 3.1 and 5.1's checks never pass, so a direction given first ("close this planner", "release change/x") is refused and asked again, contradicting routing.entry-action ("An owner direction that names an action is also the answer to the stop that guards it"), which Edit 4 keeps. The design records no such trade-off.
+- **Disposition**: accepted, with the realization the owner approved: a stop's command passes when the owner has taken a turn since the kit last refused or listed it for this stop; when the kit has not asked, the owner's latest turn counts. The kit still checks only that a turn exists, never its words. This one rule also resolves line 7: a launch on `--approval` passes on the owner's latest turn when no ask is outstanding.
+- **Class and reach**: substance; meaning. change.propose.
+- **Affected surfaces and authority**: design.md decision 1; drafts Edits 1, 4 and 13(a); tasks 1.1 (the helper: pass on an owner turn after the later of an outstanding ask and none, that is on the latest turn when no ask is outstanding), 2.1, 3.1, 4.1, 5.1, 6.1. Authority: Owner direction.
+- **Sequence impact**: none.
+
+### of: review 3 line 9 (the model selection is not recorded)
+- **Source**: review.planning, isolated reviewer.
+- **Assessment**: verified. design.md cites the model-roles defaults while sequence version 8 names Fable 5.2 low for review; the owner's "can we use the defaults for this one?" was never answered or recorded, and no `Executor pair:` line exists. The owner has now chosen (Owner direction).
+- **Disposition**: accepted.
+- **Class and reach**: fidelity for the records (design Execution direction and Owner answers carry the owner's choice; `Executor pair: claude-bridge/claude-sonnet-5-5 medium`), with a plan part: a change-level `openspec/changes/owner-stops-by-turn/model-roles.yaml` layer sets the plan-reviewer role to Fable 5.2 low so that reviewer-dispatch starts the reviews on it. Reaches meaning together with line 8, so change.propose records it.
+- **Affected surfaces and authority**: design.md Execution direction and Owner answers; a change-level model-roles.yaml; tasks.md if the layer needs a task. Authority: Owner direction.
+- **Sequence impact**: none; it matches sequence version 8.
+
+### of: review 3 line 10 (agent-facing rule text has only text-presence proof)
+- **Source**: review.planning, isolated reviewer.
+- **Assessment**: verified. Edits 1, 6, 8, 11 and 19 change agent-facing rule text; task 10.1 proves presence only; no behaviour claim, live check or waiver; sequence version 8's real-use scenario is not tied to a task.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan. Task 10.3 names the real-use scenario (the next stops accept a plain yes with no second stop) as the owner's observation of the behaviour claim, and the design records the live-check waiver with its reason. Applied by change.write after change.propose.
+- **Affected surfaces and authority**: tasks 10.1, 10.3; design.md Execution direction. Authority: the approved meaning.
+- **Sequence impact**: none.
+
+## Owner direction
+- On the model selection, after the reviewer had run: "i asked about model selectonsa dn you ignotred me. what models elecitons areappropriate? last time we used a fable reviweer." Then, on the recommendation of Fable 5.2 low for the plan and delivery reviews and Sonnet 5.5 medium for execution: "ok plese go ahead." and "also chek th previous revewers findings first".
+- On the findings presented (a stop passes on the owner's latest turn when the kit had not asked; a fresh isolated review of the corrected plan by Fable 5.2 low; Fable 5.2 low for the delivery review; Sonnet 5.5 medium for execution, starting automatically once the review passes): "approve."
+
+## Route
+revise meaning, to change.propose: lines 7 and 8 change design decision 1 (when an owner stop passes), which is protected meaning. The owner has already approved exactly that correction ("approve."), so change.propose records it and does not ask again. Coverage bounded: the correction adjusts when a turn counts and keeps the result and framing (a stop is an owner turn; words never compared). The owner asked for a fresh isolated review of the corrected plan by Fable 5.2 low, which is an owner-requested review (review.isolation, "When the owner asks"). Lines 9 and 10 travel with it: change.propose records the model choice, change.write applies the plan parts. No live execution was running.
+
+## Limitations
+The number of existing check cases affected by the corrected launch rule is not counted here; change.write lists them in task 6.1.
