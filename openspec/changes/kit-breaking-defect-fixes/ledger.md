@@ -4356,7 +4356,7 @@ review-delivery · finding (task 12.6, evidence entry 68) — **open**. Claim: E
    - `framework.md:3386` reads "in documents and code", against the draft's "in the documents and in the code that enforces it".
    - `framework.md:486` shortens Edit 7 (a).
    - Entry 68 mentions only that "trimming the wording did not close the gap"; the divergence is not recorded.
-   
+
    Confidence: high (direct read). Affected surface: `framework.md` rules `owner.authority` and `docs.one-owner`, topic `record-header`, the trace rows quoting them, evidence entry 68. Smallest remedy: restore the drafted text, or record the divergence as accepted and correct the task's grep and the evidence entry.
 
 ### review-delivery · card byte limits raised without the owner
@@ -4371,7 +4371,7 @@ review-delivery · finding (authority and scope; evidence entry 68 Limitation) �
    - The `framework` budget check (`check-framework.mjs:330`) now passes only because of the raised limits.
    - The canonical document carries the sentence "this is a proposal for the owner to confirm at review".
    - A discovery that needed an authority change was applied rather than routed (outcome-evidenced (g)).
-   
+
    Confidence: high. Affected surface: `docs/card-weight.md`, the three cards, the framework check. Smallest remedy: put the three limits to the owner; on yes, record the words and remove the "proposal" sentence; on no, trim the added sentences to fit.
 
 ### review-delivery · the changed-files run is not a pass
@@ -4386,7 +4386,7 @@ review-delivery · finding (tasks 12.7 and 8.2; evidence entries 69, 70, 76) —
    - Only unit 27 was rerun alone (34.2 s), and the cause is inferred, not diagnosed.
    - Unit 27 covers this change's own background pre-integration check.
    - Under `evidence.skipped-checks`, a partially verified run is skipped, not passed.
-   
+
    Confidence: high on the records; medium that it recurs at completion, where the same load applies. Affected surface: `check-complete.mjs` group 27, `check-limits.json`, entries 69, 70 and 76. Smallest remedy: make unit 27 fit under load (or raise its limit with the reason, by the route that allows it), then record one whole passing `--changed` run.
 
 ### review-delivery · record-header writes the commit lines only with a body
@@ -4400,7 +4400,7 @@ review-delivery · finding (task 12.4; `record.mjs:141-148`) — **open**. Claim
    - `framework.md:5124` and `:1061` and both review templates tell the agent the command writes these lines.
    - An agent following the documents leaves them out, and `decide` then refuses `isolation-undecidable` (reviewed commit missing).
    - Entry 66 discloses the condition only as a limitation.
-   
+
    Confidence: high on the code; medium on how often it happens, which depends on how agents draft. It fails closed, so no gate is weakened. Affected surface: `record.mjs`, helper `record-header`, the two review templates. Smallest remedy: print one line when the two lines were not written, saying how to get them (or have the dispatch read `reviewCommits` itself), and state the condition in the helper text.
 
 ### review-delivery · in-context request sets isolating reasons aside unrecorded
@@ -4413,7 +4413,7 @@ review-delivery · finding (task 12.5; `lib/dispatch.mjs` `decide`, `reviewer-di
    - `decide` returns `reasons: []`, so the output reads "no isolating reason holds (review.isolation)", which is untrue when a reason held.
    - Nothing is written to the Isolation section; `writeIsolationFacts` runs only after a collected result.
    - Case (b) in `check-session.mjs:1185` proves the suppression, as planned, so the behaviour is the approved decision; the defect is the false line and the missing record.
-   
+
    Confidence: high. Affected surface: `lib/dispatch.mjs`, `reviewer-dispatch.mjs`, the review entry's Isolation section; intent done item 5. Smallest remedy: return and print the overridden reasons ("in context at the owner's request; reasons set aside: …") and write that line into the Isolation section.
 
 ### review-delivery · selected and requested pair from one value
@@ -4621,3 +4621,51 @@ execution stopped at 9f3067dce (execution-stop at entry 78); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 79 · review · change.propose / pending
+
+entry: 79
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 78 for review 77 lines 3 and 9; design.md
+purpose: self-check of the meaning corrected for disposition 78, resolving the two incoming lines
+authority: owner: "A" (keep the raised card byte limits), in this planner session at the meaning stop after disposition 78
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: design corrected for disposition 78: card-weight.md added with the three raised limits the owner kept; decision 1's effectively-new sentence corrected (fidelity); meaning otherwise unchanged
+subject: proposal and design
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 78; change › design
+
+## Coverage and rigor
+Bounded: two edits to design.md (the file list, decision 1's isolation bullet), one Owner answers line and one Self-check note, under the meaning approved at 2be181609 and the owner's answer "A". Focused rigor: the change's scope and one design sentence.
+
+## Isolation
+None: this is the proposing action's self-check.
+
+## Lines
+### incoming · line 3 · card byte limits raised without the owner
+of: review 77 line 3; disposition 78
+- **Result**: applied. At the meaning stop the owner chose (a), keeping the raised limits: "A". The design's file list now names `.openspec-kit/docs/card-weight.md` with the three limits and why they changed, and Owner answers records the answer. Removing the sentence in card-weight.md that calls the raise a proposal is delivery work, which change.write plans.
+
+### incoming · line 9 · the effectively-new reason keyed on the commit route
+of: review 77 line 9; disposition 78
+- **Result**: applied. Decision 1 now says that every correction needing the owner's yes makes the meaning commit at change.propose, and that a fidelity fix can make one too, which only adds an isolated review. The code is unchanged. A fidelity correction under the existing approval, so no question was asked.
+
+### meaning-fidelity · proposal and design against the approval
+of: change › proposal; change › design
+- **Step and product**: design.md and proposal.md in the worktree on 048bbb334.
+- **Reference**: the approval at 2be181609, disposition 78, the owner's "A".
+- **Result**: pass. Only the passages named above changed. The proposal, the other decisions, the envelope and the specification impact (none) are unchanged. `openspec validate` passes.
+
+## Limitations
+None.
