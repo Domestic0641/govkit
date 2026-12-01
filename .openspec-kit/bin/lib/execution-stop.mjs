@@ -8,7 +8,7 @@ import {existsSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {git} from './git-store.mjs';
 import {gitChanges} from './git-changes.mjs';
-import {recordWrites, unitIds, applyFold, rel, unitFileMissing} from './execute.mjs';
+import {recordWrites, unitIds, applyFold, rel, unitFileMissing, ownSessions} from './execute.mjs';
 
 const LIVE = ['running', 'idle'];
 const short = c => (c ?? 'none').slice(0, 9);
@@ -19,7 +19,7 @@ const claimsOf = text => { const out = new Set(); for (const block of String(tex
 const read = p => existsSync(p) ? readFileSync(p, 'utf8') : '';
 
 export function executionStop({wt, name, disposition, sessions = [], close = () => ({ok: true}), discard = true, refind = null}) {
-  let live = sessions.filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state));
+  let live = ownSessions(sessions, name).filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state));
   if (!live.length) return {live: false, output: `execution-stop: no executor or worker session of change ${name} is open; nothing is executing, so nothing was changed.`};
   const L = join(wt, rel(name, 'ledger.md'));
   if (!new RegExp(`^entry: ${disposition}$`, 'm').test(read(L))) return {refusal: `no-such-entry (stop): the change ledger has no entry ${disposition} for the disposition. Nothing was changed.`};
@@ -34,7 +34,7 @@ export function executionStop({wt, name, disposition, sessions = [], close = () 
   const execFirst = xs => [...xs.filter(s => s.profile === 'executor'), ...xs.filter(s => s.profile !== 'executor')];
   const closed = execFirst(live).map(closeOne);
   for (let look = 0; refind && look < 5; look++) {
-    const again = refind() ?? [], seen = new Set(live.map(s => s.reference));
+    const again = ownSessions(refind() ?? [], name), seen = new Set(live.map(s => s.reference));
     const more = again.filter(s => ['executor', 'worker'].includes(s.profile) && LIVE.includes(s.state) && !seen.has(s.reference));
     if (!more.length) break;
     closed.push(...execFirst(more).map(closeOne)); live = [...live, ...more];

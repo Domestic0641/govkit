@@ -1103,13 +1103,13 @@ export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {co
   dir = wt; mkdirSync(F, {recursive: true});
   const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
   const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve', extra: idea ? `idea: ${idea}\nitem: none\n` : ''}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');
-  writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\n`);
+  writeFileSync(join(F, 'ledger.md'), head + '\n'); writeFileSync(join(F, 'tasks.md'), '- [ ] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\nOsgk-Target: change/${name}\n`);
   const plan = g('rev-parse', 'HEAD').stdout.trim();
   if (delivery) {   // C5 D8: plan passed, then a tasks done commit, then the drafted review.delivery entry
     const rv = entry(committed.length + 2, {kind: 'review', action: 'review.planning', route: 'plan passed', extra: `coverage: new\nrigor: Focused\n\n## Coverage and rigor\nreviewed commit: ${plan}\nbaseline: ${plan}\n`});
     const passed = head + '\n\n---\n\n' + rv;
-    writeFileSync(join(F, 'ledger.md'), passed + '\n'); g('add', '.'); g('commit', '-qm', `plan passed\n\nOsgk-From: review.planning\nOsgk-Route: plan passed\n`);
-    writeFileSync(join(wt, 'code.txt'), 'delivered\n'); writeFileSync(join(F, 'tasks.md'), '- [x] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `tasks done\n\nOsgk-From: change.execute\nOsgk-Route: tasks done\n`);
+    writeFileSync(join(F, 'ledger.md'), passed + '\n'); g('add', '.'); g('commit', '-qm', `plan passed\n\nOsgk-From: review.planning\nOsgk-Route: plan passed\nOsgk-Target: change/${name}\n`);
+    writeFileSync(join(wt, 'code.txt'), 'delivered\n'); writeFileSync(join(F, 'tasks.md'), '- [x] 1.1 x\n'); g('add', '.'); g('commit', '-qm', `tasks done\n\nOsgk-From: change.execute\nOsgk-Route: tasks done\nOsgk-Target: change/${name}\n`);
     const del = g('rev-parse', 'HEAD').stdout.trim();
     writeFileSync(join(F, 'ledger.md'), passed + '\n\n---\n\n' + entry(committed.length + 3, {kind: 'review', action: 'review.delivery', route: 'pending',
       extra: `subject: delivery\ncoverage: ${delivery.coverage ?? 'new'}\nrigor: ${delivery.rigor ?? 'Focused'}\nresult: open\nof: entry 1\n\n## Coverage and rigor\nreviewed commit: ${delivery.reviewed ?? del}\nbaseline: ${plan}\n`}) + '\n');

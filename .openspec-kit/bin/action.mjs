@@ -22,7 +22,7 @@ import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {stripFiles} from './lib/whitespace.mjs';
-import {unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf, dirtCheck, scopeCheck, claimedInEvidence} from './lib/execute.mjs';
+import {ownSessions, unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf, dirtCheck, scopeCheck, claimedInEvidence} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -288,6 +288,7 @@ const reworkLines = d => { const out = []; for (const sec of bodyOf(d).split(/\n
 // replacement worker for the unit); another session's drafted entry for it refuses tasks done, unless the worker stopped without a
 // return and the entry records the unit blocked. A worker of this execution: one whose entries are not already committed at HEAD.
 export function unitTakenCheck(wt, name, sessions = []) {
+  sessions = ownSessions(sessions, name);
   const F = `openspec/changes/${name}`, committed = new Set();
   for (const f of ['ledger.md']) { try { for (const e of parseRecord(git(wt, ['cat-file', 'blob', `HEAD:${F}/${f}`], {soft: true}) ?? '').entries) committed.add(String(getH(e, 'session') ?? '').trim()); } catch { /* none */ } }
   const workers = sessions.filter(s => s.profile === 'worker' && s.unit && !committed.has(s.reference)), unitOf = s => String(s.unit).split(',').map(x => x.trim());
@@ -939,7 +940,7 @@ export function doneCommand({action, rest, di, env = process.env, cwd = process.
   if (!label || label.target !== `change ${name}` || label.action !== 'change.execute') throw new Refusal(`label-elsewhere (owner-action): --done is made by the session in change.execute for change ${name}; this session is ${label ? `in ${label.action} for ${label.target}` : 'not labelled'}. Nothing was written.`);
   let wt; try { wt = worktreeVerify(placement(cwd).primary ?? cwd, name).path; } catch (e) { throw new Refusal(`wrong-checkout (stop): ${e.message.split('\n')[0]}. Nothing was written.`); }
   let sessions = []; try { sessions = (find ?? (t => findSessions(t, cwd, me, env)))(label.target).sessions ?? []; } catch { /* none */ }
-  const apart = sessions.find(x => x.profile === 'worker' && x.unit && String(x.unit).split(',').map(y => y.trim()).includes(task));
+  const apart = ownSessions(sessions, name).find(x => x.profile === 'worker' && x.unit && String(x.unit).split(',').map(y => y.trim()).includes(task));
   if (apart) throw new Refusal(`unit-handed-apart (stop): task ${task} belongs to a unit handed to worker session ${apart.reference}; the worker drafts its entry and returns it, and this session ticks it with --tick ${task} after verify-units. Nothing was written.`);
   const tf = join(wt, 'openspec/changes', name, 'tasks.md'), t = readTasks(existsSync(tf) ? readFileSync(tf, 'utf8') : '').find(x => x.id === task);
   if (!t) throw new Refusal(`no-such-task (retry-safe): tasks.md of change ${name} has no task ${task}. Nothing was written.`);

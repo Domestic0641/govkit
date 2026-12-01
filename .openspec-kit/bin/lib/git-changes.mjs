@@ -15,11 +15,13 @@ export function gitChanges(wt) {
 }
 export const renderChanges = cs => cs.length ? [`changed and untracked paths (${cs.length}):`, ...cs.map(c => `${c.status} ${c.from ? `${c.from} -> ` : ''}${c.path}`)].join('\n') : 'changed and untracked paths: none (the worktree is clean)';
 
-// The commits of change/<name> carrying the route trailers, oldest first: {commit, from, route}.
+// The commits of change/<name> carrying the route trailers, oldest first: {commit, from, route}. Only this change's own:
+// the branch's history also holds other changes' route commits merged in from main, which carry their own Osgk-Target.
 export function routeCommits(repo, name) {
   const out = git(repo, ['log', '--reverse', '--format=%H%x00%B%x01', `refs/heads/change/${name}`], {soft: true}) ?? '';
   return out.split('\x01').map(c => c.trim()).filter(Boolean).map(c => { const [commit, msg = ''] = c.split('\0');
-    return {commit, from: (/^Osgk-From: (.+)$/m.exec(msg) ?? [])[1] ?? null, route: (/^Osgk-Route: (.+)$/m.exec(msg) ?? [])[1] ?? null}; }).filter(c => c.from);
+    return {commit, from: (/^Osgk-From: (.+)$/m.exec(msg) ?? [])[1] ?? null, route: (/^Osgk-Route: (.+)$/m.exec(msg) ?? [])[1] ?? null, target: (/^Osgk-Target: (.+)$/m.exec(msg) ?? [])[1]?.trim() ?? null}; })
+    .filter(c => c.from && c.target === `change/${name}`).map(({commit, from, route}) => ({commit, from, route}));
 }
 const reviewedOf = e => (/^reviewed commit:\s*([0-9a-f]{7,40})\b/mi.exec(sectionLines(body(e), 'Coverage and rigor').join('\n')) ?? [])[1] ?? null;
 const RECORDS = name => p => p === `openspec/changes/${name}/ledger.md` || p.startsWith(`openspec/changes/${name}/units/`);
