@@ -2673,3 +2673,82 @@ of: evidence entries 45, 46, 47
 
 ## Limitations
 The whole `--changed` run was not repeated here; its results are entry 46's, and only `measure`, `complete:27`, `complete:25` and `records:42` were rerun. Of entry 45's seven stops, four case citations were checked against the files; the rest rest on that entry and entry 39's reading. Entry 39's own limitations stand for the surfaces this rework did not touch.
+
+---
+
+# 53 · acceptance · change.complete / pending
+
+entry: 53
+kind: acceptance
+record: change-ledger
+change: owner-stops-by-turn
+action: change.complete
+route: archived
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: delivery review entry 52 at delivery commit d612065aa; evidence entries 37, 45, 46, 47; the intent's done items (idea action-framework version 3)
+purpose: Owner acceptance and approval of completion
+authority: complete and approve.
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: Accepted: done 5 on the evidence; done 3 and the names-first part of done 4 waived until observed at fast-state-commands' stops; completion approved
+of: entry 52; entries 37, 45, 46, 47
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+- Done 1, 2, 6, 7, 8: not applicable. Sequence version 8 item 4 lists done items 3 and 5; entry 37 adds part of done 4 (names first). The others belong to other items.
+- Done 3 (one grouped question per stop; a plain yes moves on with no second stop): waived. Owner's words: "complete and approve.", answering a stop whose recommendation was to waive done 3 and the names-first part of done 4 until observed at the stops of change fast-state-commands. Known limitation: the code is proved by the cases entry 37 maps (tasks 2.1, 3.1, 4.1, 6.1, 8.1); the agent-facing rule text has no live check, and this stop ran on main's kit, so it could not show the new behaviour. To be observed at fast-state-commands' stops; a misbehaviour there is a new follow-up. Never passed.
+- Done 4: the names-first part (Edit 19, entry 37) waived with done 3, on the same words and limitation. Distinct session workspaces and visible progress are not delivered here and remain for later items.
+- Done 5 (every approval point still holds): accepted on the evidence of entries 45 (one passing refusing case per stop, superseding 28) and 46 (one whole `--changed` run, no failure).
+- As review 52 recorded: in the whole parallel run, `complete:25` (20.7 s of 20 s) and `records:42` (5.4 s of 5 s), groups this change did not edit, ran over by under 1 s; alone they are within limits and equal on main and the branch. The live check is waived as above.
+
+## Delivery commit
+d612065aaf6c2f07135eea8af1c7a17a347f4241, passed by review entry 52.
+
+## Approval
+"complete and approve." The yes covers the archive, the one commit, integration into main and publication to origin under the balanced policy, and cleanup: remove change/owner-stops-by-turn and its worktree. Of the cleanup list it also accepts the recommendations: remove change/kit-breaking-defect-fixes; close executor 8999d4df; keep planner e7f668b5 (planner of fast-state-commands); keep the unmerged branches. No pre-integration waiver or conflict resolution was asked.
+
+## Realized
+Not asked: item 4 is not the last item of sequence version 8; items 1, 5, 6, 7, 8 and 9 remain.
+
+---
+
+# 54 · completion · change.complete / pending
+
+entry: 54
+kind: completion
+record: change-ledger
+change: owner-stops-by-turn
+action: change.complete
+route: archived
+date: 2026-12-01
+session: 6c216fde-bc27-4101-aef4-b95768b00e17
+source: the step outputs of change.complete for change owner-stops-by-turn
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 53
+base: 0b5ee956c124f666036d280fe77a0bcadfc6f682
+summary: change owner-stops-by-turn archived at openspec/changes/archive/2026-12-01-owner-stops-by-turn; pre-integration check: pass on tree fc79c898cee1971ebabb5da540d6ef5b87cf6bb4 (default declaration: pass)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change owner-stops-by-turn; branch change/owner-stops-by-turn; tip at entry 0b5ee956c124f666036d280fe77a0bcadfc6f682. Delivery commit accepted: d612065aaf6c2f07135eea8af1c7a17a347f4241 (review.delivery entry 52). Default tip read for the practice archive: 3e26b63ffa2160ae18611d8b5857b2f528bfb074; for the last pre-integration check: 3e26b63ffa2160ae18611d8b5857b2f528bfb074.
+
+## Practice archive and corrections
+Practice archive: passed at 0b5ee956c124f666036d280fe77a0bcadfc6f682 on the default 3e26b63ffa2160ae18611d8b5857b2f528bfb074; archive path openspec/changes/archive/2026-12-01-owner-stops-by-turn; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/owner-stops-by-turn/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-owner-stops-by-turn. Synchronized specs: none (the change has no spec deltas; the archive reported specs updated: false, and all seven accepted specs validate strictly); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 1061a0d1a33c81e7772653d1e9298da222fc6d9a (default declaration: pass). Integrated tree fc79c898cee1971ebabb5da540d6ef5b87cf6bb4 (checked tree fc79c898cee1971ebabb5da540d6ef5b87cf6bb4): pre-integration check: pass on tree fc79c898cee1971ebabb5da540d6ef5b87cf6bb4 (default declaration: pass). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 3e26b63ffa2160ae18611d8b5857b2f528bfb074; mode: publishing.
+
+## Success measures
+- Success 1 (elapsed time, cost and owner steps per change trend down while findings and rework do not rise): pending. Real use will show it across the next changes, read by the measurement report as fast-state-commands and later items complete; it is confirmed or reopened then.
+- Success 2 (the owner uses v2 to improve v2 and reports the work as easier to follow and approve): pending. Done 3 and the names-first part of done 4 were waived at acceptance entry 53 until observed at the stops of change fast-state-commands; the owner's report there confirms or reopens it.
+
+## Recovery
+Not applicable.
