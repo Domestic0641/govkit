@@ -1468,3 +1468,63 @@ Plan correction by `review.dispose` to `change.write`, one of: (a) drop task 2.1
 
 ## Remaining work
 Only task 2.1. Everything else is complete and unticked work is none: tasks 1.1 to 1.3, 3.1 to 3.4, 4.1 to 4.3, 5.1, 5.2, 6.1 and 6.2 are ticked. Uncommitted edits stay in this worktree for the route to commit.
+
+---
+
+# 30 · review disposition · review.dispose / pending
+
+entry: 30
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: blocker 29, evidence 17 and 9; tasks.md; design Decision 2
+purpose: dispose of the task 2.1 blocker
+authority: owner: "Ok and I noticed"
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 2.1 condition corrected to the batchable share; no bin/lib change; plan correction
+of: blocker 29; evidence 17; evidence 9
+reach: plan
+coverage: bounded
+round: 4 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "Ok and I noticed" (--continue).
+Round 4 of the count that disposition 11 continued past the limit (the kit counts the owner's continuation there as the same count). The limit is reached: the run stops for the owner. Owner's decision, after the kit's round-limit refusal: "Ok and I noticed" (answering the recommendation to fix task 2.1's trigger): continue another round.
+
+## Lines
+### Blocker 9 · task 1.1 cause
+of: evidence entry 9 (outcome blocked)
+- **Source**: change.execute (executor f76a5b6a), task 1.1.
+- **Assessment**: already disposed by disposition 11, which revised the meaning. The rewritten plan carried it out (tasks 1.2 and 1.3, entries 15 and 16).
+- **Disposition**: rejected as overtaken.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### Blocker 29 and evidence 17 · task 2.1 proof unreachable
+of: blocker entry 29; evidence entry 17
+- **Source**: change.execute (executor ef84141d), task 2.1, step are-the-tasks-done.
+- **Assessment**: verified from entry 17's counted run of complete:22 (2,282 git calls). Only cat-file 168, ls-tree 101 and show 63 are per-item object reads (about 15% of the calls, about 5% of the group's time). The other large classes resolve refs, HEAD or the worktree set, which task 2.1 forbids caching for correctness, or they are writes. Task 2.1's condition counts all git time (25%), but design Decision 2 (d) sets batching only "where a git hotspot still costs a material share after (a)–(c)", and otherwise drops it as "about 5% gain for a runtime change every project installs". So the task's condition differs from the design: it measures all git time, while the design means the time batching can actually save. Measured, that is about 5%, which is the design's own drop case. The task's second branch (no change to `bin/lib/`, with the share and the reason recorded) is the approved result, and entry 17 already records the share and the reason. No proof input is removed: the conditional proof items stay, and the no-change branch's proof applies (`git diff --stat -- .openspec-kit/bin/lib/` empty, shown in entry 17).
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: task 2.1's condition becomes "if the per-item object reads that batching can replace (cat-file, ls-tree, show) cost more than 25% of any profiled group's child-process seconds". Entry 17's count shows they do not. The executor then records task 2.1 under its no-change branch, citing entry 17, and ticks it. Nothing is unwound.
+- **Affected surfaces and authority**: tasks.md task 2.1 only; within the meaning approved in disposition 11 (Decision 2 (d)).
+- **Sequence impact**: none.
+
+## Owner direction
+"Ok and I noticed" (owner message after the round-limit refusal, approving the recommended correction of task 2.1's trigger).
+
+## Route
+correct plan → change.write, coverage bounded: the plan is the earliest layer reached. Then review.planning in context. Then the executor resumes for task 2.1 only. The route's command stops the live executor; the 14 ticked tasks and their evidence stay. No other open lines.
+
+## Limitations
+The batchable share was counted for one group (complete:22). Entry 9 showed the same mix of calls for the five slowest groups. The full run is 351 s against the 120 s aim (entry 26). That gap is not a blocker; task 6.1 reports it, for the owner's acceptance.
+
+## Execution stop
+
+execution stopped at f984cc89d (execution-stop at entry 30); stopped units: none; sessions closed: ef84141d-7747-44d9-8184-6130856eba5b (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
