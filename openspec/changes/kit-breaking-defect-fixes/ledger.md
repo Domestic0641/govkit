@@ -4766,3 +4766,86 @@ of: change › proposal; change › design
 
 ## Limitations
 Task 13.7 relies on the adapter's existing lookup of a session's record file. If none maps a Paseo reference to its file, the executor takes the blocked route. Task 13.9's fix for unit 27 is left to the executor's diagnosis.
+
+---
+
+# 81 · review · review.planning / pending
+
+entry: 81
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the chain at 37e3faeb9; tasks.md group 13; drafts Edits 7 (a), 12, 20 to 22; design.md Execution direction; the code group 13 names
+purpose: bounded recheck of the plan corrected for disposition 78
+authority: the meaning approved at 2be181609, re-approved for disposition 78 by the owner's "A" (entry 79)
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: bounded recheck: group 13 carries every disposition-78 correction; proof strings and code references checked; no open line; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 79, 80; change › tasks; change › drafts
+
+## Coverage and rigor
+Baseline 596fbd18a (the last plan passed); reviewed commit 37e3faeb9. Bounded, as disposition 78 set: only the checks the correction invalidated are repeated, which are the new task group 13, the edited drafts, the design's corrected sentences and its Execution direction. Focused rigor: the fixes are small and local, but 13.7 (the count's session record) and 13.9 (the whole-run proof) carry weight for the change's done items.
+reviewed commit: 37e3faeb9dd982f73abafb2338a4255152e476c0
+
+## Isolation
+None: a correction round is reviewed in context (rule review.isolation). This is the planner checking its own plan; the presiding session did not execute the delivery.
+
+## Lines
+### read-plan · the chain at the plan commit
+of: change › tasks; change › drafts
+- **Step and product**: read-plan; the run block's chain at 37e3faeb9, entries 77 to 80.
+- **Reference**: the facts review.coverage (bounded, set by entry 78) and idea.summary.
+- **Result**: pass.
+
+### objective-sound · the objective
+of: idea › intent v3
+- **Step and product**: objective-sound; not invalidated by the correction.
+- **Reference**: entry 62's result.
+- **Result**: pass: unchanged since entry 62.
+
+### research-settled · the research
+of: idea › research
+- **Step and product**: research-settled; not invalidated by the correction.
+- **Reference**: entry 62's result.
+- **Result**: pass: unchanged since entry 62.
+
+### solution-follows · the corrected design
+of: change › design at 4005282db
+- **Step and product**: solution-follows; design.md's decision 1 sentence and file list at 4005282db.
+- **Reference**: disposition 78 lines 3 and 9; the owner's "A".
+- **Result**: pass: the file list names card-weight.md with the limits the owner kept, and the effectively-new sentence now states the fidelity case.
+
+### done-items-reached · the planned proof of group 13
+of: change › tasks
+- **Step and product**: done-items-reached; tasks 13.1 to 13.9 at 37e3faeb9.
+- **Reference**: the intent's done items; disposition 78.
+- **Result**: pass: each proof is a printed or written line or a named check case. The 13.1 strings each print 1 in framework.md and in the drafts; Edit 22's source phrase and Edit 21's target sentences are present once each. Task 13.9 restores the whole-run proof of tasks 8.2 and 12.7 without raising a limit (docs/testing.md, "Limits").
+
+### plan-faithful · tasks and drafts against the design
+of: change › tasks; change › drafts; change › design
+- **Step and product**: plan-faithful; group 13, drafts Edits 7 (a), 12, 20 to 22, the Execution direction.
+- **Reference**: design.md at 4005282db; disposition 78.
+- **Result**: pass. Each accepted line has one task. Every code reference resolves: the four count calls at action.mjs 136, 196, 382 and 575 and ledger-query.mjs 45 pass `me.file`; `findSessionFile(reference, place, env)` exists at session-adapter.mjs 121; reviewer-dispatch.mjs 131 reads the reported pair after the close at 125, and lines 132 and 133 write both pair lines from `rec.pair`; check-session.mjs 1261 and 1264 hold the cases 13.5 updates; check-complete.mjs group 17 holds the dispose round cases. The Execution direction quotes entry 78's Owner direction and the owner's "A", kept apart from the realisation. No ticked task was edited, and no large test is added.
+
+### envelope-and-sequence · the effects
+of: change › design; change › tasks
+- **Step and product**: envelope-and-sequence; group 13's files.
+- **Reference**: the design's file list at 4005282db.
+- **Result**: pass: every file group 13 edits is in the list, card-weight.md included now. No other host and no external effect.
+
+### execute-now-or-hold · execute now
+of: entry 79
+- **Step and product**: execute-now-or-hold.
+- **Reference**: the owner's "A" at the meaning stop, which approved the corrected meaning.
+- **Result**: pass: execute now. No line is open, and nothing is held.
+
+## Limitations
+The objective and the research were not rechecked; the correction did not touch them. Task 13.7's record lookup under Paseo and 13.9's cause for unit 27 are left to the executor, with a blocked route if either fails.
