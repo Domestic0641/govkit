@@ -2110,3 +2110,47 @@ Merge main into the branch, add budgets for measure:1 to measure:5 to check-limi
 
 ## Remaining work
 The archive, integration into main and cleanup, after the correction and its recheck.
+
+---
+
+# 43 · review disposition · review.dispose / pending
+
+entry: 43
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: blocker 42; acceptance 41; review 40; check-limits.json; main at 4f84a5a1f
+purpose: dispose the completion blocker
+authority: Yes Appprve and record the follow up
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: accepted: merge main, add budgets for measure:1–5, rerun full check; delivery rework
+of: blocker 42
+reach: delivery
+coverage: bounded
+round: 6 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "Continue with the fix" (--continue).
+Round 6 as the kit counts (the count did not reset at the delivery review; see follow-up 2026-12-01-round-count-not-reset-at-delivery). The owner approved this correction before the limit was asked: "Yes Appprve and record the follow up". After the kit's round-limit refusal the owner said: "Continue with the fix".
+
+## Lines
+of: blocker 42
+- **Source**: change.complete, ready-to-archive, completion worker dcefa307 (commit fa6388eab).
+- **Assessment**: Verified from the worker's return: main gained check-measure.mjs (units measure:1–5) after this change branched; the change's own rule fails any unit without a budget, so the merged tree's full check refuses to run. The branch alone passes (261 s). No meaning changes: the rule works as approved; only the budget list lacks entries for checks it never saw.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: merge main into the branch (merge, no rebase); time check-measure once; add measure:1–5 budgets to .openspec-kit/bin/check-limits.json from that run, as task 4.2 sets the others; rerun the full check on the merged tree; record evidence.
+- **Affected surfaces and authority**: .openspec-kit/bin/check-limits.json, and check-map.json only if the check-ratchet or map rule requires an entry for check-measure; the merge from main. Rests on the meaning approval (b4434b39f) and execution approval (review 40), and the owner's "Yes Appprve and record the follow up".
+- **Sequence impact**: none.
+
+## Owner direction
+"Yes Appprve and record the follow up" (reply to the proposed fix: merge main, add the five budgets, rerun checks and completion).
+
+## Route
+rework, apart, to change.execute; then a bounded in-context review.delivery, then change.complete again, where acceptance 41 stands unless a result differs. No other open lines.
+
+## Limitations
+The merged-tree failure is taken from the worker's report; not rerun here.
