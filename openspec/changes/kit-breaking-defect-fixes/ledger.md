@@ -2087,3 +2087,70 @@ discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 this session's own unit prioritise was executing here at 2ef298a64: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 43 · review · change.write / pending
+
+entry: 43
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: disposition 42; tasks.md; design.md Execution direction
+purpose: self-check of the plan corrected for disposition 42
+authority: owner: "continue with another correction round"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: plan corrected for disposition 42: task 10.1 fixes the round-count anchor; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v4; entry 42
+
+## Coverage and rigor
+Bounded: one task added and the Execution direction carried. Focused rigor. Round 3 of the count, continued by the owner (entry 42).
+reviewed commit: b3fb4c1299dcfd846f1afe3838f0a8adf1179843
+
+## Isolation
+None: this is a self-check.
+
+## Lines
+### plan-documentation · no document
+of: change › drafts
+- **Step and product**: plan-documentation.
+- **Reference**: disposition 42.
+- **Result**: pass. The correction is code and a test only. Edits 1 and 2 already state the rule ("a plan review entered for a delivery finding is one correction round"), so no draft changes.
+
+### write-plan · task 10.1
+of: change › tasks v4
+- **Step and product**: write-plan, at b3fb4c129.
+- **Reference**: disposition 42 line; task 1.2; rule review.correction-routing.
+- **Result**: pass.
+  - Task 10.1 carries the accepted realization. The ticked task 9.5 is not edited.
+  - The task's proof replaces the wrong group 17 case, and a `rounds` query on this ledger gives a real-ledger check.
+  - The Execution direction quotes the owner's words, citing entry 42.
+  - No proof of the reviewed plan is removed.
+
+### review-plan-fidelity · whole plan
+of: change › tasks v4
+- **Step and product**: review-plan-fidelity.
+- **Reference**: the sound-plan list.
+- **Result**: pass. Coherent with tasks 1.2 and 9.5. Done item 5 keeps its proof.
+
+### meaning-still-holds · yes
+of: change › proposal; change › design
+- **Step and product**: meaning-still-holds.
+- **Reference**: the meaning at 0ace017dd.
+- **Result**: pass (yes).
+
+### Incoming item · disposition 42
+of: review 41 line 1; disposition 42
+- **Result**: applied. The accepted realization is written as task 10.1 for change.execute.
+
+## Limitations
+None beyond the unrun proof.

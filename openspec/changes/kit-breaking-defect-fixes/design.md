@@ -34,6 +34,8 @@ Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
 Planner's realisation: planning on claude-bridge/claude-opus-5-5 low; the isolated plan and delivery reviews on claude-bridge/claude-opus-5-5 medium through this change's `model-roles.yaml` layer (the planner role's default tier, which `reviewer-dispatch` uses until decision 7 lands). Side effect: until then any later planner session for this change also resolves to Opus medium; once task 7.1 lands, the layer moves the medium tier to the review keys and the planner returns to low; workers on claude-bridge/claude-sonnet-5-5 medium. No live model tests. Test runs follow the test-run budget of `docs/testing.md`: targeted checks only.
 
+Owner, 2026-12-01, at the round-limit stop (change ledger entry 42): "continue with another correction round". Planner's realisation: one more correction round for the round-count anchor (task 9.7), executed as before.
+
 ## Effect envelope
 
 - Editing, building, testing and recording inside the paths above, in this change's worktree on this host.
