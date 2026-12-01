@@ -2357,3 +2357,86 @@ of: review 41 line 1; disposition 42
 
 ## Limitations
 Code not run; the executor proves task 10.1.
+
+---
+
+# 47 · review · review.planning / pending
+
+entry: 47
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: plan commit 40d0c034b; diff from 22cce2e75
+purpose: bounded recheck of the disposition-45 correction
+authority: meaning approval at 4a671066d; owner: "I've already told you to go ahead" (entry 45)
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 10.1 proof now expects round 2; no open line; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entry 46; change › tasks
+
+## Coverage and rigor
+Baseline: entry 44's review at 879e3f4cc-era plan (f52e4f4a2). Reviewed commit 40d0c034b. Bounded: the diff is one expected value in task 10.1's proof and one Execution direction paragraph; nothing else changed. Verification rigor: the value is read directly from the ledger. Round 4 of the owner-continued count.
+reviewed commit: 40d0c034b
+
+## Isolation
+In context, per review.isolation (a bounded correction). The planner is checking its own plan; not independent.
+
+## Lines
+### read-plan · chain and readiness
+of: entry 46
+- **Step and product**: read-plan; readiness trailer "ready" at 40d0c034b.
+- **Reference**: review.coverage (bounded, entry 45).
+- **Result**: pass
+
+### objective-sound · intent
+of: idea › intent v3
+- **Step and product**: unchanged since entry 44.
+- **Reference**: entry 44.
+- **Result**: pass
+
+### research-settled · research
+of: research reports
+- **Step and product**: unchanged.
+- **Reference**: entry 44.
+- **Result**: pass
+
+### solution-follows · proposal and design
+of: change › proposal; change › design
+- **Step and product**: proposal unchanged; design changed only in Execution direction.
+- **Reference**: approval commit 0ace017dd.
+- **Result**: pass
+
+### done-items-reached · proof
+of: change › tasks
+- **Step and product**: task 10.1's proof now expects round 2 (dispositions 30 and 42 counted, disposition 4 not), as disposition 45 accepted.
+- **Reference**: disposition 45's accepted realization.
+- **Result**: pass
+
+### plan-faithful · tasks and execution direction
+of: change › tasks; change › design
+- **Step and product**: task 10.1 carries disposition 45 exactly; (j) the owner's words from entries 42 and 45 are quoted in Execution direction, apart from the realisation. The planner checks its own plan.
+- **Reference**: entries 42, 45.
+- **Result**: pass
+
+### envelope-and-sequence · effects
+of: change › design
+- **Step and product**: no new effect; targeted checks only.
+- **Reference**: design, test-run budget.
+- **Result**: pass
+
+### execute-now-or-hold · execute now
+of: entry 46
+- **Step and product**: meaning approval covers execution; the fix stays inside it.
+- **Reference**: approval 4a671066d.
+- **Result**: pass; execute now.
+
+## Limitations
+Whether the value matches the code awaits the executor's run.
