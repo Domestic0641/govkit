@@ -177,3 +177,110 @@ of: design effect envelope; sequence v5 item 3
 
 ## Limitations
 The reviewer had no git access: it did not read the ideas branch, the follow-up notes or the approval-commit diff, and read the code only at the functions the tasks name (not `session.mjs` hand-off, `action.mjs` routes or most of `complete-steps.mjs`). Minor, not raised: task 2.3 cites `complete-route.mjs` line 58 as a waiver reader of the acceptance entry; it reads the drafted completion entry, a pattern only.
+
+---
+
+# 4 · review disposition · review.dispose / revise meaning
+
+entry: 4
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: review entry 3 lines 3, 5 to 10; design, tasks, drafts at 5c6abce2d; lib/execute.mjs scopeCheck
+purpose: dispose of the first isolated plan review's findings
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: all six findings accepted; decisions 4 and 6 reach the meaning; four plan corrections ride along
+of: review 3 lines 3, 5, 6, 7, 8, 9, 10
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+Round 1 of the count opened by the first plan review (entry 3). The limit was not reached.
+
+## Lines
+
+### Decision 4, merge the default before the delivery tests
+of: review 3 line 3
+- **Source**: review.planning, solution-follows (isolated reviewer finding 7).
+- **Assessment**: Verified. `scopeCheck` diffs the worktree against the plan commit (`lib/execute.mjs` line 155), so a real merge of main makes every path main changed count as out of scope. Edit 3 also widens rule recovery.mechanical-resolution without amending it, and goes beyond the effect envelope. A non-mutating trial merge (`git merge-tree --write-tree`) at the tests entry shows the same clash and changes no history or scope. It was not weighed.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose. Proposed realisation: decision 4 becomes a trial-merge check at the tests entry that reports a conflict as a blocker and merges nothing.
+- **Affected surfaces and authority**: design decision 4 and envelope, drafts Edit 3, task 4.1. Needs the owner's approval at change.propose.
+- **Sequence impact**: none. Item 3's result is unchanged.
+
+### Task 1.2 delivery reset
+of: review 3 line 5
+- **Source**: review.planning, plan-faithful (finding 8).
+- **Assessment**: Verified against rule review.correction-routing: only the *first* review of a complete delivery starts a count. Task 1.2 resets at every delivery review, so the limit never fires.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Reset only at the first delivery review after the latest plan commit that passed review. Add a case with two delivery rework rounds that expects the round-limit refusal at round 3.
+- **Affected surfaces and authority**: task 1.2, drafts Edit 2. Within the approved meaning (decision 1).
+- **Sequence impact**: none.
+
+### Decision 6 done-items field
+of: review 3 line 6
+- **Source**: review.planning, plan-faithful and solution-follows (finding 9).
+- **Assessment**: Verified. The design's file list omits `.openspec-kit/templates/`. No draft edits readiness check 4 (framework.md around line 700), and nothing makes idea.propose-sequence write the field, so the defect recurs for every later item.
+- **Disposition**: accepted.
+- **Class and reach**: substance (a new record field); meaning; change.propose. Proposed realisation:
+  - add the templates path to the file list;
+  - draft edits for readiness check 4 and the sequence item fields;
+  - idea.propose-sequence writes `done-items:`;
+  - existing sequences keep the current behaviour (all done items) until a revision adds the field.
+- **Affected surfaces and authority**: design decision 6 and file list, tasks 6.1 and 6.2, drafts. Owner approval at change.propose.
+- **Sequence impact**: none.
+
+### Task 8.1 AGENTS.md regeneration
+of: review 3 line 7
+- **Source**: review.planning, plan-faithful (finding 10).
+- **Assessment**: Verified. Task 8.1 runs `agents-block.mjs write` on the change branch, which is against requirement kit-self-governance line 16. Completion regenerates the block.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Drop the write from task 8.1.
+- **Affected surfaces and authority**: task 8.1. Approved meaning.
+- **Sequence impact**: none.
+
+### Task 2.4 new refusal
+of: review 3 line 8
+- **Source**: review.planning, plan-faithful (finding 11).
+- **Assessment**: Decision 2 says to commit the drafts and list any that could not be committed. A stop refusal goes beyond that.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. List and warn only.
+- **Affected surfaces and authority**: task 2.4. Approved meaning.
+- **Sequence impact**: none.
+
+### The model-roles layer
+of: review 3 line 9
+- **Source**: review.planning, plan-faithful (finding 12).
+- **Assessment**: The layer raises the planner role to medium so that reviews get medium. Later planner sessions for this change would also run at medium. The Execution direction does not say so.
+- **Disposition**: accepted. The design's Execution direction discloses the side effect, and the planner returns to low once task 7.1 lets the review keys carry medium.
+- **Class and reach**: fidelity; meaning (the design text); change.propose, carried with the corrections above.
+- **Affected surfaces and authority**: design Execution direction, model-roles.yaml. The owner's model direction stands.
+- **Sequence impact**: none.
+
+### Effects and sequence fit
+of: review 3 line 10
+- **Source**: review.planning, envelope-and-sequence (finding 6).
+- **Assessment**: This is open only through decision 4.
+- **Disposition**: accepted, resolved by the decision 4 correction.
+- **Class and reach**: substance; meaning.
+- **Affected surfaces and authority**: as for decision 4.
+- **Sequence impact**: none.
+
+## Owner direction
+none.
+
+## Route
+revise meaning → change.propose, the earliest layer reached (decisions 4 and 6). Coverage is bounded: the correction changes two decisions and leaves the result and framing unchanged. change.propose asks the owner to approve the two meaning changes and then carries the plan lines (task 1.2, task 8.1, task 2.4) into change.write. No live execution.
+
+## Limitations
+The trial-merge alternative was not run. It has not been checked whether review.correction-routing appears in the AGENTS.md block.
+
+## Execution stop
+
+this session's own unit prioritise was executing here at 5c6abce2d: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
