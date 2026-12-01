@@ -174,3 +174,76 @@ of: change › proposal and design at c2b3d452f
 
 ## Limitations
 The gains of decisions 2 and 5 are estimates until task 6.2 measures them; task 6.2 records an over-bound figure as it is. Task 0.1's merge of `owner-stops-by-turn` was not rehearsed, because that change has not landed.
+
+---
+
+# 5 · review · review.planning / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.planning
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the plan at 7a909d981
+purpose: the first plan review, before execution
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: plan review open: decision 4 conflicts with rule roadmap.relationship; review models and envelope need the owner; six plan fixes
+subject: proposal and design, specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: held
+of: entries 1, 4; change › tasks v1
+
+## Coverage and rigor
+Coverage new: this is the first independent review of the change's plan; no earlier plan review exists (entries 2 and 4 are self-checks; disposition 3 routed a meaning correction before any plan was reviewed). Rigor Focused: five local, reversible speed decisions in the kit's read paths; the material risks are a stale cached read, a missed session record, a changed link inventory or cleanup list, and timing bounds that may not hold on this host. Each is directly provable by an equivalence or a mechanical check; no premise is disputed enough to need Deep or Adversarial.
+reviewed commit: 7a909d981b87780bcfd98ad2ac4aa23d8dc1b364
+baseline: 7a909d981b87780bcfd98ad2ac4aa23d8dc1b364
+
+## Isolation
+Isolated for the first plan review at rigor Focused (`review.isolation`), dispatched by reviewer-dispatch: selection source the plan-reviewer role through model-roles; selected and requested pair claude-bridge/claude-opus-5-5 medium; reported pair claude-opus-5-5 (reasoning level unknown). The dispatch found the result inadmissible because the repository moved during the review (refs and worktrees: the executor of change owner-stops-by-turn was committing in its own worktree), so the steps below are recorded in context, from the isolated report at 7a909d981, with each finding re-checked by the presiding session against the files at 7a909d981. Decision: usable; format problem: the report's last item named no step (its limitations, carried into Limitations below). Containment as disclosed by reviewer-dispatch: read-only by provider configuration plus the post-check, not a sandbox. The presiding session did not execute any delivery.
+
+## Lines
+
+### objective-sound · the objective and its uniqueness
+of: idea › intent v3; change › proposal and design at 7a909d981
+- **Step and product**: objective-sound; the proposal and design at 7a909d981 against intent v3.
+- **Reference**: idea summaries; intent v3 done item 2 and its model defaults.
+- **Result**: open. Unique (item 6 of sequence v8; the I/O-seam refactor stays with coding-and-testing-standards); no aligned proposed idea. Finding (models): intent v3 says "Model defaults for this idea's changes: planning on Opus 5.5 medium, review on Fable 5.2 low, execution and worker data-gathering on Sonnet 5.5 medium … the owner reconfirms them inside the existing approval of the change's meaning". The design's "Order and models" names reviews on claude-bridge/claude-opus-5-5 medium and calls these "the kit defaults" without saying they differ from the idea's defaults, so the owner's "approve." did not knowingly choose between them. Evidence: idea.md (ideas at 5944d6ac8), the paragraph "Model defaults for this idea's changes"; design.md "Order and models". Confidence high. Smallest remedy: the owner chooses the delivery review pair (Fable 5.2 low as the idea says, or Opus 5.5 medium) and the design states it. Affected surface: design.md "Order and models" and "Execution direction".
+
+### research-settled · the research the decisions rest on
+of: research entries 4–13; change ledger entries 2–3
+- **Step and product**: research-settled; research entries 12 and 13 and the measurements of change ledger entry 2.
+- **Reference**: intent v3 open questions; the measured figures.
+- **Result**: pass. The research figures (cleanup 54 s, link scan about 10 s) were measured again and corrected rather than reused; each measure has a unit, a boundary and a source; no experiment is planned.
+
+### solution-follows · the proposal and design
+of: change › proposal, change › design at 7a909d981
+- **Step and product**: solution-follows; decisions 1–5, the Documentation section and the effect envelope.
+- **Reference**: rule `roadmap.relationship`; `templates/idea/sequence.md`; the code sites.
+- **Result**: open. Decisions 1–3 and 5 follow from measured causes and fit the code (`byId` caches by commit id only; `withPaseoCache` is re-entrant; `placeIndex` and `inventory` already skip files without their marker or name; `readItems` takes field names from the template). Finding (decision 4 against a rule): rule `roadmap.relationship`, "Status is derived, never written", says "the origin entry alone makes an item underway, and the completion entry alone makes it delivered. Write no sequence status, command or link in any planning or change route", and the template's Items paragraph says an item is delivered once the change has a completion entry. Decision 4 makes an item delivered when the change its `change:` line names is archived, and the line is written into the sequence by idea.propose-sequence; the design's Documentation section says no other document changes. Evidence: framework.md, rule `roadmap.relationship`; templates/idea/sequence.md, the Items paragraph; design.md decision 4 and Documentation; drafts/framework-edits.md. Confidence high. Smallest remedy, an owner decision: either (i) amend that rule paragraph and the template paragraph in place to allow a `change:` line only for a change that predates origin entries, or (ii) drop decision 4 and leave item 1 shown as not started, with the reason given where sequence-status prints it. Affected surface: design decision 4, Documentation, drafts, task 2.x, framework.md, the template. Finding (envelope): the envelope covers work "in this change's worktree", but task 2.3 commits in a scratch clone and `evidence/compare-outputs.sh` writes a temporary file under /tmp. Confidence medium. Smallest remedy: one envelope line allowing temporary scratch clones and files outside the worktree, removed after use, never pushed. Affected surface: design.md "Effect envelope".
+
+### done-items-reached · done item 2 and the planned proof
+of: idea › intent v3 (done item 2); change › tasks v1
+- **Step and product**: done-items-reached; tasks 1.2, 3.2, 4.2, 5.2 and 6.2.
+- **Reference**: intent v3 done item 2; rule `evidence.validate-relative-to-claim`, "Levels of claim".
+- **Result**: open. Finding: task 6.2 says command timings prove done item 2, but done item 2 asks for less elapsed time and cost per change, observed by check and owner; faster commands contribute to it and do not establish it. Confidence high. Smallest remedy: reword 6.2 so the timings are this change's contribution to done item 2, and done item 2 itself is measured across changes by the measurement report. Affected surface: tasks.md 6.2.
+
+### plan-faithful · the tasks, drafts and Execution direction
+of: change › tasks v1, change › drafts v1, change › design at 7a909d981
+- **Step and product**: plan-faithful; tasks.md, drafts/framework-edits.md, the Execution direction, evidence scripts.
+- **Reference**: proposal and design at 7a909d981; `work.task-size`.
+- **Result**: open. The tasks carry decisions 1–5 and nothing more; no delta is right; no large test is added. Findings, each a plan correction: (a) the proposal promises the link scan "under 2 s cold" and no task measures a cold run; remedy: task 5.2 evicts the scanned files from the page cache without privileges (`posix_fadvise` DONTNEED) and times one cold run. (b) the equivalence proofs take the old kit from the primary checkout's working tree without checking it equals `main`; remedy: task 0.1's proof checks the primary checkout's HEAD equals `main` and `git diff --quiet HEAD -- .openspec-kit/bin` there. (c) task 4.1's fixture ("three record files … one where two files carry the same reference") contradicts itself; remedy: four files, A with r1, B with no entry, C and D with r2, and r2 resolves to D. (d) tasks 3.1 and 4.1 describe call shapes before task 0.1's merge of owner-stops-by-turn, which edits the same files; remedy: task 0.1 confirms after the merge that `cleanupList`, `readSession(…, {reply})`, `placeIndex` and `findSessionFile` still have the shapes the tasks describe, and takes the blocked route if not. Plus the drafts gap of the decision-4 finding above if option (i) is chosen.
+
+### envelope-and-sequence · the envelope and item 6
+of: change › design (Effect envelope, Order and models); idea › sequence v8 item 6
+- **Step and product**: envelope-and-sequence.
+- **Reference**: rule `roadmap.relationship`; sequence v8 item 6.
+- **Result**: open, by the envelope finding under solution-follows. The change fits item 6; its figures were restated with the owner's "b"; item 1's line is left to a later sequence revision.
+
+## Limitations
+The isolated reviewer could run no command: it read rule `roadmap.relationship` from framework.md, did not run `follow-up list --new-idea` or `active-changes`, reproduced no timing and did not read owner-stops-by-turn's plan. The presiding session re-checked each finding against the files and the idea's model-defaults paragraph, and confirmed the primary checkout is at `main` (3e26b63ff) with no local edits under .openspec-kit/bin today; it did not reproduce timings. execute-now-or-hold was not reached: lines are open.
