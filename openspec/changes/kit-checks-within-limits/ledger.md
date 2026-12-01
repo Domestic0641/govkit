@@ -1748,3 +1748,63 @@ Times are from a loaded host. The run is against the 120 s aim for the full run,
 
 ## Verification
 pass: the command exited with no failures and every group printed ok.
+
+---
+
+# 35 · review · review.delivery / pending
+
+entry: 35
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: delivery at 204bd7ac1
+purpose: first delivery review
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: delivery passes except one open line: the full-run limit can be removed without the ratchet noticing
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: entries 14–34
+
+## Coverage and rigor
+Coverage new: the first review of the complete delivery. Rigor Focused, as every plan review of this change: kit check code and test limits across 15 files, reversible, with measured evidence; no runtime bin/lib change. Round 1 of the delivery count.
+baseline: e25cbd5f6fc6a97ccb218270b7e93c80df68254c
+reviewed commit: 204bd7ac1a3c7a563d7787c2369e44e21fd3c282
+
+## Isolation
+Isolated in review.worker: the first delivery review at Focused rigor. Selection: the reviewer role through model-roles. Selected and requested pair: claude-bridge/claude-opus-5-5 low (reviewer e92c956a). Actual pair: unknown (no independent source). Validation: one format problem, a limitations line that names no step; decision usable, with that problem as a limitation. Containment: read-only by provider configuration plus the post-check, which found the repository unchanged; not a sandbox. The presiding session did not execute the delivery.
+
+## Lines
+### review-delivery · tasks, specs and design at 204bd7ac1
+of: entries 14–34; change › tasks v4
+- **Step and product**: review-delivery, the delivered checkers, check-lib modules, check-all.mjs and test-rules.mjs at 204bd7ac1.
+- **Reference**: tasks.md, specs/repository-test-limits, design Decisions 2 and owner answer "A".
+- **Result**: pass for the tasks, the fake Paseo, the stored openspec answers, the changed-files selection and the test cases; task 2.1 took its no-change branch. The cache key uses each file's path, size and mtime, not a content hash; a disclosed realization difference with low stale risk, not material.
+
+### review-delivery · the full-run limit can be raised silently
+of: change › specs v1; entry 26
+- **Step and product**: review-delivery, `.openspec-kit/bin/check-all.mjs` and `scripts/test-rules.mjs` at 204bd7ac1.
+- **Reference**: spec requirements "The kit's check groups and full run have budgets and timeouts" and "The kit's check limits only go down".
+- **Result**: open. Claim: deleting `"run"` from check-limits.json raises the effective full-run limit from 360/720 s to 450/900 s with no failure and no `check-ratchet` finding, because check-all.mjs falls back to `LIMITS.run ?? 450` and `raisedCheckLimits` (test-rules.mjs:103) compares `run` only when both values are numbers. Evidence: read in both files by the isolated reviewer. Confidence: high. Smallest remedy: fail the run when `run` is missing, as for a missing group entry, or report `run` in `raisedCheckLimits` when the base has it and the current list does not, with one test case. Affected surface: check-all.mjs, test-rules.mjs, tests/test-rules.test.mjs.
+
+### documents-match-plan · docs/testing.md and changing-the-kit.md
+of: change › drafts v1
+- **Step and product**: documents-match-plan at 204bd7ac1.
+- **Reference**: drafts/testing-kit-checks.md, drafts/changing-the-kit.md, tasks 5.1 and 5.2.
+- **Result**: pass. The new section, rule 1 wording and the check-ratchet bullet are present; changing-the-kit.md refers to the canonical section; framework.md and the manifest are unchanged with true reasons.
+
+### outcome-evidenced · done item 5
+of: entries 9, 16, 26, 28, 34; idea › intent v1
+- **Step and product**: outcome-evidenced.
+- **Reference**: done item 5 and design Goals.
+- **Result**: pass within tested conditions. The cause is found (live paseo and openspec starts); one full run of 350.6 s passed under the earlier 600 s unit and 900 s run limits and the 10-minute rule, about 46% shorter than the estimated 655 s clean baseline. The 120 s aim is not met, with its causes reported, for the owner at acceptance. The budgets were set from that same run, so the pass does not show they are sound; under load (entry 34) four groups reported over budget. Running several agents at once was not tested.
+
+## Limitations
+The reviewer had no git and ran nothing: the evidence scripts, control runs and per-group edits in check-session.mjs and check-actions.mjs were taken from the ledger. Whether check-map.json assigns the right groups was not traced; the every-checker fallback and the full run at completion bound that risk.
