@@ -4092,3 +4092,47 @@ execution stopped at 1a47e625e (execution-stop at entry 72); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 73 · review · change.propose / pending
+
+entry: 73
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 72 for review 71 line 2; design.md and model-roles.yaml
+purpose: self-check of the meaning corrected for disposition 72, resolving the incoming line
+authority: owner: "actually, send to fable low once execution is done for the change review."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: design fidelity fix for disposition 72: the delivery review runs isolated on Fable 5.2 low; the model-roles layer follows at change.write; meaning otherwise unchanged
+subject: proposal and design
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 72; change › design
+
+## Coverage and rigor
+Bounded: one fidelity edit to design.md (Execution direction, Owner answers, a correction note), under the meaning approved at 2be181609, as disposition 72 accepted. Focused rigor: the review's pair and isolation only.
+
+## Isolation
+None: this is the proposing action's self-check.
+
+## Lines
+### incoming · owner feedback · the delivery review on Fable low
+of: review 71 line 2; disposition 72
+- **Result**: applied: the Execution direction quotes the owner's words and says the delivery review is an owner-requested isolated review on claude-bridge/claude-fable-5-2 low, replacing the in-context Opus line; Owner answers adds the answer. The model-roles.yaml part is the plan's and is applied at change.write. No owner question asked: a fidelity correction under the existing approval.
+
+### meaning-fidelity · proposal and design against the approval
+of: change › proposal; change › design
+- **Step and product**: design.md and proposal.md in the worktree on b274364da.
+- **Reference**: the approval at 2be181609 and disposition 72.
+- **Result**: pass: only the three design passages named above changed; the proposal, the decisions, the envelope and the specification impact (none) are unchanged; `openspec validate` passes.
+
+## Limitations
+Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only when the dispatch starts.

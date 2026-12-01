@@ -56,6 +56,8 @@ Owner, 2026-12-01, at the meaning stop after disposition 53 (this session, e7f66
 
 Owner, 2026-12-01, same stop: "Let's go with stable medium this time.", confirmed "Yes" when asked whether it meant Fable medium. Then: "Fable medium for planned review. Fable low for change review." Then, at change.write: "Actually, change review should happen with the planner profile, correct? So the change review can just be opus medium. That's perfectly fine." Planner's realisation: the isolated plan review runs on claude-bridge/claude-fable-5-2 medium, through this change's `model-roles.yaml` layer, whose planner and plan-reviewer defaults change.write sets to that pair (`reviewer-dispatch` takes no pair of its own). This change's first delivery review was change ledger entry 29, so its next delivery review is a correction round, reviewed in context by the presiding planner session on claude-bridge/claude-opus-5-5 medium, as the owner's words "with the planner profile" ask (rule `review.isolation`, "By rigor, once each"); no isolated delivery reviewer is started. Planning and execution pairs are unchanged.
 
+Owner, 2026-12-01, after `plan passed` at 6a127bc22, in this planner session: "actually, send to fable low once execution is done for the change review." Planner's realisation: this replaces the in-context Opus line above. The delivery review is an owner-requested isolated review (rule `review.isolation`, "When the owner asks") on claude-bridge/claude-fable-5-2 low, dispatched from this planner session with `--owner-request` and the owner's words; this change's `model-roles.yaml` layer sets the planner and plan-reviewer defaults to that pair, since `reviewer-dispatch` takes no pair of its own (disposition 72).
+
 ## Effect envelope
 
 - Editing, building, testing and recording inside the paths above, in this change's worktree on this host.
@@ -82,6 +84,7 @@ fresh isolated plan review: answered: "are we going to do a fresh reader, fresh 
 review models (plan reviews Fable medium, delivery reviews Fable low): answered: "Fable medium for planned review. Fable low for change review."
 delivery review model and place (in context in the planner session, Opus medium), replacing Fable low: answered: "Actually, change review should happen with the planner profile, correct? So the change review can just be opus medium. That's perfectly fine."
 plan review coverage effectively new: answered: "Let's do that."
+delivery review isolated on Fable 5.2 low, replacing the in-context Opus review: answered: "actually, send to fable low once execution is done for the change review."
 
 ## Self-check
 
@@ -90,3 +93,5 @@ Checked against the list in `what-solution`: (a) justified by research entries 1
 Fidelity correction (disposition 55, review 54 line 6): the file list now names `.openspec-kit/trace/` (the trace tables that quote changed text), as disposition 53 line 8 accepted under the owner's "I approve all those decisions". Nothing else in the meaning changed, and no new approval was asked: a fidelity correction is rewritten under the existing approval.
 
 Fidelity correction (disposition 59, review 58 lines 10, 13 and 15): the Context names sequence version 6, which the meaning already followed; decision 4 says its rejection concerns the kit's runtime and points to the existing overlap sentence for this change's own merge of `main`; the Execution direction names entry 29 as the first delivery review and the owner's words for the in-context delivery review; Owner answers adds the two later answers in the owner's words. Nothing else changed, and no new approval was asked: a fidelity correction is rewritten under the existing approval.
+
+Fidelity correction (disposition 72, review 71 line 2): the Execution direction and Owner answers carry the owner's newer words for the delivery review (isolated, Fable 5.2 low), replacing the in-context Opus line. Nothing else changed, and no new approval was asked: a fidelity correction is rewritten under the existing approval.
