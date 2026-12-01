@@ -1161,3 +1161,85 @@ rework, here: a simple change in its planner session. Coverage bounded. No live 
 
 ## Limitations
 Group 26 was not rerun before this disposition; the rework's run will confirm the cause.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: disposition 24; blocker 23; .openspec-kit/bin/check-session.mjs
+purpose: tests run before the delivery commit, after change.complete's recorded check failure
+authority: owner: "This is another defect . 12 characters is random . Continue"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: fixture carries Osgk-Target; check-session, check-execute, check-framework, check-actions all pass
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+With the dispatchRepo fixture's three route commits carrying `Osgk-Target: change/${name}`, the routeCommits filter of task 4.1 finds the fixture's plan commit, and check-session group 26 (the failing part blocker 23 names) passes; the other checkers covering the delivered code still pass.
+
+## Command or observation
+On the staged delivery in the worktree, in sequence: `node .openspec-kit/bin/check-session.mjs`, `node .openspec-kit/bin/check-execute.mjs`, `node .openspec-kit/bin/check-framework.mjs`, `node .openspec-kit/bin/check-actions.mjs`.
+
+## Result
+passed. check-session: exit 0, "0 problems", group 26 "ok" (203 s). check-execute: "20 case groups, 0 problems" (38 s). check-framework: exit 0, no FAIL. check-actions: "0 problems" (167 s). The correction: three fixture lines in check-session.mjs (lines ~1106, 1111, 1112), identical to main's f2527c073. The failed run is preserved in blocker 23. Entry 20's tests omitted check-session; this entry closes that gap.
+
+## Path or commit
+none
+
+## Limitation
+The project's full pre-integration check is not run here; change.complete runs it.
+
+## Verification
+pass: the failing part named by blocker 23 now passes, and the covering checkers report no problems.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: entry 24 blocker 23; .openspec-kit/bin/check-session.mjs
+purpose: apply the rework line that disposition 24 routed for blocker 23
+authority: owner: "This is another defect . 12 characters is random . Continue"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: rework of task 4.1: check-session fixture route commits carry Osgk-Target
+task: 4.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Task 4.1's routeCommits filter keeps only commits whose `Osgk-Target` names the change; the check-session dispatchRepo fixture now writes that trailer on its `plan written`, `plan passed` and `tasks done` commits, as real route commits do, so the fixture matches the delivered contract.
+
+## Command or observation
+Edited the three fixture lines in `.openspec-kit/bin/check-session.mjs`; `diff` against main's f2527c073 shows the file identical. Ran the checkers recorded in entry 25.
+
+## Result
+passed: check-session group 26 "ok", 0 problems; check-execute 20 groups, 0 problems; check-framework and check-actions clean (entry 25). The failed run is blocker 23's.
+
+## Path or commit
+none
+
+## Limitation
+The full pre-integration check is change.complete's.
+
+## Verification
+pass: the line's realization (three fixture trailers, four checkers rerun, a tests entry) is complete and the failing group passes.
