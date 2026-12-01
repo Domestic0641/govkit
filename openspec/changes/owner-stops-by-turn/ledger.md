@@ -1584,3 +1584,44 @@ Failures outside the framework unit are unknown until the changed-files run.
 
 ## Verification
 Not verified: the framework checker fails on the card-weight budget.
+
+---
+
+# 31 · review disposition · review.dispose / pending
+
+entry: 31
+kind: review disposition
+record: change-ledger
+change: owner-stops-by-turn
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: change-ledger entries 29 and 30 (blocker and blocked evidence, task 10.1); card-weight.md; design.md
+purpose: decide what the card-weight blocker on task 10.1 needs and route it
+authority: the Owner direction section of this entry
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: Blocker accepted: the owner must choose between raising four card-weight limits and shortening the new text; routed to change.propose, bounded
+of: blocker 29; blocker 30
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+### Blocker 29 and evidence entry 30 (task 10.1)
+of: blocker 29; evidence 30
+- **Source**: change.execute, blocked route: the framework checker's budget unit fails after Edits 1 to 15 and 19 to 21 are applied.
+- **Assessment**: Verified in the records: the edits are applied as drafted, every other proof of 10.1 passes, and four card figures exceed their limits (idea.intent 41740 over 41000, idea.propose-sequence 44734 over 44000, change.execute 76955 over 76000, the reference small change in full 654557 over 653000). The cause is the added owner.authority text. The plan names no budget raise, and card-weight.md says the budget changes only through a governed change the owner approves; earlier raises were the owner's choice. Two ways out exist: raise the four limits in card-weight.md and bin/lib/budget.mjs (about 42,000, 45,000, 77,000 and 655,000), or shorten Edits 1 and 2 by about 1 KB. Both change what the owner approved (the budget's meaning, or the approved wording), so neither is execution's to take.
+- **Disposition**: accepted. It is a concrete current consequence: the proof of 10.1 cannot pass and the delivery cannot finish.
+- **Class and reach**: substance; meaning; change.propose, which asks the owner. Recommendation to bring: raise the limits, since the text is the substance of the change and the earlier raises used the same method.
+- **Affected surfaces and authority**: design.md (effect envelope gains the card-weight file and budget.mjs if raised), tasks.md (a task for the raise, or changed drafts), .openspec-kit/docs/card-weight.md, .openspec-kit/bin/lib/budget.mjs, drafts/framework-edits.md (if shortened). Authority: the owner's approval at change.propose.
+- **Sequence impact**: none. Item scope and order are unchanged.
+
+## Owner direction
+none
+
+## Route
+revise meaning, to change.propose, coverage bounded: the objective and the approved behaviour hold; only the budget choice is new. Tasks 1.1 to 10.0 and 10.2 stay ticked and proved; 10.1, 10.3 and 10.4 remain. No other open lines wait.
+
+## Limitations
+Not run: the changed-files check (task 10.4). Whether other cards sit near their limits was not measured beyond the four reported.
