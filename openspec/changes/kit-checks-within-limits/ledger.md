@@ -660,3 +660,69 @@ execution stopped at 6284e459d (execution-stop at entry 11); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 12 · review · change.write / pending
+
+entry: 12
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: change.write
+route: plan written
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: proposal and design at b4434b39f, disposition 11, tasks at e25cbd5f6
+purpose: rewrite the plan for the revised meaning
+authority: none needed
+base: 016e676956c37e2c4b53c109585365cf5139cda4
+summary: tasks rewritten: fake Paseo and stored openspec answers first, git batching conditional
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: held
+of: change › tasks v3; blocker 10; disposition 11
+
+## Coverage and rigor
+Coverage bounded: disposition 11 changed the meaning in design Decision 2 only (live Paseo and openspec starts first, git batching conditional). The spec delta and the drafts are unaffected; tasks.md and the design's Execution direction are rewritten. Rigor Focused. Round 1 of a new count, after owner direction in disposition 11.
+baseline: b4434b39fe52097878c1b7b13ef5871c0c1dd394
+reviewed commit: b4434b39fe52097878c1b7b13ef5871c0c1dd394
+
+## Isolation
+none (a self-check).
+
+## Lines
+### Incoming · disposition 11 meaning revision
+of: blocker 10; disposition 11
+- **Step and product**: tasks.md, design.md Execution direction.
+- **Reference**: proposal and design at b4434b39f.
+- **Result**: corrected. New task 1.2 (fake Paseo, test-only, proof `evidence/no-live-paseo.sh`) and task 1.3 (stored openspec answers for read-only subcommands, real CLI for archive and validate, proof `evidence/openspec-memo.sh`). Git batching task 2.1 becomes conditional, keeping every reviewed proof command, run only when git is above 25% of a profiled group's child-process time. Task 1.1 marked as already carried out (entry 9). Run budget recounted, about 25 min. Attempt 2: the first numbering moved proofs between task numbers, which readiness check 6b refused; numbers 2.1 and 3.4 restored and the `HOME` check restored in task 3.1.
+
+### Incoming · lines of disposition 6 (done item 5, A, B, C, D)
+of: review 5 lines 4–8; disposition 6
+- **Step and product**: tasks 2.1, 3.1, 4.1, 6.1, header.
+- **Reference**: disposition 6.
+- **Result**: corrected. Already applied at e25cbd5f6 and carried into the rewrite: immutable-id cache and read-after-write proof in task 2.1, session-reads proof in task 3.1, selection cases in task 4.1, limits report in task 6.1, budget recounted. Attempt 1.
+
+### plan-documentation · drafts
+of: change › drafts v1
+- **Step and product**: `drafts/testing-kit-checks.md`, `drafts/changing-the-kit.md`.
+- **Reference**: design Decision 1 and 3.
+- **Result**: pass. They describe the changed-files run and limits, which the revision does not touch.
+
+### review-plan-fidelity · whole plan after the edits
+of: change › tasks v3; change › specs v1; change › drafts v1
+- **Step and product**: list items (a)–(e), working tree on b4434b39f.
+- **Reference**: proposal and design at b4434b39f; intent v1.
+- **Result**: pass. Tasks follow Decision 2 (a)–(d) in cost order; no task changes `bin/lib/` except conditionally under (d).
+
+### meaning-still-holds · approved meaning
+of: change › design v2
+- **Step and product**: meaning-still-holds.
+- **Reference**: design Decisions 1–5.
+- **Result**: pass.
+
+## Limitations
+How far the times fall is not known until tasks 1.3 and 3.3 run. The openspec cache key (arguments, folder, hash of `openspec/`) is assumed to cover every input of the read-only subcommands; task 1.3's proof checks it for `list` only.

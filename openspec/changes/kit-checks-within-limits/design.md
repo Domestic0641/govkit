@@ -24,7 +24,9 @@ Documentation result: `docs/testing.md` gains the checkers' limits and the `--ch
 
 ## Execution direction
 
-none
+Owner's words (change ledger entry 11): "With the Passio session tool, we fixed that by not avoiding using the CLI.  I approve that both all the corrections." and, choosing option (a), "A".
+
+Realization: the checks avoid the live Paseo CLI through the fake Paseo or test-folder agent files; the kit's runtime is not changed (tasks 2.1 and 3.4).
 
 ## Effect envelope
 
