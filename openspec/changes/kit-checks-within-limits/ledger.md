@@ -903,7 +903,7 @@ source: task 1.3 of tasks.md, its proof and the delivered work
 purpose: record task 1.3 as done, with its verification
 authority: none needed
 base: e14f567d3c7657f7f0774fa54dad80b3d018be72
-summary: task 1.3 done: A repeated read-only `openspec` call in a check is answered from stored results kept for the run, with the real CLI for 
+summary: task 1.3 done: A repeated read-only `openspec` call in a check is answered from stored results kept for the run, with the real CLI for
 task: 1.3
 outcome: done
 
@@ -1528,3 +1528,63 @@ execution stopped at f984cc89d (execution-stop at entry 30); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 31 · review · change.write / pending
+
+entry: 31
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: change.write
+route: plan written
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: disposition 30, tasks at 215119257
+purpose: apply the task 2.1 trigger correction
+authority: Ok and I noticed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 2.1 trigger corrected to the batchable share; no-change branch applies
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: held
+of: change › tasks v4; disposition 30
+
+## Coverage and rigor
+Coverage bounded: disposition 30 changes task 2.1's trigger only. Rigor Verification: a one-sentence trigger correction whose result entry 17 already measured. Round 4 of the count that disposition 30 continued past the limit.
+baseline: 76d97643be48cb91320faed010c094c4ce1fca11
+reviewed commit: 215119257e3ad324bd932f57ec0a9801d6ce1c62
+
+## Isolation
+none (a self-check).
+
+## Lines
+### Incoming · Blocker 29 and evidence 17 · task 2.1 proof unreachable
+of: blocker 29; evidence 17; disposition 30
+- **Step and product**: task 2.1 in tasks.md; the Execution direction in design.md.
+- **Reference**: disposition 30's realization.
+- **Result**: corrected (applied). The trigger now counts only the batchable object reads, and the task notes that entry 17 shows the no-change branch applies. Every proof item is kept. Attempt 1.
+
+### Incoming · lines of disposition 6
+of: review 5 lines 4–8; disposition 6
+- **Step and product**: tasks.
+- **Reference**: disposition 6.
+- **Result**: pass. Already applied (entry 12) and delivered.
+
+### review-plan-fidelity · plan
+of: change › tasks v4
+- **Step and product**: list (a)–(e).
+- **Reference**: design Decision 2 (d).
+- **Result**: pass.
+
+### meaning-still-holds · meaning
+of: change › design v2
+- **Step and product**: meaning-still-holds.
+- **Reference**: Decision 2 (d).
+- **Result**: pass.
+
+## Limitations
+The batchable share is measured on one group (complete:22).
