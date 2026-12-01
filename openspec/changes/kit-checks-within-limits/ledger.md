@@ -180,3 +180,98 @@ of: change › design v1
 
 ## Limitations
 No measurement was taken while planning. The hot call sites are named by task 1.1 at execution. Plan readiness check 4 requires every done item of the idea to be named by a task, even those that belong to other sequence items. Task 6.2 meets it honestly; the check itself is a kit defect, noted as a follow-up.
+
+---
+
+# 5 · review · review.planning / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.planning
+route: findings
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: the chain at plan commit 50f5f3a18
+purpose: independent review of the whole plan before execution
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: four open findings: run-long git cache vs kit writes, task 3.1 proof, selection fidelity and cases, run budget; plus done item 5 proof against existing limits
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: open
+of: change › tasks v1
+
+## Coverage and rigor
+Coverage new, rigor Focused. This is the first plan review of this change; no plan had been reviewed before, so there is no baseline. The card shows "bounded" from disposition entry 3, but that disposition corrected the meaning before any plan existed. The rigor is Focused because the change touches kit runtime code that every project installs (`bin/lib/`), where behaviour must be preserved, and it changes the checks' own runner. It is reversible and needs no external effects. Round 1 of a new count.
+baseline: 50f5f3a187a074c2930b20f2a0ccc6fee438dbe9 (the plan commit; no earlier plan review)
+reviewed commit: 50f5f3a187a074c2930b20f2a0ccc6fee438dbe9
+
+## Isolation
+Isolated in review.worker: reviewer 2592a8ca, pair claude-bridge/claude-opus-5-5 low, selected and requested through model-roles; the actual pair is unknown. reviewer-dispatch marked the result inadmissible because the repository's worktree list changed during the review (7 worktrees now; another session's work, not the reviewer's: its tools cannot write). There was one format problem: a closing "limitations" line named no step. Decision: usable as input, not as an isolated result. Every line below was re-checked here in context against the plan commit, so this review is recorded as in context from the isolated report at 50f5f3a18. The presiding session wrote the plan, so these lines are the planner checking its own plan, informed by the reviewer's report.
+
+## Lines
+### objective-sound · uniqueness and done items
+of: idea › intent v1
+- **Step and product**: objective-sound, at 50f5f3a18.
+- **Reference**: intent v1; idea summaries; active changes.
+- **Result**: pass. Checked here, since the reviewer had no git: the idea summaries and active changes were read at change.propose (design Decision 5), and no proposed idea aligns.
+
+### research-settled · the cause and the limits
+of: research entries 1–16; ledger entries 2–3
+- **Step and product**: research-settled.
+- **Reference**: archived 2026-11-28 evidence; research unit osgk-slow-tests.
+- **Result**: pass. The evidence is dated; task 1.1 refreshes it.
+
+### solution-follows · proposal and design
+of: change › proposal v1; change › design v1
+- **Step and product**: solution-follows; the proposal and design are unchanged since 545557c18 except the Execution direction section ("changed since approval: true" is that section, which readiness check 2 allows).
+- **Reference**: intent, research.
+- **Result**: pass.
+
+### done-items-reached · done item 5 proof
+of: change › tasks v1
+- **Step and product**: tasks 4.2 and 6.1.
+- **Reference**: done item 5 "meet the kit's existing limits".
+- **Result**: open. Claim: task 6.1 proves passing within limits that task 4.2 set from the same measurements, which is close to self-fulfilling. Evidence: tasks 4.2 and 6.1. Confidence: medium. Smallest remedy: task 6.1's evidence also states the result against the existing limits (check-all's 600 s per unit and 900 s per run, and the 10-minute run rule in docs/testing.md), and the full run's wall time against the 120 s aim. Affected surface: task 6.1.
+
+### plan-faithful · A: run-long git cache against the kit's own writes
+of: change › tasks v1
+- **Step and product**: task 2.1.
+- **Reference**: design Decision 2 ("command behaviour stays the same").
+- **Result**: open. Claim: task 2.1 caches ref lookups and reads for a whole run. `git-store.mjs` writes refs within a run, with compare-and-swap retries (`update-ref … expected` near lines 345 and 405), and callers read `HEAD:<path>` after committing, so a ref cache could return stale values or defeat the retries. Confidence: high (verified at git-store.mjs:340–347). Smallest remedy: cache only by immutable object id (`<sha>` or `<sha>:<path>`), resolve refs and HEAD fresh on every call, and add a proof case where a read after a kit write in the same process sees the new value. Affected surface: task 2.1.
+
+### plan-faithful · B: task 3.1 proof does not show the edit
+of: change › tasks v1
+- **Step and product**: task 3.1.
+- **Reference**: design Decision 2 (fixture session folder).
+- **Result**: open. Claim: `check-session.mjs` already sets `PI_CODING_AGENT_SESSION_DIR` 24 times, so the grep passes before any edit. Confidence: high (counted). Smallest remedy: task 1.1 names the groups that still read the real `~/.pi` (one counted run already logs it if the counter also records the resolved session folder; otherwise the `HOME`-empty comparison inside task 1.1), and task 3.1's proof names those groups and shows they no longer read it. Drop the separate `HOME` rerun in 3.1. Affected surface: tasks 1.1 and 3.1.
+
+### plan-faithful · C: selection fidelity and missing cases
+of: change › specs v1; change › tasks v1
+- **Step and product**: spec requirement "A changed-files run selects the covering check groups", design Decision 1, and task 4.1.
+- **Reference**: design Decision 1.
+- **Result**: open. Claim 1: Decision 1 says that an unmapped file "runs its whole checker", but the spec says every checker. An unmapped file has no owning checker, so "every checker" is the faithful, safe reading, but it is not recorded as a realization. Claim 2: task 4.1's proof leaves out a change to the map, a change to the limits list, and the "says so" message for nothing to check. Confidence: high. Smallest remedy: record the realization in tasks.md, and add the three cases to `evidence/changed-selection.sh`. Affected surface: task 4.1 and the tasks header.
+
+### plan-faithful · D: run budget undercounted
+of: change › tasks v1
+- **Step and product**: tasks.md header.
+- **Reference**: docs/testing.md interim rule 4.
+- **Result**: open. Claim: the 28-minute estimate leaves out these runs: task 2.1's counted run, task 3.1's rerun, task 3.4's control runs and task 4.3's test run. It also does not allow for slowdown from the git wrapper. Confidence: medium. Smallest remedy: recount per run. Remove the 3.1 rerun (finding B). Fold 2.1's counted run into its full run by running that full run under the counter. Limit control runs to the changed groups only. State the result, and if it is over 30 minutes, say so so the owner can be asked. Affected surface: the tasks.md header and tasks 2.1, 3.1 and 3.4.
+
+### plan-faithful · the rest
+of: change › specs v1; change › drafts v1; change › design v1
+- **Step and product**: (b), (g), (h), (j) and (k).
+- **Reference**: design; docs.one-owner.
+- **Result**: pass. The reviewer noted that the spec requires the owner's yes for a raise while the static check simply fails. This matches the existing `tests/` ratchet, where the owner's yes is recorded in the change and the check fails until the base moves. Not a finding.
+
+### envelope-and-sequence · effects and sequence fit
+of: change › design v1; change › tasks v1
+- **Step and product**: envelope-and-sequence.
+- **Reference**: Effect envelope; sequence version 2, item 2.
+- **Result**: pass.
+
+## Limitations
+The isolated result was inadmissible because the worktree list changed during the review. Its lines were re-checked here instead, so this plan review is not independent of the planner. No runs were made.
