@@ -247,3 +247,81 @@ of: change › design (Effect envelope, Order and models); idea › sequence v8 
 
 ## Limitations
 The isolated reviewer could run no command: it read rule `roadmap.relationship` from framework.md, did not run `follow-up list --new-idea` or `active-changes`, reproduced no timing and did not read owner-stops-by-turn's plan. The presiding session re-checked each finding against the files and the idea's model-defaults paragraph, and confirmed the primary checkout is at `main` (3e26b63ff) with no local edits under .openspec-kit/bin today; it did not reproduce timings. execute-now-or-hold was not reached: lines are open.
+
+---
+
+# 6 · review disposition · review.dispose / pending
+
+entry: 6
+kind: review disposition
+record: change-ledger
+change: fast-state-commands
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 5 lines 1, 3-6; design, tasks and rule roadmap.relationship at e743f879e
+purpose: dispose the first plan review's findings
+authority: the Owner direction section of this entry
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: accepted: decision 4 conflicts with roadmap.relationship, review pair and envelope go to the owner at change.propose; plan fixes then at change.write
+of: review 5 lines 1, 3, 4, 5, 6
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### review 5 line 1 · objective-sound · review models
+of: review 5 line 1
+- **Source**: review.planning, objective-sound (isolated report, re-checked in context).
+- **Assessment**: Verified: intent v3's paragraph "Model defaults for this idea's changes" sets review on Fable 5.2 low and says the owner reconfirms the defaults inside the meaning approval; design "Order and models" names Opus 5.5 medium as "the kit defaults" without naming the difference. The first plan review already ran on Opus 5.5 medium; what remains open is the delivery review's pair. Changes design "Order and models" and "Execution direction"; no proof or behaviour.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose: the owner chooses the delivery review pair and the design states it, with the difference from the idea's default named.
+- **Affected surfaces and authority**: design.md "Order and models", "Execution direction"; the owner's approval at change.propose.
+- **Sequence impact**: none.
+
+### review 5 line 3 · solution-follows · decision 4 against rule roadmap.relationship; the effect envelope
+of: review 5 line 3
+- **Source**: review.planning, solution-follows.
+- **Assessment**: Verified against framework.md, rule `roadmap.relationship` ("the completion entry alone makes it delivered. Write no sequence status, command or link in any planning or change route") and templates/idea/sequence.md (Items paragraph). Decision 4 contradicts both, and the design's Documentation section names neither. Two credible remedies change protected meaning: (i) amend the rule paragraph and the template paragraph in place, allowing a `change:` line only for a change that predates origin entries, and draft those edits; (ii) drop decision 4, so item 1 keeps showing not started and sequence version 7's added promise that item 1 shows delivered is not met by this change. Envelope part verified: task 2.3 commits in a scratch clone and compare-outputs.sh writes a temporary file under /tmp, both outside "in this change's worktree". Remedy: one envelope line allowing temporary scratch clones and files outside the worktree, removed after use, never pushed.
+- **Disposition**: accepted, both parts.
+- **Class and reach**: substance; meaning; change.propose: the owner chooses (i) or (ii); the envelope line is added with the same approval.
+- **Affected surfaces and authority**: design.md decision 4, Documentation, Effect envelope; proposal.md What Changes (the item line); then drafts/framework-edits.md and tasks 2.1–2.3 at change.write; framework.md rule `roadmap.relationship`; templates/idea/sequence.md. The owner's approval at change.propose.
+- **Sequence impact**: the current item's result: under (ii) item 6 no longer delivers "item 1 shown as delivered" (sequence version 7's addition), which then needs a sequence revision through idea.propose-sequence; under (i) none beyond the one-line sequence revision decision 4 already names.
+
+### review 5 line 4 · done-items-reached · done item 2 wording
+of: review 5 line 4
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified: task 6.2 states the command timings prove done item 2, a higher-level claim (time and cost per change). The remedy rewords the claim; no proof input is removed.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write: task 6.2 names the timings as this change's contribution to done item 2, with done item 2 itself measured across changes by the measurement report.
+- **Affected surfaces and authority**: tasks.md 6.2; the existing approval.
+- **Sequence impact**: none.
+
+### review 5 line 5 · plan-faithful · four plan corrections
+of: review 5 line 5
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Each verified in tasks.md and evidence/compare-outputs.sh at 7a909d981: (a) no task measures the promised cold link-scan time; (b) the old kit is taken from the primary checkout without a check that it equals `main`; (c) task 4.1's fixture contradicts itself; (d) tasks 3.1 and 4.1 describe call shapes before the merge of owner-stops-by-turn. Each adds proof or precision; none removes a proof input.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write, with the realisations the review line gives: (a) task 5.2 evicts the scanned files with `posix_fadvise` DONTNEED and times one cold run; (b) task 0.1 checks the primary checkout's HEAD equals `main` with no edits under .openspec-kit/bin; (c) four files A (r1), B (none), C and D (r2), r2 resolving to D; (d) task 0.1 confirms the named functions' shapes after the merge, blocked route if not.
+- **Affected surfaces and authority**: tasks.md 0.1, 4.1, 5.2; the existing approval.
+- **Sequence impact**: none.
+
+### review 5 line 6 · envelope-and-sequence
+of: review 5 line 6
+- **Source**: review.planning, envelope-and-sequence.
+- **Assessment**: The same envelope finding as line 3; no separate correction.
+- **Disposition**: accepted, as part of line 3.
+- **Class and reach**: substance; meaning; change.propose.
+- **Affected surfaces and authority**: as line 3.
+- **Sequence impact**: as line 3.
+
+## Owner direction
+none
+
+## Route
+revise meaning, to change.propose: lines 1, 3 and 6 change protected meaning (the review pair, decision 4 against an existing rule, the effect envelope), and the owner decides them in one request there. Coverage bounded: the corrections change one decision, one section and one envelope line, not the result or its framing. No live execution: the plan has not passed. Lines 4 and 5 wait in review entry 5, addressed to change.write, which runs after the meaning is approved again.
+
+## Limitations
+Timings were not reproduced; the merge of owner-stops-by-turn was not rehearsed (it has not landed).
