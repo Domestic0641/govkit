@@ -603,3 +603,60 @@ A plan correction by `review.dispose` and `change.write`, which the owner approv
 
 ## Remaining work
 All of tasks 1.1 (not ticked: baseline wall is an estimate, the real-`~/.pi` list is replaced by the profile) to 6.2 are open and unticked. Delivered work: only files under this change's `evidence/`.
+
+---
+
+# 11 · review disposition · review.dispose / pending
+
+entry: 11
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: blocker 10, evidence 9, check-complete.mjs
+purpose: dispose of the execution blocker at the round limit
+authority: owner: "With the Passio session tool, we fixed that by not avoiding using the CLI.  I approve that both all the corrections."
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: accepted: real cost is live paseo and openspec calls, not git; meaning to be revised
+of: blocker 10
+reach: meaning
+coverage: bounded
+round: 3 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "Record this as another defect please ." (--continue).
+Round 3 of the count opened by the first review (entry 2). The limit was reached, and this action stopped for the owner. The owner's decision: continue. The owner first answered "I approve that both all the corrections" (both decisions: another round, and stored openspec answers in the checks). After the kit's round-limit refusal, the owner answered "Record this as another defect please ." and "A" (Paseo option (a)), which was taken as the continue. The kit defect is follow-up 2026-12-01-round-limit-continue-needs-second-ask.
+
+## Lines
+### Blocker 10: measured cause differs from the plan's
+of: blocker 10; evidence 9
+- **Source**: change.execute, step plan-executable, after task 1.1 and before any edit.
+- **Assessment**: Verified. `evidence/profile.json` and `baseline.json` show git calls at 5–10% of the slow groups' time. Real `paseo ls`/`inspect` calls take 25–45%, and real `openspec` process starts about 35%. `check-complete.mjs` line 4 says it uses a fake Paseo, but nowhere sets `OSGK_PASEO_CLI`; it is the only mention in that file. So the tests query the owner's real Paseo daemon, which is a containment defect (read-only commands, no data changed). The approved Decision 2 (batching git reads as the main fix) rests on a cause the fresh measurement contradicts. Tasks 3.2, 4.1–4.3, 5.1–5.2 and 6.2 do not depend on the cause.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose. The realization the owner approved:
+  1. Tests only (owner's option "A"): every check group that reaches Paseo uses the fake Paseo, or test-folder agent files in the manner of `openAgentsIn` in `session-adapter.mjs`, rather than the live CLI. The kit's own runtime behaviour does not change.
+  2. Repeated `openspec` starts in the checks are answered from stored results, except in groups that test openspec's real output, which the plan names.
+  3. Git batching is dropped unless a git hotspot still matters after items 1 and 2.
+  4. The rest is kept.
+  5. The 120 s aim stays as a target, and the report explains any miss.
+- **Affected surfaces and authority**: proposal.md, design.md (Decision 2, the file list, the risks), the spec delta (to recheck), and tasks 1.1–3.4, 4.2 and 6.1. Authority: the owner's "I approve that both all the corrections". Change.propose confirms the rewritten meaning.
+- **Sequence impact**: none. Item 2 keeps its result and scope.
+
+## Owner direction
+"With the Passio session tool, we fixed that by not avoiding using the CLI.  I approve that both all the corrections." (owner message after the round-limit stop). Then, after the round-limit refusal: "Record this as another defect please ." and "A" (option (a): avoid the live Paseo CLI in tests only, with no change to the kit's runtime).
+
+## Route
+revise meaning → change.propose. The executor's run ended with its blocked return, so execution-stop closes what is left. Coverage bounded. No other lines are open.
+
+## Limitations
+Only four groups were profiled; check-execute and check-interface were counted for git calls only.
+
+## Execution stop
+
+execution stopped at 6284e459d (execution-stop at entry 11); stopped units: none; sessions closed: f76a5b6a-ca85-41db-8994-c6ebf13ce497 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
