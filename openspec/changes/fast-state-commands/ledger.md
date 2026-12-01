@@ -606,3 +606,81 @@ of: change › proposal and design at 71c792956
 
 ## Limitations
 none beyond entry 8's.
+
+---
+
+# 12 · review · review.planning / pending
+
+entry: 12
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.planning
+route: hold
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: plan commit 4c790c3dc; disposition 10; entry 11; drafts Edit 2; task 2.2; framework.md rule roadmap.relationship
+purpose: recheck the bounded plan correction before execution
+authority: the meaning approved at 71c792956: "2) opus low for planning, opus medium for review, sonnet medium for execution", "3) i)", "4) approve."
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: corrected plan passes; held until owner-stops-by-turn lands on main (recorded dependency)
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: held
+of: entry 11
+
+## Coverage and rigor
+Bounded (set by disposition 10): one fidelity correction, Edit 2's second replaced sentence and task 2.2's added grep. Verification rigor: the change is narrow, directly provable by grep, and leaves the approved meaning unchanged. Only the checks the correction touches are repeated; entry 9's other lines stand.
+reviewed commit: 4c790c3dc43dd026bc62426550b4add9140bd87b
+baseline: 4c790c3dc43dd026bc62426550b4add9140bd87b
+
+## Isolation
+In context, by the planner session (a correction round, rule review.isolation). This is the planner checking its own plan.
+
+## Lines
+### objective-sound · intent unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound, at 4c790c3dc.
+- **Reference**: entry 9's line.
+- **Result**: pass: the correction does not touch it; entry 9's result stands.
+
+### research-settled · unchanged
+of: idea › intent v3
+- **Step and product**: research-settled.
+- **Reference**: entry 9's line.
+- **Result**: pass: not touched.
+
+### solution-follows · proposal and design unchanged
+of: change › proposal and design at 71c792956
+- **Step and product**: solution-follows; the chain shows proposal.md and design.md unchanged since 71c792956.
+- **Reference**: approval commit.
+- **Result**: pass.
+
+### done-items-reached · task 2.2 proof
+of: change › tasks v4
+- **Step and product**: done-items-reached; task 2.2 gains one grep, none removed.
+- **Reference**: entry 9; intent done items.
+- **Result**: pass.
+
+### plan-faithful · Edit 2 and task 2.2
+of: change › drafts v4; change › tasks v4
+- **Step and product**: plan-faithful, at 4c790c3dc.
+- **Reference**: decision 4 (amend the paragraph "Status is derived, never written" in place); framework.md line 2516.
+- **Result**: pass: Edit 2 now replaces both sentences of the paragraph that conflict with the `change:` line; the second replaced sentence occurs once in framework.md and nowhere else live (only in archived change material and `reference/framework-before-m3.md`); the drafted text contains the string task 2.2 greps for, so the proof passes once Edit 2 is applied. Execution direction unchanged and still quotes the owner. Review 9 line 5 resolved by entry 11.
+
+### envelope-and-sequence · unchanged
+of: change › design at 71c792956
+- **Step and product**: envelope-and-sequence.
+- **Reference**: entry 9; rule roadmap.relationship.
+- **Result**: pass: no new effect; the sequence fit is unchanged.
+
+### execute-now-or-hold · hold
+of: entries 7–11
+- **Step and product**: execute-now-or-hold.
+- **Reference**: design "Order and models" and task 0.1: execution starts only once change owner-stops-by-turn has landed on main.
+- **Result**: pass: hold. The meaning approval covers execution, but the recorded dependency is unmet (owner-stops-by-turn is blocked at task 10.1). Re-enter review.planning for `plan passed` once it lands; the plan does not need another check while it stays unchanged.
+
+## Limitations
+none beyond entry 9's.
