@@ -50,7 +50,7 @@ A target's lineage includes the changes its idea produced: a planner session of 
 
 Three insertions, nothing else changed.
 
-(a) In idea.propose-sequence, after the sentence `   - **Keep each item short:** enough to understand what it will do, never its proposal, requirements, design or tasks.`, insert: `Give each item a \`done-items:\` line naming, by number, the intent's done items that this item delivers.`
+(a) In idea.propose-sequence, after the sentence `   - **Keep each item short:** enough to understand what it will do, never its proposal, requirements, design or tasks.`, insert: `Give each item a \`done-items:\` line: the intent's done items it delivers, by number.` (As applied by task 1.4; disposition 78 line 2 set this draft to the applied wording.)
 
 (b) In the record description "Sequence entry." (the paragraph that starts `Sequence entry. Written only when the work is a sequence`), after the sentence that ends `the primary real-use scenario that will show the result works.`, insert: `Its \`done-items:\` line names the intent's done items the item delivers; plan readiness for the item's change asks only for those, and an item without the line asks for all of them.`
 
@@ -66,17 +66,19 @@ Each edit names the exact text it replaces in `.openspec-kit/framework.md` (or t
 
 ## Edit 12 · the principle, once each in three existing places
 
+As applied by task 12.6. The executor shortened (a), (b) and (c) to keep the cards within their byte limits; the meaning is unchanged, and disposition 78 line 2 set this draft to the applied wording.
+
 (a) Rule `owner.authority`, paragraph "Only the owner's decision is authority". After its list (the item `- the fact that an action was invoked.`), add one line, directly under the list:
 
-The kit checks only that the owner took a turn, never what the owner wrote: what the owner's words mean is the agent's judgment, recorded in the entry.
+The kit checks only that the owner took a turn, never what they wrote; what their words mean is your judgment, recorded in the entry.
 
 (b) Topic `record-header`, paragraph "The command writes it." Append:
 
-What a command measures or writes (commits, counts, times, owner turns, sessions) it writes itself, and no template asks an agent for it.
+A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it.
 
 (c) Rule `docs.one-owner`, paragraph "One maintained source." Append:
 
-Before changing such content, find every other place that states it, in the documents and in the code that enforces it, and make each a link to the source, a copy that names it, or remove it.
+Before changing such content, find every other place that states it, in documents and code, and make each a link, a copy that names the source, or remove it.
 
 ## Edit 13 · rule `review.correction-routing`, the owner of the round
 
@@ -177,3 +179,25 @@ Where the trace check (`node .openspec-kit/bin/check-all.mjs framework`) names a
 ## Edit 19 · nothing else
 
 After Edits 12 to 18, no other place in `framework.md` states the round count, its limit, the authority quote, or asks an agent for the round, the reviewed commit or the baseline. Task 12.6 proves it with the greps it names, including `grep -ci "round number" .openspec-kit/framework.md`, which prints 0 (today it finds five lines: 1337, 3597, 3645, 3647 and 5162, removed by Edits 15 (f), 16 (c), 15 (h), 16 (c) and 15 (c)).
+
+## Edits 20 to 22 · after disposition 78
+
+## Edit 20 · the worked examples and a code comment no longer show a typed round
+
+Each sentence below is removed with the one space before it; nothing else on its line changes.
+- `.openspec-kit/templates/examples/change-ledger-run.md`, lines with `Reviewed:` near lines 54, 97 and 324: the sentence `Round 1.`
+- `.openspec-kit/templates/examples/change-ledger/review.md`, near line 27: the sentence `Round 1.`
+- `.openspec-kit/templates/examples/idea-ledger/review.md` near line 25 and `.openspec-kit/templates/examples/idea-ledger-run.md` near line 32: the sentence `Round 1: the round came back complete, so no corrected line and no second round.`
+- `.openspec-kit/templates/examples/correction-run.md`, near line 158: the sentence `Round 1 of the count entry 9 opened.`
+
+`.openspec-kit/templates/examples/timeline.md`, near line 38: replace `(coverage: new or bounded, the round count)` with `(coverage: new or bounded)`.
+
+`.openspec-kit/bin/action.mjs`, the comment above the change dispose route (near line 376): replace `disposeCheck (no-disposition, reach-mismatch,` with `disposeCheck (no-disposition,`.
+
+## Edit 21 · command `record-header`, when it writes the commit lines
+
+In the command's paragraph "In a session." (`.openspec-kit/framework.md`), replace `For a review entry of \`review.planning\` or \`review.delivery\` it writes the \`reviewed commit:\` and \`baseline:\` lines at the end of the body's Coverage and rigor section,` with `For a review entry of \`review.planning\` or \`review.delivery\` written with its body (\`--body-file\`), it writes the \`reviewed commit:\` and \`baseline:\` lines at the end of the body's Coverage and rigor section,`. At the end of the same sentence (after `replacing any such lines the body has.`), append: `Without the body, or without that section, it writes neither and says so.`
+
+## Edit 22 · `.openspec-kit/docs/card-weight.md`, the raise is the owner's
+
+In the paragraph above the limits table, replace `; this is a proposal for the owner to confirm at review.` with `, by the owner's choice.`

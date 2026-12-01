@@ -4669,3 +4669,100 @@ of: change › proposal; change › design
 
 ## Limitations
 None.
+
+---
+
+# 80 · review · change.write / pending
+
+entry: 80
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 78; design.md at 4005282db; tasks.md, drafts/framework-edits.md; the code the new tasks name
+purpose: self-check of the plan corrected for disposition 78
+authority: owner: "A" (keep the raised card limits); the meaning approved at 2be181609
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: plan corrected for disposition 78: group 13 (tasks 13.1 to 13.9) and drafts Edits 12 and 7 (a) as applied, Edits 20 to 22; Execution direction carries entry 78
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 78; change › tasks; change › drafts
+
+## Coverage and rigor
+Bounded: a new task group 13, drafts Edits 12 and 7 (a) set to the applied wording, new Edits 20 to 22, and one Execution direction paragraph. Focused rigor: each fix is small and local, but two of them (13.7 and 13.9) touch the count and the proof that the whole change rests on.
+reviewed commit: 4005282db900f577000859bfe98d118686e2148c
+
+## Isolation
+None: this is the writing action's self-check.
+
+## Lines
+### incoming · round-count anchor (task 9.5)
+of: review 41 line 1; disposition 42
+- **Result**: overtaken, as entries 61 and 74 recorded. Decision 1 as redesigned replaced the anchor, and task 12.3 delivered it.
+
+### incoming · task 10.1 expected round
+of: review 44 line 5; disposition 45
+- **Result**: overtaken, as entries 61 and 74 recorded. Task 10.1 was replaced by task 12.7.
+
+### incoming · line 2 · Edit 12 wording and evidence entry 68
+of: review 77 line 2; disposition 78
+- **Result**: applied. Edits 12 (a) to (c) and 7 (a) in the drafts now read as applied, with a note. Task 13.1 proves the applied strings and writes the evidence entry that replaces entry 68's false statement.
+
+### incoming · line 4 · the changed-files run is not a pass
+of: review 77 line 4; disposition 78
+- **Result**: applied as task 13.9. `docs/testing.md` says limits only go down, so the task makes unit 27 faster rather than raising its limit, and records one whole passing run. A failed run takes the blocked route and is not rerun.
+
+### incoming · line 5 · record-header writes the commit lines only with a body
+of: review 77 line 5; disposition 78
+- **Result**: applied as task 13.3 and drafts Edit 21.
+
+### incoming · line 6 · an in-context request sets isolating reasons aside without a record
+of: review 77 line 6; disposition 78
+- **Result**: applied as task 13.4.
+
+### incoming · line 7 · selected and requested pair from one value
+of: review 77 line 7; disposition 78
+- **Result**: applied as task 13.5.
+
+### incoming · line 8 · the idea dispose route prints no round line
+of: review 77 line 8; disposition 78
+- **Result**: applied as task 13.6.
+
+### incoming · line 10 · the delivered documents
+of: review 77 line 10; disposition 78
+- **Result**: applied as task 13.8 and drafts Edit 20. The record-header and card-weight parts are tasks 13.3 and 13.2.
+
+### incoming · line 11 · done items 3, 5 and 6
+of: review 77 line 11; disposition 78
+- **Result**: applied as task 13.7 (the Paseo session record). The rest of the line was settled in disposition 78 as not a correction now.
+
+### incoming · line 3 · card byte limits raised without the owner
+of: review 77 line 3; disposition 78
+- **Result**: applied as task 13.2 (drafts Edit 22), after the owner's "A" at change.propose (entry 79).
+
+### incoming · line 9 · the effectively-new reason keyed on the commit route
+of: review 77 line 9; disposition 78
+- **Result**: overtaken: applied in the design at change.propose (entry 79). No plan surface depends on it.
+
+### incoming · line 1 · the delivery against the plan
+of: review 77 line 1; disposition 78
+- **Result**: overtaken: it is the sum of lines 2 to 11, each resolved above.
+
+### review-plan-fidelity · the plan against the corrected design
+of: change › tasks; change › drafts
+- **Step and product**: tasks.md group 13 and drafts Edits 7 (a), 12, 20 to 22, written on 4005282db.
+- **Reference**: design.md at 4005282db, disposition 78 and the list "A sound plan".
+- **Result**: pass. (a) Each accepted line has one task and nothing more. (b) The drafts and tasks agree: every proof string in 13.1, 13.2, 13.3 and 13.8 was checked against the applied text or the draft. (c) No done item loses its proof: 13.9 restores the whole-run proof of 8.2 and 12.7. (d) Each task names its files, order, proof and budget. (e) The drafts are complete. No ticked task was edited.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal; change › design
+- **Result**: pass (yes). Nothing found here undermines the meaning.
+
+## Limitations
+Task 13.7 relies on the adapter's existing lookup of a session's record file. If none maps a Paseo reference to its file, the executor takes the blocked route. Task 13.9's fix for unit 27 is left to the executor's diagnosis.

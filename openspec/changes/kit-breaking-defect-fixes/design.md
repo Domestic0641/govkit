@@ -58,6 +58,8 @@ Owner, 2026-12-01, same stop: "Let's go with stable medium this time.", confirme
 
 Owner, 2026-12-01, after `plan passed` at 6a127bc22, in this planner session: "actually, send to fable low once execution is done for the change review." Planner's realisation: this replaces the in-context Opus line above. The delivery review is an owner-requested isolated review (rule `review.isolation`, "When the owner asks") on claude-bridge/claude-fable-5-2 low, dispatched from this planner session with `--owner-request` and the owner's words; this change's `model-roles.yaml` layer sets the planner and plan-reviewer defaults to that pair, since `reviewer-dispatch` takes no pair of its own (disposition 72).
 
+Owner direction from disposition 78 (change ledger entry 78): "None yet. Line 3 needs the owner's decision: approve the three raised card limits, or keep the old limits and shorten the wording." The owner answered at the meaning stop after it, in this planner session: "A" (keep the raised limits). Planner's realisation: group 13 of the tasks, executed by a Sonnet 5.5 medium executor as before. The fixes are then reviewed in context by this planner session (rule `review.isolation`: a correction round is reviewed in context). Model pairs are unchanged.
+
 ## Effect envelope
 
 - Editing, building, testing and recording inside the paths above, in this change's worktree on this host.
