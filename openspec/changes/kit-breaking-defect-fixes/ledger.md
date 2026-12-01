@@ -4302,3 +4302,181 @@ The whole `complete` group was not completed in one passing run; only unit 27 wa
 
 ## Verification
 pass: trace check clean; every group but `complete` passed; the one failing unit passes alone; limitation recorded.
+
+---
+
+# 77 · review · review.delivery / pending
+
+entry: 77
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: delivery at cd047eb50 against baseline 9307dd5c2; tasks, drafts, design, evidence entries
+purpose: the owner-requested isolated delivery review on Fable 5.2 low, over the whole delivery since the last code review
+authority: owner: "actually, send to fable low once execution is done for the change review."; to effectively new coverage: "Yes to all"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: isolated delivery review (Fable 5.2 low): 10 open findings: Edit 12 wording, card limits raised without the owner, the changed-files run not a pass, stale examples, record-header and dispatch defects, partial evidence
+subject: implementation
+coverage: effectively new
+rigor: Deep
+result: open
+execution-approved: yes
+of: change › tasks; change › drafts; change-ledger › evidence
+
+## Coverage and rigor
+Effectively new, on the owner's yes ("Yes to all") to the planner's proposal in this session: the governing kit on main starts an isolated reviewer only at new or effectively new coverage, and entry 71 at the kit's baseline 4bb3564d4 assessed none of the delivery. Scope: every surface changed from 9307dd5c2 (the delivery last independently reviewed, entries 29 and 41) to cd047eb50: group 12 (tasks 12.1 to 12.7, with main's three commits e83ad4273, d7aee2187 and ab29ef087 taken in by 12.1), the executor's raise of three card byte limits in `.openspec-kit/docs/card-weight.md`, and the proof that depends on them. Deep rigor: a kit-wide redesign of the review round count, isolation and record writing, touching approval points every governed change relies on.
+reviewed commit: cd047eb504e0df01eaebf38582d75d459ec4f2a3
+baseline: 4bb3564d409cbee7350daeefd5c65bec529d510f
+
+## Isolation
+Isolated, in review.worker. Dispatch reason: the owner asked ("actually, send to fable low once execution is done for the change review."). Selection source: the role and tier through this change's model-roles layer (planner default), set to the owner's named pair. Selected and requested pair: claude-bridge/claude-fable-5-2 low. Reported pair: unknown (no independent source exposes it). Reviewer session 157e866a-d15c-4837-ad41-892af874cf44, packet 5; validation: every line names a step and every step has a line; post-check: the repository is unchanged; closed. Containment: read-only by the reviewer profile plus the post-check, not a sandbox; reads outside the checkout are detected after the fact, not prevented. The presiding session did not execute the delivery.
+
+## Lines
+### review-delivery · the delivery against the plan
+of: change › tasks; entries 63 to 70, 76
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 1, verbatim:
+
+review-delivery · the delivery against the plan — **open**. Target: change `kit-breaking-defect-fixes` at cd047eb50, baseline 4bb3564d4. All 34 tasks are ticked in `tasks.md` with evidence entries (63 to 70 and 76 for group 12). I read the group 12 code against tasks 12.2 to 12.5 (`lib/dispose.mjs`, `lib/ledger.mjs`, `lib/session-adapter.mjs` `ownerTurnsSince`, `lib/dispatch.mjs`, `reviewer-dispatch.mjs`, `record.mjs`, both dispose routes in `action.mjs`). The removed names are gone from non-checker files, the cases named in the tasks exist in `check-complete.mjs` group 17 and `check-session.mjs` groups 20 and 33, and the round rule in `framework.md:3059-3061` matches the code. No spec delta (design: specification impact none), so (b), (f) and (j) hold by omission; (h) and (i) do not apply. Findings 2 to 9 are open.
+
+### review-delivery · Edit 12 wording and evidence entry 68
+of: change › drafts Edit 12; entry 68
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 2, verbatim:
+
+review-delivery · finding (task 12.6, evidence entry 68) — **open**. Claim: Edit 12 was not applied "exactly as written", and entry 68's statement "Each required phrase prints 1" is false for one proof. Evidence:
+   - `framework.md:3187` reads "…never what they wrote; what their words mean is your judgment…". The draft and the task's grep string say "never what the owner wrote", which has zero matches in `framework.md`, so that proof prints 0.
+   - `framework.md:75` drops "or writes" and "sessions" from Edit 12 (b).
+   - `framework.md:3386` reads "in documents and code", against the draft's "in the documents and in the code that enforces it".
+   - `framework.md:486` shortens Edit 7 (a).
+   - Entry 68 mentions only that "trimming the wording did not close the gap"; the divergence is not recorded.
+   
+   Confidence: high (direct read). Affected surface: `framework.md` rules `owner.authority` and `docs.one-owner`, topic `record-header`, the trace rows quoting them, evidence entry 68. Smallest remedy: restore the drafted text, or record the divergence as accepted and correct the task's grep and the evidence entry.
+
+### review-delivery · card byte limits raised without the owner
+of: entry 68; .openspec-kit/docs/card-weight.md
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 3, verbatim:
+
+review-delivery · finding (authority and scope; evidence entry 68 Limitation) — **open**. Claim: the executor raised three card byte limits in `.openspec-kit/docs/card-weight.md` (`idea.intent` 41,000, `idea.propose-sequence` 44,000, `change.write` 77,000) without the owner's yes. Evidence:
+   - The same document says the budget changes "Only through a governed change that the owner approves".
+   - The file is not in the design's "Files and state it may change" and no task names it.
+   - The `framework` budget check (`check-framework.mjs:330`) now passes only because of the raised limits.
+   - The canonical document carries the sentence "this is a proposal for the owner to confirm at review".
+   - A discovery that needed an authority change was applied rather than routed (outcome-evidenced (g)).
+   
+   Confidence: high. Affected surface: `docs/card-weight.md`, the three cards, the framework check. Smallest remedy: put the three limits to the owner; on yes, record the words and remove the "proposal" sentence; on no, trim the added sentences to fit.
+
+### review-delivery · the changed-files run is not a pass
+of: entries 69, 70, 76
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 4, verbatim:
+
+review-delivery · finding (tasks 12.7 and 8.2; evidence entries 69, 70, 76) — **open**. Claim: the proof "`check-all --changed` passes with no failure, each group within its `check-limits.json` limit" is not met, yet both tests entries record Verification `pass`. Evidence:
+   - Entry 69 has `complete:27` at 41.9 s against its 40 s limit (`check-limits.json:61`).
+   - Entry 76, the tests entry of the reviewed commit, has the `complete` group failing on unit 27 at 42.9 s, "Not passed as a whole run".
+   - Only unit 27 was rerun alone (34.2 s), and the cause is inferred, not diagnosed.
+   - Unit 27 covers this change's own background pre-integration check.
+   - Under `evidence.skipped-checks`, a partially verified run is skipped, not passed.
+   
+   Confidence: high on the records; medium that it recurs at completion, where the same load applies. Affected surface: `check-complete.mjs` group 27, `check-limits.json`, entries 69, 70 and 76. Smallest remedy: make unit 27 fit under load (or raise its limit with the reason, by the route that allows it), then record one whole passing `--changed` run.
+
+### review-delivery · record-header writes the commit lines only with a body
+of: change › tasks 12.4; entry 66
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 5, verbatim:
+
+review-delivery · finding (task 12.4; `record.mjs:141-148`) — **open**. Claim: `record-header` writes the `reviewed commit:` and `baseline:` lines only when `--body-file` is given and that body has a `## Coverage and rigor` heading; otherwise it writes nothing and says nothing. Evidence:
+   - `framework.md:5122` says the helper runs "before the agent writes the body".
+   - `framework.md:5124` and `:1061` and both review templates tell the agent the command writes these lines.
+   - An agent following the documents leaves them out, and `decide` then refuses `isolation-undecidable` (reviewed commit missing).
+   - Entry 66 discloses the condition only as a limitation.
+   
+   Confidence: high on the code; medium on how often it happens, which depends on how agents draft. It fails closed, so no gate is weakened. Affected surface: `record.mjs`, helper `record-header`, the two review templates. Smallest remedy: print one line when the two lines were not written, saying how to get them (or have the dispatch read `reviewCommits` itself), and state the condition in the helper text.
+
+### review-delivery · in-context request sets isolating reasons aside unrecorded
+of: change › tasks 12.5
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 6, verbatim:
+
+review-delivery · finding (task 12.5; `lib/dispatch.mjs` `decide`, `reviewer-dispatch.mjs` in-context return) — **open**. Claim: `--owner-request in-context` suppresses every isolating reason, including the first review at Focused or above and the effectively-new reason, on the agent's flag alone. Evidence:
+   - `decide` returns `reasons: []`, so the output reads "no isolating reason holds (review.isolation)", which is untrue when a reason held.
+   - Nothing is written to the Isolation section; `writeIsolationFacts` runs only after a collected result.
+   - Case (b) in `check-session.mjs:1185` proves the suppression, as planned, so the behaviour is the approved decision; the defect is the false line and the missing record.
+   
+   Confidence: high. Affected surface: `lib/dispatch.mjs`, `reviewer-dispatch.mjs`, the review entry's Isolation section; intent done item 5. Smallest remedy: return and print the overridden reasons ("in context at the owner's request; reasons set aside: …") and write that line into the Isolation section.
+
+### review-delivery · selected and requested pair from one value
+of: change › tasks 12.5
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 7, verbatim:
+
+review-delivery · finding (task 12.5; `reviewer-dispatch.mjs` `collect`) — **open, minor**. Claim: `selected pair` and `requested pair` are both written from the one value `rec.pair`, so the entry can never show a request mismatch, which the review template asks to be recorded. Also, `reported pair` is read from the host after the session is closed; I did not establish whether a closed session still reports its pair. Confidence: high on the first, low on the second. Affected surface: the Isolation facts. Smallest remedy: write one line ("selected and requested pair"), or record the two values separately at start; read the reported pair before the close.
+
+### review-delivery · idea dispose route prints no round line
+of: change › tasks 12.3; entry 65
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 8, verbatim:
+
+review-delivery · finding (task 12.3; `action.mjs:573-579`) — **open, minor**. Claim: the idea route of `review.dispose` writes the computed round and reach but prints no round line, though the task says both routes print it. Entry 65 discloses this as a limitation. Confidence: high. Affected surface: `action.mjs` idea route. Smallest remedy: push `roundText(dc)` to the idea route's output.
+
+### review-delivery · the effectively-new reason keyed on the commit route
+of: change › design decision 1; entries 56, 60, 73
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 9, verbatim:
+
+review-delivery · finding (design decision 1, effectively-new reason; `lib/dispatch.mjs` `decide`) — **open, for the plan's premise**. Claim: the design says a meaning commit after an effectively-new disposition is one "which only the owner's yes at `change.propose` produces", but this change's own ledger contradicts that. Evidence: entries 56, 60 and 73 are `change.propose` / `meaning written` fidelity corrections with "no new approval was asked". So the reason can hold with no owner yes, and it does not hold for an effectively-new correction routed `correct plan`, which makes no meaning commit. The first error only adds an isolated review; the second omits one that `review.isolation` gives. Confidence: medium (read from code and records; no fixture covers the fidelity case). Affected surface: `decide`, rule `review.isolation` "Effectively new". Smallest remedy: state the limit in the design and helper text, or key the reason on a record of the owner's turn, not on the commit's route.
+
+### documents-match-plan · the delivered documents
+of: change › drafts; change › tasks
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 10, verbatim:
+
+documents-match-plan · the delivered documents — **open**. What matches: Edits 3 to 7 and 13 to 16 are present in `framework.md` (lines 486, 700, 789, 969, 1065, 1209, 1361, 1369, 2038, 3059-3061, 3079, 4178, 5124, 5164-5166); the four templates carry the "written by the route / record-header" marks and have no `## Round`; no `--continue`, `new count:` or "round number" remains in `framework.md`. Findings:
+   - **Wording of Edits 12 and 7 (a)**: diverges from the draft and is not recorded (finding 2).
+   - **Stale examples (omission the delivery exposed)**: the worked examples still show an agent writing a round in a review entry's Coverage and rigor: `templates/examples/change-ledger-run.md:54` and `:324` ("Round 1."), `examples/idea-ledger/review.md:25`, `examples/idea-ledger-run.md:32`, and `examples/correction-run.md:158` ("Round 1 of the count entry 9 opened", the removed model). `examples/timeline.md:38` says the next review reads "the round count". Edit 17 (c) changed only disposition entries. Confidence: high. Smallest remedy: remove those round sentences.
+   - **Stale comment**: `action.mjs:376` still names `reach-mismatch`.
+   - **`docs/card-weight.md`**: changed outside the plan's documentation treatment (finding 3).
+   - **`record-header` helper text**: does not match the code's condition (finding 5).
+
+### outcome-evidenced · done items 3, 5 and 6
+of: idea › intent v3; change-ledger › evidence
+- **Step and product**: at cd047eb50, against code baseline 9307dd5c2.
+- **Reference**: the tasks, drafts, design and evidence entries.
+- **Result**: open. The reviewer's line 11, verbatim:
+
+outcome-evidenced · done items 3, 5 and 6 — **open (evidence partial)**.
+   - **Done item 5** (approval points, isolated reviews and records hold): supported within tested conditions by the fixture cases of tasks 12.3 to 12.5 and one live observation (entry 69: the query went from round 3 to round 1 after an owner message). Three things stop this from being a whole pass: finding 4 (the tests entry is not a passing run), finding 6 (isolation set aside with no record) and finding 3 (a limit changed without the owner's yes).
+   - **Done item 3** (the owner asked only what only they can decide): supported within tested conditions by case (c). It is not shown in real use.
+   - **Done item 6** (model defaults proposed and reconfirmed): supported by the design's Execution direction and Owner answers.
+   - **Assumption not proven here**: `self` is `PI_SESSION_FILE`, which `docs/test-environment.md:233` says can name an older session under Paseo; then the owner turns are read from the wrong record. Whether a harness-injected user message that does not start `[osgk session ` counts as an owner turn was not established. Either would let the limit reset, or never reset, without the owner.
+   - **For the owner at acceptance**: task 8.4's proof was not met (11.6 s against 10 s; task 9.6), to accept or waive. Sequence item 3's real-use scenario (the next change completes with no round-limit misfire, no hand-written completion entry and no 120 s error) is still to be observed.
+   - **Known effects the plan left to sequence item 4**: `settleRoute` now passes the pointer text "the Owner direction section of this entry" as `--approval`; `measure.mjs` `approvalWords` no longer counts a disposition's words. These are recorded in `tasks.md`, not in a follow-up I could find.
+   - **Sequence**: no entry records whether the delivery changed it (criterion (h)); I found no change beyond version 6.
+   - **Review entry 71** (in the diff): records `pass (not assessed)` for the three review steps. A step that was not assessed is not a pass (`evidence.skipped-checks`); this review supersedes it, and the entry should not be read as a pass.
+   - **Follow-up to settle**: `2026-12-01-dispatch-round-guard-owner-words` is still `unconfirmed` on the ideas branch at ddac843c5, though the delivery carries it out.
+
+## Limitations
+review-delivery · documents-match-plan · outcome-evidenced — **limitations of this review**.
+   - The session was read-only with no git and no command runs: no check, grep proof or query was rerun. Every "passes" above is the evidence entry's claim, read against the files at the checkout.
+   - The packet's diff covers only `design.md`, `ledger.md` and `model-roles.yaml` (baseline 4bb3564d4). The code was read at the checkout, not as a diff, so I cannot tell which lines came from `main`'s three commits (task 12.1) and which were written here.
+   - Groups 1 to 9 (decisions 2 to 7) were not re-inspected in code; the ledger says entries 29 and 41 reviewed them earlier. Only their framework text and `session.mjs`'s `--key` handling were spot-checked. Their per-test criteria (k) were not applied test by test.
+   - The trace tables, the rendered cards and the `AGENTS.md` block were not compared with `framework.md`.
+   - The statuses of eight follow-ups the design names could not be read from the ideas-branch copy (files not found there).
+   - `model-roles.yaml` and the design's Execution direction change were read and match the owner's quoted words; whether the harness ran this review on the named pair is not visible from here.
+
+The reviewer could not run commands; every pass above is an evidence entry's claim read against the files.
