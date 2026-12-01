@@ -2290,3 +2290,70 @@ The value was computed by reading the ledger.
 ## Execution stop
 
 this session's own unit prioritise was executing here at 56e374065: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 46 · review · change.write / pending
+
+entry: 46
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: tasks.md task 10.1; design.md Execution direction; entries 42, 44, 45
+purpose: self-check the plan after disposition 45
+authority: owner: "I've already told you to go ahead" (entry 45)
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 10.1 proof now expects round 2; execution direction carries entry 45
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: yes
+of: entry 45; change › tasks
+
+## Coverage and rigor
+Bounded: one expected value in task 10.1's proof, plus the execution direction line. Verification rigor: the value is read directly from the ledger (dispositions 30 and 42 carry correction routes after delivery review 29; disposition 4 precedes it). Round 1 of the count the owner continued.
+reviewed commit: 22cce2e75 plus this edit
+
+## Isolation
+None; a self-check.
+
+## Lines
+### plan-documentation · drafts
+of: change › drafts
+- **Step and product**: plan-documentation; no document changes.
+- **Reference**: disposition 45.
+- **Result**: pass
+
+### write-plan · task 10.1 proof and execution direction
+of: change › tasks
+- **Step and product**: write-plan; task 10.1's expected round and design.md Execution direction.
+- **Reference**: disposition 45's accepted realization and Owner direction.
+- **Result**: corrected: expected value set to round 2 (dispositions 30 and 42 counted, disposition 4 not); owner's words from entry 45 quoted; the earlier realisation's "task 9.7" reference corrected to task 10.1. Attempt 1.
+
+### review-plan-fidelity · whole plan
+of: change › tasks
+- **Step and product**: review-plan-fidelity; tasks.md and design.md re-read around task 10.1.
+- **Reference**: the "A sound plan" list.
+- **Result**: pass
+
+### meaning-still-holds · meaning
+of: change › proposal and design
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 0ace017dd.
+- **Result**: pass; yes.
+
+### Incoming item · review 44 line 5
+of: review 44 line 5; disposition 45
+- **Result**: applied in task 10.1.
+
+### Incoming item · review 41 line 1
+of: review 41 line 1; disposition 42
+- **Result**: applied as task 10.1 (entry 43); unchanged.
+
+## Limitations
+Code not run; the executor proves task 10.1.
