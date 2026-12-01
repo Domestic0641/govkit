@@ -1,0 +1,396 @@
+{
+ "method": "seconds per group from check-all's timings after the shared run (complete session actions interface, git counter on PATH, 478 s wall, exit 0); baselineSeconds from baseline.json (also counted)",
+ "wallSeconds": 478,
+ "gitCalls": 34785,
+ "baselineGitCallsSameCheckers": 43153,
+ "groups": {
+  "actions:1": {
+   "seconds": 3.2,
+   "baselineSeconds": 3.7
+  },
+  "actions:10": {
+   "seconds": 10.8,
+   "baselineSeconds": 8.6
+  },
+  "actions:11": {
+   "seconds": 8.1,
+   "baselineSeconds": 9.4
+  },
+  "actions:12": {
+   "seconds": 0.2,
+   "baselineSeconds": 0.2
+  },
+  "actions:13": {
+   "seconds": 2.8,
+   "baselineSeconds": 2.5
+  },
+  "actions:14": {
+   "seconds": 24.6,
+   "baselineSeconds": 25.9
+  },
+  "actions:15": {
+   "seconds": 0.8,
+   "baselineSeconds": 0.8
+  },
+  "actions:16": {
+   "seconds": 29,
+   "baselineSeconds": 29.4
+  },
+  "actions:17": {
+   "seconds": 22.3,
+   "baselineSeconds": 18.6
+  },
+  "actions:18": {
+   "seconds": 1.1,
+   "baselineSeconds": 1
+  },
+  "actions:19": {
+   "seconds": 10.7,
+   "baselineSeconds": 9.3
+  },
+  "actions:2": {
+   "seconds": 1.5,
+   "baselineSeconds": 1.7
+  },
+  "actions:20": {
+   "seconds": 20.1,
+   "baselineSeconds": 19.8
+  },
+  "actions:21": {
+   "seconds": 6.6,
+   "baselineSeconds": 6
+  },
+  "actions:22": {
+   "seconds": 12.8,
+   "baselineSeconds": 12.7
+  },
+  "actions:23": {
+   "seconds": 28.6,
+   "baselineSeconds": 29.3
+  },
+  "actions:24": {
+   "seconds": 0.4,
+   "baselineSeconds": 0.6
+  },
+  "actions:25": {
+   "seconds": 21.6,
+   "baselineSeconds": 19.8
+  },
+  "actions:26": {
+   "seconds": 71.9,
+   "baselineSeconds": 77.7
+  },
+  "actions:27": {
+   "seconds": 19.8,
+   "baselineSeconds": 19.6
+  },
+  "actions:28": {
+   "seconds": 26.3,
+   "baselineSeconds": 25.9
+  },
+  "actions:29": {
+   "seconds": 9.6,
+   "baselineSeconds": 9.2
+  },
+  "actions:3": {
+   "seconds": 13.8,
+   "baselineSeconds": 11.8
+  },
+  "actions:30": {
+   "seconds": 3.7,
+   "baselineSeconds": 3.9
+  },
+  "actions:31": {
+   "seconds": 15.2,
+   "baselineSeconds": 13.6
+  },
+  "actions:4": {
+   "seconds": 15.6,
+   "baselineSeconds": 15.8
+  },
+  "actions:5": {
+   "seconds": 17.4,
+   "baselineSeconds": 16.1
+  },
+  "actions:6": {
+   "seconds": 5.4,
+   "baselineSeconds": 5.1
+  },
+  "actions:7": {
+   "seconds": 66.7,
+   "baselineSeconds": 83.2
+  },
+  "actions:8": {
+   "seconds": 10.3,
+   "baselineSeconds": 11.1
+  },
+  "actions:9": {
+   "seconds": 11.6,
+   "baselineSeconds": 11.7
+  },
+  "complete:1": {
+   "seconds": 5,
+   "baselineSeconds": 5.4
+  },
+  "complete:10": {
+   "seconds": 69,
+   "baselineSeconds": 99.5
+  },
+  "complete:11": {
+   "seconds": 17.3,
+   "baselineSeconds": 18.9
+  },
+  "complete:12": {
+   "seconds": 88.8,
+   "baselineSeconds": 124.8
+  },
+  "complete:13": {
+   "seconds": 20.2,
+   "baselineSeconds": 22.1
+  },
+  "complete:14": {
+   "seconds": 4.3,
+   "baselineSeconds": 6
+  },
+  "complete:15": {
+   "seconds": 50,
+   "baselineSeconds": 58
+  },
+  "complete:16": {
+   "seconds": 13.5,
+   "baselineSeconds": 13.8
+  },
+  "complete:17": {
+   "seconds": 81.1,
+   "baselineSeconds": 97.5
+  },
+  "complete:18": {
+   "seconds": 12,
+   "baselineSeconds": 10.6
+  },
+  "complete:19": {
+   "seconds": 74,
+   "baselineSeconds": 64.7
+  },
+  "complete:2": {
+   "seconds": 1.7,
+   "baselineSeconds": 1.9
+  },
+  "complete:20": {
+   "seconds": 14.1,
+   "baselineSeconds": 13.9
+  },
+  "complete:21": {
+   "seconds": 0.3,
+   "baselineSeconds": 0.3
+  },
+  "complete:22": {
+   "seconds": 100.5,
+   "baselineSeconds": 179.5
+  },
+  "complete:23": {
+   "seconds": 51.5,
+   "baselineSeconds": 75.5
+  },
+  "complete:24": {
+   "seconds": 55.1,
+   "baselineSeconds": 84.8
+  },
+  "complete:25": {
+   "seconds": 36.1,
+   "baselineSeconds": 70.6
+  },
+  "complete:26": {
+   "seconds": 121,
+   "baselineSeconds": 156.8
+  },
+  "complete:3": {
+   "seconds": 0.8,
+   "baselineSeconds": 0.7
+  },
+  "complete:4": {
+   "seconds": 4.2,
+   "baselineSeconds": 3.7
+  },
+  "complete:5": {
+   "seconds": 18.7,
+   "baselineSeconds": 18.6
+  },
+  "complete:6": {
+   "seconds": 24,
+   "baselineSeconds": 25.6
+  },
+  "complete:7": {
+   "seconds": 5.3,
+   "baselineSeconds": 6.2
+  },
+  "complete:8": {
+   "seconds": 1.8,
+   "baselineSeconds": 1.9
+  },
+  "complete:9": {
+   "seconds": 12.2,
+   "baselineSeconds": 13.6
+  },
+  "interface": {
+   "seconds": 173.6,
+   "baselineSeconds": 159
+  },
+  "session:1": {
+   "seconds": 2.4,
+   "baselineSeconds": 1.9
+  },
+  "session:10": {
+   "seconds": 4.8,
+   "baselineSeconds": 4.7
+  },
+  "session:11": {
+   "seconds": 1.2,
+   "baselineSeconds": 1.3
+  },
+  "session:12": {
+   "seconds": 95.9,
+   "baselineSeconds": 110.4
+  },
+  "session:13": {
+   "seconds": 1.1,
+   "baselineSeconds": 1.1
+  },
+  "session:14": {
+   "seconds": 0.1,
+   "baselineSeconds": 0.1
+  },
+  "session:15": {
+   "seconds": 1.2,
+   "baselineSeconds": 1.2
+  },
+  "session:16": {
+   "seconds": 0.1,
+   "baselineSeconds": 0.1
+  },
+  "session:17": {
+   "seconds": 2.8,
+   "baselineSeconds": 2.5
+  },
+  "session:18": {
+   "seconds": 10,
+   "baselineSeconds": 9.9
+  },
+  "session:19": {
+   "seconds": 6,
+   "baselineSeconds": 5.5
+  },
+  "session:2": {
+   "seconds": 0.1,
+   "baselineSeconds": 0.1
+  },
+  "session:20": {
+   "seconds": 8.7,
+   "baselineSeconds": 8.1
+  },
+  "session:21": {
+   "seconds": 89.6,
+   "baselineSeconds": 103.2
+  },
+  "session:22": {
+   "seconds": 5.4,
+   "baselineSeconds": 5.3
+  },
+  "session:23": {
+   "seconds": 29.1,
+   "baselineSeconds": 26.7
+  },
+  "session:24": {
+   "seconds": 1.3,
+   "baselineSeconds": 1
+  },
+  "session:25": {
+   "seconds": 3.9,
+   "baselineSeconds": 4.6
+  },
+  "session:26": {
+   "seconds": 2.9,
+   "baselineSeconds": 3
+  },
+  "session:27": {
+   "seconds": 4.1,
+   "baselineSeconds": 4.2
+  },
+  "session:28": {
+   "seconds": 1.8,
+   "baselineSeconds": 2
+  },
+  "session:29": {
+   "seconds": 1.3,
+   "baselineSeconds": 1.4
+  },
+  "session:3": {
+   "seconds": 6.7,
+   "baselineSeconds": 5.3
+  },
+  "session:30": {
+   "seconds": 0.2,
+   "baselineSeconds": 0.1
+  },
+  "session:31": {
+   "seconds": 0.9,
+   "baselineSeconds": 1
+  },
+  "session:32": {
+   "seconds": 0.7,
+   "baselineSeconds": 0.8
+  },
+  "session:33": {
+   "seconds": 0.1,
+   "baselineSeconds": 0.1
+  },
+  "session:34": {
+   "seconds": 6,
+   "baselineSeconds": 5.4
+  },
+  "session:35": {
+   "seconds": 9.4,
+   "baselineSeconds": 7.7
+  },
+  "session:36": {
+   "seconds": 5.1,
+   "baselineSeconds": 5.3
+  },
+  "session:37": {
+   "seconds": 5.8,
+   "baselineSeconds": 5.6
+  },
+  "session:38": {
+   "seconds": 6,
+   "baselineSeconds": 6.5
+  },
+  "session:39": {
+   "seconds": 2.7,
+   "baselineSeconds": 2.2
+  },
+  "session:4": {
+   "seconds": 0.3,
+   "baselineSeconds": 0.3
+  },
+  "session:5": {
+   "seconds": 3.1,
+   "baselineSeconds": 3.2
+  },
+  "session:6": {
+   "seconds": 1.6,
+   "baselineSeconds": 1.6
+  },
+  "session:7": {
+   "seconds": 1.5,
+   "baselineSeconds": 1.1
+  },
+  "session:8": {
+   "seconds": 40.2,
+   "baselineSeconds": 40.3
+  },
+  "session:9": {
+   "seconds": 0.1,
+   "baselineSeconds": 0.1
+  }
+ }
+}

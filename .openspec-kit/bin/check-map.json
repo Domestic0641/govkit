@@ -1,0 +1,733 @@
+{
+ "bin/action.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/active-change-paths.mjs": [
+  "actions:8,12"
+ ],
+ "bin/active-changes.mjs": [
+  "actions:8,12"
+ ],
+ "bin/agents-block.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/branch-cleanup.mjs": [
+  "complete"
+ ],
+ "bin/chain-reader.mjs": [
+  "actions:7,10",
+  "records",
+  "session:5"
+ ],
+ "bin/checkpoint-publish.mjs": [
+  "complete",
+  "records:12"
+ ],
+ "bin/cleanup.mjs": [
+  "complete"
+ ],
+ "bin/execution-stop.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/follow-up.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/framework-server.mjs": [
+  "server"
+ ],
+ "bin/git-changes.mjs": [
+  "execute"
+ ],
+ "bin/github-repository-policy.mjs": [
+  "complete"
+ ],
+ "bin/given.mjs": [
+  "interface",
+  "session:4,9"
+ ],
+ "bin/idea-state.mjs": [
+  "records",
+  "session:5"
+ ],
+ "bin/install.mjs": [
+  "actions",
+  "complete:10",
+  "interface:10",
+  "session:8,37,38,39"
+ ],
+ "bin/integrate-paths.mjs": [
+  "complete"
+ ],
+ "bin/integrate.mjs": [
+  "complete",
+  "framework",
+  "session:38"
+ ],
+ "bin/integration-check.mjs": [
+  "complete"
+ ],
+ "bin/ledger-query.mjs": [
+  "complete:9,15,17",
+  "records",
+  "session:5"
+ ],
+ "bin/lib/action-admission.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/action-start.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/adapters.mjs": [
+  "framework"
+ ],
+ "bin/lib/admission.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/branch-cleanup.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/budget.mjs": [
+  "actions:3,13",
+  "framework",
+  "session:4"
+ ],
+ "bin/lib/chain.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/change-place.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/change-start.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/cleanup-list.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/complete-route.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/complete-steps.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/complete.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/completion-default.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/contract.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/delivery.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/dispatch.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/dispose.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/entry-files.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/entry-table.mjs": [
+  "actions",
+  "framework",
+  "interface",
+  "records:41,42",
+  "session:5,8,9,37"
+ ],
+ "bin/lib/execute.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/execution-direction.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/execution-stop.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/follow-ups.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/framework.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "server",
+  "session"
+ ],
+ "bin/lib/git-changes.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/git-store.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/github-repository-policy.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/given.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface",
+  "session"
+ ],
+ "bin/lib/integrate-paths.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/integrate.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/integrated-tree.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/integration-check.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/kit-warning.mjs": [
+  "actions",
+  "framework",
+  "interface",
+  "records:41,42",
+  "session:5,8,9,37"
+ ],
+ "bin/lib/kit.mjs": [
+  "server"
+ ],
+ "bin/lib/label.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/ledger.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/link-inventory.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/model-roles.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/openspec.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/output-check.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface:2,5,7,9,12",
+  "records:6,7,13",
+  "session"
+ ],
+ "bin/lib/practice-store.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/project.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/publish.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/readiness.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/records.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/rehearsal.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/render.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/research-units.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/review-delivery.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/route.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/session-adapter.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/session-ops.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/state.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/suggest.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/target-lock.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/trace-table.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "interface:12",
+  "session"
+ ],
+ "bin/lib/view.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/whitespace.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/yaml.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/lib/zoom.mjs": [
+  "server"
+ ],
+ "bin/link-inventory.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/model-roles.mjs": [
+  "interface",
+  "session:18,25,27,35"
+ ],
+ "bin/openspec-archive-rehearsal.mjs": [
+  "complete:6"
+ ],
+ "bin/openspec-archive.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/openspec-preflight.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/openspec-show.mjs": [
+  "actions:8,12",
+  "framework"
+ ],
+ "bin/osgk.mjs": [
+  "actions",
+  "framework",
+  "interface",
+  "records:41,42",
+  "session:5,8,9,37"
+ ],
+ "bin/plan-readiness.mjs": [
+  "actions",
+  "framework"
+ ],
+ "bin/project-context.mjs": [
+  "actions:8,12",
+  "complete:9"
+ ],
+ "bin/record.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface:12",
+  "records",
+  "session"
+ ],
+ "bin/render.mjs": [
+  "actions:3,13",
+  "framework",
+  "session:4"
+ ],
+ "bin/review-baseline.mjs": [
+  "execute"
+ ],
+ "bin/reviewer-dispatch.mjs": [
+  "actions",
+  "interface",
+  "session"
+ ],
+ "bin/rule.mjs": [
+  "actions",
+  "complete:10,24",
+  "execute:14",
+  "framework",
+  "interface:2,5,7,9",
+  "records:6,7,13",
+  "session"
+ ],
+ "bin/sequence-status.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/server/worker-edges.mjs": [
+  "server"
+ ],
+ "bin/session-label.mjs": [
+  "actions:1,31",
+  "interface",
+  "session"
+ ],
+ "bin/session.mjs": [
+  "actions",
+  "complete",
+  "execute",
+  "framework",
+  "interface",
+  "records",
+  "session"
+ ],
+ "bin/target-creation-check.mjs": [
+  "actions:8,12"
+ ],
+ "bin/test-env.mjs": [
+  "actions",
+  "interface:10",
+  "session:8,39"
+ ],
+ "bin/trace.mjs": [
+  "execute:6,9",
+  "framework"
+ ],
+ "bin/worktree.mjs": [
+  "actions",
+  "complete",
+  "execute:1,2,3,5,11,13,17",
+  "interface",
+  "records:6,10,12",
+  "session"
+ ]
+}

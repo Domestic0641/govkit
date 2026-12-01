@@ -1,7 +1,8 @@
 // Checks for completion, correction routing and cleanup (C6 design D11): the shared libraries (the integrated-tree builder,
 // the practice store), the completion helpers, change.complete's start, steps and routes, cleanup, review.dispose and the
 // C5 returns, as each is built. Needs no model, no Paseo daemon and no network: OpenSpec is a fake CLI (OSGK_OPENSPEC_CLI),
-// the harness is a fake Paseo (OSGK_PASEO_CLI), and every repository is made in a temporary folder removed at the end.
+// the harness is a fake Paseo (OSGK_PASEO_CLI, check-lib/fake-paseo.mjs) for every group that does not set its own, and every repository
+// is made in a temporary folder removed at the end.
 // Usage: node bin/check-complete.mjs [--only=<group>[,<group>…]]   (a group by number or name). Exit 1 on any problem.
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync, existsSync, readdirSync, appendFileSync, realpathSync, symlinkSync} from 'node:fs';
 import {execFileSync, spawnSync} from 'node:child_process';
@@ -10,6 +11,9 @@ import {qualifiedDefault as QD} from './lib/project.mjs';
 import {reviseObjectiveAt} from './lib/action-admission.mjs';
 import * as CR from './lib/complete-route.mjs';
 import {join, dirname} from 'node:path';
+import {fakePaseo} from './check-lib/fake-paseo.mjs';
+import {openspecMemo} from './check-lib/openspec-memo.mjs';
+import {makeTemplate, copyTemplate} from './check-lib/scratch.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
 // A fixture CLI runs under the same node as the check, so it needs no `node` on PATH (design D4: every group
@@ -21,6 +25,12 @@ const only = onlyArg ? onlyArg.slice(7).split(',').filter(Boolean) : [];
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-complete-'));
 // A private TMPDIR (R2-4): temporary-folder counts see only this run's folders, never a concurrent rehearsal elsewhere. Removed with TMP.
 process.env.TMPDIR = join(TMP, 'tmp'); mkdirSync(process.env.TMPDIR);
+// No group reaches the live Paseo (a live `paseo ls` costs about 1.5 s a call): the checker's default is the fake Paseo, which a group's own OSGK_PASEO_CLI replaces.
+const FAKE_PASEO = fakePaseo(join(TMP, 'fake-paseo')).bin; process.env.OSGK_PASEO_CLI = FAKE_PASEO;
+// Likewise the real `openspec` (about 1 s a start) answers a repeated read once per run, through the stand-in of check-lib/openspec-memo.mjs; a group's own OSGK_OPENSPEC_CLI replaces it.
+const MEMO_OPENSPEC = openspecMemo(join(TMP, 'openspec-memo')).bin; if (MEMO_OPENSPEC) process.env.OSGK_OPENSPEC_CLI = MEMO_OPENSPEC;
+// Pi's session files are read from an empty fixture folder, never the real ~/.pi/agent/sessions (thousands of files): the default of every group, which a group's own PI_CODING_AGENT_SESSION_DIR replaces.
+const FAKE_SESSIONS = join(TMP, 'pi-sessions'); mkdirSync(FAKE_SESSIONS, {recursive: true}); process.env.PI_CODING_AGENT_SESSION_DIR = FAKE_SESSIONS;
 Object.assign(process.env, {GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'gc.auto', GIT_CONFIG_VALUE_0: '0', GIT_CONFIG_KEY_1: 'maintenance.auto', GIT_CONFIG_VALUE_1: 'false'});
 const started = Date.now();
 let failures = 0, cases = 0;
@@ -37,7 +47,7 @@ async function group(n, name, fn) {
 const expect = (problems, ok, what) => { if (!ok) problems.push(what); };
 // A K module, or null while it is not built yet (a case against it is then reported pending, not failed).
 async function kmod(f) { const p = join(K, f); return existsSync(p) ? import(pathToFileURL(p).href) : null; }
-const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), ...env});
+const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k))), OSGK_PASEO_CLI: FAKE_PASEO, ...(MEMO_OPENSPEC ? {OSGK_OPENSPEC_CLI: MEMO_OPENSPEC} : {}), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS, ...env});
 const nodeRun = (script, args, {env = {}, cwd = TMP, input} = {}) => { const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env), input}); return {status: r.status, out: r.stdout, err: r.stderr}; };
 const GENV = {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'};
 const G = (repo, args, opts = {}) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: {...GENV, ...(opts.env ?? {})}, input: opts.input, stdio: ['pipe', 'pipe', 'pipe']});
@@ -66,14 +76,19 @@ process.exit(2);
 // ---- scratch repositories
 let fixtures = 0;
 // A repository on `main` with a declared check, and change/<name> in a worktree under .osgk-worktrees/.
+// The repository on `main` is built once for each distinct `files` and copied (check-lib/scratch.mjs); the change's worktree is added to each copy.
+const baseRepos = new Map();
 function scratch({name = 'alpha', files = {}} = {}) {
   const dir = join(TMP, `fx-${++fixtures}`), repo = join(dir, 'repo');
-  mkdirSync(repo, {recursive: true});
-  G(repo, ['init', '-q', '-b', 'main']);
-  const base = {'README.md': 'scratch\n', 'a.txt': 'a\n', '.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(0)"]\ntimeout: 30\n', ...files};
-  for (const [p, t] of Object.entries(base)) { if (t === null) continue; mkdirSync(dirname(join(repo, p)), {recursive: true}); writeFileSync(join(repo, p), t); }
-  G(repo, ['add', '.']); G(repo, ['commit', '-qm', 'base']);
-  writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n');
+  const key = JSON.stringify(files);
+  if (!baseRepos.has(key)) baseRepos.set(key, makeTemplate(tpl => {
+    G(tpl, ['init', '-q', '-b', 'main']);
+    const base = {'README.md': 'scratch\n', 'a.txt': 'a\n', '.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(0)"]\ntimeout: 30\n', ...files};
+    for (const [p, t] of Object.entries(base)) { if (t === null) continue; mkdirSync(dirname(join(tpl, p)), {recursive: true}); writeFileSync(join(tpl, p), t); }
+    G(tpl, ['add', '.']); G(tpl, ['commit', '-qm', 'base']);
+    writeFileSync(join(tpl, '.git/info/exclude'), '/.osgk-worktrees/\n');
+  }));
+  copyTemplate(baseRepos.get(key), repo);
   const wt = join(repo, '.osgk-worktrees', name);
   G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
   const commit = (at, files, message = 'c') => {
@@ -380,11 +395,13 @@ await group(5, 'integration-check', async () => {
 
 // ---- 6. the archive rehearsal (design D2, D3): the carried v1 cases on K fixtures, the gate, the store and spec restoration.
 // It runs the pinned OpenSpec 1.14.1 from the runtime store, because what is rehearsed is OpenSpec's archive.
+let memoRt;
 const realOpenspec = () => {
   const store = join(process.env.XDG_DATA_HOME || join(process.env.HOME, '.local/share'), 'osgk', 'rt');
   const gen = existsSync(store) ? readdirSync(store).find(d => d.startsWith('1.14.1-')) : null;
   const real = gen ? join(store, gen, 'node_modules/@fission-ai/openspec/bin/openspec.js') : null;
-  return real && existsSync(real) ? real : null;
+  // The pinned CLI itself answers `archive` and `validate`; a repeated read (`list`, `status`, `instructions`, `--version`) is answered once per run by the stand-in over it.
+  return real && existsSync(real) ? (memoRt ??= openspecMemo(join(TMP, 'openspec-memo-rt'), real).bin ?? real) : null;
 };
 const SPEC = '# alpha Specification\n\n## Purpose\nAlpha does things for testing purposes here, at enough length to pass validation.\n\n## Requirements\n### Requirement: Alpha works\nThe system SHALL work.\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n';
 const DELTA = (extra = '') => `## MODIFIED Requirements\n### Requirement: Alpha works\nThe system SHALL work better.${extra}\n\n#### Scenario: One\n- **WHEN** a\n- **THEN** b\n\n#### Scenario: Two\n- **WHEN** c\n- **THEN** d\n`;

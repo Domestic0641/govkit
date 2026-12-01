@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, evaluateTimings, failureLines, fileLimit, groupTimeout, leftoverTempEntries, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
+import {BUDGETS, TIMEOUT_FACTOR, checkTestRules, raisedCheckLimits, evaluateTimings, failureLines, fileLimit, groupTimeout, leftoverTempEntries, parseBaseLimits, selectRunnable} from '../scripts/test-rules.mjs';
 
 // Forbidden patterns are assembled so this file does not itself match them.
 const quoted = (text) => `'${text}'`;
@@ -225,4 +225,15 @@ test('failureLines: a group that exits non-zero with no failing entry gets its o
 
 test('failureLines: a group with a failing entry gets no extra line', () => {
   assert.deepEqual(failureLines({entries: [{file: A, name: 'bad', passed: false}], groupResults: [{size: 'small', status: 1}], sizes: {[A]: 'small'}}), [`failed: ${A}: "bad"`]);
+});
+
+test('check-ratchet: a raised check budget fails and names the entry; an added or lowered one passes', () => {
+  const base = {run: 480, groups: {'complete:12': 40, 'session:1': 5}};
+  assert.deepEqual(raisedCheckLimits({run: 480, groups: {'complete:12': 45, 'session:1': 5}}, base), ['complete:12']);
+  assert.deepEqual(raisedCheckLimits({run: 600, groups: {'complete:12': 40, 'session:1': 5}}, base), ['run']);
+  assert.deepEqual(raisedCheckLimits({run: 480, groups: {'complete:12': 40, 'session:1': 5, 'session:2': 500}}, base), []);
+  assert.deepEqual(raisedCheckLimits({run: 300, groups: {'complete:12': 35}}, base), []);
+  assert.deepEqual(raisedCheckLimits({groups: {'complete:12': 40}}, base), ['run']);
+  assert.deepEqual(rules({checkLimits: {run: 480, groups: {'complete:12': 45}}, baseCheckLimits: base}), ['.openspec-kit/bin/check-limits.json#complete:12:check-ratchet']);
+  assert.deepEqual(rules({checkLimits: {run: 480, groups: {}}, baseCheckLimits: null}), ['null:ratchet-base-unresolved']);
 });

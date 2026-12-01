@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync, spawn} from 'node:child_process';
+import {makeTemplate, copyTemplate} from './check-lib/scratch.mjs';
 
 // C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
 { const {testActionSection} = await import('./lib/framework.mjs'); const d = mkdtempSync(join(tmpdir(), 'osgk-test-action-')), f = join(d, 'actions.md');
@@ -19,6 +20,8 @@ const SHEBANG = `#!${process.execPath}`;
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2).map(Number).filter(Boolean);
 const TMP = mkdtempSync(join(tmpdir(), 'osgk-check-session-'));
+// Pi's session files are read from an empty fixture folder, never the real ~/.pi/agent/sessions (thousands of files): the default of every group, which a group's own PI_CODING_AGENT_SESSION_DIR replaces.
+const FAKE_SESSIONS = join(TMP, 'pi-sessions'); mkdirSync(FAKE_SESSIONS, {recursive: true}); process.env.PI_CODING_AGENT_SESSION_DIR = FAKE_SESSIONS;
 let failures = 0;
 const results = [];
 async function group(n, name, fn) {
@@ -68,7 +71,7 @@ console.error('stub: unknown call');process.exit(2);
   return {bin, log, data, calls: () => existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : [], agents: () => JSON.parse(readFileSync(data, 'utf8'))};
 }
 // The checker's own environment without the calling session's variables (a session's PI_, PASEO_ and OSGK_ never reach a test).
-export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k) || k === 'OSGK_TEST_FRAMEWORK_APPEND')), ...env});
+export const cleanEnv = (env = {}) => ({...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k) || k === 'OSGK_TEST_FRAMEWORK_APPEND')), PI_CODING_AGENT_SESSION_DIR: FAKE_SESSIONS, ...env});
 export function node(script, args, {env = {}, cwd = TMP, input} = {}) {
   const r = spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, input, env: cleanEnv(env)});
   return {status: r.status, out: r.stdout, err: r.stderr};
@@ -1094,12 +1097,14 @@ export const fakeClock = (t = 1_000_000) => ({now: () => t, sleep: ms => { t += 
 
 // Group 20 (C4 task 5.2, design D6; Automated Evidence 5): reviewer-dispatch's decision, guards and packet. The start is a
 // stub that records its arguments, so the group needs no harness; group 19 runs the real start of a reviewer.
+let dispatchBase;
 export function dispatchRepo(dir, {name = 'alpha', committed = [], drafted = {coverage: 'new', rigor: 'Focused'}, at = 'plan', delivery = false, idea = null} = {}) {
   const g = (...args) => spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const repo = join(dir, 'repo'), wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
-  mkdirSync(repo, {recursive: true}); dir = repo;
-  g('init', '-q', '-b', 'main'); writeFileSync(join(repo, 'README'), 'x\n'); g('add', '.'); g('commit', '-qm', 'base');
-  writeFileSync(join(repo, '.git/info/exclude'), '/.osgk-worktrees/\n'); g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
+  // The repository on `main` (one commit, the worktree folder excluded) is built once and copied (check-lib/scratch.mjs).
+  dispatchBase ??= makeTemplate(t => { const tg = (...a) => spawnSync('git', ['-C', t, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})}); tg('init', '-q', '-b', 'main'); writeFileSync(join(t, 'README'), 'x\n'); tg('add', '.'); tg('commit', '-qm', 'base'); writeFileSync(join(t, '.git/info/exclude'), '/.osgk-worktrees/\n'); });
+  copyTemplate(dispatchBase, repo); dir = repo;
+  g('worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main');
   dir = wt; mkdirSync(F, {recursive: true});
   const entry = (n, h) => `entry: ${n}\nkind: ${h.kind}\nrecord: change-ledger\nchange: ${name}\naction: ${h.action}\nroute: ${h.route ?? 'x'}\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${h.authority ?? 'none needed'}\nbase: abc1234\nsummary: s\n${h.extra ?? ''}`;
   const head = `# Change ledger · change ${name}\n\n---\n\n` + [entry(1, {kind: 'origin', action: 'change.propose', route: 'meaning written', authority: 'owner: Approve', extra: idea ? `idea: ${idea}\nitem: none\n` : ''}), ...committed.map((h, i) => entry(i + 2, h))].join('\n\n---\n\n');

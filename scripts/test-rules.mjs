@@ -93,10 +93,25 @@ const RE_SPAWN = /(?:from\s*|import\s*\(\s*|require\s*\(\s*)['"](?:node:)?child_
 const RE_NESTED = /['"]--test['"]|import\s*(?:[\w$]+\s*,\s*)?\{[^}]*\brun\b[^}]*\}\s*from\s*['"](?:node:)?test['"]/;
 const RE_CLONE = /\bgit\s+clone\b|['"]clone['"]/;
 
+// The kit's check limits list (.openspec-kit/bin/check-limits.json: {run, groups}) compared with its merge-base value: the
+// entries whose budget was raised, as `run` or the group's key. An entry added or lowered is not raised; a removed `run` counts as raised (a group entry removed is not). `base` is
+// the parsed base list, or 'absent' when the base has no such file (the list is being added).
+export const CHECK_LIMITS_FILE = '.openspec-kit/bin/check-limits.json';
+export function raisedCheckLimits(current, base) {
+  if (base === 'absent' || base === null || base === undefined) return [];
+  const raised = [];
+  if (typeof base.run === 'number' && (typeof current.run !== 'number' || current.run > base.run)) raised.push('run');
+  for (const [key, budget] of Object.entries(current.groups ?? {})) {
+    const before = base.groups?.[key];
+    if (typeof before === 'number' && budget > before) raised.push(key);
+  }
+  return raised;
+}
+
 // baseLimits: the merge base's TEST_LIMITS; 'absent' when the base has no
 // TEST_LIMITS export (the ratchet is being set up: every entry is accepted);
 // null when the base could not be resolved.
-export function checkTestRules({files, read, sizes = TEST_SIZES, limits = TEST_LIMITS, baseLimits}) {
+export function checkTestRules({files, read, sizes = TEST_SIZES, limits = TEST_LIMITS, baseLimits, checkLimits, baseCheckLimits}) {
   const problems = [];
   const add = (file, rule) => problems.push({file, rule});
   const exempt = (file, rule) => limits[file]?.exempt?.includes(rule) === true;
@@ -125,6 +140,11 @@ export function checkTestRules({files, read, sizes = TEST_SIZES, limits = TEST_L
       if (fileLimit(file, size, limits) > fileLimit(file, size, baseLimits)) add(file, 'ratchet');
       else if ((entry.exempt ?? []).some((rule) => !(before.exempt ?? []).includes(rule))) add(file, 'ratchet');
     }
+  }
+  // check-ratchet: a budget in the kit's check limits list that is higher than at the merge base
+  if (checkLimits) {
+    if (baseCheckLimits === null && baseLimits !== null) add(null, 'ratchet-base-unresolved');
+    else for (const key of raisedCheckLimits(checkLimits, baseCheckLimits)) add(`${CHECK_LIMITS_FILE}#${key}`, 'check-ratchet');
   }
   return problems;
 }
@@ -168,8 +188,21 @@ export function resolveBaseLimits(cwd = root) {
   return text ? parseBaseLimits(text) : null;
 }
 
-export async function staticCheck({cwd = root, resolveBase = resolveBaseLimits} = {}) {
-  return checkTestRules({files: testFiles(cwd), read: (file) => readFileSync(join(cwd, file), 'utf8'), baseLimits: await resolveBase(cwd)});
+// The merge base's check limits list, 'absent' when the base has no such file, or null when the base cannot be resolved or read.
+export function resolveBaseCheckLimits(cwd = root) {
+  const head = git(cwd, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim();
+  if (!head?.startsWith('origin/')) return null;
+  const base = git(cwd, ['merge-base', 'HEAD', `refs/heads/${head.slice('origin/'.length)}`])?.trim();
+  if (!base) return null;
+  if (git(cwd, ['cat-file', '-e', `${base}:${CHECK_LIMITS_FILE}`]) === null) return 'absent';
+  try { return JSON.parse(git(cwd, ['show', `${base}:${CHECK_LIMITS_FILE}`])); } catch { return null; }
+}
+
+export async function staticCheck({cwd = root, resolveBase = resolveBaseLimits, resolveBaseChecks = resolveBaseCheckLimits} = {}) {
+  let checkLimits;
+  try { checkLimits = JSON.parse(readFileSync(join(cwd, CHECK_LIMITS_FILE), 'utf8')); } catch { /* no list here: nothing to compare */ }
+  return checkTestRules({files: testFiles(cwd), read: (file) => readFileSync(join(cwd, file), 'utf8'), baseLimits: await resolveBase(cwd),
+    ...(checkLimits ? {checkLimits, baseCheckLimits: await resolveBaseChecks(cwd)} : {})});
 }
 
 // Split selected files into those with a size and those without.

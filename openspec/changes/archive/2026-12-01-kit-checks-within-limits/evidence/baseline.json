@@ -1,0 +1,614 @@
+{
+  "wallSeconds": 797,
+  "exitCode": 1,
+  "groupCount": 129,
+  "totalGitCalls": 51982,
+  "tenSlowest": [
+    "execute",
+    "complete:22",
+    "interface",
+    "complete:26",
+    "complete:12",
+    "session:12",
+    "session:21",
+    "complete:10",
+    "complete:17",
+    "complete:24"
+  ],
+  "groupsResolvingRealSessionFolder": "not determined by the counter: it sees the environment of git calls only, and every group that does not set PI_CODING_AGENT_SESSION_DIR for its git calls looked like a reader; see profile.json for what was measured instead",
+  "groups": {
+    "actions:1": {
+      "seconds": 3.7,
+      "gitCalls": 129
+    },
+    "actions:10": {
+      "seconds": 8.6,
+      "gitCalls": 99
+    },
+    "actions:11": {
+      "seconds": 9.4,
+      "gitCalls": 230
+    },
+    "actions:12": {
+      "seconds": 0.2,
+      "gitCalls": 0
+    },
+    "actions:13": {
+      "seconds": 2.5,
+      "gitCalls": 28
+    },
+    "actions:14": {
+      "seconds": 25.9,
+      "gitCalls": 859
+    },
+    "actions:15": {
+      "seconds": 0.8,
+      "gitCalls": 17
+    },
+    "actions:16": {
+      "seconds": 29.4,
+      "gitCalls": 1048
+    },
+    "actions:17": {
+      "seconds": 18.6,
+      "gitCalls": 540
+    },
+    "actions:18": {
+      "seconds": 1,
+      "gitCalls": 6
+    },
+    "actions:19": {
+      "seconds": 9.3,
+      "gitCalls": 188
+    },
+    "actions:2": {
+      "seconds": 1.7,
+      "gitCalls": 39
+    },
+    "actions:20": {
+      "seconds": 19.8,
+      "gitCalls": 635
+    },
+    "actions:21": {
+      "seconds": 6,
+      "gitCalls": 69
+    },
+    "actions:22": {
+      "seconds": 12.7,
+      "gitCalls": 400
+    },
+    "actions:23": {
+      "seconds": 29.3,
+      "gitCalls": 914
+    },
+    "actions:24": {
+      "seconds": 0.6,
+      "gitCalls": 1
+    },
+    "actions:25": {
+      "seconds": 19.8,
+      "gitCalls": 629
+    },
+    "actions:26": {
+      "seconds": 77.7,
+      "gitCalls": 1916
+    },
+    "actions:27": {
+      "seconds": 19.6,
+      "gitCalls": 638
+    },
+    "actions:28": {
+      "seconds": 25.9,
+      "gitCalls": 863
+    },
+    "actions:29": {
+      "seconds": 9.2,
+      "gitCalls": 312
+    },
+    "actions:3": {
+      "seconds": 11.8,
+      "gitCalls": 378
+    },
+    "actions:30": {
+      "seconds": 3.9,
+      "gitCalls": 116
+    },
+    "actions:31": {
+      "seconds": 13.6,
+      "gitCalls": 369
+    },
+    "actions:4": {
+      "seconds": 15.8,
+      "gitCalls": 196
+    },
+    "actions:5": {
+      "seconds": 16.1,
+      "gitCalls": 515
+    },
+    "actions:6": {
+      "seconds": 5.1,
+      "gitCalls": 114
+    },
+    "actions:7": {
+      "seconds": 83.2,
+      "gitCalls": 2335
+    },
+    "actions:8": {
+      "seconds": 11.1,
+      "gitCalls": 343
+    },
+    "actions:9": {
+      "seconds": 11.7,
+      "gitCalls": 353
+    },
+    "complete:1": {
+      "seconds": 5.4,
+      "gitCalls": 184
+    },
+    "complete:10": {
+      "seconds": 99.5,
+      "gitCalls": 1375
+    },
+    "complete:11": {
+      "seconds": 18.9,
+      "gitCalls": 668
+    },
+    "complete:12": {
+      "seconds": 124.8,
+      "gitCalls": 1811,
+      "topCallSites": [
+        {
+          "gitSubcommand": "rev-parse",
+          "n": 429
+        },
+        {
+          "gitSubcommand": "worktree",
+          "n": 247
+        },
+        {
+          "gitSubcommand": "diff",
+          "n": 105
+        }
+      ]
+    },
+    "complete:13": {
+      "seconds": 22.1,
+      "gitCalls": 844
+    },
+    "complete:14": {
+      "seconds": 6,
+      "gitCalls": 147
+    },
+    "complete:15": {
+      "seconds": 58,
+      "gitCalls": 1334
+    },
+    "complete:16": {
+      "seconds": 13.8,
+      "gitCalls": 402
+    },
+    "complete:17": {
+      "seconds": 97.5,
+      "gitCalls": 2152
+    },
+    "complete:18": {
+      "seconds": 10.6,
+      "gitCalls": 288
+    },
+    "complete:19": {
+      "seconds": 64.7,
+      "gitCalls": 1831
+    },
+    "complete:2": {
+      "seconds": 1.9,
+      "gitCalls": 58
+    },
+    "complete:20": {
+      "seconds": 13.9,
+      "gitCalls": 262
+    },
+    "complete:21": {
+      "seconds": 0.3,
+      "gitCalls": 0
+    },
+    "complete:22": {
+      "seconds": 179.5,
+      "gitCalls": 2296,
+      "topCallSites": [
+        {
+          "gitSubcommand": "rev-parse",
+          "n": 473
+        },
+        {
+          "gitSubcommand": "worktree",
+          "n": 315
+        },
+        {
+          "gitSubcommand": "cat-file",
+          "n": 168
+        }
+      ]
+    },
+    "complete:23": {
+      "seconds": 75.5,
+      "gitCalls": 1063
+    },
+    "complete:24": {
+      "seconds": 84.8,
+      "gitCalls": 975
+    },
+    "complete:25": {
+      "seconds": 70.6,
+      "gitCalls": 732
+    },
+    "complete:26": {
+      "seconds": 156.8,
+      "gitCalls": 1976,
+      "topCallSites": [
+        {
+          "gitSubcommand": "rev-parse",
+          "n": 428
+        },
+        {
+          "gitSubcommand": "worktree",
+          "n": 281
+        },
+        {
+          "gitSubcommand": "cat-file",
+          "n": 117
+        }
+      ]
+    },
+    "complete:3": {
+      "seconds": 0.7,
+      "gitCalls": 20
+    },
+    "complete:4": {
+      "seconds": 3.7,
+      "gitCalls": 97
+    },
+    "complete:5": {
+      "seconds": 18.6,
+      "gitCalls": 261
+    },
+    "complete:6": {
+      "seconds": 25.6,
+      "gitCalls": 382
+    },
+    "complete:7": {
+      "seconds": 6.2,
+      "gitCalls": 24
+    },
+    "complete:8": {
+      "seconds": 1.9,
+      "gitCalls": 21
+    },
+    "complete:9": {
+      "seconds": 13.6,
+      "gitCalls": 298
+    },
+    "execute": {
+      "seconds": 218.4,
+      "gitCalls": 0,
+      "topCallSites": [
+        {
+          "gitSubcommand": "rev-parse",
+          "n": 1105
+        },
+        {
+          "gitSubcommand": "log",
+          "n": 629
+        },
+        {
+          "gitSubcommand": "worktree",
+          "n": 408
+        }
+      ]
+    },
+    "failing:1": {
+      "seconds": 0,
+      "gitCalls": 0
+    },
+    "failing:2": {
+      "seconds": 0,
+      "gitCalls": 0
+    },
+    "framework": {
+      "seconds": 2.7,
+      "gitCalls": 0
+    },
+    "interface": {
+      "seconds": 159,
+      "gitCalls": 0,
+      "topCallSites": [
+        {
+          "gitSubcommand": "init",
+          "n": 14
+        },
+        {
+          "gitSubcommand": "rev-parse",
+          "n": 10
+        },
+        {
+          "gitSubcommand": "for-each-ref",
+          "n": 2
+        }
+      ]
+    },
+    "records:1": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "records:10": {
+      "seconds": 70,
+      "gitCalls": 2280
+    },
+    "records:11": {
+      "seconds": 1.3,
+      "gitCalls": 31
+    },
+    "records:12": {
+      "seconds": 5.5,
+      "gitCalls": 32
+    },
+    "records:13": {
+      "seconds": 9.5,
+      "gitCalls": 274
+    },
+    "records:14": {
+      "seconds": 9.5,
+      "gitCalls": 269
+    },
+    "records:15": {
+      "seconds": 4.7,
+      "gitCalls": 113
+    },
+    "records:2": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "records:3": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "records:4": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "records:40": {
+      "seconds": 0.2,
+      "gitCalls": 0
+    },
+    "records:41": {
+      "seconds": 5.4,
+      "gitCalls": 39
+    },
+    "records:42": {
+      "seconds": 2.4,
+      "gitCalls": 7
+    },
+    "records:5": {
+      "seconds": 3,
+      "gitCalls": 103
+    },
+    "records:6": {
+      "seconds": 4.7,
+      "gitCalls": 160
+    },
+    "records:7": {
+      "seconds": 10,
+      "gitCalls": 337
+    },
+    "records:8": {
+      "seconds": 40.9,
+      "gitCalls": 721
+    },
+    "records:9": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "server": {
+      "seconds": 0.7,
+      "gitCalls": 0
+    },
+    "session:1": {
+      "seconds": 1.9,
+      "gitCalls": 0
+    },
+    "session:10": {
+      "seconds": 4.7,
+      "gitCalls": 13
+    },
+    "session:11": {
+      "seconds": 1.3,
+      "gitCalls": 19
+    },
+    "session:12": {
+      "seconds": 110.4,
+      "gitCalls": 3921
+    },
+    "session:13": {
+      "seconds": 1.1,
+      "gitCalls": 18
+    },
+    "session:14": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "session:15": {
+      "seconds": 1.2,
+      "gitCalls": 19
+    },
+    "session:16": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "session:17": {
+      "seconds": 2.5,
+      "gitCalls": 33
+    },
+    "session:18": {
+      "seconds": 9.9,
+      "gitCalls": 76
+    },
+    "session:19": {
+      "seconds": 5.5,
+      "gitCalls": 74
+    },
+    "session:2": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "session:20": {
+      "seconds": 8.1,
+      "gitCalls": 246
+    },
+    "session:21": {
+      "seconds": 103.2,
+      "gitCalls": 623
+    },
+    "session:22": {
+      "seconds": 5.3,
+      "gitCalls": 85
+    },
+    "session:23": {
+      "seconds": 26.7,
+      "gitCalls": 544
+    },
+    "session:24": {
+      "seconds": 1,
+      "gitCalls": 0
+    },
+    "session:25": {
+      "seconds": 4.6,
+      "gitCalls": 75
+    },
+    "session:26": {
+      "seconds": 3,
+      "gitCalls": 98
+    },
+    "session:27": {
+      "seconds": 4.2,
+      "gitCalls": 63
+    },
+    "session:28": {
+      "seconds": 2,
+      "gitCalls": 41
+    },
+    "session:29": {
+      "seconds": 1.4,
+      "gitCalls": 45
+    },
+    "session:3": {
+      "seconds": 5.3,
+      "gitCalls": 71
+    },
+    "session:30": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "session:31": {
+      "seconds": 1,
+      "gitCalls": 23
+    },
+    "session:32": {
+      "seconds": 0.8,
+      "gitCalls": 20
+    },
+    "session:33": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "session:34": {
+      "seconds": 5.4,
+      "gitCalls": 101
+    },
+    "session:35": {
+      "seconds": 7.7,
+      "gitCalls": 129
+    },
+    "session:36": {
+      "seconds": 5.3,
+      "gitCalls": 118
+    },
+    "session:37": {
+      "seconds": 5.6,
+      "gitCalls": 158
+    },
+    "session:38": {
+      "seconds": 6.5,
+      "gitCalls": 121
+    },
+    "session:39": {
+      "seconds": 2.2,
+      "gitCalls": 41
+    },
+    "session:4": {
+      "seconds": 0.3,
+      "gitCalls": 0
+    },
+    "session:5": {
+      "seconds": 3.2,
+      "gitCalls": 16
+    },
+    "session:6": {
+      "seconds": 1.6,
+      "gitCalls": 20
+    },
+    "session:7": {
+      "seconds": 1.1,
+      "gitCalls": 0
+    },
+    "session:8": {
+      "seconds": 40.3,
+      "gitCalls": 752
+    },
+    "session:9": {
+      "seconds": 0.1,
+      "gitCalls": 0
+    },
+    "slow:1": {
+      "seconds": 2,
+      "gitCalls": 0
+    },
+    "stub:1": {
+      "seconds": 2,
+      "gitCalls": 0
+    },
+    "stub:2": {
+      "seconds": 2,
+      "gitCalls": 0
+    },
+    "trace": {
+      "seconds": 0.6,
+      "gitCalls": 0
+    },
+    "all:": {
+      "seconds": null,
+      "gitCalls": 2
+    },
+    "interface:": {
+      "seconds": null,
+      "gitCalls": 1810
+    },
+    "execute:": {
+      "seconds": null,
+      "gitCalls": 4459
+    },
+    "Osgk-From:": {
+      "seconds": null,
+      "gitCalls": 1
+    },
+    "Osgk-Completion:": {
+      "seconds": null,
+      "gitCalls": 1
+    }
+  },
+  "note": {
+    "fullRun": "One full run under evidence/count-git.sh took 797 s wall and exited 1: group complete:19 timed out at 600 s because the first version of the counter looked git up on PATH and looped on that group's own git stand-in (a defect of the counter, fixed: the real git is now fixed). The other 123 groups passed. complete:19 was then run alone under the fixed counter: 64.7 s, exit 0; its git calls and time replace the timed-out ones. Sum of group seconds is 2619 s; 4 cores. The 797 s wall holds 600 s of that artefact, so it is not a clean wall time; the clean baseline wall is estimated as (sum of the 123 measured groups + 64.7)/4.",
+    "counterOverhead": "the counter adds a few process starts per git call, so seconds here are somewhat above an uncounted run"
+  },
+  "estimatedCleanWallSeconds": 655,
+  "topCallSitesNote": "topCallSites of the five slowest groups come from a second counted run of just those five groups (the first full run recorded the repository path in place of the git subcommand); counts differ from the full run by a few calls.",
+  "realSessionReads": "check-session.mjs and check-interface.mjs set PI_CODING_AGENT_SESSION_DIR in their command environments; check-complete.mjs sets none (grep), and the profile shows its groups call the real paseo CLI (paseo ls) instead"
+}
