@@ -461,3 +461,99 @@ of: openspec/changes/owner-stops-by-turn/model-roles.yaml; design.md Execution d
 
 ## Limitations
 The reviewer had no shell or git: no checker ran, no rule was printed, no diff against the approval commit was taken, and "the old text occurs once" for the drafts was not verified. At bounded coverage, decisions 2 to 6 and tasks 7.x, 8.1 and 9.x were read for consistency only; task 9.2's approval-stop count was not checked against change guard-uncommitted-work-at-ticks, and task 7.2's property not against existing acceptance entries. Task 6.1's fixture-group list was not verified. The owner conversation was not seen. The planner verified findings 7, 8 (the two print sites), 9 (design line 33) and 10 against the code at 94d78a5f8.
+
+---
+
+# 7 · review disposition · review.dispose / pending
+
+entry: 7
+kind: review disposition
+record: change-ledger
+change: owner-stops-by-turn
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 6 lines 3-5, 7-12; design.md, tasks.md, drafts at 0fb7de740; the code sites
+purpose: Dispose of the isolated review of the corrected plan
+authority: the Owner direction section of this entry
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: All six findings accepted as plan corrections within the approved meaning; routed to change.write, bounded
+of: review 6 lines 3, 4, 5, 7, 8, 9, 10, 11, 12
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Kit message counted as owner
+of: review 6 line 7
+- **Source**: review.planning, isolated reviewer (Fable 5.2 low), reviewer's line 7. (The open-items block listed it under "owner feedback"; it is a review finding, not the owner's.)
+- **Assessment**: Verified. `isOwnerText` (`bin/lib/session-adapter.mjs:284`) treats a user message as the kit's only when it starts with the packet head, the hold text or the review contract; `doReturn` puts `close now: …` before the packet (`bin/session.mjs:562-564`). Under task 4.1 the archived report records the planner's asks, and that return then counts as the owner's answer, so a close or release could pass with the owner silent. This breaks design decision 1 (the kit checks the owner's turn) and done item 5. The response adds one task and one case; no decision changes.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realisation: a task makes every kit-delivered message start with a kit head (the close-now line placed after the packet's head line, or `isOwnerText` extended to the close-now line), with a check-session case; task 1.1 gains a case (only a kit return after the ask: not passed), and task 10.2 names it.
+- **Affected surfaces and authority**: `bin/session.mjs` return, `bin/lib/session-adapter.mjs`, tasks 1.1, 4.1, 10.2. Within the approval of the meaning at 6f34d8ad4 ("approve.", entry 4).
+- **Sequence impact**: none.
+
+### Ask bookkeeping
+of: review 6 line 8
+- **Source**: review.planning, isolated reviewer, reviewer's line 8.
+- **Assessment**: Verified: `cleanupLine` is printed at change.complete's start (`bin/lib/complete.mjs:108`) and in the archived report (`bin/lib/complete-route.mjs:92`); with an overwriting `askedOwner`, a reprint after the owner's answer would move the ask past it and make a second stop, against Edit 11 and done item 3. Task 4.1 leaves the recording place open, and task 6.2's validation would run task 6.1's effectful turn check.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realisation: `askedOwner` keeps an outstanding time and does not replace it; the list's asks are recorded by the `cleanup list` command and by `report()`, not by the library function; task 6.2 validates the corrected call's form without the turn check; one case (ask, owner turn, list printed again: still passes).
+- **Affected surfaces and authority**: tasks 1.1, 4.1, 6.2; Edit 11. Within the approval at 6f34d8ad4.
+- **Sequence impact**: none.
+
+### Unreadable record
+of: review 6 line 9
+- **Source**: review.planning, isolated reviewer, reviewer's line 9.
+- **Assessment**: Verified: design decision 1 says "When the session record cannot be read, the command says so and asks the owner once more … one extra stop, never a missed one" (design.md line 33), but task 1.1 never passes on an unreadable record, so such a session could never close, release or launch. The second concern, a packet-started planner with no owner turn, does not arise for route launches: the turn check reads the calling session's record, where the owner spoke; the plan must say so.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realisation: with the record unreadable, the first call records the ask and refuses, naming the file it looked for; a later call with that ask outstanding passes, so the owner is asked once more and no more; a check case for each. Task 6.1 states that the turn check reads the calling session's record.
+- **Affected surfaces and authority**: tasks 1.1, 2.1, 3.1, 6.1; Edit 1. Within the approval at 6f34d8ad4.
+- **Sequence impact**: none.
+
+### Pre-filled close words
+of: review 6 line 10
+- **Source**: review.planning, isolated reviewer, reviewer's line 10.
+- **Assessment**: Verified: `bin/lib/cleanup-list.mjs:57` composes `--owner-words "close <ref>"`. Once the word match is gone the kit would record words the owner never said, the fault the proposal's Why names.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realisation: task 4.1 changes the session command to `--owner-words "<words>"` and its case asserts it.
+- **Affected surfaces and authority**: `bin/lib/cleanup-list.mjs`; task 4.1. Within the approval at 6f34d8ad4.
+- **Sequence impact**: none.
+
+### Execution direction quotes
+of: review 6 line 11
+- **Source**: review.planning, isolated reviewer, reviewer's line 11.
+- **Assessment**: Verified against entry 4's Owner direction: the design's Execution direction omits "also chek th previous revewers findings first" and that "approve." answered a presentation in which execution starts automatically once the review passes.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan (the Execution direction section is change.write's); change.write. Realisation: quote both, citing entry 4, with the realisation (the executor starts on the plan-passed act, with no further stop) kept apart.
+- **Affected surfaces and authority**: design.md, Execution direction. The owner's words in entry 4.
+- **Sequence impact**: none.
+
+### Planner model
+of: review 6 line 12
+- **Source**: review.planning, isolated reviewer, reviewer's line 12.
+- **Assessment**: Verified: the change layer sets the planner role's default to Fable 5.2 low because the kit maps the delivery-review key to the planner role; the owner chose Fable only for the reviews, and the intent names Opus 5.5 for planning. A fresh or brought-back planner for this change would start on Fable without the owner's word. Unlikely here, but the record must bound it.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realisation: the Execution direction's realisation states the side effect and that any planner start for this change names the intent's planning pair (claude-bridge/claude-opus-5-5 medium) explicitly or stops for the owner.
+- **Affected surfaces and authority**: design.md, Execution direction. The owner's words in entry 4.
+- **Sequence impact**: none.
+
+### Step lines 3 to 5
+of: review 6 lines 3, 4, 5
+- **Source**: review.planning, isolated reviewer: the step results that point to the findings above.
+- **Assessment**: They carry no claim of their own beyond lines 7 to 12.
+- **Disposition**: accepted through lines 7 to 12.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: as lines 7 to 12.
+- **Sequence impact**: none.
+
+## Owner direction
+None given during this correction. The owner's execution direction stays as recorded in entry 4 ("ok plese go ahead.", "also chek th previous revewers findings first", "approve."). The owner's message during this action, "i also noticed this workspace didnt get renmed … can you markt his as a follow up", is about another target and is noted as follow-up 2026-12-01-planner-workspace-title-stale for idea action-framework.
+
+## Route
+correct plan to change.write: every accepted line changes the plan (tasks, drafts, the Execution direction) and none changes the approved meaning, so no owner stop. Coverage bounded. The corrected plan is reviewed again in context by review.planning (rule review.isolation), and execution then starts on the existing approval. No execution was live. No other open lines of this change wait.
+
+## Limitations
+Finding 7's path was read in code, not run; the exact text Pi records for a delivered packet was not observed. Task 6.1's fixture-group list was not re-verified here.
