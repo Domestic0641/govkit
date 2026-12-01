@@ -1235,7 +1235,7 @@ source: task 7.2 of tasks.md, its proof and the delivered work
 purpose: record task 7.2 as done, with its verification
 authority: none needed
 base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
-summary: task 7.2 done: checkWaiver returns the standing acceptance entry only when its header property pre-integration-check is waived and its 
+summary: task 7.2 done: checkWaiver returns the standing acceptance entry only when its header property pre-integration-check is waived and its
 task: 7.2
 outcome: done
 
@@ -1625,3 +1625,61 @@ revise meaning, to change.propose, coverage bounded: the objective and the appro
 
 ## Limitations
 Not run: the changed-files check (task 10.4). Whether other cards sit near their limits was not measured beyond the four reported.
+
+---
+
+# 32 · review · change.write / pending
+
+entry: 32
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: approval commit 4791a4c33 (design Files and state, Owner answers); blocker 29; disposition 31; tasks.md; card-weight.md; budget.mjs
+purpose: carry the owner's choice to raise the card-weight limits into the plan
+authority: 1 a)
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.5 raises four card-weight limits before 10.1's proof; rest of the plan unchanged
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+of: change › tasks v4
+
+## Coverage and rigor
+Bounded, Verification: one added task carrying the corrected design's new file line; no ticked task touched, no proof item removed.
+reviewed commit: 4791a4c33 plus this route's uncommitted tasks.md edit
+
+## Isolation
+none
+
+## Lines
+### Incoming item · blocker 29, card-weight limits
+of: entry 29; disposition 31
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: design at 4791a4c33, Files and state and Owner answers ("1 a)").
+- **Result**: applied. New task 10.5, ordered before 10.1's proof, sets the four limits in the "## The budget" table of `.openspec-kit/docs/card-weight.md` (idea.intent 42,000, idea.propose-sequence 45,000, change.execute 77,000, reference small change in full 655,000) and adds the reason sentence beside the earlier raises. `bin/lib/budget.mjs` reads that table, so it is not edited, and the task proves it unchanged. Its greps were checked against a scratch copy with the edits applied: each prints 1.
+
+### Incoming items · disposition 7 lines (review 6 lines 7–12)
+of: disposition 7; entry 8
+- **Step and product**: re-listed by the card.
+- **Reference**: entry 8.
+- **Result**: overtaken: entry 8 already applied all six; nothing to change.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v4
+- **Step and product**: review-plan-fidelity.
+- **Reference**: the list "A sound plan".
+- **Result**: pass. The design names card-weight.md and budget.mjs; the plan edits only the first and proves the second unchanged, which is within the line. 10.1, 10.3 and 10.4 are unchanged; 10.1's checker run now covers the raised limits. No run added. `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (4791a4c33)
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 4791a4c33.
+- **Result**: pass (yes).
+
+## Limitations
+The card sizes after 10.1 are the executor's measurement in entry 29; the margins to the new limits (260, 266, 45 and 443 bytes) are small, and 10.1's checker run is what proves them.
