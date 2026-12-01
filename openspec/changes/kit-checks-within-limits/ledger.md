@@ -514,3 +514,92 @@ of: change-ledger entry 1; the amendment at 545557c18
 
 ## Limitations
 No runs were made. The run times are estimates.
+
+---
+
+# 9 · evidence · change.execute / pending
+
+entry: 9
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: f76a5b6a-ca85-41db-8994-c6ebf13ce497
+source: evidence/count-git.sh, evidence/baseline.json, evidence/profile.json, check-all runs of 2026-12-01
+purpose: Task 1.1: the fresh measurement before any edit
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: Baseline taken, but it shows git calls are 5-10% of the slow groups' time; real paseo ls and openspec calls are 55-65%
+task: 1.1
+outcome: partly done
+
+## Number
+none (task 1.1 proof for done item 5: the cause of the slow checks is found)
+
+## Claim
+The plan's causal claim is that the kit's own checks are slow because of git calls (about 6,600 reads, about 5,900 per route-heavy group) and the real `~/.pi` session folder, so that batching git reads (task 2.1) and the three test-side fixes (tasks 3.1 to 3.3) bring the full run toward 2 minutes. This entry records what the fresh measurement shows about that claim.
+
+## Command or observation
+1. One full run under the git counter: `PATH=$PWD/openspec/changes/kit-checks-within-limits/evidence:$PATH node .openspec-kit/bin/check-all.mjs`, 797 s wall, 4 cores, exit 1. 129 units, 51,982 git calls (about 5,000 per route-heavy group of check-complete, 4,459 in check-execute). The only failure was `complete:19`, which timed out at 600 s: the first version of the counter looked `git` up on PATH and looped on that group's own git stand-in. The counter was fixed (the real git is fixed at `/usr/bin/git`) and `complete:19` was run alone under it: 64.7 s, exit 0. Its figures replace the timed-out ones in `evidence/baseline.json`. Because the 797 s wall holds that 600 s artefact, `baseline.json` gives an estimated clean wall of 655 s (sum of group seconds, 2,619 s, over 4 cores), labelled as an estimate.
+2. The ten slowest units: execute 218 s, complete:22 180 s, interface 159 s, complete:26 157 s, complete:12 125 s, session:12 110 s, session:21 103 s, complete:10 100 s, complete:17 98 s, complete:24 85 s.
+3. Git subcommands of the five slowest (second counted run of those five): rev-parse 21 to 25%, `worktree list` about 14%, cat-file 7 to 9%, merge-base, symbolic-ref, log and diff each 4 to 7%. Code sites for complete:22 (`evidence/profile-git-sites-complete22.json`, from `evidence/stack-sites.mjs`): revParse (`git-store.mjs:27`) 124, readAt's cat-file (`git-store.mjs:115`) 110, `primaryOf` (`project.mjs:11`) 104, `branch-cleanup.mjs` worktrees (`:26`) 98, `qualifiedDefault` (`project.mjs:17,19`) 108, isAncestor (`git-store.mjs:29`) 63; about 320 calls are the check's own fixture git calls.
+4. Where the time goes, one group at a time (`evidence/spawn-time.mjs`, seconds inside synchronous child-process calls; `evidence/profile.json`): complete:22 of 136 s wall: `paseo ls` 57 s (36 calls), `openspec` CLI about 45 s, all git about 12 s. complete:26 of 132 s: `paseo ls` 56 s, `openspec` about 50 s. complete:12 of 110 s: `paseo ls` 34 s, `openspec` about 43 s, git about 9 s. session:12 of about 30 s: `paseo ls` 20 s, `paseo inspect` 6 s, git about 3.5 s.
+
+## Result
+Claim contradicted for the groups measured. Git calls are real (52,000) but they are 5 to 10% of the time of the slow groups. About a quarter to 45% is the real `paseo` CLI (`paseo ls` and `paseo inspect` against the real daemon, which these groups should not reach), and about a third is the real `openspec` CLI (list, status, archive, validate, instructions, `--version`: about 7 to 10 process starts of about 1 s each per group). Task 2.1's proof (each of the five groups at most half its baseline git calls) would at best cut about 5% of their time, so the plan's speed claim cannot be met by tasks 2.1 and 3.1 to 3.3 as written. This is the plan's own stop condition ("stop and reframe when a group's git calls fall but its time does not"), reached before any edit. Task 1.1's other proofs: `baseline.json` has one record per unit (129 units, the current count), the full run's exit code and wall, the ten slowest and call sites for the top five; the "groups reading the real `~/.pi`" list could not be produced by the counter (it sees git calls' environments only) and is replaced by the profile above, which shows the real read is the `paseo` CLI, in check-complete (no `PI_CODING_AGENT_SESSION_DIR` set in it) and in check-session group 12.
+
+## Path or commit
+evidence/count-git.sh and its `git` symlink (counter), evidence/summarize-git.mjs, evidence/baseline.json, evidence/stack-sites.mjs and evidence/profile-git-sites-complete22.json, evidence/spawn-time.mjs and evidence/profile.json. The call logs were kept in the system temporary folder, not in the change folder.
+
+## Limitation
+Time per child process is wall time inside synchronous calls with three profiles running at once on 4 cores, so each figure is inflated by contention; the shares, not the seconds, carry the finding. Only four groups were profiled (three of check-complete, one of check-session); check-execute and check-interface were counted for git only. The estimated clean wall (655 s) is arithmetic, not a measurement. Session-test time so far: about 28 minutes (one full run, five targeted runs).
+
+## Verification
+Not verified as done: task 1.1's proof is met except the real-`~/.pi` list and a clean full-run wall time, and its outcome contradicts the plan's cause. Left unticked; goes to the blocked route.
+
+---
+
+# 10 · blocker · change.execute / pending
+
+entry: 10
+kind: blocker
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: f76a5b6a-ca85-41db-8994-c6ebf13ce497
+source: entry 9, evidence/baseline.json, evidence/profile.json, design Decision 2, tasks 2.1, 3.1 to 3.3, 4.2, 6.1
+purpose: Report that the measured cause differs from the plan's, before any edit
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: The slow groups spend 5-10% in git and 55-65% in real paseo and openspec CLI calls; tasks 2.1 and 3.1-3.3 cannot reach the speed claim
+task: none
+step: plan-executable
+of: entry 9
+safety: no
+stop: none
+
+## What stopped
+Execution stopped after task 1.1, before any edit. The plan's own stop rule applies ("stop and reframe when a group's git calls fall but its time does not"), and in fact the measurement shows the reverse of the plan's premise before any git change: the git calls are not the main cost. Entry 9 holds the measurements.
+
+Facts (entry 9, `evidence/baseline.json`, `evidence/profile.json`):
+- Git calls are real (about 52,000 in the full run) but are 5 to 10% of the time of the slow groups profiled (complete:22, :26, :12, session:12).
+- The real `paseo ls` and `paseo inspect` (the real daemon, not the stand-in) take 25 to 45% of those groups' time: `paseo ls` about 1.6 s per call, 18 to 36 calls per check-complete group, 145 calls in session:12.
+- The real `openspec` CLI takes about 35%: about 7 to 10 starts of about 1 s each per group (list, status, archive, validate, instructions, `--version`), in check-complete.
+
+Plan texts that this reaches: design Decision 2 and task 2.1 (batch git reads; its proof needs each of five groups at half its git calls, which would cut only about 5% of their time); task 3.1 (point session reads at a fixture folder: check-complete sets none, and the read it makes is the real `paseo` CLI, not a pi folder read); task 3.3 (names only stand-in process starts, not the real paseo and openspec calls that are the measured cost); tasks 4.2 and 6.1 (limits and the 2-minute aim set from a run these fixes would not shorten). Tasks 3.2 (scratch templates) and 4.1, 4.3, 5.1, 5.2 (the changed-files run, the ratchet and the documents) do not depend on the cause.
+
+## What was tried
+The full run under the git counter (one defect of the counter found and fixed: it looped on one group's own git stand-in; that group re-run alone, passing). A second counted run of the five slowest groups for call sites. A static count of git call sites in `bin/lib/` for the hot subcommands. A stack-attributed count of git calls for complete:22, and a per-command wall-time profile of four groups with a preload that sums time inside synchronous child-process calls. About 28 minutes of test time have been used in this session (limit 45); nothing was edited in the kit.
+
+## Best explanation
+The earlier research (unit osgk-slow-tests, change 2026-11-28-speed-up-slow-checkers) found many git calls and a slow read of `~/.pi`, and the plan took git calls as the cause. The fresh profile finds the cost where the groups call real external tools that the plan's three test-side fixes do not name: the check-complete groups (and session:12) call the real `paseo` CLI because no group environment sets `OSGK_PASEO_CLI` to the stand-in for those commands, and they start the real `openspec` CLI about ten times each. Both are test-side overhead of the kind design Decision 2 intends to remove ("replace stand-in process starts with in-process calls", "session reads at a fixture"), but a different mechanism from the one the tasks name.
+
+## What would unblock it
+A plan correction by `review.dispose` and `change.write`, which the owner approves if it changes the meaning (it may not): in the plan's own terms, rewrite tasks 2.1 and 3.1 to 3.3 from this measurement, for example (a) point every check-complete and check-session group that reaches the paseo CLI at the stand-in through `OSGK_PASEO_CLI` (a bounded edit that keeps every assertion; the real daemon is also a leak of tests into the real environment, a safety reason); (b) cache or stub the `openspec` calls that the kit's own commands make in the fixtures (for example `openspec list`/`status`/`--version`, which a fixture could answer with an in-process result), keeping a control run for each; (c) keep git batching only where a hot call site remains after (a) and (b), or drop it as not worth its risk; (d) keep tasks 3.2, 4.1 to 4.3, 5.1, 5.2 and 6.2 as written, and set 4.2's and 6.1's limits from the run after (a) and (b). The correction should say whether the 120 s aim still stands. Open design question for the owner via the planner: whether stubbing `openspec` calls in the fixtures is acceptable (some groups may assert on the real CLI's output; the plan would name them).
+
+## Remaining work
+All of tasks 1.1 (not ticked: baseline wall is an estimate, the real-`~/.pi` list is replaced by the profile) to 6.2 are open and unticked. Delivered work: only files under this change's `evidence/`.
