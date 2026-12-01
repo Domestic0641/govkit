@@ -1512,3 +1512,82 @@ of: entries 29, 30; idea › intent v3
 
 ## Limitations
 I did not rerun the checks myself; I read entry 31's record and the diff. Reviewer references in the report are the harness's stored session ids, not the Paseo references the dispatch prints (entry 30 says so). This is a presentation limit, not a counting defect. Follow-ups for the change: none open.
+
+---
+
+# 33 · acceptance · change.complete / pending
+
+entry: 33
+kind: acceptance
+record: change-ledger
+change: change-measurement-report
+action: change.complete
+route: archived
+date: 2026-12-01
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: delivery review entry 32 at delivery commit c3f637b76; evidence entries 26–31, 16; intent v3 done items and success measures; sequence-status version 4
+purpose: owner acceptance of the measurement report and approval of completion
+authority: owner: "Complete and cleanup"
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: accepted: done item 1 and the measuring half of done item 8; completion and cleanup approved
+of: review 32; evidence entries 26, 27, 28, 29, 30, 31, 16
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+- Done item 1 (the per-change measurement report): accepted on the evidence of entries 26–31. `osgk measure` gives, per session and summed across all of a change's sessions including isolated reviewers: requests, tokens by kind, estimated cost, elapsed and active time, the largest request, compactions, and owner messages, approval stops and questions. The baseline run of change guard-uncommitted-work-at-ticks (entry 29) is within 5% of research entry 5 on requests, cache read, cost and compactions; owner messages are 20 against 22 (−9%), with the cause stated (hand-off and unlabelled segments are not counted; kit notices are not owner messages).
+- Done item 8, the measuring half: accepted on entries 29 and 30 (largest request and compactions per session). The adoption half belongs to a later item.
+- Done items 2–7 and the adoption half of done item 8: not applicable to this change; entry 16 assigns each to a later item of sequence version 4.
+- Limitations the delivery review recorded (entry 32): the presiding session read the check results from entry 31 and did not rerun them; reviewer references in the report are the harness's stored session ids, not the Paseo references the dispatch prints; the self figures are partial because the change's work continued after the run.
+- Owner observation: the intent marks none of this change's done items for the owner's observation (both are observed by check).
+
+## Delivery commit
+c3f637b76492db1c99bb8d428e94ae79144bf094, passed by review entry 32.
+
+## Approval
+"Complete and cleanup". The yes covers the archive, the one commit, integration into main and publication under the balanced policy (push to origin), and cleanup. Per the recommendations presented with the stop: close executor sessions 2abf6d55 and f72550f9; keep the proposed ideas continue-words-minimum and multi-change-guard-fixtures. The change's eight follow-ups are already confirmed for idea action-framework (and one done for unit-guard-scope); none is open for the change and none is orphaned. Closing this planner session b926ce39 was recommended for after cleanup reports; it needs the owner's words naming it, so it stays open until then. No waiver or conflict resolution was granted at this stop.
+
+## Realized
+Not asked: this change is item 2 of sequence version 4, and items 3–6 remain (sequence-status: 1 not started, 2 underway, 3–6 not started, 7–8 dropped).
+
+---
+
+# 34 · completion · change.complete / pending
+
+entry: 34
+kind: completion
+record: change-ledger
+change: change-measurement-report
+action: change.complete
+route: archived
+date: 2026-12-01
+session: 987915f4-6e87-486a-917e-64044ba2115a
+source: the step outputs of change.complete for change change-measurement-report
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 33
+base: 15cf289529e88465d59ce9cd376d8c3d80d181fe
+summary: change change-measurement-report archived at openspec/changes/archive/2026-12-01-change-measurement-report; pre-integration check: reused from 1cd2adcd34858e899dbeb6a9f2c602ba35735e38, on the integrated tree 1cd2adcd34858e899dbeb6a9f2c602ba35735e38 (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change change-measurement-report; branch change/change-measurement-report; tip at entry 15cf289529e88465d59ce9cd376d8c3d80d181fe. Delivery commit accepted: c3f637b76492db1c99bb8d428e94ae79144bf094 (review.delivery entry 32). Default tip read for the practice archive: 76d5e8864caec2fd693a50bd476ed873f50db869; for the last pre-integration check: 76d5e8864caec2fd693a50bd476ed873f50db869.
+
+## Practice archive and corrections
+Practice archive: passed at 15cf289529e88465d59ce9cd376d8c3d80d181fe on the default 76d5e8864caec2fd693a50bd476ed873f50db869; archive path openspec/changes/archive/2026-12-01-change-measurement-report; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/change-measurement-report/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-change-measurement-report. The change has no spec deltas, so no accepted spec was added to, modified, removed, renamed or retired (the archive reported specs updated: false); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (5 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 1cd2adcd34858e899dbeb6a9f2c602ba35735e38 (default declaration: pass). Integrated tree 1cd2adcd34858e899dbeb6a9f2c602ba35735e38 (checked tree fa327966175f1f45ac0cd17d80d2d8728bf25968): pre-integration check: reused from 1cd2adcd34858e899dbeb6a9f2c602ba35735e38, on the integrated tree 1cd2adcd34858e899dbeb6a9f2c602ba35735e38 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 76d5e8864caec2fd693a50bd476ed873f50db869; mode: publishing under the balanced policy (the remote is GitHub).
+
+## Success measures
+1. Pending: elapsed time, cost and owner steps per change trending down across changes while review findings and rework do not rise. Real use will show it as `osgk measure` reports for the next changes of idea action-framework compared with the baseline taken from change guard-uncommitted-work-at-ticks; read at the completion of each later sequence item.
+2. Pending: the owner reports the work as easier to follow and approve. Only the owner's later use of the kit shows it; read when the owner next comments on how a change went.
+
+## Recovery
+Not applicable.
