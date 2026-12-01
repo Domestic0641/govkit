@@ -99,9 +99,12 @@ const sorted = (repo, es) => [...es].sort((a, b) => compare(repo, a, b));
 // count is read by review.dispose's route check from the drafted entry, not here. Returns them in order.
 export const CORRECTION_ROUTES = ['revise objective', 'more research', 'revise sequence', 'revise meaning', 'correct plan', 'rework'];
 export function countedDispositions(repo, all) {
-  // task 9.5: the count opens at the first delivery-gate review written after the latest plan-gate review that passed or held the plan
-  const planPass = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.planning' && ['plan passed', 'hold'].includes(String(e.header.route ?? '').trim()))).at(-1) ?? null;
-  const first = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.delivery' && (!planPass || compare(repo, planPass, e) < 0)))[0] ?? null, from = first ?? planPass;
+  // tasks 9.5 and 10.1: the count opens at the first delivery-gate review written after the latest plan-gate review that passed or held the
+  // plan with no delivery-gate review before it; a plan review entered for a delivery finding (a pass after a delivery review) does not move the anchor
+  const isPass = e => e.kind === 'review' && e.header.action === 'review.planning' && ['plan passed', 'hold'].includes(String(e.header.route ?? '').trim());
+  const delivery = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.delivery'));
+  const first = delivery[0] ?? null;
+  const planPass = sorted(repo, all.filter(e => isPass(e) && (!first || compare(repo, e, first) < 0))).at(-1) ?? null, from = first ?? planPass;
   return sorted(repo, all.filter(e => e.kind === 'review disposition' && CORRECTION_ROUTES.includes(String(e.header.route ?? '').trim()) && (!from || compare(repo, from, e) < 0)));
 }
 

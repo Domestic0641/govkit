@@ -1329,16 +1329,17 @@ await group(17, 'review.dispose round count: owner direction opens a new count; 
   expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 at the first delivery review: ${r.error ?? r.output}`);
   x = withRounds(0, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
   expect(p, !!r.commit && /round 1/.test(r.output), `round 1 at the first delivery review: ${r.error ?? r.output?.slice(-300)}`);
-  // task 9.5: the count opens at the first delivery review written after the latest plan that passed: plan passed, a delivery review,
-  // a rework and a correct-plan round, the plan passed again, then the next delivery review: the next disposition is round 1
+  // tasks 9.5 and 10.1: the count opens at the first delivery review and a plan review entered for a delivery finding does not move it:
+  // plan passed, a delivery review, a rework and a correct-plan round, the plan passed again: the count carries, the next disposition is
+  // round 3 and is refused without --continue; a round 1 there is a mismatch
   const PRE2 = PRE + DF.REVIEW('NAME', 9, 'review.delivery', 'findings', 'abc1234', '')
     + DISP('NAME', 10, {route: 'rework', reach: 'delivery', round: '1 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 1'})
     + DISP('NAME', 11, {route: 'correct plan', reach: 'plan', round: '2 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 2'})
     + DF.REVIEW('NAME', 12, 'review.planning', 'plan passed', 'abc1234', 'execution-approved: yes\n');
-  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, !!r.commit && /round 1/.test(r.output), `round 1 at the first delivery review after the plan passed again: ${r.error ?? r.output?.slice(-300)}`);
+  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 1 after the plan passed again: ${r.error ?? r.output}`);
   x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
-  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 after the plan passed again: ${r.error ?? r.output}`);
+  expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 after the plan passed again, without --continue: ${r.error ?? r.output}`);
   // ...and two rework rounds after it, each followed by a delivery review, stop the third
   x = withRounds(2, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
   expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round after the first delivery review: ${r.error ?? r.output}`);

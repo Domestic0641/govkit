@@ -2440,3 +2440,44 @@ of: entry 46
 
 ## Limitations
 Whether the value matches the code awaits the executor's run.
+
+---
+
+# 48 · evidence · change.execute / pending
+
+entry: 48
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: 10c87553-d917-4fe1-9705-162094192ec4
+source: task 10.1, ledger.mjs, check-complete.mjs, ledger-query rounds at 40d0c034b, 56e374065, 22cce2e75
+purpose: carry the round count through a plan correction for a delivery finding, and prove it
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: 10.1 code and group 17 pass; the proof's rounds-query clause (round 2) cannot hold: the query reports a recorded label (4)
+task: 10.1
+outcome: partly done
+
+## Number
+none
+
+## Claim
+Task 10.1: the round count carries through a plan correction for a delivery finding, and `ledger-query rounds` reports round 2 at the plan commit.
+
+## Command or observation
+Edited `.openspec-kit/bin/lib/ledger.mjs` `countedDispositions`: the count opens at the first delivery-gate review, and only a plan-gate pass written before it can be the anchor, so a plan pass after a delivery review no longer moves it. Replaced the task 9.5 case in `.openspec-kit/bin/check-complete.mjs` group 17: after plan passed, delivery review, rework, correct plan, plan passed again, a round 1 is refused `round-mismatch (form)` and round 3 is refused `round-limit (owner-action)` without `--continue`. Ran `node .openspec-kit/bin/check-complete.mjs --only=17`, then `node .openspec-kit/bin/check-all.mjs --changed`. Ran `node .openspec-kit/bin/osgk.mjs ledger-query rounds --target "change kit-breaking-defect-fixes"` at 40d0c034b, 56e374065 and 22cce2e75.
+
+## Result
+Blocked on the proof's second clause. Group 17 passes with the changed case, and `check-all --changed` passes with no failures (complete:17 and complete:27 are only over their time budget). The `rounds` query reports the recorded round label of the latest counted disposition, not a number it recomputes. At 40d0c034b it reports round 4 (entry 45), at 56e374065 round 3 (entry 42). Dispositions 30, 42 and 45 carry the labels 2, 3 and 4, written by the old counter, so no anchor rule can make the query print 2. Entries 30, 42 and 45 are all counted, as designed. The proof as written cannot hold. Needed: a plan correction of task 10.1's proof, for example the number of counted dispositions after the first delivery review, or no query claim.
+
+## Path or commit
+`.openspec-kit/bin/lib/ledger.mjs` and `.openspec-kit/bin/check-complete.mjs`, uncommitted in the worktree.
+
+## Limitation
+Task 10.1 is not ticked.
+
+## Verification
+Not verified. The proof's `rounds` clause is unmet and the task stays unticked.
