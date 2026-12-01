@@ -2299,3 +2299,80 @@ of: blocker 42, disposition 43
 
 ## Limitations
 The full run was not repeated by this review; it is taken from entry 45 (one run on a loaded host, about 8 s under the run budget). The new measure files are not in check-map.json, so `--changed` runs every checker when they change: the safe fallback, noted not as a finding.
+
+---
+
+# 47 · acceptance · change.complete / pending
+
+entry: 47
+kind: acceptance
+record: change-ledger
+change: kit-checks-within-limits
+action: change.complete
+route: archived
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: review 46 at delivery commit 883598baa; acceptance 41
+purpose: carry acceptance 41 to the corrected delivery commit
+authority: Accept and approve both follow ups . Approve cleanup .
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: acceptance 41 carried to 883598baa; nothing accepted changed
+of: review 46; entries 44, 45; acceptance 41
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+Done item 5: accepted as acceptance entry 41 records. The correction (disposition 43; entries 44, 45; review 46) only merged main and added budgets for five new units. The full run on the merged tree is 351.6 s against the accepted 350.6 s, within the same limits, so no accepted claim changed and the owner was not asked again. The limitations entry 41 gives as review 35 and review 40 recorded them stand unchanged.
+Done items 1–4 and 6: not applicable, as entry 41 records.
+
+## Delivery commit
+883598baabc89741a82755ef174e15c5718e5bbe, passed by review entry 46.
+
+## Approval
+"Accept and approve both follow ups . Approve cleanup ." (the owner's yes recorded in entry 41). After the blocker the owner also said "Yes Appprve and record the follow up" and "Continue with the fix", for the fix and the completion again. The yes covers the archive, integration into main, and publication and cleanup under the balanced policy.
+
+## Realized
+Not asked: item 2 of 4; items 1, 3 and 4 remain.
+
+---
+
+# 48 · completion · change.complete / pending
+
+entry: 48
+kind: completion
+record: change-ledger
+change: kit-checks-within-limits
+action: change.complete
+route: archived
+date: 2026-12-01
+session: dcefa307-742c-4504-99d8-ffb0a8731229
+source: the step outputs of change.complete for change kit-checks-within-limits
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 47
+base: f31e379e57fa6cc9055f4b9f308689f0ee8a2cf4
+summary: change kit-checks-within-limits archived at openspec/changes/archive/2026-12-01-kit-checks-within-limits; pre-integration check: pass on tree d03acaa77b265eef270734230bfb11cbbfd870e0 (default declaration: pass); reuse not applied: tree-differs:openspec/changes/archive/2026-12-01-kit-checks-within-limits/drafts/changing-the-kit.md
+pending: 1, 2, 3
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change kit-checks-within-limits; branch change/kit-checks-within-limits; tip at entry f31e379e57fa6cc9055f4b9f308689f0ee8a2cf4. Delivery commit accepted: 883598baabc89741a82755ef174e15c5718e5bbe (review.delivery entry 46). Default tip read for the practice archive: 4f84a5a1fc171925b01d362d97c7870935caf9e1; for the last pre-integration check: 4f84a5a1fc171925b01d362d97c7870935caf9e1.
+
+## Practice archive and corrections
+Practice archive: passed at f31e379e57fa6cc9055f4b9f308689f0ee8a2cf4 on the default 4f84a5a1fc171925b01d362d97c7870935caf9e1; archive path openspec/changes/archive/2026-12-01-kit-checks-within-limits; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/kit-checks-within-limits/practice.json. Corrections: none. The link inventory listed one link in drafts/changing-the-kit.md whose target was missing as written; it is a precomputed rewrite, applied and verified from the archived location.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-kit-checks-within-limits. Synchronized specs: capability repository-test-limits gained 3 requirements added (none modified, removed or renamed; no capability retired); the other six specs are unchanged; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 9faf6f9b2b35ca8d302a1a5ba41aae89afcd6840 (default declaration: pass). Integrated tree d03acaa77b265eef270734230bfb11cbbfd870e0 (checked tree d03acaa77b265eef270734230bfb11cbbfd870e0): pre-integration check: pass on tree d03acaa77b265eef270734230bfb11cbbfd870e0 (default declaration: pass); reuse not applied: tree-differs:openspec/changes/archive/2026-12-01-kit-checks-within-limits/drafts/changing-the-kit.md. It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 4f84a5a1fc171925b01d362d97c7870935caf9e1; mode: publishing (balanced policy, GitHub remote); merge into main, then publication and cleanup under that policy.
+
+## Success measures
+1. Success 1 (a small project adopts the first rung with no new tooling): pending. It belongs to the testing standard (sequence item 1), which this change does not deliver; it is read when that item completes.
+2. Success 2 (a dagster-etl runtime change needs far fewer review rounds): pending. It needs the refactoring path (item 4) and real use; it is read after that path has been used on dagster-etl.
+3. Success 3 (everyday test runs stay within their limits with several agents at once): pending. Entry 40 recorded that one full run of 350.6 s passed within the earlier limits, that several agents at once was not tested, and that four groups reported over budget under load; real use will show it.
+
+## Recovery
+Not applicable.

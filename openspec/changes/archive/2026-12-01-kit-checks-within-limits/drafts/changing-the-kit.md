@@ -7,4 +7,4 @@ Section replacement for `.openspec-kit/docs/changing-the-kit.md`, "## Testing th
   `node .openspec-kit/bin/check-all.mjs` with no selection runs every checker
   (about <N> minutes); the pre-integration check runs it at completion. Every
   group has a budget in `bin/check-limits.json`
-  ([`docs/testing.md`](../../docs/testing.md#kit-check-limits-and-the-changed-files-run)).
+  ([`docs/testing.md`](../../../docs/testing.md#kit-check-limits-and-the-changed-files-run)).
