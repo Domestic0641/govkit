@@ -1,9 +1,9 @@
 // The trace check of a closing disposition (routing-adapter design D2): reads the trace table of a drafted idea-ledger
 // disposition entry and returns the rows whose "Where it now lives" cell is not complete. A complete cell is one of two forms,
 // compared after trimming and without case: `<idea|change> <name> @ <commit>` (a hash of 7 to 40 hex digits), or
-// `dropped, owner approved`. The rows themselves are the template's; this check does not work out which parts the idea has.
+// `dropped: "<the owner's words>"` (owner-stops-by-turn: the quoted words are the record, so a bare "owner approved" is a gap). The rows themselves are the template's; this check does not work out which parts the idea has.
 const TARGET = /^(idea|change) [A-Za-z0-9][A-Za-z0-9._-]* @ [0-9a-f]{7,40}$/i;
-const DROPPED = /^dropped, owner approved$/i;
+const DROPPED = /^dropped: "[^"]+"$/i;
 export const cellComplete = cell => { const c = String(cell ?? '').trim(); return TARGET.test(c) || DROPPED.test(c); };
 
 // entryText: the text of one entry (front matter and sections). Returns [{part, cell}] for each row that is not complete; a

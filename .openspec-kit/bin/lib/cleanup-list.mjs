@@ -9,7 +9,7 @@ import {listFollowUps} from './follow-ups.mjs';
 import {loadChanges, resolveTarget, ideasRead} from './state.mjs';
 import {git} from './git-store.mjs';
 import {readSession} from '../session.mjs';
-import {hostOpen, hostByTarget} from './session-adapter.mjs';
+import {hostOpen, hostByTarget, askedOwner} from './session-adapter.mjs';
 
 export const SCHEMA = 'osgk-cleanup-list/v1';
 const realOf = p => { try { return realpathSync(p); } catch { return p; } };
@@ -24,7 +24,7 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
   // 1. branches and worktrees
   for (const c of inv.candidates) {
     if (c.branch === own) { items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: 'the branch this completion integrates', recommendation: 'removed by the operation\'s own cleanup at integration', command: null}); continue; }
-    if (c.merged) items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: `merged into ${inv.defaultBranch}`, recommendation: 'remove', command: `osgk branch-cleanup --local-only --release ${q(`remove ${c.branch}`)}`});
+    if (c.merged) items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: `merged into ${inv.defaultBranch}`, recommendation: 'remove', branch: c.branch, command: `osgk branch-cleanup --local-only --release ${c.branch} --owner-words ${q('<words>')}`});
     else items.push({kind: 'branch', what: `${c.branch} at ${short(c.tip)}${c.worktree ? `, worktree ${c.worktree}` : ''}`, why: `not merged into ${inv.defaultBranch}`, recommendation: 'keep: an unmerged branch is never removed', command: null});
   }
   for (const t of worktrees(primary).slice(1)) {
@@ -54,7 +54,7 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
     if (!(m[1] === name || ['archived', 'withdrawn'].includes(state) || merged(m[1]))) continue;
     const planner = s.profile === 'planner';
     items.push({kind: 'session', what: `${planner ? 'planner ' : ''}session ${s.reference}${s.name ? ` (${s.name})` : ''} of change ${m[1]}`, why: m[1] === name ? 'the target this completion finishes' : `change ${m[1]} is ${state ?? 'merged'}`,
-      recommendation: planner ? 'close it once cleanup has reported' : s.state === 'running' ? 'keep until its turn ends, then close it' : 'close it', command: `osgk session close ${s.reference} --owner-words ${q(`close ${s.reference}`)}`});
+      recommendation: planner ? 'close it once cleanup has reported' : s.state === 'running' ? 'keep until its turn ends, then close it' : 'close it', session: s.reference, command: `osgk session close ${s.reference} --owner-words ${q('<words>')}`});
   }
   // 3. orphaned follow-ups; 4. proposed ideas whose origin closed and that nothing took up
   let fus = []; try { fus = listFollowUps({repo: primary, filters: {orphaned: true}, opts: ro}); } catch { /* no ideas branch */ }
@@ -68,6 +68,15 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
     if (closed) items.push({kind: 'proposed idea', what: `proposed idea ${x.for.replace(/^new idea: /, '')} (follow-up ${x.id})`, why: `its origin ${x.origin} has closed and nothing took it up`, recommendation: 'drop it, or keep it for a new idea', command: `osgk follow-up drop ${x.id} --owner "<words>"`});
   }
   return {schema: SCHEMA, for: name, defaultBranch: inv.defaultBranch, items, note: 'read-only: nothing was changed; each item is removed only on your answer naming it'};
+}
+// The list is the kit's question for each branch and session it names (owner-stops-by-turn, decision 1): the ask is noted for the
+// session that relays the list, so that one owner answer to it lets each command pass. Called by the commands that print the list to
+// the owner, never by the library functions above.
+export function recordCleanupAsks(items, reference, env = process.env) {
+  for (const x of items) {
+    if (x.kind === 'branch' && x.command && x.branch) askedOwner(reference, `release-${x.branch}`, env);
+    else if (x.kind === 'session' && x.session) askedOwner(reference, `close-${x.session}`, env);
+  }
 }
 export function renderCleanupList(r) {
   if (!r.items.length) return `cleanup list${r.for ? ` (for change ${r.for})` : ''}: nothing left over. ${r.note}`;

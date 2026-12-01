@@ -70,7 +70,7 @@ Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `
 
 **The command writes it.** Every entry starts with the record header, a block of `key: value` lines that the command writes (helper `record-header`). Never compose or edit the header by hand: write the body under the template's headings. A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it.
 
-**The approval is in the entry.** The approval an entry rests on is kept in the entry itself, as the owner's words and the sequence they authorized. No separate confirmation artifact exists. Reuse an earlier owner message as the approval only when it covers the exact explanation and sequence.
+**The approval is in the entry.** The approval an entry rests on is kept in the entry itself, as the owner's words and the sequence they authorized. No separate confirmation artifact exists. Reuse an earlier owner message as `owner.authority` says ("In the record").
 
 **Base and checkpoint.** The `base` an entry carries is the commit the command observed at entry. It is not the checkpoint the route committed.
 
@@ -146,7 +146,7 @@ Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `
 
 **Before a close.** Do not archive a change or close an idea while a follow-up it raised is `unconfirmed` (`routing.open-items-at-a-close`, "The closing rule").
 
-**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper commits nothing: the action's route commits the file. A follow-up file left uncommitted is a finding of the next action, and the owner decides what to do with it.
+**In every action.** Any action may add or change a follow-up, when there is something to note or to settle. The helper commits nothing: the action's route commits the file. The route also commits each follow-up draft whose origin or destination is the route's target and whose writing session is closed or no longer known, from any checkout of the repository, and names each draft it leaves with its session. A follow-up file still left uncommitted is a finding of the next action, and the owner decides what to do with it.
 
 ## Rule `routing.owner-messages` · Owner messages
 
@@ -230,7 +230,7 @@ Work on the default branch or in a checkout the owner names, never in a governed
 
 **Owner-requested review.** The owner may ask for a review of an eligible sequence, complete plan or completed delivery at any time. It runs the same review action under the same rules, and the request grants authority to review only.
 
-**Direction that is also an approval.** An owner direction that names an action is also the answer to the stop that guards it when it covers exactly what that stop presents. Asking to execute a reviewed plan that is held as "plan only" is the owner's word to start it: `review.planning` is entered again and records the owner's words. When the plan is unchanged since it passed, repeat no check: the recorded results of the review steps stand.
+**Direction that is also an approval.** An owner direction that names an action is also the answer to the stop that guards it when it covers exactly what that stop presents (`owner.authority`, "In the record"). Asking to execute a reviewed plan that is held as "plan only" is the owner's word to start it: `review.planning` is entered again and records the owner's words. When the plan is unchanged since it passed, repeat no check: the recorded results of the review steps stand.
 
 **Separate requests.** A separately requested strategy correction or independent outcome enters its own target. It is never forced into the current one, and the current target's plan is corrected only for what the request actually changes in it.
 

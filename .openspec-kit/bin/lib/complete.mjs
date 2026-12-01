@@ -13,7 +13,7 @@ import {projectContext, renderContext} from './project.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
 import {sequenceStatus} from './state.mjs';
 import {render as renderSequence} from '../sequence-status.mjs';
-import {cleanupList, renderCleanupList} from './cleanup-list.mjs';
+import {cleanupList, renderCleanupList, recordCleanupAsks} from './cleanup-list.mjs';
 import {notGitHub} from './publish.mjs';
 
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
@@ -73,7 +73,9 @@ export function admitComplete({place, name, env = process.env}) {
 
 // The cleanup inventory (D5): `osgk cleanup list --for <name>`, read-only. Built in this process: after the archived route's
 // cleanup has removed the change's worktree, the kit files the command was started from may be gone with it.
-export const cleanupLine = (repo, name, env) => `cleanup list (osgk cleanup list --for ${name}):\n${renderCleanupList(cleanupList({repo, for: name, env}))}`;
+// With `askFor` (the planner session that relays the report), the list also notes its asks; the start of change.complete records none.
+export const cleanupLine = (repo, name, env, askFor = null) => { const list = cleanupList({repo, for: name, env}); if (askFor) recordCleanupAsks(list.items, askFor, env);
+  return `cleanup list (osgk cleanup list --for ${name}):\n${renderCleanupList(list)}`; };
 // K2 design D12: on a remote that is not GitHub (D1's test), the sentence the acceptance question carries, so that the yes
 // is also the local-only grant; null on a GitHub remote or with no remote. The planner puts it in the question as written.
 export function localOnlyAsk(repo, name, defaultRef = null, remote = 'origin') {

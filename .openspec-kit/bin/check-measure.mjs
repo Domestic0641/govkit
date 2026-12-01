@@ -141,11 +141,11 @@ await group(2, async () => {
   expect(p, JSON.stringify(r.total) === JSON.stringify({...t, approvalStops: t.approvalStops, questions: t.questions}) || r.total.requests === t.requests, 'the total of a change is not its own');
   expect(p, r.handOffs.map(h => h.reference).join() === 'hand-1' && !r.own.sessions.some(s => s.reference === 'hand-1'), 'the hand-off is not listed apart');
   expect(p, r.notes.some(n => /belong to other targets/.test(n)) && r.notes.some(n => /no label/.test(n)), `the notes: ${r.notes}`);
-  // owner decisions: the ledger repeats one approval and cites it once (1 stop), the design adds one new answer (2 stops)
-  expect(p, t.approvalStops === 2, `approval stops ${t.approvalStops}, not 2`);
+  // owner-stops-by-turn, task 9.2: an approval stop is an owner turn; the change's segments hold no owner turn here, so it counts none
+  expect(p, t.approvalStops === 0, `approval stops ${t.approvalStops}, not 0`);
   expect(p, t.ownerMessages === 0 && t.questions === 0, `questions ${t.questions} with ${t.ownerMessages} owner messages`);
-  expect(p, M.approvalWords([`# L${SEP}${entry(1, 'review', 'authority: owner: "approve."\n')}${SEP}${entry(2, 'review', 'authority: owner: "approve." (origin entry 1)\n')}`]) === 1, 'a repeated or cited approval is counted again');
-  expect(p, M.approvalWords(['x'], '## Owner answers\n\na: answered: "approve."\nb: answered: "use the dated table"\n') === 2, 'an owner answer with new words is not counted');
+  expect(p, M.approvalStops(['2026-11-30T10:00:05Z', '2026-11-30T10:00:06Z', '2026-11-30T09:00:00Z'], ['2026-11-30T10:00:01Z', '2026-11-30T10:00:04Z']) === 1, 'entries resting on one owner turn are counted once, and an entry before any turn counts none');
+  expect(p, M.approvalStops(['2026-11-30T10:00:05Z', '2026-11-30T10:00:20Z'], ['2026-11-30T10:00:01Z', '2026-11-30T10:00:10Z']) === 2, 'two entries after two different turns are two stops');
   expect(p, snapshot(w.files) === before, 'a fixture file was changed');
   for (const [target, code] of [['feature feat', 'measure-target (retry-safe)'], ['change nothing', 'measure-unknown (stop)']]) {
     let e = null; try { M.measure({repo: w.repo, target, env: w.env}); } catch (x) { e = x; }
@@ -172,8 +172,21 @@ await group(3, async () => {
   expect(p, /no price \(mystery-model\)/.test(text), 'a model with no price does not say "no price"');
   expect(p, r.own.totals.ownerMessages === 2 && r.own.totals.approvalStops === 1 && r.own.totals.questions === 1, `owner involvement of the idea: ${r.own.totals.ownerMessages} messages, ${r.own.totals.approvalStops} stops, ${r.own.totals.questions} questions`);
   expect(p, r.total.approvalStops === r.own.totals.approvalStops + r.changes[0].totals.approvalStops, 'the total\'s approval stops');
-  // the change's two approval stops were answered under the idea's label, so the idea's part reads one question and the total reconciles
-  expect(p, r.total.approvalStops === 3 && r.total.ownerMessages === 2 && r.total.questions === 0, `the total's owner steps: ${r.total.ownerMessages} messages, ${r.total.approvalStops} stops, ${r.total.questions} questions`);
+  // the idea's one entry with owner authority rests on the latest owner turn before its commit
+  expect(p, r.total.approvalStops === 1 && r.total.ownerMessages === 2 && r.total.questions === 1, `the total's owner steps: ${r.total.ownerMessages} messages, ${r.total.approvalStops} stops, ${r.total.questions} questions`);
+  // review 39 lines 5 and 6: an idea's versions are counted, and an archived change's entries keep the times they were first committed
+  { const dir = join(TMP, 'g3-times'), at = (d, ...a) => { const r = spawnSync('git', ['-C', dir, ...a], {encoding: 'utf8', env: cleanEnv({...ident, GIT_COMMITTER_DATE: d, GIT_AUTHOR_DATE: d})}); if (r.status) throw new Error(r.stderr); return r.stdout; };
+    mkdirSync(join(dir, 'ideas/one'), {recursive: true}); mkdirSync(join(dir, 'openspec/changes/feat'), {recursive: true});
+    at('2026-11-01T00:00:00Z', 'init', '-q', '-b', 'main');
+    const led = n => `# Ledger${Array.from({length: n}, (_, i) => `${SEP}${entry(i + 1, 'origin', 'authority: owner: "yes"\n', 'x')}`).join('')}`;
+    writeFileSync(join(dir, 'ideas/one/idea.md'), `# Idea${SEP}version: 3\nkind: intent\nauthority: owner: "yes"\n\nx\n`);
+    writeFileSync(join(dir, 'openspec/changes/feat/ledger.md'), led(1)); at('2026-11-02T00:00:00Z', 'add', '-A'); at('2026-11-02T00:00:00Z', 'commit', '-q', '-m', 'one');
+    writeFileSync(join(dir, 'openspec/changes/feat/ledger.md'), led(2)); at('2026-11-03T00:00:00Z', 'commit', '-q', '-am', 'two');
+    mkdirSync(join(dir, 'openspec/changes/archive'), {recursive: true}); at('2026-11-04T00:00:00Z', 'mv', 'openspec/changes/feat', 'openspec/changes/archive/2026-11-04-feat'); at('2026-11-04T00:00:00Z', 'commit', '-q', '-m', 'archive');
+    const arch = 'openspec/changes/archive/2026-11-04-feat/ledger.md', times = M.entryTimesOf(dir, 'HEAD', arch, readFileSync(join(dir, arch), 'utf8')).map(t => t.slice(0, 10));
+    expect(p, times.join() === '2026-11-02,2026-11-03', `an archived change's entries are not read across the archive rename: ${times}`);
+    const iv = M.entryTimesOf(dir, 'HEAD', 'ideas/one/idea.md', readFileSync(join(dir, 'ideas/one/idea.md'), 'utf8'));
+    expect(p, iv.length === 1, `an idea's version approval is not counted: ${iv.length}`); }
   return p;
 });
 

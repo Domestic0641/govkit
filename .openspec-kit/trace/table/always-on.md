@@ -23,7 +23,8 @@ Sorted by example B. The topic stays in the static text. One paragraph is remove
 | 17.2–18.3 | rule (follow-ups.common-purpose) · kept | Moved whole. The line "Common purpose" names the situation and the command. |  |
 | 19.1 | rule · shortened | The sentence is whole; its pointer follows the paragraph: "Cleanup" is in `routing.open-items-at-a-close` since group G1. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D11); finding R5-2 of the independent reading (session 5) |
 | 20.1 | rule · shortened | The sentence is whole; its pointer follows the paragraph: "The closing rule" is in `routing.open-items-at-a-close` since group G1. | owner 2026-11-16 (change `design-routing-follow-ups-and-focus`, design D11); finding R5-2 of the independent reading (session 5) |
-| 21.1–21.3 | rule · kept |  |  |
+| 21.1–21.2 | rule · kept |  |  |
+| 21.3 | rule · shortened | Reworded: the route also commits the drafts of closed sessions for its target; a file still left is a finding. | change `owner-stops-by-turn`, decision 6 |
 
 | New text | Why | Source |
 |---|---|---|
@@ -31,6 +32,7 @@ Sorted by example B. The topic stays in the static text. One paragraph is remove
 | "When you notice an item there that belongs to a target, print `./osgk rule follow-ups.outside-governed` before you offer it to the owner." | The same | The same |
 | "On a yes, print `./osgk rule sessions.another-repository` before you start anything there." | The same | The same |
 | "Before you recommend it, print `./osgk rule follow-ups.common-purpose`." | The same | The same |
+| "The route also commits each follow-up draft whose origin or destination is the route's target and whose writing session is closed or no longer known, from any checkout of the repository, and names each draft it leaves with its session." | The route commits the drafts of closed sessions for its target, from any checkout. | change `owner-stops-by-turn`, decision 6 |
 
 ## blocked-route
 
@@ -54,12 +56,15 @@ Stays whole in the static text: every action writes an entry, and "A direction f
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.4 | rule · kept |  |  |
+| 1.1–2.2 | rule · kept |  |  |
+| 2.3 | rule · shortened | Reworded: it points to `owner.authority`, "In the record". | change `owner-stops-by-turn`, decision 4 |
+| 3.1–4.4 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
 | "`--help` shows only the session form of the command, with each kind's required level-2 body headings in order; an `--idea`, `--change` or `--action` equal to the label's value is accepted and ignored, and the output says so, and a different value is refused." | A session sees the form it can use, and a flag that repeats the label is no error | change `cutover-proof` (C7a), design D7 |
 | "A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it." | Mechanical values are written by the command | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "Reuse an earlier owner message as `owner.authority` says ("In the record")." | Points to `owner.authority`, "In the record". | change `owner-stops-by-turn`, decision 4 |
 
 ## findings-route
 
@@ -133,7 +138,9 @@ Stays whole: it decides which action a session enters, so no card can hold it. S
 |---|---|---|---|
 | 1.1–4.2 | rule · kept |  |  |
 | 5.1 | rule · restored | Words put back from before M1: "There is no entry without an action: standalone discussion is READ-ONLY.". | finding R1-10 of the independent reading (session 1) |
-| 5.2–10.2 | rule · kept |  |  |
+| 5.2–7.2 | rule · kept |  |  |
+| 8.1 | rule · shortened | Word for word but for a pointer to `owner.authority`, "In the record". | change `owner-stops-by-turn`, decision 4 |
+| 8.2–10.2 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
@@ -209,4 +216,4 @@ Stays whole: how to ask the owner applies at any step, and in conversation befor
 
 | New text | Why | Source |
 |---|---|---|
-| "Asking again an unanswered question is never redundant." | A bare approval left the stop's other questions open, and "no redundant approvals" read as a reason not to ask them again | change `fix-and-prove-v2-gaps` (roadmap item K3) design D2; owner, 2026-11-27 (confirmation of the fixes) |
+| "Asking again an unanswered question is never redundant." | A bare approval left the stop's other questions open, and "no redundant approvals" read as a reason not to ask them again; a plain approval now accepts every recommendation (change `owner-stops-by-turn`, decision 2) | change `fix-and-prove-v2-gaps` (roadmap item K3) design D2; owner, 2026-11-27 (confirmation of the fixes) |

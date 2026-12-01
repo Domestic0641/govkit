@@ -5,7 +5,8 @@ import {pathToFileURL} from 'node:url';
 import {realpathSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {withContract, asCommand} from './lib/contract.mjs';
-import {cleanupList, renderCleanupList} from './lib/cleanup-list.mjs';
+import {cleanupList, renderCleanupList, recordCleanupAsks} from './lib/cleanup-list.mjs';
+import {caller} from './lib/session-adapter.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 
 const USAGE = 'usage: node bin/cleanup.mjs list [--for <name>] [--repo <path>] [--json] (--help prints this)';
@@ -20,6 +21,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(pr
     else { console.error(`unknown argument "${argv[i]}"${didYouMean(argv[i], usage)}\n${usage}`); process.exit(2); }
   }
   const r = cleanupList(o);
+  recordCleanupAsks(r.items, caller(process.env).reference, process.env);
   console.log(json ? JSON.stringify(r, null, 2) : renderCleanupList(r));
   process.exit(0);
 }

@@ -12,7 +12,9 @@ Its paragraph "Other open items" is not fetched: `change.propose` closes the ide
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–4.2 | rule · kept |  |  |
+| 1.1–2.3 | rule · kept |  |  |
+| 3.1 | rule · shortened | Reworded: a dropped row of the trace table carries the owner's words, `dropped: "<the owner's words>"`, in place of "dropped, owner approved". | change `owner-stops-by-turn`, decision 3 |
+| 4.1–4.2 | rule · kept |  |  |
 | 5.1 | rule (routing.open-items-at-a-close) · kept | Moved with its list, under the same lead. Every close needs it, and the ordinary close is on the card of `change.propose`, which pastes that rule. |  |
 | 6.1–6.2 | rule (routing.open-items-at-a-close) · shortened | Each of the two list items pointed to a paragraph of `routing.follow-up-outcomes`. That paragraph is now in the same rule as the list, so the pointer reads ("Closing an idea", below) and ("The closing rule", below). | owner 2026-11-15 and 2026-11-16 (change `design-routing-follow-ups-and-focus`, designs D10 to D12) |
 | 6.3–7.2 | rule (routing.open-items-at-a-close) · kept |  |  |
@@ -50,7 +52,8 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 1.2–3.2 | rule · kept |  |  |
 | 4.1 | rule · shortened | "A session becomes a target's planner session when the owner directs it to the target", the case the owner decides. The cases a route decides are now the route command's (command `session-launch`, built by Sb): one new sentence says so, and the next keeps the words put back from before M1, "a fresh session, or a branch of the planner session, takes the work over" (finding R1-5 of the independent reading, session 1). | change `routes-that-start-sessions`, design D7 |
 | 4.2–4.3 | rule · shortened | Reworded and given the hand-off: a session the owner starts, outside the target's workspace, hands planner work on (design D10). | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
-| 5.1–7.3 | rule · kept |  |  |
+| 5.1 | rule · shortened | Reworded: a planner session is closed in favour of another on the owner's word that names it, given first or as a yes to a question that names it. | change `owner-stops-by-turn`, decision 1 |
+| 5.2–7.3 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
@@ -79,7 +82,9 @@ The five tests: (1) the agent is about to start another session, which is a choi
 |---|---|---|---|
 | 1.1 | rule · kept |  |  |
 | 1.2 | rule · shortened | Word for word, with the exception for completion added in parentheses: "and work" becomes "; work". | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 3) |
-| 1.3–8.1 | rule · kept |  |  |
+| 1.3–6.1 | rule · kept |  |  |
+| 6.2 | rule · shortened | Reworded: the same, for a branch that takes over the work of the session it copies. | change `owner-stops-by-turn`, decision 1 |
+| 7.1–8.1 | rule · kept |  |  |
 | 8.2 | rule · restored | Words put back from before M1: "in the route's commit, from what it settled or". | finding R1-6 of the independent reading (session 1) |
 | 8.3 | rule · kept |  |  |
 | 9.1 | rule · shortened | "Runs in a session of its own and never in the planner session" stays for a change that is not simple. For a simple change the owner lets execution run in the planner's session. "When work comes back to it, that session is resumed like any other" is now in "Handed-on work", for every such action. | owner 2026-11-20 (`owner-direction.md`, "The next phase": a simple change in one session), which narrows the owner's decision of 2026-11-09 (`history/adopted-drafts/execute.mapping.md`, Q7, point 1) |
@@ -95,6 +100,7 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | "A change's completion after the owner's yes runs in a fresh worker." | The third fixed context, beside execution and isolated review (divergence 3); kept short so that `idea.intent` stays within its card limit | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 1, 2, 5 and 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 | "(except completion, below)" | The same exception in "Resume is the default", pointing at the fixed context | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 | "Three contexts are fixed." | The paragraph's lead, renamed from "Two contexts are fixed" | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 14; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
+| "When a branch takes over the work of the session it copies, that session does no more of it and is closed once the branch has started; a planner session is closed in this way only on the owner's explicit word that names it, given first or as a yes to a question that names it." | The takeover of a planner's work closes the copied session on the owner's word, as for any planner session. | change `owner-stops-by-turn`, decision 1 |
 
 ## sessions.owner-questions
 
@@ -102,7 +108,9 @@ Unchanged, and `pasted` as at the base: steps of five later actions cite it. Exa
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1–7.2 | rule · kept |  |  |
+| 1.1–6.2 | rule · kept |  |  |
+| 7.1 | rule · shortened | Word for word but for a pointer to `owner.authority`, "In the record". | change `owner-stops-by-turn`, decision 4 |
+| 7.2 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
@@ -381,7 +389,10 @@ The paragraph "Exact overrides" is split off as the fetched rule `owner.override
 |---|---|---|---|
 | 1.1–3.4 | rule · kept |  |  |
 | 3.5 | rule · restored | Words put back from before M1: "or trusted evidence by itself". | finding R2-33 of the independent reading (session 2) |
-| 3.6–6.1 | rule · kept |  |  |
+| 3.6–4.2 | rule · kept |  |  |
+| 4.3 | rule · shortened | Moved into the paragraph "In the record" (an earlier owner message stands as the approval only when it already confirms every point and the named sequence). | change `owner-stops-by-turn`, decision 4 |
+| 4.4 | rule · shortened | Word for word but for a pointer to "In the record". | change `owner-stops-by-turn`, decision 4 |
+| 5.1–6.1 | rule · kept |  |  |
 | 6.2 | rule · restored | Words put back from before M1: "the required determination". | finding R2-34 of the independent reading (session 2) |
 | 6.3 | rule · kept |  |  |
 | 7.1–7.5 | rule (owner.overrides) · kept | Moved whole. A waiver is a rare event that the agent sees in the owner's message; the line "Exact overrides" in this rule names it and the command. |  |
@@ -394,6 +405,15 @@ The paragraph "Exact overrides" is split off as the fetched rule `owner.override
 |---|---|---|
 | "When the owner tells you to skip or waive a required check, record or step, print `./osgk rule owner.overrides` before you act on it." | The line that names the fetched rule | owner, 2026-11-20 (`owner-direction.md`, "The next phase": special rules are fetched by the agent); design D3 |
 | "The kit checks only that the owner took a turn, never what they wrote; what their words mean is your judgment, recorded in the entry." | The kit never reads what the owner wrote; that is the agent's judgment | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) |
+| "A command that needs the owner's yes (closing a planner session, closing a session on the owner's answer, releasing a branch, replacing a planner session, starting a session on `--approval`) passes on the owner's latest turn in the calling session, unless the kit has asked for that stop and the owner has not taken a turn since: then it refuses, says what it asks, and passes once the owner has answered." | What a command that needs the owner's yes checks: the owner's latest turn, unless the kit has asked and no turn followed. | change `owner-stops-by-turn`, decision 1 |
+| "The kit asks by a command's own refusal or by a list or report that puts the question (`cleanup`)." | Says how the kit asks: by its own refusal or by a list or report. | change `owner-stops-by-turn`, decision 1 |
+| "So a direction the owner gives first answers the stop it names, and you act on it at once; act only on a turn whose words direct that stop." | A direction given first answers the stop it names. | change `owner-stops-by-turn`, decision 1 |
+| "The words you pass are the record of the owner's words, checked for form only." | The words passed are the record, checked for form only. | change `owner-stops-by-turn`, decision 1 |
+| "A message the kit delivers is never an owner turn." | A message the kit delivers is not an owner turn. | change `owner-stops-by-turn`, decision 1 |
+| "When the session's record cannot be read, the command says so, names the file it looked for and asks once more; the next call passes, so the owner is asked once more and no more." | An unreadable session record asks once more and then passes. | change `owner-stops-by-turn`, decision 1 |
+| "The owner's words go in the `authority` line of the entry that rests on them, quoted as said; an entry that rests on no owner decision says `none needed`." | The paragraph "In the record": where the owner's words go. | change `owner-stops-by-turn`, decision 4 |
+| "`measure` counts an approval stop as an owner turn followed by an entry whose `authority` line is not `none…`." | What `measure` counts as an approval stop. | change `owner-stops-by-turn`, decision 9.2 of the plan (task 9.2) |
+| "Other places that ask for the owner's words cite this paragraph." | Other places cite this paragraph. | change `owner-stops-by-turn`, decision 4 |
 
 ## owner.clear-communication
 
@@ -405,6 +425,10 @@ Unchanged but for words put back from before M1 (the `restored` rows). The trial
 | 1.2–2.4 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
 | 3.1 | rule · restored | Words put back from before M1: "first … substantial reasoning … an Explore conclusion or other consequential communication". Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. | finding R2-39 of the independent reading (session 2) |
 | 4.1–5.2 | rule · kept | Sentence 1.2 is a pointer of five words to `docs.quality`, which the cards that write a durable document paste. It stays where it is: split off, it would be a rule of one pointer. |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "Refer to an item by a short descriptive name, and put its number or code in brackets after it when the reader needs to find it: "the round count (task 1.2)", never "1.2" alone." | Names first: a reader finds an item by a short name, with its code in brackets. | change `owner-stops-by-turn`, decision 5 |
 
 ## work.delegation
 
@@ -633,14 +657,19 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 2.1 | rule · shortened | Word for word for a route that integrates other than completion; a change's completion integrates and cleans up in the completion worker, from the primary checkout. | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 6 and 11; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") (divergence 1) |
 | 2.2–3.2 | rule · kept |  |  |
 | 3.3 | rule · restored | Words put back from before M1: "the closing message reports both as kept". | finding R1-7 of the independent reading (session 1) |
-| 4.1–8.1 | rule · kept |  |  |
-| 8.2 | rule · restored | Words put back from before M1: "An item the owner does not answer stays, and is listed again at the next cleanup.". | finding R1-11 of the independent reading (session 1) |
+| 4.1–5.1 | rule · kept |  |  |
+| 5.2 | rule · shortened | Reworded: the session is closed on the owner's word that names it, a yes to the list or a direction. | change `owner-stops-by-turn`, decision 1 |
+| 5.3 | rule · shortened | Reworded: without that word it stays open. | change `owner-stops-by-turn`, decision 1 |
+| 6.1–8.1 | rule · kept |  |  |
+| 8.2 | rule · shortened | Reworded: the commands that apply each answer, `branch-cleanup --release <branch>` with the owner's words as the record. | change `owner-stops-by-turn`, decision 1 |
 | 9.1 | rule · kept |  |  |
 
 | New text | Why | Source |
 |---|---|---|
 | "The owner may ask for the list at any time, outside an integration. … Take the same inventory with `osgk cleanup list`, show it with one recommendation per item, and apply the answer as in "A later answer". … Nothing is removed without that answer, and no background process watches for leftovers." | The owner may ask for the leftover list outside an integration; `osgk cleanup list` takes it read-only. | change `change-complete-and-review-dispose` (item C6), design D5: the owner's confirmation of the paragraph as written |
 | "For a change's completion, the completion worker runs the integration and the cleanup from the project's primary checkout; for another route that integrates, the target's planner session runs them from there." | The completion worker, placed in the primary checkout by `--place`, integrates and cleans up (divergence 1) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 6 and 11; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
+| "It is closed only on the owner's word that names it: a yes to the list that names it, or a direction to close it." | The cleanup closes a session on the owner's word that names it. | change `owner-stops-by-turn`, decision 1 |
+| "Apply each answer through the same commands: `branch-cleanup --release <branch>` for a branch or a worktree, with the owner's words as the record; `osgk session close` for a session; `osgk follow-up drop` or `point` for a follow-up or a proposed idea." | The commands that apply a cleanup answer take `--release <branch>` and `--owner-words` as the record. | change `owner-stops-by-turn`, decision 1 |
 
 ## review.correction-routing
 
