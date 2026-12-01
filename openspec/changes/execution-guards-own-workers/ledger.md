@@ -984,3 +984,56 @@ check-session was not run: no session code changed. The full pre-integration che
 
 ## Verification
 pass
+
+---
+
+# 21 · review · review.delivery / pending
+
+entry: 21
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: delivery 3c1c3dafd against baseline e19ffecaa
+purpose: first delivery review
+authority: owner: "approve.", "C", "B", "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: delivery passes; done 1, 2, 4 by check, done 3 for the owner
+subject: implementation
+coverage: new
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 4–6, 12, 13, 19, 20
+
+## Coverage and rigor
+Baseline e19ffecaa (the plan commit entry 3 reviewed); delivery commit 3c1c3dafd. Coverage new: the first review of a complete delivery (the run block's "bounded" is entry 15's plan-correction coverage, which does not carry to this first delivery review). Rigor Verification: small, local, reversible guard filters in the kit, each proved directly by focused check-execute groups with controls; no security or permission surface; no external effect. Round 1 of a new count.
+reviewed commit: 3c1c3dafd2cf1d252ddee818b5d19aca17f46149
+
+## Isolation
+None: Verification rigor, so review.isolation gives no isolated review. This session executed the delivery (a simple change, in the planner session), so this review is not independent.
+
+## Lines
+### review-delivery · implementation against tasks and design
+of: entries 4, 12, 19
+- **Step and product**: review-delivery; the diff e19ffecaa..3c1c3dafd in action.mjs, execute.mjs, execution-stop.mjs, git-changes.mjs, check-execute.mjs.
+- **Reference**: tasks 1.1 and 4.1, design decisions 1–5, specification impact none.
+- **Result**: pass. `ownSessions` keeps unlabelled sessions (decision), is applied at each named call site (`unitFileMissing`, `executionBlock`, `unitTakenCheck`, `--done` apart lookup, `executionStop` live and refind). `routeCommits` filters on `Osgk-Target: change/<name>` and keeps its return shape, so every caller is covered without edits. No spec delta, consistent with "Specification impact: none"; no accepted requirement changed. Tests: groups 19 and 20 each name one claim and have a recorded control; no large test added. Follows the file's patterns.
+
+### documents-match-plan · kit text, trace copy, card-weight
+of: entry 12
+- **Step and product**: documents-match-plan; framework.md (two sentences), trace/table/actions.md (synchronized copy), docs/card-weight.md (both rows and the note).
+- **Reference**: task 2.1.
+- **Result**: pass. The wording is exactly as planned; the synchronized trace copy matches; the card-weight note names its reason.
+
+### outcome-evidenced · done items
+of: entries 5, 6, 13, 19, 20
+- **Step and product**: outcome-evidenced; the intent's done items.
+- **Reference**: idea intent v1; evidence entries.
+- **Result**: pass. Done 1 and done 2: group 19 cases (a)–(c), passed. Done 4: `unitTakenCheck` filtered; reviewer dispatch does not call `findSessions` (entry 5 grep). Done 3 (owner observes): entry 6's read-only check shows change-measurement-report now stops at `no-tests-entry`, no longer at `unit-file-missing`; the owner sees it after integration, when that change writes its own tests entry. Two kit defects found on the way are fixed by owner direction: decision 5 in this change, and route.mjs on main (DIRECT, 13c277859 and 90822adf0). The git-changes fix was also copied to main (DIRECT, 656a14463) so this review could start; merging this branch brings the same lines. No overbuild.
+
+## Limitations
+Not independent. check-session was not run (no session code changed). The project's pre-integration check is change.complete's.
