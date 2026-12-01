@@ -1684,3 +1684,69 @@ The result is reused from task 6.1, not re-run on this entry. The execute group'
 
 ## Verification
 pass: no source edit since the run, and the run covers the changed groups.
+
+---
+
+# 34 · review · review.delivery / pending
+
+entry: 34
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: delivery commit 3a018558c against baseline 49045e966; evidence entries 19-33; tasks, design, drafts
+purpose: First delivery review of fast-state-commands
+authority: approve.
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Delivery carries the plan; outputs equal the old kit; two speed bounds missed and Edit 4 reworded, both for the acceptance stop
+subject: implementation
+coverage: new
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 19-33; change › tasks v5
+
+## Coverage and rigor
+New: the first complete delivery. Focused rigor: the change rewrites how shared kit code reads ledgers, lists sessions, indexes session files and scans links (used by most commands), and amends rule `roadmap.relationship`; output equivalence is directly checkable, but a quiet wrong read would mislead every command, and two timing bounds were missed.
+reviewed commit: 3a018558cb6ac76489612a628eb0aa9ecd3881ac
+baseline: 49045e96666bba29da53eefb74da071752957994
+
+## Isolation
+Isolated: the four review steps ran in review.worker (reviewer b9499388), read-only, no shell. The pair was Opus 5.5 low, not the owner's "opus medium for review" (disposition 6): the design's realisation said the kit defaults match, which holds for plan reviews (role plan-reviewer) but not for the delivery review (key stage-1-change-review, role planner). Owner, asked to keep this review or re-run it on Opus medium: "a" (keep it, with an in-context check by this planner session on Opus 5.5 medium). Format problem: the reviewer numbered its Limitations as line 8; usable, taken as limitations. The presiding session did not execute the delivery. Containment: read-only provider configuration plus the post-check (repository unchanged), not a sandbox.
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: role planner, tier default
+selected and requested pair: claude-bridge/claude-opus-5-5 low
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 low
+validation: format problems: a line names no step: 8. Limitations:
+
+## Lines
+
+### read-delivery · delivery 3a018558c against 49045e966
+of: entries 19-33
+- **Step and product**: read-delivery; 14 of 14 tasks ticked, worktree clean. The path list includes owner-stops-by-turn's merge (d24b8ec91); only this change's 14 files were reviewed.
+- **Reference**: run block; review.isolation.
+- **Result**: pass.
+
+### review-delivery · implementation against tasks and design
+of: change › tasks v5; design decisions 1-5
+- **Step and product**: review-delivery; reviewer line 1: `readManyAt`, `loadChanges`, `itemStatus`, `cleanupList` in `withPaseoCache`, `placeIndex` search with fallback, `inventory` by `git grep` with `ls-files` fallback, all as tasked. Two disclosed additions (the `ls-files` fallback, entry 29; `"session:40": 5` in check-limits.json, entry 27) are a safety fallback and the budget line a new check group needs; not overbuild. In context, on Opus 5.5 medium: `compare-outputs.sh sequence-status idea-state cleanup session-find` printed same for all four; `compare-index.mjs` same: 37; `compare-inventory.mjs` equal; `check-session.mjs` group 40 ok; `check-records.mjs` 0 problems; `check-complete.mjs` 27 groups, 0 problems (462 s, within the 10-minute run limit). Follow-ups `completion-link-scan-slow` and `sequence-status-misses-item-1` were already settled by the executor.
+- **Reference**: tasks, design, evidence entries 19-33.
+- **Result**: pass. Reviewer line 7 (no case for the `[note]` print with no gap) is judged not material: the note is advisory text agents read, the status itself is covered by group 11, and a print-format case would be an exact-text test (verification.proportionate-tests); not opened.
+
+### documents-match-plan · framework, template, trace
+of: change › drafts v4
+- **Step and product**: documents-match-plan; Edits 1-3 match the draft exactly. Edit 4 (fact `sequence.item-status`) was shortened to fit the 300-byte Definition limit (entry 23); the reviewer and this session judge the meaning kept.
+- **Reference**: drafts/framework-edits.md; task 2.2 ("exact text").
+- **Result**: pass, with the divergence carried to the acceptance stop: the owner is shown the delivered sentence beside the drafted one.
+
+### outcome-evidenced · done item 2 and the design's figures
+of: idea › intent v3; evidence/timings.md
+- **Step and product**: outcome-evidenced; this change serves done item 2 (less elapsed time per change). One run each on this host: idea-state 2.5 → 0.50 s, sequence-status 3.2 → 1.13 s, follow-up list 1.3 → 1.04 s, link scan about 10 s → 1.0 s cold, all within bound; cleanup list 19.5 → 4.70 s (bound 4 s); session find 12.5 → 7.63 s with the old and new kit on this host today (bound 1.8 s, set from a 2.3 s baseline measured earlier that no longer holds). Read against the claim: every command is faster and output is unchanged; the design's promised figures for cleanup list and session find are not met. The remaining session find time is reading the found sessions' record files whole (about 2.8 s; this planner's record is about 16 MB) and 184 git processes (about 2.0 s), outside the planned index work. Sequence: no change to order or boundary; item 1 shows delivered only once a sequence revision adds its `change:` line.
+- **Reference**: proposal and design goals; task 6.2.
+- **Result**: pass, as partly met, for the owner's acceptance: the two missed bounds are presented with the cause; follow-up `session-find-still-slow` (unconfirmed) carries the rest to idea action-framework.
+
+## Limitations
+Timings are one run each on one host, under other sessions' load. The reviewer had no shell; the equivalence and check reruns above were done in context, not isolated. The merged surfaces of owner-stops-by-turn were reviewed in that change. Follow-up `review-pair-not-checked` (unconfirmed) records why the review pair differed.
