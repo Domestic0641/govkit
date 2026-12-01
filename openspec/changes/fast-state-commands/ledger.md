@@ -799,3 +799,71 @@ correct plan → change.write: the line changes the plan only, and the meaning h
 
 ## Limitations
 none.
+
+---
+
+# 15 · review · change.write / pending
+
+entry: 15
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.write
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 14; tasks.md task 0.1; design.md Execution direction; readiness check 6b (narrowedProofs) run against the edited tasks
+purpose: Apply disposition 14's correction to task 0.1 and carry the owner's direction into the design
+authority: yes and is this a kit defect as well that should be noted for follow up
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Task 0.1 corrected and direction carried; open: readiness 6b needs the owner's yes to the proof item's removal recorded in a disposition
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: open
+execution-approved: held
+of: disposition 14; change › tasks v4
+
+## Coverage and rigor
+Bounded (disposition 14): task 0.1 and the design's Execution direction section only. Verification rigor: two greps prove the correction directly. Reviewed: the working tree on 323e9b8fa.
+reviewed commit: 323e9b8faf16c4b9d69b1422828b9abe382da708
+
+## Isolation
+none (a self-check of change.write).
+
+## Lines
+
+### Incoming item · Edit 2's second sentence
+of: review 9 line 5; disposition 10
+- Overtaken: already applied by entry 11; drafts/framework-edits.md holds the replacement sentence once. Nothing changed.
+
+### Incoming item · task 0.1's readSession file
+of: review 13 line 5; disposition 14
+- Applied: task 0.1 now says `cleanupList` calls `readSession` from `session.mjs` (imported as `../session.mjs`) and that `placeIndex` and `findSessionFile` are in `lib/session-adapter.mjs`; its proof is `grep -n "function placeIndex\|function findSessionFile" .openspec-kit/bin/lib/session-adapter.mjs` printing two lines and `grep -n "export function readSession" .openspec-kit/bin/session.mjs` printing one. Both were run on main: 2 and 1.
+
+### plan-documentation · unchanged
+of: change › drafts v4
+- **Step and product**: plan-documentation; no document decision touched.
+- **Reference**: disposition 14.
+- **Result**: pass.
+
+### write-plan · Execution direction
+of: change › design Execution direction
+- **Step and product**: write-plan; design.md's Execution direction gains the owner's "yes" citing disposition 14, and the line `Executor pair: claude-bridge/claude-sonnet-5-5 medium`, which realises the owner's "sonnet medium for execution" (disposition 6) on the one line that starts the executor.
+- **Reference**: change.write's execution-direction paragraph.
+- **Result**: pass.
+
+### review-plan-fidelity · readiness check 6b
+of: change › tasks v5
+- **Step and product**: review-plan-fidelity; `narrowedProofs` run against the edited tasks.
+- **Reference**: readiness check 6b.
+- **Result**: open. Claim: check 6b reports task 0.1's removed item `grep -n "function placeIndex\|function findSessionFile\|export function readSession" .openspec-kit/bin/lib/session-adapter.mjs` and refuses the plan, because disposition 14's Owner direction does not quote the owner naming the removal. The owner was asked whether the item may be replaced by the two greps above and answered "yes and is this a kit defect as well that should be noted for follow up". Smallest remedy: a disposition whose Owner direction quotes that answer and names the removed item, routing correct plan; the edits already in the worktree then pass. Affected surface: none beyond task 0.1. Follow-up `2026-12-01-proof-fix-needs-owner` noted for idea action-framework with the owner's words.
+
+### meaning-still-holds · yes
+of: change › proposal and design at 71c792956
+- **Step and product**: meaning-still-holds.
+- **Reference**: approval commit.
+- **Result**: pass: the correction changes where a check looks, not what it checks.
+
+## Limitations
+Plan readiness as a whole was not run here; the route runs it.

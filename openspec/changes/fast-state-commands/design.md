@@ -52,8 +52,11 @@ Execution starts after change `owner-stops-by-turn` lands, because both edit `li
 ## Execution direction
 
 Owner, at this change's meaning stop (change ledger entry 1): "approve.", approving the design's "Order and models" and execution after change `owner-stops-by-turn` lands. Owner, at the correction after the first plan review (disposition entry 6): "opus low for planning, opus medium for review, sonnet medium for execution".
+Owner, when `owner-stops-by-turn` had landed, to "Start Fast state commands now?" (disposition entry 14): "yes".
 
 Planner's realisation: these are the kit defaults, so no change-level model-roles layer is written (planner `claude-bridge/claude-opus-5-5` low; executor `claude-bridge/claude-sonnet-5-5` medium; reviews on `claude-bridge/claude-opus-5-5` medium). No live model tests. Test runs follow the test-run budget of `docs/testing.md`: targeted checks only.
+
+Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
 ## Risks / Trade-offs
 
