@@ -72,3 +72,47 @@ of: change › design v1
 
 ## Limitations
 No fresh measurement was taken; the plan was not written beyond this finding, per meaning-still-holds.
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: review entry 2 line 2; archived speed-up-slow-checkers evidence
+purpose: decide whether the plan's speed basis holds
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: accepted: speed work must include batching the kit's own git reads; meaning to be re-approved
+of: review 2 line 2
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+Round 1 of the count opened by the self-check of change.write (review entry 2). The limit was not reached.
+
+## Lines
+### The basis for design decision 2
+of: review 2 line 2
+- **Source**: change.write, step meaning-still-holds.
+- **Assessment**: Verified. The archived change 2026-11-28-speed-up-slow-checkers measured the remaining cost as the kit's own git calls. About 96.7 % of samples were in `spawnSync`, coming from `bin/lib/git-store.mjs` and `bin/lib/records.mjs`. That change could not fix the cause because those files were outside its write paths. `git log` shows `git-store.mjs` unchanged since cutover. Design decision 2 and its file list cover test-side overhead only, so the 2-minute aim rests on a cause the approved files cannot reach. The response changes design decision 2 and the "Files and state it may change" list: batch the kit's own git reads, with command behaviour unchanged and proved by the existing checks. The spec impact (repository-test-limits) is unchanged. The effect envelope stays local delivery.
+- **Disposition**: Accepted. The consequence is current: the approved plan would likely miss its own aim.
+- **Class and reach**: Substance. Reach: meaning. Addressed to change.propose, which asks the owner.
+- **Affected surfaces and authority**: design.md (decision 2, file list, risks) and proposal.md (what changes). Product files are `.openspec-kit/bin/lib/git-store.mjs`, `bin/lib/records.mjs` and their callers. This needs a new owner approval at change.propose, because it expands beyond the listed files into product code.
+- **Sequence impact**: None. The item's result and its place in the sequence are unchanged; only its scope grows.
+
+## Owner direction
+none
+
+## Route
+Route: revise meaning, to change.propose. A product-file expansion is a change of meaning, so the owner must approve it. Coverage is bounded. No execution was live. No other open lines.
+
+## Limitations
+No fresh timing measurement was taken. The cost shares come from 2026-11-28.
