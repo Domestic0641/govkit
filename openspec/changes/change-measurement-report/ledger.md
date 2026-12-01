@@ -1196,3 +1196,256 @@ rework, apart: both lines reach only the delivery, and the plan they restore pas
 
 ## Limitations
 I reran no test or check while disposing. I did not confirm whether the reviewer records on this host keep the packet's target lines in a form the adapter can read reliably; the realization above names the executor's stop if they do not.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: entry 25 review 24 line 1 (finding 1), line 2, line 3; entry 25 review 24 line 1 (finding 2), line 3; review 24 line 1 as routed by disposition 25; session-adapter.mjs; delegated session records of this host
+purpose: rework: count isolated reviewers
+authority: none needed: restores the approved plan (disposition entry 25, owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 1.2 reworked: an isolated reviewer is found and attributed by its review packet
+task: 1.2
+outcome: done
+
+## Number
+Done item 1 (summed across all of a change's sessions).
+
+## Claim
+`usageRecords` finds an isolated reviewer by the review packet reviewer-dispatch sends it and attributes its work to the change and action the packet names, so the reviewer is counted; its first message is not an owner message.
+
+## Command or observation
+Read the shape of a real reviewer's record on this host (read-only, no content copied): no `osgk.session` entry; first user message is the raw packet, `# 1. The review contract` first, its `# 2. The review` part holding `review kind: delivery|plan` and `change: <name>`. In `session-adapter.mjs`, `summarise` now reads the first message with `reviewPacket`: profile `reviewer`, segment target `change <name>`, action `review.delivery` or `review.planning`; `isOwnerText` excludes the packet; `placeRecords` also keeps a file holding the packet start. The contract's own `change:` line is not read, only the one after the `# 2. The review` heading. `check-measure.mjs` group 1: rev-1 now uses the real packet form (it was a kit start packet, which reviewers never receive) and asserts profile, target, action, request count, no owner message, and that a request for another change does not keep it. Ran `node bin/check-measure.mjs`, `node bin/check-session.mjs 1 3` and `5` from `.openspec-kit`.
+
+## Result
+passed. check-measure 0 problems (groups 2, 3 and 5 expectations updated for the reviewer's counted request); check-session groups 1, 3 and 5 0 problems.
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs; .openspec-kit/bin/check-measure.mjs
+
+## Limitation
+Attribution rests on the packet's form (`review kind:` and `change:` lines), which `dispatch.mjs` `buildPacket` writes; a changed packet form would stop reviewers being counted until the reader follows it (the group 1 fixture copies the form, so it does not detect that drift). A reviewer record lost from the host is not counted.
+
+## Verification
+pass: the real record shape was read before the fix; the fixture is the real form; the reviewers of the two real changes now appear (tasks 4.1 and 4.2).
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: entry 25 review 24 line 1 (finding 1), line 2, line 3; entry 25 review 24 line 1 (finding 2), line 3; review 24 line 2 as routed by disposition 25; measure.mjs; check-measure.mjs group 3
+purpose: rework: reconcile owner-step totals
+authority: none needed: restores the approved plan (disposition entry 25, owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 1.3 reworked: a total's questions are owner messages less approval stops
+task: 1.3
+outcome: done
+
+## Number
+Done item 1 (owner-step totals).
+
+## Claim
+The idea-and-changes total reconciles: its questions are `max(0, owner messages − approval stops)`, not the sum of the parts' questions.
+
+## Command or observation
+In `lib/measure.mjs`, `total.questions = Math.max(0, total.ownerMessages - total.approvalStops)`. `check-measure.mjs` group 3 pins the fixture total: 2 owner messages, 3 approval stops, 0 questions (the sum of the parts would read 1). The same fixture check ran as part of `node bin/check-measure.mjs`.
+
+## Result
+passed. check-measure 0 problems. The real idea report now reads 14 owner messages · 12 approval stops · 2 other questions, where summing the parts gave 6 questions.
+
+## Path or commit
+.openspec-kit/bin/lib/measure.mjs; .openspec-kit/bin/check-measure.mjs
+
+## Limitation
+A part's own questions still count approvals given while the session was labelled for another target (design decision 1); the framework section now says so.
+
+## Verification
+pass: the arithmetic is pinned by group 3 and visible in evidence/real-use-self.txt.
+
+---
+
+# 28 · evidence · change.execute / pending
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: entry 25 review 24 line 1 (finding 1), line 2, line 3; entry 25 review 24 line 1 (finding 2), line 3; review 24 lines 1 and 2; framework.md section measure; drafts/framework-measure.md
+purpose: rework: the contract follows the corrected behaviour
+authority: none needed: restores the approved plan (disposition entry 25, owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 3.1 reworked: the framework's measure section names the review packet and the total's questions
+task: 3.1
+outcome: done
+
+## Number
+None.
+
+## Claim
+The `measure` section agrees with the behaviour: reviewers are found by the review packet, a total's questions are messages less stops, and a part's questions can include approvals given under another target's label.
+
+## Command or observation
+Three sentences of `.openspec-kit/framework.md` § `measure` changed: "Which sessions" (the review packet, its change and action); "What it prints" (a total's questions); "Limits" (the approvals-under-another-label sentence, wording the approved decision 1). Each was checked against `session-adapter.mjs` and `measure.mjs` as now written. Ran `node bin/check-framework.mjs` from `.openspec-kit`.
+
+## Result
+passed. check-framework exit 0, no failure. The draft in `drafts/` is the planning copy and is not changed; `framework.md` is the document's owner.
+
+## Path or commit
+.openspec-kit/framework.md
+
+## Limitation
+check-framework does not read the section's meaning; it was compared by hand with the code.
+
+## Verification
+pass: each changed sentence matches the code and the saved reports.
+
+---
+
+# 29 · evidence · change.execute / pending
+
+entry: 29
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: entry 25 review 24 line 1 (finding 1), line 2, line 3; entry 25 review 24 line 1 (finding 2), line 3; review 24 lines 1 and 3 as routed by disposition 25; evidence/real-use-baseline.txt
+purpose: rerun the baseline comparison after the correction
+authority: none needed: restores the approved plan (disposition entry 25, owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.1 rerun: reviewers now counted; every difference above 5% accounted for
+task: 4.1
+outcome: done
+
+## Number
+Done item 1 and the measuring half of done item 8.
+
+## Claim
+With isolated reviewers counted, the command still reproduces the prototype baseline of idea `action-framework` research entry 5 (seven sessions; 281 requests; 26.81M cache read; 3 compactions; 22 owner messages; about $12), and every difference above 5% has a cause. This supersedes the figures of entry 14, whose file is rewritten.
+
+## Command or observation
+`node .openspec-kit/bin/measure.mjs "change guard-uncommitted-work-at-ticks"` and `... "idea guard-bulk-rewrite-commands"`, once each, from the change worktree; saved over `evidence/real-use-baseline.txt` (counts, references and action names only; checked for home paths and message text: none).
+
+## Result
+passed. The change now has 6 sessions (the planning reviewer and delivery reviewer, both claude-opus-5-5 low, are added: 11 and 7 requests); idea total 270 requests, $11.82, cache read 27.40M, 3 compactions, 20 owner messages, 9 approval stops, 11 questions (20 − 9).
+- sessions: baseline 7; report 7 counted (6 + the idea's 1), with the 13-request hand-off apart. Equal.
+- requests: baseline 281; report 270 (−3.9%). Within 5%. The unlabelled requests left out rose from 29 to 78 because more of the target's sessions are now found; the split of that remainder was not itemised.
+- cache read: 27.40M against 26.81M (+2.2%). Within 5%.
+- compactions: 3 against 3. Equal.
+- owner messages: 20 against 22 (−9%). Above 5%; cause as in entry 14: the hand-off session's messages and unlabelled segments are not counted, and kit notices are not owner messages. No further cause found.
+- cost: $11.82 against about $12 (−1.5%). Within 5%.
+- approval stops: 9 distinct decisions (6 for the idea, 3 for the change), unchanged.
+
+## Path or commit
+openspec/changes/change-measurement-report/evidence/real-use-baseline.txt
+
+## Limitation
+Only totals are comparable to the baseline. The remaining owner-message difference has the cause stated and no exact split.
+
+## Verification
+pass: the file exists, holds no message text or private path, reviewers appear in the change's sessions, and each difference above 5% is accounted for.
+
+---
+
+# 30 · evidence · change.execute / pending
+
+entry: 30
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: entry 25 review 24 line 1 (finding 1), line 2, line 3; entry 25 review 24 line 1 (finding 2), line 3; review 24 line 1 as routed by disposition 25; evidence/real-use-self.txt
+purpose: rerun the self measurement after the correction
+authority: none needed: restores the approved plan (disposition entry 25, owner: "approve.")
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.2 rerun: reviewers counted and the idea's total reconciles
+task: 4.2
+outcome: done
+
+## Number
+Done item 1 and the sequence item's second real-use scenario.
+
+## Claim
+The change report lists this change's planner, executors and isolated reviewers; the idea's total equals its own segments plus its per-change line, and its owner steps reconcile. This supersedes the figures of entry 15, whose file is rewritten.
+
+## Command or observation
+`node .openspec-kit/bin/measure.mjs "change change-measurement-report"` and `... "idea action-framework"`, once each, from the change worktree during this rework; saved over `evidence/real-use-self.txt` (counts, references and action names only; checked for home paths: none).
+
+## Result
+passed. The change has 5 sessions: the planner, the planning reviewer (5 requests), the first executor, the delivery reviewer (38) and this executor: 294 requests, $12.60, 3 owner messages, 7 approval stops, 0 questions. The idea: its own 2 sessions 179 requests plus 294 = 473 in the total; cost $7.83 + $12.60 = $20.43; compactions 2 + 4 = 6; owner steps 11 + 3 = 14 messages, 5 + 7 = 12 stops, 2 questions. Not attributed: 76 requests in 18 unlabelled segments and 45 segments of other targets are left out; the hand-off planner (170 requests) is apart. Figures are partial: this executor's session and later work were running when the run was made.
+
+## Path or commit
+openspec/changes/change-measurement-report/evidence/real-use-self.txt
+
+## Limitation
+The records are those of this host at the run's time; the self report grows as this change's work continues. Paseo references of the reviewers (as in review 24) differ from the stored pi ids shown here.
+
+## Verification
+pass: the reviewers appear, the idea's totals equal the sum of its parts for requests, cost and compactions, and owner steps reconcile.
+
+---
+
+# 31 · evidence · change.execute / pending
+
+entry: 31
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 2abf6d55-982b-4909-b821-600d8c159138
+source: the staged delivery of the rework (review 24 lines 1 to 3)
+purpose: tests run before the delivery commit
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: tests before the commit: check-measure, check-session 1 3 5, check-interface 12 13, check-framework all pass
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The reworked delivery passes the checkers that cover the files it changed.
+
+## Command or observation
+From `.openspec-kit`, once each, after the last edit: `node bin/check-measure.mjs`; `node bin/check-session.mjs 1 3`; `node bin/check-session.mjs 5`; `node bin/check-interface.mjs 12 13`; `node bin/check-framework.mjs`.
+
+## Result
+passed. check-measure 0 problems (five groups); check-session 1 and 3 0 problems; check-session 5 0 problems; check-interface 12 and 13 0 problems; check-framework exit 0. The plan's `check-all.mjs session:5 interface:12,13` refuses a group list for interface, as entries 11 and 19 recorded, so the same groups ran directly. The project's full pre-integration check is not run here.
+
+## Path or commit
+none
+
+## Limitation
+Targeted runs only, as the test-run budget requires.
+
+## Verification
+pass: each command exited 0 after the last edit.

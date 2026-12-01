@@ -60,10 +60,13 @@ function record(sessions, place, name, items) {
   const dir = join(sessions, place.replace(/[^A-Za-z0-9]/g, '-'));
   return writeRecord(join(dir, `2026-11-30T10-00-00-000Z_${name}.jsonl`), items, {cwd: place, id: name});
 }
+// The review packet reviewer-dispatch sends (dispatch.mjs, buildPacket): the contract first, then the review part that names the change.
+const reviewPacket = (name, kind = 'delivery') => `# 1. The review contract\n\n# Action: review.worker · Review in isolation\n\nchange: not-this-one\n\n# 2. The review\n\nreview kind: ${kind}\nchange: ${name}\nbranch: change/${name}\n\n# 3. The idea's intent and research\n\nx\n`;
 // The sessions of the fixtures. Segments, with the counts each is checked against:
 //   plan-1 (planner, started by hand-1): idea one idea.intent: 2 requests; idea.research: 1; change feat change.write: 1.
 //   exec-1 (executor of feat, started by plan-1): change feat change.execute: 2 requests, in the worktree.
-//   rev-1: a reviewer found only by its packet (target feat), no label.   rev-2: found only through its packet's `from`.
+//   rev-1: an isolated reviewer as reviewer-dispatch starts one: no label, the raw review packet first, naming change feat.
+//   rev-2: found only through its start packet's `from`.
 function build(sessions, P, W) {
   const files = {};
   files.hand = record(sessions, P, 'hand-1', [{label: null, reference: 'hand-1', at: T(0)}, {user: 'hand-off words'}, {assistant: 'a', usage: u(1, 1, 10, 10), model: 'claude-opus-5-5', at: T(1)}]);
@@ -84,7 +87,7 @@ function build(sessions, P, W) {
     {label: label('change feat', 'change.execute'), reference: 'exec-1', profile: 'executor', startedBy: 'plan-1', at: T(41)},
     {assistant: 'e', usage: u(3, 6, 4000, 400, 0), model: 'claude-sonnet-5-5', ms: 1500, at: T(42)},
     {assistant: 'f', usage: u(4, 8, 6000, 0, 0), model: 'claude-sonnet-5-5', ms: 2500, at: T(60)}]);
-  files.rev1 = record(sessions, W, 'rev-1', [{user: '[osgk session start] from someone-else\ntarget: change feat\naction: review.delivery', at: T(70)}, {assistant: 'g', usage: u(7, 7, 7000, 700), model: 'claude-opus-5-5', at: T(71)}]);
+  files.rev1 = record(sessions, W, 'rev-1', [{user: reviewPacket('feat'), at: T(70)}, {assistant: 'g', usage: u(7, 7, 7000, 700), model: 'claude-opus-5-5', at: T(71)}]);
   files.rev2 = record(sessions, W, 'rev-2', [{user: '[osgk session start] from exec-1\ntarget: change other\naction: review.delivery', at: T(72)}, {assistant: 'h', usage: u(1, 1, 1, 1), model: 'claude-opus-5-5', at: T(73)}]);
   files.elsewhere = record(sessions, join(TMP, 'another-place'), 'plan-x', [{label: label('change feat', 'change.write'), reference: 'plan-x', profile: 'planner', at: T(80)}, {assistant: 'i', usage: u(9, 9, 9, 9), model: 'claude-opus-5-5', at: T(81)}]);
   files.other = record(sessions, P, 'plan-y', [{label: label('change other', 'change.write'), reference: 'plan-y', profile: 'planner', at: T(90)}, {assistant: 'j', usage: u(8, 8, 8, 8), model: 'claude-opus-5-5', at: T(91)}]);
@@ -113,12 +116,13 @@ await group(1, async () => {
   expect(p, plan?.profile === 'planner' && plan.startedBy === 'hand-1' && plan.model === 'claude-opus-5-5', 'the planner\'s profile, starter or model is not read');
   expect(p, by('seed-1') && by('seed-1').segments.every(s => s.target === 'change other'), 'a session found only through the seeds is not kept');
   expect(p, by('exec-1')?.segments[0]?.action === 'change.execute' && by('exec-1').startedBy === 'plan-1', 'the executor is not found');
-  expect(p, by('rev-1') && by('rev-1').segments[0].target === 'none', 'a reviewer found only by its packet\'s target is not kept, or its work is given a target');
+  expect(p, by('rev-1')?.profile === 'reviewer' && by('rev-1').segments.map(s => `${s.target}/${s.action}/${s.requests}/${s.ownerMessages}`).join() === 'change feat/review.delivery/1/0', `an isolated reviewer is not attributed to its change by its review packet: ${JSON.stringify(by('rev-1')?.segments.map(s => [s.target, s.action, s.requests, s.ownerMessages]))}`);
+  expect(p, A.usageRecords({places: [w.P, w.W], names: ['change other'], seeds: []}, w.env).records.every(x => x.reference !== 'rev-1'), 'a reviewer is kept for a change its packet does not name');
   expect(p, by('rev-2'), 'a reviewer found only by its packet\'s `from` (a kept session) is not kept');
   expect(p, !by('plan-x'), 'a record in another place is kept');
   expect(p, !by('plan-y'), 'a record naming another target is kept');
   const viaStarter = A.usageRecords({places: [w.P, w.W], names: [], seeds: ['plan-1']}, w.env);
-  expect(p, viaStarter.records.some(x => x.reference === 'exec-1') && viaStarter.records.some(x => x.reference === 'rev-2') && !viaStarter.records.some(x => x.reference === 'rev-1'), 'the sessions a kept session started are not found by "started by" and the packet\'s `from`, only');
+  expect(p, viaStarter.records.some(x => x.reference === 'exec-1') && viaStarter.records.some(x => x.reference === 'rev-2') && !viaStarter.records.some(x => x.reference === 'rev-1'), 'the sessions a kept session started are not found by "started by" and the start packet\'s `from`, only');
   expect(p, r.handOffs.length === 1 && r.handOffs[0].reference === 'hand-1' && r.handOffs[0].total.requests === 1 && !by('hand-1'), `the unlabelled starter is not returned apart: ${JSON.stringify(r.handOffs.map(h => h.reference))}`);
   expect(p, snapshot(w.files) === before, 'a fixture file was changed');
   expect(p, !A.usageRecords({places: [w.P], names: ['change feat']}, cleanEnv({PI_CODING_AGENT_SESSION_DIR: join(TMP, 'nowhere')})).readable, 'an unreadable sessions folder is not reported');
@@ -129,11 +133,11 @@ await group(1, async () => {
 await group(2, async () => {
   const p = [], w = world('g2'), before = snapshot(w.files);
   const r = M.measure({repo: w.repo, target: 'change feat', env: w.env});
-  expect(p, r.kind === 'change' && r.changes.length === 0 && r.own.sessions.map(s => s.reference).sort().join() === 'exec-1,plan-1', `the sessions counted: ${r.own.sessions.map(s => s.reference)}`);
+  expect(p, r.kind === 'change' && r.changes.length === 0 && r.own.sessions.map(s => s.reference).sort().join() === 'exec-1,plan-1,rev-1', `the sessions counted: ${r.own.sessions.map(s => s.reference)}`);
   const t = r.own.totals;
-  expect(p, t.requests === 3 && t.input === 8 && t.output === 16 && t.cacheRead === 10200 && t.cacheWrite === 420, `the change's tokens: ${JSON.stringify(t)}`);
-  expect(p, r.own.byAction.map(x => x.action).join() === 'change.execute,change.write', `the actions: ${r.own.byAction.map(x => x.action)}`);
-  expect(p, t.elapsedMs === 30000 && t.activeMs === 400 + 1500 + 2500, `elapsed ${t.elapsedMs} ms, active ${t.activeMs} ms`);
+  expect(p, t.requests === 4 && t.input === 15 && t.output === 23 && t.cacheRead === 17200 && t.cacheWrite === 1120, `the change's tokens: ${JSON.stringify(t)}`);
+  expect(p, r.own.byAction.map(x => x.action).join() === 'change.execute,change.write,review.delivery', `the actions: ${r.own.byAction.map(x => x.action)}`);
+  expect(p, t.elapsedMs === 41000 && t.activeMs === 400 + 1500 + 2500, `elapsed ${t.elapsedMs} ms, active ${t.activeMs} ms`);
   expect(p, JSON.stringify(r.total) === JSON.stringify({...t, approvalStops: t.approvalStops, questions: t.questions}) || r.total.requests === t.requests, 'the total of a change is not its own');
   expect(p, r.handOffs.map(h => h.reference).join() === 'hand-1' && !r.own.sessions.some(s => s.reference === 'hand-1'), 'the hand-off is not listed apart');
   expect(p, r.notes.some(n => /belong to other targets/.test(n)) && r.notes.some(n => /no label/.test(n)), `the notes: ${r.notes}`);
@@ -155,7 +159,7 @@ await group(3, async () => {
   const p = [], w = world('g3'), r = M.measure({repo: w.repo, target: 'idea one', env: w.env});
   expect(p, r.kind === 'idea' && r.own.byAction.map(x => `${x.action}:${x.requests}`).join() === 'idea.intent:2,idea.research:1', `the idea's own actions: ${r.own.byAction.map(x => `${x.action}:${x.requests}`)}`);
   expect(p, r.own.sessions.length === 1 && r.own.sessions[0].reference === 'plan-1' && r.own.totals.requests === 3, 'the idea\'s own sessions or requests');
-  expect(p, r.changes.length === 1 && r.changes[0].target === 'change feat' && r.changes[0].totals.requests === 3, `the change lines: ${r.changes.map(c => c.target)}`);
+  expect(p, r.changes.length === 1 && r.changes[0].target === 'change feat' && r.changes[0].totals.requests === 4, `the change lines: ${r.changes.map(c => c.target)}`);
   const sum = k => r.own.totals[k] + r.changes.reduce((n, c) => n + c.totals[k], 0);
   for (const k of ['requests', 'input', 'output', 'cacheRead', 'cacheWrite', 'compactions', 'ownerMessages', 'modelMs', 'toolMs']) expect(p, r.total[k] === sum(k), `the total's ${k} (${r.total[k]}) is not the sum of its parts (${sum(k)})`);
   expect(p, Math.abs(r.total.estimatedCost - (r.own.totals.estimatedCost + r.changes[0].totals.estimatedCost)) < 1e-9, 'the total cost is not the sum of its parts');
@@ -168,6 +172,8 @@ await group(3, async () => {
   expect(p, /no price \(mystery-model\)/.test(text), 'a model with no price does not say "no price"');
   expect(p, r.own.totals.ownerMessages === 2 && r.own.totals.approvalStops === 1 && r.own.totals.questions === 1, `owner involvement of the idea: ${r.own.totals.ownerMessages} messages, ${r.own.totals.approvalStops} stops, ${r.own.totals.questions} questions`);
   expect(p, r.total.approvalStops === r.own.totals.approvalStops + r.changes[0].totals.approvalStops, 'the total\'s approval stops');
+  // the change's two approval stops were answered under the idea's label, so the idea's part reads one question and the total reconciles
+  expect(p, r.total.approvalStops === 3 && r.total.ownerMessages === 2 && r.total.questions === 0, `the total's owner steps: ${r.total.ownerMessages} messages, ${r.total.approvalStops} stops, ${r.total.questions} questions`);
   return p;
 });
 
@@ -211,7 +217,7 @@ await group(5, async () => {
     expect(p, !all.includes(MARK) && !all.includes(secretHome) && !all.includes(TMP) && !all.includes('secret'), `${args}: the output holds the marker, the home folder or the temporary folder`);
   }
   const j = JSON.parse(run(['change feat', '--json']).stdout);
-  expect(p, j.target === 'change feat' && j.own.totals.requests === 4 && j.own.totals.ownerMessages === 1, `the JSON of the change: ${JSON.stringify(j.own.totals)}`);
+  expect(p, j.target === 'change feat' && j.own.totals.requests === 5 && j.own.totals.ownerMessages === 1, `the JSON of the change: ${JSON.stringify(j.own.totals)}`);
   const text = run(['change feat']).stdout;
   expect(p, text.includes('exec-leak') && text.includes('estimate'), 'the text form lacks the session or the price line');
   for (const [args, status, first] of [[['feature feat'], 1, 'measure-target (retry-safe)'], [['change nothing'], 1, 'measure-unknown (stop)'], [['--bogus', 'change feat'], 2, 'unknown option --bogus'], [[], 2, 'a target is required']]) {

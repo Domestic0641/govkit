@@ -146,7 +146,7 @@ export function measure({repo, target, env = process.env} = {}) {
   const allSegs = found.records.flatMap(r => r.segments.filter(s => [own, ...changeParts.map(c => c.target)].includes(s.target)));
   const total = summary(allSegs, prices);
   total.approvalStops = [ownPart, ...changeParts].reduce((n, p) => n + p.totals.approvalStops, 0);
-  total.questions = [ownPart, ...changeParts].reduce((n, p) => n + p.totals.questions, 0);
+  total.questions = Math.max(0, total.ownerMessages - total.approvalStops);
   const none = found.records.flatMap(r => r.segments.filter(s => s.target === 'none'));
   const other = found.records.flatMap(r => r.segments.filter(s => s.target !== 'none' && ![own, ...changeParts.map(c => c.target)].includes(s.target)));
   const notes = [...prices.problems];

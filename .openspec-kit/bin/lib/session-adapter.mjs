@@ -258,7 +258,15 @@ export function ownerMessages({file, after = null} = {}) {
 // with target `none`. Only counts, times and references are returned: no message text and no path.
 const PACKET_FROM = /^\[osgk session start\] from (\S+)/;
 const PACKET_TARGET = /^target: (.+)$/m;
-const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT);
+// An isolated reviewer stores no label and is sent the raw review packet (reviewer-dispatch, `--task-file`): its first message
+// starts with the review contract, and its review part names the change (`review kind: delivery|plan`, `change: <name>`).
+const REVIEW_PACKET_START = '# 1. The review contract';
+const reviewPacket = text => {
+  if (!text.startsWith(REVIEW_PACKET_START)) return null;
+  const part = text.slice(text.indexOf('\n# 2. The review\n') + 1), kind = /^review kind: (delivery|plan)$/m.exec(part)?.[1], name = /^change: (\S+)$/m.exec(part)?.[1];
+  return kind && name && part.startsWith('# 2.') ? {target: `change ${name}`, action: kind === 'delivery' ? 'review.delivery' : 'review.planning'} : null;
+};
+const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT) && !t.startsWith(REVIEW_PACKET_START);
 const emptySegment = (target, action) => ({target, action, from: null, to: null, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
   recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, byModel: {}});
 function summarise(path) {
@@ -287,7 +295,11 @@ function summarise(path) {
     touch(e);
     if (m.role === 'user') {
       const text = userText(m.content);
-      if (firstUser) { firstUser = false; const f = PACKET_FROM.exec(text); if (f) { rec.packetFrom = f[1]; rec.packetTarget = PACKET_TARGET.exec(text)?.[1]?.trim() ?? null; } }
+      if (firstUser) {
+        firstUser = false;
+        const f = PACKET_FROM.exec(text); if (f) { rec.packetFrom = f[1]; rec.packetTarget = PACKET_TARGET.exec(text)?.[1]?.trim() ?? null; }
+        const rv = reviewPacket(text); if (rv) { rec.profile ??= 'reviewer'; seg.target = rv.target; seg.action = rv.action; }
+      }
       if (isOwnerText(text)) seg.ownerMessages++;
     } else if (m.role === 'assistant') {
       seg.modelMs += Number(m.durationMs) || 0;
@@ -305,7 +317,7 @@ function summarise(path) {
   rec.model = Object.entries(models).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
   return rec;
 }
-// Every kit session record (one whose file holds a stored osgk.session entry or a start packet) of the places, summarised once.
+// Every kit session record (one whose file holds a stored osgk.session entry, a start packet or a review packet) of the places, summarised once.
 function placeRecords(root, place) {
   const key = `records:${root}\u0000${place}`;
   if (cache?.has(key)) return cache.get(key);
@@ -317,7 +329,7 @@ function placeRecords(root, place) {
       const path = join(root, d, f);
       if (!here) { const first = headerLine(path); if (first === null) continue; try { if (JSON.parse(first).cwd !== place) break; } catch { continue; } here = true; }
       let text; try { text = readFileSync(path, 'utf8'); } catch { continue; }
-      if (!text.includes(ENTRY_TYPE) && !text.includes(PACKET_START_TEXT)) continue;
+      if (!text.includes(ENTRY_TYPE) && !text.includes(PACKET_START_TEXT) && !text.includes(REVIEW_PACKET_START)) continue;
       const rec = summarise(path); if (rec) out.push(rec);
     }
   }
