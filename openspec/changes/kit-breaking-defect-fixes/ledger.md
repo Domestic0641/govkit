@@ -5606,6 +5606,7 @@ of: entries 82-98
 
 ## Coverage and rigor
 Reviewed the delivery commit 7d6713106 against the review baseline cd047eb50, the delivery that review 77 reviewed. Coverage bounded, as disposition 95 set it: this is a correction of a reviewed delivery, and the owner did not approve the plan it delivers as effectively new (entry 79 kept the meaning). Scope: the 18 kit files changed since cd047eb50 and the proof that depends on them; earlier proof is reused where no changed surface touches it. Rigor Focused, unchanged: kit-internal code and wording, reversible, each task with a direct check; no security or permission surface is changed.
+reviewed commit: 7d671310656883116e9a734d2202ac4d4696ba5b
 
 ## Isolation
 In context, in the planner session. Rule review.isolation reviews a correction in context, and the owner did not ask for an isolated review. This session did not execute the delivery: executors 2b3fd13d (tasks 13.1 to 13.8) and 3f0ce595 (task 13.9 and its rework) did. This session diagnosed blocker 91 and wrote dispositions 92 and 95, so it is not independent of those dispositions' reading of the run.
