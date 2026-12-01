@@ -170,3 +170,186 @@ of: change › tasks v1
 
 ## Limitations
 Card weights after the edits are not measured until task 8.2; task 8.2 raises a limit only as the design allows.
+
+---
+
+# 5 · review · review.planning / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.planning
+route: findings
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: the chain at plan commit cceb58cae
+purpose: the independent review of the plan before execution
+authority: owner, 2026-12-01: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed."
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan review in progress
+subject: proposal and design, specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v1, change › drafts v1, entries 1 to 4
+
+## Coverage and rigor
+coverage new, rigor Focused: the first review of this plan (disposition entry 3 set bounded for the origin line's correction only, before any plan existed). Focused because the change touches about six kit code sites and fourteen agent-facing sentences, each reversible and with a no-model check, and changes no owner stop.
+reviewed commit: cceb58caeb3a678dc6e76e4f4acac37dffdb3efd
+baseline: cceb58caeb3a678dc6e76e4f4acac37dffdb3efd
+
+## Isolation
+dispatch reasons: the first plan review of the change, at rigor Focused
+selection source: role plan-reviewer, tier default
+selected and requested pair: claude-bridge/claude-fable-5-2 low
+reported pair: pi-reviewer/claude-bridge/claude-fable-5-2 low
+validation: format problems: a line names no step: 14. Limitations of this review.
+The steps ran isolated in review.worker. Decision: usable; the format problem (the limitations given as a numbered line) is taken as this entry's Limitations. The presiding session did not execute any delivery. The owner asked that Fable review the instruction edits for tightness (change ledger entry 3, Owner direction); the criteria were in `drafts/framework-edits.md`, which the reviewer read.
+
+## Lines
+
+### objective-sound · reviewer line 1
+of: idea › intent v3
+- **Step and product**: objective-sound, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for objective-sound; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: pass: objective-sound · pass. Checked at cceb58cae: intent v3 (packet part 3), sequence v9 item 7, the idea ledger's `became` entry for this change (target 581e8cc53), and `openspec/specs/` searched for the touched contracts (no match). The plan rests on intent v3; done items 2 and 5 are the ones item 7 lists and are observable; no aligned proposed idea is recorded. Limitation: the other active change (`kit-upgrade-and-release-bundle`) is not in this checkout, so its overlap is taken from the design's statement only.
+
+
+### research-settled · reviewer line 2
+of: research entries 15, 21 to 25
+- **Step and product**: research-settled, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for research-settled; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: pass: research-settled · pass, with limitations. The five follow-ups the design takes were read in full and each matches the code on this checkout (`complete.mjs:22,58`, `git-changes.mjs:38-39`, `readiness.mjs` checks 4b and 6b, `change-start.mjs:188`, `reviewer-dispatch.mjs` `--key`). No experiment is planned. Research entries 15, 21, 23 and 25 were searched, not read whole. The one decision the research left open (decision 3's "assessed" test) fails against its own incident; that is line 4.
+
+
+### solution-follows · reviewer line 3
+of: change › proposal, change › design at 0a1ef5e45
+- **Step and product**: solution-follows, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for solution-follows; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: solution-follows · open, through lines 4 and 5; otherwise pass. The outcome serves done items 2 and 5, one change of about six sites was compared at the sequence, and no other idea or change should absorb it. Limitation: "design and proposal unchanged since approval" (e) could not be checked without git; the plan-written route's readiness check 2 is the only basis.
+
+
+### solution-follows · reviewer line 4
+of: change › proposal, change › design at 0a1ef5e45
+- **Step and product**: solution-follows, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for solution-follows; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: solution-follows · finding · decision 3 and task 3.1 do not fix the incident they are for.
+   - Source: this review. Target: design decision 3, task 3.1, drafts Edit 9, at cceb58cae.
+   - Claim: "an entry that stopped before reviewing is skipped" because it has no line for a review step.
+   - Evidence: the incident entry, `openspec/changes/archive/2026-12-01-kit-breaking-defect-fixes/ledger.md` entry 71 (lines 3982-4043), carries `### read-delivery`, `### review-delivery`, `### documents-match-plan` and `### outcome-evidenced`, the last three reading "pass (not assessed: left whole to the isolated review)". Task 3.1's test (a `reviewedCommit` plus one line labelled with any of those four) accepts entry 71, so the baseline would again be 4bb3564d4. Task 3.1's cases (a) and (b) use only entries with no step lines, so they pass while the defect remains.
+   - Confidence: high (read from the record and `reviewLines`; not run).
+   - Smallest remedy: rest the test on a fact entry 71 lacks. The simplest is the alternative the design rejected: take the baseline only from the latest `review.delivery` entry with route `delivery passed`, else the first-delivery baseline. That never narrows a review; its cost is a wider diff after a findings round. Whatever is chosen, drop `read-delivery` from the label set (it is the observe step) and add a check case shaped like entry 71. This changes decision 3's stated test, so it reaches the design.
+   - Affected surface: design decision 3, task 3.1, Edits 9 (a) and (b), `git-changes.mjs` `reviewBaseline`, `dispatch.mjs` `decide`.
+
+### solution-follows · reviewer line 5
+of: change › proposal, change › design at 0a1ef5e45
+- **Step and product**: solution-follows, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for solution-follows; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: solution-follows · finding · decision 7 removes an owner stop while the design says it removes none, and the mechanical check lets a plain removal through.
+   - Source: this review. Target: design decision 7, tasks 7.1 and 8.3, Edits 2 (b), 5 and 14, at cceb58cae.
+   - Evidence, the contradiction:
+     - Sequence v9 item 7 left this as an open question and called the agent-judged option "would remove an owner stop, outside this item's limits".
+     - Design decision 7 says "This removes no owner stop".
+     - Task 8.3 (b) says "the owner stop and second disposition for a replaced proof item (task 7.1) are removed".
+     - The owner's yes is recorded (design, Owner answers), so authority is not in question; the record of it for done item 5 is.
+   - Evidence, the gap: task 7.1 passes a removed item when its `new` is "among that task's current proof items". Counterexample: the reviewed task proves with `a` and `b`; the disposition writes ``Replaced proof: `a` → `b` ``; `a` is dropped; 6b passes. That is a narrowing with no owner words. Correction rounds are reviewed in context (`review.isolation`), so the same agent writes the pair and judges "same claim".
+   - Confidence: high on both, read from the task text and `narrowedProofs`.
+   - Smallest remedy:
+     - Task 7.1: `new` must not be among that task's proof items at the reviewed plan commit, with a check case for the counterexample.
+     - Task 8.3: (a) states that the 6b owner question for a named replacement is removed on the owner's recorded yes, quoting it, as the settlement of item 7's open question; (b) keeps its wording.
+     - The design's sentence "This removes no owner stop" is corrected or the difference is recorded at the disposition.
+   - Affected surface: tasks 7.1 and 8.3, design decision 7, done item 5's evidence.
+   - Limitation: whether the owner was shown the example the sequence asked for before answering is not visible here.
+
+### done-items-reached · reviewer line 6
+of: change › tasks v1
+- **Step and product**: done-items-reached, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for done-items-reached; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: pass: done-items-reached · pass, apart from line 5 (done item 5's evidence wording) and line 10. Done items 2 and 5 are named by tasks 2.1 and 8.3. Done item 2 is honestly left to the measurement report across changes. The agent-facing claims have a mechanical proof of the reader and the owner's recorded waiver of a live check. All assessed as planned proof only.
+
+
+### plan-faithful · reviewer line 7
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · open, through lines 8 to 12; otherwise pass.
+   - Each decision has its task group, and Edits 1 to 14 have exact before text.
+   - The before texts of Edits 1 to 10 were each found once in `framework.md` at the cited lines; Edits 12, 13 (b), 13 (c) and 14 were found in their templates.
+   - Task 8.2's grep counts hold against the drafts as written.
+   - No large test is added.
+   - Check (j): both owner directions (entry 1 authority, entry 3 Owner direction) are quoted in the Execution direction apart from the realisation, and the executor's pair is on its `Executor pair:` line.
+
+### plan-faithful · reviewer line 8
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · finding · task 6.1 leaves the follow-up's own case as a dead end.
+   - Source: this review. Target: task 6.1 and design decision 6 at cceb58cae.
+   - Claim: an owner-named review pair is used by the reviewer launch.
+   - Evidence: task 6.1 passes `--model --thinking --pair-source plan` and keeps "stronger is refused as today". `session.mjs:281` with `session-ops.mjs:36,48-50` refuses `escalation-not-approved` when the named pair is the role's model at a higher level. The follow-up's case is exactly that: "opus medium for review" against the delivery key's role (planner, Opus low in `config/model-roles.yaml:14-16`). `reviewer-dispatch` has no `--escalation-approval` option (its `VALUED` list), and it reports the refusal as "a technical failure: retry once". So the silent substitution becomes a refusal with no way through the command.
+   - Confidence: high on the code path (read, not run).
+   - Smallest remedy: `reviewer-dispatch` takes `--escalation-approval "<owner's words>"` and passes it to the start; task 6.1 adds a check case in session group 26 with a `Review pair:` one level above the role's (refused without the option, started with it). The owner's yes for an escalation stays.
+   - Affected surface: task 6.1, `reviewer-dispatch.mjs` usage.
+
+### plan-faithful · reviewer line 9
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · finding · task 4.1's instruction contradicts its own check case, and the field read matches prose.
+   - Source: this review. Target: task 4.1 at cceb58cae.
+   - Evidence: the task reads the `Proof after` text "up to the next `.` or field", but case (a) expects `check 4b: a task's proof waits for review.delivery` from `Proof after: review.delivery.`; a stop at the first `.` gives `review`. Separately, `fieldAfter` is `indexOf('Proof after:')` anywhere in the task line, so a task that only mentions the line in its text is refused; this plan's own tasks 4.1 and 8.2 would be.
+   - Confidence: high.
+   - Smallest remedy: say the value runs to the next field label (`Depends on:`, `Independent:`, `Isolated:`, `Owner observes:`) or the line's end, with the trailing period trimmed; match the label only at a field boundary (after `. `); add a case where a task quotes `Proof after:` inside backticks and stays ready.
+   - Affected surface: task 4.1, `readiness.mjs` check 4b.
+
+### plan-faithful · reviewer line 10
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · finding · task 8.4's proof is stricter than the rule and repeats an earlier blocker.
+   - Source: this review. Target: tasks 8.4 and the run budget paragraph at cceb58cae.
+   - Evidence: 8.4 requires "every unit within its `check-limits.json` limit". `docs/testing.md` ("Limits") says a group over budget but within its timeout is reported, not failed, and budgets may not be raised without the owner's yes. Tasks 2.1, 3.1, 4.1, 5.1, 6.1 and 7.1 add cases to existing groups (`actions:20` has a 10 s budget), and `check-execute` already ran at its 60 s limit (follow-up `2026-12-01-check-execute-over-time-limit`). Change kit-breaking-defect-fixes stopped twice on the same proof wording (its blockers 91 and 94). Also the budget paragraph says "two runs of `execute`" while tasks 1.1, 2.1, 3.1 and 6.1 each run it.
+   - Confidence: medium (timings not measured).
+   - Smallest remedy: 8.4's proof becomes "passes with no failure (no group over its timeout); any group reported over budget is listed in the evidence entry, and no limit is raised"; the budget paragraph says four `execute` runs and corrects the total.
+   - Affected surface: tasks.md header and 8.4.
+
+### plan-faithful · reviewer line 11
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · finding · the drafted edits against the owner's three criteria: two rewrites.
+   - Source: owner direction (change ledger entry 3), checked by this review. Target: `drafts/framework-edits.md` at cceb58cae.
+   - Edit 2 (b) restates the form that Edit 5 owns (the form then stands in Edits 2 (b), 5 and 14). Rewritten After: "and (6b) after a `correct plan` disposition, no backticked `Proof:` item of the reviewed plan commit removed unless the disposition names its replacement (`review.dispose`, "Proof is not narrowed") and that task's `Proof:` holds the new item, or its `## Owner direction` quotes the owner naming the removal."
+   - Edit 9 (b) says the same condition twice. Rewritten After, to be adjusted to line 4's outcome: "The baseline: the plan commit, or, for a correction, the delivery commit reviewed by the latest `review.delivery` review entry that <the test line 4 settles>, found from the change's ledger (`ledger-query`); the output names that entry."
+   - Edits 1, 3, 4, 6, 7, 8, 10, 12, 13 and 14 pass the three criteria as written. Edit 6 is one sentence of route contract, which the design's Documentation section requires.
+   - Confidence: medium (judgment of wording).
+   - Affected surface: Edits 2 (b) and 9 (b); task 8.2's grep `Replaced proof:` "at least 2" becomes "at least 1".
+
+### plan-faithful · reviewer line 12
+of: change › tasks v1, change › drafts v1, change › design
+- **Step and product**: plan-faithful, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for plan-faithful; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: open: plan-faithful · finding · Edit 5 places a plan-review duty in `review.dispose` that nothing in `review.planning` carries.
+   - Source: this review. Target: Edit 5 at cceb58cae.
+   - Evidence: Edit 5 ends "and the plan review checks that the new item proves the same claim"; no edit touches `review.planning`'s criteria, and the correction round's plan review runs in the planner's own context.
+   - Confidence: medium.
+   - Smallest remedy: end Edit 5 at "…names it as `` Replaced proof: `old` → `new` ``." and rely on `done-items-reached` (c), which already assesses the affected proof items at bounded coverage; or add the clause there once. Either keeps one owner.
+   - Affected surface: Edit 5.
+
+### envelope-and-sequence · reviewer line 13
+of: change › design, idea › sequence v9
+- **Step and product**: envelope-and-sequence, at the plan commit cceb58cae.
+- **Reference**: the card's criteria for envelope-and-sequence; for line 11 the owner's criteria of change ledger entry 3.
+- **Result**: pass: envelope-and-sequence · pass. Effects are local edits, targeted checks and completion's integration after the owner's yes; no network, live run or other host. The change fits item 7's result, scope, order and dependency (item 3 delivered), and items 8, 9 and 11 are left alone. Limitation: `./osgk rule roadmap.relationship` could not be printed (no command access); the rule was read in `framework.md` lines 2514-2518 only.
+
+
+## Limitations
+Limitations of this review.
+   - Nothing was run: every code claim is from reading the checkout at cceb58cae; no check, readiness or `model-roles` command was executed, so task 8.1's expected output is unverified.
+   - No git access: the diff from the baseline, the approval-commit comparison and the plan-written trailer were not inspected.
+   - Not verified: whether `record-header` requires a declared property, so whether an origin entry can still omit `planning-only` and read as `none` (decision 5; task 5.1 has no case for it).
+   - Not verified: card weights after the edits (left to task 8.2).
+   - Noted, not raised as a finding: the change's `model-roles.yaml` sets the planner role's default to Fable 5.2 low because the layer cannot remap the delivery key. Any kit-started planner for this change would start on that pair unless the caller names Opus 5.5 medium, which the design states only as prose.
+   - Noted, not raised: the old `Planning only:` body patterns stay in the reader for older origins with no end condition, and `Proof after:` is a line whose only effect is a refusal, so check 4b rests on the plan review in practice. The owner approved both.
