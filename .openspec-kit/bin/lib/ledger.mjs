@@ -95,12 +95,14 @@ const latest = (repo, es) => es.length ? es.reduce((a, b) => compare(repo, a, b)
 const sorted = (repo, es) => [...es].sort((a, b) => compare(repo, a, b));
 // The review dispositions of the current round count (review.correction-routing, "The round count"): only a disposition that routes a
 // correction is a round (route `blocked` or `resume` keeps the round where it was), and the count opens at the first review of the
-// complete delivery (the first review.delivery review entry), so dispositions before it do not count. Owner direction opening a new
+// complete delivery (the first review.delivery review entry after the latest plan that passed or was held), so dispositions before it do not count. Owner direction opening a new
 // count is read by review.dispose's route check from the drafted entry, not here. Returns them in order.
 export const CORRECTION_ROUTES = ['revise objective', 'more research', 'revise sequence', 'revise meaning', 'correct plan', 'rework'];
 export function countedDispositions(repo, all) {
-  const first = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.delivery'))[0] ?? null;
-  return sorted(repo, all.filter(e => e.kind === 'review disposition' && CORRECTION_ROUTES.includes(String(e.header.route ?? '').trim()) && (!first || compare(repo, first, e) < 0)));
+  // task 9.5: the count opens at the first delivery-gate review written after the latest plan-gate review that passed or held the plan
+  const planPass = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.planning' && ['plan passed', 'hold'].includes(String(e.header.route ?? '').trim()))).at(-1) ?? null;
+  const first = sorted(repo, all.filter(e => e.kind === 'review' && e.header.action === 'review.delivery' && (!planPass || compare(repo, planPass, e) < 0)))[0] ?? null, from = first ?? planPass;
+  return sorted(repo, all.filter(e => e.kind === 'review disposition' && CORRECTION_ROUTES.includes(String(e.header.route ?? '').trim()) && (!from || compare(repo, from, e) < 0)));
 }
 
 // ---- references in `--of`: an entry reference (D8's grammar) or a commit of 7 to 40 hex digits

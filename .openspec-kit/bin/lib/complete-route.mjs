@@ -4,7 +4,7 @@
 // prints the report. A re-run after its commit makes no second commit. Returns {refusal} or {output, exit, commit}; the
 // caller (action.mjs) turns a refusal into its Refusal. Node built-ins only.
 import {cleanupLine, localOnlyAsk} from './complete.mjs';
-import {readFileSync, rmSync, existsSync, readdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, rmSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines, readLines} from './records.mjs';
@@ -69,6 +69,7 @@ function ideasStep({wt, slug, me, dec, r, name, profile = 'planner', also = []})
     const c = commit({repo: wt, files: prep.files, msg});
     // 2b.5 Finding 8: the follow-up drafts now committed onto ideas are removed from the change's worktree, so they do not keep
     // it from cleanup (a draft that differs from what was committed, or another checkout's, stays)
+    for (const f of prep.files) if (f.src) { try { if (readFileSync(f.src, 'utf8') === f.original) writeFileSync(f.src, f.after); } catch { /* kept */ } }   // task 9.2: the primary checkout's draft now equals what ideas holds
     for (const f of prep.files) if (f.path.startsWith('follow-ups/') && f.abs.startsWith(wt)) { try { if (readFileSync(f.abs, 'utf8') === f.after) rmSync(f.abs); } catch { /* kept */ } }
     try { const d = join(wt, 'follow-ups'); if (existsSync(d) && !readdirSync(d).length) rmSync(d, {recursive: true}); } catch { /* kept */ }
     return {line: `ideas: committed ${c.commit ?? c} (${prep.files.map(f => f.path).join(', ')})${warn}`};

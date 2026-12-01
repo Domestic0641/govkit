@@ -43,6 +43,7 @@ import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
 import {readAt, git, draftPaths, revParse} from './lib/git-store.mjs';
+import {integratedTree} from './lib/integrated-tree.mjs';
 import {spawnSync} from 'node:child_process';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
@@ -344,10 +345,11 @@ export function tasksDoneCheck(wt, name, sessions = []) {
 // result (clean, or a git that cannot say) continues as before. The branch is never merged.
 export function defaultConflictCheck(wt, defaultRef) {
   if (!defaultRef) return null;
-  const r = spawnSync('git', ['-C', wt, 'merge-tree', '--write-tree', '--name-only', defaultRef, 'HEAD'], {encoding: 'utf8'});
-  if (r.status !== 1) return null;
-  const lines = String(r.stdout).split('\n'), paths = [];
-  for (const l of lines.slice(1)) { if (!l.trim()) break; paths.push(l.trim()); }
+  // The delivery is the index (what is staged for the route's commit), not HEAD: an unreferenced commit of the index tree on HEAD is merged.
+  let tree, head;
+  try { tree = git(wt, ['write-tree']).trim(); head = git(wt, ['rev-parse', 'HEAD']).trim(); } catch { return null; }
+  const m = integratedTree(wt, {defaultCommit: defaultRef, tree, parent: head});
+  const paths = m.ok ? [] : m.conflicts;
   if (!paths.length) return null;
   return `default-conflict (blocked): a trial merge of ${defaultRef} into this delivery conflicts in ${paths.join(', ')}. Nothing was committed and no ref moved; the branch was not merged. Take the blocked route and name these paths in the blocker entry: the resolution follows rule recovery.mechanical-resolution.`;
 }

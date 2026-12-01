@@ -1,6 +1,6 @@
 // A route of an action: one call, one commit (C3b design D8, D8a). Node built-ins only; names no harness.
-import {readFileSync, writeFileSync, realpathSync} from 'node:fs';
-import {join} from 'node:path';
+import {readFileSync, writeFileSync, realpathSync, rmSync, mkdirSync} from 'node:fs';
+import {join, dirname} from 'node:path';
 import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from './git-store.mjs';
 import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
@@ -76,16 +76,20 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
   const mine = [], others = [], warnings = [], researchPath = `ideas/${slug}/research.md`;
   if (folded && !drafts.some(d => d.path === researchPath && realpathSync(d.checkout) === realpathSync(repo))) drafts.push({kind: 'idea', path: researchPath, checkout: repo, committed: 'changed'});
   for (const d of drafts) {
-    if (realpathSync(d.checkout) !== realpathSync(repo)) { others.push(d); continue; }
-    const abs = join(repo, d.path), text = readFileSync(abs, 'utf8');
+    // task 9.2: a follow-up draft of the change in another checkout (the primary one) is read from its own checkout and
+    // committed with the route; any other draft there is not this session's
+    const foreign = realpathSync(d.checkout) !== realpathSync(repo);
+    if (foreign && !(forChange && d.kind === 'follow-up' && !drafts.some(o => o.path === d.path && realpathSync(o.checkout) === realpathSync(repo)))) { others.push(d); continue; }
+    const abs = join(repo, d.path), src = foreign ? join(d.checkout, d.path) : null;
+    let text; try { text = readFileSync(src ?? abs, 'utf8'); } catch (e) { if (!foreign) throw e; warnings.push({id: d.path.replace(/^follow-ups\//, '').replace(/\.md$/, ''), reason: `it could not be read in ${d.checkout}`}); continue; }
     if (folded?.files.includes(d.path)) continue;
     if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text, ...(folded && d.path === researchPath ? {text: folded.text, original: text} : {})}); continue; }
     const m = text.match(DRAFT_LINE), first = d.committed === 'new' ? (() => { try { return parseRecord(text).entries[0] ?? null; } catch { return null; } })() : null;
     const workers = folded && first && get(first, 'action') === 'research.execute' && get(first, 'idea') === slug;
     // task 2.4: change.complete also commits every follow-up draft that names the change as its origin or its destination, whichever session wrote it
     const names = forChange && d.kind === 'follow-up' && (new RegExp(`^change: ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text) || new RegExp(`^for: change ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text));
-    if (workers || (d.committed === 'changed' ? ours(m?.[2]) : ours(get(parseRecord(text).entries[0] ?? {header: []}, 'session')))) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
-    else if (names) mine.push({...d, abs, text, draftOf: m?.[1] ?? null, extra: true});
+    if (!foreign && (workers || (d.committed === 'changed' ? ours(m?.[2]) : ours(get(parseRecord(text).entries[0] ?? {header: []}, 'session'))))) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
+    else if (names) mine.push({...d, abs, src, text, draftOf: m?.[1] ?? null, extra: true});
     else others.push(d);
   }
   const [kind, name] = label.target.split(' '), files = [];
@@ -120,7 +124,7 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     for (const e of rec.entries) if (addedKeys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
     const after = serializeRecord(rec);
     const fresh = newEntries(after, before);
-    files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: fresh.map(e => `${get(e, 'record')}/${get(e, 'kind')}`), entries: fresh.map(e => ({kind: `${get(e, 'record')}/${get(e, 'kind')}`, outcome: get(e, 'outcome') ?? null, text: serializeEntry(e)}))});
+    files.push({path: d.path, abs: d.abs, src: d.src ?? null, original: d.original ?? d.text, after, added: fresh.map(e => `${get(e, 'record')}/${get(e, 'kind')}`), entries: fresh.map(e => ({kind: `${get(e, 'record')}/${get(e, 'kind')}`, outcome: get(e, 'outcome') ?? null, text: serializeEntry(e)}))});
    } catch (e) {
     if (!d.extra || !e.refusal) throw e;
     warnings.push({id: d.path.replace(/^follow-ups\//, '').replace(/\.md$/, ''), reason: String(e.message).replace(/ Nothing was committed\.?$/, '')});
@@ -141,9 +145,9 @@ export function message({action, route, decided, slug, reference, writes, target
 
 // Steps 5 and 7: write the filled drafts and make the one commit; any failure puts the drafts back as they were.
 export function commit({repo, files, msg, remote = 'origin', beforeUpdate}) {
-  for (const f of files) writeFileSync(f.abs, f.after);
+  for (const f of files) { mkdirSync(dirname(f.abs), {recursive: true}); writeFileSync(f.abs, f.after); }
   try { return commitFiles({repo, branch: 'ideas', paths: files.map(f => f.path), message: msg, remote, beforeUpdate}); }
-  catch (e) { for (const f of files) writeFileSync(f.abs, f.original); throw e instanceof ConflictError ? refuse('clash', 'retry-safe', `${e.message}`) : e; }
+  catch (e) { for (const f of files) { if (f.src) rmSync(f.abs, {force: true}); else writeFileSync(f.abs, f.original); } throw e instanceof ConflictError ? refuse('clash', 'retry-safe', `${e.message}`) : e; }
 }
 
 // ---- change.propose's route `meaning written` (design D9): commit 1 on change/<name> in its worktree, then commit 2 on ideas.

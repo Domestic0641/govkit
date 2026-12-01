@@ -13,6 +13,7 @@ import {git} from './git-store.mjs';
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), '..', 'integration-check.mjs');
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
 const resultOf = log => { try { const j = JSON.parse(readFileSync(log, 'utf8')); return j && typeof j.status === 'string' ? j : null; } catch { return null; } };
+const tailOf = (...files) => files.map(f => { try { return readFileSync(f, 'utf8').split('\n').filter(Boolean).slice(-20).join('\n'); } catch { return ''; } }).filter(Boolean).join('\n') || '(no output)';
 const rev = (repo, x) => git(repo, ['rev-parse', '--verify', x], {soft: true})?.trim() ?? null;
 
 // opts as runCheck's, plus `name` (the change, for the store). Returns runCheck's result, or {status: 'running', log} while the run lives.
@@ -26,14 +27,16 @@ export async function runCheckBackground({repo, name, tree, defaultCommit, paren
   const prev = Store.load(repo, name, 'check-run');
   if (prev && prev.tree === treeId && prev.defaultCommit === def) {
     const r = resultOf(prev.log);
-    if (r) return r;
+    if (r) return {...r, log: prev.log};
     if (alive(prev.pid)) return {status: 'running', treeId, defaultCommit: def, log: prev.log, runs: []};
+    // task 9.4: the checker ended without a result; stop with its log and error output, and start no new run
+    return {status: 'invalid', treeId, defaultCommit: def, log: prev.log, runs: [], reason: `the background checker (pid ${prev.pid}) ended without a result; log ${prev.log}, error output ${prev.log}.err`, outputTail: tailOf(prev.log, `${prev.log}.err`)};
   }
   const dir = dirname(Store.storePath(repo, name, 'check-run')); mkdirSync(dir, {recursive: true});
-  const log = join(dir, `check-run-${Date.now()}.log`), fd = openSync(log, 'w');
+  const log = join(dir, `check-run-${Date.now()}.log`), fd = openSync(log, 'w'), errFd = openSync(`${log}.err`, 'w');
   const args = [SCRIPT, '--tree', treeId, '--default', def, '--repo', repo, '--json', ...(parent ? ['--parent', parent] : [])];
-  const child = spawn(process.execPath, args, {detached: true, stdio: ['ignore', fd, fd], cwd: repo, env});
-  closeSync(fd); child.unref();
+  const child = spawn(process.execPath, args, {detached: true, stdio: ['ignore', fd, errFd], cwd: repo, env});
+  closeSync(fd); closeSync(errFd); child.unref();
   Store.save(repo, name, 'check-run', {tree: treeId, defaultCommit: def, pid: child.pid, log, startedAt: new Date().toISOString()});
   return {status: 'running', treeId, defaultCommit: def, log, runs: []};
 }

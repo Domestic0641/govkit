@@ -1628,3 +1628,333 @@ of: entries 1, 30-31
 
 ## Limitations
 The proofs of group 9 were not run; execution runs them.
+
+---
+
+# 33 · evidence · change.execute / pending
+
+entry: 33
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.1 of tasks.md, its proof and the delivered work
+purpose: record task 9.1 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.1 done: The tasks-done trial merge tests the delivery (the index tree), not HEAD.
+task: 9.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The tasks-done trial merge tests the delivery (the index tree), not HEAD.
+
+## Command or observation
+`defaultConflictCheck` in `.openspec-kit/bin/action.mjs` now writes the index tree (`git write-tree`) and calls `integratedTree` with HEAD as parent, so a clash staged but not committed is found; no ref is written. Added case (c) to check-execute group 21. `node .openspec-kit/bin/check-all.mjs execute`: 21 case groups, 0 problems, 40.8 s.
+
+## Result
+passed: committed-clash and unrelated-default cases still pass; the staged-only clash case expects `default-conflict` naming the file and no ref moved.
+
+## Path or commit
+`.openspec-kit/bin/action.mjs`, `.openspec-kit/bin/check-execute.mjs`
+
+## Limitation
+None known.
+
+## Verification
+pass: the new case and the two existing cases of group 21 pass within the execute limit.
+
+---
+
+# 34 · evidence · change.execute / pending
+
+entry: 34
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.2 of tasks.md, its proof and the delivered work
+purpose: record task 9.2 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.2 done: change.complete's archived route commits the change's follow-up drafts that sit in the primary checkout, and warns about
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+change.complete's archived route commits the change's follow-up drafts that sit in the primary checkout, and warns about one it cannot commit.
+
+## Command or observation
+`prepare` in `lib/route.mjs` now reads a follow-up draft from another checkout (when `forChange` is set) from its own checkout, applies the `forChange` match, stages a copy in the worktree for the commit, and warns by id when it cannot be read or committed. `commit` makes the folder and removes the staged copy on failure; `complete-route.mjs` writes the committed text back to the primary draft so it no longer differs from `ideas`. New cases in check-complete group 22: a matching draft in `fx.repo` is committed on `ideas`; a matching draft with a broken body gives `warning: follow-up draft <id> not committed`. `node .openspec-kit/bin/check-complete.mjs --only=22`: 1 group, 0 problems, 52.3 s. A first full `check-all.mjs complete` run failed group 22 only because my new drafts were `open` and tripped the follow-up-open guard; I changed them to `done` and reran group 22.
+
+## Result
+passed for group 22. The full `complete` set is re-run in task 9.6's changed-files run.
+
+## Path or commit
+`.openspec-kit/bin/lib/route.mjs`, `.openspec-kit/bin/lib/complete-route.mjs`, `.openspec-kit/bin/check-complete.mjs`
+
+## Limitation
+The unreadable case is covered by an uncommittable (invalid) draft; a file that cannot be read by the OS is filtered earlier by `listDrafts` as `unreadable`.
+
+## Verification
+pass: group 22 passes with both new cases.
+
+---
+
+# 35 · evidence · change.execute / pending
+
+entry: 35
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.3 of tasks.md, its proof and the delivered work
+purpose: record task 9.3 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.3 done: A pre-integration check waiver is accepted only from a structured line in the standing acceptance entry.
+task: 9.3
+outcome: done
+
+## Number
+none
+
+## Claim
+A pre-integration check waiver is accepted only from a structured line in the standing acceptance entry.
+
+## Command or observation
+`checkWaiver` in `.openspec-kit/bin/lib/complete-steps.mjs` now matches a line `pre-integration check: waived "<owner words>"` and nothing else; its three callers are unchanged. In check-complete group 27 the existing waiver case now uses that line, and a new case with an acceptance body "No waiver was recorded for the pre-integration check" leaves the failed gate row `fail`. `node .openspec-kit/bin/check-complete.mjs --only=27`: 1 group, 0 problems, 23.5 s.
+
+## Result
+passed.
+
+## Path or commit
+`.openspec-kit/bin/lib/complete-steps.mjs`, `.openspec-kit/bin/check-complete.mjs`
+
+## Limitation
+`complete-route.mjs` and `integrate.mjs` still read the word in the drafted completion entry, which `checkWaiver` now controls; they were left as the task says.
+
+## Verification
+pass: group 27 passes with the structured-line and the mention-only cases.
+
+---
+
+# 36 · evidence · change.execute / pending
+
+entry: 36
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.4 of tasks.md, its proof and the delivered work
+purpose: record task 9.4 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.4 done: A background pre-integration check that dies without a result stops with its log instead of restarting, and every backgr
+task: 9.4
+outcome: done
+
+## Number
+none
+
+## Claim
+A background pre-integration check that dies without a result stops with its log instead of restarting, and every background result names its log.
+
+## Command or observation
+`lib/check-background.mjs`: the detached checker's stderr goes to `<log>.err`; a recorded run whose pid is dead and whose log holds no JSON result returns status `invalid` with the log path, the reason and the last 20 lines of log and error output, and starts no new run; every result from a background run (finished, running, invalid) carries `log`. `complete-steps.mjs` and `rehearsal.mjs` needed no edit: `invalid` is not in `CHECK_OK`, so the gate row fails and the blocker line prints with `rec.log`/`record.log`. New check-complete group 27 cases: the checker is killed and its log emptied, the next call gives `invalid`, the stored pid is unchanged and the blocker command is among the last two lines (the `next:` line follows it, as for every failed check); a check that fails with JSON gives a blocker line naming `check-run-<n>.log`. `node .openspec-kit/bin/check-complete.mjs --only=27`: 0 problems, 33.8 s.
+
+## Result
+passed.
+
+## Path or commit
+`.openspec-kit/bin/lib/check-background.mjs`, `.openspec-kit/bin/check-complete.mjs`
+
+## Limitation
+The plan says the output ends with the blocker command; the `next:` line still follows it, as it does for a failed foreground check.
+
+## Verification
+pass: group 27 passes with the invalid and failed-with-log cases.
+
+---
+
+# 37 · evidence · change.execute / pending
+
+entry: 37
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.5 of tasks.md, its proof and the delivered work
+purpose: record task 9.5 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.5 done: The round count opens at the first delivery-gate review written after the latest plan-gate review that passed or held th
+task: 9.5
+outcome: done
+
+## Number
+none
+
+## Claim
+The round count opens at the first delivery-gate review written after the latest plan-gate review that passed or held the plan.
+
+## Command or observation
+`countedDispositions` in `.openspec-kit/bin/lib/ledger.mjs` now finds the latest `review.planning` review whose route is `plan passed` or `hold`, and counts correction dispositions only after the first `review.delivery` review written after it (with no such delivery review, after the plan review itself; with no plan review, as before). `disposeCheck` and the `rounds` query both use it. New check-complete group 17 case with the ledger plan passed, delivery review, rework, correct plan, plan passed again, delivery review: the next disposition is round 1 (accepted) and round 3 is refused with `round-mismatch`. `node .openspec-kit/bin/check-complete.mjs --only=17`: 0 problems, 35.1 s, including the existing cases of task 1.2.
+
+## Result
+passed.
+
+## Path or commit
+`.openspec-kit/bin/lib/ledger.mjs`, `.openspec-kit/bin/check-complete.mjs`
+
+## Limitation
+I did not run the new case against the old code; by reading it, the old function counted the two earlier dispositions and would expect round 3.
+
+## Verification
+pass: group 17 passes with the new case and the earlier ones.
+
+---
+
+# 38 · evidence · change.execute / pending
+
+entry: 38
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 8.4 of tasks.md, evidence entries 27 and 28, and review disposition 30 line 3
+purpose: record task 8.4's proof as not met, as disposition 30 line 3 requires, so the owner can accept or waive it at acceptance
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 8.4: first ready-to-archive call took about 11.6 s against under 10 s; proof not met
+task: 8.4
+outcome: partly done
+
+## Number
+none
+
+## Claim
+Task 8.4's proof was that the first `ready-to-archive` call returns in under 10 s while the check runs in the background. That proof was not met.
+
+## Command or observation
+From entries 27 and 28 (the scratch-copy run of task 8.4), quoted unchanged: the first `ready-to-archive` call took 11.6 s, 11.7 s and 11.5 s in three runs, against "under 10 s". Repeat calls while the check ran took 13 s to 20 s. The check's own duration was 335 s (335247 ms). After it finished, the next call took 13.8 s and showed the practice archive and the pre-integration gate as pass. A trace of one call found about 10.5 s in the link inventory (`lib/link-inventory.mjs` reads every tracked file), not in the background run. The likely cause is filed as follow-up `2026-12-01-completion-link-scan-slow`. The call is far under the 120 s tool limit, which the background step exists to avoid.
+
+## Result
+not met: the first call is about 11.6 s, not under 10 s. What was shown: the first call returns with `running` and no next line, repeat calls start nothing new, and the later call reads the finished result. The owner may accept this or waive it at acceptance.
+
+## Path or commit
+none (the scratch copy and its script were outside the repository and were removed)
+
+## Limitation
+The owner-observed scenario (the next change reaches completion with no round-limit misfire, no hand-written completion entry and no 120 s error) has not been observed. Entries 27 and 28 recorded Verification pass for this task; this entry supersedes that verdict.
+
+## Verification
+not met: the proof's 10 s bound was missed (11.6 s first call; repeat calls 13 s to 20 s; check 335 s).
+
+---
+
+# 39 · evidence · change.execute / pending
+
+entry: 39
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: task 9.6 of tasks.md, its proof and the delivered work
+purpose: record task 9.6 as done, with its verification
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 9.6 done: Task 8.4 is recorded truthfully as not met, and the changed-files check passes after tasks 9.1 to 9.5.
+task: 9.6
+outcome: done
+
+## Number
+none
+
+## Claim
+Task 8.4 is recorded truthfully as not met, and the changed-files check passes after tasks 9.1 to 9.5.
+
+## Command or observation
+Evidence entry 38 records task 8.4 (source naming disposition 30 line 3) with Verification `not met`: first `ready-to-archive` call about 11.6 s against under 10 s, repeat calls 13 to 20 s, check 335 s, likely cause the link scan (follow-up `2026-12-01-completion-link-scan-slow`), for the owner to accept or waive at acceptance. Then `node .openspec-kit/bin/check-all.mjs --changed` once. Summary lines: ok actions 172.1 s; ok complete 545.1 s; ok execute 52.3 s; ok framework 2.8 s; ok interface 116.6 s; ok measure 5.0 s; ok records 55.5 s; ok server 0.5 s; ok session 218.6 s; ok trace 0.6 s; total 292.3 s on 4 cores at load 0.89, no failures. Notes: over budget complete:17 44.1 s (limit 40) and complete:27 41.8 s (limit 40); execute 52.3 s in the parallel set (limit 60).
+
+## Result
+passed for the failure-free run; the two group time notes are stated, not hidden. Run alone this session, group 17 took 35.1 s and group 27 33.8 s, inside their limits; the over-budget readings came from the parallel set.
+
+## Path or commit
+`openspec/changes/kit-breaking-defect-fixes/ledger.md` (entry 38)
+
+## Limitation
+Each group was not within its limit in the parallel run: complete:17 and complete:27 exceeded 40 s there. The same kind of note appeared in the earlier changed-files run (entry 25). The full declared pre-integration check was not run here (change.complete runs it).
+
+## Verification
+pass: entry 38 exists with Verification `not met` and the numbers above; the changed-files run reports no failure and its summary lines are recorded; the two over-budget notes are recorded as a limitation.
+
+---
+
+# 40 · evidence · change.execute / pending
+
+entry: 40
+kind: evidence
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: eb4325c5-70ae-41a1-883b-c169baf6dc48
+source: the staged delivery of tasks 9.1 to 9.6
+purpose: record the tests run before the delivery commit
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: tests before the commit: changed-files run passes; groups execute 21, complete 17, 22 and 27 pass alone
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover the staged correction (tasks 9.1 to 9.5) pass.
+
+## Command or observation
+1. `node .openspec-kit/bin/check-all.mjs --changed` after the last code edit: no failure; ok actions, complete, execute, framework, interface, measure, records, server, session, trace; total 292.3 s. Over-budget notes in the parallel set: complete:17 44.1 s and complete:27 41.8 s (limit 40); execute 52.3 s (limit 60).
+2. `node .openspec-kit/bin/check-all.mjs execute` (task 9.1): 21 groups, 0 problems, 40.8 s.
+3. `node .openspec-kit/bin/check-complete.mjs --only=22`: 0 problems, 52.3 s; `--only=27`: 0 problems, 33.8 s; `--only=17`: 0 problems, 35.1 s.
+
+## Result
+passed. The project's full declared pre-integration check was not run here; change.complete runs it.
+
+## Path or commit
+none
+
+## Limitation
+Groups 17 and 27 exceeded 40 s under the parallel load of run 1 and were inside it alone.
+
+## Verification
+pass: every command above ended with 0 problems.

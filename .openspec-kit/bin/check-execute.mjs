@@ -824,6 +824,13 @@ await group(21, 'tasks done: a trial merge of the default refuses default-confli
   expect(p, !/default-conflict/.test(r.error ?? '') && /^tasks-open/.test(r.error ?? ''), `an unrelated default change passes the trial merge: ${r.error ?? r.output}`);
   const sc = XE.scopeCheck({wt: fx.wt, name: fx.name});
   expect(p, !sc || !/unrelated\.txt/.test(sc), `scopeCheck names the default's file: ${sc}`);
+  // (c) the clashing file is only staged on the branch: the trial merge tests the delivery (the index), not HEAD
+  fx = scratchExecution(); s = ready(fx);
+  writeFileSync(join(fx.wt, 'staged-clash.txt'), 'branch side\n'); G(fx.wt, ['add', 'staged-clash.txt']);
+  onDefault(fx, 'staged-clash.txt', 'default side\n');
+  const tip3 = G(fx.wt, ['rev-parse', 'HEAD']).trim(), refs3 = G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']);
+  r = go(fx, s);
+  expect(p, /^default-conflict \(blocked\):/.test(r.error ?? '') && /staged-clash\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip3 && G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']) === refs3, `a staged-only clash: ${r.error ?? r.output}`);
   return p;
 });
 

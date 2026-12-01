@@ -1329,6 +1329,16 @@ await group(17, 'review.dispose round count: owner direction opens a new count; 
   expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 at the first delivery review: ${r.error ?? r.output}`);
   x = withRounds(0, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
   expect(p, !!r.commit && /round 1/.test(r.output), `round 1 at the first delivery review: ${r.error ?? r.output?.slice(-300)}`);
+  // task 9.5: the count opens at the first delivery review written after the latest plan that passed: plan passed, a delivery review,
+  // a rework and a correct-plan round, the plan passed again, then the next delivery review: the next disposition is round 1
+  const PRE2 = PRE + DF.REVIEW('NAME', 9, 'review.delivery', 'findings', 'abc1234', '')
+    + DISP('NAME', 10, {route: 'rework', reach: 'delivery', round: '1 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 1'})
+    + DISP('NAME', 11, {route: 'correct plan', reach: 'plan', round: '2 of the current count; stopped at the limit: no', of: 'review 9 line 1', heading: 'review 9 line 1 · delivery round 2'})
+    + DF.REVIEW('NAME', 12, 'review.planning', 'plan passed', 'abc1234', 'execution-approved: yes\n');
+  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '1 of the current count; stopped at the limit: no'}); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, !!r.commit && /round 1/.test(r.output), `round 1 at the first delivery review after the plan passed again: ${r.error ?? r.output?.slice(-300)}`);
+  x = withRounds(0, undefined, {pre: PRE2.replaceAll('NAME', 'alpha'), reviewNo: 13}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
+  expect(p, /^round-mismatch \(form\)/.test(r.error ?? '') && tipOf(x) === t0, `round 3 after the plan passed again: ${r.error ?? r.output}`);
   // ...and two rework rounds after it, each followed by a delivery review, stop the third
   x = withRounds(2, undefined, {pre: PRE.replaceAll('NAME', 'alpha'), reviewNo: 9}); dstart(x); d(x, {round: '3 of the current count; stopped at the limit: yes'}); t0 = tipOf(x); r = dgo(x, 'rework', {where: 'here'});
   expect(p, /^round-limit \(owner-action\)/.test(r.error ?? '') && tipOf(x) === t0, `the third round after the first delivery review: ${r.error ?? r.output}`);
@@ -1793,6 +1803,11 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   a = stranger(F3); expect(p, a.status === 0, `a stranger session's answer: ${a.err}`);
   a = stranger(F4); expect(p, a.status === 0, `a stranger session's second answer: ${a.err}`);
   commitIdeas(fx.repo, {[`follow-ups/${F4}.md`]: FU(F4, fx.name, 'open').replace('summary: ', 'summary: edited later; ')});
+  // task 9.2: a matching follow-up draft written in the primary checkout is committed with the route; one that cannot be committed is a warning
+  const F5 = '2026-11-26-d9-e', F6 = '2026-11-26-d9-f';
+  mkdirSync(join(fx.repo, 'follow-ups'), {recursive: true});
+  writeFileSync(join(fx.repo, `follow-ups/${F5}.md`), FU(F5, fx.name, 'done'));
+  writeFileSync(join(fx.repo, `follow-ups/${F6}.md`), FU(F6, fx.name, 'done') + '\nentry: 99\nkind: broken\n');
   r = d9.route(AC, fx, W3, 'archived', find);
   const m3 = msgOf(fx.repo, r.commit);
   expect(p, r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === G(fx.repo, ['rev-parse', 'main']).trim(), `the GitHub full path: ${r.error ?? r.output?.slice(-900)}`);
@@ -1802,6 +1817,8 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   expect(p, /^status: done$/m.test(ideasFu(F1)), `the replaced planner's follow-up answer, committed by the worker's route: ${ideasFu(F1).slice(0, 300)}`);
   expect(p, /^status: done$/m.test(ideasFu(F3)), `task 2.4: the stranger session's draft is committed on ideas: ${ideasFu(F3).slice(0, 200)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
   expect(p, !/^status: done$/m.test(ideasFu(F4)) && new RegExp(`^warning: follow-up draft ${F4} not committed: .*changed on ideas`, 'm').test(r.output ?? ''), `task 2.4: a draft changed on ideas is listed as not committed and the route still commits: ${r.output?.match(/^warning: .*$/gm)?.join(' / ')}`);
+  expect(p, /^status: done$/m.test(ideasFu(F5)), `task 9.2: the primary checkout's matching draft is committed on ideas: ${ideasFu(F5).slice(0, 200)} ${r.output?.match(/^ideas: .*$/m)?.[0]}`);
+  expect(p, !ideasFu(F6) && new RegExp(`^warning: follow-up draft ${F6} not committed: `, 'm').test(r.output ?? ''), `task 9.2: a matching draft that cannot be committed is a warning: ${r.output?.match(/^warning: .*$/gm)?.join(' / ')}`);
   // the follow-up answer drafts stay in the worktree after the ideas commit, so cleanup keeps it (before D9 too; recorded for the planner)
   // 2b.6 (2b.5 Finding 8): the committed follow-up answer drafts no longer keep the worktree: cleanup removes it
   // task 2.4: only the uncommitted draft of F4 keeps the worktree, and cleanup names it
@@ -2042,13 +2059,19 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
   // task 2.3: an acceptance entry that exactly waives the pre-integration check turns the gate row to waived, and the drafted entry says waived
   { const fw = build('cs-waive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
     const LP = join(fw.wt, `openspec/changes/${fw.name}/ledger.md`);
-    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Owner words\nyes; the pre-integration check is waived\n`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Owner words\nyes\npre-integration check: waived "the check is known flaky here"\n`);
     const x = await step(fw, 'ready-to-archive');
     expect(p, x.ok && /\| pre-integration gate [^|]*\| waived \|/.test(x.output) && !/--kind blocker --step ready-to-archive/.test(x.output), `a waived check: ${x.message ?? x.refused ?? x.output?.slice(-600)}`);
     const SS = await kmod('bin/lib/complete-steps.mjs'), cr = {practice: {status: 'passed', headCommit: 'h', defaultCommit: 'd', archivePath: 'x', integrationCheck: {status: 'fail', treeId: 't'}}, checked: {record: {status: 'fail', treeId: 't', runs: []}, integratedTree: 'i', tree: 'c', defaultCommit: 'd', links: {checked: 0}, validation: 'v'}};
     const dc = SS.draftCompletion({repo: fw.repo, wt: fw.wt, name: fw.name, ad: {tip: 'a', delivery: fw.delivery, review: {number: 3}}, cr, defaultRef: 'main', session: 's'});
     expect(p, /pre-integration check: waived \(acceptance entry 4\)/.test(dc.text) && !/pre-integration check: pass/.test(dc.text) && /mode: (local-only|publishing)\./.test(dc.text), `the drafted entry: ${dc.text?.slice(-900)}`);
     const nm = SS.integrationModeOf(fw.repo); expect(p, nm === 'local-only', `a repository with no GitHub remote shows local-only: ${nm}`); }
+  // task 9.3: a mention of "waiver" is not a waiver: only the structured line is
+  { const fn = build('cs-nowaive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    const LP = join(fn.wt, `openspec/changes/${fn.name}/ledger.md`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fn.name)}\n## Delivery commit\n${fn.delivery}\n\n## Owner words\nyes. No waiver was recorded for the pre-integration check.\n`);
+    const x = await step(fn, 'ready-to-archive');
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `an acceptance that only mentions the waiver: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
   // task 3.1/3.2: a declared check that sleeps runs in the background: the first step returns at once with `running` and no next line
   { const fs3 = build('cs-bg', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),3000)"]\ntimeout: 30\n'}});
     const t0 = Date.now(), x1 = await step(fs3, 'ready-to-archive', {raw: true}), took = Date.now() - t0;
@@ -2061,6 +2084,18 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
     G(fs3.repo, ['update-ref', 'refs/heads/main', G(fs3.repo, ['commit-tree', G(fs3.repo, ['rev-parse', 'main^{tree}']).trim(), '-p', 'main', '-m', 'default moves']).trim()]);
     const x3 = await step(fs3, 'ready-to-archive', {raw: true}), run2 = ST.load(fs3.wt, fs3.name, 'check-run');
     expect(p, /pre-integration check running/.test(x3.output ?? '') && run2 && run1 && run2.pid !== run1.pid && run2.defaultCommit !== run1.defaultCommit, `a moved default starts a new run: ${x3.message ?? x3.refused ?? x3.output?.slice(-400)}`); }
+  // task 9.4: a checker that dies without a result gives `invalid` with its log, starts no second run and ends with the blocker command
+  { const fi = build('cs-bginvalid', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),20000)"]\ntimeout: 60\n'}});
+    const y1 = await step(fi, 'ready-to-archive', {raw: true}), run = ST.load(fi.wt, fi.name, 'check-run');
+    expect(p, y1.ok && run?.pid && /pre-integration check running/.test(y1.output), `the checker started: ${y1.message ?? y1.refused ?? y1.output?.slice(-300)}`);
+    try { process.kill(run.pid, 'SIGKILL'); } catch { /* gone */ }
+    await new Promise(r => setTimeout(r, 300)); writeFileSync(run.log, '');
+    const y2 = await step(fi, 'ready-to-archive', {raw: true}), run2 = ST.load(fi.wt, fi.name, 'check-run');
+    expect(p, y2.ok && /pre-integration check ended invalid, log \S*check-run-\d+\.log/.test(y2.output) && /--kind blocker --step ready-to-archive/.test(y2.output.split('\n').slice(-2).join('\n')) && run2.pid === run.pid, `a dead checker without a result: ${y2.message ?? y2.refused ?? y2.output?.slice(-700)}`); }
+  // task 9.4: a check that fails with a result names its log in the blocker line
+  { const fb = build('cs-bgfail', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    const x = await step(fb, 'ready-to-archive');
+    expect(p, x.ok && /pre-integration check ended fail, log \S*check-run-\d+\.log/.test(x.output), `the blocker line names the log: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
   return p;
 });
 rmSync(TMP, {recursive: true, force: true});

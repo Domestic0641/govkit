@@ -295,12 +295,12 @@ export function acceptanceStands(wt, name) {
   es.forEach((e, i) => { if ((get(e, 'kind') === 'acceptance' && get(e, 'approved') !== 'yes') || get(e, 'route') === 'not accepted') no = i; else if (get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes') yes = i; });
   return yes > no ? es[yes] : null;
 }
-// The acceptance entry that exactly waives the pre-integration check: it stands (acceptanceStands) and its body names the check and the
-// word waived, as complete-route.mjs reads the waiver in the completion entry. Null when there is none.
+// The acceptance entry that exactly waives the pre-integration check: it stands (acceptanceStands) and its body has the line
+// `pre-integration check: waived "<the owner's words>"`. Null when there is none.
 export function checkWaiver(wt, name) {
   const e = acceptanceStands(wt, name); if (!e) return null;
   const t = body(e);
-  return /pre-integration check/i.test(t) && /\bwaive[rd]\b/i.test(t) ? e : null;
+  return /^[ \t]*pre-integration check: waived ["“][^"”\n]+["”][ \t]*$/mi.test(t) ? e : null;   // task 9.3: a structured line with the owner's quoted words; any other mention is no waiver
 }
 // The integration mode the acceptance stop shows: local-only on a remote that is not GitHub, else the installed policy's mode.
 export const integrationModeOf = repo => notGitHub(repo, 'origin') ? 'local-only' : integrationMode(repo).mode;
