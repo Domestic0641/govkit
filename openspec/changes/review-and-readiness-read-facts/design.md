@@ -24,8 +24,8 @@ A single function in the shared record library reads `reviewed commit: <sha>` fr
 ### 2. Delivery passed checks its reviewed commit
 The route `review.delivery/delivery passed` refuses, retry-safe, a drafted review entry whose reviewed commit is missing or is not the delivery commit (the last `tasks done` commit), naming the line to write; nothing is committed. It is the counterpart of `reviewedPlanRefusal`. `record-header` already writes the line when the body is given; the refusal covers an entry written another way. Rejected: leaving the check to `change.complete`, which is where the redone step came from.
 
-### 3. Baseline from an assessing review
-`reviewBaseline` takes, for a correction, the latest `review.delivery` review entry that has a line for at least one of that action's review steps; an entry with only incoming items or owner feedback is skipped, and if none assessed, the first-delivery baseline applies. The output names the entry used. Rejected: only passed entries (a corrected or open review did assess the delivery).
+### 3. Baseline from a passed delivery review
+`reviewBaseline` takes, for a correction, the reviewed commit of the latest `review.delivery` review entry whose route is `delivery passed`; if there is none, the first-delivery baseline (the plan commit) applies. The output names the entry used. The route is written by the route's command, so no wording is read. Cost: after a findings round the next review sees the whole delivery since the last passed review, not only the rework; a review is never narrowed. Rejected: any entry with a line for a review step, because the incident entry (kit-breaking-defect-fixes entry 71) has such lines marked "not assessed" and nothing in its fields tells it apart (plan review entry 5, line 4).
 
 ### 4. Check 4b reads a line, not wording
 A task whose proof can only be observed after a later step carries `Proof after: <action>`; check 4b refuses a task with that line, as today it refuses the matched wording. A task without it has its proof at the task, so most tasks write nothing more (owner, at the approval: the line only when a proof waits). The `LATER` patterns and the negation strip go. Trade-off, accepted: a planner who omits the line is caught by the plan review, not the command; the patterns already missed cases by their own comment.
@@ -37,7 +37,7 @@ The origin entry carries `planning-only: <the owner's words, or none>` as a head
 `Review pair: <provider/model> <level>` in the design's Execution direction is read by the same parser as `Executor pair:` and passed by `reviewer-dispatch` for both gate reviews, before the role default; the Isolation section records it as an owner-named pair. Without the line, today's role selection holds. Review.planning's plan-faithful check (j) names the line beside the executor's.
 
 ### 7. A replaced proof item is not a narrowed proof
-A `correct plan` disposition may name a replaced proof item as `` `old` → `new` `` in its Owner direction or a `Replaced proof:` line; check 6b accepts a removed item named there with a replacement present in the task, and refuses as today an item removed with no named replacement unless the owner's words name the removal. The plan review checks that the replacement proves the same claim. This removes no owner stop: a corrected proof that keeps the claim is a correction inside the approved meaning (`owner.authority`, "What an approval reaches"); a real narrowing still needs the owner.
+A `correct plan` disposition may name a replaced proof item as `` `old` → `new` `` in its Owner direction or a `Replaced proof:` line; check 6b accepts a removed item named there with a replacement present in the task, and refuses as today an item removed with no named replacement unless the owner's words name the removal. The `new` item must not already be among that task's proof items at the reviewed plan commit, so a replacement cannot drop a proof. This removes one owner stop, on the owner's yes (Owner answers): check 6b no longer asks the owner about a named replacement, settling sequence item 7's open question; a removal with no named replacement still needs the owner.
 
 ## Execution direction
 
@@ -79,6 +79,7 @@ Every edit to `framework.md` text and to a template is drafted in the plan as an
 ## Owner answers
 
 approval: answered: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed."
+correction of decisions 3 and 7 after plan review entry 5 (disposition 6): answered: "Appprve"
 no live model test in this change: answered: "ok proceed as recommended."
 `Proof after:` only on a task whose proof waits (not on every task): answered: "ok proceed as recommended."
 a replaced proof item named old → new passes check 6b; a removal with no replacement still needs the owner: answered: "ok proceed as recommended."
@@ -89,4 +90,4 @@ instruction and card surfaces shown as before and after, and the reviewer may re
 
 Checked against the list in `what-solution`: (a) each decision rests on research entries 23 and 25 and the code read on main at c37ca2252; (b) the simpler path, one change for all of item 7, was rejected at the sequence; nothing of items 8, 9 or 11 is taken; (c) overlap with `kit-upgrade-and-release-bundle` stated; no proposed ideas open; (d) done items 2 and 5 of the intent: 5 by the checks that every stop holds and 6b still refuses an unreplaced removal, 2 by the measurement report of the next change; (e) proof is the no-model tests for each decision; (f) one change; (g) envelope local, publication only at completion; (h) written for the owner.
 Uncertain: whether the edits push a card past its weight limit (allowed in Files, with the reason noted).
-Differs from the approval: decision 5 keeps reading the old body line for changes created before this one, which the stop did not mention; decision 3 states the "assessed" test the stop left open.
+Differs from the approval: decision 5 keeps reading the old body line for changes created before this one, which the stop did not mention; decision 3 states the "assessed" test the stop left open. Correction after plan review entry 5 (disposition 6): decision 3 now uses only passed delivery reviews, and decision 7 says it removes the 6b owner stop for a named replacement and refuses a `new` item the task already had; both approved by the owner.
