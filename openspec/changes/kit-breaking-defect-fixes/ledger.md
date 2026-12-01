@@ -3113,3 +3113,70 @@ of: change › proposal; change › design
 
 ## Limitations
 None.
+
+---
+
+# 57 · review · change.write / pending
+
+entry: 57
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: design and proposal at 0f46b803f; tasks and drafts at 92db2c109; dispositions 53 and 55; routed lines review 41 line 1 and review 44 line 5
+purpose: confirm the plan written at 92db2c109 against the meaning corrected at 0f46b803f
+authority: owner: "I approve this"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: plan confirmed unchanged: the design's file list now covers the trace tables that task 12.6 edits; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 54; entry 56; review 41 line 1; review 44 line 5; change › tasks; change › drafts
+
+## Coverage and rigor
+Bounded: the only change since the plan was written at 92db2c109 is one line of the design's file list (disposition 55). The plan is re-read against it and confirmed, not rewritten. Focused rigor, as entry 54.
+reviewed commit: 0f46b803f1e605f618688f31a967ba802bf1f000
+
+## Isolation
+None: this is the writing action's self-check. The owner-requested isolated plan review on Fable 5.2 medium follows at review.planning.
+
+## Lines
+### incoming · review 41 line 1 · round-count anchor (task 9.5)
+of: review 41 line 1; disposition 42
+- **Result**: overtaken: design decision 1 removes the delivery anchor; task 12.2 removes the anchor code that tasks 1.2 and 9.5 delivered.
+
+### incoming · review 44 line 5 · task 10.1 expected round
+of: review 44 line 5; disposition 45
+- **Result**: overtaken: task 10.1 is removed with group 11; task 12.7 checks the round against the rule from the values the query prints, not a fixed number.
+
+### plan-documentation · drafts Edits 12 to 19
+of: change › drafts
+- **Step and product**: `drafts/framework-edits.md` at 0f46b803f.
+- **Reference**: design decision 1 and the file list at 0f46b803f.
+- **Result**: pass. Unchanged since entry 54. Edit 18's trace tables now fall inside the design's file list.
+
+### write-plan · group 12
+of: change › tasks
+- **Step and product**: tasks 12.1 to 12.7 at 0f46b803f.
+- **Reference**: the sound-plan list (a) to (e); design decision 1.
+- **Result**: pass. Unchanged since entry 54, which records the coverage of decision 1 and of disposition 53's plan corrections.
+
+### review-plan-fidelity · the sound-plan list
+of: change › proposal; change › design; change › tasks; change › drafts; idea › intent
+- **Step and product**: the whole plan, re-read.
+- **Reference**: the sound-plan list (a) to (e).
+- **Result**: pass. Entry 54's one gap, (a) for the trace tables, is closed by the design's file list.
+
+### meaning-still-holds · the design against the plan
+of: change › design
+- **Step and product**: design.md at 0f46b803f.
+- **Reference**: the plan at 0f46b803f.
+- **Result**: pass: yes, the meaning holds.
+
+## Limitations
+As entry 54: the code realisations were checked by reading, and the trial merge was `git merge-tree` only. The route runs the readiness checks.
