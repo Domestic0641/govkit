@@ -47,7 +47,7 @@ import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
-import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf} from './lib/records.mjs';
+import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf, setHeader, serializeRecord} from './lib/records.mjs';
 import {headerFromLabel} from './record.mjs';
 import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
@@ -417,7 +417,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (where === 'here') { const iso = isolatedPlanReview(ad.wt, name); if (iso) throw new Refusal(`simple-change-only (retry-safe): --where here runs execution in this planner session, which only a simple change may do (work.handed-on, "A simple change in one session"), and the plan's review entry records an isolated review (${iso}). Take --where apart. Nothing was committed.`); }
   const go = () => {
     const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset,
-      ledgers: ds ? {'change-ledger': readFileOr(ledgerFile(ad.wt, name))} : null});
+      ledgers: ds ? {'change-ledger': draftedRouted(readFileOr(ledgerFile(ad.wt, name)), r.name)} : null});
     const out = []; let made = null;
     // C7a D9: the plan's routes and `tasks done` strip trailing whitespace from the change's Markdown they commit, and report each file
     const stripped = ['change.propose', 'change.write'].includes(action) || (action === 'change.execute' && r.name === 'tasks done') ? stripFiles(pc.files, name) : [];
@@ -876,6 +876,14 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
 const NOT_WIRED = new Set();
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
 // owner-words-needed when an effectively new correction's words do not name the older planner session. Writes nothing.
+// The worktree ledger as settleRoute reads it: the drafted disposition still says `route: pending`, which the route fills in
+// when it commits, so it is read here with the route being taken.
+export function draftedRouted(text, routeName) {
+  if (!text) return text;
+  const rec = parseRecord(text), e = [...rec.entries].reverse().find(x => getH(x, 'kind') === 'review disposition');
+  if (e && getH(e, 'route') === 'pending') setHeader(e, 'route', routeName);
+  return serializeRecord(rec);
+}
 // `ledgers`: texts that replace the committed ones, as review.dispose passes the worktree ledger so that the drafted disposition
 // being routed, not the last committed one, settles where the target action runs.
 export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null, ledgers = null}) {
