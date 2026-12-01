@@ -55,3 +55,43 @@ Three insertions, nothing else changed.
 (b) In the record description "Sequence entry." (the paragraph that starts `Sequence entry. Written only when the work is a sequence`), after the sentence that ends `the primary real-use scenario that will show the result works.`, insert: `Its \`done-items:\` line names the intent's done items the item delivers; plan readiness for the item's change asks only for those, and an item without the line asks for all of them.`
 
 (c) In change.write's readiness checks, replace `(4) every numbered done item of the intent named by a task's` with `(4) every numbered done item of the intent (for a sequence item with a \`done-items:\` line, every one that line names) named by a task's`.
+
+## Edits 8 to 11 · the computed round count (disposition 49, revised decision 1)
+
+These edits replace the text Edits 1 and 2 put in place, and the sentences around it that described the old count. Each is a complete replacement of the text quoted under "Replaces". Rule `recovery.bounded` ("Review rounds have their own limit: two correction rounds run unattended, and on the third `review.dispose` stops for the owner") stays as it is: it is still true and points to the rule that owns the count.
+
+## Edit 8 · review.dispose, step `correction-reach`, bullet "The round"
+
+Replaces the whole bullet that starts `   - **The round.** The round: two correction rounds run unattended within one count;` (the text Edit 1 wrote).
+
+With:
+
+   - **The round.** The kit computes the round; never count it or type it. Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. The next disposition is round 1 when the owner has written any message in any session of the target since the previous counted disposition was committed, whatever the message said; otherwise it is that disposition's round plus 1. `./osgk ledger-query rounds` gives the round the next disposition would get. Rounds 1 and 2 run unattended. When it would be round 3, the route routes nothing and stops for the owner with what is still blocking, the corrections tried with their evidence, the options and a recommendation. The owner's reply starts a new count: then do what the reply says, and when that is another round, take the route again with no extra option. The route writes the round into the entry's `round:` line when it commits.
+
+## Edit 9 · rule review.correction-routing, paragraphs "The round count" and "The limit stops for the owner"
+
+Replaces both paragraphs, from `**The round count.** Owner direction (a review request,` to the end of the paragraph that starts `**The limit stops for the owner.**`.
+
+With:
+
+**The round count.** The kit computes the round count; no agent counts or types it. Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. Any owner message in any session of the target, its idea or a session they started, written after the previous counted disposition was committed, starts a new count at 1, whatever the owner wrote and wherever the target is in its lifecycle. A message the kit sends or relays is not an owner message. Otherwise the count runs on across both ledgers, baselines and sessions. When no session record can be read, no owner message is found and the count runs on.
+
+**The limit stops for the owner.** Two correction rounds run unattended: the first correction and its first return. On the third, `review.dispose` routes nothing and stops for the owner. The owner's reply starts a new count, and what the agent does next follows what the owner said: another round, or the owner's own decisions on the open findings.
+
+## Edit 10 · fact `review.round-count` and command `ledger-query`
+
+(a) In fact `review.round-count`, replaces the Definition `The correction round within the current count, across both ledgers.` with:
+
+The round the next correction disposition of the target would get, computed from its committed dispositions and the owner messages in its sessions (`review.correction-routing`, "The round count").
+
+(b) In command `ledger-query`, "The queries", replaces the bullet that starts `- \`rounds\`: the review round within the current count` with:
+
+- `rounds`: the round the next review disposition would get, the previous counted disposition it follows, and whether an owner message since that disposition started a new count (`review.correction-routing`, "The round count").
+
+## Edit 11 · the review and disposition templates
+
+(a) In `.openspec-kit/templates/change-ledger/review-disposition.md` and `.openspec-kit/templates/idea-ledger/review-disposition.md`, in the header comment, replaces `round (the round number within the current count, and whether this run stopped at the limit)` with `round (written by the route, never by the agent: the round the kit computed, and whether an owner reply at the limit started the count)`; and replaces the instruction paragraph under `## Round` with:
+
+The route writes the round. Write here only what is worth keeping for a reader: when an owner reply at the limit started this count, what the owner decided. Otherwise write "computed by the route".
+
+(b) In `.openspec-kit/templates/change-ledger/review.md`, replaces the sentence that starts `The round number within the current count: round 1 opens a count,` (to the end of that sentence, `which a plan review entered for a delivery finding carries.`) with `The round as \`./osgk ledger-query rounds\` reports it; the kit computes it (rule review.correction-routing, "The round count").`; in `.openspec-kit/templates/idea-ledger/review.md`, replaces the sentence that starts `The round number within the current count: round 1 opens a count,` (to `owner direction starts a new count at 1.`) with the same sentence.

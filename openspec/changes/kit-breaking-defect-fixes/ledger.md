@@ -2632,3 +2632,89 @@ of: change › proposal; change › design
 
 ## Limitations
 Not checked: whether every harness's session record gives owner messages with times. The design's fallback is one extra stop, never a missed one.
+
+---
+
+# 51 · review · change.write / pending
+
+entry: 51
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: design and proposal at 82b03dae7; tasks; drafts; disposition 49; routed lines review 41 line 1 and review 44 line 5
+purpose: replan decision 1 (computed round count) and self-check the plan
+authority: owner: "I approve all those decisions"; "I approve the model selection"
+base: 99b741375b0230e9cf51d9ecd8e60a04aa42bfe5
+summary: plan revised for the computed round count: task 10.1 rewritten, group 11 added, Edits 8-11 drafted, model layer set
+subject: specs and tasks
+coverage: effectively new
+rigor: Focused
+result: corrected
+execution-approved: yes
+of: entry 50; review 41 line 1; review 44 line 5; change › tasks; change › drafts
+
+## Coverage and rigor
+Effectively new for decision 1 (disposition 49, approved at change.propose entry 50); the rest of the plan is confirmed, not rewritten. Focused rigor: one decision rewritten whole, with its tasks, drafts and model layer; it undoes delivered work of ticked tasks. The round, as the governing kit counts it, is not typed here: this is a self-check entry, not a disposition.
+reviewed commit: 82b03dae7f05a5c40c8822662ed9b436f0e0dc26 plus this route's uncommitted plan
+
+## Isolation
+None: this is the writing action's self-check. The isolated plan review on Fable 5.2 low follows at review.planning.
+
+## Lines
+### incoming · review 41 line 1
+of: review 41 line 1; disposition 42
+- **Step and product**: incoming line, the round-count anchor of task 9.5.
+- **Reference**: disposition 49 and revised design decision 1.
+- **Result**: overtaken: revised decision 1 removes the delivery anchor. Task 11.2 removes the anchor code that tasks 1.2 and 9.5 delivered.
+
+### incoming · review 44 line 5
+of: review 44 line 5; disposition 45
+- **Step and product**: incoming line, the expected round in task 10.1's proof.
+- **Reference**: disposition 49 and revised design decision 1.
+- **Result**: overtaken: the round is now computed from owner messages. Task 10.1 is rewritten to expect next round 1 after disposition 49, because the owner wrote at the meaning stop. Its backticked proof commands are kept.
+
+### plan-documentation · drafts Edits 8 to 11
+of: change › drafts
+- **Step and product**: `drafts/framework-edits.md` Edits 8 to 11, at this route's tree.
+- **Reference**: design decision 1 and its Documentation line; the current text of `framework.md` lines 1361, 3059 to 3061, 4176 and 4895 and the four templates, read in the worktree.
+- **Result**: pass. Each edit replaces quoted text that exists. Rule `recovery.bounded` and the worked examples were inspected and left unchanged, with the reason given in the drafts and in task 11.4.
+
+### write-plan · tasks 10.1 and 11.1 to 11.4, model layer, Execution direction
+of: change › tasks; change › design
+- **Step and product**: the tasks, `model-roles.yaml` and the design's Execution direction.
+- **Reference**: the sound-plan list (a) to (e); design decision 1, points 1 to 6.
+- **Result**: corrected, attempt 1.
+  - Coverage: point 1 is covered by tasks 11.2 and 11.3; point 2 by tasks 11.1 and 11.2; point 3 by task 11.2 cases (b) and (c); point 4 by task 11.2 case (g); point 5 by task 11.2 case (h) and task 10.1; point 6 by task 11.2 case (i).
+  - No ticked task was edited. Unwinding is done by new tasks.
+  - Task 10.1 keeps every backticked Proof item of the reviewed plan.
+  - Found while writing: `main`'s reviewer-dispatch, and the kit's key mapping, start both reviews under the planner role. The layer therefore sets the planner default to Fable low, discloses the side effect, and gives its mitigation in the Execution direction.
+  - Done items 3 and 5 are re-proved by task 10.1's evidence entry.
+
+### review-plan-fidelity · the sound-plan list
+of: change › proposal; change › design; change › tasks; change › drafts; idea › intent
+- **Step and product**: the whole plan, re-read.
+- **Reference**: list (a) to (e) of `write-plan`.
+- **Result**: pass.
+  - (a) The tasks carry decision 1 and add nothing outside it.
+  - (b) Edits 8 and 9 replace Edits 1 and 2 with no contradiction. The task 8.3 statement about `--continue` is replaced by 10.1's evidence entry.
+  - (c) The done items are unchanged in coverage.
+  - (d) Each task names its files, functions, inputs and proof, and the order is stated.
+  - (e) The drafts are complete.
+
+### meaning-still-holds · decision 1 against what planning found
+of: change › design
+- **Step and product**: whether the approved meaning still holds.
+- **Reference**: `lib/session-adapter.mjs` (`usageRecords`, `summarise`), `lib/measure.mjs`, `lib/ledger.mjs`, `lib/dispose.mjs`, `action.mjs`.
+- **Result**: pass (yes).
+  - Session records carry entry timestamps.
+  - `usageRecords` already selects a target's sessions with their lineage.
+  - Git gives each entry's commit time.
+  - The computed count is buildable as designed.
+
+## Limitations
+- Not checked: `reviewer-dispatch`'s own review-round guard. It counts review entries and opens a new count from `--owner-request` words. It is outside decision 1, so it is noted as a follow-up for the owner, not planned here.
+- Session records of harnesses other than Pi were not inspected. The design's fallback is one extra stop.

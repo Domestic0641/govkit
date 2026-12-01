@@ -1,8 +1,15 @@
-# This change's model-roles layer: the owner's direction "Opus low for planning , opus meidum for review and sonnet medium for execution".
-# reviewer-dispatch starts isolated reviewers under the planner role's default tier until this change fixes it, so the tier is Opus 5.5 medium here.
+# This change's model-roles layer: the owner's direction of 2026-12-01 (disposition 49, design Execution direction):
+# "opus medium for planning, they will low for review, and sonnet medium for execution" (review read as Fable 5.2 low).
+# The governing kit's reviewer-dispatch starts isolated reviewers under the planner role's default tier, and its kit file maps
+# stage-1-change-review to the planner role, so the planner default is the review pair here. A planner session newly started
+# for this change is started with the pair named in the call (claude-bridge/claude-opus-5-5 medium). Workers keep the kit default.
 version: 1
 roles:
   planner:
     default:
-      model: claude-bridge/claude-opus-5-5
-      thinking: medium
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-fable-5-2
+      thinking: low
