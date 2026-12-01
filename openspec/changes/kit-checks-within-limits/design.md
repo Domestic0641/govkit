@@ -22,6 +22,10 @@ Files and state it may change: `.openspec-kit/bin/check-*.mjs`, `.openspec-kit/b
 
 Documentation result: `docs/testing.md` gains the checkers' limits and the `--changed` run; `changing-the-kit.md` tells kit editors to use it.
 
+## Execution direction
+
+none
+
 ## Effect envelope
 
 Editing, building and running checks on this VPS inside the paths above. Optional: the pre-approved `remote-test` offload to the home laptop's WSL for portable groups. No Windows host action, no publication, no production or private data, no permission changes, no deletion outside this change's paths, no other repository.

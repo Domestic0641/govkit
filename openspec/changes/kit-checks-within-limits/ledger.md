@@ -116,3 +116,67 @@ Route: revise meaning, to change.propose. A product-file expansion is a change o
 
 ## Limitations
 No fresh timing measurement was taken. The cost shares come from 2026-11-28.
+
+---
+
+# 4 · review · change.write / pending
+
+entry: 4
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: change.write
+route: plan written
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: proposal and design at 545557c18; disposition 3; repository
+purpose: self-check the plan against the approved meaning
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: plan written and self-checked: git batching, overhead removal, --changed run, check limits with ratchet
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: corrected
+of: change › tasks v1
+
+## Coverage and rigor
+Self-check of change.write at 545557c18 (the approval commit after the meaning amendment). Coverage new (first plan). Rigor Focused: kit runtime code shared by every project (`bin/lib/`) changes, with behaviour to be preserved, and the checks' own runner changes.
+reviewed commit: 545557c18
+
+## Isolation
+none: a self-check; review.planning isolates the plan review.
+
+## Lines
+### Incoming item · review 2 line 2, disposition 3
+of: change-ledger entry 2 line 2; disposition entry 3
+- **Step and product**: the meaning amendment, as approved at change.propose ("Appprve").
+- **Reference**: design Decision 2 and the file list at 545557c18.
+- **Result**: applied. Group 2 of the tasks batches the kit's own git reads, proved by the unchanged checks and the git-call counts.
+
+### plan-documentation · documentation decision and drafts
+of: change › drafts v1
+- **Step and product**: `drafts/testing-kit-checks.md` (a new section and a rule 1 replacement in `docs/testing.md`, plus a static-check bullet in task 5.1), and `drafts/changing-the-kit.md` (a bullet replacement).
+- **Reference**: design "Documentation result"; rule docs.one-owner.
+- **Result**: pass. `docs/testing.md` is the one owner of the limits and the `--changed` procedure. `changing-the-kit.md` gets the local action and links to it. `framework.md` is not edited because its tests-entry step is project-neutral; recorded in tasks.md. The install manifest needs no edit, because the checkers are not installed and `bin/lib/` is already listed.
+
+### write-plan · specs and tasks
+of: change › specs v1; change › tasks v1
+- **Step and product**: the delta (three ADDED requirements in repository-test-limits) and tasks 1.1 to 6.2.
+- **Reference**: proposal and design at 545557c18; intent done item 5.
+- **Result**: corrected. Found: the task 2.1 proof covered only six checkers although `bin/lib/` is shared by all, so it now runs the full set. The ratchet named `scripts/test-inventory.mjs`, but the static check lives in `scripts/test-rules.mjs`, so it was retargeted there, with its test file. Task 3.2 had a `/tmp` proof path, now a committed evidence script. Attempts: 1. `plan-readiness` is ready and `openspec validate --strict` is valid. Realization choices within the design: the ratchet allows a new group's entry, matching "may only go down"; `tests/test-rules.test.mjs` is listed in tasks.md as an owned path, as a sibling of the design's named file.
+
+### review-plan-fidelity · the sound-plan list
+of: change › proposal v1; change › design v1; change › specs v1; change › tasks v1; change › drafts v1
+- **Step and product**: items (a) to (e), whole plan re-read at the working tree.
+- **Reference**: change.write "A sound plan".
+- **Result**: pass. (a) Every design decision is carried: Decision 1 by task 4.1, Decision 2 by groups 2 and 3 with control runs in task 3.4, Decision 3 by tasks 4.2 and 4.3, Decision 4 by the draft's rule 1 and its full-run section, Decision 5 by ordering at integration (no task). (b) The plan is coherent. (c) Done item 5 is proved by task 6.1. Done items 1 to 4 and 6 are named in task 6.2 as other sequence items' work. (d) The run budget is about 28 minutes. (e) The drafts are complete.
+
+### meaning-still-holds
+of: change › design v1
+- **Step and product**: whether planning undermines the amended meaning.
+- **Reference**: design at 545557c18.
+- **Result**: pass. Nothing found changes the meaning. The 2-minute aim stays uncertain, as the design's risks already say.
+
+## Limitations
+No measurement was taken while planning. The hot call sites are named by task 1.1 at execution. Plan readiness check 4 requires every done item of the idea to be named by a task, even those that belong to other sequence items. Task 6.2 meets it honestly; the check itself is a kit defect, noted as a follow-up.
