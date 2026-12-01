@@ -93,7 +93,7 @@ summary: accepted: speed work must include batching the kit's own git reads; mea
 of: review 2 line 2
 reach: meaning
 coverage: bounded
-round: 1 of the current count; stopped at the limit: no
+round: 5 of the current count; stopped at the limit: yes
 
 ## Round
 Round 1 of the count opened by the self-check of change.write (review entry 2). The limit was not reached.
@@ -1808,3 +1808,48 @@ of: entries 9, 16, 26, 28, 34; idea › intent v1
 
 ## Limitations
 The reviewer had no git and ran nothing: the evidence scripts, control runs and per-group edits in check-session.mjs and check-actions.mjs were taken from the ledger. Whether check-map.json assigns the right groups was not traced; the every-checker fallback and the full run at completion bound that risk.
+
+---
+
+# 36 · review disposition · review.dispose / pending
+
+entry: 36
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: review 35 line 2
+purpose: dispose the delivery review's one finding
+authority: owner: "Continue, fix the run limit"
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: accepted: a missing full-run budget must fail and count as raised; delivery rework
+of: review 35 line 2
+reach: delivery
+coverage: bounded
+round: 5 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "Continue, fix the run limit" (--continue).
+Round 5: the kit counts on from entry 30 (round 4), although rule review.correction-routing says the first review of a complete delivery opens a new count. At the limit; it stopped for the owner, who decided to continue with another round: "Continue, fix the run limit".
+
+## Lines
+### The full-run limit can be raised silently
+of: review 35 line 2
+- **Source**: review.delivery, review-delivery step, isolated reviewer e92c956a.
+- **Assessment**: Verified in the delivery: `.openspec-kit/bin/check-all.mjs:75` falls back to `LIMITS.run ?? 450`, and `raisedCheckLimits` in `scripts/test-rules.mjs` compares `run` only when both values are numbers. Deleting `"run"` therefore raises the full-run limit from 360 s (720 s timeout) to 450 s (900 s timeout) with no failure and no `check-ratchet`. This breaks the spec requirements "The kit's check groups and full run have budgets and timeouts" (the full run SHALL have a budget) and "The kit's check limits only go down". No approved decision, proof or design point is changed by fixing it.
+- **Disposition**: accepted: a current correctness consequence against two accepted requirements.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: check-all.mjs fails the run, as for a group with no entry, when `check-limits.json` has no numeric `run`, with no 450 s fallback; and `raisedCheckLimits` reports `run` when the base has a numeric `run` and the current list does not. One test case in `tests/test-rules.test.mjs` for the removed `run`. Then `node --test tests/test-rules.test.mjs`, `node scripts/test-rules.mjs --check`, and `node .openspec-kit/bin/check-all.mjs --list` to show the runner still loads; no full run.
+- **Affected surfaces and authority**: `.openspec-kit/bin/check-all.mjs`, `scripts/test-rules.mjs`, `tests/test-rules.test.mjs`, an evidence entry in the ledger. Within the meaning approval at b4434b39f and execution-approved yes (entry 32).
+- **Sequence impact**: none.
+
+## Owner direction
+"Continue, fix the run limit" (owner message after the round-limit refusal, 2026-12-01).
+
+## Route
+rework to change.execute, apart, resuming the executor that delivered (19bfa5b5), since the plan holds and only delivered code is wrong. Coverage bounded: the two functions and their test. No live execution to stop. No other open lines.
+
+## Limitations
+The fix is not yet run; the delivery review rechecks it in context.
