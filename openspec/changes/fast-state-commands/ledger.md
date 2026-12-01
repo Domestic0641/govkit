@@ -370,3 +370,73 @@ of: review 5 line 6
 
 ## Limitations
 The exact wording of the exception clauses is drafted at change.write (drafts/framework-edits.md); review 5 lines 4 and 5 wait for change.write.
+
+---
+
+# 8 · review · change.write / pending
+
+entry: 8
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: proposal and design at 71c792956; tasks, drafts; disposition 6 lines 4-5
+purpose: self-check the plan revised for the corrected meaning
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: plan carries the corrected decision 4 (rule amended in place) and review 5's plan fixes; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+of: disposition 6; review 7
+
+## Coverage and rigor
+Bounded, Verification: a self-check of the plan revised after the meaning correction of disposition entry 6 and review entry 7; it rechecks the tasks and drafts the correction touches (0.1, 2.1, 2.2, 2.3, 4.1, 5.2, 6.2, drafts Edits 1–4) and confirms the rest unchanged.
+reviewed commit: 71c792956 plus this route's uncommitted plan edits
+
+## Isolation
+none
+
+## Lines
+### incoming · review 5 line 4
+of: review 5 line 4; disposition 6
+- **Step and product**: write-plan, tasks.md 6.2.
+- **Reference**: disposition 6, line 4.
+- **Result**: applied: 6.2 names the timings as this change's contribution to done item 2, which the measurement report measures across changes.
+
+### incoming · review 5 line 5
+of: review 5 line 5; disposition 6
+- **Step and product**: write-plan, tasks.md 0.1, 4.1, 5.2.
+- **Reference**: disposition 6, line 5 (a) to (d).
+- **Result**: applied: (a) 5.2 times one cold run after evicting the files with `posix_fadvise` DONTNEED, bound under 2 s, also in 6.2; (b) 0.1 checks the primary checkout's HEAD equals `main` with no edits under `.openspec-kit/bin`; (c) 4.1's fixture is A (r1), B (none), C and D (r2), r2 resolving to D; (d) 0.1 confirms the call shapes after the merge and takes the blocked route if they changed.
+
+### plan-documentation · drafts/framework-edits.md
+of: change › drafts v2
+- **Step and product**: plan-documentation, the drafts at this route's edits.
+- **Reference**: design decision 4 and Documentation as approved again at 71c792956.
+- **Result**: corrected: Edit 1 gains part (b), the template's Items paragraph; a new Edit 2 amends rule `roadmap.relationship` in place; the former Edits 2 and 3 become 3 and 4 and say "archived without a ledger". Each replaced sentence was found exactly once in framework.md or the template; AGENTS.md does not carry the rule. Attempts: 1.
+
+### write-plan · tasks.md
+of: change › tasks v2
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: proposal and design at 71c792956; the drafts.
+- **Result**: corrected: 2.1 derives delivered only for a change archived with no ledger and prints a note otherwise; 2.2 applies Edits 2–4 with a grep for each and leaves AGENTS.md untouched; 2.3 removes the scratch clone; the agent-facing claim names the amended rule text. Attempts: 1.
+
+### review-plan-fidelity · the whole plan
+of: change › tasks v2; change › drafts v2
+- **Step and product**: review-plan-fidelity, proposal, design, tasks, drafts and evidence scripts.
+- **Reference**: the list "A sound plan"; intent done item 2 (this item's `done-items: 2`).
+- **Result**: pass: the tasks carry decisions 1–5 and the envelope line; done item 2 is named by 6.2's proof; every task names its proof and repository-local inputs; `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design at 71c792956
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 71c792956.
+- **Result**: pass: planning found nothing that undermines the meaning.
+
+## Limitations
+Timings and the cold-cache eviction were not rehearsed; the merge of owner-stops-by-turn has not happened, so 0.1's shape checks run at execution.
