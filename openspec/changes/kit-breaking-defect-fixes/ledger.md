@@ -5285,3 +5285,48 @@ A decision from review.dispose: accept the run as the whole-run proof (the overr
 
 ## Remaining work
 Task 13.9 stays unticked. Then the tests entry (task none) that replaces entries 69, 70 and 76, the follow-up check, and `tasks done`.
+
+---
+
+# 92 · review disposition · review.dispose / pending
+
+entry: 92
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: blocker 91 and evidence 90 (task 13.9); check-records.mjs group 13 and complete:25 timed alone by the planner; lib/session-adapter.mjs ownRecordFile and selfRecord; check-records.mjs run12
+purpose: decide blocker 91: task 13.9's whole run had two units over budget
+authority: owner: "Continue"; "continue now !!!!!"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: blocker 91 accepted with another cause: task 13.7 made checks reach the live Paseo host and the caller's real session record; records:13 fails and runs 11.8 s under Paseo, passes in 4.2 s without; make the checks hermetic, then the one whole run; rework
+of: blocker 91; evidence 90
+reach: delivery
+coverage: bounded
+round: 3 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "continue now !!!!!" (--continue).
+Round 3, as the kit on `main` computes it: dispositions 77 to 78 opened the count with the delivery review, entry 78 was round 2, and `main`'s kit does not treat the owner's "A" at the meaning stop (entry 79) as a reset. That is the defect this change fixes, but `main`'s kit governs this change. This run reached the limit and stops for the owner: continue with another round (the rework below), or decide the open line yourself. The owner's decision: "Continue", then "continue now !!!!!" (another round), the second because the kit on `main` refuses a quote under 12 characters.
+
+## Lines
+### blocker 91 · task 13.9's whole run: two units over budget
+of: blocker 91; evidence 90
+- **Source**: change.execute, step plan-executable, executor 2b3fd13d. The one allowed `--changed` run exited 0 but `complete:25` took 20.9 s (budget 20 s) and `records:13` took 10.8 s (budget 10 s). The blocker's best explanation was parallel load, not measured.
+- **Assessment**: The planner timed each unit alone once, in its own Paseo session, at 16:44. `complete:25` passed in 16.6 s, inside its budget, so its overrun in the parallel run is consistent with load. `records:13` **failed** alone (`ledger-query --json: exit, a contract line, or the wrong round`, check-records.mjs line 990) and took 11.8 s. Run again with `PASEO_AGENT_ID` and `PI_SESSION_FILE` removed, it passed in 4.2 s. Cause: task 13.7 added `ownRecordFile` and `selfRecord` (lib/session-adapter.mjs), which under Paseo ask the live host (`hostSession`, a `paseo` call) and read the calling session's real record. `check-records.mjs` `run12` starts `ledger-query.mjs` with the caller's whole environment. So the check reaches the real host and counts the real session's owner turns against a fixture whose commits are dated in the past. Its result and its time depend on which session runs it. The executor's run passed only because its own record had no owner turn the fixture counts. The same may hold for any checker that starts a counting command (`ledger-query`, or an `action.mjs` review.dispose path) without a controlled environment. It affects the proof of tasks 13.7 and 13.9 and the claim that the count reads only the caller's own record without side effects in tests. It does not change the design: the code's behaviour in real use is what decision 1 asks.
+- **Disposition**: accepted, with the cause above in place of load. The proof task 13.9 names stays unchanged: no group over its budget, and limits are not raised. Added proof: `node .openspec-kit/bin/check-all.mjs records:13` passes both with the caller's Paseo variables set and with them removed.
+- **Class and reach**: fidelity; delivery. Fixing tests and fixtures to reach the approved result is execution's (rule recovery.bounded, "What may be changed"). Realization for change.execute: every checker that starts a command which counts owner turns gives it an environment that cannot reach the live host or a real session record. Either remove `PASEO_AGENT_ID`, `PI_SESSION_FILE` and the other `PI_` session variables, or point them at fixtures with a stub `OSGK_PASEO_CLI`, as check-actions.mjs groups 22 and 31 already do. Start with `check-records.mjs` `run12`. Search the other checkers for the same pattern, and fix each one found. Then time `records:13` alone under both environments. Then run task 13.9's one `--changed` run (the earlier run was made with the defect present, so this is a correction's repeat, not a rerun to see whether it passes). Record the cause and the fix in a new evidence entry for task 13.9. Do not edit product code to suit the test.
+- **Affected surfaces and authority**: `.openspec-kit/bin/check-records.mjs` and any other `.openspec-kit/bin/check-*.mjs` found to start a counting command with the caller's environment; the change ledger (evidence for task 13.9, the tests entry). Authority: the meaning approved at 2be181609 and re-approved at entry 79, and the plan passed at entry 81 with `execution-approved: yes`.
+- **Sequence impact**: none.
+
+## Owner direction
+"Continue": the owner's answer at the round limit of this disposition, in the planner session e7f668b5, choosing another correction round (the rework below) over deciding the line themselves. Repeated as "continue now !!!!!" after the kit refused the 8-character quote.
+
+## Route
+Rework, to change.execute: the plan holds and only the delivered tests are wrong. Coverage bounded. The work goes back to the open executor 2b3fd13d, which holds the context. Its rework is then reviewed in context by this planner session at review.delivery. No other open line of this change is waiting.
+
+## Limitations
+`complete:25` was timed alone once, under load 1.68. Whether other units are slowed by the same host calls was not measured unit by unit; the executor's search covers it. The planner did not check why the executor's own session record counted no owner turn.
