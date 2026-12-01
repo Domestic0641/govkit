@@ -5412,3 +5412,48 @@ A decision from review.dispose: accept entry 93 as the whole-run proof of tasks 
 
 ## Remaining work
 Task 13.9 stays unticked. Then the tests entry (task none) that replaces entries 69, 70 and 76, the follow-up check, and `tasks done`.
+
+---
+
+# 95 · review disposition · review.dispose / pending
+
+entry: 95
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: resume
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: blocker 94 and evidence 93 (task 13.9); docs/testing.md, Budget and timeout; the check-records and check-complete diffs at ffe603d66
+purpose: decide blocker 94: the repeat whole run has no failure but three units over budget in the parallel set
+authority: owner: "accept."; "ive told you what i want. i couldnt be clearer"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: blocker 94: the owner accepts the repeat run (entry 93) as the whole-run proof of tasks 8.2 and 12.7: no failure, overruns reported, each unit inside its budget alone; hermetic fix holds; resume execution
+of: blocker 94; evidence 93
+reach: none
+coverage: bounded
+round: 4 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "ive told you what i want. i couldnt be clearer" (--continue).
+Round 4 as the kit on `main` counts it (disposition 92 was round 3, continued by the owner). It stopped for the owner. The owner's decision on the line themselves: "accept." (accept the run as the proof). After the kit's round-limit refusal of the resume route, the owner confirmed it: "ive told you what i want. i couldnt be clearer".
+
+## Lines
+### blocker 94 · task 13.9's repeat whole run: three units over budget
+of: blocker 94; evidence 93
+- **Source**: change.execute, step plan-executable, executor 3f0ce595.
+- **Assessment**: Disposition 92's correction holds. `check-records.mjs` and `check-complete.mjs` now drop the caller's `PI_*` and `PASEO_*` variables at the top (two lines each, ffe603d66), and `records:13` passes in 4.1 s with or without them. No product code changed. The repeat `--changed` run exited 0 with no failure. `execute` (70.4 s of 65 s), `complete:25` (20.7 s of 20 s) and `session:20` (5.5 s of 5 s) ran over in the parallel set, and alone ran 41.3 s, 16.2 s and 3.7 s. The over-budget units change from run to run, which points to host load, not a defect. Task 13.9's proof, "no group over its budget", is stricter than the repository's rule: "Only a timeout fails a run; time over budget is reported" (docs/testing.md, "Budget and timeout"). Meeting it would mean trimming tests the plan does not name.
+- **Disposition**: narrowed by the owner, whose words are required to weaken a planned proof: "accept.". Entry 93's run stands as the whole-run proof of tasks 8.2 and 12.7, with its three overruns reported as they are, and each unit's time alone. This is not a pass of "no group over its budget": that condition stays unmet and is recorded as accepted by the owner. Limits are not raised.
+- **Class and reach**: none: the owner decided the line, and no layer is corrected. Execution resumes to finish task 13.9: write the tests entry (task none) from entry 93's summary lines, quoting this disposition for the budget condition, replacing entries 69, 70 and 76 as the whole-run proof; tick 13.9; then the follow-up check and `tasks done`. No new run.
+- **Affected surfaces and authority**: the change ledger and tasks.md (task 13.9's tick). Authority: the owner's "accept." in planner session e7f668b5, at this disposition's limit stop.
+- **Sequence impact**: none.
+
+## Owner direction
+"accept.": the owner's answer at this disposition's round-limit stop, in planner session e7f668b5, choosing to accept the repeat run (entry 93) as the whole-run proof over requiring the units trimmed. Confirmed after the round-limit refusal: "ive told you what i want. i couldnt be clearer".
+
+## Route
+Resume, to change.execute, the raising action: the blocker needed only the owner's decision. Coverage bounded. The executor 3f0ce595 finishes task 13.9 as stated above and returns "tasks done", and then this planner session reviews the rework in context at review.delivery. No other open line of this change is waiting.
+
+## Limitations
+The planner did not rerun any unit; the times alone are the executor's, made with other sessions loading the host.
