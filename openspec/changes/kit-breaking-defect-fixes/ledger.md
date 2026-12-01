@@ -3059,3 +3059,57 @@ revise meaning → change.propose, the earliest layer this line reaches. Coverag
 
 ## Limitations
 None beyond entry 54's: the claim was checked by reading the design and the drafts, not by running the trace check.
+
+---
+
+# 56 · review · change.propose / pending
+
+entry: 56
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 53 lines 3, 10, 12; disposition 55; proposal.md and design.md
+purpose: self-check of the meaning corrected for dispositions 53 and 55, resolving the incoming lines
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: trace tables added to the design's file list (fidelity, disposition 55); disposition 53 lines 3, 10, 12 applied at e3cec98d8
+subject: proposal and design
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 53; entry 55; change › proposal; change › design
+
+## Coverage and rigor
+Bounded: one line added to the design's file list (disposition 55) on top of the meaning approved at e3cec98d8 ("I approve this"). Focused rigor: the kit's own approval and review mechanics.
+
+## Isolation
+None: this is the proposing action's self-check. The owner-requested isolated plan review on Fable 5.2 medium follows at review.planning.
+
+## Lines
+### incoming · Line 3 · the round-3 stop when the owner's reply cannot be found
+of: review 52 line 3; disposition 53
+- **Result**: applied at e3cec98d8: design decision 1 says an unreadable session record is a named blocked cause, never an extra stop or a guess.
+
+### incoming · Line 10 · the stopped-at-the-limit value and the dispatch guard
+of: review 52 line 10; disposition 53
+- **Result**: applied at e3cec98d8: the dispatch round guard is removed, and the non-goal is stated in the design's Non-Goals.
+
+### incoming · Line 12 · reading the owner's session records
+of: review 52 line 12; disposition 53
+- **Result**: applied at e3cec98d8: the effect envelope gains read-only access to this host's session records, times and counts of owner turns only, no content kept.
+
+### incoming · meaning-still-holds
+of: review 54 line 6; disposition 55
+- **Result**: applied: the design's "Files and state it may change" now names `.openspec-kit/trace/` (the trace tables that quote changed text). A note at the end of the Self-check records the correction.
+
+### meaning-fidelity · proposal and design against the approval
+of: change › proposal; change › design
+- **Result**: pass. Only the file list and the Self-check note changed since e3cec98d8. The Execution direction edit made after that commit (the delivery review in context on Opus medium) records the owner's later words and was committed at 92db2c109. Decisions, envelope, non-goals and the specification impact (none) are unchanged.
+
+## Limitations
+None.
