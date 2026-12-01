@@ -1044,3 +1044,44 @@ resume → change.execute, the action that raised blocker 18, for `tasks done`. 
 
 ## Limitations
 The fix's real-use pass (its success measure 1) is shown only when `tasks done` runs here. The merged change's process issues are noted as kit follow-ups and are not assessed here.
+
+---
+
+# 23 · evidence · change.execute / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: change-measurement-report
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: f72550f9-b2d2-4f8e-acc5-37d58cd51b4c
+source: the delivery at its committed tip, after the hold was lifted
+purpose: Tests run before the delivery commit
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: check-measure, check-session 1 3 5 and check-framework pass on the delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover the changed files pass on the delivery, rerun at the tip after the hold on `tasks done` was lifted.
+
+## Command or observation
+From `.openspec-kit/bin`: `node check-measure.mjs` (five groups); `node check-session.mjs 1 3 5`; `node check-framework.mjs`. The interface groups 12 and 13 passed in entry 17 and no file they cover changed since.
+
+## Result
+passed: check-measure 0 problems; check-session 0 problems; check-framework no failure.
+
+## Path or commit
+none
+
+## Limitation
+Entry 17 holds the earlier run; this entry repeats it because the route requires a tests entry newer than the blocked commit. The project's full pre-integration check is change.complete's.
+
+## Verification
+pass: all three commands passed on the committed delivery (worktree clean).
