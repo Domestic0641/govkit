@@ -1980,3 +1980,63 @@ No full timed run was repeated.
 
 ## Verification
 pass: the result matches the realization written in entry 36 for this line.
+
+---
+
+# 40 · review · review.delivery / pending
+
+entry: 40
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: delivery at 47dff5ba2
+purpose: bounded recheck of the run-limit fix
+authority: Continue, fix the run limit
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: run-limit fix applied and checked; delivery passes
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: review 35 line 2; entries 36–39
+
+## Coverage and rigor
+Coverage bounded, set by disposition 36: the run-limit fix in check-all.mjs, raisedCheckLimits and its test. Rigor Verification: a two-line logic fix with a direct test. Round 5 of the count, continued past the limit by the owner's words in disposition 36.
+baseline: 204bd7ac1a3c7a563d7787c2369e44e21fd3c282
+reviewed commit: 47dff5ba21932429553cf0c984110ae80a6b1609
+
+## Isolation
+none: a correction reviewed in context (rule review.isolation). The presiding session did not execute the delivery.
+
+## Lines
+### Incoming · review 35 line 2 · the full-run limit can be raised silently
+of: review 35 line 2; disposition 36
+- **Step and product**: check-all.mjs and scripts/test-rules.mjs at 47dff5ba2.
+- **Reference**: disposition 36's realization.
+- **Result**: applied. check-all.mjs fails with "the full run has no numeric `run` budget" before running anything; raisedCheckLimits reports `run` when the base has it and the current list does not; one assertion added. Rechecked here: 31 of 31 tests pass, the static check passes.
+
+### review-delivery · the correction
+of: entries 37–39
+- **Step and product**: review-delivery at 47dff5ba2.
+- **Reference**: spec requirements on budgets and the ratchet.
+- **Result**: pass. The 450 s fallback is gone; no other path changed.
+
+### documents-match-plan · unaffected
+of: change › drafts v1
+- **Step and product**: documents-match-plan.
+- **Reference**: entry 35's line.
+- **Result**: pass. docs/testing.md already says a group or run with no budget fails; no document changed.
+
+### outcome-evidenced · done item 5 unaffected
+of: entry 26
+- **Step and product**: outcome-evidenced.
+- **Reference**: done item 5.
+- **Result**: pass. The fix does not alter the timed run of entry 26; its evidence stands, the 120 s aim not met and for the owner at acceptance.
+
+## Limitations
+No full run after the fix; the change only adds a failure for a missing entry, which the present list has.
