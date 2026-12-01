@@ -66,3 +66,48 @@ The owner also asked, for the plan review: "teh edits to the framework look ok b
 
 ## Remaining work
 The plan (`tasks.md`, `drafts/framework-edits.md`, the design's Execution direction, `model-roles.yaml`) is drafted in the worktree; readiness passes otherwise. After the correction: route "plan written", then review.planning with Fable 5.2 low.
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: change ledger entry 2 (blocker, change.write / write-plan); origin entry 1; sequence version 9 item 7 at ideas 52c9012ec; bin/lib/readiness.mjs sequenceDoneItems
+purpose: dispose of the blocker so the plan can pass readiness check 4
+authority: the Owner direction section of this entry
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: blocker accepted: origin entry 1's item line gets the item's title; fidelity, reaches the meaning's record, bounded
+of: blocker 2
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+of: blocker 2
+- **Source**: change.write, step `write-plan`, readiness check 4.
+- **Assessment**: Verified. Origin entry 1 has `item: 7`; `sequenceDoneItems` in `bin/lib/readiness.mjs` takes the item number only from a value starting `<n>.`, so it returns nothing and check 4 asks for all eight done items of idea `action-framework`. Every earlier origin entry has the form `<n>. <title>` (for example `item: 4. Owner stops by turn, not words`). Sequence version 9 item 7 lists `done-items: 2, 5`, and the plan names both. The correction changes no requirement, decision, proof or done item: the approved item, its meaning and its done items stay as approved.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; meaning (the origin entry is change.propose's record); change.propose. Realization: origin entry 1's header line becomes `item: 7. Review and readiness read facts, not words`, and nothing else changes.
+- **Affected surfaces and authority**: `openspec/changes/review-and-readiness-read-facts/ledger.md`, entry 1's `item` line only. Authority: the approval in origin entry 1, unchanged, and the owner's choice of this route (Owner direction).
+- **Sequence impact**: none.
+
+## Owner direction
+The owner, 2026-12-01, choosing this correction among the two offered: "1." In the same message, for the plan review: "teh edits to the framework look ok but please have fable reivew them and make sure that they are as tight as possible , we do not repeat what commands can accomplish with prose, and we are not repeating content that should have a single owner.  proceed." The second direction applies at review.planning; its criteria are written in `drafts/framework-edits.md`.
+
+## Route
+revise meaning, to change.propose, the action that owns the origin entry; coverage bounded. No live execution. No other open lines on this change. After the correction, change.write takes the route "plan written" and review.planning reviews the plan with Fable 5.2 low against the owner's criteria.
+
+## Limitations
+None.
+
+## Execution stop
+
+this session's own unit rank was executing here at 27b4d7dda: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
