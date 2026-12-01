@@ -275,3 +275,83 @@ of: change › design v1; change › tasks v1
 
 ## Limitations
 The isolated result was inadmissible because the worktree list changed during the review. Its lines were re-checked here instead, so this plan review is not independent of the planner. No runs were made.
+
+---
+
+# 6 · review disposition · review.dispose / correct plan
+
+entry: 6
+kind: review disposition
+record: change-ledger
+change: kit-checks-within-limits
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: review 5 lines 4-8; tasks, spec, design at d3ac4d52e
+purpose: dispose of the first plan review's findings
+authority: none needed
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: all five accepted as plan fidelity corrections: cache by object id, real proofs, selection cases, recounted budget
+of: review 5 lines 4, 5, 6, 7, 8
+reach: plan
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the count opened by the first review of this change (entry 2). The limit was not reached.
+
+## Lines
+### Done item 5 proof
+of: review 5 line 4
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified. Task 4.2 sets the limits from the latest measurements, and task 6.1 proves the run stays within them. That proof is circular unless the result is also stated against limits that already exist. Adding that statement adds proof and removes none.
+- **Disposition**: accepted. Without it the done-item claim would rest on limits this change set for itself.
+- **Class and reach**: fidelity; plan; change.write. Task 6.1's evidence also reports the result against 600 s per unit, 900 s per run, the 10-minute run rule, and the 120 s aim.
+- **Affected surfaces and authority**: task 6.1. This stays within origin approval "Agree to both" and the amendment "Appprve".
+- **Sequence impact**: none.
+
+### A: run-long git cache
+of: review 5 line 5
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified at git-store.mjs:340–347, where `update-ref` with an expected old value is retried in a compare-and-swap loop. A run-long cache of refs could therefore serve stale values. That would break Decision 2's promise that behaviour stays the same.
+- **Disposition**: accepted. The risk is to correctness.
+- **Class and reach**: fidelity; plan; change.write. The cache is keyed only by immutable object ids. Refs and HEAD are resolved fresh on every call. One proof case checks that a read after a write sees the new value.
+- **Affected surfaces and authority**: task 2.1. Same approvals as line 4.
+- **Sequence impact**: none.
+
+### B: task 3.1 proof
+of: review 5 line 6
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified. The variable already appears 24 times in check-session.mjs, so the planned grep proves nothing.
+- **Disposition**: accepted. Task 1.1 names which groups read the real ~/.pi. Task 3.1 proves those groups no longer read it. The separate HOME rerun is dropped, because the named-groups proof replaces it.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: tasks 1.1 and 3.1. Same approvals as line 4.
+- **Sequence impact**: none.
+
+### C: selection fidelity and cases
+of: review 5 line 7
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified. Decision 1 says an unmapped file runs "its whole checker", but such a file has no owning checker. The spec's "every checker" is the faithful realization, and it is the safer one. The proof is also missing three cases.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. The realization is recorded in tasks.md. Three cases are added to the proof: a change to the map, a change to the limits list, and nothing to check.
+- **Affected surfaces and authority**: task 4.1 and the tasks header. Same approvals as line 4.
+- **Sequence impact**: none.
+
+### D: run budget
+of: review 5 line 8
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: The 28-minute total in the tasks header leaves out several runs that the tasks require. The interim rule asks for an accurate budget, and an owner check above 30 minutes.
+- **Disposition**: accepted. The budget is recounted run by run, with the reductions the finding names. Any result above 30 minutes is stated so the owner can be asked.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: the tasks header and tasks 2.1, 3.1 and 3.4. Same approvals as line 4.
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+correct plan → change.write. All five lines reach the plan only. Coverage is bounded. No execution was running. No other open lines remain.
+
+## Limitations
+The run times are estimates until task 1.1 measures them.
