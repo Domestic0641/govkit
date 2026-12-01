@@ -68,7 +68,7 @@ Run every `./osgk` command plainly: never pipe, cut or redirect its output (no `
 
 ## Rule `record-header` · Record header
 
-**The command writes it.** Every entry starts with the record header, a block of `key: value` lines that the command writes (helper `record-header`). Never compose or edit the header by hand: write the body under the template's headings.
+**The command writes it.** Every entry starts with the record header, a block of `key: value` lines that the command writes (helper `record-header`). Never compose or edit the header by hand: write the body under the template's headings. A command writes what it measures (commits, counts, times, owner turns); no template asks an agent for it.
 
 **The approval is in the entry.** The approval an entry rests on is kept in the entry itself, as the owner's words and the sequence they authorized. No separate confirmation artifact exists. Reuse an earlier owner message as the approval only when it covers the exact explanation and sequence.
 

@@ -5639,3 +5639,82 @@ of: entries 82-98
 
 ## Limitations
 No test was rerun in this review; it relies on entry 96's run and on the per-task proofs in entries 82 to 89. Whether a quiet host shows no overrun was not measured. When no review entry is drafted at dispatch time, task 13.4's line is printed but not written; the plan asked for the write into a drafted entry only, so this is not a finding.
+
+---
+
+# 100 · acceptance · change.complete / pending
+
+entry: 100
+kind: acceptance
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.complete
+route: archived
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: delivery review entry 99 at the delivery commit 7d6713106; evidence entries 82 to 98
+purpose: the owner's acceptance of the delivery and approval of completion
+authority: owner: "accept and complete."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: owner accepted the delivery and approved completion; done items 3 (in part), 5 and 6 accepted on the evidence; 1, 2, 4, 7, 8 not applicable
+of: entries 99, 82-98
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+- Done item 5 (every approval point, isolated review and record still holds): accepted on the evidence of entry 96 (the whole changed-files run: exit 0, no failure) and entries 82 to 98. As the review recorded: three groups ran over their budgets in the parallel set (execute 70.4 s of 65, complete:25 20.7 s of 20, session:20 5.5 s of 5), each inside its budget alone; the owner accepted the run with these overruns (disposition 95, "accept."), recorded as accepted, not passed; no limit was raised.
+- Done item 6 (model defaults proposed and reconfirmed): accepted on the evidence of the design's Execution direction and task 7.1 (the task 8.3 evidence entry).
+- Done item 3 (the owner asked only what only they can decide): accepted in part, on the evidence of task 1.3 (one ask at the round-limit stop); the rest belongs to sequence item 4.
+- Done items 1, 2, 4, 7 and 8: not applicable to this change; sequence items 2 and 4 to 8 deliver them (task 8.3 evidence).
+- The review's limitations, as written: no test was rerun in the review; whether a quiet host shows no overrun was not measured; task 13.4's line is printed but not written when no review entry is drafted at dispatch time.
+
+## Delivery commit
+7d671310656883116e9a734d2202ac4d4696ba5b, passed by review entry 99.
+
+## Approval
+"accept and complete." The yes covers the archive, the one commit, integration into the default branch `main`, and publication and cleanup under the installed policy (balanced; publication is not built, so nothing is pushed). It also takes the follow-up recommendation: `2026-12-01-dispatch-round-guard-owner-words` is done (taken by design decision 1), committed with the completion; and the cleanup recommendation to close executor session 3f0ce595. No waiver or conflict resolution was asked or granted.
+
+## Realized
+Not asked: this change is sequence item 3 of 8, and other items remain.
+
+---
+
+# 101 · completion · change.complete / pending
+
+entry: 101
+kind: completion
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.complete
+route: archived
+date: 2026-12-01
+session: 624954f5-d729-4343-bcb9-cf5fd7ed2924
+source: the step outputs of change.complete for change kit-breaking-defect-fixes
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 100
+base: 1e3c7d8ef9b16307a364c7ac2d0534c268d7079d
+summary: change kit-breaking-defect-fixes archived at openspec/changes/archive/2026-12-01-kit-breaking-defect-fixes; pre-integration check: pass on tree 5999a6245a2d114638ede9587817c32b5f9780da (default declaration: pass); reuse not applied: tree-differs:AGENTS.md
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change kit-breaking-defect-fixes; branch change/kit-breaking-defect-fixes; tip at entry 1e3c7d8ef9b16307a364c7ac2d0534c268d7079d. Delivery commit accepted: 7d671310656883116e9a734d2202ac4d4696ba5b (review.delivery entry 99). Default tip read for the practice archive: 71a728a6ec5a59d3d14f3df1ab797d574e012fa8; for the last pre-integration check: 71a728a6ec5a59d3d14f3df1ab797d574e012fa8.
+
+## Practice archive and corrections
+Practice archive: passed at 1e3c7d8ef9b16307a364c7ac2d0534c268d7079d on the default 71a728a6ec5a59d3d14f3df1ab797d574e012fa8; archive path openspec/changes/archive/2026-12-01-kit-breaking-defect-fixes; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/kit-breaking-defect-fixes/practice.json. Corrections: none. The first call of ready-to-archive timed out in the calling shell at 120 s while the gate ran in the background; the second call completed and passed.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-kit-breaking-defect-fixes. Synchronized specs: openspec/specs/distribution-boundary/spec.md, openspec/specs/governance-framework/spec.md, openspec/specs/kit-self-governance/spec.md, openspec/specs/openspec-runtime-integration/spec.md, openspec/specs/repository-test-limits/spec.md, openspec/specs/test-suite-contract/spec.md, openspec/specs/toolkit-installation/spec.md; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree c1beeca751be9d017ddafbc9621d8f1efecec36f (default declaration: pass). Integrated tree 5999a6245a2d114638ede9587817c32b5f9780da (checked tree 5999a6245a2d114638ede9587817c32b5f9780da): pre-integration check: pass on tree 5999a6245a2d114638ede9587817c32b5f9780da (default declaration: pass); reuse not applied: tree-differs:AGENTS.md. It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 71a728a6ec5a59d3d14f3df1ab797d574e012fa8; mode: policy balanced, publication not built: integration into the local default branch main, nothing pushed.
+
+## Success measures
+- Success 1 (elapsed time, cost and owner steps trend down while findings and rework do not rise): pending. Real use over the next changes of the sequence will show the trend; read at the delivery of sequence item 4 and later changes.
+- Success 2 (the owner uses v2 to improve v2 and reports the work as easier to follow and approve): pending. Read from the owner's report in real use after later sequence items.
+
+## Recovery
+Not applicable.
