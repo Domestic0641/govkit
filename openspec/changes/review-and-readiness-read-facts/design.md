@@ -39,6 +39,16 @@ The origin entry carries `planning-only: <the owner's words, or none>` as a head
 ### 7. A replaced proof item is not a narrowed proof
 A `correct plan` disposition may name a replaced proof item as `` `old` → `new` `` in its Owner direction or a `Replaced proof:` line; check 6b accepts a removed item named there with a replacement present in the task, and refuses as today an item removed with no named replacement unless the owner's words name the removal. The plan review checks that the replacement proves the same claim. This removes no owner stop: a corrected proof that keeps the claim is a correction inside the approved meaning (`owner.authority`, "What an approval reaches"); a real narrowing still needs the owner.
 
+## Execution direction
+
+The owner approved, with the meaning, the recommended models (planning Opus 5.5 medium, review Fable 5.2 low, execution Sonnet 5.5 medium), no live model test, and that every instruction and card edit is shown before and after and may be rewritten by the reviewer: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed." (change ledger entry 1, authority; this design's Owner answers).
+
+Realisation: a change-level layer `openspec/changes/review-and-readiness-read-facts/model-roles.yaml` sets the `plan-reviewer` and `planner` roles' default to `claude-bridge/claude-fable-5-2` low, because the governing kit on the default branch does not yet read the `Review pair:` line this change builds. The kit file maps the delivery review's key (`stage-1-change-review`) to the planner role, so the planner default is the delivery review's pair too; this planner session continues, and any planner start for this change names `claude-bridge/claude-opus-5-5` medium explicitly, or stops for the owner. The before-and-after drafts are `drafts/framework-edits.md`; the plan reviewer's remedy for any of them may be rewritten wording.
+
+Executor pair: claude-bridge/claude-sonnet-5-5 medium
+
+Test runs follow the test-run budget of `docs/testing.md`: targeted checks only. No live model test: the agent-facing claims (tasks.md, "Agent-facing claims") are proved by the commands that read each line and by the plan review.
+
 ## Instruction and card surfaces
 
 Every edit to `framework.md` text and to a template is drafted in the plan as an exact before-and-after pair, so the owner sees each one, and the reviewer of the plan may return rewritten wording as its remedy for any of them (owner, at the approval). Surfaces: `change.write` (`write-plan`'s Execution direction and readiness checks 4b and 6b), `review.planning` (check (j), the plan-passed route's planning-only reading), `review.delivery` (the delivery-passed route), `change.propose` (the origin entry's planning-only property), the `review-baseline`, `reviewer-dispatch` and `record-header` contracts; templates `change/tasks.md`, `change-ledger/origin.md`, `change-ledger/review-disposition.md`. Not changed: the `AGENTS.md` rule block, every owner stop, every other card.
