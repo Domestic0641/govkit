@@ -15,8 +15,9 @@ import {reviewBaseline} from './git-changes.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BEGIN = '<<<OSGK REVIEW RESULT BEGIN>>>', END = '<<<OSGK REVIEW RESULT END>>>';
-export const ROUND_LIMIT = 3, RIGORS = ['Verification', 'Focused', 'Deep', 'Adversarial'], COVERAGES = ['new', 'bounded', 'effectively new', 'unbounded'];
-const ISOLATING_RIGOR = ['Focused', 'Deep', 'Adversarial'], IN_CONTEXT = /\bin context\b|\bhere\b|\bnot isolat|\bno isolat|\bwithout isolat/i;
+export const RIGORS = ['Verification', 'Focused', 'Deep', 'Adversarial'], COVERAGES = ['new', 'bounded', 'effectively new', 'unbounded'];
+const ISOLATING_RIGOR = ['Focused', 'Deep', 'Adversarial'];
+export const OWNER_REQUESTS = ['isolated', 'in-context'];
 export class Refusal extends Error {}
 const refuse = (code, cls, text) => new Refusal(`${code} (${cls}): ${text}`);
 const git = (dir, args, soft = false) => { const r = spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8'}); if (r.status !== 0 && !soft) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`); return r.status === 0 ? r.stdout : null; };
@@ -49,6 +50,15 @@ export function planCommit(repo, name) {
   for (const c of out.split('\x01')) { const [h, msg] = c.trim().split('\0'); if (h && /^Osgk-Route: plan written$/m.test(msg ?? '')) return h; }
   return null;
 }
+// The two commits a review entry names in its "Coverage and rigor" section (task 12.4): the plan commit for a plan review (both
+// lines), the delivery commit and the review baseline for a delivery review. Throws baseline-unreadable (blocked), naming the cause.
+export function reviewCommits(repo, name, action) {
+  const unreadable = why => Object.assign(new Error(`baseline-unreadable (blocked): the reviewed commit and the baseline of change ${name}'s ${action} entry cannot be read: ${why}. Take the blocked route, naming this cause. Nothing was written.`), {code: 1});
+  if (action === 'review.planning') { const plan = planCommit(repo, name); if (!plan) throw unreadable(`change/${name} has no plan written commit`); return {reviewed: plan, baseline: plan}; }
+  let b; try { b = reviewBaseline(repo, name); } catch (e) { throw unreadable(e.message.split('\n')[0]); }
+  if (!b.delivery) throw unreadable(`change/${name} has no tasks done commit`);
+  return {reviewed: b.delivery, baseline: b.baseline};
+}
 const sameCommit = (repo, a, b) => { const r = x => git(repo, ['rev-parse', '--verify', '--quiet', `${x}^{commit}`], true)?.trim(); return !!a && !!b && r(a) === r(b); };
 
 // The decision (review.isolation): {isolate, reasons, first} or a Refusal isolation-undecidable. The model never decides it.
@@ -67,17 +77,23 @@ export function decide({repo, wt, name, ownerRequest = null}) {
   } else if (!plan || !sameCommit(repo, f.baseline, plan)) throw undecidable(`the baseline ${f.baseline} is not the plan commit ${plan ? plan.slice(0, 9) : '(none: no plan written commit on change/' + name + ')'}`);
   const reasons = [];
   if (!committed.some(e => get(e, 'kind') === 'review' && get(e, 'action') === action) && ISOLATING_RIGOR.includes(f.rigor)) reasons.push(`the first ${what} review of the change, at rigor ${f.rigor}`);
-  const disp = committed.filter(e => get(e, 'kind') === 'review disposition').at(-1);
-  if (disp && get(disp, 'coverage')?.trim() === 'effectively new' && f.coverage === 'effectively new' && !isNone(get(disp, 'authority'))) reasons.push(`the latest disposition (entry ${numberOf(disp)}) classed the correction effectively new, approved: ${get(disp, 'authority')}`);
-  // the owner's words: they isolate, unless they ask for the review in context, which then wins over every other reason
-  const inContext = ownerRequest !== null && IN_CONTEXT.test(ownerRequest);
-  if (ownerRequest !== null && !inContext) reasons.push(`the owner asked: "${ownerRequest}"`);
-  const isolate = reasons.length > 0 && !inContext;
-  if (isolate && f.coverage === 'bounded') throw undecidable(`coverage is bounded, and an isolating reason holds (${reasons.join('; ')})`);
-  return {isolate, reasons: isolate ? reasons : [], first: f, plan, committed, action, delivery, paths};
+  // the latest effectively new disposition, when a meaning commit followed it on the change's branch and no review of this action came since
+  const en = committed.filter(e => get(e, 'kind') === 'review disposition' && get(e, 'coverage')?.trim() === 'effectively new').at(-1);
+  if (en && f.coverage === 'effectively new') {
+    const first = (git(repo, ['log', '--reverse', '--format=%H', '-G', `^entry: ${numberOf(en)}$`, `refs/heads/change/${name}`, '--', ledgerPath(name)], true) ?? '').split('\n').find(Boolean);
+    const log = first ? git(repo, ['log', '--reverse', '--format=%H%x00%B%x01', `${first}..refs/heads/change/${name}`], true) ?? '' : '';
+    const meaning = log.split('\x01').map(c => c.trim().split('\0')).find(([h, msg]) => h && /^Osgk-Route: meaning written$/m.test(msg ?? ''))?.[0];
+    const reviews = es => es.filter(e => get(e, 'kind') === 'review' && get(e, 'action') === action).length;
+    if (meaning && reviews(parseRecord(git(repo, ['show', `${meaning}:${ledgerPath(name)}`], true) ?? '').entries) === reviews(committed)) reasons.push(`the latest effectively new disposition (entry ${numberOf(en)}) was followed by a meaning commit, with no ${what} review since`);
+  }
+  // the owner's request, by the flag and never by words: `isolated` isolates, `in-context` wins over every reason
+  if (ownerRequest === 'isolated') reasons.push('the owner asked for the review');
+  const isolate = reasons.length > 0 && ownerRequest !== 'in-context';
+  if (isolate && f.coverage === 'unbounded') throw undecidable(`coverage is unbounded, and an isolating reason holds (${reasons.join('; ')})`);
+  return {isolate, reasons: isolate ? reasons : [], setAside: ownerRequest === 'in-context' ? reasons : [], first: f, plan, committed, action, delivery, paths};
 }
 
-// dispatch.json, under the request root of the change. {dispatches: [{baseline, reference, round, state, …}]}
+// dispatch.json, under the request root of the change. {dispatches: [{baseline, reference, state, …}]}
 export const dispatchDir = (name, env = process.env) => join(requestRoot(env), `dispatch-${name}`);
 export const dispatchFile = (name, env) => join(dispatchDir(name, env), 'dispatch.json');
 export function readDispatch(name, env) { try { return JSON.parse(readFileSync(dispatchFile(name, env), 'utf8')); } catch { return {dispatches: []}; } }
@@ -85,20 +101,21 @@ export function writeDispatch(name, data, env) {
   const f = dispatchFile(name, env); mkdirSync(dirname(f), {recursive: true, mode: 0o700});
   writeFileSync(f + '.tmp', JSON.stringify(data, null, 2) + '\n', {mode: 0o600}); renameSync(f + '.tmp', f);
 }
-// The round: this review's place in the count, from the change ledger's review entries of review.planning since the newest
-// entry that carries the owner's words (owner direction starts a new count at 1).
-export function roundOf(committed, action = 'review.planning') {
-  const at = committed.findLastIndex(e => get(e, 'kind') !== 'review' && !isNone(get(e, 'authority')) && get(e, 'action') !== action);
-  return committed.slice(at + 1).filter(e => get(e, 'kind') === 'review' && get(e, 'action') === action).length + 1;
-}
-// The guards before a start (D6). Throws a Refusal; returns the round.
+// The guards before a start (D6). Throws a Refusal.
 export function guards({name, d, env}) {
-  if (!['new', 'effectively new'].includes(d.first.coverage)) throw refuse('coverage-not-isolable', 'blocked', `coverage is ${d.first.coverage}; an isolated reviewer starts only at new or effectively new coverage`);
-  const round = roundOf(d.committed, d.action ?? 'review.planning');
-  if (round > ROUND_LIMIT) throw refuse('round-limit', 'stop', `this would be round ${round} of ${d.action === 'review.delivery' ? 'delivery' : 'plan'} review since the owner's last direction, and the limit is ${ROUND_LIMIT}; ask the owner`);
   const open = readDispatch(name, env).dispatches.find(x => x.state === 'open' && x.baseline === d.first.baseline);
   if (open) throw refuse('reviewer-exists', 'stop', `dispatch ${open.reference} for baseline ${open.baseline.slice(0, 9)} is open (started ${open.started}); continue it with: osgk reviewer-dispatch ${name} --poll`);
-  return round;
+}
+
+// What the dispatch itself knows, written into the drafted review entry's `## Isolation` section after any text there (task 12.5).
+export function writeIsolationFacts({wt, name, lines}) {
+  const {drafted} = ledgerOf(wt, name); if (!drafted) return false;
+  const file = join(wt, ledgerPath(name)), text = readFileSync(file, 'utf8'), at = text.lastIndexOf(`\nentry: ${numberOf(drafted)}\n`);
+  if (at < 0) return false;
+  const h = text.indexOf('\n## Isolation\n', at); if (h < 0) return false;
+  const from = h + '\n## Isolation\n'.length, rest = text.slice(from), end = rest.search(/^## |^---$/m), sec = end < 0 ? rest : rest.slice(0, end), after = end < 0 ? '' : rest.slice(end);
+  writeFileSync(file, `${text.slice(0, from)}${sec.replace(/\s+$/, '')}${sec.trim() ? '\n' : ''}${lines.join('\n')}\n${after ? '\n' + after : ''}`);
+  return true;
 }
 
 // The reviewer reads files only (pi-reviewer: read, grep, find, ls): it cannot run git. So what it reviews against that lives only in

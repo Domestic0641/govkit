@@ -35,7 +35,23 @@ export function doneItems(repo, name, ledgerText) {
   const items = lines.map(l => Number(l.match(/^(\d+)\./)[1]));
   // K3 D4: an item that an independent review or the owner's acceptance establishes says so, and no task has to name it
   const lifecycle = new Set(lines.filter(l => /observed by:\s*lifecycle\b/i.test(l)).map(l => Number(l.match(/^(\d+)\./)[1])));
+  // task 6.1 of change kit-breaking-defect-fixes: a sequence item with a `done-items:` line asks only for the done items it lists (and the lifecycle marks among them)
+  const only = sequenceDoneItems(repo, ideas.ref, idea, String(get(origin, 'item') ?? ''));
+  if (only) { const keep = items.filter(n => only.includes(n)); return {idea, items: keep, lifecycle: new Set([...lifecycle].filter(n => only.includes(n)))}; }
   return {idea, items, lifecycle};
+}
+// The numbers the item's `done-items:` line lists, from the latest sequence entry of the idea; null when there is no such entry, item or line.
+function sequenceDoneItems(repo, ref, idea, itemText) {
+  const num = /^(\d+)\./.exec(itemText.trim())?.[1]; if (!num) return null;
+  const text = readAt(repo, ref, `ideas/${idea}/idea.md`);
+  const seqs = text ? parseRecord(text).entries.filter(e => get(e, 'kind') === 'sequence') : [];
+  if (!seqs.length) return null;
+  const latest = seqs.reduce((a, b) => Number(numberOf(b)) > Number(numberOf(a)) ? b : a), ls = body(latest).split('\n');
+  const at = ls.findIndex(l => new RegExp(`^###\\s+${num}\\.\\s`).test(l)); if (at < 0) return null;
+  const end = ls.findIndex((l, i) => i > at && /^#{2,3}\s/.test(l)), block = ls.slice(at + 1, end < 0 ? undefined : end);
+  const line = block.find(l => /^done-items:/.test(l)); if (!line) return null;
+  const nums = [...line.replace(/^done-items:/, '').matchAll(/\d+/g)].map(m => Number(m[0]));
+  return nums.length ? nums : null;
 }
 
 // ---- K3 D6: where a task's proof lives, and whether a correction narrowed it

@@ -1,15 +1,14 @@
 // review.dispose (C6 design D6): the open lines addressed to review.dispose and their records (the start, and its admission
-// no-open-lines; the mark read-open-items 1–2 moved here), and the route's checks: no-disposition, the reach check and the round
-// count (the mark correction-reach 1–14 moved here: round-mismatch, round-limit, --continue). Reads only, but for the one line
-// --continue writes into the drafted disposition entry's Round section. Node built-ins only.
+// no-open-lines; the mark read-open-items 1–2 moved here), and the route's checks: no-disposition and the round limit. The kit counts
+// the rounds from the committed dispositions and the times of the owner's messages, never from words, and writes each disposition's
+// round and reach itself (`recordComputed`). Node built-ins only.
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
-import {resolveTarget, readLedgers, compare, ledgerQuery, renderResult} from './ledger.mjs';
+import {resolveTarget, readLedgers, compare, ledgerQuery, renderResult, nextRound, CORRECTION_ROUTES} from './ledger.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 import {qualifiedDefault} from './action-start.mjs';
-import {readEntries, currentBranch, ownerMessages, quotes} from './session-adapter.mjs';
 // the default ref the ledgers are read against: the one given, else the qualified default (a missing remote HEAD is no refusal)
 const withDefault = (repo, opts) => opts.defaultRef ? opts : {...opts, defaultRef: qualifiedDefault(repo).ref};
 
@@ -19,10 +18,6 @@ const short = c => (c ?? 'none').slice(0, 9);
 export const ROUTE_REACH = {'revise objective': 'objective', 'more research': 'research', 'revise sequence': 'sequence', 'revise meaning': 'meaning', 'correct plan': 'plan', rework: 'delivery', resume: 'none'};
 // The routes that run execution-stop first (D6): every route to the plan or earlier.
 export const STOPS_EXECUTION = ['revise objective', 'more research', 'revise sequence', 'revise meaning', 'correct plan'];
-// The owner direction that opens a new count (F review.correction-routing, "The round count"), and the first review of a delivery.
-const NEW_COUNT = /^new count: *(review request|feedback|approved correction|rejected correction|answer|acceptance|first review of the complete delivery)\b(.*)$/im;
-const OWNER_KINDS = ['review request', 'feedback', 'approved correction', 'rejected correction', 'answer', 'acceptance'];
-
 // The lines of a review entry: `### ` sections under `## Lines`, numbered from 1 in order.
 export const linesOf = b => { const out = []; for (const l of sectionLines(b, 'Lines')) if (/^### /.test(l)) out.push({heading: l.slice(4), text: []}); else if (out.length) out.at(-1).text.push(l); return out; };
 const fieldOf = (l, name) => (l.text.join('\n').match(new RegExp(`^- \\*\\*${name}\\*\\*: ?(.*)$`, 'm')) ?? [])[1]?.trim() ?? null;
@@ -71,7 +66,7 @@ export function admitDispose(repo, targetText, opts = {}) {
 
 // The start's block (D6): the open lines with their source kept apart, and the records each concerns; the earlier review and
 // disposition entries, ledger-query rounds and ledger-query execution-approval.
-export function disposeBlock(repo, ol, {wt = null, opts = {}} = {}) {
+export function disposeBlock(repo, ol, {wt = null, opts = {}, env = process.env, self = null} = {}) {
   opts = withDefault(repo, opts);
   const at = e => `${e.ledger} entry ${e.number} (${e.path} @ ${short(e.commit)})`;
   const ln = x => `- ${at(x.entry)} line ${x.line}, ${x.entry.header.action}: ${x.heading}${x.of ? ` · of: ${x.of}` : ''}\n  result: ${x.result}`;
@@ -96,8 +91,8 @@ export function disposeBlock(repo, ol, {wt = null, opts = {}} = {}) {
   out.push(`- the evidence: ${ev.length ? ev.map(e => `entry ${e.number}${e.header.task ? ` (task ${e.header.task}, ${e.header.outcome ?? ''})` : ''}`).join(', ') : 'none'}`);
   const sorted = es => [...es].sort((a, b) => compare(repo, a, b));
   const earlier = sorted(ol.all.filter(e => ['review', 'review disposition'].includes(e.kind)));
-  out.push('', `the earlier review and disposition entries (${earlier.length}):`, ...earlier.map(e => `- ${at(e)}: ${e.kind}, ${e.header.action} / ${e.header.route}${e.kind === 'review disposition' ? `, reach ${e.header.reach ?? '?'}, coverage ${e.header.coverage ?? '?'}, round ${e.header.round ?? '?'}` : `, result ${e.header.result ?? '?'}`}: ${e.header.summary}`));
-  const q = (query, extra = {}) => { try { return renderResult(ledgerQuery(repo, query, {target: `${ol.target.kind} ${ol.target.name}`, ...opts, ...extra})); } catch (e) { return `${query}: ${e.message}`; } };
+  out.push('', `the earlier review and disposition entries (${earlier.length}):`, ...earlier.map(e => `- ${at(e)}: ${e.kind}, ${e.header.action} / ${e.header.route}${e.kind === 'review disposition' ? `, reach ${e.header.reach ?? '?'}, coverage ${e.header.coverage ?? '?'}, round ${String(e.header.round ?? '?').split(/\s/)[0]}` : `, result ${e.header.result ?? '?'}`}: ${e.header.summary}`));
+  const q = (query, extra = {}) => { try { return renderResult(ledgerQuery(repo, query, {target: `${ol.target.kind} ${ol.target.name}`, env, self, ...opts, ...extra})); } catch (e) { return `${query}: ${e.message}`; } };
   out.push('', `ledger-query rounds:\n${q('rounds')}`);
   if (ol.target.kind === 'change') out.push(`ledger-query execution-approval:\n${q('execution-approval')}`);
   if (wt) out.push('', `the disposition entry is drafted in ${ol.target.kind === 'change' ? `openspec/changes/${ol.target.name}/ledger.md in ${wt}` : `ideas/${ol.target.name}/ledger.md`}, with its "## Owner direction" section, before the route.`);
@@ -112,75 +107,32 @@ export function draftedDisposition(text, committed) {
 }
 const filled = v => { const t = String(v ?? '').trim(); return t && !/^<.*>$/.test(t) && !/ \| /.test(t); };
 
-// C7a D1: the owner's words must come from the owner. The bound for `--continue` is the tool result of the last bash call that ran
-// review.dispose with --route and whose result begins with the round-limit refusal; a later result that only mentions the code
-// (a card, a ledger read, a `session read`, the continue-unverified refusal) does not move it. (The refusal comes only from the
-// route of the session's own target, which the label check guarantees, so no further match on the change name is needed.)
-const LIMIT_CODE = 'round-limit (owner-action)';
-export function roundLimitBound(file) {
-  let entries; try { entries = currentBranch(readEntries(file)); } catch { return null; }
-  const calls = new Map(); let bound = null;
-  for (const e of entries) {
-    if (e.type !== 'message') continue;
-    const m = e.message;
-    if (m?.role === 'assistant') { for (const c of Array.isArray(m.content) ? m.content : []) if (c?.type === 'toolCall' && c.name === 'bash' && c.id) calls.set(c.id, String(c.arguments?.command ?? '')); }
-    else if (m?.role === 'toolResult' && calls.has(m.toolCallId)) {
-      const cmd = calls.get(m.toolCallId), text = (Array.isArray(m.content) ? m.content.map(b => b?.text ?? '').join('') : String(m.content ?? '')).trimStart();
-      if (/review\.dispose/.test(cmd) && /--route/.test(cmd) && text.startsWith(LIMIT_CODE)) bound = m.toolCallId;
-    }
-  }
-  return bound;
-}
-// The --continue words, checked against the session record (D1). Returns null when they quote an owner message given after the
-// round-limit refusal, else the refusal. Where no record can be read, it is refused as unverifiable: nothing falls back to accepting.
-function continueVerified(record, words) {
-  const file = record?.file ?? null;
-  if (!file || ownerMessages({file}) === null) return refuse('continue-unverified', 'owner-action', `the --continue words cannot be checked: ${file ? `the session record ${file} cannot be read` : 'this session has no readable session record'}, so they are not accepted. Ask the owner whether to continue, in a message of their own; then take the route again with words quoted from it. Nothing was committed.`);
-  const bound = roundLimitBound(file);
-  if (quotes(words, bound ? ownerMessages({file, after: bound}) : [])) return null;
-  return refuse('continue-unverified', 'owner-action', `the --continue words were not found in an owner message given after the round-limit refusal${bound ? '' : ' (this session\'s record holds no such refusal; take the route first)'}. They must quote the owner's own message, at least 12 characters. Ask the owner whether to continue, and pass words quoted from their answer. Nothing was committed.`);
-}
-// A `new count:` line opens a count only when the words it quotes are in an owner message of the session record (no bound: the
-// direction may have come earlier). No record, no quote, or a quote that matches nothing: the count runs on.
-function quotesOwner(record, text) {
-  const q = /["\u201C]([^"\u201D]+)["\u201D]/.exec(text)?.[1];
-  const msgs = record?.file ? ownerMessages({file: record.file}) : null;
-  return !!q && !!msgs && quotes(q, msgs);
-}
-
-// The route's check (D6), before anything is written: no-disposition; the reach the route needs; the round count. ledgerText and
-// committedText: the ledger file and its committed text. `ol`: openLines (the committed dispositions). Returns {ok, entry, round,
-// raising} or a refusal ({ok: false, code, message}).
-export function disposeCheck({repo, route, ledgerText, committedText, ol, continueWords = null, ask = '', record = null}) {
+// The route's check (D6), before anything is written: no-disposition, then the round limit. ledgerText and committedText: the ledger
+// file and its committed text. `ol`: openLines (the committed dispositions). `self`: the calling session's record file, whose owner
+// messages count as owner turns. A route that is not a correction route (blocked, resume, findings) is no round and is never
+// refused for the limit. The round is the kit's, from `nextRound`; the drafted entry's own round and reach lines are not read.
+// Returns {ok, entry, number, round, reach, previous, turns, raising} (round is null for a route that is no round) or a refusal.
+export function disposeCheck({repo, route, ledgerText, committedText, ol, ask = '', self = null, env = process.env}) {
   const e = draftedDisposition(ledgerText, committedText);
-  if (!e || !['reach', 'coverage', 'round'].every(k => filled(get(e, k)))) return refuse('no-disposition', 'retry-safe', `${e ? `the drafted review disposition entry ${numberOf(e)} has no ${['reach', 'coverage', 'round'].filter(k => !filled(get(e, k))).join(', ')}` : 'no review disposition entry is drafted in the ledger'}. Draft it (./osgk record-header --record ${ol.target.kind}-ledger --kind "review disposition" …) with reach, coverage and round, then take the route. Nothing was committed.`);
-  const reach = String(get(e, 'reach')).trim(), need = ROUTE_REACH[route];
-  if (need && reach !== need) return refuse('reach-mismatch', 'retry-safe', `the drafted review disposition entry ${numberOf(e)} reads reach: ${reach}, and the route "${route}" is taken for reach ${need}. Take the route of its reach (${Object.entries(ROUTE_REACH).find(([, v]) => v === reach)?.[0] ?? 'none'}) or correct the entry. Nothing was committed.`);
-  const b = body(e), roundText = sectionLines(b, 'Round').join('\n'), m = NEW_COUNT.exec(roundText);
-  // C7a D3: when the Owner direction section quotes owner words, the `authority` line must carry at least one of those quotes.
-  const quoted = [...sectionLines(b, 'Owner direction').join('\n').matchAll(/["\u201C]([^"\u201D]+)["\u201D]/g)].map(x => x[1].trim()).filter(Boolean), auth = String(get(e, 'authority') ?? '');
-  if (quoted.length && !quoted.some(q => auth.includes(q))) return refuse('authority-not-quoted', 'form', `the drafted review disposition entry ${numberOf(e)} quotes the owner's words in its Owner direction section, and its authority line does not carry them (the first quote is "${quoted[0]}"). Put at least one quoted string of that section in the authority line, as the owner said it. Nothing was committed.`);
-  const opens = m && (!OWNER_KINDS.includes(m[1].toLowerCase()) || (/["“].+["”]/.test(m[2]) && /\bmessage\b/i.test(m[2]) && quotesOwner(record, m[2])));
-  const ds = [...ol.all.filter(x => x.kind === 'review disposition')].sort((a, c) => compare(repo, a, c));
-  const prevRaw = ds.at(-1)?.header.round ?? '', prev = Number((/^\s*(\d+)/.exec(prevRaw) ?? [])[1] ?? 0);
-  const expected = opens ? 1 : prev + 1, drafted = Number((/^\s*(\d+)/.exec(String(get(e, 'round'))) ?? [])[1] ?? NaN);
-  if (drafted !== expected) return refuse('round-mismatch', 'form', `the drafted entry ${numberOf(e)} reads round ${get(e, 'round')}; ${opens ? `its Round section quotes owner direction that opens a new count (${m[1]}), so the round is 1` : `the previous review disposition's round is ${prev}${ds.length ? ` (entry ${ds.at(-1).number})` : ' (none)'}, so this one is ${expected}${m ? `; its "new count:" line opens no count: owner direction (${OWNER_KINDS.join(', ')}) is quoted with the message it came in` : ''}`}. Correct the entry and take the route again. Nothing was committed.`);
-  // the same finding returns after its correction: a line heading an earlier disposition of the current count already had
-  const count = opens ? [] : ds.slice(Math.max(0, ds.length - (expected - 1)));
-  const heads = new Set(count.flatMap(d => linesOf(d.body).map(l => l.heading))), returned = linesOf(b).map(l => l.heading).filter(h => heads.has(h));
-  const words = String(continueWords ?? '').trim();
-  if ((expected >= 3 || returned.length) && !words) return refuse('round-limit', 'owner-action', `${expected >= 3 ? `round ${expected} would be the ${expected === 3 ? 'third' : `${expected}th`} in the current count` : `the same finding returns after its correction (${returned.join('; ')})`}. Nothing is routed. Stop for the owner: ${ask || 'continue with another correction round, or decide the open lines yourself'}. The owner's decision to continue is passed as --continue "<owner's words>", quoted from the owner's message given after this refusal, and recorded in the Round section. Nothing was committed.`);
-  if ((expected >= 3 || returned.length) && words) { const bad = continueVerified(record, words); if (bad) return bad; }
-  const raising = parseOf(get(e, 'of')), named = ol.all.filter(x => x.ledger === `${ol.target.kind}-ledger` && (raising.reviews.has(x.number) || raising.entries.has(x.number)));
-  return {ok: true, entry: e, number: numberOf(e), round: expected, continued: words || null, raising: named.map(x => x.header.action).filter(Boolean).at(-1) ?? null};
+  if (!e || !filled(get(e, 'coverage'))) return refuse('no-disposition', 'retry-safe', `${e ? `the drafted review disposition entry ${numberOf(e)} has no coverage` : 'no review disposition entry is drafted in the ledger'}. Draft it (./osgk record-header --record ${ol.target.kind}-ledger --kind "review disposition" …) with its coverage, then take the route. Nothing was committed.`);
+  const reach = ROUTE_REACH[route] ?? 'none', raising = parseOf(get(e, 'of')), named = ol.all.filter(x => x.ledger === `${ol.target.kind}-ledger` && (raising.reviews.has(x.number) || raising.entries.has(x.number)));
+  const done = extra => ({ok: true, entry: e, number: numberOf(e), reach, raising: named.map(x => x.header.action).filter(Boolean).at(-1) ?? null, round: null, previous: null, turns: 0, ...extra});
+  if (!CORRECTION_ROUTES.includes(route)) return done();
+  const n = nextRound(repo, ol.target, ol.all, {env, self}), m = n.previous?.number;
+  if (n.round >= 3 && n.readable) return refuse('round-limit', 'owner-action', `round ${n.round} would be the third in the current count, with no owner turn since disposition ${m}. Nothing is routed. Stop for the owner: ${ask || 'continue with another correction round, or decide the open lines yourself'}. The owner's reply is an owner turn: then take the same route again with no other option. Nothing was committed.`);
+  if (n.round >= 3) return refuse('round-unreadable', 'blocked', `round ${n.round} would be the third, and the session record cannot be read (${n.looked}), so an owner turn cannot be seen. Take the blocked route, naming this cause. Nothing was committed.`);
+  return done({round: n.round, previous: n.previous ? Number(m) : null, turns: n.turns});
 }
-// Records --continue in the drafted entry's Round section: the owner's words continue the same count past the limit.
-export function recordContinue(file, number, words) {
+// Writes the kit's own round and reach into the drafted entry's header, replacing any such lines (the agent never types either).
+export function recordComputed(file, number, {round, reach}) {
   const t = readFileSync(file, 'utf8'), blocks = t.split(/\n---\n/), i = blocks.findIndex(x => new RegExp(`^entry: ${number}$`, 'm').test(x));
   if (i < 0) return false;
-  const line = `The owner continued the count past the limit: "${words}" (--continue).`;
-  if (blocks[i].includes(line)) return true;
-  blocks[i] = /\n## Round\n/.test(blocks[i]) ? blocks[i].replace(/\n## Round\n/, `\n## Round\n${line}\n`) : `${blocks[i].trimEnd()}\n\n## Round\n${line}\n`;
+  const cut = blocks[i].search(/\n## /), head = cut < 0 ? blocks[i] : blocks[i].slice(0, cut), tail = cut < 0 ? '' : blocks[i].slice(cut);
+  const want = {reach: `reach: ${reach}`, round: `round: ${round === null ? 'none (not a correction route)' : round}`}, seen = new Set();
+  const lines = head.split('\n').flatMap(l => { const k = /^(round|reach):/.exec(l)?.[1]; if (!k) return [l]; return seen.has(k) ? [] : (seen.add(k), [want[k]]); });
+  const at = lines.findIndex(l => /^coverage:/.test(l));
+  lines.splice(at < 0 ? lines.length : at + 1, 0, ...Object.keys(want).filter(k => !seen.has(k)).map(k => want[k]));
+  blocks[i] = lines.join('\n') + tail;
   writeFileSync(file, blocks.join('\n---\n'));
   return true;
 }

@@ -16,16 +16,13 @@ date: 2026-12-04
 session: planner-20261202-1
 source: the owner's feedback of 2026-12-04 on the delivery at d8e4f21; idea › intent v3 (its question 2 and its boundaries)
 purpose: decide the owner's feedback and route the correction as far back as it reaches
-authority: owner, 2026-12-04, "Before I accept: the text export must keep the footnotes too, as endnotes. I export to text for my reviewer now."
+authority: the Owner direction section of this entry
 base: 0b7a6e3
 summary: one line accepted as an objective correction (substance, reach objective); routed to idea.intent, coverage bounded; no execution was live, so none was stopped
 of: owner feedback of 2026-12-04
 reach: objective
 coverage: bounded
-round: 1 of the count opened by the owner's direction; stopped at the limit: no
-
-## Round
-Round 1 of a new count, opened by the owner's direction of 2026-12-04. The delivery review's count ended with its pass (entry 8); the limit is not reached.
+round: 1
 
 ## Lines
 
@@ -37,6 +34,10 @@ of: owner feedback of 2026-12-04
 - **Class and reach**: substance; objective; addressed to `idea.intent`. Realization accepted: question 2 answered "now", one done item added, the boundary on the text format removed.
 - **Affected surfaces and authority**: `idea › intent` (boundaries, done items, question 2), then `change › proposal` and `design` (the text renderer joins the solution), `change › specs` and `tasks` (a requirement and a task for the text format); the owner's words above are the correction's authority, and idea.intent asks the owner to approve the revised objective.
 - **Sequence impact**: none (no sequence item).
+
+## Owner direction
+
+"Before I accept: the text export must keep the footnotes too, as endnotes. I export to text for my reviewer now." (owner, 2026-12-04)
 
 ## Route
 Revise objective → idea.intent: the earliest layer reached is the objective, because the intent put the text format out. Coverage bounded: the correction adds one format and replaces nothing of the result or its framing. No execution was live: the delivery had completed at `d8e4f21`. The corrected objective flows down through change.propose, change.write and review.planning by their ordinary routes, and the delivered work for HTML stands.
@@ -154,7 +155,7 @@ execution-approved: yes
 of: idea › intent v4; change › proposal v2, design v2, specs v2, tasks v2; entries 9, 10
 
 ## Coverage and rigor
-Reviewed: the plan at `7d2a9c3`, against the baseline of the plan review of entry 3 (`4a1c9e7`). Coverage bounded, as entry 9 set it: only the checks the correction invalidated are repeated, which are the objective, the solution, the done items and the plan for the text format. Rigor Focused, unchanged. Round 1 of the count entry 9 opened.
+Reviewed: the plan at `7d2a9c3`, against the baseline of the plan review of entry 3 (`4a1c9e7`). Coverage bounded, as entry 9 set it: only the checks the correction invalidated are repeated, which are the objective, the solution, the done items and the plan for the text format. Rigor Focused, unchanged.
 
 ## Isolation
 none. The review ran in context: rule review.isolation does not isolate a bounded review that the owner did not ask to isolate (`osgk reviewer-dispatch export-footnotes` printed "in context: run the six review steps here").

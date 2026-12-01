@@ -3,7 +3,7 @@
 // agent after it has drafted the review entry's first line. It decides isolation (review.isolation) from the records; when the
 // review is isolated it checks the guards, builds the packet from structured fields only, snapshots the repository and starts
 // one reviewer session (`session start --profile reviewer`) with the packet as its first prompt.
-// Usage: node bin/reviewer-dispatch.mjs <name> [--owner-request "<owner's words>"] [--feedback-file <file>]
+// Usage: node bin/reviewer-dispatch.mjs <name> [--owner-request isolated|in-context] [--feedback-file <file>]
 //          [--approval "<owner's words>"] [--poll] [--repo <path>] [--json]
 // Exit codes: 0 in context, started, or a result collected; 1 refused or failed; 2 bad usage.
 import {pathToFileURL} from 'node:url';
@@ -22,7 +22,7 @@ import {didYouMean} from './lib/suggest.mjs';
 const KIT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CLOCK = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
 
-export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request "<owner\'s words>"] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json] (--help prints this)';
+export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request isolated|in-context] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json] (--help prints this)';
 const VALUED = ['owner-request', 'feedback-file', 'approval', 'repo'], FLAGS = ['poll', 'json'];
 export const NO_CHANGE = 'Change nothing in the worktree until the final result: the post-check compares it with the snapshot taken before the start.';
 
@@ -47,9 +47,15 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
   try {
     const primary = placement(o.repo ? resolve(cwd, o.repo) : cwd).primary, wt = worktreeVerify(primary, name).path;
     if (o.poll) return follow({name, wt, env, c, close});
+    if (o['owner-request'] !== undefined && !DP.OWNER_REQUESTS.includes(o['owner-request'])) return {result: 'refused', lines: ['bad-option (retry-safe): --owner-request takes isolated or in-context. Nothing was started.']};
     const d = DP.decide({repo: primary, wt, name, ownerRequest: o['owner-request'] ?? null});
-    if (!d.isolate) return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
-    const round = DP.guards({name, d, env});
+    if (!d.isolate) {
+      // task 13.4: at the owner's request, the isolating reasons that were set aside are said and written into the drafted entry's Isolation section
+      const aside = d.setAside.length ? `in context at the owner's request; reasons set aside: ${d.setAside.join('; ')}` : null;
+      if (aside) DP.writeIsolationFacts({wt, name, lines: [aside]});
+      return {result: 'in-context', lines: [`in context: run the ${d.action === 'review.delivery' ? 'three' : 'six'} review steps here`, aside ? `coverage ${d.first.coverage}, rigor ${d.first.rigor}; ${aside}` : `coverage ${d.first.coverage}, rigor ${d.first.rigor}; no isolating reason holds (review.isolation)`]};
+    }
+    DP.guards({name, d, env});
     const feedback = o['feedback-file'] !== undefined ? readFileSync(resolve(cwd, o['feedback-file']), 'utf8') : null;
     const dir = DP.dispatchDir(name, env); mkdirSync(dir, {recursive: true, mode: 0o700});
     const n = DP.readDispatch(name, env).dispatches.length + 1, packetFile = join(dir, `packet-${n}.md`);
@@ -57,10 +63,10 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     const pk = DP.buildPacket({repo: primary, name, d, files, feedback});
     writeFileSync(packetFile, pk.text, {mode: 0o600});
     const snap = DP.snapshot(wt);
-    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent',
+    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent', '--key', d.action === 'review.delivery' ? 'stage-1-change-review' : 'stage-1-plan-review',
       ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', d.action === 'review.delivery' ? `review.delivery entered for change ${name}, step read-delivery (review.isolation)` : `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
-    const {r} = start(args, {env, cwd: wt});
-    const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, round, reasons: d.reasons, packet: packetFile, snapshot: snap,
+    const {r, c: sc} = start(args, {env, cwd: wt});
+    const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, reasons: d.reasons, selectionSource: sc?.plan?.pairSource ?? null, packet: packetFile, snapshot: snap,
       started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: AD.caller(env).reference ?? null, profile: 'reviewer', target: `change ${name}`};
     const data = DP.readDispatch(name, env);
     if (r.result !== 'started') {   // a failed attempt is recorded, and does not count
@@ -69,7 +75,7 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
       return {result: 'failed', lines: [...lines, 'A technical failure: retry once after a credible correction within your authority; otherwise stop and ask the owner to choose a retry or the review in context.']};
     }
     data.dispatches.push({...rec, steps: pk.steps, state: 'open'}); DP.writeDispatch(name, data, env);
-    const head = [`isolated: ${d.reasons.join('; ')}`, `round ${round}; reviewer ${r.reference} (${r.pair}) started on packet ${packetFile}`, `packet parts: ${pk.parts.join(' · ')}`];
+    const head = [`isolated: ${d.reasons.join('; ')}`, `reviewer ${r.reference} (${r.pair}) started on packet ${packetFile}`, `packet parts: ${pk.parts.join(' · ')}`];
     const w = follow({name, wt, env, c, close});
     return {...w, result: w.result === 'waiting' ? 'started' : w.result, reference: r.reference, lines: [...head, ...w.lines]};
   } catch (e) {
@@ -120,6 +126,8 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   // 3. the post-check; 4. the guarded paths, from the full log with the tool calls
   const moved = DP.snapshotDiff(rec.snapshot, DP.snapshot(wt));
   const flags = DP.flagPaths(AD.hostLog(ref, {full: true}, env), env.HOME ?? homedir());
+  // task 13.5: the host's pair for the reviewer is read before the close, when the session is still open
+  const reported = AD.hostSession(ref, env).pair ?? 'unknown';
   // <close> 5. close
   const cl = close(ref, {env, cwd: wt});
   // </close>
@@ -127,7 +135,8 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   const flagDecision = flags.length ? ['flagged: the reviewer read a guarded path. Record the flag in the review entry\'s Isolation section; in T the driver stops the batch and returns to the owner.'] : [];
   if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
   const problems = DP.validate(x.text, rec.steps ?? []);
-  const lines = [`result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
+  const wrote = DP.writeIsolationFacts({wt, name, lines: [`dispatch reasons: ${rec.reasons?.length ? rec.reasons.join('; ') : 'none'}`, `selection source: ${rec.selectionSource ?? 'unknown'}`, 'selected and requested pair: ' + (rec.pair ?? 'unknown'), `reported pair: ${reported}`, `validation: ${problems.length ? `format problems: ${problems.join('; ')}` : 'every line names a step, and every step has a line'}`]});
+  const lines = [...(wrote ? [] : ['isolation facts not written: the drafted review entry has no Isolation section; record them by hand from the dispatch record']), `result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
     moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
     ...flagLines, ...flagDecision, closeLine];

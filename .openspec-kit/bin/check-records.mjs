@@ -23,6 +23,8 @@ import {catalogue, parseRecord, serializeRecord, validateRecord, get, numberOf, 
 
 // The check must not depend on the user's Git configuration, and must have an identity.
 Object.assign(process.env, {GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_AUTHOR_NAME: 'Check', GIT_AUTHOR_EMAIL: 'check@example.invalid', GIT_COMMITTER_NAME: 'Check', GIT_COMMITTER_EMAIL: 'check@example.invalid'});
+// No group may reach the live host or the calling session's own record: the commands under test count owner turns from the session they run in (selfRecord), so the caller's PI_ and PASEO_ variables never reach a check.
+for (const k of Object.keys(process.env)) if (/^(PI_|PASEO_)/.test(k)) delete process.env[k];
 const keep = process.argv.includes('--keep');
 const cat = catalogue();
 const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'check-records-')));
@@ -876,17 +878,17 @@ section(13, 'ledger query: target resolution, both ledgers, --at, the order rule
   const bl = {task: '2.1', step: 's', of: 'none', safety: 'no', stop: 'none'};
   t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
   t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
-  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'blocker 5', round: '2 of the current count; stopped at the limit: yes', coverage: 'effectively new', reach: 'none'}});
-  t1 = cl(t1, 'review', {...c, date: '2026-01-05', action: 'review.delivery', props: {'execution-approved': null, of: 'entry 6'}, sections: {Lines: rlines(3)}});
+  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-04', action: 'review.dispose', route: 'rework', props: {of: 'blocker 5', round: '2 of the current count; stopped at the limit: yes', coverage: 'effectively new', reach: 'none'}});
+  t1 = cl(t1, 'review', {...c, date: '2026-01-03', action: 'review.delivery', props: {'execution-approved': null, of: 'entry 6'}, sections: {Lines: rlines(3)}});
   t1 = cl(t1, 'acceptance', {...c, date: '2026-01-06', action: 'change.complete', props: {of: 'entry 7', approved: 'yes', realized: 'not asked'}, sections: {Accepted: '1. Done item one: accepted on evidence 3.'}});
   const B = atTime('2026-01-10T10:00:00Z', () => commitFile(repo, P1, t1, 'c1 ledger, entries 4 to 8'));
   git(repo, ['switch', '-q', 'main']);
   // ---- idea ledgers on the ideas branch: bar (named by c1's origin), solo, empty; two more for the name rules
   let bar = il(null, 'review', {idea: 'bar', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(1)}});
-  bar = il(bar, 'review disposition', {idea: 'bar', date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '7 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  bar = il(bar, 'review disposition', {idea: 'bar', date: '2026-01-04', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '7 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
   let solo = il(null, 'review', {idea: 'solo', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(4)}});
-  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
-  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '2 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '2 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
   const empty = il(null, 'disposition', {idea: 'empty', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
   const dupIdea = il(null, 'disposition', {idea: 'dup', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
   for (const [n, t] of [['bar', bar], ['solo', solo], ['empty', empty], ['dup', dupIdea]]) w(repo, `ideas/${n}/ledger.md`, t);
@@ -927,15 +929,16 @@ section(13, 'ledger query: target resolution, both ledgers, --at, the order rule
   eq('--at: an idea target reads its ledger at the commit', q('rounds', {target: 'solo', at: ideasTip}).ledgers[0].commit, ideasTip);
   refused('--at: not a commit', () => q('rounds', {target: 'c1', at: 'nosuchref'}), /does not resolve/);
   // ---- the order rule: date, then the entry number in one ledger (solo), then the ledger changed in the later commit (G14)
-  eq('order: one ledger, same date, the higher number', q('rounds', {target: 'solo'}).round, 2);
+  const solo2 = q('rounds', {target: 'solo'});
+  eq('order: one ledger, same date, the higher number', [solo2.round, solo2.previous.ledger, solo2.previous.number], [3, 'idea-ledger', 3]);
   const tie = q('rounds', {target: 'c1'});
-  eq('order: same date in two ledgers, the idea ledger changed in the later commit (11:00 after 10:00)', [tie.round, tie.entry.ledger, tie.stoppedAtLimit], [7, 'idea-ledger', false]);
+  eq('order: same date in two ledgers, the idea ledger changed in the later commit (11:00 after 10:00)', [tie.round, tie.previous.ledger, tie.previous.number], [8, 'idea-ledger', 2]);
   const t1b = cl(t1, 'evidence', {...c, date: '2026-01-03', props: {}});
   git(repo, ['switch', '-q', 'change/c1']); atTime('2026-01-10T12:00:00Z', () => commitFile(repo, P1, t1b, 'c1 ledger, an evidence entry')); git(repo, ['switch', '-q', 'main']);
   before = snap();
   const tie2 = q('rounds', {target: 'c1'});
-  eq('order: the change ledger changed in the later commit (12:00)', [tie2.round, tie2.entry.ledger, tie2.stoppedAtLimit, tie2.recorded], [2, 'change-ledger', true, '2 of the current count; stopped at the limit: yes']);
-  eq('rounds: none recorded is round 0 and no entry', [q('rounds', {target: 'empty'}).round, q('rounds', {target: 'empty'}).entry], [0, null]);
+  eq('order: the change ledger changed in the later commit (12:00)', [tie2.round, tie2.previous.ledger, tie2.previous.number], [3, 'change-ledger', 6]);
+  eq('rounds: none recorded is round 1 and no previous', [q('rounds', {target: 'empty'}).round, q('rounds', {target: 'empty'}).previous], [1, null]);
   // ---- --kind and --of
   eq('kind review: both ledgers, in date order', nums(q('kind', {target: 'c1', kind: 'review'})), ['c2', 'i1', 'c7']);
   eq('kind origin', nums(q('kind', {target: 'c1', kind: 'origin'})), ['c1']);
@@ -986,7 +989,7 @@ section(13, 'ledger query: target resolution, both ledgers, --at, the order rule
   const ok = cli('rounds', '--target', 'c1');
   if (ok.code !== 0 || !ok.out.trimEnd().endsWith(`\n\n${block}`.trimEnd()) || ok.out.indexOf(`\n\n${contractHeading('ledger-query')}\n`) < 0) problems.push(`ledger-query readable output: exit ${ok.code}; does not end with a blank line and the contract`);
   const js = cli('rounds', '--target', 'c1', '--json');
-  if (js.code !== 0 || js.out.includes('Contract (') || JSON.parse(js.out).round !== 2) problems.push('ledger-query --json: exit, a contract line, or the wrong round');
+  if (js.code !== 0 || js.out.includes('Contract (') || JSON.parse(js.out).round !== 3) problems.push('ledger-query --json: exit, a contract line, or the wrong round');
   const rf = cli('rounds', '--target', 'nosuch'), rl = rf.err.split('\n');
   if (rf.code !== 1 || !/neither a change nor an idea/.test(rl[0]) || rl[1] !== contractHeading('ledger-query') || rf.err.split('\n').slice(1).join('\n').trimEnd() !== block) problems.push(`ledger-query refusal: exit ${rf.code}, first line "${rl[0]}"`);
   const rj = cli('rounds', '--target', 'nosuch', '--json');
@@ -1197,8 +1200,14 @@ section(41, 'record-header --help --record <id>: each kind of the record with it
 section(42, 'record-header --body-file: one call, a review entry with ### lines, a missing, extra or misordered heading refused, the call without it unchanged', () => {
   const problems = [], dir = mkdtempSync(join(tmpdir(), 'osgk-s42-'));
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  const GE = {...env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'}, G = a => execFileSync('git', ['-C', dir, ...a], {encoding: 'utf8', env: GE}).trim();
+  G(['init', '-q', '-b', 'main']); writeFileSync(join(dir, 'x.txt'), 'x\n'); G(['add', 'x.txt']); G(['commit', '-qm', 'base']);
+  G(['switch', '-q', '-c', 'change/alpha']); G(['commit', '-q', '--allow-empty', '-m', 'plan written\n\nOsgk-From: change.write\nOsgk-Route: plan written\nOsgk-Target: change/alpha']);
+  const planSha = G(['rev-parse', 'HEAD']);
   const w = (file, extra, input) => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', '--file', file, '--record', 'change-ledger', '--kind', 'review', '--change', 'alpha', '--action', 'review.planning', '--route', 'pending', '--session', 's', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--base', 'abc1234', '--summary', 'review', '--subject', 'specs and tasks', '--coverage', 'new', '--rigor', 'Focused', '--result', 'pass', '--of', 'entry 1', '--json', ...extra], {encoding: 'utf8', env, cwd: dir, ...(input !== undefined ? {input} : {})});
   const good = '## Coverage and rigor\nNew, focused; round 1.\nreviewed commit: 1234567abc\nbaseline: 7654321abc\n\n## Isolation\nnone\n\n## Lines\n### read-plan · the plan\nof: entry 1\n- **Result**: pass\n\n### objective-sound · the objective\nof: entry 1\n- **Result**: pass\n\n## Limitations\nnone\n';
+  // task 12.4: a plan review's two commit lines are written from the plan commit, replacing the hand-written ones
+  const want = good.replace('reviewed commit: 1234567abc\nbaseline: 7654321abc', `reviewed commit: ${planSha}\nbaseline: ${planSha}`);
   try {
     // one call, from a file and from standard input
     const bf = join(dir, 'body.md'); writeFileSync(bf, good);
@@ -1207,13 +1216,13 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
       if (r.status !== 0) { problems.push(`${what}: exit ${r.status} ${r.stderr.split('\n')[0]}`); continue; }
       const rec = parseRecord(readFileSync(file, 'utf8')), e = rec.entries[0];
       for (const m of validateRecord(rec, cat)) problems.push(`${what}: ${m}`);
-      if (body(e).trim() !== good.trim()) problems.push(`${what}: the body reads back differently`);
+      if (body(e).trim() !== want.trim()) problems.push(`${what}: the body reads back differently`);
       if (get(e, 'coverage') !== 'new' || get(e, 'result') !== 'pass') problems.push(`${what}: the properties are not in the header`);
       if (serializeRecord(rec) !== readFileSync(file, 'utf8')) problems.push(`${what}: the file does not round-trip`);
     }
     // a second entry appended to the same ledger in one call
     { const file = join(dir, 'l-a-file.md'), r = w(file, ['--body-file', bf]); const rec = parseRecord(readFileSync(file, 'utf8'));
-      if (r.status !== 0 || rec.entries.length !== 2 || body(rec.entries[1]).trim() !== good.trim()) problems.push(`a second entry: exit ${r.status}, ${rec.entries.length} entries`); }
+      if (r.status !== 0 || rec.entries.length !== 2 || body(rec.entries[1]).trim() !== want.trim()) problems.push(`a second entry: exit ${r.status}, ${rec.entries.length} entries`); }
     // a missing, an extra and a misordered level-2 heading: refused, nothing written
     const bad = [['missing', good.replace('## Isolation\nnone\n\n', ''), 'the heading "## Isolation" is missing'],
       ['extra', good.replace('## Limitations', '## Notes\nx\n\n## Limitations'), 'the heading "## Notes" is not in the template'],
@@ -1226,9 +1235,35 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
       const heads = cat.def('change-ledger', 'review').sections, form = `./osgk record-header <the same options> --body-file - <<'BODY'\n${heads.map(h => `${h}\n<text>\n`).join('\n')}BODY`;
       if (!r.stderr.includes(`in order: ${heads.join(', ')}.`) || !r.stderr.includes(form)) problems.push(`a ${what} heading: the refusal lacks the headings or the one-call form: ${r.stderr}`);
     }
+    // task 12.4: a hand-written baseline: 0000000 is replaced; a change with no plan commit is refused, nothing written
+    { const file = join(dir, 'zero.md'), bz = join(dir, 'zero-body.md'); writeFileSync(bz, good.replace('baseline: 7654321abc', 'baseline: 0000000'));
+      const r = w(file, ['--body-file', bz]); const e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
+      if (!e || !body(e).includes(`reviewed commit: ${planSha}\nbaseline: ${planSha}\n`) || body(e).includes('0000000') || body(e).includes('1234567abc')) problems.push(`a hand-written baseline: exit ${r.status} ${r.stderr.split('\n')[0]}`);
+      const none = join(dir, 'none.md'), r2 = spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', '--file', none, '--record', 'change-ledger', '--kind', 'review', '--change', 'beta', '--action', 'review.planning', '--route', 'pending', '--session', 's', '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--base', 'abc1234', '--summary', 'review', '--subject', 'specs and tasks', '--coverage', 'new', '--rigor', 'Focused', '--result', 'pass', '--of', 'entry 1', '--body-file', bz], {encoding: 'utf8', env, cwd: dir});
+      if (r2.status !== 1 || !/^baseline-unreadable \(blocked\)/.test(r2.stderr) || !r2.stderr.split('\n')[0].includes('Nothing was written.') || existsSync(none)) problems.push(`no plan commit: exit ${r2.status} ${r2.stderr.split('\n')[0]}, file written: ${existsSync(none)}`); }
+    // task 12.4: a review disposition refuses --round, --reach and --authority, writes nothing, and carries the authority pointer without them
+    { const disp = (file, extra) => spawnSync(process.execPath, [join(K, 'bin/osgk.mjs'), 'record-header', '--file', file, '--record', 'change-ledger', '--kind', 'review disposition', '--change', 'alpha', '--action', 'review.dispose', '--route', 'rework', '--session', 's', '--source', 's', '--purpose', 'p', '--base', 'abc1234', '--summary', 'd', '--of', 'review 1 line 1', '--coverage', 'bounded', ...extra], {encoding: 'utf8', env, cwd: dir});
+      for (const [opt, by] of [['--round', 'the route'], ['--reach', 'the route'], ['--authority', 'record-header']]) {
+        const file = join(dir, `disp${opt}.md`), r = disp(file, [opt, 'x']);
+        if (r.status !== 1 || !r.stderr.startsWith(`computed (retry-safe): ${opt} is written by ${by}; drop it. Nothing was written.`) || existsSync(file)) problems.push(`${opt} refused: exit ${r.status} ${r.stderr.split('\n')[0]}, file written: ${existsSync(file)}`);
+      }
+      const file = join(dir, 'disp-plain.md'), r = disp(file, []), e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
+      if (!e || get(e, 'authority') !== 'the Owner direction section of this entry') problems.push(`a disposition without them: exit ${r.status} ${r.stderr.split('\n')[0]} authority ${e && get(e, 'authority')}`); }
     // without --body-file: the template's empty sections, as before
     { const file = join(dir, 'plain.md'), r = w(file, []); const e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
       if (!e || body(e).split('\n').filter(l => l.trim()).join('|') !== cat.def('change-ledger', 'review').sections.join('|')) problems.push(`without --body-file: exit ${r.status} ${r.stderr.split('\n')[0]}`); }
+    // task 13.3: a gate review entry that did not get the commit lines says so; one that did, says nothing
+    { const SAY = 'reviewed commit and baseline not written: give the body with --body-file and a "## Coverage and rigor" section; record-header then writes both lines';
+      const run = (name, extra, input) => { const file = join(dir, `say-${name}.md`), r = w(file, extra, input), e = r.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null; return {r, e}; };
+      const said = r => { try { return (JSON.parse(r.stdout).notes ?? []).includes(SAY); } catch { return false; } };   // --json: the line is in "notes"
+      const a13 = run('none', []);
+      if (!a13.e || !said(a13.r) || /^reviewed commit:/m.test(body(a13.e))) problems.push(`13.3 (a) no --body-file: exit ${a13.r.status}, said ${said(a13.r)}, commit line ${a13.e && /^reviewed commit:/m.test(body(a13.e))}`);
+      const noHead = good.replace('## Coverage and rigor\nNew, focused; round 1.\nreviewed commit: 1234567abc\nbaseline: 7654321abc\n\n', '').replace('## Isolation', '## Coverage and rigour\nx\n\n## Isolation');
+      const b13 = run('nohead', ['--body-file', '-'], noHead);
+      if (b13.r.status === 0 ? !said(b13.r) : false) problems.push(`13.3 (b) body without the heading: not said: ${b13.r.stdout}`);
+      if (b13.r.status !== 0 && !/heading/.test(b13.r.stderr)) problems.push(`13.3 (b) body without the heading: exit ${b13.r.status} ${b13.r.stderr.split('\n')[0]}`);
+      const c13 = run('ok', ['--body-file', '-'], good);
+      if (!c13.e || said(c13.r) || !body(c13.e).includes(`reviewed commit: ${planSha}\nbaseline: ${planSha}\n`)) problems.push(`13.3 (c) with the heading: exit ${c13.r.status}, said ${said(c13.r)}`); }
   } finally { rmSync(dir, {recursive: true, force: true}); }
   return problems;
 });

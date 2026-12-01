@@ -153,20 +153,21 @@ const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.
 // intent (two numbered done items) and a became disposition; change/<name> holds the approval commit (proposal, design, origin
 // entry) and the plan files written in the worktree. Returns {repo, wt, F (the change folder), ap (the approval commit), os}.
 const INTENT = (n, by = {}) => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: ${by[i + 1] ?? 'check'}`).join('\n')}\n`;
-const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: none\n\n${planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
+const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section', item = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: ${item}\n\n${planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
 const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
 // K3 D5: the design states `Specification impact:` on its own line, and .openspec.yaml carries skip_specs: true exactly when it is none.
 // `impact` is the line's value (null: no line); by default none, or `cap` when the plan has a spec delta; `marker` overrides the file.
-function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n', impact, marker} = {}) {
+function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n', impact, marker, seq = null} = {}) {
   impact = impact === undefined ? (Object.keys(specs).length ? 'cap' : 'none') : impact;
   if (impact !== null && !/^Specification impact:/m.test(design)) design = design.replace(/\n?$/, `\n\nSpecification impact: ${impact}\n`);
-  const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done, by), 'ideas/one/ledger.md': BECAME(name)}}]);
+  const SEQ = seq ? `\n---\n\nversion: 1\nkind: sequence\nrecord: idea\nidea: one\naction: idea.propose-sequence\nroute: sequence passed\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: seq\n\n## Items\n\n### 1. First\nresult: r\n${seq}\n\n### 2. Second\nresult: r\n` : '';
+  const repo = scratchRepo(join(dir, 'repo'), [{files: {'ideas/one/idea.md': INTENT(done, by) + SEQ, 'ideas/one/ledger.md': BECAME(name)}}]);
   writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n/.osgk-worktrees/\n');
   const wt = join(repo, '.osgk-worktrees', name), F = join(wt, 'openspec/changes', name);
   G(repo, ['worktree', 'add', '-q', '-b', `change/${name}`, wt, 'main']);
   mkdirSync(F, {recursive: true});
-  writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), design); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly, planForm));
+  writeFileSync(join(F, 'proposal.md'), '## Why\nBecause.\n'); writeFileSync(join(F, 'design.md'), design); writeFileSync(join(F, 'ledger.md'), ORIGIN(name, authority, planOnly, planForm, seq ? '1. First' : 'none'));
   writeFileSync(join(F, '.openspec.yaml'), `schema: spec-driven\ncreated: 2026-11-28\n${(marker ?? impact === 'none') ? 'skip_specs: true\n' : ''}`);
   G(wt, ['add', '.']); G(wt, ['commit', '-qm', `meaning written\n\nOsgk-From: change.propose\nOsgk-Route: meaning written\nOsgk-Target: change/${name}\n`]);
   const ap = G(wt, ['rev-parse', 'HEAD']).trim();
@@ -756,6 +757,16 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   if (existsSync(lf)) writeFileSync(lf, readFileSync(lf, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open: the objective is vague; evidence: the owner said so; smallest remedy: restate it; affects the intent\n$2'));
   r = route(s, 'findings');
   expect(p, handedHere(r) && r.commit && msgOf(s, r.commit).startsWith('idea.intent → review.dispose: findings\n') && G(s.repo, ['show', `${r.commit}:ideas/one/ledger.md`]).includes('owner feedback line 1'), `owner feedback by the findings route: ${r.error ?? r.output} ${fb?.error ?? ''} ${(fb?.stderr ?? '').slice(0, 200)}`);
+  // task 13.6: an idea disposition taken by a correction route prints the round line, as the change route does
+  s = setup('idea-round', 'review.dispose'); intent(s);
+  { const lf2 = join(s.repo, 'ideas/one/ledger.md');
+    nodeRun('bin/record.mjs', ['write', '--file', lf2, '--record', 'idea-ledger', '--kind', 'review', '--source', 's', '--purpose', 'p', '--authority', 'the owner said: the objective is vague', '--summary', 'owner feedback', '--subject', 'intent', '--coverage', 'bounded', '--rigor', 'Focused', '--result', 'open', '--of', 'idea › intent', '--json'], {env: s.env, cwd: s.repo});
+    writeFileSync(lf2, readFileSync(lf2, 'utf8').replace(/(## Lines\n)[\s\S]*?(\n## Limitations)/, '$1\n### owner feedback line 1 · the objective is vague\nof: idea › intent\n- **Step and product**: owner feedback on the intent\n- **Reference**: the owner\'s words\n- **Result**: open the objective is vague\n$2'));
+    commitOn(s.repo, 'ideas', {'ideas/one/idea.md': readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8'), 'ideas/one/ledger.md': readFileSync(lf2, 'utf8')}, 'review');
+    writeFileSync(join(s.repo, 'disp-body.md'), '## Lines\n\n### review 1 line 1 · the objective is vague\nof: review 1 line 1\n- **Disposition**: accepted.\n- **Class and reach**: local; objective; idea.intent\n\n## Route\nrevise objective.\n\n## Limitations\nnone\n');
+    const dd = nodeRun('bin/record.mjs', ['write', '--file', lf2, '--record', 'idea-ledger', '--kind', 'review disposition', '--source', 's', '--purpose', 'p', '--summary', 'accepted', '--of', 'review 1 line 1', '--coverage', 'bounded', '--body-file', join(s.repo, 'disp-body.md'), '--json'], {env: s.env, cwd: s.repo}); if (dd.status !== 0) p.push('13.6 draft: ' + dd.err);
+    r = route(s, 'revise objective', {action: 'review.dispose'});
+    expect(p, !r.error && /round 1 \(no counted disposition\)/.test(r.output), `13.6 the idea route prints the round line: ${r.error ?? r.output}`); }
   // a moved tip is rebuilt (the commit is made on the new tip), and a clash is refused with the drafts unchanged
   s = setup('moved'); intent(s);
   r = route(s, 'left for now', {beforeUpdate: ({attempt}) => { if (attempt === 1) commitOn(s.repo, 'ideas', {'ideas/two/idea.md': 'x\n'}, 'other'); }});
@@ -1780,6 +1791,13 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   r = run(c); expect(p, r.ok && JSON.stringify(r.met) === JSON.stringify(['done item 4: met by the lifecycle']) && /^plan-readiness: ready .*\n- done item 4: met by the lifecycle$/.test(RD.render(r)), `check 4, a lifecycle item: ${JSON.stringify(r.lines)} ${JSON.stringify(r.met)}`);
   c = scratchChange(join(TMP, 'g20-4o'), {done: 4, by: {4: 'owner'}, tasks: TASKS_OK.replace('done item 1.', 'done item 1, done item 3.')});
   one('check 4, the same item observed by the owner', run(c), /^check 4: done item 4 of idea one is named by no task's Proof: or Owner observes:$/);
+  // task 6.1 (change kit-breaking-defect-fixes): a sequence item's `done-items:` line limits the done items plan readiness asks for
+  c = scratchChange(join(TMP, 'g20-4s'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'done-items: 2, 5'});
+  r = run(c); expect(p, r.ok, `check 4, a sequence item with done-items: 2, 5 asks only for those: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g20-4s2'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2. Depends on: none.\n', seq: 'done-items: 2, 5'});
+  one('check 4, a listed done item no task names', run(c), /^check 4: done item 5 of idea one is named by no task's Proof: or Owner observes:$/);
+  c = scratchChange(join(TMP, 'g20-4s3'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'decisions: none'});
+  r = run(c); expect(p, !r.ok && [1, 3, 4, 6].every(n => r.lines.includes(`check 4: done item ${n} of idea one is named by no task's Proof: or Owner observes:`)), `check 4, an item without the line asks for all: ${JSON.stringify(r.lines)}`);
   // K3 D4, case 2: a task whose proof waits for a later action is refused, naming the task and the action
   c = scratchChange(join(TMP, 'g20-4b'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the delivery review entry records the check. Depends on: none.\n'});
   c.os.set({apply: {alpha: {progress: {total: 3}}}});
