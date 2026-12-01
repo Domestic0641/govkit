@@ -1958,3 +1958,72 @@ Groups 17 and 27 exceeded 40 s under the parallel load of run 1 and were inside 
 
 ## Verification
 pass: every command above ended with 0 problems.
+
+---
+
+# 41 · review · review.delivery / pending
+
+entry: 41
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: delivery commit 9307dd5c2 against baseline 6e44b3b32; entries 29-40
+purpose: bounded in-context recheck of the disposition-30 corrections
+authority: owner: "Approve" (origin entry 1); correction "Yes" (approval commit 4a671066d)
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: bounded recheck: 9.1-9.4 and 9.6 hold; 9.5's anchor resets the count after a correct-plan loop, so a third delivery correction is no longer stopped (rounds reports 0 here)
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: yes
+of: entries 29-40
+
+## Coverage and rigor
+Bounded, as disposition 30 set it: the 12 paths changed from baseline 6e44b3b32 to delivery commit 9307dd5c2, and the proof that depends on them. Focused rigor, as at entry 29. Round 2 of the delivery count that entry 29 opened (disposition 30 was its one correction).
+reviewed commit: 9307dd5c2a277f1ec099c031d34cb8e669164464
+baseline: 6e44b3b32f0b89342d38f066be6bf44dff47ff40
+
+## Isolation
+Not isolated: a correction is reviewed in context (review.isolation). The planner session that presides here did not execute the delivery; executor eb4325c5 did.
+
+## Lines
+### review-delivery · tasks 9.1-9.5 code
+of: change › tasks v3; entries 33-37
+- **Step and product**: review-delivery, the diff of `action.mjs`, `lib/check-background.mjs`, `lib/complete-route.mjs`, `lib/complete-steps.mjs`, `lib/ledger.mjs` and `lib/route.mjs` at 9307dd5c2.
+- **Reference**: tasks 9.1-9.5 and task 1.2; disposition 30.
+- **Result**: open.
+  - Passed:
+    - 9.1 merges the index tree on HEAD through `integratedTree` and writes no ref.
+    - 9.2 reads the primary-checkout draft, stages a copy and warns by id.
+    - 9.3 accepts only the structured, quoted line.
+    - 9.4 returns `invalid` with the log tail, starts no second run, and carries `log` on every result; `complete-steps.mjs` already fails `invalid` and prints the blocker line with that log.
+  - Open, 9.5:
+    - **Claim**: `countedDispositions` (`lib/ledger.mjs:101-106`) opens the count after the latest plan-gate review that passed, including one entered for a delivery finding. Task 1.2 says such a review "stays a round of that count", and the plan meant a third delivery correction to stay stopped. Now each delivery review → correct plan → plan passed loop resets the count to 0, so the limit of three never fires on that path.
+    - **Evidence**: `./osgk ledger-query rounds` at 9307dd5c2 reports "round 0 (no review disposition entry)", although disposition 30 corrected the delivery reviewed at entry 29. The new group 17 case (entry 37: plan passed, delivery review, rework, correct plan, plan passed again, delivery review → round 1) builds in this behaviour.
+    - **Confidence**: high, by reading and by the query.
+    - **Cause**: a plan defect: task 9.5's wording dropped the qualifier "not raised by a delivery finding" that entry 29 finding 5 proposed.
+    - **Smallest remedy**: anchor only at a plan-gate pass that no delivery-gate review precedes since the previous anchor. A plan pass that follows a delivery review stays inside the delivery count. Change the group 17 case to expect the count to carry through, with round 3 refused, and keep a case where a plan approved as effectively new opens a new count through owner direction.
+    - **Affected surface**: `lib/ledger.mjs` `countedDispositions`; check-complete group 17; task 9.5.
+
+### documents-match-plan · Edits 3 and 4 now true
+of: drafts/framework-edits.md; entry 29 documents-match-plan line
+- **Step and product**: documents-match-plan, `framework.md` Edits 3 and 4 against the corrected code.
+- **Reference**: entry 29's finding that neither edit was true of the code.
+- **Result**: pass. The trial merge is now of the delivery (9.1), and a crashed or failed background check stops with its blocker line and log (9.4). No new document change.
+
+### outcome-evidenced · done items 3, 5, 6 and task 8.4
+of: idea › intent v3; entries 33-40
+- **Step and product**: outcome-evidenced for the affected done items.
+- **Reference**: done items 3, 5 and 6; tasks 8.4 and 9.6.
+- **Result**: pass, apart from the open 9.5 line, which affects done item 5.
+  - Task 8.4 is now recorded as not met (entry 38: 11.6 s first call against under 10 s; 335 s check), and entry 38 supersedes entries 27-28. The owner accepts or waives it at acceptance.
+  - The changed-files run passed (entry 40). Groups complete 17 and 27 ran over their 40 s limit under parallel load, but stayed inside it run alone. This is stated as a limitation and is not hidden.
+  - The delivery does not change the sequence. The item 3 wording stays with follow-up `2026-12-01-sequence-item-3-merge-wording`.
+
+## Limitations
+No test was re-run here; the executor's runs (entries 33-40) were read. The 9.5 behaviour was confirmed by the `rounds` query and by reading, not by a new case.
