@@ -174,6 +174,12 @@ export function decideReuse({repo, defaultCommit, tree, practice}) {
   return {reuse: true, reusedFrom: c.treeId, reason: differing.length ? 'only-ledger-differs' : 'identical-tree'};
 }
 
+// The declared runs for a tree: how many, and whether any does not parse. Reads only (the background check decides on it).
+export function declaredRuns(repo, defaultCommit, tree) {
+  const treeId = gitOk(repo, ['rev-parse', '--verify', `${tree}^{tree}`]).trim(), def = gitOk(repo, ['rev-parse', '--verify', `${defaultCommit}^{commit}`]).trim();
+  const decls = declarationsFor(repo, def, treeId);
+  return {count: decls.length, invalid: decls.some(d => !parseDeclaration(d.bytes.toString('utf8')).ok)};
+}
 // ---- the check
 function isCleanInPlace(repo) {
   if (git(repo, ['diff', '--quiet', '--no-ext-diff']).status !== 0) return false;

@@ -6,7 +6,7 @@ import {mkdirSync, readFileSync, writeFileSync, renameSync, rmSync, existsSync} 
 import {join} from 'node:path';
 import {commonDir} from './session-adapter.mjs';
 
-export const FILES = {practice: 'practice.json', links: 'links.json'};
+export const FILES = {practice: 'practice.json', links: 'links.json', 'check-run': 'check-run.json'};
 export function storeDir(repo, name) {
   const common = commonDir(repo);
   if (!common) throw new Error(`no-repository (state): ${repo} is not inside a Git repository`);

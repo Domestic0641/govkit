@@ -372,6 +372,8 @@ export function usageRecords({places, names = [], seeds = []}, env = process.env
 const flat = t => String(t ?? '').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"').replace(/\s+/g, ' ').trim();
 export const quoting = (words, messages) => { const w = flat(words); return w.length >= 12 ? (messages ?? []).filter(m => flat(m).includes(w)) : []; };
 export const quotes = (words, messages) => quoting(words, messages).length > 0;
+// The same, or the words are the whole of one message (a short owner answer such as "yes please"): no length floor for a whole message.
+export const quotesOrIsWhole = (words, messages) => quotes(words, messages) || (flat(words) !== '' && (messages ?? []).some(m => flat(m).toLowerCase() === flat(words).toLowerCase()));
 // Whether a message names the session: its reference, the first eight characters of it, or its name (C7a D2).
 export const namesSession = (message, reference, name = null) => { const m = flat(message); return [reference, String(reference ?? '').slice(0, 8), name].some(n => n && m.includes(flat(n))); };
 export function hostLastReply(id, file = null, env = process.env) {

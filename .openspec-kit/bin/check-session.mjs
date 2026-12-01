@@ -1137,6 +1137,7 @@ await group(20, 'reviewer-dispatch: isolated, in context, isolation-undecidable;
   expect(p, r.result === 'started' && /^isolated: the first plan review of the change, at rigor Focused$/.test(r.lines[0]) && r.lines.includes(RDm.NO_CHANGE), `isolated: ${JSON.stringify(r)}`);
   const args = calls.at(-1) ?? [], pf = args[args.indexOf('--task-file') + 1];
   expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
+  expect(p, args[args.indexOf('--key') + 1] === 'stage-1-plan-review', `the plan review starts with its review key: ${args.join(' ')}`);
   const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
   const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
   expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', "The idea's intent and research", 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
@@ -1846,6 +1847,11 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   mkdirSync(join(root, '.paseo', 'agents', 'x'), {recursive: true}); writeFileSync(join(root, '.paseo', 'agents', 'x', 'caller.json'), JSON.stringify({id: 'caller', cwd: repo, workspaceId: 'wks_lone', archivedAt: null}));
   t = title();
   expect(p, t.result === 'started' && t.workspace === 'wks_lone', `title-only, the caller's own workspace: ${t.result} ${t.workspace} ${JSON.stringify(t.problems ?? '')}`);
+  // task 7.1 (change kit-breaking-defect-fixes): --key makes a reviewer's pair the one configured for the review key (the kit's planner role is Opus low, stage-1-plan-review Opus medium)
+  { const rv = key => S.startChecks(['--profile', 'reviewer', '--target', 'change x', '--action', 'review.worker', '--task-file', msg, '--task-by', 'agent', '--covered-by', 'x', ...(key ? ['--key', key] : [])], {env, cwd: repo});
+    const plain = rv(null), keyed = rv('stage-1-plan-review'), chg = rv('stage-1-change-review'), bad = rv('nonsense');
+    expect(p, plain.plan?.pair?.thinking === 'low' && keyed.plan?.pair?.thinking === 'medium' && chg.plan?.pair?.thinking === 'low' && /opus/.test(keyed.plan?.pair?.model ?? '') && keyed.plan?.pairSource.includes('plan-reviewer')
+      && bad.problems.some(x => x.code === 'bad-option' && /--key is one of/.test(x.fix)), `the review key picks the pair: ${JSON.stringify([plain.plan?.pair, keyed.plan?.pair, chg.plan?.pair, keyed.plan?.pairSource, bad.problems])}`); }
   // a return with no target from the handed-off planner
   const file = fixtureSession(join(root, 'ho'), {cwd: repo, reference: 'ho-1', id: 'ho-1', states: [{label: {mode: 'GOVERNED', target: 'idea fresh', action: 'idea.intent', direction: 'take idea fresh'}, profile: 'planner', startedBy: 'caller', handedOff: true}]});
   writeFileSync(join(root, 'ret.md'), 'done\n');
@@ -1869,6 +1875,30 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   const h2 = call();
   const pid = Object.keys(h.data().agents).find(k => h.data().agents[k] === pl3[0] || JSON.stringify(h.data().agents[k]) === JSON.stringify(pl3[0]));
   expect(p, !h2.ok && /^handoff-refused \(stop\)/.test(h2.err ?? '') && (h2.err ?? '').includes(`overlap (stop): session ${pid} (`) && Object.values(h.data().agents).filter(x => w3.some(w => w.workspaceId === x.workspace)).length === 1, `a second call: ${JSON.stringify(h2).slice(0, 300)}`);
+  // task 5.1: a planner of a change its idea produced (the change archived: its branch is archive/change/<name>) continues as the idea's planner in place
+  { const gi = (...a) => { const r = spawnSync('git', ['-C', repo, ...a], {encoding: 'utf8', env: {...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_INDEX_FILE: join(root, 'lin-index')}}); if (r.status !== 0) throw new Error(`git ${a[0]}: ${r.stderr}`); return r.stdout.trim(); };
+    const ORIGIN = lead => `# Change ledger · change ${lead[0]}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${lead[0]}\naction: change.propose\nroute: meaning written\ndate: 2026-12-01\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: origin\nidea: ${lead[1]}\nitem: none\n\n## Planning only\nnone\n`;
+    const put = (ref, change, idea) => { const f = join(root, `ledger-${change}.md`); writeFileSync(f, ORIGIN([change, idea])); const blob = gi('hash-object', '-w', f); try { rmSync(join(root, 'lin-index'), {force: true}); } catch { /* none */ }
+      gi('update-index', '--add', '--cacheinfo', `100644,${blob},openspec/changes/${change}/ledger.md`); const tree = gi('write-tree'), c = gi('commit-tree', tree, '-m', 'archived'); gi('update-ref', ref, c); rmSync(join(root, 'lin-index'), {force: true}); };
+    put('refs/heads/archive/change/lin1', 'lin1', 'lin'); put('refs/heads/archive/change/unrelated1', 'unrelated1', 'elsewhere');
+    const AL = await import(pathToFileURL(join(K, 'bin/lib/action-admission.mjs')).href), lin = AL.lineageOf(repo, 'idea lin');
+    expect(p, lin.names.includes('change lin1') && !lin.names.includes('change unrelated1') && AL.lineageOf(repo, 'change lin1').idea === 'lin', `the idea's lineage holds its archived change: ${JSON.stringify(lin)}`);
+    // the caller's workspace is titled for the archived change: no missing-option and no handoff-refused
+    { const d = h.data(); d.workspaces.push({workspaceId: 'wks_lin1', project: 'primary', name: 'change lin1', isolation: 'local', cwd: repo}); writeFileSync(join(root, 'paseo', 'data.json'), JSON.stringify(d));
+      writeFileSync(join(root, '.paseo', 'agents', 'x', 'caller.json'), JSON.stringify({id: 'caller', cwd: repo, workspaceId: 'wks_lin1', archivedAt: null})); }
+    mkdirSync(A.requestDir('caller', env), {recursive: true}); writeFileSync(join(A.requestDir('caller', env), 'ready'), 'x');
+    const callLin = () => { try { return {ok: AC.start({action: 'idea.intent', slug: 'lin', owner: 'take idea lin', cwd: repo, env, me: {adapter: 'paseo', reference: 'caller', file: null}})}; } catch (e) { return {err: e.message}; } };
+    const l1 = callLin();
+    expect(p, !l1.err && !l1.ok?.handoff && !/missing-option|handoff-refused/.test(l1.ok?.output ?? '') && A.pendingRequests('caller', env).at(-1)?.state?.label?.target === 'idea lin', `the archived change's planner continues in place: ${JSON.stringify(l1).slice(0, 400)} ${JSON.stringify(A.pendingRequests('caller', env).at(-1)?.state?.label)}`);
+    // a session of an unrelated change is still handed off as before (it needs the owner's message file)
+    { const d = h.data(); d.workspaces.push({workspaceId: 'wks_unr', project: 'primary', name: 'change unrelated1', isolation: 'local', cwd: repo}); writeFileSync(join(root, 'paseo', 'data.json'), JSON.stringify(d));
+      writeFileSync(join(root, '.paseo', 'agents', 'x', 'caller3.json'), JSON.stringify({id: 'caller3', cwd: repo, workspaceId: 'wks_unr', archivedAt: null})); }
+    const un = (() => { try { return {ok: AC.start({action: 'idea.intent', slug: 'lin2', owner: 'take idea lin2', cwd: repo, env: {...env, PASEO_AGENT_ID: 'caller3'}, me: {adapter: 'paseo', reference: 'caller3', file: null}})}; } catch (e) { return {err: e.message}; } })();
+    expect(p, /^missing-option \(retry-safe\)/.test(un.err ?? ''), `an unrelated change's session is handed off as before: ${JSON.stringify(un).slice(0, 300)}`);
+    // the planner lookup that finds this session itself ends in place, not in an overlap refusal
+    const same = (() => { try { return AC.handOff({action: 'idea.intent', target: 'idea lin2', me: {adapter: 'paseo', reference: 'caller3'}, env: {...env, PASEO_AGENT_ID: 'caller3'}, cwd: repo, primary: repo, lin: AL.lineageOf(repo, 'idea lin2'), words: 'take idea lin2', ownerMessageFile: omsg, launch: {startRun: () => ({r: {result: 'exists', reference: 'caller3'}})}}); } catch (e) { return e.message; } })();
+    const other = (() => { try { return AC.handOff({action: 'idea.intent', target: 'idea lin2', me: {adapter: 'paseo', reference: 'caller3'}, env: {...env, PASEO_AGENT_ID: 'caller3'}, cwd: repo, primary: repo, lin: AL.lineageOf(repo, 'idea lin2'), words: 'take idea lin2', ownerMessageFile: omsg, launch: {startRun: () => ({r: {result: 'exists', reference: 'someone-else'}})}}); } catch (e) { return e.message; } })();
+    expect(p, same === null && /^handoff-refused \(stop\)/.test(String(other)), `exists naming itself continues in place, naming another is refused: ${JSON.stringify(same)} / ${String(other).slice(0, 200)}`); }
   // 3.7b Review Finding 6: the unlabelled caller cannot close the planner it handed off to without the owner's words
   const cl1 = S.doClose([pid], {env, cwd: repo});
   expect(p, cl1.result === 'refused' && /^not-closable \(owner-action\)/.test(String(cl1.problems?.[0] ?? '')) && !h.data().agents[pid].archived, `close without the owner's words: ${JSON.stringify(cl1).slice(0, 300)}`);

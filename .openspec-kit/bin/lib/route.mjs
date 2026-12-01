@@ -69,11 +69,11 @@ function newEntries(text, before) {
 // research.execute entries for the same idea are accepted.
 // also: other sessions whose drafts the route commits as its own (K2 D9 item 3: change.complete's worker takes the drafts of
 // the change's planner sessions, open, replaced or closed).
-export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = []}) {
+export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = [], forChange = null}) {
   const ours = s => s === me || also.includes(s);
   const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
   const {drafts} = listDrafts({repo, remote});
-  const mine = [], others = [], researchPath = `ideas/${slug}/research.md`;
+  const mine = [], others = [], warnings = [], researchPath = `ideas/${slug}/research.md`;
   if (folded && !drafts.some(d => d.path === researchPath && realpathSync(d.checkout) === realpathSync(repo))) drafts.push({kind: 'idea', path: researchPath, checkout: repo, committed: 'changed'});
   for (const d of drafts) {
     if (realpathSync(d.checkout) !== realpathSync(repo)) { others.push(d); continue; }
@@ -82,11 +82,15 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text, ...(folded && d.path === researchPath ? {text: folded.text, original: text} : {})}); continue; }
     const m = text.match(DRAFT_LINE), first = d.committed === 'new' ? (() => { try { return parseRecord(text).entries[0] ?? null; } catch { return null; } })() : null;
     const workers = folded && first && get(first, 'action') === 'research.execute' && get(first, 'idea') === slug;
+    // task 2.4: change.complete also commits every follow-up draft that names the change as its origin or its destination, whichever session wrote it
+    const names = forChange && d.kind === 'follow-up' && (new RegExp(`^change: ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text) || new RegExp(`^for: change ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text));
     if (workers || (d.committed === 'changed' ? ours(m?.[2]) : ours(get(parseRecord(text).entries[0] ?? {header: []}, 'session')))) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
+    else if (names) mine.push({...d, abs, text, draftOf: m?.[1] ?? null, extra: true});
     else others.push(d);
   }
   const [kind, name] = label.target.split(' '), files = [];
   for (const d of mine) {
+   try {
     const body = d.draftOf ? d.text.replace(DRAFT_LINE, '') : d.text;
     let rec; try { rec = parseRecord(body); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${d.path}: ${e.message}. Nothing was committed.`); }
     // task 3.4's live run: an entry whose body holds another entry's header (a missing `---` line) parses as one entry and validates
@@ -117,8 +121,12 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     const after = serializeRecord(rec);
     const fresh = newEntries(after, before);
     files.push({path: d.path, abs: d.abs, original: d.original ?? d.text, after, added: fresh.map(e => `${get(e, 'record')}/${get(e, 'kind')}`), entries: fresh.map(e => ({kind: `${get(e, 'record')}/${get(e, 'kind')}`, outcome: get(e, 'outcome') ?? null, text: serializeEntry(e)}))});
+   } catch (e) {
+    if (!d.extra || !e.refusal) throw e;
+    warnings.push({id: d.path.replace(/^follow-ups\//, '').replace(/\.md$/, ''), reason: String(e.message).replace(/ Nothing was committed\.?$/, '')});
+   }
   }
-  return {files, others, tip: ideas?.tip ?? null};
+  return {files, others, tip: ideas?.tip ?? null, warnings};
 }
 
 // Step 7: the message of schema §7.

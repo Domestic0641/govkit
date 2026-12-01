@@ -7,7 +7,7 @@ import {withContract, contractBlock} from './lib/contract.mjs';
 import {git, branchTip, defaultRef} from './lib/git-store.mjs';
 import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
 import {labelText} from './lib/label.mjs';
-import {loadRoles, adapterSetting} from './lib/model-roles.mjs';
+import {loadRoles, adapterSetting, KEYS as ROLE_KEYS} from './lib/model-roles.mjs';
 import {dirname as dirOf, join as joinPath} from 'node:path';
 import {fileURLToPath as toPath} from 'node:url';
 
@@ -16,7 +16,7 @@ const NAME = process.env.OSGK_COMMAND ? `osgk ${process.env.OSGK_COMMAND}` : 'no
 export const START_USAGE = `${NAME} start --profile <profile> ( --target "<change <name> | idea <slug>>" --action <action id> | --title "<short title>" )
     [--model <provider/id> --thinking <level> --pair-source <plan|orchestration|owner>] [--tier <tier>] [--escalation-approval "<owner's words>"]
     [--approval "<owner's words>" | --covered-by "<owner act>"] [--place <path>] [--task-file <file> --task-by <owner|agent>]
-    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--restart-reason "<text>"] [--wait] [--ceiling <minutes>] [--json]`;
+    [--replaces <reference>] [--fresh-for "<ledger> #<n>"] [--direction "route <commit> | follow-up <id>"] [--unit <name>] [--reason "<text>"] [--restart-reason "<text>"] [--key <review key>] [--wait] [--ceiling <minutes>] [--json]`;
 const USAGE = `usage: ${NAME} read [<reference>] [--json] | find ["<idea <slug> | change <name>>"] [--repo <path>] [--json]
    or: ${START_USAGE}
    or: ${NAME} send <reference> ( --text-file <file> --by <owner|agent> | --target "<target>" --action <action id> ) [--wait] [--json]
@@ -254,7 +254,9 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd(), owner
   const repoTop = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? null;
   const loaded = loadRoles({kit: KIT_ROOT, repo: repoTop, change: target?.startsWith('change ') ? target.slice(7) : null, env});
   const tier = o.tier ?? 'default';
-  const rolePair = o.profile && ALL_PROFILES.includes(o.profile) ? resolvePair(loaded, roleFor(loaded, o.profile), tier) : null;
+  // task 7.1 of change kit-breaking-defect-fixes: a reviewer may be started with the review key of its kind, so that the pair configured for that key (a change's own layer too) resolves
+  if (o.key !== undefined && (!ROLE_KEYS.includes(o.key) || o.profile !== 'reviewer')) add('bad-option', `--key is one of ${ROLE_KEYS.join(', ')}, and only for a reviewer`);
+  const rolePair = o.profile && ALL_PROFILES.includes(o.profile) ? resolvePair(loaded, roleFor(loaded, o.key !== undefined && ROLE_KEYS.includes(o.key) && o.profile === 'reviewer' ? o.key : o.profile), tier) : null;
   let pair = null, pairSource = null;
   if (!!o.model !== !!o.thinking) add('missing-option', '--model and --thinking go together');
   else if (o.model) {

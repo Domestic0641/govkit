@@ -32,6 +32,7 @@ scope: what is in, and what is out.
 real-use-scenario: how the result will be shown to work in real use.
 depends-on: earlier items it really needs, or none. Why it comes here.
 key-research-findings: the findings that bear on this item, with references to the research entries. Every item has at least one; if none exist, research is incomplete.
+done-items: the intent's done items this item delivers, by number; plan readiness for its change asks only for these. Omit it to require all.
 decisions: the paths chosen for this item and why.
 open-questions: remaining planning questions or options still to be settled at this item's propose step, or none.
 dropped: only when the owner has dropped the item through a governed update: when, and why. Otherwise omit the line.

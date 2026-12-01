@@ -22,5 +22,5 @@ schema: spec-driven
 rules:
   tasks:
     - >-
-      Follow .openspec-kit/standards/planning-and-exploration.md section
-      "Structure delivery tasks" when writing the task ledger.
+      Size, order and group tasks as rule work.task-size says
+      (./osgk rule work.task-size).

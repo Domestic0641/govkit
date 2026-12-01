@@ -876,17 +876,17 @@ section(13, 'ledger query: target resolution, both ledgers, --at, the order rule
   const bl = {task: '2.1', step: 's', of: 'none', safety: 'no', stop: 'none'};
   t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
   t1 = cl(t1, 'blocker', {...c, date: '2026-01-03', action: 'change.execute', props: bl});
-  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'blocker 5', round: '2 of the current count; stopped at the limit: yes', coverage: 'effectively new', reach: 'none'}});
-  t1 = cl(t1, 'review', {...c, date: '2026-01-05', action: 'review.delivery', props: {'execution-approved': null, of: 'entry 6'}, sections: {Lines: rlines(3)}});
+  t1 = cl(t1, 'review disposition', {...c, date: '2026-01-04', action: 'review.dispose', route: 'rework', props: {of: 'blocker 5', round: '2 of the current count; stopped at the limit: yes', coverage: 'effectively new', reach: 'none'}});
+  t1 = cl(t1, 'review', {...c, date: '2026-01-03', action: 'review.delivery', props: {'execution-approved': null, of: 'entry 6'}, sections: {Lines: rlines(3)}});
   t1 = cl(t1, 'acceptance', {...c, date: '2026-01-06', action: 'change.complete', props: {of: 'entry 7', approved: 'yes', realized: 'not asked'}, sections: {Accepted: '1. Done item one: accepted on evidence 3.'}});
   const B = atTime('2026-01-10T10:00:00Z', () => commitFile(repo, P1, t1, 'c1 ledger, entries 4 to 8'));
   git(repo, ['switch', '-q', 'main']);
   // ---- idea ledgers on the ideas branch: bar (named by c1's origin), solo, empty; two more for the name rules
   let bar = il(null, 'review', {idea: 'bar', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(1)}});
-  bar = il(bar, 'review disposition', {idea: 'bar', date: '2026-01-04', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '7 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  bar = il(bar, 'review disposition', {idea: 'bar', date: '2026-01-04', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '7 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
   let solo = il(null, 'review', {idea: 'solo', date: '2026-01-02', action: 'idea.review', props: {of: 'idea › intent v1'}, sections: {Lines: rlines(4)}});
-  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
-  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'resume', props: {of: 'entry 1', round: '2 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '1 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
+  solo = il(solo, 'review disposition', {idea: 'solo', date: '2026-01-03', action: 'review.dispose', route: 'rework', props: {of: 'entry 1', round: '2 of the current count; stopped at the limit: no', coverage: 'bounded', reach: 'none'}});
   const empty = il(null, 'disposition', {idea: 'empty', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
   const dupIdea = il(null, 'disposition', {idea: 'dup', date: '2026-01-02', action: 'idea.close', props: {outcome: 'withdrawn', target: 'none'}});
   for (const [n, t] of [['bar', bar], ['solo', solo], ['empty', empty], ['dup', dupIdea]]) w(repo, `ideas/${n}/ledger.md`, t);

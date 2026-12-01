@@ -18,6 +18,7 @@ import {tmpdir} from 'node:os';
 import * as O from './openspec.mjs';
 import {integratedTree} from './integrated-tree.mjs';
 import {runCheck, practiceCheck} from './integration-check.mjs';
+import {runCheckBackground} from './check-background.mjs';
 import * as Store from './practice-store.mjs';
 
 const folderOf = (wt, name) => join(wt, 'openspec', 'changes', name);
@@ -279,15 +280,15 @@ export function restoreSpecs(repo, {change, sourceRef, practice, env = process.e
 // normalizeSpecEof, preservedEvidence, env, readWait}. With `gate`, after every other check passes, integration-check runs
 // on the default merged with the change (integratedTree; no commit any ref names) and its record is the result's
 // integrationCheck. With `save`, the result goes to the practice store (a failing one clears it).
-export async function rehearse({repo, name, defaultCommit, gate = false, save = false, normalizeSpecEof = false, preservedEvidence = [], env = process.env, readWait} = {}) {
-  const out = await rehearseInner({repo, name, defaultCommit, gate, normalizeSpecEof, preservedEvidence, env, readWait});
+export async function rehearse({repo, name, defaultCommit, gate = false, save = false, background = false, normalizeSpecEof = false, preservedEvidence = [], env = process.env, readWait} = {}) {
+  const out = await rehearseInner({repo, name, defaultCommit, gate, background, normalizeSpecEof, preservedEvidence, env, readWait});
   if (save && NAME.test(name ?? '')) {
     const keep = out.status === 'passed' && gate;
     out.saved = keep ? Store.save(repo, name, 'practice', {...out, ledger: `openspec/changes/${name}/ledger.md`}) : (Store.clear(repo, name, 'practice'), null);
   }
   return out;
 }
-async function rehearseInner({repo, name: change, defaultCommit, gate, normalizeSpecEof, preservedEvidence, env, readWait}) {
+async function rehearseInner({repo, name: change, defaultCommit, gate, background, normalizeSpecEof, preservedEvidence, env, readWait}) {
   let temp;
   try {
     if (!NAME.test(change ?? '')) throw new Error('Expected an active change identity.');
@@ -377,7 +378,8 @@ async function rehearseInner({repo, name: change, defaultCommit, gate, normalize
     if (gate && output.status === 'passed') {
       const it = integratedTree(repo, {defaultCommit: targetCommit, tree: archivedTree, parent: commit});
       if (!it.ok) return {...output, status: 'merge-conflict', paths: it.conflicts, detail: it.detail};
-      const r = await runCheck({repo, tree: it.tree, defaultCommit: targetCommit, env, readWait});
+      const r = background ? await runCheckBackground({repo, name: change, tree: it.tree, defaultCommit: targetCommit, env, readWait}) : await runCheck({repo, tree: it.tree, defaultCommit: targetCommit, env, readWait});
+      if (r.status === 'running') return {...output, status: 'check-running', integrationCheck: {status: 'running', log: r.log, treeId: r.treeId, record: r}};
       output.integrationCheck = {...practiceCheck(repo, r, change), record: r};
       if (r.status !== 'pass' && r.status !== 'none-declared') Object.assign(output, {status: 'integration-check-failed', paths: [], detail: {integrationCheck: r}});
     }

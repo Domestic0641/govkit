@@ -56,7 +56,7 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     const n = DP.readDispatch(name, env).dispatches.length + 1, packetFile = join(dir, `packet-${n}.md`);
     writeFileSync(packetFile, pk.text, {mode: 0o600});
     const snap = DP.snapshot(wt);
-    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent',
+    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent', '--key', d.action === 'review.delivery' ? 'stage-1-change-review' : 'stage-1-plan-review',
       ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', d.action === 'review.delivery' ? `review.delivery entered for change ${name}, step read-delivery (review.isolation)` : `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
     const {r} = start(args, {env, cwd: wt});
     const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, round, reasons: d.reasons, packet: packetFile, snapshot: snap,

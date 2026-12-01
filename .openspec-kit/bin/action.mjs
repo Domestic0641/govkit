@@ -28,7 +28,7 @@ import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, quali
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
-import {runStep, archiveState, prepareArchivedBlocked, acceptedYes} from './lib/complete-steps.mjs';
+import {runStep, archiveState, prepareArchivedBlocked, acceptedYes, blockerCheck} from './lib/complete-steps.mjs';
 import {archivedRoute, notAcceptedCheck, completionDefault, isCompletionCommit, draftedCompletion, plannerRefs} from './lib/complete-route.mjs';
 import {admitDispose, disposeBlock, disposeCheck, openLines, recordContinue, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
@@ -43,6 +43,7 @@ import {approvalCommit} from './lib/chain.mjs';
 import {contextOf, contextLedgers} from './lib/action-admission.mjs';
 import {packetOf, unitFile, planUnits, unitReports, fold} from './lib/research-units.mjs';
 import {readAt, git, draftPaths, revParse} from './lib/git-store.mjs';
+import {spawnSync} from 'node:child_process';
 import {sameButDirection} from './lib/execution-direction.mjs';
 import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
@@ -227,6 +228,8 @@ export function handOff({action, target, me, env, cwd, primary, lin, words, owne
   const {r} = launch.startRun(['--profile', 'planner', '--target', target, '--action', action, '--task-file', resolve(cwd, ownerMessageFile), '--task-by', 'owner',
     '--covered-by', `${action} entered for ${target}`], {env, cwd, ownerDirection: direction});
   if (r.result === 'uncertain') throw new Refusal(`launch-uncertain (stop): the planner session for ${target} may have started (marker ${r.marker ?? 'none'}, reference ${r.reference ?? 'unknown'}): ${r.detail ?? ''}. Do not retry: check it with osgk session read ${r.reference ?? '<reference>'}; a later start finds it through the planner lookup. Nothing was written here.`);
+  // a session that is already the target's planner (its own commits name the target) continues in place: no second planner, no overlap with itself
+  if (r.result === 'exists' && r.reference && r.reference === me.reference) return null;
   if (r.result !== 'started') throw new Refusal([`handoff-refused (stop): the planner session for ${target} was not started (${r.result}). ${retry}`,
     ...(r.problems ?? []).map(x => typeof x === 'string' ? x : `${x.code} (${recoveryOf(x.code)}): ${x.fix}`), ...(r.result === 'exists' ? [`${target} already has a planner session: ${r.reference}`] : [])].join('\n'));
   return {output: `handed on: ${action} for ${target} continues in planner session ${r.reference} (${r.name}) in workspace ${target} (${r.workspace}), on ${r.pair}. Your turn ends: tell the owner, and do not start it here.`, handoff: r, label: null};
@@ -336,6 +339,18 @@ export function tasksDoneCheck(wt, name, sessions = []) {
   if (missing.length) return `rework-lines-open (retry-safe): the rework line${missing.length === 1 ? '' : 's'} ${missing.join('; ')} ${missing.length === 1 ? 'has' : 'have'} no later evidence entry whose source names the disposition entry and the line, with the task whose delivered output the line concerns and its Verification. Record one for each, then take the route again. Nothing was committed.`;
   return null;
 }
+// tasks done makes a trial merge of the qualified default into the delivery (git merge-tree --write-tree): it changes no ref and no file,
+// so a clash with another change's history shows now and not at completion. A conflict refuses with the conflicting paths; any other
+// result (clean, or a git that cannot say) continues as before. The branch is never merged.
+export function defaultConflictCheck(wt, defaultRef) {
+  if (!defaultRef) return null;
+  const r = spawnSync('git', ['-C', wt, 'merge-tree', '--write-tree', '--name-only', defaultRef, 'HEAD'], {encoding: 'utf8'});
+  if (r.status !== 1) return null;
+  const lines = String(r.stdout).split('\n'), paths = [];
+  for (const l of lines.slice(1)) { if (!l.trim()) break; paths.push(l.trim()); }
+  if (!paths.length) return null;
+  return `default-conflict (blocked): a trial merge of ${defaultRef} into this delivery conflicts in ${paths.join(', ')}. Nothing was committed and no ref moved; the branch was not merged. Take the blocked route and name these paths in the blocker entry: the resolution follows rule recovery.mechanical-resolution.`;
+}
 // Execute escalation 4: blocked needs a drafted blocker entry (kind evidence, outcome blocked or partly done) not in HEAD,
 // in the change ledger or a unit file.
 export function blockedCheck(wt, name) {
@@ -401,8 +416,10 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const ad = done ? admitComplete({place, name, env}) : admitChange({place, action, name, env});
   if (!ad.ok) throw new Refusal(ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.'));
   const exec = action === 'change.execute', afterArchive = done && !archiveState(ad.wt, name).active;   // C6 D1: the blocked route after archive-change
+  if (exec && r.name === 'tasks done') { const dcc = defaultConflictCheck(ad.wt, qualifiedDefault(place.primary).ref); if (dcc) throw new Refusal(dcc); }
   if (exec && r.name === 'tasks done') { const td = tasksDoneCheck(ad.wt, name, (() => { try { return find(target).sessions ?? []; } catch { return []; } })()) ?? followUpCheck({repo: place.primary, wt: ad.wt, name}); if (td) throw new Refusal(td); }
   if (exec && r.name === 'blocked') { const bc = blockedCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
+  if (done && r.name === 'blocked') { const bc = blockerCheck(ad.wt, name); if (bc) throw new Refusal(bc); }
   // C6 D6: review.dispose's routes: the disposition, the reach and the round; rework's execution approval; resume's raising action;
   // execution-stop before a route to the plan or earlier
   const ds = action === 'review.dispose' ? disposeRoute({doc, r, name, target, place, wt: ad.wt, state, me, find, env, launch, cont}) : null;

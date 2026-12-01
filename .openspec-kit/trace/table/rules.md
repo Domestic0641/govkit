@@ -132,6 +132,7 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | "The owner's yes at `change.complete`'s acceptance covers the launch of the completion worker." | Restores v1, where the completion approval is the launch provenance; the separate launch yes v1 asked under its launch approval setting is gone with that setting (design D11) | change `non-github-local-integration` (roadmap item K2) design D9, audit rows 13; owner, 2026-11-26 (completion in a fresh worker as in v1, shape B; the simple-change exception dropped: "agre and approve") |
 | "Entering an action, or approving a route into one, never covers such a session, except the hand-off's planner session, which is that action's own session ("The hand-off")." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "Under Paseo, an unlabelled session whose workspace is not titled for the target or its lineage, in the target's project, does not label itself when it enters a planner action." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
+| "A target's lineage includes the changes its idea produced: a planner session of such a change, archived or not, that enters an action of the idea is the idea's planner and continues in place, with no hand-off and no overlap refusal." | A planner moving from its finished change to the change's idea is the same lineage, not an overlap | change `kit-breaking-defect-fixes`, design decision 5 (task 5.1) |
 | "After admission and the planner lookup, the action command starts the target's planner session in the target's workspace, with the owner's message as its task (`--owner-message-file`, a file the session writes under `~/.cache/osgk/handoff/`) and the owner's words as its label's direction; the calling session is its starter, stores nothing, prints one line, and its turn ends." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "A return with no target from that planner is refused `return-target-needed`." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
 | "A refused launch prints its cause and fix and tells the owner to retry the same message; no packet is printed." | The hand-off (D10, amendments 5 and 6) | change `non-github-local-integration` (roadmap item K2) design D10 and its 3.7r2 amendments; owner, 2026-11-26 (a hand-opened session hands planner work to the target's own planner session) |
@@ -649,7 +650,14 @@ Unchanged but for words put back from before M1 (the `restored` rows), and `past
 | 2.3–6.1 | rule · kept |  |  |
 | 6.2 | rule · restored | Words put back from before M1: "A change-local correction corrects only the change's own surfaces and keeps its origin.". | finding R2-31 of the independent reading (session 2) |
 | 7.1 | rule · restored | Words put back from before M1: "when there is one". | finding R2-30 of the independent reading (session 2) |
-| 7.2–16.2 | rule · kept |  |  |
+| 7.2–15.4 | rule · kept |  |  |
+| 15.5 | rule · shortened | The sentence is whole, with the command's counting added after "starts a new count": the count opens at the first review of the delivery without a line in the disposition entry. | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
+| 16.1–16.2 | rule · kept |  |  |
+
+| New text | Why | Source |
+|---|---|---|
+| "without any line in the disposition entry: the command counts from it" | The count opens at the first review of the delivery by itself, so the entry needs no `new count:` line for it | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
+| "A disposition taken by `blocked` or `resume` routes no correction and is not a round." | Only a disposition that routes a correction is a round | change `kit-breaking-defect-fixes`, design decision 1 (tasks 1.1 to 1.4) |
 
 ## recovery.mechanical-resolution
 

@@ -21,7 +21,8 @@ const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, mes
 // name when there is one (the lock and the lookup's name), idea, change}. An idea's lineage holds every change whose origin
 // entry, at the tip of change/<name>, names it. Reads; never throws on a missing branch or record.
 const originIdea = (repo, name) => {
-  const tip = git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}^{commit}`], {soft: true})?.trim();
+  // a finished change's branch is renamed archive/change/<name> by the cleanup: it is still the idea's change (task 5.1 of change kit-breaking-defect-fixes)
+  const tip = git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/change/${name}^{commit}`], {soft: true})?.trim() || git(repo, ['rev-parse', '--verify', '--quiet', `refs/heads/archive/change/${name}^{commit}`], {soft: true})?.trim();
   // after the archive (C6 D1) the ledger is in the change's one archived folder
   const archived = () => (git(repo, ['ls-tree', '-d', '--name-only', tip, 'openspec/changes/archive/'], {soft: true}) ?? '').split('\n').filter(p => p.endsWith(`-${name}`) && /\/\d{4}-\d{2}-\d{2}-/.test(p));
   const text = tip ? readAt(repo, tip, `openspec/changes/${name}/ledger.md`) ?? (a => a.length === 1 ? readAt(repo, tip, `${a[0]}/ledger.md`) : null)(archived()) : null;
@@ -37,7 +38,8 @@ export function lineageOf(repo, target) {
       const idea = originIdea(repo, m[2]);
       return {names: idea ? [t, `idea ${idea}`] : [t], key: idea ? `idea ${idea}` : t, idea, change: m[2]};
     }
-    const changes = (git(repo, ['for-each-ref', '--format=%(refname:lstrip=3)', 'refs/heads/change/'], {soft: true}) ?? '').split('\n').filter(Boolean).filter(n => originIdea(repo, n) === m[2]);
+    const names = ref => (git(repo, ['for-each-ref', `--format=%(refname:lstrip=${ref.split("/").length})`, `${ref}/`], {soft: true}) ?? '').split('\n').filter(Boolean);
+    const changes = [...new Set([...names('refs/heads/change'), ...names('refs/heads/archive/change')])].filter(n => originIdea(repo, n) === m[2]);
     return {names: [t, ...changes.map(n => `change ${n}`)], key: t, idea: m[2], change: null};
   } catch { return {names: [t], key: t, idea: m[1] === 'idea' ? m[2] : null, change: m[1] === 'change' ? m[2] : null}; }
 }

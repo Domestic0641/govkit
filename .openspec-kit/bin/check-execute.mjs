@@ -805,6 +805,28 @@ await group(20, "route commits are the change's own: another change's route comm
   return p;
 });
 
+// Group 21 (task 4.1 of change kit-breaking-defect-fixes): tasks done makes a trial merge of the qualified default into the delivery, so a clash shows before the delivery review.
+await group(21, 'tasks done: a trial merge of the default refuses default-conflict with the paths and moves nothing; an unrelated default change passes it', async () => {
+  const p = [], XE = await imp('bin/lib/execute.mjs');
+  const go = (fx, s) => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: fx.wt, env: s.env, me: s.me, find: none, launch: {doReturn: () => ({result: 'delivered', reference: 'x'}), startRun: () => ({r: {result: 'refused', problems: []}})}}); } catch (e) { return {error: e.message}; } };
+  const ready = fx => { const s = session(fx, {label: EX, profile: 'planner'}); const r = startExec(fx, s); if (r.error) p.push(`start: ${r.error}`); else readAll(s, 'change.execute'); return s; };
+  const onDefault = (fx, file, text) => { const cur = G(fx.repo, ['rev-parse', '--abbrev-ref', 'HEAD']).trim(); writeFileSync(join(fx.repo, file), text); G(fx.repo, ['add', file]); G(fx.repo, ['commit', '-qm', `default: ${file}`]); return cur; };
+  // (a) both sides changed the same file
+  let fx = scratchExecution(), s = ready(fx);
+  writeFileSync(join(fx.wt, 'clash.txt'), 'branch side\n'); G(fx.wt, ['add', 'clash.txt']); G(fx.wt, ['commit', '-qm', 'branch: clash.txt']);
+  onDefault(fx, 'clash.txt', 'default side\n');
+  const tip = G(fx.wt, ['rev-parse', 'HEAD']).trim(), log = G(fx.wt, ['log', '--format=%H']), refs = G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']);
+  let r = go(fx, s);
+  expect(p, /^default-conflict \(blocked\):/.test(r.error ?? '') && /clash\.txt/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip && G(fx.wt, ['log', '--format=%H']) === log && G(fx.repo, ['for-each-ref', '--format=%(refname) %(objectname)']) === refs, `a clash with the default: ${r.error ?? r.output}`);
+  // (b) the default changed an unrelated file: the trial merge is clean, and the file is not in the delivery's scope check
+  fx = scratchExecution(); s = ready(fx); onDefault(fx, 'unrelated.txt', 'other change\n');
+  r = go(fx, s);
+  expect(p, !/default-conflict/.test(r.error ?? '') && /^tasks-open/.test(r.error ?? ''), `an unrelated default change passes the trial merge: ${r.error ?? r.output}`);
+  const sc = XE.scopeCheck({wt: fx.wt, name: fx.name});
+  expect(p, !sc || !/unrelated\.txt/.test(sc), `scopeCheck names the default's file: ${sc}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

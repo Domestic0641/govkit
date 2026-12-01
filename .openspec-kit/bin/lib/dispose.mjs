@@ -6,10 +6,10 @@ import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, readAt} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
-import {resolveTarget, readLedgers, compare, ledgerQuery, renderResult} from './ledger.mjs';
+import {resolveTarget, readLedgers, compare, ledgerQuery, renderResult, countedDispositions} from './ledger.mjs';
 import {listFollowUps} from './follow-ups.mjs';
 import {qualifiedDefault} from './action-start.mjs';
-import {readEntries, currentBranch, ownerMessages, quotes} from './session-adapter.mjs';
+import {readEntries, currentBranch, ownerMessages, quotes, quotesOrIsWhole} from './session-adapter.mjs';
 // the default ref the ledgers are read against: the one given, else the qualified default (a missing remote HEAD is no refusal)
 const withDefault = (repo, opts) => opts.defaultRef ? opts : {...opts, defaultRef: qualifiedDefault(repo).ref};
 
@@ -113,9 +113,11 @@ export function draftedDisposition(text, committed) {
 const filled = v => { const t = String(v ?? '').trim(); return t && !/^<.*>$/.test(t) && !/ \| /.test(t); };
 
 // C7a D1: the owner's words must come from the owner. The bound for `--continue` is the tool result of the last bash call that ran
-// review.dispose with --route and whose result begins with the round-limit refusal; a later result that only mentions the code
-// (a card, a ledger read, a `session read`, the continue-unverified refusal) does not move it. (The refusal comes only from the
-// route of the session's own target, which the label check guarantees, so no further match on the change name is needed.)
+// review.dispose with --route and whose result begins with the round-limit refusal, or, when the record holds no such refusal, the
+// tool result of the last bash call that ran review.dispose without --route (the action start, which presents the stop); the later
+// of the two wins. A later result that only mentions the code (a card, a ledger read, a `session read`, the continue-unverified
+// refusal) does not move it. (The refusal comes only from the route of the session's own target, which the label check guarantees,
+// so no further match on the change name is needed.)
 const LIMIT_CODE = 'round-limit (owner-action)';
 export function roundLimitBound(file) {
   let entries; try { entries = currentBranch(readEntries(file)); } catch { return null; }
@@ -126,19 +128,20 @@ export function roundLimitBound(file) {
     if (m?.role === 'assistant') { for (const c of Array.isArray(m.content) ? m.content : []) if (c?.type === 'toolCall' && c.name === 'bash' && c.id) calls.set(c.id, String(c.arguments?.command ?? '')); }
     else if (m?.role === 'toolResult' && calls.has(m.toolCallId)) {
       const cmd = calls.get(m.toolCallId), text = (Array.isArray(m.content) ? m.content.map(b => b?.text ?? '').join('') : String(m.content ?? '')).trimStart();
-      if (/review\.dispose/.test(cmd) && /--route/.test(cmd) && text.startsWith(LIMIT_CODE)) bound = m.toolCallId;
+      if (/review\.dispose/.test(cmd) && (/--route/.test(cmd) ? text.startsWith(LIMIT_CODE) : /\bosgk review\.dispose\b/.test(cmd))) bound = m.toolCallId;
     }
   }
   return bound;
 }
 // The --continue words, checked against the session record (D1). Returns null when they quote an owner message given after the
-// round-limit refusal, else the refusal. Where no record can be read, it is refused as unverifiable: nothing falls back to accepting.
+// round-limit refusal or, with no refusal, after the action start, or are the whole of such a message; else the refusal. Where no
+// record can be read, it is refused as unverifiable: nothing falls back to accepting.
 function continueVerified(record, words) {
   const file = record?.file ?? null;
   if (!file || ownerMessages({file}) === null) return refuse('continue-unverified', 'owner-action', `the --continue words cannot be checked: ${file ? `the session record ${file} cannot be read` : 'this session has no readable session record'}, so they are not accepted. Ask the owner whether to continue, in a message of their own; then take the route again with words quoted from it. Nothing was committed.`);
   const bound = roundLimitBound(file);
-  if (quotes(words, bound ? ownerMessages({file, after: bound}) : [])) return null;
-  return refuse('continue-unverified', 'owner-action', `the --continue words were not found in an owner message given after the round-limit refusal${bound ? '' : ' (this session\'s record holds no such refusal; take the route first)'}. They must quote the owner's own message, at least 12 characters. Ask the owner whether to continue, and pass words quoted from their answer. Nothing was committed.`);
+  if (bound && quotesOrIsWhole(words, ownerMessages({file, after: bound}))) return null;
+  return refuse('continue-unverified', 'owner-action', `the --continue words were not found in an owner message given after the round-limit refusal${bound ? '' : ' or the action start (this session\'s record holds neither)'}. They must quote the owner's own message (at least 12 characters), or be the whole of a short one. Ask the owner whether to continue, and pass words quoted from their answer. Nothing was committed.`);
 }
 // A `new count:` line opens a count only when the words it quotes are in an owner message of the session record (no bound: the
 // direction may have come earlier). No record, no quote, or a quote that matches nothing: the count runs on.
@@ -161,7 +164,7 @@ export function disposeCheck({repo, route, ledgerText, committedText, ol, contin
   const quoted = [...sectionLines(b, 'Owner direction').join('\n').matchAll(/["\u201C]([^"\u201D]+)["\u201D]/g)].map(x => x[1].trim()).filter(Boolean), auth = String(get(e, 'authority') ?? '');
   if (quoted.length && !quoted.some(q => auth.includes(q))) return refuse('authority-not-quoted', 'form', `the drafted review disposition entry ${numberOf(e)} quotes the owner's words in its Owner direction section, and its authority line does not carry them (the first quote is "${quoted[0]}"). Put at least one quoted string of that section in the authority line, as the owner said it. Nothing was committed.`);
   const opens = m && (!OWNER_KINDS.includes(m[1].toLowerCase()) || (/["“].+["”]/.test(m[2]) && /\bmessage\b/i.test(m[2]) && quotesOwner(record, m[2])));
-  const ds = [...ol.all.filter(x => x.kind === 'review disposition')].sort((a, c) => compare(repo, a, c));
+  const ds = countedDispositions(repo, ol.all);
   const prevRaw = ds.at(-1)?.header.round ?? '', prev = Number((/^\s*(\d+)/.exec(prevRaw) ?? [])[1] ?? 0);
   const expected = opens ? 1 : prev + 1, drafted = Number((/^\s*(\d+)/.exec(String(get(e, 'round'))) ?? [])[1] ?? NaN);
   if (drafted !== expected) return refuse('round-mismatch', 'form', `the drafted entry ${numberOf(e)} reads round ${get(e, 'round')}; ${opens ? `its Round section quotes owner direction that opens a new count (${m[1]}), so the round is 1` : `the previous review disposition's round is ${prev}${ds.length ? ` (entry ${ds.at(-1).number})` : ' (none)'}, so this one is ${expected}${m ? `; its "new count:" line opens no count: owner direction (${OWNER_KINDS.join(', ')}) is quoted with the message it came in` : ''}`}. Correct the entry and take the route again. Nothing was committed.`);
