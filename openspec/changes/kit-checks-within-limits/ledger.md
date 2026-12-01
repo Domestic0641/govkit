@@ -2236,3 +2236,66 @@ The check-all run was one pass on a loaded host.
 
 ## Verification
 pass: each command exited 0 on the staged delivery.
+
+---
+
+# 46 · review · review.delivery / pending
+
+entry: 46
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: delivery 883598baa against 47dff5ba2; entries 42–45
+purpose: bounded recheck of the merge and the five new budgets
+authority: Continue with the fix
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: merge and measure:1–5 budgets checked; delivery passes
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 43–45
+
+## Coverage and rigor
+Reviewed commit 883598baa; baseline 47dff5ba2 (passed by review 40). Bounded, as disposition 43 set: the only change outside the merge is five added budget entries in check-limits.json; the merge brings main's already-reviewed and archived work (change-measurement-report) and conflicted nothing. Verification rigor: a narrow, directly provable correction. Round 6 of the kit's count, continued by the owner's "Continue with the fix".
+reviewed commit: 883598baa
+
+## Isolation
+None: a correction round, reviewed in context by the planner session (rule review.isolation). This session did not execute the delivery; executor 384804f9 did.
+
+## Lines
+### read-delivery · the correction
+of: entries 44, 45
+- **Step and product**: read-delivery; diff 47dff5ba2..883598baa limited to the change's own files: only check-limits.json, +5 lines (measure:1–5), at 883598baa.
+- **Reference**: disposition 43's realization; task 4.2's budget method.
+- **Result**: pass. Budgets follow task 4.2's rounding from a measured run (entry 44). The static check passes here, rerun by this review ("test-rules: static check passed"). The full run passed at 351.6 s (entry 45), within the 360 s run budget.
+
+### review-delivery · the reworked budgets against task 4.2
+of: entries 44, 45
+- **Step and product**: review-delivery; check-limits.json at 883598baa.
+- **Reference**: task 4.2, the spec's per-unit budget requirement, disposition 43.
+- **Result**: pass. Every unit has a budget; check-all.mjs, check-map.json and the ratchet are unchanged since review 40; no test added or changed.
+
+### documents-match-plan · documents
+of: entries 25, 27
+- **Step and product**: documents-match-plan; no document changed by the correction.
+- **Reference**: drafts and tasks 5.1, 5.2.
+- **Result**: pass; unchanged since review 40.
+
+### outcome-evidenced · done item 5
+of: entries 26, 44, 45
+- **Step and product**: outcome-evidenced; done item 5 on the merged tree.
+- **Reference**: the intent's done item 5; acceptance 41.
+- **Result**: pass. The full run passes at 351.6 s on the merged tree, the same result the owner accepted (350.6 s). No sequence impact.
+
+### Incoming item · blocker 42
+of: blocker 42, disposition 43
+- applied: the merged tree now has budgets for every unit, and the full check runs and passes on it.
+
+## Limitations
+The full run was not repeated by this review; it is taken from entry 45 (one run on a loaded host, about 8 s under the run budget). The new measure files are not in check-map.json, so `--changed` runs every checker when they change: the safe fallback, noted not as a finding.
