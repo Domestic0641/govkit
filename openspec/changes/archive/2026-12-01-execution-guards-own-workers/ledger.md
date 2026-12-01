@@ -1308,3 +1308,82 @@ of: entries 25, 26
 
 ## Limitations
 The full pre-integration check is not run here; change.complete runs it. The review is not independent.
+
+---
+
+# 28 · acceptance · change.complete / pending
+
+entry: 28
+kind: acceptance
+record: change-ledger
+change: execution-guards-own-workers
+action: change.complete
+route: archived
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: review entry 27; entries 22, 25, 26; the intent's done items
+purpose: acceptance for the corrected delivery commit
+authority: owner: "Yes and waive further checks . They are too slow"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: accepted at 81f1f42fc; completion approved; remaining pre-integration check waived
+of: review 27; evidence 25, 26; earlier acceptance 22
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+1. Done 1: accepted on the evidence, as entry 22 records; rechecked by check-execute in entry 25 (20 groups, 0 problems).
+2. Done 2: accepted on the evidence, as entry 22 records; rechecked in entry 25.
+3. Done 3 (owner observes): accepted by the owner, as entry 22 records; the correction (a test fixture only) leaves the claim unchanged. Success measure 1 stays pending.
+4. Done 4: accepted on the evidence, as entry 22 records; rechecked in entry 25.
+The review's limitation as it wrote it: "The full pre-integration check is not run here; change.complete runs it. The review is not independent."
+
+## Delivery commit
+81f1f42fcc1ef990f8d06df4f6ca790115282bcc, passed by review entry 27.
+
+## Approval
+"Yes and waive further checks . They are too slow". The yes covers the archive, the one commit, local integration into main and cleanup; publication is not built, so nothing is pushed. The owner's waiver names this change and every check that remains in change.complete: the project's declared pre-integration check, on the tree before the archive and on the integrated tree, to be recorded `pre-integration check: waived` with each checked tree id and these words, never passed. Risk stated to the owner: a suite outside the four checkers run in entry 25 could fail on main undetected. Not waivable and still run: the practice archive and strict OpenSpec validation, which the kit never bypasses.
+
+## Realized
+not asked: the change is no sequence item.
+
+---
+
+# 29 · completion · change.complete / pending
+
+entry: 29
+kind: completion
+record: change-ledger
+change: execution-guards-own-workers
+action: change.complete
+route: archived
+date: 2026-12-01
+session: 6d591aa8-a49e-4790-8501-5b996735ef86
+source: the step outputs of change.complete for change execution-guards-own-workers
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 28
+base: d8ec6e49250dfd91f3a61df6d52c3da0e72079c0
+summary: change execution-guards-own-workers archived at openspec/changes/archive/2026-12-01-execution-guards-own-workers; pre-integration check: reused from 88de61d29c730229021a0835f2bfb3228ba8337b, on the integrated tree 88de61d29c730229021a0835f2bfb3228ba8337b (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change execution-guards-own-workers; branch change/execution-guards-own-workers; tip at entry d8ec6e49250dfd91f3a61df6d52c3da0e72079c0. Delivery commit accepted: 81f1f42fcc1ef990f8d06df4f6ca790115282bcc (review.delivery entry 27). Default tip read for the practice archive: 812544ba21e916a4204b23e88763b9cb509942cf; for the last pre-integration check: 812544ba21e916a4204b23e88763b9cb509942cf.
+
+## Practice archive and corrections
+Practice archive: passed at d8ec6e49250dfd91f3a61df6d52c3da0e72079c0 on the default 812544ba21e916a4204b23e88763b9cb509942cf; archive path openspec/changes/archive/2026-12-01-execution-guards-own-workers; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/execution-guards-own-workers/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-01-execution-guards-own-workers. Synchronized specs: none (the change has no spec deltas; specs updated: false); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (1 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 88de61d29c730229021a0835f2bfb3228ba8337b (default declaration: pass). Integrated tree 88de61d29c730229021a0835f2bfb3228ba8337b (checked tree 88de61d29c730229021a0835f2bfb3228ba8337b): pre-integration check: reused from 88de61d29c730229021a0835f2bfb3228ba8337b, on the integrated tree 88de61d29c730229021a0835f2bfb3228ba8337b (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 812544ba21e916a4204b23e88763b9cb509942cf; mode: publishing (publication policy balanced; remote is GitHub).
+
+## Success measures
+1. Success 1 (change-measurement-report delivers without an override): pending. Entry 6's read-only check showed its `tasks done` no longer stops at `unit-file-missing`; the real pass is read when change-measurement-report is executed after this integration.
+2. Success 2 (no later change is blocked by its idea's workers): pending. Confirmed only in real use, read when later changes run `tasks done` with idea research workers present.
+
+## Recovery
+Not applicable.
