@@ -5580,3 +5580,61 @@ Overruns in the parallel set follow host load on a shared host; no limit was rai
 
 ## Verification
 pass: each rework line's realization is present in entries 93, 96 and 97 and in ffe603d66; no product code was edited; no open item addressed here remains.
+
+---
+
+# 99 · review · review.delivery / pending
+
+entry: 99
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the delivery at 7d6713106 against the reviewed delivery cd047eb50: group 13 (tasks 13.1 to 13.9), entries 82 to 98
+purpose: bounded in-context review of the correction that disposition 78 planned and dispositions 92 and 95 completed
+authority: none needed
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: bounded recheck: group 13 delivers every disposition-78 correction; hermetic checkers hold; whole run accepted by the owner; no open line
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+of: entries 82-98
+
+## Coverage and rigor
+Reviewed the delivery commit 7d6713106 against the review baseline cd047eb50, the delivery that review 77 reviewed. Coverage bounded, as disposition 95 set it: this is a correction of a reviewed delivery, and the owner did not approve the plan it delivers as effectively new (entry 79 kept the meaning). Scope: the 18 kit files changed since cd047eb50 and the proof that depends on them; earlier proof is reused where no changed surface touches it. Rigor Focused, unchanged: kit-internal code and wording, reversible, each task with a direct check; no security or permission surface is changed.
+
+## Isolation
+In context, in the planner session. Rule review.isolation reviews a correction in context, and the owner did not ask for an isolated review. This session did not execute the delivery: executors 2b3fd13d (tasks 13.1 to 13.8) and 3f0ce595 (task 13.9 and its rework) did. This session diagnosed blocker 91 and wrote dispositions 92 and 95, so it is not independent of those dispositions' reading of the run.
+
+## Lines
+
+### read-delivery · the delivery and its scope
+of: entries 82-98
+- **Step and product**: read-delivery; the run block, the diff cd047eb50..7d6713106, entries 82 to 98, at 7d6713106.
+- **Reference**: tasks 13.1 to 13.9, the design at 4005282db, dispositions 78, 92 and 95.
+- **Result**: pass. The worktree is clean; 43 of 43 tasks are ticked; records only since the delivery commit.
+
+### review-delivery · the delivery carries out group 13
+of: entries 82-98
+- **Step and product**: review-delivery; the code and test diff at 7d6713106.
+- **Reference**: tasks 13.1 to 13.9 and their proofs; design decision 1.
+- **Result**: pass. Task 13.3: `record.mjs` writes the two commit lines only with a body and a Coverage and rigor section, and says so otherwise, in text and in `--json` notes. The case in `check-records.mjs` section 42 covers all three paths. Task 13.4: `decide` returns `setAside` only for an in-context owner request; `reviewer-dispatch.mjs` prints the reasons and writes them to the drafted entry. Task 13.5: one "selected and requested pair" line, and `reported` is read before the close. Task 13.6: the idea dispose route prints the same `roundText` line as the change route. Task 13.7: `ownRecordFile` and `selfRecord` replace `me.file` in the four count calls in `action.mjs` and in `ledger-query.mjs`. Under Paseo with no record found, the count reads a path that does not exist, so it reports unreadable and never reads another session. Task 13.8: the examples and the comment match drafts Edit 20; no "Round 1" sentence is left in the five example files. Task 13.9: unit 27 drops a duplicate fixture and keeps both expectations in one case. The rework of disposition 92 removes `PI_*` and `PASEO_*` from the environment of `check-records.mjs` and `check-complete.mjs` only, and no product code changed. No large test is added. The code follows the files' patterns.
+
+### documents-match-plan · the delivered documents
+of: entries 82-98
+- **Step and product**: documents-match-plan; `framework.md` (`record-header`), `docs/card-weight.md`, the six example files and the drafts, at 7d6713106.
+- **Reference**: drafts Edits 12, 7 (a), 20, 21 and 22; tasks 13.1, 13.2 and 13.8.
+- **Result**: pass. Edit 21 is applied verbatim in command `record-header`, and it matches `record.mjs`. Edit 22 ends the card-weight sentence ", by the owner's choice.", which matches the owner's "A". The drafts now hold Edits 12 and 7 (a) as applied (task 13.1). No duplicate of a rule is added.
+
+### outcome-evidenced · the evidence for the affected done items
+of: entries 82-98
+- **Step and product**: outcome-evidenced; entries 82 to 98.
+- **Reference**: the intent's done item 5; the proofs of tasks 8.2, 12.7 and 13.9; dispositions 92 and 95.
+- **Result**: pass. Done item 5 (approval points, reviews and records still hold) rests on the whole changed-files run in entry 96: exit 0, no failure. Three units ran over their budgets in the parallel set: execute 70.4 s of 65, complete:25 20.7 s of 20 and session:20 5.5 s of 5. Each ran inside its budget alone. The owner accepted these overruns ("accept.", disposition 95), and the entries record them as accepted, not as passed. No limit was raised. The rework is a test-hermeticity fix within execution, adds no lasting product complexity and stayed inside bounded recovery. Entries 69, 70 and 76 are superseded as the whole-run proof, and the failed runs stay recorded. The sequence is not changed by this correction.
+
+## Limitations
+No test was rerun in this review; it relies on entry 96's run and on the per-task proofs in entries 82 to 89. Whether a quiet host shows no overrun was not measured. When no review entry is drafted at dispatch time, task 13.4's line is printed but not written; the plan asked for the write into a drafted entry only, so this is not a finding.
