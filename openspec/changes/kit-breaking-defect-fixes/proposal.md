@@ -9,7 +9,7 @@ Research for idea `action-framework` (research.md entries 10 to 13) found seven 
 - The review round count counts only dispositions that route a correction, resets at the first review of a delivery and at owner direction, and `review.dispose --continue` accepts the owner's answer given at the stop, with no 12-character minimum.
 - `change.complete`'s blocked route is refused without a blocker entry; a failed pre-integration check names the record to write; acceptance and completion read the waiver and publication state from one source; the archived route commits every follow-up draft for the change or names each one it could not.
 - `change.complete --step ready-to-archive` starts the pre-integration check in the background and returns at once; running the step again reads the result: a pass continues, a fail writes the blocker. No check is skipped or weakened.
-- Main is merged into a change's branch before its delivery tests.
+- A clash between main and a change's delivery is shown before delivery review, by a trial merge that writes nothing; the branch is never merged.
 - A planner session moving from its finished change to that change's idea is the same lineage, not an overlap.
 - Plan readiness asks only for the sequence item's own done items; `openspec/config.yaml` no longer points at a removed v1 standards file.
 - `reviewer-dispatch` passes the review key, so reviewers start on the confirmed review pair.
