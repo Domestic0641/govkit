@@ -4041,3 +4041,54 @@ of: idea › intent v3
 
 ## Limitations
 None of the three review steps was assessed; they run in the isolated review. The executor reported raising three card byte limits in `.openspec-kit/docs/card-weight.md` without the owner's yes; that is for the isolated review to judge.
+
+---
+
+# 72 · review disposition · review.dispose / pending
+
+entry: 72
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 71 line 2 (owner feedback); design.md Execution direction and model-roles.yaml at 1a47e625e; reviewer-dispatch and lib/model-roles.mjs in the governing kit
+purpose: dispose of the owner's direction to run the delivery review on Fable low
+authority: owner: "actually, send to fable low once execution is done for the change review."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: owner feedback accepted: the delivery review runs isolated on Fable 5.2 low; design Execution direction and the model-roles layer to carry it (fidelity at the meaning); revise meaning
+of: review 71 line 2
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+new count: feedback "actually, send to fable low once execution is done for the change review." (the owner's message in this planner session after plan passed at 6a127bc22). Round 1; the limit was not reached.
+
+## Lines
+### owner feedback · the delivery review on Fable low
+of: review 71 line 2
+- **Source**: owner feedback, written as a line by review.delivery entry 71.
+- **Assessment**: the owner asks for the delivery review to go to Fable low. The design's Execution direction (at 2be181609) and the model-roles.yaml comment say the delivery review runs in context on claude-bridge/claude-opus-5-5 medium, from the owner's earlier words. The owner's newer words replace that direction. `review.isolation` gives an owner-requested review isolation, so the review is isolated. The governing kit's `reviewer-dispatch` starts the reviewer on the pair that the model-roles layers give for the planner role (`stage-1-change-review`); this change's layer at the branch tip sets claude-bridge/claude-fable-5-2 medium, and the dispatch takes no pair option. Without a change to that layer the review would run on a pair the owner did not name. Nothing in the delivery, its proof or the done items changes.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; meaning; change.propose. Realization: the design's Execution direction and Owner answers quote the owner's new words and say the delivery review runs isolated on claude-bridge/claude-fable-5-2 low, replacing the in-context Opus line; the change's model-roles.yaml sets the planner default (and its comment) to claude-bridge/claude-fable-5-2 low, which change.write commits if change.propose does not; then the delivery review is dispatched with `--owner-request` and the owner's words.
+- **Affected surfaces and authority**: openspec/changes/kit-breaking-defect-fixes/design.md (Execution direction, Owner answers), openspec/changes/kit-breaking-defect-fixes/model-roles.yaml. Authority: the owner's words above; the approved meaning (2be181609) is otherwise unchanged, so no new approval is asked.
+- **Sequence impact**: none.
+
+## Owner direction
+"actually, send to fable low once execution is done for the change review." (the owner's message in this planner session after plan passed at 6a127bc22).
+
+## Route
+revise meaning → change.propose: the design's Execution direction is meaning-layer text. Coverage bounded: only the review's pair and isolation change. No live execution: the executor a3b245ad has returned and is idle. No other open line of this change waits.
+
+## Limitations
+Whether the reviewer harness accepts `low` reasoning for claude-fable-5-2 is checked only when the dispatch starts; an unavailable pair stops the launch and is not substituted.
+
+## Execution stop
+
+execution stopped at 1a47e625e (execution-stop at entry 72); stopped units: none; sessions closed: a3b245ad-393e-436a-b435-d6a59328f2e6 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
