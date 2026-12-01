@@ -16,6 +16,7 @@ import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
 import {notGitHub} from './publish.mjs';
 import {completionDefault} from './completion-default.mjs';
+import {askedOwner} from './session-adapter.mjs';
 export {completionDefault};
 import {listFollowUps} from './follow-ups.mjs';
 
@@ -76,20 +77,26 @@ function ideasStep({wt, slug, me, dec, r, name, profile = 'planner', also = []})
   }
   catch (e) { if (e.refusal) return {refused: e.message}; throw e; }
 }
+// The follow-ups the change raised, by status (open, then done, then dropped), then by id: an id starts with its date.
+export function orderFollowUps(list) {
+  const rank = x => ({open: 0, done: 1, dropped: 2}[x.status] ?? 1);
+  return [...list].sort((a, b) => rank(a) - rank(b) || String(a.id).localeCompare(String(b.id)));
+}
 function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = process.env}) {
   const st = archiveState(wt, name), out = [];
   out.push(ir.status === 'integrated' || ir.status === 'already-integrated' ? `result: change ${name} is archived and integrated into ${ir.defaultBranch} (${ir.status}).` : `result: change ${name} is archived and committed; integration stopped (${ir.code}).`);
   out.push(`completion commit: ${made}`, ideas, renderIntegrate(ir), `archive: ${st.archived ?? 'none'}`);
   const done = listFollowUps({repo, filters: {origin: `change ${name}`}, opts: {defaultRef}});
   const by = new Map(); for (const x of done) if (!by.has(x.id) || x.uncommitted) by.set(x.id, x);
-  const fu = [...by.values()], next = fu.filter(x => x.status === 'open' && /take (it )?up|next/i.test(x.authority ?? '')), rest = fu.filter(x => !next.includes(x) && x.status !== 'dropped'), dropped = fu.filter(x => x.status === 'dropped');
-  out.push(fu.length ? 'follow-ups the change raised:' : 'follow-ups the change raised: none', ...[...next, ...rest, ...dropped].map((x, i) => `${i + 1}. ${x.id} · ${x.status} · for ${x.for} · ${x.summary}`));
+  const fu = orderFollowUps([...by.values()]);
+  out.push(fu.length ? 'follow-ups the change raised:' : 'follow-ups the change raised: none', ...fu.map((x, i) => `${i + 1}. ${x.id} · ${x.status} · for ${x.for} · ${x.summary}`));
   // the session part of cleanup (D5): the change's finished sessions were closed by branch-cleanup; the planner is listed
   const closed = ir.cleanup?.closed ?? [];
   out.push(`sessions closed: ${closed.length ? closed.join(', ') : 'none'}`);
+  if (planner) askedOwner(planner, `close-${planner}`, env);
   out.push(planner ? `the planner session ${planner}: recommendation: close it once this cleanup has reported; it is closed only on your answer naming it (osgk session close ${planner} --owner-words "<your words>")` : 'the planner session: none found open');
   const kept = (ir.cleanup?.candidates ?? []).filter(c => c.result !== 'removed');
-  if (ir.status === 'integrated' || ir.status === 'already-integrated') out.push(cleanupLine(repo, name, env));
+  if (ir.status === 'integrated' || ir.status === 'already-integrated') out.push(cleanupLine(repo, name, env, planner));
   out.push(`remains: ${ir.status === 'integrated' || ir.status === 'already-integrated' ? (kept.length ? `kept by cleanup: ${kept.map(c => `${c.branch} (${c.reason})`).join('; ')}` : 'nothing kept by cleanup') : `integration: ${ir.reason}`}.`);
   return out.join('\n');
 }
@@ -99,9 +106,8 @@ function report({name, made, ideas, ir, wt, repo, defaultRef, planner, env = pro
 export function plannerRefs(find, target) {
   try { return ((find ? find(target) : null)?.sessions ?? []).filter(s => s.profile === 'planner' && (s.label?.target ?? target) === target).map(s => s.reference).filter(Boolean); } catch { return []; }
 }
-export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, ownerWords = null, profile = 'planner'}) {
+export function archivedRoute({place, name, slug, label, r, dec, me, env = process.env, find = null, sessions, profile = 'planner'}) {
   const also = plannerRefs(find, label.target);
-  const given = norm(ownerWords);
   const repo = place.primary, ad = admitComplete({place, name, env});
   if (!ad.ok) return {refusal: ad.message.replace(/Nothing was written\.$/, 'Nothing was committed.')};
   const wt = ad.wt, def = completionDefault(repo);
@@ -111,15 +117,11 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
   // 0. no-acceptance: the owner's yes names the admitted delivery commit, later than the latest not accepted (FI2)
   const acc = acceptedYes(wt, name, ad.delivery);
   if (!acc) return refuse('no-acceptance', 'retry-safe', `no acceptance entry with approved: yes names the delivery commit ${short(ad.delivery)} that review.delivery entry ${ad.review.number} passed, later than the latest not accepted. Acceptance is never inferred: draft the acceptance entry from the owner's answer at owner-acceptance first. Nothing was committed.`);
-  // K2 D12a: on a not-GitHub remote (D1's notGitHub, through localOnlyAsk), when the acceptance entry records
-  // local-only-grant: asked, the grant is that entry's owner words; a --approval that differs is refused. Without the record,
-  // words given are refused grant-not-asked. On a GitHub remote the words pass on as before (integrate does not use them).
+  // K2 D12a, owner-stops-by-turn task 7.1: on a not-GitHub remote (D1's notGitHub, through localOnlyAsk), the grant is the owner's words
+  // that the acceptance entry records with local-only-grant: asked, and nothing else: the route takes no --approval. Without that
+  // record there is no grant, and integration's policy stop asks the owner.
   const lo = localOnlyAsk(repo, name, def.ref);
-  let localOnlyGrant = given;
-  if (lo && get(acc, 'local-only-grant') === 'asked') {
-    localOnlyGrant = grantWords(acc);
-    if (given && given !== localOnlyGrant) return refuse('grant-mismatch', 'stop', `--approval "${given}" differs from the owner's words that acceptance entry ${numberOf(acc)} records ("${localOnlyGrant}"). The route takes the local-only grant from that entry, so run it again without --approval. Nothing was committed.`);
-  } else if (lo && given) return refuse('grant-not-asked', 'owner-action', `the acceptance entry does not record local-only-grant: asked, so the words given are not the local-only grant, which is never inferred. Ask the owner: "${lo.sentence}" On the owner's yes, draft a new acceptance entry with local-only-grant: asked and their words in quotes in its Approval section, then run the route again with no --approval: it commits that entry on change/${name} and takes the grant from it. Nothing was committed.`);
+  const localOnlyGrant = lo && get(acc, 'local-only-grant') === 'asked' ? grantWords(acc) : null;
   if (!archiveState(wt, name).archived) return refuse('step-order', 'retry-safe', `the archived route needs the archived change and the drafted completion entry: run ./osgk change.complete ${name} --step archive-change and the steps after it first. Nothing was committed.`);
   // 1. follow-up-open (the M3 mark, record-completion 12-16)
   const fu = followUpsOpen(repo, name, {defaultRef: def.ref});

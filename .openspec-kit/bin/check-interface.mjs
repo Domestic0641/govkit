@@ -10,6 +10,8 @@ import {fakePaseo} from './check-lib/fake-paseo.mjs';
 import {openspecMemo} from './check-lib/openspec-memo.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
+import {writeRecord, appendRecord} from './check-lib/session-record.mjs';
+import * as SA from './lib/session-adapter.mjs';
 import {format} from 'node:util';
 import * as SO from './lib/session-ops.mjs';
 
@@ -113,7 +115,19 @@ function runMainInProc(script, args, env, cwd) {
   }
   return {status, stdout: out.join(''), stderr: err.join('')};
 }
+// owner-stops-by-turn, task 6.1: a start, return or branch on --approval passes on the owner's turn in the calling session's record,
+// so a caller that has none yet gets one owner message (a caller a case wrote its own record for is left as it is).
+function ownerSaid(script, args, env, cwd) {
+  if (script !== 'bin/session.mjs' || !['start', 'return', 'branch'].includes(args[0]) || !env.PASEO_AGENT_ID) return;
+  const ref = env.PASEO_AGENT_ID, root = SA.sessionsRoot(env);
+  const own = SA.findSessionFile(ref, null, env);
+  // a message every call, dated just ahead, so an ask an earlier refused call left outstanding is answered by it
+  const at = new Date(Date.now() + 2000).toISOString();
+  if (own) { appendRecord(own, [{user: 'go', at}]); return; }
+  writeRecord(join(root, `said-${ref}`, 'a.jsonl'), [{label: {mode: 'GOVERNED', target: 'change x', action: 'change.execute'}, reference: ref}, {user: 'go', at}], {cwd, id: `said-${ref}`});
+}
 export function node(script, args, {env = {}, cwd = TMP, inProc = false} = {}) {
+  ownerSaid(script, args, cleanEnv(env), cwd);
   const r = inProc && script === 'bin/session.mjs' ? runMainInProc(script, args, cleanEnv(env), cwd)
     : spawnSync(process.execPath, [join(K, script), ...args], {encoding: 'utf8', cwd, env: cleanEnv(env)});
   if (/^bin\/(session|model-roles|osgk)\.mjs$/.test(script)) OUTPUTS.push({call: `${script} ${args.join(' ')}`, text: `${r.stdout ?? ''}\n${r.stderr ?? ''}`});
@@ -245,6 +259,17 @@ await group(2, 'start: refusals, the corrected call, derived values, the packet,
   const fixed = lines.find(l => l.startsWith('corrected call: '));
   expect(p, probs.length >= 3 && fixed?.includes('--profile executor') && fixed.includes('--target "change add-x"') && fixed.includes('--model claude-bridge/claude-opus-5-5 --thinking low')
     && fixed.includes('--action <action id>') && fixed.includes('--pair-source'), `three problems and a corrected call: ${probs.length} ${fixed}`);
+  // owner-stops-by-turn, task 6.2: an owner-named pair with --covered-by is refused, and the corrected call swaps it for --approval
+  r = start(['--profile', 'executor', '--target', 'change add-x', '--action', 'change.execute', '--model', 'claude-bridge/claude-opus-5-5', '--thinking', 'low', '--pair-source', 'owner', '--covered-by', 'change.execute entered for change add-x']);
+  const own = r.out.split('\n').find(l => l.startsWith('corrected call: '));
+  expect(p, /launch-not-approved/.test(r.out) && own && own.includes('--approval "<owner\'s words>"') && !own.includes('--covered-by'), `6.2 an owner-named pair with --covered-by: ${r.out.slice(0, 600)}`);
+  // owner-stops-by-turn, task 6.3: the last line of a refused start says it, also when a packet is printed above
+  r = start(['--profile', 'executor', '--target', 'change add-x', '--action', 'change.execute', '--approval', 'go ahead', '--model', 'claude-bridge/nope', '--thinking', 'low', '--pair-source', 'plan']);
+  expect(p, /packet \(for the owner/.test(r.out) && r.out.trimEnd().split('\n').at(-1) === 'result: refused, session not started', `6.3 the last line of a refused start with a packet: ${r.out.trimEnd().split('\n').slice(-3).join(' | ')}`);
+  // review 39 line 10: an existing planner is a refusal in the result line, and the result is last, after any wait lines
+  { const S = await imp('bin/session.mjs'), ex = S.showStart({result: 'exists', reference: 'r-1', name: 'n', state: 'idle', target: 'idea x'}, null, {after: ['wait r-1: idle']}).trimEnd().split('\n'),
+      st = S.showStart({result: 'started', reference: 'r-1', name: 'n', place: '/p', pair: 'm low', warnings: []}, null, {after: ['wait r-1: idle']}).trimEnd().split('\n');
+    expect(p, ex.at(-1) === 'result: refused, session not started' && ex.at(-2) === 'wait r-1: idle' && st.at(-1) === 'result: started' && st.at(-2) === 'wait r-1: idle', `the result line of exists and of a wait: ${ex.slice(-2)} | ${st.slice(-2)}`); }
   // A misspelling that two options are as near to is not corrected.
   r = start([...ok, '--tie', 'default']);
   expect(p, has(r, 'unknown-option') && /--tie is not an option; remove it/.test(r.out), `--tie: ${r.out.split('\n')[1]}`);
@@ -636,6 +661,11 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   expect(p, r.status === 1 && r.out.startsWith('refused') && /in a turn/.test(r.out), `a running session: ${first(r)}`);
   r = w.op('me-1', ['close', 'k-3', '--after-wait'], w.repo.primary);
   expect(p, r.out.startsWith('closed') && w.stub.calls().some(x => x[0] === 'stop' && x[1] === 'k-3'), `--after-wait: ${first(r)}`);
+  // owner-stops-by-turn, task 2.1: a close on the owner's word passes on an owner turn (its time, never its words) of the caller's record.
+  const PAST = '2026-11-20T10:00:00.000Z', soon = () => new Date(Date.now() + 120000).toISOString();
+  const sayTo = (id, text, at) => { const f = join(w.sess, w.repo.primary.replace(/[/]/g, '-'), `x_${id}.jsonl`), ls = readFileSync(f, 'utf8').trimEnd().split('\n');
+    appendFileSync(f, JSON.stringify({type: 'message', id: `m${ls.length}`, parentId: JSON.parse(ls.at(-1)).id, timestamp: at, message: {role: 'user', content: [{type: 'text', text}]}}) + '\n'); };
+  sayTo('me-1', 'close stray, and close plan-x, the old planner', PAST);
   // conditions 3 and 4: the owner's words; none holds: refused.
   w.agent('plan-x', {state: planner('change add-x')}); w.agent('stray', {state: {label: null, profile: 'worker', startedBy: 'nobody'}});
   expect(p, w.op('me-1', ['close', 'plan-x'], w.repo.primary).out.startsWith('refused'), 'a planner without the owner\'s words');
@@ -647,24 +677,30 @@ await group(7, 'send, wait (each result, two calls, the ceiling), close (each co
   expect(p, r.out.startsWith('closed') && /planner session the owner's words name/.test(r.out) && /workspace: kept: /.test(r.out), `condition 3, workspace kept while me-1 is open: ${r.out.split('\n').join(' | ')}`);
   // the caller itself: closed once its turn ends, by a process that outlives the call; then the workspace is archived.
   set('k-err', {archived: true});
-  // C7a D2 (Automated Evidence 2): a planner closes itself only on --owner-words quoted from an owner message that names it.
-  const rec = join(w.sess, w.repo.primary.replace(/[/]/g, '-'), 'x_me-1.jsonl'), say = text => { const ls = readFileSync(rec, 'utf8').trimEnd().split('\n'); appendFileSync(rec, JSON.stringify({type: 'message', id: `m${ls.length}`, parentId: JSON.parse(ls.at(-1)).id, message: {role: 'user', content: [{type: 'text', text}]}}) + '\n'); };
-  const refusedSelf = (what, args) => { const q = w.op('me-1', args, w.repo.primary); expect(p, q.out.startsWith('refused') && /self-close-unverified \(owner-action\)/.test(q.out) && !A.marked('me-1', 'closing', E) && !w.stub.data().agents['me-1'].archived, `self-close ${what}: ${first(q)}`); };
-  // the name and the first eight characters also name the session (D2); each closes its own planner
-  for (const [id, said] of [['planner-long-ref-9', 'Yes, close planner-l please'], ['me-4', 'Yes, close planner · review.delivery · change add-x please']]) {
-    w.agent(id, {state: planner('change add-x')});
-    const f = join(w.sess, w.repo.primary.replace(/[/]/g, '-'), `x_${id}.jsonl`), n = readFileSync(f, 'utf8').trimEnd().split('\n').length;
-    appendFileSync(f, JSON.stringify({type: 'message', id: `q${n}`, parentId: 'e2', message: {role: 'user', content: [{type: 'text', text: said}]}}) + '\n');
-    const q = w.op(id, ['close', '--owner-words', said.replace(/^Yes, /, '').replace(/ please$/, '')], w.repo.primary);
-    expect(p, q.out.startsWith('closed') && /once this turn ends/.test(q.out), `self-close naming ${id} by ${id === 'me-4' ? 'its name' : 'its first eight characters'}: ${first(q)}`);
-  }
-  refusedSelf('with no words', ['close']);
-  say('please wrap up and close the planner session');
-  refusedSelf('with words that quote a message not naming it', ['close', '--owner-words', 'wrap up and close the planner session']);
-  refusedSelf('with words in no owner message', ['close', '--owner-words', 'yes close me-1 now please']);
-  say('[osgk session ab12cd34 from executor] yes close me-1 now please');
-  refusedSelf('with words only in a packet', ['close', '--owner-words', 'yes close me-1 now please']);
-  say('Yes, close me-1 now.');
+  // a planner closes itself on the owner's turn: given first it passes at once; after a refusal it passes once the owner has answered.
+  const refusedSelf = (who, what, args) => { const q = w.op(who, args, w.repo.primary); expect(p, q.out.startsWith('refused') && /self-close-unverified \(owner-action\)/.test(q.out) && !A.marked(who, 'closing', E) && !w.stub.data().agents[who].archived, `self-close ${what}: ${first(q)}`); return q; };
+  w.agent('me-4', {state: planner('change add-x')}); sayTo('me-4', 'close this planner', PAST);
+  let q = w.op('me-4', ['close', '--owner-words', 'yes'], w.repo.primary);
+  expect(p, q.out.startsWith('closed') && /once this turn ends/.test(q.out) && A.marked('me-4', 'closing', E), `2.1 (a) a direction given first, no ask outstanding, words "yes": ${first(q)}`);
+  w.agent('me-5', {state: planner('change add-x')});
+  refusedSelf('me-5', 'with no words', ['close']);
+  q = refusedSelf('me-5', 'with no owner turn yet', ['close', '--owner-words', 'yes']);
+  expect(p, /Ask the owner: close this planner session/.test(q.out) && /me-5/.test(q.out) && !!A.readMark('me-5', 'owner-asked', E)?.['close-me-5'], `2.1 (b) the refusal asks, naming the session, and records the ask: ${q.out.split('\n').join(' | ')}`);
+  sayTo('me-5', '[osgk session ab12cd34 from executor] yes close me-5 now', soon());
+  refusedSelf('me-5', 'after the ask, with only a kit message since', ['close', '--owner-words', 'yes']);
+  sayTo('me-5', 'ok, close it', soon());
+  q = w.op('me-5', ['close', '--owner-words', 'ok, close it'], w.repo.primary);
+  expect(p, q.out.startsWith('closed') && A.readMark('me-5', 'owner-asked', E)?.['close-me-5'] === undefined, `2.1 (b) after an owner message: closed, and the ask is cleared: ${first(q)}`);
+  // closing another planner: refused with an ask, closed after an owner turn
+  w.agent('plan-y', {state: planner('change other')}); w.agent('me-6', {state: planner('change add-x')});
+  q = w.op('me-6', ['close', 'plan-y', '--owner-words', 'close it'], w.repo.primary);
+  expect(p, q.out.startsWith('refused') && /not-closable \(owner-action\)/.test(q.out) && /Ask the owner/.test(q.out) && !w.stub.data().agents['plan-y'].archived, `2.1 (c) another planner, no owner turn: ${first(q)}`);
+  sayTo('me-6', 'yes, close it', soon());
+  q = w.op('me-6', ['close', 'plan-y', '--owner-words', 'close it'], w.repo.primary);
+  expect(p, q.out.startsWith('closed') && w.stub.data().agents['plan-y'].archived, `2.1 (c) another planner after an owner turn: ${first(q)}`);
+  set('me-6', {archived: true});
+  r = w.op('me-1', ['close'], w.repo.primary);
+  expect(p, r.out.startsWith('refused') && /self-close-unverified/.test(r.out), `no words: ${first(r)}`);
   r = w.op('me-1', ['close', '--owner-words', 'Yes, close me-1 now'], w.repo.primary);
   let closedSelf = false;
   for (let i = 0; i < 40 && !closedSelf; i++) { spawnSync('sleep', ['0.25']); closedSelf = !!w.stub.data().agents['me-1'].archived; }

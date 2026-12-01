@@ -12,7 +12,7 @@ import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {resolve} from 'node:path';
 import {load, printedFacts} from './lib/framework.mjs';
 import {renderCard} from './lib/render.mjs';
-import {caller, selfRecord, currentState, isReady, store, withHostCache, handsOff, ownWorkspace, projectFor} from './lib/session-adapter.mjs';
+import {ownerTurnAfterAsk, askedOwner, caller, selfRecord, currentState, isReady, store, withHostCache, handsOff, ownWorkspace, projectFor} from './lib/session-adapter.mjs';
 import {labelText, sessionName, ownerProblem} from './lib/label.mjs';
 import {givenFromFile, recordEntries} from './lib/given.mjs';
 import {deliver, partOf, cardCheck} from './lib/delivery.mjs';
@@ -411,8 +411,9 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   const profile = state?.profile ?? 'planner';
   if (done && r.name === 'archived' && profile !== 'worker') throw new Refusal(completionInWorker(name, "change.complete's archived route", place.primary));   // K2 D9 item 7
   if (done && r.name === 'not accepted' && profile === 'worker') throw new Refusal(`planner-only (stop): the not accepted route belongs to the planner session, which keeps owner-acceptance; this worker session runs the work after the owner's yes. Nothing was committed.`);
+  if (done && r.name === 'archived' && ownerWords !== null && ownerWords !== undefined) throw new Refusal(`unknown-option (retry-safe): --approval is not an option of the archived route: the local-only grant is the owner's words that the acceptance entry records with local-only-grant: asked, never words given here. Run it again without --approval. Nothing was committed.`);
   if (done && r.name === 'archived') {   // C6 D1: the archived route, under the completion lock
-    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find, ownerWords, profile});
+    const ar = archivedRoute({place, name, slug, label, r, dec, me, env, find, profile});
     if (ar.refusal) throw new Refusal(ar.refusal);
     return ar;
   }
@@ -436,7 +437,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (checked?.refusal) throw new Refusal(checked.refusal);
   if (where === 'here') { const iso = isolatedPlanReview(ad.wt, name); if (iso) throw new Refusal(`simple-change-only (retry-safe): --where here runs execution in this planner session, which only a simple change may do (work.handed-on, "A simple change in one session"), and the plan's review entry records an isolated review (${iso}). Take --where apart. Nothing was committed.`); }
   const go = () => {
-    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset,
+    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset, env,
       ledgers: ds ? {'change-ledger': draftedRouted(readFileOr(ledgerFile(ad.wt, name)), r.name)} : null});
     const out = []; let made = null;
     // C7a D9: the plan's routes and `tasks done` strip trailing whitespace from the change's Markdown they commit, and report each file
@@ -498,7 +499,7 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false}) {
+export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false, sessionState = null}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -548,7 +549,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   if (action === 'idea.research' && r.name === 'findings' && !unitsFolded) {
     let fz = null; try { fz = fold(repo, slug); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
     if (fz) {
-      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+      let fp; try { fp = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded: fz, env, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
       const files = fp.files.filter(f => f.path === `ideas/${slug}/research.md`);
       const msg = message({action, route: {name: 'research units folded', to: action}, decided: [], slug, reference: me.reference, writes: files.flatMap(f => f.added)}).replace(/^[^\n]*/, `${action}: research unit files folded into research.md (research.execute ${fz.choice})`);
       let c; try { c = commit({repo, files, msg, beforeUpdate}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
@@ -556,7 +557,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       const done = [`committed ${c.commit} on ideas: ${msg.split('\n')[0]}`, `folded into research.md and removed: ${fz.files.join(', ')}`];
       let again;
       // Change Review round 1, F6: a refusal of the second pass leaves the fold committed; its "Nothing was committed" does not cover it
-      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cwd, env, me, find, beforeUpdate, beforeCommit, launch, unitsFolded: true}); }
+      try { again = route({action, routeName, decided, change, ownerWords, reset, to, entry, where, cwd, env, me, find, beforeUpdate, beforeCommit, launch, sessionState, unitsFolded: true}); }
       catch (e) { if (e instanceof Refusal) throw new Refusal([...done, `the fold stands, committed; the findings route was then refused, and its "nothing was committed" does not cover the fold:`, e.message].join('\n'), e.exit); throw e; }
       return {...again, output: [...done, `the findings route is taken again:`, again.output].join('\n')};
     }
@@ -579,7 +580,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     recordComputed(file, dc.number, {round: dc.round, reach: dc.reach});
     ideaDisposeLine = `review.dispose: disposition entry ${dc.number}, reach ${dc.reach}, ${roundText(dc)}.`;
   }
-  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
+  let prep; try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, env, ...(sessionState ? {sessionState} : {})}); } catch (e) { if (e.refusal) throw new Refusal(e.message); throw e; }
   // The trial (trial design D5, item 2): an idea with committed records is closed only with its disposition entry. `withdraw`
   // is refused without it, and prints the rule. `route elsewhere` is never refused (the content may not have moved yet); it says
   // in one line that no disposition was committed.
@@ -608,7 +609,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
     const disp = prep.files.flatMap(f => f.entries ?? []).find(e => e.kind === 'idea-ledger/disposition' && (r.name === 'withdraw' || ['absorbed', 'superseded'].includes(e.outcome)));
     if (disp) {
       const gaps = traceGaps(disp.text);
-      if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or "dropped, owner approved" and run the route again. Nothing was committed.`);
+      if (gaps.length) throw new Refusal(`trace-incomplete (retry-safe): the trace table of idea ${slug}'s disposition has ${gaps.length} row(s) that are empty or not in a form the check accepts: ${gaps.map(g => g.part).join('; ')}. Fill each with "<idea|change> <name> @ <commit>" or dropped: "<the owner's words>" and run the route again. Nothing was committed.`);
       if (r.name === 'route elsewhere') {
         const open = listFollowUps({repo}).filter(x => x.for === `idea ${slug}` && /^to be closed:/.test(x.summary) && ['open', 'unconfirmed'].includes(x.status));
         const items = sectionLines(bodyOf(parseRecord(disp.text).entries[0]), 'Other open items').join('\n');
@@ -679,7 +680,7 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
       }
     }
     if (made0 || (closing && followUp)) {
-      try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded}); }
+      try { prep = prepare({repo, slug, label, me: me.reference, routeName: r.name, folded, env, ...(sessionState ? {sessionState} : {})}); }
       catch (e) { if (made0) rmSync(made0.path, {force: true}); if (e.refusal) throw new Refusal(e.message); throw e; }
       if (ad.tip !== prep.tip) { if (made0) rmSync(made0.path, {force: true}); throw new Refusal(`changed (stop): the ideas tip moved while the route read its drafts. Run the command again. Nothing was committed.`); }
     }
@@ -689,9 +690,9 @@ export function route({action, routeName, decided = {}, change = null, ownerWord
   const target = label.target;
   const go = () => {
   const away = r.name === 'route elsewhere' && !closing;
-  const plan = away ? {kind: 'destination', line: null} : closing ? {kind: 'closed', line: null} : settleRoute({doc, action, r, slug, target, change: change ?? label.change ?? null, me, find, repo, ownerWords, reset});
+  const plan = away ? {kind: 'destination', line: null} : closing ? {kind: 'closed', line: null} : settleRoute({doc, action, r, slug, target, change: change ?? label.change ?? null, me, find, repo, ownerWords, reset, env});
   // 7. the commit (for meaning written: commit 1 on change/<name>, then commit 2 on ideas)
-  const out = ideaDisposeLine ? [ideaDisposeLine] : [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}`);
+  const out = ideaDisposeLine ? [ideaDisposeLine] : [], others = prep.others.map(d => `- ${d.path} in ${d.checkout}${d.session ? ` (written by session ${d.session}, ${d.sessionState ?? 'state unknown'})` : ''}`);
   let made = null, made1 = null;
   if (mw) {
     if (pc.files.length) {
@@ -907,7 +908,7 @@ export function draftedRouted(text, routeName) {
 }
 // `ledgers`: texts that replace the committed ones, as review.dispose passes the worktree ledger so that the drafted disposition
 // being routed, not the last committed one, settles where the target action runs.
-export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null, ledgers = null}) {
+export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null, ledgers = null, env = process.env}) {
   if (r.kind === 'end') return {kind: 'end'};
   if (!ACTIONS.includes(r.to) || NOT_WIRED.has(`${action}/${r.name}`)) return {kind: 'not-built'};
   const b = doc.actions.find(x => x.id === r.to), f = find(target);
@@ -921,8 +922,12 @@ export function settleRoute({doc, action, r, slug, target, change, me, find, rep
     const base = ['--profile', 'planner', '--target', target, '--action', r.to, ...(older ? ['--replaces', older.reference] : [])];
     if (ctx.context === 'fresh') {
       const words = String(ownerWords ?? ctx.entry?.authority ?? '').trim();
-      const names = older && words && (words.includes(older.reference) || (older.name && words.includes(older.name)));
-      if (older && !names) throw new Refusal(`owner-words-needed (owner-action): ${r.to} for ${target} needs a fresh planner session for an effectively new correction (${ctx.entry.key}), and that replaces the planner session ${older.reference}${older.name ? ` (${older.name})` : ''}. The owner's yes must name it: pass their words as --approval "<owner's words>". Nothing was committed and nothing was started.`);
+      // owner-stops-by-turn: the replacement passes on the owner's turn (never on words that name the older session); a refusal asks and notes the ask
+      if (older) {
+        const key = `replace-${older.reference}`, turn = ownerTurnAfterAsk({me, key, env});
+        if (!turn.pass) { askedOwner(me.reference, key, env);
+          throw new Refusal(`owner-words-needed (owner-action): ${r.to} for ${target} needs a fresh planner session for an effectively new correction (${ctx.entry.key}), and that replaces the planner session ${older.reference}${older.name ? ` (${older.name})` : ''}. ${turn.readable ? '' : `This session's record could not be read (looked for ${turn.looked}). `}Ask the owner: replace the planner session ${older.name ? `${older.name} ` : ''}(${String(older.reference).slice(0, 8)}) with a fresh one for this correction? On their answer, run the route again with their words in --approval "<owner's words>". Nothing was committed and nothing was started.`); }
+      }
       return {kind: 'fresh', line: `fresh, effectively new correction, review disposition ${ctx.entry.n}`, replaces: older?.reference ?? null,
         args: [...base, '--fresh-for', ctx.entry.key, '--approval', words || `the owner's yes recorded in ${ctx.entry.key}`]};
     }

@@ -5,8 +5,8 @@
 // Exit codes: 0 done; 1 refused (one line: code, recovery class, fix); 2 unknown operation or option.
 import {withContract, contractBlock} from './lib/contract.mjs';
 import {git, branchTip, defaultRef} from './lib/git-store.mjs';
-import {caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
-import {labelText} from './lib/label.mjs';
+import {ownerTurnAfterAsk, askedOwner, caller, currentState, storedState, findSessionFile, hostSession, hostName, hostLastReply, hostByTarget} from './lib/session-adapter.mjs';
+import {labelText, ownerProblem} from './lib/label.mjs';
 import {loadRoles, adapterSetting, KEYS as ROLE_KEYS} from './lib/model-roles.mjs';
 import {dirname as dirOf, join as joinPath} from 'node:path';
 import {fileURLToPath as toPath} from 'node:url';
@@ -205,7 +205,7 @@ import {tmpdir} from 'node:os';
 import {listFollowUps} from './lib/follow-ups.mjs';
 import {readAt} from './lib/git-store.mjs';
 import {resolve as resolvePath} from 'node:path';
-import {claimPlanner, TargetBusy, parseStart, correctedCall, recoveryOf, deriveRepo, placeFor, composePacket, launchDecision, stronger, PROFILES as ALL_PROFILES, actionIds, PAIR_SOURCES} from './lib/session-ops.mjs';
+import {claimPlanner, TargetBusy, parseStart, correctedCall, recoveryOf, deriveRepo, placeFor, composePacket, launchDecision, correctedArgs, stronger, PROFILES as ALL_PROFILES, actionIds, PAIR_SOURCES} from './lib/session-ops.mjs';
 import {roleFor, resolvePair, TIERS} from './lib/model-roles.mjs';
 import {checkAdmission} from './lib/admission.mjs';
 import * as AD from './lib/session-adapter.mjs';
@@ -220,7 +220,7 @@ const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // Every check of `start`, in one pass, before any effect. Returns {problems, plan} where plan holds what the effects need.
 // `ownerDirection` (D10, internal, never a CLI option): the owner's words a hand-off records as the new planner's label direction.
-export function startChecks(argv, {env = process.env, cwd = process.cwd(), ownerDirection = null} = {}) {
+export function startChecks(argv, {env = process.env, cwd = process.cwd(), ownerDirection = null, checkTurn = true} = {}) {
   const {items, options: o, problems} = parseStart(argv);
   const add = (code, fix, correct) => problems.push({code, fix, ...(correct ? {correct} : {})});
   if (o['from-follow-up'] !== undefined) add('bad-option', '--from-follow-up is resolved by `start` before its checks; this call reached them with it still given', {remove: '--from-follow-up'});
@@ -273,13 +273,17 @@ export function startChecks(argv, {env = process.env, cwd = process.cwd(), owner
     else if (!inv.ok) add('pair-unavailable', `${pair.model} ${pair.thinking}: ${inv.reason}${inv.detail ? ` (${inv.detail})` : ''}; nothing is substituted: name an available pair or ask the owner`); }
   // K2 D11: one fixed rule; a roles layer that cannot be read refuses every launch
   if (!loaded.usable) add('roles-unreadable', `a model-roles layer cannot be read or is malformed (${loaded.reason}); correct the file, then start again`);
-  const decision = launchDecision({approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
+  const me = caller(env);
+  // the owner's turn since the kit's ask (decision 1): read in the calling session, never the new one; a pass clears the ask, so a
+  // validation (checkTurn false, the corrected call of showStart) never reads it
+  const ownerTurn = checkTurn && typeof o.approval === 'string' && o.approval.trim() ? ownerTurnAfterAsk({me, key: 'launch', env}) : null;
+  const decision = launchDecision({ownerTurn, approval: o.approval, coveredBy: o['covered-by'], escalationApproval: o['escalation-approval'], tier,
     pairSource: o['pair-source'], stronger: pair && rolePair?.ok && o.model ? stronger(pair, rolePair.pair) : false});
-  if (!decision.start) add(decision.code, decision.fix, decision.code === 'launch-not-approved' ? {add: ['--approval', '"<owner\'s words>"']} : decision.code === 'escalation-not-approved' ? {add: ['--escalation-approval', '"<owner\'s words>"']} : null);
+  if (!decision.start && decision.turn) askedOwner(me.reference, 'launch', env);
+  if (!decision.start) add(decision.code, decision.fix, decision.code === 'launch-not-approved' ? {add: ['--approval', '"<owner\'s words>"'], ...(o['pair-source'] === 'owner' && o['covered-by'] !== undefined ? {remove: '--covered-by'} : {})} : decision.code === 'escalation-not-approved' ? {add: ['--escalation-approval', '"<owner\'s words>"']} : null);
   // The adapter, the caller and its label.
   const adapter = adapterSetting(loaded, AD.detectedAdapter(env));
   if (!AD.BUILT_ADAPTERS.includes(adapter.adapter)) add('adapter-not-built', `the session adapter is ${adapter.adapter ?? 'none'} (${adapter.how}); only ${AD.BUILT_ADAPTERS.join(', ')} is built`);
-  const me = caller(env);
   if (!me.reference) add('no-caller-reference', 'the caller\'s own reference cannot be read; run the call from a session the kit can see');
   const myLabel = me.reference ? currentState(me, env).state?.label : null;
   if (target?.startsWith('change ') && myLabel?.target?.startsWith('change ') && myLabel.target !== target) add('label-names-another-change', `the caller's label names ${myLabel.target}, not ${target}; start it from a session of that change, or change your label with session-label`);
@@ -400,7 +404,7 @@ export function startEffects({options: o, plan}, env = process.env) {
   else if (o.replaces) { const c = doClose([o.replaces, ...(o.approval ? ['--owner-words', o.approval] : [])], {env}); out.replaced = c.result === 'refused' ? `left: ${c.problems.join('; ')}` : `${c.result}${c.reason ? `: ${c.reason}` : ''}`; }
   return out;
 }
-export function showStart(r, items) {
+export function showStart(r, items, {env = process.env, cwd = process.cwd(), after = []} = {}) {
   const lines = [r.result === 'exists' ? `exists: ${r.name ?? r.reference} (${r.reference}, ${r.state})` : r.result];
   if (r.result === 'exists') lines.push(`nothing was started: ${r.target} already has a planner session; send the work to it (osgk session send ${r.reference} …)`);
   if (r.result === 'started') lines.push(`reference: ${r.reference}`, `name: ${r.name}`, `place: ${r.place}`, `pair: ${r.pair}`,
@@ -410,9 +414,24 @@ export function showStart(r, items) {
   if (r.result === 'refused') {
     for (const p of r.problems) lines.push(`${p.code} (${recoveryOf(p.code)}): ${p.fix}`);
     const fixed = items ? correctedCall(`${NAME} start`, items, r.problems) : null;
-    if (fixed) lines.push(`corrected call: ${fixed}`);
+    // the corrected call is printed only when it passes the checks of form that a start runs (owner-stops-by-turn, task 6.2); the
+    // owner-turn check records or clears an ask, so it is never run for this validation
+    let passes = false;
+    if (fixed) {
+      try {
+        const args = correctedArgs(items, r.problems), holes = args.some(a => /^<.*>$/.test(a));
+        // a placeholder stands for a value the reader supplies, so what only its absence causes is not a problem of the form
+        const left = startChecks(args, {env, cwd, checkTurn: false}).problems.filter(p => !(holes && ['missing-option', 'bad-action', 'bad-profile', 'bad-target', 'bad-option', 'launch-not-approved'].includes(p.code)));
+        passes = left.length === 0;
+      } catch { passes = false; }
+    }
+    if (fixed && passes) lines.push(`corrected call: ${fixed}`);
   }
   if (r.result !== 'started' && r.packet) lines.push('', 'packet (for the owner, to start the session by hand):', r.packet);
+  // the last line says the outcome, so a packet printed above it is never read as a started session (owner-stops-by-turn, task 6.3)
+  const outcome = {started: 'result: started', exists: 'result: refused, session not started', refused: 'result: refused, session not started', uncertain: `result: uncertain, settle it with osgk session read ${r.reference ?? '<reference>'}`}[r.result];
+  lines.push(...after);   // the wait lines come before it, so the result is the last line
+  if (outcome) lines.push(outcome);
   return lines.join('\n');
 }
 
@@ -491,7 +510,7 @@ function startMain(argv) {
   if (argv.includes('--help')) { console.log(withContract(`usage: ${START_USAGE}`, 'session')); process.exit(0); }
   const {c, r} = startRun(argv);
   if (r.result === 'started' && c.options.wait) r.wait = doWait([r.reference], {ceiling: c.options.ceiling ? Number(c.options.ceiling) : null});
-  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items) + (r.wait ? '\n' + Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`).join('\n') : ''));
+  console.log(json ? JSON.stringify(r, null, 2) : showStart(r, c.items, {env: process.env, cwd: process.cwd(), after: r.wait ? Object.entries(r.wait).map(([k, w]) => `wait ${k}: ${w.result}${w.reason ? ` (${w.reason})` : ''}${w.lastReply ? `\nlast reply:\n${w.lastReply}` : ''}`) : []}));
   process.exit(r.result === 'started' || r.result === 'exists' ? 0 : 1);
 }
 // ---- return, send, wait, close, branch (design D5, D7) ----
@@ -561,7 +580,8 @@ export function doReturn(argv, {env = process.env, cwd = process.cwd(), c = cloc
     if (!local || gitRun(repo, ['merge-base', '--is-ancestor', commit, `refs/heads/${local}`]) === null) return null;
     return `close now: the completion worker ${me.reference} has finished and no answer is due; run osgk session close ${me.reference} before you report to the owner`;
   };
-  const packet = ((p, c) => c ? `${c}\n${p}` : p)(compose(o.target), closeNow());
+  // The close-now line follows the packet's first line, so every message the kit delivers starts with its head and is never an owner turn.
+  const packet = ((p, c) => { if (!c) return p; const at = p.indexOf('\n'); return at < 0 ? `${p}\n${c}` : `${p.slice(0, at)}\n${c}${p.slice(at)}`; })(compose(o.target), closeNow());
   const done = r => { AD.mark(me.reference, 'returned', new Date(c.now()).toISOString(), env); return {...r, packet}; };
   if (!o.target) return returnTo({o, me, repo, packet, done, env, cwd, c, compose});
   // A return to a target's planner session takes the target lock from its lookup through its reopen or fresh start (Sb D3).
@@ -713,17 +733,22 @@ function waitOnce(ref, {env, c, who, ceiling}) {
 }
 
 // close: F's four conditions; renames, stops, archives; the target's workspace when nothing is left open in it.
-// C7a D2: a planner closing itself needs an owner message, quoted in --owner-words, that names the session. Returns the refusal
-// line, or null when the words quote an owner message of the caller's record that names the session.
+// An owner stop is a turn (owner-stops-by-turn, decision 1): a close on the owner's word passes when the owner has taken a turn since
+// the kit asked (or, with no ask outstanding, on the owner's latest turn). The kit reads only that a turn exists, never what it says;
+// `--owner-words` is the record of what the owner said, checked for form only. Returns the refusal text, or null on a pass.
+function ownerTurnRefusal(me, key, code, question, env) {
+  const t = AD.ownerTurnAfterAsk({me, key, env});
+  if (t.pass) return null;
+  AD.askedOwner(me.reference, key, env);
+  const unread = t.readable ? '' : `this session's record could not be read (looked for ${t.looked}), so no owner turn can be found. `;
+  return `${code}: ${unread}Ask the owner: ${question} On their answer, run the same call again with their words in --owner-words.`;
+}
+const sessionNamed = (ref, s) => `${s.name ? `${s.name} ` : ''}(${String(ref).slice(0, 8)})`;
 function selfCloseCheck(me, s, words, env) {
-  const what = `a planner session is closed on the owner's yes that names it`, ask = `pass --owner-words "<the owner's words>", quoted from the owner's own message, and naming this session (its reference ${me.reference}, its first eight characters ${String(me.reference).slice(0, 8)}${s.name ? ` or its name "${s.name}"` : ''}). Nothing was marked.`;
-  if (!words) return `self-close-unverified (owner-action): ${what}, and no words were given. Ask the owner, then ${ask}`;
-  const file = typeof s.record === 'string' && existsSync(s.record) ? s.record : null, msgs = file ? AD.ownerMessages({file}) : null;
-  if (!msgs) return `self-close-unverified (owner-action): the --owner-words cannot be checked: this session has no readable session record, so they are not accepted. Ask the owner, then ${ask}`;
-  const said = AD.quoting(words, msgs);
-  if (!said.length) return `self-close-unverified (owner-action): the --owner-words were not found in an owner message of this session (at least 12 characters, quoted from the owner's own message; a message the kit sent does not count). Ask the owner, then ${ask}`;
-  if (!said.some(m => AD.namesSession(m, me.reference, s.name))) return `self-close-unverified (owner-action): the owner message the --owner-words quote does not name this session. Ask the owner which session to close, then ${ask}`;
-  return null;
+  if (!words) return `self-close-unverified (owner-action): a planner session is closed on the owner's word that names it, and no --owner-words were given. Ask the owner: close this planner session ${sessionNamed(me.reference, s)}? On their answer, run the same call again with their words in --owner-words.`;
+  const bad = ownerProblem(words);
+  if (bad) return `bad-owner-words (retry-safe): --owner-words ${bad}`;
+  return ownerTurnRefusal(me, `close-${me.reference}`, 'self-close-unverified (owner-action)', `close this planner session ${sessionNamed(me.reference, s)}?`, env);
 }
 export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock, replace = false} = {}) {
   const {o, pos, bad} = opts(argv, ['--owner-words'], ['--json', '--after-wait']);
@@ -744,15 +769,18 @@ export function doClose(argv, {env = process.env, cwd = process.cwd(), c = clock
   if (s.state === 'missing') return {result: 'left', reference: ref, reason: 'the session is missing'};
   if (s.state === 'closed') return {result: 'already-closed', reference: ref};
   const words = o['owner-words'] ?? '';
-  const named = !!words && (words.includes(ref) || (s.name && words.includes(s.name)));
+  let turnRefusal = null;
+  const named = () => { if (!words) return false; const bad = ownerProblem(words); if (bad) { turnRefusal = `bad-owner-words (retry-safe): --owner-words ${bad}`; return false; }
+    turnRefusal = ownerTurnRefusal(me, `close-${ref}`, `not-closable (owner-action)`, `close the session ${sessionNamed(ref, s)}?`, env); return !turnRefusal; };
   const repo = gitRun(cwd, ['rev-parse', '--show-toplevel'])?.trim() ?? cwd;
   const myTarget = me.reference ? readSession(me.reference, me, env).label?.target ?? null : null;
   const ofMine = myTarget && s.label?.target === myTarget && ['worker', 'executor'].includes(s.profile)
     && findSessions(myTarget, repo, me, env).sessions.some(x => x.reference === ref && x.foundBy === 'commits');
   const mineStarted = s.startedBy && s.startedBy === me.reference && !s.handedOff;   // 3.7b Finding 6: a planner handed the work by an unlabelled session closes on the owner's words
   const why = mineStarted && (s.state === 'idle' || o['after-wait']) ? 'the caller started it' : ofMine && s.state === 'idle' ? 'a finished session of the caller\'s target'
-    : named ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
+    : named() ? (s.profile === 'planner' ? 'a planner session the owner\'s words name' : 'the owner\'s words name it') : null;
   if (s.state === 'running' && !(mineStarted && o['after-wait'])) return {result: 'refused', problems: [`running (stop): ${ref} is in a turn; close it when its turn ends, or pass --after-wait for a session you started whose wait ended badly`]};
+  if (!why && turnRefusal) return {result: 'refused', problems: [turnRefusal]};
   if (!why) return {result: 'refused', problems: [`not-closable (owner-action): none of close's conditions holds for ${ref} (${s.profile ?? 'no profile'}, started by ${s.startedBy ?? 'unknown'}); the owner's words naming it (--owner-words) are needed`]};
   AD.mark(ref, 'closing', '', env);
   const r = closeOne(ref, s, env);

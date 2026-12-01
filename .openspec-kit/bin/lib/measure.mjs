@@ -7,9 +7,9 @@ import {homedir} from 'node:os';
 import {dirname, join, isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseReadableYaml} from './yaml.mjs';
-import {readAt, readChangeFile} from './git-store.mjs';
+import {readAt, readChangeFile, git} from './git-store.mjs';
 import {ideasRead} from './state.mjs';
-import {parseRecord, get} from './records.mjs';
+import {parseRecord, get, numberOf} from './records.mjs';
 import {primaryOf} from './project.mjs';
 import {usageRecords} from './session-adapter.mjs';
 import {trailerSessions} from '../session.mjs';
@@ -62,8 +62,8 @@ export function parseTarget(target) {
 const entriesOf = t => { try { return t ? parseRecord(t).entries : []; } catch { return []; } };
 const ideaFiles = (repo, ideas, slug) => ['idea.md', 'research.md', 'ledger.md'].map(f => ideas ? readAt(repo, ideas.ref, `ideas/${slug}/${f}`) : null);
 function changeTexts(repo, name) {
-  const read = f => readChangeFile(repo, name, f)[0]?.text ?? null;
-  return {ledger: read('ledger.md'), design: read('design.md')};
+  const x = readChangeFile(repo, name, 'ledger.md')[0] ?? null;
+  return {ledger: x?.text ?? null, ref: x?.tip ?? null, path: x ? `${x.path ?? `openspec/changes/${name}`}/ledger.md`.replace(/^\//, '') : null};
 }
 // the changes an idea became: the `became` dispositions of its ledger, whose target reads `change <name> @ <commit>`
 function becameChanges(ledgerText) {
@@ -72,19 +72,30 @@ function becameChanges(ledgerText) {
 }
 
 // ---- owner decisions (design decision 5)
-const flat = t => String(t).replace(/[‘’‛]/g, "'").replace(/[“”‟]/g, '"').replace(/\s+/g, ' ').trim();
-const quoted = line => [...String(line).matchAll(/"([^"]+)"|“([^”]+)”/g)].map(m => flat(m[1] ?? m[2])).filter(Boolean);
-export function approvalWords(recordTexts, designText = null) {
-  const seen = new Set();
-  for (const t of recordTexts) for (const e of entriesOf(t)) {
-    const a = String(get(e, 'authority') ?? '').trim();
-    if (/^owner\b/i.test(a)) for (const w of quoted(a)) seen.add(w);
+// owner-stops-by-turn, task 9.2: an approval stop is an owner turn, not owner words. For each entry whose `authority` line does not start
+// `none`, the stop is the latest owner turn before the commit that first held the entry; the distinct turns found are the count, however many
+// entries rest on one turn. An entry with no owner turn before it counts none. Times are ISO strings (or anything Date parses); pure.
+export function approvalStops(entryTimes, ownerTimes) {
+  const owner = [...ownerTimes].map(t => Date.parse(t)).filter(Number.isFinite).sort((a, b) => a - b), found = new Set();
+  for (const t of entryTimes) {
+    const at = Date.parse(t); if (!Number.isFinite(at)) continue;
+    let latest = null; for (const o of owner) { if (o < at) latest = o; else break; }
+    if (latest !== null) found.add(latest);
   }
-  if (designText) {
-    const lines = designText.split('\n'), at = lines.findIndex(l => /^## Owner answers\s*$/.test(l));
-    if (at >= 0) for (let i = at + 1; i < lines.length && !/^## /.test(lines[i]); i++) for (const w of quoted(lines[i])) seen.add(w);
+  return found.size;
+}
+// The time each such entry of a record file was first committed, as `nextRound` reads it: the first commit that added its `entry: <n>` line.
+export function entryTimesOf(repo, ref, path, text) {
+  // an archived change's file sits at openspec/changes/archive/<date>-<name>/..., where its first commit adds every entry at once; the
+  // path it had before the archive is searched too, and the earliest commit wins. An idea's entries carry `version: <n>`, not `entry: <n>`.
+  const m = /^openspec\/changes\/archive\/\d{4}-\d{2}-\d{2}-(.+?)\/(.+)$/.exec(path), paths = m ? [path, `openspec/changes/${m[1]}/${m[2]}`] : [path];
+  const out = [];
+  for (const e of entriesOf(text)) {
+    if (/^none\b/i.test(String(get(e, 'authority') ?? '').trim()) || !String(get(e, 'authority') ?? '').trim()) continue;
+    const n = numberOf(e), t = (git(repo, ['log', '--reverse', '--format=%cI', '-E', '-G', `^(entry|version): ${n}$`, ref, '--', ...paths], {soft: true}) ?? '').split('\n').filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+    if (t) out.push(t);
   }
-  return seen.size;
+  return out;
 }
 
 // ---- totals
@@ -110,20 +121,20 @@ const byAction = (segments, prices) => [...new Set(segments.map(s => s.action ??
 export function measure({repo, target, env = process.env} = {}) {
   const t = parseTarget(target), top = primaryOf(repo), prices = loadPrices({repo: top, env});
   const ideas = ideasRead(top);
-  let idea = null, changes = [], approvals = {}, hasRecords = false;
+  let idea = null, changes = [], entryTimes = {}, hasRecords = false;
   const own = `${t.kind} ${t.name}`;
   if (t.kind === 'idea') {
     idea = t.name;
     const [intent, research, ledger] = ideaFiles(top, ideas, t.name);
     hasRecords = [intent, research, ledger].some(x => x !== null);
     changes = [...new Set(becameChanges(ledger))];
-    approvals[own] = approvalWords([intent, research, ledger].filter(Boolean));
+    entryTimes[own] = ideas ? ['idea.md', 'research.md', 'ledger.md'].flatMap((f, i) => [intent, research, ledger][i] ? entryTimesOf(top, ideas.ref, `ideas/${t.name}/${f}`, [intent, research, ledger][i]) : []) : [];
   }
   const texts = {};
   for (const n of t.kind === 'change' ? [t.name] : changes) {
     texts[n] = changeTexts(top, n);
     if (texts[n].ledger !== null) hasRecords = true;
-    approvals[`change ${n}`] = approvalWords([texts[n].ledger].filter(Boolean), texts[n].design);
+    entryTimes[`change ${n}`] = texts[n].ledger !== null && texts[n].ref ? entryTimesOf(top, texts[n].ref, texts[n].path, texts[n].ledger) : [];
   }
   if (t.kind === 'change') changes = [t.name];
   const names = t.kind === 'idea' ? [own, ...changes.map(n => `change ${n}`)] : [own];
@@ -139,7 +150,7 @@ export function measure({repo, target, env = process.env} = {}) {
       actions: [...new Set(segs.map(s => s.action ?? 'none'))].sort(), ...summary(segs, prices)} : null;
   }).filter(Boolean);
   const part = target => {
-    const segs = found.records.flatMap(r => mine(r, target)), stops = approvals[target] ?? 0, s = summary(segs, prices);
+    const segs = found.records.flatMap(r => mine(r, target)), stops = approvalStops(entryTimes[target] ?? [], segs.flatMap(x => x.ownerTimes ?? [])), s = summary(segs, prices);
     return {target, sessions: sessionsFor(target), totals: {...s, approvalStops: stops, questions: Math.max(0, s.ownerMessages - stops)}, byAction: byAction(segs, prices)};
   };
   const ownPart = part(own), changeParts = t.kind === 'idea' ? changes.map(n => part(`change ${n}`)) : [];
