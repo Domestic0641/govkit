@@ -6,7 +6,7 @@ Research for idea `action-framework` (research.md entries 10 to 13) found seven 
 
 ## What Changes
 
-- The review round count is computed by the kit and never typed by the agent. It counts only dispositions that route a correction, and it resets automatically whenever the owner has written in any of the target's sessions since the last counted disposition, whatever the owner wrote and wherever the work is in its lifecycle. The first correction and one return run unattended; the second return stops for the owner, whose reply resets the count. `--continue`, the quoted-words checks, the delivery-review reset and the repeated-heading stop are removed.
+- The review round count is computed and written by the kit, never typed by the agent. It counts only dispositions that route a correction and starts again at 1 whenever the owner has taken a turn since the last counted disposition, whatever the owner wrote. The third correction in a row stops for the owner. Nothing about review rounds or isolation matches the owner's words: `--continue`, the quoted-words checks, the delivery reset, the repeated-heading stop, the dispatch round guard and the in-context regex are removed. The principle (the kit measures what is mechanical; the agent judges what words mean) is stated once in existing rules, and the review templates mark what commands write.
 - `change.complete`'s blocked route is refused without a blocker entry; a failed pre-integration check names the record to write; acceptance and completion read the waiver and publication state from one source; the archived route commits every follow-up draft for the change or names each one it could not.
 - `change.complete --step ready-to-archive` starts the pre-integration check in the background and returns at once; running the step again reads the result: a pass continues, a fail writes the blocker. No check is skipped or weakened.
 - A clash between main and a change's delivery is shown before delivery review, by a trial merge that writes nothing; the branch is never merged.
@@ -26,6 +26,6 @@ None. The command contracts in `framework.md` are corrected to match; no accepte
 
 ## Impact
 
-- `.openspec-kit/bin/` (review.dispose round count, change.complete routes and steps, the rehearsal gate, session hand-off, plan readiness, reviewer-dispatch) and its check cases.
-- `.openspec-kit/framework.md` and the copies the kit renders from it.
+- `.openspec-kit/bin/` (review.dispose round count, reviewer-dispatch isolation, change.complete routes and steps, the rehearsal gate, session hand-off, plan readiness, reviewer-dispatch) and its check cases.
+- `.openspec-kit/framework.md` and the copies the kit renders from it; the review and review-disposition templates.
 - `openspec/config.yaml`.
