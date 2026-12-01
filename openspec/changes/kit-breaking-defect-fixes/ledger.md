@@ -3571,3 +3571,80 @@ of: change › proposal; change › design
 
 ## Limitations
 No check was run; the drafts' "Replaces" texts for Edit 15 (f) to (h) were found by grep in framework.md at 2be181609. Whether the template round-trip check accepts an example review disposition with an added `## Owner direction` section is left to task 12.6's run.
+
+---
+
+# 62 · review · review.planning / pending
+
+entry: 62
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the chain at plan commit 84eec0e3d; review 58; disposition 59; entries 60 and 61; git diff 8f29e4f46..84eec0e3d
+purpose: bounded recheck of the plan corrected for disposition 59, before execution
+authority: owner: "I approve this"; "I approve all those decisions"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: bounded recheck: every disposition-59 correction carried; no open line; execute now
+subject: proposal and design, specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 59 to 61; change › tasks; change › drafts; change › design
+
+## Coverage and rigor
+Bounded (set by disposition 59): the correction changed four design passages (fidelity) and tasks 12.1 to 12.7, Edits 13, 15, 17 (c), 18 and 19 and the model-roles comment; every changed surface is known from the diff. Focused: the kit's own round, isolation and record mechanics, reversible, provable by the named checks. Only the checks the correction touched are repeated; review 58's passes stand for the rest. Baseline: 8f29e4f46 (the plan the isolated review 58 read).
+reviewed commit: 84eec0e3dd0a4b6c525903115a20021ad3959b06
+
+## Isolation
+None: a correction round, reviewed in context by the presiding planner session (rule `review.isolation`, "By rigor, once each"). This session did not execute the delivery. This is the planner checking the plan it corrected.
+
+## Lines
+### objective-sound · the intent the plan rests on
+of: idea › intent v3
+- **Step and product**: unchanged since review 58.
+- **Reference**: review 58 line 1.
+- **Result**: pass (not touched by the correction).
+
+### research-settled · the research behind decision 1
+of: research reports 14 to 19
+- **Step and product**: unchanged since review 58.
+- **Reference**: review 58 line 2.
+- **Result**: pass; review 58's limitation on harness-written user messages stands.
+
+### solution-follows · the design after the fidelity fixes
+of: change › design at 2be181609
+- **Step and product**: the four design edits of entry 60.
+- **Reference**: disposition 59 lines for review 58 lines 10, 13, 15.
+- **Result**: pass: sequence version 6, decision 4's scope clause, entry 29 and the owner's words for the in-context delivery review, two Owner answers lines; nothing else changed.
+
+### done-items-reached · done items 3 and 5
+of: change › tasks (12.7)
+- **Step and product**: task 12.7 at 84eec0e3d.
+- **Reference**: intent v3 done items 3 and 5.
+- **Result**: pass: done item 5 is now named by task 12.3 cases (b), (l), (m), task 12.5 cases (a), (e), (f), task 12.4's record cases and the 12.6 round-trips; done item 3 by task 12.3 case (c).
+
+### plan-faithful · tasks 12.1 to 12.7 and the drafts
+of: change › tasks; change › drafts
+- **Step and product**: the diff 8f29e4f46..84eec0e3d of tasks.md, drafts and model-roles.yaml.
+- **Reference**: disposition 59, each line's realisation; design decision 1.
+- **Result**: pass. Each accepted realisation is in the tasks with its case: 12.2 (h) and 12.3 (j), (l), (m) for the unreadable caller record and correction routes only; 12.5 (e) for the effectively-new reason, read per action, so the first delivery review of the effectively-new plan keeps its reason and the in-context delivery review is passed as `in-context`; 12.4's named `rounds` cases and the shared `self`; 12.1's five paths. The drafts' "Replaces" texts for Edit 15 (f), (g), (h) exist in framework.md (lines 1337, 1061, 3645), and every `round number` line is covered by a named edit. Execution direction: the owner's words are quoted in design.md, the executor pair on its own line.
+
+### envelope-and-sequence · envelope and item 3
+of: change › design; idea › sequence v6
+- **Step and product**: the design at 2be181609.
+- **Reference**: review 58 line 15.
+- **Result**: pass: the Context now names version 6; the `main` merge stays inside the file list.
+
+### execute-now-or-hold · execution
+of: entry 56; entry 60
+- **Step and product**: the approval the plan rests on.
+- **Reference**: "I approve this" (e3cec98d8), carried through fidelity corrections 55 and 59; no "plan only".
+- **Result**: pass: execute now, apart, on claude-bridge/claude-sonnet-5-5 medium.
+
+## Limitations
+No check was run here; the tasks' proofs run at execution. The in-context recheck is the planner's own reading of its own corrections.
