@@ -2154,3 +2154,87 @@ of: review 41 line 1; disposition 42
 
 ## Limitations
 None beyond the unrun proof.
+
+---
+
+# 44 · review · review.planning / pending
+
+entry: 44
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: findings
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: plan commit f52e4f4a2; disposition 42; task 10.1
+purpose: bounded recheck of the plan corrected for disposition 42
+authority: owner: "continue with another correction round"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: task 10.1's real-ledger proof expects round 1, but the corrected anchor gives round 2 here (dispositions 30 and 42); correct the expected value
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v4; entries 42-43
+
+## Coverage and rigor
+Bounded, as disposition 42 set it: task 10.1 and the Execution direction. Focused rigor. Round 3 of the count as the governing kit counts it, continued by the owner.
+reviewed commit: f52e4f4a244fa7975af40938d12a34da9ee68a66
+baseline: 2ef298a64
+
+## Isolation
+Not isolated: a correction is reviewed in context. This is the planner checking its own plan.
+
+## Lines
+### objective-sound · unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound.
+- **Reference**: intent version 3.
+- **Result**: pass. Untouched.
+
+### research-settled · unchanged
+of: research reports 11-13
+- **Step and product**: research-settled.
+- **Reference**: the research reports.
+- **Result**: pass. Untouched.
+
+### solution-follows · unchanged
+of: change › proposal; change › design
+- **Step and product**: solution-follows.
+- **Reference**: the approval at 0ace017dd.
+- **Result**: pass. Only the Execution direction section changed, as change.write allows.
+
+### done-items-reached · done item 5
+of: change › tasks v4
+- **Step and product**: done-items-reached.
+- **Reference**: done item 5; disposition 42.
+- **Result**: pass. Task 10.1 restores done item 5's proof that the round limit holds through a correct-plan loop.
+
+### plan-faithful · task 10.1 proof
+of: change › tasks v4
+- **Step and product**: plan-faithful, task 10.1 at f52e4f4a2.
+- **Reference**: rule review.correction-routing; the ledger at f52e4f4a2.
+- **Result**: open.
+  - **Claim**: task 10.1's proof expects `ledger-query rounds` to report round 1 for this ledger ("disposition 30 counted, disposition 4 not"). Under the anchor the task specifies (first delivery review, entry 29), dispositions 30 and 42 both follow it with correction routes, so the right value is round 2.
+  - **Evidence**: entries 29, 30 and 42 of this ledger.
+  - **Confidence**: high.
+  - **Smallest remedy**: change the expected value to "round 2 (dispositions 30 and 42 counted, disposition 4 not)". Nothing else changes.
+  - **Affected surface**: tasks.md task 10.1.
+  - The Execution direction carries entry 42's owner words, kept apart from the realisation: pass.
+
+### envelope-and-sequence · unchanged
+of: change › design Effect envelope
+- **Step and product**: envelope-and-sequence.
+- **Reference**: the envelope; sequence item 3.
+- **Result**: pass.
+
+### execute-now-or-hold · not reached
+of: entry 42
+- **Step and product**: execute-now-or-hold.
+- **Reference**: a line is open.
+- **Result**: pass. Not answered while a line is open.
+
+## Limitations
+The proof value was computed by reading the ledger, not by running the corrected code.
