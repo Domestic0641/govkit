@@ -1075,3 +1075,44 @@ The review's limitation as it wrote it: "Not independent. check-session was not 
 
 ## Realized
 not asked: the change is no sequence item.
+
+---
+
+# 23 · evidence · change.complete / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.complete
+route: blocked
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: change.complete ready-to-archive at dc3ea474a, run by completion worker 05dee7a7
+purpose: record the pre-integration check failure that stopped completion
+authority: owner: "Yes"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: pre-integration check fails: check-session group 26, broken by task 4.1's routeCommits filter
+task: none
+outcome: blocked
+
+## Number
+none
+
+## Claim
+Completion cannot archive or integrate: the pre-integration check fails because of this delivery.
+
+## Command or observation
+Completion worker 05dee7a7, `ready-to-archive`: the practice archive's pre-integration gate ran `node scripts/pre-integration-check.mjs` on tree 7bd5c796e; check-session group 26 (reviewer-dispatch for review.delivery) fails with a `readFileSync` TypeError at `.openspec-kit/bin/check-session.mjs:1589`. The worker's route commit 9de9112cd recorded no blocker entry; this entry records it, written by the planner session from the worker's report.
+
+## Result
+Blocked. Cause: task 4.1 made `routeCommits` keep only commits whose `Osgk-Target` is `change/<name>`; the `dispatchRepo` fixture in `check-session.mjs` (lines 1106, 1111, 1112) writes route commits without `Osgk-Target`, so dispatch finds no plan commit. The tests entry before delivery (entry 20) did not run check-session; that choice was wrong, since `routeCommits` is shared with reviewer dispatch. The same defect is on main through DIRECT commit 656a14463. Needed: an execution correction (add `Osgk-Target: change/<name>` to the three fixture commits, run check-session and the other checkers), then review of the correction; the same fixture fix on main.
+
+## Path or commit
+9de9112cd (the worker's blocked route commit)
+
+## Limitation
+Group 26 was not yet rerun against main; the cause rests on the worker's reading of the code, to be confirmed by the correction's run.
+
+## Verification
+not verified: blocked at completion.
