@@ -701,15 +701,15 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
       catch (e) { say({won: false, code: (e.message.match(/^([a-z-]+) \\(/) ?? [])[1] ?? e.message.slice(0, 120)}); }
     } else if (kind === 'cstart') {   // C4 D1: a planner start for the change whose origin names the idea (one lineage)
       const S = await imp('bin/session.mjs');
-      const {r} = S.startRun(['--profile', 'planner', '--target', 'change c-' + slug, '--action', 'change.propose', '--approval', 'race'], {env, cwd: repo});
+      const {r} = S.startRun(['--profile', 'planner', '--target', 'change c-' + slug, '--action', 'change.propose', '--covered-by', 'race'], {env, cwd: repo});
       say(r.result === 'started' ? {won: true, ref: r.reference} : {won: false, code: r.problems?.map(p => p.code).join(',') ?? r.result});
     } else if (kind === 'start') {
       const S = await imp('bin/session.mjs');
-      const {r} = S.startRun(['--profile', 'planner', '--target', target, '--action', 'idea.intent', '--approval', 'race'], {env, cwd: repo});
+      const {r} = S.startRun(['--profile', 'planner', '--target', target, '--action', 'idea.intent', '--covered-by', 'race'], {env, cwd: repo});
       say(r.result === 'started' ? {won: true, ref: r.reference} : {won: false, code: r.problems?.map(p => p.code).join(',') ?? r.result});
     } else if (kind === 'return') {
       const S = await imp('bin/session.mjs');
-      const r = S.doReturn(['--target', target, '--action', 'idea.intent', '--approval', 'race'], {env, cwd: repo});
+      const r = S.doReturn(['--target', target, '--action', 'idea.intent', '--covered-by', 'race'], {env, cwd: repo});
       say(r.result === 'started-fresh' ? {won: true, ref: r.reference} : {won: false, code: r.result, to: r.reference ?? null, detail: r.reason ?? (r.problems ?? []).join('; ')});
     } else if (kind === 'route' || kind === 'nested') {
       // route: a route's hand-on as route() runs it (Sb D1): under the target lock, the lookup and the route kind, then the
@@ -725,6 +725,8 @@ const say = o => { process.stdout.write(JSON.stringify({kind, me: env.PASEO_AGEN
           const rr = S.doReturn(['--target', target, '--action', 'idea.intent', '--covered-by', 'race'], {env, cwd: repo});
           return {won: false, code: rr.result, to: rr.reference ?? null};
         }
+        // the race is about the lock, not the owner's turn: the launch rests on a covered-by act, not on an --approval that needs a turn
+        plan.args = plan.args.map(x => x === '--approval' ? '--covered-by' : x);
         if (kind === 'nested') {
           const c = require('child_process').spawnSync(process.execPath, [require('path').join(kit, 'bin/session.mjs'), 'start', ...plan.args, '--json'], {cwd: repo, env: process.env, encoding: 'utf8'});
           let j = null; try { j = JSON.parse(c.stdout); } catch {}

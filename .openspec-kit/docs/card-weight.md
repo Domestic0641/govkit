@@ -165,17 +165,17 @@ reading added up to 6% to a card and took none over its limit, so
 the limits stand and the figures shown are the ones measured after them. It is a growth limit, not
 a claim of parity with v1. Each card has its own limit, so a small card
 cannot grow to the size of the largest without anyone seeing it.
-Change `kit-breaking-defect-fixes` raised the `idea.intent` limit to 41,000 bytes, the `idea.propose-sequence` limit to 44,000 and the `change.write` limit to 77,000, because the one sentence it added to `owner.authority` (that the kit checks only that the owner took a turn) and the sentence it added to `docs.one-owner` took those cards 133, 127 and 62 bytes over, by the owner's choice. Change `execution-guards-own-workers` raised the `change.execute` limit to 76,000 bytes, by the owner's choice, when one clarification took that card 8 bytes over 75,000.
+Change `kit-breaking-defect-fixes` raised the `idea.intent` limit to 41,000 bytes, the `idea.propose-sequence` limit to 44,000 and the `change.write` limit to 77,000, because the one sentence it added to `owner.authority` (that the kit checks only that the owner took a turn) and the sentence it added to `docs.one-owner` took those cards 133, 127 and 62 bytes over, by the owner's choice. Change `execution-guards-own-workers` raised the `change.execute` limit to 76,000 bytes, by the owner's choice, when one clarification took that card 8 bytes over 75,000. Change `owner-stops-by-turn` raised the `idea.intent` limit to 42,000 bytes, the `idea.propose-sequence` limit to 45,000, the `change.execute` limit to 77,000 and the limit of the reference small change in full to 655,000, by the owner's choice, because the text it added to `owner.authority` (an owner stop is a turn) took those cards and that total over.
 
 | Limit | C1 | Measured | Limit |
 |---|---|---|---|
-| `idea.intent` | 148,452 | 36,438 | 41,000 |
+| `idea.intent` | 148,452 | 36,438 | 42,000 |
 | `idea.research` | 131,940 | 29,411 | 33,000 |
 | `research.execute` | 84,834 | 11,323 | 12,000 |
-| `idea.propose-sequence` | 131,359 | 39,251 | 44,000 |
+| `idea.propose-sequence` | 131,359 | 39,251 | 45,000 |
 | `change.propose` | 164,986 | 57,599 | 64,000 |
 | `change.write` | 151,306 | 70,994 | 77,000 |
-| `change.execute` | 178,702 | 69,388 | 76,000 |
+| `change.execute` | 178,702 | 69,388 | 77,000 |
 | `execute.worker` | 105,127 | 24,523 | 27,000 |
 | `change.complete` | 192,978 | 81,786 | 89,000 |
 | `review.planning` | 210,928 | 88,876 | 96,000 |
@@ -184,7 +184,7 @@ Change `kit-breaking-defect-fixes` raised the `idea.intent` limit to 41,000 byte
 | `review.dispose` | 164,760 | 75,983 | 82,000 |
 | Static rule text | — | 36,474 | 40,000 |
 | Reference small change, designed | 1,325,837 | 445,589 | 483,000 |
-| Reference small change, in full | 1,325,837 | 606,895 | 653,000 |
+| Reference small change, in full | 1,325,837 | 606,895 | 655,000 |
 
 "Measured" is a card's full size, the static rule text's size, or the
 total, measured after item M3. Two limits were revised by change `routes-that-start-sessions` (roadmap item Sb), by the same method, from the figure measured once that change was built: `idea.research` from 26,000 to 33,000 and `change.propose` from 57,000 to 64,000. The change restored rule `sessions.context`, which is `pasted`, to the route steps of four cards. Those steps had lost it at M3 only because no reset could be named to a route until Sb built one. The rule's placement decided the restore, and the limits followed it (owner, 2026-11-21: "The decision should be based on principles and not the arbitrary limit"). "C1" is the figure of C1's renderer, for comparison only. `node bin/render.mjs --sizes` prints the figures of the renderer as it is now.

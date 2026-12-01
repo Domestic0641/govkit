@@ -1584,12 +1584,12 @@ process.exit(r.status === null ? 1 : r.status);
   expect(p, made7 && nr7.exit === 0 && nr7.integrate?.status === 'integrated' && G(nf7.repo, ['rev-parse', 'main']).trim() === nr7.integrate?.merge && G(nf7.bare, ['rev-parse', 'refs/heads/main']).trim() === nf7.def
     && new RegExp(`^Osgk-Local-Only-Grant: ${GRANT}$`, 'm').test(G(nf7.repo, ['show', '-s', '--format=%B', nr7.integrate?.merge ?? made7])),
     `case 7, the grant through the archived route: ${nr7.error ?? nr7.output}`);
-  // case 9: a dirty primary with a grant and a not-GitHub remote is refused before the completion commit (D4b); a --approval
-  // equal to the entry's words is accepted
+  // case 9: a dirty primary with a grant and a not-GitHub remote is refused before the completion commit (D4b); the route takes
+  // no --approval, the grant is the entry's words
   const nf9 = await routeFixture('nl-dirty');
   const tracked9 = G(nf9.repo, ['ls-files']).trim().split('\n')[0], keep9 = readFileSync(join(nf9.repo, tracked9), 'utf8'), head9 = G(nf9.wt, ['rev-parse', 'HEAD']).trim(), status9 = G(nf9.wt, ['status', '--porcelain']);   // the steps' uncommitted results stand before the route
   writeFileSync(join(nf9.repo, tracked9), keep9 + 'dirt\n');
-  const nr9 = nf9.goArchived(GRANT);
+  const nr9 = nf9.goArchived();
   expect(p, /^primary-dirty \(stop\)/.test(nr9.error ?? '') && G(nf9.wt, ['rev-parse', 'HEAD']).trim() === head9 && G(nf9.repo, ['rev-parse', 'main']).trim() === nf9.def
     && G(nf9.wt, ['status', '--porcelain']) === status9, `case 9, the grant with a dirty primary: ${nr9.error ?? nr9.output}`);
   writeFileSync(join(nf9.repo, tracked9), keep9);
@@ -1888,7 +1888,7 @@ await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 te
   expect(p, r.output && r.output.includes(`run from ${fx.wt}`) && /osgk session return/.test(r.output) && /never ask the owner/.test(r.output), `F1: the worker's run block names where to run and the return: ${r.error ?? r.output?.slice(-500)}`);
   expect(p, !/this session never runs them/.test(hand) && /the planner session never runs them/.test(hand), `F1: the hand-on text cannot be read by the worker as its own refusal: ${hand.slice(0, 200)}`);
   // Finding 12: the hand-on text names the relay's commands
-  expect(p, /osgk session send/.test(hand) && /--task-file <file> --task-by owner/.test(hand) && /outside the primary checkout/.test(hand) && /the worker passes no `--approval`/.test(hand), `F12: the hand-on names session send, --task-file … --task-by owner outside the primary checkout, and no --approval (K2 D12a): ${hand.slice(-700)}`);
+  expect(p, /osgk session send/.test(hand) && /--task-file <file> --task-by owner/.test(hand) && /outside the primary checkout/.test(hand) && /the route takes no `--approval`/.test(hand), `F12: the hand-on names session send, --task-file … --task-by owner outside the primary checkout, and the route takes no --approval (K2 D12a): ${hand.slice(-700)}`);
   // Finding 6: a draft by a session that is not this change's planner (nor the step's own) does not override the committed open follow-up
   const FID = '2026-11-26-c24-fu'; commitIdeas(fx.repo, {[`follow-ups/${FID}.md`]: FU(FID, fx.name, 'open')});
   const by = ref => nodeRun('bin/follow-up.mjs', ['done', FID, '--by', `change ${fx.name}`, '--ref', 'entry 4', '--repo', fx.wt], {env: {...W.env, PI_SESSION_ID: ref}, cwd: fx.wt});
