@@ -2162,6 +2162,23 @@ await group(39, 'test-env build with a v2 source replaces its kit with the kit u
   return p;
 });
 
+// fast-state-commands, task 4.1: the place's record files are found by one `grep -l`, and only the files it lists are read
+await group(40, 'the record lookup: one search lists the files with an entry; with no search the answers are the same', async () => {
+  const p = [], AD = await import(pathToFileURL(join(K, 'bin/lib/session-adapter.mjs')).href), root = join(TMP, 'g40-sessions'), place = '/g40/proj', dir = join(root, '--g40--');
+  const mk = (id, reference) => fixtureSession(dir, {cwd: place, reference, id, states: reference ? [{label: null, profile: 'planner'}] : []});
+  // four files in the folder's order: A holds r1, B holds no entry, C and D both hold r2 (D is later, so r2 resolves to D)
+  const A = mk('a-1', 'r1'), B = mk('b-2', null), C = mk('c-3', 'r2'), D = mk('d-4', 'r2');
+  const env = {...process.env, PI_CODING_AGENT_SESSION_DIR: root}, empty = join(TMP, 'g40-nopath'); mkdirSync(empty, {recursive: true});
+  const ask = e => AD.withPaseoCache(() => ['r1', 'r2', 'r3'].map(r => AD.findSessionFile(r, place, e)));
+  const withSearch = ask(env), without = ask({...env, PATH: empty});
+  expect(p, withSearch[0] === A && withSearch[1] === D && withSearch[2] === null, `with the search: ${JSON.stringify(withSearch)}`);
+  expect(p, JSON.stringify(withSearch) === JSON.stringify(without), `without the search (PATH empty): ${JSON.stringify(without)}`);
+  // a place with no entry anywhere: grep exits 1 and the index is empty
+  const none = join(TMP, 'g40-none'); fixtureSession(join(none, '--n--'), {cwd: place, reference: 'x', id: 'n-1', states: []});
+  expect(p, AD.withPaseoCache(() => AD.findSessionFile('x', place, {...process.env, PI_CODING_AGENT_SESSION_DIR: none})) === null, 'no file matches: null');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

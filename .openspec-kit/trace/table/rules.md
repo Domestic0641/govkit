@@ -271,7 +271,9 @@ The five tests: (1) the change is an item of a sequence, which its origin entry 
 |---|---|---|---|
 | 1.1–2.1 | rule · kept |  |  |
 | 2.2 | rule · restored | Words put back from before M1: "or stability". | finding R2-11 of the independent reading (session 2) |
-| 3.1–6.4 | rule · kept |  |  |
+| 3.1 | rule · shortened | "Status is derived, never written." The sentence is whole and gains one clause at its end: except that an item no origin entry names is delivered once the change its `change:` line names is archived without a ledger, as a change governed before origin entries existed is. | design decision 4 of change `fast-state-commands` |
+| 3.2 | rule · shortened | "Write no sequence status, command or link in any planning or change route." The sentence is whole and gains one clause at its end: except an item's `change:` line, which only a governed sequence update writes, and only for a change archived without a ledger. | design decision 4 of change `fast-state-commands` |
+| 3.3–6.4 | rule · kept |  |  |
 | 7.1 | rule · restored | Words put back from before M1: "in `change.complete`'s acceptance stop, read against the derived statuses". | finding R2-12 of the independent reading (session 2) |
 | 7.2–8.3 | rule · kept |  |  |
 

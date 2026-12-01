@@ -8,7 +8,7 @@ import {join, dirname, relative} from 'node:path';
 import {tmpdir} from 'node:os';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {git, changeBranches, archiveBranches, readChangeFile, archivedChange, readAt, listAt, branchTip, defaultRef, listDrafts, DRAFTS_LIMIT, commitFiles, publishBranch, ConflictError} from './lib/git-store.mjs';
+import {git, changeBranches, archiveBranches, readChangeFile, archivedChange, readAt, readManyAt, listAt, branchTip, defaultRef, listDrafts, DRAFTS_LIMIT, commitFiles, publishBranch, ConflictError} from './lib/git-store.mjs';
 import {addFollowUp, listFollowUps, pointFollowUp, doneFollowUp, dropFollowUp, HEADINGS} from './lib/follow-ups.mjs';
 import {buildView, renderView, parseOf} from './lib/view.mjs';
 import {sequenceStatus} from './lib/state.mjs';
@@ -223,6 +223,25 @@ section(5, 'change branch read: ledgers on unmerged local and published-only bra
   git(nodef, ['checkout', '-q', '--detach']);   // R2b D2.9: a detached primary checkout gives no default
   try { changeBranches(nodef); problems.push('no default branch: not refused'); } catch (e) { if (!/default branch unknown/.test(e.message)) problems.push(`no default branch: wrong message "${e.message}"`); }
   if (snap() !== before) problems.push('status, index or HEAD changed during the reads');
+  // fast-state-commands: loadChanges reads the archived ledgers in one batch, and answers what loadChange answers name by name
+  commitFile(repo, 'openspec/changes/archive/2026-01-06-q2/ledger.md', ledgerFor('q2'), 'archive q2');
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['fetch', '-q', 'origin']);
+  const batch = () => JSON.stringify(loadChanges(repo)), single = () => JSON.stringify(changeNames(repo).map(n => loadChange(repo, n)));
+  if (batch() !== single()) problems.push(`loadChanges differs from loadChange name by name: ${batch()} vs ${single()}`);
+  if (!loadChanges(repo).find(c => c.name === 'q2')?.reads.length || loadChanges(repo).find(c => c.name === 'q2').completed) problems.push('q2 should be archived with its ledger read and not completed');
+  const done = appendEntry(cat, ledgerFor('q2'), sampleSpec(cat.def('change-ledger', 'completion'))).text;
+  commitFile(repo, 'openspec/changes/archive/2026-01-06-q2/ledger.md', done, 'q2 completed');   // the default branch moves
+  git(repo, ['push', '-q', 'origin', 'main']); git(repo, ['fetch', '-q', 'origin']);
+  if (!loadChanges(repo).find(c => c.name === 'q2')?.completed) problems.push('after the default branch moved, loadChanges did not return the new ledger of q2');
+  if (batch() !== single()) problems.push('after the default branch moved, loadChanges differs from loadChange');
+  const tip = g(repo, 'rev-parse', 'origin/main'), qPath = 'openspec/changes/archive/2026-01-05-q/ledger.md', shim = join(tmp, 's5-shim'), calls = join(tmp, 's5-calls');
+  mkdirSync(shim, {recursive: true}); writeFileSync(calls, '');
+  writeFileSync(join(shim, 'git'), `#!/bin/sh\necho "$*" >> '${calls}'\nexec '${execFileSync('which', ['git'], {encoding: 'utf8'}).trim()}' "$@"\n`, {mode: 0o755});
+  const pathWas = process.env.PATH; process.env.PATH = `${shim}:${pathWas}`;
+  const many = (() => { try { return readManyAt(repo, tip, [qPath, 'nope.md', 'openspec/changes/archive/2026-01-06-q2/ledger.md']); } finally { process.env.PATH = pathWas; } })();
+  const used = readFileSync(calls, 'utf8').split('\n').filter(Boolean);
+  if (used.length !== 1 || !/cat-file --batch$/.test(used[0])) problems.push(`readManyAt of three paths should run one cat-file --batch, ran: ${JSON.stringify(used)}`);
+  if (many.get('nope.md') !== null || many.get('openspec/changes/archive/2026-01-05-q/ledger.md') !== ledgerFor('q') || readAt(repo, tip, 'openspec/changes/archive/2026-01-05-q/ledger.md') !== ledgerFor('q')) problems.push('readManyAt: a missing path is not null, or a present one is not read as readAt reads it');
   return problems;
 });
 
@@ -684,6 +703,14 @@ section(11, 'derived states: every row of D6 has a fixture, and every undetermin
   if (changeState({archived: false, branch: undefined, withdrawn: false}).gap) problems.push('an unknown change state should name no gap: G4 is closed');
   // an item named only by a withdrawn change is not started: the withdrawn change's ledger is not read, so it names nothing
   same('item named only by a withdrawn change', seenGap(itemStatus('i', item(1, 'First'), [{name: 'w', state: 'withdrawn', completed: false, origin: null, reads: []}])), {status: 'not started', changes: []});
+  // an item's `change:` line (fast-state-commands): delivered only for a change archived without a ledger; an origin entry always wins
+  const old = (state, reads = []) => ({name: 'c-old', state, completed: false, origin: null, reads});
+  const withChange = item(1, 'First', {change: 'c-old'});
+  same('change: line, archived without a ledger: delivered', seenGap(itemStatus('i', withChange, [old('archived')])), {status: 'delivered', changes: [{name: 'c-old', state: 'archived', completed: false, reads: []}]});
+  same('change: line, the change is not archived: not started, with the note', seenGap(itemStatus('i', withChange, [old('active')])), {status: 'not started', changes: [], note: 'change: c-old ignored: not a change archived without a ledger'});
+  same('change: line, archived with a ledger: not started, with the note', seenGap(itemStatus('i', withChange, [old('archived', [{source: 'archive', tip: 't', ref: 'r'}])])), {status: 'not started', note: 'change: c-old ignored: not a change archived without a ledger'});
+  same('change: line, no such change: not started, with the note', seenGap(itemStatus('i', withChange, [])), {status: 'not started', note: 'change: c-old ignored: not a change archived without a ledger'});
+  same('change: line, an origin entry names the item: underway', seenGap(itemStatus('i', withChange, [old('archived'), ch('c-new', '1', false)])), {status: 'underway', changes: [{name: 'c-new', state: 'active', completed: false, reads: []}]});
   // idea state
   const ledger = list => { let text = null; for (const [kind, props] of list) text = appendEntry(cat, text, {...sampleSpec(cat.def('idea-ledger', kind)), props: {...sampleProps(cat.def('idea-ledger', kind)), ...props}}).text; return text ? parseRecord(text).entries : []; };
   const disp = (outcome, target = 'none') => ['disposition', {outcome, target}];

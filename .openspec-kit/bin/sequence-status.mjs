@@ -19,7 +19,7 @@ export function render(r) {
     lines.push(`${s.idea} · sequence version ${s.version} · ideas read at ${short(r.ideas.tip)} (${r.ideas.source})${r.ideas.diverged ? ' · local and published ideas have diverged; the other tip was not read' : ''}`);
     for (const i of s.items) {
       const behind = i.changes.map(c => `${c.name} (${c.state}${c.completed ? ', completed' : ''}; ledger read at ${c.reads.map(x => `${short(x.tip)} ${x.source}`).join(', ') || 'nothing'})`).join('; ');
-      lines.push(`  ${i.number}. ${i.name} — ${i.status}${i.gap ? ` (${i.gap}: ${i.note})` : ''}${behind ? ` — ${behind}` : ''}`);
+      lines.push(`  ${i.number}. ${i.name} — ${i.status}${i.gap ? ` (${i.gap}: ${i.note})` : i.note ? ` [${i.note}]` : ''}${behind ? ` — ${behind}` : ''}`);
     }
     for (const d of s.drafts ?? []) lines.push(`  uncommitted: ${d.path} in ${d.checkout}`);
   }

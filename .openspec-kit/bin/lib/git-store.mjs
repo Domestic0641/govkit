@@ -117,6 +117,26 @@ export function readAt(repo, ref, path) {
   };
   return byId(repo, ref, path, () => (OBJ.test(ref) ? read() : cachedRefRead(repo, `readAt\0${ref}\0${path}`, read)));
 }
+// The files at commit:path for each of `paths`, read with one `cat-file --batch` when `commit` is a full object id: a Map
+// path → text (null when missing). Each answer also goes into the cache of readAt, so a later readAt(repo, commit, path) is a
+// hit. Paths already cached are not asked again. A ref name is not batched: it may move, so each path is read as readAt does.
+export function readManyAt(repo, commit, paths) {
+  const out = new Map(), key = p => `${repo}\0${commit}\0${p}`;
+  if (!OBJ.test(commit)) { for (const p of paths) out.set(p, readAt(repo, commit, p)); return out; }
+  const want = [];
+  for (const p of paths) { if (objectReads.has(key(p))) out.set(p, objectReads.get(key(p))); else if (!want.includes(p)) want.push(p); }
+  const buf = want.length ? git(repo, ['cat-file', '--batch'], {input: Buffer.from(want.map(p => `${commit}:${p}\n`).join('')), soft: true, raw: true}) : null;
+  let at = 0;
+  for (const p of want) {
+    const eol = buf ? buf.indexOf(10, at) : -1;
+    if (eol < 0) { out.set(p, readAt(repo, commit, p)); continue; }   // the batch failed: read this path alone
+    const head = buf.toString('utf8', at, eol), m = /^[0-9a-f]+ (\S+) (\d+)$/.exec(head);
+    if (!m) { objectReads.set(key(p), null); out.set(p, null); at = eol + 1; continue; }   // "<name> missing"
+    const size = Number(m[2]), text = m[1] === 'blob' ? buf.toString('utf8', eol + 1, eol + 1 + size) : null;
+    objectReads.set(key(p), text); out.set(p, text); at = eol + 1 + size + 1;
+  }
+  return out;
+}
 // The blob id of ref:path, or null.
 export function blobAt(repo, ref, path) {
   const read = () => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}:${path}`], {soft: true})?.trim() || null;
@@ -150,7 +170,7 @@ export function childrenAt(repo, ref, dir) {
 // where the branch came from. Otherwise a refusal naming --default <ref>.
 // The default ref, its source and its commit. Resolved once per call site: the commit comes from the check the resolution
 // already makes, so a caller that needs it does not spend a second process on it (task 5.8).
-function defaultResolution(repo, opts = {}) {
+export function defaultResolution(repo, opts = {}) {
   return cachedRefRead(repo, `default\0${optsKey(opts)}`, () => resolveDefault(repo, opts), v => ({...v}), 'both');
 }
 function resolveDefault(repo, {defaultRef: given, remote = 'origin'} = {}) {

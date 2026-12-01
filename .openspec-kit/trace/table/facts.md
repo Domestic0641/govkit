@@ -51,7 +51,7 @@ Use: `selective` at the base, `always` now: printed. The built start command of 
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | fact · shortened | The sentence is whole but for two words: "current" is cut, and "that change has a completion entry" is "it has one". | planning R1202 |
+| 1.1 | fact · shortened | The sentence is whole but for these changes: "current" is cut; "that change has a completion entry" is "it has one"; and, so that the Definition stays within 300 bytes, "their derived status and the change behind each" is "derived status and change", "(no change names the item)" is "(no change names it)", and "dropped is read from the sequence entry itself" is "dropped is in the entry". It gains a second way to be delivered: it has one, or the case of an item that no origin entry names and the change its `change:` line names is archived without a ledger: delivered. | planning R1202; design decision 4 of change `fast-state-commands` |
 | 1.2 | removed · held | How the value is observed is the command's: the Definition of `sequence-status` says it, and the fact names the command in "Observed by". | planning R1202 |
 | 1.3 | removed · repeats | Step `write-meaning` of `change.propose`, "Records": "Nothing is written to the sequence entry". Step `owner-acceptance` of `change.complete`, "The sequence": "nothing is written to the sequence". | planning R1202 |
 | 1.4 | code | `osgk sequence-status` derives the statuses from the entries at the commit it reads and prints that commit. The start command of `change.propose` runs it and fills the slot. | planning R1202 |

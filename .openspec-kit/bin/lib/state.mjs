@@ -3,7 +3,7 @@
 // with the id of the gap in design-gaps.md (change build-ledger-layer), and an interim choice names its gap in a comment.
 // The pure functions take parsed entries; the loaders read through git-store.mjs without a checkout.
 import {parseRecord, get, numberOf, readItems, catalogue} from './records.mjs';
-import {branchTip, changeBranches, archiveBranches, readChangeFile, archivedChange, listAt, readAt, childrenAt, defaultRef, listDrafts} from './git-store.mjs';
+import {branchTip, changeBranches, archiveBranches, readChangeFile, archivedChange, listAt, readAt, readManyAt, childrenAt, defaultRef, defaultResolution, listDrafts} from './git-store.mjs';
 
 const entriesOf = text => parseRecord(text).entries;
 const ofKind = (entries, kind) => entries.filter(e => get(e, 'kind') === kind);
@@ -29,7 +29,13 @@ export function ledgerFacts(text) {
 export function itemStatus(idea, item, changes) {
   const naming = changes.filter(c => c.origin && c.origin.idea === idea && itemMatches(item, c.origin.item)).map(c => ({name: c.name, state: c.state, completed: c.completed, reads: c.reads}));
   if ('dropped' in item.fields) return {status: 'dropped', changes: naming};   // the sequence entry's own `dropped:` line
-  if (!naming.length) return {status: 'not started', changes: []};
+  if (!naming.length) {
+    // No origin entry names the item. A `change:` line counts only for a change archived without a ledger (governed before origin entries existed).
+    const named = item.fields.change?.trim(), c = named ? changes.find(x => x.name === named) : null;
+    if (!named) return {status: 'not started', changes: []};
+    if (c && c.state === 'archived' && !c.reads.length) return {status: 'delivered', changes: [{name: c.name, state: c.state, completed: c.completed, reads: c.reads}]};
+    return {status: 'not started', changes: [], note: `change: ${named} ignored: not a change archived without a ledger`};
+  }
   const statuses = new Set(naming.map(c => c.completed ? 'delivered' : 'underway'));
   if (statuses.size > 1) return {status: 'undetermined', gap: 'G6', changes: naming, note: 'more than one change names this item and they disagree'};   // G6
   return {status: [...statuses][0], changes: naming};
@@ -70,14 +76,26 @@ export function changeNames(repo, opts = {}) {
   return [...names].sort();
 }
 // A withdrawn or unknown change is listed with its state, but its ledger is not read (design D6: origin and completion entries come only from active and archived changes).
-export function loadChange(repo, name, opts = {}, branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts)) {
-  const st = changeState({archived: archivedChange(repo, name, opts) !== null, branch: branches.find(b => b.name === name), withdrawn: archives.some(b => b.name === name)});
-  const reads = ['withdrawn', 'unknown'].includes(st.state) ? [] : readChangeFile(repo, name, 'ledger.md', opts), facts = reads.map(r => ledgerFacts(ledgerText(r)));
+// `archived`, when given, is the archive answer loadChanges prepared for a name that has no change branch: {path, text} (path
+// null when the change is not archived; text null when its ledger is missing). It stands in for archivedChange and readChangeFile.
+export function loadChange(repo, name, opts = {}, branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts), archived = null) {
+  const st = changeState({archived: (archived ? archived.path : archivedChange(repo, name, opts)) !== null, branch: branches.find(b => b.name === name), withdrawn: archives.some(b => b.name === name)});
+  const reads = ['withdrawn', 'unknown'].includes(st.state) ? [] : archived ? (archived.text === null ? [] : [{source: 'archive', ref: archived.ref, tip: archived.tip, text: archived.text, path: archived.path}]) : readChangeFile(repo, name, 'ledger.md', opts), facts = reads.map(r => ledgerFacts(ledgerText(r)));
   return {name, ...st, origin: facts.map(f => f.origin).find(Boolean) ?? null, completed: facts.some(f => f.completed), reads: reads.map(r => ({source: r.source, tip: r.tip, ref: r.ref}))};
 }
+// The archived changes without a change branch have their ledgers read together (one batched read at the default commit);
+// every other change is read as loadChange reads it alone.
 export function loadChanges(repo, opts = {}) {
-  const branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts);
-  return changeNames(repo, opts).map(n => loadChange(repo, n, opts, branches, archives));
+  const branches = changeBranches(repo, opts), archives = archiveBranches(repo, opts), names = changeNames(repo, opts);
+  const d = defaultResolution(repo, opts), folder = new Map();
+  for (const dir of childrenAt(repo, d.commit, 'openspec/changes/archive')) { const m = dir.match(/^\d{4}-\d\d-\d\d-(.+)$/); if (m && !folder.has(m[1])) folder.set(m[1], `openspec/changes/archive/${dir}`); }
+  const unbranched = names.filter(n => !branches.some(b => b.name === n) && folder.has(n));
+  const texts = readManyAt(repo, d.commit, unbranched.map(n => `${folder.get(n)}/ledger.md`));
+  return names.map(n => {
+    if (branches.some(b => b.name === n)) return loadChange(repo, n, opts, branches, archives);
+    const path = folder.get(n) ?? null;
+    return loadChange(repo, n, opts, branches, archives, {path, ref: d.ref, tip: d.commit, text: path ? texts.get(`${path}/ledger.md`) ?? null : null});
+  });
 }
 // The `ideas` tip a reader uses (design D5), or null when the branch exists nowhere.
 export function ideasRead(repo, opts = {}) {
