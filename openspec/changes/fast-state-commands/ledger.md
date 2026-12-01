@@ -684,3 +684,76 @@ of: entries 7–11
 
 ## Limitations
 none beyond entry 9's.
+
+---
+
+# 13 · review · review.planning / pending
+
+entry: 13
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: review.planning
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: plan commit 4c790c3dc; entry 12; main at f422a66ca (owner-stops-by-turn integrated); the code sites tasks.md names, read on main
+purpose: Re-enter review.planning for plan passed now that the recorded dependency has landed; recheck the plan's premises against the moved main
+authority: the meaning approved at 71c792956: "2) opus low for planning, opus medium for review, sonnet medium for execution", "3) i)", "4) approve."; the owner's "yes" to starting fast-state-commands now
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: One open line: task 0.1 places readSession in lib/session-adapter.mjs, but it is in session.mjs, so 0.1's proof would block execution
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: open
+execution-approved: held
+of: entry 12; change › tasks v4
+
+## Coverage and rigor
+Bounded: the plan is unchanged since entry 12 (only the ledger changed after 4c790c3dc); what changed is main, which now holds change owner-stops-by-turn (merge f422a66ca). Rechecked only what that can affect: task 0.1's premises and the code sites the tasks name, read on main, and whether main merges cleanly. Verification rigor, as entry 12: narrow and directly provable by grep. Entry 12's other lines stand.
+reviewed commit: 4c790c3dc43dd026bc62426550b4add9140bd87b
+baseline: 4c790c3dc43dd026bc62426550b4add9140bd87b
+
+## Isolation
+In context, by the planner session (a re-entry after a hold; rule review.isolation). This is the planner checking its own plan.
+
+## Lines
+
+### objective-sound · unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound.
+- **Reference**: entry 12.
+- **Result**: pass: not touched.
+
+### research-settled · unchanged
+of: idea › intent v3
+- **Step and product**: research-settled.
+- **Reference**: entry 12.
+- **Result**: pass: not touched.
+
+### solution-follows · proposal and design unchanged
+of: change › proposal and design at 71c792956
+- **Step and product**: solution-follows; the chain shows both unchanged since 71c792956.
+- **Reference**: approval commit.
+- **Result**: pass.
+
+### done-items-reached · unchanged
+of: change › tasks v4
+- **Step and product**: done-items-reached.
+- **Reference**: entry 12.
+- **Result**: pass: not touched.
+
+### plan-faithful · task 0.1's premises against main
+of: change › tasks v4
+- **Step and product**: plan-faithful (c): task 0.1 at 4c790c3dc, read against main at f422a66ca.
+- **Reference**: the code on main; `git merge-tree --write-tree HEAD main` (clean).
+- **Result**: open. Claim: task 0.1 says `cleanupList` "still calls `readSession` from `lib/session-adapter.mjs`" and its proof is `grep -n "function placeIndex\|function findSessionFile\|export function readSession" .openspec-kit/bin/lib/session-adapter.mjs` printing three lines. `readSession` is exported by `.openspec-kit/bin/session.mjs:32` (`readSession(reference, me = caller(), env = process.env, {reply = true} = {})`), and `lib/cleanup-list.mjs:11` imports it from `../session.mjs`; this was so before owner-stops-by-turn too (3e26b63ff), so it is a plan error, not drift. The grep prints two lines, and task 0.1 tells the executor to take the blocked route when a check differs. Every other site the tasks name exists on main as described (`placeIndex` and `findSessionFile` in `lib/session-adapter.mjs`, `withPaseoCache`, `cleanupList`, `inventory`, `loadChanges`, `itemStatus`, `byId`, `readChangeFile`, `archivedChange`); task 3.1's call `readSession(ref, undefined, env, {reply: false})` matches the real signature. Confidence: high (direct grep). Smallest remedy: in task 0.1 say `readSession` is in `session.mjs` (imported by `lib/cleanup-list.mjs` from `../session.mjs`), and split the proof grep: the session-adapter grep for `placeIndex` and `findSessionFile` prints two lines, and `grep -n "export function readSession" .openspec-kit/bin/session.mjs` prints one. Affected surface: tasks.md task 0.1 only.
+
+### envelope-and-sequence · unchanged
+of: change › design at 71c792956
+- **Step and product**: envelope-and-sequence.
+- **Reference**: entry 12; rule roadmap.relationship.
+- **Result**: pass: no new effect; the recorded dependency (owner-stops-by-turn on main) is now met.
+
+## Limitations
+The merge was checked with `git merge-tree` only; task 0.1 performs it. Execute-now-or-hold is not judged while a line is open.
