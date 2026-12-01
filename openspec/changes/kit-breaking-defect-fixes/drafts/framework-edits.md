@@ -56,42 +56,111 @@ Three insertions, nothing else changed.
 
 (c) In change.write's readiness checks, replace `(4) every numbered done item of the intent named by a task's` with `(4) every numbered done item of the intent (for a sequence item with a \`done-items:\` line, every one that line names) named by a task's`.
 
-## Edits 8 to 11 · the computed round count (disposition 49, revised decision 1)
+## Edits 8 to 11 · superseded
 
-These edits replace the text Edits 1 and 2 put in place, and the sentences around it that described the old count. Each is a complete replacement of the text quoted under "Replaces". Rule `recovery.bounded` ("Review rounds have their own limit: two correction rounds run unattended, and on the third `review.dispose` stops for the owner") stays as it is: it is still true and points to the rule that owns the count.
+Edits 8 to 11, drafted after disposition 49, were never applied. Design decision 1 was revised again after disposition 53, and Edits 12 to 19 below replace them whole. They are kept here only as the earlier draft that review 52 read.
 
-## Edit 8 · review.dispose, step `correction-reach`, bullet "The round"
+## Edits 12 to 19 · decision 1 as revised after disposition 53
 
-Replaces the whole bullet that starts `   - **The round.** The round: two correction rounds run unattended within one count;` (the text Edit 1 wrote).
+Each edit names the exact text it replaces in `.openspec-kit/framework.md` (or the file it names), as the text stands after `main` is taken in (task 12.1), and the exact new text. "Append" means: add the sentence at the end of the named paragraph, after one space. Apply them in this order; each is a section replacement unless it says otherwise.
 
-With:
+## Edit 12 · the principle, once each in three existing places
 
-   - **The round.** The kit computes the round; never count it or type it. Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. The next disposition is round 1 when the owner has written any message in any session of the target since the previous counted disposition was committed, whatever the message said; otherwise it is that disposition's round plus 1. `./osgk ledger-query rounds` gives the round the next disposition would get. Rounds 1 and 2 run unattended. When it would be round 3, the route routes nothing and stops for the owner with what is still blocking, the corrections tried with their evidence, the options and a recommendation. The owner's reply starts a new count: then do what the reply says, and when that is another round, take the route again with no extra option. The route writes the round into the entry's `round:` line when it commits.
+(a) Rule `owner.authority`, paragraph "Only the owner's decision is authority". After its list (the item `- the fact that an action was invoked.`), add one line, directly under the list:
 
-## Edit 9 · rule review.correction-routing, paragraphs "The round count" and "The limit stops for the owner"
+The kit checks only that the owner took a turn, never what the owner wrote: what the owner's words mean is the agent's judgment, recorded in the entry.
+
+(b) Topic `record-header`, paragraph "The command writes it." Append:
+
+What a command measures or writes (commits, counts, times, owner turns, sessions) it writes itself, and no template asks an agent for it.
+
+(c) Rule `docs.one-owner`, paragraph "One maintained source." Append:
+
+Before changing such content, find every other place that states it, in the documents and in the code that enforces it, and make each a link to the source, a copy that names it, or remove it.
+
+## Edit 13 · rule `review.correction-routing`, the owner of the round
 
 Replaces both paragraphs, from `**The round count.** Owner direction (a review request,` to the end of the paragraph that starts `**The limit stops for the owner.**`.
 
 With:
 
-**The round count.** The kit computes the round count; no agent counts or types it. Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. Any owner message in any session of the target, its idea or a session they started, written after the previous counted disposition was committed, starts a new count at 1, whatever the owner wrote and wherever the target is in its lifecycle. A message the kit sends or relays is not an owner message. Otherwise the count runs on across both ledgers, baselines and sessions. When no session record can be read, no owner message is found and the count runs on.
+**The round count.** Only a disposition that routes a correction is a round: one taken by `blocked` or `resume` is not. The kit counts the rounds and writes each disposition's round; no agent counts or types it. The first counted disposition after a review is round 1, each next one adds 1, and any owner turn since the previous counted disposition starts again at 1, whatever the owner wrote and wherever the target is in its lifecycle. An owner turn is a message the owner wrote in the session that takes the route or in a session of the target; a message the kit sends or relays is not one. The count runs across both ledgers, baselines and sessions.
 
-**The limit stops for the owner.** Two correction rounds run unattended: the first correction and its first return. On the third, `review.dispose` routes nothing and stops for the owner. The owner's reply starts a new count, and what the agent does next follows what the owner said: another round, or the owner's own decisions on the open findings.
+**The limit stops for the owner.** The first correction and one return run unattended. On the third round, `review.dispose` routes nothing and stops for the owner. The owner's reply is an owner turn, so the route taken again starts at round 1. When no session record can be read at all, the route says so and names the cause, a blocked cause for the owner.
 
-## Edit 10 · fact `review.round-count` and command `ledger-query`
+## Edit 14 · `review.dispose`, every other place cites the rule
 
-(a) In fact `review.round-count`, replaces the Definition `The correction round within the current count, across both ledgers.` with:
+(a) The Purpose. Replaces the sentence `The round limit is the one stop: two correction rounds run unattended, and on the third this action routes nothing and stops for the owner, who continues another round or decides the open findings themselves.` with:
 
-The round the next correction disposition of the target would get, computed from its committed dispositions and the owner messages in its sessions (`review.correction-routing`, "The round count").
+The round limit is the one stop (`review.correction-routing`).
 
-(b) In command `ledger-query`, "The queries", replaces the bullet that starts `- \`rounds\`: the review round within the current count` with:
+(b) Step `verify-each-finding`, item "One call". Removes the sentence that starts `When the Owner direction section quotes the owner's words,` to the end of the item (`the route refuses an entry whose authority line carries none.`).
 
-- `rounds`: the round the next review disposition would get, the previous counted disposition it follows, and whether an owner message since that disposition started a new count (`review.correction-routing`, "The round count").
+(c) Step `correction-reach`, item "The round". Replaces the whole item, from `   - **The round.** The round: two correction rounds run unattended within one count;` to the end of that line, with:
 
-## Edit 11 · the review and disposition templates
+   - **The round.** When the route refuses at the round limit (`review.correction-routing`), stop for the owner with what is still blocking, the corrections tried with their evidence, the options and a recommendation. `./osgk ledger-query rounds` shows the round the next disposition would get, so ask at this stop without taking the route first.
 
-(a) In `.openspec-kit/templates/change-ledger/review-disposition.md` and `.openspec-kit/templates/idea-ledger/review-disposition.md`, in the header comment, replaces `round (the round number within the current count, and whether this run stopped at the limit)` with `round (written by the route, never by the agent: the round the kit computed, and whether an owner reply at the limit started the count)`; and replaces the instruction paragraph under `## Round` with:
+(d) The same step's `Stop` line. Replaces `   - Stop: only if the round limit is reached without owner direction` with:
 
-The route writes the round. Write here only what is worth keeping for a reader: when an owner reply at the limit started this count, what the owner decided. Otherwise write "computed by the route".
+   - Stop: only if the route refuses at the round limit
 
-(b) In `.openspec-kit/templates/change-ledger/review.md`, replaces the sentence that starts `The round number within the current count: round 1 opens a count,` (to the end of that sentence, `which a plan review entered for a delivery finding carries.`) with `The round as \`./osgk ledger-query rounds\` reports it; the kit computes it (rule review.correction-routing, "The round count").`; in `.openspec-kit/templates/idea-ledger/review.md`, replaces the sentence that starts `The round number within the current count: round 1 opens a count,` (to `owner direction starts a new count at 1.`) with the same sentence.
+## Edit 15 · rules and helpers that restate the round, the quote or isolation
+
+(a) Rule `recovery.bounded`, paragraph "Retry only with a credible correction". Replaces `Review rounds have their own limit: two correction rounds run unattended, and on the third \`review.dispose\` stops for the owner (\`review.correction-routing\`).` with:
+
+Review rounds have their own limit (`review.correction-routing`).
+
+(b) Rule `sessions.owner-questions`, paragraph "Record the answer in the owner's words". Removes the sentence `In \`review.dispose\` the disposition entry's \`authority\` line quotes the words its Owner direction section quotes.`
+
+(c) Helper `reviewer-dispatch`, paragraph "The packet and checks". Replaces the sentence that starts `It refuses to start unless the request states coverage` to its end (`is admitted at a baseline an earlier automatic review already covered.`) with:
+
+It starts when a reason in `review.isolation` holds, and never refuses a review for its round; unbounded coverage fails closed. It writes into the drafted review entry's Isolation section the facts it holds: the reasons, the selection source, the selected, requested and reported pairs, and the validation report.
+
+(d) `review.planning` and `review.delivery`, item "The owner's request" (two places, the same line). Replaces `When the owner asked for an isolated or independent review, pass their words to the dispatch: \`./osgk reviewer-dispatch <name> --owner-request "<owner's words>"\`; without the flag the dispatch does not see them.` with:
+
+When the owner asked for a review, pass your reading of the request: `./osgk reviewer-dispatch <name> --owner-request isolated`, or `--owner-request in-context` when they asked for it in context (`review.isolation`, "When the owner asks"); write their words in the review entry's Isolation section. Without the flag the dispatch does not know of the request.
+
+(e) Helper `record-header`, paragraph "In a session.". Append:
+
+For a review entry of `review.planning` or `review.delivery` it writes the `reviewed commit:` and `baseline:` lines at the end of the body's Coverage and rigor section, from the plan commit and the review baseline, replacing any such lines the body has. For a review disposition entry it writes `authority: the Owner direction section of this entry`, and it refuses `--authority`, `--reach` and `--round`: the route writes `reach` from the route taken and `round` from the count.
+
+## Edit 16 · fact `review.round-count`, command `ledger-query`, the disposition records
+
+(a) Fact `review.round-count`, its Definition. Replaces `The correction round within the current count, across both ledgers.` with:
+
+The round the next correction disposition of the target would get (`review.correction-routing`, "The round count").
+
+(b) Command `ledger-query`, "The queries". Replaces the line `- \`rounds\`: the review round within the current count, across both ledgers, baselines and sessions (\`review.correction-routing\`, "The round count").` with:
+
+- `rounds`: the round the next correction disposition would get, the counted disposition it follows and the owner turns since it (`review.correction-routing`, "The round count").
+
+(c) The two review disposition records (idea ledger and change ledger). In each, replaces `the entry records the round number within the current count,` with `the route writes the round and the reach; the entry records`.
+
+## Edit 17 · the templates
+
+A template shows each value a command writes, marked as written by the command and described so that a reader can interpret it, never as work for the agent.
+
+(a) `.openspec-kit/templates/change-ledger/review-disposition.md` and `.openspec-kit/templates/idea-ledger/review-disposition.md`:
+- in the header comment, replace `round (the round number within the current count, and whether this run stopped at the limit)` with `round (written by the route: the round the kit counted, rule review.correction-routing; read it as this correction's place in the count, 1 after any owner turn)`; replace the reach description that starts `reach (the earliest layer any accepted line reaches:` up to its closing `)` with `reach (written by the route from the route taken: the earliest layer any accepted line reaches)`; and add, after the reach description, `authority (written by record-header: it points to this entry's Owner direction section, where the owner's words are)`;
+- in the header block, replace `authority: <the owner's words it rests on, or none needed>` with `authority: the Owner direction section of this entry (written by record-header)`; replace the `reach:` line with `reach: <written by the route from the route taken>`; replace the `round:` line with `round: <n> (written by the route)`;
+- remove the `## Round` heading and its paragraph.
+
+(b) `.openspec-kit/templates/change-ledger/review.md` and `.openspec-kit/templates/idea-ledger/review.md`, section "Coverage and rigor": replace `The reviewed commit and the baseline.` with `The reviewed commit and the baseline lines are written by record-header for a gate review (review.planning, review.delivery); for a self-check, write the commit reviewed.`, and remove the sentence that starts `The round number within the current count:` to its end. In the change-ledger template, section "Isolation", replace its first sentence's lead `Whether this action's review steps ran isolated in review.worker` with `reviewer-dispatch writes the dispatch facts below (the reasons, the selection source, the selected, requested and reported pairs, the validation report); you write whether the steps ran isolated in review.worker`, and add at the end of the section: `When the owner asked for the review, their words.`
+
+(c) The worked examples: in `.openspec-kit/templates/examples/change-ledger/review-disposition.md`, `.openspec-kit/templates/examples/correction-run.md`, `.openspec-kit/templates/examples/execution-run.md` and `.openspec-kit/templates/examples/completion-run.md`, each review disposition entry's `round:` line becomes `round: <its number>` alone, and its `## Round` heading and paragraph are removed; any sentence elsewhere in the file that explains the round by the delivery reset or by a `new count:` line is removed. Each example's `authority:` line of a review disposition entry becomes `authority: the Owner direction section of this entry`, and the owner's words it held move into that entry's `## Owner direction` section when they are not already there.
+
+## Edit 18 · the trace tables
+
+In `.openspec-kit/trace/table/actions.md`, section `review.dispose`, table "New text":
+- remove the row whose New text starts `` `correction-reach`: "Pass the owner's decision as `--continue` ``;
+- remove the row whose New text starts `` `verify-each-finding`: "When the Owner direction section quotes the owner's words ``;
+- replace the row whose New text starts `` `correction-reach`: "`./osgk ledger-query rounds` gives the round within the current count `` with: `` | `correction-reach`: "When the route refuses at the round limit (`review.correction-routing`), stop for the owner with what is still blocking, the corrections tried with their evidence, the options and a recommendation. `./osgk ledger-query rounds` shows the round the next disposition would get, so ask at this stop without taking the route first." | The step cites the rule that owns the round and keeps only what the presiding agent does at the stop | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) | ``;
+- remove the row whose New text starts `` `correction-reach`: "Only a disposition that routes a correction is a round ``.
+
+In `.openspec-kit/trace/table/rules.md`, section `review.correction-routing`: the row `15.5` keeps its placement and its Why becomes `The paragraph is rewritten: the kit counts the rounds and any owner turn starts again at 1`, its Trace `change \`kit-breaking-defect-fixes\`, design decision 1 (tasks 12.2 to 12.6)`; in its table "New text", replace the two rows with one: `` | "The kit counts the rounds and writes each disposition's round; no agent counts or types it." and the paragraph "The limit stops for the owner" | Mechanical values are written by the command; the owner's turn, not their words, starts a new count | change `kit-breaking-defect-fixes`, design decision 1 (tasks 12.2 to 12.6) | ``.
+
+Where the trace check (`node .openspec-kit/bin/check-all.mjs framework`) names another row that quotes text Edits 12 to 17 change, update that row the same way: the New text as it now stands, the Why in one line, the Trace naming design decision 1.
+
+## Edit 19 · nothing else
+
+No other place in `framework.md` states the round count, its limit or the authority quote. Task 12.6 proves it with the greps it names.

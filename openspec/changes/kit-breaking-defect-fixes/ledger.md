@@ -2938,3 +2938,80 @@ revise meaning, to change.propose: lines 3, 10 (b) and 12 change approved conten
 
 ## Limitations
 The isolated reviewer could not read the `ideas` branch (follow-up `2026-12-01-reviewer-cannot-read-research`), so research-settled for decisions 2 to 7 and the sequence fit stay not verified by an independent reader; the delivered code of decisions 2 to 7 was not re-read in this review and is left to the isolated delivery review. The round in this entry's header is still entered by hand, because the governing kit on `main` predates the revised rule; this change removes that.
+
+---
+
+# 54 · review · change.write / pending
+
+entry: 54
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: design and proposal at e3cec98d8; tasks; drafts; model-roles.yaml; disposition 53; routed lines review 41 line 1 and review 44 line 5
+purpose: replan decision 1 as revised after disposition 53 and self-check the plan
+authority: owner: "I approve this"; "Fable medium for planned review. Fable low for change review."; "So the change review can just be opus medium."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: plan rewritten for revised decision 1 (group 12, Edits 12-19); the design's file list lacks .openspec-kit/trace/, which the plan must edit: open, reaches the meaning
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: held
+of: entry 53; review 41 line 1; review 44 line 5; change › tasks; change › drafts
+
+## Coverage and rigor
+Bounded: decision 1 was revised after disposition 53 (approved at change.propose, commit e3cec98d8); the plan's decision-1 tasks and drafts are rewritten, and the rest of the plan (ticked groups 1 to 9) is confirmed, not rewritten. Focused rigor: one decision with its tasks, drafts and model layer; it undoes delivered work of ticked tasks 1.2, 1.3, 1.4 and 9.5 and touches the kit's own approval and review mechanics.
+reviewed commit: e3cec98d862f0ef4d57785df69af102e0c99d66e plus this action's uncommitted plan
+
+## Isolation
+None: this is the writing action's self-check. The owner asked for a fresh isolated plan review at review.planning.
+
+## Lines
+### incoming · review 41 line 1
+of: review 41 line 1; disposition 42
+- **Step and product**: incoming line, the round-count anchor of task 9.5.
+- **Reference**: design decision 1 as approved at e3cec98d8.
+- **Result**: overtaken: decision 1 removes the delivery anchor; task 12.2 removes the anchor code that tasks 1.2 and 9.5 delivered.
+
+### incoming · review 44 line 5
+of: review 44 line 5; disposition 45
+- **Step and product**: incoming line, the expected round in task 10.1's proof.
+- **Reference**: design decision 1 as approved at e3cec98d8; disposition 53 line 6.
+- **Result**: overtaken: task 10.1 is removed with group 11; task 12.7 checks the round against the rule from the values the query prints, not a fixed number.
+
+### plan-documentation · drafts Edits 12 to 19
+of: change › drafts
+- **Step and product**: `drafts/framework-edits.md`, Edits 8 to 11 marked superseded, Edits 12 to 19 drafted, in this action's tree.
+- **Reference**: design decision 1 (the principle, one owner, the citations, the templates); the current text of `framework.md` (rules `owner.authority`, `review.correction-routing`, `recovery.bounded`, `sessions.owner-questions`, `docs.one-owner`; topic and helper `record-header`; `review.dispose` Purpose, "One call", "The round", Stop; helper `reviewer-dispatch`; fact `review.round-count`; `ledger-query`; the two review disposition records), the four templates, the four worked examples and the two trace tables, read in the worktree.
+- **Result**: pass. Each edit replaces text that exists in the worktree; `main`'s three commits do not touch `framework.md` or the templates (`git diff --name-only` of the merge base and `main`). Existing ledger entries with a `## Round` section stay readable: the body headings are checked only when an entry is written (`lib/records.mjs` `bodyChecked`), and `round` stays a declared property without fixed values.
+
+### write-plan · group 12, model layer, Execution direction
+of: change › tasks; change › design
+- **Step and product**: tasks 12.1 to 12.7, which replace the unticked tasks 10.1 and 11.1 to 11.4; `model-roles.yaml`; the design's Execution direction.
+- **Reference**: the sound-plan list (a) to (e); design decision 1; disposition 53 lines 4, 6, 7, 9 and the plan side of line 8.
+- **Result**: corrected, attempt 1.
+  - Coverage of decision 1: the principle and citations by task 12.6 (Edits 12 to 16); the shared function by 12.2; the computed round and reach, the removals and the blocked cause by 12.3; `record-header` and the query by 12.4; isolation by 12.5; templates and examples by 12.6 (Edit 17).
+  - Disposition 53: line 4 by task 12.2 (names the target only, case (d)); line 6 by task 12.7; line 7 by 12.2 case (f) and the fixture dates in 12.3; line 9 by Edit 17 (c) and Edit 16 (c); line 8's drafts by Edit 18.
+  - Found while writing: `main` changed `lib/dispatch.mjs` (ab29ef087), which task 12.5 edits, so task 12.1 squashes `main` in first; a trial merge reported no conflict.
+  - The disposition's authority pointer leaves two readers of that line, `measure`'s approval count and `settleRoute`'s fresh-planner check, to sequence item 4; the group's introduction states both effects.
+  - `model-roles.yaml` sets the planner and plan-reviewer defaults to Fable 5.2 medium, as the Execution direction records.
+  - No ticked task was edited. Done items 3 and 5 are re-proved by task 12.7's evidence entry.
+
+### review-plan-fidelity · the sound-plan list
+of: change › proposal; change › design; change › tasks; change › drafts; idea › intent
+- **Step and product**: the whole plan, re-read against the list.
+- **Reference**: the sound-plan list (a) to (e).
+- **Result**: pass for (b) to (e). (a) is not met for one point, which line `meaning-still-holds` records: the plan edits `.openspec-kit/trace/`, which the design's file list does not name.
+
+### meaning-still-holds · the design's file list omits the trace tables
+of: change › design
+- **Step and product**: design.md, "Files and state it may change", at e3cec98d8.
+- **Reference**: disposition 53 line 8 ("the design's file list names `.openspec-kit/trace/`", class meaning, carried with line 3).
+- **Result**: open. Claim: the approved design's file list does not name `.openspec-kit/trace/`, yet Edit 18 and task 12.6 must change `trace/table/actions.md` and `trace/table/rules.md`, because they quote text that Edits 13 and 14 remove (the trace check fails otherwise), and ticked task 1.4 already changed them. Evidence: `grep -c "openspec-kit/trace/" design.md` prints 0; disposition 53 line 8 accepted this repair at the meaning reach, and change.propose (e3cec98d8) left it out. Confidence: high. Smallest remedy: add `.openspec-kit/trace/` (the trace tables that quote changed text) to the design's file list; nothing else changes. Affected surface: design.md, "Files and state it may change". The plan is otherwise ready.
+
+## Limitations
+The readiness checks were not run: the route runs them. The plan's code realisations were checked against the source by reading, not by running. The trial merge was `git merge-tree` only.
