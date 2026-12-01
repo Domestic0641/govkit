@@ -867,3 +867,45 @@ of: change › proposal and design at 71c792956
 
 ## Limitations
 Plan readiness as a whole was not run here; the route runs it.
+
+---
+
+# 16 · review disposition · review.dispose / pending
+
+entry: 16
+kind: review disposition
+record: change-ledger
+change: fast-state-commands
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 15 line 5; disposition 14; tasks.md task 0.1; readiness check 6b
+purpose: Record the owner's yes to replacing task 0.1's wrong proof item so the corrected plan passes readiness
+authority: the Owner direction section of this entry
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Accepted: owner approved replacing task 0.1's wrong proof grep with two correct greps; plan correction at change.write, bounded
+of: review 15 line 5
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### review-plan-fidelity · readiness check 6b
+of: review 15 line 5
+- **Source**: change.write's self-check (review 15), step review-plan-fidelity.
+- **Assessment**: Verified: `narrowedProofs` reports the removed task 0.1 item, because disposition 14 has no owner words for it. The removed item names the wrong file for `readSession` and would print two lines, not three, on main; the two replacement greps print 2 and 1 on main and check the same three functions. The proof is moved to the right file, not weakened.
+- **Disposition**: accepted. The owner approved the removal and replacement.
+- **Class and reach**: fidelity; plan; change.write. Realization: the edits already committed at 6f2313cf0 stand; change.write rechecks.
+- **Affected surfaces and authority**: tasks.md task 0.1 only; the approval at 71c792956 and the owner's words below.
+- **Sequence impact**: none.
+
+## Owner direction
+Owner, to "May I replace that proof item in task 0.1?" (asked with the removed item `grep -n "function placeIndex\|function findSessionFile\|export function readSession" .openspec-kit/bin/lib/session-adapter.mjs` and its two replacements shown): "yes and is this a kit defect as well that should be noted for follow up". The second part was noted as follow-up 2026-12-01-proof-fix-needs-owner for idea action-framework.
+
+## Route
+correct plan → change.write, the plan layer; coverage bounded. No live execution. No other open lines on this change.
+
+## Limitations
+none.
