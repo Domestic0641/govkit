@@ -156,7 +156,10 @@ export function inventory(repo, name, {date = today()} = {}) {
   const links = [];
   for (const source of mdFiles(repo, folder)) { const text = readFileSync(join(repo, source), 'utf8'); for (const f of scan(text)) links.push(entry(repo, source, text, f, {name, archived, exists})); }
   // incoming: other tracked Markdown files whose relative destinations resolve into the folder
-  const tracked = git(repo, ['ls-files', '-z']).stdout.split('\0').filter(Boolean), incoming = [];
+  // only the tracked Markdown files that contain the name can hold one: `git grep -l` lists them (exit 1: none); if the search
+  // fails in any other way, every tracked Markdown file is a candidate, as before
+  const hits = git(repo, ['grep', '-l', '-z', '-F', '-e', name, '--', '*.md']), incoming = [];
+  const tracked = (hits.status === 0 || hits.status === 1 ? hits : git(repo, ['ls-files', '-z'])).stdout.split('\0').filter(Boolean);
   for (const source of tracked.filter(p => p.endsWith('.md') && !p.startsWith(folder + '/') && existsSync(join(repo, p)))) {
     const text = readFileSync(join(repo, source), 'utf8');
     if (!text.includes(name)) continue;

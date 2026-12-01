@@ -9,7 +9,7 @@ import {listFollowUps} from './follow-ups.mjs';
 import {loadChanges, resolveTarget, ideasRead} from './state.mjs';
 import {git} from './git-store.mjs';
 import {readSession} from '../session.mjs';
-import {hostOpen, hostByTarget, askedOwner} from './session-adapter.mjs';
+import {hostOpen, hostByTarget, askedOwner, withPaseoCache} from './session-adapter.mjs';
 
 export const SCHEMA = 'osgk-cleanup-list/v1';
 const realOf = p => { try { return realpathSync(p); } catch { return p; } };
@@ -17,7 +17,9 @@ const short = c => (c ?? 'none').slice(0, 9);
 const q = s => `"${String(s).replace(/"/g, '\\"')}"`;
 
 // opts: {repo, for: <change name> | null, open (() -> the open sessions [{reference, state, profile, label, name}]), env}
-export function cleanupList({repo, for: name = null, open = null, env = process.env}) {
+// The whole listing runs inside the per-command Paseo cache (it changes nothing), so each read-only Paseo call is made once.
+export const cleanupList = args => withPaseoCache(() => cleanupListRead(args));
+function cleanupListRead({repo, for: name = null, open = null, env = process.env}) {
   const items = [], primary = worktrees(git(repo, ['rev-parse', '--show-toplevel']).trim())[0].path;
   const inv = cleanupBranches({repo: primary, dryRun: true, sessions: {inPlace: () => [], close: () => ({result: 'refused'})}, env});
   const own = name ? `change/${name}` : null, ro = inv.defaultBranch ? {defaultRef: `refs/heads/${inv.defaultBranch}`} : {};
@@ -42,7 +44,7 @@ export function cleanupList({repo, for: name = null, open = null, env = process.
     if (open) opened = open();
     else {
       const host = hostOpen(env), here = new Set(worktrees(primary).map(t => realOf(t.path))), live = new Set(host.map(h => h.reference)), seen = new Set();
-      const add = ref => { if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env)); } };
+      const add = ref => { if (live.has(ref) && !seen.has(ref)) { seen.add(ref); opened.push(readSession(ref, undefined, env, {reply: false})); } };
       for (const h of host) if (here.has(realOf(String(h.place ?? '').replace(/^~(?=\/)/, homedir())))) add(h.reference);
       if (name) for (const ref of hostByTarget(`change ${name}`, env, primary)) add(ref);
     }

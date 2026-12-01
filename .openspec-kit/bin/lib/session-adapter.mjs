@@ -96,17 +96,32 @@ const headerLine = path => {
     for (;;) { const n = readSync(fd, buf, 0, buf.length, pos); if (n <= 0) return text; const i = buf.subarray(0, n).indexOf(10); text += buf.subarray(0, i < 0 ? n : i).toString('utf8'); if (i >= 0) return text; pos += n; }
   } catch { return null; } finally { closeSync(fd); }
 };
-function placeIndex(root, place) {
+// The files of one folder that carry a session entry: one `grep -l -F` over the folder's files, so a file without the entry is
+// never read. Exit status 1 means none matches; any other failure (the search cannot start, exits 2, too long an argument list)
+// answers null and the caller reads every file as before.
+function withEntry(paths, env) {
+  if (!paths.length) return new Set();
+  const r = spawnSync('grep', ['-l', '-F', '-e', ENTRY_TYPE, '--', ...paths], {encoding: 'utf8', env, maxBuffer: 64 * 1024 * 1024});
+  if (r.error || r.signal || (r.status !== 0 && r.status !== 1)) return null;
+  return new Set(r.stdout.split('\n').filter(Boolean));
+}
+function placeIndex(root, place, env = process.env) {
   const key = `files:${root}\u0000${place}`;
   if (cache?.has(key)) return cache.get(key);
   const index = new Map();   // reference -> the last file, in folder order, whose osgk.session entry carries it
   let dirs = []; try { dirs = readdirSync(root); } catch { return null; }
   for (const d of dirs) {
     let files = []; try { files = readdirSync(join(root, d)).filter(f => f.endsWith('.jsonl')); } catch { continue; }
-    let here = false;
-    for (const f of files) {
-      const path = join(root, d, f);
-      if (!here) { const first = headerLine(path); if (first === null) continue; try { if (place && JSON.parse(first).cwd !== place) break; } catch { continue; } here = true; }   // one folder holds one place's files
+    let from = -1;
+    for (let i = 0; i < files.length; i++) {
+      const first = headerLine(join(root, d, files[i])); if (first === null) continue;
+      try { if (place && JSON.parse(first).cwd !== place) break; } catch { continue; }
+      from = i; break;   // one folder holds one place's files
+    }
+    if (from < 0) continue;
+    const paths = files.slice(from).map(f => join(root, d, f)), hits = withEntry(paths, env);
+    for (const path of paths) {
+      if (hits && !hits.has(path)) continue;
       let text; try { text = readFileSync(path, 'utf8'); } catch { continue; }
       if (!text.includes(ENTRY_TYPE)) continue;
       for (const line of text.split('\n')) {
@@ -119,7 +134,7 @@ function placeIndex(root, place) {
   return index;
 }
 export function findSessionFile(reference, place, env = process.env) {
-  const index = placeIndex(sessionsRoot(env), place);
+  const index = placeIndex(sessionsRoot(env), place, env);
   return index?.get(reference) ?? null;
 }
 

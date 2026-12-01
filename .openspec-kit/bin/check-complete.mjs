@@ -1174,6 +1174,12 @@ await group(14, 'cleanup list', async () => {
   expect(p, c2.status === 0 && 'release-change/cl-m' in asked && !('release-change/cl-un' in asked) && /--release change\/cl-m --owner-words "<words>"/.test(c2.out), `4.1 the list notes its asks: ${JSON.stringify(asked)} ${c2.out.slice(0, 300)}`);
   const first = asked['release-change/cl-m']; nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo], {env: listEnv});
   expect(p, AD14.readMark('cl-ask', 'owner-asked', {TMPDIR: process.env.TMPDIR})['release-change/cl-m'] === first, '4.1 printing the list again does not move the ask');
+  // fast-state-commands, task 3.1: the list runs in one Paseo cache, so each read-only Paseo call is made once
+  const sd = join(TMP, 'cl-paseo'), slog = join(sd, 'calls.log'); mkdirSync(sd, {recursive: true}); writeFileSync(slog, '');
+  const inspect = id => `{"Id":"${id}","Name":"s ${id}","Provider":"pi","Model":"m","Thinking":"low","Status":"idle","Archived":false,"Cwd":"${fx.repo}","ParentAgentId":null}`;
+  writeFileSync(join(sd, 'paseo'), `#!/bin/sh\necho "$*" >> '${slog}'\ncase "$1" in\n  ls) echo '[{"id":"s1","name":"a","status":"idle","cwd":"${fx.repo}"},{"id":"s2","name":"b","status":"idle","cwd":"${fx.repo}"}]';;\n  inspect) case "$2" in s1) echo '${inspect('s1')}';; *) echo '${inspect('s2')}';; esac;;\n  *) echo '[]';;\nesac\n`); chmodSync(join(sd, 'paseo'), 0o755);
+  const c3 = nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo], {env: {OSGK_PASEO_CLI: join(sd, 'paseo')}}), calls = readFileSync(slog, 'utf8').split('\n').filter(Boolean), dup = calls.filter((x, i) => calls.indexOf(x) !== i);
+  expect(p, c3.status === 0 && calls.length >= 3 && !dup.length, `3.1 the list asks Paseo once per distinct call: ${c3.status} ${c3.err.slice(0, 200)} calls ${JSON.stringify(calls)} repeated ${JSON.stringify(dup)}`);
   const ord = CR.orderFollowUps([{id: '2026-12-01-b', status: 'open', authority: 'take it up next release'}, {id: '2026-11-20-old', status: 'open', authority: 'none'}, {id: '2026-11-01-d', status: 'dropped'}, {id: '2026-11-02-x', status: 'done'}]).map(x => x.id);
   expect(p, ord.join() === '2026-11-20-old,2026-12-01-b,2026-11-02-x,2026-11-01-d', `4.2 open first by id, then done, then dropped: ${ord.join()}`);
   return p;

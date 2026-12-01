@@ -24,7 +24,7 @@ Key facts from research (with references to the research entries), constraints, 
 The simplest credible sequence that could still meet the objective, and why this one is recommended instead.
 
 ## Items
-One block per item, in delivery order; each item's fields are `key: value` lines under its heading, so an item can be read as an observation. Items carry no status: an item is not started until a change's origin entry names it, underway while that change has no completion entry, and delivered once it has one (the `sequence-status` helper shows each item's current status and change). Dropping an item, or changing an item's result or scope, or the order, is a governed update through idea.propose-sequence.
+One block per item, in delivery order; each item's fields are `key: value` lines under its heading, so an item can be read as an observation. Items carry no status: an item is not started until a change's origin entry names it, underway while that change has no completion entry, and delivered once it has one, or, when no origin entry names it, once the change its `change:` line names is archived without a ledger (the `sequence-status` helper shows each item's current status and change). Dropping an item, or changing an item's result or scope, or the order, is a governed update through idea.propose-sequence.
 
 ### <number>. <short name>
 result: what will exist or be true when this item is done.
@@ -33,6 +33,7 @@ real-use-scenario: how the result will be shown to work in real use.
 depends-on: earlier items it really needs, or none. Why it comes here.
 key-research-findings: the findings that bear on this item, with references to the research entries. Every item has at least one; if none exist, research is incomplete.
 done-items: the intent's done items this item delivers, by number; plan readiness for its change asks only for these. Omit it to require all.
+change: only for an item that a change took up before origin entries existed, that change being archived without a ledger: its name. Omit it otherwise.
 decisions: the paths chosen for this item and why.
 open-questions: remaining planning questions or options still to be settled at this item's propose step, or none.
 dropped: only when the owner has dropped the item through a governed update: when, and why. Otherwise omit the line.

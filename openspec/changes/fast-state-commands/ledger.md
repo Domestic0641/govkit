@@ -1066,3 +1066,621 @@ of: entries 1, 12, 14
 
 ## Limitations
 Review 12's checks were not repeated beyond what the correction touched.
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 0.1 of tasks.md, its proof and the delivered work
+purpose: record task 0.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 0.1 done: `main` (change `owner-stops-by-turn` integrated) is in the worktree, and the call shapes tasks 3.1 and 4.1 rely on are u
+task: 0.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`main` (change `owner-stops-by-turn` integrated) is in the worktree, and the call shapes tasks 3.1 and 4.1 rely on are unchanged.
+
+## Command or observation
+`git merge main` (clean merge, no conflict; merge commit d24b8ec91). `git merge-base --is-ancestor main HEAD`; `git log -1 --format=%s main`; `git -C <primary> rev-parse HEAD` vs `git rev-parse main`; `git -C <primary> status --porcelain -- .openspec-kit/bin`; the two greps of the task.
+
+## Result
+passed. Ancestor check exit 0; main's subject is "Merge change/owner-stops-by-turn (change.complete)"; primary HEAD and main are both f422a66caa44; porcelain printed nothing; `placeIndex` (line 99) and `findSessionFile` (line 121) exist in lib/session-adapter.mjs; `export function readSession(reference, me = caller(), env = process.env, {reply = true} = {})` exists in session.mjs, and lib/cleanup-list.mjs imports it from `../session.mjs` and calls `readSession(ref, undefined, env)`.
+
+## Path or commit
+Merge commit d24b8ec91. The merge brought in main's own changes, which are not this change's edits: .openspec-kit/docs/card-weight.md, .openspec-kit/templates/change-ledger/acceptance.md, .openspec-kit/templates/idea-ledger/disposition.md, and the archived change folder openspec/changes/archive/2026-12-01-owner-stops-by-turn/ (.openspec.yaml, design.md, drafts/framework-edits.md, ledger.md, model-roles.yaml, proposal.md, tasks.md).
+
+## Limitation
+none.
+
+## Verification
+pass: every command output matches the task's proof.
+
+---
+
+# 20 · evidence · change.execute / pending
+
+entry: 20
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 1.1 done: `readManyAt` reads many paths at a commit in one `git cat-file --batch` and fills the `readAt` cache; `loadChanges` read
+task: 1.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`readManyAt` reads many paths at a commit in one `git cat-file --batch` and fills the `readAt` cache; `loadChanges` reads the ledgers of archived changes without a change branch through it and returns what `loadChange` returns name by name, and a moved default branch gives the new ledger.
+
+## Command or observation
+Added `readManyAt` (and exported `defaultResolution`) in lib/git-store.mjs; `loadChange` takes an optional prepared archive answer and `loadChanges` lists the archive once and batches the ledger reads (lib/state.mjs). New case at the end of group 5 of check-records.mjs: loadChanges equals loadChange name by name; after the default branch moves (q2's ledger gains a completion entry, pushed and fetched) loadChanges returns the new facts; readManyAt gives null for a missing path and the same text as readAt. Ran `node .openspec-kit/bin/check-all.mjs records:5`.
+
+## Result
+passed. `ok records 1.0 s`, no failures. Within the tested fixture only (one archived pair, branches x, y, z, b, w, m).
+
+## Path or commit
+.openspec-kit/bin/lib/git-store.mjs, .openspec-kit/bin/lib/state.mjs, .openspec-kit/bin/check-records.mjs (working tree, not yet committed).
+
+## Limitation
+Whole-repository equivalence and the process count are task 1.2's proof.
+
+## Verification
+pass: the new case passes in its own group and the code matches the task text.
+
+---
+
+# 21 · evidence · change.execute / pending
+
+entry: 21
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 1.2 done: `sequence-status` and `idea-state` print the same as the old kit on this repository, and `idea-state` starts far fewer `
+task: 1.2
+outcome: done
+
+## Number
+none
+
+## Claim
+`sequence-status` and `idea-state` print the same as the old kit on this repository, and `idea-state` starts far fewer `git cat-file` processes.
+
+## Command or observation
+`evidence/compare-outputs.sh sequence-status idea-state`; `evidence/count-processes.sh node .openspec-kit/bin/idea-state.mjs action-framework`.
+
+## Result
+passed. `sequence-status: same`, `idea-state: same`; idea-state: elapsed 0.49 s, git 30 processes, cat-file 11 (239 before; bound: fewer than 20).
+A permitted correction, found by this task's first run: the first run showed 239 `cat-file` processes still, and the equivalence was `same` too. Cause: `readManyAt` passed its input to `git()` as a string with `raw: true` (encoding `buffer`), which node refuses ("Unknown encoding: buffer"); `git()` returned null under `soft` and `readManyAt` fell back to one read per path, so the result stayed right and task 1.1's group-5 case passed without a batch. Correction: the input is a `Buffer`. The failed first run (239 cat-file, same output) is preserved here as stated. The group-5 case of check-records.mjs now also puts a logging `git` on `PATH` and requires exactly one `cat-file --batch` for a three-path read; `check-all.mjs records:5` was rerun after the correction and passes (1.0 s). Task 1.1's earlier pass stands only for result equality; its batching is shown by this entry.
+
+## Path or commit
+.openspec-kit/bin/lib/git-store.mjs and .openspec-kit/bin/check-records.mjs (working tree, not yet committed).
+
+## Limitation
+One run each on this repository and host; the figure of 0.49 s is one measurement.
+
+## Verification
+pass: both outputs equal the old kit's, and the process count is under the bound.
+
+---
+
+# 22 · evidence · change.execute / pending
+
+entry: 22
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 2.1 done: An item whose `change:` line names a change archived without a ledger is delivered when no origin entry names the item;
+task: 2.1
+outcome: done
+
+## Number
+none
+
+## Claim
+An item whose `change:` line names a change archived without a ledger is delivered when no origin entry names the item; any other `change:` line is ignored with a note; an origin entry always wins.
+
+## Command or observation
+Applied drafts Edit 1 (a) and (b) to .openspec-kit/templates/idea/sequence.md; `itemStatus` in lib/state.mjs reads `item.fields.change`; `sequence-status.mjs` prints an item's note in brackets when it has no gap. Five new cases in check-records.mjs section 11, after the withdrawn-change case: archived without ledger → delivered; not archived → not started with the note; archived with a ledger → not started with the note; no such change → not started with the note; an origin entry naming the item → underway. Ran `node .openspec-kit/bin/check-all.mjs records:11`.
+
+## Result
+passed. `ok records 0.3 s`, no failures (after correcting my own first expectation, which compared a nested array by a subset; the check, not the code, was wrong).
+
+## Path or commit
+.openspec-kit/templates/idea/sequence.md, .openspec-kit/bin/lib/state.mjs, .openspec-kit/bin/sequence-status.mjs, .openspec-kit/bin/check-records.mjs (working tree, not yet committed).
+
+## Limitation
+The printed note format is checked by task 2.3's scratch run, not by an automated case. A dropped item with a `change:` line stays dropped (the dropped line is read first); no case covers it.
+
+## Verification
+pass: the template text equals Edit 1 exactly, and the five cases pass.
+
+---
+
+# 23 · evidence · change.execute / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 2.2 of tasks.md, its proof and the delivered work
+purpose: record task 2.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 2.2 done: The rule `roadmap.relationship`, the sequence entry's record description and the fact `sequence.item-status` carry the `
+task: 2.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The rule `roadmap.relationship`, the sequence entry's record description and the fact `sequence.item-status` carry the `change:` exception, with the trace rows that place each changed sentence, and the framework check passes.
+
+## Command or observation
+Applied drafts Edit 2 and Edit 3 verbatim to .openspec-kit/framework.md. Edit 4 was applied with a shortened wording (see Result). Updated .openspec-kit/trace/table/rules.md (roadmap.relationship: base sentence 3.1 and 3.2 each get their own `rule · shortened` row naming the added clause; 3.3–6.4 stay kept) and .openspec-kit/trace/table/facts.md (sequence.item-status row 1.1). The four greps of the task; `git diff --quiet HEAD -- AGENTS.md`; `node .openspec-kit/bin/trace.mjs check`; `node .openspec-kit/bin/check-all.mjs framework`.
+
+## Result
+passed. The four greps print 1, 1, 1, 1; `git diff --quiet HEAD -- AGENTS.md` exits 0; `check-all.mjs framework` passes (2.3 s).
+Deviation from the draft, forced by the framework: the first framework run failed with "sequence.item-status: the Definition is 376 bytes, over 300" (invariant 19, FACT_DEFINITION_LIMIT 300) and with the missing trace rows for the three changed sentences. The draft's Edit 4 text makes the Definition 376 bytes. It was rewritten to the 300-byte form "Each sequence's items with derived status and change: not started (no change names it), underway (a change's origin entry names it, no completion entry), delivered (it has one, or no origin entry names it and the change its `change:` line names is archived without a ledger); dropped is in the entry." The meaning is the same as the draft's: the added case, the origin entry taking precedence and the three statuses are kept; only wording of the unchanged parts was shortened ("their derived status and the change behind each" is "derived status and change", "(no change names the item)" is "(no change names it)", "that change has no completion entry" is "no completion entry", "read from the sequence entry itself" is "in the entry"). The task's fourth grep phrase is kept exactly. The planner should know that Edit 4 as drafted cannot pass the framework check. Not regenerated: no generated file depends on these sentences (the rule block of AGENTS.md does not carry `roadmap.relationship`; it is unchanged).
+
+## Path or commit
+.openspec-kit/framework.md, .openspec-kit/trace/table/rules.md, .openspec-kit/trace/table/facts.md (working tree, not yet committed).
+
+## Limitation
+The shortened Edit 4 wording differs from the approved draft's wording; the meaning is unchanged but the owner has not seen the exact words.
+
+## Verification
+pass: Edit 2 and Edit 3 are exact; Edit 4 is within the invariant and keeps the draft's meaning; the framework check passes.
+
+---
+
+# 24 · evidence · change.execute / pending
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 2.3 of tasks.md, its proof and the delivered work
+purpose: record task 2.3 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 2.3 done: Item 1 of idea `action-framework` can be shown delivered by a `change:` line, with nothing written as a status.
+task: 2.3
+outcome: done
+
+## Number
+none
+
+## Claim
+Item 1 of idea `action-framework` can be shown delivered by a `change:` line, with nothing written as a status.
+
+## Command or observation
+`git clone` of this worktree into a scratch folder under /tmp, its `origin` removed (nothing could be pushed), local `ideas` and `main` fetched from this worktree. On the scratch `ideas` branch, `change: governed-cutover` inserted on its own line under the heading of item 1 in the latest sequence entry (version 8) of ideas/action-framework/idea.md, committed there. `node .openspec-kit/bin/sequence-status.mjs --repo <scratch> --idea action-framework --default main` (the new kit by path, `--default main` because the scratch has no remote), plain and `--json`. Then the scratch folder was removed.
+
+## Result
+passed. Item 1 prints "delivered — governed-cutover (archived; ledger read at nothing)"; the JSON shows status `delivered`, change `governed-cutover`, state `archived`, no reads. Before the line was in place the same command showed item 1 "not started".
+An aside found on the way: version 8's item 1 body is the single line "As in version 7, item 1." with no field lines, so the `change:` line goes on its own line after it; the field reader accepts it there.
+
+## Path or commit
+none kept: the scratch clone was removed. The real sequence entry was not edited.
+
+## Limitation
+The real `ideas` branch has no `change:` line yet; item 1 shows delivered only after the sequence revision through idea.propose-sequence (design decision 4).
+
+## Verification
+pass: the output is the one the task names, the scratch clone is gone, and no real file under ideas/ changed.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 3.1 done: `cleanupList` runs in one Paseo cache and reads sessions without their reply, so each distinct read-only Paseo call is m
+task: 3.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`cleanupList` runs in one Paseo cache and reads sessions without their reply, so each distinct read-only Paseo call is made once.
+
+## Command or observation
+lib/cleanup-list.mjs: `cleanupList` is now `withPaseoCache(() => cleanupListRead(args))`; `readSession(ref, undefined, env, {reply: false})`. New case in check-complete.mjs group 14: a stub Paseo CLI (`OSGK_PASEO_CLI`) logs its calls and lists two sessions in the fixture's checkout; `cleanup.mjs list` must make no repeated call. `node check-all.mjs complete:14`, also run against the old cleanup-list.mjs.
+
+## Result
+passed. With the change `complete:14` passes (2.0 s). With the old file the new case fails: repeated `ls --all -g --json` and `ls ... --label osgk-profile=reviewer` calls and a `logs s1` call were logged. Restored the new file afterwards.
+
+## Path or commit
+.openspec-kit/bin/lib/cleanup-list.mjs, .openspec-kit/bin/check-complete.mjs (working tree, uncommitted).
+
+## Limitation
+The case proves no repeated call; the process counts on this host are task 3.2.
+
+## Verification
+pass: the case fails on the old code and passes on the new; the existing group 14 cases pass.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 3.2 of tasks.md, its proof and the delivered work
+purpose: record task 3.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 3.2 done: `cleanup list` prints the same output as the old kit and makes one Paseo process, not eleven.
+task: 3.2
+outcome: done
+
+## Number
+none
+
+## Claim
+`cleanup list` prints the same output as the old kit and makes one Paseo process, not eleven.
+
+## Command or observation
+`openspec/changes/fast-state-commands/evidence/compare-outputs.sh cleanup`; `evidence/count-processes.sh node .openspec-kit/bin/cleanup.mjs list`, both from the worktree.
+
+## Result
+passed. `cleanup: same`. Paseo processes: 1 (bound: at most 3; 11 before). Elapsed 5.3 s (19.5 s in the design); git processes 363 (cat-file 57), which later tasks (git work) may reduce; they are not part of this task's bound.
+
+## Path or commit
+none: no file changed.
+
+## Limitation
+Counts are from this host's state at this time.
+
+## Verification
+pass: output same and the Paseo bound met.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 4.1 done: `placeIndex` reads only the record files that one `grep -l -F` lists, and gives the same answers as reading every file.
+task: 4.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`placeIndex` reads only the record files that one `grep -l -F` lists, and gives the same answers as reading every file.
+
+## Command or observation
+lib/session-adapter.mjs: new `withEntry` runs `grep -l -F -e osgk.session -- <the folder's files from the first valid header>` (`spawnSync`, no shell, the caller's `env`); exit 0 or 1 is an answer (1 = none), any other result (cannot start, exit 2, signal) returns null and every file is read as before. `placeIndex` takes `env` and reads only listed files, in folder order, so the last file still wins. New group 40 in check-session.mjs: files A (r1), B (none), C and D (both r2) give r1→A, r2→D, r3→null, and the same with `PATH` set to an empty folder; a place with no entry anywhere gives null. check-limits.json gets `"session:40": 5` (a new group needs a budget). `node check-all.mjs session`.
+
+## Result
+passed. The whole session group passes (65.6 s wall, no failures; over-budget notes for session:8, 20 and 25 are timing only, in groups this task did not touch).
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs, .openspec-kit/bin/check-session.mjs, .openspec-kit/bin/check-limits.json (working tree, uncommitted). check-limits.json is not named in the design's file list; the edit is the one budget line the new group requires.
+
+## Limitation
+Process and timing effect on this host is measured in task 4.2. The grep path assumes a `grep` on PATH; without one the old path runs.
+
+## Verification
+pass: equal answers with and without the search, last-file-wins case covered, no-match case covered.
+
+---
+
+# 28 · evidence · change.execute / pending
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 4.2 of tasks.md, its proof and the delivered work
+purpose: record task 4.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 4.2 done: The new index finds the same record file as the old one for every reference this repository's places hold, and `session
+task: 4.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The new index finds the same record file as the old one for every reference this repository's places hold, and `session find` prints the same output.
+
+## Command or observation
+Committed openspec/changes/fast-state-commands/evidence/compare-index.mjs: it imports the old kit's (primary checkout) and the new kit's `lib/session-adapter.mjs`, scans this worktree's and the primary checkout's session folders for every reference with an osgk.session entry (a plain scan independent of both kits), and compares `findSessionFile` inside `withPaseoCache`. Run it; then `evidence/compare-outputs.sh session-find`; then `evidence/count-processes.sh node .openspec-kit/bin/session.mjs find` and a timing of `session.mjs find` with each kit.
+
+## Result
+passed. `same: 37` (no differences). `session-find: same`. `session find`: 12.5 s with the old kit, 7.5 s with the new one, on this host now (the design measured 2.3 s earlier, so the host holds more sessions or is slower today; the gain here is about 40%, not the design's figure); git 184 processes, Paseo 0.
+
+## Path or commit
+openspec/changes/fast-state-commands/evidence/compare-index.mjs (new, working tree, uncommitted).
+
+## Limitation
+The remaining 7.5 s is not in the index, so this task's gain is smaller than the design hoped; I did not look for the rest. The scan uses the same header-cwd rule as the index, so a place's folder missed by both would be missed here too.
+
+## Verification
+pass: `same:` printed with no difference, and `session-find: same`.
+
+---
+
+# 29 · evidence · change.execute / pending
+
+entry: 29
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 5.1 done: `inventory` reads only the tracked Markdown files that contain the change's name as incoming-link candidates.
+task: 5.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`inventory` reads only the tracked Markdown files that contain the change's name as incoming-link candidates.
+
+## Command or observation
+lib/link-inventory.mjs: the `ls-files` listing is replaced by `git grep -l -z -F -e <name> -- '*.md'` (exit 0 or 1 is an answer; 1 = no candidates); the existing filters (not under the change folder, file exists) and the `text.includes(name)` check are kept. Any other git failure falls back to the `ls-files` listing as before (a small addition to the task for safety). `node check-all.mjs complete:8` (the link-inventory group, holding the `L.inventory(fx.repo, 'links'` cases).
+
+## Result
+passed. `complete:8` passes with its cases unchanged (1.0 s).
+
+## Path or commit
+.openspec-kit/bin/lib/link-inventory.mjs (working tree, uncommitted).
+
+## Limitation
+Equality on this repository and the timing are task 5.2.
+
+## Verification
+pass: existing cases unchanged and passing.
+
+---
+
+# 30 · evidence · change.execute / pending
+
+entry: 30
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 5.2 done: The new link inventory equals the old one on this repository, in under 0.15 s warm and under 2 s cold.
+task: 5.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The new link inventory equals the old one on this repository, in under 0.15 s warm and under 2 s cold.
+
+## Command or observation
+Committed evidence/compare-inventory.mjs (old kit from the primary checkout, new kit from the worktree; `--cold` evicts tracked Markdown files and the pack files with `posix_fadvise` DONTNEED through python3, then times one new inventory). Ran it twice warm and once cold. Figures written to evidence/timings.md.
+
+## Result
+passed. `equal` each time. Warm 0.117 s (twice), cold 1.018 s.
+
+## Path or commit
+openspec/changes/fast-state-commands/evidence/compare-inventory.mjs, openspec/changes/fast-state-commands/evidence/timings.md (new, working tree, uncommitted).
+
+## Limitation
+This change's folder has 0 incoming links and 0 dependencies, so equality on the incoming side is checked by the unchanged group 8 cases (task 5.1), not by this run. The warm run was repeated once (the second run was a check of the first).
+
+## Verification
+pass: equal, 0.117 s < 0.15 s, 1.018 s < 2 s.
+
+---
+
+# 31 · evidence · change.execute / pending
+
+entry: 31
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 6.1 done: `check-all.mjs --changed` passes with this change's edits.
+task: 6.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`check-all.mjs --changed` passes with this change's edits.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed`, once, from the worktree.
+
+## Result
+passed: no failures (wall time 297.7 s on 4 cores). Over-budget notes only: execute 70.9 s against 65 s, complete:25 20.4 s against 20 s, records:42 5.3 s against 5 s; the tool says the execute group's own 60 s limit is checked by a direct run, which I did not make.
+
+## Path or commit
+none: no file changed.
+
+## Limitation
+Timing notes are not failures; the execute group's direct-run time was not measured.
+
+## Verification
+pass: summary line "no failures".
+
+---
+
+# 32 · evidence · change.execute / pending
+
+entry: 32
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: task 6.2 of tasks.md, its proof and the delivered work
+purpose: record task 6.2 as done, with its verification
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: task 6.2 done: This change's speed contribution is measured and recorded: three commands and the link scan meet their bounds; `cleanup
+task: 6.2
+outcome: done
+
+## Number
+none
+
+## Claim
+This change's speed contribution is measured and recorded: three commands and the link scan meet their bounds; `cleanup list` and `session find` do not.
+
+## Command or observation
+`evidence/count-processes.sh node .openspec-kit/bin/<command>` once for each of the five commands, from the worktree; one CPU profile (`node --cpu-prof`) of `session.mjs find` to see where its time goes; the figures, with the baselines of the ledger and design, written to evidence/timings.md.
+
+## Result
+Measured. `idea-state` 0.50 s (bound 1.2), `sequence-status` 1.13 s (1.2), `follow-up list` 1.04 s (1.3), link scan 0.117 s warm and 1.018 s cold: within bounds. `cleanup list` 4.70 s against 4 s (Paseo down from 11 processes to 1; 363 git processes remain). `session find` 7.63 s against 1.8 s (12.5 s with the old kit on this host today; the design's 2.3 s baseline does not hold on this host now). Profile of `session find`: about 2.0 s in spawned processes, about 2.8 s in file reads, 0.6 s in `placeIndex`, 0.35 s in `readEntries`. Over-bound figures are recorded as measured and not re-run, as the task says.
+
+## Path or commit
+openspec/changes/fast-state-commands/evidence/timings.md (working tree, uncommitted).
+
+## Limitation
+Two bounds are missed, so the outcome is only partly met: `session find` and `cleanup list` are faster than before but not within the plan's targets. One run each; host load varies. I did not look for further savings in `session find` beyond the profile. Done item 2 of the idea is measured by the measurement report, not here.
+
+## Verification
+pass: every command was timed once and recorded with its baseline; the two figures over their bounds are recorded as measured with where their time goes, which is what the task's proof asks. The missed bounds are for the owner and review to read against the outcome.
+
+---
+
+# 33 · evidence · change.execute / pending
+
+entry: 33
+kind: evidence
+record: change-ledger
+change: fast-state-commands
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 0b897b75-6b75-4fa8-87c5-2b88d30a7206
+source: the delivery's working tree, 14 ticked tasks
+purpose: record the tests run before the delivery commit
+authority: none needed
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: tests before the delivery commit: check-all --changed passes
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover what this change edited pass on the delivery as it stands.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed`, run once as task 6.1 (evidence entry 31). No source file has been edited since that run: after it only evidence/timings.md and the ledger and tasks entries changed (tasks 6.1 and 6.2). Targeted runs before it: `check-all.mjs framework`, `records:5`, `records:11`, `complete:8`, `complete:14`, the whole `session` group. The project's full declared pre-integration check was not run, as the route requires.
+
+## Result
+passed. `check-all.mjs --changed`: no failures (297.7 s wall); over-budget notes only (execute 70.9 s against 65 s, complete:25 20.4 s against 20 s, records:42 5.3 s against 5 s).
+
+## Path or commit
+none: the delivery is staged by the route.
+
+## Limitation
+The result is reused from task 6.1, not re-run on this entry. The execute group's own 60 s limit was not checked by a direct run.
+
+## Verification
+pass: no source edit since the run, and the run covers the changed groups.
