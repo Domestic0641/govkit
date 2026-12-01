@@ -909,3 +909,75 @@ correct plan → change.write, the plan layer; coverage bounded. No live executi
 
 ## Limitations
 none.
+
+---
+
+# 17 · review · change.write / pending
+
+entry: 17
+kind: review
+record: change-ledger
+change: fast-state-commands
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: dispositions 14 and 16; tasks.md task 0.1; design.md Execution direction; readiness check 6b
+purpose: Recheck the task 0.1 correction now the owner's words for the proof replacement are recorded
+authority: yes and is this a kit defect as well that should be noted for follow up
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Task 0.1 correction stands, owner's words carried; check 6b now passes; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: held
+of: dispositions 14, 16; change › tasks v5
+
+## Coverage and rigor
+Bounded (dispositions 14 and 16): task 0.1 and design.md's Execution direction only. Verification rigor: the correction is two greps, checked directly. Reviewed: the working tree on 134a77216.
+reviewed commit: 134a77216e3f5033786c8bf8e482fa1409c8e99b
+
+## Isolation
+none (a self-check of change.write).
+
+## Lines
+
+### Incoming item · Edit 2's second sentence
+of: review 9 line 5; disposition 10
+- Overtaken: applied by entry 11 and confirmed in entry 15. Nothing changed.
+
+### Incoming item · Task 0.1 places readSession in the wrong file
+of: review 13 line 5; disposition 14
+- Applied at 6f2313cf0 (entry 15); unchanged here. The two greps print 2 and 1 on main.
+
+### Incoming item · review-plan-fidelity · readiness check 6b
+of: review 15 line 5; disposition 16
+- Applied: disposition 16's Owner direction quotes the owner and names the removed item; `narrowedProofs` now returns no item. design.md's Execution direction carries the owner's words, citing entry 16.
+
+### plan-documentation · unchanged
+of: change › drafts v4
+- **Step and product**: plan-documentation; no document decision touched.
+- **Reference**: disposition 16.
+- **Result**: pass.
+
+### write-plan · Execution direction
+of: change › design Execution direction
+- **Step and product**: write-plan; the owner's words from entry 16 added; `Executor pair` line unchanged.
+- **Reference**: change.write's execution-direction paragraph.
+- **Result**: pass.
+
+### review-plan-fidelity · task 0.1
+of: change › tasks v5
+- **Step and product**: review-plan-fidelity; task 0.1 re-read with tasks 1.1–6.2 it gates.
+- **Reference**: the list "A sound plan"; readiness check 6b.
+- **Result**: pass.
+
+### meaning-still-holds · yes
+of: change › proposal and design at 71c792956
+- **Step and product**: meaning-still-holds.
+- **Reference**: approval commit.
+- **Result**: pass: the correction changes where a check looks, not what it checks.
+
+## Limitations
+Full plan readiness runs with the route.
