@@ -1243,3 +1243,68 @@ The full pre-integration check is change.complete's.
 
 ## Verification
 pass: the line's realization (three fixture trailers, four checkers rerun, a tests entry) is complete and the failing group passes.
+
+---
+
+# 27 · review · review.delivery / pending
+
+entry: 27
+kind: review
+record: change-ledger
+change: execution-guards-own-workers
+action: review.delivery
+route: delivery passed
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: baseline 3c1c3dafd to delivery 81f1f42fc; entries 23–26
+purpose: bounded recheck of the rework that disposition 24 routed
+authority: owner: "This is another defect . 12 characters is random . Continue"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: fixture correction passes; done items unchanged; delivery passes
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 24–26
+
+## Coverage and rigor
+Bounded, set by disposition 24: the correction changes only three fixture lines in `.openspec-kit/bin/check-session.mjs` plus ledger entries; protected meaning is unchanged. Verification rigor, as in entry 21: a narrow, directly provable test-fixture correction with no product-code change. This review covers the corrected fixture and the proof that depends on it (check-session group 26 and the checkers over task 4.1). Round: the count continued by the owner past the limit (disposition 24, round 3).
+reviewed commit: 81f1f42fcc1ef990f8d06df4f6ca790115282bcc
+
+## Isolation
+None: Verification rigor, and a correction round is reviewed in context (review.isolation). This session executed the delivery under review, so this review is not independent.
+
+## Lines
+### read-delivery · the correction against baseline 3c1c3dafd
+of: entries 24–26
+- **Step and product**: read-delivery; diff 3c1c3dafd..81f1f42fc: check-session.mjs (3 lines) and ledger.md; worktree clean.
+- **Reference**: disposition 24's realization.
+- **Result**: pass
+
+### Incoming item · blocker 23 via disposition 24
+of: entry 23; disposition entry 24
+- **Step and product**: the rework line.
+- **Reference**: disposition 24.
+- **Result**: pass: applied; the three fixture commits carry `Osgk-Target: change/${name}`, identical to main's f2527c073 (entry 26).
+
+### review-delivery · the fixture matches task 4.1's contract
+of: entries 25, 26
+- **Step and product**: review-delivery; check-session.mjs at 81f1f42fc.
+- **Reference**: task 4.1 and design decision 5 (routeCommits keeps only `Osgk-Target: change/<name>` commits).
+- **Result**: pass: the fixture now models a real route commit; no product code changed; the test was corrected, not weakened (its assertions are unchanged); no large test added.
+
+### documents-match-plan · documents
+of: entries 24–26
+- **Step and product**: documents-match-plan; no document changed in this correction.
+- **Reference**: the plan's documentation treatment, reviewed in entry 21.
+- **Result**: pass (unchanged since entry 21).
+
+### outcome-evidenced · done items
+of: entries 25, 26
+- **Step and product**: outcome-evidenced; affected proof only.
+- **Reference**: the intent's done items 1–4.
+- **Result**: pass: done 1, 2, 4 evidence (entry 21) relied on check-execute, rerun clean (20 groups, 0 problems); check-session, check-framework and check-actions clean (entry 25). Done 3 stays for the owner, already accepted in entry 22; its claim is unchanged by a fixture fix.
+
+## Limitations
+The full pre-integration check is not run here; change.complete runs it. The review is not independent.
