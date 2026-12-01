@@ -2481,3 +2481,108 @@ Task 10.1 is not ticked.
 
 ## Verification
 Not verified. The proof's `rounds` clause is unmet and the task stays unticked.
+
+---
+
+# 49 · review disposition · review.dispose / pending
+
+entry: 49
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: blocker entry 48 (task 10.1); dispositions 30, 42, 45; reviews 41, 44, 46, 47; tasks 1.1-1.4, 9.5, 10.1; design decision 1; proposal What Changes; lib/dispose.mjs disposeCheck, continueVerified; lib/ledger.mjs countedDispositions, rounds query; owner messages in session 9a94f546 and this session
+purpose: dispose blocker 48 against the whole change, with the owner's round-count rule given in session 9a94f546
+authority: owner: "The round limit resets after every stop. Thats the rule ."; "This chnage."; "What do you think? Please continue."
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: blocker 48 accepted: the kit must compute the round and reset it at every owner stop; decision 1 to state this and drop word-matched --continue; revise meaning
+of: blocker 48
+reach: meaning
+coverage: effectively new
+round: 5 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "Continue with the revised meaning." (--continue).
+Round 5 of the count as the governing kit computes it on main: the label on disposition 45 (4) plus 1. That is the hand-typed chain this entry disposes of. The owner's reset direction was given in session 9a94f546. This session holds it only as words relayed in its start message, and the kit does not count those as an owner message. So under the governing kit this run reaches the limit and stops for the owner. Under the owner's own rule ("The round limit resets after every stop"), it would be round 1. The owner's decision at this stop is recorded below once given.
+
+## Lines
+### blocker 48 · task 10.1 proof cannot hold; the round count is hand-typed
+of: blocker 48
+- **Source**: change.execute, task 10.1, evidence entry 48 (executor session 10c87553), route blocked.
+- **Assessment**:
+  - **Claim checked.** `ledger-query rounds` prints the `round:` label of the latest counted disposition, and does not compute the round (`lib/ledger.mjs`, rounds query). `disposeCheck` in `lib/dispose.mjs` works out the expected round as the previous disposition's label plus 1. So the count is a chain of numbers the agent typed by hand. Labels 2, 3 and 4 on dispositions 30, 42 and 45 came from that chain. No anchor rule can make the query print 2, so the proof in task 10.1 cannot pass. The blocker is real.
+  - **Where the cause lies.** The owner never approved a hand-typed round. The hand-typed `round:` field and the chained count come from the kit as it stood before this change. Design decision 1 and the proposal bullet (approved at 0ace017dd) did not ask for them. They also did not replace them: this change's planning and execution carried the existing mechanism forward unexamined. Separately, decision 1 does name a word-matched `--continue` (tasks 1.3 and 1.4). The framework's existing text, "Only an owner decision whose sole effect is to let the agent continue … continues the same count", makes the reset depend on what the owner's words mean. The owner has now ruled out all three:
+    1. The reset is decided by the content of the owner's words. The owner said: "The check should have nothing to do with the specific words that I've given, it should be a check about owner turns".
+    2. The agent keeps the count by hand. The owner said: "It shouldn't have to count these rounds manually".
+    3. The count runs on after the owner answers at the limit. The owner said: "it should reset automatically at any owner stop", and "stop it after two correction rounds, regardless where we are in the life cycle".
+  - **The audit shows these defects caused this change's own misfires.**
+    - Disposition 42 recorded round 3 while stating that the rule gave round 2.
+    - Disposition 45 stopped the owner a second time, as "round 4", straight after the owner had continued. The owner answered "I've already told you to go ahead". Under the owner's rule it was round 2 of a fresh count and should not have stopped.
+    - Tasks 9.5 and 10.1 each moved the delivery anchor by reasoning alone. Task 10.1's expected value was wrong twice (round 1 in review 44, then round 2). No plan review checked that the query computes anything.
+    - Entry 46 calls this "round 1 of the count the owner continued" and entry 47 calls it "round 4": the records disagree with each other.
+    - This is the defect class the change exists to fix ("the review round limit misfired in 5 of 5 changes", proposal).
+  - **What a response changes.**
+    - Design decision 1 and the proposal bullet: the round is computed from the records. It counts the correction-route dispositions since the latest owner stop, and an owner stop is detected as an owner turn after a stop, not from what the words say.
+    - The `round:` header stops being a value the agent types.
+    - `--continue` and its word matching, and the `new count:` line, are replaced, because the owner's answer at the limit stop is itself an owner stop that resets the count.
+    - The framework text: rules review.correction-routing ("The round count", "The limit stops for the owner") and recovery.bounded (its round sentence), the review.dispose card (Purpose, step correction-reach "The round"), the disposition templates' Round section and `round` field, and the drafts Edits 1 and 2.
+    - Code and checks: `lib/dispose.mjs` (`disposeCheck`, `continueVerified`, `roundLimitBound`, `NEW_COUNT`), `lib/ledger.mjs` (`countedDispositions`, rounds query), `check-complete.mjs` group 17, and the `--continue` cases from task 1.3.
+    - Tasks 1.1-1.4, 9.5 and 10.1 are delivered or partly delivered against the old meaning, and the revised plan must rework or unwind them.
+  - **Open design questions for change.propose.**
+    - (a) Which durable record marks an owner stop, so that the count can be computed across sessions, not only from one session's record.
+    - (b) Whether the first review of a complete delivery still opens a count, or only owner stops do. The owner said "regardless where we are in the life cycle".
+    - (c) Whether the "same finding returns" stop stays.
+  - Settled decisions that stay: count only dispositions that route a correction (task 1.1), and the limit of two unattended correction rounds.
+- **Disposition**: accepted, with the owner's rule as the remedy. Task 10.1's code (`countedDispositions` anchor and its group 17 case) is overtaken: it refines an anchor that the revised meaning replaces. It is not to be ticked as it stands.
+- **Class and reach**: substance (decision 1 must now state the computed, owner-turn count, which it did not state, and drop the word-matched `--continue`); meaning; change.propose. Realization accepted: the round count is computed by the kit from the ledger and the owner stops. It resets automatically at every owner stop, whatever the owner said and wherever the target is in the lifecycle. The agent never types or chains a round number, and the limit is placed where change.propose settles it (see Route).
+- **Affected surfaces and authority**:
+  - The affected surfaces are design.md decision 1 and Documentation, the proposal's What Changes bullet, and `drafts/framework-edits.md` Edits 1 and 2.
+  - In `.openspec-kit/framework.md`: rules review.correction-routing and recovery.bounded, the review.dispose card, and the change-ledger and idea-ledger review disposition templates.
+  - In `.openspec-kit/bin/lib/`: `dispose.mjs`, `ledger.mjs` and `record-header`'s round property. Also `.openspec-kit/bin/check-complete.mjs` group 17, the `check-session.mjs` `--continue` cases, the trace tables, and tasks.md groups 1, 9 and 10.
+  - The change rests on the owner's direction in session 9a94f546 ("This chnage." and the rule quoted below). The revised meaning still needs the owner's yes at change.propose.
+- **Sequence impact**: none to the sequence. This changes the current item's result, within its scope (defect "round limit misfired").
+
+## Owner direction
+Session 9a94f546, 2026-12-01, relayed verbatim in this session's start message:
+- "This chnage." The round-reset rule is folded into this change.
+- "The round limit resets after every stop. Thats the rule . It shouldn't downed on the agent noting my specific repaonse ."
+- "The check should have nothing to do with the specific words that I've given, it should be a check about owner turns, it shouldn't be based on the content or meaning of those words. In terms of the counter, how the agent actually proceeds and what it does should depend on the content of those words. Should it be counting rounds manually? That should not be the case. That should just be something it can calculate."
+- "We're gonna have to review have this independently reviewed by Fable Lowe." and "I also want a fresh planning session to audit everything you've done." This session is that fresh planner session. The audit's findings are in the line above.
+- "Selections will now be opus medium for planning, they will low for review, and sonnet medium for execution." The planner reads "they will low" as Fable low for review, from "reviewed by Fable Lowe". change.propose confirms this reading at its stop.
+- In this session, after the round-limit stop: "Yeah, don't tell me I approved handwriting the number. I did never approve that." This is accepted and corrected in this entry: the hand-typed round came from the existing kit and was carried forward, not approved.
+- In the same message: "I don't think the first correction round after review counts. I think it has to come back twice more for than it to reach the limit. What do you think? Please continue." The planner's view is recorded in the Route section. change.propose settles it as part of the revised decision 1.
+- After the round-limit refusal for round 5, in this session: "Continue with the revised meaning." This continues past the limit by the revise meaning route.
+- "the rule is … to prevent the owner from the From looping infinitely and to stop it after two correction rounds, regardless where we are in the life cycle. … It shouldn't have to count these rounds manually, and it should reset automatically at any owner stop."
+
+## Route
+Revise meaning → change.propose, in the planner session, using the owner's model selection for planning (Opus 5.5 medium).
+
+Coverage is proposed as effectively new, for this reason: the correction replaces the framing of decision 1. A hand-typed, word-matched count becomes a computed count anchored on owner turns, with interacting changes to code, framework rules, the card and the templates. The owner's independent review, by Fable at low effort, would be that isolated plan review and the first delivery review.
+
+On the owner's question about the first correction: the planner agrees.
+- The first correction after a review is the normal response to that review, not a loop, so it should not count.
+- Only a return of the same work after a correction is a loop.
+- Counting from the latest owner stop: the first correction runs; the first return's correction runs; the second return reaches the limit and stops for the owner.
+- That is the same number of dispositions as today's "two run unattended, the third stops". What failed was the miscounted chain and the missing resets, not the number.
+- If the owner means the second return's correction should also run, the stop moves one later. change.propose asks which one.
+
+change.propose asks the following in one request:
+- the revised decision 1 and proposal bullet, with design questions (a)-(c) above answered;
+- effectively-new coverage, with isolated reviews on Fable 5.2 low;
+- the model selection for this change: planning Opus medium, review Fable low, execution Sonnet medium.
+
+No live execution: executor 10c87553 returned blocked. The route's execution-stop records the state. No other open lines on this change.
+
+## Limitations
+- This audit read the round-count path in full: entries 29-48, `dispose.mjs`, `ledger.mjs`, tasks 1.x, 9.5 and 10.1, design decision 1 and the proposal. The other decisions (2-7) and their delivered code were not re-audited here. They were reviewed at entries 29, 41 and 47 and are outside the blocker. The owner's request for an audit of "everything" is carried to change.propose, and to the isolated reviews if coverage is effectively new.
+- The governing kit on main still uses the hand-typed count, and it ignores owner words relayed in a session-start message. That is why this run stops at "round 5". The stop is a product of the defect the owner has ruled out, so the stop itself is part of the evidence for this line.
+
+## Execution stop
+
+execution stopped at b7682a044 (execution-stop at entry 49); stopped units: none; sessions closed: 10c87553-d917-4fe1-9705-162094192ec4 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
