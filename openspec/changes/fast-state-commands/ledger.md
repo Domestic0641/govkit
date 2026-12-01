@@ -512,3 +512,45 @@ of: change › design at 71c792956; change › tasks v2
 
 ## Limitations
 No timing or eviction was rehearsed; the merge of owner-stops-by-turn has not happened, so task 0.1's shape checks run at execution.
+
+---
+
+# 10 · review disposition · review.dispose / pending
+
+entry: 10
+kind: review disposition
+record: change-ledger
+change: fast-state-commands
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review entry 9 line 5; drafts Edit 2; rule roadmap.relationship
+purpose: dispose the corrected plan's one open line
+authority: the Owner direction section of this entry
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: accepted: Edit 2 also amends the rule's 'Write no ... link' sentence; plan correction at change.write
+of: review 9 line 5
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### review 9 line 5 · plan-faithful · Edit 2 leaves the rule's next sentence
+of: review 9 line 5
+- **Source**: review.planning, plan-faithful (in context).
+- **Assessment**: Verified with `./osgk rule roadmap.relationship`: the paragraph "Status is derived, never written" goes on "Write no sequence status, command or link in any planning or change route.", and the `change:` line is a link that idea.propose-sequence writes. Decision 4, approved again at 71c792956, amends that paragraph in place; Edit 2 amends only its first sentence, so the drafts carry the decision incompletely and the rule would contradict the template. The remedy adds one replaced sentence and one grep; it removes no proof input and changes no meaning.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write: Edit 2 also replaces "Write no sequence status, command or link in any planning or change route." with "Write no sequence status, command or link in any planning or change route, except an item's `change:` line, which only a governed sequence update writes, and only for a change archived without a ledger."; task 2.2 greps that the new sentence occurs once.
+- **Affected surfaces and authority**: drafts/framework-edits.md Edit 2; tasks.md 2.2. Authority: the meaning approved at 71c792956 (owner: "3) i)").
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+correct plan, to change.write: a fidelity correction of the drafts within the approved meaning. Coverage bounded. No live execution: the plan has not passed. No other open lines wait.
+
+## Limitations
+none beyond review 9's.
