@@ -1085,3 +1085,60 @@ Entry 17 holds the earlier run; this entry repeats it because the route requires
 
 ## Verification
 pass: all three commands passed on the committed delivery (worktree clean).
+
+---
+
+# 24 · review · review.delivery / pending
+
+entry: 24
+kind: review
+record: change-ledger
+change: change-measurement-report
+action: review.delivery
+route: findings
+date: 2026-12-01
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: delivery ed72371a7 against baseline 4c7c0872d; isolated reviewer ef836710's report, re-checked in context
+purpose: independent first review of the complete delivery
+authority: owner: "approve."
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: first delivery review: two open lines (isolated reviewers not counted; owner-step totals do not add up)
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: entries 7–17, 19, 23; change › tasks v2
+
+## Coverage and rigor
+Coverage new: the first review of the complete delivery. The run block's "bounded" is disposition 22's, which routed no correction, so it does not carry to this review. Rigor Focused, as at the plan review: a new read-only kit command (`osgk measure`) with no write and no external effect, removable, plus an exported helper and a session-record fixture extension. The credible risks are counting the wrong sessions or segments, leaking message text or private paths, and a check that does not pin the record fields. Each is directly provable by fixture checks and the real-use comparison. Round 1 of a new count.
+reviewed commit: ed72371a7ca7b5bb54bba78bd6fb999e948e85a9
+baseline: 4c7c0872d5bc83cc2f32c29d7e3d7f2871d0423e (the plan commit the earliest plan passed reviewed)
+
+## Isolation
+Isolated: the first delivery review at rigor Focused (`review.isolation`), run by `reviewer-dispatch` in reviewer session ef836710. Selection source: the role through model-roles, with the change's `model-roles.yaml` layer. The selected and requested pair was claude-bridge/claude-opus-5-5 medium (the dispatch's report, and the reviewer's own session record shows that model at thinking level medium), so the owner's direction "opus medium as reviwer" was met. Validation: one format problem, the Limitations item names no step; usable, with that item read as the reviewer's limitations. The dispatch marked the result inadmissible because the repository's refs and worktrees moved during the review (other sessions' work). As the dispatch directs, the review steps were run in context from the isolated report at ed72371a7ca7b5bb54bba78bd6fb999e948e85a9, and each finding was re-checked against the code and the evidence. So this review is in context and draws on an isolated reviewer's report. Containment: read-only provider plus post-check, not a sandbox. The presiding session did not execute the delivery; executor f72550f9 did.
+
+## Lines
+
+### review-delivery · implementation against tasks and design
+of: entries 7–17, 19, 23; change › tasks v2
+- **Step and product**: review-delivery; the eleven delivered files at ed72371a7 against baseline 4c7c0872d.
+- **Reference**: tasks 1.1–4.3; design decisions 1–7.
+- **Result**: open. Every task is ticked with evidence. Decisions 1, 2, 4, 6 and 7 are delivered as written, no spec delta was invented, the code follows the kit's command patterns, and no large test was added. Two findings remain open.
+  - **Finding 1, isolated reviewers are neither found nor counted, silently.** Claim: design decision 3 and the contract ("An isolated reviewer, which stores no label, is found by the packet it was sent") promise to count isolated reviewers. The proposal names exactly this gap as a reason for the change. Evidence, re-checked here: reviewer-dispatch starts a reviewer with the raw packet file as its first prompt (`reviewer-dispatch.mjs` line 59, `--task-file`), and the reviewer stores no `osgk.session` entry. `placeRecords` in `session-adapter.mjs` skips any record with neither `osgk.session` nor `[osgk session `. The records of reviewers ef836710 and 015e6221 exist on this host and are not read. check-measure group 1's fixture uses a packet form real reviewers never receive. `evidence/real-use-self.txt` lists no reviewer and says nothing about one. Confidence: high. Smallest remedy: attribute reviewer records to their target and count them, by the review packet's target lines or the reviewer's session name; add a fixture with the real dispatch packet form; rerun tasks 4.1 and 4.2 and update their evidence. Affected surface: `session-adapter.mjs` (`placeRecords`), `measure.mjs` where it assigns targets, `check-measure.mjs` group 1, evidence entries 14 and 15, and the two evidence files.
+  - **Finding 2, the owner-step counts do not add up in a total.** Claim: the contract defines questions as the other owner messages, but the idea-and-changes total reads "11 owner messages · 9 approval stops · 6 other questions" (`evidence/real-use-self.txt`). The total sums the parts' questions, and the change's 4 approval stops were answered while the planner was labelled for the idea, so the idea's part counts those messages as questions. Confidence: high for the arithmetic. Smallest remedy: compute a total's questions as `max(0, total owner messages − total approval stops)`, and say in the contract's Limits that a part's questions can include approvals given under another target's label. Affected surface: `lib/measure.mjs` (the part and total sums), the framework.md `measure` section, `check-measure.mjs` group 3, and the evidence files.
+
+### documents-match-plan · framework.md `measure`, README row
+of: entry 12, entry 13; change › drafts
+- **Step and product**: documents-match-plan; `.openspec-kit/framework.md` § `measure` and `.openspec-kit/README.md` at ed72371a7.
+- **Reference**: drafts/framework-measure.md and drafts/readme-row.md; the plan's documentation treatment ("none" for `docs/`).
+- **Result**: open, for finding 1 only. The section sits between link-inventory and model-roles and is the draft with the two corrections entry 12 records. The README row matches and appears once. The "none" treatment for `docs/` holds. The sentence on isolated reviewers describes behaviour the command does not have; it is corrected with finding 1's remedy.
+
+### outcome-evidenced · done items 1 and 8 (measuring half)
+of: entries 14–16; idea › intent v3
+- **Step and product**: outcome-evidenced; the evidence for done item 1, the measuring half of done item 8, and task 4.3's allocation.
+- **Reference**: intent v3 done items; sequence version 4.
+- **Result**: open, for findings 1 and 2. Done item 1 is supported only within tested conditions: the report gives every field it promises, and the baseline run has its causes stated. But it is not summed across all of a change's sessions (finding 1), and its owner-step totals do not reconcile (finding 2). The measuring half of done item 8 (largest request, compactions) is supported. Task 4.3's allocation agrees with sequence version 4. No complexity beyond the plan was found. This change is item 2 of the sequence; the findings change no other item.
+
+## Limitations
+The reviewer had no git or shell access, did not read the `ideas` branch, and reran no check. In context, I re-checked both findings against the code and the session records, but reran no test. The project's pre-integration check is not run here, under step (g).
