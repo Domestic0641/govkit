@@ -4193,3 +4193,66 @@ of: change › proposal; change › design
 
 ## Limitations
 Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only when the dispatch starts.
+
+---
+
+# 75 · review · review.planning / pending
+
+entry: 75
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: plan commit 56f2644f5 against delivered commit 4bb3564d4; design.md, model-roles.yaml, entries 71 to 74
+purpose: bounded recheck of the delivery-review pair correction
+authority: owner: "I approve this"; "actually, send to fable low once execution is done for the change review."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: bounded recheck: the Fable-low delivery-review correction is carried in the design and the model layer; no open line; execute now
+subject: proposal and design; specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 72 to 74; change › design; change › model-roles.yaml
+
+## Coverage and rigor
+Baseline: 4bb3564d4, the delivered plan last passed at entry 62 (6a127bc22) and executed. Reviewed commit 56f2644f5. Bounded, as disposition 72 set: the only changes since the baseline are design.md's Execution direction, Owner answers and a correction note, the change's model-roles.yaml, and ledger entries. Verification rigor: a fidelity correction of the review pair, directly checkable; no task, proof, spec or draft changed.
+reviewed commit: 56f2644f5d3e3ff39e1651ce66d972933f5343b1
+
+## Isolation
+None: a correction round, reviewed in context by the presiding planner session (rule review.isolation). The planner is checking its own correction.
+
+## Lines
+### objective-sound · the intent
+of: idea › intent v3
+- **Result**: pass: unchanged since entry 62; the correction does not touch it.
+
+### research-settled · the research
+of: research reports 15 to 19
+- **Result**: pass: unchanged; no decision rests on the review pair.
+
+### solution-follows · proposal and design
+of: change › design at 80fcf89d3
+- **Result**: pass: the proposal is unchanged; the design changed only in the Execution direction and Owner answers, quoting the owner's words with disposition 72.
+
+### done-items-reached · proofs
+of: change › tasks
+- **Result**: pass: tasks.md is unchanged since 4bb3564d4; no proof depends on the delivery review's pair.
+
+### plan-faithful · Execution direction and model layer
+of: change › design; change › model-roles.yaml
+- **Result**: pass: the owner's newer words are quoted apart from the realisation; model-roles.yaml sets planner and plan-reviewer defaults to claude-bridge/claude-fable-5-2 low, which is what reviewer-dispatch reads for the delivery review. The Executor pair line is unchanged.
+
+### envelope-and-sequence · the envelope
+of: change › design
+- **Result**: pass: the envelope is unchanged; an isolated read-only reviewer is inside it.
+
+### execute-now-or-hold · execution
+of: entry 73
+- **Result**: execute now: the meaning approval at 2be181609 stands ("I approve this"), no "plan only"; all 34 tasks are already ticked, so execution needs only its tasks-done check.
+
+## Limitations
+Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only at dispatch.
