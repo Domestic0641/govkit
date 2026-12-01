@@ -2040,3 +2040,38 @@ of: entry 26
 
 ## Limitations
 No full run after the fix; the change only adds a failure for a missing entry, which the present list has.
+
+---
+
+# 41 · acceptance · change.complete / pending
+
+entry: 41
+kind: acceptance
+record: change-ledger
+change: kit-checks-within-limits
+action: change.complete
+route: blocked
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: review 40 and evidence entries
+purpose: owner acceptance of done item 5 and completion
+authority: Accept and approve both follow ups . Approve cleanup .
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: done item 5 accepted; completion approved
+of: review 40; entries 26, 28, 34, 37–39
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+Done item 5: accepted on the evidence (entries 9, 16, 17, 26, 28, 34, 37–39; review entries 35 and 40). The cause was found (live paseo and openspec starts); one full run of 350.6 s passed within the earlier 600 s unit and 900 s run limits and the 10-minute rule. As the review recorded: the 120 s aim is not met; the budgets were set from the same run; four groups reported over budget under load; several agents at once was not tested.
+Done items 1–4 and 6: not applicable to this sequence item (entry 28); later items deliver them.
+
+## Delivery commit
+47dff5ba21932429553cf0c984110ae80a6b1609, passed by review entry 40.
+
+## Approval
+"Accept and approve both follow ups . Approve cleanup ." The yes covers the archive, integration into main, and publication and cleanup under the balanced policy.
+
+## Realized
+Not asked: item 2 of 4; items 1, 3 and 4 remain.
