@@ -27,7 +27,7 @@ withdrawn, absorbed, superseded: required, with no empty cell. became, realized:
 
 | Part | Where it now lives |
 |---|---|
-| Objective | <target> @ <commit>, or "dropped, owner approved" |
+| Objective | <target> @ <commit>, or dropped: "<the owner's words>" |
 | Boundaries | |
 | Done 1: <claim> | |
 | Success 1: <measure> | |

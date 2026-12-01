@@ -726,3 +726,861 @@ of: entry 4
 
 ## Limitations
 No checker was run; the corrections are read against the code, not executed. Task 6.1's fixture list was not re-verified (as in entry 7). Not material: task 1.2's proof names one check-session group 36 case, but a second case (a return without `--action`) also asserts the close-now line is first; the group-36 run in task 1.2's proof fails until both are updated, so the executor is led to it.
+
+---
+
+# 10 · evidence · change.execute / pending
+
+entry: 10
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 1.1 done: askedOwner and ownerTurnAfterAsk exist in session-adapter.mjs and behave as the task states.
+task: 1.1
+outcome: done
+
+## Number
+none
+
+## Claim
+askedOwner and ownerTurnAfterAsk exist in session-adapter.mjs and behave as the task states.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs session:33 (new cases a to h of task 1.1).
+
+## Result
+passed: cases (a) to (h) pass; time-only reading, the ask kept when asked again, key cleared on a pass.
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs; .openspec-kit/bin/check-session.mjs group 33
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: all eight cases named in the task exist and pass; helper reads times only.
+
+---
+
+# 11 · evidence · change.execute / pending
+
+entry: 11
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 1.2 done: The close-now line follows the packet head so every kit message starts with [osgk session .
+task: 1.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The close-now line follows the packet head so every kit message starts with [osgk session .
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs session:33,36
+
+## Result
+passed: the delivered text starts with the packet head and holds the close-now line.
+
+## Path or commit
+.openspec-kit/bin/session.mjs; .openspec-kit/bin/check-session.mjs group 36
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: group 36 asserts head first and the line present; group 33 case g shows a kit delivery is no owner turn.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 2.1 done: A planner closes itself, and a session is closed on the owner's word, on an owner turn (its time), not on words.
+task: 2.1
+outcome: done
+
+## Number
+none
+
+## Claim
+A planner closes itself, and a session is closed on the owner's word, on an owner turn (its time), not on words.
+
+## Command or observation
+node .openspec-kit/bin/check-interface.mjs (group 7, with the new cases a to c), check-all session:33,35,36.
+
+## Result
+passed: (a) a direction given first closes with words 'yes'; (b) a refusal asks naming the session and records the ask, a kit message since does not answer it, an owner message does, and the ask is cleared; (c) another planner is refused not-closable then closed after an owner turn; the worker and started-by cases unchanged. Group 35's unreadable record asks once and the next call passes.
+
+## Path or commit
+.openspec-kit/bin/session.mjs (selfCloseCheck, ownerTurnRefusal, doClose); check-interface.mjs group 7; check-session.mjs group 35
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the substring, name and 12-character tests are gone; --owner-words checked for form only (ownerProblem).
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 2.2 of tasks.md, its proof and the delivered work
+purpose: record task 2.2 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 2.2 done: The word helpers quoting, quotes, quotesOrIsWhole, namesSession and ownerMessages are removed.
+task: 2.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The word helpers quoting, quotes, quotesOrIsWhole, namesSession and ownerMessages are removed.
+
+## Command or observation
+grep for the helpers (only the check-actions case text about quoting the approval remains, task 8.1); node .openspec-kit/bin/check-all.mjs session:33,35,36; interface run whole.
+
+## Result
+passed: no caller left; ownerMessages had none outside the checkers; group 33 retitled 'the owner-turn reader' and keeps the turn cases.
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs; check-session.mjs group 33
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: grep prints only the check-actions case at line 872, which task 8.1 replaces; the groups pass.
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 3.1 done: branch-cleanup releases by structured --release <branch> (repeatable) with --owner-words as the record, passing on the o
+task: 3.1
+outcome: done
+
+## Number
+none
+
+## Claim
+branch-cleanup releases by structured --release <branch> (repeatable) with --owner-words as the record, passing on the owner's turn.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs complete:13 (cases a to d, and the old cases moved to release lists).
+
+## Result
+passed: (a) an owner message, no ask: only the named branch removed; (b) ask outstanding: kept with 'the owner has not answered since the kit listed it: ask, then run again', removed after an owner message; (c) change/x does not release change/x-2; (d) --release without --owner-words exits 2.
+
+## Path or commit
+.openspec-kit/bin/branch-cleanup.mjs; .openspec-kit/bin/lib/branch-cleanup.mjs (ownerNames deleted, ownerTurnFor added); check-complete.mjs group 13
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: every other guard and the withdrawn-change path unchanged; their cases run with an injected turn.
+
+---
+
+# 15 · evidence · change.execute / pending
+
+entry: 15
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 4.1 done: The cleanup list is the ask: its commands carry '<words>' and are noted per branch and session in the calling session; r
+task: 4.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The cleanup list is the ask: its commands carry '<words>' and are noted per branch and session in the calling session; report() notes them for the planner.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs complete:14 (new case runs bin/cleanup.mjs list and reads the owner-asked mark).
+
+## Result
+passed: the mark holds release-change/cl-m and not the unmerged branch; the branch command is '--release change/cl-m --owner-words "<words>"', the session command '--owner-words "<words>"'; a second list keeps the first ask time.
+
+## Path or commit
+.openspec-kit/bin/cleanup.mjs; lib/cleanup-list.mjs (recordCleanupAsks); lib/complete.mjs (cleanupLine askFor); lib/complete-route.mjs (report asks for the planner)
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: cleanupList and renderCleanupList record nothing; change.complete's start passes no askFor. Limitation: the report()'s own recording for the planner is not exercised by a dedicated case (group 26 runs the route).
+
+---
+
+# 16 · evidence · change.execute / pending
+
+entry: 16
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 4.2 of tasks.md, its proof and the delivered work
+purpose: record task 4.2 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 4.2 done: The follow-up report lists open first, then done, then dropped, each by id; the take-up/next regex is gone.
+task: 4.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The follow-up report lists open first, then done, then dropped, each by id; the take-up/next regex is gone.
+
+## Command or observation
+complete:14 case on orderFollowUps (an open follow-up whose authority says 'next release' sorts after an older open one).
+
+## Result
+passed: order is 2026-11-20-old, 2026-12-01-b, 2026-11-02-x, 2026-11-01-d.
+
+## Path or commit
+.openspec-kit/bin/lib/complete-route.mjs (orderFollowUps)
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: pure function, used by report().
+
+---
+
+# 17 · evidence · change.execute / pending
+
+entry: 17
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 5.1 done: settleRoute's fresh path passes a planner replacement on the owner's turn after the kit's ask, not on words naming the o
+task: 5.1
+outcome: done
+
+## Number
+none
+
+## Claim
+settleRoute's fresh path passes a planner replacement on the owner's turn after the kit's ask, not on words naming the older session; env is passed to it.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs actions:16 (replaced the words-must-name-the-session case with (a) refused and (b) started).
+
+## Result
+passed: (a) no owner turn: owner-words-needed, asks 'replace the planner session planner one (old-p)', mark replace-old-p noted, nothing committed or started; (b) after an owner turn 'yes' that names no session: --replaces old-p start runs; other fresh cases given a turn.
+
+## Path or commit
+.openspec-kit/bin/action.mjs (settleRoute, two callers pass env); check-actions.mjs group 16
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: --approval still passes to the start as the record, never compared; the start's own 6.1 check is the next task.
+
+---
+
+# 18 · evidence · change.execute / pending
+
+entry: 18
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done, with its verification
+authority: none needed
+base: 57dd181fd6c495be68ff7bcc8ed57498ce5103e5
+summary: task 6.1 done: Every --approval launch passes on the owner's turn: startChecks reads ownerTurnAfterAsk(key 'launch') in the calling ses
+task: 6.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Every --approval launch passes on the owner's turn: startChecks reads ownerTurnAfterAsk(key 'launch') in the calling session and launchDecision refuses launch-not-approved, noting the ask, until the owner has taken a turn since; --covered-by and --escalation-approval keep their tests.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs session:11,13,15,17,18,19,22,23 actions:16 and interface (whole) after fixture records were given.
+
+## Result
+passed: session groups 11,13,15,17,18,19,22,23 ok; actions:16 ok; interface 13 groups 0 problems. New cases (a)-(d) sit in group 15 (it holds the Paseo harness a real start needs), not group 13: (a) owner message, no ask: no launch-not-approved; (b) ask outstanding, none since: refused, ask kept; (c) after a message: passes and clears the ask; (d) --covered-by judged as before (group 13 decision level).
+
+## Path or commit
+.openspec-kit/bin/session.mjs (startChecks, checkTurn option); lib/session-ops.mjs (launchDecision ownerTurn); check-session.mjs (said helper), check-interface.mjs (ownerSaid in node())
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: validation callers can pass checkTurn:false (task 6.2); fixtures that start on --approval now give their caller an owner message, no expected result changed.
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 6.2 of tasks.md, its proof and the delivered work
+purpose: record task 6.2 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 6.2 done: showStart prints the corrected call only when it passes the checks of form a start runs (startChecks with checkTurn fals
+task: 6.2
+outcome: done
+
+## Number
+none
+
+## Claim
+showStart prints the corrected call only when it passes the checks of form a start runs (startChecks with checkTurn false, so no ask is recorded or cleared); the launch-not-approved problem of an owner-named pair with --covered-by corrects to --approval "<owner's words>" with --covered-by removed.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs interface (whole run; group 2 holds the new case).
+
+## Result
+passed: 13 groups, 0 problems. A start with an owner-named pair and --covered-by is refused launch-not-approved and its corrected call has --approval "<owner's words>" and no --covered-by; the existing three-problems case still prints its corrected call. Limitation: placeholder values (<...>) are exempt from the form check, since they cannot validate; no case yet shows a corrected call being withheld for a remaining form problem. The last edit after the passing run only removed a vacuous case I had added; the file was syntax-checked, not rerun.
+
+## Path or commit
+.openspec-kit/bin/session.mjs (showStart); lib/session-ops.mjs (correctedPairs, correctedArgs); check-interface.mjs group 2
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the withheld-correction path is exercised only by the owner-pair case not printing a covered-by call.
+
+---
+
+# 20 · evidence · change.execute / pending
+
+entry: 20
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 6.3 of tasks.md, its proof and the delivered work
+purpose: record task 6.3 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 6.3 done: showStart ends every output with one result line: started, exists (session not started), refused (session not started) o
+task: 6.3
+outcome: done
+
+## Number
+none
+
+## Claim
+showStart ends every output with one result line: started, exists (session not started), refused (session not started) or uncertain (settle with osgk session read).
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs interface (group 2 holds the new case).
+
+## Result
+passed: 13 groups, 0 problems; a refused start with a packet printed ends with 'result: refused, session not started'.
+
+## Path or commit
+.openspec-kit/bin/session.mjs (showStart); check-interface.mjs group 2
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: 'exists' also gets its own line, which the task did not name.
+
+---
+
+# 21 · evidence · change.execute / pending
+
+entry: 21
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 7.1 of tasks.md, its proof and the delivered work
+purpose: record task 7.1 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 7.1 done: The archived route takes no --approval (unknown-option, retry-safe, before any commit); grant-mismatch and grant-not-ask
+task: 7.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The archived route takes no --approval (unknown-option, retry-safe, before any commit); grant-mismatch and grant-not-asked are deleted; the local-only grant is grantWords of an acceptance entry recording local-only-grant: asked, else none and integration's policy stop asks the owner.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs complete:26 (the two old cases replaced, the later --approval case now passes no words).
+
+## Result
+passed: 0 problems. --approval "x" is refused unknown-option with HEAD, main and the remote unchanged; with the recorded grant and no --approval the merge trailer Osgk-Local-Only-Grant holds the entry's quoted words; with no recorded grant the route stops at the not-GitHub policy stop naming no --approval.
+
+## Path or commit
+.openspec-kit/bin/lib/complete-route.mjs (archivedRoute); action.mjs (routeChange refusal); check-complete.mjs group 26
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the archived route no longer reads ownerWords at all; other groups that pass words to it are covered by the final changed-files run.
+
+---
+
+# 22 · evidence · change.execute / pending
+
+entry: 22
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 7.2 of tasks.md, its proof and the delivered work
+purpose: record task 7.2 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 7.2 done: checkWaiver returns the standing acceptance entry only when its header property pre-integration-check is waived and its 
+task: 7.2
+outcome: done
+
+## Number
+none
+
+## Claim
+checkWaiver returns the standing acceptance entry only when its header property pre-integration-check is waived and its Approval section is not empty; the body-line regex is gone. Edit 16 applied: framework.md description and Properties line, and the acceptance template.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs complete:27 and complete:26 (the waiver case lives in group 27).
+
+## Result
+passed: both 0 problems. The waived property with words gives the gate row waived and the drafted entry 'pre-integration check: waived (acceptance entry 4)'; the old body line alone and the property with an empty Approval section both leave the gate row fail; 'not waived' with prose is no waiver.
+
+## Path or commit
+.openspec-kit/bin/lib/complete-steps.mjs (checkWaiver); .openspec-kit/framework.md (acceptance description, Properties line); .openspec-kit/templates/change-ledger/acceptance.md; check-complete.mjs group 27
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: second complete:26 run of the planned two.
+
+---
+
+# 23 · evidence · change.execute / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 8.1 of tasks.md, its proof and the delivered work
+purpose: record task 8.1 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 8.1 done: ownerAnswersProblem no longer refuses a line quoting the main approval's words; the refusal text now says a line the app
+task: 8.1
+outcome: done
+
+## Number
+none
+
+## Claim
+ownerAnswersProblem no longer refuses a line quoting the main approval's words; the refusal text now says a line the approval accepted as recommended may carry them and a point with no recommendation is asked again, alone, or dropped.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs actions:14 (case 6 rewritten to expect a pass).
+
+## Result
+passed: 0 problems; a line 'done item 3: answered: "Approve and pursue now."' under the approval 'Approve and pursue now.' routes and commits. The first-line form, per-line endings and done-item checks are unchanged.
+
+## Path or commit
+.openspec-kit/bin/lib/route.mjs (ownerAnswersProblem, ownerAnswersRefusal); check-actions.mjs group 14
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the fixture has no done list, so the done-item check is not exercised by case 6; those checks were not edited.
+
+---
+
+# 24 · evidence · change.execute / pending
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 9.1 of tasks.md, its proof and the delivered work
+purpose: record task 9.1 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.1 done: A dropped trace row carries the owner's words: DROPPED is /^dropped: "[^"]+"$/i; Edit 17 applied to framework.md and the
+task: 9.1
+outcome: done
+
+## Number
+none
+
+## Claim
+A dropped trace row carries the owner's words: DROPPED is /^dropped: "[^"]+"$/i; Edit 17 applied to framework.md and the disposition template.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs actions:14.
+
+## Result
+passed: 0 problems. 'dropped: "not needed now"' is complete; 'dropped, owner approved', 'dropped: ""' and 'dropped: ' are gaps; the existing withdraw case still routes with the quoted form.
+
+## Path or commit
+.openspec-kit/bin/lib/trace-table.mjs; framework.md (trace table sentence); .openspec-kit/templates/idea-ledger/disposition.md; check-actions.mjs group 14
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: grep -c 'dropped, owner approved' prints 0 for framework.md and the template.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 9.2 of tasks.md, its proof and the delivered work
+purpose: record task 9.2 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.2 done: measure counts approval stops by owner turn: approvalStops(entryTimes, ownerTimes) takes, for each entry whose authority
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+measure counts approval stops by owner turn: approvalStops(entryTimes, ownerTimes) takes, for each entry whose authority is not none, the latest owner turn before the commit that first held it, counted once; approvalWords and its quote helpers are gone. Edit 18 applied.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs measure (groups 2 and 3 updated, two pure cases added).
+
+## Result
+passed: 0 problems; entries resting on one turn count once, an entry before any turn counts none, two turns give two stops; the idea fixture reads 1 stop, 2 messages, 1 question.
+
+## Path or commit
+.openspec-kit/bin/lib/measure.mjs; check-measure.mjs; framework.md (measure paragraph)
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: the design's Owner answers section is no longer read; a turn recorded under another target's label is not credited to this one.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 9.3 of tasks.md, its proof and the delivered work
+purpose: record task 9.3 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 9.3 done: prepare takes sessionState(ref) (default: the harness state, missing when unknown); a follow-up draft from any checkout,
+task: 9.3
+outcome: done
+
+## Number
+none
+
+## Claim
+prepare takes sessionState(ref) (default: the harness state, missing when unknown); a follow-up draft from any checkout, written by another session, naming the route's target as origin or for:, is committed on ideas when its session is closed or missing; other drafts are listed in 'other drafts, left where they are:' with the writing session and its state. route threads sessionState. Edit 20 applied.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs actions:7.
+
+## Result
+passed: 0 problems. Drafts by a closed session (primary checkout) and a missing session (another worktree) are on ideas; the draft of an open session is not, and is listed 'written by session sess-open, running'; a draft for another target is untouched.
+
+## Path or commit
+.openspec-kit/bin/lib/route.mjs (prepare); .openspec-kit/bin/action.mjs (route, other-drafts line); check-actions.mjs group 7; framework.md (follow-ups preamble)
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: I did not rerun the other actions groups or the complete groups that also call prepare; the final changed run covers them.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 10.0 of tasks.md, its proof and the delivered work
+purpose: record task 10.0 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.0 done: The kit reads the change's model-roles.yaml from the tip of change/owner-stops-by-turn.
+task: 10.0
+outcome: done
+
+## Number
+none
+
+## Claim
+The kit reads the change's model-roles.yaml from the tip of change/owner-stops-by-turn.
+
+## Command or observation
+node .openspec-kit/bin/model-roles.mjs --profile reviewer --key stage-1-change-review --target 'change owner-stops-by-turn'; same with --profile executor.
+
+## Result
+passed: reviewer prints 'pair: claude-bridge/claude-fable-5-2 low', 'from: change'; executor prints 'pair: claude-bridge/claude-sonnet-5-5 medium' (from: host).
+
+## Path or commit
+.openspec-kit/bin/model-roles.mjs output
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: no edit.
+
+---
+
+# 28 · evidence · change.execute / pending
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 10.2 of tasks.md, its proof and the delivered work
+purpose: record task 10.2 as done, with its verification
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.2 done: Each owner stop this change touched still refuses when the owner took no turn since the kit asked, or when no record fie
+task: 10.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Each owner stop this change touched still refuses when the owner took no turn since the kit asked, or when no record field is given. Stops and their refusing cases: (1) planner self-close: check-session group 35 and check-interface group 7 (task 2.1: a close with no owner turn after the kit's ask is refused 'owner-words-needed'); (2) closing another session on the owner's answer: check-session group 35/33 (task 1.1 case g: a message the kit delivers is not an owner turn; the ask is outstanding until a turn follows); (3) branch release: check-complete group 13 cases (a)-(d) (task 3.1: --release without an owner turn after the list's ask is refused); (4) planner replacement: check-actions group 16 case (a) (task 5.1: no turn since the ask, 'owner-words-needed (owner-action)'); (5) launch on --approval: check-session group 15 cases (a)-(d) (task 6.1: 'launch-not-approved' with no turn); (6) local-only grant: check-complete group 26 (task 7.1: the archived route takes no --approval and takes the grant only from an acceptance entry with local-only-grant: asked, else 'grant-not-asked' is replaced by the entry requirement); (7) waiver: check-complete group 27 (task 7.2: the body line alone and the property with an empty Approval section both leave the gate row fail).
+
+## Command or observation
+No new run: each group passed in the task that wrote it (evidence entries 8 to 22); the final changed-files run (task 10.4) runs them again.
+
+## Result
+passed in the tasks above; task 1.1 case (g) is in check-session group 33.
+
+## Path or commit
+.openspec-kit/bin/check-session.mjs; check-interface.mjs; check-complete.mjs; check-actions.mjs
+
+## Limitation
+none beyond the task's own proof
+
+## Verification
+pass: this entry cites results already recorded; it did not rerun them. Stop (6): I name group 26 from memory of task 7.1's evidence, and the old refusals 'grant-mismatch' and 'grant-not-asked' are gone by design, so the refusal there is of a --approval at all ('unknown-option') or of a grant with no asked record.
+
+---
+
+# 29 · blocker · change.execute / pending
+
+entry: 29
+kind: blocker
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 10.1 proof: node .openspec-kit/bin/check-all.mjs framework
+purpose: report that the approved framework edits take four card-weight figures over their limits
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: 10.1 is blocked: the approved framework edits take idea.intent, idea.propose-sequence, change.execute and the full reference change over their card-weight limits
+task: 10.1
+step: plan-executable
+of: none
+safety: no
+stop: none
+
+## What stopped
+Task 10.1 (apply drafts Edits 1 to 15 and 19 to 21). All edits are applied exactly as drafted, with the trace tables updated, and every other part of its proof passes: the greps print the expected counts (An owner stop is a turn 6, In the record 6, A bare approval 0, grant-mismatch 0, Names first 1, dropped, owner approved 0 in each file), AGENTS.md is untouched, records:1,2 passes, and the trace check reports no problem. The proof also needs the framework checker to pass, and its budget unit fails: idea.intent is 41740 bytes (limit 41000), idea.propose-sequence 44734 (limit 44000), change.execute 76955 (limit 76000) and the reference small change in full 654557 (limit 653000). The cause is the added text in owner.authority (about 2 KB), which those cards paste whole.
+
+## What was tried
+Nothing was cut: the edits are fixed text ("applied exactly as written"), and the limits live in .openspec-kit/docs/card-weight.md, which no task of this plan edits. Earlier changes raised these limits only by the owner's choice (kit-breaking-defect-fixes for idea.intent, idea.propose-sequence and change.write; execution-guards-own-workers for change.execute).
+
+## Best explanation
+The plan did not count the size of the owner.authority additions against the card-weight limits.
+
+## What would unblock it
+An owner decision, one of: (a) raise the four limits in .openspec-kit/docs/card-weight.md to cover the measured sizes with the usual margin: idea.intent 42,000, idea.propose-sequence 45,000, change.execute 77,000 and the reference small change in full 655,000, and note the change in that file as earlier changes did, which adds a task to the plan; or (b) shorten the owner.authority additions in drafts/framework-edits.md (Edits 1 and 2) by about 1 KB so the cards fit, which is a plan correction. Recommendation: (a), because the text is the substance of the change.
+
+## Remaining work
+10.1 stays open until the framework checker passes. 10.3 (record the done items) is written after 10.1. 10.4 (the one changed-files run) runs last and has not run: no changed-files run was made, so failures outside the framework unit are not yet known. Tasks 1.1 to 10.0 and 10.2 are ticked and proved.
+
+---
+
+# 30 · evidence · change.execute / pending
+
+entry: 30
+kind: evidence
+record: change-ledger
+change: owner-stops-by-turn
+action: change.execute
+route: blocked
+date: 2026-12-01
+session: c6824891-e060-40c5-933e-dd6180254978
+source: task 10.1 proof: node .openspec-kit/bin/check-all.mjs framework
+purpose: report that the approved framework edits take four card-weight figures over their limits
+authority: none needed
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: 10.1 blocked: card-weight limits exceeded by the approved framework edits; owner decision needed
+task: 10.1
+outcome: blocked
+
+## Number
+none
+
+## Claim
+Edits 1 to 15 and 19 to 21 are applied to framework.md and the trace tables, and the framework checker passes.
+
+## Command or observation
+node .openspec-kit/bin/check-all.mjs framework; records:1,2; trace.mjs check; the greps in the task's proof; git diff of AGENTS.md.
+
+## Result
+blocked. All edits are applied as drafted. The greps give the expected counts (An owner stop is a turn 6, In the record 6, A bare approval 0, grant-mismatch 0, Names first 1, dropped, owner approved 0). AGENTS.md is untouched, records:1,2 passes and the trace check reports no problem. The framework checker's budget unit fails: idea.intent is 41740 bytes (limit 41000), idea.propose-sequence 44734 (44000), change.execute 76955 (76000) and the reference small change in full 654557 (653000). The cause is the added owner.authority text (about 2 KB), which those cards paste whole. Needed: an owner decision. (a) Raise the four limits in .openspec-kit/docs/card-weight.md and bin/lib/budget.mjs to about 42,000, 45,000, 77,000 and 655,000, which adds a task to the plan; or (b) shorten Edits 1 and 2 of drafts/framework-edits.md by about 1 KB, which is a plan correction. Recommendation: (a). 10.3 and 10.4 are not started; no changed-files run has been made.
+
+## Path or commit
+.openspec-kit/framework.md, .openspec-kit/trace/table/*.md, .openspec-kit/docs/card-weight.md (not edited).
+
+## Limitation
+Failures outside the framework unit are unknown until the changed-files run.
+
+## Verification
+Not verified: the framework checker fails on the card-weight budget.

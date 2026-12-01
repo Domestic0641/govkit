@@ -10,6 +10,7 @@ import {join, dirname} from 'node:path';
 import {fakePaseo} from './check-lib/fake-paseo.mjs';
 import {openspecMemo} from './check-lib/openspec-memo.mjs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {appendRecord} from './check-lib/session-record.mjs';
 
 // C6 D7: the not-built cases use one test-only action id outside ACTIONS, appended to the framework document it loads.
 { const {testActionSection} = await import('./lib/framework.mjs'); const d = mkdtempSync(join(tmpdir(), 'osgk-test-action-')), f = join(d, 'actions.md');
@@ -866,11 +867,10 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
     let s = setup('d2-3', 'idea.intent'); put(s, `${APPR}\na deferred open question: dropped\nsuperscript zero: answered: "ASCII zero only"`);
     let r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) dropped and answered lines: ${r.error ?? r.output}`);
     s = setup('d2-3c', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "ASCII zero only"`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 3) an answered line: ${r.error ?? r.output}`);
-    // K3 D2 rework, cases 6 to 8: the main approval's words never answer another line
-    s = setup('d2-6', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "approve and pursue now."`);
-    const b6 = snap(s); r = route(s, 'idea.intent', 'left for now');
-    expect(p, OWNER.test(r.error ?? '') && /quotes the main approval's words/.test(r.error ?? '') && /superscript zero/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `(D2 case 6) an item line quoting the approval's words: not refused with owner-answers: ${r.error ?? r.output}`);
-    expect(p, snap(s) === b6, `(D2 case 6) the refusal changed a ref or a draft`);
+    // owner-stops-by-turn, task 8.1 (K3 D2 rework, case 6): the words of the main approval may carry an item the approval accepted as recommended
+    s = setup('d2-6', 'idea.intent'); put(s, `${APPR}\ndone item 3: answered: "Approve and pursue now."`);
+    r = route(s, 'idea.intent', 'left for now');
+    expect(p, !r.error && r.commit, `(D2 case 6) a done item line carrying the approval's words: ${r.error ?? r.output}`);
     s = setup('d2-7', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: dropped`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 7) the item dropped: ${r.error ?? r.output}`);
     s = setup('d2-8', 'idea.intent'); put(s, `${APPR}\nsuperscript zero: answered: "Plain zero only."`); r = route(s, 'idea.intent', 'left for now'); expect(p, !r.error && r.commit, `(D2 case 8) the item answered in different words: ${r.error ?? r.output}`);
     // K3 D2 second rework, cases 9 to 11: a line about a done item names it as `done item <n>`; a listed item is never `dropped`, and a nice-to-have needs its own answer
@@ -900,13 +900,16 @@ await group(14, 'the trial: an empty Self-check is refused, withdraw without its
   before = snap(s);
   r = route(s, 'idea.intent', 'withdraw');
   expect(p, /^trace-incomplete \(retry-safe\): .*\(no trace table\)/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? '') && snap(s) === before && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with no trace table: ${r.error ?? r.output}`);
-  trace(s, [['Objective', ''], ['Boundaries', 'idea two @ abc12'], ['Done 1: x', 'idea two @ abc1234'], ['Question 1: y', '<target> @ <commit>, or "dropped, owner approved"']]);
+  trace(s, [['Objective', ''], ['Boundaries', 'idea two @ abc12'], ['Done 1: x', 'idea two @ abc1234'], ['Question 1: y', '<target> @ <commit>, or dropped: "<the owner\'s words>"']]);
   r = route(s, 'idea.intent', 'withdraw');
   expect(p, /^trace-incomplete \(retry-safe\): .* 3 row\(s\) .*: Objective; Boundaries; Question 1: y\./.test(r.error ?? '') && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `(b) withdraw with three rows open: ${r.error ?? r.output}`);
   trace(s, [], 'none'); const t0 = readFileSync(s.f('ledger.md'), 'utf8');
-  writeFileSync(s.f('ledger.md'), t0.replace(/\| Objective \|  \|\n\| Boundaries \| idea two @ abc12 \|\n/, '| Objective | Dropped, Owner approved |\n| Boundaries | change two-b @ ABC12345 |\n').replace(/\| Question 1: y \|[^\n]*\n/, '| Question 1: y | dropped, owner approved |\n'));
+  writeFileSync(s.f('ledger.md'), t0.replace(/\| Objective \|  \|\n\| Boundaries \| idea two @ abc12 \|\n/, '| Objective | Dropped: "not needed now" |\n| Boundaries | change two-b @ ABC12345 |\n').replace(/\| Question 1: y \|[^\n]*\n/, '| Question 1: y | dropped: "not needed now" |\n'));
   r = route(s, 'idea.intent', 'withdraw');
   expect(p, !r.error && r.commit && msgOf(s, r.commit).includes('Osgk-Writes: idea-ledger/disposition') && !(r.output ?? '').includes(NOTE), `(b) withdraw with the disposition drafted: ${r.error ?? r.output}`);
+  // owner-stops-by-turn, task 9.1: a dropped row carries the owner's words
+  { const {cellComplete} = await imp('bin/lib/trace-table.mjs');
+    expect(p, cellComplete('dropped: "not needed now"') && !cellComplete('dropped, owner approved') && !cellComplete('dropped: ""') && !cellComplete('dropped: '), `9.1 dropped cells: ${['dropped: "not needed now"', 'dropped, owner approved', 'dropped: ""'].map(c => cellComplete(c)).join()}`); }
   // the same for change.propose
   s = setup('b-cp', 'change.propose');
   r = route(s, 'change.propose', 'withdraw');
@@ -1035,6 +1038,19 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   G(s.repo, ['update-ref', 'refs/heads/ideas', ideas0]);
   r = route({...s, repo: w.wt});
   expect(p, !r.error && G(s.repo, ['rev-parse', 'change/alpha']).trim() === ap2 && G(s.repo, ['rev-list', '--count', 'change/alpha']).trim() === n1 && r.commit && G(s.repo, ['show', 'refs/heads/ideas:ideas/one/ledger.md']).includes(`target: change alpha @ ${ap2}`), `the second run from the worktree: ${r.error ?? r.output}`);
+  // owner-stops-by-turn, task 9.3: drafts of closed sessions are taken, from any checkout; a draft of an open session is listed with its state
+  { const sd = setup('drafts'), wd = write(sd), fu = (id, session, idea) => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: ${idea}\naction: idea.intent\nroute: route elsewhere\ndate: 2026-11-10\nsession: ${session}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${id}\nfor: idea ${idea}\nstatus: open\nnote: \n\n## Note\nx\n`;
+    mkdirSync(join(sd.repo, 'follow-ups'), {recursive: true}); mkdirSync(join(wd.wt, 'follow-ups'), {recursive: true});
+    writeFileSync(join(sd.repo, 'follow-ups/2026-11-10-by-closed.md'), fu('2026-11-10-by-closed', 'sess-closed', 'one'));
+    writeFileSync(join(wd.wt, 'follow-ups/2026-11-10-by-gone.md'), fu('2026-11-10-by-gone', 'sess-gone', 'one'));
+    writeFileSync(join(sd.repo, 'follow-ups/2026-11-10-by-open.md'), fu('2026-11-10-by-open', 'sess-open', 'one'));
+    writeFileSync(join(sd.repo, 'follow-ups/2026-11-10-other.md'), fu('2026-11-10-other', 'sess-closed', 'two'));
+    const st = ref => ({'sess-closed': 'closed', 'sess-open': 'running'}[ref] ?? 'missing');
+    const rd = route(sd, {sessionState: st});
+    const onIdeas = G(sd.repo, ['ls-tree', '-r', '--name-only', 'refs/heads/ideas']).split('\n');
+    expect(p, !rd.error && onIdeas.includes('follow-ups/2026-11-10-by-closed.md') && onIdeas.includes('follow-ups/2026-11-10-by-gone.md') && !onIdeas.includes('follow-ups/2026-11-10-by-open.md') && !onIdeas.includes('follow-ups/2026-11-10-other.md'), `9.3 drafts taken: ${rd.error ?? rd.output} ${onIdeas}`);
+    expect(p, /other drafts, left where they are:[\s\S]*2026-11-10-by-open\.md[^\n]*written by session sess-open, running/.test(rd.output ?? ''), `9.3 the open draft is listed with its session: ${rd.output?.slice(-600)}`);
+    expect(p, existsSync(join(sd.repo, 'follow-ups/2026-11-10-other.md')) && existsSync(join(sd.repo, 'follow-ups/2026-11-10-by-open.md')), '9.3 a draft left behind was changed'); }
   // change-records-missing (D9): the origin entry missing, the became disposition missing, a disposition with no target line;
   // nothing committed on either branch, the drafts unchanged; the route passes once the record is written
   const CRM = /^change-records-missing \(retry-safe\): the route "meaning written" needs the records that write-meaning writes, and one is missing\. Nothing was committed on either branch\.\n- /;
@@ -1445,7 +1461,10 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   commitOn(s.repo, 'change/alpha', {'openspec/changes/alpha/ledger.md': disp('change-ledger', 'revise meaning', 'owner: "start fresh and close planner one"')}, 'ledger');
   let snap = G(s.repo, ['rev-parse', 'ideas']).trim();
   r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch(), ownerWords: 'yes, a fresh one'});
-  expect(p, r.error && /owner-words-needed/.test(r.error) && G(s.repo, ['rev-parse', 'ideas']).trim() === snap && !calls.length, `owner words that do not name the older session: ${r.error ?? r.output}`);
+  expect(p, r.error && /owner-words-needed/.test(r.error) && G(s.repo, ['rev-parse', 'ideas']).trim() === snap && !calls.length, `5.1 (a) an ask outstanding, no owner turn since: ${r.error ?? r.output}`);
+  expect(p, /Ask the owner: replace the planner session planner one \(old-p\) with a fresh one for this correction\?/.test(r.error ?? '') && !!A.readMark(s.me.reference, 'owner-asked', s.env)?.['replace-old-p'], `5.1 (a) the refusal asks by name and notes the ask: ${r.error}`);
+  // (b) an owner turn that does not name the session ("yes"), after the ask: the fresh start runs and is started
+  appendRecord(s.env.PI_SESSION_FILE, [{user: 'yes', at: new Date(Date.now() + 120000).toISOString()}]);
   r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch()});
   const a = calls[0]?.[1]?.join(' ') ?? '';
   expect(p, !r.error && r.exit === 0 && msgOf(s, r.commit).includes('Osgk-Context: fresh, effectively new correction, review disposition 3\n') && calls.length === 1 && calls[0][0] === 'start'
@@ -1466,13 +1485,15 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   s = setup('fresh-refused', 'idea.propose-sequence'); decision(s); calls.length = 0;
   G(s.repo, ['branch', 'change/alpha', 'main']);
   commitOn(s.repo, 'change/alpha', {'openspec/changes/alpha/ledger.md': disp('change-ledger', 'revise meaning', 'owner: "replace old-p"')}, 'ledger');
+  appendRecord(s.env.PI_SESSION_FILE, [{user: 'replace it', at: new Date(Date.now() + 120000).toISOString()}]);
   r = go(s, {change: 'alpha', find: () => ({planner: 'old-p', sessions: [oldP]}), launch: launch('refused')});
   expect(p, !r.error && r.exit === 1 && r.commit && calls.length === 1 && /old-p stays the planner session/.test(r.output), `a refused fresh start: ${r.error ?? r.output}`);
   // the effectively new path, idea ledger (D9): review.dispose's revise objective, settled before any commit
   s = setup('fresh-idea', 'idea.intent');
   commitOn(s.repo, 'ideas', {'ideas/one/ledger.md': disp('idea-ledger', 'revise objective', 'owner: "close planner one"')}, 'ledger');
   const rd = FWd.actions.find(x => x.id === 'review.dispose');
-  const fi = AC2.settleRoute({doc: FWd, action: 'review.dispose', r: rd.routes.find(x => x.name === 'revise objective'), slug: 'one', target: 'idea one', change: null, me: s.me, find: () => ({planner: 'old-p', sessions: [oldP]}), repo: s.repo});
+  appendRecord(s.env.PI_SESSION_FILE, [{user: 'go on', at: new Date(Date.now() + 120000).toISOString()}]);
+  const fi = AC2.settleRoute({env: s.env, doc: FWd, action: 'review.dispose', r: rd.routes.find(x => x.name === 'revise objective'), slug: 'one', target: 'idea one', change: null, me: s.me, find: () => ({planner: 'old-p', sessions: [oldP]}), repo: s.repo});
   expect(p, fi.kind === 'fresh' && fi.line === 'fresh, effectively new correction, review disposition 3' && fi.args.join(' ').includes('--fresh-for idea-ledger #3'), `fresh, idea ledger: ${JSON.stringify(fi)}`);
   // --reset fresh with its reason in the line
   s = setup('reset', 'idea.propose-sequence'); decision(s); calls.length = 0;

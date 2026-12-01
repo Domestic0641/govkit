@@ -248,25 +248,10 @@ export const replyFrom = entries => {
     .map(e => (Array.isArray(e.message.content) ? e.message.content : []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim()).filter(Boolean);
   return texts.length ? texts.at(-1) : null;
 };
-// C7a D1: the owner's messages in a session's record. An owner message is a user message the kit did not send: not the launch
-// hold message (HOLD) and not one that begins PACKET_START (a packet, a notice, or the reply a notice carries; the same text as
-// pi/session-store.js, which check-session compares). `after` is the toolCallId of a tool result: only the messages that follow
-// that result in the current branch are returned, and none when the record holds no such result. Returns the texts in order, or
-// null when the record cannot be read.
+// An owner message is a user message the kit did not send: not the launch hold message (HOLD) and not one that begins PACKET_START
+// (a packet, a notice, or the reply a notice carries; the same text as pi/session-store.js, which check-session compares).
 const PACKET_START_TEXT = '[osgk session ';
 const userText = c => (Array.isArray(c) ? c.map(b => (b?.type === 'text' ? b.text : '')).join('') : String(c ?? ''));
-export function ownerMessages({file, after = null} = {}) {
-  let entries;
-  try { if (!file || !existsSync(file)) return null; entries = currentBranch(readEntries(file)); } catch { return null; }
-  let from = 0;
-  if (after !== null) {
-    const at = entries.findIndex(e => e.type === 'message' && e.message?.role === 'toolResult' && e.message.toolCallId === after);
-    if (at < 0) return [];
-    from = at + 1;
-  }
-  return entries.slice(from).filter(e => e.type === 'message' && e.message?.role === 'user').map(e => userText(e.message.content))
-    .filter(t => t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT));
-}
 // ---- Usage records (command measure; design D2, D3): what each session's own record says it spent, read-only.
 // The session files whose header `cwd` is one of `places`, read once. A record is one session (its stored reference, profile and
 // "started by"), cut into segments at each change of its label (target and action); entries before the first label form a segment
@@ -402,15 +387,27 @@ export function ownerTurnsSince({places, names = [], seeds = [], self = null, si
   return {readable: true, turns, looked: self ?? root};
 }
 
-// The words, with runs of whitespace as one space and straight and curly quotes alike, are a substring of one message treated
-// the same way, and at least 12 characters long.
-const flat = t => String(t ?? '').replace(/[\u2018\u2019\u201B]/g, "'").replace(/[\u201C\u201D\u201F]/g, '"').replace(/\s+/g, ' ').trim();
-export const quoting = (words, messages) => { const w = flat(words); return w.length >= 12 ? (messages ?? []).filter(m => flat(m).includes(w)) : []; };
-export const quotes = (words, messages) => quoting(words, messages).length > 0;
-// The same, or the words are the whole of one message (a short owner answer such as "yes please"): no length floor for a whole message.
-export const quotesOrIsWhole = (words, messages) => quotes(words, messages) || (flat(words) !== '' && (messages ?? []).some(m => flat(m).toLowerCase() === flat(words).toLowerCase()));
-// Whether a message names the session: its reference, the first eight characters of it, or its name (C7a D2).
-export const namesSession = (message, reference, name = null) => { const m = flat(message); return [reference, String(reference ?? '').slice(0, 8), name].some(n => n && m.includes(flat(n))); };
+// An owner stop is a turn (owner-stops-by-turn, decision 1). `askedOwner` records that the kit asked for a stop: the time goes under `key`
+// in the session's `owner-asked` mark, and an ask already outstanding keeps its time, so printing a list again never moves an ask
+// past the owner's answer. `ownerTurnAfterAsk` passes when the owner has taken a turn since the ask; with no ask outstanding the
+// owner's latest turn counts (a direction given first). An unreadable record with no ask does not pass; with an ask outstanding it
+// passes, so the owner is asked once more and no more. Only message times are read, never words. A pass clears the ask.
+export function askedOwner(reference, key, env = process.env) {
+  if (!reference) return null;
+  const marks = readMark(reference, 'owner-asked', env) ?? {};
+  if (marks[key]) return marks[key];
+  marks[key] = new Date().toISOString();
+  mark(reference, 'owner-asked', marks, env);
+  return marks[key];
+}
+export function ownerTurnAfterAsk({me, key, env = process.env}) {
+  const marks = me?.reference ? readMark(me.reference, 'owner-asked', env) ?? {} : {}, asked = marks[key] ?? null;
+  const r = ownerTurnsSince({places: [], self: selfRecord(me, undefined, env), since: asked ?? '1970-01-01T00:00:00.000Z'}, env);
+  const pass = r.readable ? r.turns > 0 : asked !== null;
+  if (pass && asked !== null) { delete marks[key]; mark(me.reference, 'owner-asked', marks, env); }
+  return {pass, readable: r.readable, asked, looked: r.looked};
+}
+
 export function hostLastReply(id, file = null, env = process.env) {
   if (file) { const reply = replyFrom(currentBranch(readEntries(file))); if (reply !== null) return reply; }
   const r = paseo(['logs', id, '--filter', 'text'], env);

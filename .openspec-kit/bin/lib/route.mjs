@@ -5,6 +5,7 @@ import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from 
 import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {DRAFT_LINE, listFollowUps} from './follow-ups.mjs';
+import {hostSession} from './session-adapter.mjs';
 
 const refuse = (code, cls, text) => Object.assign(new Error(`${code} (${cls}): ${text}`), {refusal: true});
 
@@ -38,10 +39,9 @@ const ownerAnswersProblem = (lines, done = null) => {
   if (!none) {
     const bad = used.find(l => !/(?:answered: "[^"\n]+"|dropped)$/.test(l));
     if (bad) return `has a line in "## Owner answers" that ends in neither \`answered: "<the owner's words>"\` nor \`dropped\`: ${bad.slice(0, 160)}`;
-    // K3 D2 rework: the first line is the stop's main approval; its words never answer another line (form only: the words are compared, not judged)
+    // K3 D2 rework: the first line is the stop's main approval (form only: the words are never compared or judged, owner-stops-by-turn task 8.1).
+    // A line the approval accepted as recommended may carry the approval's words.
     if (!/^approval: answered: "[^"\n]+"$/.test(used[0])) return `has a first line in "## Owner answers" that is not the main approval, written \`approval: answered: "<the owner's words>"\`: ${used[0].slice(0, 160)}`;
-    const quoted = l => (/answered: "([^"\n]+)"$/.exec(l) ?? [])[1]?.trim().toLowerCase(), approval = quoted(used[0]), same = used.slice(1).find(l => quoted(l) === approval);
-    if (same) return `has a line in "## Owner answers" that quotes the main approval's words as its own answer: ${same.slice(0, 160)}`;
   }
   // K3 D2 second rework: a line about a done item names it `done item <n>`. Where the record holds the done list (the intent), `dropped` means removed from it, and a listed nice-to-have needs its own answer.
   if (done === null) return null;
@@ -52,7 +52,7 @@ const ownerAnswersProblem = (lines, done = null) => {
   const bare = items.find(i => i.nice && !about(i.n).some(l => /answered: "[^"\n]+"$/.test(l)));
   return bare ? `has no line \`done item ${bare.n} …: answered: "<the owner's words>"\` for the nice-to-have done item ${bare.n}` : null;
 };
-const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write first the main approval as approval: answered: "<the owner's words>", then one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. The main approval's words never answer another line: ask the owner again, alone, or remove the item from the done list. Write a line about a done item as done item <n> …; dropped means removed from the list. Nothing was committed.`);
+const ownerAnswersRefusal = (where, why) => refuse('owner-answers', 'retry-safe', `${where} ${why}. Under that heading write first the main approval as approval: answered: "<the owner's words>", then one line for each question asked at the approval stop and each addition offered, ending in answered: "<the owner's words that answer it>" or dropped; write none when there was none. A line the approval accepted as recommended may carry the approval's words; a point presented without a recommendation is asked again, alone, or dropped. Write a line about a done item as done item <n> …; dropped means removed from the list. Nothing was committed.`);
 const sectionOrNull = (text, name) => new RegExp(`^## ${name}\\s*$`, 'm').test(text) ? sectionLines(text, name) : null;
 
 const pieceKey = e => `${get(e, 'record')}#${numberOf(e)}`;
@@ -69,7 +69,8 @@ function newEntries(text, before) {
 // research.execute entries for the same idea are accepted.
 // also: other sessions whose drafts the route commits as its own (K2 D9 item 3: change.complete's worker takes the drafts of
 // the change's planner sessions, open, replaced or closed).
-export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = [], forChange = null}) {
+// owner-stops-by-turn, task 9.3: sessionState(ref) is the harness's state for a session ('missing' when it does not know it).
+export function prepare({repo, slug, label, me, routeName, remote = 'origin', folded = null, also = [], forChange = null, sessionState = ref => { try { return hostSession(ref, process.env, {listed: true}).state; } catch { return 'missing'; } }}) {
   const ours = s => s === me || also.includes(s);
   const ideas = ideasRead(repo), ref = ideas?.ref ?? null, cat = catalogue();
   const {drafts} = listDrafts({repo, remote});
@@ -79,18 +80,25 @@ export function prepare({repo, slug, label, me, routeName, remote = 'origin', fo
     // task 9.2: a follow-up draft of the change in another checkout (the primary one) is read from its own checkout and
     // committed with the route; any other draft there is not this session's
     const foreign = realpathSync(d.checkout) !== realpathSync(repo);
-    if (foreign && !(forChange && d.kind === 'follow-up' && !drafts.some(o => o.path === d.path && realpathSync(o.checkout) === realpathSync(repo)))) { others.push(d); continue; }
+    if (foreign && !(d.kind === 'follow-up' && !drafts.some(o => o.path === d.path && realpathSync(o.checkout) === realpathSync(repo)))) { others.push(d); continue; }
     const abs = join(repo, d.path), src = foreign ? join(d.checkout, d.path) : null;
     let text; try { text = readFileSync(src ?? abs, 'utf8'); } catch (e) { if (!foreign) throw e; warnings.push({id: d.path.replace(/^follow-ups\//, '').replace(/\.md$/, ''), reason: `it could not be read in ${d.checkout}`}); continue; }
     if (folded?.files.includes(d.path)) continue;
+    // task 9.3: the writing session of a follow-up draft and whether the draft names this route's target as its origin or destination
+    const writer = d.kind === 'follow-up' ? (DRAFT_LINE.exec(text)?.[2] ?? (() => { try { return get(parseRecord(text.replace(DRAFT_LINE, '')).entries[0] ?? {header: []}, 'session') ?? null; } catch { return null; } })()) : null;
+    const [tk, tn] = label.target.split(' '), rx = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const aboutTarget = d.kind === 'follow-up' && (new RegExp(`^${tk}: ${rx(tn)}$`, 'm').test(text) || new RegExp(`^for: ${tk} ${rx(tn)}$`, 'm').test(text));
+    const closedState = writer && !ours(writer) && aboutTarget ? sessionState(writer) : null;
+    const closedDraft = closedState === 'closed' || closedState === 'missing';
+    if (foreign && !forChange && !closedDraft) { others.push({...d, session: writer, sessionState: closedState ?? (writer && ours(writer) ? 'this session' : null)}); continue; }
     if (d.kind === 'idea') { (d.path.startsWith(`ideas/${slug}/`) ? mine : others).push({...d, abs, text, ...(folded && d.path === researchPath ? {text: folded.text, original: text} : {})}); continue; }
     const m = text.match(DRAFT_LINE), first = d.committed === 'new' ? (() => { try { return parseRecord(text).entries[0] ?? null; } catch { return null; } })() : null;
     const workers = folded && first && get(first, 'action') === 'research.execute' && get(first, 'idea') === slug;
     // task 2.4: change.complete also commits every follow-up draft that names the change as its origin or its destination, whichever session wrote it
     const names = forChange && d.kind === 'follow-up' && (new RegExp(`^change: ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text) || new RegExp(`^for: change ${forChange.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm').test(text));
     if (!foreign && (workers || (d.committed === 'changed' ? ours(m?.[2]) : ours(get(parseRecord(text).entries[0] ?? {header: []}, 'session'))))) mine.push({...d, abs, text, draftOf: m?.[1] ?? null});
-    else if (names) mine.push({...d, abs, src, text, draftOf: m?.[1] ?? null, extra: true});
-    else others.push(d);
+    else if (names || closedDraft) mine.push({...d, abs, src, text, draftOf: m?.[1] ?? null, extra: true});
+    else others.push({...d, session: writer, sessionState: closedState});
   }
   const [kind, name] = label.target.split(' '), files = [];
   for (const d of mine) {

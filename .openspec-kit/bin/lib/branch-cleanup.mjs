@@ -7,6 +7,7 @@ import {existsSync, realpathSync} from 'node:fs';
 import {resolve, sep, join} from 'node:path';
 import {git, listDrafts, listAt} from './git-store.mjs';
 import {findSessions, doClose} from '../session.mjs';
+import {caller, askedOwner, ownerTurnAfterAsk} from './session-adapter.mjs';
 
 export const SCHEMA = 'osgk-branch-cleanup/v2';
 const OPERATIONS = ['MERGE_HEAD', 'CHERRY_PICK_HEAD', 'REVERT_HEAD', 'BISECT_LOG', 'rebase-merge', 'rebase-apply'];
@@ -31,8 +32,14 @@ export function worktrees(primary) {
 const contains = (primary, tip, target) => git(primary, ['merge-base', '--is-ancestor', tip, target], {soft: true}) !== null;
 const localRefs = primary => new Map(lines(git(primary, ['for-each-ref', '--format=%(refname:lstrip=2) %(objectname)', 'refs/heads'])).map(l => l.split(' ')));
 
-// The owner's release names a branch exactly: the branch name as a whole word of the owner's words.
-export const ownerNames = (words, branch) => new RegExp(`(^|[\\s"'\`(,;])${branch.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}($|[\\s"'\`),;.:])`).test(String(words ?? ''));
+// The owner's release names a branch exactly, by `--release <branch>` (never by matching words), and passes on the owner's turn
+// (owner-stops-by-turn): the calling session's latest owner turn when the kit has not asked, else a turn after the list's ask. The
+// ask is noted when the branch is named and no turn has answered it. The owner's words are the record, checked for form only.
+export function ownerTurnFor(branch, env = process.env) {
+  const me = caller(env), key = `release-${branch}`, t = ownerTurnAfterAsk({me, key, env});
+  if (!t.pass) askedOwner(me.reference, key, env);
+  return t;
+}
 
 // The default session interface: the change's sessions (osgk session find), closed through osgk session close.
 export function defaultSessions(primary, env = process.env) {
@@ -133,7 +140,7 @@ function withdrawnOf(primary, branch, target) {
   const dirs = [...new Set(listAt(primary, target, 'openspec/changes/archive').map(p => p.split('/').slice(0, 4).join('/')))].filter(d => /^\d{4}-\d{2}-\d{2}-/.test(d.split('/')[3] ?? '') && d.split('/')[3].slice(11) === m[1]);
   return dirs.length === 1 ? dirs[0] : null;
 }
-// opts: {repo, localOnly, defaultBranch, integrationTip, operation: {branch} | null, ownerWords, eligiblePrefixes, dryRun,
+// opts: {repo, localOnly, defaultBranch, integrationTip, operation: {branch} | null, release: [branch], ownerTurn(branch), eligiblePrefixes, dryRun,
 // protectedPaths (the completing session's place), startup (false: do not also protect the command's own checkout), me (its
 // reference), sessions}. Returns the result object.
 export function cleanupBranches(o) {
@@ -157,13 +164,17 @@ export function cleanupBranches(o) {
       const trees = worktrees(primary), held = trees.filter(t => t.branch === branch), tip = localRefs(primary).get(branch) ?? null;
       const c = {branch, tip, worktree: held[0]?.path ?? null, merged: tip ? contains(primary, tip, target) : false, release: null, result: 'kept', reason: null};
       r.candidates.push(c);
-      c.release = o.operation?.branch === branch ? 'operation' : o.ownerWords && ownerNames(o.ownerWords, branch) ? 'owner' : null;
+      c.release = o.operation?.branch === branch ? 'operation' : null;
+      if (!c.release && (o.release ?? []).includes(branch)) {
+        if (o.dryRun || (o.ownerTurn ?? (b => ownerTurnFor(b, o.env ?? process.env)))(branch).pass) c.release = 'owner';
+        else c.unanswered = 'kept: the owner has not answered since the kit listed it: ask, then run again';
+      }
       if (!c.merged) {
         // the withdrawn-change branch (D5, task 10.2): an unmerged change/<name> on the owner's release, whose change exists at its
         // archive location on the default, is force-deleted only after archive/change/<name> is made and verified at its tip
         const w = c.release === 'owner' ? withdrawnOf(primary, branch, target) : null;
         if (c.release === 'owner' && !w) { c.reason = 'unmerged: the owner named it, but its change is not at its archive location on the default, so it is not withdrawn; kept'; continue; }
-        if (!w) { c.reason = 'unmerged: listed, never removed'; continue; }
+        if (!w) { c.reason = c.unanswered ?? 'unmerged: listed, never removed'; continue; }
         c.withdrawn = w;
         // while a remote holds change/<name>, nothing is removed: publishing archive/change/<name> first is C7's (D5)
         const pub = publishedCopies(primary, branch);
@@ -198,7 +209,7 @@ export function cleanupBranches(o) {
         continue;
       }
       if (held.length > 1) { c.reason = 'ambiguous worktree ownership'; continue; }
-      if (!c.release) { c.reason = o.dryRun ? 'merged: remove on the owner\'s release' : 'no release names it: listed for the owner'; c.recommend = 'remove'; continue; }
+      if (!c.release) { c.reason = c.unanswered ?? (o.dryRun ? 'merged: remove on the owner\'s release' : 'no release names it: listed for the owner'); c.recommend = 'remove'; continue; }
       if (o.dryRun) { c.reason = 'inventory only'; continue; }
       // published mode: the remote copy goes first when its tip is in the remote default branch; an unreachable remote loses nothing
       if (!o.localOnly && /^change\//.test(branch)) {

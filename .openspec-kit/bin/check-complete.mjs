@@ -1011,7 +1011,7 @@ await group(13, 'branch-cleanup', async () => {
   const merged = (name, o = {}) => { const fx = scratch({name}); fx.commit(fx.wt, {[`${name}.txt`]: 'x\n'}, 'work'); G(fx.repo, ['merge', '-q', '--ff-only', `change/${name}`]); fx.def = G(fx.repo, ['rev-parse', 'main']).trim(); return fx; };
   const fake = (list = [], closeR = 'closed', onClose = null) => { const closed = []; return {closed, inPlace: () => list, close: ref => { closed.push(ref); onClose?.(); return {result: closeR}; }}; };
   const run = (fx, o = {}) => B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', operation: {branch: `change/${fx.name}`}, sessions: fake(), ...o});
-  const cand = (r, b) => r.candidates.find(c => c.branch === b) ?? {};
+  const cand = (r, b) => r.candidates.find(c => c.branch === b) ?? {}, yes = () => ({pass: true});
   const exists = (fx, ref) => Gsoft(fx.repo, ['rev-parse', '-q', '--verify', ref]) !== null;
   // the operation's own release: a finished session of the change there is closed, then the worktree and branch go
   let fx = merged('bc-ok'), sess = fake([{reference: 'w1', state: 'idle', profile: 'worker', label: {target: 'change bc-ok'}}]);
@@ -1056,19 +1056,38 @@ await group(13, 'branch-cleanup', async () => {
   expect(p, cand(r, 'change/bc-move').reason === 'facts changed before removal' && existsSync(fx.wt), `a ref moved at the boundary: ${cand(r, 'change/bc-move').reason}`);
   // the owner's release names a branch exactly; another merged branch is only listed; a family adds eligibility only
   fx = merged('bc-owner'); G(fx.repo, ['branch', 'job/one', 'main']); G(fx.repo, ['branch', 'change/bc-owner2', 'main']);
-  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-owner2 please', sessions: fake()});
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', release: ['change/bc-owner2'], ownerTurn: yes, sessions: fake()});
   expect(p, cand(r, 'change/bc-owner2').result === 'removed' && cand(r, 'change/bc-owner').result === 'kept' && /no release names it/.test(cand(r, 'change/bc-owner').reason) && !cand(r, 'job/one').branch, `the owner's release: ${JSON.stringify(r.candidates)}`);
   r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['job/'], sessions: fake()});
   expect(p, cand(r, 'job/one').result === 'kept' && exists(fx, 'refs/heads/job/one'), `a family adds eligibility only: ${JSON.stringify(cand(r, 'job/one'))}`);
   r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', eligiblePrefixes: ['archive/'], sessions: fake()});
   expect(p, r.status === 'stopped' && /archive\/ is refused/.test(r.reason), `an archive/ family: ${r.reason}`);
   // the inventory changes nothing; the published mode stops until task 10.1; the CLI
-  const snap = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, dryRun: true, ownerWords: 'change/bc-owner', sessions: fake()});
+  const snap = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, dryRun: true, release: ['change/bc-owner'], sessions: fake()});
   expect(p, r.status === 'assessed' && snapshot(fx.repo) === snap && cand(r, 'change/bc-owner').reason === 'inventory only', `the inventory: ${JSON.stringify(r).slice(0, 400)}`);
   const c = nodeRun('bin/branch-cleanup.mjs', ['--dry-run', '--repo', fx.repo]);
   expect(p, c.status === 0 && /branch-cleanup: assessed \(inventory\)/.test(c.out) && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.out}${c.err}`);
   // the startup checkout is never erased: the command run from inside the released worktree keeps it
-  const su = merged('bc-start'), sc = nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--release', 'remove change/bc-start', '--json'], {cwd: su.wt, env: {PASEO_BIN: '/bin/false'}});
+  // owner-stops-by-turn, task 3.1: --release <branch> is structured and passes on the owner's turn in the caller's record
+  const {writeRecord} = await import(pathToFileURL(join(K, 'bin/check-lib/session-record.mjs')).href), AD = await kmod('bin/lib/session-adapter.mjs');
+  const relEnv = (ref, items) => { const file = writeRecord(join(TMP, 'rel', `${ref}.jsonl`), items, {cwd: '/proj', id: ref}); return {PASEO_BIN: '/bin/false', PI_SESSION_ID: ref, PI_SESSION_FILE: file}; };
+  const relRun = (fx, env, args) => nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--repo', fx.repo, '--json', ...args], {cwd: TMP, env});
+  const old = '2026-12-01T09:00:00.000Z';
+  fx = merged('bc-rel'); G(fx.repo, ['branch', 'change/bc-rel-2', 'main']);
+  let rr = relRun(fx, relEnv('rel-a', [{user: 'release change/bc-rel', at: old}]), ['--release', 'change/bc-rel', '--owner-words', 'yes']);
+  expect(p, rr.status === 0 && exists(fx, 'refs/heads/change/bc-rel') === false && exists(fx, 'refs/heads/change/bc-rel-2'), `3.1 (a) an owner message in the caller's record, no ask outstanding: only the named branch removed: ${rr.out.slice(0, 300)}${rr.err}`);
+  fx = merged('bc-rel3'); AD.mark('rel-b', 'owner-asked', {'release-change/bc-rel3': new Date().toISOString()}, {TMPDIR: process.env.TMPDIR});
+  rr = relRun(fx, relEnv('rel-b', [{user: 'earlier', at: old}]), ['--release', 'change/bc-rel3', '--owner-words', 'yes']);
+  const kept = (() => { try { return JSON.parse(rr.out).candidates.find(c => c.branch === 'change/bc-rel3'); } catch { return {}; } })();
+  expect(p, exists(fx, 'refs/heads/change/bc-rel3') && /the owner has not answered since the kit listed it: ask, then run again/.test(kept.reason ?? ''), `3.1 (b) the ask outstanding, no owner message since: ${JSON.stringify(kept)}`);
+  rr = relRun(fx, relEnv('rel-b', [{user: 'earlier', at: old}, {user: 'yes, remove it', at: new Date(Date.now() + 60000).toISOString()}]), ['--release', 'change/bc-rel3', '--owner-words', 'yes']);
+  expect(p, !exists(fx, 'refs/heads/change/bc-rel3'), `3.1 (b) after an owner message the same release removes it: ${rr.out.slice(0, 300)}${rr.err}`);
+  fx = merged('bc-rel4'); G(fx.repo, ['branch', 'change/bc-rel4-2', 'main']);
+  relRun(fx, relEnv('rel-c', [{user: 'go', at: old}]), ['--release', 'change/bc-rel4', '--owner-words', 'yes']);
+  expect(p, !exists(fx, 'refs/heads/change/bc-rel4') && exists(fx, 'refs/heads/change/bc-rel4-2'), `3.1 (c) --release change/bc-rel4 does not release change/bc-rel4-2`);
+  rr = relRun(fx, relEnv('rel-d', [{user: 'go', at: old}]), ['--release', 'change/bc-rel4-2']);
+  expect(p, rr.status === 2 && exists(fx, 'refs/heads/change/bc-rel4-2'), `3.1 (d) --release without --owner-words is refused: ${rr.status} ${rr.err.slice(0, 200)}`);
+  const su = merged('bc-start'), sc = nodeRun('bin/branch-cleanup.mjs', ['--local-only', '--release', 'change/bc-start', '--owner-words', 'yes', '--json'], {cwd: su.wt, env: relEnv('rel-s', [{user: 'go', at: old}])});
   const sr = (() => { try { return JSON.parse(sc.out); } catch { return {candidates: []}; } })();
   expect(p, /^kept: this session runs in it/.test(cand(sr, 'change/bc-start').reason ?? '') && existsSync(su.wt) && exists(su, 'refs/heads/change/bc-start'), `the startup checkout: ${sc.status} ${sc.out.slice(0, 400)}${sc.err.slice(0, 300)}`);
   // the withdrawn-change branch (task 10.2, D5): force-deleted only with the change archived on the default, and only after
@@ -1077,12 +1096,12 @@ await group(13, 'branch-cleanup', async () => {
     if (archived) fx.commit(fx.repo, {[`openspec/changes/archive/2026-11-24-${name}/proposal.md`]: 'withdrawn\n'}, 'withdraw');
     return {...fx, tip}; };
   fx = withdrawn('bc-wd', true);
-  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd', sessions: fake()});
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', release: ['change/bc-wd'], ownerTurn: yes, sessions: fake()});
   expect(p, cand(r, 'change/bc-wd').result === 'removed' && cand(r, 'change/bc-wd').archive === 'archive/change/bc-wd' && !exists(fx, 'refs/heads/change/bc-wd') && G(fx.repo, ['rev-parse', 'refs/heads/archive/change/bc-wd']).trim() === fx.tip && !existsSync(fx.wt),
     `withdrawn: ${JSON.stringify(cand(r, 'change/bc-wd'))}`);
   // FI4: while a remote holds change/<name>, the withdrawn branch refuses published-branch (stop) and removes nothing
   fx = withdrawn('bc-wd-pub', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
-    const snapP = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pub', sessions: fake()});
+    const snapP = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', release: ['change/bc-wd-pub'], ownerTurn: yes, sessions: fake()});
     expect(p, cand(r, 'change/bc-wd-pub').result === 'kept' && /^published-branch \(stop\): remote origin holds change\/bc-wd-pub/.test(cand(r, 'change/bc-wd-pub').reason) && snapshot(fx.repo) === snapP && existsSync(fx.wt) && G(bare, ['rev-parse', 'refs/heads/change/bc-wd-pub']).trim() === fx.tip,
       `a published withdrawn branch: ${JSON.stringify(cand(r, 'change/bc-wd-pub'))}`); }
   // C7a D11 (Automated Evidence 11): the published mode with a local bare remote
@@ -1099,21 +1118,21 @@ await group(13, 'branch-cleanup', async () => {
   r = pubRun(fx); { const c3 = cand(r, 'change/bc-pu');
     expect(p, c3.remote?.[0]?.result === 'unreachable' && /nothing remote was removed/.test(c3.remote[0].reason), `an unreachable remote removes nothing remote and is reported: ${JSON.stringify(c3)}`); }
   fx = withdrawn('bc-wd-pb', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
-    r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pb', sessions: fake()}); const c4 = cand(r, 'change/bc-wd-pb');
+    r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', release: ['change/bc-wd-pb'], ownerTurn: yes, sessions: fake()}); const c4 = cand(r, 'change/bc-wd-pb');
     expect(p, c4.result === 'removed' && lsr(bare, 'refs/heads/archive/change/bc-wd-pb') === fx.tip && lsr(bare, 'refs/heads/change/bc-wd-pb') === '' && !exists(fx, 'refs/heads/change/bc-wd-pb') && c4.remote?.[0]?.result === 'published', `a withdrawn change's archive branch is published and read back before the remote branch goes: ${JSON.stringify(c4)}`); }
   fx = withdrawn('bc-wd-pf', true); { const bare = join(fx.dir, 'remote.git'); execFileSync('git', ['clone', '-q', '--bare', fx.repo, bare]); G(fx.repo, ['remote', 'add', 'origin', bare]);
     writeFileSync(join(bare, 'hooks', 'pre-receive'), '#!/bin/sh\nwhile read o n r; do case "$r" in refs/heads/archive/*) exit 1;; esac; done\n', {mode: 0o755});
-    const snapW = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-pf', sessions: fake()}); const c5 = cand(r, 'change/bc-wd-pf');
+    const snapW = snapshot(fx.repo); r = B.cleanupBranches({repo: fx.repo, defaultBranch: 'main', release: ['change/bc-wd-pf'], ownerTurn: yes, sessions: fake()}); const c5 = cand(r, 'change/bc-wd-pf');
     expect(p, c5.result === 'kept' && lsr(bare, 'refs/heads/change/bc-wd-pf') === fx.tip && lsr(bare, 'refs/heads/archive/change/bc-wd-pf') === '' && exists(fx, 'refs/heads/change/bc-wd-pf') && existsSync(fx.wt), `a failed archive publication stops before any deletion: ${JSON.stringify(c5)}`); }
   fx = withdrawn('bc-wd-no', false);
-  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-no', sessions: fake()});
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', release: ['change/bc-wd-no'], ownerTurn: yes, sessions: fake()});
   expect(p, cand(r, 'change/bc-wd-no').result === 'kept' && /not at its archive location/.test(cand(r, 'change/bc-wd-no').reason) && exists(fx, 'refs/heads/change/bc-wd-no') && !exists(fx, 'refs/heads/archive/change/bc-wd-no') && existsSync(fx.wt),
     `not archived: ${JSON.stringify(cand(r, 'change/bc-wd-no'))}`);
   fx = withdrawn('bc-wd-nr', true);
   r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', sessions: fake()});
   expect(p, cand(r, 'change/bc-wd-nr').result === 'kept' && exists(fx, 'refs/heads/change/bc-wd-nr') && !exists(fx, 'refs/heads/archive/change/bc-wd-nr'), `no release: ${JSON.stringify(cand(r, 'change/bc-wd-nr'))}`);
   fx = withdrawn('bc-wd-ex', true); G(fx.repo, ['branch', 'archive/change/bc-wd-ex', 'main']);
-  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', ownerWords: 'remove change/bc-wd-ex', sessions: fake()});
+  r = B.cleanupBranches({repo: fx.repo, localOnly: true, defaultBranch: 'main', release: ['change/bc-wd-ex'], ownerTurn: yes, sessions: fake()});
   expect(p, cand(r, 'change/bc-wd-ex').result === 'kept' && /exists at .*not the observed tip/.test(cand(r, 'change/bc-wd-ex').reason) && exists(fx, 'refs/heads/change/bc-wd-ex'), `an archive branch at another tip: ${JSON.stringify(cand(r, 'change/bc-wd-ex'))}`);
   return p;
 });
@@ -1137,10 +1156,10 @@ await group(14, 'cleanup list', async () => {
   const of = k => r.items.filter(x => x.kind === k), text = L.renderCleanupList(r);
   expect(p, snapshot(fx.repo) === snap, 'cleanup list changed a ref or a file');
   const br = of('branch').find(x => /change\/cl-m /.test(x.what)), un = of('branch').find(x => /change\/cl-un /.test(x.what));
-  expect(p, br?.recommendation === 'remove' && br.command === 'osgk branch-cleanup --local-only --release "remove change/cl-m"' && un?.command === null && /never removed/.test(un?.recommendation), `branches: ${JSON.stringify(of('branch'))}`);
+  expect(p, br?.recommendation === 'remove' && br.command === 'osgk branch-cleanup --local-only --release change/cl-m --owner-words "<words>"' && un?.command === null && /never removed/.test(un?.recommendation), `branches: ${JSON.stringify(of('branch'))}`);
   expect(p, of('worktree').some(x => /gone/.test(x.what) && /worktree remove/.test(x.command)), `a worktree whose branch is gone: ${JSON.stringify(of('worktree'))}`);
   const ss = of('session');
-  expect(p, ss.length === 2 && ss.some(x => /^planner session pl1 of change cl-m/.test(x.what) && /once cleanup has reported/.test(x.recommendation) && x.command === 'osgk session close pl1 --owner-words "close pl1"') && ss.some(x => /wk1 of change cl-old/.test(x.what) && /archived/.test(x.why)) && !ss.some(x => /ot1/.test(x.what)), `sessions of closed targets: ${JSON.stringify(ss)}`);
+  expect(p, ss.length === 2 && ss.some(x => /^planner session pl1 of change cl-m/.test(x.what) && /once cleanup has reported/.test(x.recommendation) && x.command === 'osgk session close pl1 --owner-words "<words>"') && ss.some(x => /wk1 of change cl-old/.test(x.what) && /archived/.test(x.why)) && !ss.some(x => /ot1/.test(x.what)), `sessions of closed targets: ${JSON.stringify(ss)}`);
   expect(p, of('follow-up').some(x => /2026-11-24-orph/.test(x.what) && /follow-up point 2026-11-24-orph .*follow-up drop 2026-11-24-orph/.test(x.command)), `an orphaned follow-up: ${JSON.stringify(of('follow-up'))}`);
   expect(p, of('proposed idea').some(x => /cl-next/.test(x.what) && x.command === 'osgk follow-up drop 2026-11-24-prop --owner "<words>"'), `a proposed idea: ${JSON.stringify(of('proposed idea'))}`);
   expect(p, r.items.every(x => x.why && x.recommendation) && /read-only: nothing was changed/.test(text), `every item has why and a recommendation: ${text}`);
@@ -1148,6 +1167,15 @@ await group(14, 'cleanup list', async () => {
   expect(p, /operation's own cleanup/.test(f?.recommendation) && f.command === null, `--for: ${JSON.stringify(f)}`);
   const c = nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo, '--json'], {env: {PASEO_BIN: '/bin/false'}});
   expect(p, c.status === 0 && JSON.parse(c.out).schema === 'osgk-cleanup-list/v1' && snapshot(fx.repo) === snap, `the command: ${c.status} ${c.err.slice(0, 300)}`);
+  // owner-stops-by-turn, tasks 4.1 and 4.2: the list is the ask, noted once in the calling session; the commands carry no words
+  const {writeRecord: wr} = await import(pathToFileURL(join(K, 'bin/check-lib/session-record.mjs')).href), AD14 = await kmod('bin/lib/session-adapter.mjs');
+  const listEnv = {PASEO_BIN: '/bin/false', PI_SESSION_ID: 'cl-ask', PI_SESSION_FILE: wr(join(TMP, 'cl-ask.jsonl'), [{user: 'go', at: '2026-12-01T09:00:00.000Z'}], {cwd: '/proj', id: 'cl-ask'})};
+  const c2 = nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo], {env: listEnv}), asked = AD14.readMark('cl-ask', 'owner-asked', {TMPDIR: process.env.TMPDIR}) ?? {};
+  expect(p, c2.status === 0 && 'release-change/cl-m' in asked && !('release-change/cl-un' in asked) && /--release change\/cl-m --owner-words "<words>"/.test(c2.out), `4.1 the list notes its asks: ${JSON.stringify(asked)} ${c2.out.slice(0, 300)}`);
+  const first = asked['release-change/cl-m']; nodeRun('bin/cleanup.mjs', ['list', '--repo', fx.repo], {env: listEnv});
+  expect(p, AD14.readMark('cl-ask', 'owner-asked', {TMPDIR: process.env.TMPDIR})['release-change/cl-m'] === first, '4.1 printing the list again does not move the ask');
+  const ord = CR.orderFollowUps([{id: '2026-12-01-b', status: 'open', authority: 'take it up next release'}, {id: '2026-11-20-old', status: 'open', authority: 'none'}, {id: '2026-11-01-d', status: 'dropped'}, {id: '2026-11-02-x', status: 'done'}]).map(x => x.id);
+  expect(p, ord.join() === '2026-11-20-old,2026-12-01-b,2026-11-02-x,2026-11-01-d', `4.2 open first by id, then done, then dropped: ${ord.join()}`);
   return p;
 });
 
@@ -1960,11 +1988,11 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
       && new RegExp(`^Osgk-Local-Only-Grant: ${WORDS.replace(/[.:]/g, '\\$&')}$`, 'm').test(m) && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === fx.def,
       `${what}: ${go.error ?? go.output?.slice(-600)}`);
   };
-  // D12a item 1: with local-only-grant: asked the route takes the words from the entry; a different --approval is refused
+  // D12a item 1 (owner-stops-by-turn, task 7.1): with local-only-grant: asked the route takes the words from the entry; any --approval is refused
   const f1 = D9.fixture('d12-asked', {remote: 'other'}), s1 = await ready(f1, {words: QUOTED});
-  const bad1 = d9.route(AC, f1, s1.W, 'archived', s1.find, 'yes, push it all');
-  expect(p, /^grant-mismatch \(stop\)/.test(bad1.error ?? '') && G(f1.repo, ['rev-parse', 'main']).trim() === f1.def && G(f1.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
-    `a --approval that differs from the entry's words: ${bad1.error ?? bad1.output?.slice(-600)}`);
+  const tip1 = G(f1.wt, ['rev-parse', 'HEAD']).trim(), bad1 = d9.route(AC, f1, s1.W, 'archived', s1.find, 'x');
+  expect(p, /^unknown-option \(retry-safe\): --approval is not an option of the archived route/.test(bad1.error ?? '') && G(f1.wt, ['rev-parse', 'HEAD']).trim() === tip1 && G(f1.repo, ['rev-parse', 'main']).trim() === f1.def && G(f1.bare, ['rev-parse', 'refs/heads/main']).trim() === f1.def,
+    `--approval "x" on the archived route is refused before any commit: ${bad1.error ?? bad1.output?.slice(-600)}`);
   merged(f1, d9.route(AC, f1, s1.W, 'archived', s1.find), 'a recorded grant, no --approval: the words come from the entry');
   // D12a item 3: the checked default uses D1's notGitHub: a github.com URL gh does not name keeps the remote-tracking tip
   const CS = await kmod('bin/lib/complete-steps.mjs');
@@ -1978,14 +2006,13 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
   expect(p, stop2.commit && stop2.exit === 1 && /integration stopped \(policy/.test(stop2.output ?? '') && /local-only-grant: asked/.test(stop2.output ?? '') && !/--approval "</.test(stop2.output ?? ''),
     `no recorded grant: the not-github stop, naming no --approval: ${stop2.error ?? stop2.output?.slice(-600)}`);
   const r2 = d9.route(AC, f2, s2.W, 'archived', s2.find, WORDS);
-  expect(p, /^grant-not-asked \(owner-action\)/.test(r2.error ?? '') && /A yes also grants a local-only integration/.test(r2.error ?? '') && G(f2.repo, ['rev-parse', 'main']).trim() === f2.def
-    && G(f2.wt, ['rev-parse', 'HEAD']).trim() === stop2.commit && G(f2.bare, ['rev-parse', 'refs/heads/main']).trim() === f2.def,
-    `no recorded grant: ${r2.error ?? r2.output?.slice(-600)}`);
+  expect(p, /^unknown-option \(retry-safe\)/.test(r2.error ?? '') && G(f2.repo, ['rev-parse', 'main']).trim() === f2.def && G(f2.wt, ['rev-parse', 'HEAD']).trim() === stop2.commit && G(f2.bare, ['rev-parse', 'refs/heads/main']).trim() === f2.def,
+    `no recorded grant, words given: ${r2.error ?? r2.output?.slice(-600)}`);
   const lp = G(f2.wt, ['ls-files', '--', 'openspec/changes/archive']).split('\n').find(x => x.endsWith('/ledger.md'));
   const nx = Math.max(...[...readFileSync(join(f2.wt, lp), 'utf8').matchAll(/^entry: (\d+)$/gm)].map(m => Number(m[1]))) + 1;
   appendFileSync(join(f2.wt, lp), D9.yes(f2.name, nx, f2.delivery, true, QUOTED));
   const go2 = d9.route(AC, f2, s2.W, 'archived', s2.find);
-  merged(f2, go2, 'the grant-not-asked recovery through to the merge');
+  merged(f2, go2, 'the recovery (a new acceptance entry recording the grant) through to the merge');
   let ml = ''; try { ml = G(f2.repo, ['show', `main:${lp}`]); } catch { /* not merged */ }
   expect(p, new RegExp(`^entry: ${nx}$`, 'm').test(ml) && /^local-only-grant: asked$/m.test(ml.split(new RegExp(`^entry: ${nx}$`, 'm'))[1] ?? '') && !existsSync(f2.wt),
     `the recovery: the new acceptance entry ${nx} is in the merged ledger and the worktree is removed (${existsSync(f2.wt) ? 'kept' : 'removed'})`);
@@ -1996,7 +2023,7 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
   mkdirSync(join(f3.dir, 'github.com')); symlinkSync(f3.bare, join(f3.dir, 'github.com', 'r.git'));
   G(f3.repo, ['remote', 'set-url', 'origin', join(f3.dir, 'github.com', 'r.git')]);
   appendFileSync(join(f3.repo, G(f3.repo, ['ls-files']).split('\n')[0]), 'dirty\n');
-  const r3 = d9.route(AC, f3, s3.W, 'archived', s3.find, WORDS);
+  const r3 = d9.route(AC, f3, s3.W, 'archived', s3.find);
   expect(p, !/^primary-dirty/.test(r3.error ?? '') && r3.commit && /integration stopped \(policy/.test(r3.output ?? ''), `a github.com URL gh does not name: ${r3.error ?? r3.output?.slice(-400)}`);
   return p;
 });
@@ -2018,7 +2045,7 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
   // task 2.3: an acceptance entry that exactly waives the pre-integration check turns the gate row to waived, and the drafted entry says waived
   { const fw = build('cs-waive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
     const LP = join(fw.wt, `openspec/changes/${fw.name}/ledger.md`);
-    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Owner words\nyes\npre-integration check: waived "the check is known flaky here"\n`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\npre-integration-check: waived\n').replace('NAME', fw.name)}\n## Delivery commit\n${fw.delivery}\n\n## Approval\n"yes, the check is known flaky here"\n`);
     const x = await step(fw, 'ready-to-archive');
     expect(p, x.ok && /\| pre-integration gate [^|]*\| waived \|/.test(x.output) && !/--kind blocker --step ready-to-archive/.test(x.output), `a waived check: ${x.message ?? x.refused ?? x.output?.slice(-600)}`);
     const SS = await kmod('bin/lib/complete-steps.mjs'), cr = {practice: {status: 'passed', headCommit: 'h', defaultCommit: 'd', archivePath: 'x', integrationCheck: {status: 'fail', treeId: 't'}}, checked: {record: {status: 'fail', treeId: 't', runs: []}, integratedTree: 'i', tree: 'c', defaultCommit: 'd', links: {checked: 0}, validation: 'v'}};
@@ -2028,9 +2055,16 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
   // task 9.3: a mention of "waiver" is not a waiver: only the structured line is
   { const fn = build('cs-nowaive', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
     const LP = join(fn.wt, `openspec/changes/${fn.name}/ledger.md`);
-    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\n').replace('NAME', fn.name)}\n## Delivery commit\n${fn.delivery}\n\n## Owner words\nyes. No waiver was recorded for the pre-integration check.\n`);
+    appendFileSync(LP, `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', 'approved: yes\npre-integration-check: not waived\n').replace('NAME', fn.name)}\n## Delivery commit\n${fn.delivery}\n\n## Approval\nyes. No waiver was recorded for the pre-integration check.\n`);
     const x = await step(fn, 'ready-to-archive');
     expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `an acceptance that only mentions the waiver: ${x.message ?? x.refused ?? x.output?.slice(-500)}`); }
+  // owner-stops-by-turn, task 7.2: the old body line alone no longer waives, and the property with an empty Approval section does not either
+  for (const [nm, extra, tail] of [['cs-oldline', 'approved: yes\n', '## Approval\nyes\npre-integration check: waived "the check is known flaky here"\n'], ['cs-nowords', 'approved: yes\npre-integration-check: waived\n', '## Approval\n']]) {
+    const fo = build(nm, {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "process.exit(3)"]\ntimeout: 30\n'}});
+    appendFileSync(join(fo.wt, `openspec/changes/${fo.name}/ledger.md`), `\n---\n\n${hd(4, 'acceptance', 'change.complete', 'owner-acceptance', extra).replace('NAME', fo.name)}\n## Delivery commit\n${fo.delivery}\n\n${tail}`);
+    const x = await step(fo, 'ready-to-archive');
+    expect(p, x.ok && /\| pre-integration gate [^|]*\| fail \|/.test(x.output) && !/\| waived \|/.test(x.output), `7.2 ${nm}: not a waiver: ${x.message ?? x.refused ?? x.output?.slice(-400)}`);
+  }
   // task 3.1/3.2: a declared check that sleeps runs in the background: the first step returns at once with `running` and no next line
   { const fs3 = build('cs-bg', {files: {'.osgk/integration-check.yaml': 'version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),3000)"]\ntimeout: 30\n'}});
     const t0 = Date.now(), x1 = await step(fs3, 'ready-to-archive', {raw: true}), took = Date.now() - t0;

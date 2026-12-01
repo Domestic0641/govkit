@@ -6,6 +6,7 @@ import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, exists
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {writeRecord, appendRecord} from './check-lib/session-record.mjs';
 import {spawnSync, spawn} from 'node:child_process';
 import {makeTemplate, copyTemplate} from './check-lib/scratch.mjs';
 
@@ -905,6 +906,8 @@ await group(14, 'the guard: each pattern refused as ~, $HOME and the absolute pa
   return p;
 });
 
+// owner-stops-by-turn, task 6.1: a start on --approval passes on the owner's turn, so the calling session's record holds one owner message
+const said = (sess, ref, cwd) => writeRecord(join(sess, `said-${ref}`, "a.jsonl"), [{label: {mode: 'GOVERNED', target: 'change x', action: 'change.execute'}, reference: ref}, {user: 'go', at: '2026-12-01T08:00:00.000Z'}], {cwd, id: `said-${ref}`});
 // Group 15: a title-only start (no target) names the existing harness workspace of its folder, found and never made; with
 // none it is refused place-not-registered and launches nothing. Paseo would otherwise put it in the caller's workspace.
 await group(15, 'a title-only start: the folder\'s existing workspace named, a target\'s workspace on the folder passed over; none, refused place-not-registered with nothing made', async () => {
@@ -915,7 +918,8 @@ await group(15, 'a title-only start: the folder\'s existing workspace named, a t
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
   mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
-  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
+  said(sess, 'boss', join(root, 'elsewhere'));
+  const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href), SO = await import(pathToFileURL(join(K, 'bin/lib/session-ops.mjs')).href);
   const task = join(root, 'task.md'); writeFileSync(task, 'An idea.\n');
   const start = () => S.startRun(['--profile', 'planner', '--title', 'an idea', '--approval', 'Start it.', '--task-file', task, '--task-by', 'owner'], {env, cwd: repo}).r;
   const agents = () => Object.keys(h.data().agents).length;
@@ -929,6 +933,15 @@ await group(15, 'a title-only start: the folder\'s existing workspace named, a t
   // the folder's own workspace
   h.addWorkspaces([{workspaceId: 'wks_f', project: 'primary', name: 'primary', isolation: 'local', cwd: repo}]);
   const r1 = start(), a1 = h.data().agents[r1.reference];
+  // owner-stops-by-turn, task 6.1: --approval passes on the owner's turn; the cases judge the checks only, so nothing more is started
+  const codes = () => S.startChecks(['--profile', 'planner', '--title', 'an idea', '--approval', 'go', '--task-file', task, '--task-by', 'owner'], {env, cwd: repo}).problems.map(x => x.code).join();
+  expect(p, !codes().includes('launch-not-approved'), `6.1 (a) an owner message, no ask outstanding: ${codes()}`);
+  A.askedOwner('boss', 'launch', env);
+  expect(p, codes().includes('launch-not-approved') && !!A.readMark('boss', 'owner-asked', env).launch, '6.1 (b) an ask outstanding and no owner message since: refused, ask kept');
+  appendRecord(join(sess, 'said-boss', 'a.jsonl'), [{user: 'yes', at: new Date(Date.now() + 60000).toISOString()}]);
+  expect(p, !codes().includes('launch-not-approved') && !A.readMark('boss', 'owner-asked', env).launch, '6.1 (c) after an owner message: passes and clears the ask');
+  const cov = SO.launchDecision({coveredBy: 'route return of research.execute for idea one', ownerTurn: {pass: false, readable: true}});
+  expect(p, cov.start === true, '6.1 (d) --covered-by is judged as before');
   expect(p, r1.result === 'started', `with the folder's workspace: not started: ${JSON.stringify(r1).slice(0, 300)}`);
   expect(p, a1?.workspace === 'wks_f', `the launch did not name the folder's workspace: ${a1?.workspace}`);
   expect(p, h.data().workspaces.length === 3, 'a workspace was made');
@@ -958,6 +971,7 @@ await group(17, 'two worker starts at once for one target: one workspace made, b
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', RACE_WS_NAP: '400'});
   mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  said(sess, 'boss', repo);
   const one = unit => new Promise(res => {
     const ch = spawn(process.execPath, [join(K, 'bin/session.mjs'), 'start', '--profile', 'worker', '--target', 'idea one', '--action', 'research.execute', '--unit', unit, '--approval', 'Start both.', '--json'], {env, cwd: repo});
     let out = ''; ch.stdout.on('data', x => out += x); ch.on('close', () => { try { res(JSON.parse(out)); } catch { res({result: 'no-output', out: out.slice(0, 300)}); } });
@@ -980,6 +994,7 @@ await group(18, 'replacing the caller: no mark after a refused or uncertain star
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'old'});
   const dir = A.requestDir('old', env); mkdirSync(dir, {recursive: true}); writeFileSync(join(dir, 'ready'), ''); writeFileSync(join(dir, 'busy'), '');
+  said(sess, 'old', repo);
   const S = await import(pathToFileURL(join(K, 'bin/session.mjs')).href);
   const words = 'owner: "start fresh and close planner one"';
   const args = ['--profile', 'planner', '--target', 'idea one', '--action', 'idea.intent', '--replaces', 'old', '--approval', words];
@@ -1026,6 +1041,7 @@ await group(19, 'the reviewer profile: pi-reviewer, the packet as the first prom
     const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
       OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
     mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  said(sess, 'boss', repo);
     return {h, env};
   };
   const packet = join(root, 'packet.md'); writeFileSync(packet, 'THE PACKET\nsix parts\n');
@@ -1354,6 +1370,7 @@ await group(23, 'start --from-follow-up: its refusals, a new idea, an entry acti
   const env = cleanEnv({HOME: root, TMPDIR: tmp, PI_CODING_AGENT_SESSION_DIR: sess, OSGK_PASEO_CLI: h.bin, OSGK_SESSION_COST_MIB: '0', OSGK_SESSION_RESERVE_MIB: '0',
     OSGK_SESSION_PRESSURE_LIMIT: '100', OSGK_PASEO_TIMEOUT_MS: '20000', OSGK_IDLE_WAIT_MS: '50', PATH: process.env.PATH, PASEO_AGENT_ID: 'boss'});
   mkdirSync(A.requestDir('boss', env), {recursive: true}); writeFileSync(join(A.requestDir('boss', env), 'ready'), '');
+  said(sess, 'boss', repo);
   const git = (...a) => spawnSync('git', ['-C', repo, ...a], {encoding: 'utf8', env: cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'})});
   const fu = (id, status, forT, extra = '') => `entry: ${id}\nkind: follow-up\nrecord: follow-ups\nidea: one\naction: idea.intent\nroute: pending\ndate: 2026-11-10\nsession: s\nsource: s\npurpose: p\nauthority: ${status === 'unconfirmed' ? 'none yet' : 'the owner said so'}\nbase: abc1234\nsummary: ${id} summary\nfor: ${forT}\nstatus: ${status}\nnote: \n\n## Primary target\nthe note of ${id}\n${extra}`;
   const onIdeas = files => { git('checkout', '-q', 'ideas'); for (const [f, t] of Object.entries(files)) { mkdirSync(dirname(join(repo, f)), {recursive: true}); writeFileSync(join(repo, f), t); } git('add', '.'); git('commit', '-qm', 'follow-ups'); git('checkout', '-q', 'main'); };
@@ -1618,10 +1635,10 @@ await group(36, 'a completion worker\'s return at an archived commit on the defa
   expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `another route: ${x.last.slice(0, 300)}`);
   // 1: an archived commit on the default branch
   const done = mk(repo, 'archived'); x = ret(done);
-  expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `the close now line at the head: ${x.last.slice(0, 400)}`);
+  expect(p, x.r.result === 'delivered' && x.last.startsWith('[osgk session ') && x.last.split('\n').includes(want), `the close now line after the packet head: ${x.last.slice(0, 400)}`);
   // review finding 2 (T6 after-4): a worker whose return leaves out --action still gets the line, from the action its own label records
   const noAction = commit => { h.add({plan: {...h.data().agents.plan, status: 'idle'}}); const r = S.doReturn(['--target', 'change alpha', '--commit', commit], {env, cwd: wt}); return {r, last: (h.data().agents.plan?.sent ?? []).at(-1) ?? ''}; };
-  x = noAction(done); expect(p, x.r.result === 'delivered' && x.last.split('\n')[0] === want, `a return without --action: ${x.last.slice(0, 400)}`);
+  x = noAction(done); expect(p, x.r.result === 'delivered' && x.last.startsWith('[osgk session ') && x.last.split('\n').includes(want), `a return without --action: ${x.last.slice(0, 400)}`);
   x = noAction(other); expect(p, x.r.result === 'delivered' && !x.last.includes('close now:'), `a return without --action, another route: ${x.last.slice(0, 300)}`);
   // the same return from an executor (not a worker) has no such line
   A.store({adapter: 'pi', reference: 'wk'}, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'change.complete'}, profile: 'executor', startedBy: 'plan'}, {name: 'worker', env});
@@ -1783,35 +1800,10 @@ await group(32, 'the agent store: reads with no Paseo call and the answers inspe
 });
 
 // C7a D1 (Automated Evidence 1 and 2, the reader): the owner-message reader on synthetic session files.
-await group(33, 'the owner-message reader: owner messages only, the bound, whitespace and quote forms, the 12-character floor', async () => {
-  const p = [], {writeRecord} = await import(pathToFileURL(join(K, 'bin/check-lib/session-record.mjs')).href);
+await group(33, 'the owner-turn reader: owner turns by their times, never their words; an owner stop is a turn', async () => {
+  const p = [];
   const store = await import(pathToFileURL(join(K, 'pi/session-store.js')).href);
-  const file = writeRecord(join(TMP, 'g33', 'a.jsonl'), [
-    {user: A.HOLD}, {assistant: 'ready'},
-    {user: '[osgk session abc12345 from planner]\nthe owner said: "go on with the whole round"'},
-    {user: 'Please go on with the review.'}, {assistant: 'ok'},
-    {call: 'c1', command: './osgk review.dispose x --route findings'}, {result: 'c1', text: 'round-limit (owner-action): stop'},
-    {user: 'It\u2019s fine: \u201Ccarry on for one more round\u201D'}, {assistant: 'done'},
-    {call: 'c2', command: './osgk session read'}, {result: 'c2', text: 'mentions round-limit (owner-action) only'},
-    {user: '[osgk session abc12345] notice: relayed "carry on for one more round now"'},
-    {user: 'Second   owner\nmessage here'},
-  ]);
-  const all = A.ownerMessages({file}), later = A.ownerMessages({file, after: 'c1'}), later2 = A.ownerMessages({file, after: 'c2'});
-  expect(p, JSON.stringify(all) === JSON.stringify(['Please go on with the review.', 'It\u2019s fine: \u201Ccarry on for one more round\u201D', 'Second   owner\nmessage here']),
-    `owner messages: ${JSON.stringify(all)}`);
-  expect(p, later.length === 2 && later[0].includes('carry on') && later2.length === 1 && later2[0].startsWith('Second'), `after: ${JSON.stringify(later)} ${JSON.stringify(later2)}`);
-  expect(p, JSON.stringify(A.ownerMessages({file, after: 'nope'})) === '[]', 'after an unknown result gives no messages');
-  expect(p, A.ownerMessages({file: join(TMP, 'g33', 'none.jsonl')}) === null && A.ownerMessages({}) === null, 'an unreadable record gives null');
-  expect(p, A.quotes('go on with the review', all) && A.quotes('"carry on for one more round"', all) && A.quotes('\u201Ccarry on for one more round\u201D', all)
-    && A.quotes('Second owner message', all), 'whitespace or quote forms were not treated alike');
-  expect(p, A.quotes("It's fine: carry on", all) === false && A.quotes("It's fine: \"carry on for one more round\"", all), 'quote forms');
-  expect(p, !A.quotes('the whole round', all) && !A.quotes('relayed "carry on', all), 'kit-sent text was quoted');
-  expect(p, !A.quotes('go on', all) && !A.quotes('Second', all) && !A.quotes('', all) && !A.quotes('abcdefghijk', ['abcdefghijk']) && A.quotes('abcdefghijkl', ['xx abcdefghijkl']),
-    'the 12-character floor');
-  const kit = writeRecord(join(TMP, 'g33', 'kit.jsonl'), [{user: A.HOLD}, {user: '[osgk session abc12345 from planner] go ahead and close it'}]);
-  expect(p, JSON.stringify(A.ownerMessages({file: kit})) === '[]' && !A.quotes('go ahead and close it', A.ownerMessages({file: kit})), 'a record of kit messages only has owner messages');
-  expect(p, store.PACKET_START === '[osgk session ' && A.ownerMessages({file: writeRecord(join(TMP, 'g33', 'p.jsonl'), [{user: `${store.PACKET_START}x] y`}, {user: 'a real message'}])}).length === 1,
-    'the packet start the reader skips is not the extension\'s');
+  expect(p, store.PACKET_START === '[osgk session ', 'the packet start the reader skips is not the extension\'s');
   // design decision 1 (task 12.2): the owner turns after a time, counted from the times of the messages, never from their words
   const sess = join(TMP, 'g33', 'sess'), env = {PI_CODING_AGENT_SESSION_DIR: sess}, since = '2026-12-01T10:00:00Z', lab = t => ({label: {mode: 'GOVERNED', target: t, action: 'change.execute'}, reference: `ref-${t.replace(/\W/g, '')}`});
   const turns = (items, o = {}) => { rmSync(sess, {recursive: true, force: true}); if (items) writeRecord(join(sess, 'd1', 'a.jsonl'), items, {cwd: '/proj'});
@@ -1852,6 +1844,36 @@ await group(33, 'the owner-message reader: owner messages only, the bound, white
   const gone = join(TMP, 'g33', 'own', 'gone.jsonl');
   r = turns([lab('change x'), {user: 'go on', at: '2026-12-01T10:05:00Z'}], {self: gone});
   expect(p, !r.readable && r.looked === gone, `(h) a self path that does not exist: ${JSON.stringify(r)}`);
+  // owner-stops-by-turn, task 1.1: an owner stop is a turn, asked or given first (askedOwner, ownerTurnAfterAsk)
+  { const eT = {TMPDIR: join(TMP, 'g33', 'tmp'), PI_CODING_AGENT_SESSION_DIR: sess}, t0 = '2026-12-01T10:00:00.000Z', after = '2026-12-01T10:05:00.000Z', before = '2026-12-01T09:00:00.000Z';
+    let n = 0; const ref = () => `ref-turn-${++n}`;
+    const rec = (items, reference) => writeRecord(join(TMP, 'g33', 'turn', `${reference}.jsonl`), items, {cwd: '/proj', id: reference}), meOf = (reference, file) => ({adapter: 'pi', reference, file});
+    const asked = (reference, key, at) => A.mark(reference, 'owner-asked', {[key]: at}, eT);
+    let me = ref(), f = rec([{user: 'close this planner', at: before}], me);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, r.pass && r.readable && r.asked === null, `1.1 (a) no ask outstanding and an owner message in the record: ${JSON.stringify(r)}`);
+    me = ref(); f = rec([{user: 'earlier', at: before}], me); asked(me, 'k', t0);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, !r.pass && r.asked === t0, `1.1 (b) asked, then no owner message after it: ${JSON.stringify(r)}`);
+    me = ref(); f = rec([{user: 'earlier', at: before}, {user: 'yes', at: after}], me); asked(me, 'k', t0);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, r.pass && A.readMark(me, 'owner-asked', eT).k === undefined, `1.1 (c) asked, then an owner message after it: passed, and the key is gone: ${JSON.stringify(r)}`);
+    me = ref(); f = rec([{user: A.HOLD, at: before}], me);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, !r.pass && r.readable, `1.1 (d) no ask and no owner message at all: ${JSON.stringify(r)}`);
+    me = ref();
+    r = A.ownerTurnAfterAsk({me: meOf(me, join(TMP, 'g33', 'turn', 'gone.jsonl')), key: 'k', env: eT});
+    expect(p, !r.pass && !r.readable && r.looked.endsWith('gone.jsonl'), `1.1 (e) an unreadable own record and no ask: ${JSON.stringify(r)}`);
+    me = ref(); asked(me, 'k', t0);
+    r = A.ownerTurnAfterAsk({me: meOf(me, join(TMP, 'g33', 'turn', 'gone.jsonl')), key: 'k', env: eT});
+    expect(p, r.pass && !r.readable, `1.1 (f) an unreadable own record with an ask outstanding: ${JSON.stringify(r)}`);
+    me = ref(); f = rec([{user: 'earlier', at: before}, {user: '[osgk session abc12345 from worker] a completion worker returned\nclose now: yes', at: after}], me); asked(me, 'k', t0);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, !r.pass, `1.1 (g) the only later message is a kit delivery: not an owner turn: ${JSON.stringify(r)}`);
+    me = ref(); f = rec([{user: 'earlier', at: before}, {user: 'yes', at: new Date(Date.now() + 60000).toISOString()}], me);
+    const first = A.askedOwner(me, 'k', eT), again = A.askedOwner(me, 'k', eT);
+    r = A.ownerTurnAfterAsk({me: meOf(me, f), key: 'k', env: eT});
+    expect(p, first === again && r.pass && r.asked === first, `1.1 (h) asking again for the same key keeps the first time: ${first} ${again} ${JSON.stringify(r)}`); }
   return p;
 });
 
@@ -1993,6 +2015,9 @@ await group(35, 'the hand-off\'s launch: idea <slug> workspace, the owner\'s wor
   // 3.7b Review Finding 6: the unlabelled caller cannot close the planner it handed off to without the owner's words
   const cl1 = S.doClose([pid], {env, cwd: repo});
   expect(p, cl1.result === 'refused' && /^not-closable \(owner-action\)/.test(String(cl1.problems?.[0] ?? '')) && !h.data().agents[pid].archived, `close without the owner's words: ${JSON.stringify(cl1).slice(0, 300)}`);
+  // owner-stops-by-turn, task 2.1: this caller's record cannot be read, so the first call asks the owner and the next passes (once more, no more)
+  const cl2a = S.doClose([pid, '--owner-words', `close ${pid}`], {env, cwd: repo});
+  expect(p, cl2a.result === 'refused' && /^not-closable \(owner-action\).*could not be read.*Ask the owner/.test(String(cl2a.problems?.[0] ?? '')) && !h.data().agents[pid].archived, `an unreadable record asks the owner once: ${JSON.stringify(cl2a).slice(0, 300)}`);
   const cl2 = S.doClose([pid, '--owner-words', `close ${pid}`], {env, cwd: repo});
   expect(p, cl2.result !== 'refused' && cl2.reason === 'a planner session the owner\'s words name', `close with the owner's words: ${JSON.stringify(cl2).slice(0, 300)}`);
   return p;

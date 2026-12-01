@@ -37,6 +37,10 @@ export function launchDecision(call) {
     return {start: false, code: 'escalation-not-approved', fix: 'a tier above default, or a pair stronger than the one named, needs --escalation-approval "<owner\'s words>"'};
   }
   if (call.pairSource === 'owner' && !text(call.approval)) return {start: false, code: 'launch-not-approved', fix: 'an owner-named pair needs --approval "<owner\'s words>": the owner\'s words are the approval'};
+  // owner-stops-by-turn, decision 1: --approval is the record and the owner's turn is the approval. `ownerTurn` is {pass, readable, looked}
+  // from ownerTurnAfterAsk; a call that gives none (a validation) is judged on its form only.
+  const turnFails = text(call.approval) && call.ownerTurn && !call.ownerTurn.pass;
+  if (turnFails && (call.pairSource === 'owner' || !text(call.coveredBy))) return {start: false, code: 'launch-not-approved', turn: true, fix: `the owner has not answered since the kit asked for this launch${call.ownerTurn.readable ? '' : ` (this session's record could not be read: looked for ${call.ownerTurn.looked})`}: ask the owner to approve it, then run the same call again with their words in --approval`};
   if (text(call.approval) || text(call.coveredBy)) return {start: true};
   return {start: false, code: 'launch-not-approved', fix: `pass --approval "<owner's words>" or --covered-by "<owner act>", naming one act of this table:\n${LAUNCH_ACTS}`};
 }
@@ -109,7 +113,9 @@ export function parseStart(argv) {
 }
 const q = v => /^[A-Za-z0-9_./:@=+-]+$/.test(v) ? v : `"${String(v).replace(/(["\\$`])/g, '\\$1')}"`;
 // One corrected call: every option of the call with its value unchanged; only what a problem names is changed or added.
-export function correctedCall(command, items, problems) {
+// The corrected call as [option, value, added] triples (values as given; `added` marks a value the correction supplies, a
+// placeholder as written for the reader), or null when no problem carries a correction.
+function correctedPairs(items, problems) {
   const out = items.map(([k, v]) => [k, v]), drop = new Set(), add = [];
   for (const p of problems) {
     const c = p.correct; if (!c) continue;
@@ -119,10 +125,19 @@ export function correctedCall(command, items, problems) {
     if (c.remove) out.forEach(([k], i) => { if (k === c.remove) drop.add(i); });
   }
   if (!problems.some(p => p.correct)) return null;
-  const parts = [command];
-  out.forEach(([k, v], i) => { if (!drop.has(i)) parts.push(k, ...(v === undefined ? [] : [q(v)])); });
-  for (const [k, v] of add) if (!out.some(([o], i) => o === k && !drop.has(i))) parts.push(k, ...(v === undefined ? [] : [v]));
-  return parts.join(' ');
+  const pairs = out.filter((_, i) => !drop.has(i)).map(([k, v]) => [k, v, false]);
+  for (const [k, v] of add) if (!pairs.some(([o]) => o === k)) pairs.push([k, v, true]);
+  return pairs;
+}
+// The same call as an argument list, for checking it: an added value loses the quotes written around it, and keeps its angle
+// brackets, so a placeholder is recognised by its leading "<".
+export function correctedArgs(items, problems) {
+  const pairs = correctedPairs(items, problems); if (pairs === null) return null;
+  return pairs.flatMap(([k, v, added]) => v === undefined ? [k] : [k, added ? String(v).replace(/^"(.*)"$/, '$1') : v]);
+}
+export function correctedCall(command, items, problems) {
+  const pairs = correctedPairs(items, problems); if (pairs === null) return null;
+  return [command, ...pairs.flatMap(([k, v, added]) => v === undefined ? [k] : [k, added ? v : q(v)])].join(' ');
 }
 
 // ---- start: what is derived from Git (design D4) ----
