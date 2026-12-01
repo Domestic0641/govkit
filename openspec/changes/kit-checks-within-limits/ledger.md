@@ -1666,3 +1666,85 @@ of: entries 30, 31
 
 ## Limitations
 The batchable share is measured on one group (complete:22) only.
+
+---
+
+# 33 · evidence · change.execute / pending
+
+entry: 33
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 19bfa5b5-e09b-43a5-803f-46579604c558
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 2.1 done: Task 2.1's condition, as corrected by change ledger entry 30, does not hold: the per-item object reads that batching can
+task: 2.1
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks).
+
+## Claim
+Task 2.1's condition, as corrected by change ledger entry 30, does not hold: the per-item object reads that batching can replace (`cat-file`, `ls-tree`, `show`) cost no more than 25% of any profiled group's child-process seconds. So the task's no-change branch applies: no change to `bin/lib/`.
+
+## Command or observation
+`evidence/profile-after-live.json` (task 1.3) lists the eight costliest commands of each profiled group. None of `git cat-file`, `git ls-tree` or `git show` is among them, so each costs less than the eighth entry (2.8 s of 68.6 s in complete:22, 2.9 s of 72.1 s in complete:26, 2.8 s of 62.5 s in complete:12, 0.06 s of 27.7 s in session:12). Three such commands together are therefore at most 12.4%, 12.1%, 13.3% and 0.7% of those groups' child-process seconds. Entry 17's counted run of complete:22 (2,282 git calls) gives the measured figure: `cat-file` 168, `ls-tree` 101 and `show` 63 calls, about 5% of the group's time. Then `git diff --stat 812544ba2 -- .openspec-kit/bin/lib/` printed nothing.
+
+## Result
+Passed, by the no-change branch. Batchable git share per profiled group: at most 12.4% (complete:22), 12.1% (complete:26), 13.3% (complete:12), 0.7% (session:12); measured about 5% for complete:22 (entry 17). The task stops there because batching would recover about 5% of a group's time for a runtime change every project installs (design Decision 2 (d)); the larger git costs resolve refs, HEAD or the worktree set, which are never cached. Changed `bin/lib/` modules: none.
+
+## Path or commit
+none (evidence/profile-after-live.json and entry 17 are the sources; no file changed).
+
+## Limitation
+The share of `cat-file`, `ls-tree` and `show` is bounded from the profile's top eight lists for three groups and measured by count for one (complete:22, entry 17). The full run (351 s, entry 26) is still above the 120 s aim; task 6.1 reports that gap.
+
+## Verification
+pass: `git diff --stat 812544ba2 -- .openspec-kit/bin/lib/` is empty, and the profile shows the corrected condition does not hold in any profiled group.
+
+---
+
+# 34 · evidence · change.execute / pending
+
+entry: 34
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 19bfa5b5-e09b-43a5-803f-46579604c558
+source: the staged delivery at the tip, 15 of 15 tasks ticked
+purpose: Record the tests run before the delivery commit
+authority: none needed
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: check-all --changed passes with no failure on the delivery
+task: none
+outcome: done
+
+## Number
+Done item 5 (the cause of the slow checks), through the checks that cover the changed files.
+
+## Claim
+With task 2.1 ticked as a no-change task, the checks that cover the delivery's changed files pass.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` (docs/testing.md rule 1), run once on the worktree with all 15 tasks ticked; the only edits since the delivery's last full run (task 6.1) are task 2.1's ledger entry and tick.
+
+## Result
+Passed: every selected group ok (actions 217.0 s, complete 618.7 s of summed group time, execute 61.6 s, framework 3.5 s, interface 174.1 s, records 70.2 s, server 0.8 s, session 270.3 s, trace 0.9 s); total 449.6 s wall on 4 cores at load 8.91, no failures. Four groups were reported over budget only (complete:22 111.3 s against 105 s, session:8 23.6 s against 20 s, complete:25 22.8 s against 20 s, records:8 21.3 s against 20 s); none passed its timeout of twice its budget. The host was loaded (load 8.91), which inflates the times. The full pre-integration check is not run here; change.complete runs it.
+
+## Path or commit
+none.
+
+## Limitation
+Times are from a loaded host. The run is against the 120 s aim for the full run, which task 6.1 reports as not met (entry 26); the owner decides that at acceptance.
+
+## Verification
+pass: the command exited with no failures and every group printed ok.
