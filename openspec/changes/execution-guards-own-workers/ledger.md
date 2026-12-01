@@ -1037,3 +1037,41 @@ of: entries 5, 6, 13, 19, 20
 
 ## Limitations
 Not independent. check-session was not run (no session code changed). The project's pre-integration check is change.complete's.
+
+---
+
+# 22 · acceptance · change.complete / pending
+
+entry: 22
+kind: acceptance
+record: change-ledger
+change: execution-guards-own-workers
+action: change.complete
+route: blocked
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: delivery review entry 21 and its evidence
+purpose: owner acceptance of the delivery
+authority: owner: "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: accepted; completion approved
+of: entry 21; entries 4, 6, 12, 13, 19, 20
+approved: yes
+realized: not asked
+local-only-grant: not asked
+
+## Accepted
+1. Done 1: accepted on the evidence, entries 4 and 6 (check-execute group 19 (a), (b)).
+2. Done 2: accepted on the evidence, entries 4 and 6 (group 19 (a), (c)).
+3. Done 3 (owner observes): accepted by the owner on entry 6's read-only check at 3c1c3dafd: change-measurement-report's `tasks done` no longer stops at `unit-file-missing`, only at its own missing tests entry. Its real pass is seen after integration; success measure 1 stays pending.
+4. Done 4: accepted on the evidence, entries 4 and 6.
+The review's limitation as it wrote it: "Not independent. check-session was not run (no session code changed)."
+
+## Delivery commit
+3c1c3dafd2cf1d252ddee818b5d19aca17f46149, passed by review entry 21.
+
+## Approval
+"Yes". It covers the archive, the pre-integration check, integration into main under the balanced policy (publication not built, so local), and cleanup of this change's branch and worktree.
+
+## Realized
+not asked: the change is no sequence item.
