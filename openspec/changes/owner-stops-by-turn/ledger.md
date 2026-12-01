@@ -1683,3 +1683,81 @@ of: change › proposal and design (4791a4c33)
 
 ## Limitations
 The card sizes after 10.1 are the executor's measurement in entry 29; the margins to the new limits (260, 266, 45 and 443 bytes) are small, and 10.1's checker run is what proves them.
+
+---
+
+# 33 · review · review.planning / pending
+
+entry: 33
+kind: review
+record: change-ledger
+change: owner-stops-by-turn
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: plan commit c2fb81c0e; entry 32; disposition 31; blocker 29; design at 4791a4c33; card-weight.md
+purpose: recheck the bounded correction that adds task 10.5 before execution resumes
+authority: the meaning approved again at 4791a4c33: "1 a)"
+base: 5944d6ac8fb9d4327bd80fe17a332381310e3af0
+summary: task 10.5 carries the owner's limit raise; plan passes; execute now (tasks 10.5, 10.1, 10.3, 10.4)
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entry 32
+
+## Coverage and rigor
+Bounded (set by disposition 31): one design line (card-weight.md and budget.mjs, four limits) and one added task. Verification rigor: the change is a table edit and one sentence, directly provable by grep and by the framework checker's budget unit. Only the checks the correction touches are repeated; entry 9's other lines stand.
+reviewed commit: c2fb81c0e36a5a0f7feebc0b747cd527c7ab2e8a
+baseline: c2fb81c0e36a5a0f7feebc0b747cd527c7ab2e8a
+
+## Isolation
+In context, by the planner session (a correction round, rule review.isolation). This is the planner checking its own plan.
+
+## Lines
+### objective-sound · intent unchanged
+of: idea › intent v3
+- **Step and product**: objective-sound.
+- **Reference**: entry 9.
+- **Result**: pass: not touched.
+
+### research-settled · unchanged
+of: idea › intent v3
+- **Step and product**: research-settled.
+- **Reference**: entry 9.
+- **Result**: pass: not touched.
+
+### solution-follows · the corrected design
+of: change › proposal and design at 4791a4c33
+- **Step and product**: solution-follows; Files and state names card-weight.md and budget.mjs with the four limits; Owner answers records "1 a)".
+- **Reference**: blocker 29's options; card-weight.md's earlier raises (kit-breaking-defect-fixes, execution-guards-own-workers).
+- **Result**: pass: raising the limits follows the method of the earlier raises, by the owner's choice.
+
+### done-items-reached · unchanged
+of: change › tasks v4
+- **Step and product**: done-items-reached; 10.3 and 10.2 unchanged, no proof item removed.
+- **Reference**: entry 9.
+- **Result**: pass.
+
+### plan-faithful · task 10.5
+of: change › tasks v4
+- **Step and product**: plan-faithful, at c2fb81c0e.
+- **Reference**: design Files and state at 4791a4c33; card-weight.md lines 168–187 (the "## The budget" table that budget.mjs reads).
+- **Result**: pass: 10.5 sets exactly the four approved figures, in the table budget.mjs reads and not in the historical M3 table; its reason sentence follows the earlier raises; it proves budget.mjs unchanged, which the design's naming of the file allows; it is ordered before 10.1's proof, whose checker run shows the cards fit. Execution direction unchanged (Sonnet 5.5 medium executor). Margins are small (entry 32, Limitations) but they are the owner's figures, and 10.1's checker run decides.
+
+### envelope-and-sequence · unchanged
+of: change › design at 4791a4c33
+- **Step and product**: envelope-and-sequence.
+- **Reference**: entry 9.
+- **Result**: pass: card-weight.md is a kit path already edited in this worktree; no new effect.
+
+### execute-now-or-hold · execute now
+of: entries 31–32
+- **Step and product**: execute-now-or-hold.
+- **Reference**: the meaning approval at 4791a4c33 ("1 a)"), with no "plan only"; no unmet dependency.
+- **Result**: pass: execute now. Remaining: 10.5, 10.1, 10.3, 10.4.
+
+## Limitations
+none beyond entry 9's.
