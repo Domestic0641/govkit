@@ -779,6 +779,24 @@ await group(19, 'own workers only: an idea worker is neither refused nor closed 
   return p;
 });
 
+// Group 20: route commits are the change's own (change execution-guards-own-workers, design decision 5): another change's
+// plan passed commit merged into this branch's history is neither listed nor taken as the review baseline.
+await group(20, "route commits are the change's own: another change's route commits in the branch history are ignored", async () => {
+  const p = [], GC = await imp('bin/lib/git-changes.mjs'), X = await imp('bin/lib/execute.mjs'), fx = scratchExecution();
+  const own = G(fx.wt, ['rev-list', '--reverse', `main..change/${fx.name}`]).trim().split('\n');
+  G(fx.wt, ['reset', '-q', '--hard', 'main']);
+  G(fx.wt, ['commit', '-q', '--allow-empty', '-m', trailers('review.planning', 'plan passed', 'other')]);
+  const foreign = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+  G(fx.wt, ['cherry-pick', '--allow-empty', '--keep-redundant-commits', ...own]);
+  const plan = G(fx.wt, ['log', '-1', '--format=%H', '--grep=^Osgk-Route: plan written$']).trim();
+  const rc = GC.routeCommits(fx.repo, fx.name);
+  expect(p, rc.length === 3 && !rc.some(c => c.commit === foreign), `(a) routeCommits: ${JSON.stringify(rc)}`);
+  let b; try { b = GC.reviewBaseline(fx.repo, fx.name); } catch (e) { b = {error: e.message}; }
+  expect(p, b.baseline === fx.plan && b.kind === 'first delivery', `(b) reviewBaseline: ${JSON.stringify(b).slice(0, 300)}`);
+  expect(p, X.planPassed(fx.repo, fx.name, G(fx.wt, ['rev-parse', 'HEAD']).trim()).plan === plan, '(c) the plan-commit lookup missed the own plan written commit');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

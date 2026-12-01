@@ -894,3 +894,93 @@ of: entry 18
 
 ## Limitations
 Not independent (same session); allowed at Verification rigor.
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done, with its verification
+authority: none needed
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: task 4.1 done: `routeCommits` keeps only commits whose `Osgk-Target` is `change/<name>`, so `reviewBaseline` and the plan-commit lookup
+task: 4.1
+outcome: done
+
+## Number
+none (supports reaching review.delivery; design decision 5)
+
+## Claim
+`routeCommits` keeps only commits whose `Osgk-Target` is `change/<name>`, so `reviewBaseline` and the plan-commit lookups in `execute.mjs` no longer see other changes' route commits merged in from main.
+
+## Command or observation
+1. `node .openspec-kit/bin/check-execute.mjs`
+2. Control: filter replaced by `.filter(c => c.from)`, check-execute rerun, file restored from a copy (`git diff --stat` after: only the intended two files).
+3. `node .openspec-kit/bin/review-baseline.mjs execution-guards-own-workers` (this worktree's kit; `./osgk` runs main's, which is not yet fixed and still refuses).
+
+## Result
+1. passed: 20 case groups, 0 problems, 39.2 s; new group 20 "route commits are the change's own" ok.
+2. control failed as stated: group 20 (2 problems), (a) routeCommits listed the foreign plan-passed commit, (b) reviewBaseline threw reading a ledger that the foreign commit does not have. (c) held, as expected, because the lookup takes the newest plan.
+3. passed: baseline e19ffecaa (first delivery), "the plan commit the earliest plan passed (035f5e0bc, entry 3) reviewed"; no `baseline-unreadable`. Supported within tested conditions.
+
+## Path or commit
+`.openspec-kit/bin/lib/git-changes.mjs`, `.openspec-kit/bin/check-execute.mjs`; no evidence/ files.
+
+## Limitation
+`./osgk review-baseline` itself (main's copy) stays refused until this change merges; the fix was proved with the worktree's own script.
+
+## Verification
+pass: the filter matches decision 5, every caller goes through `routeCommits`, the new group and its control behave as the task states, and the baseline is this change's own.
+
+---
+
+# 20 · evidence · change.execute / pending
+
+entry: 20
+kind: evidence
+record: change-ledger
+change: execution-guards-own-workers
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: the staged delivery with task 4.1
+purpose: tests run before the delivery commit
+authority: owner: "B", then "Yes"
+base: bd05f37b76e3c62a69643e82be7db32956bef73a
+summary: check-execute, check-framework and check-actions pass
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests covering what changed pass on the staged delivery, including task 4.1.
+
+## Command or observation
+1. `node .openspec-kit/bin/check-execute.mjs`
+2. `node .openspec-kit/bin/check-framework.mjs`
+3. `node .openspec-kit/bin/check-actions.mjs` (about 3 minutes)
+
+## Result
+1. passed: 20 case groups, 0 problems, 39.2 s.
+2. passed: 0 FAIL lines.
+3. passed: exit 0, 0 problems.
+
+## Path or commit
+none
+
+## Limitation
+check-session was not run: no session code changed. The full pre-integration check is change.complete's.
+
+## Verification
+pass
