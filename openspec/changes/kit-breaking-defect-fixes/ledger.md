@@ -2718,3 +2718,112 @@ of: change › design
 ## Limitations
 - Not checked: `reviewer-dispatch`'s own review-round guard. It counts review entries and opens a new count from `--owner-request` words. It is outside decision 1, so it is noted as a follow-up for the owner, not planned here.
 - Session records of harnesses other than Pi were not inspected. The design's fallback is one extra stop.
+
+---
+
+# 52 · review · review.planning / pending
+
+entry: 52
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.planning
+route: findings
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: the planning chain at plan commit 7c698404b
+purpose: isolated plan review of the revised plan (computed round count) and an audit of the whole plan and delivery so far, at the owner's request
+authority: owner, 2026-12-01: "independently reviewed by Fable Lowe"; "I also want a fresh planning session to audit everything you've done."
+base: 99b741375b0230e9cf51d9ecd8e60a04aa42bfe5
+summary: isolated plan review (Fable): 8 open findings; 2 reach decision 1 (reply not found; reset reach), the rest the plan and envelope
+subject: proposal and design, specs and tasks, implementation
+coverage: effectively new
+rigor: Deep
+result: open
+execution-approved: yes
+of: change › tasks v4, change › drafts v4, proposal and design at 82b03dae7, design at 7c698404b
+
+## Coverage and rigor
+Coverage effectively new, set by disposition 49 and approved with the revised meaning (entry 50): decision 1 is replaced, not patched. Rigor Deep: the revised round count changes how every review loop stops for the owner, interacts with session records, the dispatch guard and three ledger templates, and replaces a mechanism two earlier rounds got wrong (entries 41 to 48); the owner also asked for an audit of everything done so far, so the delivered groups 1 to 9 are in scope too. Round: by the revised rule, round 1 (owner turns since disposition 49).
+reviewed commit: 7c698404b3f11b00c3c95e0333d53292c2b0319b
+baseline: 7c698404b3f11b00c3c95e0333d53292c2b0319b
+
+## Isolation
+Isolated in review.worker. Reasons the dispatch gave: disposition 49 classed the correction effectively new with the owner's approval, and the owner asked: "independently reviewed by Fable Lowe. I also want a fresh planning session to audit everything you've done." Selection source: role and tier through model-roles, this change's `model-roles.yaml` layer (planner default, set to the owner's choice of Fable). Selected and requested pair: claude-bridge/claude-fable-5-2 low; the reviewer reports itself as claude-fable-5-2, reasoning level not observable, so the actual pair is partly unknown. Reviewer session 9f5be37c; packet 3; result saved before the close; post-check: the repository is unchanged. Validation flagged one format problem (line 15, the limitations, names no step); decision: usable, line 15 taken as this entry's Limitations. Containment: read-only by provider configuration (pi-reviewer: read, grep, find, ls) plus the post-check, not a sandbox. The presiding session did not execute any delivery under review.
+
+## Lines
+
+### objective-sound · the intent the plan rests on
+of: idea › intent v3
+- **Step and product**: objective-sound, at 7c698404b (reviewer line 1).
+- **Reference**: intent v3, the idea summaries, the active changes.
+- **Result**: pass for (c) and (d). (a) and (b) were not verified by the reviewer, which could not read the `ideas` branch. The presiding agent checked them in context: the run block's seven idea summaries and the two active changes; none other carries the round count, and no aligned proposed idea is recorded. This is not independent.
+
+### research-settled · research entries behind the decisions
+of: research reports 11 to 13
+- **Step and product**: research-settled (reviewer line 2).
+- **Reference**: research entries 11 to 13 as summary lines; blocker 48 and disposition 49 for decision 1.
+- **Result**: pass for decision 1's code claims (`lib/ledger.mjs:158-163`, `lib/dispose.mjs:167-169`). Not verified for decisions 2 to 7: the reviewer cannot read the research (follow-up `2026-12-01-reviewer-cannot-read-research`). Decision 1's fallback is the open line under solution-follows below.
+
+### solution-follows · decision 1, the round-3 stop when the owner's reply cannot be found
+of: design at 7c698404b, decision 1; tasks 11.1, 11.2; drafts Edit 9
+- **Step and product**: solution-follows (reviewer finding 7).
+- **Reference**: design decision 1 "Reset at any owner turn" and "The limit"; `session-adapter.mjs` `placeRecords`.
+- **Result**: open. Claim: the design says an unreadable record costs "one extra stop", but with `--continue` removed a reply that the records cannot show (another directory, host or harness, pruned records) leaves turns 0 for good, so round 3 is refused every time. Evidence: tasks 11.1 case (e) and 11.2; `usageRecords` keeps only records whose `cwd` is in `places`. Confidence high that no recovery path is planned. Smallest remedy: state the outcome in the design; task 11.2 also reads the calling session's own record wherever it is; the refusal says when `readable` is false; add a case for a reply outside `places`. Affected surface: design decision 1, tasks 11.1, 11.2, Edit 9.
+
+### solution-follows · decision 1, which sessions reset the count
+of: design at 7c698404b, decision 1; tasks 11.1, 11.2; drafts Edit 9
+- **Step and product**: solution-follows and plan-faithful (reviewer finding 8).
+- **Reference**: the design ("any session recorded for the target"); `lib/measure.mjs:129` (a change gets only its own name).
+- **Result**: open. Claim: task 11.2 widens the names to the idea's sessions for a change and every change's for an idea, and Edit 9 says "its idea or a session they started", which is wider than the approved design and contradicts the task's own "as measure.mjs builds them". An owner message about another sequence item in an idea session would reset this change's loop. Confidence high on the text. Smallest remedy: limit the names to the target and the sessions it started, or put the wider reach to the owner at the meaning stop; align task 11.2 and Edit 9; add an idea-session case. Affected surface: design decision 1, tasks 11.1 (d), 11.2, Edit 9.
+
+### solution-follows · the lifecycle consequence
+of: design at 7c698404b, decision 1
+- **Step and product**: solution-follows (reviewer line 3).
+- **Reference**: the owner's words in disposition 49; design decision 1.
+- **Result**: pass. With the delivery reset removed, a plan correction and then a delivery correction with no owner message between stop at the delivery's first return (round 3). This follows "regardless where we are in the life cycle" and case (h). Reported to the owner with this review. (e): the proposal is unchanged since approval 82b03dae7; the design gained only the four-line Execution direction written by change.write, which step plan-faithful (j) requires.
+
+### done-items-reached · task 10.1's proof is tied to moving live state
+of: change › tasks v4, task 10.1
+- **Step and product**: done-items-reached and plan-faithful (reviewer finding 9; the rest of the step passes, reviewer line 4).
+- **Reference**: task 10.1 Proof; reviews 44 and 48.
+- **Result**: open. Claim: "reports next round 1, following disposition 49" stops being true once the disposition of this review is committed, and whether an owner message follows is outside the plan's control: the fault of reviews 44 and 48 again. The command also omits `--target`. Confidence high. Smallest remedy: state the proof as the rule (the latest correction-route disposition is named as previous; round 1 if owner messages since it are above 0, else its round plus 1), record both numbers, add `--target "change kit-breaking-defect-fixes"`. Affected surface: task 10.1.
+
+### plan-faithful · the time comparison
+of: change › tasks v4, tasks 11.1, 11.2
+- **Step and product**: plan-faithful (reviewer finding 10).
+- **Reference**: `session-adapter.mjs:278` uses `Date.parse`; `git log --format=%cI` carries a local offset.
+- **Result**: open. Claim: the tasks allow a string comparison of times with different offsets, and no case would catch it. Confidence medium. Smallest remedy: name `Date.parse` in task 11.1; add a non-UTC committer case; fixtures set `GIT_COMMITTER_DATE`. Affected surface: tasks 11.1, 11.2; check-session group 33; check-complete group 17.
+
+### plan-faithful · trace tables left stale
+of: change › tasks v4, task 11.4; change › drafts v4, Edits 8, 9; design file list
+- **Step and product**: plan-faithful and envelope (reviewer finding 11; confirmed in context: `trace/table/actions.md:579`, `585`, `trace/table/rules.md:654`, `659` quote the removed text).
+- **Reference**: evidence entry 10 (task 1.4 had to edit both tables).
+- **Result**: open. Claim: no draft or task rewrites the trace rows that quote the text Edits 8 and 9 remove, and `.openspec-kit/trace/` is not in the design's file list. Confidence high that the rows go stale. Smallest remedy: draft the row replacements, add them to task 11.4, add `.openspec-kit/trace/` to the file list. Affected surface: drafts, task 11.4, design file list.
+
+### plan-faithful · two worked examples keep the removed delivery reset
+of: change › tasks v4, task 11.4; change › drafts v4, Edit 11
+- **Step and product**: plan-faithful, documentation (reviewer finding 12; confirmed in context).
+- **Reference**: `templates/examples/change-ledger/review-disposition.md:24`, `templates/examples/correction-run.md:28`.
+- **Result**: open. Claim: task 11.4 forbids changing the worked examples on the ground that their count is owner-opened, but these two describe the removed delivery reset and a hand-written Round. Also `framework.md:3645`, `3647` still say the entry records the round number. Confidence high. Smallest remedy: add both examples to Edit 11 with replacement text, or narrow the exclusion; decide on 3645 and 3647. Affected surface: Edit 11, task 11.4.
+
+### plan-faithful · the stopped-at-the-limit value and the dispatch guard
+of: change › tasks v4, task 11.2; change › drafts v4, Edit 11; design non-goals
+- **Step and product**: plan-faithful (reviewer finding 13).
+- **Reference**: task 11.2; `lib/dispatch.mjs:91-99`.
+- **Result**: open. Claim: (a) `stopped at the limit: yes` is written whenever an owner message reset a count, even with no refusal; (b) the dispatch guard's own `round-limit` count is left with no non-goal or follow-up named in the design. Confidence high on the text. Smallest remedy: define the value in Edit 11 or set it only after a refusal; name the dispatch guard as a non-goal citing follow-up `2026-12-01-dispatch-round-guard-owner-words`. Affected surface: task 11.2, Edit 11, design.
+
+### plan-faithful · the rest
+of: change › tasks v4, change › drafts v4, design Execution direction
+- **Step and product**: plan-faithful (reviewer line 5).
+- **Reference**: framework.md lines quoted by Edits 8 to 11; the owner's directions.
+- **Result**: pass for the quoted text, (j) and the `Executor pair:` line. A minor mismatch (the design lists `recovery.bounded` as touched, the drafts leave it with a reason) rides with the design correction. (k) not verified by the reviewer; no checker file or large test is added.
+
+### envelope-and-sequence · reading the owner's session records
+of: design Effect envelope; tasks 10.1, 11.2
+- **Step and product**: envelope-and-sequence (reviewer finding 14; line 6).
+- **Reference**: the design's Effect envelope ("inside the paths above").
+- **Result**: open. Claim: delivery reads this host's session records (times and counts only) outside the listed paths, and the envelope does not name it. Confidence medium; `measure` already reads them. Smallest remedy: one envelope line for read-only access to session records, times and counts only. Affected surface: design Effect envelope. (d) sequence fit not verified by the reviewer (ideas branch unreadable); it was checked at change.propose and is unchanged.
+
+## Limitations
+Reviewer line 15, taken as this entry's limitations: the reviewer had no shell or git, so it ran no checker, no ledger query, no rule print and no diff; the `ideas` branch (research, sequence, follow-up notes, other ideas) was unreadable; the owner's audit of "everything" is only partly met: the delivered code of decisions 2 to 7 was not re-read, and their evidence entries were read by summary only; whether kit-sent user-role messages other than the hold, `[osgk session ` packets and review packets reach a session record was not checked; that a new planner session gets the Opus medium pair by name was not checked. The presiding agent's in-context checks above are not independent.
