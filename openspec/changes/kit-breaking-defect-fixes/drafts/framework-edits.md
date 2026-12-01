@@ -20,11 +20,11 @@ The first review of a complete delivery starts a new count without any line in t
 
 ## Edit 3 · change.execute, bullet "The tests entry, before `tasks done`"
 
-Replaces the bullet that starts `   - **The tests entry, before \`tasks done\`.**`.
+Inserts, at the start of the bullet that starts `   - **The tests entry, before \`tasks done\`.**`, after its bold label, this sentence:
 
-With:
+`tasks done` first makes a trial merge of the qualified default into the delivery (`git merge-tree --write-tree`), which changes nothing on the branch, so that a clash with another change's history shows now and not at completion; a conflict refuses `tasks done` with the conflicting paths, as a blocked cause, and its resolution follows rule `recovery.mechanical-resolution`.
 
-   - **The tests entry, before `tasks done`.** Before you run the delivery's tests, merge the qualified default branch into the change branch (`git merge <default>` in the worktree), so that a clash with another change's history shows now and not at completion; a conflict inside the design's files is resolved as delivery work, and one outside them is a blocked cause. Then, with the delivery staged, run the tests that cover what changed and write their `change-ledger` › evidence entry, naming the default commit merged, the tests run before the commit; the route refuses without it.
+The rest of the bullet is unchanged.
 
 ## Edit 4 · change.complete, step `ready-to-archive`, paragraph "The practice archive"
 
@@ -45,3 +45,13 @@ Adds one paragraph:
 Adds one sentence after its first sentence (the one ending `does not label itself when it enters a planner action.`):
 
 A target's lineage includes the changes its idea produced: a planner session of such a change, archived or not, that enters an action of the idea is the idea's planner and continues in place, with no hand-off and no overlap refusal.
+
+## Edit 7 · idea.propose-sequence, bullet "Keep each item short"; sequence entry; change.write readiness check 4
+
+Three insertions, nothing else changed.
+
+(a) In idea.propose-sequence, after the sentence `   - **Keep each item short:** enough to understand what it will do, never its proposal, requirements, design or tasks.`, insert: `Give each item a \`done-items:\` line naming, by number, the intent's done items that this item delivers.`
+
+(b) In the record description "Sequence entry." (the paragraph that starts `Sequence entry. Written only when the work is a sequence`), after the sentence that ends `the primary real-use scenario that will show the result works.`, insert: `Its \`done-items:\` line names the intent's done items the item delivers; plan readiness for the item's change asks only for those, and an item without the line asks for all of them.`
+
+(c) In change.write's readiness checks, replace `(4) every numbered done item of the intent named by a task's` with `(4) every numbered done item of the intent (for a sequence item with a \`done-items:\` line, every one that line names) named by a task's`.

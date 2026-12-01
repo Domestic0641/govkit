@@ -284,3 +284,68 @@ The trial-merge alternative was not run. It has not been checked whether review.
 ## Execution stop
 
 this session's own unit prioritise was executing here at 5c6abce2d: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 5 · review · change.write / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: design at 4a671066d; tasks and drafts at 9e7c0ec60; disposition 4
+purpose: carry the approved meaning correction and the accepted plan lines into the plan
+authority: owner, 2026-12-01: "Yes"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: plan corrected for disposition 4; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: yes
+of: change › tasks v2, change › drafts v2; disposition 4
+
+## Coverage and rigor
+Bounded: the surfaces that disposition 4 names (tasks 1.2, 2.4, 4.1, 6.2, 8.1; drafts Edit 3 and new Edit 7), checked against design decisions 4 and 6 as re-approved. Rigor Focused, as in entry 3. Round 1 of the count opened by entry 3.
+reviewed commit: the change.write route's commit (on base 4a671066d)
+
+## Isolation
+none (a self-check).
+
+## Lines
+
+### plan-documentation · drafts Edit 3 and Edit 7
+of: change › drafts v2
+- **Step and product**: plan-documentation. Edit 3 is now an insertion describing the trial merge. Edit 7 adds the `done-items:` instruction to idea.propose-sequence, to the sequence entry description and to readiness check 4.
+- **Reference**: design decisions 4 and 6 at 4a671066d.
+- **Result**: pass. The anchors were checked in framework.md (lines 486, 700 and 3529), and the proof strings occur 0 times now.
+
+### write-plan · tasks applying disposition 4
+of: change › tasks v2; disposition 4 lines
+- **Step and product**: write-plan.
+  - Task 1.2: resets only at the first delivery review after a passed plan, with a two-rework case expecting `round-limit`.
+  - Task 2.4: lists and warns, with no refusal.
+  - Task 4.1: rewritten as a trial merge with `default-conflict`; it never merges.
+  - Task 6.2: adds the template line and Edit 7.
+  - Task 8.1: no AGENTS.md write.
+- **Reference**: disposition 4; the design's Execution direction (the side effect is now disclosed; the owner direction is none).
+- **Result**: corrected. Task 6.2's proof greps were simplified to avoid nested backticks (1 attempt).
+
+### review-plan-fidelity · the plan as a whole
+of: change › tasks v2
+- **Step and product**: review-plan-fidelity, sound plan (a) to (e).
+- **Reference**: the proposal and design at 4a671066d; intent v3 done items.
+- **Result**: pass. No proof item was removed except under the accepted lines; task 4.1's old ancestry proof was replaced by the trial-merge cases, per the meaning correction. The budget estimate is unchanged at about 30 minutes.
+
+### meaning-still-holds · the meaning
+of: design at 4a671066d
+- **Step and product**: meaning-still-holds.
+- **Reference**: the design as re-approved.
+- **Result**: pass (yes).
+
+## Limitations
+The plan's proofs were not run. That `git merge-tree --write-tree` exits non-zero on conflict was taken from git's documentation and not tried here.
