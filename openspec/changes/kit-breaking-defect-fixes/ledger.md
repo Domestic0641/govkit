@@ -2027,3 +2027,63 @@ of: idea › intent v3; entries 33-40
 
 ## Limitations
 No test was re-run here; the executor's runs (entries 33-40) were read. The 9.5 behaviour was confirmed by the `rounds` query and by reading, not by a new case.
+
+---
+
+# 42 · review disposition · review.dispose / pending
+
+entry: 42
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: review entry 41 line 1; tasks 1.2 and 9.5; lib/ledger.mjs; framework review.correction-routing
+purpose: dispose the 9.5 round-count finding at the round limit
+authority: owner: "continue with another correction round"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: 9.5 finding accepted: a plan pass raised by a delivery finding stays in the delivery count; correct plan; round 3, owner continued
+of: review 41 line 1
+reach: plan
+coverage: bounded
+round: 3 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "continue with another correction round" (--continue).
+Round 3 of the count as the governing kit's `rounds` query counts it (dispositions 4 and 30 before it). Under rule review.correction-routing, the first delivery review (entry 29) opened a new count, which would make this round 2; the governing tool's miscount is the defect this change fixes. This run reached the limit as counted and stopped for the owner. The owner answered "Yes", then, after the round-limit refusal, "continue with another correction round".
+
+## Lines
+### review 41 line 1 · round-count anchor (task 9.5)
+of: review 41 line 1
+- **Source**: review.delivery recheck, entry 41, step review-delivery.
+- **Assessment**:
+  - **Claim**: `countedDispositions` (`lib/ledger.mjs`) anchors the count at every passed plan review, including one entered for a delivery finding.
+  - **Verified**: by reading the code and the rule review.correction-routing ("a plan review entered for a delivery finding is one correction round of that delivery"). The worktree kit's `rounds` reports 0 for this change, where 1 is right.
+  - **Effect**: the round limit of three would never fire on a delivery → correct plan → delivery loop, which weakens done item 5. Task 1.2's text already states the right rule; task 9.5's wording dropped it, and its group 17 case builds the wrong behaviour in.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity (the plan task departs from task 1.2 and the rule); reach plan; addressed to change.write. The accepted remedy:
+  - task 9.5 is reworded, or a new task added, so that the count opens at the first delivery-gate review after the latest plan-gate pass that no delivery-gate review precedes since the previous anchor;
+  - a plan pass that follows a delivery review stays in the delivery count;
+  - the group 17 case expects the count to carry through, with round 3 refused;
+  - owner direction still opens a new count.
+- **Affected surfaces and authority**: `tasks.md` group 9; `.openspec-kit/bin/lib/ledger.mjs` `countedDispositions`; `check-complete.mjs` group 17. Within the meaning approval at 0ace017dd, and the owner's "Yes" to this round.
+- **Sequence impact**: none.
+
+## Owner direction
+"continue with another correction round", in the owner's message after the round-limit refusal (an earlier "Yes" in the same sense came before the refusal). In the same message, it also confirmed the follow-up `2026-12-01-sequence-item-3-merge-wording` for idea action-framework.
+
+## Route
+Correct plan → change.write, then a bounded plan recheck in context, then rework by the executor. Coverage bounded. No live execution: executor eb4325c5 has returned. No other open lines.
+
+## Limitations
+The corrected anchor was not run; the remedy was reasoned from the code and the rule text.
+
+## Execution stop
+
+execution stopped at 2ef298a64 (execution-stop at entry 42); stopped units: none; sessions closed: eb4325c5-70ae-41a1-883b-c169baf6dc48 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+this session's own unit prioritise was executing here at 2ef298a64: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
