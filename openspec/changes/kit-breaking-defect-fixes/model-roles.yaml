@@ -1,16 +1,16 @@
-# This change's model-roles layer: the owner's direction of 2026-12-01 at change.write (design Execution direction):
-# "Fable medium for planned review" (the isolated plan review on Fable 5.2 medium). The next delivery review runs in context in the
-# planner session on claude-bridge/claude-opus-5-5 medium ("change review should happen with the planner profile"); no isolated reviewer.
-# The governing kit's reviewer-dispatch starts isolated reviewers under the planner role's default tier, and its kit file maps
-# stage-1-change-review to the planner role, so the planner default is the review pair here. A planner session newly started
-# for this change is started with the pair named in the call (claude-bridge/claude-opus-5-5 medium). Workers keep the kit default.
+# This change's model-roles layer: the owner's direction of 2026-12-01 after plan passed at 6a127bc22 (design Execution direction):
+# "actually, send to fable low once execution is done for the change review." The delivery review runs isolated on
+# claude-bridge/claude-fable-5-2 low. The governing kit's reviewer-dispatch starts isolated reviewers under the planner role's
+# default tier, and its kit file maps stage-1-change-review to the planner role, so the planner default is the review pair here.
+# A planner session newly started for this change is started with the pair named in the call (claude-bridge/claude-opus-5-5 medium).
+# Workers keep the kit default.
 version: 1
 roles:
   planner:
     default:
       model: claude-bridge/claude-fable-5-2
-      thinking: medium
+      thinking: low
   plan-reviewer:
     default:
       model: claude-bridge/claude-fable-5-2
-      thinking: medium
+      thinking: low

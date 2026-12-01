@@ -4136,3 +4136,60 @@ of: change › proposal; change › design
 
 ## Limitations
 Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only when the dispatch starts.
+
+---
+
+# 74 · review · change.write / pending
+
+entry: 74
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 72 and entry 73; design.md Execution direction; model-roles.yaml; tasks.md
+purpose: self-check of the plan after the delivery-review pair correction, resolving the incoming lines
+authority: owner: "actually, send to fable low once execution is done for the change review."
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: model-roles layer set to Fable 5.2 low for the isolated delivery review; tasks, specs and drafts unchanged
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 72; entry 73; change › tasks; change › model-roles.yaml
+
+## Coverage and rigor
+Bounded: the change's model-roles.yaml layer only, against the Execution direction committed at 80fcf89d3. Focused rigor: the delivery review's pair. All 34 tasks are ticked and none is touched.
+reviewed commit: 80fcf89d338e70d37e2f3650ad34f70784e9c0b4
+
+## Isolation
+None: this is the writing action's self-check.
+
+## Lines
+### incoming · owner feedback · the delivery review on Fable low (plan part)
+of: review 71 line 2; disposition 72
+- **Result**: applied: model-roles.yaml sets the planner and plan-reviewer defaults to claude-bridge/claude-fable-5-2 low, with its comment quoting the owner's words. The Execution direction already carries the owner's words, citing disposition 72 (entry 73).
+
+### incoming · round-count anchor (task 9.5)
+of: review 41 line 1; disposition 42
+- **Result**: overtaken, as entry 61 recorded: decision 1 as redesigned replaced the anchor, and task 12.3 delivered it.
+
+### incoming · task 10.1 expected round
+of: review 44 line 5; disposition 45
+- **Result**: overtaken, as entry 61 recorded: task 10.1 was replaced by task 12.7.
+
+### review-plan-fidelity · the plan against the corrected design
+of: change › tasks; change › model-roles.yaml
+- **Step and product**: tasks.md, drafts and model-roles.yaml at 80fcf89d3 plus this edit.
+- **Reference**: design.md at 80fcf89d3 and the list "A sound plan".
+- **Result**: pass: the only plan surface the correction reaches is the model layer; no task, proof, draft or spec depends on the delivery review's pair.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal; change › design
+- **Result**: pass (yes): nothing found here undermines the meaning.
+
+## Limitations
+Whether the harness accepts `low` reasoning for claude-fable-5-2 is known only when the dispatch starts.
