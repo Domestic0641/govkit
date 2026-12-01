@@ -726,3 +726,81 @@ of: change › design v2
 
 ## Limitations
 How far the times fall is not known until tasks 1.3 and 3.3 run. The openspec cache key (arguments, folder, hash of `openspec/`) is assumed to cover every input of the read-only subcommands; task 1.3's proof checks it for `list` only.
+
+---
+
+# 13 · review · review.planning / pending
+
+entry: 13
+kind: review
+record: change-ledger
+change: kit-checks-within-limits
+action: review.planning
+route: plan passed
+date: 2026-12-01
+session: bba4af7d-1b4c-4632-b5b4-842df9237e2d
+source: the chain at plan commit 9ed6e9b6b
+purpose: bounded review of the corrected plan before execution
+authority: I approve that both all the corrections
+base: 016e676956c37e2c4b53c109585365cf5139cda4
+summary: corrected plan passes; execute now, apart
+subject: proposal and design | specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 11, 12; change › tasks v3
+
+## Coverage and rigor
+Coverage bounded, as disposition 11 set: the meaning correction changed design Decision 2, the Context, the file list and the risks; the plan rewrote tasks 1.1–3.4, the header and the Execution direction. Rechecked only what that invalidated: solution fit of Decision 2, done item 5's proof, the rewritten tasks, the execution direction and the envelope. The spec delta and the drafts are unaffected (they cover the changed-files run and the limits, Decisions 1 and 3). Rigor Focused: test-only edits plus one conditional runtime read change, reversible, measured cause now known. Round 1 of the count opened by owner direction in disposition 11. In context, not isolated: a correction round (rule review.isolation).
+baseline: 6be8dd167
+reviewed commit: 9ed6e9b6bd22ec0ffeef743ad571af7db70aea14
+
+## Isolation
+none: a bounded correction round, reviewed in context by the planner session, which also wrote this plan. This is the planner checking its own plan.
+
+## Lines
+### objective-sound · intent and overlap
+of: idea › intent v1
+- **Step and product**: objective-sound, unchanged by the correction.
+- **Reference**: intent v1; idea summaries at 016e67695.
+- **Result**: pass. No new overlap: the correction keeps the kit's runtime unchanged, so the boundary with action-framework and unit-guard-scope stays as design Decision 5 states.
+
+### research-settled · the new cause
+of: entries 9, 10
+- **Step and product**: the measured cause the plan now rests on.
+- **Reference**: `evidence/profile.json`, `evidence/baseline.json`.
+- **Result**: pass. Four groups profiled directly; the plan re-profiles them in task 1.3 before deciding the git task. Limitation stated in the design and entry 12.
+
+### solution-follows · Decision 2 revised
+of: change › design v2
+- **Step and product**: proposal and design at b4434b39f.
+- **Reference**: disposition 11; owner words "I approve that both all the corrections" and "A".
+- **Result**: pass. Cheapest fix first (fake Paseo through the existing `OSGK_PASEO_CLI` hook, a memo stand-in through `OSGK_OPENSPEC_CLI`), runtime batching only on evidence. design.md differs from the approval commit only in its Execution direction section, which change.write owns.
+
+### done-items-reached · done item 5
+of: change › tasks v3
+- **Step and product**: tasks 1.1, 1.3, 6.1, 6.2.
+- **Reference**: intent done item 5.
+- **Result**: pass. Task 6.1 proves the run within limits and the cause is named by tasks 1.1 and 1.3; other done items assigned to items 1, 3, 4.
+
+### plan-faithful · rewritten tasks and direction
+of: change › tasks v3; change › design v2
+- **Step and product**: tasks 1.1–3.4 and the header at 9ed6e9b6b.
+- **Reference**: Decision 2 (a)–(d); readiness trailer ready.
+- **Result**: pass. Each task names its proof with committed scripts under `evidence/`; task 1.2's proof uses a failing `paseo` on PATH, which catches any live call; task 1.3 keeps the real CLI for archive and validate; task 2.1 keeps every reviewed proof under its condition. Execution direction quotes the owner's words from entry 11, apart from the realization. No large test added.
+
+### envelope-and-sequence · effects
+of: change › design v2
+- **Step and product**: effect envelope and sequence item 2.
+- **Reference**: design Effect envelope.
+- **Result**: pass. All effects are edits and runs on this VPS; the checks stop touching the owner's live Paseo, which narrows effects. Budget about 25 min, under 30.
+
+### execute-now-or-hold · decision
+of: entry 11
+- **Step and product**: execute-now-or-hold.
+- **Reference**: owner approval of the corrected meaning in entry 11; no "plan only".
+- **Result**: pass. Execute now, apart, in a fresh executor (not a simple change).
+
+## Limitations
+In-context review by the plan's writer. Run times are estimates until task 1.3 and 3.3 measure them.
