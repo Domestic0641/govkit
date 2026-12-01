@@ -2827,3 +2827,114 @@ of: design Effect envelope; tasks 10.1, 11.2
 
 ## Limitations
 Reviewer line 15, taken as this entry's limitations: the reviewer had no shell or git, so it ran no checker, no ledger query, no rule print and no diff; the `ideas` branch (research, sequence, follow-up notes, other ideas) was unreadable; the owner's audit of "everything" is only partly met: the delivered code of decisions 2 to 7 was not re-read, and their evidence entries were read by summary only; whether kit-sent user-role messages other than the hold, `[osgk session ` packets and review packets reach a session record was not checked; that a new planner session gets the Opus medium pair by name was not checked. The presiding agent's in-context checks above are not independent.
+
+---
+
+# 53 · review disposition · review.dispose / pending
+
+entry: 53
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 52 lines 3, 4, 6 to 10, 12; design, tasks, drafts at dc6f4a90c; lib/session-adapter.mjs, lib/measure.mjs, trace tables, worked examples
+purpose: dispose of the isolated plan review's eight open lines on the revised round count
+authority: owner: "I approve all those decisions"; "Folllw up why can the reviewer not see the research ?"
+base: 99b741375b0230e9cf51d9ecd8e60a04aa42bfe5
+summary: all 8 lines accepted; reply-not-found outcome, envelope line and dispatch-guard non-goal reach the meaning; 5 plan corrections ride along; revise meaning
+of: review 52 lines 3, 4, 6, 7, 8, 9, 10, 12
+reach: meaning
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+Round 1, opened by the owner's approval of the revised decision 1 at change.propose after disposition 49:
+new count: approved correction "I approve all those decisions" (owner message in this session, e7f668b5, 2026-12-01)
+By the revised rule the same: the owner has written since disposition 49 was committed. The limit is not reached.
+
+## Lines
+
+### Line 3 · the round-3 stop when the owner's reply cannot be found
+of: review 52 line 3
+- **Source**: review.planning, solution-follows (reviewer finding 7).
+- **Assessment**: Verified. `usageRecords` keeps only records whose `cwd` is in `places`; task 11.2 refuses round 3 whenever turns is 0, and `--continue` is removed, so a reply the records cannot show is never seen and the refusal repeats. The design's "worst case is one extra stop" is therefore wrong. Only the planner session talks with the owner (rule sessions.owner-questions), and that is the session that takes the `review.dispose` route, so reading the calling session's own record, wherever it lives, covers the reply to the stop in every normal case. What remains is a session whose own record cannot be read at all (another harness, records disabled).
+- **Disposition**: accepted. Realisation: task 11.2 reads the calling session's own record file (as `ownerMessages` does today) in addition to the target's sessions; when no record at all can be read, the refusal says so and names the cause, which is a blocked cause for the owner, not a silent repeat; add a check case for a reply in a session outside `places`; design decision 1 states this outcome in place of "one extra stop".
+- **Class and reach**: substance (the approved sentence is wrong); meaning, change.propose; the plan corrections follow at change.write.
+- **Affected surfaces and authority**: design decision 1 ("Reset at any owner turn", "The limit"); tasks 11.1, 11.2; drafts Edit 9. Needs the owner's approval at change.propose.
+- **Sequence impact**: none.
+
+### Line 4 · which sessions reset the count
+of: review 52 line 4
+- **Source**: review.planning, solution-follows and plan-faithful (reviewer finding 8).
+- **Assessment**: Verified. The approved design says "any session recorded for the target". Task 11.2 adds the idea's sessions for a change (and every change's for an idea), and Edit 9 says "its idea or a session they started"; `lib/measure.mjs:129` gives a change only its own name, so the task contradicts itself. An owner message about another sequence item in an idea session would reset this change's loop.
+- **Disposition**: accepted, keeping the approved width: the target's own sessions (the names and seeds `measure` uses for that target) plus the calling session (line 3). Task 11.2 and Edit 9 say the same; task 11.1 case (d) and a new idea-session case show that an idea session's message does not reset a change's count.
+- **Class and reach**: fidelity (the plan is wider than the approved design); plan, change.write.
+- **Affected surfaces and authority**: tasks 11.1 (d), 11.2; drafts Edit 9. Within the approval of entry 50.
+- **Sequence impact**: none.
+
+### Line 6 · task 10.1's proof tied to moving live state
+of: review 52 line 6
+- **Source**: review.planning, done-items-reached (reviewer finding 9).
+- **Assessment**: Verified. This disposition (entry 53) becomes the previous counted disposition, so "next round 1 following disposition 49" is already false, the same fault as reviews 44 and 48. The command also omits `--target`.
+- **Disposition**: accepted. Realisation: the proof states the rule, not a value: `ledger-query rounds --target "change kit-breaking-defect-fixes"` names the latest correction-route disposition as previous and reports round 1 when the owner turns since it are above 0, else its round plus 1; the evidence entry records both numbers. Proof is added, not narrowed.
+- **Class and reach**: fidelity; plan, change.write.
+- **Affected surfaces and authority**: task 10.1. Within entry 50's approval.
+- **Sequence impact**: none.
+
+### Line 7 · the time comparison
+of: review 52 line 7
+- **Source**: review.planning, plan-faithful (reviewer finding 10).
+- **Assessment**: Verified on the text: `git log --format=%cI` carries the committer's offset, session entries use another form, and the task does not fix the comparison. Existing code uses `Date.parse` (`session-adapter.mjs:278`).
+- **Disposition**: accepted: task 11.1 names `Date.parse` comparison; one case with a non-UTC committer offset; fixtures set `GIT_COMMITTER_DATE`.
+- **Class and reach**: fidelity; plan, change.write.
+- **Affected surfaces and authority**: tasks 11.1, 11.2; check-session group 33; check-complete group 17. Within entry 50's approval.
+- **Sequence impact**: none.
+
+### Line 8 · trace tables left stale
+of: review 52 line 8
+- **Source**: review.planning, plan-faithful and envelope (reviewer finding 11).
+- **Assessment**: Verified: `trace/table/actions.md:579`, `585` and `trace/table/rules.md:654`, `659` quote text Edits 8 and 9 remove; evidence entry 10 shows task 1.4 had to edit both tables. The design's file list omits `.openspec-kit/trace/`, though delivered tasks already changed it, so the list is also behind the delivery.
+- **Disposition**: accepted: drafts gain the row replacements with their authority text; task 11.4 applies them; the design's file list names `.openspec-kit/trace/` (a fidelity repair of the list, folded into the meaning revision).
+- **Class and reach**: fidelity; meaning for the file list (carried with line 3), plan for the drafts and task.
+- **Affected surfaces and authority**: design "Files and state it may change"; drafts; task 11.4. Within entry 50's approval (directly related files that must change to keep the result consistent).
+- **Sequence impact**: none.
+
+### Line 9 · two worked examples keep the removed delivery reset
+of: review 52 line 9
+- **Source**: review.planning, plan-faithful (reviewer finding 12).
+- **Assessment**: Verified: `templates/examples/change-ledger/review-disposition.md:24` and `templates/examples/correction-run.md:28` describe the removed delivery reset and a hand-written Round; task 11.4's stated reason for leaving the examples does not hold for these two. `framework.md:3645`, `3647` say the entry records the round number, which the route will now write.
+- **Disposition**: accepted: Edit 11 adds replacement text for both examples and for framework 3645 and 3647 (the route writes the round); the exclusion in task 11.4 narrows to the examples whose count the owner opens.
+- **Class and reach**: fidelity; plan, change.write.
+- **Affected surfaces and authority**: drafts Edit 11; task 11.4. Within entry 50's approval.
+- **Sequence impact**: none.
+
+### Line 10 · the stopped-at-the-limit value and the dispatch guard
+of: review 52 line 10
+- **Source**: review.planning, plan-faithful (reviewer finding 13).
+- **Assessment**: (a) Verified: task 11.2 writes `stopped at the limit: yes` whenever an owner turn reset a count, though no refusal happened. (b) Verified: `lib/dispatch.mjs` keeps its own `round-limit` count opened by quoted owner words; the design names it nowhere; unconfirmed follow-up `2026-12-01-dispatch-round-guard-owner-words` holds it.
+- **Disposition**: accepted. (a) narrowed to the cheaper realisation: `yes` only when the previous counted disposition's round was 2 and an owner turn reset the count (the stop would have fired), defined so in Edit 11; no new state. (b) The design names the dispatch guard as a non-goal of this change, citing the follow-up, which the owner is asked to confirm at change.propose.
+- **Class and reach**: (a) fidelity, plan; (b) substance (a new non-goal), meaning, change.propose.
+- **Affected surfaces and authority**: task 11.2, Edit 11, design Non-Goals. (b) needs the owner's approval.
+- **Sequence impact**: none; the dispatch guard stays with idea action-framework.
+
+### Line 12 · reading the owner's session records
+of: review 52 line 12
+- **Source**: review.planning, envelope-and-sequence (reviewer finding 14).
+- **Assessment**: Verified: tasks 10.1 and 11.1 read this host's session records outside the listed paths, and every later `review.dispose` will. `measure` already reads them, but the envelope approved for this change does not name it.
+- **Disposition**: accepted: one envelope line, read-only access to this host's session records, times and counts only, no content kept.
+- **Class and reach**: substance (an envelope wider than the one confirmed is a meaning change); meaning, change.propose.
+- **Affected surfaces and authority**: design Effect envelope. Needs the owner's approval.
+- **Sequence impact**: none.
+
+## Owner direction
+- "Folllw up why can the reviewer not see the research ?" (owner message in this session, 2026-12-01, during review.planning). Answered and noted as follow-up `2026-12-01-reviewer-cannot-read-research` for idea action-framework; it changes nothing in this change's plan.
+- "I approve all those decisions" (owner message in this session, 2026-12-01), which opens this count.
+
+## Route
+revise meaning, to change.propose: lines 3, 10 (b) and 12 change approved content (the reply-not-found outcome, a new non-goal, the envelope), and line 8 repairs the design's file list. Coverage bounded: the corrections fix parts of decision 1 and add one envelope line; they do not replace the result or its framing. Lines 4, 6, 7, 9 and 10 (a) reach the plan and follow at change.write under the approval change.propose asks. No live execution: nothing was stopped. No other open lines remain on this change. The owner is also told at change.propose that a plan correction followed by a delivery correction, with no owner message between, stops at the delivery's first return (review 52, solution-follows pass line).
+
+## Limitations
+The isolated reviewer could not read the `ideas` branch (follow-up `2026-12-01-reviewer-cannot-read-research`), so research-settled for decisions 2 to 7 and the sequence fit stay not verified by an independent reader; the delivered code of decisions 2 to 7 was not re-read in this review and is left to the isolated delivery review. The round in this entry's header is still entered by hand, because the governing kit on `main` predates the revised rule; this change removes that.
