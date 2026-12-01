@@ -2586,3 +2586,49 @@ execution stopped at b7682a044 (execution-stop at entry 49); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 50 · review · change.propose / pending
+
+entry: 50
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.propose
+route: meaning written
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: disposition 49; blocker 48; proposal.md and design.md as rewritten
+purpose: self-check of the meaning revised for disposition 49, resolving the incoming line
+authority: owner: "I approve all those decisions"; "I approve the model selection"
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: decision 1 revised: kit-computed round, reset at any owner turn, limit at the second return; approved
+subject: proposal and design
+coverage: effectively new
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entry 49; change › proposal; change › design
+
+## Coverage and rigor
+Effectively new, as disposition 49 proposed and the owner approved ("I approve all those decisions"). Decision 1's framing is replaced. Focused rigor: one decision, with its proposal bullet, documentation line and execution direction.
+
+## Isolation
+None: this is the proposing action's self-check. The owner-approved isolated plan and delivery reviews, on Fable 5.2 low, follow.
+
+## Lines
+### incoming · blocker 48
+of: blocker 48
+- **Result**: applied: design decision 1 is rewritten as the owner approved. The round is computed by the kit, and it resets at any owner turn whatever the owner said. The limit is at the second return. `--continue`, the quoted-word checks, the delivery-review reset and the repeated-heading stop are removed. Task 10.1's proof is overtaken; change.write replans tasks 1.2, 1.3, 1.4, 9.5 and 10.1.
+
+### meaning-fidelity · proposal and design against the approval
+of: change › proposal; change › design
+- **Result**: pass.
+  - The proposal's first What Changes bullet and its Impact line match the approved decision 1.
+  - The Owner answers section holds the owner's three answers.
+  - The Execution direction carries the model selection.
+  - Decisions 2-7, the envelope, the non-goals and the specification impact (none) are unchanged.
+
+## Limitations
+Not checked: whether every harness's session record gives owner messages with times. The design's fallback is one extra stop, never a missed one.
