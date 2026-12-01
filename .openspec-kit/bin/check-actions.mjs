@@ -1447,7 +1447,11 @@ await group(16, 'the route kinds: here, not-built, return, the effectively new p
   // the fresh session's own start is admitted: it reads same
   const ad = AD.contextOf(FWd.actions.find(x => x.id === 'change.propose').fields.Context, AD.contextLedgers(s.repo, {slug: 'one', change: 'alpha'}), {action: 'change.propose', leadsTo: x => SO.routeLeadsTo('review.dispose', x), used: k => k === 'change-ledger #3'});
   expect(p, ad.context === 'same', `the fresh session's start does not read same: ${JSON.stringify(ad)}`);
-  // the fresh start refused after the commit: reported, nothing else started, the old session stays the planner
+  // a drafted bounded disposition being routed settles the context, not the committed effectively new one before it
+  { const drafted = disp('change-ledger', 'revise meaning', 'owner: "start fresh and close planner one"').trimEnd() + '\n\n---\n\n' + disp('change-ledger', 'revise meaning', 'none needed').replace('entry: 3', 'entry: 4').replace('effectively new', 'bounded');
+    const rdc = FWd.actions.find(x => x.id === 'review.dispose'), me1 = {reference: 'old-p', profile: 'planner', state: 'idle', label: {target: 'idea one'}};
+    let bd; try { bd = AC2.settleRoute({doc: FWd, action: 'review.dispose', r: rdc.routes.find(x => x.name === 'revise meaning'), slug: 'one', target: 'idea one', change: 'alpha', me: me1, find: () => ({planner: 'old-p', sessions: [me1]}), repo: s.repo, ledgers: {'change-ledger': drafted}}); } catch (e) { bd = {error: e.message}; }
+    expect(p, !bd.error && bd.kind !== 'fresh', `a drafted bounded disposition still asks for a fresh planner: ${JSON.stringify(bd)}`); }
   s = setup('fresh-refused', 'idea.propose-sequence'); decision(s); calls.length = 0;
   G(s.repo, ['branch', 'change/alpha', 'main']);
   commitOn(s.repo, 'change/alpha', {'openspec/changes/alpha/ledger.md': disp('change-ledger', 'revise meaning', 'owner: "replace old-p"')}, 'ledger');

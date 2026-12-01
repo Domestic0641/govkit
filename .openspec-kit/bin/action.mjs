@@ -416,7 +416,8 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
   if (checked?.refusal) throw new Refusal(checked.refusal);
   if (where === 'here') { const iso = isolatedPlanReview(ad.wt, name); if (iso) throw new Refusal(`simple-change-only (retry-safe): --where here runs execution in this planner session, which only a simple change may do (work.handed-on, "A simple change in one session"), and the plan's review entry records an isolated review (${iso}). Take --where apart. Nothing was committed.`); }
   const go = () => {
-    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset});
+    const plan = where ? {kind: where, line: where === 'apart' ? 'apart, an executor session' : 'here, a simple change'} : settleRoute({doc, action, r, slug, target, change: name, me, find, repo: place.primary, ownerWords, reset,
+      ledgers: ds ? {'change-ledger': readFileOr(ledgerFile(ad.wt, name))} : null});
     const out = []; let made = null;
     // C7a D9: the plan's routes and `tasks done` strip trailing whitespace from the change's Markdown they commit, and report each file
     const stripped = ['change.propose', 'change.write'].includes(action) || (action === 'change.execute' && r.name === 'tasks done') ? stripFiles(pc.files, name) : [];
@@ -875,11 +876,13 @@ export function workerReturn({routeName, cwd, env, me, find, launch}) {
 const NOT_WIRED = new Set();
 // The route kind (Sb D1), before the commit. Returns {kind: 'end'|'not-built'|'here'|'return'|'fresh', line?, ...}; refuses
 // owner-words-needed when an effectively new correction's words do not name the older planner session. Writes nothing.
-export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null}) {
+// `ledgers`: texts that replace the committed ones, as review.dispose passes the worktree ledger so that the drafted disposition
+// being routed, not the last committed one, settles where the target action runs.
+export function settleRoute({doc, action, r, slug, target, change, me, find, repo, ownerWords = null, reset = null, ledgers = null}) {
   if (r.kind === 'end') return {kind: 'end'};
   if (!ACTIONS.includes(r.to) || NOT_WIRED.has(`${action}/${r.name}`)) return {kind: 'not-built'};
   const b = doc.actions.find(x => x.id === r.to), f = find(target);
-  const ctx = contextOf(b.fields.Context, contextLedgers(repo, {slug, change}), {action: r.to, leadsTo: x => routeLeadsTo('review.dispose', x),
+  const ctx = contextOf(b.fields.Context, {...contextLedgers(repo, {slug, change}), ...(ledgers ?? {})}, {action: r.to, leadsTo: x => routeLeadsTo('review.dispose', x),
     used: key => f.sessions.some(s => s.profile === 'planner' && s.freshFor === key)});
   const planners = f.sessions.filter(s => s.profile === 'planner' && s.label?.target === target);
   const closed = planners.filter(s => s.reference !== f.planner && s.reference !== me.reference);
