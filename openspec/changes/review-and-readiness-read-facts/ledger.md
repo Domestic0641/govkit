@@ -353,3 +353,105 @@ Limitations of this review.
    - Not verified: card weights after the edits (left to task 8.2).
    - Noted, not raised as a finding: the change's `model-roles.yaml` sets the planner role's default to Fable 5.2 low because the layer cannot remap the delivery key. Any kit-started planner for this change would start on that pair unless the caller names Opus 5.5 medium, which the design states only as prose.
    - Noted, not raised: the old `Planning only:` body patterns stay in the reader for older origins with no end condition, and `Proof after:` is a line whose only effect is a refusal, so check 4b rests on the plan review in practice. The owner approved both.
+
+---
+
+# 6 · review disposition · review.dispose / pending
+
+entry: 6
+kind: review disposition
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: review entry 5 lines 3 to 5 and 7 to 12; design decisions 3, 6, 7; tasks 3.1, 4.1, 6.1, 7.1, 8.2 to 8.4; drafts Edits 2, 5, 9; kit-breaking-defect-fixes ledger entry 71
+purpose: dispose of the plan review's findings
+authority: the Owner direction section of this entry
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: seven findings accepted: decision 3's test and decision 7's wording go to the owner at change.propose, five plan corrections follow; two summary lines rejected
+of: review 5 lines 3, 4, 5, 7, 8, 9, 10, 11, 12
+coverage: bounded
+reach: meaning
+round: 2
+
+## Lines
+
+of: review 5 line 3
+- **Source**: review.planning, solution-follows (isolated reviewer).
+- **Assessment**: a summary line; its content is lines 4 and 5.
+- **Disposition**: rejected as a duplicate of lines 4 and 5, which are disposed below.
+- **Class and reach**: not applicable.
+- **Affected surfaces and authority**: none.
+
+of: review 5 line 4
+- **Source**: review.planning, solution-follows (isolated reviewer).
+- **Assessment**: verified. Entry 71 of `openspec/changes/archive/2026-12-01-kit-breaking-defect-fixes/ledger.md` (route `findings`, the incident the follow-up names) has `### read-delivery`, `### review-delivery`, `### documents-match-plan` and `### outcome-evidenced` lines, the last three "pass (not assessed …)", and `reviewed commit: 4bb3564d4`. Decision 3's test, any line for a review step, accepts it, so the defect stays; task 3.1's cases would pass anyway. No structured fact tells entry 71 apart from a review with real findings except its words. The alternative the design rejected, the latest `review.delivery` entry with route `delivery passed`, rests on a fact the route writes; it never narrows a review, and its cost is a wider diff after a findings round (the corrected work is reviewed against the last passed delivery, or the plan commit, not against the review that found the defect).
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning (decision 3's stated test and its rejected alternative); change.propose asks the owner. Recommended realization: the correction baseline is the delivery commit reviewed by the latest `review.delivery` review entry with route `delivery passed`, else the first-delivery baseline; task 3.1 gets a case shaped like entry 71; Edit 9 follows.
+- **Affected surfaces and authority**: design decision 3; task 3.1; drafts Edit 9 (a), (b); `bin/lib/git-changes.mjs` `reviewBaseline`. Authority: the owner's approval of the corrected decision at change.propose.
+- **Sequence impact**: none; item 7's result ("the review baseline comes only from a review that assessed something") is met more strictly.
+
+of: review 5 line 5
+- **Source**: review.planning, solution-follows (isolated reviewer).
+- **Assessment**: verified. Design decision 7 says "This removes no owner stop", while sequence v9 item 7 had called a non-owner path an owner-stop removal and the owner then approved accepting a named replacement (design, Owner answers). The design misdescribes what the owner approved: after this change 6b no longer asks the owner for a named replacement. Separately, task 7.1 lets `` `a` → `b` `` pass when `b` was already a proof item of that task at the reviewed plan commit, a narrowing without the owner.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity for the design sentence (the owner's yes stands; the record of it is wrong), reaching the meaning's record at change.propose, shown to the owner there with the line-4 question; plan for task 7.1 and task 8.3 (a): `new` must not be among that task's proof items at the reviewed plan commit, with a case for the counterexample; 8.3 (a) quotes the owner's yes as the settlement of item 7's open question.
+- **Affected surfaces and authority**: design decision 7; tasks 7.1, 8.3. Authority: the owner's recorded yes (design, Owner answers).
+- **Sequence impact**: none.
+
+of: review 5 line 7
+- **Source**: review.planning, plan-faithful (isolated reviewer).
+- **Assessment**: a summary line; its content is lines 8 to 12.
+- **Disposition**: rejected as a duplicate of lines 8 to 12.
+- **Class and reach**: not applicable.
+- **Affected surfaces and authority**: none.
+
+of: review 5 line 8
+- **Source**: review.planning, plan-faithful (isolated reviewer).
+- **Assessment**: verified from the reviewer's code citations: a `Review pair:` one level above the role's is refused `escalation-not-approved`, and `reviewer-dispatch` has no way to pass the owner's escalation words, so the follow-up's own case would stop.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: `reviewer-dispatch` takes `--escalation-approval "<owner's words>"` and passes it to the start; task 6.1 adds a session group 26 case refused without it and started with it; Edit 10 names the option in one clause.
+- **Affected surfaces and authority**: task 6.1; drafts Edit 10; `bin/reviewer-dispatch.mjs`. Authority: decision 6 as approved (the owner's escalation yes stays required).
+
+of: review 5 line 9
+- **Source**: review.planning, plan-faithful (isolated reviewer).
+- **Assessment**: verified: "up to the next `.`" contradicts case (a), and `fieldAfter` matches the label anywhere in the line, including this plan's own tasks.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization as the reviewer's remedy: the value runs to the next field label or the line's end, trailing period trimmed; the label counts only at a field boundary; a case where a task quotes `Proof after:` in backticks stays ready.
+- **Affected surfaces and authority**: task 4.1. Authority: decision 4 as approved.
+
+of: review 5 line 10
+- **Source**: review.planning, plan-faithful (isolated reviewer).
+- **Assessment**: verified against `docs/testing.md` "Limits": a group over budget within its timeout is reported, not failed; the budget paragraph undercounts `execute` runs.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: 8.4 passes with no failure and lists any group reported over budget in the evidence entry, raising no limit; the budget paragraph counts four `execute` runs and corrects the total.
+- **Affected surfaces and authority**: tasks.md run budget paragraph and task 8.4. Authority: the test-run budget.
+
+of: review 5 line 11
+- **Source**: the owner's criteria (change ledger entry 3, Owner direction), checked by the isolated reviewer.
+- **Assessment**: Edit 2 (b) restates the form Edit 5 owns; Edit 9 (b) states its condition twice.
+- **Disposition**: accepted; the reviewer's rewritten After texts are applied, Edit 9 (b) adjusted to line 4's outcome; task 8.2's `Replaced proof:` count becomes at least 1.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: drafts Edits 2 (b), 9 (b); task 8.2. Authority: the owner's direction of entry 3.
+
+of: review 5 line 12
+- **Source**: review.planning, plan-faithful (isolated reviewer).
+- **Assessment**: Edit 5's last clause gives review.dispose's text a duty of the plan review that `done-items-reached` (c) already carries.
+- **Disposition**: accepted; Edit 5 ends at the named form.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: drafts Edit 5. Authority: the owner's direction of entry 3 (one owner).
+
+## Owner direction
+none
+
+## Route
+revise meaning, to change.propose, the earliest layer (line 4 changes decision 3's test; line 5's design sentence is corrected there with it). Coverage bounded. No execution is live. Lines 5 (task part), 8 to 12 then reach change.write through the ordinary route, with the meaning's approval; the plan review that follows rechecks them at bounded coverage.
+
+## Limitations
+The reviewer's code citations for line 8 (`session.mjs:281`, `session-ops.mjs`) were taken as given and not re-read here; task 6.1's new case proves them.
+
+## Execution stop
+
+this session's own unit rank was executing here at a04bbd0c9: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
