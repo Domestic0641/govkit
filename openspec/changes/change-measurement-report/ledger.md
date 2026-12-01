@@ -179,7 +179,7 @@ summary: three lines accepted as plan fidelity corrections; correct plan, bounde
 of: review 3 lines 4, 5, 6
 reach: plan
 coverage: bounded
-round: 2 of the current count; stopped at the limit: no
+round: 1 of the current count; stopped at the limit: no
 
 ## Round
 Round 1 of the count opened by the first plan review (entry 3). The limit was not reached; no owner stop.
@@ -990,3 +990,57 @@ blocked: held until the kit-fix change of idea unit-guard-scope is integrated; t
 
 ## Limitations
 Other callers of findSessions that may share the assumption were not checked; that is the kit-fix's.
+
+---
+
+# 22 · review disposition · review.dispose / resume
+
+entry: 22
+kind: review disposition
+record: change-ledger
+change: change-measurement-report
+action: review.dispose
+route: resume
+date: 2026-12-01
+session: b926ce39-96d4-4e3d-bb4c-4f3e38d0d10d
+source: blocker entry 20 (and 18, 19); disposition 21; main at 76d5e8864 with change execution-guards-own-workers (merge 3d302674b)
+purpose: lift the hold now the kit fix is integrated, and resume tasks done
+authority: owner: "Yes", "Yes agree , and also flag the round limit issue as well as a follow up"
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: kit fix integrated on main; blocker 20 resolved; resume change.execute for tasks done
+of: blocker 20
+reach: none
+coverage: bounded
+round: 1 of the current count; stopped at the limit: no
+
+## Round
+new count: answer "Yes agree , and also flag the round limit issue as well as a follow up" (the owner's message in this session answering the round-limit stop and the follow-up question)
+Round 1 of a new count, opened by the owner's answer as review.correction-routing provides. The kit had counted this as round 3 and refused (follow-up 2026-12-01-round-limit-misfires-again). This disposition routes no correction.
+
+## Lines
+
+### The hold for the kit fix is lifted
+of: blocker 20
+- **Source**: review.dispose, disposition 21: held until the kit fix of idea unit-guard-scope is integrated.
+- **Assessment**: Verified. Change execution-guards-own-workers is archived and merged into main (3d302674b; main and origin/main at 76d5e8864). The governing kit (`./osgk`, the primary checkout on main) now carries `ownSessions` in `lib/execute.mjs`, applied by unitFileMissing, unitTakenCheck, the --done unit check, executionBlock and execution-stop, and `routeCommits` keeps only this change's own route commits. On main, check-session and check-actions report 0 problems, and all 20 check-execute groups pass, group 19 (own workers only) and group 20 (own route commits) included. The run exceeded check-execute's 60 s limit at 60.1 s under load. `git merge-tree` shows main merging into change/change-measurement-report with no conflict. Nothing in this change's plan, delivery or evidence changes.
+- **Disposition**: accepted: the blocker's condition is met.
+- **Class and reach**: none; resume the raising action, change.execute, at are-the-tasks-done.
+- **Affected surfaces and authority**: none; the owner's "Yes" to resuming.
+- **Sequence impact**: none.
+
+### A correction to entry 4's header
+of: disposition 21 (its drafting)
+- **Source**: this session's edit while drafting entry 21.
+- **Assessment**: That edit also changed committed entry 4's `round:` line from 1 to 2 by mistake. The ledger in this commit restores entry 4 to its committed text.
+- **Disposition**: accepted as a local correction.
+- **Class and reach**: fidelity; none.
+- **Affected surfaces and authority**: ledger.md entry 4, restored to its committed text; none needed.
+
+## Owner direction
+"Yes agree , and also flag the round limit issue as well as a follow up" (the owner's answer to the round-limit stop: continue; and the follow-up destinations). "Yes" (the owner's answer in this session to: may I re-label this session as the change's planner, take the update from main and run `tasks done` again; and may I note three kit follow-ups).
+
+## Route
+resume → change.execute, the action that raised blocker 18, for `tasks done`. Coverage bounded. No live execution was stopped: executor f72550f9 is idle and holds the delivery. The default-branch merge is left to change.complete's integration, because the governing kit already applies the fix and the merge has no conflict. No other open lines.
+
+## Limitations
+The fix's real-use pass (its success measure 1) is shown only when `tasks done` runs here. The merged change's process issues are noted as kit follow-ups and are not assessed here.
