@@ -757,3 +757,45 @@ of: change › design at 71c792956
 
 ## Limitations
 The merge was checked with `git merge-tree` only; task 0.1 performs it. Execute-now-or-hold is not judged while a line is open.
+
+---
+
+# 14 · review disposition · review.dispose / pending
+
+entry: 14
+kind: review disposition
+record: change-ledger
+change: fast-state-commands
+action: review.dispose
+route: correct plan
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 13 line 5; tasks.md task 0.1 at 399d0b2ac; session.mjs and lib/cleanup-list.mjs on main
+purpose: Dispose review 13's one open line before execution
+authority: the Owner direction section of this entry
+base: 8d0d659c1ba3a836c8fae109c435cfdfb013a516
+summary: Accepted: task 0.1 names readSession's real file and splits its proof grep; plan correction at change.write, bounded
+of: review 13 line 5
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Task 0.1 places readSession in the wrong file
+of: review 13 line 5
+- **Source**: review.planning, step plan-faithful (review 13).
+- **Assessment**: Verified: `export function readSession` is at `.openspec-kit/bin/session.mjs:32` on main and at 3e26b63ff; `lib/cleanup-list.mjs:11` imports it from `../session.mjs`; `lib/session-adapter.mjs` has `placeIndex` (99) and `findSessionFile` (121) but no `readSession`. Task 0.1's proof grep therefore prints two lines, and its own instruction sends the executor to the blocked route. The fix changes only where task 0.1 looks: the signature it checks, `(ref, …, env, opts)`, holds, and task 3.1's call is unaffected. No requirement, behaviour, design decision, envelope or proof obligation changes; the check is kept, pointed at the right file.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: in task 0.1 say `cleanupList` calls `readSession` from `session.mjs` (imported by `lib/cleanup-list.mjs` from `../session.mjs`); replace the proof grep with `grep -n "function placeIndex\|function findSessionFile" .openspec-kit/bin/lib/session-adapter.mjs` printing two lines and `grep -n "export function readSession" .openspec-kit/bin/session.mjs` printing one.
+- **Affected surfaces and authority**: `openspec/changes/fast-state-commands/tasks.md` task 0.1 only. Authority: the meaning approved at 71c792956, within which this plan correction stays.
+- **Sequence impact**: none.
+
+## Owner direction
+"yes" (the owner's answer to "Start Fast state commands now?" in this planner session): to start this change now. No direction about this line.
+
+## Route
+correct plan → change.write: the line changes the plan only, and the meaning holds. Coverage bounded. No live execution (0 of 14 tasks ticked; no executor). After change.write, review.planning rechecks in context and, with no line open, takes plan passed. No other open lines.
+
+## Limitations
+none.
