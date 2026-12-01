@@ -1490,3 +1490,58 @@ discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 this session's own unit prioritise was executing here at 058f65a93: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 31 · review · change.write / pending
+
+entry: 31
+kind: review
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: change.write
+route: plan written
+date: 2026-12-01
+session: 9a94f546-afd6-48fd-9f37-1f98b58a1d8f
+source: disposition 30; tasks.md; design and proposal at 0ace017dd
+purpose: carry disposition 30's accepted corrections into the plan
+authority: none needed
+base: 879e3f4ccd482d5fd93f14bbfb69cee463f04b1f
+summary: plan corrected for disposition 30: group 9 adds six tasks; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v3
+
+## Coverage and rigor
+Bounded: only disposition 30's accepted lines change the plan. Focused, as before. Round 2 of the count the governing kit reads (round 1 of the delivery count under rule review.correction-routing).
+reviewed commit: 0ace017dd25a54746498bb051ed05b179d86cbb5
+
+## Isolation
+none (self-check).
+
+## Lines
+### review-plan-fidelity · group 9 against disposition 30
+of: change › tasks v3
+- **Step and product**: review-plan-fidelity, tasks.md group 9 at 0ace017dd plus this edit.
+- **Reference**: disposition 30 lines 1-3, design decisions 2-4, tasks 1.2, 2.2-2.4, 3.1, 4.1, 8.4.
+- **Result**: pass.
+  - Ticked tasks are left unedited; each accepted item has its own new task with a proof: trial merge 9.1; follow-up drafts 9.2; waiver 9.3; background failures 9.4 (this also makes Edits 3 and 4 true); count anchor 9.5; task 8.4 evidence 9.6.
+  - The rejected removal of the old `new count:` variant has no task.
+  - No reviewed proof was removed.
+  - The done items are unchanged.
+
+### meaning-still-holds · design and proposal
+of: change › tasks v3
+- **Step and product**: meaning-still-holds.
+- **Reference**: proposal and design at 0ace017dd.
+- **Result**: pass. Every correction restores the approved decisions, and nothing new is decided.
+
+### Incoming item · disposition 30
+of: review 29 lines 1-3; disposition 30
+- **Result**: applied. The plan items are applied here as tasks 9.1 and 9.4. The delivery items are written as tasks 9.2, 9.3, 9.5 and 9.6 for change.execute. The proposal fix was applied at change.propose (0ace017dd). The sequence wording is a follow-up.
+
+## Limitations
+The new tasks' commands were not run here; execution proves them.
