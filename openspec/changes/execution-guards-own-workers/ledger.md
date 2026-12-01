@@ -1116,3 +1116,48 @@ Group 26 was not yet rerun against main; the cause rests on the worker's reading
 
 ## Verification
 not verified: blocked at completion.
+
+---
+
+# 24 · review disposition · review.dispose / pending
+
+entry: 24
+kind: review disposition
+record: change-ledger
+change: execution-guards-own-workers
+action: review.dispose
+route: rework
+date: 2026-12-01
+session: dfd97211-3e1f-45aa-8203-cdf04cbdda27
+source: blocker entry 23; check-session.mjs dispatchRepo; git-changes.mjs
+purpose: dispose the pre-integration failure
+authority: owner: "Yes to all but let me know if indeodnent review is needed"
+base: 3d8dc196147343bbb09d2ad2d394e0d3ad9466c8
+summary: accepted: fixture lacks Osgk-Target; rework the delivery here
+of: blocker 23
+reach: delivery
+coverage: bounded
+round: 3 of the current count; stopped at the limit: yes
+
+## Round
+The owner continued the count past the limit: "This is another defect . 12 characters is random . Continue" (--continue).
+Round 3 by the route's count (entries 8, 15, 24); the rule text says entry 21 opened a new count, the tool does not. Limit reached: stopped for the owner, who said "Yes to all but let me know if indeodnent review is needed" and, after the kit's round-limit refusal, "This is another defect . 12 characters is random . Continue".
+
+## Lines
+### Blocker 23 · pre-integration check fails in check-session group 26
+of: blocker 23
+- **Source**: change.complete, step ready-to-archive, completion worker 05dee7a7.
+- **Assessment**: Verified: `dispatchRepo` in `.openspec-kit/bin/check-session.mjs` writes the `plan written`, `plan passed` and `tasks done` commits (lines 1106, 1111, 1112) with `Osgk-From` and `Osgk-Route` but no `Osgk-Target`; task 4.1's `routeCommits` now keeps only commits whose `Osgk-Target` is `change/<name>`, as design decision 5 requires, so the dispatch finds no plan commit. Real route commits always carry the trailer (every commit on this branch does), so the product behaviour is right and the fixture is stale. The tests entry (entry 20) skipped check-session though `routeCommits` is shared with reviewer dispatch: a proof gap, now to be closed.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute. Realization: add `Osgk-Target: change/${name}` to the three fixture commits; rerun check-session, check-execute, check-framework and check-actions; record a new tests entry; `tasks done`.
+- **Affected surfaces and authority**: `.openspec-kit/bin/check-session.mjs` (fixture only); the approval at 3945606d4 and task 4.1, which already requires every caller of `routeCommits` to work.
+- **Sequence impact**: none.
+
+## Owner direction
+"Yes to all but let me know if indeodnent review is needed" (answer to: continue another correction round; the same fixture fix on main under DIRECT; note the follow-up). Only the first part bears on this change.
+
+## Route
+rework, here: a simple change in its planner session. Coverage bounded. No live execution. No other open lines. The same fixture fix is needed on main, where 656a14463 carried the filter; that is outside this change and needs the owner's DIRECT approval.
+
+## Limitations
+Group 26 was not rerun before this disposition; the rework's run will confirm the cause.
