@@ -2154,3 +2154,85 @@ rework, apart, to change.execute; then a bounded in-context review.delivery, the
 
 ## Limitations
 The merged-tree failure is taken from the worker's report; not rerun here.
+
+---
+
+# 44 · evidence · change.execute / tasks done
+
+entry: 44
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 384804f9-a97e-44c3-a8ae-7d026c45fb3d
+source: review disposition entry 43 (blocker 42); main at 4f84a5a1f merged into the branch
+purpose: rework of task 4.2's budgets: main's check-measure units measure:1-5 had none, so the merged tree's full check refused to run
+authority: owner: "Yes Appprve and record the follow up" and "Continue with the fix" (entry 43)
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: task 4.2 reworked: budgets for measure:1-5 added; full check passes on the merged tree
+task: 4.2
+outcome: done
+
+## Number
+none
+
+## Claim
+After merging main, every check unit has a budget, and the full check passes on the merged tree. The routed line from entry 36 (a missing full-run budget) was already applied by entries 37-39 and is unchanged: `check-all.mjs` still fails without a numeric `run`, and `raisedCheckLimits` still reports a removed `run`.
+
+## Command or observation
+`git merge main` (a merge, no rebase; no conflicts). `node .openspec-kit/bin/check-measure.mjs <n>` once for each of groups 1 to 5 (0.15 s to 0.31 s each; group 5 took 3.5 s). Budgets for `measure:1` to `measure:5` added to `.openspec-kit/bin/check-limits.json`, rounded up to the next 5 s as task 4.2 sets (measure:5 given 10 s after the full run showed 5.7 s under load 2.79). `node .openspec-kit/bin/check-all.mjs`.
+
+## Result
+Passed. The full run finished with "total 351.6 s on 4 cores at load 2.79, no failures", inside the 360 s `run` budget; measure:1 to measure:5 all ok (7.5 s for the checker). Several units were reported over budget (report-only, none over twice its budget), mostly by under 1 s on a loaded host; no budget was raised for them. Supported within tested conditions.
+
+## Path or commit
+`.openspec-kit/bin/check-limits.json` (five entries added). The merge commit is the branch's own. `check-map.json` was not changed: its map does not name the new measure files, and an unmapped file makes `--changed` run every checker, which is the safe fallback.
+
+## Limitation
+One full run on a loaded host; the 360 s run budget has about 8 s of margin there. The new measure files are not in `check-map.json`, so `--changed` runs everything for them until the map is extended.
+
+## Verification
+pass: the result matches the realization written in entry 43, and the full check no longer stops at "5 unit(s) have no budget".
+
+---
+
+# 45 · evidence · change.execute / tasks done
+
+entry: 45
+kind: evidence
+record: change-ledger
+change: kit-checks-within-limits
+action: change.execute
+route: tasks done
+date: 2026-12-01
+session: 384804f9-a97e-44c3-a8ae-7d026c45fb3d
+source: the staged delivery (check-limits.json) on the branch merged with main
+purpose: the tests run before the delivery commit
+authority: owner: "Continue with the fix" (entry 43)
+base: e14f567d3c7657f7f0774fa54dad80b3d018be72
+summary: tests before the commit: full check, unit tests and static check pass
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The delivery (five budget entries) leaves the kit's checks and static rules passing on the branch merged with main.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs`; `node --test tests/test-rules.test.mjs`; `node scripts/test-rules.mjs --check`.
+
+## Result
+Passed. check-all: "total 351.6 s on 4 cores at load 2.79, no failures". `node --test`: 31 pass, 0 fail. Static check: "test-rules: static check passed". The project's full declared pre-integration check was not run here; change.complete runs it.
+
+## Path or commit
+none beyond the edit named in entry 44.
+
+## Limitation
+The check-all run was one pass on a loaded host.
+
+## Verification
+pass: each command exited 0 on the staged delivery.
