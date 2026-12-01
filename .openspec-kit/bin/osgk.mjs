@@ -23,6 +23,7 @@ export const COMMANDS = {
   'ledger-query': ['ledger-query.mjs', [], 'answer a query from a target\'s ledger'],
   'chain-reader': ['chain-reader.mjs', [], 'read a target\'s chain of records'],
   'idea-state': ['idea-state.mjs', [], 'the state of an idea'],
+  'measure': ['measure.mjs', [], 'where a change\'s or an idea\'s time, tokens, estimated cost and owner involvement went; read-only'],
   'active-changes': ['active-changes.mjs', [], 'list the active changes with their files at the tip'],
   'active-change-paths': ['active-change-paths.mjs', [], 'the paths each active change changes or may change, and those shared'],
   'openspec-show': ['openspec-show.mjs', [], 'openspec show <name> --json, with the CLI version'],
