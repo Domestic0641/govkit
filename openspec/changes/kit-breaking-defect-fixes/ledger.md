@@ -4480,3 +4480,144 @@ review-delivery · documents-match-plan · outcome-evidenced — **limitations o
    - `model-roles.yaml` and the design's Execution direction change were read and match the owner's quoted words; whether the harness ran this review on the named pair is not visible from here.
 
 The reviewer could not run commands; every pass above is an evidence entry's claim read against the files.
+
+---
+
+# 78 · review disposition · review.dispose / pending
+
+entry: 78
+kind: review disposition
+record: change-ledger
+change: kit-breaking-defect-fixes
+action: review.dispose
+route: revise meaning
+date: 2026-12-01
+session: e7f668b5-1d01-4898-9588-5804a437d1c9
+source: review 77 lines 1 to 11; framework.md, docs/card-weight.md, lib/dispatch.mjs, reviewer-dispatch.mjs, record.mjs, action.mjs, lib/session-adapter.mjs, templates/examples at cd047eb50
+purpose: dispose of the isolated Fable-low delivery review's eleven open lines
+authority: owner: "actually, send to fable low once execution is done for the change review."; to the review at effectively new coverage: "Yes to all"
+base: ddac843c531cf634db4858976f7228afead3fd5a
+summary: 11 lines: 9 accepted, 2 narrowed; the card limit raise needs the owner's decision and the design's effectively-new sentence is wrong (fidelity), so it goes to change.propose; delivery fixes ride along to the plan; revise meaning
+of: review 77 lines 1 to 11
+reach: meaning
+coverage: bounded
+round: 2 of the current count; stopped at the limit: no
+
+## Round
+Round 2 of the count that entry 72 opened. This is the figure the governing kit on `main` computes: its route refused round 1 (`round-mismatch`). That kit does not count the owner's "Yes to all" as a reset. This change resets the count at any owner turn and has the route write the round, so the agent no longer types it. The limit was not reached.
+
+## Lines
+### line 1 · the delivery against the plan
+of: review 77 line 1
+- **Source**: the isolated reviewer (Fable 5.2 low), review 77.
+- **Assessment**: this line sums up lines 2 to 9. Its own reading (removed names gone, required cases present, the round rule matches the code) holds.
+- **Disposition**: accepted, as the sum of the lines below.
+- **Class and reach**: as for each line below.
+- **Affected surfaces and authority**: as below.
+- **Sequence impact**: none.
+
+### line 2 · Edit 12 wording and evidence entry 68
+of: review 77 line 2
+- **Source**: reviewer.
+- **Assessment**: confirmed. `framework.md:3187` says "never what they wrote". Edit 12 and the task's proof say "never what the owner wrote", which matches 0 times. Entry 68 says each phrase prints 1, and that is false. The executor shortened the text to keep cards under their byte limits. The shorter text means the same thing. Restoring the draft would make the byte-limit problem in line 3 worse.
+- **Disposition**: narrowed. Keep the shorter wording (the meaning is unchanged). Change Edit 12 and Edit 7 (a) in the drafts to the wording as applied. Correct task 12.6's proof strings. Record the change from the draft in a new evidence entry that reruns the proof. Do not restore the draft text.
+- **Class and reach**: fidelity; plan (drafts, task proof); delivery (evidence).
+- **Affected surfaces and authority**: drafts/framework-edits.md Edits 7 (a) and 12, tasks.md 12.6, a new evidence entry. The approved meaning covers it.
+- **Sequence impact**: none.
+
+### line 3 · card byte limits raised without the owner
+of: review 77 line 3
+- **Source**: reviewer.
+- **Assessment**: confirmed. `docs/card-weight.md` changes "only through a governed change that the owner approves". The file is not in the design's list of files the change may edit, and the owner was not asked. The three new sentences (one in `owner.authority`, one in `docs.one-owner`) put `idea.intent` 133 bytes over its limit, `idea.propose-sequence` 127 over and `change.write` 62 over.
+- **Disposition**: accepted. Only the owner can decide this. The options are: (a) approve the three raised limits (41,000, 44,000 and 77,000 bytes), or (b) keep the old limits and shorten the text until the cards fit. On (a), the design adds the file to its list with the owner's words, and the sentence that calls the raise a proposal is removed. On (b), the limits go back and the wording is shortened again.
+- **Class and reach**: substance; meaning (the change's scope and a project budget); change.propose asks the owner.
+- **Affected surfaces and authority**: design.md (files it may change; owner answers), docs/card-weight.md, and on (b) framework.md. Authority: the owner's answer at change.propose.
+- **Sequence impact**: none.
+
+### line 4 · the changed-files run is not a pass
+of: review 77 line 4
+- **Source**: reviewer.
+- **Assessment**: confirmed. Entries 69 and 76 show `complete` unit 27 over its 40 s limit (41.9 s and 42.9 s). It passed only when run alone. A run that only partly passed counts as skipped (`evidence.skipped-checks`), so the Verification `pass` in entries 69, 70 and 76 is not supported.
+- **Disposition**: accepted. The plan adds a task: find out why unit 27 is slow and make it fit its limit in a `--changed` run. Then record one whole `--changed` run that passes, in a new tests entry that replaces 69, 70 and 76 as the proof for 8.2 and 12.7. Raise the limit only through the route the testing rules allow, with the reason. Rerunning just to get a pass is not allowed.
+- **Class and reach**: substance within the plan; plan, then delivery.
+- **Affected surfaces and authority**: check-complete.mjs unit 27 (or check-limits.json with a stated reason), tasks.md, a new evidence entry. The approved meaning covers it (task 8.2's proof is unchanged).
+- **Sequence impact**: none.
+
+### line 5 · record-header writes the commit lines only with a body
+of: review 77 line 5
+- **Source**: reviewer.
+- **Assessment**: confirmed in `record.mjs:141-148`. It fails closed, so no gate is weakened. But the helper text says the command writes the lines, and it says nothing when it doesn't. That goes against "nothing the kit computes is written by an agent", because an agent reading the refusal would type the lines in.
+- **Disposition**: accepted. When `record-header` writes a review entry and does not write the two lines, it prints one line saying how to get them. The helper text states when the lines are written.
+- **Class and reach**: substance within decision 1; plan, then delivery.
+- **Affected surfaces and authority**: record.mjs, framework.md command `record-header` (in place, no new rule), a check case. The approved meaning covers it.
+- **Sequence impact**: none.
+
+### line 6 · an in-context request sets isolating reasons aside without a record
+of: review 77 line 6
+- **Source**: reviewer.
+- **Assessment**: confirmed. The behaviour itself (the owner's in-context request wins) was approved and is tested. The defect is that the output says "no isolating reason holds" when one did, and the review entry gets no record of it.
+- **Disposition**: accepted. With `--owner-request in-context`, the dispatch prints the reasons it set aside and writes the same line into the review entry's Isolation section. The command writes this, not the agent.
+- **Class and reach**: substance within decision 1; plan, then delivery.
+- **Affected surfaces and authority**: lib/dispatch.mjs, reviewer-dispatch.mjs, check-session.mjs case (b). The approved meaning covers it.
+- **Sequence impact**: none.
+
+### line 7 · selected and requested pair from one value
+of: review 77 line 7
+- **Source**: reviewer.
+- **Assessment**: confirmed at `reviewer-dispatch.mjs:132-133`. Both lines come from `rec.pair`, so they cannot differ. Whether the host still reports a pair after the session is closed was not established.
+- **Disposition**: accepted. Write one line, "selected and requested pair", because the dispatch has only one value. Read the reported pair before the session closes.
+- **Class and reach**: substance within decision 1 (records hold); plan, then delivery.
+- **Affected surfaces and authority**: reviewer-dispatch.mjs, its check case. The approved meaning covers it.
+- **Sequence impact**: none.
+
+### line 8 · the idea dispose route prints no round line
+of: review 77 line 8
+- **Source**: reviewer.
+- **Assessment**: confirmed. Task 12.3 says both routes print the line, and entry 65 noted the gap only as a limitation.
+- **Disposition**: accepted. The idea route prints the round line, with a check case.
+- **Class and reach**: delivery against the plan as written; plan (a task to carry it), then delivery.
+- **Affected surfaces and authority**: action.mjs idea dispose route, check-session or check-actions. Covered by the approved plan.
+- **Sequence impact**: none.
+
+### line 9 · the effectively-new reason keyed on the commit route
+of: review 77 line 9
+- **Source**: reviewer.
+- **Assessment**: one part is confirmed and one is not. Confirmed: the design says only the owner's yes at `change.propose` produces a meaning commit, but entries 56, 60 and 73 are meaning commits from fidelity fixes with no new approval. So the reason can hold without the owner's yes. In that case it adds an isolated review, which is the safe direction. Not confirmed: the claim that the reason misses an owner-approved correction routed `correct plan`. `review.correction-routing` sends every correction the owner must approve to the proposing action (`change.propose`), and that action makes a meaning commit. So that case still produces one.
+- **Disposition**: narrowed to fidelity. Correct the design's sentence so it says the reason holds after a meaning commit that follows an effectively-new disposition, which can also come from a fidelity fix and then only adds isolation. Keep the code as it is. The "missed review" part is rejected for the reason above.
+- **Class and reach**: fidelity; meaning (design decision 1 text); change.propose.
+- **Affected surfaces and authority**: design.md decision 1. The approved meaning is unchanged, so no new approval is needed (as in dispositions 55, 59 and 72).
+- **Sequence impact**: none.
+
+### line 10 · the delivered documents
+of: review 77 line 10
+- **Source**: reviewer.
+- **Assessment**: confirmed. The worked examples still have an agent writing a round in a review entry (`change-ledger-run.md:54` and `:324`, `examples/idea-ledger/review.md:25`, `idea-ledger-run.md:32`, `correction-run.md:158`), and `timeline.md:38` mentions "the round count". The comment at `action.mjs:376` still names `reach-mismatch`. The other parts are lines 2, 3 and 5.
+- **Disposition**: accepted. Extend Edit 17 to remove the round sentences from those examples and fix the timeline line. Correct the comment.
+- **Class and reach**: substance within the plan (an omission in Edit 17); plan, then delivery.
+- **Affected surfaces and authority**: drafts Edit 17, .openspec-kit/templates/examples/ (five files and timeline.md), action.mjs comment. The approved meaning covers it.
+- **Sequence impact**: none.
+
+### line 11 · done items 3, 5 and 6
+of: review 77 line 11
+- **Source**: reviewer.
+- **Assessment**: the parts that depend on lines 3, 4 and 6 are settled there. Confirmed separately: `ownerTurnsSince` takes `self` from `PI_SESSION_FILE` (`session-adapter.mjs:17`). `docs/test-environment.md` records that under Paseo this can name an older session, and that the adapter is meant to read the calling session only from `PASEO_AGENT_ID`. That is a real way for the count to read the wrong session's owner turns. Whether an injected harness message counts as an owner turn depends on `isOwnerText`. That limitation is already known and not established here. The rest of the line is for later steps: task 8.4's 11.6 s against 10 s, and the real-use scenario, are for the owner at acceptance. The `settleRoute` and `approvalWords` effects go to item 4 under the design's scope split. Entry 71's "pass (not assessed)" is replaced by this review. The unconfirmed `dispatch-round-guard-owner-words` follow-up is settled at completion.
+- **Disposition**: narrowed. Under Paseo, `ownerTurnsSince` finds its own session through `PASEO_AGENT_ID` and not `PI_SESSION_FILE`, with a check case. The injected-message question stays a stated limitation for acceptance. Nothing else in this line is a correction now.
+- **Class and reach**: substance within decision 1; plan, then delivery.
+- **Affected surfaces and authority**: lib/session-adapter.mjs or lib/ledger.mjs (`self`), check-session.mjs group 33. The approved meaning covers it.
+- **Sequence impact**: none.
+
+## Owner direction
+None yet. Line 3 needs the owner's decision: approve the three raised card limits, or keep the old limits and shorten the wording. `change.propose` asks it.
+
+## Route
+revise meaning → change.propose. That is the earliest layer reached: line 3 changes the files the change may edit and needs the owner, and line 9 corrects the design's text. Lines 2, 4, 5, 6, 7, 8, 10 and 11 are plan corrections that go with it to change.write. Then the plan gets a bounded in-context recheck, execution runs, and `review.delivery` reviews the fixes in context. Coverage bounded: only the surfaces named above change. No execution is running: executor 16512d4e has returned.
+
+## Limitations
+The planner read the code and files the lines name at cd047eb50 and ran no checks. Line 4's cause (load, or this change's own background check) is not diagnosed here. Line 7's question about reading a closed session's pair is left to the fix.
+
+## Execution stop
+
+execution stopped at 9f3067dce (execution-stop at entry 78); stopped units: none; sessions closed: 16512d4e-f9fc-4d0f-ae70-e01b912f0b63 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
