@@ -1,6 +1,6 @@
 // osgk cleanup list (C6 design D5): the read-only inventory of leftovers that `sessions.cleanup` lists for the owner. It
 // composes branch-cleanup's inventory, the open sessions of closed targets with the finished target's planner, the orphaned
-// follow-ups and the proposed ideas whose origin closed. Each item: what it is, why it looks finished, one recommendation and
+// follow-ups, the proposed ideas whose origin closed, and the closed sessions whose process still runs. Each item: what it is, why it looks finished, one recommendation and
 // the exact command that applies a yes. It changes no ref, file or session. Node built-ins only.
 import {existsSync, realpathSync} from 'node:fs';
 import {homedir} from 'node:os';
@@ -9,7 +9,7 @@ import {listFollowUps} from './follow-ups.mjs';
 import {loadChanges, resolveTarget, ideasRead} from './state.mjs';
 import {git} from './git-store.mjs';
 import {readSession} from '../session.mjs';
-import {hostOpen, hostByTarget, askedOwner, withPaseoCache} from './session-adapter.mjs';
+import {hostOpen, hostByTarget, askedOwner, withPaseoCache, archivedRunning} from './session-adapter.mjs';
 
 export const SCHEMA = 'osgk-cleanup-list/v1';
 const realOf = p => { try { return realpathSync(p); } catch { return p; } };
@@ -19,7 +19,7 @@ const q = s => `"${String(s).replace(/"/g, '\\"')}"`;
 // opts: {repo, for: <change name> | null, open (() -> the open sessions [{reference, state, profile, label, name}]), env}
 // The whole listing runs inside the per-command Paseo cache (it changes nothing), so each read-only Paseo call is made once.
 export const cleanupList = args => withPaseoCache(() => cleanupListRead(args));
-function cleanupListRead({repo, for: name = null, open = null, env = process.env}) {
+function cleanupListRead({repo, for: name = null, open = null, env = process.env, procRoot = '/proc'}) {
   const items = [], primary = worktrees(git(repo, ['rev-parse', '--show-toplevel']).trim())[0].path;
   const inv = cleanupBranches({repo: primary, dryRun: true, sessions: {inPlace: () => [], close: () => ({result: 'refused'})}, env});
   const own = name ? `change/${name}` : null, ro = inv.defaultBranch ? {defaultRef: `refs/heads/${inv.defaultBranch}`} : {};
@@ -69,6 +69,8 @@ function cleanupListRead({repo, for: name = null, open = null, env = process.env
     const closed = kind === 'change' ? ['archived', 'withdrawn'].includes(t.state) : t.closing === true;
     if (closed) items.push({kind: 'proposed idea', what: `proposed idea ${x.for.replace(/^new idea: /, '')} (follow-up ${x.id})`, why: `its origin ${x.origin} has closed and nothing took it up`, recommendation: 'drop it, or keep it for a new idea', command: `osgk follow-up drop ${x.id} --owner "<words>"`});
   }
+  // 5. closed sessions whose process still runs (the adapter finds them): listed, never signalled
+  items.push(...archivedRunning(procRoot, env));
   return {schema: SCHEMA, for: name, defaultBranch: inv.defaultBranch, items, note: 'read-only: nothing was changed; each item is removed only on your answer naming it'};
 }
 // The list is the kit's question for each branch and session it names (owner-stops-by-turn, decision 1): the ask is noted for the

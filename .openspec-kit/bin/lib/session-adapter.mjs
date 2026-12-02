@@ -438,8 +438,44 @@ export function ownerTurnAfterAsk({me, key, env = process.env}) {
   return {pass, readable: r.readable, asked, looked: r.looked};
 }
 
+// Whether Paseo's agent record of a session (`<paseo home>/agents/*/<reference>.json`) says it is archived. Reads files only:
+// `paseo logs` and `paseo send` start an archived agent's process again (Paseo 0.11.2), so the kit never calls them for one.
+export function isClosed(reference, env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents');
+  try {
+    for (const folder of readdirSync(root, {withFileTypes: true})) {
+      if (!folder.isDirectory()) continue;
+      try { const a = JSON.parse(readFileSync(join(root, folder.name, `${reference}.json`), 'utf8')); if (a.id === reference) return a.archivedAt != null; } catch {}
+    }
+  } catch {}
+  return false;
+}
+// The processes under procRoot whose environment names an archived agent of Paseo's agent records (<paseo home>/agents/*/<id>.json).
+// A process that cannot be read is skipped. Reads files only.
+export function archivedRunning(procRoot = '/proc', env = process.env) {
+  const root = join(env.PASEO_HOME || join(env.HOME || homedir(), '.paseo'), 'agents'), archived = new Map(), items = [];
+  try {
+    for (const d of readdirSync(root, {withFileTypes: true})) {
+      if (!d.isDirectory()) continue;
+      let files = []; try { files = readdirSync(join(root, d.name)).filter(f => f.endsWith('.json')); } catch { continue; }
+      for (const f of files) { try { const a = JSON.parse(readFileSync(join(root, d.name, f), 'utf8')); if (typeof a?.id === 'string' && a.archivedAt != null) archived.set(a.id, a.title ?? null); } catch {} }
+    }
+  } catch { return items; }
+  if (!archived.size) return items;
+  let pids = []; try { pids = readdirSync(procRoot).filter(x => /^\d+$/.test(x)); } catch { return items; }
+  for (const pid of pids) {
+    let id;
+    try { id = readFileSync(join(procRoot, pid, 'environ'), 'latin1').split('\0').find(v => v.startsWith('PASEO_AGENT_ID='))?.slice(15); } catch { continue; }
+    if (!id || !archived.has(id)) continue;
+    let mb = '?'; try { const kb = /VmRSS:\s+(\d+)/.exec(readFileSync(join(procRoot, pid, 'status'), 'utf8'))?.[1]; if (kb) mb = Math.round(kb / 1024); } catch {}
+    const title = archived.get(id);
+    items.push({kind: 'archived agent', what: `${id}${title ? ` (${title})` : ''}, pid ${pid}, ${mb} MB`, why: 'archived, but its process still runs', recommendation: 'end it when its work is not needed', command: null});
+  }
+  return items;
+}
 export function hostLastReply(id, file = null, env = process.env) {
   if (file) { const reply = replyFrom(currentBranch(readEntries(file))); if (reply !== null) return reply; }
+  if (isClosed(id, env)) return null;
   const r = paseo(['logs', id, '--filter', 'text'], env);
   return r.ok ? r.out.trim().split('\n').slice(-40).join('\n') : null;
 }
@@ -528,7 +564,7 @@ export const providerMissing = provider => `the harness lists no available provi
 // The paths the test guard refuses (C4 D6 step 4), relative to the home folder.
 export const GUARDED_PATHS = ['.config/', '.cache/paseo-windows/'];
 // A session's log: its text (the assistant's words) or the full log with its tool calls. '' when it cannot be read.
-export const hostLog = (id, {full = false} = {}, env = process.env) => paseo(['logs', id, ...(full ? [] : ['--filter', 'text'])], env).out;
+export const hostLog = (id, {full = false} = {}, env = process.env) => isClosed(id, env) ? '' : paseo(['logs', id, ...(full ? [] : ['--filter', 'text'])], env).out;
 export function inventoryHas({model, thinking}, env = process.env, provider = PROVIDER) {
   const ls = paseo(['provider', 'ls', '--json'], env), providers = json(ls);
   if (!Array.isArray(providers)) return {ok: false, reason: 'inventory-unreadable', detail: ls.err.split('\n')[0] || 'no provider list'};
@@ -644,6 +680,7 @@ export function detach(reference, env = process.env) {
 }
 // Delivers one packet through a private temporary file that never outlives the call.
 export function deliver(reference, packet, env = process.env) {
+  if (isClosed(reference, env)) return {ok: false, detail: 'the session is closed'};
   const dir = mkdtempSync(join(tmpdir(), 'osgk-packet-'));
   try {
     const file = join(dir, 'packet.txt'); writeFileSync(file, packet, {mode: 0o600});
@@ -694,6 +731,7 @@ export const dropTaken = taken => { try { unlinkSync(taken); } catch {} };
 // The size of a session's record, for `wait`'s stall check: Pi's session file when it is known, else Paseo's log.
 export function recordSize(reference, file, env = process.env) {
   if (file) { try { return statSync(file).size; } catch {} }
+  if (isClosed(reference, env)) return null;
   const r = paseo(['logs', reference], env);
   return r.ok ? Buffer.byteLength(r.out) : null;
 }

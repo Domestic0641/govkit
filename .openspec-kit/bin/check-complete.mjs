@@ -1203,6 +1203,13 @@ await group(14, 'cleanup list', async () => {
   expect(p, c3.status === 0 && calls.length >= 3 && !dup.length, `3.1 the list asks Paseo once per distinct call: ${c3.status} ${c3.err.slice(0, 200)} calls ${JSON.stringify(calls)} repeated ${JSON.stringify(dup)}`);
   const ord = CR.orderFollowUps([{id: '2026-12-01-b', status: 'open', authority: 'take it up next release'}, {id: '2026-11-20-old', status: 'open', authority: 'none'}, {id: '2026-11-01-d', status: 'dropped'}, {id: '2026-11-02-x', status: 'done'}]).map(x => x.id);
   expect(p, ord.join() === '2026-11-20-old,2026-12-01-b,2026-11-02-x,2026-11-01-d', `4.2 open first by id, then done, then dropped: ${ord.join()}`);
+  // closed-agents-stay-stopped, task 2.1: an archived agent whose process runs is listed; an open one and one with no process are not
+  const ph = join(TMP, 'cl-ph'), pr = join(TMP, 'cl-proc'); mkdirSync(join(ph, 'agents', 'ws'), {recursive: true});
+  for (const [id, at] of [['arch-run', '2026-12-01T00:00:00Z'], ['open-run', null], ['arch-gone', '2026-12-01T00:00:00Z']]) writeFileSync(join(ph, 'agents', 'ws', `${id}.json`), JSON.stringify({id, title: `t ${id}`, archivedAt: at}));
+  for (const [pid, id] of [['101', 'arch-run'], ['102', 'open-run']]) { mkdirSync(join(pr, pid), {recursive: true}); writeFileSync(join(pr, pid, 'environ'), `HOME=/x\0PASEO_AGENT_ID=${id}\0`); writeFileSync(join(pr, pid, 'status'), 'Name:\tpi\nVmRSS:\t  133120 kB\n'); }
+  mkdirSync(join(pr, '103'), {recursive: true});   // unreadable: no environ
+  const aa = L.cleanupList({repo: fx.repo, open: () => [], procRoot: pr, env: {...process.env, PASEO_HOME: ph}}).items.filter(x => x.kind === 'archived agent');
+  expect(p, aa.length === 1 && aa[0].what === 'arch-run (t arch-run), pid 101, 130 MB' && aa[0].command === null && /still runs/.test(aa[0].why), `2.1 archived agents still running: ${JSON.stringify(aa)}`);
   return p;
 });
 

@@ -138,3 +138,176 @@ of: change › design v1; change › tasks v1
 ### execute-now-or-hold · execute now or hold
 of: change-ledger entry 1
 - **Result**: pass: execute now; the meaning was approved without "plan only".
+
+---
+
+# 4 · evidence · change.execute / pending
+
+entry: 4
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 1.1 done: For a session whose Paseo agent record is archived, `hostLastReply`, `hostLog`, `recordSize` and `deliver` never call `p
+task: 1.1
+outcome: done
+
+## Number
+done item 1
+
+## Claim
+For a session whose Paseo agent record is archived, `hostLastReply`, `hostLog`, `recordSize` and `deliver` never call `paseo logs` or `paseo send`. They read Pi's session file, or return null or `''`, or refuse with "the session is closed". Open sessions behave as before.
+
+## Command or observation
+`node .openspec-kit/bin/check-session.mjs` (all 41 groups); group 41 run again with the `deliver` guard removed.
+
+## Result
+passed: 41 groups ok, 0 problems. With the guard removed, group 41 failed with 2 problems ("closed: delivery refused", "Paseo was called: send closed-1"), so the case detects a missing guard. Supported within tested conditions (stub Paseo, temporary PASEO_HOME).
+
+## Path or commit
+.openspec-kit/bin/lib/session-adapter.mjs; .openspec-kit/bin/check-session.mjs
+
+## Limitation
+Stub Paseo; the live effect on a real process is task 4.1's.
+
+## Verification
+pass: the diff matches the task (one helper, four guards, one group); the proof named by the task ran and passed.
+
+---
+
+# 5 · evidence · change.execute / pending
+
+entry: 5
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 2.1 done: `osgk cleanup list` has a fifth section, "archived agent". It lists each process whose `PASEO_AGENT_ID` names an archive
+task: 2.1
+outcome: done
+
+## Number
+done item 4
+
+## Claim
+`osgk cleanup list` has a fifth section, "archived agent". It lists each process whose `PASEO_AGENT_ID` names an archived agent record, with id, title, pid and memory from `VmRSS`. It has no command and sends no signal. Open agents and archived agents with no process are not listed. Unreadable processes are skipped.
+
+## Command or observation
+`node .openspec-kit/bin/check-complete.mjs --only=14`; the same with the section call removed; `archivedRunning()` called once read-only on this host's real `/proc` and `~/.paseo`.
+
+## Result
+passed: group 14 ok, 0 problems. With the section removed, group 14 failed ("2.1 archived agents still running: []"). On this host, the read listed exactly one item: agent 95c3d8c5 (a closed decision-point-tests reviewer), pid 2801855, 135 MB. That is the known leftover, so the section finds a real case. Supported within tested conditions. Done item 3 (ends nothing) holds by inspection of the diff: no `kill`/`process.kill` and `command: null`.
+
+## Path or commit
+.openspec-kit/bin/lib/cleanup-list.mjs; .openspec-kit/bin/check-complete.mjs
+
+## Limitation
+Linux `/proc` only. Agents of other users' processes cannot be read and are skipped. The case runs inside the existing group 14, which also reads the real host through its other calls without asserting on this section.
+
+## Verification
+pass: the diff matches the task; the named proof ran and passed; the mutation check shows that the case detects the section's absence.
+
+---
+
+# 6 · evidence · change.execute / pending
+
+entry: 6
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as partly done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 3.1 partly done: The two drafted framework sentences are applied, and the changed kit's checks pass.
+task: 3.1
+outcome: partly done
+
+## Number
+none
+
+## Claim
+The two drafted framework sentences are applied, and the changed kit's checks pass.
+
+## Command or observation
+`node .openspec-kit/bin/osgk.mjs apply-edits closed-agents-stay-stopped` (both edits applied); `node .openspec-kit/bin/check-all.mjs --changed`; then `check-session` 9 and 41, `trace.mjs check`, `check-complete --only=14` and `check-interface`, run at this change and at the base c253ebba2 in a temporary worktree.
+
+## Result
+Partly done. Edits applied. Four failures came from `check-all`, and three were corrected in the loop:
+- `check-limits.json` lacked a budget for the new group `session:41`; one was added (5 s).
+- Harness names in `cleanup-list.mjs`: the process scan moved into the adapter as `archivedRunning`, and `check-session` 9 now passes.
+- Edit 1 named Pi and Paseo in F, which `check-interface` 9 forbids. It was reworded to "from the session's own record … reading its log through the harness". The meaning is the same, and group 9 now passes.
+- The trace table lacked a "New text" row; one was added to `trace/table/rules.md`, and `trace.mjs check` now reports 0 problems.
+
+Still failing: `check-interface` group 4 ("reopened"). It passes at the base and fails with task 1.1's `deliver` guard, because `bringBack` (`session.mjs:646`) reopens a closed planner session by delivering to it. This is a plan contradiction, so the task is blocked on the blocker entry that follows. Remaining: the correction it proposes, a re-run of `check-all --changed`, and this task's verification.
+
+## Path or commit
+.openspec-kit/framework.md; .openspec-kit/bin/check-limits.json; .openspec-kit/trace/table/rules.md
+
+## Limitation
+The `check-all` run also showed over-budget times under a load of 10.7 from another change's checkers running at the same time; no group budget failed as a check.
+
+## Verification
+not verified: blocked on the reopen contradiction; see the blocker entry.
+
+---
+
+# 7 · blocker · change.execute / pending
+
+entry: 7
+kind: blocker
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: check-all --changed on the delivery; check-interface group 4 at base and change
+purpose: carry out the reviewed plan
+authority: Yes, I approve the minimal option where we also have the ability to identify sessions that are sitting there for cleanup as well.
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: deliver guard breaks the intended reopen of a closed planner session (bringBack)
+task: 3.1
+step: plan-executable
+of: entries 4, 6
+safety: no
+stop: none
+
+## What stopped
+Task 1.1's guard in `deliver` breaks an accepted behaviour; it shows in task 3.1's check run. Design Decision 1 says every `deliver` to a closed session refuses. But `bringBack` (`.openspec-kit/bin/session.mjs:646`, change Sb design D2) deliberately reopens the newest closed planner session of a target by delivering the return packet to it. `check-interface` group 4 ("reopened") passes at base c253ebba2 and fails with the guard: a return now starts a fresh planner instead of reopening the closed one. The design claims no specification impact, so this is a plan contradiction.
+
+## What was tried
+`check-all --changed`, with three other failures corrected in the loop (entry 6). Group 4 was then run at the base and with the change; it fails only with the change.
+
+## Best explanation
+The research covered closed reviewers and workers only. A planner reopen is intended: `paseo send` un-archives the agent, so its process belongs to an open, tracked session and is not the leak this change targets.
+
+## What would unblock it
+Proposed exact correction (correct plan, bounded):
+- `deliver(reference, packet, env, {reopen = false} = {})` refuses a closed session unless `reopen` is true; `bringBack` passes `{reopen: true}`.
+- Design Decision 1 gains one sentence: "A return that reopens a closed planner session sends on purpose; the session is then open again."
+- The change's paths gain `.openspec-kit/bin/session.mjs`, `.openspec-kit/bin/check-limits.json` and `.openspec-kit/trace/table/rules.md`.
+- The reworded, harness-neutral framework sentence (entry 6) is accepted in place of the draft's wording.
+
+Question for the owner, asked by planner session 8c72ca1d: may a return still deliberately reopen a closed planner session, as today, while closed reviewers and workers stay stopped?
+
+## Remaining work
+Apply the correction and re-prove 1.1. Re-run `check-all --changed` and verify 3.1. Then 4.1 (the live check), the tests entry and `tasks done`.
