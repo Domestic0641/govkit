@@ -2595,3 +2595,57 @@ Passed: group 28 ok (79.9 s); check-framework exit 0; agents-block equal; check-
 
 ## Verification
 pass
+
+---
+
+# 54 · review · review.delivery / pending
+
+entry: 54
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: delivery c89ba0b41; entries 48-53
+purpose: review the second delivery-review corrections
+authority: owner, 2026-12-02: "A, and yes to the follow up's" (disposition 48; approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: delivery review, in context: fake-clock (f2) case (group 28 alone 79.9 s, budget 90 unchanged) and Edit 21 hold; pass
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+
+## Coverage and rigor
+Bounded (disposition entry 48), Verification: the correction under review is group 10 only — the `now` option in `runAll` (complete-steps.mjs, 3 lines), the (f2) case in check-complete.mjs group 28 (one fixture in place of two), and Edit 21 (one clause in framework.md, helper `apply-edits`). No other surface changed between the plan commit 610257ff8/c7cf98f6d and the delivery commit; earlier proof is not repeated, since none of it relied on these lines except group 28's (f2) case, which is replaced.
+reviewed commit: c89ba0b41d51fd6ff4dc766d98028ad9aac741d0
+baseline: 46f4500f9543895cc6655e6b9289d3467f2fd1cf
+
+## Isolation
+none: a correction round is reviewed in context by the presiding agent (`review.isolation`). This planner session did not execute the delivery; executor 064753fc did.
+
+## Lines
+### read-delivery · delivery c89ba0b41
+of: entries 48–53
+- **Result**: pass at c89ba0b41, against the run block: 28 of 28 tasks ticked, worktree clean, records only since the delivery commit; the diff from c7cf98f6d touches complete-steps.mjs, check-complete.mjs, framework.md, tasks.md and the ledger.
+
+### review-delivery · tasks 10.1 and 10.2
+of: change › tasks v6; entries 51–53
+- **Step and product**: review-delivery, the diff c7cf98f6d..c89ba0b41.
+- **Reference**: tasks 10.1 and 10.2, disposition 48, the test-run budget.
+- **Result**: pass. `runAll` takes `now = Date.now` and uses it for `t0` and both limit tests; no `Date.now() - t0` remains in it, and nothing else in `runAll` changed. The (f2) case builds one fixture (`r-bgwait`, a 1 s check), polls every 50 ms, and its clock jumps forward only once the check has been seen running and then ended, so the call ends with the run-again line at ready-to-archive and nothing archived; a second `--run` with the real clock completes. The `r-bgtime` fixture is gone. `check-limits.json` is unchanged since 6444df601 (empty diff), so `complete:28` stays 90. Entry 51 records group 28 alone at 79.9 s, under its 90 s budget (it was 89–100 s). Edit 21 is applied as drafted (entry 52). No large test is added.
+
+### documents-match-plan · Edit 21
+of: change › drafts Edit 21; framework.md helper `apply-edits`
+- **Result**: pass at c89ba0b41, against Edit 21: the "All or nothing." sentence now matches the drafted After text word for word and describes the `pair.later` behaviour that review 47 line 3 found missing; check-framework and agents-block check pass (entry 52); the helper text has no trace row, as planned.
+
+### outcome-evidenced · done items after the correction
+of: idea › intent v3 done items 2 and 5; entries 51–53
+- **Result**: pass at c89ba0b41, against the intent's done items 2 and 5: the correction changes only a test clock and one help sentence, so the evidence entries 34 and 47 rely on still holds; the change's group 28 now fits its budget without a raise, which is what the owner chose; the sequence is unchanged by this round.
+
+## Limitations
+No test was rerun here (test-run budget); the results are the executor's recorded runs in entries 51–53, read against the diff. In the parallel check-all --changed run, six groups ran over their budgets under load (complete:28 94.4 s of 90, session:21, execute, actions:7, records:42, session:20); the check counts these as listed, not failures, and five of them are groups this round did not touch. The full pre-integration check runs at change.complete.
