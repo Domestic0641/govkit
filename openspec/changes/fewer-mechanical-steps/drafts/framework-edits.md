@@ -221,3 +221,13 @@ After:
 
 > `  worktree               create, verify or print a change's worktree`
 > `  apply-edits            apply a change's drafted sentence replacements, all or none`
+
+## Edit 18 · helper `apply-edits`, "The layout." (decision 5; disposition entry 28)
+
+Before:
+
+> A section with no pair is listed and left alone.
+
+After:
+
+> A pair whose `Before` line says `removed, with nothing in its place`, with no `After` before the next `Before`, heading or end, removes its old text, and the line break after it when the old text is whole lines; its old text must occur exactly once, and it is never reported as already applied. A section with no pair is listed and left alone.

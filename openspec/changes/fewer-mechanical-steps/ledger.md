@@ -1337,3 +1337,47 @@ execution stopped at a53aa9ecb (execution-stop at entry 28); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 29 · review · change.write / pending
+
+entry: 29
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.write
+route: plan written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: disposition entry 28; blocker entry 24; design decision 5; tasks.md; drafts/framework-edits.md; bin/lib/apply-edits.mjs
+purpose: carry the removal form for apply-edits into the plan
+authority: owner, 2026-12-02: "A" (approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 5.3 (removal pairs), draft Edit 18 and task 8.7 added; 5.2's proof replaced as disposition 28 names
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+
+## Coverage and rigor
+Bounded, Verification: one routed line (disposition entry 28) adds a removal form to the apply-edits helper the design (decision 5) already names; new unticked tasks 5.3 and 8.7, 5.2's proof replaced as the disposition names, draft Edit 18; no ticked task touched.
+reviewed commit: 37257e79f plus this route's uncommitted tasks.md and drafts edits
+
+## Isolation
+none
+
+## Lines
+### incoming · Blocker · task 5.2, apply-edits on item 7's real draft
+of: blocker 24; disposition 28
+- **Step and product**: plan-documentation and write-plan, tasks.md and drafts/framework-edits.md.
+- **Reference**: disposition entry 28's realization; design decision 5 ("the layout drafts already use"); helper `apply-edits` in framework.md.
+- **Result**: applied. Draft Edit 18 adds one sentence to the helper's "The layout." (its old text found once in framework.md). Task 5.3 builds the removal form in `bin/lib/apply-edits.mjs` with three group-33 cases. Task 5.2 now depends on 5.3, and its proof is replaced as the disposition names (17 of 17 → 18 of 18). Task 8.7 applies Edit 18 and reruns check-framework, agents-block check and check-all --changed, since 8.1 and 8.4 are ticked and are not edited. Checked here: item 7's removal old text occurs once in `templates/change-ledger/origin.md` at 581e8cc53, and its Before line holds the phrase 5.3 reads.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v4; change › drafts
+- **Result**: pass at 37257e79f, against "A sound plan": the new tasks carry the disposition's realization, no more; each names its proof; Edit 18 is complete; the helper's sentence lies past "What it is for", so no card's weight changes (8.7's proof rechecks the budget group); `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (43371e874)
+- **Result**: pass at 37257e79f, against design decision 5: reading the removal pairs existing drafts use is what the decision says; no new choice.
