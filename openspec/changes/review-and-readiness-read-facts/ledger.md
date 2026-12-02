@@ -1280,3 +1280,63 @@ discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 this session's own unit rank was executing here at 00411e64e: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 23 · review · change.write / pending
+
+entry: 23
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.write
+route: plan written
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: disposition 22; tasks.md at 36596d284; route.mjs:230, check-actions group 7; design Files
+purpose: apply disposition 22's plan correction and self-check it
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan corrected: task 5.2 (origin hint gets --planning-only) and task 8.5 (re-prove after the corrections); readiness ready
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v3; entry 22
+
+## Coverage and rigor
+Bounded: disposition 22 adds one task and re-proves the whole check; nothing else in the plan changes. Rigor Focused, as before.
+reviewed commit: 36596d28486ff4f1e301586ae71cf86d821a257f
+
+## Isolation
+none (a self-check).
+
+## Lines
+
+### review-plan-fidelity · tasks v3
+of: change › tasks v3
+- **Step and product**: tasks.md after adding 5.2 and 8.5; ticked tasks unchanged.
+- **Reference**: design decision 5, disposition 22, "A sound plan" (a) to (e).
+- **Result**: pass. Task 5.2 names its file, its one-line edit, its check expectation and its proof. Task 8.5 re-proves task 8.4's run, which the corrections invalidate, and carries line 4's case with its proof. The budget line counts the added runs (about 8 minutes). Readiness: ready.
+
+### meaning-still-holds · decision 5
+of: change › design
+- **Step and product**: whether the correction stays inside the approved meaning.
+- **Reference**: decision 5; `owner.authority` ("What an approval reaches").
+- **Result**: pass (yes). route.mjs is outside the Files list but must change to keep decision 5 consistent, which the approval reaches; no new effect.
+
+### incoming · review 21 line 4
+of: review 21 line 4, disposition 22
+- **Result**: applied: carried into task 8.5, whose execution makes the case and proves it (the line is addressed to change.execute).
+
+### incoming · review 21 line 5
+of: review 21 line 5, disposition 22
+- **Result**: applied as task 5.2.
+
+### incoming · review 21 line 6
+of: review 21 line 6, disposition 22
+- **Result**: overtaken for the plan: disposition 22 is its correction; the sequence text waits for follow-up `2026-12-02-item-7-boundary-owner-stop`.
+
+## Limitations
+The check cases were not run here (execution).
