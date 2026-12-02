@@ -298,3 +298,66 @@ of: change › tasks v2
 ### meaning-still-holds · the corrected meaning
 of: change › tasks v2
 - **Result**: pass: nothing found undermines the corrected design.
+
+---
+
+# 5 · review · review.planning / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: the chain at plan commit 46f4500f9; review entry 2 and disposition entry 3
+purpose: recheck the plan corrections of disposition entry 3 at bounded coverage
+authority: the owner, 2026-12-02: "A- practically what does this mean for my workflow" (corrected meaning, approval commit 63ea98347; no "plan only")
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: second plan review, in context: the corrections hold; execute now
+subject: proposal and design | specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded (set by disposition entry 3): the corrections change decision 1's wait and stop conditions and five plan details, not the result or its framing. Focused, as the first review: completion archives and integrates, so its stop conditions carry the main risk; the rest is local and reversible. Rechecked only what the corrections touched: proposal and design at 63ea98347 against the owner's answer, tasks 1.1, 1.2, 5.1, 6.1, 7.1, 8.2, 8.3, the Review models and choices paragraphs, and draft Edits 1, 2, 8, 14 and 17(b).
+reviewed commit: 46f4500f9543895cc6655e6b9289d3467f2fd1cf
+baseline: 46f4500f9543895cc6655e6b9289d3467f2fd1cf
+
+## Isolation
+Not isolated: a correction round is reviewed in context (review.isolation). The planner is checking its own plan, which this session wrote at change.write, so this review is not independent. The first, isolated report (review entry 2) was inadmissible because an unrelated ref moved (follow-up 2026-12-02-review-snapshot-all-refs).
+
+## Lines
+
+### objective-sound · unchanged
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against intent version 3: not touched by the corrections; review entry 2's pass stands.
+
+### research-settled · unchanged
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against research entries 21, 22, 24 and 25: the corrections rest on the same evidence plus the measured 120-second command limit; review entry 2's pass stands.
+
+### solution-follows · the corrected decision 1
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against the proposal and design at the approval commit 63ea98347 and the owner's "A": the bounded wait (100 s from the call's start) fits under the 120-second limit, the run-again line removes agent polling, the chain runs after the acceptance yes, the check's length is left to coding-and-testing-standards; the Self-check describes the model layer. The design differs from 63ea98347 only by the Execution direction paragraph change.write inserted.
+
+### done-items-reached · stops and guards under the chain
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against intent done items 2 and 5 and tasks 1.1 and 8.3: every `fail` row stops before the archive with its blocker-entry call (28(b)); judgment rows with a finding stop (28(c)); `--judged` never passes a fail row; task 8.3 cites each case and still names done items 2 and 5.
+
+### plan-faithful · the corrected tasks and draft
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against the design and disposition entry 3: apply-edits' already-applied rule now holds for new text containing old (5.1, Edit 8, group 33); inherited-item matching takes `.`, `;` or line end (7.1, Edit 14, section 43); `pollMs`/`limitMs` injectable so group 28 stays medium; 6.1's class order is explicit and prints no command text; `--approval`, `--judged` and the README edits are recorded as change.write choices; the Review pair is set by the change's model layer, checked in task 8.3 and again before the delivery review (criterion (j): the narrowing disposition entry 3 accepted). Draft Before texts unchanged; 15 checkbox tasks; readiness trailer ready.
+
+### envelope-and-sequence · unchanged
+of: change › tasks v2
+- **Result**: pass at 46f4500f9, against the design's local-only envelope and sequence item 9: no new effect; item 9's result now reads one call once the check is short, which depends on coding-and-testing-standards and leaves the sequence unchanged.
+
+### execute-now-or-hold · execute now
+of: change › tasks v2
+- **Result**: pass: execute now. The owner approved the corrected meaning ("A- practically what does this mean for my workflow", 63ea98347) with no "plan only", and every finding was fixed inside that meaning.
