@@ -411,3 +411,56 @@ of: blocker 7; disposition 8
 - **Step and product**: approve-meaning and write-meaning; design.md Decision 1, the file list, Documentation and Owner answers.
 - **Reference**: disposition 8; the owner's "Yes" to the recommended reopen exception.
 - **Result**: corrected: applied. `deliver` keeps the refusal except for `{reopen: true}`, passed only by `bringBack`. The scan moves to the adapter. The framework sentence is harness-neutral and names the exception. The paths `session.mjs`, `check-limits.json` and `trace/table/rules.md` are added. 1 attempt.
+
+---
+
+# 10 · review · change.write / pending
+
+entry: 10
+kind: review
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.write
+route: plan written
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: design.md at d40217d2c; tasks.md; drafts
+purpose: carry the reopen exception into the plan
+authority: Yes
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Task 1.2 added for the reopen option; Edit 1 and task 3.1 updated; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded: one new task, one draft sentence, one task note. Verification: directly provable by check-session 41 and check-interface 4.
+reviewed commit: working tree at d40217d2c
+
+## Isolation
+none (self-check)
+
+## Lines
+### incoming · design.md newer than the tasks
+of: change › design v2 at d40217d2c; disposition 8
+- **Result**: applied: task 1.2 carries the reopen exception (ticked 1.1 left unedited); Edit 1 After names the exception; 3.1 depends on 1.2.
+
+### plan-documentation · framework draft
+of: change › drafts
+- **Result**: pass at d40217d2c, against design Documentation (harness-neutral sentence with the exception).
+
+### write-plan · tasks
+of: change › tasks v2
+- **Result**: pass at d40217d2c, against design Decision 1 and done items 1, 3, 4; specification impact none, unchanged.
+
+### review-plan-fidelity · sound plan
+of: change › tasks v2
+- **Result**: pass at d40217d2c, against "A sound plan" (a)–(e).
+
+### meaning-still-holds · approved meaning
+of: change › design v2
+- **Result**: pass: yes.

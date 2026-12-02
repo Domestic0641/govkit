@@ -10,7 +10,7 @@ Before:
 
 After:
 
-> The session that started it closes it then (`osgk session close`). A closed session stays closed: the kit reads its last reply from Pi's session file and sends it nothing, because reading its Paseo log or sending to it starts it again.
+> The session that started it closes it then (`osgk session close`). A closed session stays closed: the kit reads its last reply from the session's own record and sends it nothing, because reading its log through the harness or sending to it starts it again; the one exception is a return that reopens a closed planner session on purpose.
 
 ## Edit 2 · `cleanup`, "What it is for" (decision 2)
 
