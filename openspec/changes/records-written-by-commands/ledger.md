@@ -1131,3 +1131,139 @@ none
 
 ## Verification
 pass: the changed-files run and the corrected section pass.
+
+---
+
+# 22 · review · review.delivery / pending
+
+entry: 22
+kind: review
+record: change-ledger
+change: records-written-by-commands
+action: review.delivery
+route: findings
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: the delivery at 4d5379010 against baseline 75dfbdf97
+purpose: First delivery review of records-written-by-commands
+authority: Approve all (origin entry 1)
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: isolated delivery review
+subject: implementation
+coverage: new
+rigor: Deep
+result: open
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+New: first complete delivery. Deep: 30 kit files across record writing, review collection, acceptance carry-forward and the framework text every governed action reads; the acceptance carry and the review-line writer touch approval and review guards (done item 5).
+reviewed commit: 4d5379010af18910062eba97247224cc746f5bb5
+baseline: 75dfbdf974bbcda2b05414c2c6d4a5f54857988f
+
+## Isolation
+dispatch reasons: the first delivery review of the change, at rigor Deep
+selection source: owner-named pair, the Review pair line of the design's Execution direction
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: every line names a step, and every step has a line
+
+## Lines
+
+### review-delivery · line 1: I read the delivery at 4d5379010af18910062eba97247224cc746f5bb5 against baseline 75dfbdf97
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: review-delivery, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: I read the delivery at 4d5379010af18910062eba97247224cc746f5bb5 against baseline 75dfbdf97 and checked it against tasks v2, the design (decisions 1–10), evidence entries 6–21 and the intent's done items 2 and 5. All tasks from 1.1 to 8.4 are ticked, and each has a verified evidence entry (entries 6–20, with tests entry 21). I checked the code itself for tasks 1.1 (HEADER_KEYS and derivedHeader; record.mjs refuses `derived-differs`), 2.1, 3.1 (recordReply falls back to the text log), 3.2 (reviewLinesFrom and writeReviewLines; the route refuses `line-incomplete`), 4.1 (sectionOrNone; the 8 archived ledgers match the evidence's count) and 7.1 (carryAcceptance carries only after a disposition routed `rework` or `correct…` and with `acceptance-invalidated: none`; a missing value or any other value carries nothing). That check holds. There are no specs to check (`skip_specs: true`). No `tests/*.test.mjs` file was added, so no large test was added, and `check-limits.json` was not changed. The pre-integration check was not run here. Points (h) and (i) do not apply because the change is not archived. Every follow-up this change carries out (`2026-12-02-acceptance-not-carried-after-correction`, `2026-12-02-cite-follow-ups-by-id`) is already `done`. Two deviations were disclosed and are consistent with the design, so they are not findings. First, task 2.1 drafts Path or commit from every unclaimed changed path rather than from "this task's paths", which design decision 1 allows. Second, task 3.1 reads the record through findSessionFile, replyFrom and currentBranch rather than hostLastReply. The open points are lines 5 to 7. Limitations: I could not print `./osgk rule roadmap.relationship` because this session has only read, grep, find and ls tools, and I judged the sequence relationship from sequence v9, item 8, directly. I ran no checker, so every "passes" claim is taken from the evidence entries.
+
+### documents-match-plan · line 2: I compared the framework.md cards, the helper `record-header`, the templates, `docs/card-w
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: documents-match-plan, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: I compared the framework.md cards, the helper `record-header`, the templates, `docs/card-weight.md` and `trace/table/actions.md` against design decision 8, design § Documentation and tasks 5.1 and 8.2. Most of it holds. The cards say what the commands now write (change.write, review.delivery, change.complete, change.execute, execute.worker and review.dispose). The one-line `clean:` self-check form is in the intent, sequence and sequencing-decision templates and in the change.propose step. The quotations in the trace table were brought into line. The card-weight limits were raised with the sentence task 8.2 asks for, inside a governed change the owner approved ("Approve all"), and the table rows match. The open points are lines 4 and 8.
+
+### outcome-evidenced · line 3: I read evidence entry 19 against the intent's done items 2 and 5 and against sequence v9, 
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: outcome-evidenced, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: I read evidence entry 19 against the intent's done items 2 and 5 and against sequence v9, item 8. For done item 5, guard cases are cited for each guard. Done item 2 is not shown by this delivery: entry 19 says correctly that the comparison is reported at completion, so at acceptance done item 2 must rest on that comparison and not on entry 19. The delivery does not change the recorded sequence. Its scope additions, decisions 9 and 10, came with the approved plan, not the delivery. There is no experiment, so `evidence.experiments` does not apply. User burden: the evidence summaries are cut mid-word at 120 characters, as task 2.1 specifies, which is acceptable. The open point is line 9.
+
+### documents-match-plan · line 4: The canonical owner of the record header was not consolidated as drafted.
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: documents-match-plan, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: The canonical owner of the record header was not consolidated as drafted.
+   - Source: design decision 8, design § Documentation and task 8.2 ("the preamble topic `record-header` … cites the helper instead of repeating it; the four artifact descriptions that copy the header rule cite the helper").
+   - Target: framework.md at 4d5379010.
+   - Evidence: framework.md:3538, :3571, :3607 and :3659 still copy the full header key list ("one record carrying the version/entry number, kind, record, … base commit and summary") and cite the preamble, not the helper. No diff line touches them. Preamble line 81 ("In a labelled session…") still repeats the label behaviour that the helper now owns. Evidence entry 18 explains why the preamble was left alone (editing it would make the AGENTS.md block stale) but says nothing about the four artifact descriptions. Task 8.2 is ticked done.
+   - Confidence: high. The descriptions are artifact text, not preamble topics, so the AGENTS-block reason does not seem to cover them, though I did not confirm that.
+   - Smallest remedy: in change.execute, change the four artifact descriptions to cite helper `record-header` for the key list, and either record that the preamble was knowingly left as it is, or edit it and regenerate the block in the step that may do so.
+   - Affected surface: framework.md, the artifact descriptions of intent, research, sequence and change ledger.
+
+### review-delivery · line 5: Two tasks were delivered with less proof than their tasks name.
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: review-delivery, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: Two tasks were delivered with less proof than their tasks name.
+   - Source: tasks 3.2 and 7.1.
+   - Target: check-session.mjs group 21 and check-complete.mjs group 12.
+   - Claim: task 3.2 requires cases "in `bin/check-session.mjs` groups for the plan and delivery gates". The added cases (check-session.mjs:1305–1332) use only the planning STEPS, so nothing tests the delivery gate's steps (review-delivery, documents-match-plan, outcome-evidenced). In particular nothing tests a delivery result with one line per step plus finding lines that repeat a step. Task 7.1's proof (d) asks that the completion worker's start in `bin/session.mjs` be admitted after the carry. Entry 15 says case (d) checks `acceptedYes` instead. The evidence discloses this, but the task was ticked without a narrowing being recorded.
+   - Evidence: check-session.mjs:1307–1332; entry 10 cites group 21 only; entry 15's Limitation.
+   - Confidence: high for both gaps. The behaviour may still be right.
+   - Smallest remedy: add one delivery-gate case to group 21, with step lines plus a repeated-step finding line, and either add case (d) as written or have review.dispose accept the narrowed proof. Note that group 21 already runs over budget (95.6–104 s against 90 s).
+   - Affected surface: bin/check-session.mjs, bin/check-complete.mjs.
+
+### review-delivery · line 6: Review lines are drafted from an isolated result that the post-check found inadmissible or
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: review-delivery, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: Review lines are drafted from an isolated result that the post-check found inadmissible or flagged.
+   - Source: design decision 2, intent done item 5, and item 8 "Out: the reviewer's judgment and isolation".
+   - Target: reviewer-dispatch.mjs `collect`.
+   - Claim: `DP.writeReviewLines` runs whenever the result has no format problem (reviewer-dispatch.mjs:141), even when `moved.length` makes the review inadmissible ("run the review steps in context … record the review as in context") or when guarded-path flags are raised. Short-form pass lines carry no LINE_MARKER, so the route accepts them. An agent following the inadmissible instruction can therefore commit pass lines that read as the isolated reviewer's verdict.
+   - Evidence: reviewer-dispatch.mjs:138–146 and dispatch.mjs:150–158. I found no case covering the moved or flagged path together with the line writer.
+   - Confidence: medium. Whether an agent would keep the drafted lines is not observed.
+   - Smallest remedy: skip writeReviewLines, or mark every drafted line with LINE_MARKER, when `moved.length` or `flags.length`, and add one case.
+   - Affected surface: bin/reviewer-dispatch.mjs and the isolation guarantee of done item 5.
+
+### review-delivery · line 7: The value that carries an owner's acceptance forward is not asked of the isolated reviewer
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: review-delivery, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: The value that carries an owner's acceptance forward is not asked of the isolated reviewer.
+   - Source: design decision 9 ("the delivery review that passed it names no invalidated accepted claim").
+   - Target: dispatch.mjs packet contract (line 224), writeReviewLines, and the review.delivery card at framework.md:1212.
+   - Claim: carryAcceptance acts on the review entry's `acceptance-invalidated` header. The isolated reviewer's contract does not ask for it, and the dispatch does not write it. The card tells the in-context entry writer to "Record `acceptance-invalidated`". So for an isolated delivery review, the in-context session decides whether the owner is asked again, and the isolated reviewer does not.
+   - Evidence: grep finds `acceptance-invalidated` only in templates/change-ledger/review.md, framework.md:956/1212/3669 and complete-steps.mjs:318–340. The packet text has no such ask.
+   - Confidence: medium-low. Before this change the planner also judged "nothing accepted has changed" in context (framework.md:948), so this may not be a weakening. A missing or misspelled value fails safe because no carry happens.
+   - Smallest remedy: add one sentence to the delivery packet's contract asking the reviewer to state the invalidated accepted done items or `none`, and have the dispatch write that value. Alternatively, state in the design that the in-context writer owns this judgment.
+   - Affected surface: lib/dispatch.mjs, framework.md review.delivery.
+
+### documents-match-plan · line 8: The evidence template still asks the agent for fields the command now drafts.
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: documents-match-plan, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: The evidence template still asks the agent for fields the command now drafts.
+   - Source: task 5.1 ("each template … carries the note `(written by <command>)` …; the agent-facing text stops asking for it") and decision 1.
+   - Target: templates/change-ledger/evidence.md at 4d5379010.
+   - Claim: `source`, `purpose`, `authority` and `summary` (defaulted for a task's entry) and `## Path or commit` (drafted from unclaimed changed paths) carry no written-by note. The Path or commit guidance still says "Support files kept beside this entry in the change folder's `evidence/`", which contradicts the changed source paths the command drafts and that `claimedInEvidence` reads. Also, the `of:` guidance in review-disposition.md (both ledgers) says "(written by record-header)" twice and "leave this option out" inside one placeholder.
+   - Evidence: the template as read, and the diff of templates/change-ledger/*.md.
+   - Confidence: medium-high.
+   - Smallest remedy: mark the four header lines and Path or commit as written by record-header when not given, reword Path or commit to match what is drafted, and tidy the disposition `of:` placeholder.
+   - Affected surface: templates/change-ledger/evidence.md and review-disposition.md, templates/idea-ledger/review-disposition.md.
+
+### outcome-evidenced · line 9: The evidence's Number sections do not name the done items they reach.
+of: change › tasks v2; evidence entries 6–21
+- **Step and product**: outcome-evidenced, delivery at 4d5379010 (isolated reviewer 94da021b)
+- **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
+- **Result**: open: The evidence's Number sections do not name the done items they reach.
+   - Source: the evidence template ("## Number: the done item of the intent this task's proof reaches, or none").
+   - Target: change ledger entries 12–20.
+   - Claim: entries 12–20 put the task number in Number (5.1, 5.2, 6.1, 7.1, 7.2, 8.1–8.4), while entries 6–11 say none. Entry 19, the only entry that evidences done items 2 and 5, has Number `8.3`. A reader at acceptance who maps done items to evidence by Number finds no entry for done items 2 or 5.
+   - Evidence: the ledger diff, entries 12–20.
+   - Confidence: high for the mismatch, low for the harm, since no code reads Number.
+   - Smallest remedy: no rewrite of committed entries. The acceptance and outcome-evidenced line should name entry 19 for done item 5 and the completion comparison for done item 2. Optionally, the derived Number could default to `none` for a task's entry.
+   - Affected surface: change ledger, the acceptance mapping.
+
+## Limitations
+The reviewer ran no checker; its pass claims rest on the evidence entries. It could not print roadmap.relationship and judged sequence v9 item 8 directly.
