@@ -2306,3 +2306,57 @@ of: idea › intent v3 done items 2 and 5; entries 39–46
 
 ## Limitations
 No test was rerun here (test-run budget); the results are the executor's recorded runs in entries 39–46, read against the diff.
+
+---
+
+# 48 · review disposition · review.dispose / pending
+
+entry: 48
+kind: review disposition
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.dispose
+route: correct plan
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: review 47 lines 2 and 3; entries 42 and 45; the diff b48a1723a..6444df601
+purpose: dispose the two findings of the in-context delivery review at the round-limit stop
+authority: the Owner direction section of this entry
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: 2 lines accepted (fidelity) on the owner's A: fake-clock (f2) case, no budget raise; Edit 21 for the apply-edits text; routed to change.write
+of: review 47 lines 2, 3
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+### Group 28 over its time budget
+of: review 47 line 2
+- **Source**: review.delivery `review-delivery` (entry 47), in context.
+- **Assessment**: verified against entry 45: `complete:28` measured 89–100 s alone and 115.1 s in `check-all --changed`, against the 90 the plan set. The (f2) case of task 9.1 causes it: it runs a whole `ready-to-archive` step only to time it, then builds a second fixture that waits past a limit derived from that time. The claim it proves (the limit is tested before each step, the re-run of a waited step included) can be proved with no real waiting by giving `runAll` an injectable clock. The response changes `runAll`'s options, the (f2) case and nothing else; design decision 1's behaviour is unchanged.
+- **Disposition**: accepted, as the owner chose (option A). `` Replaced proof: `the (f2) case with a timed step and a second fixture` → `an (f2) case with an injected clock that passes the limit during the wait, in the same fixture` ``; it proves the same claim. `complete:28` is not raised above 90.
+- **Class and reach**: fidelity; plan; change.write. Realization: `runAll` takes `now` (default `Date.now`) beside `pollMs` and `limitMs` and uses it for every limit test; the (f2) case is replaced by one that injects a clock passing the limit while the check runs, shows the run-again line with nothing archived, then a second `--run` that completes; no new fixture repository is built for it; group 28 runs within 90 s alone.
+- **Affected surfaces and authority**: `bin/lib/complete-steps.mjs` `runAll`; `bin/check-complete.mjs` group 28; `check-limits.json` unchanged. Approval 43371e874 (decision 1) and the owner's "A" below.
+- **Sequence impact**: none.
+
+### apply-edits help text narrower than the code
+of: review 47 line 3
+- **Source**: review.delivery `documents-match-plan` (entry 47), in context.
+- **Assessment**: verified against the diff of `planPair`/`applyEdits` and framework.md line 4571: the code also reports a pair as already applied when its new text, as later edits of the same file in the draft rewrite it, occurs exactly once; the sentence "**All or nothing.** A pair whose new text occurs exactly once in its file, and whose old text occurs nowhere outside that new text, is reported as already applied" does not say so. The code change was needed (entry 42) and has a group 33 case; only the definition lags.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: a drafted Edit 21 of that sentence so it names the rewritten form, applied with `apply-edits`, with its trace row as the trace README asks, and card sizes kept within their limits.
+- **Affected surfaces and authority**: the draft `drafts/framework-edits.md`; framework.md helper `apply-edits` "All or nothing."; `trace/table/` row for it. Approval 43371e874 (decision 5, Documentation decision).
+- **Sequence impact**: none.
+
+## Owner direction
+Owner, 2026-12-02, at the round-limit stop: "A, and yes to the follow up's" — option A: one more round that replaces the slow (f2) test with a fake-clock case without raising the budget, and corrects the apply-edits help text.
+
+## Route
+correct plan → change.write: both lines change tasks and the draft, inside the approved meaning. Coverage bounded; review.planning and then review.delivery recheck them in context. No execution is live (executor 03480576 returned at 6444df601). No other open lines on this change.
+
+## Execution stop
+
+execution stopped at 7992046c8 (execution-stop at entry 48); stopped units: none; sessions closed: 03480576-ae39-4f3e-8f14-58cebe2ee55e (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
