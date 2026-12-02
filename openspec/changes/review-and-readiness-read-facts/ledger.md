@@ -1134,3 +1134,81 @@ Results are of the staged, uncommitted tree; the delivery commit is made by the 
 
 ## Verification
 pass: every command above passed on the final tree (the last edit, task 8.2's trace rows, precedes the 8.4 run).
+
+---
+
+# 21 · review · review.delivery / pending
+
+entry: 21
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.delivery
+route: findings
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: the delivery at 7ae692bd6 against the baseline 6412cecd8; tasks, design, drafts, evidence entries; intent v3 done items
+purpose: the first delivery review of the change, isolated
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: delivery review in progress
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+of: change › tasks v2, change › drafts v2, entries 9 to 20
+
+## Coverage and rigor
+coverage new: the first complete delivery of this change (`review.delivery`, step read-delivery). Rigor Focused, as the plan reviews: kit code in the review and readiness gates and the framework text, reversible by revert, every claim provable by the kit's own check cases; no security or permission surface beyond the reviewer launch's escalation option, which keeps the existing refusal.
+reviewed commit: 7ae692bd6cfc3c253b91f12c7a492ae00101e8c0
+baseline: 6412cecd8b6d7ebfd831aefe31cfa809c818a89c
+
+## Isolation
+Isolated by `review.isolation` (first delivery review above Verification); dispatched by reviewer-dispatch on the change review key.
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: role planner, tier default
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: format problems: a line names no step: 7. Limitations
+decision: usable, with the format problem (item 7, Limitations, names no step) as a limitation; the presiding session executed nothing; the reviewer's items 1 to 6 are carried below as reviewer lines.
+
+## Lines
+### review-delivery · reviewer line 1
+of: change › tasks v2, entries 9 to 20
+- **Step and product**: the delivery 6412cecd8..7ae692bd6 against tasks 1.1 to 8.4, decisions 1 to 7, drafts Edits 1 to 14 and evidence 9 to 20.
+- **Reference**: tasks v2, design.
+- **Result**: pass, apart from reviewer line 4. All tasks ticked with evidence; no spec delta (none planned); behaviour matches each decision; patterns kept; no large test; the five follow-ups were settled at change.propose.
+
+### documents-match-plan · reviewer line 2
+of: change › drafts v2
+- **Step and product**: framework.md, the three templates and the two trace rows at 7ae692bd6 against drafts v2.
+- **Reference**: drafts Edits 1 to 14; design Documentation.
+- **Result**: pass, apart from reviewer line 5. Each edit is in place as drafted; no `Stop:` line changed; card-weight.md unchanged, every card within its limit.
+
+### outcome-evidenced · reviewer line 3
+of: entries 18 to 20, idea › intent v3
+- **Step and product**: evidence for done items 2 and 5.
+- **Reference**: intent v3; tasks 8.3, 8.4.
+- **Result**: pass at the planned level, apart from reviewer line 6. Done item 5: a passing case per touched guard and the Stop-line diff; done item 2: only the three removed causes claimed. The `records:42` overrun (0.3 s) is disclosed and no limit raised.
+
+### review-delivery · reviewer line 4
+of: entry 11, change › tasks v2 task 3.1
+- **Step and product**: task 3.1 case (a) in `bin/check-execute.mjs` group 4 (line 140).
+- **Reference**: task 3.1 ("a case shaped like entry 71"); plan review 5 line 4.
+- **Result**: open. Claim: the findings entry of case (a) has an empty `## Lines` (`fx.review(d2, 'findings')`, fixture `check-lib/delivered-fixture.mjs`), not entry 71's four step lines reading "pass (not assessed …)", so it would not catch a future reader of line text. Evidence: check-execute.mjs:140, delivered-fixture.mjs:45, 84; evidence 11 discloses the deviation. Confidence high. Smallest remedy: give that findings entry the four step lines in entry 71's shape. Affected surface: check-execute group 4.
+
+### documents-match-plan · reviewer line 5
+of: change › design (Files)
+- **Step and product**: the printed origin call of change.propose's `change-records-missing` refusal, `bin/lib/route.mjs:230`.
+- **Reference**: decision 5 (planning-only a header property); Edit 13.
+- **Result**: open. Claim: the printed `record-header … --kind origin … --item <item or none>` call omits `--planning-only`; the template has no body line now and the property is optional, so an agent following the hint writes an origin without it and `passOrHold` reads "none". Evidence: route.mjs:230 (verified by the presiding session), records.mjs:161-172, change-start.mjs:178. Confidence high on the omission, medium on impact. Smallest remedy: add `--planning-only "<the owner's 'plan only', or none>"` to the printed call and its check expectation (check-actions near line 1070). Affected surface: route.mjs, a file outside the design's Files list.
+
+### outcome-evidenced · reviewer line 6
+of: entries 6, 8, 18, idea › sequence v9
+- **Step and product**: criterion (h), whether delivery changed the sequence.
+- **Reference**: sequence v9 item 7 ("Out: removing or weakening an owner stop").
+- **Result**: open. Claim: the delivery removes the check 6b owner question for a named replacement (evidence 18), on the owner's yes ("ok proceed as recommended."; "Appprve"), which changes item 7's boundary; disposition 6 line 5 and review 8 record sequence impact none. Confidence high on the records; authority not in question. Smallest remedy: record that item 7's boundary changed on the owner's yes, and note a follow-up for idea action-framework to amend item 7's "Out" at the next sequence revision. Affected surface: this ledger; sequence item 7.
+
+## Limitations
+The reviewer ran nothing (no shell): test results are the executor's evidence 9 to 20, not reproduced. Noted by the reviewer and not raised: the "(first delivery)" label of a plan-commit baseline on a correction round with no passed review; `narrowedProofs` refusing a failed pair even when the Owner direction also names the removal (fails closed); session group 26 not asserting the selection source at the delivery gate (group 20 does at the plan gate); `stronger` comparing only the same model, as for `Executor pair:` today.
