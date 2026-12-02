@@ -933,3 +933,63 @@ of: change › proposal and design (43371e874)
 
 ## Limitations
 Group 28's new 75 s entry in check-limits.json (evidence entry 8, Limitation) is a new group's entry, not a raised one; whether that meets task 1.1's "stays medium" is left to the delivery review.
+
+---
+
+# 20 · review · review.planning / pending
+
+entry: 20
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: plan commit f0e4e89e0; design at 43371e874; entries 16–19
+purpose: recheck the corrected plan before execution resumes
+authority: owner, 2026-12-02: "A"
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: third plan review, in context: card-weight and trace-row tasks hold; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+
+## Coverage and rigor
+Bounded (set by disposition entry 17), Verification: a correction adding two unticked tasks for the owner's card-weight choice and the trace rows; the approved meaning changed only in the design's files and state; rechecked only what the correction touched (tasks 8.1, 8.5, 8.6, the design's files and state and Owner answers, the envelope). Review entry 5's results stand for everything else. In context, as review.isolation requires for a bounded correction; this is the planner checking its own plan.
+reviewed commit: f0e4e89e04a397d20505db4ef28a7eb78a09fb10
+baseline: f0e4e89e04a397d20505db4ef28a7eb78a09fb10
+
+## Isolation
+none: a bounded correction is reviewed in context (review.isolation). The presiding session did not execute the delivery.
+
+## Lines
+### objective-sound · the intent and its overlaps
+of: idea › intent v3
+- **Result**: pass at f0e4e89e0, against review entry 5: unchanged by the correction.
+
+### research-settled · the research the plan rests on
+of: research reports 21–25
+- **Result**: pass at f0e4e89e0, against review entry 5: unchanged; the card-weight precedents (owner-stops-by-turn, records-written-by-commands) are read from card-weight.md itself.
+
+### solution-follows · the design after the owner's "A"
+of: change › design (43371e874)
+- **Result**: pass at f0e4e89e0, against the owner's "A" (disposition entry 17): the design's files and state name card-weight.md with the four values and the trace tables; Owner answers and Self-check record it; proposal unchanged.
+
+### done-items-reached · proof of the new tasks
+of: change › tasks v3
+- **Result**: pass at f0e4e89e0, against the design and trace/README.md "When a later item changes a sentence": 8.5's proof (grep count 1, budget.mjs unchanged, budget group passes) and 8.6's (`trace.mjs check` 0 problems, placement group passes) prove the two failed groups of evidence entry 16; 8.1 keeps its recorded apply-edits results and reruns its two checks; done items unchanged.
+
+### plan-faithful · the corrected tasks
+of: change › tasks v3
+- **Result**: pass at f0e4e89e0, against the design and disposition 17: no ticked task edited, no proof item removed; 8.6 names the exact sections and sentences (checked with `trace.mjs split --now`); the Execution direction is unchanged (the executor pair Sonnet 5.5 medium; the delivery review from the change-layer model-roles). Group 28's new 75 s entry is a delivery question for review.delivery (review entry 19, Limitations).
+
+### envelope-and-sequence · effects and item 9
+of: change › design; idea › sequence v10
+- **Result**: pass at f0e4e89e0, against the effect envelope: both new paths are local files inside the design's files and state; item 9's scope and order unchanged.
+
+### execute-now-or-hold · execution
+of: entries 17–19
+- **Result**: pass: execute now. The owner approved the corrected meaning ("A", approval commit 43371e874) and every finding is fixed inside it; no "plan only" was said. Apart: a fresh executor on Sonnet 5.5 medium for tasks 5.2 and 8.1–8.6.
