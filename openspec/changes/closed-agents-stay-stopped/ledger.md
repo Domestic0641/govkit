@@ -827,3 +827,48 @@ Either (a) re-run the pre-integration check when the host load is low (a fresh `
 
 ## Remaining work
 Steps resolve-before-archive, archive-change, links-and-integration-check and record-completion, and the archived route. The acceptance entry (17, owner's yes) stays valid and is uncommitted in the worktree; the blocked route commits it with this entry.
+
+---
+
+# 19 · review disposition · review.dispose / pending
+
+entry: 19
+kind: review disposition
+record: change-ledger
+change: closed-agents-stay-stopped
+action: review.dispose
+route: resume
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: blocker 18; evidence 6 and 13; the pre-integration check log
+purpose: decide the completion blocker
+authority: the Owner direction section of this entry
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Blocker 18: timing miss under load, reach none; resume change.complete to re-run the check
+of: blocker 6, 18
+coverage: bounded
+reach: none
+round: none (not a correction route)
+
+## Lines
+### Blocker 18
+of: blocker 18
+- **Source**: change.complete, step ready-to-archive.
+- **Assessment**: The pre-integration check failed on one unit only: complete:27 took 40.1 s against a 40 s budget. The host load was 5.80 on 4 cores, and many other units were over budget too. The unit's output does not point at the delivery's files. The load average is now about 3, so a fresh check has a credible new reason to pass (`recovery.bounded`). No meaning, plan or delivery changes.
+- **Disposition**: accepted, with no correction. Re-run the check at lower load. No waiver is needed unless the check fails again.
+- **Class and reach**: fidelity; none; change.complete.
+- **Affected surfaces and authority**: none changed. The authority is the owner's completion "Yes" in acceptance entry 17.
+
+### Evidence 6
+of: blocker 6
+- **Source**: change.execute, task 3.1 (partly done).
+- **Assessment**: Disposition entry 8 already disposed of this line, and evidence entry 13 completed task 3.1.
+- **Disposition**: rejected as overtaken.
+- **Class and reach**: fidelity; none; none.
+- **Affected surfaces and authority**: none.
+
+## Route
+`resume` to change.complete, the action that raised blocker 18. It runs a fresh pre-integration check, and its acceptance stop asks for a waiver only if the check fails again. No live execution is running. No other open lines are waiting.
+
+## Limitations
+It is not proven that complete:27 passes at lower load. The re-run will show it.
