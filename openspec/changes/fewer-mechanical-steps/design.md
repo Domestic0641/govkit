@@ -28,11 +28,9 @@ Specification impact: none
 
 The owner, at the request to start item 9 (2026-12-02): planning on Opus medium, plan review on Fable low, execution on Sonnet medium, change review on Opus medium; and at the meaning approval: "it's better to use a more powerful model with review than for writing the plan [...] Just make a note for yourself to use a different reviewer for change review." Planning (this change's planner session and `change.write`) runs on `claude-bridge/claude-opus-5-5` medium; the isolated plan review on `claude-bridge/claude-fable-5-2` low; execution, and any worker the executor starts, on `claude-bridge/claude-sonnet-5-5` medium; the delivery review on `claude-bridge/claude-opus-5-5` medium.
 
-Review pair: claude-bridge/claude-fable-5-2 low
-
 Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
-The kit reads one `Review pair:` line for both reviews (follow-up `2026-12-02-separate-review-pairs`). So the plan's last task, after the plan review has passed, replaces the line above with `Review pair: claude-bridge/claude-opus-5-5 medium` before the delivery review starts, and changes nothing else in this design. If any kit check refuses that edit, the work stops and the owner is asked.
+The kit reads one `Review pair:` line for both reviews (follow-up `2026-12-02-separate-review-pairs`), and an edit of this design after the plan commit is refused as `plan-moved` at `tasks done`. So this design has no `Review pair:` line, and the change's own model layer, `model-roles.yaml` in this folder (committed with the plan), sets the two review roles: `plan-reviewer` (the plan review's key) to `claude-bridge/claude-fable-5-2` low and `planner` (the delivery review's key) to `claude-bridge/claude-opus-5-5` medium. Nothing is edited between the reviews.
 
 At completion, `osgk measure` is run for this change and for `records-written-by-commands`, and the two are set side by side, with the new size and review counts.
 
