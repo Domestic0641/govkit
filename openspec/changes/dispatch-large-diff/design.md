@@ -37,6 +37,10 @@ Local delivery only: editing, building, testing and recording inside the paths a
 
 `2026-12-02-dispatch-large-diff` (proposed idea, still a draft in the `decision-point-tests` worktree) is taken by this change; it is marked done when that draft is committed.
 
+## Execution direction
+
+none
+
 ## Owner answers
 
 approval: answered: "Approve"

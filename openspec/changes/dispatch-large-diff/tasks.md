@@ -1,0 +1,16 @@
+# Tasks
+
+Read with [design.md](design.md). No spec delta (`skip_specs: true`; the design's specification impact is none). Paths are under `.openspec-kit/` unless they start with `openspec/`. No document is drafted: the fix changes no documented behaviour.
+
+Tests follow the test-run budget (`docs/testing.md#test-run-budget-interim-guardrails`). Each task runs only the checker groups its Proof names, once after its edit; a failure is fixed and only those groups are rerun. Run budget: `session:20` about twice (about 1 minute each), then one final `--changed` run of up to 10 minutes. Estimated total: 12 minutes.
+
+Executor level: both tasks are standard; neither needs isolation. Task 1.2 depends on 1.1. No new checker file and no large test. No agent-facing surface changes.
+
+## 1. Large output limit in the reviewer dispatch (decisions 1–3)
+
+- [ ] 1.1 In `bin/lib/dispatch.mjs`, add `maxBuffer: 1 << 28` to the options of the `spawnSync` call in the local `git` helper (line 23, now `{encoding: 'utf8'}`), and to the options of the `spawnSync('git', ['-C', repo, 'cat-file', 'blob', …])` call in `materialize` (about line 186, now no options). Change nothing else. Proof: `grep -c "maxBuffer: 1 << 28" .openspec-kit/bin/lib/dispatch.mjs` prints 2. Depends on: none.
+- [ ] 1.2 In `bin/check-session.mjs` group 20 (reviewer-dispatch), add one case after the existing `materialize` cases. Under the group's `root` (inside `TMP`, which the checker already cleans up), create a temporary git repository with `spawnSync` and the same test identity env the group uses. Commit `base`, then commit a file of 1,500,000 bytes of text (for example `'x'.repeat(99) + '\n'` repeated 15,000 times) as commit `delivery`. Call `DPm.materialize({repo, d: {action: 'review.delivery', first: {baseline: base}, delivery}, dir: join(root, 'large-diff')})`. The repository has no `ideas` branch, so `ideasRead` returns none, as in the existing cases. If it does not, give it an empty `ideas` branch the way the group's idea case builds one. Assert that the call does not throw, that `files.diff` exists, and that its content equals `git -C repo diff base delivery` (taken with `maxBuffer: 1 << 28`) byte for byte, with length over 1,048,576. Before task 1.1's edit this case fails with `records-unwritten (blocked)`; the executor confirms that once by running the case against the unedited helper, or records why not. Proof: `node .openspec-kit/bin/check-all.mjs session:20` passes with the new case; then `node .openspec-kit/bin/check-all.mjs --changed` passes once. Both are evidence for done item 1 and done item 2. Depends on: 1.1.
+
+## 2. The blocked delivery review dispatches (done item 3)
+
+- [ ] 2.1 Record in the change ledger's evidence entry that done item 3 is the owner's observation after this change merges. Once the merge is in the default branch, `./osgk reviewer-dispatch decision-point-tests`, run in that change's worktree, no longer refuses `records-unwritten` for its 1,985,116-byte diff. Owner observes: done item 3: after integration, the delivery review of change decision-point-tests dispatches. Proof: the evidence entry names this observation and that it is pending until the merge. Depends on: 1.2.
