@@ -886,3 +886,50 @@ none
 ### incoming · Blocker
 of: Blocker
 - **Result**: applied: the owner chose option (a), "A". design.md's files and state now name `.openspec-kit/docs/card-weight.md` with the four raised limits (change.write 78,000, change.complete 91,000, reference small change designed 485,000, in full 662,000) and `.openspec-kit/trace/table/`; the Owner answers gain the line with the owner's words; the Self-check names the correction. The trace-row task is change.write's, as disposition entry 17 routes it.
+
+---
+
+# 19 · review · change.write / pending
+
+entry: 19
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.write
+route: plan written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: design.md at 43371e874; disposition entry 17; tasks.md; card-weight.md; trace/README.md
+purpose: carry the owner's card-weight choice and the trace rows into the plan
+authority: owner, 2026-12-02: "A"
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: tasks 8.5 (card-weight limits) and 8.6 (trace rows) added before 8.1's checks; rest of the plan unchanged
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+
+## Coverage and rigor
+Bounded, Verification: two added unticked tasks (8.5 card-weight limits, 8.6 trace rows) and 8.1's dependencies and re-entry note, carrying the design's corrected files and state (approval commit 43371e874) and disposition entry 17; no ticked task touched, no proof item removed.
+reviewed commit: 43371e874 plus this route's uncommitted tasks.md edit
+
+## Isolation
+none
+
+## Lines
+### incoming · design.md newer than the tasks
+of: change › design (43371e874); disposition 17
+- **Step and product**: read-approved-meaning and write-plan, tasks.md.
+- **Reference**: design Files and state and Owner answers ("A"); disposition entry 17 (the trace rows reach the plan).
+- **Result**: applied. New task 8.5 sets the four limits in card-weight.md's budget table (change.write 78,000, change.complete 91,000, designed 485,000, in full 662,000) with one reason sentence beside the earlier raises; budget.mjs reads the table and is proved unchanged. New task 8.6 adds the change.propose write-meaning and sessions.route-kinds rows per trace/README.md "When a later item changes a sentence", sentence boundaries checked here with `trace.mjs split --now sessions.route-kinds` (2.1 and 2.2). 8.1 now depends on 8.5 and 8.6 and, because its edits were applied and committed at 63737079d, reruns only its two checks.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v3
+- **Result**: pass at 43371e874, against the list "A sound plan": the new tasks carry exactly the design's two added paths; each names its proof; 8.2 to 8.4 unchanged; task 5.2 (real-data apply check) stays unticked for execution; `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (43371e874)
+- **Result**: pass at 43371e874, against the proposal and design: the limits and trace rows serve the approved wording unchanged; no new choice.
+
+## Limitations
+Group 28's new 75 s entry in check-limits.json (evidence entry 8, Limitation) is a new group's entry, not a raised one; whether that meets task 1.1's "stays medium" is left to the delivery review.
