@@ -345,3 +345,84 @@ of: idea › intent v1, entries 5–7
   - Done items 1 and 2: entry 5 shows the check fails with `records-unwritten` before the fix and passes after it, with a byte-identical diff over 1 MiB. `--changed` also passed.
   - Done item 3: the owner observes it after the merge (entry 6), pending.
   - Nothing was overbuilt. The timing overruns in entry 5 are notes, not failures.
+
+---
+
+# 9 · acceptance · change.complete / pending
+
+entry: 9
+kind: acceptance
+record: change-ledger
+change: dispatch-large-diff
+action: change.complete
+route: archived
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: delivery review entry 8 and evidence entries 4–7
+purpose: the owner's acceptance and approval of completion
+authority: "Yes"
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: Done items 1–2 accepted on evidence; 3 pending the owner's observation after the merge; completion approved.
+of: review 8; evidence 4, 7
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+1. Done item 1: accepted on the evidence of entry 5 (the check fails before the fix and passes after it, with a byte-identical diff over 1 MiB) and entry 7.
+2. Done item 2: accepted on the evidence of entry 5: the new case in group 20.
+3. Done item 3: the owner observes it after the merge (entry 6). It is pending, not yet observed: `./osgk reviewer-dispatch decision-point-tests` in that change's worktree.
+
+The review (entry 8) was not independent: the session that executed the change reviewed it, at Verification rigor.
+
+## Delivery commit
+a1fc602dbdb7207e7cc6de5e5dad96b98cf3317a, review entry 8
+
+## Approval
+"Yes": to the acceptance ask, which covered the archive, one merge into main, removal of the change branch and its worktree, and no publication (not built). It also answered the cleanup list as recommended: drop the proposed idea progress-control-panel, and close this planner session once the cleanup has reported.
+
+## Realized
+Not asked: the change is not a sequence item.
+
+---
+
+# 10 · completion · change.complete / pending
+
+entry: 10
+kind: completion
+record: change-ledger
+change: dispatch-large-diff
+action: change.complete
+route: archived
+date: 2026-12-02
+session: a96ad371-89f2-4efa-bb86-ea7797ed1c44
+source: the step outputs of change.complete for change dispatch-large-diff
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 9
+base: ee0672ccfd0f8234a24a55321c7424e61a0f8ff8
+summary: change dispatch-large-diff archived at openspec/changes/archive/2026-12-02-dispatch-large-diff; pre-integration check: reused from 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9, on the integrated tree 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9 (identical-tree)
+pending: 1
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change dispatch-large-diff; branch change/dispatch-large-diff; tip at entry ee0672ccfd0f8234a24a55321c7424e61a0f8ff8. Delivery commit accepted: a1fc602dbdb7207e7cc6de5e5dad96b98cf3317a (review.delivery entry 8). Default tip read for the practice archive: 06dd45c4579c0f4dc97bf5b99aa4e707816b25e4; for the last pre-integration check: 06dd45c4579c0f4dc97bf5b99aa4e707816b25e4.
+
+## Practice archive and corrections
+Practice archive: passed at ee0672ccfd0f8234a24a55321c7424e61a0f8ff8 on the default 06dd45c4579c0f4dc97bf5b99aa4e707816b25e4; archive path openspec/changes/archive/2026-12-02-dispatch-large-diff; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/dispatch-large-diff/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-02-dispatch-large-diff. Synchronized specs: none (the change has no spec deltas; specs updated: false); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (1 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9 (default declaration: pass). Integrated tree 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9 (checked tree 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9): pre-integration check: reused from 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9, on the integrated tree 2da19fe0bb089b81e1acb5b42bbaa0410b2fd7e9 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 06dd45c4579c0f4dc97bf5b99aa4e707816b25e4; mode: publishing.
+
+## Success measures
+1. Success 1: no delivery review is refused because its diff is too large — confirmed: at completion, and in real use
+   pending: at completion the dispatch test over 1 MiB of git output passed in the pre-integration check (tree 2da19fe0bb08); real use is read when the delivery review of decision-point-tests dispatches without a too-large-diff refusal (done item 3, the owner's observation), and is then confirmed or reopened.
+(the measures are listed by change.complete; write each result)
+
+## Recovery
+Not applicable.
