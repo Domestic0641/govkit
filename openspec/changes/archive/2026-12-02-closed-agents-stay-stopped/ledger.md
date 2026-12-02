@@ -872,3 +872,44 @@ of: blocker 6
 
 ## Limitations
 It is not proven that complete:27 passes at lower load. The re-run will show it.
+
+---
+
+# 20 · completion · change.complete / pending
+
+entry: 20
+kind: completion
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.complete
+route: archived
+date: 2026-12-02
+session: b6884dc9-7694-4f5d-b2c9-2912389af5e3
+source: the step outputs of change.complete for change closed-agents-stay-stopped
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 17
+base: 6854e4642ab2425b633b8df693b622e667d8fb9c
+summary: change closed-agents-stay-stopped archived at openspec/changes/archive/2026-12-02-closed-agents-stay-stopped; pre-integration check: reused from f063e69f79e923194684bb77e270f33faaaabcc8, on the integrated tree f063e69f79e923194684bb77e270f33faaaabcc8 (identical-tree)
+pending: 1
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change closed-agents-stay-stopped; branch change/closed-agents-stay-stopped; tip at entry 6854e4642ab2425b633b8df693b622e667d8fb9c. Delivery commit accepted: dfa2c85e6271b650f1aabeca86a958cddf20fcc9 (review.delivery entry 16). Default tip read for the practice archive: 08838e4a53803f3b327c2aa786c23cf2a4da15ab; for the last pre-integration check: 08838e4a53803f3b327c2aa786c23cf2a4da15ab.
+
+## Practice archive and corrections
+Practice archive: passed at 6854e4642ab2425b633b8df693b622e667d8fb9c on the default 08838e4a53803f3b327c2aa786c23cf2a4da15ab; archive path openspec/changes/archive/2026-12-02-closed-agents-stay-stopped; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/closed-agents-stay-stopped/practice.json. Corrections: none. An earlier pre-integration check (blocker entry 18) failed on one timing budget under host load (complete:27, 40.1 s over 40 s); a fresh check after the load fell passed, with no code change.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-02-closed-agents-stay-stopped. Synchronized specs: openspec/specs/distribution-boundary/spec.md, openspec/specs/governance-framework/spec.md, openspec/specs/kit-self-governance/spec.md, openspec/specs/openspec-runtime-integration/spec.md, openspec/specs/repository-test-limits/spec.md, openspec/specs/test-suite-contract/spec.md, openspec/specs/toolkit-installation/spec.md; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (0 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree f063e69f79e923194684bb77e270f33faaaabcc8 (default declaration: pass). Integrated tree f063e69f79e923194684bb77e270f33faaaabcc8 (checked tree f063e69f79e923194684bb77e270f33faaaabcc8): pre-integration check: reused from f063e69f79e923194684bb77e270f33faaaabcc8, on the integrated tree f063e69f79e923194684bb77e270f33faaaabcc8 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 08838e4a53803f3b327c2aa786c23cf2a4da15ab; mode: publishing.
+
+## Success measures
+1. Success 1: in real governed runs on this host, the count of archived agents still running stays at zero — confirmed: in real use
+   pending: real use will show whether the count of archived agents still running stays at zero in governed runs on this host; read it with `osgk cleanup list` (its archived-agent section) at the next few completions, and reopen if any appears. The delivery's live check (task 4.1, evidence/live-check.txt) is supporting evidence only.
+
+## Recovery
+Not applicable.
