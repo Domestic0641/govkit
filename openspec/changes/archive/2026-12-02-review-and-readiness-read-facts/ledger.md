@@ -1869,3 +1869,79 @@ of: entries 31-33
 
 ## Limitations
 No check group was run: no code changed. The pre-integration check is change.complete's. Two archived designs (fast-state-commands, owner-stops-by-turn) carry GitHub links that do not resolve; that is noted as follow-up 2026-12-02-cite-follow-ups-by-id, not reopened here.
+
+---
+
+# 35 · acceptance · change.complete / pending
+
+entry: 35
+kind: acceptance
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.complete
+route: archived
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: delivery review entry 34 at f77226c39; acceptance entry 29; evidence entries 32, 33
+purpose: acceptance for the corrected delivery commit; nothing accepted changed
+authority: owner, 2026-12-02: "Yes to all"; then "Yes" to proceeding with the archive on that acceptance
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: accepted as entry 29 for delivery commit f77226c39: the link correction changed no accepted result
+of: entries 34, 33, 32, 29
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+Every result stands as acceptance entry 29 records it (done item 2 accepted for this change's share, measure pending; done item 5 accepted on the evidence; done items 1, 3, 4, 6, 7 and 8 not applicable). The correction since (design.md line 7 cites five follow-ups by id; entries 32 and 33, review 34) changes no claim, behaviour, evidence or owner-visible consequence those results rest on, so none is asked again.
+
+## Delivery commit
+f77226c391eac1d85d33a2210e894ef1b51c869c, passed by review entry 34.
+
+## Approval
+"Yes to all" — the owner's acceptance in entry 29: approve completion (the archive, the one commit, integration into the default branch, publication and cleanup under the installed policy, balanced). Then "Yes" (2026-12-02) to the ask that said this acceptance stands for the corrected delivery and that the completion worker would archive and merge, which also confirmed follow-up `2026-12-02-cite-follow-ups-by-id` for idea action-framework. No waiver or resolution was granted.
+
+## Realized
+Not asked: sequence items 1, 5 and 8 to 11 remain.
+
+---
+
+# 36 · completion · change.complete / pending
+
+entry: 36
+kind: completion
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.complete
+route: archived
+date: 2026-12-02
+session: 3f24d809-59be-45a9-92a8-be0e002d5b3d
+source: the step outputs of change.complete for change review-and-readiness-read-facts
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 35
+base: a50f54123a5f5664964f024d83e0ab59ec58a8d7
+summary: change review-and-readiness-read-facts archived at openspec/changes/archive/2026-12-02-review-and-readiness-read-facts; pre-integration check: reused from b330b9488248bcba95feaa10fb8c42ba0d9b9082, on the integrated tree b330b9488248bcba95feaa10fb8c42ba0d9b9082 (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change review-and-readiness-read-facts; branch change/review-and-readiness-read-facts; tip at entry a50f54123a5f5664964f024d83e0ab59ec58a8d7. Delivery commit accepted: f77226c391eac1d85d33a2210e894ef1b51c869c (review.delivery entry 34). Default tip read for the practice archive: c37ca22520762989a955104378023fb8f92fcba8; for the last pre-integration check: c37ca22520762989a955104378023fb8f92fcba8.
+
+## Practice archive and corrections
+Practice archive: passed at a50f54123a5f5664964f024d83e0ab59ec58a8d7 on the default c37ca22520762989a955104378023fb8f92fcba8; archive path openspec/changes/archive/2026-12-02-review-and-readiness-read-facts; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/review-and-readiness-read-facts/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-02-review-and-readiness-read-facts. The change has no spec deltas: no capability had a requirement added, modified, removed or renamed, none was retired, and the archive reported specs updated: false (the seven accepted specs were only compared). The comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree b330b9488248bcba95feaa10fb8c42ba0d9b9082 (default declaration: pass). Integrated tree b330b9488248bcba95feaa10fb8c42ba0d9b9082 (checked tree b330b9488248bcba95feaa10fb8c42ba0d9b9082): pre-integration check: reused from b330b9488248bcba95feaa10fb8c42ba0d9b9082, on the integrated tree b330b9488248bcba95feaa10fb8c42ba0d9b9082 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at c37ca22520762989a955104378023fb8f92fcba8; mode: publishing.
+
+## Success measures
+1. Success 1: pending. Real use will show elapsed time, cost and owner steps per change trending down while review findings and rework do not rise; read from the measurement report across the changes that follow this one.
+2. Success 2: pending. Real use will show the owner reporting the work as easier to follow and approve; read from the owner's reports on the next changes of the sequence.
+
+## Recovery
+Not applicable.
