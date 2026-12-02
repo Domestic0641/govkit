@@ -2253,6 +2253,27 @@ await group(40, 'the record lookup: one search lists the files with an entry; wi
   return p;
 });
 
+await group(41, 'a closed session is never asked through paseo logs or send: reply, log, record size and delivery read files or refuse', async () => {
+  const p = [], AD = await import('./lib/session-adapter.mjs'), dir = join(TMP, 'g41'), home = join(dir, 'paseo-home');
+  mkdirSync(join(home, 'agents', 'ws'), {recursive: true});
+  writeFileSync(join(home, 'agents', 'ws', 'closed-1.json'), JSON.stringify({id: 'closed-1', archivedAt: '2026-12-01T00:00:00.000Z'}));
+  writeFileSync(join(home, 'agents', 'ws', 'open-1.json'), JSON.stringify({id: 'open-1', archivedAt: null}));
+  const stub = stubPaseo(join(dir, 'stub'), {'closed-1': {id: 'closed-1', reply: 'from paseo'}, 'open-1': {id: 'open-1', reply: 'open reply'}});
+  const env = {...cleanEnv({PASEO_HOME: home, OSGK_PASEO_CLI: stub.bin})};
+  const file = join(dir, 'rec.jsonl'); writeFileSync(file, 'x'.repeat(7));
+  expect(p, AD.isClosed('closed-1', env) === true && AD.isClosed('open-1', env) === false && AD.isClosed('none', env) === false, 'isClosed: archived true, open and unknown false');
+  expect(p, AD.hostLastReply('closed-1', null, env) === null, 'closed, no file: no reply');
+  expect(p, AD.hostLog('closed-1', {full: true}, env) === '', 'closed: empty log');
+  expect(p, AD.recordSize('closed-1', file, env) === 7 && AD.recordSize('closed-1', null, env) === null, 'closed: the file size, else null');
+  const d = AD.deliver('closed-1', 'packet', env);
+  expect(p, d.ok === false && d.detail === 'the session is closed', 'closed: delivery refused');
+  expect(p, !stub.calls().some(c => c.includes('closed-1')), `closed: Paseo was called: ${JSON.stringify(stub.calls())}`);
+  AD.deliver('closed-1', 'packet', env, {reopen: true});
+  expect(p, stub.calls().some(c => c.includes('send') && c.includes('closed-1')), `reopen: the delivery reaches Paseo: ${JSON.stringify(stub.calls())}`);
+  expect(p, AD.hostLastReply('open-1', null, env) === 'open reply' && AD.hostLog('open-1', {}, env).trim() === 'open reply', 'open: read through Paseo as before');
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 console.log(failures ? `${failures} problem${failures > 1 ? 's' : ''}` : '0 problems');
 process.exit(failures ? 1 : 0);

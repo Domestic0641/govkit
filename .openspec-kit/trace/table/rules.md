@@ -77,6 +77,7 @@ The five tests: (1) the agent is about to start another session, which is a choi
 | New text | Why | Source |
 |---|---|---|
 | "The route's command ends its output with each commit it made, as `commit: <full id> on <branch>` followed by `paths: <the paths that commit changed>`, or with `commit: none`; only a line asking you to relay the acceptance preview comes after them. … Read them there, not with `git log` or `git show`." | The agent no longer runs `git log` or `git show` to learn what a route committed: the command prints each commit and its paths, and nothing but the line that asks for the acceptance preview to be relayed comes after them | change `fewer-mechanical-steps`, decision 2 |
+| "A closed session stays closed: the kit reads its last reply from the session's own record and sends it nothing, because reading its log through the harness or sending to it starts it again; the one exception is a return that reopens a closed planner session on purpose." | Reading a closed session's log or sending to it started its process again, which kept running unseen; the kit no longer does either, except a deliberate reopen of a planner session, which un-archives it | change `closed-agents-stay-stopped`, decision 1 |
 
 ## sessions.context
 

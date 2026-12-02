@@ -1,0 +1,17 @@
+started osgk-live-a: 7a871860-997f-4eb9-bbe7-7c69d77dc112; processes: 1
+started osgk-live-b: 56b793ec-1dd4-4095-a895-94b41c02e32f; processes: 1
+kit close 7a871860-997f-4eb9-bbe7-7c69d77dc112: {"ok":true}; isClosed true
+kit close 56b793ec-1dd4-4095-a895-94b41c02e32f: {"ok":true}; isClosed true
+after close 7a871860-997f-4eb9-bbe7-7c69d77dc112: processes 0
+after close 56b793ec-1dd4-4095-a895-94b41c02e32f: processes 0
+kit reads 7a871860-997f-4eb9-bbe7-7c69d77dc112: reply null, log "", recordSize null, deliver {"ok":false,"detail":"the session is closed"}
+kit reads 56b793ec-1dd4-4095-a895-94b41c02e32f: reply null, log "", recordSize null, deliver {"ok":false,"detail":"the session is closed"}
+8 s after the kit's calls 7a871860-997f-4eb9-bbe7-7c69d77dc112: processes 0; still archived true
+8 s after the kit's calls 56b793ec-1dd4-4095-a895-94b41c02e32f: processes 0; still archived true
+direct paseo logs on 56b793ec-1dd4-4095-a895-94b41c02e32f: processes 1
+cleanup archived-agent items: [{"what":"2c70e872-5680-468e-a7f5-fbc2eae763eb (closed · reviewer · review.worker · change decision-point-tests [0d45c70a]), pid 3480489, 137 MB","command":null},{"what":"56b793ec-1dd4-4095-a895-94b41c02e32f (osgk-live-b), pid 3486578, 200 MB","command":null}]
+revived agent listed: true; first agent listed: false
+deleted 7a871860-997f-4eb9-bbe7-7c69d77dc112
+deleted 56b793ec-1dd4-4095-a895-94b41c02e32f
+after delete 7a871860-997f-4eb9-bbe7-7c69d77dc112: processes 0
+after delete 56b793ec-1dd4-4095-a895-94b41c02e32f: processes 0
