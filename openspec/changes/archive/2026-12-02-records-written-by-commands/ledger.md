@@ -1640,3 +1640,89 @@ of: evidence entry 19
 
 ## Limitations
 I read the case diffs and the executor's changed-files run; I did not rerun the checkers. The header property `acceptance-invalidated` is not yet known to the governing kit on main, so it is not written here; no earlier acceptance exists to carry.
+
+---
+
+# 30 · acceptance · change.complete / pending
+
+entry: 30
+kind: acceptance
+record: change-ledger
+change: records-written-by-commands
+action: change.complete
+route: archived
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: delivery review entries 22 and 29, evidence entries 19 and 28, the intent's done items, the measured comparison with change review-and-readiness-read-facts
+purpose: record the owner's acceptance of the delivery and approval of completion
+authority: Accept and complete
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: owner accepted the delivery and approved archive, integration, publication and cleanup
+of: review 29; review 22, evidence 19, evidence 28
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1: not applicable; this item does not change the measurement report.
+- Done 2: accepted on the comparison presented at this stop (osgk measure on this change and on change review-and-readiness-read-facts): estimated cost $17.61 against $20.73, with planning and plan review cheaper; active time 2 h 33 min against 1 h 21 min, driven by a larger execution; 2 correction rounds against 4. One pair of changes shows a direction, not proof; success measure 1 stays pending.
+- Done 3: not applicable; this item does not change how the owner is asked.
+- Done 4: not applicable.
+- Done 5: accepted on evidence entry 19 (guard cases for required sections, empty self-check, open and corrected lines, carried acceptance, reviewer still decides every line) and evidence entry 28 (changed-files run passes after the rework, including the case that no lines are drafted from an inadmissible or flagged reviewer result), as delivery reviews 22 and 29 read them.
+- Done 6: not applicable.
+- Done 7: not applicable.
+- Done 8: not applicable.
+- Limitation the delivery review 29 recorded: the governing kit on main does not know `acceptance-invalidated`, so review 29 carries no such property; no earlier acceptance exists, so nothing is lost.
+- Note from disposition 23 (line 9): evidence Number sections name tasks; no code reads that field.
+- Note shown at this stop: the kit's instruction surfaces grew slightly (framework.md about 3.9 KB, templates about 1.7 KB, four card limits raised by 1 KB); the owner accepted the delivery as it stands.
+
+## Delivery commit
+338daf4e093136caa8b9ede22d9746566a5a96a4, passed by review entry 29.
+
+## Approval
+"Accept and complete". A yes covers the archive, the one commit, integration into main, and publication and cleanup under the balanced policy. The remote is GitHub, so no local-only grant was asked. No waiver was granted.
+
+## Realized
+Not asked: item 8 of 11; other items of the sequence remain.
+
+---
+
+# 31 · completion · change.complete / pending
+
+entry: 31
+kind: completion
+record: change-ledger
+change: records-written-by-commands
+action: change.complete
+route: archived
+date: 2026-12-02
+session: 19cc916c-d3a8-401d-a9f7-762ccac47f81
+source: the step outputs of change.complete for change records-written-by-commands
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 30
+base: e8f7463d27639c3d9005c402aae2f39951f51c54
+summary: change records-written-by-commands archived at openspec/changes/archive/2026-12-02-records-written-by-commands; pre-integration check: reused from 4c9d806361c81ec28c6de90462fb740c14f1e674, on the integrated tree 4c9d806361c81ec28c6de90462fb740c14f1e674 (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change records-written-by-commands; branch change/records-written-by-commands; tip at entry e8f7463d27639c3d9005c402aae2f39951f51c54. Delivery commit accepted: 338daf4e093136caa8b9ede22d9746566a5a96a4 (review.delivery entry 29). Default tip read for the practice archive: 248e37d836dfbe79c237ea08e9e0e16c65196464; for the last pre-integration check: 248e37d836dfbe79c237ea08e9e0e16c65196464.
+
+## Practice archive and corrections
+Practice archive: passed at e8f7463d27639c3d9005c402aae2f39951f51c54 on the default 248e37d836dfbe79c237ea08e9e0e16c65196464; archive path openspec/changes/archive/2026-12-02-records-written-by-commands; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/records-written-by-commands/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-02-records-written-by-commands. No spec deltas: the change has no specs folder and the archive reported specs updated: false, so no capability was added, modified, removed, renamed or retired; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (1 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 4c9d806361c81ec28c6de90462fb740c14f1e674 (default declaration: pass). Integrated tree 4c9d806361c81ec28c6de90462fb740c14f1e674 (checked tree 4c9d806361c81ec28c6de90462fb740c14f1e674): pre-integration check: reused from 4c9d806361c81ec28c6de90462fb740c14f1e674, on the integrated tree 4c9d806361c81ec28c6de90462fb740c14f1e674 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 248e37d836dfbe79c237ea08e9e0e16c65196464; mode: publishing.
+
+## Success measures
+1. Success 1 (elapsed time, cost and owner steps per change trend down while findings and rework do not rise): pending. Real use will show it in the per-change measurement reports of the next changes of the sequence, compared with the baseline; read when the next sequence items complete.
+2. Success 2 (the owner uses v2 to improve v2 and finds the work easier to follow and approve): pending. Real use will show it in the owner's reports on the next changes; read at the same time.
+
+## Recovery
+Not applicable.
