@@ -1690,3 +1690,109 @@ of: the entry
 
 ## Limitations
 **What I couldn't do.** I had no shell in this session. - I couldn't run `./osgk rule roadmap.relationship` (I read its text in `framework.md` instead) or the CLI's task state. Task completion is read from `tasks.md` and the ledger, not from `plan.progress`. - I didn't run the check groups, so their passes rest on evidence entries 6–34. - I didn't read the full test bodies of check-measure groups 6–7, check-records section 43 or check-execute group 22 beyond the diff hunks. - I didn't verify the measure classes on real session records. - I didn't run `osgk follow-up done` for the four follow-ups the change took in: they're already marked done in follow-ups/ at the origin entry, and settling them is the reviewing session's job.
+
+---
+
+# 36 · review disposition · review.dispose / pending
+
+entry: 36
+kind: review disposition
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.dispose
+route: correct plan
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: review 35 (first delivery review, isolated) lines 1–8; the plan, design and evidence entries 6–34
+purpose: dispose of the first delivery review's open lines
+authority: the Owner direction section of this entry
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: 6 lines accepted (fidelity): new draft edits and tasks; 2 summary lines rejected; routed to change.write, bounded
+of: review 35 lines 1, 2, 3, 4, 5, 6, 7, 8
+coverage: bounded
+reach: plan
+round: 2
+
+## Lines
+### The review-delivery summary
+of: review 35 line 1
+- **Source**: review.delivery step review-delivery, isolated reviewer (Opus 5.5 medium); the reviewer's line 1.
+- **Assessment**: the step's summary: what was checked, what matches the plan, what does not apply. It names no gap of its own and points to its findings, which are lines 2 to 5 of entry 35.
+- **Disposition**: rejected as a line: it has no claim of its own. Its gaps are disposed under lines 2 to 5.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### The ~100 s bound on --run after a wait
+of: review 35 line 2
+- **Source**: review.delivery step review-delivery; the reviewer's line 4.
+- **Assessment**: verified at 1b7a22e2c: in `runAll` (`.openspec-kit/bin/lib/complete-steps.mjs` line 470) the elapsed time is tested only inside the `while (checkRunning(…))` wait loop. Task 1.1 says that once `limitMs` has passed `runAll` "starts no further wait or step", and design decision 1 keeps each call under the 120 s command limit. After a wait that ends just before `limitMs`, the chain re-runs the step and continues through `resolve-before-archive`, `archive-change` and `links-and-integration-check`, so a call can exceed the bound. Group 28 (f) proves the limit only inside a wait. The steps re-derive their state, so no partial state results; the cost is the bounded-call promise of decision 1. The delivered code differs from task 1.1.
+- **Disposition**: accepted: test the elapsed time before each step, including the re-run of the waited step, and end with the existing run-again line; add a group 28 case where the check ends just before `limitMs` and the chain starts no further step.
+- **Class and reach**: fidelity; plan (task 1.1 is ticked, so the fix needs a new task with its proof); change.write.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/complete-steps.mjs` `runAll`; `.openspec-kit/bin/check-complete.mjs` group 28. Authority: the meaning approval at 43371e874 and its envelope; no meaning changes.
+- **Sequence impact**: none.
+
+### apply-edits and code spans in a quote of several lines
+of: review 35 line 3
+- **Source**: review.delivery step review-delivery; the reviewer's line 5.
+- **Assessment**: verified: `.openspec-kit/README.md` lines 298–299 hold literal backticks around the `worktree` and `apply-edits` help lines. The helper's contract in framework.md ("The layout.") says a quoted line that is one code span stands for the text inside it; `quoteAfter` in `bin/lib/apply-edits.mjs` unwraps only a one-line quote. The delivered helper differs from its approved contract, and one delivered document is wrong.
+- **Disposition**: accepted: unwrap each quoted line that is wholly one code span; add a two-line case to group 33; correct README lines 298–299 to match their neighbours.
+- **Class and reach**: fidelity; plan (tasks 5.1 and 8.1 are ticked); change.write.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/apply-edits.mjs` `quoteAfter`; `.openspec-kit/bin/check-actions.mjs` or whichever file holds group 33; `.openspec-kit/README.md` lines 298–299. Authority: the meaning approval at 43371e874.
+- **Sequence impact**: none.
+
+### An unreported completion commit
+of: review 35 line 4
+- **Source**: review.delivery step review-delivery; the reviewer's line 6.
+- **Assessment**: verified: `.openspec-kit/bin/lib/complete-route.mjs` line 146 commits the acceptance entry with a direct `git commit`, so `routeCommits` never sees it and the route's output omits it. Design decision 2 and `sessions.route-kinds` say the output names each commit the route made. Only the grant-not-asked recovery path is affected.
+- **Disposition**: accepted: note that commit through `routeCommits.noted(wt, at, …)`, and prove it with the existing re-run case or one added to the group that covers the re-run path.
+- **Class and reach**: fidelity; plan (task 2.1 is ticked); change.write.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/complete-route.mjs`; the check group that covers the grant-not-asked re-run. Authority: the meaning approval at 43371e874.
+- **Sequence impact**: none.
+
+### Three low-severity problems
+of: review 35 line 5
+- **Source**: review.delivery step review-delivery; the reviewer's line 9.
+- **Assessment**: (a) verified from the diff: `mainNow` in `bin/action.mjs` sends any `--step`, `--run` or `--status` on `change.execute` to `execStatusCommand`, so a `change.complete` flag is silently accepted; task 1.2 adds `--status` only. (b) taken from the reviewer's reading: group 28 (e) stops at an earlier failed row, so the plan's proof "a correction listed without --apply stops the chain" (the `r.stop` branch) is not exercised, though evidence entry 26 cites it; the proof named by the plan is therefore not yet shown. (c) verified from evidence entries 27 and 33: the new budget entry `"complete:28": 75` is below the group's measured 82.6 s and 82.8 s, so every run reports it over budget. The entry is new on this branch, and docs/testing.md allows a new group's entry to be set without the owner (only raising an existing budget needs the owner's yes).
+- **Disposition**: accepted: (a) route only `--status` on `change.execute` to `execStatusCommand` and refuse `--run` and `--step` as before; (b) add a group 28 case that reaches `resolve-before-archive` with a correction listed and shows the chain stop there; (c) after the new cases of lines 2 and 5 (b), set the new group's entry from its measured time, under its 150 s timeout, or trim the group; raise no existing budget.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: `.openspec-kit/bin/action.mjs` `mainNow`; `.openspec-kit/bin/check-complete.mjs` group 28; `.openspec-kit/bin/check-limits.json` entry `complete:28` only. Authority: the meaning approval at 43371e874.
+- **Sequence impact**: none.
+
+### The documents-match-plan summary
+of: review 35 line 6
+- **Source**: review.delivery step documents-match-plan; the reviewer's line 2.
+- **Assessment**: the step's summary; its gaps are lines 3, 7 and 8 of entry 35.
+- **Disposition**: rejected as a line: it has no claim of its own. Its gaps are disposed under lines 3, 7 and 8.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### The change.propose card still creates the change folder
+of: review 35 line 7
+- **Source**: review.delivery step documents-match-plan; the reviewer's line 7.
+- **Assessment**: verified: framework.md line 604, `change.propose` step `write-meaning`, still says "then create the change folder under the approved name inside that worktree". Under design decision 4, `worktree create` now makes the folder. The drafts never touched this sentence, so the card contradicts the delivered behaviour and can send an agent to run `openspec new change` a second time. The design's Documentation decision covers the cards this change alters, so correcting the sentence is within the approved meaning; the wording is planning's to draft (`docs.one-owner`).
+- **Disposition**: accepted: a new draft edit that says the folder is made by `worktree create` and keeps "write the proposal and the design whole…", with the matching row in `.openspec-kit/trace/table/actions.md`, applied by a new task with the framework checks.
+- **Class and reach**: fidelity; plan (a new draft edit and task); change.write.
+- **Affected surfaces and authority**: `openspec/changes/fewer-mechanical-steps/drafts/framework-edits.md`; `.openspec-kit/framework.md` `change.propose` `write-meaning`; `.openspec-kit/trace/table/actions.md`; the card-weight measure of `change.propose`. Authority: the meaning approval at 43371e874.
+- **Sequence impact**: none.
+
+### Two sentences say more than the code
+of: review 35 line 8
+- **Source**: review.delivery step documents-match-plan; the reviewer's line 8.
+- **Assessment**: checked: the new "The calls." row in `.openspec-kit/trace/table/actions.md` says the command checks the readiness and the meaning, but `worktree create` checks neither (the `meaning written` route does). `sessions.route-kinds` "What the route reports" says the route ends its output with the commit lines, but for the plan-passed and hold routes `route()` keeps the relay line last, as check-actions group 26 requires. Both texts are inaccurate about current behaviour (`docs.quality`).
+- **Disposition**: accepted: drop the readiness-and-meaning clause from the row's Why; draft a route-kinds edit saying the commit lines come last except for a relay instruction (keeping the tested relay order), applied by a new task.
+- **Class and reach**: fidelity; plan (a new draft edit and task); change.write.
+- **Affected surfaces and authority**: `.openspec-kit/trace/table/actions.md`; the draft file; `.openspec-kit/framework.md` `sessions.route-kinds`; the static rule text measure. Authority: the meaning approval at 43371e874.
+- **Sequence impact**: none.
+
+## Route
+correct plan → change.write. Every accepted line (2, 3, 4, 5, 7 and 8 of review 35) changes delivered work under ticked tasks, and lines 7 and 8 need new draft wording, so the earliest layer is the plan: change.write adds draft edits for lines 7 and 8 and new tasks for all six, each with its proof. Coverage bounded: the corrections restore the approved design and contract and replace nothing. No live execution: executor 3ca305b8 returned at 1b7a22e2c. After the plan passes its in-context review, execution makes the fixes and review.delivery reviews them in context. No other open lines of this change wait.
+
+## Limitations
+Line 5 (b) is taken from the reviewer's reading of group 28; the planner did not read the case body. The reviewer's limitations (no shell, check passes resting on evidence entries 6–34) stand for the delivery review; the full pre-integration check remains for change.complete.
+
+## Execution stop
+
+execution stopped at 6303640f5 (execution-stop at entry 36); stopped units: none; sessions closed: 3ca305b8-4c44-49c6-bc6f-42fe7455c9df (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
