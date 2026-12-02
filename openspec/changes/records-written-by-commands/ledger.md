@@ -309,3 +309,97 @@ correct plan, to change.write: every accepted line corrects the plan within the 
 
 ## Limitations
 The line-3 token format and the `acceptance-invalidated` property are the planner's realisation; review.planning's bounded recheck judges them.
+
+---
+
+# 4 · review · change.write / pending
+
+entry: 4
+kind: review
+record: change-ledger
+change: records-written-by-commands
+action: change.write
+route: plan written
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: tasks.md and design Execution direction after disposition 3
+purpose: Self-check of the corrected plan
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: 13 routed lines applied; plan coherent; meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded self-check of the corrected plan against disposition entry 3. reviewed commit: a16393feb plus the worktree edits.
+
+## Isolation
+none (self-check)
+
+## Lines
+### Incoming item · line 2
+of: review 2 line 2; disposition 3
+- **Result**: applied as disposition 3 line 2 states.
+
+### Incoming item · line 3
+of: review 2 line 3; disposition 3
+- **Result**: applied as disposition 3 line 3 states.
+
+### Incoming item · line 4
+of: review 2 line 4; disposition 3
+- **Result**: applied as disposition 3 line 4 states.
+
+### Incoming item · line 5
+of: review 2 line 5; disposition 3
+- **Result**: applied as disposition 3 line 5 states.
+
+### Incoming item · line 6
+of: review 2 line 6; disposition 3
+- **Result**: applied as disposition 3 line 6 states.
+
+### Incoming item · line 7
+of: review 2 line 7; disposition 3
+- **Result**: applied as disposition 3 line 7 states.
+
+### Incoming item · line 8
+of: review 2 line 8; disposition 3
+- **Result**: applied as disposition 3 line 8 states.
+
+### Incoming item · line 9
+of: review 2 line 9; disposition 3
+- **Result**: applied as disposition 3 line 9 states.
+
+### Incoming item · line 10
+of: review 2 line 10; disposition 3
+- **Result**: applied as disposition 3 line 10 states.
+
+### Incoming item · line 11
+of: review 2 line 11; disposition 3
+- **Result**: applied as disposition 3 line 11 states.
+
+### Incoming item · line 12
+of: review 2 line 12; disposition 3
+- **Result**: applied as disposition 3 line 12 states.
+
+### Incoming item · line 13
+of: review 2 line 13; disposition 3
+- **Result**: applied as disposition 3 line 13 states.
+
+### Incoming item · line 14
+of: review 2 line 14; disposition 3
+- **Result**: applied as disposition 3 line 14 states.
+
+### review-plan-fidelity · the whole plan
+of: change › tasks v2
+- **Result**: pass: tasks re-read whole; 3.2, 7.1, 4.1 and 8.1 coherent with the corrections; done items 2 and 5 named in 8.3.
+
+### meaning-still-holds · the meaning
+of: change › tasks v2
+- **Result**: pass: yes; the corrections realise decisions 2, 7, 8 and 9 without changing them.
+
+## Limitations
+none

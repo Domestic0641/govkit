@@ -35,7 +35,7 @@ Review pair: claude-bridge/claude-opus-5-5 medium
 
 Executor pair: claude-bridge/claude-sonnet-5-5 medium
 
-At completion, `osgk measure` is run for this change and for `review-and-readiness-read-facts`, and the two are set side by side: cost, time, owner turns, review rounds, findings and agent-written record size.
+At completion, `osgk measure` is run for this change and for `review-and-readiness-read-facts`, and the two are set side by side: cost, time, owner turns, review rounds, findings and agent-written record size. The planner's realisation (disposition entry 3, line 2): cost, time and owner turns come from `osgk measure`; review rounds and findings are counted from each change ledger's dispositions and review lines; agent-written size follows research entry 24's method, without command-drafted text (task 8.3).
 
 ## Files and state it may change
 
