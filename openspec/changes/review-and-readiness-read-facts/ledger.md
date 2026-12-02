@@ -1212,3 +1212,71 @@ of: entries 6, 8, 18, idea › sequence v9
 
 ## Limitations
 The reviewer ran nothing (no shell): test results are the executor's evidence 9 to 20, not reproduced. Noted by the reviewer and not raised: the "(first delivery)" label of a plan-commit baseline on a correction round with no passed review; `narrowedProofs` refusing a failed pair even when the Owner direction also names the removal (fails closed); session group 26 not asserting the selection source at the delivery gate (group 20 does at the plan gate); `stronger` comparing only the same model, as for `Executor pair:` today.
+
+---
+
+# 22 · review disposition · review.dispose / pending
+
+entry: 22
+kind: review disposition
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.dispose
+route: correct plan
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: review entry 21 lines 4 to 6; tasks v2, design decisions 3, 5, 7, evidence 11, 13, 18; route.mjs, check-execute group 4; sequence v9 item 7
+purpose: dispose of the first delivery review's three open lines
+authority: the Owner direction section of this entry
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: three lines accepted: the origin hint gets --planning-only (new task, plan), task 3.1's case gets entry 71's shape (delivery), item 7's boundary recorded here with a follow-up for the idea
+of: review 21 lines 4, 5, 6
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### review 21 line 4 · task 3.1 case (a) shape
+of: review 21 line 4
+- **Source**: the isolated delivery review, step review-delivery.
+- **Assessment**: task 3.1 asks for a case "shaped like kit-breaking-defect-fixes ledger entry 71" (step lines reading "pass (not assessed …)"), as plan review 5 line 4 asked. The delivered case at `bin/check-execute.mjs:140` writes a findings entry through `fx.review(d2, 'findings')`, whose `## Lines` is empty; evidence 11 discloses it. The code under test reads only the route, so the case passes today, but it does not guard against a later reader of line text, which is the regression the plan named. Changes one check case; no behaviour, no other proof.
+- **Disposition**: accepted. The plan's named proof is not delivered as planned; a disposition may not narrow it.
+- **Class and reach**: fidelity; delivery; change.execute: give that findings entry the four step lines `read-delivery`, `review-delivery`, `documents-match-plan`, `outcome-evidenced`, each "pass (not assessed …)", and keep its expectation.
+- **Affected surfaces and authority**: `bin/check-execute.mjs` group 4 (and the fixture helper only if the case needs a body parameter); evidence for task 3.1. Within the approval of the meaning (origin entry 1) and task 3.1.
+- **Sequence impact**: none.
+
+### review 21 line 5 · the origin call printed by change-records-missing
+of: review 21 line 5
+- **Source**: the isolated delivery review, step documents-match-plan.
+- **Assessment**: verified: `bin/lib/route.mjs:230` prints the exact `record-header … --kind origin … --item <item or none>` call with no `--planning-only`. Decision 5 made "planning only" a header property and Edit 13 removed the template's body line, so an origin written from this hint has neither, and `passOrHold` reads `none`: an owner's "plan only" could be lost and execution start unapproved. That is an authority consequence, not style. The file is outside the design's Files list, so the fix is a new task, within decision 5's meaning ("directly related files that must change to keep it consistent", `owner.authority`).
+- **Disposition**: narrowed. Accepted: add `--planning-only "<the owner's 'plan only' words, or none>"` to the printed call, with its check expectation. Rejected: making `meaning written` refuse an origin without the property, an optional assurance beyond decision 5.
+- **Class and reach**: fidelity; plan; change.write adds task 5.2: in `bin/lib/route.mjs` the change-records-missing origin call gains `--planning-only "<the owner's 'plan only' words, or none>"`, and the check that asserts that message (`bin/check-actions.mjs`, about line 1070) expects it · Proof: that check passes.
+- **Affected surfaces and authority**: `tasks.md` (task 5.2), `bin/lib/route.mjs`, `bin/check-actions.mjs`; the design's Files list gains route.mjs only if change.write judges the list part of the plan. Authority: the approval of the meaning (origin entry 1), decision 5.
+- **Sequence impact**: none.
+
+### review 21 line 6 · sequence item 7's boundary
+of: review 21 line 6
+- **Source**: the isolated delivery review, step outcome-evidenced.
+- **Assessment**: sequence v9 item 7 scope: "Out: removing or weakening an owner stop"; its open question calls the agent-judged 6b option "outside this item's limits". Decision 7 as approved ("Appprve") "removes one owner stop, on the owner's yes", and evidence 18 says one owner question is removed. So the item's scope changed, on the owner's authority, while disposition 6 line 5 and review 8 said sequence impact none. The change's meaning, its approval and its delivery are unaffected (`roadmap.relationship`: once the change exists its artifacts and the owner's decisions own the detailed outcome; a deferred reconciliation never invalidates it).
+- **Disposition**: accepted, narrowed: the sequence impact is recorded here; the sequence text is amended only by idea.propose-sequence, so the amendment is follow-up `2026-12-02-item-7-boundary-owner-stop` for idea action-framework (unconfirmed, asked at the next stop), not a route.
+- **Class and reach**: fidelity of the record; none for this change (this entry is the correction); the sequence wording waits for idea.propose-sequence through the follow-up.
+- **Affected surfaces and authority**: this entry; the follow-up. Authority: the owner's yes in design Owner answers ("ok proceed as recommended.") and on decision 7 ("Appprve").
+- **Sequence impact**: the current item's scope: its "Out" no longer excludes check 6b's question for a named replacement. No other item, order or dependency changes.
+
+## Owner direction
+none
+
+## Route
+correct plan → change.write: line 5 adds a task, the earliest layer any accepted line reaches. Coverage bounded: one added task and one corrected check case, no reframing. Then review.planning rechecks in context, and execution (apart) applies task 5.2 and line 4, which waits in review entry 21 addressed to change.execute. No live execution: the executor returned at 7ae692bd6. Line 6 needs no route; its follow-up is committed with this route.
+
+## Limitations
+Not run: the check cases. Not checked: whether a second printed hint elsewhere writes an origin call (only `route.mjs:230` was read).
+
+## Execution stop
+
+execution stopped at 00411e64e (execution-stop at entry 22); stopped units: none; sessions closed: ab2a2429-7d4f-4a82-828f-aee12bb32a86 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+this session's own unit rank was executing here at 00411e64e: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
