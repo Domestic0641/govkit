@@ -1340,3 +1340,82 @@ of: review 21 line 6, disposition 22
 
 ## Limitations
 The check cases were not run here (execution).
+
+---
+
+# 24 · review · review.planning / pending
+
+entry: 24
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: the plan at 0962f51b3; disposition 22, self-check 23
+purpose: bounded recheck of disposition 22's plan correction before execution
+authority: owner, 2026-12-01: "Appprve"
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: plan passed: tasks 5.2 and 8.5 carry disposition 22; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 22, 23; change › tasks v3
+
+## Coverage and rigor
+coverage bounded (set by disposition entry 22): rechecked only tasks 5.2 and 8.5, the budget line and the meaning they rest on; review 8's other lines and evidence are unchanged. Rigor Focused, as before.
+reviewed commit: 0962f51b3c934f6f49815e28008beb29c3edb637
+baseline: 0962f51b3c934f6f49815e28008beb29c3edb637
+
+## Isolation
+Not isolated: a bounded correction round, reviewed in context by the presiding planner session (Opus 5.5 medium), as `review.isolation` gives. Check (j) is the planner checking its own plan. The presiding session executed nothing.
+
+## Lines
+
+### objective-sound · intent v3
+of: idea › intent v3
+- **Step and product**: unchanged by the correction.
+- **Reference**: review 8.
+- **Result**: pass.
+
+### research-settled · research entries 21 to 25
+of: research entries 21 to 25
+- **Step and product**: unchanged by the correction.
+- **Reference**: review 8.
+- **Result**: pass.
+
+### solution-follows · decision 5
+of: change › design at b4ddb117d
+- **Step and product**: task 5.2 completes decision 5 at the one printed hint; the design is unchanged.
+- **Reference**: decision 5; disposition 22.
+- **Result**: pass.
+
+### done-items-reached · done item 5
+of: change › tasks v3
+- **Step and product**: task 5.2 keeps "plan only" from being lost through the hint, which serves done item 5; task 8.5 re-proves the whole check after the corrections.
+- **Reference**: intent v3 done item 5.
+- **Result**: pass, as planned proof.
+
+### plan-faithful · tasks 5.2 and 8.5
+of: change › tasks v3
+- **Step and product**: 5.2 names `route.mjs` about line 230, the exact flag text, the check-actions group 7 expectation and its proof; 8.5 carries review 21 line 4's shaped case (four step lines, expectation unchanged), one `execute` run and one `--changed` run, the over-budget rule as 8.4; ticked tasks unchanged; budget line counts the added runs. Check (j): no new owner direction (disposition 22 Owner direction none); the Execution direction is unchanged.
+- **Reference**: disposition 22; review 21 lines 4, 5.
+- **Result**: pass.
+
+### envelope-and-sequence · envelope and item 7
+of: change › design, idea › sequence v9
+- **Step and product**: `route.mjs` is outside the Files list; it must change to keep decision 5 consistent, which the approval reaches (`owner.authority`); no new effect. Item 7's scope change is recorded in disposition 22 with follow-up `2026-12-02-item-7-boundary-owner-stop`.
+- **Reference**: design Effect envelope; disposition 22.
+- **Result**: pass.
+
+### execute-now-or-hold · the approval
+of: change-ledger entries 1, 3
+- **Step and product**: approved meaning unchanged; no "plan only"; every finding fixed inside it.
+- **Reference**: origin entry 1.
+- **Result**: execute now, apart.
+
+## Limitations
+Not run: the check cases (execution).
