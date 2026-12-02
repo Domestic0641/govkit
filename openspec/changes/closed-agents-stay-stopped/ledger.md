@@ -311,3 +311,64 @@ Question for the owner, asked by planner session 8c72ca1d: may a return still de
 
 ## Remaining work
 Apply the correction and re-prove 1.1. Re-run `check-all --changed` and verify 3.1. Then 4.1 (the live check), the tests entry and `tasks done`.
+
+---
+
+# 8 · review disposition · review.dispose / pending
+
+entry: 8
+kind: review disposition
+record: change-ledger
+change: closed-agents-stay-stopped
+action: review.dispose
+route: revise meaning
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: change-ledger blockers 6, 7; idea-ledger review 1 line 1; intent v2; design Decision 1; session.mjs bringBack; check-interface group 4
+purpose: decide the execution blocker on the deliver guard
+authority: the Owner direction section of this entry
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Blocker accepted, substance, reach meaning: decide whether a return may still reopen a closed planner session
+of: review 1 line 1; blocker 7
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+### blocker 7 · the deliver guard breaks the reopen of a closed planner session
+of: blocker 7; evidence 6
+- **Source**: change.execute, step plan-executable (blocker 7, with evidence entry 6 for task 3.1).
+- **Assessment**: The claim is verified. `bringBack` (`.openspec-kit/bin/session.mjs:634-652`) delivers a return packet to the newest closed planner session of a target in order to reopen it. `paseo send` un-archives it, so the process that runs belongs to an open session. `check-interface` group 4 passes at c253ebba2 and fails at the delivery with "reopened". Design Decision 1 says "Callers already handle these values", which is false for this caller: the return falls through to a fresh planner start, and an accepted behaviour (Sb D2) changes while the design states "Specification impact: none". Intent v2's done item 1 says "the kit never revives an agent it has closed". Read literally, that forbids the deliberate reopen; read for its purpose (no archived process left running), it allows it. The records do not settle which was meant. Affected:
+  - design Decision 1 (the `deliver` contract and the "callers handle" assumption);
+  - task 1.1 (the guard and its group 41 case);
+  - `bringBack`'s reopen behaviour and `check-interface` group 4;
+  - the framework sentence "sends it nothing".
+
+  The three in-loop corrections of evidence 6 (budget row, adapter placement of the scan, harness-neutral sentence and its trace row) preserve meaning. They do need the change's paths widened (`.openspec-kit/bin/session.mjs` if the reopen option is taken, `.openspec-kit/bin/check-limits.json`, `.openspec-kit/trace/table/rules.md`), and the drafted Edit 1 now differs in wording from what was applied.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; to `change.propose`. Recommended realization:
+  - `deliver(reference, packet, env, {reopen = false} = {})` refuses a closed session unless `reopen` is true, and `bringBack` alone passes `{reopen: true}`.
+  - Design Decision 1 states the exception, and done item 1 is read as "never revives a closed agent and leaves it archived".
+  - The framework sentence says the kit sends nothing to a closed session "except to reopen a planner session on purpose".
+  - The alternative, which the owner may choose, is to drop the reopen: a return to a closed planner always starts a fresh one. That changes the accepted behaviour of Sb D2 and needs `check-interface` group 4 changed.
+- **Affected surfaces and authority**: design.md Decision 1 and file list; tasks.md 1.1 and 3.1; `drafts/framework-edits.md` Edit 1 (wording); `.openspec-kit/bin/lib/session-adapter.mjs`, `.openspec-kit/bin/session.mjs`, `.openspec-kit/bin/check-session.mjs`, `.openspec-kit/bin/check-interface.mjs` (only under the alternative), `.openspec-kit/bin/check-limits.json`, `.openspec-kit/trace/table/rules.md`, `.openspec-kit/framework.md`. Authority: the owner's approval at `change.propose`, to be asked there.
+- **Sequence impact**: none; a single change.
+
+### idea review 1 line 1 · Q1, does Paseo end an idle agent's process
+of: idea-ledger review 1 line 1
+- **Source**: idea.research review (idea-ledger entry 1).
+- **Assessment**: Already disposed by idea-ledger entry 2 (revise objective) and resolved by intent v2, which this change carries.
+- **Disposition**: rejected as overtaken: nothing in the plan or delivery needs it any more.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+## Route
+`revise meaning` to `change.propose`, the earliest layer an accepted line reaches: design Decision 1 and the reading of done item 1 change, and only the owner can say whether a deliberate planner reopen stays. Coverage is bounded: the result and its framing stand, and one exception is added or the reopen is dropped. `change.propose` asks one question:
+
+> May a return still reopen a closed planner session on purpose (recommended), or should it always start a fresh one?
+
+`change.write` then corrects the plan, and execution resumes. Tasks 1.1 and 2.1 stay ticked. 3.1 is partly done, and its applied edits stand pending the correction. Execution ran in this planner session; no executor session exists to stop. No other open lines of this change are waiting.
+
+## Execution stop
+
+this session's own unit revival was executing here at 5f798f55a: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
