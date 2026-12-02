@@ -20,7 +20,7 @@ const ISOLATING_RIGOR = ['Focused', 'Deep', 'Adversarial'];
 export const OWNER_REQUESTS = ['isolated', 'in-context'];
 export class Refusal extends Error {}
 const refuse = (code, cls, text) => new Refusal(`${code} (${cls}): ${text}`);
-const git = (dir, args, soft = false) => { const r = spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8'}); if (r.status !== 0 && !soft) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`); return r.status === 0 ? r.stdout : null; };
+const git = (dir, args, soft = false) => { const r = spawnSync('git', ['-C', dir, ...args], {encoding: 'utf8', maxBuffer: 1 << 28}); if (r.status !== 0 && !soft) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`); return r.status === 0 ? r.stdout : null; };
 const ledgerPath = name => `openspec/changes/${name}/ledger.md`;
 const isNone = v => !v || /^none\b/i.test(String(v).trim());
 
@@ -183,7 +183,7 @@ export function materialize({repo, d, dir}) {
     const root = join(dir, 'ideas-branch'), list = git(repo, ['ls-tree', '-r', '-z', '--name-only', ideas.tip], true);
     if (list === null) throw failed(`the ideas branch's tree at ${ideas.tip.slice(0, 9)} cannot be listed`);
     for (const f of list.split('\0').filter(Boolean)) {
-      const r = spawnSync('git', ['-C', repo, 'cat-file', 'blob', `${ideas.tip}:${f}`]);
+      const r = spawnSync('git', ['-C', repo, 'cat-file', 'blob', `${ideas.tip}:${f}`], {maxBuffer: 1 << 28});
       if (r.status !== 0) throw failed(`ideas:${f} at ${ideas.tip.slice(0, 9)} cannot be read`);
       mkdirSync(dirname(join(root, f)), {recursive: true}); writeFileSync(join(root, f), r.stdout);
     }

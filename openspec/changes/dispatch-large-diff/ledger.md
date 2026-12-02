@@ -132,3 +132,166 @@ of: change › design v1
 ### execute-now-or-hold · execution
 of: entry 1
 - **Result**: pass. Execute now: the meaning was approved with "Approve", with no "plan only" and no unmet dependency.
+
+---
+
+# 4 · evidence · change.execute / pending
+
+entry: 4
+kind: evidence
+record: change-ledger
+change: dispatch-large-diff
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done
+authority: none needed
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: task 1.1 done: Both git `spawnSync` calls in `.openspec-kit/bin/lib/dispatch.mjs` (the local `git` helper and the `cat-file blob` read
+task: 1.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Both git `spawnSync` calls in `.openspec-kit/bin/lib/dispatch.mjs` (the local `git` helper and the `cat-file blob` read in `materialize`) carry `maxBuffer: 1 << 28`; nothing else changed.
+
+## Command or observation
+`grep -c "maxBuffer: 1 << 28" .openspec-kit/bin/lib/dispatch.mjs`; `git diff -- .openspec-kit/bin/lib/dispatch.mjs`.
+
+## Result
+passed: grep prints 2, and the diff touches only those two calls.
+
+## Path or commit
+.openspec-kit/bin/lib/dispatch.mjs
+
+## Verification
+pass: the proof named by task 1.1 gives 2, as expected.
+
+---
+
+# 5 · evidence · change.execute / pending
+
+entry: 5
+kind: evidence
+record: change-ledger
+change: dispatch-large-diff
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done
+authority: none needed
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: task 1.2 done: A delivery review whose diff exceeds 1 MiB has its full diff written by `materialize`; a check in `check-session.mjs` gr
+task: 1.2
+outcome: done
+
+## Number
+done item 1, done item 2
+
+## Claim
+A delivery review whose diff exceeds 1 MiB has its full diff written by `materialize`; a check in `check-session.mjs` group 20 protects this.
+
+## Command or observation
+1. `node .openspec-kit/bin/check-all.mjs session:20`, run with the new case before task 1.1's edit.
+2. The same command after the edit.
+3. `node .openspec-kit/bin/check-all.mjs --changed`.
+
+## Result
+passed.
+1. Before the edit the new case failed with "records-unwritten (blocked): the diff from … cannot be made". That is the reported defect, reproduced on a diff of about 1.5 MB.
+2. After the edit `session:20` passes: the diff file equals `git diff base delivery` byte for byte, at more than 1,048,576 bytes.
+3. `--changed` passed with no failures in 339.8 s.
+
+## Path or commit
+.openspec-kit/bin/check-session.mjs
+
+## Limitation
+The `--changed` run reported timing overruns in the parallel set: session:20 took 5.7 s against a 5 s budget, and six other groups this change does not touch also ran over. These are timing notes, not failures. The new case adds about 1 s to group 20 for the 1.5 MB commit and diff.
+
+## Verification
+pass: both proof commands named by task 1.2 pass, and the case was seen failing before the fix.
+
+---
+
+# 6 · evidence · change.execute / pending
+
+entry: 6
+kind: evidence
+record: change-ledger
+change: dispatch-large-diff
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done
+authority: none needed
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: task 2.1 done: Done item 3 is the owner's observation after this change merges: `./osgk reviewer-dispatch decision-point-tests`, run in
+task: 2.1
+outcome: done
+
+## Number
+done item 3
+
+## Claim
+Done item 3 is the owner's observation after this change merges: `./osgk reviewer-dispatch decision-point-tests`, run in that change's worktree, no longer refuses `records-unwritten` for its 1,985,116-byte diff.
+
+## Command or observation
+Recorded as a pending owner observation; it can only be seen once the fix is on the default branch.
+
+## Result
+not applicable until the merge: pending owner observation. Task 1.2 already shows the same mechanism working on a 1.5 MB diff.
+
+## Path or commit
+none
+
+## Verification
+pass: this entry names the observation, and that it stays pending until the merge.
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: dispatch-large-diff
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: the staged delivery: dispatch.mjs and check-session.mjs
+purpose: the tests run before the delivery commit
+authority: none needed
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: session:20 and --changed pass on the staged delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover what changed pass on the staged delivery.
+
+## Command or observation
+1. `node .openspec-kit/bin/check-all.mjs session:20`
+2. `node .openspec-kit/bin/check-all.mjs --changed`
+
+## Result
+passed.
+1. `session:20` passed in 4.7 s.
+2. `--changed` passed with no failures in 339.8 s. Both ran on the same content that is now staged; nothing changed after the runs except ledger and tasks records.
+
+## Limitation
+Timing overruns in the parallel set, as entry 5 records. These are timing notes, not failures.
+
+## Verification
+pass
