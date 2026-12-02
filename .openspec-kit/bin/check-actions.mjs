@@ -2664,6 +2664,13 @@ await group(33, 'apply-edits: an old text found once is replaced; twice or missi
   before = snap(); r = run('--file', 'other.md');
   expect(p, r.status === 0 && /Edit 1: no pair; left alone/.test(r.out) && readFileSync(alt, 'utf8') === 'only there.\n' && snap() === before, `--file and a section with no pair: ${r.out} ${r.err}`);
   r = nodeRun('bin/apply-edits.mjs', [], {cwd: dir}); expect(p, r.status === 2, `no change name: ${r.status}`);
+  // a removal pair (Before marked "removed, with nothing in its place", no After): a whole line goes with its line break; missing refuses; a plain Before with no After still refuses
+  reset(); draft('## Edit 1 · remove\n\n(c) Before, one line (removed, with nothing in its place):\n\n> beta two.\n\n## Edit 2 · after\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha ONE.\n');
+  r = run(); expect(p, r.status === 0 && /Edit 1 \(c\): removed in/.test(r.out) && readFileSync(FW, 'utf8') === 'alpha ONE.\nrepeat x.\nrepeat x.\nrun the tool.\nline a\n\nline b\n  indented tool\n', `removal: ${r.out} ${r.err} ${readFileSync(FW, 'utf8')}`);
+  reset(); draft('## Edit 1 · remove\n\nBefore (removed, with nothing in its place):\n\n> not there\n\n## Edit 2 · ok\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha ONE.\n');
+  before = snap(); r = run(); expect(p, r.status === 1 && /^edit-not-applied \(retry-safe\)/m.test(r.err) && /Edit 1 in \.openspec-kit\/framework\.md: the old text is not in the file/.test(r.err) && snap() === before, `removal missing: ${r.out} ${r.err}`);
+  reset(); draft('## Edit 1 · plain\n\nBefore:\n\n> beta two.\n');
+  before = snap(); r = run(); expect(p, r.status === 1 && /no After follows the Before/.test(r.err) && snap() === before, `plain Before without After: ${r.out} ${r.err}`);
   return p;
 });
 

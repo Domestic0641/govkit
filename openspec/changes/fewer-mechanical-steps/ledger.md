@@ -1441,3 +1441,152 @@ of: change › design; idea › sequence v10
 ### execute-now-or-hold · execution
 of: entries 28–29
 - **Result**: pass: execute now. The approved meaning (approval commit 43371e874) holds and the finding was fixed inside it; no "plan only". Apart: a fresh executor on Sonnet 5.5 medium for tasks 5.3, 5.2 and 8.7.
+
+---
+
+# 31 · evidence · change.execute / pending
+
+entry: 31
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 3ca305b8-4c44-49c6-bc6f-42fe7455c9df
+source: task 5.3 of tasks.md, its proof and the delivered work
+purpose: record task 5.3 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 5.3 done: `parseEdits` reads a pair whose Before line says `removed, with nothing in its place` and has no After as a removal; `pl
+task: 5.3
+outcome: done
+
+## Number
+none
+
+## Claim
+`parseEdits` reads a pair whose Before line says `removed, with nothing in its place` and has no After as a removal; `planPair` deletes its old text (and the line break after a whole line), never reports it already applied, and requires the old text exactly once; a plain Before with no After still refuses.
+
+## Command or observation
+`node .openspec-kit/bin/check-actions.mjs` (whole run), group 33 with three new cases on its scratch folder.
+
+## Result
+Passed: a `(c) Before … (removed, with nothing in its place):` pair of one whole line removes that line and leaves no empty line; a removal whose old text is missing refuses `edit-not-applied` and writes nothing; a plain `Before` with no `After` refuses with `no After follows the Before`. All groups 1 to 33 ok, 0 problems. Supported within the scratch-folder conditions.
+
+## Path or commit
+.openspec-kit/bin/lib/apply-edits.mjs, .openspec-kit/bin/check-actions.mjs
+
+## Verification
+pass: the three cases of the task's proof ran in group 33 and the whole run reported 0 problems.
+
+---
+
+# 32 · evidence · change.execute / pending
+
+entry: 32
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 3ca305b8-4c44-49c6-bc6f-42fe7455c9df
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 5.2 done: On item 7's real archived draft, `apply-edits --check` reads all 18 pairs, finds each old text once (Edit 13 (c) as a re
+task: 5.2
+outcome: done
+
+## Number
+none
+
+## Claim
+On item 7's real archived draft, `apply-edits --check` reads all 18 pairs, finds each old text once (Edit 13 (c) as a removal) and writes nothing.
+
+## Command or observation
+Throwaway clone of this repository at 581e8cc53 with item 7's archived draft at `openspec/changes/probe/drafts/framework-edits.md`; ran `node <this worktree>/.openspec-kit/bin/apply-edits.mjs probe --check` there, then `git status --short`. The clone was removed afterwards.
+
+## Result
+Passed: exit 0; 17 pairs "would apply", Edit 13 (c) "would remove", Edit 11 "no pair; left alone"; 18 of 18 old texts found once; "checked: nothing written"; the clone's only change is the untracked probe folder. Replaces the blocked run's output (entry 24). Supported within this clone and draft.
+
+## Path or commit
+openspec/changes/fewer-mechanical-steps/evidence/apply-edits-item-7.txt: the run's output and the clone's git status.
+
+## Verification
+pass: output matches the task's proof (18 of 18, removal as a removal, nothing written).
+
+---
+
+# 33 · evidence · change.execute / pending
+
+entry: 33
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 3ca305b8-4c44-49c6-bc6f-42fe7455c9df
+source: task 8.7 of tasks.md, its proof and the delivered work
+purpose: record task 8.7 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.7 done: Edit 18 is applied once to framework.md and the kit's checks pass after it.
+task: 8.7
+outcome: done
+
+## Number
+none
+
+## Claim
+Edit 18 is applied once to framework.md and the kit's checks pass after it.
+
+## Command or observation
+`apply-edits fewer-mechanical-steps --check` (Edits 1 to 17 already applied, Edit 18 would apply); `apply-edits` (applied Edit 18 only); `check-framework.mjs`; `./osgk agents-block check`; `check-all.mjs --changed` once after the last edit.
+
+## Result
+Passed: the check run reported Edits 1 to 17 already applied and Edit 18's old text found once; the second run wrote framework.md with 1 edit; check-framework.mjs exited 0 (budget group included); agents-block check reported the block equals the renderer's; check-all --changed: 10 groups ok, no failure, 340.2 s on 4 cores at load 1.26. Groups over their time budget, listed not corrected: session:21 91.4 s (90), complete:28 82.8 s (75), execute 66.3 s (65), actions:7 30.8 s (30), actions:20 10.5 s (10), records:42 7.1 s (5), session:20 5.8 s (5).
+
+## Path or commit
+.openspec-kit/framework.md
+
+## Verification
+pass: every proof of the task held; no failure in the changed set.
+
+---
+
+# 34 · evidence · change.execute / pending
+
+entry: 34
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 3ca305b8-4c44-49c6-bc6f-42fe7455c9df
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: tests that cover the change pass on the staged delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The staged delivery passes the tests that cover what changed.
+
+## Command or observation
+`node .openspec-kit/bin/check-actions.mjs` (groups 1 to 33, whole run); `node .openspec-kit/bin/check-framework.mjs`; `./osgk agents-block check`; `node .openspec-kit/bin/check-all.mjs --changed` after the last edit.
+
+## Result
+Passed: check-actions 0 problems; check-framework exit 0; agents-block check equal; check-all --changed 10 groups ok, no failure (340.2 s; seven groups over budget, listed in entry 33). The full pre-integration check is not run here; change.complete runs it.
+
+## Verification
+pass: all commands above passed on the delivery as staged.

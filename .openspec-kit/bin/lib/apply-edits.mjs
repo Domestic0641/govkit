@@ -41,7 +41,10 @@ export function parseEdits(text, root) {
     let k = old.next; while (k < ls.length && !/^(?:\([a-z]\) )?After\b/.test(ls[k]) && !/^(?:\([a-z]\) )?Before\b/.test(ls[k]) && !/^## /.test(ls[k])) k++;
     const name = `${cur.id}${label ? ` (${label})` : ''}`;
     if (!old.found || !old.text) { cur.problems.push(`${name}: the Before quote is empty`); continue; }
-    if (k >= ls.length || !/^(?:\([a-z]\) )?After\b/.test(ls[k])) { cur.problems.push(`${name}: no After follows the Before`); continue; }
+    if (k >= ls.length || !/^(?:\([a-z]\) )?After\b/.test(ls[k])) {
+      if (/removed, with nothing in its place/.test(ls[i])) { cur.pairs.push({label, old: old.text, new: null, remove: true}); i = old.next - 1; continue; }   // a removal: no After follows
+      cur.problems.push(`${name}: no After follows the Before`); continue;
+    }
     const neu = quoteAfter(ls, k);
     if (!neu.found) { cur.problems.push(`${name}: the After quote is empty`); continue; }
     cur.pairs.push({label, old: old.text, new: neu.text});
@@ -53,6 +56,12 @@ export function parseEdits(text, root) {
 const count = (text, s) => { let n = 0, at = 0; while ((at = text.indexOf(s, at)) >= 0) { n++; at += s.length; } return n; };
 // One pair against a file's text: 'applied-already', 'apply' (with the text after), or {error}.
 export function planPair(text, pair) {
+  if (pair.remove) {   // a removal is never already applied; its old text must occur once, and a whole line goes with its line break
+    const oldN = count(text, pair.old);
+    if (oldN !== 1) return {error: oldN === 0 ? 'the old text is not in the file' : `the old text occurs ${oldN} times; it must occur once`};
+    const i = text.indexOf(pair.old), end = i + pair.old.length, whole = (i === 0 || text[i - 1] === '\n') && text[end] === '\n';
+    return {state: 'apply', removed: true, text: text.slice(0, i) + text.slice(whole ? end + 1 : end)};
+  }
   const newN = count(text, pair.new);
   if (newN === 1) {
     const i = text.indexOf(pair.new), outside = text.slice(0, i) + '\u0000' + text.slice(i + pair.new.length);
@@ -79,7 +88,7 @@ export function applyEdits({root, change, file = null, check = false, draft = nu
       const r = planPair(text, pair);
       if (r.error) { problems.push(`${name} in ${rel}: ${r.error}`); continue; }
       if (r.state === 'apply') texts.set(rel, r.text);
-      lines.push(`${name}: ${r.state === 'apply' ? (check ? 'would apply' : 'applied') : 'already applied'} in ${rel}`);
+      lines.push(`${name}: ${r.state === 'apply' ? (r.removed ? (check ? 'would remove' : 'removed') : (check ? 'would apply' : 'applied')) : 'already applied'} in ${rel}`);
     }
   }
   if (problems.length) return {ok: false, problems, lines, written: []};
