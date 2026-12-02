@@ -5,7 +5,7 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, rmSync} 
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {parseRecord, serializeEntry, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, serializeEntry, get, numberOf, body, sectionSha} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
@@ -40,9 +40,7 @@ export function ledgerOf(wt, name) {
 // "Coverage and rigor" (`reviewed commit: <sha>`, `baseline: <sha>`). null fields when unreadable.
 export function firstLine(entry) {
   if (!entry) return null;
-  const sec = sectionLines(body(entry), 'Coverage and rigor').join('\n');
-  const sha = k => (new RegExp(`^${k}:\\s*([0-9a-f]{7,40})\\b`, 'mi').exec(sec) ?? [])[1] ?? null;
-  return {entry: numberOf(entry), coverage: get(entry, 'coverage')?.trim() ?? null, rigor: get(entry, 'rigor')?.trim() ?? null, reviewed: sha('reviewed commit'), baseline: sha('baseline')};
+  return {entry: numberOf(entry), coverage: get(entry, 'coverage')?.trim() ?? null, rigor: get(entry, 'rigor')?.trim() ?? null, reviewed: sectionSha(entry, 'reviewed commit'), baseline: sectionSha(entry, 'baseline')};
 }
 // The plan commit: the newest commit on change/<name> made by the route `plan written`.
 export function planCommit(repo, name) {

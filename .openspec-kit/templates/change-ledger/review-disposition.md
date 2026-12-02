@@ -22,7 +22,7 @@ round: <n> (written by the route)
 One section per line disposed, in the order of the review entries, each a readable section and never a table. Each section opens with `of:` naming the review entry and line (or the blocker) it disposes, then:
 - **Source**: the review step that raised it, the owner's feedback, or the blocker's action and step; kept apart from this entry's own assessment.
 - **Assessment**: the concern or alternative stated; the claim verified against the records; what the response would change and every requirement, behaviour, dependency, proof and risk directly affected; the approved decisions, evidence and rejected paths it touches.
-- **Disposition**: accepted, narrowed (what is accepted and what is not) or rejected, with the reason; a rejected separate outcome names the idea it becomes through the owner.
+- **Disposition**: accepted, narrowed (what is accepted and what is not) or rejected, with the reason; a rejected separate outcome names the idea it becomes through the owner; a wrong proof item replaced by one that proves the same claim, as `` Replaced proof: `old` → `new` ``.
 - **Class and reach**: fidelity | substance; objective | research | sequence | meaning | plan | delivery; the action addressed, and the exact realization accepted where there is one.
 - **Affected surfaces and authority**: the exact affected-surface set the correction and its later review will use; the authority the correction rests on (the recorded approval it stays within, or the approval the proposing action must ask).
 - **Sequence impact** (when the line could change the plan's or the sequence's meaning): none; the current item's result, scope or dependencies; the sequence itself.

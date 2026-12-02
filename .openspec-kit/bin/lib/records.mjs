@@ -96,6 +96,20 @@ export function validateRecord(rec, cat, opts) { return rec.entries.flatMap(e =>
 
 // ---- sequence items and review lines
 export const sectionLines = (b, name) => { const ls = b.split('\n'), i = ls.findIndex(l => l === `## ${name}`); if (i < 0) return []; const out = []; for (let k = i + 1; k < ls.length && !/^## /.test(ls[k]); k++) out.push(ls[k]); return out; };
+// The first `<key>: <7 to 40 hex>` at the start of a line in an entry's section "Coverage and rigor", or null.
+export const sectionSha = (entry, key) => (new RegExp(`^${key}:\\s*([0-9a-f]{7,40})\\b`, 'mi').exec(sectionLines(body(entry), 'Coverage and rigor').join('\n')) ?? [])[1] ?? null;
+export const reviewedCommit = entry => sectionSha(entry, 'reviewed commit');
+// The drafted review entry's lines: each `### <label> · <what>` section with its result.
+export function reviewLines(entry) {
+  const ls = body(entry).split('\n'), i = ls.findIndex(l => l === '## Lines'), out = [];
+  if (i < 0) return out;
+  for (const l of ls.slice(i + 1)) {
+    if (/^## /.test(l)) break;
+    const h = l.match(/^### (.+?) · (.+)$/); if (h) { out.push({label: h[1].replace(/`/g, '').trim(), text: ''}); continue; }
+    if (out.length) out.at(-1).text += l + '\n';
+  }
+  return out.map(x => ({...x, open: /\*\*Result\*\*:?\s*`?open\b/i.test(x.text)}));
+}
 const itemKeysCache = new Map();
 export function itemKeys(cat) {   // the field names the sequence template gives an item, parsed once per catalogue root (task 5.8)
   if (itemKeysCache.has(cat.root)) return itemKeysCache.get(cat.root);

@@ -22,7 +22,7 @@ import {planCommitOf} from './lib/change-start.mjs';
 import {admitChange, openItemsChange, linesUnresolved, planProgress, runBlockChange, admitReview, reviewCoverage, passOrHold, acceptancePreview} from './lib/change-start.mjs';
 import {readiness, trailer as readinessTrailer} from './lib/readiness.mjs';
 import {stripFiles} from './lib/whitespace.mjs';
-import {ownSessions, unitFileMissing, admitExecute, reviewedPlanRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf, dirtCheck, scopeCheck, claimedInEvidence} from './lib/execute.mjs';
+import {ownSessions, unitFileMissing, admitExecute, reviewedPlanRefusal, reviewedDeliveryRefusal, executionBlock, executionDirection, directionPair, tick, unitTasks, unitPacket, followUpCheck, renderPacket, unitReturn, applyFold, draftedEntries, verified, rel as relOf, dirtCheck, scopeCheck, claimedInEvidence} from './lib/execute.mjs';
 import {readTasks} from './lib/chain.mjs';
 import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, qualifiedDefault} from './lib/action-start.mjs';
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
@@ -256,7 +256,7 @@ export const BEFORE_COMMIT = {
   'review.planning/plan passed': o => { const drafted = ledgerOf(o.wt, o.name).drafted; return planOnlyLedger(o) ?? reviewedPlanRefusal({...o, drafted}) ?? passOrHold({...o, drafted}); },
   'review.planning/hold': o => planOnlyLedger(o) ?? passOrHold({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
   // C5 D8: review.delivery's routes commit the change ledger only; the delivery under review is the delivery commit's
-  'review.delivery/delivery passed': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
+  'review.delivery/delivery passed': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute') ?? reviewedDeliveryRefusal({...o, drafted: ledgerOf(o.wt, o.name).drafted}),
   'review.delivery/findings': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
   'review.delivery/blocked': o => ledgerOnly(o, 'review.delivery', 'the delivery commit\'s: route the change back through change.execute'),
   // C6 D1: not accepted commits the acceptance entry and the review entry with the open line

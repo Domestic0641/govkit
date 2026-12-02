@@ -130,12 +130,20 @@ await group(4, 'review-baseline: a mid-run plan revision keeps the earliest plan
   const r = baseline(fx);
   expect(p, r.baseline === fx.plan && r.baseline !== rev.plan, `after a revision the baseline is ${r.baseline}, not the first plan commit ${fx.plan}`);
   expect(p, r.paths.includes('a.txt') && r.paths.includes('b.txt'), `work delivered before the revision left the diff: ${JSON.stringify(r.paths)}`);
-  fx.review(d, 'findings');
+  fx.review(d, 'delivery passed');
   fx.commit({'b.txt': 'b3\n'}, 'correction work');
   const d2 = fx.deliver([], {});
   const c = baseline(fx);
   expect(p, c.kind === 'correction' && c.baseline === d && c.delivery === d2, `correction: ${JSON.stringify({kind: c.kind, baseline: c.baseline, delivery: c.delivery, error: c.error})}`);
   expect(p, JSON.stringify(c.paths) === JSON.stringify(['b.txt', fx.rel('ledger.md')]), `correction paths: ${JSON.stringify(c.paths)}`);
+  // a later findings entry whose lines were left whole to the isolated review (not assessed) is no baseline: the passed entry's delivery is
+  fx.review(d2, 'findings');
+  const nb = baseline(fx);
+  expect(p, nb.kind === 'correction' && nb.baseline === d && /entry \d+ \(delivery passed\)/.test(nb.baselineFrom), `a findings entry after a passed one: ${JSON.stringify({kind: nb.kind, baseline: nb.baseline, from: nb.baselineFrom})}`);
+  const onlyFindings = scratchExecution({name: 'gamma'});
+  onlyFindings.deliver(['1.1', '1.2', '1.3'], {'b.txt': 'g\n'}); onlyFindings.review(G(onlyFindings.wt, ['rev-parse', 'HEAD']).trim(), 'findings');
+  const of = baseline(onlyFindings);
+  expect(p, of.kind === 'first delivery' && of.baseline === onlyFindings.plan, `only findings entries: ${JSON.stringify({kind: of.kind, baseline: of.baseline, plan: onlyFindings.plan})}`);
   const none = scratchExecution({name: 'beta'});
   G(none.wt, ['reset', '-q', '--hard', 'HEAD~1']);
   const np = baseline(none);
@@ -550,6 +558,15 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
     // C6 D7: delivery passed continues to change.complete in the planner session (task 5.1); review.dispose is task 8.1's
     if (to === 'change.complete') { expect(p, r.commit && /run: change\.complete · target change alpha/.test(r.output) && !/not-built/.test(r.output) && /\nOsgk-From: review\.delivery\nOsgk-Route: delivery passed\n/.test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`); continue; }
     expect(p, r.commit && (!/not-built/.test(r.output) && /\nrun: review\.dispose · target change alpha|start review\.dispose once the refusal is cleared/.test(r.output)) && new RegExp(`\\nOsgk-From: review\\.delivery\\nOsgk-Route: ${route}\\n`).test(msg(fx, r.commit)), `${route}: ${r.error ?? r.output}`);
+  }
+  // delivery passed checks the reviewed commit: no line, or another commit, is refused with the branch tip unchanged (a line naming the delivery commit is the case above)
+  for (const [what, fix, want] of [['no line', e => e.replace(/^reviewed commit: .*\n/m, ''), /has no line "reviewed commit: <sha>"/], ['another commit', e => e.replace(/^reviewed commit: .*$/m, 'reviewed commit: 0000000'), /names the reviewed commit 0000000, not the delivery commit/]]) {
+    fx = scratchExecution(); fx.deliver(ids(fx));
+    const sr = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'review.delivery'}}), tip = G(fx.wt, ['rev-parse', 'HEAD']).trim();
+    try { AC.start({action: 'review.delivery', slug: fx.name, cwd: fx.wt, env: sr.env, me: sr.me, find: none}); readAll(sr, 'review.delivery'); } catch (e) { p.push(`review.delivery start (${what}): ${e.message}`); continue; }
+    appendFileSync(join(fx.F, 'ledger.md'), fix(REVIEW(fx.name, 98, 'review.delivery', 'delivery passed', tip)));
+    r = go(fx, sr, 'review.delivery', 'delivery passed');
+    expect(p, /^reviewed-commit \(retry-safe\)/.test(r.error ?? '') && want.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']).trim() === tip, `delivery passed, ${what}: ${r.error ?? r.output}`);
   }
   return p;
 });

@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync, mkdirSync, statSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {git, readAt} from './git-store.mjs';
-import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue} from './records.mjs';
+import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue, reviewedCommit} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
 import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -15,14 +15,13 @@ import {designPaths} from './change-place.mjs';
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
 export const rel = (name, f) => `openspec/changes/${name}/${f}`;
-const reviewedOf = e => (/^reviewed commit:\s*([0-9a-f]{7,40})\b/mi.exec(sectionLines(body(e), 'Coverage and rigor').join('\n')) ?? [])[1] ?? null;
 const same = (repo, a, b) => { if (!a || !b) return false; const r = x => git(repo, ['rev-parse', '--verify', '--quiet', `${x}^{commit}`], {soft: true})?.trim(); return r(a) === r(b); };
 
 // The current plan commit (the newest `plan written`) and the review.planning entry with route `plan passed` that reviewed it.
 export function planPassed(repo, name, tip) {
   const rc = routeCommits(repo, name), plan = rc.filter(c => c.from === 'change.write' && c.route === 'plan written').at(-1)?.commit ?? null;
   const entries = parseRecord(readAt(repo, tip, rel(name, 'ledger.md')) ?? '').entries;
-  const entry = plan ? entries.filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning' && String(get(e, 'route') ?? '').trim() === 'plan passed' && same(repo, reviewedOf(e), plan)).at(-1) ?? null : null;
+  const entry = plan ? entries.filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.planning' && String(get(e, 'route') ?? '').trim() === 'plan passed' && same(repo, reviewedCommit(e), plan)).at(-1) ?? null : null;
   const passedAll = rc.filter(c => c.from === 'review.planning' && c.route === 'plan passed').map(c => c.commit);
   const plans = rc.filter(c => c.from === 'change.write' && c.route === 'plan written').map(c => c.commit);
   return {plan, entry, passedAll, plans};
@@ -34,9 +33,19 @@ export function reviewedPlanRefusal({repo, name, drafted}) {
   if (!drafted) return null;
   const plan = routeCommits(repo, name).filter(c => c.from === 'change.write' && c.route === 'plan written').at(-1)?.commit ?? null;
   if (!plan) return null;
-  const r = reviewedOf(drafted);
+  const r = reviewedCommit(drafted);
   if (same(repo, r, plan)) return null;
   return {refusal: `reviewed-commit (retry-safe): the drafted review entry's section "Coverage and rigor" ${r ? `names the reviewed commit ${short(r)}, not the plan commit ${short(plan)}` : 'has no line "reviewed commit: <sha>"'}; change.execute admits only a plan passed entry whose line reads "reviewed commit: ${plan}". Write that line and run the route again. Nothing was committed.`};
+}
+// review.delivery's `delivery passed` route: the drafted entry's "reviewed commit:" line must name the delivery commit (the
+// newest `tasks done`), the form change.complete admits. null when it does, or when there is no drafted entry or delivery commit.
+export function reviewedDeliveryRefusal({repo, name, drafted}) {
+  if (!drafted) return null;
+  const delivery = routeCommits(repo, name).filter(c => c.from === 'change.execute' && c.route === 'tasks done').at(-1)?.commit ?? null;
+  if (!delivery) return null;
+  const r = reviewedCommit(drafted);
+  if (same(repo, r, delivery)) return null;
+  return {refusal: `reviewed-commit (retry-safe): the drafted review entry's section "Coverage and rigor" ${r ? `names the reviewed commit ${short(r)}, not the delivery commit ${short(delivery)}` : 'has no line "reviewed commit: <sha>"'}; change.complete admits only a delivery passed entry whose line reads "reviewed commit: ${delivery}". Write that line and run the route again. Nothing was committed.`};
 }
 const unticked = t => String(t ?? '').replace(/^(\s*- \[)[xX](\] )/gm, '$1 $2');
 // The plan's files that changed after the plan commit, at the tip and in the worktree: tasks.md's checkboxes excepted.
@@ -200,11 +209,12 @@ const sectionOf = (text, re) => { const ls = String(text ?? '').split('\n'), i =
 // The plan's Execution direction (D14): design.md's section in full, or null when it is missing or reads "none".
 export const executionDirection = (wt, name) => { const f = join(wt, rel(name, 'design.md')), t = existsSync(f) ? sectionOf(readFileSync(f, 'utf8'), /^#{2,3} execution direction\s*$/i) : null;
   return t && !/^#{2,3} [^\n]*\n\s*none\.?\s*$/i.test(t) ? t : null; };
-// The executor's pair the Execution direction names (D14): its one explicit line "Executor pair: <provider/model> <level>"
-// (Change Review round 1, RF8). No other line moves the executor, so a model named for workers never does.
-export function directionPair(text) {
+// The pair the Execution direction names (D14): its one explicit line "Executor pair: <provider/model> <level>"
+// (Change Review round 1, RF8), or with the label 'Review pair' the isolated reviewers' line. No other line moves a session, so a model named for workers never does.
+export function directionPair(text, label = 'Executor pair') {
+  const re = new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?${label}:(?:\\*\\*)?\\s*\`?([\\w.-]+\\/[\\w.-]+)\\s+(minimal|low|medium|high|xhigh|max)\`?\\s*\\.?\\s*$`, 'i');
   for (const l of String(text ?? '').split('\n')) {
-    const m = /^\s*(?:[-*]\s+)?(?:\*\*)?Executor pair:(?:\*\*)?\s*`?([\w.-]+\/[\w.-]+)\s+(minimal|low|medium|high|xhigh|max)`?\s*\.?\s*$/i.exec(l);
+    const m = re.exec(l);
     if (m) return {model: m[1], thinking: m[2].toLowerCase()}; }
   return null;
 }

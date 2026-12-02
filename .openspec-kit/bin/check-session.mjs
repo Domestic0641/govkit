@@ -1156,6 +1156,13 @@ await group(20, 'reviewer-dispatch: isolated, in context by flag, isolation-unde
   const args = calls.at(-1) ?? [], pf = args[args.indexOf('--task-file') + 1];
   expect(p, args.join(' ').startsWith('--profile reviewer --target change alpha --action review.worker --task-file') && args.includes('--covered-by'), `the start's arguments: ${args.join(' ')}`);
   expect(p, args[args.indexOf('--key') + 1] === 'stage-1-plan-review', `the plan review starts with its review key: ${args.join(' ')}`);
+  expect(p, !args.includes('--model') && !args.includes('--pair-source'), `without a Review pair line the role's pair is used: ${args.join(' ')}`);
+  {   // decision 6: a Review pair line in the design's Execution direction names the reviewer's pair, as a pair from the plan
+    const rc = dispatchRepo(join(root, 'rpair'), {name: 'rpair'}); writeFileSync(join(rc.wt, 'openspec/changes/rpair/design.md'), '# Design\n\n## Execution direction\n\nReview pair: claude-bridge/claude-fable-5-2 low\n');
+    const rr = run(rc), ra = calls.at(-1) ?? [], ri = ra.indexOf('--model');
+    expect(p, rr.result === 'started' && ri >= 0 && ra.slice(ri, ri + 6).join(' ') === '--model claude-bridge/claude-fable-5-2 --thinking low --pair-source plan' && ra.includes('--key'), `the Review pair line: ${JSON.stringify(rr).slice(0, 300)} ${ra.join(' ')}`);
+    expect(p, DPm.readDispatch('rpair', env).dispatches.at(-1)?.selectionSource === "owner-named pair, the Review pair line of the design's Execution direction", `the selection source: ${JSON.stringify(DPm.readDispatch('rpair', env).dispatches.at(-1))}`);
+  }
   const pk = pf && existsSync(pf) ? readFileSync(pf, 'utf8') : '';
   const heads = [...pk.matchAll(/^# (\d)\. (.+)$/gm)].map(m => m[2]);
   expect(p, JSON.stringify(heads) === JSON.stringify(['The review contract', 'The review', "The idea's intent and research", 'The review steps', 'Coverage and rigor', 'Aligned proposed ideas', 'Owner feedback']), `the packet's parts: ${JSON.stringify(heads)}`);
@@ -1667,6 +1674,16 @@ await group(26, 'reviewer-dispatch for review.delivery: isolated with the three 
   // the reviewer cannot run git: the diff from the baseline to the delivery commit is written in full beside the packet, and the packet names it
   const df = (/^the diff from the baseline to the delivery commit, in full: (.+)$/m.exec(pk) ?? [])[1], want = spawnSync('git', ['-C', c.repo, 'diff', c.plan, c.delivery], {encoding: 'utf8'}).stdout;
   expect(p, df && existsSync(df) && readFileSync(df, 'utf8') === want && want.includes('code.txt'), `the delivery diff file: ${df}`);
+  {   // decision 6: a Review pair one level above the role's pair is refused without --escalation-approval, and starts on it with one
+    const {launchDecision, stronger} = await import(pathToFileURL(join(K, 'bin/lib/session-ops.mjs')).href), role = {model: 'claude-bridge/claude-fable-5-2', thinking: 'low'};
+    const gate = a => { const at = n => a.includes(n) ? a[a.indexOf(n) + 1] : undefined, named = {model: at('--model'), thinking: at('--thinking')}, d = launchDecision({coveredBy: at('--covered-by'), escalationApproval: at('--escalation-approval'), pairSource: at('--pair-source'), stronger: stronger(named, role)});
+      return d.start ? ok(a) : {r: {result: 'refused', problems: [{code: d.code, fix: d.fix}]}}; };
+    const ec = dispatchRepo(join(root, 'esc'), {name: 'esc', delivery: {}}); writeFileSync(join(ec.wt, 'openspec/changes/esc/design.md'), '# Design\n\n## Execution direction\n\nReview pair: claude-bridge/claude-fable-5-2 medium\n');
+    const runGated = (extra = []) => RDm.dispatch([ec.name, ...extra], {env, cwd: ec.wt, start: gate, c: fakeClock()}), before = calls.length, no = runGated();
+    expect(p, no.result === 'failed' && /^escalation-not-approved \(start-refused\)/.test(no.lines[0]) && calls.length === before, `no escalation approval: ${JSON.stringify(no)}`);
+    const yes = runGated(['--escalation-approval', 'yes, medium']), ya = calls.at(-1) ?? [];
+    expect(p, yes.result === 'started' && ya[ya.indexOf('--thinking') + 1] === 'medium' && ya[ya.indexOf('--escalation-approval') + 1] === 'yes, medium', `with the escalation approval: ${JSON.stringify(yes).slice(0, 300)} ${ya.join(' ')}`);
+  }
   c = dispatchRepo(join(root, 'ctx'), {name: 'beta', delivery: {rigor: 'Verification'}}); r = run(c);
   expect(p, r.result === 'in-context' && r.lines[0] === 'in context: run the three review steps here', `in context: ${JSON.stringify(r)}`);
   c = dispatchRepo(join(root, 'bad'), {name: 'gamma', delivery: {reviewed: 'e'.repeat(40)}}); r = run(c);
