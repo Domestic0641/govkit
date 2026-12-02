@@ -1072,8 +1072,8 @@ function mainNow(argv, env) {
     if (!me.reference) throw new Refusal('no-session (stop): a card\'s parts belong to the session that made it; run this inside that session.');
     try { return {out: partOf(me.reference, n, action, env)}; } catch (e) { throw new Refusal(`no-part (stop): ${e.message}`); }
   }
-  const si = ['--step', '--run', ...(['change.complete', 'change.execute'].includes(action) ? ['--status'] : [])].map(f => rest.indexOf(f)).find(i => i >= 0) ?? -1;
-  if (si >= 0 && action === 'change.execute') return execStatusCommand({action, rest, si, env});
+  const si = ['--step', ...(action === 'change.complete' ? ['--run'] : []), ...(['change.complete', 'change.execute'].includes(action) ? ['--status'] : [])].map(f => rest.indexOf(f)).find(i => i >= 0) ?? -1;
+  if (si >= 0 && action === 'change.execute' && rest[si] === '--status') return execStatusCommand({action, rest, si, env});
   if (si >= 0) return stepCommand({action, rest, si, env});
   const ti = rest.indexOf('--tick');
   if (ti >= 0) return tickCommand({action, rest, ti, env});

@@ -10,8 +10,8 @@ export const DEFAULT_FILE = '.openspec-kit/framework.md';
 function quoteAfter(ls, i) {
   let j = i + 1; while (j < ls.length && !ls[j].trim()) j++;
   const out = []; while (j < ls.length && /^>/.test(ls[j])) { out.push(ls[j].replace(/^> ?/, '')); j++; }
-  let text = out.join('\n');
-  if (out.length === 1 && /^`[^`]+`$/.test(text)) text = text.slice(1, -1);   // a quote that is one code span stands for the text inside it
+  // a quoted line that is wholly one code span stands for the text inside it (a one-line or a several-line quote alike)
+  const text = out.map(l => /^`[^`]+`$/.test(l) ? l.slice(1, -1) : l).join('\n');
   return {text, next: j, found: out.length > 0};
 }
 
@@ -62,9 +62,10 @@ export function planPair(text, pair) {
     const i = text.indexOf(pair.old), end = i + pair.old.length, whole = (i === 0 || text[i - 1] === '\n') && text[end] === '\n';
     return {state: 'apply', removed: true, text: text.slice(0, i) + text.slice(whole ? end + 1 : end)};
   }
-  const newN = count(text, pair.new);
-  if (newN === 1) {
-    const i = text.indexOf(pair.new), outside = text.slice(0, i) + '\u0000' + text.slice(i + pair.new.length);
+  // the new text, or the new text as a later edit of the same file has since changed it (an earlier edit's After that a later edit rewrote)
+  for (const nw of [pair.new, ...(pair.later ?? [])]) {
+    if (count(text, nw) !== 1) continue;
+    const i = text.indexOf(nw), outside = text.slice(0, i) + '\u0000' + text.slice(i + nw.length);
     if (count(outside, pair.old) === 0) return {state: 'already applied'};
   }
   const oldN = count(text, pair.old);
@@ -77,6 +78,10 @@ export function applyEdits({root, change, file = null, check = false, draft = nu
   const path = draft ?? join(root, 'openspec', 'changes', change, 'drafts', 'framework-edits.md');
   if (!existsSync(path)) return {ok: false, problems: [`no draft at ${path}`], lines: [], written: []};
   const edits = parseEdits(readFileSync(path, 'utf8'), root), texts = new Map(), lines = [], problems = [];
+  // for each pair, the forms its new text takes once the later pairs of the same file are applied to it, one after another
+  const flat = edits.flatMap(e => e.pairs.map(pair => ({pair, rel: e.file ?? file ?? DEFAULT_FILE})));
+  flat.forEach((x, k) => { let cur = x.pair.new; x.pair.later = []; if (cur === null) return;
+    for (const y of flat.slice(k + 1)) { if (y.rel !== x.rel || y.pair.remove || count(cur, y.pair.old) !== 1) continue; cur = cur.replace(y.pair.old, () => y.pair.new); x.pair.later.push(cur); } });
   const read = rel => { if (!texts.has(rel)) { const abs = resolve(root, rel); texts.set(rel, existsSync(abs) ? readFileSync(abs, 'utf8') : null); } return texts.get(rel); };
   for (const e of edits) {
     for (const pr of e.problems) problems.push(pr);

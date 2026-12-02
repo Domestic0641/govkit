@@ -295,8 +295,8 @@ Commands:
   active-change-paths    the paths each active change changes or may change, and those shared
   openspec-show          openspec show <name> --json, with the CLI version
   target-creation-check  check that no target has a new change's name
-`  worktree               create, verify or print a change's worktree`
-`  apply-edits            apply a change's drafted sentence replacements, all or none`
+  worktree               create, verify or print a change's worktree
+  apply-edits            apply a change's drafted sentence replacements, all or none
   plan-readiness         whether a change's plan is ready for review, with each failing check
   reviewer-dispatch      decide isolation and start, wait on and collect an isolated plan reviewer
   git-changes            the changed and untracked paths of the worktree, with their status

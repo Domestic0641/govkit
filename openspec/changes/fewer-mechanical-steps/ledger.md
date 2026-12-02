@@ -1937,3 +1937,316 @@ of: change › design; idea › sequence v10 item 9
 ### execute-now-or-hold · execute now
 of: entry 1 (origin); approval commit 43371e874
 - **Result**: pass at 1119131b0: execute now, under the owner's meaning approval at 43371e874 (no "plan only"); every finding fixed inside that meaning.
+
+---
+
+# 39 · evidence · change.execute / pending
+
+entry: 39
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.1 of tasks.md, its proof and the delivered work
+purpose: record task 9.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.1 done: `runAll` checks the limit before each step it starts, so a check that ends after the limit but before the next poll no l
+task: 9.1
+outcome: done
+
+## Number
+none
+
+## Claim
+`runAll` checks the limit before each step it starts, so a check that ends after the limit but before the next poll no longer lets the re-run of the waited step (or any later step) start past the bound.
+
+## Command or observation
+`bin/lib/complete-steps.mjs` `runAll`: before each `runStep`, `Date.now() - t0 >= limitMs` returns the run-again line (`check still running …` when a check runs, otherwise `run ./osgk change.complete <name> --run again; it resumes at <step>`). `node .openspec-kit/bin/check-complete.mjs --only=28` with the new case (f2): a check that ends after `limitMs` and before the next poll.
+
+## Result
+Passed: group 28 passes with case (f2), which asserts the call returns `run ./osgk change.complete r-bgwait --run again; it resumes at ready-to-archive`, `archive-change` has not run (`archiveState(…).archived` false), and the next `--run` prints `all five steps ran` and archives. The case measures one `ready-to-archive` step first and sets the check, the poll and the limit from it, so the limit passes during the wait whatever the machine's speed. Without the limit test before the step, the re-run of `ready-to-archive` started past the limit (seen while building the case: `ready-to-archive: done` printed after the wait). Group 28 took 88.9 to 99.7 s alone and 115 s inside the parallel `check-all --changed`; the case adds about 12 s.
+
+## Path or commit
+- .openspec-kit/bin/lib/complete-route.mjs
+
+## Limitation
+The new case's timing margins are 1 s on a measured step time; a heavily loaded machine whose step time varies by more than that between the measurement and the run could make it fail without a defect.
+
+## Verification
+pass: the case fails when the new test is absent (the re-run started) and passes with it; no other case of group 28 changed.
+
+---
+
+# 40 · evidence · change.execute / pending
+
+entry: 40
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.2 of tasks.md, its proof and the delivered work
+purpose: record task 9.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.2 done: No fixture of group 28 can reach `resolve-before-archive` through `--run` with a correction listed and every guard row p
+task: 9.2
+outcome: done
+
+## Number
+none
+
+## Claim
+No fixture of group 28 can reach `resolve-before-archive` through `--run` with a correction listed and every guard row passing, so the chain's `r.stop` branch for a listed correction is not shown by any case; the claim in evidence entry 26 that group 28 (e) shows "the chain stops and the step names the stop" is corrected here.
+
+## Command or observation
+Probe in group 28: a change whose default adds `notes.md` with a trailing space (the default-update correction of group 20), run through `--run --judged`. Also read group 28 (e), the blank-lines correction, and `resolveBeforeArchive` / `runAll` in `bin/lib/complete-steps.mjs`. The probe case was removed after it ran.
+
+## Result
+Contradicted for entry 26's wording, and no case can be added: both corrections the step lists come with a failed row at `ready-to-archive`. The default update needs `merge-conflict`, which fails "the merged-tree specs equal the default's own specs with the delta" and "pre-integration gate is …" (probe output: `stopped after ready-to-archive: 2 guard rows failed`); the blank-lines correction fails the whitespace row (case (e)). So `runAll` stops at the guard-row branch before `resolve-before-archive` runs, and the `r.stop` branch (which prints the `--step resolve-before-archive --apply` line) is unreached through the chain when a correction is listed. What each case shows, exactly: group 28 (e) shows the chain stopping after `ready-to-archive` on the failed rows with nothing archived and the step itself, run alone, naming the stop (`a correction is listed and needs --apply`); group 20 shows the step's own listing and `--apply`. The `r.stop` branch is kept as a guard for a rehearsal that lists a correction without a failed row; no case reaches it and none is claimed. Entry 26's bullet for "a correction that needs `--apply` still stops (1.1 (e))" should read: the chain stops after `ready-to-archive` on the failed rows (group 28 (e)) and the step names the stop when run alone (group 28 (e), group 20), not that the chain stops at `resolve-before-archive`.
+
+## Path or commit
+none
+
+## Limitation
+The `r.stop` branch of `runAll` has no case of its own; it was not made reachable because that would need a change to the guard rows, which the plan does not name.
+
+## Verification
+pass: group 28 passes with the probe removed (the whole of `check-complete.mjs` group 28 ran in task 9.1's evidence and in the changed-files run); the correction names the case that does show the chain's stop on the failed rows.
+
+---
+
+# 41 · evidence · change.execute / pending
+
+entry: 41
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.4 of tasks.md, its proof and the delivered work
+purpose: record task 9.4 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.4 done: The record commit of an acceptance entry drafted after the completion commit is reported in the route's commit lines.
+task: 9.4
+outcome: done
+
+## Number
+none
+
+## Claim
+The record commit of an acceptance entry drafted after the completion commit is reported in the route's commit lines.
+
+## Command or observation
+`bin/lib/complete-route.mjs`: after the record commit, `routeCommits.noted(wt, at, \`change/${name}\`)` (import added from `./route.mjs`). `node .openspec-kit/bin/check-complete.mjs --only=26`: the grant-not-asked recovery case now expects a `commit: <id> on change/d12-not-asked` line whose commit message names `acceptance entry <n>, drafted after the completion commit`.
+
+## Result
+Passed: group 26 passes (52.9 s) with the new expectation, which needs at least one reported commit to be the record commit.
+
+## Path or commit
+none
+
+## Verification
+pass: the case reads the commit lines of the route's output and the commit's own message, so it fails when the commit is not reported.
+
+---
+
+# 42 · evidence · change.execute / pending
+
+entry: 42
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.3 of tasks.md, its proof and the delivered work
+purpose: record task 9.3 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.3 done: `apply-edits` unwraps each quoted line that is wholly one code span, in a quote of any length, and the README help lines
+task: 9.3
+outcome: done
+
+## Number
+none
+
+## Claim
+`apply-edits` unwraps each quoted line that is wholly one code span, in a quote of any length, and the README help lines 298 and 299 no longer carry the backticks that wrapped them.
+
+## Command or observation
+`bin/lib/apply-edits.mjs` `quoteAfter`: each `>` line that is one code span is unwrapped, instead of only a one-line quote. Removed the backticks around the `worktree` and `apply-edits` lines of the help listing in `.openspec-kit/README.md`. `node .openspec-kit/bin/check-actions.mjs 33` with a new case (two-line Before and After, each line one code span). `node .openspec-kit/bin/apply-edits.mjs fewer-mechanical-steps --check`.
+
+## Result
+Passed: group 33 passes with the new case (`  tool a  ` and `  tool b  ` replaced without backticks). `apply-edits --check` reports Edit 17 (a), (b) and (c) already applied in `.openspec-kit/README.md`. Correction of method found here: with Edit 18 applied, Edit 8's inserted text no longer matched, so `--check` offered to apply Edit 8 again and refused Edit 18 as occurring twice; `planPair` now also accepts a pair's new text as the later edits of the same file rewrite it (`pair.later`), and group 33 has a case in which a later edit rewrites an earlier edit's insert (second run: both already applied, nothing written). After it `--check` reports Edits 1 to 18 already applied and Edits 19 and 20 as to apply.
+
+## Path or commit
+none
+
+## Limitation
+The `already applied` rule now also covers a pair rewritten by a later edit; the helper's definition in `framework.md` (Edit 8) still describes the simpler rule, and the draft is part of the passed plan so it is not edited here.
+
+## Verification
+pass: group 33 passes; the README lines match their neighbours; `--check` output as the task's proof states, with the one extra correction recorded above.
+
+---
+
+# 43 · evidence · change.execute / pending
+
+entry: 43
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.5 of tasks.md, its proof and the delivered work
+purpose: record task 9.5 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.5 done: `change.execute` takes only `--status` to its status command; `--run` and `--step` on it are refused as before.
+task: 9.5
+outcome: done
+
+## Number
+none
+
+## Claim
+`change.execute` takes only `--status` to its status command; `--run` and `--step` on it are refused as before.
+
+## Command or observation
+`bin/action.mjs` `mainNow`: `--run` is a step flag only for `change.complete`, and `execStatusCommand` is called for `change.execute` only when the flag found is `--status`. `node .openspec-kit/bin/check-execute.mjs 22` with a new case: `change.execute alpha --run` and `--step` each through `main`.
+
+## Result
+Passed: group 22 passes; `--run` is refused `unknown option "--run"` and `--step` goes to `stepCommand`'s refusal as before, and neither prints `plan.progress` or any task state. This entry was written with `record-header` because three `--done` calls run at once overwrote each other's entries; its tick was kept.
+
+## Path or commit
+none
+
+## Verification
+pass: before the second edit the case failed for `--step` (it printed the task state), so it tests the routing; it passes now.
+
+---
+
+# 44 · evidence · change.execute / pending
+
+entry: 44
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.6 of tasks.md, its proof and the delivered work
+purpose: record task 9.6 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.6 done: The trace tables describe the sentences Edits 19 and 20 changed, and the "The calls." row no longer says the command che
+task: 9.6
+outcome: done
+
+## Number
+none
+
+## Claim
+The trace tables describe the sentences Edits 19 and 20 changed, and the "The calls." row no longer says the command checks the readiness and the meaning.
+
+## Command or observation
+`.openspec-kit/trace/table/actions.md`: removed the clause "and the command checks the readiness and the meaning, so the agent runs no separate step for them" from the Why of the "**The calls.**" row, and added a `write-meaning` row for "**then write the proposal and the design whole** in the change folder that `worktree create` made, exactly as approved:" (source change `fewer-mechanical-steps`, decision 4, disposition entry 36). `.openspec-kit/trace/table/rules.md`, section `sessions.route-kinds`: the "What the route reports" row quotes the sentence with "only a line asking you to relay the acceptance preview comes after them", and its Why says so. `node .openspec-kit/bin/trace.mjs check`, `node .openspec-kit/bin/check-framework.mjs`, `./osgk agents-block check`.
+
+## Result
+Passed: `trace.mjs check` prints `0 problems` after Edits 19 and 20 are applied (before the row for Edit 20 it named two problems on `sessions.route-kinds` 2.1 and 2.2, which the row corrected); `check-framework.mjs` exits 0; `agents-block check` reports the block equal to the renderer's.
+
+## Path or commit
+none
+
+## Verification
+pass: the trace check named the two sentences before the rows were corrected and passes after; the rows quote the applied framework text.
+
+---
+
+# 45 · evidence · change.execute / pending
+
+entry: 45
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: task 9.7 of tasks.md, its proof and the delivered work
+purpose: record task 9.7 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 9.7 done: Edits 19 and 20 are applied once to framework.md; the earlier edits stay applied; the kit's checks pass; only `complete:
+task: 9.7
+outcome: done
+
+## Number
+none
+
+## Claim
+Edits 19 and 20 are applied once to framework.md; the earlier edits stay applied; the kit's checks pass; only `complete:28` changes in `check-limits.json`.
+
+## Command or observation
+`apply-edits fewer-mechanical-steps --check` (after 9.1 to 9.5): Edits 1 to 18 already applied, Edits 19 and 20 would apply; `apply-edits` (applied Edits 19 and 20 only); after 9.6 `check-framework.mjs` and `./osgk agents-block check`; `check-limits.json` `complete:28` 75 to 90; `node .openspec-kit/bin/check-all.mjs --changed` once after the last edit.
+
+## Result
+Passed: the first run reported Edits 1 to 18 already applied (Edit 17 (c) included) and the old texts of Edits 19 and 20 found once, after the `already applied` correction recorded in entry 42; the second wrote framework.md with 2 edits; `check-framework.mjs` exit 0 (budget group included); `agents-block check` equal; `git diff 1b7a22e2c -- .openspec-kit/bin/check-limits.json` changes only `complete:28`; `check-all.mjs --changed`: 10 groups ok, no failure, 344.4 s on 4 cores at load 0.36. Groups over their time budget, listed and not raised: complete:28 115.1 s (90; alone 89 to 100 s), session:21 90.0 s (90), actions:7 31.9 s (30), complete:25 20.1 s (20), records:42 6.9 s (5), session:20 5.5 s (5). Complete:28 is over the 90 s set here because the changed-files run executes four groups at once; alone it measured 88.9 s, 98.1 s and 99.7 s.
+
+## Path or commit
+none
+
+## Limitation
+Group 28 alone is at or above its new limit of 90 s on this host (one run 88.9 s, two above), so a direct run of it can fail the time budget; the plan's own figure (82.8 s plus two cases) did not hold, since the 9.2 case could not be built and the 9.1 case alone added about 12 s over entry 33's 82.8 s. The limit is not raised again, as the task says.
+
+## Verification
+pass: every proof of the task held except that group 28's time is above the 90 s the task sets, recorded above; no check failed.
+
+---
+
+# 46 · evidence · change.execute / pending
+
+entry: 46
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 03480576-ae39-4f3e-8f14-58cebe2ee55e
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: tests that cover the change pass on the staged delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The staged delivery of group 9 passes the tests that cover what changed.
+
+## Command or observation
+`node .openspec-kit/bin/check-complete.mjs --only=26` and `--only=28`; `node .openspec-kit/bin/check-actions.mjs 33`; `node .openspec-kit/bin/check-execute.mjs 22`; `node .openspec-kit/bin/trace.mjs check`; `node .openspec-kit/bin/check-framework.mjs`; `./osgk agents-block check`; `node .openspec-kit/bin/check-all.mjs --changed` after the last edit.
+
+## Result
+Passed: group 26 and group 28 of check-complete, group 33 of check-actions and group 22 of check-execute pass; trace check 0 problems; check-framework exit 0; agents-block check equal; check-all --changed 10 groups ok, no failure (344.4 s; groups over budget listed in entry 45, complete:28 115.1 s against 90 s). The full pre-integration check is not run here; change.complete runs it.
+
+## Verification
+pass: all commands above passed on the delivery as staged.

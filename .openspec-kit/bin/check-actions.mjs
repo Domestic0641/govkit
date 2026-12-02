@@ -2671,6 +2671,13 @@ await group(33, 'apply-edits: an old text found once is replaced; twice or missi
   before = snap(); r = run(); expect(p, r.status === 1 && /^edit-not-applied \(retry-safe\)/m.test(r.err) && /Edit 1 in \.openspec-kit\/framework\.md: the old text is not in the file/.test(r.err) && snap() === before, `removal missing: ${r.out} ${r.err}`);
   reset(); draft('## Edit 1 · plain\n\nBefore:\n\n> beta two.\n');
   before = snap(); r = run(); expect(p, r.status === 1 && /no After follows the Before/.test(r.err) && snap() === before, `plain Before without After: ${r.out} ${r.err}`);
+  // a quote of several lines that are each one code span is read without the backticks
+  reset(); writeFileSync(FW, '  tool a  \n  tool b  \n'); draft('## Edit 1 · two code-span lines\n\nBefore:\n\n> `  tool a  `\n> `  tool b  `\n\nAfter:\n\n> `  tool A  `\n> `  tool B  `\n');
+  r = run(); expect(p, r.status === 0 && readFileSync(FW, 'utf8') === '  tool A  \n  tool B  \n', `two code-span lines: ${r.out} ${r.err} ${readFileSync(FW, 'utf8')}`);
+  // a later edit rewrites text an earlier edit inserted: the second run reports both already applied and writes nothing
+  reset(); draft('## Edit 1 · insert\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha one.\n> inserted draft words.\n\n## Edit 2 · rewrite the insert\n\nBefore:\n\n> inserted draft words.\n\nAfter:\n\n> inserted final words.\n');
+  r = run(); const once2 = snap(); const r3 = run();
+  expect(p, r.status === 0 && /inserted final words\./.test(readFileSync(FW, 'utf8')) && !/draft words/.test(readFileSync(FW, 'utf8')) && r3.status === 0 && (r3.out.match(/: already applied in /g) ?? []).length === 2 && snap() === once2, `an edit rewrites an earlier edit's text: ${r.out} ${r3.out} ${r3.err}`);
   return p;
 });
 

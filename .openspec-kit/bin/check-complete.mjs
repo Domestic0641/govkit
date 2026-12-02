@@ -2054,6 +2054,8 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
   appendFileSync(join(f2.wt, lp), D9.yes(f2.name, nx, f2.delivery, true, QUOTED));
   const go2 = d9.route(AC, f2, s2.W, 'archived', s2.find);
   merged(f2, go2, 'the recovery (a new acceptance entry recording the grant) through to the merge');
+  const reported = [...(go2.output ?? '').matchAll(/^commit: (\w+) on change\/d12-not-asked$/gm)].map(m => m[1]);
+  expect(p, reported.some(c => new RegExp(`acceptance entry ${nx}, drafted after the completion commit`).test(msgOf(f2.repo, c))), `the record commit of the new acceptance entry is among the commit lines: ${JSON.stringify(reported)}`);
   let ml = ''; try { ml = G(f2.repo, ['show', `main:${lp}`]); } catch { /* not merged */ }
   expect(p, new RegExp(`^entry: ${nx}$`, 'm').test(ml) && /^local-only-grant: asked$/m.test(ml.split(new RegExp(`^entry: ${nx}$`, 'm'))[1] ?? '') && !existsSync(f2.wt),
     `the recovery: the new acceptance entry ${nx} is in the merged ledger and the worktree is removed (${existsSync(f2.wt) ? 'kept' : 'removed'})`);
@@ -2178,6 +2180,13 @@ await group(28, 'change.complete --run and --status: the steps in one call', asy
     expect(p, rl.ok && rl.exit === 0 && /check still running \(log \S+\): run \.\/osgk change\.complete r-bglong --run again; it resumes at ready-to-archive/.test(rl.output) && !S.archiveState(k.wt, k.name).archived, `(f) a check still running at the limit: ${rl.message ?? rl.output?.slice(-400)}`);
     const rl2 = await all(k, {judged: true, pollMs: 50});
     expect(p, rl2.ok && /all five steps ran/.test(rl2.output) && S.archiveState(k.wt, k.name).archived, `(f) the next --run resumes and completes: ${rl2.message ?? rl2.output?.slice(-400)}`); }
+  // (f2) the bound holds after a wait: the check ends after the limit has passed but before the next poll; the re-run of the waited step does not start, and the next --run completes
+  { const sleepy = ms => ({'.osgk/integration-check.yaml': `version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),${ms})"]\ntimeout: 30\n`});
+    const tm = mk('r-bgtime', {files: sleepy(200)}), t1 = Date.now(); await one(tm, 'ready-to-archive'); const stepMs = Date.now() - t1;
+    const w = mk('r-bgwait', {files: sleepy(stepMs + 1000)}), rw = await all(w, {judged: true, pollMs: stepMs + 2000, limitMs: stepMs + 1000});
+    expect(p, rw.ok && rw.exit === 0 && /^run \.\/osgk change\.complete r-bgwait --run again; it resumes at ready-to-archive$/m.test(rw.output) && !S.archiveState(w.wt, w.name).archived, `(f2) the limit passed during the wait: ${rw.message ?? rw.output?.slice(-400)}`);
+    const rw2 = await all(w, {judged: true, pollMs: 50});
+    expect(p, rw2.ok && /all five steps ran/.test(rw2.output) && S.archiveState(w.wt, w.name).archived, `(f2) the next --run completes: ${rw2.message ?? rw2.output?.slice(-400)}`); }
   // (g) --status changes no file and no ref
   const t = mk('r-status');
   { const snap = snapshot(t.repo), st = S.completionStatus({ad: admit(t), name: t.name}).output;

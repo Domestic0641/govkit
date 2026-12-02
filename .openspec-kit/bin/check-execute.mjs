@@ -869,6 +869,12 @@ await group(22, 'change.execute --status: the ticked count and the next task; no
   expect(p, !r.error && /^plan\.progress: (\d+) of \1 ticked/m.test(r.out) && /^next: none \(every task is ticked\)$/m.test(r.out) && !/^next: \d/m.test(r.out), `every task ticked: ${r.error ?? r.out}`);
   r = AC.execStatusCommand ? (() => { try { return AC.execStatusCommand({action: 'change.complete', rest: ['alpha', '--status'], si: 1, env: s.env, me: s.me, cwd: fx.wt}); } catch (e) { return {error: e.message}; } })() : {};
   expect(p, /^--status belongs to change\.execute or change\.complete/.test(r.error ?? ''), `another action: ${r.error ?? r.out}`);
+  // --run and --step belong to change.complete: change.execute refuses them and prints no task state
+  for (const f of ['--run', '--step']) {
+    const cwd = process.cwd(); process.chdir(fx.wt); let o;
+    try { o = await Promise.resolve().then(() => AC.main(['change.execute', 'alpha', f], s.env)).then(x => ({out: x.out}), e => ({error: e.message})); } finally { process.chdir(cwd); }
+    expect(p, o.error && !/plan\.progress/.test(o.error), `change.execute alpha ${f} is refused with no task state: ${o.error ?? o.out}`);
+  }
   return p;
 });
 

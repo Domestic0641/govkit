@@ -461,6 +461,7 @@ export async function runAll({ad, repo, name, judged = false, defaultRef, env = 
   let i = STEPS.indexOf(startStep(wt, name)), waited = false;
   while (i < STEPS.length) {
     const step = STEPS[i];
+    if (Date.now() - t0 >= limitMs) return finish(true, 0, [checkRunning(wt, name) ? `check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}` : `run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
     const r = await runStep({ad, repo, name, step, apply: false, defaultRef, env, session, sessions});
     if (r.code) return out.length || done.length ? finish(false, 1, [`stopped at ${step}: ${r.message}`]) : r;
     out.push(r.output);

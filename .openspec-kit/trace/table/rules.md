@@ -76,7 +76,7 @@ The five tests: (1) the agent is about to start another session, which is a choi
 
 | New text | Why | Source |
 |---|---|---|
-| "The route's command ends its output with each commit it made, as `commit: <full id> on <branch>` followed by `paths: <the paths that commit changed>`, or with `commit: none`. … Read them there, not with `git log` or `git show`." | The agent no longer runs `git log` or `git show` to learn what a route committed: the command prints each commit and its paths | change `fewer-mechanical-steps`, decision 2 |
+| "The route's command ends its output with each commit it made, as `commit: <full id> on <branch>` followed by `paths: <the paths that commit changed>`, or with `commit: none`; only a line asking you to relay the acceptance preview comes after them. … Read them there, not with `git log` or `git show`." | The agent no longer runs `git log` or `git show` to learn what a route committed: the command prints each commit and its paths, and nothing but the line that asks for the acceptance preview to be relayed comes after them | change `fewer-mechanical-steps`, decision 2 |
 
 ## sessions.context
 
