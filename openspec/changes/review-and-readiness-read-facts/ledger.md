@@ -1685,3 +1685,45 @@ Proposed bounded correction, for review.dispose to decide: in design.md line 7, 
 
 ## Remaining work
 Whole completion: ready-to-archive (rerun), resolve-before-archive, archive-change, links-and-integration-check, record-completion and the archived route. Also the acceptance entry 29 in ledger.md is uncommitted in the worktree; the route commits it with this blocker.
+
+---
+
+# 31 · review disposition · review.dispose / pending
+
+entry: 31
+kind: review disposition
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.dispose
+route: rework
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: blocker entry 30 (change.complete ready-to-archive); design.md line 7; archived designs of fast-state-commands and owner-stops-by-turn
+purpose: dispose of the link blocker so the archive can proceed
+authority: the Owner direction section of this entry
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: blocker accepted: design.md's five follow-up links become GitHub links to the ideas branch, as earlier changes did; fidelity, delivery wording, fixed here
+of: blocker 30
+coverage: bounded
+reach: delivery
+round: 1
+
+## Lines
+
+### blocker 30 · five unresolved follow-up links in design.md
+of: blocker 30
+- **Source**: change.complete, step ready-to-archive, worker 3f24d809.
+- **Assessment**: verified. design.md line 7 links `../../../follow-ups/<id>.md`; `/follow-ups/` is ignored and untracked, so the targets exist only on the `ideas` branch and in the primary checkout's ignored folder, and the link guard reports 5 unresolved. The archived designs of `fast-state-commands` and `owner-stops-by-turn` link follow-ups as `https://github.com/Domestic0641/openspec-governance-kit/blob/ideas/follow-ups/<id>.md`, which the guard accepts and a reader can follow. Changing the five destinations to that form keeps the text, the ids and the decision numbers; no requirement, behaviour, proof or acceptance claim changes. The blocker's alternative (plain ids, no link) also works but drops navigation; the precedent form is preferred.
+- **Disposition**: accepted, with the precedent link form instead of plain ids.
+- **Class and reach**: fidelity; delivery (a wording fix of a change artifact, no protected meaning); change.execute here, then review.delivery in context.
+- **Affected surfaces and authority**: `openspec/changes/review-and-readiness-read-facts/design.md` line 7 only. Authority: the approved meaning, origin entry 1 (`owner.authority`, "What an approval reaches"); acceptance entry 29 is unaffected and stands.
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+rework --where here: a delivery wording fix with no protected meaning, made in this session, then a bounded in-context delivery recheck and re-entry of change.complete. No live execution to stop. No other open lines on this change.
+
+## Limitations
+Not verified: that the GitHub `ideas` branch currently holds the five files (the earlier changes' links rest on the same publication).
