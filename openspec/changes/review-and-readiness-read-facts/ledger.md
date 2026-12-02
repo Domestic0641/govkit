@@ -1727,3 +1727,85 @@ rework --where here: a delivery wording fix with no protected meaning, made in t
 
 ## Limitations
 Not verified: that the GitHub `ideas` branch currently holds the five files (the earlier changes' links rest on the same publication).
+
+---
+
+# 32 · evidence · change.execute / pending
+
+entry: 32
+kind: evidence
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: disposition entry 31, blocker 30: design.md line 7
+purpose: the tests run before the commit, for the link correction
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: design.md's five follow-up links became plain ids; link inventory: 0 unresolved
+task: none
+outcome: done
+
+## Number
+done item 5 (records still hold: the change archives with resolvable links).
+
+## Claim
+design.md line 7 names the five follow-ups by id in code format instead of relative links into the ignored `/follow-ups/` folder, so the archive's link guard has nothing unresolved; text, ids and decision numbers are unchanged.
+
+## Command or observation
+`./osgk link-inventory review-and-readiness-read-facts`; `git ls-remote origin ideas`; `git cat-file -e ideas:follow-ups/<id>.md` for the five ids.
+
+## Result
+passed: link-inventory reports relative 2 (tasks.md → design.md and drafts, both resolve), external 0, unsupported or ambiguous 0. Deviation from disposition 31's preferred form, with reason: the GitHub links to the `ideas` branch were tried first, but `git ls-remote origin ideas` returns nothing, so the branch is unpublished and those links would 404; the blocker's alternative (plain ids), which disposition 31 accepted as workable, was applied instead. The five files exist on the local `ideas` branch. Follow-up `2026-12-02-cite-follow-ups-by-id` (unconfirmed) records the cause for idea action-framework.
+
+## Path or commit
+none
+
+## Limitation
+No code changed, so no check group was run; the pre-integration check is change.complete's.
+
+## Verification
+pass: the inventory shows no unresolved link and the diff is one line of design.md.
+
+---
+
+# 33 · evidence · change.execute / pending
+
+entry: 33
+kind: evidence
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: disposition entry 31, blocker 30: design.md line 7
+purpose: apply the rework line: the design's follow-up citations resolve at archive
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: design.md line 7 cites the five follow-ups by id; task 8.3's quoted Owner answers line unchanged
+task: 8.3
+outcome: done
+
+## Number
+done item 5 of idea action-framework (records still hold).
+
+## Claim
+Blocker 30's five unresolved links are gone: design.md line 7 now cites each follow-up by its id in code format, with its decision number, and no other line of the design changed. No task delivers design.md; this entry is filed under task 8.3, the task whose evidence (entry for 8.3) quotes design.md, and that quoted Owner answers line is untouched.
+
+## Command or observation
+`git diff -- openspec/changes/review-and-readiness-read-facts/design.md` (one line changed, line 7); `./osgk link-inventory review-and-readiness-read-facts`.
+
+## Result
+passed: unsupported or ambiguous 0, external 0, relative 2 (both resolve). See entry 32 for why plain ids replaced disposition 31's preferred GitHub form (the `ideas` branch is not on origin).
+
+## Path or commit
+none
+
+## Limitation
+The task attribution to 8.3 is nominal: the rework concerns a planning artifact, not a task's delivered code.
+
+## Verification
+pass: diff is the one line; task 8.3's proof and its quote are unaffected.

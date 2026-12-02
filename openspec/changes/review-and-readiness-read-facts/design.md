@@ -4,7 +4,7 @@
 
 Sequence item 7 of idea `action-framework`, sequence version 9 (`ideas/action-framework/idea.md` entry 9, `ideas` commit 1759559d9). Research: entry 15 (sites 19 and 20), entry 21 (candidate lists), entry 23 (status of the open items on main at c37ca2252, with the smallest fix for each), entry 25 (rank: change 7a). Items 3 and 4 removed owner-word matching from stops; this change removes the remaining word and copied-value checks in review and readiness.
 
-Follow-ups taken: [2026-12-01-delivery-passed-without-reviewed-commit](../../../follow-ups/2026-12-01-delivery-passed-without-reviewed-commit.md) (decision 2), [2026-12-01-review-baseline-from-unassessed-entry](../../../follow-ups/2026-12-01-review-baseline-from-unassessed-entry.md) (decision 3), [2026-12-01-unplaced-word-matching-sites](../../../follow-ups/2026-12-01-unplaced-word-matching-sites.md) (decisions 4 and 5), [2026-12-01-review-pair-not-checked](../../../follow-ups/2026-12-01-review-pair-not-checked.md) (decision 6), [2026-12-01-proof-fix-needs-owner](../../../follow-ups/2026-12-01-proof-fix-needs-owner.md) (decision 7). The follow-up files are on the `ideas` branch.
+Follow-ups taken: `2026-12-01-delivery-passed-without-reviewed-commit` (decision 2), `2026-12-01-review-baseline-from-unassessed-entry` (decision 3), `2026-12-01-unplaced-word-matching-sites` (decisions 4 and 5), `2026-12-01-review-pair-not-checked` (decision 6), `2026-12-01-proof-fix-needs-owner` (decision 7). The follow-up files are on the `ideas` branch.
 
 Specification impact: none
 
