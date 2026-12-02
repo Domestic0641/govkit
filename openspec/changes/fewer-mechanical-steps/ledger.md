@@ -125,3 +125,108 @@ of: change › tasks v1
 
 ## Limitations
 The isolated reviewer's lines on uniqueness (idea summaries, active changes, proposed ideas) were judged from the packet; the planner's own change.propose check stands for them. The overlap with kit-upgrade-and-release-bundle in framework.md was not inspected line by line.
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.dispose
+route: revise meaning
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: review entry 2 lines 3 to 10; the proposal, design, tasks and draft at 1a37834ae; the code they cite
+purpose: dispose of the first plan review's findings
+authority: the Owner direction section of this entry
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: 8 lines accepted or narrowed; line 3 changes decision 1, so all go to change.propose first, then change.write
+of: review 2 lines 3, 4, 5, 6, 7, 8, 9, 10
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### completion wait against the command time limit
+of: review 2 line 3
+- **Source**: review.planning, solution-follows (the isolated report, re-checked in context).
+- **Assessment**: Decision 1 has `--run` wait inside one call up to the check's declared limit (600 s in `.osgk/integration-check.yaml`) and rejects "a fixed wait shorter than the check". An agent's command is cut at 120 s, which is why the background check exists (`bin/lib/check-background.mjs`; follow-up 2026-12-01-ready-to-archive-exceeds-120s). So decision 1 as approved cannot be delivered without either raising the tool limit or reversing its rejected alternative. The owner has since said that running long tests in the change loop is itself the mistake, and recorded the completion time problem for idea coding-and-testing-standards (follow-up 2026-12-02-completion-check-too-long); the design already names test and check run time as a non-goal owned by that idea.
+- **Disposition**: accepted. Concrete consequence: decision 1's real-use result ("one completion call") is not reachable as written.
+- **Class and reach**: substance; meaning; change.propose asks the owner. Recommended realization to present: `--run` waits for the background check only up to a bound safely under the command limit, then returns "check still running; run `--run` again", resuming where it stopped; the check's own length is left to coding-and-testing-standards, after which `--run` becomes one call. Alternatives to present: the worker raises its tool time limit for `--run` (keeps decision 1, keeps the long check in the loop); or drop the wait from item 9 and chain only the steps around it.
+- **Affected surfaces and authority**: proposal What Changes first bullet; design Goals, decision 1 and its Rejected list; tasks 1.1 and 1.2; draft Edits 1 and 2; check-complete group 28. Needs the owner's approval of the corrected meaning at change.propose.
+- **Sequence impact**: the current item's result (one completion call becomes "completion with no polling by the agent, one call once the check is short"); depends on coding-and-testing-standards for the rest; the sequence itself is unchanged.
+
+### the chain and the acceptance question
+of: review 2 line 4
+- **Source**: review.planning, solution-follows (the kit lists it as owner feedback; it is the reviewer's finding).
+- **Assessment**: The proposal ("stopping at the owner's acceptance question") and design Goals ("reaches the acceptance question") say the chain reaches the acceptance stop; the steps run only after the yes, in the completion worker (framework.md `owner-acceptance`; `bin/action.mjs` `no-acceptance`). The tasks match the code; only the approved wording is wrong.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; meaning (the wording is in the frozen proposal and design); change.propose rewrites it under the existing approval, presented with line 3's question: the yes is `--run`'s precondition, and the real-use measure runs from the yes to the drafted completion entry.
+- **Affected surfaces and authority**: proposal What Changes first bullet; design Goals and decision 1; tasks.md group 1 and task 8.3. Existing meaning approval (origin entry 1), re-presented with line 3.
+- **Sequence impact**: none.
+
+### the chain can pass failed and judgment guards
+of: review 2 line 5
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Re-checked: `readyToArchive` returns ok with failed guards and only prints "take the blocked route"; `archiveStep` checks only a passing practice result. A chain stopping on not-ok results would archive past a failed guard or a judgment row with a finding, weakening the guard that done item 5 and the design's "each keeps its own checks" protect.
+- **Disposition**: accepted as the reviewer's smallest remedy: `readyToArchive` returns its rows as data; `runAll` stops after `ready-to-archive` when any row fails or a judgment row carries a finding (a lost scenario, an executable dependency, spec drift, an ambiguous link), and the plan names the always-present judgment rows that may pass, with the reason; group 28 cases for both; Proof (b) reads "prints the blocker-entry call"; Edit 1 names the stop.
+- **Class and reach**: fidelity (the plan departs from decision 1's "each keeps its own checks"); plan; change.write.
+- **Affected surfaces and authority**: task 1.1, group 28, task 8.3, draft Edit 1. Existing approval.
+- **Sequence impact**: none.
+
+### apply-edits' already-applied rule
+of: review 2 line 6
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Re-checked on the draft: eight After texts contain their Before text, so the drafted rule would insert twice and the second-run proofs of 5.1 and 8.1 cannot pass.
+- **Disposition**: accepted: Edit 8 says a pair whose new text occurs exactly once is already applied, and an old text is counted only outside its own new text; group 33 adds an After-contains-Before case applied then run again.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: draft Edit 8, tasks 5.1 and 8.1. Existing approval.
+- **Sequence impact**: none.
+
+### the review pairs and the Self-check
+of: review 2 line 7
+- **Source**: review.planning, plan-faithful (j).
+- **Assessment**: The change's model layer resolves as the owner chose (re-checked: plan review Fable 5.2 low, change review Opus 5.5 medium, both from the change layer), and the owner's direction was "Just make a note for yourself to use a different reviewer for change review", which a layer fulfils without editing the design mid-execution (that edit would be refused as plan-moved). The design's Self-check still describes the dropped last-task switch, and it is frozen outside Execution direction.
+- **Disposition**: narrowed: the layer stands for the `Review pair:` line (the owner's models unchanged); tasks.md adds, before the delivery review's dispatch, a check that `model-roles --profile reviewer --key stage-1-change-review --target "change fewer-mechanical-steps"` prints claude-bridge/claude-opus-5-5 medium; the Self-check sentence is corrected at change.propose with lines 3 and 4.
+- **Class and reach**: fidelity; meaning for the Self-check sentence (change.propose), plan for the check (change.write).
+- **Affected surfaces and authority**: design Self-check; tasks.md "Review models" and group 8. Existing approval.
+- **Sequence impact**: none.
+
+### two choices beyond the design's text
+of: review 2 line 8
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: `worktree create --approval` and the README edits are needed (the origin entry's authority line needs the owner's words; README's file table and help listing name the commands) but are not in the design text.
+- **Disposition**: accepted: tasks.md's "Files outside design.md's list" paragraph records both as change.write choices under decision 4 and the documentation decision, with those reasons.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: tasks.md, task 4.1. Existing approval.
+- **Sequence impact**: none.
+
+### inherited-item forms
+of: review 2 line 9
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Re-checked in `ideas/action-framework/idea.md`: "As in version 6, item 1. Delivered by …" and "As in version 7, item 7; it comes before item 9." exist; the planned match would drop them silently.
+- **Disposition**: accepted: task 7.1 matches `As in version N, item M` followed by `.`, `;` or the line end, ignoring trailing prose; a section 43 case with trailing text; a field value "as in version N, item M…" is left as written; Edit 14 says the same.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: task 7.1, Edit 14. Existing approval.
+- **Sequence impact**: none.
+
+### detail left to the executor
+of: review 2 line 10
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Case 28(d) cannot stay inside the 10 s medium-test size without an injectable poll interval and limit; task 6.1's classing rule decides whether the comparison at completion means anything, and the measure must print no paths.
+- **Disposition**: accepted: task 1.1's `runAll` takes the poll interval and limit as options, cases in milliseconds; task 6.1 lists the command pattern for each class in the order tested, and the kept command start is used only for classing, never printed, `--json` included.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: tasks 1.1 and 6.1, groups 28 and 6. Existing approval.
+- **Sequence impact**: none.
+
+## Owner direction
+On line 3, in this session (2026-12-02): "I mean I think the completion we want to align with some of the research from the coding standards and coding standards, coding and testing standards. And the best practice in DAGS to ETL. And I think running really long tests within the change loop I think is a mistake. So I don't know what to do with that, but I think. There's a real problem here with the time that the completion takes. Ideally, we could complete the tests within a reasonable time frame. Please proceed with disposing the other findings. recording any follow-ups."
+
+## Route
+revise meaning, to change.propose: line 3 changes decision 1 (substance) and lines 4 and 7 correct frozen proposal and design wording, so meaning is the earliest layer. change.propose presents lines 3, 4 and 7 in one request with the recommendation in line 3, and the owner's yes covers the corrected meaning; change.write then applies lines 5, 6, 8, 9 and 10 and line 7's check, and the plan returns to review.planning in context. Coverage bounded: the corrections change one decision and the plan's detail, not the result's framing. No execution was live.
+
+## Limitations
+The kit's open-items list marks line 4 as owner feedback although it is the reviewer's finding (known defect, follow-up 2026-12-02-reviewer-lines-read-as-owner-feedback, item 5).
