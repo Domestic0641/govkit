@@ -6,7 +6,7 @@ Agents still spend many calls and minutes on steps a command could do. In the si
 
 ## What Changes
 
-- `change.complete` can run its mechanical steps in one call: in order, waiting inside the call for its own pre-integration check (bounded by the check's declared time limit), reporting once, and stopping at the owner's acceptance question or at the first refusal. The run-once archive, the link-divergence stops and the acceptance question stay.
+- After the owner's yes at the acceptance question, `change.complete` can run its mechanical steps with one command: in order, reporting once, and stopping at the first refusal or at a pre-archive check that failed or needs judgment. It waits inside the call for its own pre-integration check for up to about 100 seconds; if the check is still running it says so, and the same command run again continues where it stopped, so no agent polls with `sleep`. Completion becomes a single call once the check itself is short, which idea `coding-and-testing-standards` owns (follow-up `2026-12-02-completion-check-too-long`). The run-once archive, the link-divergence stops and the acceptance question stay.
 - Every route's output names the commit or commits it made and the changed paths.
 - A `--status` option of the change actions prints task state and the next step without the card.
 - `worktree create`, at `change.propose`, also drafts the change ledger's origin entry and the idea's `became` disposition from the approved values; the agent writes only their judgment. The meaning-approval stop stays.
