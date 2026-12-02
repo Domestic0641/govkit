@@ -1544,3 +1544,64 @@ Results are of the staged, uncommitted tree.
 
 ## Verification
 pass: the commands above passed on the final tree.
+
+---
+
+# 28 · review · review.delivery / pending
+
+entry: 28
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: the delivery 60277941b against baseline 7ae692bd6; tasks 5.2 and 8.5; evidence entries 25 to 27
+purpose: bounded delivery review of disposition 22's corrections before acceptance
+authority: owner, 2026-12-01: "ok proceed as recommended. if you are changing any instrucitons/card surfaces please show me the before and after and make sure the reveiewr can rewrite if needed."
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: delivery passed: the origin hint carries --planning-only, task 3.1's case has entry 71's shape; checks rerun and pass
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 21, 22, 25 to 27; change › tasks v3
+
+## Coverage and rigor
+coverage bounded (set by disposition entry 22): a correction under an unchanged plan; the four changed code paths since baseline 7ae692bd6 (`route.mjs`, `check-actions.mjs`, `check-execute.mjs`, `check-lib/delivered-fixture.mjs`) and the proof that rests on them. Review 21's passing lines 1 to 3 and the earlier evidence stand where no changed surface touches them. Rigor Focused, as before: kit gate code, reversible, directly provable by the check groups.
+reviewed commit: 60277941bb43acad23971dbba4975c52c6a8b2a9
+baseline: 7ae692bd6cfc3c253b91f12c7a492ae00101e8c0
+
+## Isolation
+Not isolated: a correction round, reviewed in context by the presiding planner session (Opus 5.5 medium), as `review.isolation` gives. The first delivery review (entry 21) was isolated. This session did not execute the delivery: executor session 4e7b48f2 did, so the review is independent of the work.
+
+## Lines
+
+### read-delivery · the correction at 60277941b
+of: entries 21, 22, 25 to 27
+- **Step and product**: one commit since the baseline; 6 paths, 4 of them code; worktree clean; 13 of 13 tasks ticked. The approved result is decision 5 and the decision 3 proof as disposition 22 routed them.
+- **Reference**: disposition 22; tasks 5.2 and 8.5.
+- **Result**: pass.
+
+### review-delivery · tasks 5.2 and 8.5
+of: change › tasks v3; entries 25, 26
+- **Step and product**: `route.mjs:230` prints `--item <item or none> --planning-only "<the owner's 'plan only' words, or none>"`; check-actions group 7 expects that text; nothing else in the refusal changed. `check-execute.mjs` group 4's later findings entry now carries the four step lines, each "pass (not assessed: left whole to the isolated review)", its expectation unchanged; `REVIEW`/`fx.review` take an optional `lines` argument whose default leaves every other case as it was. Both follow repository patterns; no large test added. Rerun here: `check-all.mjs actions:7` passes (16.6 s), `check-all.mjs execute` passes (43.2 s).
+- **Reference**: review 21 lines 4 and 5; disposition 22; design decisions 3 and 5.
+- **Result**: pass.
+
+### documents-match-plan · no document changed
+of: change › drafts v2
+- **Step and product**: the correction changes no document or framework text; the printed hint is a command message, already covered above.
+- **Reference**: drafts/framework-edits.md.
+- **Result**: pass (not applicable beyond the hint).
+
+### outcome-evidenced · done item 5 and the sequence
+of: idea › intent v3; entries 22, 25 to 27; idea › sequence v9
+- **Step and product**: done item 5 (approval points still hold) is strengthened: an origin written from the hint can now keep the owner's "plan only". Task 8.5's case guards decision 3 against a later reader that parses line text; the executor states truthfully that it was not shown failing. The `--changed` run (299.1 s, no failure) re-proves the whole after the corrections; `records:42` at 5.4 s against 5 s is disclosed, no limit raised, as task 8.4 allows. No added complexity beyond the plan. Sequence impact unchanged since disposition 22 (item 7 boundary, follow-up `2026-12-02-item-7-boundary-owner-stop`).
+- **Reference**: tasks 8.4, 8.5; evidence entries 26, 27.
+- **Result**: pass.
+
+## Limitations
+Not rerun here: the full `--changed` run (reused from entry 26, same tree). Follow-up `2026-12-02-item-7-boundary-owner-stop` is still an uncommitted draft and unconfirmed; it goes to the owner at the acceptance stop.
