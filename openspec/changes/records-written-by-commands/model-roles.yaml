@@ -1,0 +1,14 @@
+# This change's model-roles layer (design.md, Execution direction): the plan review and the delivery review (key
+# stage-1-change-review, which the kit maps to the planner role) run on Opus 5.5 medium, as the owner directed, so the
+# design's Review pair line is the role's own pair and no escalation approval is needed. The executor follows the
+# design's Executor pair line; workers keep the kit default (Sonnet 5.5 medium).
+version: 1
+roles:
+  planner:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+  plan-reviewer:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
