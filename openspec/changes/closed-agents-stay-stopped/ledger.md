@@ -749,3 +749,81 @@ of: idea › intent v2; entries 12–15
 
 ## Limitations
 The full `--changed` set was not repeated after the trace-row fix, for the reason entry 13 gives.
+
+---
+
+# 17 · acceptance · change.complete / pending
+
+entry: 17
+kind: acceptance
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.complete
+route: blocked
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: delivery review entry 16; evidence entries 4, 5, 12–15
+purpose: owner acceptance of the delivery
+authority: Yes
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Owner accepted: done items 1, 3, 4 on evidence; 2 not applicable (dropped)
+of: review 16; evidence 4, 5, 12, 15
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- **Done item 1:** accepted on the evidence of entries 4, 12 and 14. Group 41 and the live run show no restart after the kit's reads and delivery. The reopen exception is deliberate (design Decision 1).
+- **Done item 2:** not applicable. The owner dropped it at the meaning's approval, so nothing was built for it.
+- **Done item 3:** accepted on the evidence of entries 5 and 16. The diff adds no kill, signal, stop or delete call.
+- **Done item 4:** accepted on the evidence of entries 5 and 14. Cleanup lists the revived agent with its memory and no command.
+
+Limitation, as the review recorded it: an agent revived outside the kit is only listed. The full `--changed` set was not repeated after the trace-row fix.
+
+## Delivery commit
+dfa2c85e6271b650f1aabeca86a958cddf20fcc9, review entry 16
+
+## Approval
+"Yes": completion approved. This covers the archive, one commit, integration into main, and publication and cleanup under the balanced policy. The same yes accepts the cleanup recommendations: drop proposed idea follow-up 2026-12-02-progress-control-panel, and close this planner session once cleanup has reported.
+
+## Realized
+Not asked: not a sequence item.
+
+---
+
+# 18 · blocker · change.complete / pending
+
+entry: 18
+kind: blocker
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.complete
+route: blocked
+date: 2026-12-02
+session: b6884dc9-7694-4f5d-b2c9-2912389af5e3
+source: change.complete ready-to-archive guard table and the pre-integration check log
+purpose: record why completion stopped before the archive
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: pre-integration check failed on one timing budget under host load; nothing archived
+task: none
+step: ready-to-archive
+of: none
+safety: no
+stop: none
+
+## What stopped
+At ready-to-archive the pre-integration check ended `fail` on tree 21645defd8e2ac949ba0ee180f248f7a419c3eae (default 08838e4a5, exit 1, 672.6 s, after a 293 s lock wait). The practice archive guard failed with it (integration-check-failed). The other guards passed; nothing was archived or integrated. Log: the change's practice-result store, check-run-1796240509968.log.
+
+## What was tried
+`--run` three times (the first two only waited for the background check). No re-run of the check: the cause below is known, and a re-run under the same load would not differ.
+
+## Best explanation
+Exactly one checker failed: complete:27 "change.complete: the pre-integration check, its waiver and its background run", which took 40.4 s against a 40 s budget (the failure line says 40124 ms). All other checkers passed (actions, execute, framework, interface, measure, records, server, session, trace). The run's own summary reports 4 cores at load 5.80, with many other units over budget (complete:28, session:21, execute, actions:7 and others) and the full run at 370.9 s against 360 s. The host was loaded by other governed runs. The delivery's files (session-adapter, cleanup-list, check-complete, check-session, session, framework, rules trace) are not implicated by the failing unit's output; this is a timing-budget miss, not a behaviour failure. Not proven: that the unit passes at lower load.
+
+## What would unblock it
+Either (a) re-run the pre-integration check when the host load is low (a fresh `change.complete --run` starts a new check), or (b) the owner's exact waiver of the pre-integration check at the acceptance stop, naming the change, the failing result (complete:27 at 40.1 s over a 40 s budget), the tree id above and the risk (a behaviour defect in the unit hidden by the timing miss). Recommendation: (a).
+
+## Remaining work
+Steps resolve-before-archive, archive-change, links-and-integration-check and record-completion, and the archived route. The acceptance entry (17, owner's yes) stays valid and is uncommitted in the worktree; the blocked route commits it with this entry.
