@@ -1,0 +1,7 @@
+# clone of this repository at 581e8cc53; item 7's archived draft (from 08cc9d166) at openspec/changes/probe/drafts/framework-edits.md
+# node <worktree>/.openspec-kit/bin/apply-edits.mjs probe --check
+edit-not-applied (retry-safe): 1 edit cannot be applied; nothing was written.
+- Edit 13 (c): no After follows the Before
+# diagnostic: each pair read by the helper's own parseEdits and planPair against the clone's framework.md
+problem Edit 13 Edit 13 (c): no After follows the Before
+17 of 17 pairs readable and found once; plus the problems above

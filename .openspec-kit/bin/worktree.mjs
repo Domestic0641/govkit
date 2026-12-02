@@ -1,6 +1,6 @@
 // osgk worktree (C3b design D6). Writes only at create: the branch, its worktree and the exclude line. With --json only the result is printed; otherwise the result and the rest of the command's
 // Definition in framework.md.
-// Usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] [--item <item or none> --approval "<owner's words>" [--planning-only "<words or none>"]] | verify <name> | path <name> [--repo <path>] [--json]
+// Usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] [--item <item or none> --approval "<owner\\'s words>" [--planning-only "<words or none>"]] | verify <name> | path <name> [--repo <path>] [--json]
 // Exit codes: 0 done; 1 refused, stopped or not clear (one line, or the result); 2 unknown option.
 import {pathToFileURL} from 'node:url';
 import {realpathSync, existsSync} from 'node:fs';
@@ -10,7 +10,7 @@ import * as CP from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 
-const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)';
+const USAGE = 'usage: node bin/worktree.mjs create <name> [--base <commit>] [--idea <slug>] [--spec-impact <none>] [--item <item or none> --approval "<owner\'s words>" [--planning-only "<words or none>"]] | verify <name> | path <name> [--repo <path>] [--json] (--help prints this)';
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   const argv = process.argv.slice(2), json = argv.includes('--json'), usage = withContract(asCommand(USAGE, 'node bin/worktree.mjs'), 'worktree');
   if (argv[0] === 'help' || argv[0] === '--help') { console.log(usage); process.exit(0); }

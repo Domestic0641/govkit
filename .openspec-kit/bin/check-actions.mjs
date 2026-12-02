@@ -1303,6 +1303,7 @@ await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequenc
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[]}));process.exit(0)}
 if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 if(a==='--version'){console.log('1.14.1');process.exit(0)}
+if(a.startsWith('new change ')){const fs=require('node:fs'),n=a.split(' ')[2];fs.mkdirSync('openspec/changes/'+n,{recursive:true});fs.writeFileSync('openspec/changes/'+n+'/.openspec.yaml','schema: spec-driven\\n');process.exit(0)}
 if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{}}));process.exit(0)}process.exit(3);
 `); chmodSync(stub, 0o755);
   const ref = 'sess-9', env = {...labelled(join(TMP, 'g9-sessions'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, dest), OSGK_OPENSPEC_CLI: stub};
@@ -1753,23 +1754,23 @@ await group(19, 'worktree create: the bootstrap preflight decides whether the ch
   expect(p, r.status === 0 && /openspec-preflight \(bootstrap\): ready/.test(r.out) && /made openspec\/changes\/alpha\/ with openspec new change alpha/.test(r.out) && !/next, inside the worktree/.test(r.out) && readFileSync(os.log, 'utf8').includes('list --json') && readFileSync(os.log, 'utf8').includes('new change alpha') && existsSync(join(CPW(repo, 'alpha'), 'openspec/changes/alpha/.openspec.yaml')), `ready: ${r.out} ${r.err}`);
   os.set({version: '1.15.0'});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'beta'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 1 && /preflight-failed \(stop\): openspec-preflight \(bootstrap\): OpenSpec 1\.15\.0 answered, and K is pinned to 1\.14\.1/.test(r.out) && !/openspec new change/.test(r.out), `wrong version: ${r.out} ${r.err}`);
+  expect(p, r.status === 1 && /preflight-failed \(stop\): openspec-preflight \(bootstrap\): OpenSpec 1\.15\.0 answered, and K is pinned to 1\.14\.1/.test(r.out) && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `wrong version: ${r.out} ${r.err}`);
   os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
+  expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
   // a reused worktree whose change folder exists: the ordinary preflight, no line that makes the folder (C6, run d-l1)
   os.set({version: '1.14.1', fail: {}, anyStatus: true});
   const wa = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
   mkdirSync(join(wa, 'openspec/changes/alpha'), {recursive: true}); writeFileSync(join(wa, 'openspec/changes/alpha/.openspec.yaml'), 'schema: spec-driven\n');
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
+  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
   // K3 D5, cases 1 and 2: --spec-impact none makes the printed step write the marker; without it the step is unchanged
   os.set({version: '1.14.1', fail: {}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'delta', '--spec-impact', 'none'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
   const wd = CPW(repo, 'delta');
   expect(p, r.status === 0 && /wrote skip_specs: true into \.openspec\.yaml/.test(r.out) && readFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'utf8') === 'schema: spec-driven\ncreated: 2026-01-01\nskip_specs: true\n', `--spec-impact none: ${r.out} ${r.err}`);
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'epsilon'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 0 && /made openspec\/changes\/epsilon\/ with openspec new change epsilon$/m.test(r.out) && !/skip_specs/.test(r.out) && !/skip_specs/.test(readFileSync(join(CPW(repo, 'epsilon'), 'openspec/changes/epsilon/.openspec.yaml'), 'utf8')), `without the option: ${r.out} ${r.err}`);
+  expect(p, r.status === 0 && /made openspec\/changes\/epsilon\/ with openspec new change epsilon$/m.test(r.out) && !/wrote skip_specs: true into/.test(r.out) && !/skip_specs/.test(readFileSync(join(CPW(repo, 'epsilon'), 'openspec/changes/epsilon/.openspec.yaml'), 'utf8')), `without the option: ${r.out} ${r.err}`);
   return p;
 });
 

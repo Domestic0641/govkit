@@ -993,3 +993,305 @@ of: change › design; idea › sequence v10
 ### execute-now-or-hold · execution
 of: entries 17–19
 - **Result**: pass: execute now. The owner approved the corrected meaning ("A", approval commit 43371e874) and every finding is fixed inside it; no "plan only" was said. Apart: a fresh executor on Sonnet 5.5 medium for tasks 5.2 and 8.1–8.6.
+
+---
+
+# 21 · evidence · change.execute / pending
+
+entry: 21
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.6 of tasks.md, its proof and the delivered work
+purpose: record task 8.6 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.6 done: The placement tables hold a row for every sentence the applied edits changed or added in `change.propose` and `sessions.
+task: 8.6
+outcome: done
+
+## Number
+none
+
+## Claim
+The placement tables hold a row for every sentence the applied edits changed or added in `change.propose` and `sessions.route-kinds`, and `framework.md` is unchanged.
+
+## Command or observation
+Took the sentence boundaries from `node .openspec-kit/bin/trace.mjs split --now change.propose sessions.route-kinds`. In `trace/table/actions.md` split `write-meaning 2–4` into rows 2 (kept), 3 (shortened, with its reason) and 4 (kept), and rewrote the two "New text" lines to the text the step now holds (the `worktree create` drafts sentence; "The calls."). In `trace/table/rules.md` added a "New text" table to `sessions.route-kinds` with the two sentences of "What the route reports.". Ran `node .openspec-kit/bin/trace.mjs check` and `node .openspec-kit/bin/check-framework.mjs`.
+
+## Result
+Passed. `trace.mjs check` prints `0 problems` (first run: 5 problems; the second sentence-split quote needed an ellipsis between the two sentences and no bold lead, and was fixed on the second and third runs). The placement-tables group of check-framework passes.
+
+## Path or commit
+- .openspec-kit/docs/card-weight.md
+- .openspec-kit/trace/table/actions.md
+- .openspec-kit/trace/table/rules.md
+
+## Limitation
+The task text says the `record-header` call that starts the disposition is new text; the card no longer holds that call (the helper drafts the entry), so the row lists the sentence the card holds now.
+
+## Verification
+pass: the check ran clean after the edits; `git diff` shows only the two table files changed for this task and `framework.md` untouched.
+
+---
+
+# 22 · evidence · change.execute / pending
+
+entry: 22
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.5 of tasks.md, its proof and the delivered work
+purpose: record task 8.5 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.5 done: The four card-weight limits the applied wording takes over are raised as the owner chose ("A", disposition entry 17), wi
+task: 8.5
+outcome: done
+
+## Number
+none
+
+## Claim
+The four card-weight limits the applied wording takes over are raised as the owner chose ("A", disposition entry 17), with one reason sentence, and nothing else changed.
+
+## Command or observation
+Edited the "## The budget" table of `.openspec-kit/docs/card-weight.md` (change.write 78,000; change.complete 91,000; reference small change designed 485,000 and in full 662,000) and added the sentence after the `records-written-by-commands` paragraph. `grep -c "Change \`fewer-mechanical-steps\` raised" .openspec-kit/docs/card-weight.md`; `git status --short`; `node .openspec-kit/bin/check-framework.mjs`.
+
+## Result
+Passed. The grep prints 1; `bin/lib/budget.mjs` is not in the changed paths; check-framework prints no FAIL line (its budget group is among the ok lines).
+
+## Path or commit
+none
+
+## Verification
+pass: the four table values and the one sentence read back against the task text; the three proofs ran as written.
+
+---
+
+# 23 · evidence · change.execute / pending
+
+entry: 23
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.1 of tasks.md, its proof and the delivered work
+purpose: record task 8.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.1 done: The draft's 19 edits stand applied to `framework.md` and `README.md`, and with 8.5 and 8.6 in place the framework check
+task: 8.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The draft's 19 edits stand applied to `framework.md` and `README.md`, and with 8.5 and 8.6 in place the framework check and the AGENTS.md block check pass.
+
+## Command or observation
+Kept entry 16's apply-edits results (all 19 old texts found once at 63737079d, applied, then all already applied). Reran after 8.5 and 8.6: `node .openspec-kit/bin/apply-edits.mjs fewer-mechanical-steps --check` (every edit "already applied", nothing written); `node .openspec-kit/bin/check-framework.mjs` (no FAIL line); `./osgk agents-block check`.
+
+## Result
+Passed. The `--check` run reports every edit already applied; check-framework has 0 FAIL lines, including the budget and placement-tables groups that failed in entry 16; the block check reports `AGENTS.md` equals the renderer's.
+
+## Path or commit
+none
+
+## Verification
+pass: the two failed groups of entry 16 now pass; no text in `framework.md` was changed in this run.
+
+---
+
+# 24 · evidence · change.execute / pending
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as blocked
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 5.2 blocked: Task 5.2 expects `apply-edits probe --check` on item 7's archived draft, in a clone at 581e8cc53, to report 17 of 17 old
+task: 5.2
+outcome: blocked
+
+## Number
+none
+
+## Claim
+Task 5.2 expects `apply-edits probe --check` on item 7's archived draft, in a clone at 581e8cc53, to report 17 of 17 old texts found once and write nothing.
+
+## Command or observation
+Cloned this repository at 581e8cc53, put the draft from 08cc9d166 at `openspec/changes/probe/drafts/framework-edits.md` and ran `node <worktree>/.openspec-kit/bin/apply-edits.mjs probe --check`. Then read each pair with the helper's own `parseEdits` and `planPair`. Output kept in `evidence/apply-edits-item-7.txt`.
+
+## Result
+Blocked, with an unmet condition. The helper refuses: `edit-not-applied (retry-safe): 1 edit cannot be applied; nothing was written. - Edit 13 (c): no After follows the Before`. The 17 pairs that have a Before and an After are all read and found once. Edit 13 (c) is a removal: its Before is "removed, with nothing in its place", so it has no After, and the helper as the design and the helper's definition describe it has no removal form. The proof's "17 of 17 found once" therefore cannot hold for this real draft. The refusal is the right one for the helper as specified, so nothing was changed.
+What would unblock it: a plan decision on removals. A smallest remedy, for review.dispose to weigh: a pair with a Before and no After before the next Before, heading or end means "remove this text", and the draft's Edit 8 (the helper's definition in `framework.md`) says so in one sentence; then 1.1's wording and this task's proof read "18 pairs". That touches the approved draft and 5.1's code, so it is a plan correction, not an executor fix.
+
+## Path or commit
+Support file: `evidence/apply-edits-item-7.txt` (the refusal and the 17 of 17 reading).
+
+## Limitation
+The clone was thrown away after the run; only the output is kept.
+
+## Verification
+Not verified: the task's proof is unmet; the cause goes to plan-executable.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.2 of tasks.md, its proof and the delivered work
+purpose: record task 8.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.2 done: Each command, option and report line the applied text names exists in the code with that name and behaviour.
+task: 8.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Each command, option and report line the applied text names exists in the code with that name and behaviour.
+
+## Command or observation
+Searched `bin/` for each name, ran `node .openspec-kit/bin/worktree.mjs --help` and `node .openspec-kit/bin/osgk.mjs change.execute fewer-mechanical-steps --status` (the edited kit, by path), and ran `check-complete.mjs`, `check-execute.mjs`, `check-actions.mjs` and `check-measure.mjs` whole.
+
+## Result
+Passed, after two corrections.
+- `change.complete --run` and `--judged`, and `change.complete --status`: check-complete group 28 (`--run` and `--status`: the steps in one call, a failed guard row still stopping, `--judged` never passing a failed row).
+- `change.execute --status`: check-execute group 22 (ticked count and next task; no file, ref or label changed).
+- `worktree create`'s `--item`, `--approval` and `--planning-only`: check-actions group 32 (the folder made, two drafts that parse, a second run reuses, no `--approval` drafts nothing), group 19 (the preflight before the folder).
+- `apply-edits` and its refusal `edit-not-applied (retry-safe)`: check-actions group 33 (found once is replaced; twice or missing refuses and writes nothing; `--check` writes nothing; a second run changes nothing).
+- The `commit: <id> on <branch>` and `paths: …` lines: check-execute groups 7 and 20 and check-actions group 5 (a route commit per kind) read them from the route's output.
+- The measure's classes: check-measure groups 6 and 7 (one call of each class, a refused kit command counted as refused, no command text printed).
+Corrections made in the loop, both defects of the delivered code and not of the plan: (1) the `USAGE` string of `bin/worktree.mjs` named only `--base`, `--idea` and `--spec-impact`, so `--help` hid the three options the card now tells the agent to pass; it now lists `--item`, `--approval` and `--planning-only`. (2) check-actions groups 9 and 19 failed: the applied `worktree` contract text, which the command prints after every result, contains the phrase "openspec new change", so group 19's "no line that makes the folder" tests matched the contract; they now match the line the command prints, `made openspec/changes/<name>/ with openspec new change`, and `skip_specs` is matched as `wrote skip_specs: true into`. Group 9's stub OpenSpec lacked `new change`, which `worktree create` now runs; the stub now makes the folder. A tracked stray file, `.openspec-kit/bin/openspec/changes/alpha/.openspec.yaml`, committed at 63737079d from an earlier check run, was removed.
+The failed runs: check-actions before the corrections reported FAIL for groups 9 and 19 only; after them it reports none.
+
+## Path or commit
+`.openspec-kit/bin/worktree.mjs`, `.openspec-kit/bin/check-actions.mjs`; the stray file removed.
+
+## Limitation
+The `apply-edits` real-data case (task 5.2) is blocked separately (entry 24): the real draft has a removal pair the helper does not read.
+
+## Verification
+pass: every named command and option is found in the code and shown by a passing case; the two corrections are covered by the whole check-actions run, which has no FAIL line.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.3 of tasks.md, its proof and the delivered work
+purpose: record task 8.3 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.3 done: Each stop and guard this change touches still holds, each linked to a passing case; the model-roles output is as the pla
+task: 8.3
+outcome: done
+
+## Number
+Done items 5 and 2 of idea `action-framework`'s intent (item 5 held; item 2's time saved is measured at completion).
+
+## Claim
+Each stop and guard this change touches still holds, each linked to a passing case; the model-roles output is as the plan says; for done item 2 the manual steps removed are named.
+
+## Command or observation
+Read the passing groups of `check-complete.mjs` (entry 25's whole run), `check-execute.mjs`, `check-actions.mjs`, `check-measure.mjs` and `check-records.mjs`, and ran `./osgk model-roles --profile reviewer --key stage-1-change-review --target "change fewer-mechanical-steps"`.
+
+## Result
+Passed. Stops and guards, each with its passing case:
+- the acceptance yes stays with the planner, and the worker's own check runs before `--run` (1.2): check-complete group 22 (completion in a fresh worker: the planner keeps acceptance, the worker runs the steps and the route) and group 24 (the worker entry, `--step` and start admission);
+- a failed guard row still stops before the archive and prints the blocker-entry call (1.1 (b)): check-complete group 28 (b), the rerun stops at the same place, and (c) `--judged` still stops at a fail row;
+- a judgment row with something to judge still stops (1.1 (c)): group 28 (c), and `--judged` goes on only after it;
+- a correction that needs `--apply` still stops (1.1 (e)): group 28 (e), the chain stops and the step names the stop;
+- the bootstrap preflight before `openspec new change` (4.1): check-actions group 19, wrong version and unreadable list each make no folder;
+- the readiness and meaning checks of `change.propose`'s route (4.1): check-actions group 7 (the route's refusals) and group 32 (the drafts parse and carry their fields); the inherited-item reading of the sequence (group 7 of the plan, task 7.1): check-records section 43 and entry 18's `sequence-status` output;
+- `tasks done` guards touched by 2.1 and 3.1 (route commits are the change's own; `--status` changes no file, ref or label): check-execute groups 20 and 22; the follow-up, dirt, unit-file and trial-merge guards: groups 16, 17, 18 and 21.
+Model-roles output: `pair: claude-bridge/claude-opus-5-5 medium`, `from: change`, layers read: config, the user layer and `change/fewer-mechanical-steps:openspec/changes/fewer-mechanical-steps/model-roles.yaml`.
+Done item 5 (every approval point, isolated review and record still holds): held. The owner-approval stops (acceptance, `--approval` on `worktree create`, the meaning approval), the isolated reviews (the review pairs above) and every record (entries are still written by `record-header`) are untouched by the groups above, which all pass.
+Done item 2 (less time per change): the manual steps removed are the five separate `change.complete --step` calls (now one `--run`), reading the ledger and `git log` or `git show` to learn a route's commit (the `commit:` and `paths:` lines), making the change folder and composing the origin entry and the `became` disposition by hand (`worktree create` makes and drafts them), copying the draft's sentences into `framework.md` by hand (`apply-edits`), and reading the plan state to find the next task (`--status`). The time saved is measured at completion with `osgk measure`, beside `records-written-by-commands`, as the design says.
+
+## Path or commit
+none
+
+## Limitation
+The time saved for done item 2 is not measured here; it is measured at completion.
+
+## Verification
+pass: every listed case was seen passing in a whole run of its check; the model-roles output matches the plan's expected pair and layer.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: ec7d66cb-0ec6-426f-b440-19ee9a3c5224
+source: task 8.4 of tasks.md, its proof and the delivered work
+purpose: record task 8.4 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.4 done: After every edit of this run, the changed-files run passes with no failure, and no limit in `check-limits.json` was rais
+task: 8.4
+outcome: done
+
+## Number
+none
+
+## Claim
+After every edit of this run, the changed-files run passes with no failure, and no limit in `check-limits.json` was raised.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed`, run after the last edit (the USAGE string, the check-actions corrections, the card-weight table and the trace rows).
+
+## Result
+Passed: exit 0, "total 339.0 s on 4 cores at load 1.32, no failures". Groups over their budget, each with its time (a time budget, not a failure, as the plan says to list them): session:21 96.2 s (budget 90 s); complete:28 82.6 s (75 s); execute 70.4 s (65 s; the note says its own 60 s limit is checked by `check-all execute` or a direct run, and check-execute alone took 44.6 s earlier); actions:7 30.5 s (30 s); actions:20 10.0 s (10 s); records:42 6.8 s (5 s); session:20 6.1 s (5 s). `git diff` shows no change to `check-limits.json` in this run. Slowest units: interface 117.3 s, session:21, complete:28, complete:22, execute.
+
+## Path or commit
+none
+
+## Limitation
+Timings are from one run on a machine at load 1.32; the over-budget groups are listed, not corrected, because the plan says to list them. Whether complete:28's 75 s entry (entry 8's limitation) meets task 1.1's "stays medium" is left to the delivery review.
+
+## Verification
+pass: the run exited 0 with no failure; the budget group of check-framework and every group of the changed set passed.

@@ -74,6 +74,10 @@ The five tests: (1) the agent is about to start another session, which is a choi
 |---|---|---|---|
 | 1.1–6.4 | rule · kept |  |  |
 
+| New text | Why | Source |
+|---|---|---|
+| "The route's command ends its output with each commit it made, as `commit: <full id> on <branch>` followed by `paths: <the paths that commit changed>`, or with `commit: none`. … Read them there, not with `git log` or `git show`." | The agent no longer runs `git log` or `git show` to learn what a route committed: the command prints each commit and its paths | change `fewer-mechanical-steps`, decision 2 |
+
 ## sessions.context
 
 `pasted`, as at the base: the routes of six later actions may hand the work to another session, and their steps cite it. Example D changes its paragraph 9, which is two paragraphs now: "Handed-on work" and "Two contexts are fixed". No step of the four built actions cites it now: their route commands continue in the same session. Some words are put back from before M1 (the `restored` rows).
