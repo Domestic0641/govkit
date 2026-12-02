@@ -2268,6 +2268,8 @@ await group(41, 'a closed session is never asked through paseo logs or send: rep
   const d = AD.deliver('closed-1', 'packet', env);
   expect(p, d.ok === false && d.detail === 'the session is closed', 'closed: delivery refused');
   expect(p, !stub.calls().some(c => c.includes('closed-1')), `closed: Paseo was called: ${JSON.stringify(stub.calls())}`);
+  AD.deliver('closed-1', 'packet', env, {reopen: true});
+  expect(p, stub.calls().some(c => c.includes('send') && c.includes('closed-1')), `reopen: the delivery reaches Paseo: ${JSON.stringify(stub.calls())}`);
   expect(p, AD.hostLastReply('open-1', null, env) === 'open reply' && AD.hostLog('open-1', {}, env).trim() === 'open reply', 'open: read through Paseo as before');
   return p;
 });

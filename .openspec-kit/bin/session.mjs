@@ -643,7 +643,7 @@ function bringBack({o, f, me, repo, packet, env, cwd}) {
   const closed = f.sessions.filter(s => s.profile === 'planner' && s.label?.target === o.target && s.reference !== me.reference
     && (s.state === 'closed' || AD.marked(s.reference, 'closing', env)) && sameRepo(s.cwd ?? AD.hostSession(s.reference, env).place, repo));
   if (closed.length) {
-    const back = closed[0], sent = AD.deliver(back.reference, packet, env), h = sent.ok ? AD.hostSession(back.reference, env) : null;
+    const back = closed[0], sent = AD.deliver(back.reference, packet, env, {reopen: true}), h = sent.ok ? AD.hostSession(back.reference, env) : null;
     if (sent.ok && h && !['closed', 'missing'].includes(h.state)) { AD.unmark(back.reference, 'closing', env); return {result: 'reopened', reference: back.reference, name: back.name ?? null}; }
     note = `the closed planner session ${back.reference} could not be reopened: ${sent.ok ? `it is ${h?.state ?? 'unknown'} after the delivery` : sent.detail}`;
   }

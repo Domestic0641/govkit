@@ -526,3 +526,171 @@ of: change › design v2
 ### execute-now-or-hold · execute now or hold
 of: entry 9
 - **Result**: pass: execute now, on the approval "Yes" (entry 9).
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 1.2 done: A closed session is still refused delivery, except the deliberate reopen of a closed planner session by `bringBack`, whi
+task: 1.2
+outcome: done
+
+## Number
+1
+
+## Claim
+A closed session is still refused delivery, except the deliberate reopen of a closed planner session by `bringBack`, which passes `{reopen: true}`.
+
+## Command or observation
+`node .openspec-kit/bin/check-session.mjs 41`; `node .openspec-kit/bin/check-interface.mjs`; `git grep -n "reopen: true" .openspec-kit/bin`; a mutation check that drops the `!reopen` condition.
+
+## Result
+passed. Group 41: 0 problems, the new case shows a reopen delivery reaching the stub's `send` while the plain delivery is still refused. check-interface: 0 problems, group 4 ("reopened") included. The grep shows only `session.mjs:646` (`bringBack`) and the checker. With the condition removed, group 41 fails ("the delivery reaches Paseo: []") and interface group 4 fails ("left-in-records"); restored afterwards.
+
+## Path or commit
+- .openspec-kit/bin/session.mjs
+
+## Verification
+pass: the proofs task 1.2 names all ran and passed, and the mutation shows both checks guard the exception.
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 3.1 done: Both framework edits are in `framework.md` with the corrected Edit 1 wording (harness-neutral, naming the reopen excepti
+task: 3.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Both framework edits are in `framework.md` with the corrected Edit 1 wording (harness-neutral, naming the reopen exception), and the kit's checks pass with them.
+
+## Command or observation
+`node .openspec-kit/bin/osgk.mjs apply-edits closed-agents-stay-stopped --check`; `node .openspec-kit/bin/check-all.mjs --changed`; after the trace-row fix, `node .openspec-kit/bin/check-all.mjs framework trace`.
+
+## Result
+passed. apply-edits --check: "Edit 1: already applied", "Edit 2: already applied", nothing written. Edit 1 was finished by hand (the earlier wording gained the exception clause), as task 3.1 allows. The first check-all --changed run (379.5 s, load 1.54) passed actions, complete, execute, interface, measure, records, server and session, and failed framework and trace on one cause: the "New text" row in `trace/table/rules.md` still held the earlier sentence. Corrected the row; `check-all framework trace` then passed (exit 0). The other checkers do not read the trace table, so their pass stands. Over-budget timings were warnings, not failures. This supersedes the partly-done entry 6.
+
+## Path or commit
+none
+
+## Limitation
+The whole `--changed` set was not run again after the trace-row fix; only the two checkers that read it were.
+
+## Verification
+pass: both edits are present and the failing checkers pass after a correction aimed at the one known cause.
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: task 4.1 done: On this host (Paseo 0.11.2) the edited kit closes agents and its reads and delivery do not start them again. `osgk clean
+task: 4.1
+outcome: done
+
+## Number
+1, 4
+
+## Claim
+On this host (Paseo 0.11.2) the edited kit closes agents and its reads and delivery do not start them again. `osgk cleanup` lists an archived agent that something else revived, with its memory and no command. Deleting the agents leaves no process.
+
+## Command or observation
+`node openspec/changes/closed-agents-stay-stopped/evidence/live-check.mjs`, output saved as `evidence/live-check.txt`. Two throwaway agents ran on `claude-bridge/claude-haiku-5-5` (Pi provider) with the prompt "Reply with the single word ok.", in a scratch directory.
+
+## Result
+passed. Both agents: kit close `{"ok":true}`, 0 processes after the close. The kit's reads gave reply null, log "", recordSize null and deliver `{"ok":false,"detail":"the session is closed"}`. 8 s later there were still 0 processes and both were still archived (done item 1, real use). A direct `paseo logs` on the second revived it (1 process). Cleanup then listed it as "osgk-live-b, pid 3486578, 200 MB" with `command: null`, and did not list the first agent (done item 4, real use). After `paseo delete`, both agents had 0 processes. The script sends no signal. The model alias is claude-bridge/claude-haiku-5-5; its underlying build is unknown.
+
+## Path or commit
+`openspec/changes/closed-agents-stay-stopped/evidence/live-check.mjs` (the script); `openspec/changes/closed-agents-stay-stopped/evidence/live-check.txt` (its output).
+
+## Limitation
+One run. Cleanup also listed an unrelated archived reviewer that was still running: 2c70e872 of change decision-point-tests, pid 3480489, 137 MB. It was left untouched. This is not a live check of agent behaviour, because no agent decision is under test.
+
+## Verification
+pass: the output shows every observation the proof of task 4.1 names.
+
+---
+
+# 15 · evidence · change.execute / pending
+
+entry: 15
+kind: evidence
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: the staged delivery
+purpose: tests that cover what changed, before the delivery commit
+authority: none needed
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Covering checks pass on the staged delivery
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The checks that cover the changed files pass on the staged delivery.
+
+## Command or observation
+On the staged delivery (`git add -A`), the following ran:
+- `node .openspec-kit/bin/check-session.mjs 41`
+- `node .openspec-kit/bin/check-complete.mjs --only=14`
+- `node .openspec-kit/bin/check-all.mjs interface framework trace`
+
+Earlier in this run, `node .openspec-kit/bin/check-all.mjs --changed` ran (task 3.1, entry 13).
+
+## Result
+passed:
+- check-session 41: 0 problems.
+- check-complete 14: 1 group, 0 problems.
+- interface, framework and trace: no failures (92.1 s, load 1.74).
+
+The `--changed` run passed actions, complete, execute, measure, records, server and session. Of its two failures, trace and framework, both came from the trace-table row, and both pass now.
+
+## Limitation
+The full `--changed` set was not repeated after the trace-row fix. The fix touched only the trace table, which the other checkers do not read.
+
+## Verification
+pass.

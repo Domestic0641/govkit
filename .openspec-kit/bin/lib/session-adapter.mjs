@@ -679,8 +679,8 @@ export function detach(reference, env = process.env) {
   return r.ok ? null : `the session was not detached: ${r.err.split('\n')[0] || 'paseo failed'}`;
 }
 // Delivers one packet through a private temporary file that never outlives the call.
-export function deliver(reference, packet, env = process.env) {
-  if (isClosed(reference, env)) return {ok: false, detail: 'the session is closed'};
+export function deliver(reference, packet, env = process.env, {reopen = false} = {}) {
+  if (!reopen && isClosed(reference, env)) return {ok: false, detail: 'the session is closed'};
   const dir = mkdtempSync(join(tmpdir(), 'osgk-packet-'));
   try {
     const file = join(dir, 'packet.txt'); writeFileSync(file, packet, {mode: 0o600});
