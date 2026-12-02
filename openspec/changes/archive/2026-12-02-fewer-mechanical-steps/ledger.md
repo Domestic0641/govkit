@@ -2649,3 +2649,83 @@ of: idea › intent v3 done items 2 and 5; entries 51–53
 
 ## Limitations
 No test was rerun here (test-run budget); the results are the executor's recorded runs in entries 51–53, read against the diff. In the parallel check-all --changed run, six groups ran over their budgets under load (complete:28 94.4 s of 90, session:21, execute, actions:7, records:42, session:20); the check counts these as listed, not failures, and five of them are groups this round did not touch. The full pre-integration check runs at change.complete.
+
+---
+
+# 55 · acceptance · change.complete / pending
+
+entry: 55
+kind: acceptance
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.complete
+route: archived
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: delivery review 54; evidence entries; osgk measure
+purpose: owner acceptance of fewer-mechanical-steps
+authority: "Accept and approve , yes to all"
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: accepted: done item 5 on evidence, done item 2 not applicable to this change alone, others not applicable; completion approved
+of: review 54
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1 (measurement report): not applicable to this change: delivered by sequence item 2 (change-measurement-report); this change extends `osgk measure` (commits by kind, review entries and open lines, size and cost per unit, tool-call classes; tasks 6.1 and 6.2), with the classing limitation the owner confirmed as follow-up `2026-12-02-measure-classes-miss-cd-prefix`.
+- Done 2 (less time and cost per change): not applicable to this change alone, on the owner's yes to the recommendation: it is a measure across the sequence. Recorded as the first figures after the tools landed (`osgk measure` at c07a47708, the change's own kit): this change $32.85, active 2 h 51 min, 928 code lines, 28 tasks, $1.18 per task, $3.55 per 100 code lines; records-written-by-commands $18.80, active 2 h 44 min, 786 code lines, 15 tasks, $1.25 per task, $2.39 per 100 code lines. The extra cost came mainly from three correction rounds and two blockers; the removed manual steps (evidence for task 8.3) save time on later changes, to be read at items 10 and 11.
+- Done 3, 4, 6, 7, 8: not applicable to this change: other sequence items own them; nothing here changes their evidence.
+- Done 5 (every approval point, isolated review and record still holds): accepted on the evidence for task 8.3 (each touched stop and guard with its passing case) and delivery reviews 47 and 54. Limitation as review 54 recorded it: in the parallel changed-files run six groups ran over their time budgets under load (complete:28 94.4 s of 90; alone 79.9 s), listed by the check and not failures.
+
+## Delivery commit
+c89ba0b41d51fd6ff4dc766d98028ad9aac741d0, review entry 54
+
+## Approval
+"Accept and approve , yes to all" — the owner's answer to the acceptance ask: accept the change and approve completion (the archive, the one commit, integration into the default branch, and publication and cleanup under the installed balanced policy); record done items 5 and 2 as recommended; confirm follow-up `2026-12-02-measure-classes-miss-cd-prefix` for idea action-framework; close planner sessions b760f7ae and 15fbf9ed after cleanup has reported.
+
+## Realized
+Not asked: sequence items 5, 10 and 11 remain.
+
+---
+
+# 56 · completion · change.complete / pending
+
+entry: 56
+kind: completion
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.complete
+route: archived
+date: 2026-12-02
+session: d7b7f645-e50d-4447-beac-c6649638d767
+source: the step outputs of change.complete for change fewer-mechanical-steps
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 55
+base: c07a477088460502afa8f952924a71aff8daca4e
+summary: change fewer-mechanical-steps archived at openspec/changes/archive/2026-12-02-fewer-mechanical-steps; pre-integration check: reused from c48fdf399696ba7b5bcbe1721b5801b785139792, on the integrated tree c48fdf399696ba7b5bcbe1721b5801b785139792 (identical-tree)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change fewer-mechanical-steps; branch change/fewer-mechanical-steps; tip at entry c07a477088460502afa8f952924a71aff8daca4e. Delivery commit accepted: c89ba0b41d51fd6ff4dc766d98028ad9aac741d0 (review.delivery entry 54). Default tip read for the practice archive: d3235a77adcbf0eb1ec0df429687b504b3a2ce89; for the last pre-integration check: d3235a77adcbf0eb1ec0df429687b504b3a2ce89.
+
+## Practice archive and corrections
+Practice archive: passed at c07a477088460502afa8f952924a71aff8daca4e on the default d3235a77adcbf0eb1ec0df429687b504b3a2ce89; archive path openspec/changes/archive/2026-12-02-fewer-mechanical-steps; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/fewer-mechanical-steps/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-02-fewer-mechanical-steps. Synchronized specs: none (the change has no spec deltas; the archive reported specs updated: false); the comparison with the practice archive's saved digests passed. Links: verified from the archived location (2 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree c48fdf399696ba7b5bcbe1721b5801b785139792 (default declaration: pass). Integrated tree c48fdf399696ba7b5bcbe1721b5801b785139792 (checked tree c48fdf399696ba7b5bcbe1721b5801b785139792): pre-integration check: reused from c48fdf399696ba7b5bcbe1721b5801b785139792, on the integrated tree c48fdf399696ba7b5bcbe1721b5801b785139792 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at d3235a77adcbf0eb1ec0df429687b504b3a2ce89; mode: publishing.
+
+## Success measures
+1. Success 1: elapsed time, cost and owner steps per change trend down across changes while review findings and rework do not rise — pending: needs real use across later changes; read from the per-change measurement reports against the baseline of guard-uncommitted-work-at-ticks, and reopened if findings or rework rise.
+2. Success 2: the owner uses v2 to improve v2, and reports the work as easier to follow and approve — pending: needs the owner to use v2 on later work; read from the owner's report of how easy it is to follow and approve.
+(the measures are listed by change.complete; write each result)
+
+## Recovery
+Not applicable.
