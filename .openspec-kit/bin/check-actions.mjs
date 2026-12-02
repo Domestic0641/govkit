@@ -1067,7 +1067,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
   r = route(s);
-  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && r.error.includes('--item <item or none> --planning-only "<the owner\'s \'plan only\' words, or none>"') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
   origin(s, wt); r = route(s);
   expect(p, !r.error && r.approval && r.commit, `the route once the origin entry is written: ${r.error ?? r.output}`);
   // the became disposition missing

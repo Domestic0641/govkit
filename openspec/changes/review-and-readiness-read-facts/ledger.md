@@ -1419,3 +1419,128 @@ of: change-ledger entries 1, 3
 
 ## Limitations
 Not run: the check cases (execution).
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 4e7b48f2-974e-4d0c-a1e8-fbba394c888a
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done, with its verification
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: task 5.2 done: Task 5.2: the origin call printed by the `change-records-missing` refusal carries `--planning-only`, so an origin writte
+task: 5.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Task 5.2: the origin call printed by the `change-records-missing` refusal carries `--planning-only`, so an origin written from the hint can hold the owner's "plan only" (review 21 line 5, disposition 22).
+
+## Command or observation
+`bin/lib/route.mjs` line 230: the printed call now ends `--item <item or none> --planning-only "<the owner's 'plan only' words, or none>"`. `bin/check-actions.mjs` group 7, the origin-missing case, also expects that text in the printed call. `node .openspec-kit/bin/check-all.mjs actions:7`.
+
+## Result
+passed: actions:7 ok (16.3 s), no failure. Nothing else in the refusal changed.
+
+## Path or commit
+`.openspec-kit/bin/lib/route.mjs`, `.openspec-kit/bin/check-actions.mjs`, in the staged delivery.
+
+## Limitation
+Not checked: that the case fails with the old hint (not rerun against the old text). `meaning written` still does not refuse an origin lacking the property, as disposition 22 decided.
+
+## Verification
+pass: the printed text and the group 7 expectation agree and the group passes.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 4e7b48f2-974e-4d0c-a1e8-fbba394c888a
+source: task 8.5 of tasks.md, its proof and the delivered work
+purpose: record task 8.5 as done, with its verification
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: task 8.5 done: Task 8.5: task 3.1's case (a) now has a findings entry shaped like kit-breaking-defect-fixes entry 71 (review 21 line 4)
+task: 8.5
+outcome: done
+
+## Number
+none
+
+## Claim
+Task 8.5: task 3.1's case (a) now has a findings entry shaped like kit-breaking-defect-fixes entry 71 (review 21 line 4), and the whole check still passes after the corrections of tasks 3.1 and 5.2.
+
+## Command or observation
+`bin/check-lib/delivered-fixture.mjs`: `REVIEW` and `fx.review` take an optional `lines` body (default empty, so every other case is unchanged). `bin/check-execute.mjs` group 4: the findings entry after the passed one gets the four step lines `read-delivery`, `review-delivery`, `documents-match-plan`, `outcome-evidenced`, each "pass (not assessed: left whole to the isolated review)"; its expectation is unchanged. Then `node .openspec-kit/bin/check-all.mjs execute`, and `node .openspec-kit/bin/check-all.mjs --changed`.
+
+## Result
+passed: `execute` ok (43.4 s) with the shaped case; `--changed` ok for actions, complete, execute, framework, interface, measure, records, server, session, trace and no failure, total 299.1 s. Over budget: `records:42` took 5.4 s against 5 s, as in the earlier run; no limit raised.
+
+## Path or commit
+`.openspec-kit/bin/check-lib/delivered-fixture.mjs`, `.openspec-kit/bin/check-execute.mjs`, in the staged delivery.
+
+## Limitation
+The case's code under test reads only the route, so it passes either way; the shaped lines make it fail only if a later reader parses line text. That is the guard the plan named, and was not shown by a failing run.
+
+## Verification
+pass: both runs passed after the last edit of tasks 5.2 and 8.5.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 4e7b48f2-974e-4d0c-a1e8-fbba394c888a
+source: the staged delivery after review 21's corrections
+purpose: the tests run before the commit
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: tests run before the commit, after the review 21 corrections
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover the review 21 corrections (tasks 5.2 and 8.5) pass on the staged delivery.
+
+## Command or observation
+- `node .openspec-kit/bin/check-all.mjs actions:7` (after task 5.2)
+- `node .openspec-kit/bin/check-all.mjs execute` (after the group 4 case correction)
+- `node .openspec-kit/bin/check-all.mjs --changed` (after every edit)
+
+## Result
+passed: each command exited 0 with no failing group; `--changed` total 299.1 s; `records:42` took 5.4 s against 5 s, disclosed, no limit raised. The full pre-integration check is not run here; `change.complete` runs it.
+
+## Path or commit
+the staged delivery in this worktree
+
+## Limitation
+Results are of the staged, uncommitted tree.
+
+## Verification
+pass: the commands above passed on the final tree.

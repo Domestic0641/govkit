@@ -42,7 +42,7 @@ export function deliveredFixtures(TMP) {
   const TASKS = '# Tasks\n\n## 1. Work\n\n- [ ] 1.1 Change a. Proof: node -e 1. Depends on: none. Independent: yes.\n- [ ] 1.2 Change b. Proof: node -e 1. Depends on: none. Independent: yes.\n- [ ] 1.3 Document it. Proof: the README names it. Depends on: 1.1, 1.2.\n';
   const head = (n, kind, action, route, extra = '') => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: NAME\naction: ${action}\nroute: ${route}\ndate: 2026-11-23\nsession: s-${n}\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: ${kind} ${n}\n${extra}`;
   const ORIGIN = name => `# Change ledger · change ${name}\n\n---\n\n${head(1, 'origin', 'change.propose', 'meaning written', 'idea: one\nitem: none\n').replace('NAME', name).replace('authority: none needed', 'authority: Approve')}\n## Planning only\nnone\n`;
-  const REVIEW = (name, n, action, route, reviewed, extra = '') => `\n---\n\n${head(n, 'review', action, route, `subject: specs and tasks\ncoverage: new\nrigor: Verification\nresult: pass\n${extra}of: change › tasks v1\n`).replace('NAME', name)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\nbaseline: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n\n## Limitations\nnone\n`;
+  const REVIEW = (name, n, action, route, reviewed, extra = '', lines = '') => `\n---\n\n${head(n, 'review', action, route, `subject: specs and tasks\ncoverage: new\nrigor: Verification\nresult: pass\n${extra}of: change › tasks v1\n`).replace('NAME', name)}\n## Coverage and rigor\nreviewed commit: ${reviewed}\nbaseline: ${reviewed}\n\n## Isolation\nnone\n\n## Lines\n${lines}\n## Limitations\nnone\n`;
   const EVIDENCE = (name, n, task, {outcome = 'done', verification = 'pass: proof rerun', action = 'execute.worker', route = 'return'} = {}) => `\n---\n\n${head(n, 'evidence', action, route, `task: ${task}\noutcome: ${outcome}\n`).replace('NAME', name)}\n## Number\nnone\n\n## Claim\ntask ${task}\n\n## Command or observation\nnode -e 1\n\n## Result\npassed\n\n## Path or commit\nnone\n\n## Limitation\nChoices: none\n\n## Verification\n${verification}\n`;
   const trailers = (from, route, name, extra = []) => `${route}\n\nOsgk-From: ${from}\nOsgk-Route: ${route}\n${extra.map(l => l + '\n').join('')}Osgk-Target: change/${name}\n`;
   const statusOf = (wt, name) => ({changeName: name, schemaName: 'spec-driven', isPlanningComplete: true,
@@ -81,7 +81,7 @@ export function deliveredFixtures(TMP) {
     fx.revise = newTasks => { const p = commit({[rel('tasks.md')]: newTasks}, trailers('change.write', 'plan written', name, ['Osgk-Readiness: pass']));
       const q = commit({[rel('ledger.md')]: ledger() + REVIEW(name, ++entries, 'review.planning', 'plan passed', p, 'execution-approved: yes\n')}, trailers('review.planning', 'plan passed', name)); sync(); return {plan: p, passed: q}; };
     // A review.delivery entry naming the delivery commit it reviewed, left by `route`.
-    fx.review = (delivery, route = 'findings') => commit({[rel('ledger.md')]: ledger() + REVIEW(name, ++entries, 'review.delivery', route, delivery).replace('subject: specs and tasks', 'subject: implementation')}, trailers('review.delivery', route, name));
+    fx.review = (delivery, route = 'findings', lines = '') => commit({[rel('ledger.md')]: ledger() + REVIEW(name, ++entries, 'review.delivery', route, delivery, '', lines).replace('subject: specs and tasks', 'subject: implementation')}, trailers('review.delivery', route, name));
     fx.evidence = (task, o) => EVIDENCE(name, ++entries, task, o);
     return fx;
   }

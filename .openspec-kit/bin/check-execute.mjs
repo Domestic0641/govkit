@@ -137,7 +137,7 @@ await group(4, 'review-baseline: a mid-run plan revision keeps the earliest plan
   expect(p, c.kind === 'correction' && c.baseline === d && c.delivery === d2, `correction: ${JSON.stringify({kind: c.kind, baseline: c.baseline, delivery: c.delivery, error: c.error})}`);
   expect(p, JSON.stringify(c.paths) === JSON.stringify(['b.txt', fx.rel('ledger.md')]), `correction paths: ${JSON.stringify(c.paths)}`);
   // a later findings entry whose lines were left whole to the isolated review (not assessed) is no baseline: the passed entry's delivery is
-  fx.review(d2, 'findings');
+  fx.review(d2, 'findings', ['read-delivery', 'review-delivery', 'documents-match-plan', 'outcome-evidenced'].map(l => `\n### ${l}\n- **Result**: pass (not assessed: left whole to the isolated review)\n`).join(''));
   const nb = baseline(fx);
   expect(p, nb.kind === 'correction' && nb.baseline === d && /entry \d+ \(delivery passed\)/.test(nb.baselineFrom), `a findings entry after a passed one: ${JSON.stringify({kind: nb.kind, baseline: nb.baseline, from: nb.baselineFrom})}`);
   const onlyFindings = scratchExecution({name: 'gamma'});
