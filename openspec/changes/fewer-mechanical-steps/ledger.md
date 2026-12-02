@@ -2419,3 +2419,68 @@ of: review 47 line 3; disposition 48
 ### incoming · Blocker · task 5.2, apply-edits on item 7's real draft
 of: blocker 24; disposition 28
 - **Result**: applied earlier and still holds: task 5.3 and Edit 18 (entry 29) carried it, and tasks 5.2, 5.3 and 8.7 are ticked with evidence entries 31–33; this round changes neither.
+
+---
+
+# 50 · review · review.planning / pending
+
+entry: 50
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: tasks group 10; drafts Edit 21; entries 47-49
+purpose: sixth plan review: the second delivery-review corrections
+authority: owner, 2026-12-02: "A, and yes to the follow up's" (disposition 48; approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: sixth plan review, in context: fake-clock and Edit 21 tasks hold; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+
+## Coverage and rigor
+Bounded (disposition entry 48), Verification: the correction adds group 10 (tasks 10.1–10.2) and draft Edit 21, and quotes the owner's direction in the design's Execution direction; it changes no ticked task, no proposal or design meaning and no earlier proof. Only the checks this correction touches are repeated: plan-faithful and done-items-reached on group 10 and Edit 21; the other steps' earlier results (entry 38) stand.
+reviewed commit: 610257ff8cdacc8f99fb289bf0e023b5ec1a9c66
+baseline: 610257ff8cdacc8f99fb289bf0e023b5ec1a9c66
+
+## Isolation
+none: a bounded correction is reviewed in context (`review.isolation`). This is the planner checking its own plan. The presiding session did not execute the delivery.
+
+## Lines
+### read-plan · the chain at 610257ff8
+of: change › tasks v6; change › drafts; entries 47–49
+- **Result**: pass at 610257ff8, against the run block: readiness trailer ready; 26 of 28 tasks ticked; diff from 5db1503e6 touches only design.md (Execution direction), drafts, ledger and tasks.
+
+### objective-sound · unchanged
+of: idea › intent v3
+- **Result**: pass at 610257ff8, against entry 38: the correction touches no objective; not repeated.
+
+### research-settled · unchanged
+of: research reports
+- **Result**: pass at 610257ff8, against entry 38: no decision added; not repeated.
+
+### solution-follows · unchanged
+of: change › proposal and design (43371e874)
+- **Result**: pass at 610257ff8, against entry 38: proposal unchanged since approval; the design changed only in its Execution direction (the owner's words of entry 48).
+
+### done-items-reached · group 10 proofs
+of: change › tasks v6
+- **Result**: pass at 610257ff8, against disposition 48: 10.1 proves the bound with an injected clock on one fixture (run-again line, nothing archived, then a completing second run), its time alone under 90 s and `check-limits.json` unchanged; 10.2 proves Edit 21 applied, check-framework, agents-block check and one check-all --changed. Both are planned proof, not results.
+
+### plan-faithful · group 10 and Edit 21
+of: change › tasks v6; change › drafts; change › design
+- **Result**: pass at 610257ff8, against "A sound plan" (a)–(k): the tasks carry disposition 48's two realizations, no more; 10.1 names the exact block to replace (the r-bgtime / r-bgwait case at check-complete.mjs about line 2183) and the `runAll` signature (complete-steps.mjs about line 459); 10.2 depends on 10.1; Edit 21's old text occurs once and a temporary apply kept every card within its limit; (j) the owner's "A, and yes to the follow up's" is quoted in the Execution direction, and the Executor pair line names Sonnet 5.5 medium; (k) the new case is a medium test in an existing group, it removes one fixture and adds no large test, so no `Allowed large test:` line is needed.
+
+### envelope-and-sequence · unchanged
+of: change › design; idea › sequence v10
+- **Result**: pass at 610257ff8, against the effect envelope: both files are already in the design's file list; item 9's scope is unchanged.
+
+### execute-now-or-hold · execute now
+of: approval 43371e874; entry 48
+- **Result**: pass at 610257ff8: execute now. The owner approved the meaning (43371e874) and chose option A at the round-limit stop (entry 48); both corrections stay inside that meaning.
