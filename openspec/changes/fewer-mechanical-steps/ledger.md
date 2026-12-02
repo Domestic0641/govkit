@@ -1381,3 +1381,63 @@ of: change › tasks v4; change › drafts
 ### meaning-still-holds · the approved meaning
 of: change › proposal and design (43371e874)
 - **Result**: pass at 37257e79f, against design decision 5: reading the removal pairs existing drafts use is what the decision says; no new choice.
+
+---
+
+# 30 · review · review.planning / pending
+
+entry: 30
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: plan commit c56a63d24; design at 43371e874; entries 24, 28, 29
+purpose: recheck the corrected plan before execution resumes
+authority: owner, 2026-12-02: "A" (approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: fourth plan review, in context: removal-pair tasks hold; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+
+## Coverage and rigor
+Bounded (set by disposition entry 28), Verification: a fidelity correction adding a removal form to the apply-edits helper the design already names (decision 5); rechecked only what it touches (tasks 5.2, 5.3, 8.7, draft Edit 18). Review entries 5 and 20 stand for everything else. In context, as review.isolation requires for a bounded correction; this is the planner checking its own plan.
+reviewed commit: c56a63d24346776455462f5ebe8716e5e4c119f7
+baseline: c56a63d24346776455462f5ebe8716e5e4c119f7
+
+## Isolation
+none: a bounded correction is reviewed in context (review.isolation). The presiding session did not execute the delivery.
+
+## Lines
+### objective-sound · the intent and its overlaps
+of: idea › intent v3
+- **Result**: pass at c56a63d24, against review entry 20: unchanged by the correction.
+
+### research-settled · the research the plan rests on
+of: research reports 21–25
+- **Result**: pass at c56a63d24, against review entry 20: unchanged.
+
+### solution-follows · the design unchanged
+of: change › design (43371e874)
+- **Result**: pass at c56a63d24, against design decision 5: the proposal and design are unchanged since approval; reading removal pairs is what "the layout drafts already use" names.
+
+### done-items-reached · proof of the new tasks
+of: change › tasks v4
+- **Result**: pass at c56a63d24, against disposition entry 28: 5.3's three group-33 cases prove the removal, the missing-old-text refusal and the unchanged no-After refusal; 5.2's replaced proof (18 of 18, as the disposition names) proves the real draft reads whole; 8.7 reruns the checks that ticked tasks 8.1 and 8.4 covered. Done items unchanged.
+
+### plan-faithful · the corrected tasks and draft
+of: change › tasks v4; change › drafts
+- **Result**: pass at c56a63d24, against disposition entry 28: no ticked task edited; Edit 18's old text occurs once in framework.md; item 7's removal old text occurs once in its template at 581e8cc53 (checked); 5.3 is a bounded unit, 5.2 and 8.7 depend on it; the Execution direction is unchanged (executor Sonnet 5.5 medium).
+
+### envelope-and-sequence · effects and item 9
+of: change › design; idea › sequence v10
+- **Result**: pass at c56a63d24, against the effect envelope: all paths already inside the design's files and state; the real-data run stays in a throwaway clone; item 9 unchanged.
+
+### execute-now-or-hold · execution
+of: entries 28–29
+- **Result**: pass: execute now. The approved meaning (approval commit 43371e874) holds and the finding was fixed inside it; no "plan only". Apart: a fresh executor on Sonnet 5.5 medium for tasks 5.3, 5.2 and 8.7.
