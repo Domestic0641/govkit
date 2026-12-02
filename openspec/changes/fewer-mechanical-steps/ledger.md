@@ -2250,3 +2250,59 @@ Passed: group 26 and group 28 of check-complete, group 33 of check-actions and g
 
 ## Verification
 pass: all commands above passed on the delivery as staged.
+
+---
+
+# 47 · review · review.delivery / pending
+
+entry: 47
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.delivery
+route: findings
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: the delivery at 6444df601 against b48a1723a; entries 36–46
+purpose: the delivery review, in context, of the second correction round
+authority: owner, 2026-12-02: "A" (approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: delivery review, in context: group 9 holds; 2 open (group 28 budget, apply-edits helper text)
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: open
+execution-approved: yes
+acceptance-invalidated: none
+
+## Coverage and rigor
+Bounded (set by disposition entry 36), Verification: a correction round of the delivery reviewed at entry 35. Scope: the changed surfaces from b48a1723a to the delivery commit 6444df601 (complete-steps.mjs, complete-route.mjs, apply-edits.mjs, action.mjs, the group 22, 26, 28 and 33 cases, check-limits.json, README.md lines 298–299, framework.md Edits 19 and 20, the two trace tables) and evidence entries 39–46. Earlier proof is not repeated: no other surface changed and no assumption of it moved.
+reviewed commit: 6444df6014be4ae386277f5f182d3543349a1f61
+baseline: 46f4500f9543895cc6655e6b9289d3467f2fd1cf
+
+## Isolation
+None: a correction round is reviewed in context by the presiding planner session (review.isolation, "By rigor, once each"). The presiding session executed none of this delivery; executor 03480576 did.
+
+## Lines
+### read-delivery · the correction round
+of: entries 36–46
+- **Result**: pass at 6444df601, against disposition 36 and tasks 9.1–9.7: 26 of 26 ticked, worktree clean, records only since the delivery commit; proposal and design unchanged since approval.
+
+### review-delivery · tasks 9.1–9.7 against the design
+of: change › tasks v5; entries 39–46
+- **Step and product**: review-delivery; the diff b48a1723a..6444df601 and evidence entries 39–46.
+- **Reference**: tasks 9.1–9.7 and their proofs; design decisions 1, 2 and 5; docs/testing.md "Limits only go down"; entry 35 line 5 (c).
+- **Result**: open. Claim: the group 28 time budget is still below what the group takes, the same defect entry 35 line 5 (c) raised. Evidence: entry 45 records `complete:28` at 115.1 s in `check-all --changed` and 89 to 100 s alone, against the 90 the plan set; the new (f2) case adds about 12 s because it runs one `ready-to-archive` step only to time it and then a second fixture that waits past the limit. Confidence: high (measured, two runs). Smallest remedy: either make the (f2) case cheaper (one fixture, a fixed short limit) or set the new group's entry to its measured time, a new entry that needs no owner. Affected surface: `check-complete.mjs` group 28, `check-limits.json`. The rest passes: 9.1 tests the limit before each `runStep` and returns the same run-again lines; 9.3 unwraps each one-span line; 9.4 notes the commit and the recovery case reads it from the commit lines; 9.5 sends only `--status` to `execStatusCommand` and the group 22 case shows `--run` and `--step` refused without task state; 9.2 took its stated fallback, and entry 40 corrects entry 26's claim truthfully.
+
+### documents-match-plan · the helper text against apply-edits
+of: change › drafts (Edit 8); entry 42
+- **Step and product**: documents-match-plan; framework.md helper `apply-edits` "All or nothing." (line 4571) and `bin/lib/apply-edits.mjs` `planPair` and `applyEdits` at 6444df601.
+- **Reference**: docs.quality ("accurate to current behaviour"); decision 5 and the drafted Edit 8.
+- **Result**: open. Claim: the code now reports a pair as already applied also when its new text, as later edits of the same file in the same draft rewrite it, occurs exactly once (`pair.later`); the helper's sentence still says only "A pair whose new text occurs exactly once in its file …", so an agent reading the definition cannot predict that output. Evidence: entry 42's Result and Limitation; the diff of `planPair`. The code change is necessary complexity, not overbuild: without it the helper could not re-check this change's own draft once Edit 18 rewrote Edit 8's insert, and group 33 has a case for it. Confidence: high. Smallest remedy: a drafted edit of the "All or nothing." sentence naming the rewritten form, applied by `apply-edits`, with its trace row. Affected surface: framework.md helper `apply-edits`, the drafts, `trace/table`. Edits 19 and 20 and the README lines match the plan; trace check 0 problems (entry 44).
+
+### outcome-evidenced · done items after the correction
+of: idea › intent v3 done items 2 and 5; entries 39–46
+- **Result**: pass at 6444df601, against the intent's done items 2 and 5: no changed surface alters the evidence entry 34 listed; the chain's stop on a listed correction has no case of its own (entry 40), and a failed guard row stops before that step in every reachable fixture, so done item 5 still holds within tested conditions; the sequence is unchanged by this round.
+
+## Limitations
+No test was rerun here (test-run budget); the results are the executor's recorded runs in entries 39–46, read against the diff.
