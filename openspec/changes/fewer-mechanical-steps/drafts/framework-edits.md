@@ -231,3 +231,23 @@ Before:
 After:
 
 > A pair whose `Before` line says `removed, with nothing in its place`, with no `After` before the next `Before`, heading or end, removes its old text, and the line break after it when the old text is whole lines; its old text must occur exactly once, and it is never reported as already applied. A section with no pair is listed and left alone.
+
+## Edit 19 · `change.propose`, `write-meaning`, the change folder (decision 4; disposition entry 36)
+
+Before:
+
+> **then create the change folder** under the approved name inside that worktree and write the proposal and the design whole, exactly as approved:
+
+After:
+
+> **then write the proposal and the design whole** in the change folder that `worktree create` made, exactly as approved:
+
+## Edit 20 · `sessions.route-kinds`, "What the route reports" (decision 2; disposition entry 36)
+
+Before:
+
+> or with `commit: none`. Read them there
+
+After:
+
+> or with `commit: none`; only a line asking you to relay the acceptance preview comes after them. Read them there

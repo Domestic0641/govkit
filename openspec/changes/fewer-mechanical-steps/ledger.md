@@ -1796,3 +1796,83 @@ execution stopped at 6303640f5 (execution-stop at entry 36); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 37 · review · change.write / pending
+
+entry: 37
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.write
+route: plan written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: disposition entry 36; review entry 35; tasks.md; drafts/framework-edits.md; the code the lines name
+purpose: carry the first delivery review's accepted corrections into the plan
+authority: owner, 2026-12-02: "A" (approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: group 9 (tasks 9.1–9.7) and draft Edits 19 and 20 added for disposition 36; no ticked task touched
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+
+## Coverage and rigor
+Bounded, Verification: six lines routed by disposition entry 36 (fidelity, plan) restore the approved design and contract after the first delivery review; new unticked group 9 (tasks 9.1–9.7) and draft Edits 19 and 20; no ticked task touched, no meaning changed.
+reviewed commit: 333321be8 plus this route's uncommitted tasks.md and drafts edits
+
+## Isolation
+none
+
+## Lines
+### incoming · Blocker · task 5.2, apply-edits on item 7's real draft
+of: blocker 24; disposition 28
+- **Step and product**: the open-items list, which still shows disposition 28's line.
+- **Reference**: change.write review entry 29.
+- **Result**: overtaken: applied already in entry 29 (task 5.3, Edit 18, task 8.7), all three since ticked with evidence entries 31–33.
+
+### incoming · The ~100 s bound on --run after a wait
+of: review 35 line 2; disposition 36
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: disposition 36; task 1.1; design decision 1.
+- **Result**: applied as task 9.1: the elapsed-time test before each step, the waited step's re-run included, with a group 28 case where the check ends after the limit.
+
+### incoming · apply-edits and code spans in a quote of several lines
+of: review 35 line 3; disposition 36
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: disposition 36; helper `apply-edits`, "The layout.".
+- **Result**: applied as task 9.3: each wholly code-span line unwrapped, README lines 298–299 corrected, a two-line case in group 33, and Edit 17 (c) then reported already applied (in 9.7's check run).
+
+### incoming · An unreported completion commit
+of: review 35 line 4; disposition 36
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: disposition 36; design decision 2.
+- **Result**: applied as task 9.4, proved on the grant-not-asked recovery case.
+
+### incoming · Three low-severity problems
+of: review 35 line 5; disposition 36
+- **Step and product**: write-plan, tasks.md.
+- **Reference**: disposition 36; tasks 1.1, 1.2, 3.1; docs/testing.md "Limits only go down".
+- **Result**: applied: (a) task 9.5; (b) task 9.2, with the fallback the disposition allows (a corrected evidence claim) if no fixture reaches the step; (c) in task 9.7, the new entry `complete:28` set from 75 to 90, no other entry raised.
+
+### incoming · The change.propose card still creates the change folder
+of: review 35 line 7; disposition 36
+- **Step and product**: plan-documentation, drafts/framework-edits.md Edit 19; tasks 9.6 and 9.7.
+- **Reference**: disposition 36; design decision 4; framework.md line 604.
+- **Result**: applied: Edit 19 replaces "**then create the change folder** under the approved name inside that worktree and write the proposal and the design whole" with "**then write the proposal and the design whole** in the change folder that `worktree create` made"; its old text occurs once. 9.6 adjusts the trace row, 9.7 applies it.
+
+### incoming · Two sentences say more than the code
+of: review 35 line 8; disposition 36
+- **Step and product**: plan-documentation, Edit 20; task 9.6.
+- **Reference**: disposition 36; `bin/action.mjs` route() (about line 515: the relay line is kept after the commit lines); trace/table/actions.md "The calls." row.
+- **Result**: applied: Edit 20 adds "only a line asking you to relay the acceptance preview comes after them" to `sessions.route-kinds` (old text found once); 9.6 drops the readiness-and-meaning clause from the row's Why.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks v5; change › drafts
+- **Result**: pass at 333321be8, against "A sound plan": group 9 carries disposition 36's realizations, no more; each task names its proof and its dependencies; Edits 19 and 20 are complete. Checked by applying both edits to framework.md temporarily and restoring it: `render.mjs --sizes` keeps every card within its limit (change.propose 61,346/64,000; static rule text 38,011/40,000; designed 484,551/485,000; in full 661,276/662,000). `openspec validate` passes.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design (43371e874)
+- **Result**: pass at 333321be8, against design decisions 1, 2, 4 and 5 and the Documentation decision: each correction restores what they already say; no new choice.
