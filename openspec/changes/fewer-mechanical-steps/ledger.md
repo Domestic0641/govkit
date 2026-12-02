@@ -807,3 +807,48 @@ Raising the card-weight limits in docs/card-weight.md and check-framework.mjs, a
 
 ## Verification
 fail: check-framework.mjs does not pass, so the proof of 8.1 is not met.
+
+---
+
+# 17 · review disposition · review.dispose / pending
+
+entry: 17
+kind: review disposition
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.dispose
+route: revise meaning
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: blocker: evidence entry 16 (task 8.1, partly done); tasks.md 8.1 and 8.4; drafts/framework-edits.md; .openspec-kit/docs/card-weight.md; .openspec-kit/trace/table/; the precedent disposition of change owner-stops-by-turn (its entries 29 to 32)
+purpose: decide what the failed framework check on task 8.1 needs and route it
+authority: the Owner direction section of this entry
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: blocker accepted: card-weight limits need the owner's choice (raise or shorten) and the trace tables need rows the plan never named; routed to change.propose, bounded
+of: blocker 16
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+### Blocker · evidence entry 16 (task 8.1)
+of: blocker 16
+- **Source**: change.execute, blocked route: after the 19 drafted edits were applied, `node .openspec-kit/bin/check-framework.mjs` fails two groups, so the proof of task 8.1 cannot pass.
+- **Assessment**: Verified here at 63737079d (check-framework run once, 2 s). (1) Budget: change.write 77,071 bytes (limit 77,000), change.complete 90,484 (90,000), the reference small change designed 484,576 (483,000) and in full 661,301 (660,000). The limits are in the "## The budget" table of `.openspec-kit/docs/card-weight.md`, read by `bin/lib/budget.mjs`; every earlier raise was the owner's choice (kit-breaking-defect-fixes, execution-guards-own-workers, owner-stops-by-turn, records-written-by-commands), and no task of this plan edits that file. (2) Placement tables (`node .openspec-kit/bin/trace.mjs check`): change.propose write-meaning sentence 3 is no longer word for word and two new sentences are not listed under "New text"; sessions.route-kinds has two new sentences ("What the route reports", "Read them there, not with `git log` or `git show`") in no row. The tables are under `.openspec-kit/trace/table/`; the plan never named them, while change owner-stops-by-turn updated them inside its apply task. Two ways out of (1): raise the four limits (about change.write 78,000, change.complete 91,000, designed 485,000, in full 662,000, with the reason sentence in card-weight.md), or shorten the drafted edits by about 1.6 KB. Either changes what the owner holds (the budget, or wording the owner approved through the design's decisions), so neither is execution's to take. (2) is a plan omission: a task to add the trace rows for the edited and new sentences, within the approved meaning.
+- **Disposition**: accepted. Concrete current consequence: task 8.1's proof cannot pass, and 8.2 to 8.4 and the delivery wait on it.
+- **Class and reach**: substance for (1), meaning, change.propose asks the owner; recommendation to bring: raise the four limits, as every earlier change did, since the added text is what replaces the agents' manual steps. Fidelity for (2), plan, change.write adds the trace-row task once the meaning is settled.
+- **Affected surfaces and authority**: design.md (effect envelope gains `.openspec-kit/docs/card-weight.md` and `.openspec-kit/trace/table/`; an Owner answers line for the budget choice); tasks.md (a task for the limit raise or shortened drafts, and a task for the trace rows, both before 8.1's proof); `.openspec-kit/docs/card-weight.md`; `.openspec-kit/trace/table/actions.md` and `rules.md`; drafts/framework-edits.md only if the owner chooses to shorten. `bin/lib/budget.mjs` stays unchanged. Authority: the owner's answer at change.propose; the trace rows rest on the existing approval (63ea98347).
+- **Sequence impact**: none. Item 9's scope and order are unchanged.
+
+## Route
+revise meaning, to change.propose, coverage bounded: the objective and approved behaviour hold; only the budget choice is new, and the trace-row task follows at change.write. The executor 862e20e6 has already returned, so no live execution is stopped. Tasks 1.1 to 7.2 stay ticked and proved, except 5.2 (the real-data apply check), which is unticked with no entry and stays for execution. 8.1 to 8.4 remain. No other open lines wait.
+
+## Limitations
+Not run: the changed-files check (task 8.4), so failures outside the framework file are not yet known. Whether the edits could be shortened by 1.6 KB without losing a needed instruction was not tried.
+
+## Execution stop
+
+execution stopped at 63737079d (execution-stop at entry 17); stopped units: none; sessions closed: 862e20e6-3d44-4655-b1e6-8335b8a6e04b (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
