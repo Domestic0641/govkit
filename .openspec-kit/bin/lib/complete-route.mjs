@@ -10,7 +10,7 @@ import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
 import {parseRecord, get, numberOf, body, sectionLines, readLines} from './records.mjs';
 import {admitComplete} from './complete.mjs';
 import {archiveState, checkedRecord, ledgerPath, prepareArchivedBlocked, acceptedYes} from './complete-steps.mjs';
-import {message, commitChange, prepare, commit} from './route.mjs';
+import {message, commitChange, prepare, commit, routeCommits} from './route.mjs';
 import {integrate, renderIntegrate, followUpsOpen, completionEntryAt, checkPassed, integrationMode, holderOf, holderUnclean} from './integrate.mjs';
 import {withTargetLock, TargetBusy} from './target-lock.mjs';
 import {linesOf, isOpen} from './dispose.mjs';
@@ -143,7 +143,7 @@ export function archivedRoute({place, name, slug, label, r, dec, me, env = proce
       const fresh = draftedAcceptance(wt, name, acc);
       if (fresh) {
         const msg = message({action: 'change.complete', route: r, decided: dec, slug: name, reference: me.reference, profile, writes: [fresh], target: `change/${name}`, context: `acceptance entry ${numberOf(acc)}, drafted after the completion commit ${short(tip)}`});
-        try { git(wt, ['add', '--', fresh]); git(wt, ['commit', '-q', '-m', msg, '--', fresh]); at = revParse(wt, 'HEAD'); rec = ` committed acceptance entry ${numberOf(acc)} as the record commit ${short(at)}.`; }
+        try { git(wt, ['add', '--', fresh]); git(wt, ['commit', '-q', '-m', msg, '--', fresh]); at = revParse(wt, 'HEAD'); routeCommits.noted(wt, at, `change/${name}`); rec = ` committed acceptance entry ${numberOf(acc)} as the record commit ${short(at)}.`; }
         catch (e) { git(wt, ['reset', '-q', '--', fresh], {soft: true}); return refuse('commit-failed', 'stop', `the record commit of acceptance entry ${numberOf(acc)} on change/${name} failed: ${e.message.split('\n')[0]}. Nothing was committed.`); }
       }
       const ir = integrate({repo, name, completion: at, env, me: me.reference, ...guarded(me, place, wt), sessions, localOnlyGrant});

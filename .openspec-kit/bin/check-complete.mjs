@@ -1825,6 +1825,9 @@ await group(22, 'D9: completion in a fresh worker: the planner keeps acceptance,
   writeFileSync(join(fx.repo, `follow-ups/${F6}.md`), FU(F6, fx.name, 'done') + '\nentry: 99\nkind: broken\n');
   r = d9.route(AC, fx, W3, 'archived', find);
   const m3 = msgOf(fx.repo, r.commit);
+  // change fewer-mechanical-steps, decision 2: each commit the route made is reported with its full id, its branch and the paths Git shows
+  { const pairs = [...(r.output ?? '').matchAll(/^commit: ([0-9a-f]{40}) on (\S+)\npaths: (.*)$/gm)];
+    expect(p, pairs.some(m => m[1] === r.commit && m[2] === 'change/d9-gh') && pairs.some(m => m[2] === 'ideas') && pairs.length === 2 && pairs.every(m => m[3] === G(fx.repo, ['show', '--no-renames', '--name-only', '--format=', m[1]]).trim().split('\n').join(', ')) && (r.output ?? '').trim().split('\n').slice(-4).join('\n') === pairs.map(m => m[0]).join('\n'), `the archived route's commit lines: ${(r.output ?? '').slice(-500)}`); }
   expect(p, r.commit && r.exit === 0 && r.integrate?.status === 'integrated' && G(fx.bare, ['rev-parse', 'refs/heads/main']).trim() === G(fx.repo, ['rev-parse', 'main']).trim(), `the GitHub full path: ${r.error ?? r.output?.slice(-900)}`);
   expect(p, new RegExp(`^Osgk-Session: worker ${W3.ref}$`, 'm').test(m3) && !/^Osgk-Session: planner/m.test(m3), `the route commit names the worker: ${m3}`);
   const ideasFu = id => Gsoft(fx.repo, ['show', `ideas:follow-ups/${id}.md`]) ?? '';
@@ -2051,6 +2054,8 @@ await group(26, 'D12: the local-only grant asked at acceptance: the card, the en
   appendFileSync(join(f2.wt, lp), D9.yes(f2.name, nx, f2.delivery, true, QUOTED));
   const go2 = d9.route(AC, f2, s2.W, 'archived', s2.find);
   merged(f2, go2, 'the recovery (a new acceptance entry recording the grant) through to the merge');
+  const reported = [...(go2.output ?? '').matchAll(/^commit: (\w+) on change\/d12-not-asked$/gm)].map(m => m[1]);
+  expect(p, reported.some(c => new RegExp(`acceptance entry ${nx}, drafted after the completion commit`).test(msgOf(f2.repo, c))), `the record commit of the new acceptance entry is among the commit lines: ${JSON.stringify(reported)}`);
   let ml = ''; try { ml = G(f2.repo, ['show', `main:${lp}`]); } catch { /* not merged */ }
   expect(p, new RegExp(`^entry: ${nx}$`, 'm').test(ml) && /^local-only-grant: asked$/m.test(ml.split(new RegExp(`^entry: ${nx}$`, 'm'))[1] ?? '') && !existsSync(f2.wt),
     `the recovery: the new acceptance entry ${nx} is in the merged ledger and the worktree is removed (${existsSync(f2.wt) ? 'kept' : 'removed'})`);
@@ -2123,6 +2128,83 @@ await group(27, 'change.complete: the pre-integration check, its waiver and its 
     await new Promise(r => setTimeout(r, 300)); writeFileSync(run.log, '');
     const y2 = await step(fi, 'ready-to-archive', {raw: true}), run2 = ST.load(fi.wt, fi.name, 'check-run');
     expect(p, y2.ok && /pre-integration check ended invalid, log \S*check-run-\d+\.log/.test(y2.output) && /--kind blocker --step ready-to-archive/.test(y2.output.split('\n').slice(-2).join('\n')) && run2.pid === run.pid, `a dead checker without a result: ${y2.message ?? y2.refused ?? y2.output?.slice(-700)}`); }
+  return p;
+});
+// ---- 28. change fewer-mechanical-steps, decision 1: `--run` chains the steps in one call, `--status` reads where it stands.
+await group(28, 'change.complete --run and --status: the steps in one call', async () => {
+  const p = [], M = await kmod('bin/lib/complete.mjs'), S = await kmod('bin/lib/complete-steps.mjs'), ST = await kmod('bin/lib/practice-store.mjs'), AC = await kmod('bin/action.mjs'), real = realOpenspec();
+  if (!S?.runAll) { pending.push('change.complete --run: not built yet'); return p; }
+  if (!real) { p.push('the pinned OpenSpec 1.14.1 runtime is missing'); return p; }
+  const env = cleanEnv({OSGK_OPENSPEC_CLI: real}), DESIGN = '# Design\n\n## Self-check\nChecked.\n';
+  const mk = (nm, o = {}) => build(nm, {files: {'docs/index.md': `# Index\n\nSee [the proposal](../openspec/changes/${nm}/proposal.md).\n`, ...(o.files ?? {})}, branch: {[`openspec/changes/${nm}/design.md`]: DESIGN, ...(o.branch ?? {})}});
+  const admit = fx => M.admitComplete({place: fx.place, name: fx.name, env});
+  const one = async (fx, id) => settle(() => S.runStep({ad: admit(fx), repo: fx.repo, name: fx.name, step: id, defaultRef: 'main', env}));
+  const all = (fx, o = {}) => { const ad = admit(fx); if (!ad.ok) return {ok: false, output: `admission: ${ad.message}`}; return S.runAll({ad, repo: fx.repo, name: fx.name, defaultRef: 'main', env, pollMs: 50, limitMs: 60000, ...o}); };
+  const norm = (fx, t) => t.split(fx.name).join('NAME');
+  const ledgerKinds = fx => [...readFileSync(join(fx.wt, S.ledgerPath(fx.wt, fx.name)), 'utf8').matchAll(/^kind: (\S+)$/gm)].map(m => m[1]).join(',');
+  const state = fx => JSON.stringify([norm(fx, G(fx.wt, ['status', '--porcelain=v1', '--untracked-files=all']).replace(/\d{4}-\d{2}-\d{2}-/g, 'DATE-')), ledgerKinds(fx), G(fx.wt, ['rev-parse', 'HEAD']).trim() === fx.tip]);
+  // (a) a whole pass in one call leaves what the five single steps leave
+  { const a = mk('r-seq'), b = mk('r-all');
+    for (const id of S.STEPS) { const x = await one(a, id); if (!x.ok) p.push(`(a) the single step ${id}: ${x.message ?? x.output}`); }
+    const r = await all(b, {judged: true});
+    expect(p, r.ok && r.exit === 0 && S.STEPS.every(id => new RegExp(`change\\.complete --step ${id} · change r-all`).test(r.output)) && /all five steps ran/.test(r.output), `(a) one call: ${r.message ?? r.output?.slice(-600)}`);
+    expect(p, state(a) === state(b), `(a) the same worktree and records as the single steps:\n${state(a)}\n${state(b)}`);
+    expect(p, ST.load(b.wt, b.name, 'practice')?.checked && S.archiveState(b.wt, b.name).archived, '(a) the archive and the check record exist');
+    const st = S.completionStatus({ad: admit(b), name: b.name}).output;
+    expect(p, /^done: record-completion$/m.test(st) && /^done: archive-change$/m.test(st), `(a) --status after the chain: ${st}`); }
+  // (b) a failing guard row stops after ready-to-archive, names the blocker call and archives nothing; a rerun stops at the same place
+  { const f = mk('r-fail'); writeFileSync(join(f.wt, 'openspec/changes/r-fail/tasks.md'), '- [ ] 1.1 Open. Proof: here.\n');
+    const r = await all(f), r2 = await all(f);
+    expect(p, !r.ok && r.exit === 1 && /every tracked task done \| fail/.test(r.output) && /stopped after ready-to-archive: 1 guard row failed/.test(r.output) && /--record change-ledger --kind blocker --step ready-to-archive --body-file -/.test(r.output) && !S.archiveState(f.wt, f.name).archived, `(b) a failed row: ${r.message ?? r.output?.slice(-500)}`);
+    expect(p, !r2.ok && /stopped after ready-to-archive/.test(r2.output) && !S.archiveState(f.wt, f.name).archived, `(b) the rerun stops at the same place: ${r2.output?.slice(-300)}`);
+    const rj = await all(f, {judged: true});
+    expect(p, !rj.ok && /stopped after ready-to-archive/.test(rj.output) && !S.archiveState(f.wt, f.name).archived, `(c) --judged still stops at a fail row: ${rj.output?.slice(-300)}`); }
+  // (c) a judgment row with a finding (an executable dependency) stops before the archive; --judged goes on
+  { const j = mk('r-judge', {files: {'scripts/use.sh': 'cat openspec/changes/r-judge/design.md\n'}}), r = await all(j);
+    expect(p, r.ok && r.exit === 0 && /need your judgment|needs your judgment/.test(r.output) && /--run --judged/.test(r.output) && !S.archiveState(j.wt, j.name).archived, `(c) a judgment row stops: ${r.message ?? r.output?.slice(-500)}`);
+    const rj = await all(j, {judged: true});
+    expect(p, S.archiveState(j.wt, j.name).archived && /change\.complete --step archive-change/.test(rj.output), `(c) --judged goes on: ${rj.message ?? rj.output?.slice(-500)}`); }
+  // (d) a change with no delta passes the two always-present judgment rows
+  { const d = mk('r-nodelta', {branch: {'openspec/changes/r-nodelta/specs/alpha/spec.md': null}}), r = await one(d, 'ready-to-archive');
+    expect(p, r.ok && !/need your judgment|needs your judgment/.test(r.output ?? '') && !r.stop, `(d) no delta: ${r.message ?? r.output?.slice(-600)}`); }
+  // (e) a correction the rehearsal lists: the chain stops after ready-to-archive (its rows fail on the same cause) and applies nothing; the step itself flags the stop for --apply
+  { const e = mk('r-fix', {branch: {'openspec/changes/r-fix/tasks.md': '- [x] 1.1 Done. Proof: here.\n\n\n'}}), before = snapshot(e.repo), r = await all(e, {judged: true});
+    expect(p, !r.ok && /stopped after ready-to-archive/.test(r.output) && /--step resolve-before-archive may/.test(r.output) && !S.archiveState(e.wt, e.name).archived && snapshot(e.repo) === before, `(e) the chain stops and writes nothing: ${r.message ?? r.output?.slice(-400)}`);
+    const x = await one(e, 'resolve-before-archive');
+    expect(p, x.ok && /correction · formatting: blank lines/.test(x.output) && /a correction is listed and needs --apply/.test(x.stop ?? ''), `(e) the step names the stop: ${x.message ?? x.output?.slice(-300)} ${x.stop}`); }
+  // (f) the background check: waited for and passed; a failing one stops; one still running at the limit ends with the run-again line and resumes
+  { const sleepy = ms => ({'.osgk/integration-check.yaml': `version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(${ms.exit ?? 0}),${ms.ms})"]\ntimeout: 30\n`});
+    const h = mk('r-bgfail', {files: sleepy({ms: 300, exit: 3})}), rf = await all(h, {judged: true, pollMs: 50});
+    expect(p, !rf.ok && /pre-integration gate [^|]*\| fail/.test(rf.output) && !S.archiveState(h.wt, h.name).archived, `(f) a failing check stops after ready-to-archive: ${rf.message ?? rf.output?.slice(-500)}`);
+    const k = mk('r-bglong', {files: sleepy({ms: 2500})}), rl = await all(k, {judged: true, pollMs: 50, limitMs: 300});
+    expect(p, rl.ok && rl.exit === 0 && /check still running \(log \S+\): run \.\/osgk change\.complete r-bglong --run again; it resumes at ready-to-archive/.test(rl.output) && !S.archiveState(k.wt, k.name).archived, `(f) a check still running at the limit: ${rl.message ?? rl.output?.slice(-400)}`);
+    const rl2 = await all(k, {judged: true, pollMs: 50});
+    expect(p, rl2.ok && /all five steps ran/.test(rl2.output) && S.archiveState(k.wt, k.name).archived, `(f) the next --run resumes and completes: ${rl2.message ?? rl2.output?.slice(-400)}`); }
+  // (f2) the bound holds after a wait: the clock jumps past the limit once the check has ended; the re-run of the waited step does not start, and the next --run completes
+  { const CB = await kmod('bin/lib/check-background.mjs'), sleepy = ms => ({'.osgk/integration-check.yaml': `version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),${ms})"]\ntimeout: 30\n`});
+    const w = mk('r-bgwait', {files: sleepy(1000)}); let seen = false;
+    const now = () => { if (CB.checkRunning(w.wt, w.name)) seen = true; else if (seen) return Date.now() + 1e6; return Date.now(); };
+    const rw = await all(w, {judged: true, pollMs: 50, limitMs: 60000, now});
+    expect(p, rw.ok && rw.exit === 0 && /^run \.\/osgk change\.complete r-bgwait --run again; it resumes at ready-to-archive$/m.test(rw.output) && !S.archiveState(w.wt, w.name).archived, `(f2) the limit passed during the wait: ${rw.message ?? rw.output?.slice(-400)}`);
+    const rw2 = await all(w, {judged: true, pollMs: 50});
+    expect(p, rw2.ok && /all five steps ran/.test(rw2.output) && S.archiveState(w.wt, w.name).archived, `(f2) the next --run completes: ${rw2.message ?? rw2.output?.slice(-400)}`); }
+  // (g) --status changes no file and no ref
+  const t = mk('r-status');
+  { const snap = snapshot(t.repo), st = S.completionStatus({ad: admit(t), name: t.name}).output;
+    expect(p, snapshot(t.repo) === snap && /^next: ready-to-archive$/m.test(st) && /^not reached: record-completion$/m.test(st) && /pre-integration check: no check run recorded/.test(st), `(g) --status: ${st}`); }
+  // (h) the command: the same refusals as --step
+  { const me0 = {reference: null};
+    const run = (args, extra = {}) => AC.stepCommand({action: 'change.complete', rest: [t.name, ...args], si: 1, env: cleanEnv({OSGK_OPENSPEC_CLI: real}), cwd: t.wt, me: me0, find: () => ({planner: null, sessions: []}), ...extra }).catch(e => ({error: e.message}));
+    const snap = snapshot(t.repo);
+    let r = await run(['--run']);
+    expect(p, /^no-acceptance \(retry-safe\)/.test(r.error ?? '') && snapshot(t.repo) === snap, `(h) --run without the yes: ${r.error ?? r.out}`);
+    r = await run(['--status']);
+    expect(p, !r.error && /^next: \.\/osgk change\.complete r-status --run$/m.test(r.out) && snapshot(t.repo) === snap, `(h) --status needs only admission: ${r.error ?? r.out}`);
+    r = await run(['--run', '--apply']); expect(p, /^usage: /.test(r.error ?? ''), `(h) --apply belongs to --step: ${r.error}`);
+    const me1 = await completeSession(t, real, 'planner');
+    r = await run(['--run'], {env: me1.env, me: me1.me});
+    expect(p, /^completion-in-worker \(stop\)/.test(r.error ?? '') && snapshot(t.repo) === snap, `(h) --run in the planner session: ${r.error ?? r.out}`);
+    r = await run(['--status'], {env: me1.env, me: me1.me}); expect(p, !r.error, `(h) --status in the planner session: ${r.error}`); }
   return p;
 });
 rmSync(TMP, {recursive: true, force: true});

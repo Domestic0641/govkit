@@ -152,9 +152,17 @@ export function message({action, route, decided, slug, reference, writes, target
 }
 
 // Steps 5 and 7: write the filled drafts and make the one commit; any failure puts the drafts back as they were.
+// The commits a route makes, kept for its output (change fewer-mechanical-steps, decision 2): `commit: <id> on <branch>` and `paths: ...`.
+const made = [];
+export const routeCommits = {
+  reset: () => { made.length = 0; },
+  noted: (repo, commit, branch) => { made.push({repo, commit, branch}); return commit; },
+  // The lines that end a route's output: one pair per commit, from Git, or `commit: none`.
+  lines: () => made.length ? made.flatMap(c => [`commit: ${c.commit} on ${c.branch}`, `paths: ${(git(c.repo, ['show', '--no-renames', '--name-only', '--format=', c.commit], {soft: true}) ?? '').split('\n').filter(Boolean).join(', ') || 'none'}`]) : ['commit: none'],
+};
 export function commit({repo, files, msg, remote = 'origin', beforeUpdate}) {
   for (const f of files) { mkdirSync(dirname(f.abs), {recursive: true}); writeFileSync(f.abs, f.after); }
-  try { return commitFiles({repo, branch: 'ideas', paths: files.map(f => f.path), message: msg, remote, beforeUpdate}); }
+  try { const c = commitFiles({repo, branch: 'ideas', paths: files.map(f => f.path), message: msg, remote, beforeUpdate}); routeCommits.noted(repo, c.commit, 'ideas'); return c; }
   catch (e) { for (const f of files) { if (f.src) rmSync(f.abs, {force: true}); else writeFileSync(f.abs, f.original); } throw e instanceof ConflictError ? refuse('clash', 'retry-safe', `${e.message}`) : e; }
 }
 
@@ -198,7 +206,7 @@ export function commitChange({wt, name, files, msg, all = false, exclude = []}) 
   try {
     git(wt, ['add', '-A', '--', ...spec]);
     git(wt, ['commit', '-q', '-m', msg, '--', ...spec]);
-    return git(wt, ['rev-parse', 'HEAD']).trim();
+    return routeCommits.noted(wt, git(wt, ['rev-parse', 'HEAD']).trim(), `change/${name}`);
   } catch (e) {
     for (const f of files) if (!f.deleted) writeFileSync(f.abs, f.original);
     git(wt, ['reset', '-q', '--', ...spec], {soft: true});

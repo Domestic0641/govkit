@@ -1,7 +1,9 @@
 // Where a change is and may be made (C3b design D6): helpers `active-change-paths`, `openspec-show`, `target-creation-check` and
 // `worktree`. Only `worktree create` writes: the branch `change/<name>`, its worktree under `<primary>/.osgk-worktrees/<name>`
 // and the line `/.osgk-worktrees/` in `.git/info/exclude`. No fetch. Names no harness. Git runs through `git()` of git-store.
-import {existsSync, readFileSync, appendFileSync, mkdirSync} from 'node:fs';
+import {existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import * as O from './openspec.mjs';
 import {join, resolve, dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {git, revParse, isAncestor, readAt, listAt, childrenAt} from './git-store.mjs';
@@ -165,13 +167,54 @@ export function worktreeCreate(repo, name, {base, idea = null, remote = 'origin'
   const v = worktreeVerify(repo, name);
   return {ok: true, check, created: true, reusedBranch: !!branchTip, base: start, excluded, ...v};
 }
-// pf: the bootstrap preflight's result in the worktree (change C4, design D3, gap G7). Only a ready preflight prints the call that
-// makes the change folder; a failed or missing one prints the failure instead.
+// pf: the bootstrap preflight's result in the worktree (change C4, design D3, gap G7). Only a ready preflight lets `create` make the
+// change folder (change fewer-mechanical-steps, decision 4: it is made, no longer printed); a failed or missing one prints the failure instead.
 export const renderCreate = (r, pf, {specImpact = null} = {}) => !r.ok ? renderCheck(r.check) + '\nNo branch or worktree was made.' : [
   `worktree ${r.created ? 'created' : 'reused'}: ${r.path} · ${r.branch} · tip ${r.tip.slice(0, 9)}${r.base ? ` (made at ${r.base.slice(0, 9)})` : r.created ? ' (the existing branch, checked out)' : ''}`,
   ...(r.excluded ? [`added /${WT_DIR}/ to .git/info/exclude`] : []),
   `target-creation-check: ${r.check.result}${r.check.reuse.length ? ` (${r.check.reuse.join('; ')})` : ''}`,
   ...(pf?.made ? (pf.ok ? [`openspec-preflight: ready · openspec ${pf.version} (the change folder openspec/changes/${r.branch.slice('change/'.length)}/ exists: no new change is made)`]
       : [`preflight-failed (stop): openspec-preflight: ${pf.failure ?? 'not run'}`, 'Fix the cause and run worktree create again (it reuses the worktree).'])
-    : pf?.ok ? [`openspec-preflight (bootstrap): ready · openspec ${pf.version}`, `next, inside the worktree: cd ${r.path} && openspec new change ${r.branch.slice('change/'.length)}${specImpact === 'none' ? ` && printf 'skip_specs: true\\n' >> openspec/changes/${r.branch.slice('change/'.length)}/.openspec.yaml` : ''}`]
+    : pf?.ok ? [`openspec-preflight (bootstrap): ready · openspec ${pf.version}`]
     : [`preflight-failed (stop): openspec-preflight (bootstrap): ${pf?.failure ?? 'not run'}`, 'The change folder is not to be made until the preflight passes; fix the cause and run worktree create again (it reuses the worktree).'])].join('\n');
+
+// ---- the change folder and the first records (change fewer-mechanical-steps, decision 4)
+// Makes the change folder with `openspec new change <name>` in the worktree (and `skip_specs: true` for --spec-impact none); what exists is kept.
+export function makeChangeFolder(wt, name, {specImpact = null, env = process.env} = {}) {
+  const dir = join(wt, 'openspec', 'changes', name), yaml = join(dir, '.openspec.yaml'), did = [];
+  if (!existsSync(dir)) {
+    const r = O.run(['new', 'change', name], {cwd: wt, env});
+    if (!r.ok) return {ok: false, failure: `${r.call} failed${r.lines ? `:\n${r.lines}` : ''}`};
+    did.push(`made openspec/changes/${name}/ with ${r.call}`);
+  } else did.push(`openspec/changes/${name}/ exists: kept`);
+  if (specImpact === 'none') {
+    const text = existsSync(yaml) ? readFileSync(yaml, 'utf8') : '';
+    if (!/^skip_specs: true$/m.test(text)) { writeFileSync(yaml, `${text}${text && !text.endsWith('\n') ? '\n' : ''}skip_specs: true\n`); did.push('wrote skip_specs: true into .openspec.yaml'); }
+  }
+  return {ok: true, did};
+}
+const RECORD = join(dirname(fileURLToPath(import.meta.url)), '..', 'record.mjs');
+const writeRecord = (cwd, env, args) => { const r = spawnSync(process.execPath, [RECORD, 'write', ...args], {cwd, env, encoding: 'utf8'}); return {ok: r.status === 0, message: (r.stderr || r.stdout || '').trim().split('\n')[0]}; };
+// Drafts the change ledger's origin entry in the worktree and the idea's `became` disposition in the primary checkout, through
+// the record-header code (the same `record.mjs write`), each only when missing. The agent writes their other sections.
+export function draftFirstRecords({repo: here, wt, name, idea, item, approval, planningOnly = 'none', env = process.env}) {
+  const repo = primaryOf(here), ledger = join(wt, 'openspec', 'changes', name, 'ledger.md'), ideaLedger = join(repo, 'ideas', idea, 'ledger.md'), did = [];
+  const has = (file, test) => { try { return parseRecord(readFileSync(file, 'utf8')).entries.some(test); } catch { return false; } };
+  const source = 'the approved proposal and design of the change', purpose = 'record the change as underway';
+  if (has(ledger, e => get(e, 'kind') === 'origin')) did.push(`origin entry: exists in ${ledger}: kept`);
+  else {
+    const r = writeRecord(wt, env, ['--file', ledger, '--record', 'change-ledger', '--kind', 'origin', '--change', name, '--summary', `change ${name} begins`, '--source', source, '--purpose', purpose, '--authority', approval, '--item', item, '--planning-only', planningOnly]);
+    if (!r.ok) return {ok: false, failure: `the origin entry was not drafted: ${r.message}`, did};
+    did.push(`origin entry: drafted in ${ledger}`);
+  }
+  const target = `change ${name}`, became = e => get(e, 'kind') === 'disposition' && get(e, 'outcome') === 'became' && String(get(e, 'target') ?? '').split(' @ ')[0] === target;
+  let committed = null; try { committed = readAt(repo, 'refs/heads/ideas', `ideas/${idea}/ledger.md`); } catch { /* none */ }
+  let onIdeas = false; try { onIdeas = !!committed && parseRecord(committed).entries.some(became); } catch { /* unreadable */ }
+  if (onIdeas || has(ideaLedger, became)) did.push(`became disposition: exists for ${target}: kept`);
+  else {
+    const r = writeRecord(repo, env, ['--file', ideaLedger, '--record', 'idea-ledger', '--kind', 'disposition', '--outcome', 'became', '--target', target, '--summary', `idea ${idea} became change ${name}`, '--source', source, '--purpose', purpose, '--authority', approval]);
+    if (!r.ok) return {ok: false, failure: `the became disposition was not drafted: ${r.message}`, did};
+    did.push(`became disposition: drafted in ${ideaLedger}`);
+  }
+  return {ok: true, did};
+}

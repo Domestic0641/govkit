@@ -28,7 +28,7 @@ import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, quali
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
-import {runStep, archiveState, prepareArchivedBlocked, acceptedYes, carryAcceptance, blockerCheck} from './lib/complete-steps.mjs';
+import {runStep, runAll, completionStatus, archiveState, prepareArchivedBlocked, acceptedYes, carryAcceptance, blockerCheck} from './lib/complete-steps.mjs';
 import {archivedRoute, notAcceptedCheck, completionDefault, isCompletionCommit, draftedCompletion, plannerRefs} from './lib/complete-route.mjs';
 import {admitDispose, disposeBlock, disposeCheck, openLines, recordComputed, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock, writeOwnerDirection} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
@@ -36,7 +36,7 @@ import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
-import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed, recordCall} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed, recordCall, routeCommits} from './lib/route.mjs';
 import {worktreeVerify, worktreePlace} from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
@@ -55,7 +55,7 @@ import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] [--owner-message-file <file>] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|->) | change.complete [<change name>] --step <step label> [--apply] | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
+const USAGE = 'usage: osgk <action> [<idea slug> | <change name>] [--full] [--owner "<owner\'s words>"] [--owner-message-file <file>] | research.execute <idea slug> --unit <name> | execute.worker <change name> --unit <task[,task…]> | change.execute <change name> (--tick <task> | --done <task> --body-file <path|-> | --status) | change.complete [<change name>] (--run [--judged] | --status | --step <step label> [--apply]) | <action> --part <n> | <action> --route "<route name>" [--decided <step>=<answer> …] [--change <name>] [--approval "<owner\'s words>"] [--reset fresh --reason "<text>"] [--to "<idea <slug>|change <name>>" --entry <action>] [--where here|apart] | review.dispose [<change name> | --idea <idea slug>] (--help prints this)';
 const ROUTE_OPTIONS = ['--route', '--decided', '--change', '--approval', '--to', '--entry', '--where', '--reset', '--reason'];
 export class Refusal extends Error { constructor(line, code = 1) { super(line); this.exit = code; } }
 const today = () => new Date().toISOString().slice(0, 10);
@@ -503,7 +503,19 @@ function routeChange({doc, action, a, routes, r, label, state, dec, me, find, cw
 }
 
 // A route (D8). opts: {action, routeName, decided: {step: answer}, change, cwd, env, me, find}. Returns {output, exit, commit}.
-export function route({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false, sessionState = null}) {
+// The route's output ends with each commit it made (full id and branch) and the paths it changed, or `commit: none`; the nested
+// call that folds research units into a first commit adds to the outer route's list.
+let routeDepth = 0;
+export function route(args) {
+  if (routeDepth === 0) routeCommits.reset();
+  routeDepth++;
+  let r; try { r = routeNow(args); } finally { routeDepth--; }
+  if (routeDepth !== 0 || !r || typeof r.output !== 'string') return r;
+  // the relay instruction that ends a plan-review route's output (C5 D9) stays last
+  const lines = r.output.replace(/\n+$/, '').split('\n'), relay = lines.length && lines.at(-1).startsWith('Relay the acceptance preview') ? [lines.pop()] : [];
+  return {...r, output: [...lines, ...routeCommits.lines(), ...relay].join('\n')};
+}
+function routeNow({action, routeName, decided = {}, change = null, ownerWords = null, reset = null, to = null, entry = null, where = null, cwd = process.cwd(), env = process.env, me = caller(env), find = t => findSessions(t, cwd, me, env), beforeUpdate, beforeCommit, launch = {doReturn, startRun}, unitsFolded = false, sessionState = null}) {
   if (action === 'research.execute') return researchReturn({routeName, cwd, env, me, find, launch});
   if (action === 'execute.worker') return workerReturn({routeName, cwd, env, me, find, launch});
   if (!me.reference) throw new Refusal(`no-session (stop): a route of ${action} runs inside the session that is in ${action}.`);
@@ -865,7 +877,7 @@ export function researchReturn({routeName, cwd, env, me, find, launch}) {
 // never the links step again, which would draft a successor entry and a second completion commit.
 function workerNext(wt, name, repo) {
   const st = archiveState(wt, name);
-  if (!st.archived) return `next: ./osgk change.complete ${name} --step ready-to-archive`;
+  if (!st.archived) return `next: ./osgk change.complete ${name} --step ready-to-archive (or ./osgk change.complete ${name} --run, which runs every step in one call)`;
   const tip = revParse(wt, 'HEAD');
   if (isCompletionCommit(repo, tip, name) && !draftedCompletion(wt, name)) return `completion commit ${String(tip).slice(0, 9)} is made: the route is re-run, with no second commit.\nnext: ./osgk change.complete ${name} --route archived (on a remote that is not GitHub the route takes the local-only grant from the acceptance entry, with no --approval)`;
   return `archived at ${st.archived}: the steps go on from links-and-integration-check.\nnext: ./osgk change.complete ${name} --step links-and-integration-check`;
@@ -1001,24 +1013,44 @@ export function doneCommand({action, rest, di, env = process.env, cwd = process.
   return {out: [`wrote evidence entry ${made.number} (change-ledger › evidence, task ${task}, outcome done) in ${ledger}`, ...(flags.ignored?.length ? [] : []), r.output].join('\n')};
 }
 
-// C6 D1: `osgk change.complete [<name>] --step <id> [--apply]`. Returns a promise of {out, exit}.
-export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env), find = t => findSessions(t, cwd, me, env)}) {
-  const usage = 'usage: osgk change.complete [<change name>] --step <ready-to-archive | resolve-before-archive | archive-change | links-and-integration-check | record-completion> [--apply]';
-  if (action !== 'change.complete') throw new Refusal(`--step belongs to change.complete\n${USAGE}`, 2);
-  const step = rest[si + 1], left = rest.filter((x, i) => i !== si && i !== si + 1), apply = left.includes('--apply'), names = left.filter(x => x !== '--apply');
-  if (!step || step.startsWith('--') || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
+// Change fewer-mechanical-steps, decision 3: `osgk change.execute [<name>] --status`, the task state without the card. Admission only:
+// no label check, no label write, nothing written. Prints plan.progress and the next unticked task.
+export function execStatusCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env)}) {
+  const usage = 'usage: osgk change.execute [<change name>] --status';
+  if (action !== 'change.execute') throw new Refusal(`--status belongs to change.execute or change.complete\n${USAGE}`, 2);
+  const names = rest.filter((x, i) => i !== si);
+  if (names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
   if (!names.length) names.push(nameFromLabel(action, env, usage, me));
   const place = placement(cwd);
-  if (me.reference && (currentState(me, env).state?.profile ?? 'planner') !== 'worker') throw new Refusal(completionInWorker(names[0], `change.complete --step ${step}`, place.primary ?? cwd));   // K2 D9 item 7
+  if (!place.top) throw new Refusal(`not-a-checkout (stop): ${cwd} is not in a Git checkout. Run the command from the change's worktree.`);
+  const name = names[0], ad = admitChange({place, action, name, env, after: o => admitExecute({...o, name})});
+  if (!ad.ok) throw new Refusal(ad.message);
+  const file = join(ad.wt, 'openspec/changes', name, 'tasks.md'), ts = existsSync(file) ? readTasks(readFileSync(file, 'utf8')) : [], next = ts.find(t => !t.done);
+  return {out: [planProgress(ad.wt, name, env), next ? `next: ${next.id} ${next.text.slice(0, 90)}` : 'next: none (every task is ticked)'].join('\n'), exit: 0};
+}
+
+// C6 D1: `osgk change.complete [<name>] --step <id> [--apply]`, and (change fewer-mechanical-steps) `--run [--judged]` and `--status`.
+// Returns a promise of {out, exit}. --step and --run share one admission: the completion worker, the label and the owner's yes.
+export async function stepCommand({action, rest, si, env = process.env, cwd = process.cwd(), me = caller(env), find = t => findSessions(t, cwd, me, env), runOpts = {}}) {
+  const usage = 'usage: osgk change.complete [<change name>] --step <ready-to-archive | resolve-before-archive | archive-change | links-and-integration-check | record-completion> [--apply] | --run [--judged] | --status';
+  if (action !== 'change.complete') throw new Refusal(`${rest[si]} belongs to change.complete\n${USAGE}`, 2);
+  const mode = rest[si], step = mode === '--step' ? rest[si + 1] : null;
+  const left = rest.filter((x, i) => i !== si && !(mode === '--step' && i === si + 1)), apply = left.includes('--apply'), judged = left.includes('--judged'), names = left.filter(x => x !== '--apply' && x !== '--judged');
+  if ((mode === '--step' && (!step || step.startsWith('--'))) || (mode !== '--step' && apply) || (mode !== '--run' && judged) || names.length > 1 || names.some(x => x.startsWith('--'))) throw new Refusal(usage, 2);
+  if (!names.length) names.push(nameFromLabel(action, env, usage, me));
+  const place = placement(cwd), what = mode === '--step' ? `change.complete --step ${step}` : `change.complete ${mode}`;
+  if (mode !== '--status' && me.reference && (currentState(me, env).state?.profile ?? 'planner') !== 'worker') throw new Refusal(completionInWorker(names[0], what, place.primary ?? cwd));   // K2 D9 item 7
   const ad = admitComplete({place, name: names[0], env});
   if (!ad.ok) throw new Refusal(ad.message);
+  if (mode === '--status') return {out: completionStatus({ad, name: names[0]}).output, exit: 0};
   // K2 D9 item 7 (2b.5 Finding 7): the worker's label names this change and change.complete, and the owner's yes is recorded
   const wl = me.reference ? currentState(me, env).state?.label : null, target = `change ${names[0]}`;
-  if (me.reference && (wl?.target !== target || wl?.action !== 'change.complete')) throw new Refusal(`completion-in-worker (stop): change.complete --step ${step} runs in the completion worker of ${target}; this worker session's label names ${wl ? `${wl.target ?? 'no target'}, ${wl.action ?? 'no action'}` : 'nothing'}. Start the completion worker: ${handOn(names[0], place.primary ?? cwd)}. Nothing was written.`);
+  if (me.reference && (wl?.target !== target || wl?.action !== 'change.complete')) throw new Refusal(`completion-in-worker (stop): ${what} runs in the completion worker of ${target}; this worker session's label names ${wl ? `${wl.target ?? 'no target'}, ${wl.action ?? 'no action'}` : 'nothing'}. Start the completion worker: ${handOn(names[0], place.primary ?? cwd)}. Nothing was written.`);
   if (!acceptedYes(ad.wt, names[0], ad.delivery)) throw new Refusal(`no-acceptance (retry-safe): the completion steps run only after the owner's yes: no acceptance entry with approved: yes names the delivery commit ${String(ad.delivery).slice(0, 9)}. Acceptance is the planner session's (owner-acceptance). Nothing was written.`);
   // 2b.5 Finding 6: a follow-up draft counts over the committed copy only when this change's planner sessions or this session made it
   const sessions = [...new Set([...(me.reference ? [me.reference] : []), ...plannerRefs(find, target)])];
-  const r = await runStep({ad, repo: place.primary, name: names[0], step, apply, defaultRef: completionDefault(place.primary).ref, env, session: me.reference ?? null, sessions});
+  const common = {ad, repo: place.primary, name: names[0], defaultRef: completionDefault(place.primary).ref, env, session: me.reference ?? null, sessions};
+  const r = mode === '--run' ? await runAll({...common, judged, ...runOpts}) : await runStep({...common, step, apply});
   if (r.code) throw new Refusal(r.message);
   return {out: r.output, exit: r.exit ?? 0};
 }
@@ -1040,7 +1072,8 @@ function mainNow(argv, env) {
     if (!me.reference) throw new Refusal('no-session (stop): a card\'s parts belong to the session that made it; run this inside that session.');
     try { return {out: partOf(me.reference, n, action, env)}; } catch (e) { throw new Refusal(`no-part (stop): ${e.message}`); }
   }
-  const si = rest.indexOf('--step');
+  const si = ['--step', ...(action === 'change.complete' ? ['--run'] : []), ...(['change.complete', 'change.execute'].includes(action) ? ['--status'] : [])].map(f => rest.indexOf(f)).find(i => i >= 0) ?? -1;
+  if (si >= 0 && action === 'change.execute' && rest[si] === '--status') return execStatusCommand({action, rest, si, env});
   if (si >= 0) return stepCommand({action, rest, si, env});
   const ti = rest.indexOf('--tick');
   if (ti >= 0) return tickCommand({action, rest, ti, env});

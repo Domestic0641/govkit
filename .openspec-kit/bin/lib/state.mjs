@@ -13,8 +13,23 @@ export function latestSequence(ideaText, cat = catalogue()) {
   const seqs = ofKind(entriesOf(ideaText), 'sequence');
   if (!seqs.length) return null;
   const entry = seqs.reduce((a, b) => Number(numberOf(b)) > Number(numberOf(a)) ? b : a);
-  const body = entry.rest.join('\n');
-  return {entry, version: Number(numberOf(entry)), items: readItems(body, cat).items};
+  const read = e => readItems(e.rest.join('\n'), cat).items, byVersion = new Map(seqs.map(e => [Number(numberOf(e)), e]));
+  // Change fewer-mechanical-steps, decision 7: an item that says `As in version N, item M` takes item M's fields from version N (itself
+  // resolved the same way), and a field written beside the line replaces the inherited one. A missing version or item, or a loop, leaves
+  // the item with `unresolved` and its own fields only: nothing is guessed.
+  const cache = new Map(), items = (v, e) => cache.get(v) ?? (cache.set(v, read(e)), cache.get(v));
+  const resolve = (item, e, trail) => {
+    if (!item.inherits) return item;
+    const {version, item: n} = item.inherits, key = `${version}/${n}`, parentEntry = byVersion.get(version);
+    const unresolved = why => ({...item, unresolved: `${why} (as in version ${version}, item ${n})`});
+    if (trail.includes(key)) return unresolved('a loop of inherited items');
+    if (!parentEntry) return unresolved(`sequence version ${version} does not exist`);
+    const parent = items(version, parentEntry).find(i => i.number === n);
+    if (!parent) return unresolved(`item ${n} is not in sequence version ${version}`);
+    const base = resolve(parent, parentEntry, [...trail, key]);
+    return {...item, fields: {...base.fields, ...item.fields}, ...(base.unresolved ? {unresolved: base.unresolved} : {})};
+  };
+  return {entry, version: Number(numberOf(entry)), items: items(Number(numberOf(entry)), entry).map(i => resolve(i, entry, [`${Number(numberOf(entry))}/${i.number}`]))};
 }
 // G2: the adopted text does not fix the form of the origin entry's `item` value; the item number or its heading text (`<n>. <name>`) is accepted.
 export const itemMatches = (item, value) => { const v = String(value ?? '').trim(); return v === String(item.number) || v === `${item.number}. ${item.name}`; };
@@ -27,6 +42,10 @@ export function ledgerFacts(text) {
 
 // Item status. `changes`: [{name, state, completed, origin}] for every change that could name an item.
 export function itemStatus(idea, item, changes) {
+  const r = itemStatusOf(idea, item, changes);
+  return item.unresolved ? {...r, note: [r.note, `inherited fields unresolved: ${item.unresolved}`].filter(Boolean).join('; ')} : r;
+}
+function itemStatusOf(idea, item, changes) {
   const naming = changes.filter(c => c.origin && c.origin.idea === idea && itemMatches(item, c.origin.item)).map(c => ({name: c.name, state: c.state, completed: c.completed, reads: c.reads}));
   if ('dropped' in item.fields) return {status: 'dropped', changes: naming};   // the sequence entry's own `dropped:` line
   if (!naming.length) {

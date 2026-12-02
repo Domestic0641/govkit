@@ -140,6 +140,7 @@ if(a[0]==='--version'){console.log(d.version);process.exit(0)}
 if(a[0]==='list'){console.log(JSON.stringify(d.list));process.exit(0)}
 if(a[0]==='status'){const n=a[a.indexOf('--change')+1];const s=d.status[n]||(d.anyStatus?{changeName:n,schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{proposal:{outputPath:'proposal.md',resolvedOutputPath:process.cwd()+'/openspec/changes/'+n+'/proposal.md',existingOutputPaths:[]}}}:null);if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
 if(a[0]==='instructions'){const n=a[a.indexOf('--change')+1];const s=d.apply[n];if(!s){console.error('Change "'+n+'" not found');process.exit(1)}console.log(JSON.stringify(s));process.exit(0)}
+if(a[0]==='new'&&a[1]==='change'){const q='openspec/changes/'+a[2];fs.mkdirSync(q,{recursive:true});fs.writeFileSync(q+'/.openspec.yaml','schema: spec-driven\\ncreated: 2026-01-01\\n');process.exit(0)}
 if(d.passthrough){const r=require('child_process').spawnSync(d.passthrough,a,{stdio:'inherit'});process.exit(r.status??1)}
 process.exit(2);
 `);
@@ -653,7 +654,7 @@ if(a[0]==='show'){if(a[1]==='bad'){console.error('not found');process.exit(1)}co
   const place = join(repo, '.osgk-worktrees', 'fresh');
   expect(p, w.ok && w.created && w.path === place && G(repo, ['rev-parse', 'change/fresh']).trim() === observed && w.tip === observed, `worktree create: ${JSON.stringify(w)}`);
   expect(p, readFileSync(join(repo, '.git/info/exclude'), 'utf8').split('\n').filter(l => l === '/.osgk-worktrees/').length === 1 && G(repo, ['status', '--porcelain']) === status0, 'the exclude line is missing or git status changed');
-  expect(p, /next, inside the worktree: cd .* && openspec new change fresh/.test(CP.renderCreate(w, {ok: true, version: '1.14.1'})), 'create does not end with the call that makes the change folder');
+  expect(p, !/openspec new change/.test(CP.renderCreate(w, {ok: true, version: '1.14.1'})), 'create still prints the call that makes the change folder (decision 4: the command makes it)');
   w = CP.worktreeCreate(repo, 'fresh', {base: observed});
   expect(p, w.ok && !w.created && w.path === place && !w.excluded && CP.worktreeList(repo).filter(x => x.branch === 'change/fresh').length === 1, `a second call does not reuse: ${JSON.stringify(w)}`);
   w = CP.worktreeCreate(repo, 'mine', {idea: 'my-idea'});
@@ -709,6 +710,8 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   let msg = r.commit ? msgOf(s, r.commit) : '';
   expect(p, !r.error && r.exit === 0 && G(s.repo, ['rev-parse', 'ideas']).trim() === r.commit && /outcome: left at its intent\./.test(r.output), `end: ${r.error ?? r.output}`);
   expect(p, msg.startsWith('idea.intent → left at its intent: approve and leave for now\n\n') && msg.includes('Osgk-From: idea.intent\nOsgk-Route: left for now\nOsgk-Decided: approve-and-pursue-now=approve and leave for now\nOsgk-To: left at its intent\nOsgk-Target: idea/one\nOsgk-Session: planner sess-5-end\nOsgk-Writes: idea/intent\n'), `end: the message: ${msg}`);
+  // change fewer-mechanical-steps, decision 2: the output ends with the commit (full id, branch) and the paths Git shows for it
+  expect(p, r.commit && /^[0-9a-f]{40}$/.test(r.commit) && r.output.endsWith(`\ncommit: ${r.commit} on ideas\npaths: ${G(s.repo, ['show', '--no-renames', '--name-only', '--format=', r.commit]).trim().split('\n').join(', ')}`), `end: the route's commit lines: ${r.output.slice(-300)}`);
   const committed = G(s.repo, ['show', 'ideas:ideas/one/idea.md']);
   expect(p, committed.includes('route: left for now\n') && !committed.includes('route: pending') && readFileSync(join(s.repo, 'ideas/one/idea.md'), 'utf8') === committed, 'end: route: pending is not filled, or the draft differs from the commit');
   expect(p, G(s.repo, ['log', '--format=%H', 'ideas', '--']).trim().split('\n').length === 2 && G(s.repo, ['log', '--format=%H', 'main', '--']).trim().split('\n').length === 1, 'end: not exactly one commit on ideas');
@@ -716,6 +719,7 @@ await group(5, 'a route: one commit for each route kind, trailers, Osgk-Writes, 
   const tip = G(s.repo, ['rev-parse', 'ideas']).trim();
   r = route(s, 'left for now');
   expect(p, !r.error && r.commit === null && /^nothing committed: /m.test(r.output) && G(s.repo, ['rev-parse', 'ideas']).trim() === tip, `no draft: ${r.error ?? r.output}`);
+  expect(p, r.output.endsWith('\ncommit: none'), `no draft: the output ends with commit: none: ${r.output.slice(-200)}`);
   // next to a built action in the same context: pursue now, then the start of idea.research in the same call
   s = setup('next'); intent(s);
   r = route(s, 'pursue now');
@@ -1004,9 +1008,8 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   const write = s => {   // the agent's part of write-meaning: the worktree, the change folder, the origin entry, the became disposition
     const w = CP.worktreeCreate(s.repo, 'alpha', {idea: 'one'}), wt = w.path, F = join(wt, 'openspec/changes/alpha');
     mkdirSync(F, {recursive: true}); writeFileSync(join(F, 'proposal.md'), '# Proposal\n'); writeFileSync(join(F, 'design.md'), `# Design\n\n## Owner answers\n\nnone\n\n## Self-check\n${SELF_CHECK}\n`);
-    const o = rec(['--file', join(F, 'ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt});
-    const d = rec(['--file', join(s.repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'disposition', '--summary', 'became alpha', '--outcome', 'became', '--target', 'change alpha'], {env: s.env, cwd: s.repo});
-    return {wt, ok: w.ok && o.status === 0 && d.status === 0, err: `${o.err}${d.err}`.split('\n')[0]};
+    const d = CP.draftFirstRecords({repo: s.repo, wt, name: 'alpha', idea: 'one', item: 'none', approval: 'Approve the meaning', env: s.env});   // decision 4: the command drafts both records
+    return {wt, ok: w.ok && d.ok, err: d.failure ?? ''};
   };
   // from the primary checkout: commit 1 on change/alpha, commit 2 on ideas, the became target filled, the primary checkout unchanged
   let s = setup('main'); const before = primarySnap(s);
@@ -1300,6 +1303,7 @@ await group(9, 'one whole pass: idea.intent, idea.research, idea.propose-sequenc
 const a=process.argv.slice(2).join(' ');if(a==='list --specs --json'){console.log(JSON.stringify({specs:[]}));process.exit(0)}
 if(a==='list --json'){console.log(JSON.stringify({changes:[]}));process.exit(0)}
 if(a==='--version'){console.log('1.14.1');process.exit(0)}
+if(a.startsWith('new change ')){const fs=require('node:fs'),n=a.split(' ')[2];fs.mkdirSync('openspec/changes/'+n,{recursive:true});fs.writeFileSync('openspec/changes/'+n+'/.openspec.yaml','schema: spec-driven\\n');process.exit(0)}
 if(a.startsWith('status --change ')){console.log(JSON.stringify({schemaName:'spec-driven',isPlanningComplete:true,artifactPaths:{}}));process.exit(0)}process.exit(3);
 `); chmodSync(stub, 0o755);
   const ref = 'sess-9', env = {...labelled(join(TMP, 'g9-sessions'), ref, {mode: 'GOVERNED', target: 'idea one', action: 'idea.intent'}, dest), OSGK_OPENSPEC_CLI: stub};
@@ -1743,33 +1747,30 @@ await group(18, 'openspec-preflight: a wrong version refuses naming both; bootst
 });
 
 // Group 19: worktree create runs the bootstrap preflight before it prints `openspec new change <name>` (C4 task 1.2, G7).
-await group(19, 'worktree create: the bootstrap preflight decides whether the line that makes the change folder is printed', async () => {
+const CPW = (repo, name) => join(repo, '.osgk-worktrees', name);
+await group(19, 'worktree create: the bootstrap preflight decides whether the change folder is made', async () => {
   const p = [], repo = scratchRepo(join(TMP, 'g19-repo')), os = fakeOpenspec(join(TMP, 'g19-os'));
   let r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 0 && /openspec-preflight \(bootstrap\): ready/.test(r.out) && /next, inside the worktree: cd .* && openspec new change alpha/.test(r.out) && readFileSync(os.log, 'utf8').includes('list --json'), `ready: ${r.out} ${r.err}`);
+  expect(p, r.status === 0 && /openspec-preflight \(bootstrap\): ready/.test(r.out) && /made openspec\/changes\/alpha\/ with openspec new change alpha/.test(r.out) && !/next, inside the worktree/.test(r.out) && readFileSync(os.log, 'utf8').includes('list --json') && readFileSync(os.log, 'utf8').includes('new change alpha') && existsSync(join(CPW(repo, 'alpha'), 'openspec/changes/alpha/.openspec.yaml')), `ready: ${r.out} ${r.err}`);
   os.set({version: '1.15.0'});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'beta'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 1 && /preflight-failed \(stop\): openspec-preflight \(bootstrap\): OpenSpec 1\.15\.0 answered, and K is pinned to 1\.14\.1/.test(r.out) && !/openspec new change/.test(r.out), `wrong version: ${r.out} ${r.err}`);
+  expect(p, r.status === 1 && /preflight-failed \(stop\): openspec-preflight \(bootstrap\): OpenSpec 1\.15\.0 answered, and K is pinned to 1\.14\.1/.test(r.out) && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `wrong version: ${r.out} ${r.err}`);
   os.set({version: '1.14.1', fail: {list: 'Error: openspec/ is unreadable'}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'gamma'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
+  expect(p, r.status === 1 && r.out.includes('Error: openspec/ is unreadable') && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `list fails: ${r.out} ${r.err}`);
   // a reused worktree whose change folder exists: the ordinary preflight, no line that makes the folder (C6, run d-l1)
   os.set({version: '1.14.1', fail: {}, anyStatus: true});
   const wa = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
   mkdirSync(join(wa, 'openspec/changes/alpha'), {recursive: true}); writeFileSync(join(wa, 'openspec/changes/alpha/.openspec.yaml'), 'schema: spec-driven\n');
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
+  expect(p, r.status === 0 && /worktree reused/.test(r.out) && /openspec-preflight: ready · openspec 1\.14\.1 \(the change folder openspec\/changes\/alpha\/ exists/.test(r.out) && !/made openspec\/changes\/\S+ with openspec new change/.test(r.out), `reused with the change folder: ${r.out} ${r.err}`);
   // K3 D5, cases 1 and 2: --spec-impact none makes the printed step write the marker; without it the step is unchanged
   os.set({version: '1.14.1', fail: {}});
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'delta', '--spec-impact', 'none'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  const step = /next, inside the worktree: (.*)$/m.exec(r.out)?.[1] ?? '';
-  expect(p, r.status === 0 && /openspec new change delta && printf 'skip_specs: true\\n' >> openspec\/changes\/delta\/\.openspec\.yaml$/.test(step), `--spec-impact none: ${r.out} ${r.err}`);
-  const wd = nodeRun('bin/osgk.mjs', ['worktree', 'path', 'delta'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}}).out.trim();
-  mkdirSync(join(wd, 'openspec/changes/delta'), {recursive: true}); writeFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'schema: spec-driven\n');
-  const sh = spawnSync('bash', ['-c', step.replace(/^cd \S+ && openspec new change delta && /, '')], {cwd: wd, encoding: 'utf8'});
-  expect(p, sh.status === 0 && readFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'utf8') === 'schema: spec-driven\nskip_specs: true\n', `the marker line leaves skip_specs: true: ${sh.stderr}`);
+  const wd = CPW(repo, 'delta');
+  expect(p, r.status === 0 && /wrote skip_specs: true into \.openspec\.yaml/.test(r.out) && readFileSync(join(wd, 'openspec/changes/delta/.openspec.yaml'), 'utf8') === 'schema: spec-driven\ncreated: 2026-01-01\nskip_specs: true\n', `--spec-impact none: ${r.out} ${r.err}`);
   r = nodeRun('bin/osgk.mjs', ['worktree', 'create', 'epsilon'], {cwd: repo, env: {OSGK_OPENSPEC_CLI: os.bin}});
-  expect(p, r.status === 0 && /openspec new change epsilon$/m.test(r.out) && !/skip_specs/.test(r.out), `without the option: ${r.out} ${r.err}`);
+  expect(p, r.status === 0 && /made openspec\/changes\/epsilon\/ with openspec new change epsilon$/m.test(r.out) && !/wrote skip_specs: true into/.test(r.out) && !/skip_specs/.test(readFileSync(join(CPW(repo, 'epsilon'), 'openspec/changes/epsilon/.openspec.yaml'), 'utf8')), `without the option: ${r.out} ${r.err}`);
   return p;
 });
 
@@ -2149,7 +2150,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   for (const [what, ok] of [['the approval lines', o.includes(`\napproval: meaning approved at ${ap} (origin entry 1)\nauthority: Approve the meaning\nplan only: none\n`)],
     ['the preview tasks', /\nacceptance preview \(tasks\.md at [0-9a-f]{9}; it records nothing as acceptance\):\ntasks:\n- 1\.1 Do it · Proof: a check, done item 1\n- 1\.2 Show it · Proof: the owner looks\n/.test(o)],
     ['the owner items', o.includes('\nowner observes (1):\n- 1.2: done item 2 (done item 2)\n')], ['the group shape', o.includes('\ngroups (1):\n- 1. Result: 2 tasks\n')],
-    ['apart: the launch rule line, the executor start, then the relay instruction last (C5 D9; D16 item 1)', /\n\.\/osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds\nsession start --profile executor --target "change alpha" --action change\.execute --covered-by "plan passed at [0-9a-f]{40}"\nstarted: executor exec-26 [^\n]*\nyour turn ends: [^\n]*\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. Execution runs in the executor session started above\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
+    ['apart: the launch rule line, the executor start, then the relay instruction last (C5 D9; D16 item 1)', /\n\.\/osgk rule sessions\.launches sessions\.waiting sessions\.route-kinds\nsession start --profile executor --target "change alpha" --action change\.execute --covered-by "plan passed at [0-9a-f]{40}"\nstarted: executor exec-26 [^\n]*\nyour turn ends: [^\n]*\ncommit: [0-9a-f]{40} on change\/alpha\npaths: [^\n]*\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. Execution runs in the executor session started above\.$/.test(o)]]) expect(p, ok, `plan passed, ${what}: ${o.slice(-900)}`);
   // C5 D14: with no Execution direction the executor starts on the role's default (no named pair); a line of the section naming
   // the executor's pair starts it on that pair with --pair-source plan
   const named = a => [a[a.indexOf('--model') + 1], a[a.indexOf('--thinking') + 1], a[a.indexOf('--pair-source') + 1]].join(' ');
@@ -2165,7 +2166,7 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   // hold, with the owner's "plan only": the trailer names it; held until the owner starts it
   x = setup('hd', {planOnly: 'plan only, said 2026-11-21'}); draft(x, all()); r = go(x, 'hold');
   const m2 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
-  expect(p, r.commit && /\nOsgk-Authority: meaning approved at [0-9a-f]{40}: "Approve the meaning"; plan only: plan only, said 2026-11-21\n/.test(m2) && /\nacceptance preview /.test(r.output) && /\noutcome: held until the owner starts it\.\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. The change is held at the owner's 'plan only'\.$/.test(r.output), `hold: ${r.error ?? r.output?.slice(-500)} ${m2}`);
+  expect(p, r.commit && /\nOsgk-Authority: meaning approved at [0-9a-f]{40}: "Approve the meaning"; plan only: plan only, said 2026-11-21\n/.test(m2) && /\nacceptance preview /.test(r.output) && /\noutcome: held until the owner starts it\.\ncommit: [0-9a-f]{40} on change\/alpha\npaths: [^\n]*\nRelay the acceptance preview above to the owner as printed, with the tasks' independence notes, and end your reply with no question\. The change is held at the owner's 'plan only'\.$/.test(r.output), `hold: ${r.error ?? r.output?.slice(-500)} ${m2}`);
   // D16 item 2: the template's `Planning only:` line, and its old form `Planning-only exception:`
   for (const form of ['line', 'old']) {
     x = setup(`hd-${form}`, {planOnly: `the owner's "plan only" (${form})`, planForm: form}); draft(x, all()); r = go(x, 'hold');
@@ -2587,6 +2588,96 @@ await group(31, 'the hand-off: launched from the project\'s workspace, in place 
   // 11. a non-planner action does not hand off (research.execute runs in its worker): its own refusal, no launch
   x = mk(); r = (() => { try { return AC.start({action: 'research.execute', slug: 'two', cwd: c.repo, env: x.env, me: x.me, find: none, launch, owner: 'go', ownerMessageFile: msg}); } catch (e) { return {error: e.message}; } })();
   expect(p, calls.length === k10 && !/^handed on/.test(r.output ?? ''), `case 11, a non-planner action: ${r.error ?? r.output?.slice(0, 200)}`);
+  return p;
+});
+
+// Group 32 (change fewer-mechanical-steps, decision 4): worktree create makes the change folder and drafts the origin entry and the became disposition.
+const CAT = await imp('bin/lib/records.mjs');
+await group(32, 'worktree create --approval: the folder made, the two drafts parse and carry their fields, a second run reuses, without --approval nothing is drafted', async () => {
+  const p = [], os = fakeOpenspec(join(TMP, 'g32-os'));
+  const setup = n => {
+    const repo = scratchRepo(join(TMP, `g32-repo-${n}`)), ref = `sess-32-${n}`;
+    writeFileSync(join(repo, '.git/info/exclude'), '/ideas/\n/follow-ups/\n');
+    const rec = args => nodeRun('bin/record.mjs', ['write', ...args, '--source', 's', '--purpose', 'p', '--authority', 'none needed', '--json'], {inProc: true, cwd: repo});
+    rec(['--file', join(repo, 'ideas/one/idea.md'), '--record', 'idea', '--kind', 'intent', '--idea', 'one', '--action', 'idea.intent', '--route', 'pursue now', '--session', 's', '--base', 'abc1234', '--summary', 'the intent']);
+    rec(['--file', join(repo, 'ideas/one/ledger.md'), '--record', 'idea-ledger', '--kind', 'sequencing decision', '--idea', 'one', '--action', 'idea.propose-sequence', '--route', 'single change', '--session', 's', '--base', 'abc1234', '--summary', 'one change', '--decision', 'single change', '--of', 'none']);
+    commitOn(repo, 'ideas', {'ideas/one/idea.md': readFileSync(join(repo, 'ideas/one/idea.md'), 'utf8'), 'ideas/one/ledger.md': readFileSync(join(repo, 'ideas/one/ledger.md'), 'utf8')}, 'records');
+    const env = {...labelled(join(TMP, `g32-sessions-${n}`), ref, {mode: 'GOVERNED', target: 'idea one', action: 'change.propose'}, repo), OSGK_OPENSPEC_CLI: os.bin};
+    return {repo, env};
+  };
+  const create = (s, ...extra) => nodeRun('bin/osgk.mjs', ['worktree', 'create', 'alpha', '--idea', 'one', ...extra], {cwd: s.repo, env: s.env});
+  const entry = (file, kind) => { const t = readFileSync(file, 'utf8'); return CAT.parseRecord(t).entries.find(e => CAT.get(e, 'kind') === kind); };
+  let s = setup('a'); const ledger = join(s.repo, '.osgk-worktrees/alpha/openspec/changes/alpha/ledger.md'), ideaLedger = join(s.repo, 'ideas/one/ledger.md');
+  let r = create(s, '--item', 'none', '--approval', 'Approve the meaning', '--planning-only', 'plan only, said 2026-11-21', '--spec-impact', 'none');
+  expect(p, r.status === 0 && /origin entry: drafted in /.test(r.out) && /became disposition: drafted in /.test(r.out) && existsSync(join(s.repo, '.osgk-worktrees/alpha/openspec/changes/alpha/.openspec.yaml')), `create with --approval: ${r.out} ${r.err}`);
+  const o = existsSync(ledger) ? entry(ledger, 'origin') : null, d = entry(ideaLedger, 'disposition');
+  expect(p, o && CAT.get(o, 'idea') === 'one' && CAT.get(o, 'item') === 'none' && CAT.get(o, 'authority') === 'Approve the meaning' && /plan only, said 2026-11-21/.test(CAT.get(o, 'planning-only') ?? '') && /^## Idea$/m.test(readFileSync(ledger, 'utf8')) && /^## Roadmap item$/m.test(readFileSync(ledger, 'utf8')), `the origin entry: ${o ? JSON.stringify(o.header) : 'missing'}`);
+  expect(p, d && CAT.get(d, 'outcome') === 'became' && CAT.get(d, 'target') === 'change alpha' && CAT.get(d, 'idea') === 'one', `the became disposition: ${d ? JSON.stringify(d.header) : 'missing'}`);
+  os.set({anyStatus: true});   // a second run takes the ordinary preflight, the change folder existing
+  // a second run reuses: nothing made twice
+  const before = [readFileSync(ledger, 'utf8'), readFileSync(ideaLedger, 'utf8'), G(s.repo, ['rev-parse', 'change/alpha']).trim()].join('\n--\n'), calls = readFileSync(os.log, 'utf8').split('\n').filter(l => l.startsWith('new change')).length;
+  r = create(s, '--item', 'none', '--approval', 'Approve the meaning', '--planning-only', 'plan only, said 2026-11-21', '--spec-impact', 'none');
+  expect(p, r.status === 0 && /origin entry: exists/.test(r.out) && /became disposition: exists/.test(r.out) && [readFileSync(ledger, 'utf8'), readFileSync(ideaLedger, 'utf8'), G(s.repo, ['rev-parse', 'change/alpha']).trim()].join('\n--\n') === before && readFileSync(os.log, 'utf8').split('\n').filter(l => l.startsWith('new change')).length === calls, `a second run reuses: ${r.out} ${r.err}`);
+  // without --approval nothing is drafted and the two record-header calls are printed
+  s = setup('b'); r = create(s);
+  expect(p, r.status === 0 && !existsSync(join(s.repo, '.osgk-worktrees/alpha/openspec/changes/alpha/ledger.md')) && !/kind: disposition/.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')) && /--kind origin /.test(r.out) && /--kind disposition --outcome became --target "change alpha"/.test(r.out), `without --approval: ${r.out} ${r.err}`);
+  // a failing `openspec new change` makes no record and stops
+  s = setup('c'); os.set({fail: {new: 'Error: cannot make the change'}}); r = create(s, '--approval', 'Approve');
+  expect(p, r.status === 1 && /change-folder-failed \(stop\)/.test(r.out) && !existsSync(join(s.repo, '.osgk-worktrees/alpha/openspec/changes/alpha/ledger.md')), `a failing openspec new change: ${r.out} ${r.err}`);
+  os.set({fail: {}});
+  return p;
+});
+
+// Group 33 (change fewer-mechanical-steps, decision 5): apply-edits on a scratch folder.
+await group(33, 'apply-edits: an old text found once is replaced; twice or missing refuses and writes nothing; a second run changes nothing; --check writes nothing; the layouts are read', async () => {
+  const p = [], dir = join(TMP, 'g33'); mkdirSync(join(dir, 'openspec/changes/c1/drafts'), {recursive: true}); mkdirSync(join(dir, '.openspec-kit'), {recursive: true});
+  const FW = join(dir, '.openspec-kit/framework.md'), RM = join(dir, 'README.md'), DR = join(dir, 'openspec/changes/c1/drafts/framework-edits.md');
+  const run = (...a) => nodeRun('bin/apply-edits.mjs', ['c1', ...a], {cwd: dir});
+  const fw0 = 'alpha one.\nbeta two.\nrepeat x.\nrepeat x.\nrun the tool.\nline a\n\nline b\n  indented tool\n';
+  const rm0 = 'readme old.\n';
+  const reset = () => { writeFileSync(FW, fw0); writeFileSync(RM, rm0); };
+  const draft = body => writeFileSync(DR, `# Edits\n\n${body}`);
+  const snap = () => [readFileSync(FW, 'utf8'), readFileSync(RM, 'utf8')].join('\n--\n');
+  // a simple replacement, an (a)/(b) pair, a whole-backtick quote, a `>` empty line, a heading naming README.md
+  reset(); draft([
+    '## Edit 1 · helper `x`', '', 'Before (line 1):', '', '> alpha one.', '', 'After:', '', '> alpha ONE.', '',
+    '## Edit 2 · two forms', '', '(a) Before:', '', '> beta two.', '', 'After:', '', '> beta TWO.', '', '(b) Before:', '', '> `  indented tool`', '', 'After:', '', '> `  indented TOOL`', '',
+    '## Edit 3 · empty line', '', 'Before:', '', '> line a', '>', '> line b', '', 'After:', '', '> line a', '>', '> line a2', '>', '> line b', '',
+    '## Edit 4 · `README.md`, the file', '', 'Before:', '', '> readme old.', '', 'After:', '', '> readme new.', ''].join('\n'));
+  let r = run('--check'), before = snap();
+  expect(p, r.status === 0 && /would apply/.test(r.out) && snap() === before && /checked: nothing written/.test(r.out), `--check: ${r.out} ${r.err}`);
+  r = run();
+  expect(p, r.status === 0 && readFileSync(FW, 'utf8') === 'alpha ONE.\nbeta TWO.\nrepeat x.\nrepeat x.\nrun the tool.\nline a\n\nline a2\n\nline b\n  indented TOOL\n' && readFileSync(RM, 'utf8') === 'readme new.\n', `applied: ${r.out} ${r.err} ${snap()}`);
+  // a second run changes nothing and reports every edit already applied
+  before = snap(); r = run();
+  expect(p, r.status === 0 && snap() === before && (r.out.match(/: already applied in /g) ?? []).length === 5 && /nothing to write/.test(r.out), `second run: ${r.out} ${r.err}`);
+  // a pair whose new text contains its old text: applied once, then reported already applied
+  reset(); draft('## Edit 1 · contains\n\nBefore:\n\n> run the tool.\n\nAfter:\n\n> run the tool. Then stop.\n');
+  r = run(); const once = snap(); const r2 = run();
+  expect(p, r.status === 0 && /Then stop\./.test(readFileSync(FW, 'utf8')) && r2.status === 0 && /already applied/.test(r2.out) && snap() === once && (readFileSync(FW, 'utf8').match(/Then stop/g) ?? []).length === 1, `new contains old: ${r.out} ${r2.out} ${r2.err}`);
+  // an old text found twice, or not at all, refuses naming each edit and writes no file, even when another edit would pass
+  reset(); draft(['## Edit 1 · ok', '', 'Before:', '', '> alpha one.', '', 'After:', '', '> alpha ONE.', '', '## Edit 2 · twice', '', 'Before:', '', '> repeat x.', '', 'After:', '', '> y', '', '## Edit 3 · missing', '', 'Before:', '', '> not there', '', 'After:', '', '> z', '', '## Edit 4 · `README.md`', '', 'Before:', '', '> readme old.', '', 'After:', '', '> readme new.', ''].join('\n'));
+  before = snap(); r = run();
+  expect(p, r.status === 1 && /^edit-not-applied \(retry-safe\)/m.test(r.err) && /Edit 2 in \.openspec-kit\/framework\.md: the old text occurs 2 times/.test(r.err) && /Edit 3 in \.openspec-kit\/framework\.md: the old text is not in the file/.test(r.err) && snap() === before, `refusal: ${r.out} ${r.err}`);
+  // a section with no pair is listed and left alone; --file names the default file
+  const alt = join(dir, 'other.md'); writeFileSync(alt, 'only here.\n'); draft('## Edit 1 · note only\n\nnothing to replace.\n\n## Edit 2 · other\n\nBefore:\n\n> only here.\n\nAfter:\n\n> only there.\n');
+  before = snap(); r = run('--file', 'other.md');
+  expect(p, r.status === 0 && /Edit 1: no pair; left alone/.test(r.out) && readFileSync(alt, 'utf8') === 'only there.\n' && snap() === before, `--file and a section with no pair: ${r.out} ${r.err}`);
+  r = nodeRun('bin/apply-edits.mjs', [], {cwd: dir}); expect(p, r.status === 2, `no change name: ${r.status}`);
+  // a removal pair (Before marked "removed, with nothing in its place", no After): a whole line goes with its line break; missing refuses; a plain Before with no After still refuses
+  reset(); draft('## Edit 1 · remove\n\n(c) Before, one line (removed, with nothing in its place):\n\n> beta two.\n\n## Edit 2 · after\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha ONE.\n');
+  r = run(); expect(p, r.status === 0 && /Edit 1 \(c\): removed in/.test(r.out) && readFileSync(FW, 'utf8') === 'alpha ONE.\nrepeat x.\nrepeat x.\nrun the tool.\nline a\n\nline b\n  indented tool\n', `removal: ${r.out} ${r.err} ${readFileSync(FW, 'utf8')}`);
+  reset(); draft('## Edit 1 · remove\n\nBefore (removed, with nothing in its place):\n\n> not there\n\n## Edit 2 · ok\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha ONE.\n');
+  before = snap(); r = run(); expect(p, r.status === 1 && /^edit-not-applied \(retry-safe\)/m.test(r.err) && /Edit 1 in \.openspec-kit\/framework\.md: the old text is not in the file/.test(r.err) && snap() === before, `removal missing: ${r.out} ${r.err}`);
+  reset(); draft('## Edit 1 · plain\n\nBefore:\n\n> beta two.\n');
+  before = snap(); r = run(); expect(p, r.status === 1 && /no After follows the Before/.test(r.err) && snap() === before, `plain Before without After: ${r.out} ${r.err}`);
+  // a quote of several lines that are each one code span is read without the backticks
+  reset(); writeFileSync(FW, '  tool a  \n  tool b  \n'); draft('## Edit 1 · two code-span lines\n\nBefore:\n\n> `  tool a  `\n> `  tool b  `\n\nAfter:\n\n> `  tool A  `\n> `  tool B  `\n');
+  r = run(); expect(p, r.status === 0 && readFileSync(FW, 'utf8') === '  tool A  \n  tool B  \n', `two code-span lines: ${r.out} ${r.err} ${readFileSync(FW, 'utf8')}`);
+  // a later edit rewrites text an earlier edit inserted: the second run reports both already applied and writes nothing
+  reset(); draft('## Edit 1 · insert\n\nBefore:\n\n> alpha one.\n\nAfter:\n\n> alpha one.\n> inserted draft words.\n\n## Edit 2 · rewrite the insert\n\nBefore:\n\n> inserted draft words.\n\nAfter:\n\n> inserted final words.\n');
+  r = run(); const once2 = snap(); const r3 = run();
+  expect(p, r.status === 0 && /inserted final words\./.test(readFileSync(FW, 'utf8')) && !/draft words/.test(readFileSync(FW, 'utf8')) && r3.status === 0 && (r3.out.match(/: already applied in /g) ?? []).length === 2 && snap() === once2, `an edit rewrites an earlier edit's text: ${r.out} ${r3.out} ${r3.err}`);
   return p;
 });
 

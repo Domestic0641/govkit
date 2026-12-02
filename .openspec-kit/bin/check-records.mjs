@@ -1418,6 +1418,20 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
   return problems;
 });
 
+section(43, 'sequence versions: an item that says "As in version N, item M" takes that item\'s fields; a field beside it wins; a missing version or item is unresolved', () => {
+  const problems = [], ent = (v, items) => `---\n\n# ${v} · sequence\n\nversion: ${v}\nkind: sequence\nrecord: idea\nidea: x\naction: idea.propose-sequence\nroute: r\ndate: 2026-12-02\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc\nsummary: s\n\n## Roadmap objective\no\n\n## Evidence and constraints\ne\n\n## Simpler alternative considered\ns\n\n## Items\n${items}\n`;
+  const text = `# Idea\n\n${ent(1, '### 1. One\nresult: R1\nscope: S1\n\n### 2. Two\nresult: R2\nscope: S2\n')}\n${ent(2, '### 1. One\nAs in version 1, item 1.\n\n### 2. Two\nAs in version 1, item 2.\nscope: S2b\n')}\n${ent(3, '### 1. One\nAs in version 2, item 1.\nchange: c1\n\n### 2. Two\nAs in version 2, item 2; it comes before item 9.\n\n### 3. Three\nAs in version 7, item 3.\n\n### 4. Four\nAs in version 1, item 9.\n\n### 5. Five\nresult: as in version 1, item 1; and more\nscope: own\n')}`;
+  const seq = latestSequence(text, cat), it = n => seq.items.find(i => i.number === n);
+  if (seq.version !== 3) problems.push(`the latest version is ${seq.version}`);
+  if (it(1).fields.result !== 'R1' || it(1).fields.scope !== 'S1' || it(1).fields.change !== 'c1' || it(1).unresolved) problems.push(`a two-step inheritance: ${JSON.stringify(it(1))}`);
+  if (it(2).fields.result !== 'R2' || it(2).fields.scope !== 'S2b' || it(2).unresolved) problems.push(`trailing prose after a semicolon, and the field beside the line (via version 2's own field): ${JSON.stringify(it(2))}`);
+  if (!/version 7 does not exist/.test(it(3).unresolved ?? '') || Object.keys(it(3).fields).length) problems.push(`a missing version is unresolved: ${JSON.stringify(it(3))}`);
+  if (!/item 9 is not in sequence version 1/.test(it(4).unresolved ?? '')) problems.push(`a missing item is unresolved: ${JSON.stringify(it(4))}`);
+  if (it(5).unresolved || it(5).fields.result !== 'as in version 1, item 1; and more' || it(5).fields.scope !== 'own') problems.push(`a field value that starts "as in version" is left as written: ${JSON.stringify(it(5))}`);
+  const st = itemStatus('x', it(3), []);
+  if (st.status !== 'not started' || !/unresolved/.test(st.note ?? '')) problems.push(`the status of an unresolved item: ${JSON.stringify(st)}`);
+  return problems;
+});
 // ---- run
 const only = process.argv.filter(a => /^--section=\d+$/.test(a)).map(a => Number(a.slice(10)));
 let failed = 0;

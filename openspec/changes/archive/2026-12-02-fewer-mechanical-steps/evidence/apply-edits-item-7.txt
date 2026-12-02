@@ -1,0 +1,22 @@
+Edit 1: would apply in .openspec-kit/framework.md
+Edit 2 (a): would apply in .openspec-kit/framework.md
+Edit 2 (b): would apply in .openspec-kit/framework.md
+Edit 3: would apply in .openspec-kit/framework.md
+Edit 4: would apply in .openspec-kit/framework.md
+Edit 5: would apply in .openspec-kit/framework.md
+Edit 6: would apply in .openspec-kit/framework.md
+Edit 7: would apply in .openspec-kit/framework.md
+Edit 8 (a): would apply in .openspec-kit/framework.md
+Edit 8 (b): would apply in .openspec-kit/framework.md
+Edit 9 (a): would apply in .openspec-kit/framework.md
+Edit 9 (b): would apply in .openspec-kit/framework.md
+Edit 10: would apply in .openspec-kit/framework.md
+Edit 11: no pair; left alone
+Edit 12: would apply in .openspec-kit/templates/change/tasks.md
+Edit 13 (a): would apply in .openspec-kit/templates/change-ledger/origin.md
+Edit 13 (b): would apply in .openspec-kit/templates/change-ledger/origin.md
+Edit 13 (c): would remove in .openspec-kit/templates/change-ledger/origin.md
+Edit 14: would apply in .openspec-kit/templates/change-ledger/review-disposition.md
+checked: nothing written.
+exit 0
+?? openspec/changes/probe/
