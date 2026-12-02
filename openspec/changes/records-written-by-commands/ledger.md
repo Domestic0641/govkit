@@ -1267,3 +1267,107 @@ of: change › tasks v2; evidence entries 6–21
 
 ## Limitations
 The reviewer ran no checker; its pass claims rest on the evidence entries. It could not print roadmap.relationship and judged sequence v9 item 8 directly.
+
+---
+
+# 23 · review disposition · review.dispose / pending
+
+entry: 23
+kind: review disposition
+record: change-ledger
+change: records-written-by-commands
+action: review.dispose
+route: rework
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: review 22 lines 1–9; tasks v2, design, evidence 6–21, code at 4d5379010
+purpose: Dispose of the first delivery review's open lines
+authority: the Owner direction section of this entry
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: lines 4, 5, 6, 8 accepted as delivery rework; 1–3 carry no finding; 7, 9 rejected
+of: review 22 lines 1–9
+coverage: bounded
+reach: delivery
+round: 2
+
+## Lines
+### line 1 · review-delivery summary
+of: review 22 line 1
+- **Source**: review-delivery step (isolated reviewer).
+- **Assessment**: the step's summary; it says its open points are lines 5 to 7.
+- **Disposition**: rejected as a finding of its own: it carries none; lines 5–7 are disposed below.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### line 2 · documents-match-plan summary
+of: review 22 line 2
+- **Source**: documents-match-plan step.
+- **Assessment**: summary; open points are lines 4 and 8.
+- **Disposition**: rejected as a finding of its own; see lines 4 and 8.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### line 3 · outcome-evidenced summary
+of: review 22 line 3
+- **Source**: outcome-evidenced step.
+- **Assessment**: summary; done item 2 rests on the comparison at completion, as the plan says (task 8.3). Open point is line 9.
+- **Disposition**: rejected as a finding of its own; the done item 2 note is carried to change.complete's acceptance presentation.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### line 4 · header rule not consolidated
+of: review 22 line 4
+- **Source**: documents-match-plan step.
+- **Assessment**: verified: framework.md lines 3538, 3571, 3607 and 3659 still copy the header key list and cite the preamble; task 8.2 asked them to cite helper `record-header`. The preamble's label paragraph was left because task 8.2 also forbids running `agents-block.mjs write`, so editing the preamble would leave AGENTS.md's block stale: the plan's two instructions conflict there.
+- **Disposition**: narrowed: accepted for the four artifact descriptions (cite helper `record-header` for the key list); the preamble part is rejected, because the plan's own bar on regenerating the block prevents it and the repetition is harmless.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: .openspec-kit/framework.md (four artifact descriptions); within "Approve all".
+
+### line 5 · proof less than named for tasks 3.2 and 7.1
+of: review 22 line 5
+- **Source**: review-delivery step.
+- **Assessment**: verified from evidence entries 10 and 15: no delivery-gate case in check-session group 21; case (d) of 7.1 tests acceptedYes, not the completion worker's start in bin/session.mjs. Proof named by the plan may not be narrowed without the owner's words.
+- **Disposition**: accepted: add one delivery-gate case (step lines plus a finding line that repeats a step) and case (d) as written.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: bin/check-session.mjs, bin/check-complete.mjs; within "Approve all".
+
+### line 6 · review lines drafted from an inadmissible or flagged result
+of: review 22 line 6
+- **Source**: review-delivery step.
+- **Assessment**: verified at reviewer-dispatch.mjs:141: writeReviewLines runs whenever there are no format problems, even when the repository moved or a guarded-path flag is raised; pass lines carry no marker, so they could be committed as an isolated verdict. This touches done item 5 (isolated review holds).
+- **Disposition**: accepted: when `moved.length` or `flags.length`, write no review lines (print why); add one case.
+- **Class and reach**: fidelity (decision 2: the command copies a valid isolated verdict only); delivery; change.execute.
+- **Affected surfaces and authority**: bin/reviewer-dispatch.mjs, bin/check-session.mjs; within "Approve all".
+
+### line 7 · acceptance-invalidated not asked of the isolated reviewer
+of: review 22 line 7
+- **Source**: review-delivery step.
+- **Assessment**: verified that the packet does not ask for it; the plan (task 7.1) puts the property on the delivery review entry the in-context writer records. Before this change the planner judged "nothing accepted has changed" in context too, and a missing value fails safe (no carry, owner asked).
+- **Disposition**: rejected: no weakening against the approved plan; moving the judgment into the packet would be new scope beyond decision 9's realisation.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+### line 8 · evidence template still asks for drafted fields
+of: review 22 line 8
+- **Source**: documents-match-plan step.
+- **Assessment**: verified: templates/change-ledger/evidence.md has no written-by note on source, purpose, authority, summary or Path or commit, and its Path or commit guidance describes support files, not the drafted changed paths; the disposition `of:` placeholder is doubled in both review-disposition templates. Task 5.1 asks for the notes.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: templates/change-ledger/evidence.md, templates/change-ledger/review-disposition.md, templates/idea-ledger/review-disposition.md; within "Approve all".
+
+### line 9 · Number sections name tasks
+of: review 22 line 9
+- **Source**: outcome-evidenced step.
+- **Assessment**: verified; no code reads Number, committed entries are not rewritten, and the mapping (entry 19 for done item 5, the completion comparison for done item 2) is presented at acceptance.
+- **Disposition**: rejected: no current consequence; carried as a note to change.complete.
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none.
+
+## Owner direction
+none
+
+## Route
+rework, apart (executor on the plan's Executor pair): every accepted line (4 narrowed, 5, 6, 8) stays within the delivery and the approved plan. Coverage bounded; review.delivery rechecks in context. No live execution is running. No other open lines wait.
+
+## Limitations
+The card's open-items list classed lines 4 and 7 as owner feedback; both are the isolated reviewer's findings, disposed as such.
