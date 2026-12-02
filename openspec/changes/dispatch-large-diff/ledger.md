@@ -295,3 +295,53 @@ Timing overruns in the parallel set, as entry 5 records. These are timing notes,
 
 ## Verification
 pass
+
+---
+
+# 8 · review · review.delivery / pending
+
+entry: 8
+kind: review
+record: change-ledger
+change: dispatch-large-diff
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: 90ece5b9-c514-4e5e-bb62-89e602b6a21d
+source: the delivery f11933343..a1fc602db
+purpose: gate review of the delivery before completion
+authority: meaning approved: "Approve"
+base: f1ae600e30f7f1d0100a15980081bf47049ae452
+summary: Delivery passed at Verification rigor: two maxBuffer options and one focused check; done items 1–2 evidenced, 3 pending the owner.
+subject: implementation
+coverage: new
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 4–7
+
+## Coverage and rigor
+Coverage new: this is the first complete delivery. Rigor Verification: two option values on two git calls in one module, reversible, and directly proved by a focused check that was seen failing before the fix and passing after it.
+reviewed commit: a1fc602dbdb7207e7cc6de5e5dad96b98cf3317a
+baseline: f1193334357a082ecbaa9a2b4b3c90f4d8376e99
+
+## Isolation
+Not isolated: at Verification rigor, review.isolation gives no isolated review. This planner session executed the delivery (a simple change), so this review was not independent.
+
+## Lines
+
+### review-delivery · implementation against tasks and design
+of: entries 4–7
+- **Result**: pass at a1fc602db, against tasks 1.1–1.2 and design decisions 1–3. The diff of `dispatch.mjs` is exactly the two `maxBuffer: 1 << 28` options. The new group-20 case uses a temporary repository under the checker's `root`, which is inside TMP and cleaned up there. No spec delta, which matches "Specification impact: none". No large test.
+
+### documents-match-plan · documentation
+of: change › tasks v1
+- **Result**: pass at a1fc602db. The plan says no document changes, and none were delivered.
+
+### outcome-evidenced · done items
+of: idea › intent v1, entries 5–7
+- **Result**: pass at a1fc602db.
+  - Done items 1 and 2: entry 5 shows the check fails with `records-unwritten` before the fix and passes after it, with a byte-identical diff over 1 MiB. `--changed` also passed.
+  - Done item 3: the owner observes it after the merge (entry 6), pending.
+  - Nothing was overbuilt. The timing overruns in entry 5 are notes, not failures.
