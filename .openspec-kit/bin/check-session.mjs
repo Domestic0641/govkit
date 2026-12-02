@@ -1264,7 +1264,7 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   let n = 0;
   // a dispatch started and left waiting: the reviewer is running, so the start's call ends with "waiting"
   const begin = (o = {}, R = RDm) => {
-    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k});
+    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k, ...(o.repo ?? {})});
     const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PI_CODING_AGENT_SESSION_DIR: join(root, 'sessions'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
       OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '100', OSGK_DISPATCH_GRACE_MS: '3000', OSGK_DISPATCH_STALL_MS: '2000', OSGK_DISPATCH_TIMEOUT_MS: '600000', ...o.env});
     mkdirSync(env.TMPDIR, {recursive: true}); env.DISPATCH_RESULT = join(DPm.dispatchDir(k, env), 'result.md');
@@ -1325,6 +1325,11 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
     // a format problem (a step without a line): nothing is written
     t = run(STEPS.slice(1).map((s, i) => `${i + 1}. ${tok('pass', s)} ok.`));
     expect(p, t.q.result === 'collected' && !/^### /m.test(t.led) && !/review lines written/.test(text(t.q)) && /format problems:/.test(text(t.q)), `a format problem wrote lines: ${text(t.q).slice(-300)}`);
+    // the delivery gate: its three steps, one line each, and a finding line that repeats a step, written as sections (task 3.2)
+    { const DS = ['review-delivery', 'documents-match-plan', 'outcome-evidenced'], y = begin({repo: {delivery: {}}});
+      y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${DS.map((s, i) => `${i + 1}. ${tok('pass', s)} read against the plan.`).join('\n')}\n4. documents-match-plan · open the header rule is copied.\n${DPm.END}`)});
+      const q = y.poll(), led = ledger(y), heads = [...led.matchAll(/^### (\S+) /gm)].map(m => m[1]);
+      expect(p, q.result === 'collected' && heads.length === 4 && DS.every(s => heads.includes(s)) && heads.filter(h => h === 'documents-match-plan').length === 2 && /\nresult: open\n/.test(led.slice(led.lastIndexOf('\nentry: '))), `the delivery gate lines: ${heads} ${text(q).slice(-300)}`); }
     // a section already in ## Lines is never overwritten
     const y = begin(); { const f = join(y.c.F, 'ledger.md'); writeFileSync(f, ledger(y).replace('\n## Isolation\n', '\n## Lines\n### objective-sound · the agent wrote this\nof: entry 1\n- **Result**: pass\n\n## Isolation\n')); }
     y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${STEPS.map((s, i) => `${i + 1}. ${tok('pass', s)} the agent wrote this.`).join('\n')}\n${DPm.END}`)}); y.poll();
@@ -1358,7 +1363,8 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
     ['the index', 'index', c => { writeFileSync(join(c.wt, 'new.txt'), 'x'); G2(c, 'add', 'new.txt'); }], ['status', 'status', c => writeFileSync(join(c.wt, 'stray.txt'), 'x')],
     ['the worktree list', 'worktrees', c => G2(c, 'worktree', 'add', '-q', '--detach', join(c.repo, '..', 'extra'))], ['local config', 'config', c => G2(c, 'config', '--local', 'osgk.x', '1')]]) {
     x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
-    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
+    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`);
+    expect(p, !/^### /m.test(readFileSync(join(x.c.F, 'ledger.md'), 'utf8')) && /^review lines not written: /m.test(text(r)), `${what}: review lines were drafted from an inadmissible result`); }
   // 5. technical failures, each with its class
   for (const [what, t, re] of [['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
     x = begin(); x.h.set('rv', {status: 'idle', text: t});
@@ -1374,6 +1380,7 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   // 7. a tool call naming ~/.config/: flagged
   x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`, full: `tool read ~/.config/paseo/config.json\ntool read ${join(root, 'home')}/.cache/paseo-windows/x\n`}); r = x.poll();
   expect(p, r.result === 'collected' && /guarded-path flag: ~\/\.config\/ in: tool read ~\/\.config\/paseo\/config\.json/.test(text(r)) && /guarded-path flag: .*\/\.cache\/paseo-windows\//.test(text(r)) && /^flagged: the reviewer read a guarded path/m.test(text(r)), `the guarded path: ${text(r).slice(-700)}`);
+  expect(p, !/^### /m.test(readFileSync(join(x.c.F, 'ledger.md'), 'utf8')) && /^review lines not written: /m.test(text(r)), 'review lines were drafted from a flagged result');
   // 8. a copy that closes before it saves fails the order case
   const copy = join(root, 'kcopy'); cpSync(K, copy, {recursive: true, filter: src => !/\/(vendor|reference|node_modules|\.git)(\/|$)/.test(src)});
   const f = join(copy, 'bin/reviewer-dispatch.mjs'), src = readFileSync(f, 'utf8'), sv = src.slice(src.indexOf('  // <save>'), src.indexOf('  // </save>') + '  // </save>\n'.length), cs = src.slice(src.indexOf('  // <close>'), src.indexOf('  // </close>') + '  // </close>\n'.length);

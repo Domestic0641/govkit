@@ -1910,6 +1910,14 @@ await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 te
   D9.accept(fx);
   const sc2 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
   expect(p, !(sc2.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start after the yes: ${JSON.stringify((sc2.problems ?? []).map(x => x.code))}`);
+  // task 7.1 case (d), as the task writes it: after a correction and a passing review of a new delivery (acceptance-invalidated: none), the carry
+  // is made and the completion worker's start (bin/session.mjs) is admitted for that delivery
+  { const CS = await kmod('bin/lib/complete-steps.mjs'), D2 = 'c'.repeat(40), L = join(fx.wt, `openspec/changes/${fx.name}/ledger.md`);
+    appendFileSync(L, `\n---\n\n${hd(5, 'review disposition', 'review.dispose', 'rework', 'of: review 3\noutcome: accepted\n').replace('NAME', fx.name)}\n## Lines\n`);
+    appendFileSync(L, PASSED(fx.name, 6, D2).replace('result: pass\nof: 2\n', 'result: pass\nof: 2\nacceptance-invalidated: none\n'));
+    const before = !CS.acceptedYes(fx.wt, fx.name, D2), c = CS.carryAcceptance({wt: fx.wt, name: fx.name, delivery: D2});
+    const sc3 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+    expect(p, before && c && c.carried === 7 && CS.acceptedYes(fx.wt, fx.name, D2) && !(sc3.problems ?? []).some(x => x.code === 'no-acceptance'), `carry (d): the worker start after the carry: ${JSON.stringify(c)} ${JSON.stringify((sc3.problems ?? []).map(x => x.code))}`); }
   // Finding 7: a worker labelled for another action or change is refused --step
   const Wx = D9.session(fx, 'worker'); { const sf = Wx.env.PI_SESSION_FILE, t = readFileSync(sf, 'utf8'); writeFileSync(sf, t.replace(/"action":"change\.complete"/g, '"action":"execute.worker"')); }
   r = await d9.step(AC, fx, Wx, 'ready-to-archive');

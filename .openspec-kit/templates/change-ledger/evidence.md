@@ -9,11 +9,11 @@ action: <the action that wrote it>
 route: <the route it left by>
 date: <yyyy-mm-dd>
 session: <session id: the session that carried the task out, the supervisor's or a worker's>
-source: <what the action read or worked on>
-purpose: <what it set out to do, and why>
-authority: <the owner's words it rests on, or none needed>
+source: <what the action read or worked on (record-header writes it for a task)>
+purpose: <what it set out to do, and why (record-header writes it for a task)>
+authority: <the owner's words it rests on, or none needed (record-header writes it for a task)>
 base: <commit observed at entry>
-summary: <the result, in one line>
+summary: <the result, in one line (record-header writes it for a task)>
 task: <the task's number in the tasks entry, unchanged from its first record through review, acceptance, completion and archive; none for the entry of the tests run before the delivery commit>
 outcome: <done | partly done | blocked>
 
@@ -30,7 +30,7 @@ A partly done or blocked outcome states what remains or what was tried and what 
 
 ## Path or commit
 Optional: left out means none.
-Support files kept beside this entry in the change folder's `evidence/`: each named here with what it shows, or none.
+(record-header writes the changed paths) Support files in the change's `evidence/` with what each shows, or none.
 
 ## Limitation
 Optional: left out means none.

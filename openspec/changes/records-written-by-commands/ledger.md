@@ -1182,7 +1182,7 @@ of: change › tasks v2; evidence entries 6–21
 - **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
 - **Result**: open: I compared the framework.md cards, the helper `record-header`, the templates, `docs/card-weight.md` and `trace/table/actions.md` against design decision 8, design § Documentation and tasks 5.1 and 8.2. Most of it holds. The cards say what the commands now write (change.write, review.delivery, change.complete, change.execute, execute.worker and review.dispose). The one-line `clean:` self-check form is in the intent, sequence and sequencing-decision templates and in the change.propose step. The quotations in the trace table were brought into line. The card-weight limits were raised with the sentence task 8.2 asks for, inside a governed change the owner approved ("Approve all"), and the table rows match. The open points are lines 4 and 8.
 
-### outcome-evidenced · line 3: I read evidence entry 19 against the intent's done items 2 and 5 and against sequence v9, 
+### outcome-evidenced · line 3: I read evidence entry 19 against the intent's done items 2 and 5 and against sequence v9,
 of: change › tasks v2; evidence entries 6–21
 - **Step and product**: outcome-evidenced, delivery at 4d5379010 (isolated reviewer 94da021b)
 - **Reference**: tasks v2, design decisions 1–10, intent done items 2 and 5
@@ -1371,3 +1371,208 @@ rework, apart (executor on the plan's Executor pair): every accepted line (4 nar
 
 ## Limitations
 The card's open-items list classed lines 4 and 7 as owner feedback; both are the isolated reviewer's findings, disposed as such.
+
+---
+
+# 24 · evidence · change.execute / tasks done
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 9297e6aa-89db-4a1b-8420-e3a6ad1e46be
+source: entry 23 review 22 line 4; delivery at 079c307ea
+purpose: Apply the routed delivery line 4 (rework)
+authority: Approve all (origin entry 1); disposition entry 23
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 8.2 reworked: the four artifact descriptions cite helper record-header
+task: 8.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The four artifact descriptions of intent, research, sequence and change ledger in framework.md now cite helper `record-header` for the key list, not the preamble's copy of it.
+
+## Command or observation
+`python` replace of the four copies at framework.md lines 3538, 3571, 3607, 3659 (four matches); `node .openspec-kit/bin/check-all.mjs framework records` passes.
+
+## Result
+passed. The preamble topic's label paragraph is knowingly left as it is: task 8.2 bars `agents-block.mjs write`, so editing the preamble would leave AGENTS.md's block stale (disposition entry 23, line 4, narrowed).
+
+## Path or commit
+.openspec-kit/framework.md
+
+## Limitation
+none
+
+## Verification
+pass: framework and records checkers re-run with no failure; the card sizes are unchanged within their limits.
+
+---
+
+# 25 · evidence · change.execute / tasks done
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 9297e6aa-89db-4a1b-8420-e3a6ad1e46be
+source: entry 23 review 22 line 5 and entry 23 review 22 line 6; delivery at 079c307ea
+purpose: Apply the routed delivery line 6 (rework)
+authority: Approve all (origin entry 1); disposition entry 23
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 3.2 reworked: no review lines are drafted from an inadmissible or flagged result; delivery-gate case added
+task: 3.2
+outcome: done
+
+## Number
+none
+
+## Claim
+reviewer-dispatch collect writes no review lines when the repository moved or a guarded path was read, and says so; check-session group 21 now also covers the delivery gate (three steps and a finding line repeating a step), as task 3.2 names.
+
+## Command or observation
+`node .openspec-kit/bin/check-session.mjs 21`: 0 problems, with the moved cases (six moves) and the guarded-path case each asserting no `###` section and a `review lines not written` line, and the new delivery-gate case asserting four sections, two for documents-match-plan, and result open.
+
+## Result
+passed
+
+## Path or commit
+.openspec-kit/bin/reviewer-dispatch.mjs, .openspec-kit/bin/check-session.mjs
+
+## Limitation
+Group 21 was already over its 90 s budget before this change (disposition entry 23 and the review, line 5); the added cases are small.
+
+## Verification
+pass: check-session 21 passes after the edit.
+
+---
+
+# 26 · evidence · change.execute / tasks done
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 9297e6aa-89db-4a1b-8420-e3a6ad1e46be
+source: entry 23 review 22 line 5; delivery at 079c307ea
+purpose: Apply the routed delivery line 5 (rework)
+authority: Approve all (origin entry 1); disposition entry 23
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 7.1 reworked: case (d) written as the task names it
+task: 7.1
+outcome: done
+
+## Number
+none
+
+## Claim
+Proof (d): after the carry, the completion worker's start (SE.startChecks, bin/session.mjs) is admitted for the carried delivery, shown in check-complete group 24's fixture, not only acceptedYes.
+
+## Command or observation
+`node .openspec-kit/bin/check-complete.mjs`: 27 groups, 0 problems; the new case appends a rework disposition and a passing review naming a new delivery with acceptance-invalidated: none, carries (entry 7 written), then starts the worker check with no `no-acceptance` problem.
+
+## Result
+passed
+
+## Path or commit
+.openspec-kit/bin/check-complete.mjs
+
+## Limitation
+none
+
+## Verification
+pass: check-complete runs whole with no failure.
+
+---
+
+# 27 · evidence · change.execute / tasks done
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 9297e6aa-89db-4a1b-8420-e3a6ad1e46be
+source: entry 23 review 22 line 8; delivery at 079c307ea
+purpose: Apply the routed delivery line 8 (rework)
+authority: Approve all (origin entry 1); disposition entry 23
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 5.1 reworked: the evidence template marks the command-written fields
+task: 5.1
+outcome: done
+
+## Number
+none
+
+## Claim
+templates/change-ledger/evidence.md marks source, purpose, authority and summary as written by record-header for a task, and describes Path or commit as the changed paths the command writes plus support files; the disposition templates' `of:` placeholder no longer says written by record-header twice.
+
+## Command or observation
+`node .openspec-kit/bin/render.mjs --sizes`: every row ok (the template text was shortened to stay within the reference small change's limit, with no limit raised); `check-all.mjs framework records` passes.
+
+## Result
+passed
+
+## Path or commit
+.openspec-kit/templates/change-ledger/evidence.md, .openspec-kit/templates/change-ledger/review-disposition.md, .openspec-kit/templates/idea-ledger/review-disposition.md
+
+## Limitation
+none
+
+## Verification
+pass: sizes and checkers re-run with no failure.
+
+---
+
+# 28 · evidence · change.execute / tasks done
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 9297e6aa-89db-4a1b-8420-e3a6ad1e46be
+source: the tests run for the delivery rework before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: tests run before the delivery commit: changed-files run passes after the rework
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The rework of disposition entry 23 (lines 4, 5, 6, 8) passes the tests that cover it, on the staged delivery.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` (all changed-file groups), after `check-session.mjs 21`, `check-complete.mjs` (27 groups) and `check-all.mjs framework records` each passed alone.
+
+## Result
+passed: actions, complete, execute, framework, interface, measure, records, server, session and trace all ok, no failure. Over budget: session:21 102.6 s (budget 90 s; it was already over before the rework, and the case added is small), records:42 7.3 s, session:20 5.9 s. No limit in check-limits.json was raised; the reference small change's byte limit was met by shortening the template text, with no card-weight limit raised.
+
+## Path or commit
+none
+
+## Limitation
+The project's full pre-integration check is not run here; change.complete runs it.
+
+## Verification
+pass: the changed-files run has no failure.

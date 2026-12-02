@@ -138,9 +138,10 @@ function collect({name, wt, env, close, data, rec, log, reply = null, end}) {
   if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
   const problems = DP.validate(x.text, rec.steps ?? []);
   const wrote = DP.writeIsolationFacts({wt, name, lines: [`dispatch reasons: ${rec.reasons?.length ? rec.reasons.join('; ') : 'none'}`, `selection source: ${rec.selectionSource ?? 'unknown'}`, 'selected and requested pair: ' + (rec.pair ?? 'unknown'), `reported pair: ${reported}`, `validation: ${problems.length ? `format problems: ${problems.join('; ')}` : 'every line names a step, and every step has a line'}`]});
-  const rl = problems.length ? null : DP.writeReviewLines({wt, name, text: x.text, steps: rec.steps ?? []});
+  const rl = problems.length || moved.length || flags.length ? null : DP.writeReviewLines({wt, name, text: x.text, steps: rec.steps ?? []});
   const lines = [...(wrote ? [] : ['isolation facts not written: the drafted review entry has no Isolation section; record them by hand from the dispatch record']), `result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
     moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
+    ...(!problems.length && (moved.length || flags.length) ? ['review lines not written: the result is inadmissible or flagged, so no line is drafted from it as an isolated verdict'] : []),
     ...(rl ? [`review lines written: ${rl.pass} pass, ${rl.corrected} corrected, ${rl.open} open; complete each open and corrected line`] : []),
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
     ...flagLines, ...flagDecision, closeLine];
