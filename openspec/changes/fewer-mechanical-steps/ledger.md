@@ -852,3 +852,37 @@ execution stopped at 63737079d (execution-stop at entry 17); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 18 · review · change.propose / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.propose
+route: meaning written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: disposition entry 17; design.md; card-weight.md
+purpose: apply the owner's card-weight choice to the meaning
+authority: owner, 2026-12-02: "A"
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: owner chose to raise the four card-weight limits; design files and state, Owner answers and Self-check updated
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: corrected
+
+## Coverage and rigor
+Bounded, Verification: one owner choice (raise the four card-weight limits) written into the design's files and state, Owner answers and Self-check; the proposal and the rest of the design unchanged.
+reviewed commit: 92007a628 plus this route's uncommitted design.md edit
+
+## Isolation
+none
+
+## Lines
+### incoming · Blocker
+of: Blocker
+- **Result**: applied: the owner chose option (a), "A". design.md's files and state now name `.openspec-kit/docs/card-weight.md` with the four raised limits (change.write 78,000, change.complete 91,000, reference small change designed 485,000, in full 662,000) and `.openspec-kit/trace/table/`; the Owner answers gain the line with the owner's words; the Self-check names the correction. The trace-row task is change.write's, as disposition entry 17 routes it.
