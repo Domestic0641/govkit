@@ -251,3 +251,13 @@ Before:
 After:
 
 > or with `commit: none`; only a line asking you to relay the acceptance preview comes after them. Read them there
+
+## Edit 21 · helper `apply-edits`, "All or nothing." (decision 5; disposition entry 48)
+
+Before:
+
+> A pair whose new text occurs exactly once in its file, and whose old text occurs nowhere outside that new text, is reported as already applied, so a second run changes nothing.
+
+After:
+
+> A pair whose new text occurs exactly once in its file, and whose old text occurs nowhere outside that new text, is reported as already applied, so a second run changes nothing; the new text may also be in the form the draft's later edits of the same file give it.

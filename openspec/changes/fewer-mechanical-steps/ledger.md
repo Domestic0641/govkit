@@ -2360,3 +2360,62 @@ execution stopped at 7992046c8 (execution-stop at entry 48); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 49 · review · change.write / pending
+
+entry: 49
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.write
+route: plan written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: disposition 48; tasks; drafts
+purpose: plan the second delivery-review corrections
+authority: owner, 2026-12-02: "A, and yes to the follow up's" (disposition 48; approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: group 10 (tasks 10.1–10.2) and draft Edit 21 added for disposition 48; no ticked task touched
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+
+## Coverage and rigor
+Bounded (disposition entry 48), Verification: two fidelity lines, each a new task in group 10; draft Edit 21 added; no ticked task, proposal or design meaning changed (the start wrote the owner's direction into the Execution direction). reviewed commit: 5db1503e6
+
+## Isolation
+none (a self-check of change.write).
+
+## Lines
+### plan-documentation · Edit 21
+of: change › drafts
+- **Result**: pass at 5db1503e6, against disposition 48 line 2: Edit 21's old text occurs once in framework.md; a temporary apply reports Edits 1–20 already applied and Edit 21 applied, and render --sizes shows every card within its limit (change.write 77,071 of 78,000); framework.md restored. The helper text has no row in `trace/table/` (it holds actions, rules, topics and facts only), so the realization's "trace row as the trace README asks" needs none; task 10.2 says so.
+
+### write-plan · group 10
+of: change › tasks v6
+- **Result**: pass at 5db1503e6, against disposition 48: 10.1 carries line 1's realization (`now` option, one-fixture fake-clock (f2) case, no budget raise) with the replaced proof the disposition names; 10.2 applies Edit 21 with check-framework, agents-block check and one check-all --changed; `openspec validate` passes.
+
+### review-plan-fidelity · the whole plan
+of: change › tasks v6; change › drafts
+- **Result**: pass at 5db1503e6, against the list "A sound plan": coherent with groups 1–9; done items unchanged in their proofs; each new task is bounded with its proof and its dependency.
+
+### meaning-still-holds · yes
+of: change › proposal and design (43371e874)
+- **Result**: pass at 5db1503e6: both lines restore decisions 1 and 5 under approval 43371e874 and the owner's "A".
+
+### Incoming · group 28 over its budget
+of: review 47 line 2; disposition 48
+- **Result**: applied as task 10.1.
+
+### Incoming · apply-edits help text
+of: review 47 line 3; disposition 48
+- **Result**: applied as draft Edit 21 and task 10.2.
+
+### incoming · Blocker · task 5.2, apply-edits on item 7's real draft
+of: blocker 24; disposition 28
+- **Result**: applied earlier and still holds: task 5.3 and Edit 18 (entry 29) carried it, and tasks 5.2, 5.3 and 8.7 are ticked with evidence entries 31–33; this round changes neither.

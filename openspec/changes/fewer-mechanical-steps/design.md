@@ -26,6 +26,8 @@ Specification impact: none
 
 ## Execution direction
 
+The owner (change ledger entry 48): Owner, 2026-12-02, at the round-limit stop: "A, and yes to the follow up's" — option A: one more round that replaces the slow (f2) test with a fake-clock case without raising the budget, and corrects the apply-edits help text.
+
 The owner (change ledger entry 3): On line 3, in this session (2026-12-02): "I mean I think the completion we want to align with some of the research from the coding standards and coding standards, coding and testing standards. And the best practice in DAGS to ETL. And I think running really long tests within the change loop I think is a mistake. So I don't know what to do with that, but I think. There's a real problem here with the time that the completion takes. Ideally, we could complete the tests within a reasonable time frame. Please proceed with disposing the other findings. recording any follow-ups."
 
 The owner, at the request to start item 9 (2026-12-02): planning on Opus medium, plan review on Fable low, execution on Sonnet medium, change review on Opus medium; and at the meaning approval: "it's better to use a more powerful model with review than for writing the plan [...] Just make a note for yourself to use a different reviewer for change review." Planning (this change's planner session and `change.write`) runs on `claude-bridge/claude-opus-5-5` medium; the isolated plan review on `claude-bridge/claude-fable-5-2` low; execution, and any worker the executor starts, on `claude-bridge/claude-sonnet-5-5` medium; the delivery review on `claude-bridge/claude-opus-5-5` medium.
