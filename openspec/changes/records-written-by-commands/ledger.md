@@ -26,3 +26,136 @@ planning-only: none
 
 ## Roadmap item
 Item 8, "Records written by commands", of sequence version 9 at `ideas` commit 123243533. Inherited: the intent's limits (no change to an action boundary, an owner stop or review isolation; a saving that lowers quality does not ship); done items 2 and 5; the three format changes approved by the owner (2026-12-01, "2. yes"); entry 16 item 21 checked at this item's start. Depends on item 7 (delivered, archived 2026-12-02). Predecessor evidence: research entries 24 and 25 on main at c37ca2252. Sequence review state: written at idea.propose-sequence with the owner's approval; no separate sequence review recorded.
+
+---
+
+# 2 · review · review.planning / pending
+
+entry: 2
+kind: review
+record: change-ledger
+change: records-written-by-commands
+action: review.planning
+route: findings
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: the chain at plan commit 5da41e519
+purpose: Independent review of the plan before execution
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: isolated plan review: 13 open lines, 1 pass
+subject: specs and tasks
+coverage: new
+rigor: Deep
+result: open
+execution-approved: yes
+of: change › tasks v1
+
+## Coverage and rigor
+Coverage new: first review, no baseline. Rigor Deep: the change rewrites how many record kinds are written and read across the kit's commands and templates, with archived-record compatibility and owner-stop preservation at risk; it is reversible by revert and proven by check cases.
+reviewed commit: 5da41e51938571180d617c7ebf471cf04125fa8e
+baseline: 5da41e51938571180d617c7ebf471cf04125fa8e
+
+## Isolation
+Isolated by review.isolation (first plan review at Deep rigor).
+dispatch reasons: the first plan review of the change, at rigor Deep
+selection source: owner-named pair, the Review pair line of the design's Execution direction
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: every line names a step, and every step has a line
+
+## Lines
+### objective-sound · line 1
+of: change › tasks v1, design at 591042dec
+- **Step and product**: objective-sound, at 5da41e519
+- **Reference**: as the line names
+- **Result**: pass: the objective, boundaries and constraints of the `action-framework` idea are unique. I checked them against the summaries of coding-and-testing-standards, domain-packs, guard-bulk-rewrite-commands, release-and-upgrade, unit-guard-scope and model-and-context, and against `openspec/changes` (this change is the only active folder in this checkout). No aligned proposed idea is open (packet part 6). Done items 1–8 and success measures 1–2 are observable claims, each with an observer. The plan rests on intent v3, the latest intent entry, through sequence v9 item 8. Limitation: active change `kit-upgrade-and-release-bundle`, which the design names, is not in this checkout, so its overlap (framework.md sections only) was not checked.
+
+### research-settled · line 2
+of: change › tasks v1, design at 591042dec
+- **Step and product**: research-settled, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: one decision-critical measure has no unit, source or derivation. Item 8's quality guard and the sequence's revision trigger ("review findings rising") depend on comparing "review rounds, findings and agent-written record size". The design says `osgk measure` will produce this comparison. Evidence: `.openspec-kit/bin/lib/measure.mjs` counts sessions, tokens, cost, owner messages and approval stops. It has no counter for review rounds, open lines, findings or record size. Sequence item 9 is the item that adds "review rounds and open lines" to `osgk measure`. Research entry 24's sizing method is not cited as the method to use. Once commands write text into records, "agent-written" also needs a definition. Confidence: high that `osgk measure` cannot produce these today; medium on how material this is. Smallest remedy: in the design's Execution direction or task 8.3, name how each comparison figure is computed (for example, research entry 24's method for agent-written bytes, minus command-drafted sections; open and corrected lines counted from the review entries; rounds counted from the dispositions), where it comes from and what counts. Affected: design Execution direction, task 8.3, done item 2. Everything else passed: intent questions 1–5 are answered (entries 5–9), questions 6–7 are deferred with reopen conditions the plan does not depend on, and item 8's open question was settled at the stop ("Approve all"). The plan and research hold no experiment, so the `evidence.experiments` rule did not apply.
+
+### solution-follows · line 3
+of: change › tasks v1, design at 591042dec
+- **Step and product**: solution-follows, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: two decisions gate on the meaning of free prose, and the design compares no structured alternative.
+   - Decision 2 / task 3.2: the command sorts each reviewer line into pass, corrected or open and sets the entry's `result`. The reviewer's format is only "numbered lines, each naming a step" (`validate()` in `bin/lib/dispatch.mjs` checks step names only). An open finding misread as pass would be written in short form, with no agent marker, under `result: pass`. That hides a finding from the presiding agent and puts done item 5 (every isolated review still holds) at risk.
+   - Decision 9 / task 7.1: the command carries acceptance forward when the delivery review "names no accepted claim as invalidated (its Lines)". Neither the review template nor the review lines have a structured field for invalidated accepted claims (I grepped `templates/`), so this can only be decided by matching words.
+   Confidence: high that no structured field exists; medium on the risk. Smallest remedy: require each result line to carry a fixed token (e.g. `<step> · pass|open`), checked by `validate`. A line without one is treated as open, in full, with the agent marker. For decision 9, gate on a structured fact (no open line, and the correction's disposition reach not touching acceptance), or have the presiding agent confirm in one header field. Affected: design decisions 2 and 9; tasks 3.2 and 7.1. The rest passed: the outcome serves done items 2 and 5. A templates-only baseline and a no-format-change baseline were compared and rejected. Follow-ups were taken in or left open with the owner's words. The proposal and design read as the recommendation, the decisions and the file list.
+
+### done-items-reached · line 4
+of: change › tasks v1, design at 591042dec
+- **Step and product**: done-items-reached, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: the plan says "no live check, by the owner's choice of models and comparison", but the recorded owner words ("opus low for planning… I want to compare the result to the previous change", "Approve all") choose models and ask for a comparison. They do not waive a live check. The plan changes what agents are told to write on every card and in every record kind. Confidence: medium. Smallest remedy: state the planner's own justification for why the mechanical cases faithfully prove the agent-facing claim, or record a live-check plan or an explicit waiver in the owner's words. Affected: tasks.md preamble, task 8.3.
+
+### done-items-reached · line 5
+of: change › tasks v1, design at 591042dec
+- **Step and product**: done-items-reached, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: the proof says `check-all.mjs framework` "validates every archived ledger, so the earlier forms still validate". Evidence: `bin/check-framework.mjs` has no ledger validation (no `parseRecord`, `validateRecord` or archive-ledger read). `check-records.mjs` section 1 validates template round-trips, not the archived ledgers in the repository. The design's risk mitigation ("a check validates every archived ledger") therefore rests on a check that appears not to exist. Confidence: medium-high (I searched these files only, not every checker). Smallest remedy: task 4.1 adds a `check-records` case that parses, validates and reads the review lines of every `openspec/changes/archive/*/ledger.md` with the new catalogue. Affected: task 4.1, design Risks.
+
+### done-items-reached · line 6
+of: change › tasks v1, design at 591042dec
+- **Step and product**: done-items-reached, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: `grep -r "(written by" .openspec-kit/templates | wc -l` ≥ 8, or name the templates. Affected: task 5.1. The rest of this step passed: done items 2 and 5 are reached through task 8.3 and the comparison at completion, and nothing is marked passed in advance.
+
+### plan-faithful · line 7
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: task 1.1 says "delete the local `SUPPLIED` list and import the key list", and its proof checks `grep -c "const SUPPLIED" … prints 0`. Evidence: `SUPPLIED` (record.mjs:24) is the set the label supplies (idea, change, action, session, base, date); `headerFromLabel` uses it to refuse supplied flags. The duplicate of `AFTER_TARGET` that research entry 19 names is `FIXED` (record.mjs:81). Replacing `SUPPLIED` with the header keys would make `headerFromLabel` refuse `--source`, `--purpose`, `--authority` and `--summary`, so every `record-header` call in a session would fail. Confidence: high. Smallest remedy: task 1.1 replaces `FIXED` with the imported key list and keeps `SUPPLIED`. The proof greps `const FIXED` and adds a case where an in-session call with `--source` is still accepted. Affected: task 1.1, and tasks 2.1 and 6.1 downstream.
+
+### plan-faithful · line 8
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: task 4.1 makes "`sectionLines` of a left-out optional section return `['none']`". `sectionLines(b, name)` is a generic text reader with no catalogue (records.mjs:98). If it returns `['none']` for any missing section, `hasText(sectionLines(design, 'Self-check'))` becomes true for a design with no Self-check section. The self-check-empty guard would then stop refusing it, against the plan's own "Preserve" list. Confidence: medium (depends on how it is implemented). Smallest remedy: add a separate catalogue-aware reader for optional sections, leave `sectionLines` unchanged, and add a case that a design or entry with no `## Self-check` is still refused. Affected: tasks 4.1 and 4.2.
+
+### plan-faithful · line 9
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: task 3.1 calls `AD.hostLog(ref, {last: true}, env)` "when the adapter gives it", but `hostLog` accepts only `{full}`. The fallback is "the text log as now", so the task changes nothing as written. Its proof case (reasoning quotes the marker pair before the final message) already passes, because `finalText` cuts at the first `[Thought] `. The real fix needs `session-adapter.mjs` (or the host's last-reply call), which is not in the design's file list. This leaves a consequential choice to the executor. Confidence: high. Smallest remedy: name the adapter call and add `session-adapter.mjs` to the files, or drop task 3.1 and say A2 is deferred. Affected: task 3.1, design decision 2 and its file list.
+
+### plan-faithful · line 10
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: task 7.1 calls `carryAcceptance` only at `bin/action.mjs:164` and `:1014`. Evidence: `no-acceptance` is also refused by `bin/lib/complete-route.mjs:118-119` (the archived route), `bin/session.mjs:300` (the completion worker's start) and `complete-steps.mjs:340`. After a correction, the worker restart that the follow-up describes would still be refused at session start. Confidence: medium-high. Smallest remedy: name every site, or put the carry-forward inside `acceptedYes`/`acceptanceStands`, add `complete-route.mjs` and `session.mjs` to the file list, and add a worker-start case. Affected: task 7.1, design file list.
+
+### plan-faithful · line 11
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: the owner's words are "opus low for planning, opus meidum for review". Task 8.1 and the committed `openspec/changes/records-written-by-commands/model-roles.yaml` set the `planner` role's default to Opus 5.5 medium. In `config/model-roles.yaml` that role serves the `planner` profile as well as `reviewer` and `stage-1-change-review`, so every later planning session for this change (corrections, dispositions, acceptance) resolves to medium. This adds a binding effect beyond the owner's words. The `plan-reviewer` override repeats the kit default and has no effect. The layer is already committed at the plan commit while its task is unticked. Confidence: high on how the roles resolve. Smallest remedy: remove the `planner` override and have the delivery review take the design's `Review pair:` line (reviewer-dispatch already passes `--pair-source plan`), with any escalation approval the owner's words support. Otherwise ask the owner. Then add a proof that `--profile planner` still prints opus low. Affected: task 8.1, `model-roles.yaml`, Execution direction.
+
+### plan-faithful · line 12
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: the documentation decision lists only the cards of change.write, review.planning, review.delivery, change.execute and change.complete, but other cards are affected:
+   - decision 10 edits the `change.propose` card (task 7.2);
+   - decision 4 drafts the disposition's `of` (`review.dispose` card);
+   - decision 7's one-line clean self-check changes the self-check review step of every producing action (idea.intent, idea.research, idea.propose-sequence, change.propose, change.write, change.execute);
+   - task 8.2 also edits `docs/card-weight.md` and `trace/table/*.md`.
+   Confidence: medium-high. Smallest remedy: extend the Documentation section and task 8.2 to these cards and files. Affected: design Documentation, task 8.2.
+
+### plan-faithful · line 13
+of: change › tasks v1, design at 591042dec
+- **Step and product**: plan-faithful, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: name `records.mjs`. Other checks in this step passed: specification impact "none" matches no spec delta, the `Executor pair:` and `Review pair:` lines are present, and no large test is added (docs/testing.md allows none). Limitation: whether the added cases keep `check-execute` and `check-complete` within the 60 s per-file budget was not verifiable read-only; task 8.4 discloses this.
+
+### envelope-and-sequence · line 14
+of: change › tasks v1, design at 591042dec
+- **Step and product**: envelope-and-sequence, at 5da41e519
+- **Reference**: as the line names
+- **Result**: open: the tasks need files the list does not name: `bin/lib/trace-table.mjs` (task 5.1 says it is "named here so the scope check admits it", but the design does not name it), `bin/lib/change-start.mjs` (4.1), `.openspec-kit/docs/card-weight.md` and `trace/table/*.md` (8.2), plus `session-adapter.mjs`, `complete-route.mjs` and `session.mjs`, which findings 9–10 need. Confidence: high. Smallest remedy: add them to the design's file list as files that must change to stay consistent. Affected: design, the scope check. The rest passed: the envelope is local only, with named session launches and a finite test budget. The change fits sequence v9 item 8's result, scope, dependency on item 7 (archived) and done items 2 and 5. Decisions 9 and 10 go beyond the item's scope but were taken in with the owner's "Approve all". Limitation: the `roadmap.relationship` rule could not be printed (read-only session, no shell), so I judged this from the sequence item text alone.
+
+## Limitations
+none
