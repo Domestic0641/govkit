@@ -403,3 +403,67 @@ of: change › tasks v2
 
 ## Limitations
 none
+
+---
+
+# 5 · review · review.planning / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: records-written-by-commands
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: tasks.md and design.md at 75dfbdf97; code places the corrections cite
+purpose: Bounded recheck of the plan corrected for disposition 3
+authority: Approve all (origin entry 1)
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: corrected plan passes; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded (disposition entry 3): only the checks the 13 corrections invalidated are repeated: done-items-reached and plan-faithful on tasks 1.1, 3.1, 3.2, 4.1, 4.2, 5.1, 7.1, 8.1, 8.2, 8.3, the preamble and the file note; envelope on task 8.1. Focused: the corrections refine proof and call sites inside approved decisions; no decision or envelope moved.
+reviewed commit: 75dfbdf974bbcda2b05414c2c6d4a5f54857988f
+baseline: 75dfbdf974bbcda2b05414c2c6d4a5f54857988f
+
+## Isolation
+Not isolated: a bounded correction is reviewed in context (review.isolation). This is the planner checking its own plan.
+
+## Lines
+### objective-sound · objective
+of: idea › intent v3
+- **Result**: pass: unchanged by the corrections; entry 2's pass stands.
+
+### research-settled · research
+of: research entries 16, 19, 21, 24
+- **Result**: pass: unchanged; task 8.3 now cites entry 24's size method.
+
+### solution-follows · proposal and design
+of: change › design
+- **Result**: pass: only the Execution direction gained the planner's realisation of the comparison, kept apart from the owner's words.
+
+### done-items-reached · proof of the corrected tasks
+of: change › tasks v2
+- **Result**: pass: each corrected task names a runnable proof; cited code places verified (record.mjs FIXED line 82, SUPPLIED 24; hostLastReply session-adapter.mjs:427; reviewLines in records.mjs; no-acceptance sites as named). Dropped proofs restored with correct expectations (check 6b).
+
+### plan-faithful · tasks and Execution direction
+of: change › tasks v2
+- **Result**: pass: tasks carry lines 2–14 as disposed; pairs only on their Review pair and Executor pair lines; extra files named with reasons; no large test added.
+
+### envelope-and-sequence · envelope
+of: change › design
+- **Result**: pass: model-roles.yaml removed; delivery review escalation rests on the owner's words "opus meidum for review".
+
+### execute-now-or-hold · decision
+of: origin entry 1
+- **Result**: pass: execute now; the meaning was approved ("Approve all") and every finding was fixed inside it.
+
+## Limitations
+The line-3 token format and acceptance-invalidated property are the planner's realisation; judged here in context only.
