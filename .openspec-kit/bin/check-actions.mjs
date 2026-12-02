@@ -154,7 +154,7 @@ const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.
 // intent (two numbered done items) and a became disposition; change/<name> holds the approval commit (proposal, design, origin
 // entry) and the plan files written in the worktree. Returns {repo, wt, F (the change folder), ap (the approval commit), os}.
 const INTENT = (n, by = {}) => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: ${by[i + 1] ?? 'check'}`).join('\n')}\n`;
-const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section', item = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: ${item}\n\n${planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
+const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section', item = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: ${item}\n${planForm === 'property' ? `planning-only: ${planOnly}\n` : ''}\n${planForm === 'property' ? '## Roadmap item\nnone' : planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
 const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
 // K3 D5: the design states `Specification impact:` on its own line, and .openspec.yaml carries skip_specs: true exactly when it is none.
@@ -1067,7 +1067,7 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
   r = route(s);
-  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && r.error.includes('--item <item or none> --planning-only "<the owner\'s \'plan only\' words, or none>"') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
   origin(s, wt); r = route(s);
   expect(p, !r.error && r.approval && r.commit, `the route once the origin entry is written: ${r.error ?? r.output}`);
   // the became disposition missing
@@ -1828,36 +1828,49 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   // K3 D4, case 2: a task whose proof waits for a later action is refused, naming the task and the action
   c = scratchChange(join(TMP, 'g20-4b'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the delivery review entry records the check. Depends on: none.\n'});
   c.os.set({apply: {alpha: {progress: {total: 3}}}});
-  one('check 4b', run(c), /^check 4b: a task's Proof: or Owner observes: waits for the delivery review \(review\.delivery\), which comes after this task: - \[ \] 1\.3 Record it\./);
+  r = run(c); expect(p, r.ok, `check 4b, prose naming the delivery review and no Proof after: line is ready: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g20-4b-after'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the entry records the check. Proof after: review.delivery. Depends on: none.\n'});
+  c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  one('check 4b', run(c), /^check 4b: a task's proof waits for review\.delivery \(its Proof after: line\), which comes after this task; give it a proof the task itself can produce, or mark the done item observed by: lifecycle: - \[ \] 1\.3 Record it\./);
+  c = scratchChange(join(TMP, 'g20-4b-quote'), {tasks: TASKS_OK + '- [ ] 1.3 Record it, not with a `Proof after:` line. Proof: the check output. Depends on: none.\n'});
+  c.os.set({apply: {alpha: {progress: {total: 3}}}});
+  r = run(c); expect(p, r.ok, `check 4b, a quoted Proof after: is no field: ${JSON.stringify(r.lines)}`);
   // K3 D6, case 1 (6a): a proof outside the repository is refused; the same proof under the change's evidence folder is ready
   const withProof = (pr, extra = '') => TASKS_OK.replace('Proof: a check, done item 1.', `Proof: ${pr}, done item 1.`) + extra;
   c = scratchChange(join(TMP, 'g20-6a'), {tasks: withProof('node /tmp/check.mjs')});
   one('check 6a', run(c), /^check 6a: a task's Proof: names \/tmp\/check\.mjs, outside the repository; commit the script or output under openspec\/changes\/alpha\/evidence\/ and name that path: - \[ \] 1\.1 Do it\./);
   c = scratchChange(join(TMP, 'g20-6a-ok'), {tasks: withProof('node openspec/changes/alpha/evidence/check.mjs')});
   r = run(c); expect(p, r.ok, `check 6a, a proof under evidence/: ${JSON.stringify(r.lines)}`);
-  // review finding 4: a URL route and a /dev/ file are not paths outside the repository; a task that says what it does not wait for passes 4b
+  // review finding 4: a URL route and a /dev/ file are not paths outside the repository
   c = scratchChange(join(TMP, 'g20-6a-url'), {tasks: withProof('`GET /api/health` returns 200 and `node a.mjs > /dev/null`')});
   r = run(c); expect(p, r.ok, `check 6a, a URL route and /dev/null: ${JSON.stringify(r.lines)}`);
   c = scratchChange(join(TMP, 'g20-6a-abs'), {tasks: withProof('GET /api/health and /var/log/x.log')});
   one('check 6a, an absolute path beside a route', run(c), /^check 6a: a task's Proof: names \/var\/log\/x\.log, outside the repository;/);
-  c = scratchChange(join(TMP, 'g20-4b-ok'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the check output, not the delivery review. Depends on: none.\n'});
-  c.os.set({apply: {alpha: {progress: {total: 3}}}});
-  r = run(c); expect(p, r.ok, `check 4b, a mention after a negation: ${JSON.stringify(r.lines)}`);
   // K3 D6, case 2 (6b): after a correct plan disposition, a dropped backticked Proof item is refused; kept, or dropped with the owner's words, it passes
-  const narrowed = (n, v2, direction = 'none') => {
-    const c = scratchChange(join(TMP, `g20-6b-${n}`), {tasks: withProof('`node a.mjs` and `node b.mjs`')});
+  const narrowed = (n, v2, direction = 'none', lines = '', v1 = withProof('`node a.mjs` and `node b.mjs`')) => {
+    const c = scratchChange(join(TMP, `g20-6b-${n}`), {tasks: v1});
     G(c.wt, ['add', '.']); G(c.wt, ['commit', '-qm', 'plan']); const R = G(c.wt, ['rev-parse', 'HEAD']).trim();
     const L = join(c.F, 'ledger.md'), was = readFileSync(L, 'utf8').trimEnd();
-    writeFileSync(L, `${was}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: findings\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nsubject: tasks\ncoverage: new\nrigor: Focused\nresult: findings\nexecution-approved: held\nof: entries 1\n\n## Coverage and rigor\n\nreviewed commit: ${R}\n\n---\n\nentry: 3\nkind: review disposition\nrecord: change-ledger\nchange: alpha\naction: review.dispose\nroute: correct plan\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nof: review 2 lines 1\nreach: plan\ncoverage: bounded\nround: 1 of the current count; stopped at the limit: no\n\n## Owner direction\n\n${direction}\n`);
+    writeFileSync(L, `${was}\n\n---\n\nentry: 2\nkind: review\nrecord: change-ledger\nchange: alpha\naction: review.planning\nroute: findings\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nsubject: tasks\ncoverage: new\nrigor: Focused\nresult: findings\nexecution-approved: held\nof: entries 1\n\n## Coverage and rigor\n\nreviewed commit: ${R}\n\n---\n\nentry: 3\nkind: review disposition\nrecord: change-ledger\nchange: alpha\naction: review.dispose\nroute: correct plan\ndate: 2026-11-22\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: ${R}\nsummary: s\nof: review 2 lines 1\nreach: plan\ncoverage: bounded\nround: 1 of the current count; stopped at the limit: no\n\n## Owner direction\n\n${direction}\n${lines}`);
     G(c.wt, ['add', '.']); G(c.wt, ['commit', '-qm', 'correction']);
     writeFileSync(join(c.F, 'tasks.md'), v2); return c;
   };
   c = narrowed('drop', withProof('`node a.mjs`'));
-  one('check 6b', run(c), /^check 6b: proof-narrowed: task 1\.1: `node b\.mjs` \(the reviewed plan commit [0-9a-f]{9} had it\); keep it, or record the owner's words naming the removal in the disposition entry$/);
+  one('check 6b', run(c), /^check 6b: proof-narrowed: task 1\.1: `node b\.mjs` \(the reviewed plan commit [0-9a-f]{9} had it\); keep it, name its replacement in the disposition as Replaced proof: `old` → `new`, or record the owner's words naming the removal$/);
   c = narrowed('keep', withProof('`node a.mjs` and `node b.mjs` and `node c.mjs`')); r = run(c);
   expect(p, r.ok, `check 6b, an added proof item: ${JSON.stringify(r.lines)}`);
   c = narrowed('owner', withProof('`node a.mjs`'), 'The owner: "drop `node b.mjs`, it is not needed".'); r = run(c);
   expect(p, r.ok, `check 6b, removal with the owner's words: ${JSON.stringify(r.lines)}`);
+  // decision 7: a replaced proof item named `old` → `new` is no narrowing when the task holds the new item and did not hold it at the reviewed plan
+  const RP = '\n## Lines\n\n### 1 · the proof\n- **Disposition**: accepted; Replaced proof: `node b.mjs` → `node c.mjs`\n';
+  c = narrowed('rp-a', withProof('`node a.mjs` and `node c.mjs`'), 'none', RP); r = run(c);
+  expect(p, r.ok, `check 6b, a replaced proof item: ${JSON.stringify(r.lines)}`);
+  c = narrowed('rp-b', withProof('`node a.mjs`'), 'none', RP);
+  one('check 6b, the replacement missing', run(c), /^check 6b: proof-narrowed: task 1\.1: `node b\.mjs` named replaced by `node c\.mjs`, which its Proof: does not hold; keep it,/);
+  c = narrowed('rp-c', withProof('`node a.mjs` and `node c.mjs`'), 'The owner: "`node b.mjs` → `node c.mjs`".'); r = run(c);
+  expect(p, r.ok, `check 6b, a pair in the Owner direction: ${JSON.stringify(r.lines)}`);
+  c = narrowed('rp-d', withProof('`node a.mjs` and `node c.mjs`'), 'none', RP, withProof('`node b.mjs` and `node c.mjs`'));
+  one('check 6b, the replacement already held', run(c), /^check 6b: proof-narrowed: task 1\.1: `node b\.mjs` named replaced by `node c\.mjs`, which it already had; keep it,/);
   // 5. the CLI's ledger disagrees with the checkbox lines
   c = scratchChange(join(TMP, 'g20-5')); c.os.set({apply: {alpha: {progress: {total: 3}}}});
   one('check 5', run(c), /^check 5: openspec instructions apply reports 3 tasks, and tasks\.md has 2 checkbox lines$/);
@@ -2145,6 +2158,10 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
     const m3 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
     expect(p, r.commit && m3.includes(`; plan only: the owner's "plan only" (${form})\n`), `hold, the ${form} form: ${r.error ?? m3}`);
   }
+  // the origin's `planning-only` header property, with no body line
+  x = setup('hd-property', {planOnly: 'plan only, said 2026-12-01', planForm: 'property'}); draft(x, all()); r = go(x, 'hold');
+  const m4 = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';
+  expect(p, r.commit && m4.includes('; plan only: plan only, said 2026-12-01\n'), `hold, the planning-only property: ${r.error ?? m4}`);
   // D16 item 5: a route commit changing tasks.md is refused plan-moved, nothing written
   for (const route of ['plan passed', 'hold']) {
     x = setup(`pm-${route.replace(' ', '')}`); draft(x, all()); writeFileSync(join(x.c.F, 'tasks.md'), readFileSync(join(x.c.F, 'tasks.md'), 'utf8') + '\n- [ ] 1.3 More.\n'); r = go(x, route);

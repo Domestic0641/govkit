@@ -4,12 +4,13 @@
 // review is isolated it checks the guards, builds the packet from structured fields only, snapshots the repository and starts
 // one reviewer session (`session start --profile reviewer`) with the packet as its first prompt.
 // Usage: node bin/reviewer-dispatch.mjs <name> [--owner-request isolated|in-context] [--feedback-file <file>]
-//          [--approval "<owner's words>"] [--poll] [--repo <path>] [--json]
+//          [--approval "<owner's words>"] [--escalation-approval "<owner's words>"] [--poll] [--repo <path>] [--json]
 // Exit codes: 0 in context, started, or a result collected; 1 refused or failed; 2 bad usage.
 import {pathToFileURL} from 'node:url';
 import {realpathSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 import * as DP from './lib/dispatch.mjs';
+import {executionDirection, directionPair} from './lib/execute.mjs';
 import {load} from './lib/framework.mjs';
 import {fileURLToPath} from 'node:url';
 import {worktreeVerify} from './lib/change-place.mjs';
@@ -22,8 +23,8 @@ import {didYouMean} from './lib/suggest.mjs';
 const KIT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CLOCK = {now: () => Date.now(), sleep: ms => AD.sleepMs(ms)};
 
-export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request isolated|in-context] [--feedback-file <file>] [--approval "<owner\'s words>"] [--poll] [--repo <path>] [--json] (--help prints this)';
-const VALUED = ['owner-request', 'feedback-file', 'approval', 'repo'], FLAGS = ['poll', 'json'];
+export const USAGE = 'usage: osgk reviewer-dispatch <name> [--owner-request isolated|in-context] [--feedback-file <file>] [--approval "<owner\'s words>"] [--escalation-approval "<owner\'s words>"] [--poll] [--repo <path>] [--json] (--help prints this)';
+const VALUED = ['owner-request', 'feedback-file', 'approval', 'escalation-approval', 'repo'], FLAGS = ['poll', 'json'];
 export const NO_CHANGE = 'Change nothing in the worktree until the final result: the post-check compares it with the snapshot taken before the start.';
 
 export function parse(argv) {
@@ -63,10 +64,11 @@ export function dispatch(argv, {env = process.env, cwd = process.cwd(), start = 
     const pk = DP.buildPacket({repo: primary, name, d, files, feedback});
     writeFileSync(packetFile, pk.text, {mode: 0o600});
     const snap = DP.snapshot(wt);
-    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent', '--key', d.action === 'review.delivery' ? 'stage-1-change-review' : 'stage-1-plan-review',
+    const rp = directionPair(executionDirection(wt, name), 'Review pair');   // the design's Review pair line, else the role's pair
+    const args = ['--profile', 'reviewer', '--target', `change ${name}`, '--action', 'review.worker', '--task-file', packetFile, '--task-by', 'agent', ...(rp ? ['--model', rp.model, '--thinking', rp.thinking, '--pair-source', 'plan'] : []), ...(o['escalation-approval'] !== undefined ? ['--escalation-approval', o['escalation-approval']] : []), '--key', d.action === 'review.delivery' ? 'stage-1-change-review' : 'stage-1-plan-review',
       ...(o.approval !== undefined ? ['--approval', o.approval] : ['--covered-by', d.action === 'review.delivery' ? `review.delivery entered for change ${name}, step read-delivery (review.isolation)` : `review.planning entered for change ${name}, step read-plan (review.isolation)`])];
     const {r, c: sc} = start(args, {env, cwd: wt});
-    const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, reasons: d.reasons, selectionSource: sc?.plan?.pairSource ?? null, packet: packetFile, snapshot: snap,
+    const rec = {n, baseline: d.first.baseline, reviewed: d.first.reviewed, entry: d.first.entry, reasons: d.reasons, selectionSource: rp ? 'owner-named pair, the Review pair line of the design\'s Execution direction' : sc?.plan?.pairSource ?? null, packet: packetFile, snapshot: snap,
       started: now().toISOString(), startedMs: c.now(), reference: r.reference ?? null, pair: r.pair ?? null, startedBy: AD.caller(env).reference ?? null, profile: 'reviewer', target: `change ${name}`};
     const data = DP.readDispatch(name, env);
     if (r.result !== 'started') {   // a failed attempt is recorded, and does not count

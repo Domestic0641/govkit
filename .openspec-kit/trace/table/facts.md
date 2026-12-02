@@ -238,7 +238,7 @@ Fetched. Cited by steps of `review.delivery` and `change.complete`.
 
 | Sentences | Placement | What holds it now, and why | Trace |
 |---|---|---|---|
-| 1.1 | fact · kept |  |  |
+| 1.1 | fact · shortened | "The review baseline: the plan commit, or, for a correction, the delivery commit reviewed by the latest passed delivery review." A correction's baseline is the delivery commit of the latest `delivery passed` review, not of the last review entry. | change `review-and-readiness-read-facts`, design decision 3 |
 | 1.2 | removed · held | A cross-reference, not what the value means: the `Ref:` lines of the steps name where the fact is read. | change `weight-design-catalogue`, design D6 (row FN26 of `conversion/mechanics/facts-needed.md`) |
 
 ## review.round-count

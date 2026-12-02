@@ -1180,7 +1180,7 @@ section(15, 'idea state: each row of D6 through the command, undetermined with i
 // R2b D2.4 (Automated Evidence 5): an entry filled from the review template, for review.planning and review.delivery, parses; its
 // `reviewed commit` line is read where K reads it (dispatch.firstLine), and its Lines hold one `###` section per card step
 import * as DSP from './lib/dispatch.mjs';
-import {readLines} from './lib/records.mjs';
+import {readLines, reviewedCommit, sectionSha} from './lib/records.mjs';
 section(40, 'the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step', () => {
   const problems = [], tmpl = read('templates/change-ledger/review.md'), doc = loadFramework(K);
   if (!/^reviewed commit: <commit>$/m.test(sectionText(tmpl, 'Coverage and rigor'))) problems.push('the template has no "reviewed commit: <commit>" line under Coverage and rigor');
@@ -1194,8 +1194,11 @@ section(40, 'the review template: an entry filled from it parses for review.plan
     for (const m of validateRecord(rec, cat)) problems.push(`${action}: ${m}`);
     const e = rec.entries[0], fl = DSP.firstLine(e), lines = readLines(body(e));
     if (fl.reviewed !== '1234567abc') problems.push(`${action}: the reviewed commit reads as ${fl.reviewed}`);
+    if (reviewedCommit(e) !== '1234567abc' || sectionSha(e, 'baseline') !== '7654321abc') problems.push(`${action}: reviewedCommit/sectionSha read ${reviewedCommit(e)}/${sectionSha(e, 'baseline')}`);
     if (lines.map(x => x.label).join() !== steps.join() || lines.some(x => x.of !== 'entry 1')) problems.push(`${action}: the lines read as ${lines.map(x => `${x.label}/${x.of}`).join(', ')}, not one per step (${steps.join(', ')})`);
   }
+  const other = parseRecord(buildEntry(cat, {record: 'change-ledger', kind: 'review', target: {change: 'alpha'}, number: 1, fields: {action: 'review.planning', route: 'pending', session: 's', source: 's', purpose: 'p', authority: 'none needed', base: 'abc1234', summary: 'review'}, props: {subject: 'specs and tasks', coverage: 'new', rigor: 'Focused', result: 'pass', of: 'entry 1'}}).replace('## Limitations\n', '## Limitations\nreviewed commit: 1234567abc\n')).entries[0];
+  if (reviewedCommit(other) !== null) problems.push('reviewedCommit reads a line outside the Coverage and rigor section');
   return problems;
 });
 function sectionText(t, name) { const i = t.indexOf(`\n## ${name}\n`); if (i < 0) return ''; const j = t.indexOf('\n## ', i + 4); return t.slice(i, j < 0 ? undefined : j); }

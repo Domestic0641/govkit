@@ -5,7 +5,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {readAt} from './git-store.mjs';
-import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, get, numberOf, body, sectionLines, reviewedCommit} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {approvalCommit} from './chain.mjs';
 import * as O from './openspec.mjs';
@@ -71,14 +71,23 @@ export function narrowedProofs({repo, name, ledgerText, tasksNow, rel}) {
   const entries = parseRecord(ledgerText).entries, disp = [...entries].reverse().find(e => get(e, 'kind') === 'review disposition' && get(e, 'route') === 'correct plan');
   if (!disp) return [];
   const rev = String(get(disp, 'of') ?? '').match(/\breview (\d+)/)?.[1];
-  const review = entries.find(e => get(e, 'kind') === 'review' && String(numberOf(e)) === rev), commit = review ? /^reviewed commit:\s*([0-9a-f]{7,40})\b/m.exec(body(review))?.[1] : null;
+  const review = entries.find(e => get(e, 'kind') === 'review' && String(numberOf(e)) === rev), commit = review ? reviewedCommit(review) : null;
   const then = commit ? readAt(repo, commit, rel('tasks.md')) : null; if (!then) return [];
-  const now = new Map(checkboxLines(tasksNow).map(l => [labelOf(l), l])), dispText = sectionLines(body(disp), 'Owner direction').join('\n');
+  // a replaced proof item: `old` → `new` on a line holding "Replaced proof:" anywhere in the disposition, or in its Owner direction
+  const PAIR = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/g, ownerText = sectionLines(body(disp), 'Owner direction').join('\n');
+  const pairs = [...body(disp).split('\n').filter(x => x.includes('Replaced proof:')).join('\n').matchAll(PAIR), ...ownerText.matchAll(PAIR)].map(m => [m[1].trim(), m[2].trim()]);
+  const now = new Map(checkboxLines(tasksNow).map(l => [labelOf(l), l])), dispText = ownerText.replace(PAIR, '');
   const out = [];
   for (const l of checkboxLines(then)) {
     const lab = labelOf(l), cur = now.get(lab); if (!lab || !cur) continue;
-    const keep = new Set(proofItems(cur));
-    for (const it of proofItems(l)) if (!keep.has(it) && !dispText.includes(it)) out.push(`task ${lab}: \`${it}\` (the reviewed plan commit ${commit.slice(0, 9)} had it)`);
+    const keep = new Set(proofItems(cur)), had = new Set(proofItems(l));
+    for (const it of had) {
+      if (keep.has(it)) continue;
+      const to = pairs.find(([old]) => old === it)?.[1];
+      if (to === undefined) { if (!dispText.includes(it)) out.push(`task ${lab}: \`${it}\` (the reviewed plan commit ${commit.slice(0, 9)} had it)`); }
+      else if (!keep.has(to)) out.push(`task ${lab}: \`${it}\` named replaced by \`${to}\`, which its Proof: does not hold`);
+      else if (had.has(to)) out.push(`task ${lab}: \`${it}\` named replaced by \`${to}\`, which it already had`);
+    }
   }
   return out;
 }
@@ -135,19 +144,18 @@ export function readiness({repo, wt, name, env = process.env}) {
     const named = tasks.some(t => { const p = fieldAfter(t, 'Proof') ?? '', o = fieldAfter(t, 'Owner observes') ?? ''; return new RegExp(`\\bdone item ${n}\\b`).test(p) || new RegExp(`\\bdone item ${n}\\b`).test(o); });
     if (!named) lines.push(`check 4: done item ${n} of idea ${di.idea} is named by no task's Proof: or Owner observes:`);
   }
-  // 4b. (K3 D4) a task's proof is something the task itself can produce: it does not wait for a later action
-  const LATER = [[/\bdelivery review\b|\breview\.delivery\b/i, 'the delivery review (review.delivery)'], [/\breview entry\b[^.\n]*\bafter (?:execution|delivery)\b|\bafter (?:execution|delivery)\b[^.\n]*\breview entry\b/i, 'a review entry written after execution'],
-    [/\bowner'?s acceptance\b|\bacceptance stop\b/i, "the owner's acceptance (change.complete)"], [/\bchange\.complete\b/i, 'change.complete']];
+  // 4b. (K3 D4) a task's proof is something the task itself can produce: a task with a `Proof after:` line says its proof waits
+  // for a later action. The field counts at the start of the task text or after ". ", never inside backticks; its value runs to the next field label.
   for (const tk of tasks) {
-    // a mention after a negation in its sentence ("not the delivery review", "without change.complete") is not a wait; "does not fail the delivery review" still passes for the same reason, which is the known false-negative limit
-    const text = `${fieldAfter(tk, 'Proof') ?? ''} ${fieldAfter(tk, 'Owner observes') ?? ''}`.replace(/\b(?:not|never|without)\b[^.;\n]*/gi, ''), later = LATER.find(([re]) => re.test(text));
-    if (later) lines.push(`check 4b: a task's Proof: or Owner observes: waits for ${later[1]}, which comes after this task: ${tk.trim().slice(0, 80)}`);
+    const masked = tk.replace(/`[^`]*`/g, m => ' '.repeat(m.length)), at = /(?:^|\.\s)Proof after:\s*/.exec(masked); if (!at) continue;
+    const rest = tk.slice(at.index + at[0].length), end = rest.search(/\b(?:Depends on|Independent|Isolated|Owner observes):/), what = (end < 0 ? rest : rest.slice(0, end)).trim().replace(/\.$/, '').trim();
+    lines.push(`check 4b: a task's proof waits for ${what} (its Proof after: line), which comes after this task; give it a proof the task itself can produce, or mark the done item observed by: lifecycle: ${tk.trim().slice(0, 80)}`);
   }
   // 6a. (K3 D6) proof is kept in the change folder: a Proof: naming a path outside the repository, or under /tmp, is refused
   const roots = [...new Set([wt, repo].filter(Boolean).map(r => r.replace(/\/$/, '')))];
   for (const tk of tasks) { const bad = proofOutside(tk, roots); if (bad) lines.push(`check 6a: a task's Proof: names ${bad}, outside the repository; commit the script or output under openspec/changes/${name}/evidence/ and name that path: ${tk.trim().slice(0, 80)}`); }
   // 6b. (K3 D6) a correction does not remove a proof item the reviewed plan named, unless the disposition records the owner's words
-  if (tasksText) for (const n of narrowedProofs({repo, name, ledgerText, tasksNow: tasksText, rel})) lines.push(`check 6b: proof-narrowed: ${n}; keep it, or record the owner's words naming the removal in the disposition entry`);
+  if (tasksText) for (const n of narrowedProofs({repo, name, ledgerText, tasksNow: tasksText, rel})) lines.push(`check 6b: proof-narrowed: ${n}; keep it, name its replacement in the disposition as Replaced proof: \`old\` → \`new\`, or record the owner's words naming the removal`);
   // 5. the CLI's task ledger agrees with the checkbox lines
   const ai = O.applyInstructions(name, {cwd: wt, env});
   if (!ai.ok) lines.push(`check 5: ${ai.failure}`);

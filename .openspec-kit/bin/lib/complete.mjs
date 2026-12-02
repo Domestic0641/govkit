@@ -2,7 +2,7 @@
 import {existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {git, readAt, revParse, isAncestor} from './git-store.mjs';
-import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, get, numberOf, body, sectionLines, reviewedCommit} from './records.mjs';
 import {chainRead} from './chain.mjs';
 import {worktreeVerify, worktreePlace} from './change-place.mjs';
 import {preflight} from '../openspec-preflight.mjs';
@@ -19,7 +19,6 @@ import {notGitHub} from './publish.mjs';
 const refuse = (code, kind, message, extra = {}) => ({ok: false, code, kind, message: `${code} (${kind}): ${message}`, ...extra});
 const short = c => (c ?? 'none').slice(0, 9);
 export const CHANGE_NAME = /^[a-z0-9][a-z0-9.-]*$/;
-const reviewedOf = e => (/^reviewed commit:\s*([0-9a-f]{7,40})\b/mi.exec(sectionLines(body(e), 'Coverage and rigor').join('\n')) ?? [])[1] ?? null;
 const names = (repo, a, b) => (git(repo, ['diff', '--name-only', '-z', a, b], {soft: true}) ?? '').split('\0').filter(Boolean);
 
 // Where the change's folder is at a commit: {folder, archived}. The active folder wins; otherwise the one archived folder
@@ -36,7 +35,7 @@ const isRecord = (folder) => p => p === `${folder}/ledger.md` || p.startsWith(`$
 export function deliveryPassed(ledgerText) {
   let es = []; try { es = parseRecord(ledgerText ?? '').entries; } catch { /* none */ }
   const e = es.filter(x => get(x, 'kind') === 'review' && get(x, 'action') === 'review.delivery' && /^delivery passed\b/.test(String(get(x, 'route') ?? '').trim())).at(-1) ?? null;
-  return e ? {entry: e, number: Number(numberOf(e)), delivery: reviewedOf(e)} : null;
+  return e ? {entry: e, number: Number(numberOf(e)), delivery: reviewedCommit(e)} : null;
 }
 // This action's own earlier effects on an archived change's branch (D1, `ready-to-archive`): the archive folder, the accepted
 // specs of the capabilities the change has deltas for, the active folder's removal, and the saved inventory's rewrite sources.

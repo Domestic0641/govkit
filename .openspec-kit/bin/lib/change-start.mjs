@@ -4,7 +4,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {git, readAt, revParse} from './git-store.mjs';
-import {parseRecord, get, numberOf, serializeEntry, body} from './records.mjs';
+import {parseRecord, get, numberOf, serializeEntry, body, reviewLines} from './records.mjs';
 import {approvalCommit, chainRead, renderChain, readTasks} from './chain.mjs';
 import {worktreeVerify, worktreePlace} from './change-place.mjs';
 import {preflight} from '../openspec-preflight.mjs';
@@ -166,17 +166,7 @@ export function reviewCoverage(repo, tip, name) {
 
 // ---- review.planning's routes `plan passed` and `hold` (C4 D9)
 export const REVIEW_STEPS = ['objective-sound', 'research-settled', 'solution-follows', 'done-items-reached', 'plan-faithful', 'envelope-and-sequence', 'execute-now-or-hold'];
-// The drafted review entry's lines: each `### <label> · <what>` section with its result.
-export function reviewLines(entry) {
-  const ls = body(entry).split('\n'), i = ls.findIndex(l => l === '## Lines'), out = [];
-  if (i < 0) return out;
-  for (const l of ls.slice(i + 1)) {
-    if (/^## /.test(l)) break;
-    const h = l.match(/^### (.+?) · (.+)$/); if (h) { out.push({label: h[1].replace(/`/g, '').trim(), text: ''}); continue; }
-    if (out.length) out.at(-1).text += l + '\n';
-  }
-  return out.map(x => ({...x, open: /\*\*Result\*\*:?\s*`?open\b/i.test(x.text)}));
-}
+export {reviewLines};
 // The check before the commit: lines-open, then no-approval; the trailer Osgk-Authority.
 export function passOrHold({repo, wt, name, tip, drafted}) {
   if (!drafted) return {refusal: `lines-open (stop): the change ledger in ${wt} has no drafted review.planning review entry, so no line of the seven review steps is written. Write the entry, or take the route "findings". Nothing was committed.`};
@@ -185,7 +175,7 @@ export function passOrHold({repo, wt, name, tip, drafted}) {
   const ap = approvalCommit(repo, name, tip);
   let origin = null; try { origin = ap ? parseRecord(readAt(repo, ap, rel(name, 'ledger.md')) ?? '').entries.find(e => get(e, 'kind') === 'origin') : null; } catch { /* none */ }
   if (!ap || !origin) return {refusal: `no-approval (stop): ${ap ? `the change ledger at the approval commit ${short(ap)} has no origin entry` : `change/${name} has no approval commit`}, so the approval of the meaning this route rests on cannot be read. Nothing was committed.`};
-  const authority = String(get(origin, 'authority') ?? '').trim() || 'none', only = ((/^Planning only:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^Planning-only exception:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^## Planning only\n+([^\n#][^\n]*)/m.exec(body(origin)) ?? [])[1] ?? '').trim() || 'none';   // the template's line (C4 D16 item 2), its old form, or a section of that name
+  const authority = String(get(origin, 'authority') ?? '').trim() || 'none', only = (get(origin, 'planning-only') ?? (/^Planning only:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^Planning-only exception:\s*(.*)$/m.exec(body(origin)) ?? [])[1] ?? (/^## Planning only\n+([^\n#][^\n]*)/m.exec(body(origin)) ?? [])[1] ?? '').trim() || 'none';   // the origin's planning-only property, or, in an origin written before it, the old body line or a section of that name
   return {trailer: `Osgk-Authority: meaning approved at ${ap}: "${authority.replace(/"/g, "'")}"; plan only: ${only}`,
     lines: [`approval: meaning approved at ${ap} (origin entry ${numberOf(origin)})`, `authority: ${authority}`, `plan only: ${only}`]};
 }

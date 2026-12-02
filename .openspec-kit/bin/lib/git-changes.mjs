@@ -1,6 +1,6 @@
 // The helpers git-changes and review-baseline (C5 design D7). Read-only: Git reads only, nothing written. Node built-ins only.
 import {git, revParse, readAt} from './git-store.mjs';
-import {parseRecord, get, numberOf, body, sectionLines} from './records.mjs';
+import {parseRecord, get, numberOf, body, reviewedCommit} from './records.mjs';
 
 // git-changes: `git status --porcelain=v1 --untracked-files=all` in the worktree, as {path, status[, from]} pairs.
 export function gitChanges(wt) {
@@ -23,10 +23,9 @@ export function routeCommits(repo, name) {
     return {commit, from: (/^Osgk-From: (.+)$/m.exec(msg) ?? [])[1] ?? null, route: (/^Osgk-Route: (.+)$/m.exec(msg) ?? [])[1] ?? null, target: (/^Osgk-Target: (.+)$/m.exec(msg) ?? [])[1]?.trim() ?? null}; })
     .filter(c => c.from && c.target === `change/${name}`).map(({commit, from, route}) => ({commit, from, route}));
 }
-const reviewedOf = e => (/^reviewed commit:\s*([0-9a-f]{7,40})\b/mi.exec(sectionLines(body(e), 'Coverage and rigor').join('\n')) ?? [])[1] ?? null;
 const RECORDS = name => p => p === `openspec/changes/${name}/ledger.md` || p.startsWith(`openspec/changes/${name}/units/`);
 
-// review-baseline: the baseline (the last review.delivery entry's delivery commit for a correction; otherwise the plan commit
+// review-baseline: the baseline (the delivery commit of the latest review.delivery entry with route `delivery passed`, for a correction; otherwise the plan commit
 // the earliest `plan passed` reviewed), the delivery commit (the last `tasks done` commit), the paths changed between them,
 // and recordsOnly (whether the tip differs from the delivery commit only in the change ledger and units/).
 export function reviewBaseline(repo, name) {
@@ -34,14 +33,14 @@ export function reviewBaseline(repo, name) {
   if (!tip) throw new Error(`no-change (stop): there is no branch change/${name}`);
   const rc = routeCommits(repo, name), entries = parseRecord(readAt(repo, tip, `openspec/changes/${name}/ledger.md`) ?? '').entries;
   const delivery = rc.filter(c => c.from === 'change.execute' && c.route === 'tasks done').at(-1)?.commit ?? null;
-  const lastReview = entries.filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.delivery').at(-1);
+  const lastReview = entries.filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.delivery' && String(get(e, 'route') ?? '').trim() === 'delivery passed').at(-1);
   let baseline, kind, from;
-  if (lastReview && reviewedOf(lastReview)) { baseline = revParse(repo, reviewedOf(lastReview)); kind = 'correction'; from = `the delivery commit review.delivery entry ${numberOf(lastReview)} reviewed`; }
+  if (lastReview && reviewedCommit(lastReview)) { baseline = revParse(repo, reviewedCommit(lastReview)); kind = 'correction'; from = `the delivery commit review.delivery entry ${numberOf(lastReview)} (delivery passed) reviewed`; }
   else {
     const first = rc.find(c => c.from === 'review.planning' && c.route === 'plan passed');
     if (!first) throw new Error(`no-plan-passed (stop): change/${name} has no plan passed commit, so it has no review baseline`);
     const e = parseRecord(readAt(repo, first.commit, `openspec/changes/${name}/ledger.md`) ?? '').entries.filter(x => get(x, 'kind') === 'review' && get(x, 'action') === 'review.planning' && /plan passed/.test(get(x, 'route') ?? '')).at(-1);
-    baseline = e && reviewedOf(e) ? revParse(repo, reviewedOf(e)) : null;
+    baseline = e && reviewedCommit(e) ? revParse(repo, reviewedCommit(e)) : null;
     if (!baseline) throw new Error(`baseline-unreadable (stop): the review entry of the plan passed commit ${first.commit.slice(0, 9)} names no readable reviewed commit`);
     kind = 'first delivery'; from = `the plan commit the earliest plan passed (${first.commit.slice(0, 9)}, entry ${numberOf(e)}) reviewed`;
   }
