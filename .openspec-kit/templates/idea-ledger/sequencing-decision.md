@@ -23,4 +23,4 @@ Why one change is sufficient: the one outcome it delivers, and why no part needs
 What would make this several changes after all, if anything is already foreseeable; otherwise none.
 
 ## Self-check
-In two short parts. Checked: the objective and the research against `planning.change-boundaries`, and what was compared. Uncertain: what could not be established, or none.
+In two short parts. Checked: the objective and the research against `planning.change-boundaries`, and what was compared. Uncertain: what could not be established, or none. When nothing is uncertain, one line is enough: `clean: <what you checked>`.

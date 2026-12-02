@@ -18,6 +18,7 @@ coverage: new | bounded | effectively new | unbounded
 rigor: Verification | Focused | Deep | Adversarial
 result: pass | corrected | open
 execution-approved: yes | held
+acceptance-invalidated: none | <accepted done item numbers>
 of: <what this entry reviewed: entry numbers of this ledger or the idea ledger, or an artifact entry and its version, for example `change › tasks v2`, `idea › intent v3`, `entries 4–6`>
 
 ## Coverage and rigor
@@ -33,6 +34,7 @@ One per reviewed step and per incoming item, in step order; each a readable sect
 - **Step and product**: the step label and what was checked, at which commit.
 - **Reference**: what it was checked against (the approved proposal and design, the intent's done items, the tasks, the evidence, the rule).
 - **Result**: `pass`; or `corrected` with what was found, what changed, and the attempt count; or `open` with the finding's claim, evidence, confidence or limitation, smallest remedy and affected surface.
+- **Short pass line**: a step that passes may be written as the heading, `of:` and one `- **Result**: pass at <commit>, against <reference>` line, with no Step and product or Reference bullets; a corrected or open line is written in full. Readers accept both forms.
 - An open line ends here. Its class, reach, disposition and the action it is addressed to are written by review.dispose in its own `review disposition` entry, which names this entry and line in its `of`; the action the line is addressed to records the resolution (applied, or overtaken with the reason) in its own review entry's line for the incoming item. Nothing is added to this line after the entry is committed.
 - **Incoming item** (a line routed to this action): `of:` the review entry and line it resolves and the disposition entry that routed it; the resolution, applied or overtaken with the reason.
 
@@ -44,4 +46,5 @@ of: <entry numbers, or the artifact entry and version>
 - **Result**: pass | corrected <what was found, what changed, attempts> | open <claim, evidence, confidence, smallest remedy, affected surface>
 
 ## Limitations
+Optional: left out means none.
 What was not checked and why.

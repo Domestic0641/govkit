@@ -1290,6 +1290,45 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
   expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
   expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
+  // task 3.1 (records-written-by-commands): with the reviewer's session record found, only its last assistant message is read: an earlier
+  // message's complete pair is not the result, and a final message with no pair waits, whatever the text log holds
+  { const rec = (y, items) => writeRecord(join(root, 'sessions', `d21-${y.k}`, `${y.k}.jsonl`), [{label: null, reference: 'rv', profile: 'reviewer'}, ...items], {cwd: y.c.wt});
+    const old = `${DPm.BEGIN}\n${good.replace(/pass/g, 'pass-old')}\n${DPm.END}`, fresh = `${DPm.BEGIN}\n${good}\n${DPm.END}`;
+    const y = begin(); rec(y, [{user: 'review'}, {assistant: old}, {user: 'continue'}, {assistant: fresh}]);
+    y.h.set('rv', {status: 'idle', text: logOf(y, old)});
+    const q = y.poll(), sv = existsSync(y.env.DISPATCH_RESULT) ? readFileSync(y.env.DISPATCH_RESULT, 'utf8') : '';
+    expect(p, q.result === 'collected' && sv.endsWith(`\n\n${good}\n`) && !sv.includes('pass-old'), `the record's final pair is the result: ${JSON.stringify(q).slice(0, 200)} ${sv.slice(-200)}`);
+    const z = begin(); rec(z, [{user: 'review'}, {assistant: old}, {user: 'continue'}, {assistant: 'still thinking about it'}]);
+    z.h.set('rv', {status: 'idle', text: logOf(z, old)});
+    const w = z.poll();
+    expect(p, w.result === 'waiting' && !existsSync(z.env.DISPATCH_RESULT), `a final message without a pair waits: ${JSON.stringify(w).slice(0, 200)}`); }
+  // task 3.2 (records-written-by-commands): the validated result becomes review lines in the drafted entry
+  { const tok = (t, s) => `${s} · ${t}`, ledger = y => readFileSync(join(y.c.F, 'ledger.md'), 'utf8'), run = (lines, o = {}) => { const y = begin(); y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${lines.join('\n')}\n${DPm.END}`)}); return {y, q: y.poll(), led: ledger(y)}; };
+    // seven pass lines (the sixth step twice is not needed: one line per step, a seventh as a second plan-faithful line)
+    const sevenPass = STEPS.map((s, i) => `${i + 1}. ${tok('pass', s)} the check ran against the design.`).concat(['7. plan-faithful · pass the second look found nothing.']);
+    let t = run(sevenPass), secs = (t.led.match(/^### /gm) ?? []).length;
+    expect(p, t.q.result === 'collected' && secs === 7 && /\nresult: pass\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && !t.led.includes('<!-- agent: complete this line -->') && /- \*\*Result\*\*: pass at [0-9a-f]{40}, against the check ran against the design\./.test(t.led) && !/Step and product/.test(t.led)
+      && text(t.q).includes('review lines written: 7 pass, 0 corrected, 0 open; complete each open and corrected line'), `seven pass lines: ${secs} sections ${text(t.q).slice(-500)}`);
+    const heads = [...t.led.matchAll(/^### (\S+) /gm)].map(m => m[1]);
+    expect(p, heads.join() === [...STEPS.slice(0, 5), 'plan-faithful', ...STEPS.slice(5)].join().replace('plan-faithful,plan-faithful', 'plan-faithful,plan-faithful'), `card order: ${heads}`);
+    // one open line: written in full with the marker, result open
+    const withOpen = STEPS.map((s, i) => `${i + 1}. ${tok(i === 2 ? 'open' : 'pass', s)} ${i === 2 ? 'the solution skips the second task. Evidence: design line 3.' : 'fine.'}`);
+    t = run(withOpen); let sec = t.led.slice(t.led.indexOf('### solution-follows')); sec = sec.slice(0, sec.indexOf('\n###') < 0 ? undefined : sec.indexOf('\n###'));
+    expect(p, /\nresult: open\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && /- \*\*Step and product\*\*: solution-follows at /.test(sec) && /- \*\*Result\*\*: open the solution skips the second task/.test(sec) && sec.includes('<!-- agent: complete this line -->')
+      && text(t.q).includes('review lines written: 5 pass, 0 corrected, 1 open;'), `an open line: ${sec.slice(0, 500)} ${text(t.q).slice(-300)}`);
+    // a corrected line: result corrected
+    t = run(STEPS.map((s, i) => `${i + 1}. ${tok(i === 1 ? 'corrected' : 'pass', s)} ${i === 1 ? 'the research was cited wrongly; fixed.' : 'ok.'}`));
+    expect(p, /\nresult: corrected\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && text(t.q).includes('1 corrected, 0 open'), `a corrected line: ${text(t.q).slice(-300)}`);
+    // a line without a token: full, as open
+    t = run(STEPS.map((s, i) => `${i + 1}. ${s}: ${i === 4 ? 'looked at it, no token here' : 'pass.'}`)); sec = t.led.slice(t.led.indexOf('### plan-faithful'));
+    expect(p, /\nresult: open\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && /- \*\*Result\*\*: open \(the reviewer gave no valid token: read as open\)/.test(sec) && sec.includes('<!-- agent: complete this line -->'), `no token: ${sec.slice(0, 400)}`);
+    // a format problem (a step without a line): nothing is written
+    t = run(STEPS.slice(1).map((s, i) => `${i + 1}. ${tok('pass', s)} ok.`));
+    expect(p, t.q.result === 'collected' && !/^### /m.test(t.led) && !/review lines written/.test(text(t.q)) && /format problems:/.test(text(t.q)), `a format problem wrote lines: ${text(t.q).slice(-300)}`);
+    // a section already in ## Lines is never overwritten
+    const y = begin(); { const f = join(y.c.F, 'ledger.md'); writeFileSync(f, ledger(y).replace('\n## Isolation\n', '\n## Lines\n### objective-sound · the agent wrote this\nof: entry 1\n- **Result**: pass\n\n## Isolation\n')); }
+    y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${STEPS.map((s, i) => `${i + 1}. ${tok('pass', s)} the agent wrote this.`).join('\n')}\n${DPm.END}`)}); y.poll();
+    expect(p, (ledger(y).match(/^### objective-sound · the agent wrote this$/gm) ?? []).length === 1, 'a section already in ## Lines was written again'); }
   // (g) the dispatch writes its facts into the drafted entry's Isolation section, after the text there; the reported pair is the host's, and unknown when the host gives none
   { const led = readFileSync(join(x.c.F, 'ledger.md'), 'utf8'), iso = led.slice(led.lastIndexOf('## Isolation\n')).split('\n').slice(1, 9);
     expect(p, iso[0] === 'ran isolated.' && /^dispatch reasons: the first plan review of the change, at rigor Focused$/.test(iso[1]) && /^selection source: /.test(iso[2]) && iso[3] === 'selected and requested pair: m low'

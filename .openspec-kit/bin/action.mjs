@@ -28,15 +28,15 @@ import {runBlock, decidedOptions, openItems, factSlots, fillSlots, baseOf, quali
 import {findSessions, doReturn, startRun, readSession, startedUnnamed} from './session.mjs';
 import {admitDelivery, deliveryBlock} from './lib/review-delivery.mjs';
 import {admitComplete, completeBlock} from './lib/complete.mjs';
-import {runStep, archiveState, prepareArchivedBlocked, acceptedYes, blockerCheck} from './lib/complete-steps.mjs';
+import {runStep, archiveState, prepareArchivedBlocked, acceptedYes, carryAcceptance, blockerCheck} from './lib/complete-steps.mjs';
 import {archivedRoute, notAcceptedCheck, completionDefault, isCompletionCommit, draftedCompletion, plannerRefs} from './lib/complete-route.mjs';
-import {admitDispose, disposeBlock, disposeCheck, openLines, recordComputed, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock} from './lib/dispose.mjs';
+import {admitDispose, disposeBlock, disposeCheck, openLines, recordComputed, recordOwnUnit, STOPS_EXECUTION, ledgerFile, committedLedger, readFileOr, ownerDirectionBlock, writeOwnerDirection} from './lib/dispose.mjs';
 import {runStop} from './execution-stop.mjs';
 import {ledgerQuery} from './lib/ledger.mjs';
 import {claimPlanner, TargetBusy, routeLeadsTo, recoveryOf} from './lib/session-ops.mjs';
 // Whether a planner session of the target, open or closed, records the entry `key` as the one it was started for (Sb D1).
 export const freshUsed = (target, find) => key => find(target).sessions.some(s => s.profile === 'planner' && s.freshFor === key);
-import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed} from './lib/route.mjs';
+import {decide, prepare, message, commit, prepareChange, commitChange, fillBecame, changeRecordsMissing, becameUnconfirmed, recordCall} from './lib/route.mjs';
 import {worktreeVerify, worktreePlace} from './lib/change-place.mjs';
 import {preflight} from './openspec-preflight.mjs';
 import {approvalCommit} from './lib/chain.mjs';
@@ -50,7 +50,7 @@ import {traceGaps} from './lib/trace-table.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {listFollowUps, addFollowUp, doneFollowUp} from './lib/follow-ups.mjs';
 import {sectionLines, body as bodyOf, parseRecord, get as getH, numberOf as numOf, setHeader, serializeRecord} from './lib/records.mjs';
-import {headerFromLabel} from './record.mjs';
+import {headerFromLabel, evidenceDefaults} from './record.mjs';
 import {appendEntry, catalogue} from './lib/records.mjs';
 import {ideasRead, resolveTarget} from './lib/state.mjs';
 
@@ -160,6 +160,7 @@ export function startChange({action, name, full = false, unit = null, owner = nu
   const doneProfile = action === 'change.complete' ? (state?.profile ?? 'planner') : null;
   const ad = action === 'change.complete' ? admitComplete({place, name, env}) : admitChange({place, action, name, env, after: ['change.execute', 'execute.worker'].includes(action) ? o => admitExecute({...o, name}) : null});   // C6 D1
   if (!ad.ok) throw new Refusal(ad.message);
+  const carried = action === 'change.complete' && doneProfile === 'planner' ? carryAcceptance({wt: ad.wt, name, delivery: ad.delivery}) : null;   // task 7.1: the one site
   const acc = doneProfile === 'worker' ? acceptedYes(ad.wt, name, ad.delivery) : null;   // K2 D9 item 7: the worker only after the yes
   if (doneProfile === 'worker' && !acc) throw new Refusal(`no-acceptance (retry-safe): this worker session runs change.complete only after the owner's yes: no acceptance entry with approved: yes names the delivery commit ${String(ad.delivery).slice(0, 9)}. Acceptance is the planner session's (owner-acceptance). Nothing was written.`);
   const dsp = action === 'review.dispose' ? admitDispose(place.primary, target) : null;   // C6 D6: no-open-lines
@@ -199,7 +200,7 @@ export function startChange({action, name, full = false, unit = null, owner = nu
   const card = fillSlots(renderCard(doc, action, join(KIT, 'templates'), {given: heldIds, full}), {openItemsText: oi.text, facts});
   const routes = routesOf(a), was = label ? labelText(label).replace(/\n/g, ' · ') : 'no label';
   const make = line => card.replace('<!-- slot: run block -->', () => runBlockChange({action, name, label: next, replaced: was, reference: me.reference, date: today(), base, primary: repo, wt: ad.wt, status: ad.status, routes, deliveryLine: line, defaultRef: def.ref, review: rv ? {...rv, coverage: reviewCoverage(repo, ad.tip, name)} : ad.more ? {plan: ad.more.plan, readiness: planCommitOf(repo, name)?.readiness ?? 'none'} : null,
-    execution: action === 'change.complete' ? `${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\n${acc ? `acceptance stop skipped in this worker session: acceptance entry ${numOf(acc)} records the owner's yes.\nrun from ${ad.wt}: every step and route below runs there.\nwhen the route stops or finishes, osgk session return the report (or the stop with its question) to the planner; never ask the owner.\nthe worker never closes itself (no osgk session close): after osgk session return, wait for the planner's answer or close.\n${workerNext(ad.wt, name, repo)}` : `after the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, repo)}\nthe worker runs the steps and the archived route; the planner session does not.`}` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
+    execution: action === 'change.complete' ? `${carried ? `carried the owner's acceptance forward: wrote acceptance entry ${carried.carried} (from entry ${carried.from}) for the new delivery commit; review entry ${carried.review} names no invalidated accepted claim. The owner is not asked again at owner-acceptance, and you copy nothing.\n` : ''}${completeBlock({repo, wt: ad.wt, name, ad, defaultRef: def.ref, env})}\n${acc ? `acceptance stop skipped in this worker session: acceptance entry ${numOf(acc)} records the owner's yes.\nrun from ${ad.wt}: every step and route below runs there.\nwhen the route stops or finishes, osgk session return the report (or the stop with its question) to the planner; never ask the owner.\nthe worker never closes itself (no osgk session close): after osgk session return, wait for the planner's answer or close.\n${workerNext(ad.wt, name, repo)}` : `after the owner's yes at owner-acceptance, start the completion worker: ${handOn(name, repo)}\nthe worker runs the steps and the archived route; the planner session does not.`}` : dv ? deliveryBlock({repo, wt: ad.wt, name, tip: ad.tip, baseline: dv.baseline, me: me.reference, defaultRef: def.ref, env}) : action === 'change.write' ? ownerDirectionBlock(ad.wt, name, writeOwnerDirection(ad.wt, name)) : action === 'change.execute' ? executionBlock({repo, wt: ad.wt, name, tip: ad.tip, plan: ad.more.plan, plans: ad.more.plans, env, sessions: () => find(target).sessions, defaultRef: def.ref, recordOf: ref => { try { const r = readSession(ref, me, env).record; return typeof r === 'string' && r.startsWith('/') ? r : null; } catch { return null; } }}) : null}) + (pk ? `\n\n${renderPacket(pk, {name})}` : ''));
   const d = deliver({reference: me.reference, action, make, env});
   const pre = [`label replaced: ${was}`, `label now: ${labelText(next).replace(/\n/g, ' · ')}`, ...(warning ? [warning] : []), ...(def.note ? [def.note] : []), ...(held.note && !full ? [held.note] : [])];
   return {output: `${pre.join('\n')}\n${d.output}`, delivery: d, label: next, replaced: label, held: heldIds, openItems: oi, facts, worktree: ad.wt};
@@ -328,7 +329,6 @@ export function tasksDoneCheck(wt, name, sessions = []) {
   let now = []; try { now = parseRecord(readFileSync(join(F, 'ledger.md'), 'utf8')).entries; } catch { /* none */ }
   const old = new Set(parseRecord(was).entries.map(e => numOf(e)));
   const tests = now.some(e => !old.has(numOf(e)) && getH(e, 'kind') === 'evidence' && /^none\b/i.test(String(getH(e, 'task') ?? '').trim()));
-  if (!tests) return `no-tests-entry (retry-safe): the change ledger has no drafted entry of the tests run before the commit (kind evidence, task: none). With the delivery staged, run the tests that cover what was changed and record each command and its result in that entry, then take the route again. Write the entry in the change ledger itself, not in a unit file: ./osgk record-header --file openspec/changes/${name}/ledger.md --record change-ledger --kind evidence --task none --outcome done --source "<what was tested>" --purpose "Tests run before the delivery commit" --authority "none needed" --summary "<the result>", then fill its sections (Claim, Command or observation, Result, Verification). Nothing was committed.`;
   // C6 D8: rework's lines. Each accepted or narrowed line of a rework disposition later than the last review.delivery review needs a
   // later evidence entry whose source names the disposition entry and the line, and whose task is a task (not none).
   const rv = now.filter(e => getH(e, 'kind') === 'review' && getH(e, 'action') === 'review.delivery').map(e => Number(numOf(e))), since = rv.length ? Math.max(...rv) : 0;
@@ -337,7 +337,11 @@ export function tasksDoneCheck(wt, name, sessions = []) {
     const n = Number(numOf(d)), ev = now.filter(e => getH(e, 'kind') === 'evidence' && Number(numOf(e)) > n && !/^none\b/i.test(String(getH(e, 'task') ?? '').trim()));
     for (const ln of reworkLines(d)) if (!ev.some(e => { const src = String(getH(e, 'source') ?? ''); return new RegExp(`\\bentry ${n}\\b`).test(src) && new RegExp(`(?<![\\w.])${ln.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`).test(src); })) missing.push(`entry ${n} ${ln}`);
   }
-  if (missing.length) return `rework-lines-open (retry-safe): the rework line${missing.length === 1 ? '' : 's'} ${missing.join('; ')} ${missing.length === 1 ? 'has' : 'have'} no later evidence entry whose source names the disposition entry and the line, with the task whose delivered output the line concerns and its Verification. Record one for each, then take the route again. Nothing was committed.`;
+  // task 6.1: every entry the route needs, listed in one refusal with its complete call (the tests entry, then each rework line's)
+  const calls = [];
+  if (!tests) calls.push(`- the entry of the tests run before the commit (kind evidence, task: none): with the delivery staged, run the tests that cover what was changed and record each command and its result in the change ledger itself, not in a unit file. ${recordCall(`openspec/changes/${name}/ledger.md`, 'evidence', '--task none --outcome done --summary "<the result>"')}, with the sections Number (none), Claim, Command or observation, Result, Verification`);
+  if (missing.length) calls.push(...missing.map(m => `- the evidence entry for rework line ${m}, with the task whose delivered output the line concerns and a source that names the disposition entry and the line: ${recordCall(`openspec/changes/${name}/ledger.md`, 'evidence', `--task <task> --outcome done --source "${m} of the rework disposition"`)}`));
+  if (calls.length) return `${!tests ? 'no-tests-entry' : 'rework-lines-open'} (retry-safe): ${calls.length === 1 ? 'one entry is' : `${calls.length} entries are`} missing.\n${calls.join('\n')}\nWrite ${calls.length === 1 ? 'it' : 'each'} and take the route again. Nothing was committed.`;
   return null;
 }
 // tasks done makes a trial merge of the qualified default into the delivery (git merge-tree --write-tree): it changes no ref and no file,
@@ -986,9 +990,9 @@ export function doneCommand({action, rest, di, env = process.env, cwd = process.
   const ledger = join(wt, 'openspec/changes', name, 'ledger.md'), before = existsSync(ledger) ? readFileSync(ledger, 'utf8') : null;
   const flags = {file: ledger, record: 'change-ledger', kind: 'evidence'};
   try { headerFromLabel(flags, {env, me, cwd: wt}); } catch (e) { throw new Refusal(e.message); }
-  const claim = (sectionLines(text, 'Claim').join(' ').replace(/\s+/g, ' ').trim() || `task ${task}`).slice(0, 120);
-  const fields = {action: flags.action, route: flags.route, session: flags.session, source: `task ${task} of tasks.md, its proof and the delivered work`, purpose: `record task ${task} as done, with its verification`, authority: 'none needed', base: flags.base, summary: `task ${task} done: ${claim}`, date: flags.date};
-  let made; try { made = appendEntry(catalogue(), before, {record: 'change-ledger', kind: 'evidence', target: {change: name}, fields, props: {task, outcome: 'done'}, body: text}); } catch (e) { throw new Refusal(e.message.split('\n')[0].replace(/^(?!body-form)/, 'entry-refused (retry-safe): ') + (/Nothing was written/.test(e.message) ? '' : ' Nothing was written.')); }
+  const dflt = evidenceDefaults({task, outcome: 'done', text, wt, name});   // task 2.1: the defaults record-header uses
+  const fields = {action: flags.action, route: flags.route, session: flags.session, base: flags.base, date: flags.date, ...dflt.fields};
+  let made; try { made = appendEntry(catalogue(), before, {record: 'change-ledger', kind: 'evidence', target: {change: name}, fields, props: {task, outcome: 'done'}, body: dflt.body}); } catch (e) { throw new Refusal(e.message.split('\n')[0].replace(/^(?!body-form)/, 'entry-refused (retry-safe): ') + (/Nothing was written/.test(e.message) ? '' : ' Nothing was written.')); }
   const entry = parseRecord(made.text).entries.at(-1);
   if (!/^pass\b/i.test(sectionLines(bodyOf(entry), 'Verification').join('\n').trim())) throw new Refusal(`not-verified (retry-safe): the body's Verification section does not begin with "pass"; verify the task's result against its task and the proof it names, and rework it first. Nothing was written.`);
   mkdirSync(dirname(ledger), {recursive: true}); writeFileSync(ledger, made.text);

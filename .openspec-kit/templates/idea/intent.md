@@ -42,4 +42,4 @@ Numbered. What research should settle before a solution is proposed. The owner a
 `approval: answered: "<words>"`; other lines `answered: "<words>"` or `dropped`; or `none`.
 
 ## Self-check
-Written after the entry, in three short parts. Checked: the list "A sound objective" on the card, item by item, and the ideas, changes and proposed ideas compared for overlap, with the judgment on each. Uncertain: what could not be established, or none. Differs from the approval: how the written entry differs from what the owner approved, or no difference.
+Written after the entry, in three short parts. Checked: the list "A sound objective" on the card, item by item, and the ideas, changes and proposed ideas compared for overlap, with the judgment on each. Uncertain: what could not be established, or none. Differs from the approval: how the written entry differs from what the owner approved, or no difference. When nothing is uncertain and nothing differs, one line is enough: `clean: <what you checked>`.

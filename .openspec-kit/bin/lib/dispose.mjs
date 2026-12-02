@@ -153,12 +153,29 @@ export {readAt};
 
 // C6 D9 return 3: change.write's start prints the latest disposition entry's "## Owner direction" section, so that the
 // execution direction given during a correction is carried, in the owner's words, into the design's Execution direction.
-export function ownerDirectionBlock(wt, name) {
+// Task 5.2 (decision 5): when the latest disposition's `## Owner direction` holds text and design.md's `## Execution direction`
+// does not yet quote it, writes it as that section's first paragraph (`The owner (change ledger entry <n>): <the words>`), leaving
+// the rest as it is. Returns {entry, written}, or null when there is no direction or no such section.
+export function writeOwnerDirection(wt, name) {
+  const f = join(wt, 'openspec/changes', name, 'ledger.md'), d = join(wt, 'openspec/changes', name, 'design.md');
+  if (!existsSync(f) || !existsSync(d)) return null;
+  const last = parseRecord(readFileSync(f, 'utf8')).entries.filter(e => get(e, 'kind') === 'review disposition').at(-1); if (!last) return null;
+  const words = sectionLines(body(last), 'Owner direction').join('\n').trim(); if (!words || /^none\.?$/i.test(words)) return null;
+  const n = numberOf(last), ls = readFileSync(d, 'utf8').replace(/\n+$/, '').split('\n'); let at = ls.findIndex(l => l.trimEnd() === '## Execution direction');
+  if (at < 0) { const sc = ls.findIndex(l => l.trimEnd() === '## Self-check'), pos = sc < 0 ? ls.length : sc; ls.splice(pos, 0, ...(pos && ls[pos - 1] !== '' ? [''] : []), '## Execution direction', ''); at = ls.indexOf('## Execution direction'); }
+  let end = ls.findIndex((l, i) => i > at && /^## /.test(l)); if (end < 0) end = ls.length;
+  const sec = ls.slice(at + 1, end).join('\n');
+  if (sec.includes(words)) return {entry: n, written: false};
+  const rest = ls.slice(at + 1, end).join('\n').trim();
+  writeFileSync(d, [...ls.slice(0, at + 1), '', `The owner (change ledger entry ${n}): ${words}`, ...(rest ? ['', rest] : []), '', ...ls.slice(end)].join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n*$/, '\n'));
+  return {entry: n, written: true};
+}
+export function ownerDirectionBlock(wt, name, put = null) {
   const f = join(wt, 'openspec/changes', name, 'ledger.md');
   const es = existsSync(f) ? parseRecord(readFileSync(f, 'utf8')).entries.filter(e => get(e, 'kind') === 'review disposition') : [];
   const last = es.at(-1);
   if (!last) return 'owner direction from the latest disposition entry: none (no disposition entry)';
   const text = sectionLines(body(last), 'Owner direction').join('\n').trim() || 'none';
   return [`owner direction from the latest disposition entry (change ledger entry ${numberOf(last)}, route ${get(last, 'route') ?? 'none'}):`, text,
-    ...(text === 'none' ? [] : [`carry it, in the owner's words and citing change ledger entry ${numberOf(last)}, into design.md's "## Execution direction" section (write-plan).`])].join('\n');
+    ...(text === 'none' ? [] : put ? [`wrote the owner direction into design.md's Execution direction (entry ${numberOf(last)}); it is the first paragraph there. Write only the plan's realisation of it, below that paragraph.`] : [`carry it, in the owner's words and citing change ledger entry ${numberOf(last)}, into design.md's "## Execution direction" section (write-plan).`])].join('\n');
 }

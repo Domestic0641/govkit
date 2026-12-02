@@ -101,13 +101,13 @@ export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
   const L = DP.LIMITS(env), t0 = c.now(), save = () => DP.writeDispatch(name, data, env), ref = rec.reference;
   const end = (state, lines, extra = {}) => { Object.assign(rec, {state, ended: new Date(c.now()).toISOString(), ...extra}); save(); return {result: state === 'collected' ? 'collected' : 'failed', lines: [...lines, DP.CONTAINMENT]}; };
   for (;;) {
-    const h = AD.hostSession(ref, env), log = AD.hostLog(ref, {}, env);
+    const h = AD.hostSession(ref, env), log = AD.hostLog(ref, {}, env), reply = DP.recordReply(ref, env);
     if (rec.logLength === undefined || log.length > rec.logLength) { rec.logLength = log.length; rec.grewMs = c.now(); }
     if (h.state === 'running') rec.sawRunning = true;
     if (h.state === 'missing' || h.state === 'closed') return end('failed', technical('review-lost', `the reviewer ${ref} is ${h.state}`));
     // collect only when the reviewer's final message holds a complete marker pair (D11): reasoning that quotes the pair, or a
     // log read before the final message is in it, keeps waiting within the stall and timeout limits below
-    if (h.state === 'idle' && (rec.sawRunning || log.trim()) && DP.hasResultPair(log, packetOf(rec))) return collect({name, wt, env, c, close, data, rec, log, end});
+    if (h.state === 'idle' && (rec.sawRunning || log.trim()) && DP.hasResultPair(log, packetOf(rec), reply)) return collect({name, wt, env, c, close, data, rec, log, reply, end});
     const age = c.now() - rec.startedMs;
     if (age >= L.timeout || (age >= L.grace && c.now() - rec.grewMs >= L.stall)) {
       const code = age >= L.timeout ? 'review-timeout' : 'review-stalled', cl = close(ref, {env, cwd: wt});
@@ -118,11 +118,11 @@ export function follow({name, wt, env, c = CLOCK, close = closeReviewer}) {
     c.sleep(L.step);
   }
 }
-function collect({name, wt, env, close, data, rec, log, end}) {
+function collect({name, wt, env, close, data, rec, log, reply = null, end}) {
   const ref = rec.reference, dir = DP.dispatchDir(name, env), at = new Date().toISOString();
   // <save> 2. save first: the whole text log, and the text between the markers, before anything can end the session
   writeFileSync(join(dir, `log-${rec.n}.txt`), log, {mode: 0o600});
-  const x = DP.extract(log, packetOf(rec));
+  const x = DP.extract(log, packetOf(rec), reply);
   writeFileSync(join(dir, 'result.md'), `reviewer: ${ref}\npair: ${rec.pair}\nsaved: ${at}\nbaseline: ${rec.baseline}\n\n${x.ok ? x.text : `(no result: ${x.code}: ${x.detail})`}\n`, {mode: 0o600});
   // </save>
   // 3. the post-check; 4. the guarded paths, from the full log with the tool calls
@@ -138,8 +138,10 @@ function collect({name, wt, env, close, data, rec, log, end}) {
   if (!x.ok) return end('failed', [...technical(x.code, x.detail), ...flagLines, ...flagDecision, closeLine], {result: join(dir, 'result.md')});
   const problems = DP.validate(x.text, rec.steps ?? []);
   const wrote = DP.writeIsolationFacts({wt, name, lines: [`dispatch reasons: ${rec.reasons?.length ? rec.reasons.join('; ') : 'none'}`, `selection source: ${rec.selectionSource ?? 'unknown'}`, 'selected and requested pair: ' + (rec.pair ?? 'unknown'), `reported pair: ${reported}`, `validation: ${problems.length ? `format problems: ${problems.join('; ')}` : 'every line names a step, and every step has a line'}`]});
+  const rl = problems.length ? null : DP.writeReviewLines({wt, name, text: x.text, steps: rec.steps ?? []});
   const lines = [...(wrote ? [] : ['isolation facts not written: the drafted review entry has no Isolation section; record them by hand from the dispatch record']), `result (saved to ${join(dir, 'result.md')} before the close):`, x.text, '',
     moved.length ? `inadmissible: the repository moved (${moved.join(', ')}). Decide: run the review steps in context from this report, re-checking each finding, and record the review as in context from the isolated report at ${rec.reviewed}.` : 'post-check: the repository is unchanged',
+    ...(rl ? [`review lines written: ${rl.pass} pass, ${rl.corrected} corrected, ${rl.open} open; complete each open and corrected line`] : []),
     ...(problems.length ? ['format problems:', ...problems.map(q => `- ${q}`), 'Decide, and record in the review entry\'s Isolation section: usable, with the format problems as limitations, or unusable, with the reason.'] : ['format: every line names a step, and every step has a line']),
     ...flagLines, ...flagDecision, closeLine];
   // 6. the worker's route, taken on its behalf (C4 D7): review.worker's `return`, checked against F

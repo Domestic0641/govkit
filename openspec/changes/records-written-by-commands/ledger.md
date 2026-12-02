@@ -467,3 +467,667 @@ of: origin entry 1
 
 ## Limitations
 The line-3 token format and acceptance-invalidated property are the planner's realisation; judged here in context only.
+
+---
+
+# 6 · evidence · change.execute / pending
+
+entry: 6
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 1.1 done: record-header takes its key list from records.mjs (HEADER_KEYS), derives the record and target from the file path (deriv
+task: 1.1
+outcome: done
+
+## Number
+none
+
+## Claim
+record-header takes its key list from records.mjs (HEADER_KEYS), derives the record and target from the file path (derivedHeader), accepts a given equal value as ignored, refuses a different one; draftCompletion builds its header through buildEntry.
+
+## Command or observation
+`node .openspec-kit/bin/check-records.mjs --section=42` (new cases a to d inside it); `grep -c "const FIXED" .openspec-kit/bin/record.mjs` prints 0, `grep -c "const SUPPLIED"` prints 1; `node .openspec-kit/bin/check-all.mjs records complete`.
+
+## Result
+passed. records and complete: 0 problems, no failures; the completion-draft cases pass unchanged.
+
+## Path or commit
+.openspec-kit/bin/lib/records.mjs, .openspec-kit/bin/record.mjs, .openspec-kit/bin/lib/complete-steps.mjs, .openspec-kit/bin/check-records.mjs
+
+## Limitation
+The new cases sit in section 42 of check-records.mjs (no new section, so no new check-limits entry); records:42 took about 4.3 s alone.
+
+## Verification
+pass: cases (a) to (d) and the refusal of a different --change pass; both grep counts are as the task states.
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 2.1 done: An evidence record-header call with --task defaults source, purpose, authority and summary and drafts an empty or left-o
+task: 2.1
+outcome: done
+
+## Number
+none
+
+## Claim
+An evidence record-header call with --task defaults source, purpose, authority and summary and drafts an empty or left-out Path or commit section from the paths changed since the plan that no entry names; --done uses the same defaults; the packet's call is shorter.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs records execute` (records 0 problems; execute failed 2 packet-text cases before I updated them), then `node .openspec-kit/bin/check-execute.mjs` (21 groups, 0 problems). New cases in check-records.mjs section 42: defaults written, a given --summary/--source wins, an empty and a left-out Path or commit drafted, an agent-written one kept.
+
+## Result
+passed. The existing --done cases pass unchanged; the two packet cases now expect the call without --record, --source, --purpose, --authority and --summary.
+
+## Path or commit
+.openspec-kit/bin/record.mjs, .openspec-kit/bin/action.mjs, .openspec-kit/bin/lib/execute.mjs, .openspec-kit/bin/check-records.mjs, .openspec-kit/bin/check-execute.mjs
+
+## Limitation
+Path or commit lists paths changed since the plan commit that no earlier evidence entry names, not strictly this task's paths. records:42 took 7.5 s under load against its 5 s budget (the checker run was parallel with execute).
+
+## Verification
+pass: the cases above pass; check-execute.mjs passes in full.
+
+---
+
+# 8 · evidence · change.execute / pending
+
+entry: 8
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 3.1 done: reviewer-dispatch's follow and collect read the reviewer's final message from its session record (last assistant message
+task: 3.1
+outcome: done
+
+## Number
+none
+
+## Claim
+reviewer-dispatch's follow and collect read the reviewer's final message from its session record (last assistant message) and take the pair only from it; when no record is found the text log is read as before.
+
+## Command or observation
+`node .openspec-kit/bin/check-session.mjs 21`, then `node .openspec-kit/bin/check-all.mjs session`. Two new cases in group 21: a record whose earlier assistant message holds a complete pair and whose final message holds a different one collects only the final pair (the text log still shows the old one); a record whose final message has no pair waits and writes no result.
+
+## Result
+passed. All session groups pass (no failures); existing group 21 cases pass unchanged.
+
+## Path or commit
+.openspec-kit/bin/lib/dispatch.mjs (recordReply, hasResultPair, extract), .openspec-kit/bin/reviewer-dispatch.mjs, .openspec-kit/bin/check-session.mjs
+
+## Limitation
+The record is found with the adapter's findSessionFile, which indexes sessions by their osgk.session entry. A reviewer whose host keeps no such entry gets no record and the text log is read as before; the adapter is not edited. Over-budget groups in the run: session:8 22.0 s (20 s), session:20 7.4 s (5 s), session:27 6.2 s (5 s); session:21 took 85.2 s alone and was not listed over budget.
+
+## Verification
+pass: the two new cases and all existing group 21 cases pass.
+
+---
+
+# 9 · evidence · change.execute / pending
+
+entry: 9
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 4.1 done: A template section whose guidance begins `Optional: left out means none.` may be left out of a body and reads as none; a
+task: 4.1
+outcome: done
+
+## Number
+none
+
+## Claim
+A template section whose guidance begins `Optional: left out means none.` may be left out of a body and reads as none; a missing required section is still refused by name; the short pass line reads as pass; every archived ledger still validates.
+
+## Command or observation
+`node .openspec-kit/bin/check-records.mjs --section=42` (new optionalSectionCases), then `node .openspec-kit/bin/check-all.mjs records actions`.
+
+## Result
+passed. The catalogue marks exactly the six sections named in the task; an evidence body without `## Limitation` is accepted and reads none; one without `## Claim` is refused naming it; a short-form review section reads as pass and a full open one as open; all 8 archived ledgers parse and validate. records and actions pass with no failures.
+
+## Path or commit
+.openspec-kit/bin/lib/records.mjs (OPTIONAL, catalogue optional set, sectionOrNone, bodyChecked, reviewLines pass flag), .openspec-kit/bin/lib/execute.mjs, .openspec-kit/bin/check-records.mjs, the five templates under .openspec-kit/templates/change-ledger/ (review, evidence, completion, review-disposition)
+
+## Limitation
+Only reviewLines gained a pass flag; dispose.mjs openLines already reads both forms because the short line is not open. records:42 took 6.7 s against its 5 s budget.
+
+## Verification
+pass: the new cases and the records and actions groups pass.
+
+---
+
+# 10 · evidence · change.execute / pending
+
+entry: 10
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 3.2 of tasks.md, its proof and the delivered work
+purpose: record task 3.2 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 3.2 done: reviewer-dispatch's collect turns a validated reviewer result into review lines in the drafted review entry: one section
+task: 3.2
+outcome: done
+
+## Number
+none
+
+## Claim
+reviewer-dispatch's collect turns a validated reviewer result into review lines in the drafted review entry: one section per numbered line naming a step, in card order, pass in the short form and any other line in full with a marker; the header result is set from the lines; the route refuses the marker.
+
+## Command or observation
+`node .openspec-kit/bin/check-session.mjs 21`, `node .openspec-kit/bin/check-actions.mjs 26`, then `node .openspec-kit/bin/check-all.mjs session actions`, and `check-all.mjs actions` again after moving the route check.
+
+## Result
+passed. Seven pass lines write seven short sections and `result: pass`; an open line is written in full with the marker and `result: open`; a corrected line sets `result: corrected`; a line without a token is written in full as open; a result with a format problem writes nothing and prints no `review lines written` line; a section already in `## Lines` is not written again; a review route with the marker left is refused `line-incomplete (retry-safe)` with nothing committed. session and actions pass with no failures.
+
+## Path or commit
+.openspec-kit/bin/lib/dispatch.mjs (reviewLinesFrom, writeReviewLines, the packet contract line), .openspec-kit/bin/reviewer-dispatch.mjs, .openspec-kit/bin/lib/records.mjs (LINE_MARKER), .openspec-kit/bin/lib/route.mjs (line-incomplete in the change route), .openspec-kit/bin/check-session.mjs, .openspec-kit/bin/check-actions.mjs
+
+## Limitation
+`validate` is unchanged: a line with a missing or unknown token is not a format problem, because the task requires such a line to be written in full as open. The packet's contract line now asks for the token. The pass line's reference is the reviewer's own text for that line, since the dispatch holds only the step labels. The marker is refused only on the change-ledger route; dispatch drafts only change-ledger entries. session:21 took 104 s against its 90 s budget, with the new cases included.
+
+## Verification
+pass: the new cases and the session and actions groups pass.
+
+---
+
+# 11 · evidence · change.execute / pending
+
+entry: 11
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 4.2 of tasks.md, its proof and the delivered work
+purpose: record task 4.2 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 4.2 done: A one-line `clean: <what you checked>` Self-check is accepted by the route, an empty one is still refused, and the guida
+task: 4.2
+outcome: done
+
+## Number
+none
+
+## Claim
+A one-line `clean: <what you checked>` Self-check is accepted by the route, an empty one is still refused, and the guidance of the Self-check sections now names the one-line form.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs actions records`. New case in check-actions group 14, beside the self-check-empty cases: a design whose Self-check is `clean: checked the decisions against the intent` routes.
+
+## Result
+passed. The route already accepted any non-empty Self-check, so no code changed in route.mjs; the one-line design routes, and the empty-section, no-section and no-file cases still refuse. actions and records pass with no failures.
+
+## Path or commit
+.openspec-kit/framework.md (the change design's Self-check step), .openspec-kit/templates/idea/intent.md, .openspec-kit/templates/idea/sequence.md, .openspec-kit/templates/idea-ledger/sequencing-decision.md, .openspec-kit/bin/check-actions.mjs
+
+## Limitation
+templates/change/design.md holds no Self-check section (the guidance for the design's Self-check is a step in framework.md), so the one-line form is added to that step, not to the template. The new case covers the design; the idea records share the same non-empty test and were not given their own case.
+
+## Verification
+pass: the new case and the actions and records groups pass.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 5.1 done: Commands draft what they know: disposition `of`, acceptance `of` and Delivery commit and Realized, completion pending an
+task: 5.1
+outcome: done
+
+## Number
+5.1
+
+## Claim
+Commands draft what they know: disposition `of`, acceptance `of` and Delivery commit and Realized, completion pending and Success measures, origin Idea and Roadmap item, trace rows. An equal agent value is accepted; a differing one is kept.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs actions complete records` (no failures); `check-actions.mjs 7`; `grep -r "(written by" .openspec-kit/templates | wc -l` prints 14.
+
+## Result
+All pass. Cases added in check-records section 42 (draftedFieldCases), check-complete (measuresFrom), check-actions group 7 (origin draft).
+
+## Path or commit
+.openspec-kit/bin/record.mjs, lib/complete-steps.mjs, lib/trace-table.mjs, templates (uncommitted until tasks done).
+
+## Limitation
+actions:20 took 10.8 s (budget 10 s) and records:42 6.8 s (budget 5 s).
+
+## Verification
+pass: the named checkers (actions, complete, records) re-run with no failures; the template count is 14 (at least 8 required).
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 5.2 done: At change.write's start the command writes the latest disposition's Owner direction as the first paragraph of design.md'
+task: 5.2
+outcome: done
+
+## Number
+5.2
+
+## Claim
+At change.write's start the command writes the latest disposition's Owner direction as the first paragraph of design.md's Execution direction, and the card says it was written.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs complete actions`; complete group 18 reworked to the two cases (with a direction, without).
+
+## Result
+Group 18 passes: with a direction design.md's section starts with `The owner (change ledger entry 7): ...` and the card says it wrote it; with none the card carries no write line. complete and actions had no failures.
+
+## Path or commit
+.openspec-kit/bin/lib/dispose.mjs (writeOwnerDirection, ownerDirectionBlock), action.mjs, check-complete.mjs (uncommitted until tasks done).
+
+## Limitation
+Over-budget groups noted: complete:27, complete:25, actions:20, 16, 27, 17, 3 (a few percent to 20% over, machine load 6).
+
+## Verification
+pass: complete and actions re-run with no failures.
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 6.1 done: A route lists every entry it needs before it refuses, each with its complete record-header call using the derived defaul
+task: 6.1
+outcome: done
+
+## Number
+6.1
+
+## Claim
+A route lists every entry it needs before it refuses, each with its complete record-header call using the derived defaults; no-tests-entry is printed by the same helper.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs actions execute` and `complete` (no failures). New cases: check-actions group 7 (both records missing, printed calls accepted, route then passes), check-complete group 16 (tests entry and rework line missing together), check-execute group 13 (printed tests-entry call accepted).
+
+## Result
+`recordCall` in lib/route.mjs prints the calls without --record, --change or the derived header options; tasks done lists the tests entry and each rework line in one refusal. A tests entry (task none) now derives source, purpose, authority and summary. Also repaired the check-execute group 7 body-form case that 4.1 made stale (Limitation is optional; now drops Result).
+
+## Path or commit
+.openspec-kit/bin/lib/route.mjs, action.mjs, record.mjs, check-actions.mjs, check-complete.mjs, check-execute.mjs (uncommitted until tasks done).
+
+## Limitation
+none
+
+## Verification
+pass: actions, execute and complete re-run with no failures.
+
+---
+
+# 15 · evidence · change.execute / pending
+
+entry: 15
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 7.1 of tasks.md, its proof and the delivered work
+purpose: record task 7.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 7.1 done: carryAcceptance writes the acceptance entry for a new delivery after a correction when the passing delivery review recor
+task: 7.1
+outcome: done
+
+## Number
+7.1
+
+## Claim
+carryAcceptance writes the acceptance entry for a new delivery after a correction when the passing delivery review records `acceptance-invalidated: none`; it is called only at the planner's change.complete start.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs complete` (no failures), with cases (a) to (e), the second-call, no-correction and not-passed cases added to check-complete group 12.
+
+## Result
+(a) carries: new entry names the new delivery and review entry, cites the earlier entry and the owner's words, same authority; (b) invalidated claims, (c) no earlier acceptance, (e) `acceptance-invalidated: 3`: no carry (still no-acceptance); (d) acceptedYes, which every other site uses, then finds it. Review template gains the `acceptance-invalidated` header line.
+
+## Path or commit
+.openspec-kit/bin/lib/complete-steps.mjs, action.mjs, check-complete.mjs, templates/change-ledger/review.md (uncommitted until tasks done).
+
+## Limitation
+Case (d) checks acceptedYes (the one check all other sites share), not a live session.mjs worker start.
+
+## Verification
+pass: complete re-run with no failures.
+
+---
+
+# 16 · evidence · change.execute / pending
+
+entry: 16
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 7.2 of tasks.md, its proof and the delivered work
+purpose: record task 7.2 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 7.2 done: The design template and the change.propose card say to cite a follow-up by its id in code format, never as a file link.
+task: 7.2
+outcome: done
+
+## Number
+7.2
+
+## Claim
+The design template and the change.propose card say to cite a follow-up by its id in code format, never as a file link.
+
+## Command or observation
+`grep -c "by its id in code format" .openspec-kit/framework.md .openspec-kit/templates/change/design.md`; `node .openspec-kit/bin/check-all.mjs records:1`.
+
+## Result
+Each file prints 1; records:1 passes. While there I also declared the `acceptance-invalidated` property of task 7.1 in framework.md's review entry (properties list and one sentence), which records:1 required.
+
+## Path or commit
+.openspec-kit/framework.md, .openspec-kit/templates/change/design.md (uncommitted until tasks done).
+
+## Limitation
+The wording is in the design template's guidance comment, not in a new section, so the template's `none` shape is unchanged.
+
+## Verification
+pass: grep prints 1 for each file and records:1 passes.
+
+---
+
+# 17 · evidence · change.execute / pending
+
+entry: 17
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 8.1 of tasks.md, its proof and the delivered work
+purpose: record task 8.1 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 8.1 done: The review pairs need no change-level model layer: the plan review takes Opus 5.5 medium, the delivery review's role def
+task: 8.1
+outcome: done
+
+## Number
+8.1
+
+## Claim
+The review pairs need no change-level model layer: the plan review takes Opus 5.5 medium, the delivery review's role default is Opus 5.5 low and lifts to medium through the design's Review pair line with the escalation approval; no model-roles.yaml is in the change folder.
+
+## Command or observation
+`node .openspec-kit/bin/model-roles.mjs` with `--profile planner`, `--profile reviewer --key stage-1-plan-review`, `--profile reviewer --key stage-1-change-review` and `--profile worker`, each with `--target "change records-written-by-commands"`; `test ! -e openspec/changes/records-written-by-commands/model-roles.yaml`.
+
+## Result
+planner: claude-bridge/claude-opus-5-5 low; stage-1-plan-review: claude-bridge/claude-opus-5-5 medium; stage-1-change-review: claude-bridge/claude-opus-5-5 low; worker: claude-bridge/claude-sonnet-5-5 medium; the file test succeeds. The delivery review is to run as `./osgk reviewer-dispatch records-written-by-commands --escalation-approval "opus meidum for review"` (the owner's words, origin entry 1), by review.delivery.
+
+## Path or commit
+none: no file changed.
+
+## Limitation
+The escalation run itself belongs to review.delivery, after tasks done; this task proves only the pairs.
+
+## Verification
+pass: the four commands print the pairs the task names and the file test succeeds.
+
+---
+
+# 18 · evidence · change.execute / pending
+
+entry: 18
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 8.2 of tasks.md, its proof and the delivered work
+purpose: record task 8.2 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 8.2 done: framework.md now says what the commands write: the helper record-header lists what it derives and drafts, reviewer-dispa
+task: 8.2
+outcome: done
+
+## Number
+8.2
+
+## Claim
+framework.md now says what the commands write: the helper record-header lists what it derives and drafts, reviewer-dispatch says it writes the review lines and the result, and the cards of change.write, review.planning, review.delivery, change.execute, execute.worker, change.complete and review.dispose and the self-check steps stop asking the agent for it.
+
+## Command or observation
+`git diff $(git merge-base HEAD main) -- .openspec-kit/framework.md | grep '^[+-]' | grep -c "Stop:"`; `node .openspec-kit/bin/render.mjs --sizes`; `node .openspec-kit/bin/check-all.mjs framework records:1,2,3`; `node .openspec-kit/bin/trace.mjs check`.
+
+## Result
+No changed line contains `Stop:` (count 0). Every size row is ok after five limits were raised in docs/card-weight.md (idea.propose-sequence 45,000 to 46,000; change.execute 77,000 to 78,000; change.complete 89,000 to 90,000; review.delivery 77,000 to 78,000; the small change in full 655,000 to 660,000) with the one sentence the task asks for. framework and records:1,2,3 pass, and the trace check reports no problem after eleven quotations in trace/table/actions.md were brought in line (the five one-call sentences and the write-plan sentence) and the added sentences were placed as new sentences, not inside kept ones. The `acceptance-invalidated` property of task 7.1 is declared in the review entry's property list.
+
+## Path or commit
+.openspec-kit/framework.md, .openspec-kit/docs/card-weight.md, .openspec-kit/trace/table/actions.md (uncommitted until tasks done).
+
+## Limitation
+The preamble topic `record-header` is unchanged: it already holds only the policy, and an edit would make the generated AGENTS.md block stale (agents-block write was not run, as the task says). The `idea.research` and `idea.intent` self-check steps are covered by the clean-line sentences added in 4.2 and here (the intent and the sequence steps); idea.research has no separate Self-check section line to change.
+
+## Verification
+pass: the Stop: count is 0, every size row is ok, framework and records:1,2,3 pass and the trace check reports no problem.
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 8.3 of tasks.md, its proof and the delivered work
+purpose: record task 8.3 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 8.3 done: Every stop and guard this change touches still holds, each shown by a passing case, and the change's work against done i
+task: 8.3
+outcome: done
+
+## Number
+8.3
+
+## Claim
+Every stop and guard this change touches still holds, each shown by a passing case, and the change's work against done items 5 and 2 of idea `action-framework` is stated with the way done item 2 is measured.
+
+## Command or observation
+Cases named below, from the runs after each task: `check-records.mjs` section 42, `check-actions.mjs` groups 7, 14 and 26, `check-complete.mjs` group 12, `check-session.mjs` group 21 (all with no failure in the task runs; the last whole run is task 8.4's).
+
+## Result
+(a) Guards that still hold:
+- A missing required section is refused: records section 42, case (c), a body without `## Claim` is refused as `the heading "## Claim" is missing`, and case (c2), a heading not in the template, is refused (task 4.1).
+- An empty self-check is refused: actions group 14 (the idea records) and group 7 (the design), `self-check-empty (retry-safe)`; the one-line `clean: <what you checked>` form is a non-empty section (task 4.2).
+- An open or corrected review line still needs the agent: actions group 26, `line-incomplete (retry-safe)` while the marker is held; session group 21, "an open line" case: five pass lines written complete and one open line written incomplete (task 3.2).
+- Acceptance after a correction that invalidates an accepted claim still asks the owner: complete group 12, carry (b) (`acceptance-invalidated: 1, 3`) and carry (e) (`acceptance-invalidated: 3`) carry nothing, so `no-acceptance` still refuses (task 7.1).
+- The isolated reviewer still decides every line: session group 21 shows the command copying the reviewer's `pass`, `corrected` or `open` token and never choosing one; a reply with a format problem writes no lines (task 3.2).
+No `Stop:` line changed (task 8.2).
+
+(b) Done item 5 of `action-framework` (every approval point, isolated review and record still holds): cites (a). Done item 2 (less time per change): the writing agents no longer do is, by task: 2.1 the source, purpose, authority and summary of an evidence entry and its Path or commit; 3.2 the review lines' scaffold and the entry's result, which `reviewer-dispatch` copies from the reviewer's reply; 4.1 the sections an entry leaves out when it has nothing to say (Limitation, Path or commit, Recovery and others); 4.2 a self-check, one line when clean; 5.1 `of` for dispositions and acceptances, the Delivery commit and Realized sections, the completion's pending line and success-measure list, the origin's Idea and Roadmap item, the trace table's rows; 5.2 the Owner direction paragraph in design.md; 7.1 the carried-forward acceptance entry. The measure is the comparison at completion (design, Execution direction), computed for this change and `review-and-readiness-read-facts`: cost, time and owner turns from `osgk measure`; review rounds as the count of counted dispositions (their `round` lines) in each change ledger; findings as the open and corrected lines of the review entries; agent-written record size by research entry 24's method, excluding the sections and lines a command drafted (those `reviewer-dispatch` wrote and those marked `(written by ...)`). The comparison itself is reported at completion.
+
+## Path or commit
+none: the cases are in the files named above (uncommitted until tasks done).
+
+## Limitation
+The comparison figures do not exist until completion. Session group 21 was last run after task 3.2; task 8.4's changed-files run runs it again.
+
+## Verification
+pass: each guard of (a) names a case that passed in its task's run, and the removed writing is named per task for done item 2.
+
+---
+
+# 20 · evidence · change.execute / pending
+
+entry: 20
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: task 8.4 of tasks.md, its proof and the delivered work
+purpose: record task 8.4 as done, with its verification
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: task 8.4 done: The one changed-files run passes with no failure, and no limit in check-limits.json was raised.
+task: 8.4
+outcome: done
+
+## Number
+8.4
+
+## Claim
+The one changed-files run passes with no failure, and no limit in check-limits.json was raised.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` (312.7 s on 4 cores). It reported one failure, records section 42, case (d). I corrected the case's assertion, which tested `stdout.includes('derived')` and so broke when task 6.1 made an evidence entry print derived-field notes. It now tests for the `--record`/`--change: ignored (derived)` notes. I re-ran only that section: `node check-records.mjs 42`.
+
+## Result
+Every other group in the run passed. Section 42 passes after the correction (0 problems). Groups over their budget in the run, with their times: session 21 reviewer-dispatch 95.6 s (budget 90 s); actions 26 62.2 s; complete 26 D12 62.2 s; complete 12 59.3 s; complete 10 49 s; session 12 58 s; complete 22 62 s; actions 19 43.1 s; complete 27 37.2 s; session 23 34.3 s; complete 24 31.3 s. Their budgets are in check-limits.json and were not changed. Earlier single-section runs also went over: records 42 about 6.8 s (5 s), session 8 about 22 s (20 s), actions 20 10.8 to 12.3 s (10 s), complete 25 22.5 s (20 s). These times were taken with other runs sharing the host.
+
+## Path or commit
+.openspec-kit/bin/check-records.mjs (case (d) assertion; uncommitted until tasks done).
+
+## Limitation
+The groups over budget were not shortened. Most of this change's added cases sit in groups that already ran near their limits.
+
+## Verification
+pass: the changed-files run had one failure, a stale assertion; it is corrected and section 42 passes, and no limit was raised.
+
+---
+
+# 21 · evidence · change.execute / pending
+
+entry: 21
+kind: evidence
+record: change-ledger
+change: records-written-by-commands
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: c2fb5b71-f38e-4644-9c3d-4797a3791c94
+source: the staged delivery and the changed-files run
+purpose: run the tests that cover what changed before the delivery commit
+authority: none needed
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: changed-files run passes after one stale assertion was fixed
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover what this change edited pass on the delivery as staged.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` (the changed-files run of task 8.4), then `node check-records.mjs 42` once after the one correction it led to.
+
+## Result
+Passed. The run covered the records, actions, execute, complete, session, framework and interface checkers. It had one failure, records section 42 case (d), whose assertion was stale. After the correction the section passes with 0 problems. `node .openspec-kit/bin/trace.mjs check` and `render.mjs --sizes` also pass (0 problems, every row ok). Groups over their budget are listed with their times in the entry of task 8.4; no limit was raised.
+
+## Path or commit
+none: the staged delivery is the commit this route makes.
+
+## Limitation
+none
+
+## Verification
+pass: the changed-files run and the corrected section pass.

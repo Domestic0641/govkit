@@ -13,7 +13,7 @@ purpose: <what it set out to do, and why>
 authority: <the owner's words it rests on, or none needed>
 base: <commit observed at entry>
 summary: <the result, in one line>
-pending: <the success measures recorded pending, by number, or none>
+pending: <the success measures recorded pending, by number, or none> (drafted by change.complete from the intent's measures)
 
 ## Binding and checkpoints
 The initial binding (repository, change, branch, tip at entry) and the checkpoints the result relied on: the delivery commit accepted, and the default branch's tip read for the practice archive and for the last pre-integration check.
@@ -31,7 +31,8 @@ Each record with its checked tree id: the tree checked before the archive and th
 What the route's command is given: the target branch and its tip, and the installed policy's mode (publishing, or local-only). The results of integration, publication and cleanup are not recorded here: this entry is committed before them, and the command's report and the verified refs establish them.
 
 ## Success measures
-Each success measure of the intent by its number: confirmed, with what confirmed it; or pending, with what real use will show and when it is read. A pending measure is confirmed or reopened later.
+(written by change.complete: one line per numbered success measure of the intent) Write the result under each measure: confirmed, with what confirmed it; or pending, with what real use will show and when it is read. A pending measure is confirmed or reopened later.
 
 ## Recovery
+Optional: left out means none.
 Only on re-entry after a blocked stop: the blocker entry that recorded it, what the earlier run had applied, and what this run completed. Otherwise not applicable.

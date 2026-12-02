@@ -18,7 +18,7 @@ item: <the sequence item, or none for a single change>
 planning-only: <the owner's 'plan only', in the owner's words; or a planning-only exception ahead of an unmet prerequisite, naming the prerequisite, the reason, the planning-only effect and the later condition for going further; or none>
 
 ## Idea
-The idea (its slug on the `ideas` branch) and the commit of its records this change was created from: the intent, the research and the sequencing decision or sequence read.
+(written by record-header) The idea (its slug on the `ideas` branch) and the commit of its records this change was created from: the intent, the research and the sequencing decision or sequence read.
 
 ## Roadmap item
-The origin item at the sequence commit it was read at, or none (a single change: name the sequencing decision entry). For an item: the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded.
+(written by record-header) The origin item at the sequence commit it was read at, or none (a single change: name the sequencing decision entry). For an item: the decisions, the genuine constraints and dependencies and the predecessor evidence the change inherits, and the sequence's actual review state as recorded.

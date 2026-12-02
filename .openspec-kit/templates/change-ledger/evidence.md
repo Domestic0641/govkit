@@ -29,9 +29,11 @@ One terminal result for the proof: passed; delegated, naming the accepted source
 A partly done or blocked outcome states what remains or what was tried and what is needed, with the exact unmet condition. A unit stopped by a plan revision keeps this entry with the outcome it had; where the revision changed or removed its task, the Result says the plan revision superseded it. The entry is never verified, since the unit's own uncommitted edits were discarded.
 
 ## Path or commit
+Optional: left out means none.
 Support files kept beside this entry in the change folder's `evidence/`: each named here with what it shows, or none.
 
 ## Limitation
+Optional: left out means none.
 
 ## Verification
 The result of verifying this task's result against its task and the proof it names: pass, or what failed and what was reworked. Written in the same run and the same commit as this entry.

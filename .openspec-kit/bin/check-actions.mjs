@@ -1067,13 +1067,23 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
   // the origin entry missing
   s = setup('crm-origin'); let wt = folder(s); disposition(s); let b4 = drafts(s, wt);
   r = route(s);
-  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind origin --change alpha') && r.error.includes('--item <item or none> --planning-only "<the owner\'s \'plan only\' words, or none>"') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes("- the change ledger's origin entry, naming idea one: in openspec/changes/alpha/ledger.md in the change's worktree") && r.error.includes('./osgk record-header --file openspec/changes/alpha/ledger.md --kind origin --summary') && r.error.includes('--item <item or none> --planning-only "<the owner\'s \'plan only\' words, or none>"') && !r.error.includes('became disposition') && drafts(s, wt) === b4, `the origin entry missing: ${r.error ?? r.output}`);
   origin(s, wt); r = route(s);
   expect(p, !r.error && r.approval && r.commit, `the route once the origin entry is written: ${r.error ?? r.output}`);
+  // task 6.1: both records missing: one refusal lists both calls; the calls as printed (the record and the target derived from --file) are accepted
+  s = setup('crm-both'); wt = folder(s); b4 = drafts(s, wt); r = route(s);
+  expect(p, /^change-records-missing \(retry-safe\): .*both are missing\. Nothing was committed on either branch\.\n- the change ledger's origin entry/.test(r.error ?? '') && r.error.includes('\n- the idea\'s became disposition') && !/--record |--change alpha/.test(r.error) && drafts(s, wt) === b4, `both missing in one refusal: ${r.error ?? r.output}`);
+  { const o = rec(['--file', 'openspec/changes/alpha/ledger.md', '--kind', 'origin', '--summary', 'origin', '--item', 'none'], {env: s.env, cwd: wt}), d = rec(['--file', 'ideas/one/ledger.md', '--kind', 'disposition', '--outcome', 'became', '--target', 'change alpha', '--summary', 'became alpha'], {env: s.env, cwd: s.repo});
+    expect(p, o.status === 0 && d.status === 0, `the printed calls: ${o.err}${d.err}`.split('\n')[0]); r = route(s); expect(p, !r.error && r.commit, `the route after both printed calls: ${r.error ?? r.output}`); }
+  // task 5.1: an origin entry's Idea and Roadmap item sections are drafted from the ideas branch when the body leaves them empty
+  s = setup('crm-draft'); wt = folder(s); disposition(s);
+  { const bf = join(wt, 'b.md'); writeFileSync(bf, '## Idea\n\n## Roadmap item\n');
+    const o = rec(['--file', join(wt, 'openspec/changes/alpha/ledger.md'), '--record', 'change-ledger', '--kind', 'origin', '--change', 'alpha', '--summary', 'origin', '--item', 'none', '--body-file', bf], {env: s.env, cwd: wt}), L = readFileSync(join(wt, 'openspec/changes/alpha/ledger.md'), 'utf8');
+    expect(p, o.status === 0 && /^## Idea\nidea one; its records read on the ideas branch at [0-9a-f]{9}/m.test(L) && /^## Roadmap item\nnone: a single change/m.test(L), `origin drafted: ${o.err}\n${L.slice(-500)}`); }
   // the became disposition missing
   s = setup('crm-became'); wt = folder(s); origin(s, wt); b4 = drafts(s, wt);
   r = route(s);
-  expect(p, CRM.test(r.error ?? '') && r.error.includes(`- the idea's became disposition, with outcome: became and the line "target: change alpha": in ideas/one/ledger.md in the primary checkout ${s.repo}.`) && r.error.includes('./osgk record-header --file ideas/one/ledger.md --record idea-ledger --kind disposition --outcome became --target "change alpha"') && drafts(s, wt) === b4, `the became disposition missing: ${r.error ?? r.output}`);
+  expect(p, CRM.test(r.error ?? '') && r.error.includes(`- the idea's became disposition, with outcome: became and the line "target: change alpha": in ideas/one/ledger.md in the primary checkout ${s.repo}.`) && r.error.includes('./osgk record-header --file ideas/one/ledger.md --kind disposition --outcome became --target "change alpha"') && drafts(s, wt) === b4, `the became disposition missing: ${r.error ?? r.output}`);
   // a disposition with no target: change <name> line
   const nt = disposition(s, [], true); b4 = drafts(s, wt);   // the one process case of this group: record.mjs write as a command (D7)
   expect(p, nt.status === 0 && /outcome: became/.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')) && !/^target: /m.test(readFileSync(join(s.repo, 'ideas/one/ledger.md'), 'utf8')), `the disposition with no target line was not written: ${nt.err.split('\n')[0]}`);
@@ -1091,8 +1101,9 @@ await group(7, 'change.propose\'s route: two commits, the became target filled, 
     expect(p, /^self-check-empty \(retry-safe\): openspec\/changes\/alpha\/design\.md in \S+ has an empty "## Self-check" section/.test(r.error ?? '') && /Nothing was committed\.$/.test(r.error ?? ''), `design with ${what}: ${r.error ?? r.output}`);
     expect(p, G(s.repo, ['rev-parse', 'change/alpha']).trim() === a0 && G(s.repo, ['rev-parse', 'refs/heads/ideas']).trim() === i0, `design with ${what}: a branch moved`);
   }
-  writeFileSync(dsg, good); r = route(s);
-  expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `design with text: ${r.error ?? r.output}`);
+  // task 4.2 (records-written-by-commands): a one-line `clean:` Self-check is text, and passes
+  writeFileSync(dsg, good.replace(/## Self-check\n[\s\S]*$/, '## Self-check\nclean: checked the decisions against the intent\n')); r = route(s);
+  expect(p, !r.error && r.approval && G(s.repo, ['rev-parse', 'change/alpha']).trim() === r.approval, `design with a one-line clean self-check: ${r.error ?? r.output}`);
   // K3 D2, cases 4 and 5: the design's `## Owner answers` section at meaning written; a design whose section lists an offered edit with no owner words is refused
   let dsgOA;
   const DOA = x => `# Design\n\n${x}\n\n## Self-check\n${SELF_CHECK}\n`;
@@ -2127,6 +2138,9 @@ await group(26, 'plan passed and hold: lines-open, no-approval, Osgk-Authority, 
   expect(p, r.error && /^lines-open \(stop\): no line for plan-faithful\./.test(r.error) && tip(x) === x.plan, `a step missing: ${r.error ?? r.output?.slice(0, 200)}`);
   draft(x, {...all(), 'done-items-reached': 'open, the proof misses done item 2'}); r = go(x, 'hold');
   expect(p, r.error && /^lines-open \(stop\): open: done-items-reached\./.test(r.error) && tip(x) === x.plan, `a line open: ${r.error ?? r.output?.slice(0, 200)}`);
+  // task 3.2 (records-written-by-commands): a line the dispatch wrote and the agent has not completed holds the route
+  x = setup('lm'); draft(x, {...all(), 'plan-faithful': 'pass\n<!-- agent: complete this line -->'}); r = go(x, 'plan passed');
+  expect(p, r.error && /^line-incomplete \(retry-safe\): \S+ entry 2 \(review\) still holds the marker <!-- agent: complete this line -->/.test(r.error) && /Nothing was committed\.$/.test(r.error) && tip(x) === x.plan, `the marker left: ${r.error ?? r.output?.slice(0, 200)}`);
   // plan passed: the trailer, the approval lines, the preview, not-built (C5)
   x = setup('pp'); draft(x, all()); r = go(x, 'plan passed');
   const ap = x.c.ap, msg = r.commit ? G(x.c.repo, ['log', '-1', '--format=%B', r.commit]) : '';

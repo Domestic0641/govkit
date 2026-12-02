@@ -23,7 +23,7 @@ The owner's reason, or the decision that led here.
 withdrawn: the last entry written (intent, research, sequence), what was still open, and what was learned. became, absorbed, superseded, realized: not applicable.
 
 ## Trace
-withdrawn, absorbed, superseded: required, with no empty cell. became, realized: not applicable. One row per part of the idea, from the headings of its intent, its research and its sequence. A part the idea does not have gets no row. No cell is left empty.
+The rows are written by record-header, one per part the idea has, with each cell empty for you to fill. withdrawn, absorbed, superseded: required, with no empty cell. became, realized: not applicable. One row per part of the idea, from the headings of its intent, its research and its sequence. A part the idea does not have gets no row. No cell is left empty.
 
 | Part | Where it now lives |
 |---|---|

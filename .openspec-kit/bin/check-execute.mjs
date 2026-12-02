@@ -279,7 +279,7 @@ await group(7, '--tick: worker-cannot-tick, no-evidence, not-verified, already-t
   const doneRun = (s, task, o = {}, find = () => ({sessions: []})) => { const cwd = process.cwd(); process.chdir(fx.wt); try { return AC.doneCommand({action: 'change.execute', rest: [...(o.name ? [o.name] : []), '--done', task, '--body-file', bodyFile], di: o.name ? 1 : 0, env: s.env, me: s.me, cwd: fx.wt, find}); } catch (e) { return {error: e.message}; } finally { process.chdir(cwd); } };
   const L = join(fx.F, 'ledger.md'), snapDone = () => [readFileSync(T, 'utf8'), readFileSync(L, 'utf8'), G(fx.wt, ['rev-parse', 'HEAD'])].join('\u0000');
   for (const [what, task, o, re, s0, find] of [
-    ['body-form', '1.7', {drop: ['Limitation']}, /^body-form \(form\)/, ex],
+    ['body-form', '1.7', {drop: ['Result']}, /^body-form \(form\)/, ex],
     ['a Verification not beginning pass', '1.7', {verification: 'fail: it did not match'}, /^not-verified \(retry-safe\)/, ex],
     ['an apart unit', '1.9', {}, /^unit-handed-apart \(stop\): task 1\.9 belongs to a unit handed to worker session w-9/, ex, () => ({sessions: [{profile: 'worker', unit: '1.9', reference: 'w-9', state: 'running'}]})],
     ['a worker session', '1.7', {}, /^worker-cannot-tick \(stop\)/, wk],
@@ -354,7 +354,7 @@ await group(9, 'execute.worker apart: entries in the unit file, the return to ch
   const p = [], fx = scratchExecution({tasks: SIX});
   const w = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'execute.worker'}, profile: 'worker'});
   let r = startWorker(fx, w, '1.1,1.2'); const k = r.error ? '' : cardOf(w);
-  expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\+1\.2\.md --record change-ledger --kind evidence/.test(k), `the worker's start: ${r.error ?? 'no unit-file command'}`);
+  expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\+1\.2\.md --kind evidence --task <number> --outcome <done\|partly done\|blocked> --body-file -/.test(k) && !/--record|--source|--purpose|--authority|--summary/.test(k.slice(k.indexOf('Draft one evidence entry'), k.indexOf('Then:'))), `the worker's start: ${r.error ?? 'no unit-file command'}`);
   const U = join(fx.F, 'units', '1.1+1.2.md'); mkdirSync(join(fx.F, 'units'), {recursive: true});
   const claim = (task, path) => fx.evidence(task, {verification: ''}).replace('## Path or commit\nnone', `## Path or commit\n${path}`).replace(/^session: .*$/m, `session: ${w.me.reference}`);
   writeFileSync(U, claim('1.1', 'a.txt').replace(/^\n---\n\n/, ''));
@@ -514,7 +514,11 @@ await group(13, 'the routes: tasks done (tasks-open, no-tests-entry; here contin
   tickAll(fx); r = go(fx, s, 'change.execute', 'tasks done');
   expect(p, /^no-tests-entry \(retry-safe\)/.test(r.error ?? '') && G(fx.wt, ['rev-parse', 'HEAD']) === head, `no-tests-entry: ${r.error ?? r.output}`);
   // task 11.7 (b): the refusal prints the exact command that records the tests entry, and where it goes
-  expect(p, (r.error ?? '').includes('in the change ledger itself, not in a unit file: ./osgk record-header --file openspec/changes/alpha/ledger.md --record change-ledger --kind evidence --task none --outcome done --source '), `no-tests-entry names no command: ${r.error}`);
+  expect(p, (r.error ?? '').includes('in the change ledger itself, not in a unit file. ./osgk record-header --file openspec/changes/alpha/ledger.md --kind evidence --task none --outcome done --summary '), `no-tests-entry names no command: ${r.error}`);
+  // task 6.1: the printed call, run as given with a body, is accepted (the source, purpose and authority derived); the ledger is put back
+  { const lp = join(fx.F, 'ledger.md'), keep = readFileSync(lp, 'utf8');
+    const rr = spawnSync(process.execPath, [join(K, 'bin/record.mjs'), 'write', '--file', 'openspec/changes/alpha/ledger.md', '--kind', 'evidence', '--task', 'none', '--outcome', 'done', '--summary', 'tests pass', '--action', 'change.execute', '--route', 'pending', '--body-file', '-'], {cwd: fx.wt, env: {...process.env, ...s.env}, encoding: 'utf8', input: '## Number\nnone\n\n## Claim\nthe tests pass\n\n## Command or observation\nnode check\n\n## Result\nok\n\n## Verification\npass: ran\n'});
+    expect(p, rr.status === 0 && /wrote entry \d+ \(change-ledger › evidence\)/.test(rr.stdout), `the printed tests-entry call: ${rr.stdout}${rr.stderr}`.slice(0, 400)); writeFileSync(lp, keep); }
   mkdirSync(join(fx.F, 'units'), {recursive: true}); writeFileSync(join(fx.F, 'units', '1.1.md'), fx.evidence('1.1').replace(/^\n---\n\n/, ''));
   appendFileSync(join(fx.F, 'ledger.md'), fx.evidence('none', {action: 'change.execute', route: 'pending'}));
   appendFileSync(join(fx.F, 'tasks.md'), '  \n\n\n');   // C7a D9: tasks done strips the change's Markdown it commits
@@ -626,7 +630,7 @@ await group(15, 'no worker ritual: a single-session execution, an apart unit unc
   // an apart unit keeps the ritual: the worker's packet names its unit file and the return
   { const fx = scratchExecution({tasks: SIX}), w = session(fx, {label: {mode: 'GOVERNED', target: 'change alpha', action: 'execute.worker'}, profile: 'worker'});
     const r = startWorker(fx, w, '1.1'), k = r.error ? '' : cardOf(w);
-    expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\.md --record change-ledger --kind evidence/.test(k) && /Then: `\.\/osgk execute\.worker --route return`\./.test(k), `an apart unit: ${r.error ?? 'the ritual changed'}`); }
+    expect(p, !r.error && /--file openspec\/changes\/alpha\/units\/1\.1\.md --kind evidence --task <number>/.test(k) && /Then: `\.\/osgk execute\.worker --route return`\./.test(k), `an apart unit: ${r.error ?? 'the ritual changed'}`); }
   // the worker card's stops and blocked conditions are in do-here's text, as F has them
   const doc = F.load(K), worker = doc.actions.find(a => a.id === 'execute.worker'), ce = doc.actions.find(a => a.id === 'change.execute');
   const wtext = [worker.fields.Purpose, ...worker.steps.map(x => x.text)].join('\n'), dh = ce.steps.find(x => x.label === 'do-here').text;

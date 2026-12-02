@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, readdirSync, writeFileSync, rmSync, mkdirSync, statSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {git, readAt} from './git-store.mjs';
-import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, catalogue, reviewedCommit} from './records.mjs';
+import {parseRecord, serializeRecord, get, numberOf, body, sectionLines, sectionOrNone, catalogue, reviewedCommit} from './records.mjs';
 import {readTasks, chainRead, renderChain} from './chain.mjs';
 import {routeCommits, gitChanges, renderChanges} from './git-changes.mjs';
 import {listFollowUps} from './follow-ups.mjs';
@@ -80,7 +80,7 @@ export function draftedEntries(wt, name) {
   const ud = join(wt, rel(name, 'units'));
   if (existsSync(ud)) for (const f of readdirSync(ud).filter(f => f.endsWith('.md')).sort()) read(join(ud, f), `units/${f}`);
   return out.filter(x => get(x.e, 'kind') === 'evidence').map(({e, where}) => ({task: String(get(e, 'task') ?? '').trim(), outcome: String(get(e, 'outcome') ?? '').trim(), number: numberOf(e), where,
-    paths: sectionLines(body(e), 'Path or commit').join('\n'), verification: sectionLines(body(e), 'Verification').join('\n').trim(), superseded: /superseded by the plan revision/i.test(sectionLines(body(e), 'Result').join('\n')), session: String(get(e, 'session') ?? '').trim()}));
+    paths: sectionOrNone(e, catalogue().def('change-ledger', 'evidence'), 'Path or commit').join('\n'), verification: sectionLines(body(e), 'Verification').join('\n').trim(), superseded: /superseded by the plan revision/i.test(sectionLines(body(e), 'Result').join('\n')), session: String(get(e, 'session') ?? '').trim()}));
 }
 export const verified = d => /^pass\b/i.test(d?.verification ?? '');
 
@@ -174,6 +174,14 @@ export function claimedInEvidence({wt, name, plan = planOf(wt, name)}) {
   const {planned, evidence} = ownedBy(wt, name), saved = Object.keys(readSnapshot(wt, name)?.files ?? {}), out = [];
   for (const p of changed.filter(p => !saved.includes(p) && !planned.some(o => covers(o, p)))) { const e = evidence.find(o => covers(o.token, p)); if (e) out.push(`claimed in evidence: ${p} (entry ${e.entry})`); }
   return out.length ? out : ['claimed in evidence: none'];
+}
+
+// The paths changed since the plan commit that no evidence entry names yet, for the `## Path or commit` section record-header drafts (task 2.1).
+export function unclaimedPaths({wt, name, plan = planOf(wt, name)}) {
+  if (!plan) return [];
+  const changed = [...new Set([...(git(wt, ['diff', '--name-only', '-z', '--no-renames', plan]) ?? '').split('\0'), ...(git(wt, ['ls-files', '-z', '--others', '--exclude-standard']) ?? '').split('\0')].filter(Boolean))].filter(p => !inFolder(name, p));
+  const saved = Object.keys(readSnapshot(wt, name)?.files ?? {}), {evidence} = ownedBy(wt, name);
+  return changed.filter(p => !saved.includes(p) && !evidence.some(o => covers(o.token, p)));
 }
 
 // The tick (D2): refusals worker-cannot-tick, no-evidence, not-verified, already-ticked; on success one checkbox ticked, the
@@ -284,7 +292,7 @@ export function unitPacket(wt, name, u) {
 export function renderPacket(pk, {name}) {
   // R2b D4: the packet is for a worker session only; a unit kept in change.execute's session is done under its do-here.
   let heads = []; try { heads = catalogue().def('change-ledger', 'evidence')?.sections ?? []; } catch { /* the headings are a help only */ }
-  const one = `\`./osgk record-header --file ${pk.file} --record change-ledger --kind evidence --task <number> --outcome <done|partly done|blocked> --body-file -\`${heads.length ? ` (the body's headings, in order: ${heads.join(', ')})` : ''}`;
+  const one = `\`./osgk record-header --file ${pk.file} --kind evidence --task <number> --outcome <done|partly done|blocked> --body-file -\`${heads.length ? ` (the body's headings, in order: ${heads.join(', ')})` : ''}`;
   const out = [`## The packet: unit ${pk.ids.join(',')}`, '', `Draft one evidence entry for each task, with its outcome (done, partly done, or blocked), in ${pk.file}, in one call each: ${one}. Then: \`./osgk execute.worker --route return\`.`];
   for (const f of pk.fields) {
     out.push('', `### Task ${f.id} (${f.n}/${f.m})`, '', `task: ${f.text}`, `proof: ${f.proof ?? 'not given'}`);
