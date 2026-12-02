@@ -1809,3 +1809,63 @@ The task attribution to 8.3 is nominal: the rework concerns a planning artifact,
 
 ## Verification
 pass: diff is the one line; task 8.3's proof and its quote are unaffected.
+
+---
+
+# 34 · review · review.delivery / pending
+
+entry: 34
+kind: review
+record: change-ledger
+change: review-and-readiness-read-facts
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: delivery commit f77226c39 against baseline 60277941b: design.md line 7 and entries 32-33
+purpose: bounded recheck of the link correction routed by disposition 31
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: delivery passed: design.md cites the five follow-ups by id; link inventory clean; no code changed
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+of: entries 31-33
+
+## Coverage and rigor
+Bounded, as disposition 31 set: the only paths changed since the baseline (entry 28's reviewed commit) are design.md (one line) and the ledger. Verification rigor: a link-destination rewording with no behaviour, code or meaning change, directly provable by inspection and the link inventory; nothing reversible is at stake.
+reviewed commit: f77226c391eac1d85d33a2210e894ef1b51c869c
+baseline: 60277941bb43acad23971dbba4975c52c6a8b2a9
+
+## Isolation
+Not isolated: a correction round is reviewed in context (review.isolation). This session executed the correction under review, so this review is not independent.
+
+## Lines
+### read-delivery · the correction since the baseline
+of: entries 31-33
+- **Step and product**: read-delivery; `git diff 60277941b f77226c39` touches design.md line 7 and ledger entries 31-33 only, worktree clean, at f77226c39.
+- **Reference**: disposition entry 31 (blocker 30).
+- **Result**: pass
+
+### review-delivery · the correction carries out disposition 31
+of: entries 31-33
+- **Step and product**: review-delivery; design.md line 7 at f77226c39 names the same five follow-up ids with the same decision numbers, as code spans instead of relative links into the ignored `/follow-ups/` folder.
+- **Reference**: disposition 31, which preferred GitHub links to the `ideas` branch and accepted plain ids as the alternative.
+- **Result**: pass. The deviation to plain ids is justified in entry 32: `origin` has no `ideas` branch, so GitHub links would not resolve. No code, test or task changed; tasks 1.1-8.5 and their evidence stand as review 28 found. The open-items diff (design.md newer than tasks.md) is this correction and does not affect any task. Incoming item: disposition 31's rework line on blocker 30, applied.
+
+### documents-match-plan · the design's citations
+of: entries 31-33
+- **Step and product**: documents-match-plan; `./osgk link-inventory` at f77226c39: relative 2 (both resolve), external 0, unsupported or ambiguous 0.
+- **Reference**: change.complete's link guard (blocker 30).
+- **Result**: pass
+
+### outcome-evidenced · the done items
+of: entries 31-33
+- **Step and product**: outcome-evidenced; the correction changes no evidence the done items rest on (done 5 on entry for task 8.3 and review 28; done 2 for this change's share). Sequence impact none, as disposition 31 recorded.
+- **Reference**: intent v3 done items; review entry 28.
+- **Result**: pass
+
+## Limitations
+No check group was run: no code changed. The pre-integration check is change.complete's. Two archived designs (fast-state-commands, owner-stops-by-turn) carry GitHub links that do not resolve; that is noted as follow-up 2026-12-02-cite-follow-ups-by-id, not reopened here.
