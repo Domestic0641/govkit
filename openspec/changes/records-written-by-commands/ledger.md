@@ -159,3 +159,153 @@ of: change › tasks v1, design at 591042dec
 
 ## Limitations
 none
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: records-written-by-commands
+action: review.dispose
+route: correct plan
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: review 2 lines 2 to 14; the plan, design and code they cite
+purpose: Dispose of the isolated plan review's findings
+authority: the Owner direction section of this entry
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: 13 lines accepted as plan corrections; correct plan, bounded
+of: review 2 lines 2-14
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Line 2
+of: review 2 line 2
+- **Source**: review.planning, isolated reviewer, step research-settled
+- **Assessment**: the comparison figures have no stated method; `osgk measure` counts no rounds, findings or record size (verified: `bin/lib/measure.mjs` has none). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 8.3 states each figure's method: cost, time and owner turns from `osgk measure`; review rounds as the count of counted dispositions (their `round` lines) and findings as the open and corrected lines of review entries, both read from each change's ledger; agent-written record size by research entry 24's method, excluding sections and lines a command drafted (marked, or written by `reviewer-dispatch`). The Execution direction's realisation names the same.
+- **Class and reach**: fidelity; plan; change.write: task 8.3 and the Execution direction's realisation paragraph
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 3
+of: review 2 line 3
+- **Source**: review.planning, isolated reviewer, step solution-follows
+- **Assessment**: decisions 2 and 9 gate on free prose (verified: `validate()` checks step names only; no structured field for invalidated accepted claims). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 3.2: each result line must carry `<step> · pass|corrected|open` right after its number, which `validate` checks; a line without a recognised token is written in full as open with the agent marker. Task 7.1: carry forward only on structured facts: the delivery review that passed has `result: pass`, and a new header property of the review.delivery entry, `acceptance-invalidated: none | <accepted item numbers>`, reads `none`; the template gains the property.
+- **Class and reach**: fidelity; plan; change.write: tasks 3.2, 7.1, `templates/change-ledger/review.md`
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 4
+of: review 2 line 4
+- **Source**: review.planning, isolated reviewer, step done-items-reached
+- **Assessment**: "no live check, by the owner's choice" misstates the owner's words. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. The preamble drops the attribution and gives the planner's reason: each agent-facing claim is a command behaviour (what a command writes, derives or refuses), which its check cases exercise directly; the agents' reduced writing is observed in real use by the comparison at completion (task 8.3). No owner waiver is claimed.
+- **Class and reach**: fidelity; plan; change.write: tasks.md preamble
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 5
+of: review 2 line 5
+- **Source**: review.planning, isolated reviewer, step done-items-reached
+- **Assessment**: no check validates the archived ledgers (verified: `check-framework.mjs` reads none). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 4.1 adds a `check-records.mjs` case that parses and validates every `openspec/changes/archive/*/ledger.md` with the new catalogue and reads its review lines, and the design's risk mitigation is met by it. Replaced proof: `node .openspec-kit/bin/check-all.mjs framework` → `node .openspec-kit/bin/check-all.mjs records`.
+- **Class and reach**: fidelity; plan; change.write: task 4.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 6
+of: review 2 line 6
+- **Source**: review.planning, isolated reviewer, step done-items-reached
+- **Assessment**: task 5.1's grep count has no single expected result. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Replaced proof: `grep -c "(written by" .openspec-kit/templates -r` → `grep -r "(written by" .openspec-kit/templates | wc -l`.
+- **Class and reach**: fidelity; plan; change.write: task 5.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 7
+of: review 2 line 7
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: task 1.1 names the wrong list (verified: `SUPPLIED` at record.mjs:24 is the label set; `FIXED` at record.mjs:81 duplicates the key list). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 1.1 replaces `FIXED` with the imported key list and keeps `SUPPLIED`; a case shows an in-session call with `--source` is accepted. Replaced proof: `grep -c "const SUPPLIED"` → `grep -c "const FIXED"`.
+- **Class and reach**: fidelity; plan; change.write: task 1.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 8
+of: review 2 line 8
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: returning `['none']` from `sectionLines` would silence the self-check guard. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. `sectionLines` is unchanged; task 4.1 adds a catalogue-aware reader `sectionOrNone(entry, def, name)` for optional sections, and a case shows a design without `## Self-check` is still refused.
+- **Class and reach**: fidelity; plan; change.write: tasks 4.1, 4.2
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 9
+of: review 2 line 9
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: task 3.1's adapter call does not exist (verified: `hostLog` takes only `{full}`). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. The adapter already exports `hostLastReply(id, file, env)` (`bin/lib/session-adapter.mjs:427`), which reads the last assistant text from the session's record. Task 3.1 uses it with the reviewer's session record file, falling back to the text log; its case is a log in which an earlier assistant message (not reasoning) holds a complete marker pair and the final one a different pair: only the final one is collected. No adapter edit.
+- **Class and reach**: fidelity; plan; change.write: task 3.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 10
+of: review 2 line 10
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: task 7.1 misses `no-acceptance` sites (verified: `complete-route.mjs:118`, `session.mjs:300`, `complete-steps.mjs:340`). The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. One write site: the planner's `change.complete` start (`bin/action.mjs`, before the acceptance stop and before the completion worker starts) appends the carried-forward entry when task 7.1's conditions hold; every other site then finds an ordinary acceptance and is unchanged. A case shows the worker start is admitted after the carry.
+- **Class and reach**: fidelity; plan; change.write: task 7.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 11
+of: review 2 line 11
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: the change layer sets the planner role to Opus medium, beyond the owner's words. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Remove `model-roles.yaml`. The plan review takes the kit's plan-reviewer pair, already Opus 5.5 medium; the delivery review takes the design's `Review pair:` line through `reviewer-dispatch` with `--escalation-approval "opus meidum for review"` (the owner's words, origin entry 1). Task 8.1 proves `--profile planner` still prints Opus 5.5 low and the layer is gone.
+- **Class and reach**: fidelity; plan; change.write: task 8.1, `openspec/changes/records-written-by-commands/model-roles.yaml` (removed)
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 12
+of: review 2 line 12
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: the documentation edit misses cards and files. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 8.2 also edits the cards of `change.propose` (task 7.2), `review.dispose` (task 5.1) and the self-check steps of idea.intent, idea.research, idea.propose-sequence, change.propose, change.write and change.execute (task 4.2), and names `.openspec-kit/docs/card-weight.md` and `trace/table/*.md`.
+- **Class and reach**: fidelity; plan; change.write: task 8.2
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 13
+of: review 2 line 13
+- **Source**: review.planning, isolated reviewer, step plan-faithful
+- **Assessment**: `reviewLines` lives in `bin/lib/records.mjs`. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. Task 4.1 names `bin/lib/records.mjs` `reviewLines`.
+- **Class and reach**: fidelity; plan; change.write: task 4.1
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+### Line 14
+of: review 2 line 14
+- **Source**: review.planning, isolated reviewer, step envelope-and-sequence
+- **Assessment**: tasks need files the design's list does not name. The correction changes only the plan; the approved decisions stand.
+- **Disposition**: accepted. tasks.md names each with its reason (files that must change to keep the approved decisions consistent, `owner.authority`): `bin/lib/trace-table.mjs`, `bin/lib/change-start.mjs`, `.openspec-kit/docs/card-weight.md`, `trace/table/*.md`. After lines 9 and 10, `session-adapter.mjs`, `complete-route.mjs` and `session.mjs` are not edited.
+- **Class and reach**: fidelity; plan; change.write: tasks.md file note
+- **Affected surfaces and authority**: the named tasks; within the meaning approval (origin entry 1, "Approve all")
+- **Sequence impact**: none
+
+## Owner direction
+none
+
+## Route
+correct plan, to change.write: every accepted line corrects the plan within the approved meaning. Coverage bounded. No execution is live. No other open lines.
+
+## Limitations
+The line-3 token format and the `acceptance-invalidated` property are the planner's realisation; review.planning's bounded recheck judges them.
