@@ -1295,3 +1295,45 @@ Timings are from one run on a machine at load 1.32; the over-budget groups are l
 
 ## Verification
 pass: the run exited 0 with no failure; the budget group of check-framework and every group of the changed set passed.
+
+---
+
+# 28 · review disposition · review.dispose / pending
+
+entry: 28
+kind: review disposition
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.dispose
+route: correct plan
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: blocker entry 24; evidence/apply-edits-item-7.txt; design decision 5; bin/lib/apply-edits.mjs; item 7's draft at 08cc9d166
+purpose: dispose of task 5.2's blocker
+authority: the Owner direction section of this entry
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: blocker accepted: apply-edits must read the removal pairs existing drafts use (design decision 5); routed to change.write, bounded
+of: blocker 24
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+### Blocker · task 5.2, apply-edits on item 7's real draft
+of: blocker 24
+- **Source**: change.execute, task 5.2 (executor ec7d66cb), evidence entry 24 and `evidence/apply-edits-item-7.txt`.
+- **Assessment**: Verified. Item 7's archived draft (08cc9d166) Edit 13 (c) is a removal: "(c) Before, the last line of the section `## Roadmap item` (removed, with nothing in its place):" followed by the old text and no After. The helper as built (`bin/lib/apply-edits.mjs` parseEdits, line 44) and as defined in framework.md ("The layout.") reads only Before-and-After pairs, so it refuses that pair; the other 17 pairs are read and found once. Design decision 5 says the helper reads "the layout drafts already use" and rejects a new draft format because "the existing drafts parse": a removal pair is part of that layout, so the plan and the helper's drafted definition (Edit 8) fall short of the design. The approved meaning holds. Task 5.2's proof "17 of 17" was miscounted by the planner: the draft has 18 pairs. Affected: the helper's parser and planner, its check group 33, the helper's "The layout." paragraph in framework.md (already applied at 63737079d), task 5.2's proof count. Card weight: helper definitions beyond "What it is for" are not in any card, so the budget figures (render --sizes: change.write 77,071 of 78,000) are not touched; the plan's proof rechecks it.
+- **Disposition**: accepted. Realization: a pair whose Before line says `removed, with nothing in its place` and has no After before the next Before or the section's end removes its old text (and the line break after it, when the old text is whole lines); its old text must occur exactly once, like any other pair, and it is never reported as already applied. Replaced proof: `it reports 17 of 17 old texts found once and writes nothing` → `it reports 18 of 18 old texts found once (Edit 13 (c) as a removal) and writes nothing`.
+- **Class and reach**: fidelity; plan; change.write, then review.planning in context, then change.execute for the new task and 5.2.
+- **Affected surfaces and authority**: `openspec/changes/fewer-mechanical-steps/tasks.md` (a new task in group 5 before 5.2, 5.2's proof, 8.1's re-entry for the new edit), `drafts/framework-edits.md` (a new edit to the helper's "The layout." paragraph), `.openspec-kit/bin/lib/apply-edits.mjs`, `.openspec-kit/bin/check-actions.mjs` group 33, `.openspec-kit/framework.md` (helper `apply-edits`). Authority: the approved meaning, approval commit 43371e874 (design decision 5), within its files and state.
+- **Sequence impact**: none.
+
+## Route
+correct plan, to change.write: the design holds and only the plan and its drafted helper definition miss a layout the design names. Coverage bounded. The executor ec7d66cb has taken its blocked route and is idle; the route's execution stop leaves its work and evidence as they stand. No other open lines on this change.
+
+## Execution stop
+
+execution stopped at a53aa9ecb (execution-stop at entry 28); stopped units: none; sessions closed: ec7d66cb-0ec6-426f-b440-19ee9a3c5224 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
