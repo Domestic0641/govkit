@@ -1876,3 +1876,64 @@ of: change › tasks v5; change › drafts
 ### meaning-still-holds · the approved meaning
 of: change › proposal and design (43371e874)
 - **Result**: pass at 333321be8, against design decisions 1, 2, 4 and 5 and the Documentation decision: each correction restores what they already say; no new choice.
+
+---
+
+# 38 · review · review.planning / pending
+
+entry: 38
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: the chain at the plan commit 1119131b0; disposition 36; entry 37
+purpose: the fifth plan review, in context, of the delivery-review corrections
+authority: owner, 2026-12-02: "A" (approval commit 43371e874)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: fifth plan review, in context: delivery-review correction tasks hold; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+
+## Coverage and rigor
+Bounded (set by disposition entry 36), Verification: the correction adds group 9 (tasks 9.1–9.7) and draft Edits 19 and 20, each restoring what design decisions 1, 2, 4 and 5 already say; no ticked task, proposal or design changed. Rechecked only what the correction touches: the new tasks, the two edits, their card weight, and the execution direction.
+reviewed commit: 1119131b0c4e9df898a63bb9605a5a597408ff09
+baseline: 1119131b0c4e9df898a63bb9605a5a597408ff09
+
+## Isolation
+None: a bounded plan correction is reviewed in context by the presiding planner session (review.isolation), so this is the planner checking its own plan. The presiding session executed none of the delivery.
+
+## Lines
+### objective-sound · the intent
+of: idea › intent v3
+- **Result**: pass at 1119131b0, against entry 30: the correction leaves the intent and its done items unchanged.
+
+### research-settled · the research
+of: research report 25
+- **Result**: pass at 1119131b0, against entry 30: no decision of the correction rests on new research.
+
+### solution-follows · the proposal and design
+of: change › proposal and design (43371e874)
+- **Result**: pass at 1119131b0, against the approval commit: proposal and design unchanged since approval (the run block); the corrections are fidelity to decisions 1, 2, 4 and 5.
+
+### done-items-reached · done items and proof
+of: change › tasks v5
+- **Result**: pass at 1119131b0, against idea › intent v3 done items 2 and 5: unchanged mapping (8.3); each new task names a check case or command result as its proof (9.1, 9.2, 9.4, 9.5 a group case; 9.3 a group 33 case and the apply-edits check; 9.6 trace check; 9.7 the apply-edits runs, check-framework, agents-block check and check-all --changed); 9.2 has a stated fallback that corrects the evidence claim instead of weakening it.
+
+### plan-faithful · group 9 and Edits 19–20
+of: change › tasks v5; change › drafts
+- **Result**: pass at 1119131b0, against disposition 36's realizations: each accepted line maps to one task; Edits 19 and 20 old texts occur once in framework.md; with both applied, render --sizes keeps every limit (entry 37); the `complete:28` entry is new to this change, so setting it to 90 needs no owner (docs/testing.md), no other entry is raised; Execution direction unchanged (Executor pair Sonnet 5.5 medium).
+
+### envelope-and-sequence · effects and item 9
+of: change › design; idea › sequence v10 item 9
+- **Result**: pass at 1119131b0, against the design's Files and state and local envelope: every new task edits files already in it (complete-steps.mjs, complete-route.mjs, apply-edits.mjs, action.mjs, check files, check-limits.json, README.md, framework.md, trace tables); item 9's result, scope and dependencies unchanged.
+
+### execute-now-or-hold · execute now
+of: entry 1 (origin); approval commit 43371e874
+- **Result**: pass at 1119131b0: execute now, under the owner's meaning approval at 43371e874 (no "plan only"); every finding fixed inside that meaning.
