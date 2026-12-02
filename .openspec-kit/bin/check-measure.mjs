@@ -1,7 +1,7 @@
 // Checks for the measurement report (framework.md, command measure; change change-measurement-report). Needs no model, no
 // Paseo and no network: every session record is a synthetic fixture under a temporary PI_CODING_AGENT_SESSION_DIR, every
 // repository a scratch repository, and everything is removed at the end.
-// Usage: node bin/check-measure.mjs [<group number or name>…]   Groups: 1 sessions, 2 change, 3 idea, 4 prices, 5 output. Exit 1 on any problem.
+// Usage: node bin/check-measure.mjs [<group number or name>…]   Groups: 1 sessions, 2 change, 3 idea, 4 prices, 5 output, 6 classes, 7 counts. Exit 1 on any problem.
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, rmSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
@@ -12,7 +12,7 @@ import {writeRecord} from './check-lib/session-record.mjs';
 const K = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2);
 const TMP = realpathSync(mkdtempSync(join(tmpdir(), 'osgk-check-measure-')));
-const GROUPS = ['sessions', 'change', 'idea', 'prices', 'output'];
+const GROUPS = ['sessions', 'change', 'idea', 'prices', 'output', 'classes', 'counts'];
 let failures = 0;
 async function group(n, fn) {
   const name = GROUPS[n - 1];
@@ -239,6 +239,68 @@ await group(5, async () => {
   }
   const h = run(['--help']);
   expect(p, h.status === 0 && h.stdout.startsWith('usage: ') && /Contract \(framework\.md, command measure\):/.test(h.stdout), 'the help does not print the usage and the contract');
+  return p;
+});
+
+// Group 6 (change fewer-mechanical-steps, decision 6): tool calls by class, one call of each class counted once; a refused kit command is refused, not a kit command; no command text is printed.
+await group(6, async () => {
+  const p = [], w = world('g6'), MARK = 'CMD-MARKER-91b2';
+  const call = (id, command, result, o = {}) => [{call: id, command, ...o, at: T(110)}, {result: id, text: result ?? 'ok', ms: 1, at: T(111)}];
+  const fileCall = (id, tool, path) => [{call: id, tool, path, at: T(112)}, {result: id, text: 'ok', ms: 1, at: T(113)}];
+  record(w.sessions, w.W, 'exec-classes', [{label: label('change feat', 'change.execute'), reference: 'exec-classes', profile: 'executor', startedBy: 'plan-1', at: T(100)},
+    ...call('k1', `./osgk change.execute feat --tick ${MARK}`, 'tick-unverified (retry-safe): task is not verified. Nothing was written.'),   // refused, not a kit command
+    ...call('k2', './osgk change.execute feat', 'card'),                                    // cards and rules read
+    ...call('k3', './osgk rule routing.focus', 'rule'),                                     // cards and rules read
+    ...call('k4', './osgk worktree verify feat', 'ok'),                                     // kit command run
+    ...call('k5', 'node .openspec-kit/bin/measure.mjs "change feat"', 'ok'),                // kit command run
+    ...call('g1', 'git status --short', ''),                                                // git by hand
+    ...call('t1', 'npm test', 'ok'),                                                        // tests and checks run
+    ...fileCall('f1', 'write', 'openspec/changes/feat/ledger.md'),                          // record written
+    ...fileCall('f2', 'read', 'openspec/changes/feat/design.md'),                           // records read
+    ...fileCall('f3', 'edit', 'src/app.js'),                                                // file mechanics
+    ...call('m1', `cat ${MARK}.txt`, 'x'),                                                  // file mechanics
+    ...call('j1', `echo ${MARK}`, 'x'),                                                     // judgment work
+    {assistant: 'done', usage: u(1, 1, 1, 1), model: 'claude-opus-5-5', at: T(130)}]);
+  const run = args => spawnSync(process.execPath, [join(K, 'bin/measure.mjs'), ...args], {encoding: 'utf8', cwd: w.repo, env: w.env});
+  const j = JSON.parse(run(['change feat', '--json']).stdout), s = j.own.sessions.find(x => x.reference === 'exec-classes');
+  const want = {'refused command': 1, 'cards and rules read': 2, 'kit command run': 2, 'git by hand': 1, 'tests and checks run': 1, 'record written': 1, 'records read': 1, 'file mechanics': 2, 'judgment work': 1};
+  expect(p, s && JSON.stringify(s.calls, Object.keys(want).sort()) === JSON.stringify(want, Object.keys(want).sort()), `the session's classes: ${JSON.stringify(s?.calls)}`);
+  expect(p, Object.entries(want).every(([k, n]) => j.own.totals.calls[k] >= n) && j.own.totals.calls['refused command'] === 1, `the totals: ${JSON.stringify(j.own.totals.calls)}`);
+  const plain = run(['change feat']), all = plain.stdout + JSON.stringify(j);
+  expect(p, /tool calls: kit command run \d+ · cards and rules read \d+ · records read \d+ · record written \d+ · git by hand \d+ · file mechanics \d+ · tests and checks run \d+ · refused command \d+ · judgment work \d+/.test(plain.stdout), `the plain form: ${plain.stdout.slice(-700)}`);
+  expect(p, !all.includes(MARK) && !all.includes('osgk worktree') && !all.includes('git status') && !all.includes('npm test') && !all.includes('src/app.js'), 'a command or path appears in the plain or JSON output');
+  return p;
+});
+
+// Group 7 (change fewer-mechanical-steps, decision 6): a change's commits by kind, review entries and open lines, size and cost per unit.
+await group(7, async () => {
+  const p = [], dir = join(TMP, 'g7'); mkdirSync(dir, {recursive: true});
+  git(dir, 'init', '-q', '-b', 'main'); git(dir, 'commit', '-q', '--allow-empty', '-m', 'base');
+  git(dir, 'checkout', '-q', '-b', 'change/cc');
+  const put = (f, t, msg) => { mkdirSync(dirname(join(dir, f)), {recursive: true}); writeFileSync(join(dir, f), t); git(dir, 'add', '-A'); git(dir, 'commit', '-q', '-m', msg); };
+  const rev = (n, action, opens) => entry(n, 'review', `action: ${action}\nauthority: none needed\n`, `## Lines\n\n${opens.map((o, i) => `### ${n}.${i + 1} · a line\nof: x\n\n- **Result**: ${o}\n`).join('\n')}`);
+  const led = `# Ledger${SEP}${entry(1, 'origin', 'authority: none needed\n', 'x')}${SEP}${rev(2, 'review.planning', ['open', 'open', 'pass'])}${SEP}${rev(3, 'review.planning', ['open', 'pass'])}${SEP}${rev(4, 'review.delivery', ['pass'])}`;
+  put('openspec/changes/cc/ledger.md', led, 'records');                                                    // records only
+  put('openspec/changes/cc/tasks.md', '# Tasks\n\n- [x] 1.1 a\n- [ ] 1.2 b\n- [ ] 2.1 c\n', 'tasks (records only)');
+  put('openspec/changes/cc/design.md', '# Design\n\n## Decisions\n\n1. **A.** x\n2. **B.** y\n\n## Risks\n\n1. not a decision\n', 'design (records only)');
+  put('openspec/changes/cc/specs/s/spec.md', 'delta\n', 'spec delta (records only)');
+  put('src/a.js', 'one\ntwo\nthree\n', 'code');                                                          // code only: +3
+  put('src/b.js', 'x\n', 'code two');                                                                    // code only: +1
+  put('src/c.js', 'y\n', 'mixed'); writeFileSync(join(dir, 'openspec/changes/cc/notes.md'), 'n\n'); git(dir, 'add', '-A'); git(dir, 'commit', '-q', '--amend', '-m', 'mixed');
+  git(dir, 'checkout', '-q', 'main');
+  const c = M.changeCounts(dir, 'cc', led, git(dir, 'show', 'change/cc:openspec/changes/cc/tasks.md'), git(dir, 'show', 'change/cc:openspec/changes/cc/design.md'));
+  expect(p, c.commits.total === 7 && c.commits['records only'] === 4 && c.commits['code only'] === 2 && c.commits.mixed === 1, `commits: ${JSON.stringify(c.commits)}`);
+  expect(p, c.reviews.map(r => `${r.action}:${r.entries}:${r.openLines}`).join() === 'review.delivery:1:0,review.planning:2:3', `reviews: ${JSON.stringify(c.reviews)}`);
+  expect(p, c.size.added === 5 && c.size.removed === 0 && c.size.files === 3 && c.size.tasks === 3 && c.size.decisions === 2 && c.size.specFiles === 1, `size: ${JSON.stringify(c.size)}`);
+  // a change with no code lines: cost per 100 lines is not applicable
+  git(dir, 'checkout', '-q', 'main'); git(dir, 'checkout', '-q', '-b', 'change/nc'); put('openspec/changes/nc/ledger.md', `# Ledger${SEP}${entry(1, 'origin', 'authority: none needed\n', 'x')}`, 'records only');
+  git(dir, 'checkout', '-q', 'main');
+  const sess = join(TMP, 'g7-sessions'); mkdirSync(sess, {recursive: true});
+  const env = cleanEnv({PI_CODING_AGENT_SESSION_DIR: sess});
+  const r = M.measure({repo: dir, target: 'change nc', env}), t = M.render(r);
+  expect(p, r.own.counts.size.added === 0 && r.own.perUnit.per100Lines === null && /per 100 code lines not applicable/.test(t), `no code lines: ${JSON.stringify(r.own.perUnit)} ${t.slice(-300)}`);
+  const r2 = M.measure({repo: dir, target: 'change cc', env});
+  expect(p, r2.own.perUnit.per100Lines === 0 && /commits: 7 · records only 4 · code only 2 · mixed 1/.test(M.render(r2)) && /review\.planning 2 entries, 3 open lines/.test(M.render(r2)), `render: ${M.render(r2).slice(-500)}`);
   return p;
 });
 

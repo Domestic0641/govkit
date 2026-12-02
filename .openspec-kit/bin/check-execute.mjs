@@ -855,6 +855,23 @@ await group(21, 'tasks done: a trial merge of the default refuses default-confli
   return p;
 });
 
+// Group 22 (change fewer-mechanical-steps, decision 3): change.execute --status prints the task state without the card.
+await group(22, 'change.execute --status: the ticked count and the next task; no file, ref or label changes; every task ticked prints no next task', async () => {
+  const p = [], fx = scratchExecution(), s = session(fx, {label: null});
+  const status = (me = s.me, env = s.env) => { const cwd = process.cwd(); process.chdir(fx.wt); try { return AC.execStatusCommand({action: 'change.execute', rest: ['alpha', '--status'], si: 1, env, me, cwd: fx.wt}); } catch (e) { return {error: e.message}; } finally { process.chdir(cwd); } };
+  const T = join(fx.F, 'tasks.md'), before = unchanged(fx, s), labelBefore = JSON.stringify(A.currentState(s.me, s.env).state?.label ?? null);
+  let r = status();
+  const ts = readFileSync(T, 'utf8'), open = [...ts.matchAll(/^- \[ \] (\d+\.\d+) /gm)].map(m => m[1]);
+  expect(p, !r.error && r.exit === 0 && /^plan\.progress: 0 of \d+ ticked/m.test(r.out) && new RegExp(`^next: ${open[0].replace('.', '\\.')} `, 'm').test(r.out), `the count and the next task: ${r.error ?? r.out}`);
+  expect(p, unchanged(fx, s) === before && JSON.stringify(A.currentState(s.me, s.env).state?.label ?? null) === labelBefore, 'status changed a file, a ref or the label');
+  writeFileSync(T, ts.replace(/- \[ \]/g, '- [x]'));
+  r = status();
+  expect(p, !r.error && /^plan\.progress: (\d+) of \1 ticked/m.test(r.out) && /^next: none \(every task is ticked\)$/m.test(r.out) && !/^next: \d/m.test(r.out), `every task ticked: ${r.error ?? r.out}`);
+  r = AC.execStatusCommand ? (() => { try { return AC.execStatusCommand({action: 'change.complete', rest: ['alpha', '--status'], si: 1, env: s.env, me: s.me, cwd: fx.wt}); } catch (e) { return {error: e.message}; } })() : {};
+  expect(p, /^--status belongs to change\.execute or change\.complete/.test(r.error ?? ''), `another action: ${r.error ?? r.out}`);
+  return p;
+});
+
 rmSync(TMP, {recursive: true, force: true});
 const secs = ((Date.now() - started) / 1000).toFixed(1);
 console.log(`${cases} case group${cases === 1 ? '' : 's'}, ${failures} problem${failures === 1 ? '' : 's'}, ${secs} s`);

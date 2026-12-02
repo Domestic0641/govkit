@@ -361,3 +361,449 @@ of: change › tasks v2
 ### execute-now-or-hold · execute now
 of: change › tasks v2
 - **Result**: pass: execute now. The owner approved the corrected meaning ("A- practically what does this mean for my workflow", 63ea98347) with no "plan only", and every finding was fixed inside that meaning.
+
+---
+
+# 6 · evidence · change.execute / pending
+
+entry: 6
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 2.1 done: Routes end their output with each commit made (full id, branch) and its paths, or `commit: none`.
+task: 2.1
+outcome: done
+
+## Number
+2.1
+
+## Claim
+Routes end their output with each commit made (full id, branch) and its paths, or `commit: none`.
+
+## Command or observation
+check-actions (all groups) and check-complete groups 10, 12, 22, 27.
+
+## Result
+All pass; new assertions in groups 5, 26 (check-actions) and 22 (check-complete) cover the commit lines.
+
+## Path or commit
+- .openspec-kit/bin/action.mjs
+- .openspec-kit/bin/check-actions.mjs
+- .openspec-kit/bin/check-complete.mjs
+- .openspec-kit/bin/check-limits.json
+- .openspec-kit/bin/lib/check-background.mjs
+- .openspec-kit/bin/lib/complete-steps.mjs
+- .openspec-kit/bin/lib/route.mjs
+
+## Verification
+pass: the commit lines match Git's own output for each route kind tested.
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 1.1 done: `osgk change.complete <name> --run [--judged]` runs the completion steps in order, and `--status` reads the state.
+task: 1.1
+outcome: done
+
+## Number
+1.1
+
+## Claim
+`osgk change.complete <name> --run [--judged]` runs the completion steps in order, and `--status` reads the state.
+
+## Command or observation
+node check-complete.mjs --only=28 and check-interface --only=12.
+
+## Result
+Group 28 (cases a–h) and the interface check pass.
+
+## Path or commit
+none
+
+## Verification
+pass: a whole pass equals the five single steps; failing rows, judgment rows, long-running check resume and refusals behave as designed.
+
+---
+
+# 8 · evidence · change.execute / pending
+
+entry: 8
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 1.2 done: `stepCommand` accepts `--run [--judged]` and `--status` under the same admission, worker check and acceptance check as `
+task: 1.2
+outcome: done
+
+## Number
+1.2
+
+## Claim
+`stepCommand` accepts `--run [--judged]` and `--status` under the same admission, worker check and acceptance check as `--step`; `--status` needs only admission; usage text updated.
+
+## Command or observation
+node check-complete.mjs --only=28 (case h); node check-interface.mjs --only=12 (run after the usage change, 0 problems).
+
+## Result
+Case (h): `--run` without the yes gives no-acceptance, in the planner session completion-in-worker, `--apply` with `--run` is a usage error, `--status` works with admission only and changes nothing. Interface group 12 passes.
+
+## Path or commit
+none
+
+## Limitation
+Group 28 could not be made to fit a small time: after trimming (one fixture shared by cases g and h, case d via one step, shorter background-check waits) it measures 69 s, down from 77 s, against 125 s for neighbouring group 26 and 40-105 s for groups 10, 12, 22. The cause is real OpenSpec and Git subprocesses for ten step runs in case (a) and a second archive chain in cases (c) and (f). check-all needs an entry for every group, so "complete:28" is a new entry of 75 s, not a raised limit; no existing entry changed.
+
+## Verification
+pass: the refusals and the status read behave as the plan's proof names; the group-28 time and its cause are recorded above as a limitation.
+
+---
+
+# 9 · evidence · change.execute / pending
+
+entry: 9
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 3.1 done: `change.execute [<name>] --status` prints plan.progress and the next unticked task under admission only.
+task: 3.1
+outcome: done
+
+## Number
+3.1
+
+## Claim
+`change.execute [<name>] --status` prints plan.progress and the next unticked task under admission only.
+
+## Command or observation
+node .openspec-kit/bin/check-execute.mjs 22 (new group 22).
+
+## Result
+Group 22 passes: the output names the ticked count and the next task; no file, ref or label changes; with every task ticked it prints `next: none (every task is ticked)`; the command refuses another action's use.
+
+## Path or commit
+- .openspec-kit/bin/check-execute.mjs
+
+## Verification
+pass: group 22 covers each point the task's proof names.
+
+---
+
+# 10 · evidence · change.execute / pending
+
+entry: 10
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 4.1 done: `worktree create` makes the change folder (with `skip_specs: true` for `--spec-impact none`) once the bootstrap prefligh
+task: 4.1
+outcome: done
+
+## Number
+4.1
+
+## Claim
+`worktree create` makes the change folder (with `skip_specs: true` for `--spec-impact none`) once the bootstrap preflight passes, and with `--approval` drafts the change ledger's origin entry and the idea's `became` disposition; a second run reuses; without `--approval` it drafts nothing and prints the two record-header calls.
+
+## Command or observation
+node check-actions.mjs groups 7, 8, 19 and new group 32 (actions:32 limit 10 s added to check-limits.json).
+
+## Result
+Group 8 and 19 now expect the folder to be made, and the preflight refusals still make nothing. Group 32 shows both drafts parse and carry item, authority, planning-only, the idea and the Idea and Roadmap item sections, outcome became and target change alpha; a second run kept both and called `openspec new change` no more; no `--approval` drafted nothing; a failing `openspec new change` stopped with no record. Group 7 now takes its two drafts from the command and `meaning written` commits them with the became target filled.
+
+## Path or commit
+- .openspec-kit/bin/lib/change-place.mjs
+- .openspec-kit/bin/worktree.mjs
+- .openspec-kit/bin/openspec/changes/alpha/.openspec.yaml
+
+## Verification
+pass: groups 7, 8, 19 and 32 pass.
+
+---
+
+# 11 · evidence · change.execute / pending
+
+entry: 11
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 5.1 done: `bin/apply-edits.mjs` (helper `apply-edits`) applies a change's drafted edits all or nothing, reports already-applied pa
+task: 5.1
+outcome: done
+
+## Number
+5.1
+
+## Claim
+`bin/apply-edits.mjs` (helper `apply-edits`) applies a change's drafted edits all or nothing, reports already-applied pairs, and refuses `edit-not-applied (retry-safe)` naming each failing edit.
+
+## Command or observation
+node check-actions.mjs 33 (new group, limit 5 s added); node check-interface.mjs (groups 9, 11, 12, 13 pass); `node .openspec-kit/bin/apply-edits.mjs fewer-mechanical-steps --check` on this change's own draft.
+
+## Result
+Group 33: an old text found once is replaced; found twice or missing refuses and writes no file; a second run changes nothing, including a pair whose new text contains its old; `--check` writes nothing; `(a)`/`(b)` pairs, a whole-backtick quote, a `>` empty line and a heading naming README.md are read; a section with no pair is listed. On this change's real draft `--check` reads all 19 pairs and would apply each; nothing was applied (task 8.1 does that). The command is registered in osgk.mjs and install-manifest.txt (with lib/apply-edits.mjs).
+
+## Path or commit
+- .openspec-kit/bin/osgk.mjs
+- .openspec-kit/install-manifest.txt
+- .openspec-kit/bin/apply-edits.mjs
+- .openspec-kit/bin/lib/apply-edits.mjs
+
+## Limitation
+The helper's contract is read from framework.md when it exists; until Edit 8 is applied the command prints its usage without a contract block.
+
+## Verification
+pass: group 33 and the interface check pass.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 6.1 done: The measure keeps each tool call's tool name, first 200 characters and refusal flag, classes every call into one of nine
+task: 6.1
+outcome: done
+
+## Number
+6.1
+
+## Claim
+The measure keeps each tool call's tool name, first 200 characters and refusal flag, classes every call into one of nine classes in the stated order, and prints the counts per session and in total without any command text.
+
+## Command or observation
+node .openspec-kit/bin/check-measure.mjs (all groups, new group 6; limit "measure:6": 5 added).
+
+## Result
+A fixture session with one call of each class is counted one per class; a refused kit command counts as refused, not as kit command run; the plain and --json output hold no command or path text. Groups 1 to 5 still pass.
+
+## Path or commit
+- .openspec-kit/bin/check-lib/session-record.mjs
+- .openspec-kit/bin/check-measure.mjs
+- .openspec-kit/bin/lib/measure.mjs
+- .openspec-kit/bin/lib/session-adapter.mjs
+
+## Verification
+pass: check-measure passes with 0 problems.
+
+---
+
+# 13 · evidence · change.execute / pending
+
+entry: 13
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 6.2 of tasks.md, its proof and the delivered work
+purpose: record task 6.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 6.2 done: The measure reports a change's commits by kind (records only, code only, mixed), its review entries and open lines for e
+task: 6.2
+outcome: done
+
+## Number
+6.2
+
+## Claim
+The measure reports a change's commits by kind (records only, code only, mixed), its review entries and open lines for each review action, and its size with the estimated cost per 100 code lines and per task.
+
+## Command or observation
+node .openspec-kit/bin/check-measure.mjs (all groups, new group 7; limit "measure:7": 5 added); the report run on this change.
+
+## Result
+On a scratch change with 7 known commits (4 records only, 2 code only, 1 mixed), two planning review entries with three open lines and one delivery entry with none, and a known diff (+5 lines in 3 files, 3 tasks, 2 decisions, 1 spec delta file), the counts match. A change with no code lines prints its cost per 100 code lines as not applicable. Groups 1 to 6 still pass.
+
+## Path or commit
+none
+
+## Verification
+pass: check-measure passes with 0 problems.
+
+---
+
+# 14 · evidence · change.execute / pending
+
+entry: 14
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 7.1 of tasks.md, its proof and the delivered work
+purpose: record task 7.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 7.1 done: `latestSequence` resolves an item whose own line starts `As in version N, item M` (followed by `.`, `;` or the end of th
+task: 7.1
+outcome: done
+
+## Number
+7.1
+
+## Claim
+`latestSequence` resolves an item whose own line starts `As in version N, item M` (followed by `.`, `;` or the end of the line) with item M's fields from version N, following chains, with a field written beside it winning; a missing version, item or a loop is reported unresolved and never guessed.
+
+## Command or observation
+node .openspec-kit/bin/check-records.mjs --section=43 --section=8 (new section 43, limit "records:43": 5 added). Code: `readItems` in lib/records.mjs notes the inheriting line; `latestSequence` and `itemStatus` in lib/state.mjs resolve it.
+
+## Result
+Section 43: a two-step inheritance resolves; a line with trailing prose after a semicolon resolves; a field written beside the line wins; a missing version and a missing item are unresolved (the item status notes it); a field whose value merely starts "as in version" is left as written. Section 8's replay still passes.
+
+## Path or commit
+- .openspec-kit/bin/check-records.mjs
+- .openspec-kit/bin/lib/records.mjs
+- .openspec-kit/bin/lib/state.mjs
+
+## Verification
+pass: sections 43 and 8 pass with 0 problems.
+
+---
+
+# 15 · evidence · change.execute / pending
+
+entry: 15
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 7.2 of tasks.md, its proof and the delivered work
+purpose: record task 7.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 7.2 done: `osgk sequence-status` on idea `action-framework` derives a status for every item of sequence version 10, with item 1 de
+task: 7.2
+outcome: done
+
+## Number
+7.2
+
+## Claim
+`osgk sequence-status` on idea `action-framework` derives a status for every item of sequence version 10, with item 1 delivered by change `governed-cutover`, and no inherited item left unresolved.
+
+## Command or observation
+`./osgk sequence-status --repo . --idea action-framework` from this worktree; the same read as `--json` for the notes.
+
+## Result
+Eleven items: 1 delivered (governed-cutover), 2 3 4 6 7 8 delivered, 9 underway (this change), 5 10 11 not started. No item carries an "inherited fields unresolved" note.
+
+## Path or commit
+openspec/changes/fewer-mechanical-steps/evidence/sequence-status.txt
+
+## Verification
+pass: every item shows its derived status, item 1 is delivered with governed-cutover, and no inherited item is unresolved.
+
+---
+
+# 16 · evidence · change.execute / pending
+
+entry: 16
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: blocked
+date: 2026-12-02
+session: 862e20e6-3d44-4655-b1e6-8335b8a6e04b
+source: task 8.1 of tasks.md, its proof and the delivered work
+purpose: record task 8.1 as partly done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 8.1 partly done: The drafted edits are applied, but the proof of task 8.1 is not met: `check-framework.mjs` fails, and the plan names no
+task: 8.1
+outcome: partly done
+
+## Number
+8.1
+
+## Claim
+The drafted edits are applied, but the proof of task 8.1 is not met: `check-framework.mjs` fails, and the plan names no step that could fix it. This blocks 8.1 and, behind it, 8.2, 8.3 and 8.4.
+
+## Command or observation
+`node .openspec-kit/bin/apply-edits.mjs fewer-mechanical-steps --check` (all 19 old texts found once), then without `--check` (19 edits applied to framework.md and README.md), then `--check` again (all 19 already applied). `./osgk agents-block check` reports the AGENTS.md block equals the renderer's. `node .openspec-kit/bin/check-framework.mjs` then fails two groups; with the two files restored to their committed text it passes both (checked, then the edited files were put back).
+
+## Result
+Two failing groups, both caused by the applied edits:
+1. budget (docs/card-weight.md limits): the change.write card is 77,071 bytes over its limit of 77,000; the change.complete card 90,484 over 90,000; the reference small change, designed, 484,576 over 483,000; in full 661,301 over 660,000.
+2. placement tables (`node bin/trace.mjs check`): the change.propose write-meaning rows (sentence 3 is no longer word for word; two new sentences are not listed under "New text"), and sessions.route-kinds (two new sentences, "What the route reports" and "Read them there, not with `git log` or `git show`", are in no row and not listed under "New text").
+
+## Path or commit
+- .openspec-kit/README.md
+- .openspec-kit/framework.md
+
+## Limitation
+Raising the card-weight limits in docs/card-weight.md and check-framework.mjs, and editing the trace tables, are not in the approved plan; earlier changes raised such limits only inside their own plan. The edits are applied as written and are not committed.
+
+## Verification
+fail: check-framework.mjs does not pass, so the proof of 8.1 is not met.

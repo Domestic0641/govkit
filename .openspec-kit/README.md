@@ -116,7 +116,7 @@ that makes it.
 | `bin/idea-state.mjs` | Prints one idea's derived state and the entries it rests on (see "Records"). |
 | `bin/measure.mjs` | Reports where a change's or an idea's time, tokens, estimated cost and owner involvement went, from the records and the sessions' own records (helper `measure`). |
 | `bin/check-records.mjs` | Checks the records code against the templates, the examples and scratch Git repositories (see "Records"). |
-| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick` and `--done`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--step`); admission, the card in parts, and the route's commit (see "Actions"). |
+| `bin/action.mjs` | Runs the action commands (`osgk <action>`): the planning actions, `change.write`, `review.planning`, `change.execute` (with `--tick`, `--done` and `--status`), `execute.worker`, `review.delivery`, `review.dispose` and `change.complete` (with `--run`, `--step` and `--status`); admission, the card in parts, and the route's commit (see "Actions"). |
 | `bin/lib/execute.mjs` | `change.execute`'s admission, run block and re-entry reading, the tick, and `execute.worker`'s unit packet, unit files, record check and fold. |
 | `bin/lib/review-delivery.mjs` | `review.delivery`'s admission and the run block's delivery part. |
 | `bin/execution-stop.mjs` | Stops a live execution of a change for a correction: closes its executor and worker sessions, discards the stopped units' own uncommitted edits and records the stop on the disposition entry (helper `execution-stop`; library `bin/lib/execution-stop.mjs`). |
@@ -131,7 +131,8 @@ that makes it.
 | `bin/openspec-show.mjs` | Runs `openspec show <name> --json` and adds the CLI's version (helper `openspec-show`). |
 | `bin/project-context.mjs` | Prints the project's inventory: OpenSpec's lists, the active changes, the default branch and the publication policy (helper `project-context`). |
 | `bin/target-creation-check.mjs` | Checks that no branch, worktree or path already uses a new change's name (helper `target-creation-check`). |
-| `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/` (helper `worktree`). |
+| `bin/worktree.mjs` | Creates, verifies or prints a change's branch and worktree under `.osgk-worktrees/`, and at create makes the change folder and drafts its first records (helper `worktree`). |
+| `bin/apply-edits.mjs` | Applies a change's drafted sentence replacements, all or none (helper `apply-edits`). |
 | `bin/integrate.mjs` | Integrates a change's completion commit into the default after its guards: local-only builds the merge outside every checkout; publishing pushes it with the old-tip guard and reads it back (helper `integrate`; libraries `bin/lib/integrate.mjs`, `bin/lib/integrated-tree.mjs`, `bin/lib/publish.mjs`). Built by change `change-complete-and-review-dispose`. |
 | `bin/integrate-paths.mjs`, `bin/integration-check.mjs`, `bin/openspec-archive.mjs`, `bin/openspec-archive-rehearsal.mjs`, `bin/link-inventory.mjs` | `change.complete`'s helpers: the literal integration paths, the declared pre-integration check (or a reused practice pass), the pinned archive, the practice archive with its gate and spec restoration, and the change folder's links and their archive rewrites. Built by change `change-complete-and-review-dispose`. |
 | `bin/branch-cleanup.mjs`, `bin/cleanup.mjs` | Removes a merged branch and its worktree on a release, or a withdrawn change's branch after keeping its tip on `archive/change/<name>` (helper `branch-cleanup`); lists the leftovers with one recommendation each, read-only (helper `cleanup`). Built by change `change-complete-and-review-dispose`. |
@@ -273,11 +274,11 @@ Actions (run inside an agent session: osgk <action> <idea slug or change name>, 
   change.write           write or revise a change's plan (osgk change.write <change name>, from its worktree)
   review.planning        review a written plan, before execution
   review.worker          refused by hand: worked only in a reviewer session that reviewer-dispatch starts
-  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task
+  change.execute         execute a passed plan, from its worktree; --tick <task> ticks a verified task; --status shows the task state
   execute.worker         carry out one unit of a passed plan (--unit <task>[,<task>…]), here or in a worker
   review.delivery        review a complete delivery against its baseline, from the change's worktree
   review.dispose         dispose of a review's open lines, feedback, blockers and follow-ups: choose the route and its reach
-  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --step <name> runs one step there
+  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --run [--judged] runs the steps there, --step <name> one step; --status shows where it stands
 
 Commands:
   session-label          show, set or clear the session's label
@@ -294,7 +295,8 @@ Commands:
   active-change-paths    the paths each active change changes or may change, and those shared
   openspec-show          openspec show <name> --json, with the CLI version
   target-creation-check  check that no target has a new change's name
-  worktree               create, verify or print a change's worktree
+`  worktree               create, verify or print a change's worktree`
+`  apply-edits            apply a change's drafted sentence replacements, all or none`
   plan-readiness         whether a change's plan is ready for review, with each failing check
   reviewer-dispatch      decide isolation and start, wait on and collect an isolated plan reviewer
   git-changes            the changed and untracked paths of the worktree, with their status

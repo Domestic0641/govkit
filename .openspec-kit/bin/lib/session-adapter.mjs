@@ -272,6 +272,8 @@ const userText = c => (Array.isArray(c) ? c.map(b => (b?.type === 'text' ? b.tex
 // The session files whose header `cwd` is one of `places`, read once. A record is one session (its stored reference, profile and
 // "started by"), cut into segments at each change of its label (target and action); entries before the first label form a segment
 // with target `none`. Only counts, times and references are returned: no message text and no path.
+// A refused kit command starts its output with `<code> (<recovery class>)`.
+const REFUSAL = /^[a-z][a-z0-9-]* \((?:retry-safe|owner-action|blocked|bootstrap)\)/;
 const PACKET_FROM = /^\[osgk session start\] from (\S+)/;
 const PACKET_TARGET = /^target: (.+)$/m;
 // An isolated reviewer stores no label and is sent the raw review packet (reviewer-dispatch, `--task-file`): its first message
@@ -284,7 +286,7 @@ const reviewPacket = text => {
 };
 const isOwnerText = t => !!t.trim() && t.trim() !== HOLD && !t.startsWith(PACKET_START_TEXT) && !t.startsWith(REVIEW_PACKET_START);
 const emptySegment = (target, action) => ({target, action, from: null, to: null, requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0,
-  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, ownerTimes: [], byModel: {}});
+  recordedCost: 0, largestRequest: 0, compactions: 0, modelMs: 0, toolMs: 0, ownerMessages: 0, ownerTimes: [], byModel: {}, calls: []});
 function summarise(path) {
   let entries; try { entries = readEntries(path).filter(e => e.type !== 'session'); } catch { return null; }
   const head = (() => { try { return JSON.parse(headerLine(path)); } catch { return null; } })();
@@ -294,6 +296,7 @@ function summarise(path) {
   const touch = e => { if (e.timestamp) { const t = e.timestamp; if (!seg.from || Date.parse(t) < Date.parse(seg.from)) seg.from = t; if (!seg.to || Date.parse(t) > Date.parse(seg.to)) seg.to = t; } };
   const close = () => { if (seg.requests || seg.ownerMessages || seg.compactions) rec.segments.push(seg); };
   let firstUser = true;
+  const pending = new Map();
   for (const e of entries) {
     if (e.type === 'custom' && e.customType === ENTRY_TYPE && e.data) {
       const d = e.data;
@@ -319,6 +322,13 @@ function summarise(path) {
       if (isOwnerText(text)) { seg.ownerMessages++; if (e.timestamp) seg.ownerTimes.push(e.timestamp); }
     } else if (m.role === 'assistant') {
       seg.modelMs += Number(m.durationMs) || 0;
+      // change fewer-mechanical-steps, decision 6: each tool call keeps its tool name, the first 200 characters of its command or path and
+      // whether its result starts with a refusal code. The start is read only to class the call (lib/measure.mjs); it is never printed.
+      for (const b of Array.isArray(m.content) ? m.content : []) if (b?.type === 'toolCall') {
+        const a = typeof b.arguments === 'string' ? {command: b.arguments} : (b.arguments ?? {});
+        const call = {tool: String(b.name ?? ''), start: String(a.command ?? a.path ?? a.file_path ?? '').slice(0, 200), refused: false};
+        seg.calls.push(call); if (b.id) pending.set(b.id, call);
+      }
       const u = m.usage; if (!u) continue;
       const input = Number(u.input) || 0, output = Number(u.output) || 0, cacheRead = Number(u.cacheRead) || 0, cacheWrite = Number(u.cacheWrite) || 0;
       seg.requests++; seg.input += input; seg.output += output; seg.cacheRead += cacheRead; seg.cacheWrite += cacheWrite;
@@ -327,7 +337,11 @@ function summarise(path) {
       const name = m.model ?? 'unknown', b = seg.byModel[name] ??= {requests: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0};
       b.requests++; b.input += input; b.output += output; b.cacheRead += cacheRead; b.cacheWrite += cacheWrite;
       models[name] = (models[name] ?? 0) + 1;
-    } else if (m.role === 'toolResult') seg.toolMs += Number(m.durationMs) || 0;
+    } else if (m.role === 'toolResult') {
+      seg.toolMs += Number(m.durationMs) || 0;
+      const call = pending.get(m.toolCallId);
+      if (call) call.refused = REFUSAL.test(userText(m.content).trimStart());
+    }
   }
   close();
   rec.model = Object.entries(models).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;

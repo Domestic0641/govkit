@@ -1,6 +1,7 @@
 // A synthetic Pi session record for the owner-message checks (C7a D20): one JSON line per entry, each the child of the one before,
 // in the format `readEntries` and `currentBranch` read. A test-only library; importing it runs nothing.
 // items: {user: text} · {assistant: text} · {call: id, command} (a bash tool call) · {result: id, text} (its tool result)
+//   {call, tool: 'read'|'write'|'edit', path} is a file tool call (arguments.path).
 // For measuring (command measure), each item may also carry `at` (an ISO time, the entry's timestamp), and:
 //   {assistant, usage: {input, output, cacheRead, cacheWrite, cost}, model, ms} · {result, text, ms} (the tool's duration)
 //   {compaction: tokensBefore} · {label: {mode, target, action} | null, reference, profile, startedBy} (an osgk.session entry)
@@ -17,7 +18,7 @@ const entryOf = (it, parentId, id) => {
       ...(it.model ? {model: it.model} : {}), ...(it.ms !== undefined ? {durationMs: it.ms} : {}),
       ...(u ? {usage: {input: u.input ?? 0, output: u.output ?? 0, cacheRead: u.cacheRead ?? 0, cacheWrite: u.cacheWrite ?? 0, cost: {total: u.cost ?? 0}}} : {})});
   }
-  if ('call' in it) return m({role: 'assistant', content: [{type: 'toolCall', id: it.call, name: 'bash', arguments: {command: it.command}}]});
+  if ('call' in it) return m({role: 'assistant', content: [{type: 'toolCall', id: it.call, name: it.tool ?? 'bash', arguments: it.path !== undefined ? {path: it.path} : {command: it.command}}]});
   if ('result' in it) return m({role: 'toolResult', toolCallId: it.result, toolName: 'bash', content: [{type: 'text', text: it.text}], ...(it.ms !== undefined ? {durationMs: it.ms} : {})});
   if ('compaction' in it) return {type: 'compaction', id, parentId, ...at, summary: 'summary', firstKeptEntryId: parentId, tokensBefore: it.compaction};
   if ('label' in it) return {type: 'custom', customType: 'osgk.session', id, parentId, ...at,

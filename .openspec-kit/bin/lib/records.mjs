@@ -147,6 +147,10 @@ export function readItems(b, cat) {
     const h = l.match(/^### (\d+)\. (.+)$/);
     if (h) { item = {number: Number(h[1]), name: h[2].trim(), fields: {}}; items.push(item); last = null; continue; }
     if (!item) continue;
+    // change fewer-mechanical-steps, decision 7: a line of the item's own, before any field, that starts `As in version N, item M` and ends
+    // there or goes on after `.` or `;`, says the item is item M of sequence version N (state.mjs resolves it); prose after it is ignored.
+    const inh = last === null && !item.inherits ? l.match(/^As in version (\d+), item (\d+)(?=[.;]|\s*$)/) : null;
+    if (inh) { item.inherits = {version: Number(inh[1]), item: Number(inh[2])}; continue; }
     const k = l.match(/^([a-z][a-z-]*): ?(.*)$/);
     if (k && keys.includes(k[1])) { if (k[1] in item.fields) errors.push(`item ${item.number} has the field "${k[1]}" twice`); item.fields[k[1]] = k[2]; last = k[1]; }
     else if (l.trim() && last) item.fields[last] += '\n' + l;

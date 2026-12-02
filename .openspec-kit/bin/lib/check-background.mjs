@@ -41,3 +41,8 @@ export async function runCheckBackground({repo, name, tree, defaultCommit, paren
   return {status: 'running', treeId, defaultCommit: def, log, runs: []};
 }
 export const stillRunning = r => r?.status === 'running';
+// Whether the change's background check is still running: a run recorded in the store with no result yet whose checker lives.
+export function checkRunning(repo, name) {
+  const prev = Store.load(repo, name, 'check-run');
+  return !!prev && !resultOf(prev.log) && alive(prev.pid);
+}

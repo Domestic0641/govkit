@@ -11,7 +11,7 @@ import * as L from './link-inventory.mjs';
 import {rehearse, renderRehearsal, compareSynced, restoreSpecs} from './rehearsal.mjs';
 import {integratePaths, renderPaths} from './integrate-paths.mjs';
 import {renderCheck} from './integration-check.mjs';
-import {runCheckBackground} from './check-background.mjs';
+import {runCheckBackground, checkRunning} from './check-background.mjs';
 import {worktreeTree, integratedTree} from './integrated-tree.mjs';
 import {reviewBaseline, renderBaseline} from './git-changes.mjs';
 import {planProgress} from './change-start.mjs';
@@ -113,7 +113,7 @@ async function readyToArchive({repo, wt, name, ad, defaultRef, env, sessions = n
   rows.push(row('no unresolved or ambiguous link target, archive-path collision or unsupported syntax', inv.refused || collision || amb.length || missing.length ? 'fail' : 'pass', inv.refused ? inv.refused : collision ? `${inv.archived} exists` : amb.length || missing.length ? `${amb.length} ambiguous, ${missing.length} unresolved` : `${inv.links.length} links, rewrites precomputed`));
   rows.push(row('every incoming dependency has a durable replacement', inv.refused ? 'fail' : inv.dependencies.length ? 'needs judgment' : 'pass', inv.refused ? 'no inventory' : `${inv.incoming.length} incoming links (rewrites precomputed), ${inv.dependencies.length} executable dependencies`));
   const r = await rehearse({repo: wt, name, defaultCommit: def, gate: true, save: true, background: true, env});
-  if (r.status === 'check-running') return {ok: true, output: [...out, ...rows.map(x => x), '', `pre-integration check running (log ${r.integrationCheck.log}); run this step again to read it`].join('\n')};
+  if (r.status === 'check-running') return {ok: true, output: [...out, ...rows.map(x => x), '', `pre-integration check running (log ${r.integrationCheck.log}); run this step again to read it`].join('\n'), running: true};
   if (r.saved) Store.save(wt, name, 'practice', {...Store.load(wt, name, 'practice'), checkedWorktree: worktreeTree(wt)});
   const pa = r.status === 'passed' ? 'pass' : r.mechanical || (r.whitespace?.findings ?? []).every(f => f.hint?.kind === 'completion-correctable') && r.status === 'whitespace-failed' ? 'needs judgment' : 'fail';
   rows.push(row('the practice archive passes (never bypassed)', pa, `${r.status}${pa === 'needs judgment' ? ': every cause is classed mechanical; see --step resolve-before-archive' : ''}`));
@@ -138,7 +138,7 @@ async function readyToArchive({repo, wt, name, ad, defaultRef, env, sessions = n
   out.push(failed ? `${failed} guard${failed === 1 ? '' : 's'} failed: resolve what --step resolve-before-archive may, else take the blocked route.` : 'no guard failed.');
   if (gs && !CHECK_OK.includes(gs) && !wv) out.push(checkBlockerLine(wt, name, 'ready-to-archive', gs, r.integrationCheck?.log ?? r.integrationCheck?.record?.log));
   out.push(nextLine(name, 'ready-to-archive'));
-  return {ok: true, output: out.join('\n')};
+  return {ok: true, output: out.join('\n'), rows, hasDelta: !deltas[0].startsWith('deltas: none')};
 }
 
 // ---- resolve-before-archive: the corrections the rehearsal classed mechanical; --apply applies only those.
@@ -163,7 +163,7 @@ async function resolveBeforeArchive({repo, wt, name, ad, defaultRef, env, apply}
   if (!fixes.length && !update) out.push(r.status === 'passed' ? 'nothing to resolve.' : `nothing mechanical to resolve: ${r.status}${judged.length ? ` (${judged.map(f => `${f.path}:${f.line} ${f.message}`).join('; ')})` : ''}${conflicts.length ? ` (conflicts: ${conflicts.map(c => `${c.path} ${c.class}`).join('; ')})` : ''}; take the blocked route.`);
   for (const f of fixes) out.push(`correction · ${f.class} · ${f.path}: remove ${f.removed} byte${f.removed === 1 ? '' : 's'} (${JSON.stringify(f.before.slice(-f.removed - 1))} → ${JSON.stringify(f.after.slice(-1))}); verification: the rehearsal's whitespace check no longer names it`);
   if (update) out.push(`correction · the one default update before the archive · merge ${short(def)} into change/${name}, conflicts ${conflicts.map(c => c.path).join(', ')} differing only in whitespace (kept as the change has them)${updates.length ? ` · refused: the default update before the archive was already made (${updates.map(short).join(', ')})` : ''}`);
-  if (!apply) { out.push(fixes.length || update ? `apply with: ./osgk change.complete ${name} --step resolve-before-archive --apply` : '', nextLine(name, 'resolve-before-archive')); return {ok: true, output: out.filter(Boolean).join('\n')}; }
+  if (!apply) { out.push(fixes.length || update ? `apply with: ./osgk change.complete ${name} --step resolve-before-archive --apply` : '', nextLine(name, 'resolve-before-archive')); return {ok: true, output: out.filter(Boolean).join('\n'), stop: fixes.length || update ? 'a correction is listed and needs --apply' : r.status === 'passed' ? null : `nothing mechanical to resolve (${r.status})`}; }
   // the default update applies only when every conflict differs only in whitespace (RF5); otherwise nothing is applied
   if (conflicts.length && !update) return refusal('default-update-refused', 'stop', `the default update before the archive applies only when every conflict differs only in whitespace; ${conflicts.filter(c => c.class !== 'whitespace').map(c => `${c.path} (${c.class})`).join(', ')} ${conflicts.filter(c => c.class !== 'whitespace').length === 1 ? 'does' : 'do'} not. Take the blocked route. Nothing was merged or changed.`);
   for (const f of fixes) writeFileSync(join(wt, f.path), f.after);
@@ -266,7 +266,7 @@ async function linksStep({repo, wt, name, defaultRef, env}) {
   const it = integratedTree(wt, {defaultCommit: def, tree, parent: head});
   if (!it.ok) return {ok: false, exit: 1, output: [...out, `integrated tree: conflicts ${it.conflicts.join(', ')} (${it.detail}); blocked unless mechanical: take the blocked route.`].join('\n')};
   const rec = await runCheckBackground({repo: wt, name, tree: it.tree, defaultCommit: def, parent: head, practice: cp.practice, env});
-  if (rec.status === 'running') return {ok: true, exit: 0, output: [...out, `integrated tree: ${it.tree}`, `pre-integration check running (log ${rec.log}); run this step again to read it`].join('\n')};
+  if (rec.status === 'running') return {ok: true, exit: 0, output: [...out, `integrated tree: ${it.tree}`, `pre-integration check running (log ${rec.log}); run this step again to read it`].join('\n'), running: true};
   Store.save(wt, name, 'practice', {...cp.practice, checked: {tree, integratedTree: it.tree, defaultCommit: def, head, record: rec, links: {ok: v.ok, checked: v.checked}, validation: vs, at: new Date().toISOString()}});
   out.push(`checked tree: ${tree}; integrated tree: ${it.tree}`, renderCheck(rec));
   const ok = v.ok && (['pass', 'reused', 'none-declared'].includes(rec.status) || !!checkWaiver(wt, name)) && !ip.specDrift?.paths?.length;
@@ -442,4 +442,57 @@ export function prepareArchivedBlocked({wt, name, label, routeName}) {
   files.push({path: lp, abs, original: text, after: serializeRecord(rec), added: added.map(e => `${get(e, 'record')}/${get(e, 'kind')}`)});
   for (const x of o.dirty.filter(x => x !== lp)) files.push({path: x, abs: join(wt, x), deleted: true, work: true, added: []});
   return {files};
+}
+
+// ---- --run: the steps in order in one call (change fewer-mechanical-steps, decision 1). Each step is the same function --step calls, so each keeps
+// its own checks; the chain adds only where to start, where to stop and the wait for the background check.
+const ALWAYS_JUDGED = ['specification-impact, behaviour, metadata and delta inventory agree', 'no strict scenario loss'];
+const parseRows = rows => (rows ?? []).map(x => /^\| (.*?) \| (pass|fail|needs judgment|waived) \| (.*) \|$/.exec(x)).filter(Boolean).map(m => ({guard: m[1], verdict: m[2], why: m[3]}));
+const startStep = (wt, name) => {
+  const st = archiveState(wt, name);
+  if (st.active) return 'ready-to-archive';
+  return checkedRecord(wt, name).ok ? 'record-completion' : 'archive-change';
+};
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+// opts: {ad, repo, name, judged, defaultRef, env, session, sessions, pollMs, limitMs}. Returns {ok, exit, output} or a refusal ({ok: false, code, message}).
+export async function runAll({ad, repo, name, judged = false, defaultRef, env = process.env, session = null, sessions = null, pollMs = 5000, limitMs = 100000}) {
+  const t0 = Date.now(), wt = ad.wt, out = [], done = [];
+  const finish = (ok, exit, tail) => ({ok, exit, output: [...out, '', `change.complete --run · change ${name}`, ...done.map(d => `- ${d}`), ...tail].join('\n')});
+  let i = STEPS.indexOf(startStep(wt, name)), waited = false;
+  while (i < STEPS.length) {
+    const step = STEPS[i];
+    const r = await runStep({ad, repo, name, step, apply: false, defaultRef, env, session, sessions});
+    if (r.code) return out.length || done.length ? finish(false, 1, [`stopped at ${step}: ${r.message}`]) : r;
+    out.push(r.output);
+    if (r.running) {
+      done.push(`${step}: the pre-integration check is running`);
+      while (checkRunning(wt, name)) {
+        if (Date.now() - t0 >= limitMs) return finish(true, 0, [`check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
+        await sleepMs(pollMs); waited = true;
+      }
+      continue;
+    }
+    if (r.ok === false) return finish(false, r.exit ?? 1, [`stopped at ${step}: it did not pass; take the blocked route (rule blocked-route) unless the output above names a correction.`]);
+    done.push(`${step}: done`);
+    if (step === 'ready-to-archive' && r.rows) {
+      const rows = parseRows(r.rows), failed = rows.filter(x => x.verdict === 'fail');
+      const judge = rows.filter(x => x.verdict === 'needs judgment' && (r.hasDelta || !ALWAYS_JUDGED.includes(x.guard)));
+      if (failed.length) return finish(false, 1, [`stopped after ${step}: ${failed.length} guard row${failed.length === 1 ? '' : 's'} failed (${failed.map(x => x.guard).join('; ')}). Nothing was archived. Resolve what --step resolve-before-archive may, else record the blocker and take the blocked route:`, `./osgk record-header --file ${ledgerPath(wt, name) ?? `openspec/changes/${name}/ledger.md`} --record change-ledger --kind blocker --step ${step} --body-file -`]);
+      if (judge.length && !judged) return finish(true, 0, [`stopped after ${step}: ${judge.length} row${judge.length === 1 ? '' : 's'} need${judge.length === 1 ? 's' : ''} your judgment (${judge.map(x => x.guard).join('; ')}). Nothing was archived. Judge each against the report above; when none has a finding, run ./osgk change.complete ${name} --run --judged (a finding is a blocker: record it and take the blocked route).`]);
+    }
+    if (r.stop) return finish(true, 0, [`stopped after ${step}: ${r.stop}. Nothing further ran; ${/--apply/.test(r.stop) ? `run ./osgk change.complete ${name} --step resolve-before-archive --apply, then ./osgk change.complete ${name} --run` : 'take the blocked route'}.`]);
+    i++;
+  }
+  return finish(true, 0, [`all five steps ran${waited ? ' (the call waited for the check)' : ''}; ${nextLine(name, 'record-completion')}`]);
+}
+
+// ---- --status: where the completion stands, reading only.
+export function completionStatus({ad, name}) {
+  const wt = ad.wt, st = archiveState(wt, name), archived = !!st.archived && !st.active;
+  const recorded = archived && (checkedRecord(wt, name).ok);
+  const drafted = draftedCompletion(wt, name);
+  const state = {'ready-to-archive': archived, 'resolve-before-archive': archived, 'archive-change': archived, 'links-and-integration-check': recorded, 'record-completion': !!drafted};
+  const next = STEPS.find(s => !state[s]) ?? null, run = Store.load(wt, name, 'check-run');
+  const check = !run ? 'no check run recorded' : checkRunning(wt, name) ? `running (log ${run.log})` : `finished (log ${run.log})`;
+  return {output: [`change.complete --status · change ${name}`, ...STEPS.map(s => `${state[s] ? 'done' : s === next ? 'next' : 'not reached'}: ${s}`), `pre-integration check: ${check}`, next ? `next: ./osgk change.complete ${name} --run` : 'every step is done: take the archived route (./osgk change.complete --route archived).'].join('\n')};
 }

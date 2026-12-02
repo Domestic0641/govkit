@@ -13,6 +13,8 @@ bin/sequence-status.mjs
 bin/ledger-query.mjs
 bin/chain-reader.mjs
 bin/idea-state.mjs
+bin/apply-edits.mjs
+bin/lib/apply-edits.mjs
 bin/measure.mjs
 bin/agents-block.mjs
 bin/action.mjs

@@ -7,9 +7,9 @@ import {homedir} from 'node:os';
 import {dirname, join, isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseReadableYaml} from './yaml.mjs';
-import {readAt, readChangeFile, git} from './git-store.mjs';
+import {readAt, readChangeFile, git, defaultRef, revParse} from './git-store.mjs';
 import {ideasRead} from './state.mjs';
-import {parseRecord, get, numberOf} from './records.mjs';
+import {parseRecord, get, numberOf, reviewLines} from './records.mjs';
 import {primaryOf} from './project.mjs';
 import {usageRecords} from './session-adapter.mjs';
 import {trailerSessions} from '../session.mjs';
@@ -63,7 +63,8 @@ const entriesOf = t => { try { return t ? parseRecord(t).entries : []; } catch {
 const ideaFiles = (repo, ideas, slug) => ['idea.md', 'research.md', 'ledger.md'].map(f => ideas ? readAt(repo, ideas.ref, `ideas/${slug}/${f}`) : null);
 function changeTexts(repo, name) {
   const x = readChangeFile(repo, name, 'ledger.md')[0] ?? null;
-  return {ledger: x?.text ?? null, ref: x?.tip ?? null, path: x ? `${x.path ?? `openspec/changes/${name}`}/ledger.md`.replace(/^\//, '') : null};
+  const other = f => readChangeFile(repo, name, f)[0]?.text ?? null;
+  return {tasks: other('tasks.md'), design: other('design.md'), ledger: x?.text ?? null, ref: x?.tip ?? null, path: x ? `${x.path ?? `openspec/changes/${name}`}/ledger.md`.replace(/^\//, '') : null};
 }
 // the changes an idea became: the `became` dispositions of its ledger, whose target reads `change <name> @ <commit>`
 function becameChanges(ledgerText) {
@@ -98,6 +99,76 @@ export function entryTimesOf(repo, ref, path, text) {
   return out;
 }
 
+// ---- tool calls by class (change fewer-mechanical-steps, decision 6). The kept start of a call is used only to class it and is never printed.
+export const CLASSES = ['kit command run', 'cards and rules read', 'records read', 'record written', 'git by hand', 'file mechanics', 'tests and checks run', 'refused command', 'judgment work'];
+const ACTION_NAME = /^(?:idea|change|research|execute|review)\.[a-z-]+$/;
+const RECORD_PATH = /(?:^|\/)(?:ledger|research|idea)\.md$|(?:^|\/)follow-ups\//;
+const RECORD_READ = /(?:^|\/)openspec\/changes\//;
+export function classOf({tool, start, refused}) {
+  if (refused) return 'refused command';
+  const t = String(tool).toLowerCase(), cmd = String(start).trim(), isFile = ['read', 'write', 'edit'].includes(t);
+  const words = cmd.split(/\s+/), kit = /^(?:\.\/)?osgk$/.test(words[0] ?? '');
+  if (t === 'bash' && kit) {
+    const second = words[1] ?? '';
+    if (words.includes('--part') || second === 'rule' || (ACTION_NAME.test(second) && !words.some(w => ['--route', '--step', '--run', '--status'].includes(w)))) return 'cards and rules read';
+    return 'kit command run';
+  }
+  if (t === 'bash' && /^node\s+\.openspec-kit\/bin\//.test(cmd)) return 'kit command run';
+  if (t === 'bash' && /^git(\s|$)/.test(cmd)) return 'git by hand';
+  if (t === 'bash' && /check-|test/.test(cmd)) return 'tests and checks run';
+  if (isFile && t !== 'read' && RECORD_PATH.test(cmd)) return 'record written';
+  if (isFile && t === 'read' && (RECORD_PATH.test(cmd) || RECORD_READ.test(cmd))) return 'records read';
+  if (isFile || (t === 'bash' && /^(?:cat|sed|grep|ls|cp|mv|mkdir|rm|head|tail)(\s|$)/.test(cmd))) return 'file mechanics';
+  return 'judgment work';
+}
+const tally = segments => { const c = Object.fromEntries(CLASSES.map(k => [k, 0])); for (const s of segments) for (const call of s.calls ?? []) c[classOf(call)]++; return c; };
+
+// ---- a change's commits, review counts and size (change fewer-mechanical-steps, decision 6). Counted, never judged.
+// The commits are the change branch's own (its merge base with the default to its tip) or, once the branch is gone, the ones a merge into
+// the default took in (the first merge whose message names the change).
+function commitRange(repo, name) {
+  let def = null; try { def = defaultRef(repo); } catch { return null; }
+  const tip = ['refs/heads/change/' + name, 'refs/remotes/origin/change/' + name].map(r => revParse(repo, r)).find(Boolean);
+  if (tip) { const base = git(repo, ['merge-base', def, tip], {soft: true})?.trim(); return base ? {base, tip} : null; }
+  const m = (git(repo, ['log', def, '--merges', '--first-parent', '--format=%H', '-F', '--grep', `change/${name}`, '-1'], {soft: true}) ?? '').trim()
+    || (git(repo, ['log', def, '--merges', '--first-parent', '--format=%H', '-F', '--grep', name, '-1'], {soft: true}) ?? '').trim();
+  const base = m && revParse(repo, `${m}^1`), end = m && revParse(repo, `${m}^2`);
+  return base && end ? {base, tip: end} : null;
+}
+const isRecordPath = (path, name) => path.startsWith(`openspec/changes/${name}/`) || path.startsWith(`openspec/changes/archive/`) && path.includes(`-${name}/`) || path.startsWith('ideas/') || path.startsWith('follow-ups/');
+export function changeCounts(repo, name, ledgerText, tasksText, designText) {
+  const out = {commits: null, reviews: [], size: null};
+  const r = commitRange(repo, name);
+  if (r) {
+    const list = (git(repo, ['rev-list', '--no-merges', `${r.base}..${r.tip}`], {soft: true}) ?? '').split('\n').filter(Boolean);
+    const kinds = {'records only': 0, 'code only': 0, mixed: 0};
+    for (const c of list) {
+      const files = (git(repo, ['show', '--no-renames', '--name-only', '--format=', c], {soft: true}) ?? '').split('\n').filter(Boolean);
+      const rec = files.filter(f => isRecordPath(f, name)).length;
+      kinds[!files.length || rec === files.length ? 'records only' : rec === 0 ? 'code only' : 'mixed']++;
+    }
+    out.commits = {total: list.length, ...kinds};
+    let added = 0, removed = 0, files = 0;
+    for (const l of (git(repo, ['diff', '--numstat', '--no-renames', r.base, r.tip], {soft: true}) ?? '').split('\n').filter(Boolean)) {
+      const [a, d, ...f] = l.split('\t'), path = f.join('\t');
+      if (isRecordPath(path, name)) continue;
+      files++; added += Number(a) || 0; removed += Number(d) || 0;
+    }
+    const specFiles = (git(repo, ['ls-tree', '-r', '--name-only', r.tip, `openspec/changes/${name}/specs/`], {soft: true}) ?? '').split('\n').filter(Boolean).length;
+    out.size = {added, removed, files, specFiles};
+  }
+  const tasks = String(tasksText ?? '').split('\n').filter(l => /^- \[[ xX]\] /.test(l)).length;
+  const dec = (/^## Decisions\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(String(designText ?? ''))?.[1] ?? '').split('\n').filter(l => /^\d+\. /.test(l)).length;
+  if (out.size) Object.assign(out.size, {tasks, decisions: dec});
+  const byAction = {};
+  for (const e of entriesOf(ledgerText).filter(e => get(e, 'kind') === 'review')) {
+    const a = String(get(e, 'action') ?? 'review').trim() || 'review', x = byAction[a] ??= {entries: 0, openLines: 0};
+    x.entries++; x.openLines += reviewLines(e).filter(l => l.open).length;
+  }
+  out.reviews = Object.entries(byAction).sort(([a], [b]) => a.localeCompare(b)).map(([action, x]) => ({action, ...x}));
+  return out;
+}
+
 // ---- totals
 const SUM = ['requests', 'input', 'output', 'cacheRead', 'cacheWrite', 'compactions', 'modelMs', 'toolMs', 'ownerMessages', 'recordedCost'];
 function summary(segments, prices) {
@@ -112,8 +183,10 @@ function summary(segments, prices) {
   }
   const {estimate, unpriced} = costOf(byModel, prices);
   return {...t, largestRequest, elapsedMs: from && to ? Date.parse(to) - Date.parse(from) : 0, activeMs: t.modelMs + t.toolMs,
-    estimatedCost: estimate, unpriced: [...new Set(unpriced)], segments: segments.length};
+    estimatedCost: estimate, unpriced: [...new Set(unpriced)], segments: segments.length, calls: tally(segments)};
 }
+// The estimated cost per 100 code lines and per task; null when there is no such unit (printed as not applicable).
+const perUnit = (cost, unpriced, size) => ({per100Lines: size && size.added + size.removed > 0 ? cost / (size.added + size.removed) * 100 : null, perTask: size && size.tasks > 0 ? cost / size.tasks : null, partial: unpriced.length > 0});
 const byAction = (segments, prices) => [...new Set(segments.map(s => s.action ?? 'none'))].sort()
   .map(a => ({action: a, ...summary(segments.filter(s => (s.action ?? 'none') === a), prices)}));
 
@@ -151,7 +224,9 @@ export function measure({repo, target, env = process.env} = {}) {
   }).filter(Boolean);
   const part = target => {
     const segs = found.records.flatMap(r => mine(r, target)), stops = approvalStops(entryTimes[target] ?? [], segs.flatMap(x => x.ownerTimes ?? [])), s = summary(segs, prices);
-    return {target, sessions: sessionsFor(target), totals: {...s, approvalStops: stops, questions: Math.max(0, s.ownerMessages - stops)}, byAction: byAction(segs, prices)};
+    const name = target.startsWith('change ') ? target.slice(7) : null, tx = name ? texts[name] : null;
+    const counts = name ? changeCounts(top, name, tx?.ledger ?? null, tx?.tasks ?? null, tx?.design ?? null) : null;
+    return {target, sessions: sessionsFor(target), totals: {...s, approvalStops: stops, questions: Math.max(0, s.ownerMessages - stops)}, byAction: byAction(segs, prices), ...(counts ? {counts, perUnit: perUnit(s.estimatedCost, s.unpriced, counts.size)} : {})};
   };
   const ownPart = part(own), changeParts = t.kind === 'idea' ? changes.map(n => part(`change ${n}`)) : [];
   const allSegs = found.records.flatMap(r => r.segments.filter(s => [own, ...changeParts.map(c => c.target)].includes(s.target)));
@@ -174,24 +249,39 @@ const n = v => Math.round(v).toLocaleString('en-US');
 const dur = ms => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`; };
 const money = x => x.unpriced.length ? (x.estimatedCost ? `$${x.estimatedCost.toFixed(2)} + no price (${x.unpriced.join(', ')})` : `no price (${x.unpriced.join(', ')})`)
   : `$${x.estimatedCost.toFixed(2)}${x.recordedCost ? ` (recorded $${x.recordedCost.toFixed(2)})` : ''}`;
+const usd = x => x === null ? 'not applicable' : `$${x.toFixed(2)}`;
+const countLines = p => {
+  const c = p.counts, o = [];
+  if (c.commits) o.push(`  commits: ${c.commits.total} · records only ${c.commits['records only']} · code only ${c.commits['code only']} · mixed ${c.commits.mixed}`);
+  else o.push('  commits: not found (no change branch and no merge of it)');
+  o.push(`  reviews: ${c.reviews.length ? c.reviews.map(r => `${r.action} ${r.entries} ${r.entries === 1 ? 'entry' : 'entries'}, ${r.openLines} open ${r.openLines === 1 ? 'line' : 'lines'}`).join(' · ') : 'none'}`);
+  if (c.size) {
+    o.push(`  size: code +${c.size.added} -${c.size.removed} lines in ${c.size.files} files · ${c.size.tasks} tasks · ${c.size.decisions} design decisions · ${c.size.specFiles} spec delta files`);
+    o.push(`  estimated cost per 100 code lines ${usd(p.perUnit.per100Lines)} · per task ${usd(p.perUnit.perTask)}${p.perUnit.partial ? ' (partial: some model has no price)' : ''}`);
+  }
+  return o;
+};
+const callsLine = c => CLASSES.map(k => `${k} ${c[k] ?? 0}`).join(' · ');
 const line = (label, x) => `${label}: ${n(x.requests)} requests · tokens in ${n(x.input)}, out ${n(x.output)}, cache read ${n(x.cacheRead)}, cache write ${n(x.cacheWrite)} · cost ${money(x)} · elapsed ${dur(x.elapsedMs)}, active ${dur(x.activeMs)} · largest request ${n(x.largestRequest)}, compactions ${x.compactions}`;
 export function render(r) {
   const out = [`${r.target} · measured from the sessions' own records`,
     `prices (estimate): ${r.prices.layers.map(l => `${l.layer} ${l.date ?? 'undated'}${l.source ? ` (${l.source})` : ''}`).join('; ') || 'none'}`];
   const block = (title, p) => {
     out.push('', `${title}: ${p.sessions.length} session${p.sessions.length === 1 ? '' : 's'}`);
-    for (const s of p.sessions) out.push(`  ${s.reference} · ${s.profile ?? 'no profile'} · ${s.model ?? 'unknown model'} ${s.thinking ?? ''}`.trimEnd() + ` · ${s.actions.join(', ')}`, `    ${line('', s).replace(/^: /, '')}`);
+    for (const s of p.sessions) out.push(`  ${s.reference} · ${s.profile ?? 'no profile'} · ${s.model ?? 'unknown model'} ${s.thinking ?? ''}`.trimEnd() + ` · ${s.actions.join(', ')}`, `    ${line('', s).replace(/^: /, '')}`, `    tool calls: ${callsLine(s.calls)}`);
     if (p.sessions.length) {
       out.push(`  ${line('total', p.totals)}`);
       out.push(`  owner involvement: ${p.totals.ownerMessages} owner messages · ${p.totals.approvalStops} approval stops · ${p.totals.questions} other questions`);
+      out.push(`  tool calls: ${callsLine(p.totals.calls)}`);
       out.push('  by action:', ...p.byAction.map(a => `    ${a.action}: ${n(a.requests)} requests · cost ${money(a)} · active ${dur(a.activeMs)} · owner messages ${a.ownerMessages}`));
     }
+    if (p.counts) out.push(...countLines(p));
   };
   block(r.target, r.own);
   if (r.changes.length) {
     out.push('', 'changes of this idea:');
     for (const c of r.changes) out.push(`  ${c.target}: ${c.sessions.length} sessions · ${n(c.totals.requests)} requests · cost ${money(c.totals)} · elapsed ${dur(c.totals.elapsedMs)}, active ${dur(c.totals.activeMs)} · owner messages ${c.totals.ownerMessages} (${c.totals.approvalStops} approval stops, ${c.totals.questions} questions) · compactions ${c.totals.compactions}`);
-    out.push('', line('total, the idea and its changes', r.total), `  owner involvement: ${r.total.ownerMessages} owner messages · ${r.total.approvalStops} approval stops · ${r.total.questions} other questions`);
+    out.push('', line('total, the idea and its changes', r.total), `  owner involvement: ${r.total.ownerMessages} owner messages · ${r.total.approvalStops} approval stops · ${r.total.questions} other questions`, `  tool calls: ${callsLine(r.total.calls)}`);
   }
   if (r.handOffs.length) out.push('', 'started the planner without a label of its own (listed apart, not in the totals):', ...r.handOffs.map(h => h.missing ? `  ${h.reference}: its record was not found` : `  ${h.reference} · ${h.profile ?? 'no profile'} · ${n(h.requests)} requests`));
   if (r.notes.length) out.push('', 'notes:', ...r.notes.map(x => `  ${x}`));
