@@ -1590,3 +1590,103 @@ Passed: check-actions 0 problems; check-framework exit 0; agents-block check equ
 
 ## Verification
 pass: all commands above passed on the delivery as staged.
+
+---
+
+# 35 · review · review.delivery / pending
+
+entry: 35
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: review.delivery
+route: findings
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: the delivery at 1b7a22e2c against baseline 46f4500f9
+purpose: the first delivery review of change fewer-mechanical-steps
+authority: none
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: first delivery review: isolated, pending
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+acceptance-invalidated: none
+
+## Coverage and rigor
+Coverage new: the first complete delivery of this change; no earlier delivery review exists (the bounded coverage disposition 28 set was for its plan correction). Rigor Focused: the delivery rewires the completion steps (a gate that archives and integrates), the route output, the first records of a change, and adds an edit-applying command that writes framework.md; a regression would be material, but each behaviour is a command its check cases prove directly, the effects are local and reversible, and no permission, publication or destructive behaviour changes.
+reviewed commit: 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795
+baseline: 46f4500f9543895cc6655e6b9289d3467f2fd1cf
+
+## Isolation
+Focused rigor at a first delivery review: one isolated review in review.worker (review.isolation), on the change-layer pair (model-roles: claude-bridge/claude-opus-5-5 medium, from: change, checked before the dispatch). The presiding session did not execute the delivery (executors 862e20e6, ec7d66cb, 3ca305b8).
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: role planner, tier default
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: every line names a step, and every step has a line
+
+## Lines
+### review-delivery · Checked the delivery at 1b7a22e2c against baseline 46f4500f9, against change › tasks v4 (tasks 1.1–…
+of: the entry
+- **Step and product**: review-delivery at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 1
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open Checked the delivery at 1b7a22e2c against baseline 46f4500f9, against change › tasks v4 (tasks 1.1–8.7), design decisions 1–7, evidence entries 6–34 and the full diff. All 18 tasks are ticked in tasks.md, and each has a done evidence entry. 5.2 and 8.1 were blocked or partly done at first (entries 16, 24) and are now done (entries 23, 32). - **Matches the plan:** `--run`/`--judged`/`--status` (`bin/lib/complete-steps.mjs` `runAll`, `completionStatus`; `bin/action.mjs` `stepCommand`, `execStatusCommand`). The commit lines a route prints (`bin/lib/route.mjs` `routeCommits`). `worktree create` making the change folder and drafting the first records (`bin/lib/change-place.mjs` `makeChangeFolder`, `draftFirstRecords`). `apply-edits` with removal pairs. The new measure classes and counts. The inherited sequence items (`lib/records.mjs`, `lib/state.mjs`). - **Not applicable:** no spec delta (`skip_specs: true`, specification impact none, so (b), (f) and (j) are respected). The pre-integration check was not run and no record of a run was checked (g). (h) and (i) don't apply: this isn't an archived change's correction. No large test was added (k). - **The material gaps are lines 4–9.**
+- **Planner**: this is the reviewer's summary of the step; its open findings are the separate lines for reviewer lines 4, 5, 6 and 9.
+
+### review-delivery · **The ~100 s bound on `--run` isn't enforced after a wait.** - **Where:** `.openspec-kit/bin/lib/co…
+of: the entry
+- **Step and product**: review-delivery at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 4
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **The ~100 s bound on `--run` isn't enforced after a wait.** - **Where:** `.openspec-kit/bin/lib/complete-steps.mjs` `runAll` (the end of the diff), at 1b7a22e2c. - **The claim:** task 1.1 says that once `limitMs` has passed since the call began, `runAll` "starts no further wait or step". Design decision 1 keeps the call under the 120-second limit on an agent's command. - **Evidence:** `Date.now() - t0 >= limitMs` is tested only inside the `while (checkRunning(...))` wait loop. After a wait that ends near the limit, the chain still re-runs the step and then runs the following ones. `resolve-before-archive` runs `rehearse()` again, and `archive-change` and `links-and-integration-check` follow, none of them time-bounded. One call can therefore run well past 100 s and toward the harness kill. Group 28 (f) tests the limit only inside the wait (`limitMs: 300` with a 2.5 s check), not after one. - **Confidence:** high, from reading the code; no runtime check. - **What's at stake:** the steps re-derive their state, so a killed call leaves no partial step. The cost is the bounded-call promise and a lost round. - **Smallest fix:** check the elapsed time before each step (and before re-running the waited step), ending with the existing run-again line. Add a group 28 case where the check ends just before `limitMs`.
+- **Planner**: check: verified at 1b7a22e2c; `limitMs` appears only in the wait loop of `runAll` (complete-steps.mjs line 470).
+
+### review-delivery · **apply-edits doesn't unwrap code spans when a quote has more than one line.** - **Where:** `bin/li…
+of: the entry
+- **Step and product**: review-delivery at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 5
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **apply-edits doesn't unwrap code spans when a quote has more than one line.** - **Where:** `bin/lib/apply-edits.mjs` `quoteAfter`, and `.openspec-kit/README.md` lines 298–299, at 1b7a22e2c. - **The claim:** the helper's contract ("The layout.") says "a quoted line that is one code span stands for the text inside it". - **Evidence:** the code unwraps only when `out.length === 1`. Draft Edit 17 (c)'s After has two quoted lines, each one code span. So the README help listing now holds `` ` worktree create, …` `` and `` ` apply-edits apply …` `` with literal backticks, unlike every neighbouring line. Group 33 tests only a one-line code span, and entries 23 and 33 report the edits as applied without noticing. - **Confidence:** high (read in the worktree's README). - **Smallest fix:** unwrap each line of a quote that is wholly one code span. Add a two-line case to group 33. Fix README lines 298–299.
+- **Planner**: check: verified; README lines 298–299 hold the literal backticks.
+
+### review-delivery · **One commit the completion route makes isn't reported.** - **Where:** `.openspec-kit/bin/lib/compl…
+of: the entry
+- **Step and product**: review-delivery at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 6
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **One commit the completion route makes isn't reported.** - **Where:** `.openspec-kit/bin/lib/complete-route.mjs` line 146, at 1b7a22e2c. - **The claim:** design decision 2 and `sessions.route-kinds` "What the route reports" say every route's output ends with each commit it made. - **Evidence:** on the re-run path, the acceptance entry's record commit is made with a direct `git commit`, not through `commit()` or `commitChange()`. It never reaches `routeCommits.noted`, so it's missing from the `commit:`/`paths:` lines that would otherwise let the agent skip `git log`. Task 2.1 named only `ideasStep` and the `commitChange` site. - **Confidence:** high (code reading). It's material only on the grant-not-asked recovery path. - **Smallest fix:** wrap that commit's id in `routeCommits.noted(wt, at, \`change/${name}\`)`.
+- **Planner**: check: verified; complete-route.mjs line 146 commits with `git(wt, ['commit', …])` directly.
+
+### review-delivery · **Three low-severity problems.** - (a) **Wrong flags are accepted on `change.execute`.** `bin/actio…
+of: the entry
+- **Step and product**: review-delivery at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 9
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **Three low-severity problems.** - (a) **Wrong flags are accepted on `change.execute`.** `bin/action.mjs` `mainNow` sends any `--step`, `--run` or `--status` on `change.execute` to `execStatusCommand`. So `osgk change.execute <name> --run` silently prints the task state instead of refusing a flag that belongs to `change.complete`. Smallest fix: route only `--status` there, and refuse `--run`/`--step` as before. - (b) **Group 28 (e) doesn't test the plan's case.** The plan's proof is "a correction listed without --apply stops the chain". The case stops at an earlier failed row after `ready-to-archive`. The chain's own stop at `resolve-before-archive` (the `r.stop` branch in `runAll`) is never exercised, yet evidence entry 26 cites 28 (e) for it. Smallest fix: add a case that reaches `resolve-before-archive` with a correction, or correct the evidence's wording. - (c) **Group 28's new time budget is below what it measures.** The new `check-limits.json` entry `"complete:28": 75` is below the group's own measured 82.6 s and 82.8 s in both changed-files runs (entries 27 and 33), so every run reports it over budget. That's not a failure: the timeout is 150 s. Smallest fix: set the new entry from the measured figure (allowed for a new group), or trim the group. - **Confidence:** high for each; low materiality.
+- **Planner**: check: (a) and (c) verified from the diff and entries 27 and 33; (b) taken from the reviewer's reading of group 28.
+
+### documents-match-plan · Checked `framework.md` (draft Edits 1–14 and 18), `.openspec-kit/README.md` (Edits 15–17), `docs/ca…
+of: the entry
+- **Step and product**: documents-match-plan at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 2
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open Checked `framework.md` (draft Edits 1–14 and 18), `.openspec-kit/README.md` (Edits 15–17), `docs/card-weight.md` (task 8.5) and `trace/table/actions.md` and `rules.md` (task 8.6), against change › drafts, tasks 8.1 and 8.5–8.7 and the design's Documentation decision. - **Matches the drafts:** the canonical text of the helpers `apply-edits`, `worktree`, `measure` and `sequence-status`, the cards of `change.propose`, `change.execute` and `change.complete`, and `sessions.route-kinds`. The four card-weight limits and their reason sentence are as task 8.5 says. - **Gaps:** a README divergence (line 5) and two inaccurate or stale surfaces the plan didn't cover (lines 7 and 8).
+- **Planner**: this is the reviewer's summary of the step; its open findings are the separate lines for reviewer lines 5, 7 and 8.
+
+### documents-match-plan · **The `change.propose` card still tells the agent to create the change folder.** - **Where:** `.ope…
+of: the entry
+- **Step and product**: documents-match-plan at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 7
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **The `change.propose` card still tells the agent to create the change folder.** - **Where:** `.openspec-kit/framework.md` line 604, `change.propose` step `write-meaning`, at 1b7a22e2c. - **The claim:** the card says "**then create the change folder** under the approved name inside that worktree". Under decision 4, `worktree create` now runs `openspec new change` itself. - **Evidence:** the drafts don't touch this sentence, and nothing in the plan's documentation treatment covers it. An agent following the card can run `openspec new change` again and get a refusal or waste a call. This is an omission the delivery exposed and the plan didn't cover. - **Confidence:** high. - **Smallest fix:** reword it to say the folder is made by `worktree create` (The calls), and keep "write the proposal and the design whole…". Add the matching placement row in `trace/table/actions.md`.
+- **Planner**: check: verified; framework.md line 604 still reads "then create the change folder".
+
+### documents-match-plan · **Two trace or contract sentences say more than the code does.** - **Where:** `.openspec-kit/trace/…
+of: the entry
+- **Step and product**: documents-match-plan at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795; the reviewer's line 8
+- **Reference**: the review step's references (the review packet's review steps)
+- **Result**: open **Two trace or contract sentences say more than the code does.** - **Where:** `.openspec-kit/trace/table/actions.md` (the new "The calls." row) and `framework.md` `sessions.route-kinds` "What the route reports", at 1b7a22e2c. - **Evidence:** - The row's Why says "the command checks the readiness and the meaning, so the agent runs no separate step for them". `worktree create` (`bin/worktree.mjs`, `lib/change-place.mjs`) doesn't check either; the `meaning written` route does. - The rule says the route "ends its output with" the commit lines. For the plan-passed and hold routes, `route()` deliberately keeps the "Relay the acceptance preview…" line last (`bin/action.mjs`; check-actions group 26). - **Confidence:** high. - **Smallest fix:** drop the readiness and meaning clause from the Why. Say the commit lines come last except for a relay instruction, or move them after it.
+- **Planner**: check: the actions.md row and the route-kinds sentence read as the reviewer quotes.
+
+### outcome-evidenced · Checked against idea › intent v3 (done items 2 and 5, the ones item 9 names), sequence v10 item 9,…
+of: the entry
+- **Result**: pass at 1b7a22e2cf543c05d8a6fb904a4a50bac56ef795, against Checked against idea › intent v3 (done items 2 and 5, the ones item 9 names), sequence v10 item 9, evidence entries 26, 27 and 32–34, and the design. - **Done item 5** (approval points, isolated reviews and records hold): supported within the tested conditions. Entry 26 names a passing case for eac…
+
+## Limitations
+**What I couldn't do.** I had no shell in this session. - I couldn't run `./osgk rule roadmap.relationship` (I read its text in `framework.md` instead) or the CLI's task state. Task completion is read from `tasks.md` and the ledger, not from `plan.progress`. - I didn't run the check groups, so their passes rest on evidence entries 6–34. - I didn't read the full test bodies of check-measure groups 6–7, check-records section 43 or check-execute group 22 beyond the diff hunks. - I didn't verify the measure classes on real session records. - I didn't run `osgk follow-up done` for the four follow-ups the change took in: they're already marked done in follow-ups/ at the origin entry, and settling them is the reviewing session's job.
