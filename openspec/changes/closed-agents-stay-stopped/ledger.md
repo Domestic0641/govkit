@@ -464,3 +464,65 @@ of: change › tasks v2
 ### meaning-still-holds · approved meaning
 of: change › design v2
 - **Result**: pass: yes.
+
+---
+
+# 11 · review · review.planning / pending
+
+entry: 11
+kind: review
+record: change-ledger
+change: closed-agents-stay-stopped
+action: review.planning
+route: plan passed
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: plan commit 138551ead
+purpose: bounded review of the reopen correction
+authority: Yes
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Corrected plan passes; execute now, here (simple change)
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks v2; entries 9, 10
+
+## Coverage and rigor
+Bounded (set by disposition 8): rechecked design Decision 1's exception, task 1.2, task 3.1's dependency and Edit 1. Verification: narrow, directly provable by check-session 41 and check-interface 4. In context; the planner checks its own plan.
+reviewed commit: 138551ead00cd242997d4bee47b41634a5efb7d8
+baseline: 138551ead00cd242997d4bee47b41634a5efb7d8
+
+## Isolation
+none: Verification rigor and a correction round (review.isolation). This session executes the delivery (simple change).
+
+## Lines
+### objective-sound · intent unchanged
+of: idea › intent v2
+- **Result**: pass at 138551ead, against intent v2; the reopen keeps accepted behaviour and does not leave a closed agent running unseen.
+
+### research-settled · no new research needed
+of: research report 7
+- **Result**: pass at 138551ead, against report 7 (send un-archives the agent).
+
+### solution-follows · design Decision 1 exception
+of: change › design v2
+- **Result**: pass at 138551ead, against the owner's "Yes"; dropping the reopen rejected; design unchanged since approval d40217d2c.
+
+### done-items-reached · proofs
+of: change › tasks v2
+- **Result**: pass at 138551ead: done item 1 by 1.1, 1.2 and 4.1; 3 and 4 by 2.1 and 4.1; 2 dropped by the owner.
+
+### plan-faithful · task 1.2, 3.1, Edit 1
+of: change › tasks v2; change › drafts
+- **Result**: pass at 138551ead; ticked 1.1 untouched; no large test added; Execution direction "none" unchanged.
+
+### envelope-and-sequence · effects
+of: change › design v2
+- **Result**: pass at 138551ead; new paths inside the approved file list; no new host effect.
+
+### execute-now-or-hold · execute now or hold
+of: entry 9
+- **Result**: pass: execute now, on the approval "Yes" (entry 9).
