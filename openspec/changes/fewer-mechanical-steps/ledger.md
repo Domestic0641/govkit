@@ -2484,3 +2484,114 @@ of: change › design; idea › sequence v10
 ### execute-now-or-hold · execute now
 of: approval 43371e874; entry 48
 - **Result**: pass at 610257ff8: execute now. The owner approved the meaning (43371e874) and chose option A at the round-limit stop (entry 48); both corrections stay inside that meaning.
+
+---
+
+# 51 · evidence · change.execute / pending
+
+entry: 51
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 064753fc-874b-47b1-8334-ec61fa6990ec
+source: task 10.1 of tasks.md, its proof and the delivered work
+purpose: record task 10.1 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 10.1 done: The (f2) limit test no longer waits in real time: `runAll` takes an option `now` (default `Date.now`) used for `t0` and
+task: 10.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The (f2) limit test no longer waits in real time: `runAll` takes an option `now` (default `Date.now`) used for `t0` and every limit test, and group 28 (f2) is one case on one fixture whose check lasts about 1 s.
+
+## Command or observation
+`node .openspec-kit/bin/check-complete.mjs --only=28`; `git diff 6444df601 -- .openspec-kit/bin/check-limits.json | wc -l`.
+
+## Result
+Passed. Group 28 ran once: ok, 79.9 s (under its 90 s budget). In (f2) a clock that jumps past the limit once the check has been seen to end makes the call end with `run ./osgk change.complete r-bgwait --run again; it resumes at ready-to-archive`, nothing archived; a second `--run` with the real clock completes. The limits diff is empty (0 lines); `complete:28` stays 90.
+
+## Path or commit
+.openspec-kit/bin/lib/complete-steps.mjs, .openspec-kit/bin/check-complete.mjs
+
+## Verification
+pass: the diff touches only the `now` option in `runAll` and the (f2) block; the (f2) fixtures `r-bgtime` and old `r-bgwait` are replaced by one.
+
+---
+
+# 52 · evidence · change.execute / pending
+
+entry: 52
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 064753fc-874b-47b1-8334-ec61fa6990ec
+source: task 10.2 of tasks.md, its proof and the delivered work
+purpose: record task 10.2 as done
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: task 10.2 done: Edit 21 (helper `apply-edits`, "All or nothing.") is applied to framework.md and the kit's checks still hold.
+task: 10.2
+outcome: done
+
+## Number
+none
+
+## Claim
+Edit 21 (helper `apply-edits`, "All or nothing.") is applied to framework.md and the kit's checks still hold.
+
+## Command or observation
+`apply-edits.mjs fewer-mechanical-steps --check`, then without `--check`; `check-framework.mjs`; `./osgk agents-block check`; `check-all.mjs --changed`.
+
+## Result
+Passed. The check reported Edits 1 to 20 already applied and Edit 21 would apply; the real run applied Edit 21 once. check-framework exited 0; agents-block check reported the block equal; check-all --changed: no failure on any of ten groups (340 s on 4 cores). Over budget in the parallel run, listed and not failures: complete:28 94.4 s (budget 90), session:21 90.2 s (90), execute 72.9 s (65), actions:7 31.2 s (30), records:42 7.0 s (5), session:20 6.1 s (5); complete:28 alone ran in 79.9 s.
+
+## Path or commit
+.openspec-kit/framework.md
+
+## Verification
+pass: Edit 21's old text was found once; no trace row is needed, as the helper text is outside trace/table/.
+
+---
+
+# 53 · evidence · change.execute / pending
+
+entry: 53
+kind: evidence
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.execute
+route: tasks done
+date: 2026-12-02
+session: 064753fc-874b-47b1-8334-ec61fa6990ec
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: tests run before the delivery commit: The tests that cover this round's change pass on the staged delivery.
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover this round's change pass on the staged delivery.
+
+## Command or observation
+`node .openspec-kit/bin/check-complete.mjs --only=28`; `node .openspec-kit/bin/check-framework.mjs`; `./osgk agents-block check`; `node .openspec-kit/bin/check-all.mjs --changed`.
+
+## Result
+Passed: group 28 ok (79.9 s); check-framework exit 0; agents-block equal; check-all --changed ten groups ok, no failure. Groups over budget only under the parallel load are listed in entry 52. The full pre-integration check was not run here (change.complete runs it).
+
+## Verification
+pass

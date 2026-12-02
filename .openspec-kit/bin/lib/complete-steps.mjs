@@ -454,21 +454,21 @@ const startStep = (wt, name) => {
   return checkedRecord(wt, name).ok ? 'record-completion' : 'archive-change';
 };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
-// opts: {ad, repo, name, judged, defaultRef, env, session, sessions, pollMs, limitMs}. Returns {ok, exit, output} or a refusal ({ok: false, code, message}).
-export async function runAll({ad, repo, name, judged = false, defaultRef, env = process.env, session = null, sessions = null, pollMs = 5000, limitMs = 100000}) {
-  const t0 = Date.now(), wt = ad.wt, out = [], done = [];
+// opts: {ad, repo, name, judged, defaultRef, env, session, sessions, pollMs, limitMs, now}. Returns {ok, exit, output} or a refusal ({ok: false, code, message}).
+export async function runAll({ad, repo, name, judged = false, defaultRef, env = process.env, session = null, sessions = null, pollMs = 5000, limitMs = 100000, now = Date.now}) {
+  const t0 = now(), wt = ad.wt, out = [], done = [];
   const finish = (ok, exit, tail) => ({ok, exit, output: [...out, '', `change.complete --run · change ${name}`, ...done.map(d => `- ${d}`), ...tail].join('\n')});
   let i = STEPS.indexOf(startStep(wt, name)), waited = false;
   while (i < STEPS.length) {
     const step = STEPS[i];
-    if (Date.now() - t0 >= limitMs) return finish(true, 0, [checkRunning(wt, name) ? `check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}` : `run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
+    if (now() - t0 >= limitMs) return finish(true, 0, [checkRunning(wt, name) ? `check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}` : `run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
     const r = await runStep({ad, repo, name, step, apply: false, defaultRef, env, session, sessions});
     if (r.code) return out.length || done.length ? finish(false, 1, [`stopped at ${step}: ${r.message}`]) : r;
     out.push(r.output);
     if (r.running) {
       done.push(`${step}: the pre-integration check is running`);
       while (checkRunning(wt, name)) {
-        if (Date.now() - t0 >= limitMs) return finish(true, 0, [`check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
+        if (now() - t0 >= limitMs) return finish(true, 0, [`check still running (log ${Store.load(wt, name, 'check-run')?.log ?? 'unknown'}): run ./osgk change.complete ${name} --run again; it resumes at ${step}`]);
         await sleepMs(pollMs); waited = true;
       }
       continue;

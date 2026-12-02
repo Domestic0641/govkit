@@ -2180,10 +2180,11 @@ await group(28, 'change.complete --run and --status: the steps in one call', asy
     expect(p, rl.ok && rl.exit === 0 && /check still running \(log \S+\): run \.\/osgk change\.complete r-bglong --run again; it resumes at ready-to-archive/.test(rl.output) && !S.archiveState(k.wt, k.name).archived, `(f) a check still running at the limit: ${rl.message ?? rl.output?.slice(-400)}`);
     const rl2 = await all(k, {judged: true, pollMs: 50});
     expect(p, rl2.ok && /all five steps ran/.test(rl2.output) && S.archiveState(k.wt, k.name).archived, `(f) the next --run resumes and completes: ${rl2.message ?? rl2.output?.slice(-400)}`); }
-  // (f2) the bound holds after a wait: the check ends after the limit has passed but before the next poll; the re-run of the waited step does not start, and the next --run completes
-  { const sleepy = ms => ({'.osgk/integration-check.yaml': `version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),${ms})"]\ntimeout: 30\n`});
-    const tm = mk('r-bgtime', {files: sleepy(200)}), t1 = Date.now(); await one(tm, 'ready-to-archive'); const stepMs = Date.now() - t1;
-    const w = mk('r-bgwait', {files: sleepy(stepMs + 1000)}), rw = await all(w, {judged: true, pollMs: stepMs + 2000, limitMs: stepMs + 1000});
+  // (f2) the bound holds after a wait: the clock jumps past the limit once the check has ended; the re-run of the waited step does not start, and the next --run completes
+  { const CB = await kmod('bin/lib/check-background.mjs'), sleepy = ms => ({'.osgk/integration-check.yaml': `version: 1\ncommand: [node, -e, "setTimeout(()=>process.exit(0),${ms})"]\ntimeout: 30\n`});
+    const w = mk('r-bgwait', {files: sleepy(1000)}); let seen = false;
+    const now = () => { if (CB.checkRunning(w.wt, w.name)) seen = true; else if (seen) return Date.now() + 1e6; return Date.now(); };
+    const rw = await all(w, {judged: true, pollMs: 50, limitMs: 60000, now});
     expect(p, rw.ok && rw.exit === 0 && /^run \.\/osgk change\.complete r-bgwait --run again; it resumes at ready-to-archive$/m.test(rw.output) && !S.archiveState(w.wt, w.name).archived, `(f2) the limit passed during the wait: ${rw.message ?? rw.output?.slice(-400)}`);
     const rw2 = await all(w, {judged: true, pollMs: 50});
     expect(p, rw2.ok && /all five steps ran/.test(rw2.output) && S.archiveState(w.wt, w.name).archived, `(f2) the next --run completes: ${rw2.message ?? rw2.output?.slice(-400)}`); }
