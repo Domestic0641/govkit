@@ -14,7 +14,7 @@ Before (line 961):
 
 After:
 
-> The worker skips this stop on the acceptance entry, runs the other steps with one call, `./osgk change.complete <change> --run`, then the `archived` route, from the change's worktree, and returns its report with `osgk session return`; the planner session never runs them. `--run` runs the steps in order through the same code as `--step <label>`, waits inside the call for a pre-integration check running in the background, and stops at the first step that blocks or needs a decision (a failed guard, a correction to apply, a link divergence) and after `record-completion`; `--step <label>` runs one step again. `./osgk change.complete <change> --status` shows where completion stands, without the card.
+> The worker skips this stop on the acceptance entry, runs the other steps with one call, `./osgk change.complete <change> --run`, then the `archived` route, from the change's worktree, and returns its report with `osgk session return`; the planner session never runs them. `--run` runs the steps in order through the same code as `--step <label>`, waits inside the call, for up to about 100 seconds, for a pre-integration check running in the background, and stops at the first step that blocks or needs a decision (a failed guard row, a judgment row with something to judge, a correction to apply, a link divergence) and after `record-completion`. When the check is still running it says so: run `--run` again, and it resumes there. After judging every `needs judgment` row it stopped at, run `--run --judged`, which never passes a failed row. `--step <label>` runs one step again. `./osgk change.complete <change> --status` shows where completion stands, without the card.
 
 ## Edit 2 · `change.complete`, `ready-to-archive`, "The practice archive" (decision 1)
 
@@ -24,7 +24,7 @@ Before (line 971):
 
 After:
 
-> returns at once; `--run` waits for the result (`owner-acceptance`, "After the yes"), and a single `--step` is run again to read it; a pass lets the steps continue and a fail stops by the blocked route with its blocker entry;
+> returns at once; `--run` waits for the result for up to about 100 seconds (`owner-acceptance`, "After the yes"), and a single `--step` is run again to read it; a pass lets the steps continue and a fail stops by the blocked route with its blocker entry;
 
 ## Edit 3 · `change.execute`, "The tick command." (decision 3)
 
@@ -99,7 +99,7 @@ After:
 >
 > **The layout.** Each `## Edit` section holds one or more pairs: a line that starts with `Before` (or a letter and `Before`, as `(a) Before`), then the old text as quoted lines (`> `), then a line that starts with `After`, then the new text as quoted lines. The quoted lines are joined with line breaks, a `>` line alone being an empty line; a quoted line that is one code span stands for the text inside it. An edit applies to the file its heading names in backticks, a path ending in `.md` read from the repository root or else under `.openspec-kit/`; otherwise to `--file`, by default `.openspec-kit/framework.md`. A section with no pair is listed and left alone.
 >
-> **All or nothing.** Every old text must occur exactly once in its file. One that occurs zero times while its new text occurs once is reported as already applied, so a second run changes nothing. Otherwise, when an old text is missing or occurs more than once, or a pair cannot be read, it refuses `edit-not-applied (retry-safe)`, naming each such edit, and writes nothing. When all pass, it writes every file and prints each edit applied. `--check` reports the same and writes nothing.
+> **All or nothing.** A pair whose new text occurs exactly once in its file, and whose old text occurs nowhere outside that new text, is reported as already applied, so a second run changes nothing. Every other pair's old text must occur exactly once. Otherwise, when an old text is missing or occurs more than once, or a pair cannot be read, it refuses `edit-not-applied (retry-safe)`, naming each such edit, and writes nothing. When all pass, it writes every file and prints each edit applied. `--check` reports the same and writes nothing.
 >
 > **Effects:**
 > Writes the files the edits name, in the worktree it runs in; with `--check`, or on a refusal, nothing.
@@ -172,7 +172,7 @@ Before (line 5212):
 
 After:
 
-> and needs no agent judgment. An item written as `As in version N, item M.` takes its fields from item M of sequence version N, followed through each such line, and a field written beside that line replaces the inherited one (change `fewer-mechanical-steps`, design decision 7). The owner's condition for deriving item status instead of writing it.
+> and needs no agent judgment. An item whose text starts `As in version N, item M`, followed by `.`, `;` or the line's end, takes its fields from item M of sequence version N, followed through each such line, and a field written beside that line replaces the inherited one (change `fewer-mechanical-steps`, design decision 7). The owner's condition for deriving item status instead of writing it.
 
 ## Edit 15 · `.openspec-kit/README.md`, the file table: `bin/action.mjs` (decisions 1 and 3)
 
@@ -211,7 +211,7 @@ After:
 
 After:
 
-> `  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --run runs the steps there, --step <name> one step; --status shows where it stands`
+> `  change.complete        accept a reviewed delivery; after the yes a fresh worker archives and integrates it; --run [--judged] runs the steps there, --step <name> one step; --status shows where it stands`
 
 (c) Before:
 

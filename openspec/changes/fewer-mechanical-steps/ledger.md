@@ -230,3 +230,71 @@ revise meaning, to change.propose: line 3 changes decision 1 (substance) and lin
 
 ## Limitations
 The kit's open-items list marks line 4 as owner feedback although it is the reviewer's finding (known defect, follow-up 2026-12-02-reviewer-lines-read-as-owner-feedback, item 5).
+
+---
+
+# 4 · review · change.write / pending
+
+entry: 4
+kind: review
+record: change-ledger
+change: fewer-mechanical-steps
+action: change.write
+route: plan written
+date: 2026-12-02
+session: b760f7ae-bd0c-4f2f-9ccf-5fd65d505e6f
+source: disposition entry 3; proposal, design, tasks and draft at 63ea98347
+purpose: apply the plan corrections of disposition entry 3
+authority: the owner, 2026-12-02: "A- practically what does this mean for my workflow" (corrected meaning, approval commit 63ea98347)
+base: ef9d6a7b475c4dcc554856e78024181da52ee07b
+summary: plan revised: bounded wait and run-again, stop on failed or judgment rows, apply-edits rule, inherited-item forms, executor detail, review-model check
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+of: change › tasks v2
+
+## Coverage and rigor
+Bounded at Focused: the corrections of disposition entry 3 change decision 1's wait and stop conditions, apply-edits' already-applied rule, sequence-status' match and two executor details; the rest of the plan is unchanged since c94ebaf04.
+reviewed commit: 63ea98347 plus this route's edits
+
+## Isolation
+none: a self-check of change.write.
+
+## Lines
+
+### incoming · completion wait against the command time limit
+of: review 2 line 3; disposition entry 3
+- **Result**: applied: task 1.1 waits at most `limitMs` (100000) from the call's start, polling every `pollMs` (5000), and ends with a run-again line that the next `--run` resumes from; a killed call relies on each step's rerun safety (group 22); case 28(f); Edits 1 and 2.
+
+### incoming · the chain can pass failed and judgment guards
+of: review 2 line 5; disposition entry 3
+- **Result**: applied: task 1.1 stops after `ready-to-archive` on any `fail` row and on any `needs judgment` row except the two always-present ones when the change has no delta; `--run --judged` passes judgment rows only; cases 28(b) to (d); Proof (b) now names the blocker-entry call; task 8.3 updated; Edits 1 and 17(b). `--judged` recorded as a change.write choice.
+
+### incoming · apply-edits' already-applied rule
+of: review 2 line 6; disposition entry 3
+- **Result**: applied: task 5.1 and Edit 8 count a pair as applied when its new text occurs once and its old text nowhere outside it; group 33 adds the contained case.
+
+### incoming · the review pairs and the Self-check
+of: review 2 line 7; disposition entry 3
+- **Result**: applied: the Self-check was corrected at change.propose (approval commit 63ea98347); tasks.md's Review models paragraph and task 8.3 record the `model-roles` check (it prints claude-bridge/claude-opus-5-5 medium, from: change, at 63ea98347), and the planner repeats it before the delivery review.
+
+### incoming · two choices beyond the design's text
+of: review 2 line 8; disposition entry 3
+- **Result**: applied: tasks.md records `--approval` and the README edits (and `--judged`) as change.write choices with their reasons.
+
+### incoming · inherited-item forms
+of: review 2 line 9; disposition entry 3
+- **Result**: applied: task 7.1 and Edit 14 match `As in version N, item M` followed by `.`, `;` or the line's end; section 43 adds a trailing-prose case; a field value starting so is left as written.
+
+### incoming · detail left to the executor
+of: review 2 line 10; disposition entry 3
+- **Result**: applied: `pollMs` and `limitMs` injectable (task 1.1); task 6.1 lists the class order and rules, keeps 200 characters for classing only and never prints them, `--json` included; group 6 checks no command text is printed.
+
+### review-plan-fidelity · the plan against the corrected meaning
+of: change › tasks v2
+- **Result**: pass at 63ea98347 plus this route's edits, against the proposal and design at the approval commit 63ea98347 (decision 1 as corrected), intent version 3's done items (2 and 5 named by task 8.3), and the draft's Befores (unchanged, each found once at 94dac745b).
+
+### meaning-still-holds · the corrected meaning
+of: change › tasks v2
+- **Result**: pass: nothing found undermines the corrected design.
