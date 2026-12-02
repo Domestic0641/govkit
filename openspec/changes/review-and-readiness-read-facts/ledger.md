@@ -1605,3 +1605,83 @@ of: idea › intent v3; entries 22, 25 to 27; idea › sequence v9
 
 ## Limitations
 Not rerun here: the full `--changed` run (reused from entry 26, same tree). Follow-up `2026-12-02-item-7-boundary-owner-stop` is still an uncommitted draft and unconfirmed; it goes to the owner at the acceptance stop.
+
+---
+
+# 29 · acceptance · change.complete / pending
+
+entry: 29
+kind: acceptance
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.complete
+route: blocked
+date: 2026-12-02
+session: 59826c2b-a8b5-4ccc-bda6-86c6c1200d59
+source: delivery review entry 28 at 60277941b; evidence entries 18, 21, 22, 25 to 27
+purpose: the owner's acceptance of the delivery and approval of completion
+authority: owner, 2026-12-02: "Yes to all"
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: accepted: done item 5 on evidence, done item 2 this change's share (measure pending), others not applicable; completion approved
+of: entries 28, 21, 22, 25 to 27
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+1. Done 1: not applicable to this item; sequence item 2 delivered the measurement report.
+2. Done 2: accepted for this change's share on evidence entry 18 (b) and review 28: three causes of redone work removed (the redone step at change.complete, the wrong review baseline, the owner stop and second disposition for a replaced proof item). Less time and cost per change is measured across changes by the measurement report and stays pending.
+3. Done 3: not applicable to this item; judged across the sequence.
+4. Done 4: not applicable to this item; judged across the sequence.
+5. Done 5: accepted on the evidence: entry 18 (a passing refusal case per touched guard; no `Stop:` line of framework.md changed; one owner question removed on the owner's recorded yes), entries 25 to 27 and review 28 (`actions:7` and `execute` rerun by the reviewer, pass; `--changed` pass, 299.1 s). Review limitation as written: the full `--changed` run was not rerun at review 28 (reused from entry 26, same tree); `records:42` took 5.4 s against 5 s, disclosed, no limit raised.
+6. Done 6: not applicable to this item.
+7. Done 7: not applicable to this item.
+8. Done 8: not applicable to this item.
+
+## Delivery commit
+60277941bb43acad23971dbba4975c52c6a8b2a9, passed by review entry 28.
+
+## Approval
+"Yes to all" — the owner's answer to the acceptance ask: approve completion (the archive, the one commit, integration into the default branch, publication and cleanup under the installed policy, balanced); confirm follow-up `2026-12-02-item-7-boundary-owner-stop` for idea action-framework; close executor session 4e7b48f2 now and this planner session 59826c2b once cleanup has reported. No waiver or resolution was granted.
+
+## Realized
+Not asked: sequence items 1, 5 and 8 to 11 remain.
+
+---
+
+# 30 · blocker · change.complete / pending
+
+entry: 30
+kind: blocker
+record: change-ledger
+change: review-and-readiness-read-facts
+action: change.complete
+route: blocked
+date: 2026-12-02
+session: 3f24d809-59be-45a9-92a8-be0e002d5b3d
+source: change.complete ready-to-archive, link-inventory of the change folder
+purpose: Stop the archive before any change: the link guard fails
+authority: none needed
+base: 52c9012ec7e299ac73b656b6b33851dccffbc831
+summary: ready-to-archive blocked: 5 design.md links point at untracked follow-up files, unresolved after the move
+task: none
+step: ready-to-archive
+of: none
+safety: no
+stop: none
+
+## What stopped
+The guard "no unresolved or ambiguous link target" failed at ready-to-archive: 0 ambiguous, 5 unresolved. All five are in design.md line 7 (the "Follow-ups taken" line). They link to follow-ups/2026-12-01-{delivery-passed-without-reviewed-commit, review-baseline-from-unassessed-entry, unplaced-word-matching-sites, review-pair-not-checked, proof-fix-needs-owner}.md. Those files exist only in the primary checkout, under the git-ignored /follow-ups/ folder. They are not tracked and not in this worktree, so the link inventory reports each target missing, and after the move to the archive the links would resolve nowhere. The other guards passed or await judgment (delivery review entry 28 at 60277941b, 13 of 13 tasks); the pre-integration check was started and its result was not read.
+
+## What was tried
+`./osgk change.complete --step ready-to-archive` and `./osgk link-inventory review-and-readiness-read-facts`. Checked that the five files exist in the primary checkout and that /follow-ups/ is ignored (.gitignore). Nothing was rewritten and nothing archived.
+
+## Best explanation
+design.md links to follow-up files that live in an ignored, untracked folder. A link to an untracked file cannot be made durable by the archive's rewrite.
+
+## What would unblock it
+Proposed bounded correction, for review.dispose to decide: in design.md line 7, replace the five link destinations with the plain follow-up ids in code format, keeping the text and the decision numbers. This changes no meaning; the follow-ups are recorded by id. It is a wording-only edit of a planning artifact after approval, so it needs the owner's disposition, and a repeat of the delivery review's coverage of design.md if review.dispose requires it. Then re-enter change.complete; acceptance entry 29 stands, since nothing accepted changes.
+
+## Remaining work
+Whole completion: ready-to-archive (rerun), resolve-before-archive, archive-change, links-and-integration-check, record-completion and the archived route. Also the acceptance entry 29 in ledger.md is uncommitted in the worktree; the route commits it with this blocker.
