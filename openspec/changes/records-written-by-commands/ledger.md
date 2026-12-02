@@ -1576,3 +1576,67 @@ The project's full pre-integration check is not run here; change.complete runs i
 
 ## Verification
 pass: the changed-files run has no failure.
+
+---
+
+# 29 · review · review.delivery / pending
+
+entry: 29
+kind: review
+record: change-ledger
+change: records-written-by-commands
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: 15fbf9ed-c476-45fe-9630-44f1a1c31996
+source: diff 079c307ea..338daf4e0 and evidence entries 24–28
+purpose: Bounded recheck of the delivery rework for disposition 23
+authority: Approve all (origin entry 1)
+base: d2fbd85981ae66a58d57eb5bc7bc5f3694b8b230
+summary: rework of lines 4, 5, 6, 8 verified; delivery passes
+subject: implementation
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+of: entries 22–28
+
+## Coverage and rigor
+Bounded (disposition 23): only the reworked surfaces (reviewer-dispatch collect, the two new cases, four framework.md descriptions, three templates) and the proof that depends on them. Focused: small, directly provable edits; one touches the isolation guard.
+reviewed commit: 338daf4e093136caa8b9ede22d9746566a5a96a4
+baseline: 75dfbdf974bbcda2b05414c2c6d4a5f54857988f
+
+## Isolation
+In context: a delivery correction is reviewed by the presiding agent (review.isolation). This session did not execute the delivery.
+
+## Lines
+### Incoming item · line 4
+of: review 22 line 4; disposition 23
+- **Result**: applied: framework.md 3538, 3571, 3607, 3659 cite helper `record-header`; preamble left, as narrowed.
+
+### Incoming item · line 5
+of: review 22 line 5; disposition 23
+- **Result**: applied: delivery-gate case in check-session (three steps plus a repeated-step finding) and 7.1 case (d) through `startChecks` with no `no-acceptance`.
+
+### Incoming item · line 6
+of: review 22 line 6; disposition 23
+- **Result**: applied: reviewer-dispatch.mjs:141 skips writeReviewLines when moved or flagged and prints why; cases for both paths.
+
+### Incoming item · line 8
+of: review 22 line 8; disposition 23
+- **Result**: applied: evidence template marks the four fields and Path or commit; both disposition `of:` placeholders tidied.
+
+### review-delivery · the rework
+of: entries 24–28
+- **Result**: pass at 338daf4e0, against tasks 3.2, 7.1, 8.2 and disposition 23; changed-files run passes (entry 28).
+
+### documents-match-plan · framework and templates
+of: change › tasks v2
+- **Result**: pass at 338daf4e0, against tasks 5.1 and 8.2.
+
+### outcome-evidenced · done items 2 and 5
+of: evidence entry 19
+- **Result**: pass: done item 5 rests on entry 19's guard cases plus the new isolation case; done item 2 rests on the comparison at completion.
+
+## Limitations
+I read the case diffs and the executor's changed-files run; I did not rerun the checkers. The header property `acceptance-invalidated` is not yet known to the governing kit on main, so it is not written here; no earlier acceptance exists to carry.
