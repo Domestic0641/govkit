@@ -13,7 +13,7 @@ purpose: <what it set out to decide, and why>
 authority: the Owner direction section of this entry (written by record-header)
 base: <commit observed at entry>
 summary: <the result, in one line>
-of: <the review entries and line numbers disposed, and any blocker, for example `review 3 lines 2, 4; blocker 5`>
+of: <the review entries and line numbers disposed, and any blocker, for example `review 3 lines 2, 4; blocker 5`; written by record-header from the `of:` line of each section under Lines, so give the section lines and leave this line out>
 reach: <written by the route from the route taken>
 coverage: bounded | effectively new
 round: <n> (written by the route)

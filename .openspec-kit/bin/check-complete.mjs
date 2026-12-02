@@ -724,6 +724,10 @@ await group(10, 'change.complete steps and the blocked route', async () => {
   r = await step(fx, 'record-completion');
   const L = readFileSync(join(fx.wt, arch, 'ledger.md'), 'utf8');
   expect(p, r.ok && /drafted completion entry 5 in .*\(route pending\)/.test(r.output) && /\n---\n\n# 5 · completion · change\.complete \/ pending\n\nentry: 5\nkind: completion$/m.test(L) && /^authority: <the owner's yes at owner-acceptance>$/m.test(L) && L.includes(`Delivery commit accepted: ${fx.delivery}`) && /^## Pre-integration check\nBefore the archive: pre-integration check: pass on tree [0-9a-f]{40}/m.test(L) && /follow-ups: none unconfirmed or open\./.test(r.output), `record-completion: ${r.message ?? r.output}\n${L.slice(-1500)}`);
+  // task 5.1: the success measures and the pending line are drafted from the intent's numbered measures; the fixture's intent has none
+  expect(p, /^pending: none$/m.test(L) && /^## Success measures\nnone: the intent names no numbered success measure\./m.test(L), `record-completion: no measures drafted as none: ${L.slice(-900)}`);
+  { const CS = await import(pathToFileURL(join(K, 'bin/lib/complete-steps.mjs')).href), m = CS.measuresFrom('## Measures of success\nNumbered. How.\n\n1. Success 1: fewer rounds — confirmed: at completion\n2. Success 2: less time per change, read later\n   across two changes — confirmed: in real use\n\n## Open questions\n1. q\n');
+    expect(p, /^1\. Success 1: fewer rounds/m.test(m.text) && /^2\. Success 2: less time per change, read later across two changes/m.test(m.text) && /^   <confirmed, with what confirmed it; or pending/m.test(m.text) && m.pending.startsWith('<') && !/Open questions|\bq\b/.test(m.text), `measuresFrom: ${JSON.stringify(m)}`); }
   s1 = wtState(fx); r = await step(fx, 'record-completion');
   expect(p, r.ok && /already in .*not drafted again/.test(r.output) && wtState(fx) === s1, `record-completion rerun: ${r.message ?? r.output}`);
   // the blocked route after the archive: an unrelated dirty path refuses scope (stop); the action's own effects commit
@@ -1000,6 +1004,23 @@ await group(12, 'change.complete archived and not accepted routes', async () => 
   const disp = Gsoft(fm.repo, ['show', 'ideas:ideas/one/ledger.md']) ?? '';
   expect(p, /^outcome: realized$/m.test(disp) && /^action: change\.complete$/m.test(disp) && /^route: archived$/m.test(disp) && /ideas: committed .*ideas\/one\/ledger\.md/.test(r.output ?? ''), `the realized disposition on ideas: ${r.error ?? r.output}\n${disp.slice(0, 600)}`);
   expect(p, r.commit && r.commit !== first && r.exit === 0 && r.integrate?.status === 'integrated' && G(fm.wt, ['rev-parse', `${r.commit}^`]).trim() === first, `the successor completion commit: ${r.error ?? r.output}`);
+  // task 7.1 (decision 9): the acceptance carried forward after a correction, by carryAcceptance on a synthetic ledger
+  { const CS = await kmod('bin/lib/complete-steps.mjs'), D1 = 'a'.repeat(40), D2 = 'b'.repeat(40);
+    const mk = (tag, {inv = 'none', corrected = true, accepted = true, result = 'pass'} = {}) => {
+      const wt = join(TMP, `carry-${tag}`), dir = join(wt, 'openspec/changes/cz'); mkdirSync(dir, {recursive: true});
+      const e = (n, kind, action, route, extra, bodyText) => `\n---\n\n# ${n} · ${kind} · ${action} / ${route}\n\n${hd(n, kind, action, route, extra).replace('NAME', 'cz')}\n${bodyText}\n`;
+      writeFileSync(join(dir, 'ledger.md'), '# Change ledger · change cz\n' + (accepted ? e(1, 'acceptance', 'change.complete', 'archived', 'of: review 1\napproved: yes\nrealized: not asked\n', `## Accepted\n1. the claims\n\n## Delivery commit\n${D1}, review entry 1\n\n## Approval\nThe owner: "yes, accept it"\n`) : '') + (corrected ? e(2, 'review disposition', 'review.dispose', 'rework', 'of: review 1\noutcome: accepted\n', '## Lines\n') : '') + e(3, 'review', 'review.delivery', 'delivery passed', `subject: implementation\ncoverage: new\nrigor: Focused\nresult: ${result}\nof: entries 4\nacceptance-invalidated: ${inv}\n`, `## Coverage and rigor\nreviewed commit: ${D2}\nbaseline: ${D1}\n`));
+      return wt; };
+    const run = (wt, d = D2) => CS.carryAcceptance({wt, name: 'cz', delivery: d}), led = wt => readFileSync(join(wt, 'openspec/changes/cz/ledger.md'), 'utf8');
+    let wt = mk('a'), c = run(wt), L = led(wt);
+    expect(p, c && c.carried === 4 && c.from === '1' && c.review === '3' && CS.acceptedYes(wt, 'cz', D2) && /^## Delivery commit\nb{40}, review entry 3$/m.test(L) && /Carried from acceptance entry 1[^\n]*The owner's words there: The owner: "yes, accept it"/.test(L) && /^authority: The owner: "yes, accept it"$/m.test(L.split('# 4 · ')[1] ?? ''), `carry (a): ${JSON.stringify(c)}\n${L.slice(-900)}`);
+    expect(p, run(wt) === null, 'carry (a): a second call writes nothing more');
+    wt = mk('b', {inv: '1, 3'}); expect(p, run(wt) === null && !CS.acceptedYes(wt, 'cz', D2) && !/# 4 · /.test(led(wt)), 'carry (b): an invalidated accepted claim is not carried');
+    wt = mk('c', {accepted: false}); expect(p, run(wt) === null && !CS.acceptedYes(wt, 'cz', D2), 'carry (c): no earlier acceptance');
+    wt = mk('e', {inv: '3'}); expect(p, run(wt) === null, 'carry (e): acceptance-invalidated: 3 carries nothing');
+    wt = mk('f', {corrected: false}); expect(p, run(wt) === null, 'carry: no correction routed after the acceptance');
+    wt = mk('g', {result: 'open'}); expect(p, run(wt) === null, 'carry: a review that did not pass');
+    wt = mk('d'); run(wt); const SS = await kmod('bin/lib/complete-steps.mjs'); expect(p, SS.acceptedYes(wt, 'cz', D2) !== null, 'carry (d): the ordinary acceptance check, which the worker start and every other site use, now finds it'); }
   return p;
 });
 
@@ -1345,9 +1366,12 @@ await group(16, 'D8: a delivery wording fix from rework --where here through cha
   if (!r.commit) return [`rework: ${r.error ?? r.output}`];
   DF.readAll(x.s, 'change.execute');
   writeFileSync(join(x.fx.wt, 'README.md'), 'reworded\n');
+  // task 6.1: neither the tests entry nor the rework line's entry is written: one refusal lists both, each with its complete call
+  r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
+  expect(p, /^no-tests-entry \(retry-safe\): 2 entries are missing\.\n- the entry of the tests run before the commit[^\n]*\.\/osgk record-header --file openspec\/changes\/alpha\/ledger\.md --kind evidence --task none --outcome done --summary [^\n]*\n- the evidence entry for rework line entry 7 review 3 line 1[^\n]*\.\/osgk record-header --file openspec\/changes\/alpha\/ledger\.md --kind evidence --task <task> --outcome done --source /.test(r.error ?? ''), `two missing entries in one refusal: ${r.error ?? r.output}`);
   appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('none', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 8'));
   r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
-  expect(p, /^rework-lines-open \(retry-safe\): the rework line entry 7 review 3 line 1 has no later evidence entry/.test(r.error ?? ''), `rework-lines-open: ${r.error ?? r.output}`);
+  expect(p, /^rework-lines-open \(retry-safe\): one entry is missing\.\n- the evidence entry for rework line entry 7 review 3 line 1,/.test(r.error ?? ''), `rework-lines-open: ${r.error ?? r.output}`);
   appendFileSync(join(x.fx.F, 'ledger.md'), x.fx.evidence('1.3', {action: 'change.execute', route: 'pending'}).replace(/entry: \d+/, 'entry: 9').replace('source: s', 'source: disposition entry 7, review 3 line 1'));
   r = (() => { try { return AC.route({action: 'change.execute', routeName: 'tasks done', cwd: x.fx.wt, env: x.s.env, me: x.s.me, find: DF.none}); } catch (e) { return {error: e.message}; } })();
   expect(p, r.commit && r.next?.label?.action === 'review.delivery', `tasks done: ${r.error ?? r.output?.slice(-500)}`);
@@ -1366,7 +1390,7 @@ await group(18, 'change.write\'s start prints the latest disposition\'s Owner di
   let x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'});
   writeFileSync(join(x.fx.F, 'ledger.md'), x.fx.ledger().replace(/(entry: 7[\s\S]*?## Owner direction\n)none\n/, '$1The owner: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low" (message 2026-11-24 11:00).\n').replace(/(entry: 7[\s\S]*?)authority: none needed/, '$1authority: "run the tasks with two workers on claude-bridge/claude-sonnet-5-5 low"'));
   let r = dgo(x, 'correct plan'), card = r.next ? DF.cardOf(x.s) : '';
-  expect(p, r.commit && r.next?.label?.action === 'change.write' && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nThe owner: "run the tasks with two workers on claude-bridge\/claude-sonnet-5-5 low" \(message 2026-11-24 11:00\)\.\ncarry it, in the owner's words and citing change ledger entry 7, into design\.md's "## Execution direction" section \(write-plan\)\./.test(card),
+  expect(p, r.commit && r.next?.label?.action === 'change.write' && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nThe owner: "run the tasks with two workers on claude-bridge\/claude-sonnet-5-5 low" \(message 2026-11-24 11:00\)\.\nwrote the owner direction into design\.md's Execution direction \(entry 7\)/.test(card) && !/carry it, in the owner's words/.test(card) && /^## Execution direction\n\nThe owner \(change ledger entry 7\): The owner: "run the tasks with two workers/m.test(readFileSync(join(x.fx.wt, 'openspec/changes', x.fx.name, 'design.md'), 'utf8')),
     `the Owner direction: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 400)}`);
   x = disposeFx(); dstart(x); draft(x, {route: 'correct plan', reach: 'plan'}); r = dgo(x, 'correct plan'); card = r.next ? DF.cardOf(x.s) : '';
   expect(p, r.commit && /owner direction from the latest disposition entry \(change ledger entry 7, route correct plan\):\nnone\n/.test(card) && !/carry it, in the owner's words/.test(card), `none: ${r.error ?? card.slice(card.indexOf('owner direction'), card.indexOf('owner direction') + 300)}`);
@@ -1641,7 +1665,7 @@ await group(20, 'the default update, the test hook and the rework line token', a
   writeFileSync(join(F, 'ledger.md'), ledger('x').split('\n---\n\n')[0]); G(w, ['init', '-q']); G(w, ['add', '-A']); G(w, ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'the disposition']);
   writeFileSync(join(F, 'ledger.md'), ledger('entry 1 line 12'));
   let t = AC.tasksDoneCheck(w, 'rt');
-  expect(p, /^rework-lines-open \(retry-safe\): .*entry 1 line 1 /.test(t ?? ''), `"line 12" taken for "line 1": ${t}`);
+  expect(p, /^rework-lines-open \(retry-safe\): [\s\S]*entry 1 line 1 /.test(t ?? ''), `"line 12" taken for "line 1": ${t}`);
   writeFileSync(join(F, 'ledger.md'), ledger('entry 1, line 1'));
   t = AC.tasksDoneCheck(w, 'rt');
   expect(p, t === null, `"line 1" as a whole token: ${t}`);
@@ -1886,6 +1910,14 @@ await group(24, '2b.5 corrections: the worker entry, the re-run next line, D1 te
   D9.accept(fx);
   const sc2 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
   expect(p, !(sc2.problems ?? []).some(x => x.code === 'no-acceptance'), `F7: the worker start after the yes: ${JSON.stringify((sc2.problems ?? []).map(x => x.code))}`);
+  // task 7.1 case (d), as the task writes it: after a correction and a passing review of a new delivery (acceptance-invalidated: none), the carry
+  // is made and the completion worker's start (bin/session.mjs) is admitted for that delivery
+  { const CS = await kmod('bin/lib/complete-steps.mjs'), D2 = 'c'.repeat(40), L = join(fx.wt, `openspec/changes/${fx.name}/ledger.md`);
+    appendFileSync(L, `\n---\n\n${hd(5, 'review disposition', 'review.dispose', 'rework', 'of: review 3\noutcome: accepted\n').replace('NAME', fx.name)}\n## Lines\n`);
+    appendFileSync(L, PASSED(fx.name, 6, D2).replace('result: pass\nof: 2\n', 'result: pass\nof: 2\nacceptance-invalidated: none\n'));
+    const before = !CS.acceptedYes(fx.wt, fx.name, D2), c = CS.carryAcceptance({wt: fx.wt, name: fx.name, delivery: D2});
+    const sc3 = SE.startChecks(['--profile', 'worker', '--target', `change ${fx.name}`, '--action', 'change.complete', '--place', fx.repo, '--covered-by', 'change.complete owner-acceptance yes'], {env: P.env, cwd: fx.repo});
+    expect(p, before && c && c.carried === 7 && CS.acceptedYes(fx.wt, fx.name, D2) && !(sc3.problems ?? []).some(x => x.code === 'no-acceptance'), `carry (d): the worker start after the carry: ${JSON.stringify(c)} ${JSON.stringify((sc3.problems ?? []).map(x => x.code))}`); }
   // Finding 7: a worker labelled for another action or change is refused --step
   const Wx = D9.session(fx, 'worker'); { const sf = Wx.env.PI_SESSION_FILE, t = readFileSync(sf, 'utf8'); writeFileSync(sf, t.replace(/"action":"change\.complete"/g, '"action":"execute.worker"')); }
   r = await d9.step(AC, fx, Wx, 'ready-to-archive');

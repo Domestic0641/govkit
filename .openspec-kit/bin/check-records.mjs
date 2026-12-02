@@ -1180,7 +1180,8 @@ section(15, 'idea state: each row of D6 through the command, undetermined with i
 // R2b D2.4 (Automated Evidence 5): an entry filled from the review template, for review.planning and review.delivery, parses; its
 // `reviewed commit` line is read where K reads it (dispatch.firstLine), and its Lines hold one `###` section per card step
 import * as DSP from './lib/dispatch.mjs';
-import {readLines, reviewedCommit, sectionSha} from './lib/records.mjs';
+import {readLines, reviewedCommit, sectionSha, sectionOrNone, bodyChecked, reviewLines, sectionLines} from './lib/records.mjs';
+import {traceRows, draftTrace, traceGaps} from './lib/trace-table.mjs';
 section(40, 'the review template: an entry filled from it parses for review.planning and review.delivery, with the reviewed commit and one line per step', () => {
   const problems = [], tmpl = read('templates/change-ledger/review.md'), doc = loadFramework(K);
   if (!/^reviewed commit: <commit>$/m.test(sectionText(tmpl, 'Coverage and rigor'))) problems.push('the template has no "reviewed commit: <commit>" line under Coverage and rigor');
@@ -1225,6 +1226,123 @@ section(41, 'record-header --help --record <id>: each kind of the record with it
   return problems;
 });
 
+// Task 1.1 (change records-written-by-commands, decisions 3 and 8): `record-header` derives the record and the target from the file's path;
+// a given equal value is accepted and reported ignored, a different one refused; an in-session style call with the values still works.
+import * as RH from './record.mjs';
+function derivedHeaderCases() {   // run by section 42, beside the other record-header cases
+  const problems = [], dir = mkdtempSync(join(tmpdir(), 'osgk-s43-'));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  try {
+    const file = join(dir, 'openspec/changes/x/ledger.md');
+    const call = (extra, f = file) => { const r = RH.run('write', ['--file', f, '--kind', 'evidence', '--task', '1', '--outcome', 'done', '--action', 'change.execute', '--route', 'pending', '--session', 's', '--source', 'src', '--purpose', 'p', '--authority', 'none needed', '--base', 'abc1234', '--summary', 'sum', ...extra], {env, cwd: dir}); return {status: r.status, stdout: r.stdout, stderr: r.stderr}; };
+    const a = call([]), ea = a.status === 0 ? parseRecord(readFileSync(file, 'utf8')).entries[0] : null;
+    if (!ea || get(ea, 'record') !== 'change-ledger' || get(ea, 'change') !== 'x') problems.push(`(a) no --record: exit ${a.status} ${a.stderr.split('\n')[0]}; record ${ea && get(ea, 'record')}, change ${ea && get(ea, 'change')}`);
+    const b = call(['--record', 'idea-ledger']);
+    if (b.status !== 1 || !b.stderr.startsWith('derived-differs (retry-safe): --record idea-ledger differs from change-ledger, derived from ')) problems.push(`(b) a different --record: exit ${b.status} ${b.stderr.split('\n')[0]}`);
+    const c = call(['--record', 'change-ledger', '--change', 'x']);
+    if (c.status !== 0 || !c.stdout.includes('--record: ignored (derived)') || !c.stdout.includes('--change: ignored (derived)')) problems.push(`(c) an equal --record: exit ${c.status} ${c.stderr.split('\n')[0]} ${c.stdout.split('\n').slice(0, 3).join('|')}`);
+    const d = call(['--change', 'y']);
+    if (d.status !== 1 || !d.stderr.startsWith('derived-differs (retry-safe): --change y differs from x')) problems.push(`(b2) a different --change: exit ${d.status} ${d.stderr.split('\n')[0]}`);
+    const e = call(['--record', 'change-ledger', '--change', 'z'], join(dir, 'elsewhere.md'));
+    if (e.status !== 0 || /--(record|change): ignored \(derived\)/.test(e.stdout)) problems.push(`(d) a file that derives nothing keeps the old behaviour: exit ${e.status} ${e.stderr.split('\n')[0]}`);
+    const n = parseRecord(readFileSync(file, 'utf8')).entries.length;
+    if (n !== 2) problems.push(`entries in the ledger: ${n}, expected 2 (a and c)`);
+    const rec = readFileSync(join(K, 'bin/record.mjs'), 'utf8');
+    if (/const FIXED = \[/.test(rec) || (rec.match(/const SUPPLIED/g) ?? []).length !== 1) problems.push('record.mjs still has its own key list, or lost SUPPLIED');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+  return problems;
+}
+
+// Task 5.1 (decision 4): what a command knows is drafted; a value the agent gives that equals it is accepted. Records-side cases:
+// a disposition's `of`, an acceptance's `of` and `## Delivery commit`, and a trace table's rows.
+function draftedFieldCases() {
+  const problems = [], dir = mkdtempSync(join(tmpdir(), 'osgk-s44-'));
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(PI_|PASEO_|OSGK_)/.test(k)));
+  try {
+    const common = ['--action', 'review.dispose', '--route', 'pending', '--session', 's', '--source', 'src', '--purpose', 'p', '--authority', 'none needed', '--base', 'abc1234', '--summary', 'sum'];
+    const call = (file, kind, extra, text) => { const bf = join(dir, 'b.md'); writeFileSync(bf, text); const r = RH.run('write', ['--file', file, '--kind', kind, ...extra, '--body-file', bf], {env, cwd: dir}); return {status: r.status, stderr: r.stderr, stdout: r.stdout}; };
+    const last = f => parseRecord(readFileSync(f, 'utf8')).entries.at(-1);
+    // (a) a disposition's `of` from the sections' of: lines
+    const lines = '## Lines\n### one\nof: review 3 line 2\n- **Source**: s\n\n### two\nof: review 3 line 4\n\n### three\nof: blocker 5\n\n## Route\nr\n';
+    const f1 = join(dir, 'openspec/changes/x/ledger.md'), dargs = ['--action', 'review.dispose', '--route', 'correct plan', '--session', 's', '--source', 'src', '--purpose', 'p', '--base', 'abc1234', '--summary', 'sum', '--coverage', 'bounded'];
+    let r = call(f1, 'review disposition', dargs, lines), e = r.status === 0 ? last(f1) : null;
+    if (!e || get(e, 'of') !== 'review 3 lines 2, 4; blocker 5') problems.push(`(a) of derived: exit ${r.status} ${r.stderr.split('\n')[0]} of ${e && get(e, 'of')}`);
+    r = call(f1, 'review disposition', [...dargs, '--of', 'review 3 lines 2, 4; blocker 5'], lines); e = r.status === 0 ? last(f1) : null;
+    if (!e || get(e, 'of') !== 'review 3 lines 2, 4; blocker 5') problems.push(`(a) an equal --of is accepted: exit ${r.status} ${r.stderr.split('\n')[0]}`);
+    r = call(f1, 'review disposition', [...dargs, '--of', 'review 3'], lines); e = r.status === 0 ? last(f1) : null;
+    if (!e || get(e, 'of') !== 'review 3') problems.push(`(a) a given --of that differs is kept: exit ${r.status} ${r.stderr.split('\n')[0]} of ${e && get(e, 'of')}`);
+    r = call(f1, 'review disposition', [...dargs, '--of', 'review 9'], '## Lines\n### one\nno of line here\n\n## Route\nr\n');
+    if (r.status !== 0 || get(last(f1), 'of') !== 'review 9') problems.push(`(a) sections with no of: line leave --of as given: exit ${r.status} ${r.stderr.split('\n')[0]}`);
+    // (b) an acceptance's of and Delivery commit from the delivery review entry
+    const sha = 'a'.repeat(40), f2 = join(dir, 'openspec/changes/y/ledger.md'); mkdirSync(dirname(f2), {recursive: true});
+    const hdr = (n, kind, action, route, extra) => `entry: ${n}\nkind: ${kind}\nrecord: change-ledger\nchange: y\naction: ${action}\nroute: ${route}\ndate: 2026-12-02\nsession: s\nsource: s\npurpose: p\nauthority: none needed\nbase: abc1234\nsummary: s\n${extra}`;
+    writeFileSync(f2, `# Change ledger · change y\n\n---\n\n${hdr(1, 'origin', 'change.propose', 'meaning written', 'idea: none\nitem: none\nplanning-only: none\n\n## Idea\nx\n\n## Roadmap item\nnone\n')}\n---\n\n${hdr(2, 'review', 'review.delivery', 'delivery passed', `subject: delivery\ncoverage: new\nrigor: Focused\nresult: pass\nof: entries 1, 3\n\n## Coverage and rigor\nreviewed commit: ${sha}\nbaseline: ${'b'.repeat(40)}\n`)}`);
+    const aargs = ['--action', 'change.complete', '--route', 'pending', '--session', 's', '--source', 'src', '--purpose', 'p', '--authority', 'the owner: yes', '--base', 'abc1234', '--summary', 'sum', '--approved', 'yes', '--realized', 'not asked', '--local-only-grant', 'not asked', '--pre-integration-check', 'not waived'];
+    const acc = '## Accepted\n1. accepted\n\n## Approval\nthe owner: yes\n\n## Realized\nnot asked: other items remain\n';
+    r = call(f2, 'acceptance', aargs, acc); e = r.status === 0 ? last(f2) : null;
+    const dc = e ? sectionLines(body(e), 'Delivery commit').join('\n').trim() : '';
+    if (!e || get(e, 'of') !== 'review 2; evidence 1, 3' || dc !== `${sha}, review entry 2`) problems.push(`(b) acceptance drafted: exit ${r.status} ${r.stderr.split('\n')[0]} of ${e && get(e, 'of')} commit ${dc}`);
+    r = call(f2, 'acceptance', [...aargs, '--of', 'review 2; evidence 1, 3'], acc.replace('## Approval', `## Delivery commit\n${sha}, review entry 2\n\n## Approval`)); e = r.status === 0 ? last(f2) : null;
+    if (!e || get(e, 'of') !== 'review 2; evidence 1, 3' || (body(e).match(/^## Delivery commit$/gm) ?? []).length !== 1) problems.push(`(b) an equal --of and a given section are accepted once: exit ${r.status} ${r.stderr.split('\n')[0]}`);
+    // (c) a trace table's rows, with empty judgment cells; a table already written is kept
+    const idea = `# Idea\n\n---\n\nversion: 1\nkind: intent\nrecord: idea\nidea: i\nsummary: s\n\n## Objective\nobj\n\n## Boundaries\nb\n\n## Definition of done\n1. Done 1 (must-have): the first claim — observed by: owner\n\n## Measures of success\n1. Success 1: a measure — confirmed: at completion\n\n## Open questions\n1. Question 1: why? — now\n\n## Evidence at hand\nnone\n`;
+    const rows = traceRows(idea, null), want = ['Objective', 'Boundaries', 'Done 1: the first claim', 'Success 1: a measure', 'Question 1: why?', 'Evidence at hand'];
+    if (rows.join('|') !== want.join('|')) problems.push(`(c) trace rows: ${JSON.stringify(rows)}`);
+    const t = draftTrace('## Summary\nx\n\n## Trace\nrequired.\n\n## Other open items\nnone\n', rows);
+    if (!/\| Objective \| \|\n/.test(t) || !/^## Other open items/m.test(t) || traceGaps(`## Trace\n${t.split('## Trace\n')[1]}`).length !== rows.length) problems.push(`(c) the drafted table: ${t}`);
+    const kept = '## Trace\n| Part | Where it now lives |\n|---|---|\n| Objective | dropped: "no" |\n';
+    if (draftTrace(kept, rows) !== kept) problems.push('(c) a table the agent wrote was changed');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+  return problems;
+}
+
+// Task 4.1 (decision 7): optional sections, the short pass line, and every archived ledger still valid with the new catalogue.
+function optionalSectionCases() {
+  const problems = [], cat = catalogue(), def = cat.def('change-ledger', 'evidence');
+  const full = `## Number\nnone\n\n## Claim\nc\n\n## Command or observation\no\n\n## Result\npassed\n\n## Path or commit\nnone\n\n## Limitation\nl\n\n## Verification\npass\n`;
+  const without = (...hs) => full.split('\n\n').filter(b => !hs.some(h => b.startsWith(h))).join('\n\n');
+  const optionals = ['change-ledger/review:## Limitations', 'change-ledger/evidence:## Path or commit', 'change-ledger/evidence:## Limitation', 'change-ledger/completion:## Recovery', 'change-ledger/review disposition:## Owner direction', 'change-ledger/review disposition:## Limitations'];
+  const marked = [...cat.defs.entries()].flatMap(([k, d]) => [...(d.optional ?? [])].map(h => `${k}:${h}`)).sort().join('|');
+  if (marked !== [...optionals].sort().join('|')) problems.push(`(a) the optional sections: ${marked}`);
+  try { bodyChecked(def, without('## Limitation')); } catch (e) { problems.push(`(b) a body without ## Limitation is refused: ${e.message.split('\n')[0]}`); }
+  const e1 = {header: [], rest: ['', ...without('## Limitation').split('\n')]};
+  if (sectionOrNone(e1, def, '## Limitation').join() !== 'none' || sectionOrNone(e1, def, 'Claim')[0] !== 'c') problems.push(`(b) reads none for a left-out optional section: ${sectionOrNone(e1, def, '## Limitation')}`);
+  try { bodyChecked(def, without('## Claim')); problems.push('(c) a body without ## Claim is accepted'); } catch (e) { if (!/the heading "## Claim" is missing/.test(e.message)) problems.push(`(c) the refusal does not name ## Claim: ${e.message.split('\n')[0]}`); }
+  try { bodyChecked(def, full.replace('## Limitation', '## Limitations')); problems.push('(c2) a heading not in the template is accepted'); } catch { /* refused */ }
+  const short = '### plan-faithful · the plan against the design\nof: plan 1\n- **Result**: pass at 1234567abc, against the design\n\n### done-items · full\nof: plan 1\n- **Step and product**: s\n- **Reference**: r\n- **Result**: open claim\n';
+  const e2 = {header: [], rest: ['', '## Lines', ...short.split('\n')]}, ls = reviewLines(e2);
+  if (ls.length !== 2 || !ls[0].pass || ls[0].open || ls[1].pass || !ls[1].open) problems.push(`(d) the short pass line reads as pass: ${JSON.stringify(ls)}`);
+  const root = join(K, '..', 'openspec/changes/archive');
+  let n = 0;
+  for (const d of existsSync(root) ? readdirSync(root) : []) {
+    const f = join(root, d, 'ledger.md'); if (!existsSync(f)) continue;
+    try { const r = parseRecord(readFileSync(f, 'utf8')); for (const e of r.entries) { const errs = validateRecord({entries: [e]}, cat); if (errs.length) problems.push(`(e) ${d}: ${errs[0]}`); if (get(e, 'kind') === 'review') reviewLines(e); } n++; } catch (x) { problems.push(`(e) ${d}: ${x.message}`); }
+  }
+  if (n === 0) problems.push('(e) no archived ledger was read');
+  return problems;
+}
+
+// Task 2.1 (decision 1): the evidence defaults, in section 42's scratch repository (a plan commit on change/alpha).
+function evidenceDefaultsCases(dir, env) {
+  const problems = [], file = join(dir, 'openspec/changes/alpha/ledger.md'), claim = 'a claim line that is long enough to be cut at one hundred and twenty characters, which this one passes, so the rest is dropped from the summary';
+  const mk = (claimText, path) => `## Number\nnone\n\n## Claim\n${claimText}\nmore\n\n## Command or observation\nran it\n\n## Result\npassed\n\n${path === null ? '' : `## Path or commit\n${path}\n\n`}## Limitation\nnone\n\n## Verification\npass: ok\n`;
+  writeFileSync(join(dir, 'new.txt'), 'n\n');
+  const viaFile = (extra, text) => { const f = join(dir, 'body-in.md'); writeFileSync(f, text); const r = RH.run('write', ['--file', file, '--kind', 'evidence', '--task', '3', '--outcome', 'done', '--action', 'change.execute', '--route', 'pending', '--session', 's', '--base', 'abc1234', ...extra, '--body-file', f], {env, cwd: dir}); return r; };
+  const last = () => parseRecord(readFileSync(file, 'utf8')).entries.at(-1);
+  const a = viaFile([], mk(claim, '')), ea = a.status === 0 ? last() : null;
+  if (!ea) problems.push(`defaults: exit ${a.status} ${a.stderr.split('\n')[0]}`);
+  else {
+    const want = {source: 'task 3 of tasks.md, its proof and the delivered work', purpose: 'record task 3 as done', authority: 'none needed', summary: `task 3 done: ${claim.slice(0, 120)}`};
+    for (const [k, v] of Object.entries(want)) if (get(ea, k) !== v) problems.push(`defaults: ${k} is "${get(ea, k)}", expected "${v}"`);
+    if (!/## Path or commit\n(?:- .*\n)*- new\.txt\n/.test(body(ea))) problems.push(`defaults: the empty Path or commit was not drafted from the changed paths: ${JSON.stringify(body(ea).slice(body(ea).indexOf('## Path'), body(ea).indexOf('## Path') + 60))}`);
+  }
+  const b = viaFile(['--summary', 'mine', '--source', 'src'], mk('c', null)), eb = b.status === 0 ? last() : null;
+  if (!eb || get(eb, 'summary') !== 'mine' || get(eb, 'source') !== 'src' || get(eb, 'purpose') !== 'record task 3 as done') problems.push(`given values win: exit ${b.status} ${b.stderr.split('\n')[0]}`);
+  else if (!/## Path or commit\n(?:- .*\n|none\n)/.test(body(eb))) problems.push('a Path or commit left out was not drafted');
+  const c = viaFile([], mk('c', 'src/a.mjs')), ec = c.status === 0 ? last() : null;
+  if (!ec || !/## Path or commit\nsrc\/a\.mjs\n/.test(body(ec))) problems.push('a Path or commit the agent wrote was changed');
+  return problems;
+}
 // R2b D3 (Automated Evidence 10): `record-header --body-file <path|->` writes the header and the body in one call; the body's
 // level-2 headings must be the template's, in order; without --body-file the command works as before
 section(42, 'record-header --body-file: one call, a review entry with ### lines, a missing, extra or misordered heading refused, the call without it unchanged', () => {
@@ -1294,7 +1412,9 @@ section(42, 'record-header --body-file: one call, a review entry with ### lines,
       if (b13.r.status !== 0 && !/heading/.test(b13.r.stderr)) problems.push(`13.3 (b) body without the heading: exit ${b13.r.status} ${b13.r.stderr.split('\n')[0]}`);
       const c13 = run('ok', ['--body-file', '-'], good);
       if (!c13.e || said(c13.r) || !body(c13.e).includes(`reviewed commit: ${planSha}\nbaseline: ${planSha}\n`)) problems.push(`13.3 (c) with the heading: exit ${c13.r.status}, said ${said(c13.r)}`); }
+    problems.push(...evidenceDefaultsCases(dir, env));
   } finally { rmSync(dir, {recursive: true, force: true}); }
+  problems.push(...derivedHeaderCases(), ...optionalSectionCases(), ...draftedFieldCases());
   return problems;
 });
 

@@ -4,7 +4,7 @@
 import {existsSync, readdirSync, readFileSync, writeFileSync, appendFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {git, revParse, readAt, isAncestor, draftPaths} from './git-store.mjs';
-import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, setHeader, body, sectionLines} from './records.mjs';
+import {parseRecord, get, numberOf, catalogue, validateRecord, serializeRecord, serializeEntry, setHeader, body, sectionLines, sectionSha, buildEntry} from './records.mjs';
 import * as O from './openspec.mjs';
 import * as Store from './practice-store.mjs';
 import * as L from './link-inventory.mjs';
@@ -18,7 +18,7 @@ import {planProgress} from './change-start.mjs';
 import {listFollowUps, renderList, DRAFT_LINE} from './follow-ups.mjs';
 import {archive as archiveChange, render as renderArchive} from '../openspec-archive.mjs';
 import {inventoryAtHead} from '../link-inventory.mjs';
-import {readTasks} from './chain.mjs';
+import {readTasks, chainRead} from './chain.mjs';
 import {spawnSync} from 'node:child_process';
 import {notGitHub} from './publish.mjs';
 import {isCompletionCommit, draftedCompletion} from './complete-route.mjs';
@@ -314,22 +314,65 @@ export function acceptedYes(wt, name, delivery) {
   es.forEach((e, i) => { if (isNo(e)) no = i; else if (get(e, 'kind') === 'acceptance' && get(e, 'approved') === 'yes' && names(e)) yes = i; });
   return yes > no ? es[yes] : null;
 }
+// Task 7.1 (decision 9): after a correction routed behind an acceptance, the delivery review that passed the new delivery names no
+// invalidated accepted claim (`acceptance-invalidated: none`): the command appends the acceptance entry copied from the earlier one,
+// naming the new delivery and that review entry, and citing the earlier entry's number and the owner's words. Called at one site:
+// the planner's change.complete start. Returns {carried: <entry number>, from: <earlier number>, review: <number>} or null.
+export function carryAcceptance({wt, name, delivery}) {
+  const lp = ledgerPath(wt, name); if (!lp || !delivery || acceptedYes(wt, name, delivery)) return null;
+  let rec; try { rec = parseRecord(readFileSync(join(wt, lp), 'utf8')); } catch { return null; }
+  const es = rec.entries, at = es.map((e, i) => [e, i]).filter(([e]) => get(e, 'kind') === 'acceptance' || get(e, 'route') === 'not accepted').at(-1);
+  if (!at || get(at[0], 'kind') !== 'acceptance' || get(at[0], 'approved') !== 'yes') return null;
+  const [earlier, ei] = at, hit = h => h && delivery.startsWith(h);
+  if ((sectionLines(body(earlier), 'Delivery commit').join(' ').match(/\b[0-9a-f]{7,40}\b/g) ?? []).some(hit)) return null;
+  if (!es.slice(ei + 1).some(e => get(e, 'kind') === 'review disposition' && /^(rework|correct)/i.test(String(get(e, 'route') ?? '').trim()))) return null;
+  const rv = es.slice(ei + 1).filter(e => get(e, 'kind') === 'review' && get(e, 'action') === 'review.delivery' && get(e, 'result') === 'pass' && hit(sectionSha(e, 'reviewed commit'))).at(-1);
+  if (!rv || String(get(rv, 'acceptance-invalidated') ?? '').trim() !== 'none') return null;
+  const n = Math.max(0, ...es.map(e => Number(numberOf(e)) || 0)) + 1, r = numberOf(rv), words = sectionLines(body(earlier), 'Approval').join('\n').trim();
+  const ev = [...new Set(String(get(rv, 'of') ?? '').match(/\d+/g) ?? [])].filter(x => x !== String(r));
+  const copy = JSON.parse(JSON.stringify(earlier)); setHeader(copy, 'entry', String(n));
+  setHeader(copy, 'of', `review ${r}${ev.length ? `; evidence ${ev.join(', ')}` : ''}`); setHeader(copy, 'date', new Date().toISOString().slice(0, 10));
+  if (words) setHeader(copy, 'authority', words.split('\n')[0]);
+  copy.pre = copy.pre.map(l => /^# \d+ ·/.test(l) ? l.replace(/^# \d+/, `# ${n}`) : l);
+  const sec = (txt, heading, repl) => { const ls = txt.split('\n'), a = ls.findIndex(l => l.trimEnd() === `## ${heading}`); if (a < 0) return `${txt.replace(/\n+$/, '')}\n\n## ${heading}\n${repl}\n`; let b = ls.findIndex((l, i) => i > a && /^## /.test(l)); if (b < 0) b = ls.length; return [...ls.slice(0, a + 1), repl, '', ...ls.slice(b)].join('\n').replace(/\n+$/, '\n'); };
+  let text = body(earlier).replace(/^/, '');
+  text = sec(text, 'Delivery commit', `${delivery}, review entry ${r}`);
+  text = sec(text, 'Approval', `Carried from acceptance entry ${numberOf(earlier)} (change.complete, no invalidated accepted claim: review entry ${r} records acceptance-invalidated: none). The owner's words there: ${words || 'none'}`);
+  copy.rest = ['', ...text.replace(/\n+$/, '').split('\n')];
+  appendFileSync(join(wt, lp), `\n---\n\n${serializeEntry(copy)}\n`);
+  return {carried: n, from: numberOf(earlier), review: r};
+}
+// Task 5.1 (decision 4): the skeleton of a completion's success measures from the intent's numbered measures at the delivery commit:
+// one line per measure, left for the agent to say confirmed (with what) or pending (what real use will show, and when it is read).
+export function measuresSkeleton({repo, name, ad, defaultRef}) {
+  let intent = ''; try { intent = chainRead(repo, `change ${name}`, {...(defaultRef ? {defaultRef} : {}), at: ad.delivery})?.idea?.intent?.body ?? ''; } catch { /* read below as none */ }
+  return measuresFrom(intent);
+}
+export function measuresFrom(intent) {
+  let sec = sectionLines(intent, 'Success measures'); if (!sec.join('').trim()) sec = sectionLines(intent, 'Measures of success');
+  const items = []; for (const l of sec) { const m = /^\s*(\d+)[.)]\s+(.*)$/.exec(l); if (m) items.push({n: m[1], text: m[2].trim()}); else if (items.length && l.trim()) items.at(-1).text += ` ${l.trim()}`; }
+  if (!items.length) return {pending: 'none', text: 'none: the intent names no numbered success measure. (written by change.complete)'};
+  return {pending: '<the numbers of the measures below recorded pending, or none>', text: [...items.map(i => `${i.n}. ${i.text.length > 160 ? `${i.text.slice(0, 159).trimEnd()}…` : i.text}\n   <confirmed, with what confirmed it; or pending, with what real use will show and when it is read>`), '(the measures are listed by change.complete; write each result)'].join('\n')};
+}
 export function draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance}) {
   const lp = ledgerPath(wt, name), text = readFileSync(join(wt, lp), 'utf8'), es = parseRecord(text).entries, head = new Set(parseRecord(readAt(wt, 'HEAD', lp) ?? readAt(wt, 'HEAD', `openspec/changes/${name}/ledger.md`) ?? '').entries.map(e => numberOf(e)));
   const drafted = es.find(e => get(e, 'kind') === 'completion' && !head.has(numberOf(e)));
   if (drafted) return {existing: true, number: numberOf(drafted), path: lp};
   const p = cr.practice, c = cr.checked, rec = c.record, n = Math.max(0, ...es.map(e => Number(numberOf(e)) || 0)) + 1, ic = p.integrationCheck;
   const wv = checkWaiver(wt, name), check = r => wv && !['pass', 'reused', 'none-declared'].includes(r.status) ? `pre-integration check: waived (acceptance entry ${numberOf(wv)})` : r.status === 'none-declared' ? 'pre-integration check: none declared' : r.status === 'reused' ? `pre-integration check: reused from ${r.reusedFrom}, on the integrated tree ${c.integratedTree} (${r.reason})` : `pre-integration check: ${r.status} on tree ${r.treeId}${r.runs?.length ? ` (${r.runs.map(x => `${x.declarationFrom ?? '?'} declaration: ${x.status}`).join('; ')})` : ''}${r.reuse ? `; reuse not applied: ${r.reuse.reason}` : ''}`;
-  const entry = [`# ${n} · completion · change.complete / pending`, '', `entry: ${n}`, 'kind: completion', 'record: change-ledger', `change: ${name}`, 'action: change.complete', 'route: pending', `date: ${new Date().toISOString().slice(0, 10)}`, `session: ${session ?? 'unknown'}`,
-    `source: the step outputs of change.complete for change ${name}`, 'purpose: Record completion before the archived route\'s commit', `authority: ${acceptance ?? '<the owner\'s yes at owner-acceptance>'}`, `base: ${revParse(wt, 'HEAD')}`,
-    `summary: change ${name} archived at ${archiveState(wt, name).archived}; ${check(rec)}`, 'pending: <the success measures recorded pending, by number, or none>', '',
+  const sm = measuresSkeleton({repo, name, ad, defaultRef});
+  const entry = buildEntry(catalogue(), {record: 'change-ledger', kind: 'completion', target: {change: name}, number: n,
+    fields: {action: 'change.complete', route: 'pending', session: session ?? 'unknown', source: `the step outputs of change.complete for change ${name}`, purpose: 'Record completion before the archived route\'s commit',
+      authority: acceptance ?? '<the owner\'s yes at owner-acceptance>', base: revParse(wt, 'HEAD'), summary: `change ${name} archived at ${archiveState(wt, name).archived}; ${check(rec)}`},
+    props: {pending: sm.pending},
+    body: [
     '## Binding and checkpoints', `Repository ${repo}; change ${name}; branch change/${name}; tip at entry ${ad.tip}. Delivery commit accepted: ${ad.delivery} (review.delivery entry ${ad.review.number}). Default tip read for the practice archive: ${p.defaultCommit}; for the last pre-integration check: ${c.defaultCommit}.`, '',
     '## Practice archive and corrections', `Practice archive: ${p.status} at ${p.headCommit} on the default ${p.defaultCommit}; archive path ${p.archivePath}; spec combination ${p.specCombination?.status ?? 'not computed'}. Saved practice result: ${Store.storePath(wt, name, 'practice')}. Corrections: <each correction proved mechanical, with its class, differences and verification, or none>.`, '',
     '## Archive', `Archived at ${archiveState(wt, name).archived}. Synchronized specs: ${Object.keys(p.syncedSpecs ?? {}).join(', ') || 'none'}; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (${c.links?.checked ?? 0} repository-local links). Validation: ${c.validation}.`, '',
     '## Pre-integration check', `Before the archive: ${check({...ic, treeId: ic?.treeId})}. Integrated tree ${c.integratedTree} (checked tree ${c.tree}): ${check(rec)}. It covers everything that is integrated except this ledger.`, '',
     '## Integration', `Target: ${defaultRef} at ${c.defaultCommit}; mode: ${integrationModeOf(repo)}.`, '',
-    '## Success measures', '<each success measure of the intent by its number: confirmed, with what confirmed it; or pending, with what real use will show and when it is read>', '',
-    '## Recovery', 'Not applicable.', ''].join('\n');
+    '## Success measures', sm.text, '',
+    '## Recovery', 'Not applicable.', ''].join('\n')});
   appendFileSync(join(wt, lp), `\n---\n\n${entry}`);
   return {existing: false, number: n, path: lp, text: entry};
 }
@@ -340,7 +383,7 @@ async function recordStep({repo, wt, name, ad, defaultRef, env, session, session
   const acc = acceptedYes(wt, name, ad.delivery);
   const d = draftCompletion({repo, wt, name, ad, cr, defaultRef, session, acceptance: acc ? `the owner's yes recorded in acceptance entry ${numberOf(acc)}` : null});
   const out = [d.existing ? `a drafted completion entry ${d.number} is already in ${d.path}; it was not drafted again.` : `drafted completion entry ${d.number} in ${d.path} (route pending):`, ...(d.text ? [d.text] : []),
-    'the agent adds: the success measures (confirmed or pending), the pending line and the corrections.'];
+    'the agent adds: the result of each success measure listed (confirmed or pending), the pending line when measures are listed, and the corrections.'];
   const fu = followUpRows(repo, name, {defaultRef}, sessions);
   if (fu.raised.length || fu.open.length) {
     out.push('follow-ups found now, after ready-to-archive (do not take the archived route):', renderList([...fu.raised, ...fu.open]), `take the blocked route: ./osgk change.complete --route blocked; the answers are owner questions at owner-acceptance on re-entry (recovery.archived-change).`);

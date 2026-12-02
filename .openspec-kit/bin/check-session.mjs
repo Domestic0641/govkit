@@ -1264,7 +1264,7 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   let n = 0;
   // a dispatch started and left waiting: the reviewer is running, so the start's call ends with "waiting"
   const begin = (o = {}, R = RDm) => {
-    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k});
+    const k = `c${++n}`, h = dispatchHarness(join(root, `paseo-${k}`)), c = dispatchRepo(join(root, k), {name: k, ...(o.repo ?? {})});
     const env = cleanEnv({TMPDIR: join(root, `tmp-${k}`), HOME: join(root, 'home'), PI_CODING_AGENT_SESSION_DIR: join(root, 'sessions'), PATH: process.env.PATH, PASEO_AGENT_ID: 'boss', OSGK_PASEO_CLI: h.bin,
       OSGK_DISPATCH_CALL_MS: '1000', OSGK_DISPATCH_STEP_MS: '100', OSGK_DISPATCH_GRACE_MS: '3000', OSGK_DISPATCH_STALL_MS: '2000', OSGK_DISPATCH_TIMEOUT_MS: '600000', ...o.env});
     mkdirSync(env.TMPDIR, {recursive: true}); env.DISPATCH_RESULT = join(DPm.dispatchDir(k, env), 'result.md');
@@ -1290,6 +1290,50 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   expect(p, closeAt > 0 && cl.slice(closeAt).every(q => q.result) && x.h.data().agents.rv.archived, `the order: result.md before the close: ${JSON.stringify(cl.slice(Math.max(0, closeAt - 1), closeAt + 2))}`);
   expect(p, DPm.readDispatch(x.k, x.env).dispatches[0].state === 'collected' && DPm.readDispatch(x.k, x.env).dispatches[0].route === 'return', 'the dispatch is not marked collected with the route return');
   expect(p, /^route: return \(review\.worker → caller\), taken by reviewer-dispatch on the reviewer's behalf/m.test(text(r)), `the return route: ${text(r).slice(-900)}`);
+  // task 3.1 (records-written-by-commands): with the reviewer's session record found, only its last assistant message is read: an earlier
+  // message's complete pair is not the result, and a final message with no pair waits, whatever the text log holds
+  { const rec = (y, items) => writeRecord(join(root, 'sessions', `d21-${y.k}`, `${y.k}.jsonl`), [{label: null, reference: 'rv', profile: 'reviewer'}, ...items], {cwd: y.c.wt});
+    const old = `${DPm.BEGIN}\n${good.replace(/pass/g, 'pass-old')}\n${DPm.END}`, fresh = `${DPm.BEGIN}\n${good}\n${DPm.END}`;
+    const y = begin(); rec(y, [{user: 'review'}, {assistant: old}, {user: 'continue'}, {assistant: fresh}]);
+    y.h.set('rv', {status: 'idle', text: logOf(y, old)});
+    const q = y.poll(), sv = existsSync(y.env.DISPATCH_RESULT) ? readFileSync(y.env.DISPATCH_RESULT, 'utf8') : '';
+    expect(p, q.result === 'collected' && sv.endsWith(`\n\n${good}\n`) && !sv.includes('pass-old'), `the record's final pair is the result: ${JSON.stringify(q).slice(0, 200)} ${sv.slice(-200)}`);
+    const z = begin(); rec(z, [{user: 'review'}, {assistant: old}, {user: 'continue'}, {assistant: 'still thinking about it'}]);
+    z.h.set('rv', {status: 'idle', text: logOf(z, old)});
+    const w = z.poll();
+    expect(p, w.result === 'waiting' && !existsSync(z.env.DISPATCH_RESULT), `a final message without a pair waits: ${JSON.stringify(w).slice(0, 200)}`); }
+  // task 3.2 (records-written-by-commands): the validated result becomes review lines in the drafted entry
+  { const tok = (t, s) => `${s} · ${t}`, ledger = y => readFileSync(join(y.c.F, 'ledger.md'), 'utf8'), run = (lines, o = {}) => { const y = begin(); y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${lines.join('\n')}\n${DPm.END}`)}); return {y, q: y.poll(), led: ledger(y)}; };
+    // seven pass lines (the sixth step twice is not needed: one line per step, a seventh as a second plan-faithful line)
+    const sevenPass = STEPS.map((s, i) => `${i + 1}. ${tok('pass', s)} the check ran against the design.`).concat(['7. plan-faithful · pass the second look found nothing.']);
+    let t = run(sevenPass), secs = (t.led.match(/^### /gm) ?? []).length;
+    expect(p, t.q.result === 'collected' && secs === 7 && /\nresult: pass\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && !t.led.includes('<!-- agent: complete this line -->') && /- \*\*Result\*\*: pass at [0-9a-f]{40}, against the check ran against the design\./.test(t.led) && !/Step and product/.test(t.led)
+      && text(t.q).includes('review lines written: 7 pass, 0 corrected, 0 open; complete each open and corrected line'), `seven pass lines: ${secs} sections ${text(t.q).slice(-500)}`);
+    const heads = [...t.led.matchAll(/^### (\S+) /gm)].map(m => m[1]);
+    expect(p, heads.join() === [...STEPS.slice(0, 5), 'plan-faithful', ...STEPS.slice(5)].join().replace('plan-faithful,plan-faithful', 'plan-faithful,plan-faithful'), `card order: ${heads}`);
+    // one open line: written in full with the marker, result open
+    const withOpen = STEPS.map((s, i) => `${i + 1}. ${tok(i === 2 ? 'open' : 'pass', s)} ${i === 2 ? 'the solution skips the second task. Evidence: design line 3.' : 'fine.'}`);
+    t = run(withOpen); let sec = t.led.slice(t.led.indexOf('### solution-follows')); sec = sec.slice(0, sec.indexOf('\n###') < 0 ? undefined : sec.indexOf('\n###'));
+    expect(p, /\nresult: open\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && /- \*\*Step and product\*\*: solution-follows at /.test(sec) && /- \*\*Result\*\*: open the solution skips the second task/.test(sec) && sec.includes('<!-- agent: complete this line -->')
+      && text(t.q).includes('review lines written: 5 pass, 0 corrected, 1 open;'), `an open line: ${sec.slice(0, 500)} ${text(t.q).slice(-300)}`);
+    // a corrected line: result corrected
+    t = run(STEPS.map((s, i) => `${i + 1}. ${tok(i === 1 ? 'corrected' : 'pass', s)} ${i === 1 ? 'the research was cited wrongly; fixed.' : 'ok.'}`));
+    expect(p, /\nresult: corrected\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && text(t.q).includes('1 corrected, 0 open'), `a corrected line: ${text(t.q).slice(-300)}`);
+    // a line without a token: full, as open
+    t = run(STEPS.map((s, i) => `${i + 1}. ${s}: ${i === 4 ? 'looked at it, no token here' : 'pass.'}`)); sec = t.led.slice(t.led.indexOf('### plan-faithful'));
+    expect(p, /\nresult: open\n/.test(t.led.slice(t.led.lastIndexOf('\nentry: 2\n'))) && /- \*\*Result\*\*: open \(the reviewer gave no valid token: read as open\)/.test(sec) && sec.includes('<!-- agent: complete this line -->'), `no token: ${sec.slice(0, 400)}`);
+    // a format problem (a step without a line): nothing is written
+    t = run(STEPS.slice(1).map((s, i) => `${i + 1}. ${tok('pass', s)} ok.`));
+    expect(p, t.q.result === 'collected' && !/^### /m.test(t.led) && !/review lines written/.test(text(t.q)) && /format problems:/.test(text(t.q)), `a format problem wrote lines: ${text(t.q).slice(-300)}`);
+    // the delivery gate: its three steps, one line each, and a finding line that repeats a step, written as sections (task 3.2)
+    { const DS = ['review-delivery', 'documents-match-plan', 'outcome-evidenced'], y = begin({repo: {delivery: {}}});
+      y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${DS.map((s, i) => `${i + 1}. ${tok('pass', s)} read against the plan.`).join('\n')}\n4. documents-match-plan · open the header rule is copied.\n${DPm.END}`)});
+      const q = y.poll(), led = ledger(y), heads = [...led.matchAll(/^### (\S+) /gm)].map(m => m[1]);
+      expect(p, q.result === 'collected' && heads.length === 4 && DS.every(s => heads.includes(s)) && heads.filter(h => h === 'documents-match-plan').length === 2 && /\nresult: open\n/.test(led.slice(led.lastIndexOf('\nentry: '))), `the delivery gate lines: ${heads} ${text(q).slice(-300)}`); }
+    // a section already in ## Lines is never overwritten
+    const y = begin(); { const f = join(y.c.F, 'ledger.md'); writeFileSync(f, ledger(y).replace('\n## Isolation\n', '\n## Lines\n### objective-sound · the agent wrote this\nof: entry 1\n- **Result**: pass\n\n## Isolation\n')); }
+    y.h.set('rv', {status: 'idle', text: logOf(y, `${DPm.BEGIN}\n${STEPS.map((s, i) => `${i + 1}. ${tok('pass', s)} the agent wrote this.`).join('\n')}\n${DPm.END}`)}); y.poll();
+    expect(p, (ledger(y).match(/^### objective-sound · the agent wrote this$/gm) ?? []).length === 1, 'a section already in ## Lines was written again'); }
   // (g) the dispatch writes its facts into the drafted entry's Isolation section, after the text there; the reported pair is the host's, and unknown when the host gives none
   { const led = readFileSync(join(x.c.F, 'ledger.md'), 'utf8'), iso = led.slice(led.lastIndexOf('## Isolation\n')).split('\n').slice(1, 9);
     expect(p, iso[0] === 'ran isolated.' && /^dispatch reasons: the first plan review of the change, at rigor Focused$/.test(iso[1]) && /^selection source: /.test(iso[2]) && iso[3] === 'selected and requested pair: m low'
@@ -1319,7 +1363,8 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
     ['the index', 'index', c => { writeFileSync(join(c.wt, 'new.txt'), 'x'); G2(c, 'add', 'new.txt'); }], ['status', 'status', c => writeFileSync(join(c.wt, 'stray.txt'), 'x')],
     ['the worktree list', 'worktrees', c => G2(c, 'worktree', 'add', '-q', '--detach', join(c.repo, '..', 'extra'))], ['local config', 'config', c => G2(c, 'config', '--local', 'osgk.x', '1')]]) {
     x = begin(); move(x.c); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`}); r = x.poll();
-    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`); }
+    expect(p, r.result === 'collected' && new RegExp(`^inadmissible: the repository moved \\([^)]*\\b${key}\\b`, 'm').test(text(r)) && text(r).includes(good), `${what}: ${text(r).slice(0, 400)}`);
+    expect(p, !/^### /m.test(readFileSync(join(x.c.F, 'ledger.md'), 'utf8')) && /^review lines not written: /m.test(text(r)), `${what}: review lines were drafted from an inadmissible result`); }
   // 5. technical failures, each with its class
   for (const [what, t, re] of [['blank', `${DPm.BEGIN}\n  \n${DPm.END}\n`, /^result-blank \(technical-failure\)/], ['oversized', `${DPm.BEGIN}\n${'x'.repeat(60001)}\n${DPm.END}\n`, /^result-oversized \(technical-failure\)/]]) {
     x = begin(); x.h.set('rv', {status: 'idle', text: t});
@@ -1335,6 +1380,7 @@ await group(21, 'reviewer-dispatch collects: saved before the close, only betwee
   // 7. a tool call naming ~/.config/: flagged
   x = begin(); x.h.set('rv', {status: 'idle', text: `${DPm.BEGIN}\n${good}\n${DPm.END}\n`, full: `tool read ~/.config/paseo/config.json\ntool read ${join(root, 'home')}/.cache/paseo-windows/x\n`}); r = x.poll();
   expect(p, r.result === 'collected' && /guarded-path flag: ~\/\.config\/ in: tool read ~\/\.config\/paseo\/config\.json/.test(text(r)) && /guarded-path flag: .*\/\.cache\/paseo-windows\//.test(text(r)) && /^flagged: the reviewer read a guarded path/m.test(text(r)), `the guarded path: ${text(r).slice(-700)}`);
+  expect(p, !/^### /m.test(readFileSync(join(x.c.F, 'ledger.md'), 'utf8')) && /^review lines not written: /m.test(text(r)), 'review lines were drafted from a flagged result');
   // 8. a copy that closes before it saves fails the order case
   const copy = join(root, 'kcopy'); cpSync(K, copy, {recursive: true, filter: src => !/\/(vendor|reference|node_modules|\.git)(\/|$)/.test(src)});
   const f = join(copy, 'bin/reviewer-dispatch.mjs'), src = readFileSync(f, 'utf8'), sv = src.slice(src.indexOf('  // <save>'), src.indexOf('  // </save>') + '  // </save>\n'.length), cs = src.slice(src.indexOf('  // <close>'), src.indexOf('  // </close>') + '  // </close>\n'.length);

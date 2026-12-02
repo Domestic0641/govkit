@@ -5,12 +5,12 @@ import {readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, rmSync} 
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
-import {parseRecord, serializeEntry, get, numberOf, body, sectionSha} from './records.mjs';
+import {parseRecord, serializeEntry, get, numberOf, body, sectionSha, LINE_MARKER} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {listFollowUps, renderList} from './follow-ups.mjs';
-import {requestRoot, GUARDED_PATHS} from './session-adapter.mjs';
+import {requestRoot, GUARDED_PATHS, hostSession, findSessionFile, readEntries, currentBranch, replyFrom} from './session-adapter.mjs';
 import {reviewBaseline} from './git-changes.mjs';
 
 const KIT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -116,6 +116,60 @@ export function writeIsolationFacts({wt, name, lines}) {
   return true;
 }
 
+// Task 3.2 (decision 2): the review lines the reviewer's validated result gives. One `### <step> · <what>` section per numbered line that
+// names a step, in card order, written into the drafted review entry's `## Lines` after any section already there (never over one). A
+// line whose token (`<step> · pass`, `corrected` or `open`) is pass is the short form; any other is written in full as its token says
+// (open when the token is missing or not one of the three) with the reviewer's text and LINE_MARKER, for the agent to complete. The
+// entry's header `result` is set from the lines. Returns {pass, corrected, open} or null (nothing written).
+export {LINE_MARKER};
+export function reviewLinesFrom(text, steps) {
+  const out = []; let cur = null;
+  for (const l of String(text).split('\n')) {
+    const m = /^\s*(\d+)[.)]\s+(.*)$/.exec(l);
+    if (m) {
+      const idx = steps.map((s, k) => [l.indexOf(s), k]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
+      cur = idx ? {n: Number(m[1]), step: steps[idx[1]], order: idx[1], rest: l.slice(l.indexOf(steps[idx[1]]) + steps[idx[1]].length), extra: []} : null;
+      if (cur) out.push(cur);
+    } else if (cur && l.trim()) cur.extra.push(l.trim());
+  }
+  return out.sort((a, b) => a.order - b.order || a.n - b.n).map(x => {
+    const t = /^\s*·\s*([A-Za-z-]+)\b[\s:.,;-]*/.exec(x.rest), token = t && ['pass', 'corrected', 'open'].includes(t[1].toLowerCase()) ? t[1].toLowerCase() : null;
+    const said = [t ? x.rest.slice(t[0].length) : x.rest.replace(/^[\s:·.,;-]+/, ''), ...x.extra].join(' ').replace(/\s+/g, ' ').trim();
+    return {step: x.step, n: x.n, token: token ?? 'open', tokenGiven: !!token, said};
+  });
+}
+export function writeReviewLines({wt, name, text, steps}) {
+  const {drafted} = ledgerOf(wt, name); if (!drafted) return null;
+  const lines = reviewLinesFrom(text, steps); if (!lines.length) return null;
+  const file = join(wt, ledgerPath(name)), whole = readFileSync(file, 'utf8'), at = whole.lastIndexOf(`\nentry: ${numberOf(drafted)}\n`);
+  if (at < 0) return null;
+  const endAt = (() => { const i = whole.indexOf('\n---\n', at + 1); return i < 0 ? whole.length : i; })();
+  let entry = whole.slice(at, endAt);
+  const reviewed = sectionSha(drafted, 'reviewed commit') ?? 'the reviewed commit', of = get(drafted, 'of') ?? 'the entry',
+    clip = (t, k) => (t.length > k ? `${t.slice(0, k - 1).trimEnd()}…` : t);
+  const have = new Set([...entry.matchAll(/^### (.+)$/gm)].map(m => m[1].trim()));
+  const sections = []; const count = {pass: 0, corrected: 0, open: 0};
+  for (const x of lines) {
+    const what = clip((x.said.split(/(?<=[.;:])\s/)[0] || 'checked in the isolated review').replace(/[.;:]$/, ''), 100), head = `${x.step} · ${what}`;
+    if (have.has(head)) continue;
+    have.add(head); count[x.token]++;
+    sections.push(x.token === 'pass'
+      ? `### ${head}\nof: ${of}\n- **Result**: pass at ${reviewed}, against ${x.said ? clip(x.said, 300) : 'the review step\'s references'}\n`
+      : `### ${head}\nof: ${of}\n- **Step and product**: ${x.step} at ${reviewed}; the reviewer's line ${x.n}\n- **Reference**: the review step's references (the review packet's review steps)\n- **Result**: ${x.token}${x.tokenGiven ? '' : ' (the reviewer gave no valid token: read as open)'} ${x.said}\n${LINE_MARKER}\n`);
+  }
+  if (!sections.length) return null;
+  const block = sections.join('\n'), li = entry.indexOf('\n## Lines\n');
+  if (li < 0) entry = `${entry.replace(/\s+$/, '')}\n\n## Lines\n${block}`;
+  else {
+    const from = li + '\n## Lines\n'.length, rest = entry.slice(from), end = rest.search(/^## /m), sec = end < 0 ? rest : rest.slice(0, end), after = end < 0 ? '' : rest.slice(end);
+    entry = `${entry.slice(0, from)}${sec.trim() ? sec.replace(/\s+$/, '') + '\n\n' : ''}${block}${after ? '\n' + after : ''}`;
+  }
+  const result = count.open ? 'open' : count.corrected ? 'corrected' : 'pass';
+  entry = entry.replace(/^result: .*$/m, `result: ${result}`);
+  writeFileSync(file, whole.slice(0, at) + entry + (entry.endsWith('\n') ? '' : '\n') + whole.slice(endAt).replace(/^\n(?=---)/, ''));
+  return count;
+}
+
 // The reviewer reads files only (pi-reviewer: read, grep, find, ls): it cannot run git. So what it reviews against that lives only in
 // git is written as plain files beside the packet, fresh for each dispatch: the whole ideas branch at its tip (every idea's intent,
 // sequence, research and ledger, and the follow-ups), and for a delivery review the diff from the baseline to the delivery commit.
@@ -167,7 +221,7 @@ export function buildPacket({repo, name, d, files = null, feedback = null, doc =
   const steps = a.steps.filter(s => s.type === 'review' || s.type === 'judge').filter(s => s.label !== 'execute-now-or-hold');
   const fu = followUps ?? (() => { try { const l = listFollowUps({repo, filters: {newIdea: true}}); return l.length ? renderList(l) : 'none: no aligned proposed idea is recorded'; } catch (e) { return `the list cannot be read: ${e.message.split('\n')[0]}`; } })();
   const parts = [
-    ['The review contract', `${card}\n\nWrite your result between these two lines, and nothing else between them:\n${BEGIN}\n${END}\nThe result is numbered lines, one per review step and one per finding, each naming its step.`],
+    ['The review contract', `${card}\n\nWrite your result between these two lines, and nothing else between them:\n${BEGIN}\n${END}\nThe result is numbered lines, one per review step and one per finding, each naming its step. Put the step's name and its result right after the number, as \`<step> · pass\`, \`<step> · corrected\` or \`<step> · open\`, then what you checked and against what; the reviewing session turns each line into a review line.`],
     ['The review', (delivery ? [`review kind: delivery`, `change: ${name}`, `branch: change/${name}`, `delivery commit: ${d.delivery}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`,
       files?.diff ? `the diff from the baseline to the delivery commit, in full: ${files.diff}` : '', `paths changed between them (${d.paths.length}):`, ...d.paths.map(x => `- ${x}`)]
       : [`review kind: plan`, `change: ${name}`, `branch: change/${name}`, `plan commit: ${d.plan}`, `baseline: ${d.first.baseline}`, `reviewed commit: ${d.first.reviewed}`]).join('\n')],
@@ -224,13 +278,19 @@ export function finalText(log, packet = null) {
   return t ? s.slice(0, t.index) : s;
 }
 // True when the final message holds a complete pair of markers: the only state in which a review result is collected.
-export function hasResultPair(log, packet = null) {
-  const s = finalText(log, packet), b = s === null ? -1 : s.lastIndexOf(BEGIN);
+// The reviewer's final message as its session record holds it (task 3.1): the text of the last assistant message, so that an earlier
+// message's pair, or reasoning that quotes one, is never read as the result. Null when the record cannot be found or read, and the
+// text log is read as before.
+export function recordReply(ref, env = process.env) {
+  try { const file = findSessionFile(ref, hostSession(ref, env).place ?? null, env); return file ? replyFrom(currentBranch(readEntries(file))) : null; } catch { return null; }
+}
+export function hasResultPair(log, packet = null, reply = null) {
+  const s = reply !== null ? reply : finalText(log, packet), b = s === null ? -1 : s.lastIndexOf(BEGIN);
   return b >= 0 && s.indexOf(END, b + BEGIN.length) >= 0;
 }
 // The result: the text between the newest pair of markers in the final message. {ok, text} or {ok: false, code, detail}.
-export function extract(log, packet = null) {
-  const s = finalText(log, packet);
+export function extract(log, packet = null, reply = null) {
+  const s = reply !== null ? reply : finalText(log, packet);
   if (s === null) return {ok: false, code: 'result-missing', detail: 'the log\'s prompt does not match the packet, so the final message cannot be told from it'};
   if (!s.trim()) return {ok: false, code: 'result-missing', detail: 'the reviewer\'s final message is empty'};
   const b = s.lastIndexOf(BEGIN), e = b < 0 ? -1 : s.indexOf(END, b + BEGIN.length);

@@ -2,7 +2,7 @@
 import {readFileSync, writeFileSync, realpathSync, rmSync, mkdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {git, listDrafts, commitFiles, readAt, ConflictError, excludeSpecs} from './git-store.mjs';
-import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf} from './records.mjs';
+import {catalogue, parseRecord, validateRecord, serializeRecord, serializeEntry, get, setHeader, numberOf, sectionLines, body as bodyOf, LINE_MARKER} from './records.mjs';
 import {ideasRead} from './state.mjs';
 import {DRAFT_LINE, listFollowUps} from './follow-ups.mjs';
 import {hostSession} from './session-adapter.mjs';
@@ -180,6 +180,8 @@ export function prepareChange({wt, name, label, routeName, all = false, ownerAns
     if (errs.length) throw refuse('draft-invalid', 'retry-safe', `${path}: ${errs[0]}. Nothing was committed.`);
     const before = git(wt, ['cat-file', 'blob', `HEAD:${path}`], {soft: true});
     const added = newEntries(text, before), keys = new Set(added.map(pieceKey));
+    // task 3.2: a review line the dispatch wrote and the agent has not completed
+    for (const e of added) if (get(e, 'kind') === 'review' && serializeEntry(e).includes(LINE_MARKER)) throw refuse('line-incomplete', 'retry-safe', `${path} entry ${numberOf(e)} (review) still holds the marker ${LINE_MARKER}: complete each open and corrected review line (its Step and product, Reference and Result), remove the marker, and take the route again. Nothing was committed.`);
     const mine = a => a === label.action || (['change.execute', 'review.dispose'].includes(label.action) && a === 'execute.worker');   // C5 D3: folded unit entries; C6 D6: folded by execution-stop
     for (const e of added) if (!mine(get(e, 'action')) || get(e, 'change') !== name) throw refuse('entry-elsewhere', 'retry-safe', `${path} entry ${numberOf(e)} names action ${get(e, 'action')} and change ${get(e, 'change') ?? 'none'}, not ${label.action} and change ${name}. Nothing was committed.`);
     for (const e of rec.entries) if (keys.has(pieceKey(e)) && get(e, 'route') === 'pending') setHeader(e, 'route', routeName);
@@ -212,6 +214,9 @@ export function fillBecame(files, name, commit) {
   }
   return n;
 }
+// Task 6.1 (decision 6): the complete call that writes one entry, with the options the command derives left out (the record, the
+// target, the action, the route, the session, the base; for evidence also the source, purpose and authority).
+export const recordCall = (file, kind, opts, {body = true} = {}) => `./osgk record-header --file ${file} --kind ${kind} ${opts}${body ? ' --body-file - <<\'BODY\' ... BODY' : ''}`.replace(/\s+/g, ' ');
 // change.propose's route `meaning written` refuses an unfinished change (design D9): before any write, the change ledger's
 // origin entry naming the idea (read from the approval commit once it exists, else from the worktree) and the idea's `became`
 // disposition drafted as `target: change <name>` (or, after commit 2, committed on ideas with the approval commit filled in).
@@ -227,8 +232,8 @@ export function changeRecordsMissing({repo, wt, name, slug, files, approval, ide
   const hasBecame = files.some(f => /\/ledger\.md$/.test(f.path) && became(f.after ?? f.text, drafted))
     || (approval && ideasRef && became(readAt(repo, ideasRef, `ideas/${slug}/ledger.md`), filled));
   const missing = [];
-  if (!hasOrigin) missing.push(`- the change ledger's origin entry, naming idea ${slug}: in ${ledger} in the change's worktree ${wt}. Write it there with ./osgk record-header --file ${ledger} --record change-ledger --kind origin --change ${name} --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>" --item <item or none> --planning-only "<the owner's 'plan only' words, or none>"`);
-  if (!hasBecame) missing.push(`- the idea's became disposition, with outcome: became and the line "target: change ${name}": in ideas/${slug}/ledger.md in the primary checkout ${repo}. Write it there with ./osgk record-header --file ideas/${slug}/ledger.md --record idea-ledger --kind disposition --outcome became --target "change ${name}" --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>"`);
+  if (!hasOrigin) missing.push(`- the change ledger's origin entry, naming idea ${slug}: in ${ledger} in the change's worktree ${wt}. Write it there with ${recordCall(ledger, 'origin', `--summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>" --item <item or none> --planning-only "<the owner's 'plan only' words, or none>"`)}`);
+  if (!hasBecame) missing.push(`- the idea's became disposition, with outcome: became and the line "target: change ${name}": in ideas/${slug}/ledger.md in the primary checkout ${repo}. Write it there with ${recordCall(`ideas/${slug}/ledger.md`, 'disposition', `--outcome became --target "change ${name}" --summary "<summary>" --source "<source>" --purpose "<purpose>" --authority "<authority>"`, {body: false})}`);
   if (!missing.length) return null;
   return [`change-records-missing (retry-safe): the route "meaning written" needs the records that write-meaning writes, and ${missing.length === 2 ? 'both are' : 'one is'} missing. Nothing was committed on either branch.`, ...missing, 'Then run the route again.'].join('\n');
 }

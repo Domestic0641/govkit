@@ -14,6 +14,17 @@ const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
 const START = /^(entry|version): /;
 // Fixed header keys after the number key and `kind`/`record`, in the writer's order (preamble `record-header`).
 const AFTER_TARGET = ['action', 'route', 'date', 'session', 'source', 'purpose', 'authority', 'base', 'summary'];
+export const HEADER_KEYS = AFTER_TARGET;   // the one key list: record-header's fixed options and the writer's header order
+// What a header already holds when the file and the label are known (decision 3, task 1.1): the record and its target from the file's
+// path, and the route `pending`. A file that is no ledger of a change or an idea derives nothing but the route.
+export function derivedHeader({file, label = null, action} = {}) {
+  const f = String(file ?? '').replace(/\\/g, '/'), out = {route: 'pending'};
+  const c = /(?:^|\/)openspec\/changes\/([^/]+)\/(?:ledger\.md|units\/[^/]+\.md)$/.exec(f), i = /(?:^|\/)ideas\/([^/]+)\/ledger\.md$/.exec(f);
+  if (c) { out.record = 'change-ledger'; out.change = c[1]; }
+  else if (i) { out.record = 'idea-ledger'; out.idea = i[1]; }
+  const a = action ?? label?.action; if (a) out.action = a;
+  return out;
+}
 const MULTI = ['idea-ledger', 'change-ledger', 'idea', 'research'];
 const TITLES = {
   'idea-ledger': s => `# Idea ledger · idea ${s} · \`ideas/${s}/ledger.md\``,
@@ -24,6 +35,8 @@ const TITLES = {
 const lineOf = h => h.raw ?? (h.value === '' ? `${h.key}:` : `${h.key}: ${h.value}`);
 
 // ---- the catalogue, as the reader and writer need it
+export const LINE_MARKER = '<!-- agent: complete this line -->';   // task 3.2: written with a review line the agent still completes; the route refuses it
+export const OPTIONAL = 'Optional: left out means none.';
 const cache = new Map();
 export function catalogue(kroot = K) {
   if (cache.has(kroot)) return cache.get(kroot);
@@ -35,9 +48,11 @@ export function catalogue(kroot = K) {
     const numKey = keys[0], targetKey = info.id === 'follow-ups' ? null : keys[3];
     const fixed = [numKey, 'kind', 'record', ...(targetKey ? [targetKey] : []), ...AFTER_TARGET];
     const props = (e.propValues ?? []).filter(p => !fixed.includes(p.name));
-    const sections = text.split('\n').filter(l => /^## /.test(l));
+    const tl = text.split('\n'), sections = tl.filter(l => /^## /.test(l));
+    // task 4.1: a section whose guidance begins with this line may be left out of a body and reads as none (decision 7)
+    const optional = new Set(sections.filter(h => tl[tl.indexOf(h) + 1] === OPTIONAL));
     defs.set(`${info.id}/${e.name}`, {record: info.id, kind: e.name, write: e.write, template: e.template, numKey, targetKey, fixed, declared: e.propValues ?? [], props,
-      order: [...fixed, ...props.map(p => p.name)], templateKeys: keys, sections});
+      order: [...fixed, ...props.map(p => p.name)], templateKeys: keys, sections, optional});
   }
   const cat = {doc, defs, root: kroot, def: (record, kind) => defs.get(`${record}/${kind}`), records: [...new Set([...defs.values()].map(d => d.record))]};
   cache.set(kroot, cat);
@@ -94,6 +109,12 @@ export function validateEntry(e, cat, {template = false} = {}) {
 }
 export function validateRecord(rec, cat, opts) { return rec.entries.flatMap(e => validateEntry(e, cat, opts)); }
 
+// task 4.1: the lines of a section; a section the template marks optional and the entry leaves out reads as none.
+export function sectionOrNone(entry, def, name) {
+  const h = name.startsWith('## ') ? name : `## ${name}`, ls = sectionLines(body(entry), h.slice(3));
+  const present = body(entry).split('\n').includes(h);
+  return !present && def?.optional?.has(h) ? ['none'] : ls;
+}
 // ---- sequence items and review lines
 export const sectionLines = (b, name) => { const ls = b.split('\n'), i = ls.findIndex(l => l === `## ${name}`); if (i < 0) return []; const out = []; for (let k = i + 1; k < ls.length && !/^## /.test(ls[k]); k++) out.push(ls[k]); return out; };
 // The first `<key>: <7 to 40 hex>` at the start of a line in an entry's section "Coverage and rigor", or null.
@@ -108,7 +129,8 @@ export function reviewLines(entry) {
     const h = l.match(/^### (.+?) · (.+)$/); if (h) { out.push({label: h[1].replace(/`/g, '').trim(), text: ''}); continue; }
     if (out.length) out.at(-1).text += l + '\n';
   }
-  return out.map(x => ({...x, open: /\*\*Result\*\*:?\s*`?open\b/i.test(x.text)}));
+  // both forms: the full one (Step and product, Reference, Result) and the short pass line (`of:` then `- **Result**: pass at <commit>, against <reference>`)
+  return out.map(x => ({...x, open: /\*\*Result\*\*:?\s*`?open\b/i.test(x.text), pass: /\*\*Result\*\*:?\s*`?pass\b/i.test(x.text)}));
 }
 const itemKeysCache = new Map();
 export function itemKeys(cat) {   // the field names the sequence template gives an item, parsed once per catalogue root (task 5.8)
@@ -185,7 +207,7 @@ export function bodyChecked(def, text) {
   const t = String(text).replace(/\r\n/g, '\n').replace(/^\n+/, '').replace(/\n*$/, '\n');
   let fence = false; const heads = [];
   for (const l of t.split('\n')) { if (/^(```|~~~)/.test(l)) fence = !fence; else if (!fence && /^## /.test(l)) heads.push(l.trimEnd()); }
-  const want = def.sections, err = m => Object.assign(new Error(`body-form (form): ${m}; the body's level-2 headings must be the template's, in order: ${want.join(', ')}. Nothing was written. Write it in one call, the header options and the body as a here-document:\n./osgk record-header <the same options> --body-file - <<'BODY'\n${want.map(h => `${h}\n<text>\n`).join('\n')}BODY`), {code: 1});
+  const all = def.sections, opt = def.optional ?? new Set(), want = all.filter(h => opt.has(h) ? heads.includes(h) : true), shown = all.join(', ') + (opt.size ? `. Optional, may be left out: ${all.filter(h => opt.has(h)).join(', ')}` : ''), err = m => Object.assign(new Error(`body-form (form): ${m}; the body's level-2 headings must be the template's, in order: ${shown}. Nothing was written. Write it in one call, the header options and the body as a here-document:\n./osgk record-header <the same options> --body-file - <<'BODY'\n${all.map(h => `${h}\n<text>\n`).join('\n')}BODY`), {code: 1});
   if (t.trim() && !/^## /.test(t)) throw err('the body has text before its first heading');
   for (let i = 0; i < Math.max(heads.length, want.length); i++) {
     if (heads[i] === want[i]) continue;
