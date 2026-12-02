@@ -1189,6 +1189,17 @@ await group(20, 'reviewer-dispatch: isolated, in context by flag, isolation-unde
     expect(p, !/\bgit (show|diff|log|cat-file)\b/.test(ip) && ip.includes(`The ideas branch at commit ${tip} is written as plain files in ${join(rd, 'ideas-branch')}`) && ip.includes(`each in full in ${join(rd, 'ideas-branch/ideas/one/research.md')}`), `the packet names the files and no git command: ${ip.slice(ip.indexOf('# 3.'), ip.indexOf('# 4.'))}`);
     expect(p, /# 3\. The idea's intent and research\n\nsource idea: one\. /.test(ip) && ip.includes('The objective line of idea one.') && ip.includes('the first report summary') && ip.includes('the second report summary'), `D3 case 1: the packet with a source idea: ${ip.slice(0, 2500)}`);
   }
+  {   // dispatch-large-diff: a delivery diff over 1 MiB is written whole (spawnSync's default maxBuffer is 1 MiB)
+    const lr = join(root, 'large-repo'), le = cleanEnv({GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t'});
+    const lg = (...a) => spawnSync('git', ['-C', lr, ...a], {encoding: 'utf8', env: le, maxBuffer: 1 << 28});
+    mkdirSync(lr, {recursive: true}); lg('init', '-q', '-b', 'main'); writeFileSync(join(lr, 'README'), 'x\n'); lg('add', '.'); lg('commit', '-qm', 'base');
+    const base = lg('rev-parse', 'HEAD').stdout.trim();
+    writeFileSync(join(lr, 'big.txt'), ('x'.repeat(99) + '\n').repeat(15000)); lg('add', '.'); lg('commit', '-qm', 'delivery');
+    const delivery = lg('rev-parse', 'HEAD').stdout.trim(), want = lg('diff', base, delivery).stdout;
+    let lf = null, lerr = null; try { lf = DPm.materialize({repo: lr, d: {action: 'review.delivery', first: {baseline: base}, delivery}, dir: join(root, 'large-diff')}); } catch (e) { lerr = e.message; }
+    const got = lf?.diff && existsSync(lf.diff) ? readFileSync(lf.diff, 'utf8') : null;
+    expect(p, lerr === null && want.length > 1048576 && got === want, `a diff over 1 MiB: ${lerr ?? `written ${got?.length ?? 'none'} of ${want.length} bytes`}`);
+  }
   // nothing but the structured fields: the same fields rebuild the same bytes
   const ad = DPm.decide({repo: c.repo, wt: c.wt, name: c.name}), again = DPm.buildPacket({repo: c.repo, name: c.name, d: ad, files: DPm.materialize({repo: c.repo, d: ad, dir: pf.replace(/\.md$/, '-records')})}).text;
   expect(p, again === pk, 'the packet is not the seven parts built from the structured fields');
