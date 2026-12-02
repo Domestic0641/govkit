@@ -694,3 +694,58 @@ The full `--changed` set was not repeated after the trace-row fix. The fix touch
 
 ## Verification
 pass.
+
+---
+
+# 16 · review · review.delivery / pending
+
+entry: 16
+kind: review
+record: change-ledger
+change: closed-agents-stay-stopped
+action: review.delivery
+route: delivery passed
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: delivery dfa2c85e6 against baseline c4cd1617f
+purpose: review the first complete delivery
+authority: Yes, I approve the minimal option where we also have the ability to identify sessions that are sitting there for cleanup as well.
+base: 6b05afc0adf631128bb78465e48d22ee61b5465f
+summary: Delivery carries out the plan; done items 1, 3, 4 evidenced, 2 dropped
+subject: implementation
+coverage: new
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 4, 5, 12–15
+
+## Coverage and rigor
+New: the first complete delivery. Verification: 78 added lines in 8 kit files, reversible, directly provable by focused checks and one live run; no permission or destructive effect (the change sends no signal).
+reviewed commit: dfa2c85e6271b650f1aabeca86a958cddf20fcc9
+baseline: c4cd1617ff0ec071a20aec1ed2955249ebcfa768
+
+## Isolation
+none. Verification rigor gives no isolated review (review.isolation). This session executed the delivery (simple change), so this review is not independent.
+
+## Lines
+### review-delivery · implementation against tasks and design
+of: entries 4, 5, 12, 13, 14, 15
+- **Result**: pass at dfa2c85e6, against tasks 1.1–4.1 and design Decisions 1–2. Every task is ticked with a passing evidence entry. `isClosed` and the four guards match Decision 1, and the `{reopen}` exception is passed only by `bringBack`. The process scan is in the adapter, and the cleanup section has `command: null`. No delta was written: the specification impact is none. The added checks are small cases in existing groups (session 41 and complete 14) with budgets. No large test was added.
+
+### documents-match-plan · framework edits
+of: change › drafts
+- **Result**: pass at dfa2c85e6, against `drafts/framework-edits.md`. `apply-edits --check` reports both edits applied. The sentence names no harness, and its "New text" trace row matches. The cleanup contract sentence tells the reader that the list reports archived agents and never ends them.
+
+### outcome-evidenced · done items
+of: idea › intent v2; entries 12–15
+- **Result**: pass at dfa2c85e6:
+  - **Done item 1:** group 41 and the live run show 0 processes after the kit's reads and delivery, with both agents still archived. The reopen exception is deliberate and un-archives the agent (design Decision 1).
+  - **Done item 3:** the diff of `.openspec-kit/bin` adds no `kill`, signal, `paseo delete` or `paseo stop` call.
+  - **Done item 4:** complete 14 and the live run list the revived agent with its memory and no command.
+  - **Done item 2:** dropped by the owner at the meaning's approval, so nothing was built for it.
+
+  One limitation remains. An agent that something outside the kit revives is only listed, not stopped. That is the approved scope.
+
+## Limitations
+The full `--changed` set was not repeated after the trace-row fix, for the reason entry 13 gives.
