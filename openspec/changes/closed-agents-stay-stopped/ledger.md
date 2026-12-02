@@ -372,3 +372,42 @@ of: idea-ledger review 1 line 1
 ## Execution stop
 
 this session's own unit revival was executing here at 5f798f55a: execution-stop discarded nothing of it; its edits are kept as unverified edits of a stopped unit (the revised plan unwinds or re-proves them)
+
+---
+
+# 9 · review · change.propose / pending
+
+entry: 9
+kind: review
+record: change-ledger
+change: closed-agents-stay-stopped
+action: change.propose
+route: meaning written
+date: 2026-12-02
+session: 8c72ca1d-63a6-44bd-bf10-65131f5d7dae
+source: disposition 8; design.md
+purpose: apply the meaning correction routed by disposition 8
+authority: Yes
+base: 8d3131c1f965a2f55bc8a364b3352f1621c5590f
+summary: Reopen exception and adapter placement written into design Decision 1; approved
+subject: proposal and design
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: yes
+acceptance-invalidated: none
+of: change › design v2
+
+## Coverage and rigor
+Bounded: one exception added to Decision 1, one placement note, paths widened; the rest of the meaning is unchanged. Verification: small, directly provable by check-interface group 4 and check-session group 41.
+reviewed commit: working tree at 8d3131c1f
+
+## Isolation
+none (self-check)
+
+## Lines
+### blocker 7 · the deliver guard breaks the reopen of a closed planner session
+of: blocker 7; disposition 8
+- **Step and product**: approve-meaning and write-meaning; design.md Decision 1, the file list, Documentation and Owner answers.
+- **Reference**: disposition 8; the owner's "Yes" to the recommended reopen exception.
+- **Result**: corrected: applied. `deliver` keeps the refusal except for `{reopen: true}`, passed only by `bringBack`. The scan moves to the adapter. The framework sentence is harness-neutral and names the exception. The paths `session.mjs`, `check-limits.json` and `trace/table/rules.md` are added. 1 attempt.
