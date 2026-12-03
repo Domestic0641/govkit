@@ -4,6 +4,16 @@
 
 <!-- One line on where the tasks come from: the design at its approval commit. Each numbered group is named for a checkable working result or a necessary prerequisite, never an activity; groups are not gates. Each checkbox owns one small, independently completable and verifiable result, sized for one worker session, with its inputs, dependencies and proof stated on it. A ticked task is never edited or removed. -->
 
+## Tests
+
+<!-- Rule `verification.testing-standard`, at the project's level. -->
+
+- **Tests that prove it works**: <each test that proves what the change promises: the promise, the test and its size (and why, when it is not small), and the task that commits it, which comes before the task that changes the code it proves; for a bug fix, the test that fails on the old code; for a promise with no test, the reason, such as the other method that proves it. Not the executor's tests of other new behaviour, which it adds while writing the code>
+- **Large tests**: <each large test, as `Large test: <path>`, with why no smaller test proves its claim and who runs it before the delivery review; or none>
+- **For the owner's decision**: <each decision the rule keeps for the owner ("What the owner decides") that the change needs, with its measurement and where the approved design holds it; or none>
+
+<When the plan names no test, no large test and no decision for the owner, the section is one line instead: `None: <the reason>`.>
+
 ## 1. <working result or prerequisite>
 
 - [ ] 1.1 <one concrete responsibility and its target; the deliverable; the simplest faithful check and its expected result, or an exact local design or evidence reference; the important preserved behaviour, boundaries and exclusions. Proof: <the planned check or observation and its expected result>. Proof after: <only when the proof waits for a later action, naming it>. Depends on: <none, or the task numbers>. Independent: <yes when it can run in parallel with its neighbours>. Isolated: <yes when it must run in a fresh worker; optional>. Owner observes: <done item n, when the owner observes that done item of the intent rather than a check this task's Proof names; plan-readiness requires every numbered done item to be named as `done item <n>` in a Proof: or here>>

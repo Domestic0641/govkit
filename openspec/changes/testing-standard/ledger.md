@@ -1489,3 +1489,386 @@ of: entries 20, 22
 
 ## Limitations
 The 64.8% wording in design.md's Coverage bullet stays as written, as recommended at the stop and approved with it.
+
+---
+
+# 24 · evidence · change.execute / pending
+
+entry: 24
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done
+authority: none needed
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: task 1.1 done: The four Tests-section cases are written and fail exactly where the current readiness code lacks the check.
+task: 1.1
+outcome: done
+
+## Number
+Done item 1 (readiness checks the Tests section).
+
+## Claim
+The four Tests-section cases are written and fail exactly where the current readiness code lacks the check.
+
+## Command or observation
+In `.openspec-kit/bin/check-actions.mjs`: `TASKS_OK` gained a `## Tests` section with text; group 20 gained the cases absent, empty (the next heading follows), "None: no test changes." (ready) and the default fixture (already `g20-ok`, ready). Ran `node .openspec-kit/bin/check-actions.mjs 20` on the unchanged readiness code:
+
+```
+FAIL 20. plan-readiness: ... (2)
+       check 3, the Tests section absent: []
+       check 3, the Tests section empty: []
+2 problems
+```
+
+## Result
+passed: exactly the absent and empty cases fail (each returns no lines where the exact check 3 line is expected); every other case of group 20, including None: and the default fixture, passes. Supported within the tested conditions.
+
+## Path or commit
+- .openspec-kit/bin/check-actions.mjs
+
+## Verification
+pass: the failing output above shows only the two expected cases failing; task 1.2 follows.
+
+---
+
+# 25 · evidence · change.execute / pending
+
+entry: 25
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 1.2 of tasks.md, its proof and the delivered work
+purpose: record task 1.2 as done
+authority: none needed
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: task 1.2 done: Plan readiness refuses a `tasks.md` with no `## Tests` section with text and accepts a filled one or "None: <reason>".
+task: 1.2
+outcome: done
+
+## Number
+Done item 1 (readiness checks the Tests section).
+
+## Claim
+Plan readiness refuses a `tasks.md` with no `## Tests` section with text and accepts a filled one or "None: <reason>".
+
+## Command or observation
+`.openspec-kit/bin/lib/readiness.mjs`: new exported `hasTestsSection` (level-2 `## Tests` heading, case-insensitive, text before the next level-1 or level-2 heading) and, after check 3's per-task loop, a push of the exact line of task 1.1 when `tasks.md` exists and lacks it. In `check-actions.mjs`, three group-20 fixtures with their own `tasks` (g20-4s, 4s2, 4s3) gained `## Tests\n\nNone: fixture.`; a fifth case (lower-case `## tests`, ready) covers the case-insensitive heading. Fixtures in check-execute, check-interface, check-session and tests/cutover-swap were not changed: no run failed on them.
+- `node .openspec-kit/bin/check-actions.mjs 20`: ok, 0 problems (after the two fixture failures it first showed were fixed).
+- `node .openspec-kit/bin/check-all.mjs --changed` (6 min 16 s): actions, execute, framework, interface, session ok. complete showed FAIL 28 and 27 under the parallel load (the 28 line: "the limit passed during the wait", a timing step). Rerun alone: `check-all complete:27,28` gave 27 ok and 28 FAIL once more with the same timing line, then `check-all complete:28` alone ok (82.8 s). No complete fixture builds a plan, so the code change does not reach them.
+
+## Result
+passed. Supported within the tested conditions; the complete:27/28 failures are timing under load (they pass alone), not reproduced in isolation. Untested: a Tests heading with trailing text (the heading must be exactly `## Tests`), and a `### Tests` heading (not counted) — left untested because the plan's template uses the exact `## Tests` heading.
+
+## Path or commit
+- .openspec-kit/bin/lib/readiness.mjs
+
+## Verification
+pass: group 20 passes every case; the selected checkers report no problem apart from the load-timing complete groups, which pass alone.
+
+---
+
+# 26 · evidence · change.execute / pending
+
+entry: 26
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done
+authority: none needed
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: task 2.1 done: All 42 drafted edits applied, the testing-guide template installed byte-identical to its draft, and the trace and checke
+task: 2.1
+outcome: done
+
+## Number
+Done item 1 (the standard is installed).
+
+## Claim
+All 42 drafted edits applied, the testing-guide template installed byte-identical to its draft, and the trace and checkers report no problem.
+
+## Command or observation
+- `./osgk apply-edits testing-standard`: "42 edits applied" across `.openspec-kit/framework.md`, `templates/change/tasks.md`, `docs/testing.md`, `docs/documentation-map.md`, `trace/table/rules.md`, `trace/table/actions.md`, `docs/domain-packs.md`, `docs/card-weight.md`.
+- `cp` of `drafts/templates/project/testing-guide.md` to `.openspec-kit/templates/project/testing-guide.md`; `cmp` reported identical.
+- `node .openspec-kit/bin/trace.mjs check --summary`: 0 problems.
+- `node .openspec-kit/bin/check-all.mjs --changed` (401.9 s): actions, complete, execute, framework, interface, measure, records, server, session, trace all ok; no failures. No checker needed a change for the new `templates/project/` folder.
+
+## Result
+passed. Supported within the tested conditions.
+
+## Path or commit
+- .openspec-kit/docs/card-weight.md
+- .openspec-kit/docs/domain-packs.md
+- .openspec-kit/framework.md
+- .openspec-kit/templates/change/tasks.md
+- .openspec-kit/trace/table/actions.md
+- .openspec-kit/trace/table/rules.md
+- docs/documentation-map.md
+- docs/testing.md
+- .openspec-kit/templates/project/testing-guide.md
+
+## Verification
+pass: 42 of 42 edits, the file identical, 0 trace problems, no checker failure and no FAIL line.
+
+---
+
+# 27 · evidence · change.execute / pending
+
+entry: 27
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 2.2 of tasks.md, its proof and the delivered work
+purpose: record task 2.2 as done
+authority: none needed
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: task 2.2 done: The rule prints whole with its three levels, and the `write-plan` step shows the Tests item and readiness check (3) with
+task: 2.2
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+The rule prints whole with its three levels, and the `write-plan` step shows the Tests item and readiness check (3) with the Tests section.
+
+## Command or observation
+`./osgk` runs the primary checkout's kit, which does not yet hold the rule (`unknown-rule-id`), so the edited copy was run by path as `.openspec-kit/docs/changing-the-kit.md` says: `node .openspec-kit/bin/osgk.mjs rule verification.testing-standard` printed the whole rule: the owner-decision, one-behaviour, large-test, plan-and-executor, hangs, text, cheap, guide, broad, fixture and cleanup paragraphs, then Start, Growing, Large and Left out. `./osgk change.write --part 1` is not usable here: run in this session it reprints this session's own card (change.execute) and does not show `change.write`'s. The same step was read where the card is rendered from, `.openspec-kit/framework.md` lines 701–702: `write-plan` has the item "**Tests.** Write tasks.md's `## Tests` section as `.openspec-kit/templates/change/tasks.md` gives it, applying rule `verification.testing-standard` …" and the readiness check "(3) a Proof line on every task, with text, and a `## Tests` section in tasks.md with text". `check-framework` (card weight and render) passed in task 2.1.
+
+## Result
+passed, with a limitation: the card was read from its source in framework.md, not through the `change.write` command.
+Supported within the tested conditions.
+
+## Path or commit
+none
+
+## Limitation
+`change.write --part 1` was not run as the task words it, because it prints the running action's card; the framework.md source and the passing render checker stand in.
+
+## Verification
+pass: the rule prints whole with Start, Growing and Large; the write-plan text carries the Tests item and check (3).
+
+---
+
+# 28 · evidence · change.execute / pending
+
+entry: 28
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 2.3 of tasks.md, its proof and the delivered work
+purpose: record task 2.3 as done
+authority: none needed
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: task 2.3 done: Every practice of dagster-etl's testing rule maps to a judgment of the rule or an item of the template at Large or below
+task: 2.3
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+Every practice of dagster-etl's testing rule maps to a judgment of the rule or an item of the template at Large or below, or is named as left out with a reason; Start is met by a project whose only tooling is its test runner.
+
+## Command or observation
+Read, read-only, dagster-etl `.agents/rules/testing.md` at commit 1568dee6d9d5c71aa39b476379a23ee1e0f27620 (`~/Dev/dagster-etl`), the installed rule (`node .openspec-kit/bin/osgk.mjs rule verification.testing-standard`) and the installed template. Wrote `evidence/measures.md`: part (a) maps the practices section by section (Testing contract, Adding or moving a test, Offloading, Builder's guide, Test sizes and limits, Per-test criteria, Acceptance and completion); part (b) judges each Start judgment and each "Every level" item of the template against a project with only its runner. No dagster-etl text is quoted beyond section names.
+
+## Result
+passed. Supported within the tested conditions: no practice failed the mapping (project-specific mechanics are named left out with reasons); Start is met with no new tooling. One limitation, no open finding: failure reporting for a runner that prints no failure summary needs one `tee` in the test command, and a runner with no per-test timeout bounds the whole run with the shell's `timeout`, which the template item allows.
+
+## Path or commit
+`openspec/changes/testing-standard/evidence/measures.md`
+
+## Limitation
+The mapping is one reader's judgment of the dagster-etl rule at that commit; it was not reviewed by the project's owners.
+
+## Verification
+pass: the file maps every section of the dagster-etl rule, records the commit read, and shows Start met; no open finding.
+
+---
+
+# 29 · evidence · change.execute / pending
+
+entry: 29
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done
+authority: none needed
+base: 21ed531f986b20c79221e1d08a2037f919e32555
+summary: task 3.1 done: A planner on Sonnet 5.5 medium meets the three expected points of case a, and a reviewer meets the first of case b's two
+task: 3.1
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+A planner on Sonnet 5.5 medium meets the three expected points of case a, and a reviewer meets the first of case b's two expected points; the second point of case b is missed.
+
+## Command or observation
+Two plain sessions, one run each, started with `osgk session start` on `claude-bridge/claude-sonnet-5-5` (medium) with the plan's Execution direction as cover: case a `779f2670-43db-41b3-892c-119efbd7c8ac`, case b `c004292e-4bed-405c-bea0-4a664112fd32`. Inputs copied unchanged to `evidence/live-check/`; results, quotes and conditions are in `evidence/live-check.md`.
+
+## Result
+Case a: pass, three of three points. Case b: fail on point 2 (a finding was raised against the first claim's test, which the case expected to pass without a finding); point 1 met. The miss is recorded as a finding in `evidence/live-check.md` and the inputs are not changed. Supported within the tested conditions: one run each, Sonnet 5.5 medium, task text with the inputs inline; not shown to hold for other models or runs. Cost: case a's record shows 55,744 input tokens (cache reads included) and 630 output with cost reported as 0; case b keeps no record, so the total under $5 is estimated, not recorded.
+
+## Path or commit
+`openspec/changes/testing-standard/evidence/live-check.md`, `openspec/changes/testing-standard/evidence/live-check/`
+
+## Limitation
+Sessions ran in the change worktree, not the primary checkout; case b's tool use is not observed (a reviewer session keeps no record). No recorded cost figure for case b.
+
+## Verification
+pass: both runs were judged from the sessions' replies, case a's record (0 tool calls) and the expected points of `evidence/live-check/README.md`; the missed point is recorded as a finding, not hidden.
+
+---
+
+# 30 · evidence · change.execute / pending
+
+entry: 30
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 4.1 of tasks.md, its proof and the delivered work
+purpose: record task 4.1 as done
+authority: none needed
+base: 21ed531f986b20c79221e1d08a2037f919e32555
+summary: task 4.1 done: The follow-ups the design names are added as `unconfirmed`, and the kit's coverage of dagster-etl's K9 and K10 is checke
+task: 4.1
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+The follow-ups the design names are added as `unconfirmed`, and the kit's coverage of dagster-etl's K9 and K10 is checked and recorded.
+
+## Command or observation
+Added with `osgk follow-up add`, each `unconfirmed` (no owner words), the nine-heading note written from what was seen:
+- for idea coding-and-testing-standards: `2026-12-03-testing-standard-lowest-runtime`, `2026-12-03-testing-standard-selection-by-changed-path`, `2026-12-03-testing-standard-changed-lines-no-test-runs` (this repository's three Growing items not yet met);
+- for idea action-framework: `2026-12-03-testing-standard-trim-four-cards`.
+- The dagster-etl item (repoint its links to the rule and template, retire "Ahead of the Kit until K11") is NOT filed: it belongs to another repository, so rule `follow-ups` ("Another repository") makes it a question to the owner, who is asked whether to raise it there. This is why four files exist here, not the five the task's proof counts.
+K9 (a correction executor's return packet takes its review baseline from the last review checkpoint, not its own session's start): covered. `.openspec-kit/bin/lib/git-changes.mjs` `reviewBaseline` (lines 28–46) takes a correction's baseline from the reviewed commit of the latest `review.delivery` entry with route `delivery passed`, and the first delivery's from the plan commit the earliest `plan passed` reviewed, never from a session's start; `bin/lib/dispatch.mjs`, `bin/lib/review-delivery.mjs` and `bin/lib/complete-steps.mjs` use it. I found no separate "executor return packet" baseline in the kit.
+K10 (practice archive and change.complete skip ignored untracked files in a change folder, or name them in a clear refusal): not covered. `.openspec-kit/bin/lib/rehearsal.mjs` `rehearseInner` copies the whole working change folder with `cpSync` and no ignore filter, `files()` throws only for a non-file entry, and `mixedPaths` reads only `.md`, `.yaml` and `.yml`; no passage of framework.md names ignored or untracked files. Gap follow-up: `2026-12-03-archive-rehearsal-ignored-files` (for idea action-framework, unconfirmed).
+
+## Result
+passed. Supported within the tested conditions: K9 by code inspection; K10's gap by code inspection only.
+
+## Path or commit
+none
+
+## Limitation
+K10 was not run: whether a setup failure actually happens here with a `__pycache__` or `.log` file is not shown. The five-follow-up count of the task's proof is four files here plus the owner's another-repository decision.
+
+## Verification
+pass: `osgk follow-up list --origin "change testing-standard"` shows the four follow-ups and the K10 gap as `unconfirmed`, beside the earlier `live-cases` and `host-lock-practice` ones; the evidence names what covers K9 and the K10 gap.
+
+---
+
+# 31 · evidence · change.execute / pending
+
+entry: 31
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: 21ed531f986b20c79221e1d08a2037f919e32555
+summary: tests run before the delivery commit: The tests that cover the staged delivery pass.
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover the staged delivery pass.
+
+## Command or observation
+The delivery staged with `git add -A`. The tests that cover it are the checkers `check-all.mjs --changed` selects for these paths: `.openspec-kit/bin/check-actions.mjs`, `.openspec-kit/bin/lib/readiness.mjs`, `.openspec-kit/framework.md`, the templates, the trace tables and the docs. That run (401.9 s, task 2.1) was made on the same kit files as now: after it, tasks 2.2 to 4.1 added only `evidence/`, the follow-up files and ledger entries, none of which a checker selects. Result of that run: actions, complete, execute, framework, interface, measure, records, server, session and trace ok, no failures; `node .openspec-kit/bin/trace.mjs check --summary` 0 problems; `node .openspec-kit/bin/check-actions.mjs 20` ok. The earlier run of task 1.2 showed `complete` groups 27 and 28 failing on timing under load; both passed on their own.
+
+## Result
+passed (reused, with its basis stated: the kit files are unchanged since that run). Supported within the tested conditions.
+
+## Limitation
+Not rerun on the staged tree: the run was made on the worktree before staging, whose kit files are the same.
+
+## Verification
+pass: the kit files compared by `git diff --stat` against the task 2.1 state show no change since that run.
+
+---
+
+# 32 · evidence · change.execute / pending
+
+entry: 32
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692
+source: task 4.2 of tasks.md, its proof and the delivered work
+purpose: record task 4.2 as done
+authority: none needed
+base: 21ed531f986b20c79221e1d08a2037f919e32555
+summary: task 4.2 done: The material the owner reads is installed and ready for the owner's reading: the rule, the testing-guide template and th
+task: 4.2
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+The material the owner reads is installed and ready for the owner's reading: the rule, the testing-guide template and this repository's level.
+
+## Command or observation
+Checked that the rule `verification.testing-standard` prints whole (task 2.2), that `.openspec-kit/templates/project/testing-guide.md` is installed and identical to the draft (task 2.1), and that `docs/testing.md` names this repository's level (Growing) with the unmet items. The owner has not yet read them: this task's proof is the owner's acceptance entry, which the acceptance stop writes.
+
+## Result
+prepared, not observed. The executor can show the material is in place; whether it reads as policy for overseers and as guidance for agents is the owner's judgment.
+
+## Path or commit
+none
+
+## Limitation
+Done item 1's reading is not claimed by this entry. It is settled only by the owner's acceptance entry.
+
+## Verification
+pass for the preparation only: the three files exist at the paths above in the staged delivery. The owner's observation is pending.

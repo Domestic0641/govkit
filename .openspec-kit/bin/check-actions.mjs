@@ -157,7 +157,7 @@ const statusOf = (repo, name, {complete = true, files = ['proposal.md', 'design.
 const INTENT = (n, by = {}) => `version: 1\nkind: intent\nrecord: idea\nidea: one\naction: idea.intent\nroute: pursue now\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: the intent of one\n\n## Objective\nx\n\n## Definition of done\n${Array.from({length: n}, (_, i) => `${i + 1}. Done ${i + 1} (must-have): claim — observed by: ${by[i + 1] ?? 'check'}`).join('\n')}\n`;
 const ORIGIN = (name, authority = 'Approve', planOnly = 'none', planForm = 'section', item = 'none') => `# Change ledger · change ${name}\n\n---\n\nentry: 1\nkind: origin\nrecord: change-ledger\nchange: ${name}\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: ${authority}\nbase: abc1234\nsummary: origin\nidea: one\nitem: ${item}\n${planForm === 'property' ? `planning-only: ${planOnly}\n` : ''}\n${planForm === 'property' ? '## Roadmap item\nnone' : planForm === 'line' ? `## Roadmap item\nnone\nPlanning only: ${planOnly}` : planForm === 'old' ? `## Roadmap item\nnone\nPlanning-only exception: ${planOnly}` : `## Planning only\n${planOnly}`}\n`;
 const BECAME = name => `entry: 1\nkind: disposition\nrecord: idea-ledger\nidea: one\naction: change.propose\nroute: meaning written\ndate: 2026-11-21\nsession: s\nsource: s\npurpose: p\nauthority: approved\nbase: abc1234\nsummary: became ${name}\noutcome: became\ntarget: change ${name} @ 0000000\n`;
-const TASKS_OK = '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
+const TASKS_OK = '# Tasks\n\n## Tests\n\nA check proves it.\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
 // K3 D5: the design states `Specification impact:` on its own line, and .openspec.yaml carries skip_specs: true exactly when it is none.
 // `impact` is the line's value (null: no line); by default none, or `cap` when the plan has a spec delta; `marker` overrides the file.
 function scratchChange(dir, {name = 'alpha', done = 2, by = {}, tasks = TASKS_OK, specs = {}, authority, planOnly, planForm, design = '# Design\n\n## Execution direction\n\nnone\n', impact, marker, seq = null} = {}) {
@@ -1814,6 +1814,16 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
     one(`check 2, the Execution direction ${k}`, run(c), /^check 2: design\.md has no "## Execution direction" section with text; write the owner's execution direction there, citing its entry, or "none"$/); }
   c = scratchChange(join(TMP, 'g20-2d-text'), {design: '# Design\n\n## Execution direction\n\nThe owner (origin entry 1): "two workers".\n'});
   r = run(c); expect(p, r.ok, `check 2, an Execution direction with text: ${JSON.stringify(r.lines)}`);
+  // 3, the Tests section (change testing-standard): no section, or an empty one, is refused; "None: <reason>" or text is ready
+  const NO_TESTS = /^check 3: tasks\.md has no "## Tests" section with text; name the tests that prove the change works, the large tests and what needs the owner's decision, in the form of the plan template, or write "None: <the reason>"$/;
+  const TASK_BODY = '## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 1. Depends on: none.\n- [ ] 1.2 Show it. Proof: the owner looks. Owner observes: done item 2.\n';
+  for (const [k, t] of [['absent', `# Tasks\n\n${TASK_BODY}`], ['empty', `# Tasks\n\n## Tests\n\n${TASK_BODY}`]]) {
+    c = scratchChange(join(TMP, `g20-3t-${k}`), {tasks: t});
+    one(`check 3, the Tests section ${k}`, run(c), NO_TESTS); }
+  c = scratchChange(join(TMP, 'g20-3t-none'), {tasks: `# Tasks\n\n## Tests\n\nNone: no test changes.\n\n${TASK_BODY}`});
+  r = run(c); expect(p, r.ok, `check 3, a Tests section of None: ${JSON.stringify(r.lines)}`);
+  c = scratchChange(join(TMP, 'g20-3t-lower'), {tasks: `# Tasks\n\n## tests\n\nA check proves it.\n\n${TASK_BODY}`});
+  r = run(c); expect(p, r.ok, `check 3, a lower-case ## tests heading is read: ${JSON.stringify(r.lines)}`);
   // Change Review round 1 (RF9): a `###` section is read as the other readers read it
   c = scratchChange(join(TMP, 'g20-2d-h3'), {design: '# Design\n\n## Decisions\n\n### Execution direction\n\nnone\n\n### D1\nx\n'});
   r = run(c); expect(p, r.ok, `check 2, a ### Execution direction: ${JSON.stringify(r.lines)}`);
@@ -1831,11 +1841,11 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
   c = scratchChange(join(TMP, 'g20-4o'), {done: 4, by: {4: 'owner'}, tasks: TASKS_OK.replace('done item 1.', 'done item 1, done item 3.')});
   one('check 4, the same item observed by the owner', run(c), /^check 4: done item 4 of idea one is named by no task's Proof: or Owner observes:$/);
   // task 6.1 (change kit-breaking-defect-fixes): a sequence item's `done-items:` line limits the done items plan readiness asks for
-  c = scratchChange(join(TMP, 'g20-4s'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'done-items: 2, 5'});
+  c = scratchChange(join(TMP, 'g20-4s'), {done: 6, tasks: '# Tasks\n\n## Tests\n\nNone: fixture.\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'done-items: 2, 5'});
   r = run(c); expect(p, r.ok, `check 4, a sequence item with done-items: 2, 5 asks only for those: ${JSON.stringify(r.lines)}`);
-  c = scratchChange(join(TMP, 'g20-4s2'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2. Depends on: none.\n', seq: 'done-items: 2, 5'});
+  c = scratchChange(join(TMP, 'g20-4s2'), {done: 6, tasks: '# Tasks\n\n## Tests\n\nNone: fixture.\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2. Depends on: none.\n', seq: 'done-items: 2, 5'});
   one('check 4, a listed done item no task names', run(c), /^check 4: done item 5 of idea one is named by no task's Proof: or Owner observes:$/);
-  c = scratchChange(join(TMP, 'g20-4s3'), {done: 6, tasks: '# Tasks\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'decisions: none'});
+  c = scratchChange(join(TMP, 'g20-4s3'), {done: 6, tasks: '# Tasks\n\n## Tests\n\nNone: fixture.\n\n## 1. Result\n\n- [ ] 1.1 Do it. Proof: a check, done item 2, done item 5. Depends on: none.\n', seq: 'decisions: none'});
   r = run(c); expect(p, !r.ok && [1, 3, 4, 6].every(n => r.lines.includes(`check 4: done item ${n} of idea one is named by no task's Proof: or Owner observes:`)), `check 4, an item without the line asks for all: ${JSON.stringify(r.lines)}`);
   // K3 D4, case 2: a task whose proof waits for a later action is refused, naming the task and the action
   c = scratchChange(join(TMP, 'g20-4b'), {tasks: TASKS_OK + '- [ ] 1.3 Record it. Proof: the delivery review entry records the check. Depends on: none.\n'});

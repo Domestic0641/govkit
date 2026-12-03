@@ -17,6 +17,14 @@ const folderOf = (wt, name) => join(wt, 'openspec', 'changes', name);
 export const checkboxLines = text => String(text).split('\n').filter(l => /^\s*- \[( |x|X)\] /.test(l));
 const fieldAfter = (line, label) => { const i = line.indexOf(`${label}:`); return i < 0 ? null : line.slice(i + label.length + 1); };
 
+// Whether tasks.md has a `## Tests` section with text (the heading read case-insensitively, as hasDirectionSection reads its own).
+export function hasTestsSection(text) {
+  const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^## tests[ \t]*$/i.test(l));
+  if (i < 0) return false;
+  const j = ls.findIndex((l, k) => k > i && /^#{1,2} /.test(l));
+  return ls.slice(i + 1, j < 0 ? undefined : j).some(l => l.trim());
+}
+
 // The idea's numbered done items, through the became lineage: the idea the change's origin entry names, whose ledger holds a
 // `became` disposition for this change. Returns {idea, items: [n…]} or {failure}.
 export function doneItems(repo, name, ledgerText) {
@@ -135,6 +143,8 @@ export function readiness({repo, wt, name, env = process.env}) {
   const tasks = tasksText ? checkboxLines(tasksText) : [];
   if (tasksText === null) lines.push(`check 3: tasks.md does not exist`);
   for (const t of tasks) if (!String(fieldAfter(t, 'Proof') ?? '').replace(/Depends on:.*$/, '').trim()) lines.push(`check 3: a task has no Proof: field with text: ${t.trim().slice(0, 80)}`);
+  // 3b. the plan has its Tests section: a level-2 `## Tests` heading (case-insensitive) with text before the next heading of level 1 or 2
+  if (tasksText !== null && !hasTestsSection(tasksText)) lines.push(`check 3: tasks.md has no "## Tests" section with text; name the tests that prove the change works, the large tests and what needs the owner's decision, in the form of the plan template, or write "None: <the reason>"`);
   // 4. every numbered done item is named by a task's Proof: or Owner observes:
   const ledgerText = readAt(repo, `refs/heads/change/${name}`, rel('ledger.md')) ?? (existsSync(join(folder, 'ledger.md')) ? readFileSync(join(folder, 'ledger.md'), 'utf8') : null);
   const di = doneItems(repo, name, ledgerText), met = [];
