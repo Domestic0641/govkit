@@ -1,0 +1,105 @@
+# Design: the action command (step 7d)
+
+Status: proposed to the owner, not built. One command drives every action.
+It is new code; the old kit's `action.mjs` (1,140 lines, tied to its 13
+actions) is the reference, not the base. Everything specific to an action
+comes from its card, so adding or changing a card needs no code.
+
+## The verbs
+
+| Call | What it does |
+|---|---|
+| `kit next <capability>` or `kit next --plan <name>` | Says which action is next for the target, and why. Reads only. |
+| `kit start <action> <target>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
+| `kit route <action> <target> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
+| `kit record list / show / check` | Built in 7c. |
+
+`<target>` is a capability name, or `--plan <name>` once a plan exists.
+The command's name (`kit` here) is provisional.
+
+## What is next: read from the route commits
+
+Every route commit carries three trailers: the action, the route and the
+target. The next action is the target of the last route committed for
+that capability or plan, as the card's Routes section gives it. Nothing
+else stores state.
+
+- `start` refuses an action that is not next, and names the one that is.
+- Always allowed: `purpose` for a new name; `planning` for an existing
+  capability (a new request, or re-entry with findings); a review the
+  owner asks for.
+- A plan whose last route is `findings` or `blocked` is next at
+  `planning`.
+
+## Where drafts live
+
+Steps only change the working tree; nothing is committed until the route.
+So the action needs a place to write before the route:
+
+| What is written | Where the draft is | What the route does |
+|---|---|---|
+| A ledger entry (any ledger) | `.kit/drafts/<target>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
+| The capability's Purpose and Wanted parts | `.kit/drafts/<target>/capability.md`, made by `start` from the current text or the template | commits the whole file to the records branch; refuses if the file changed there since `start` |
+| The plan | `plans/<name>/plan.md` in the change's worktree, edited in place | commits it on the change's branch |
+| The work of the tasks, and the Delivered file | the change's worktree, edited in place | commits them on the change's branch |
+
+`.kit/` is ignored through the repository's own exclude file, so it never
+shows as a change. A ledger entry is appended at commit time, on the tip as
+it then is: two sessions adding entries to one ledger do not overwrite each
+other, and the second is told to try again only if both touched the same
+file in the same moment.
+
+## What `start` prints
+
+1. The inputs, in the card's slot: the target and its state; the owner's
+   request when one is passed in; the lists the card's first step names
+   (research entries by summary, open follow-ups, other capabilities in
+   summary, open findings). The plan-specific inputs come with 7e.
+2. The card, as `render` builds it: procedure, templates, routes, notes,
+   the rules it cites.
+3. The path of each draft file it wrote.
+
+## What `route` checks, for every action
+
+In this order; the first failure refuses the route with one line that says
+what to fix, and nothing is committed.
+
+1. The route is one of the card's, or `blocked` or `findings`.
+2. Each record the card lists has its draft, unless the record's `when:`
+   condition makes it optional and the draft was not touched.
+3. Each draft entry is complete (`validateEntry`): every heading filled, no
+   placeholder left, every required key set.
+4. No finding line is `open`, unless the route is `findings` or `blocked`.
+5. When the route is decided by a step that stops for the owner, the
+   owner's words are passed (`--owner "<words>"`) and are written into the
+   entry's `authority` line.
+6. The action's own checks (7e for planning, 7g for completion) pass.
+
+Then it fills the `route`, `date`, `session` and `base` lines, makes the
+commits (the records branch first, then the change's branch), and prints
+the next action. When the next action runs in the same session it prints
+that card at once.
+
+## One commit per route, execution included
+
+`execute` makes one commit when its route is taken: all the tasks' work and
+their evidence entries together. A worker commits nothing. The delivery
+review maps each changed file to a task from the files the tasks name.
+
+## What this design does not do yet
+
+- **It cannot tell that the owner really answered.** The owner's words are
+  passed by the agent. The old kit checked the session's own record for an
+  owner turn after the question; that check comes with the session layer
+  (7f).
+- **Session label, model check, dispatch:** 7f.
+- **Standards given with the card:** 7e, when the plan's Tests and
+  Documentation sections can be read.
+
+## Questions for the owner
+
+1. Drafts under `.kit/drafts/`, ignored by git: acceptable?
+2. "What is next" read from route commit trailers, with no state file?
+3. One commit per route, `execute` included (not one commit per task)?
+4. The owner's words passed by flag until the session layer can check
+   them?
