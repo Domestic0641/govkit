@@ -8,7 +8,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | # | Step | Who | Status |
 |---|---|---|---|
 | 1 | Set up this repository | planner | done |
-| 2 | Finish the framework draft | planner (Fable) | next |
+| 2 | Finish the framework draft | planner (Fable) | drafted; owner to read and approve |
 | 3 | Inventory the machinery | cheap workers | not started |
 | 4 | Inventory the old framework's content | cheap workers | not started |
 | 5 | Review the inventories and recommend | planner (Fable) | not started |
@@ -26,16 +26,16 @@ Steps 3 and 4 can run while step 2 is being finished.
 Done so far: the constitution (draft 9, not yet approved as final), the six
 cards, the three record templates and the findings rule.
 
-Still to write:
+Also drafted, not yet approved: the always-on rules (`rules/always.md`),
+the follow-up rule and its record (`rules/follow-ups.md`,
+`records/follow-ups.md`) and `needs.md`.
 
-- the always-on rules: authority, read from the repository, follow-ups, and
-  when the kit applies (constitution, "How guidance is delivered");
-- the follow-up rule and its record;
-- `needs.md`: every input, check and git operation the six cards ask of a
-  command, one row each, citing the card.
+Still to do:
 
-The owner has not yet read the cards in full. Start with
-`cards/planning.md` and `records/plan.md`.
+- the owner reads the cards in full, starting with `cards/planning.md` and
+  `records/plan.md`;
+- the owner settles the four points in `needs.md`, "Asked for, but not yet
+  possible".
 
 ### 3. Inventory the machinery
 

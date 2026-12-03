@@ -27,6 +27,7 @@ second record is written.
     in Planning (or Purpose), ask the owner once, then update the tasks.
   - **tasks:** correct the plan in Planning, then review the changed tasks.
   - **delivery:** send the correction to Execute, then review it.
-- Something that belongs to other work is not a finding. It is a follow-up.
+- Something that belongs to other work is not a finding. It is a follow-up
+  (`rules/follow-ups.md`).
 
 No route is taken while a line is `open`.
