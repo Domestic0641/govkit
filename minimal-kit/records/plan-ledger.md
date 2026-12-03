@@ -130,8 +130,8 @@ for removal.
 
 ## Criteria shown
 For each done criterion of the wanted item: the evidence that shows it, or
-what is missing. Is the plan's "Delivered, after" text true of what was
-built?
+what is missing. Are the plan's Delivered changes, once applied, true of
+what was built?
 
 ## Findings
 Lines in the form the findings rule gives, or "none".
