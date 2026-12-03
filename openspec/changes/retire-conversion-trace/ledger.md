@@ -1037,3 +1037,83 @@ of: entry 17
 ### outcome-evidenced · done items
 of: entry 19
 - **Result**: pass at 88bc76d2f, against entry 13 and evidence entry 19: link inventory shows none unresolved (was 4); check-all --changed no failures; acceptance (entry 14) not invalidated; sequence unchanged.
+
+---
+
+# 21 · acceptance · change.complete / pending
+
+entry: 21
+kind: acceptance
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: delivery review entry 13 and its evidence entries
+purpose: owner acceptance and completion approval
+authority: "Yes". It covers the archive, the one commit, integration into the default branch, and publication and cleanup under the installed policy (balanced), and the closing of the executor session cb286564 and, once cleanup has reported, this planner session 07331fe9, both named in the question.
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: accepted: done 2 (this change's share), 5 and 6 on the evidence; 1, 3, 4, 7, 8 not applicable; completion approved
+of: review 20; evidence 16, 19
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1: not applicable; the measurement report is another sequence item.
+- Done 2: accepted on the evidence (entries 7–12, review entry 13) for this change's share: a kit edit no longer keeps a trace row, a reference copy or a trace check. The cross-change time and cost comparison is the idea's measure, not settled here.
+- Done 3: not applicable; delivered by other sequence items.
+- Done 4: not applicable; delivered by other sequence items.
+- Done 5: accepted on the evidence (task 2.2 and 3.1 evidence, review entry 13): framework.md changes only the "Original and placement" paragraphs and pointers naming `e214ba479`; the full `--changed` run passed.
+- Done 6: accepted: the design's Execution direction records the owner's model choices (Executor pair Sonnet 5.5 medium, Review pair Opus 5.5 low).
+- Done 7: not applicable; delivered by other sequence items.
+- Done 8: not applicable; delivered by other sequence items.
+
+## Delivery commit
+88bc76d2f354295803f7c4e4e0e8a9b4b86e812d, review entry 20
+
+## Approval
+Carried from acceptance entry 14 (change.complete, no invalidated accepted claim: review entry 20 records acceptance-invalidated: none). The owner's words there: "Yes". It covers the archive, the one commit, integration into the default branch, and publication and cleanup under the installed policy (balanced), and the closing of the executor session cb286564 and, once cleanup has reported, this planner session 07331fe9, both named in the question.
+
+## Realized
+Not asked: other sequence items remain.
+
+---
+
+# 22 · blocker · change.complete / blocked
+
+entry: 22
+kind: blocker
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 2284b5b4-c3a5-4a6d-8e71-8e762ca8fbcb
+source: change.complete step ready-to-archive, link-inventory
+purpose: record the unresolved link target that stops the archive
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: 1 unresolved link target in ledger entry 16 blocks ready-to-archive
+task: none
+step: ready-to-archive
+of: none
+safety: no
+stop: none
+
+## What stopped
+`ready-to-archive` failed its link guard: 0 ambiguous, 1 unresolved link target. It is at `openspec/changes/retire-conversion-trace/ledger.md` line 816, in review disposition entry 16 (Lines, Blocker assessment). The text gives an example link `[trace page](trace/README.md#reading-old-paths)` meant to sit inside backticks, and `./osgk link-inventory retire-conversion-trace` reads it as a repository-local link whose target (`trace/README.md`, deleted by task 2.1) is missing.
+
+## What was tried
+Ran `./osgk change.complete retire-conversion-trace --run` twice and `./osgk link-inventory retire-conversion-trace`; read the line and its entry. Nothing was edited: the line is in a review disposition record, which this action must not edit, and no precomputed rewrite exists for a missing target. The earlier four draft links (blocker 15) are fixed and no longer reported. The pre-integration check was still running when this stopped; its result is not read.
+
+## Best explanation
+Entry 16 quoted the corrective example as an inline link. The inventory counts a link written inside a code span in that sentence, or the example was not fully wrapped; either way the archived ledger would carry one dead-looking link to a deleted page. The delivery review's inventory run (entry 19) reported none, so the inventory probably reads this ledger line only now that it is part of the folder at the archive step.
+
+## What would unblock it
+A decision at `review.dispose`. Recommended: a bounded correction that rewrites line 816's example so it is plain text with no link syntax (for example the words trace/README.md#reading-old-paths in a code span), changing no meaning; or the owner accepts that the tool's finding on the quoted example is a false positive and says how the guard is to be passed. The owner's completion yes (acceptance entry 21) covers the archive and is not invalidated.
+
+## Remaining work
+Every step of `change.complete` from `ready-to-archive` on, after the correction. Acceptance entry 21 is drafted and uncommitted in the worktree and stands.
