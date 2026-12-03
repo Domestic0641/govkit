@@ -1250,3 +1250,47 @@ of: review 18 line 1
 ## Route
 
 revise meaning, to `change.propose`: the line changes the design's approved decision on who writes which tests and adds a per-change testing duty, which is protected meaning. Coverage bounded: the result and its framing (a testing standard at three levels) stand. No execution is live. No other open lines. The owner has approved option C as presented; change.propose writes the corrected proposal and design to that approval and shows the owner the before and after.
+
+---
+
+# 20 · review · change.propose / pending
+
+entry: 20
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.propose
+route: meaning written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: disposition entry 19; proposal.md and design.md at b32423d00
+purpose: Apply the owner's option C to the proposal and design
+authority: the owner's approval of option C in entry 18, accepted in entry 19
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: one kind of test; the plan's tests prove the change; the executor tests each new behaviour no test would catch, or lists it; validate strict passes
+subject: proposal and design
+coverage: bounded
+rigor: Focused
+result: corrected
+of: entry 19; change › proposal and design
+
+## Coverage and rigor
+Bounded: one accepted meaning line (entry 19), covering who writes which tests. Focused, because it changes a decision the rule, the template, four cards, the spec delta and the live check rest on; the rest of the meaning is unchanged since 06ede43d0.
+
+## Isolation
+none: a self-check.
+
+## Lines
+
+### incoming · review 18 · one kind of test, and when the executor adds tests
+of: entry 18 line 1; entry 19
+- **Step and product**: incoming item; proposal.md and design.md.
+- **Reference**: entry 18 (the owner's words and option C as presented); entry 19's accepted realization.
+- **Result**: corrected, applied in 1 attempt. design.md: decision 1's Start judgment states one kind of test written at two moments; the "Left out" list adds "a test or a mapping for every line"; decision 2's "Who writes a test" and "What can be known in advance" drop the two kinds; a new bullet "When the executor adds a test" gives the one question ("if I broke this, would a test fail?"), what counts as behaviour, what needs no test, and the exceptions list, with options A and B rejected and why; "Coverage" ties the changed-line signal to that duty; decision 5's executor and delivery-review lines and the placement table rows follow; the Tests heading reads "Tests that prove it works"; two Risks lines rewritten and one added (over- or under-testing); Owner answers and Self-check gain the correction. proposal.md: the rule, template and card descriptions and the spec-delta summary follow. `openspec validate testing-standard --strict`: valid. Left for change.write: where the exceptions list is written, by the placement test.
+
+### meaning-still-holds · the rest of the approved meaning
+of: change › proposal and design
+- **Result**: pass: the levels, the owner's decisions, large and long tests, the "Left out" list (no whole-project coverage target), the effect envelope and the live check's budget are unchanged.
+
+## Limitations
+none.
