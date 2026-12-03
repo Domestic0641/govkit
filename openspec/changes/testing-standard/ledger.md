@@ -667,3 +667,94 @@ of: change › proposal and design at 91f4f01f1
 ## Limitations
 
 The live check's expected points are judged by reading, not scored. Fable's points 2, 3 and 6 were left with reasons in `evidence/final-wording.md`. The card weight was measured in a trial apply; task 2.1 measures it again.
+
+---
+
+# 10 · review · review.planning / pending
+
+entry: 10
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: hold
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the chain at plan commit c4caa3333; disposition entry 8; self-check entry 9
+purpose: Review the corrected plan in context before the owner approves the text
+authority: Approve . (origin entry 1); Appprve (disposition entry 8)
+base: 74e243df3e691a4f4ba68abf461ceb096ee2de72
+summary: corrected plan passes at bounded coverage; held for the owner's approval of the exact rule and hook text
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: held
+acceptance-invalidated: none
+of: change ledger entries 8–9; change › tasks; change › drafts
+
+## Coverage and rigor
+
+Bounded, set by disposition entry 8: the correction applied its ten lines, and protected meaning is stable (proposal unchanged since 91f4f01f1; design changed only in its Execution direction, checked with `git diff 91f4f01f1 c4caa3333`). Focused, as at the first review: agent-facing rules change, but every change is reversible text and one readiness condition. Rechecked only what the correction touched: the rule and hook drafts, `framework-edits.md`, the trace rows, tasks 2.3, 3.1, 4.2 and the Tests section, the live-check material and the Execution direction; the card weight in a trial apply.
+reviewed commit: c4caa3333d79f4ca8f01092c430baf5720ab51fb
+baseline: c4caa3333d79f4ca8f01092c430baf5720ab51fb
+
+## Isolation
+
+In context, not isolated: a bounded correction round (rule review.isolation). This is the planner checking its own plan.
+
+## Lines
+
+### objective-sound · the objective
+
+of: idea › intent v1
+
+- **Result**: pass at c4caa3333, against the intent: unchanged by the correction; no new idea or active change overlaps the standard beyond the managed overlaps (decision-point-tests, kit-upgrade-and-release-bundle).
+
+### research-settled · Start 3 and the trace
+
+of: evidence/trace.md; drafts › rule-draft.md
+
+- **Step and product**: `research-settled`; Start 3 and trace rows Start 3 and Growing 3 at c4caa3333.
+- **Reference**: research reports 13 (table rows 2 and 3) and the agentic-frameworks report (item 4).
+- **Result**: pass. Start 3 now states the research measured human-written tests, which claim tests approximate, and that the practice is not yet proven in a hosted project, as the spec requires. Growing 3's figure matches the research (64.8% of the 4,350 Python PRs among 4,882).
+
+### solution-follows · the design
+
+of: change › proposal and design at 91f4f01f1
+
+- **Result**: pass at c4caa3333, against the approved proposal and design: only the Execution direction changed, as change.write may; the host-lock gap stays out, as follow-up `2026-12-03-host-lock-practice`.
+
+### done-items-reached · proofs of done item 1
+
+of: change › tasks at c4caa3333
+
+- **Step and product**: `done-items-reached`; tasks 2.3, 3.1 and 4.2.
+- **Reference**: the intent's done item 1 and the design's measures.
+- **Result**: pass. Task 2.3 produces both measures (dagster-etl mapped to levels; Start without new tooling) as planned proof with a stated failure handling. Task 3.1's two cases have their expected points drafted in `drafts/live-check/README.md`; case a covers the planner hook and Start, case b the plan-faithful hook. The delivery hook (H5) has no live case, as the owner's two-case direction set; its claim rests on the text and the delivery review.
+
+### plan-faithful · tasks, drafts and the Execution direction
+
+of: change › tasks; change › drafts; change › design (Execution direction)
+
+- **Step and product**: `plan-faithful`; the corrected tasks and drafts at c4caa3333.
+- **Reference**: the spec delta, the design, disposition entry 8.
+- **Result**: pass. Each of the 16 practices besides Start 3 carries a source tag matching `evidence/trace.md`. The `framework-edits.md` Edits 1, 5 and 8 are regenerated from the drafts and apply in a trial (16 edits, `check-framework.mjs` no FAIL). The Execution direction quotes entry 8's words apart from the realisation. The claim tests' medium size is explained. No large test. Task 2.3 reads dagster-etl read-only and quotes no more than section names.
+
+### envelope-and-sequence · the live check and the item
+
+of: change › design (Effect envelope); change › tasks (3.1)
+
+- **Step and product**: `envelope-and-sequence`; task 3.1's runs and recovery.
+- **Reference**: the Effect envelope ("One live check run (Sonnet 5.5, $5 cap), only on the owner's yes"); the owner's words in entry 8.
+- **Result**: pass. Two sessions within the same $5, which the owner approved in entry 8; one rerun only after a harness failure with no output, inside the cap. The change still fits sequence item 1; nothing learned changes the sequence.
+
+### execute-now-or-hold · execution
+
+of: change › design (Execution direction)
+
+- **Result**: pass: hold. The approved Execution direction says the owner approves the exact text of the rule and the hooks after the plan review and before execution starts, and that execution does not start by itself. The owner's approval of that text starts it (re-entering this action, which records the words).
+
+## Limitations
+
+Rechecked at bounded coverage only. The two follow-up drafts this change wrote (`2026-12-03-host-lock-practice`, unconfirmed; `2026-12-03-testing-standard-live-cases`, open) were not committed by the routes of entries 8 and 9 and remain in the worktree's ignored `follow-ups/`; the owner is told.
