@@ -18,7 +18,7 @@ authority: Approve .
 base: c3997667f84d321c6e5c30de147ad6b547849e03
 summary: change testing-standard begins
 idea: coding-and-testing-standards
-item: 1
+item: 1. Testing standard and ladder
 planning-only: none
 
 ## Idea
