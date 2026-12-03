@@ -913,3 +913,87 @@ In context: the planner's self-check. The Fable review of the change (design.md,
 ## Limitations
 
 The trial apply ran on a scratch checkout, not the worktree; task 2.1 applies the edits for real and reruns the checks. The live check (task 3.1) has not run. Card-weight figures change with any later wording change and are regenerated then.
+
+---
+
+# 14 · review · review.planning / pending
+
+entry: 14
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: findings
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the chain at plan commit d0db28d53
+purpose: Review the corrected plan after the meaning revision of entry 12, at the coverage that entry set
+authority: none needed
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: corrected plan sound except one open line: task 3.1 rests the live check on a design-time yes, where the envelope needs the owner's yes at that time
+subject: proposal and design | specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: held
+of: change › specs and tasks, drafts at d0db28d53; change › proposal and design at 06ede43d0; entries 12, 13
+
+## Coverage and rigor
+
+Bounded, as review disposition entry 12 set it: the correction revised the meaning (the rule states policy only; content placed by decision 9) and the plan was rewritten on it. The objective, the research and the sequence item are unchanged since the isolated review of entry 7 and the in-context review of entry 10, so those checks are not repeated; the proposal and design (approved again at 06ede43d0), the specs, the tasks and the drafts are rechecked whole. Focused: the change edits agent-facing rules and cards on five actions and adds one readiness condition, all reversible kit text with mechanical proof (trace check, framework check, readiness claim tests) and a planned live check.
+reviewed commit: d0db28d53fd5e8b4bf9f5360c38ce6fe097965d6
+baseline: d0db28d53fd5e8b4bf9f5360c38ce6fe097965d6
+
+## Isolation
+
+In context. The isolated plan review was given at the first plan review (entry 7); this is a correction round, reviewed in context by the presiding planner (`review.isolation`, "By rigor, once each"). The planner wrote this plan, so every line below is the planner checking its own plan.
+
+## Lines
+
+### objective-sound · pass
+
+of: idea › intent v1 at dd3882a9d
+
+- **Result**: pass at d0db28d53, against the intent; unchanged since entry 10. No proposed idea (`osgk follow-up list --new-idea`) aligns with a testing standard.
+
+### research-settled · pass
+
+of: idea › research at dd3882a9d
+
+- **Result**: pass at d0db28d53, against the research reports; unchanged since entry 10. The Fable review is advice the planner disposed (`evidence/fable-review.md`), not research the plan rests on.
+
+### solution-follows · pass
+
+of: change › proposal and design at 06ede43d0
+
+- **Result**: pass at d0db28d53, against the intent and the owner's approval of the meaning and the placement (entry 12 and design.md, Execution direction). The proposal and design are unchanged since the approval commit (chain reader: changed since approval, false).
+
+### done-items-reached · pass
+
+of: change › tasks at d0db28d53
+
+- **Result**: pass at d0db28d53, against the intent's done items: done item 1 is named by task 2.2's proof and task 4.2's `Owner observes:`; the agent-facing change has its live check (task 3.1) and mechanical proof (tasks 1.1, 2.1, 2.2); readiness trailer ready.
+
+### plan-faithful · open
+
+of: change › specs, tasks and drafts at d0db28d53; change › design at 06ede43d0
+
+- **Step and product**: `plan-faithful`, (a) to (k), at d0db28d53.
+- **Reference**: design.md at 06ede43d0, its Effect envelope and Execution direction; entries 8 and 12.
+- **Result**: open. (a) to (i) and (k) hold: the specs carry the design's specification impact (one delta, for `test-suite-contract`); the card line C9 on `plan-documentation` and the line that a flaky claim test blocks its task realize decisions 5, 6 and 9 within the meaning; the edit to `docs/documentation-map.md` is the one navigation row that names the replaced section, a consistency edit the approval reaches; the plan names no large test. (j) holds: the owner's words of entries 8 and 12 and the placement approval are quoted in the Execution direction; the Owner direction of entry 12 concerns the rule's content, which decision 9 carries, not execution. The finding: task 3.1 says "The owner's yes to two plain sessions … is in design.md's Execution direction (change ledger entry 8)", but the Effect envelope allows "One live check run (Sonnet 5.5, $5 cap), only on the owner's yes at that time". Entry 8's yes is from the design stage, not the time of the run. Confidence: high (the two texts conflict). Smallest remedy: task 3.1 says the live check runs only on the owner's yes given at the approval of the exact text before execution, recorded in the review.planning entry that passes the plan, and that without it the task stops by the blocked route. Affected surface: `tasks.md`, task 3.1 only.
+
+### envelope-and-sequence · pass
+
+of: change › design (Effect envelope) at 06ede43d0; idea › sequence at dd3882a9d
+
+- **Result**: pass at d0db28d53, against the envelope and sequence item 1, apart from the live-check consent in task 3.1, which is the open line of `plan-faithful`. No other host, publication or other repository is touched; the six card-weight raises are the design's measured allowance.
+
+### execute-now-or-hold · not reached
+
+of: none
+
+- **Result**: not reached: a line is open.
+
+## Limitations
+
+The follow-up drafts `2026-12-03-host-lock-practice` and `2026-12-03-testing-standard-live-cases` are open, with the owner's words, and still uncommitted in the change's worktree; the plan written route did not commit them.
