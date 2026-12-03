@@ -2119,3 +2119,66 @@ of: change › tasks
 ### meaning-still-holds · yes
 of: change › proposal; change › design
 - **Result**: pass: the corrections restore the spec delta's own requirement and complete planned evidence; the proposal and design are unchanged since bc55d3f7e.
+
+---
+
+# 36 · review · review.planning / pending
+
+entry: 36
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: plan passed
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the plan at a11377616: tasks 5.1 to 5.4, the Tests section, drafts/guide-draft.md G9; disposition entry 34; change.write entry 35
+purpose: recheck the plan correction of disposition 34 before execution resumes
+authority: the meaning approved at bc55d3f7e and the start at entry 23 ("Appprve"), unchanged by fidelity corrections
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: corrected plan passes at bounded coverage: G9 and tasks 5.1 to 5.4 carry disposition 34's lines; execute now, apart
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change-ledger › entries 34–35; change › tasks
+
+## Coverage and rigor
+Bounded (set by disposition entry 34): the correction adds draft G9, tasks 5.1 to 5.4 and two sentences in the Tests section; the proposal, design, spec delta and ticked tasks are unchanged. Verification: a narrow, directly provable correction; only the checks it touches are repeated (plan-faithful (a), (c), (k); done-items-reached (c); envelope (a)).
+reviewed commit: a11377616fa332a9127eccc870a97ddacd8ea38e
+baseline: a11377616fa332a9127eccc870a97ddacd8ea38e
+
+## Isolation
+In context: a correction round (rule review.isolation). This is the planner checking its own plan correction. The presiding session did not execute the delivery.
+
+## Lines
+
+### objective-sound · unchanged
+of: idea › intent v1
+- **Result**: pass at a11377616, against intent v1: not touched by the correction.
+
+### research-settled · unchanged
+of: research reports 1–16
+- **Result**: pass at a11377616, against the research: not touched.
+
+### solution-follows · unchanged
+of: change › proposal; change › design
+- **Result**: pass at a11377616: proposal and design unchanged since bc55d3f7e (chain reader).
+
+### done-items-reached · the added proofs
+of: change › tasks
+- **Result**: pass at a11377616, against intent done item 1 and disposition 34: each new task names an observable proof; 5.1's case is written and seen failing before the code; task 4.2 stays the owner's observation; no proof item removed (readiness 6b passed in the trailer).
+
+### plan-faithful · G9 and tasks 5.1 to 5.4
+of: change › tasks; change › drafts
+- **Result**: pass at a11377616, against disposition 34's realizations and the spec delta's "Test-suite limits only go down": G9 restores the required sentence; 5.1 to 5.4 carry lines 4, 2 and 7 without widening them; (k): the one added case is a medium case beside the group 20 cases, as the Tests section says, no large test; (j): Execution direction unchanged, disposition 34's Owner direction is none.
+
+### envelope-and-sequence · no new effect
+of: change › design; change › tasks
+- **Result**: pass at a11377616, against the design's envelope: local edits and checks only; task 5.3 reads session records and reruns no live case, so no spend; the item still fits sequence item 1.
+
+### execute-now-or-hold · execute now
+of: entry 23
+- **Result**: pass: no line open; the owner approved the meaning and the start at entry 23 ("Appprve"); the corrections are fidelity and bounded, so the answer persists. Execute now, apart (not a simple change), on the design's Executor pair.
