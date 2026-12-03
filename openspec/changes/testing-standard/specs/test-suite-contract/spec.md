@@ -125,6 +125,24 @@ The kit SHALL ship a testing-guide template, `.openspec-kit/templates/project/te
 - **WHEN** the owner moves a project to Growing
 - **THEN** its guide adds the template's Growing items: time classes, the limits check, tests by changed path, lane time, slow-lane record, cost-review threshold and how changed lines are seen
 
+### Requirement: The rule and each project's guide state the limits
+The rule SHALL state that limits only go down and that only a hang fails a test. Each project's testing guide, including this repository's `docs/testing.md`, SHALL state its level and its own numbers for the items its level requires.
+
+#### Scenario: A project's guide states its level and numbers
+- **WHEN** a project's agent reads the project's testing guide
+- **THEN** it finds the project's level and the project's own number for each item that level requires
+
+#### Scenario: The rule states the two limit rules
+- **WHEN** an agent reads the rule
+- **THEN** it finds that limits only go down and that only a hang fails a test
+
+### Requirement: This repository's check refuses raised limits
+This repository's testing guide SHALL state that its check refuses an added entry, a raised limit or a widened exemption compared with the merge base, and that no change may bypass the check by itself.
+
+#### Scenario: A change adds a limits-list entry here
+- **WHEN** a change to this repository adds a limits-list entry, raises a limit or widens an exemption compared with the merge base
+- **THEN** the guide says the check refuses it, and that the change may not bypass the check by itself
+
 ## MODIFIED Requirements
 
 ### Requirement: The contract is guidance that the project enforces
@@ -135,7 +153,7 @@ Each project SHALL enforce the testing standard with its own runner or check. Th
 - **THEN** the project's own runner or check enforces it, the kit blocks only at plan readiness's Tests section check and at the completion step's check of added large tests, and plan and delivery reviews raise a finding for a large test the plan does not name
 
 ### Requirement: The testing guide defines which test-suite limits a project declares
-The kit's testing-guide template SHALL define which test-suite limits a project declares: test sizes, time classes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget or a floor for each size if that is higher, the limits list, the everyday run's time target on the lowest runtime version the project supports, and failure reporting. The rule SHALL state that limits only go down and that only a hang fails a test. Each project's testing guide, including this repository's `docs/testing.md`, SHALL state its level and its own numbers for the items its level requires.
+The kit's testing-guide template SHALL define which test-suite limits a project declares: test sizes, time classes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget or a floor for each size if that is higher, the limits list, the everyday run's time target on the lowest runtime version the project supports, and failure reporting.
 
 #### Scenario: A project adopts the contract
 - **WHEN** a project's agent reads the template to set up test limits
@@ -162,7 +180,7 @@ The kit's testing-guide template SHALL define which test-suite limits a project 
 - **THEN** the template asks the project to state how it names each failure in its last output lines and prints the path of its full log
 
 ### Requirement: Test-suite limits only go down without an owner-approved planning decision
-The testing standard SHALL state that only the owner, on a measurement, raises a limit or budget or allows a test over its time budget, which is an entry in the project's limits list; an ordinary change may only lower or remove limits and limits-list entries. A decision the approved design does not hold SHALL leave the plan through the meaning check. This repository's testing guide SHALL state that its check refuses an added entry, a raised limit or a widened exemption compared with the merge base, and that no change may bypass the check by itself.
+The testing standard SHALL state that only the owner, on a measurement, raises a limit or budget or allows a test over its time budget, which is an entry in the project's limits list; an ordinary change may only lower or remove limits and limits-list entries. A decision the approved design does not hold SHALL leave the plan through the meaning check.
 
 #### Scenario: A change lowers a limit
 - **WHEN** a change lowers a limit or removes an entry

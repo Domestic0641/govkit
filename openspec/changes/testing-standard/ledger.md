@@ -2563,3 +2563,63 @@ execution stopped at 267b49236 (execution-stop at entry 45); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 46 · review · change.write / pending
+
+entry: 46
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: disposition entry 45; the delta spec and tasks.md at 1de0268a8; archive rehearsals against 36e2b13e0
+purpose: apply blocker 44 point 1: split the two long requirements without changing meaning
+authority: none needed: the meaning approved at bc55d3f7e; execution approved at entry 23 ("Appprve")
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: two long requirements split, every sentence and scenario kept; task 6.1 proves the strict rehearsal; rehearsal now passes, readiness ready
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change › specs; change › tasks; entry 45
+
+## Coverage and rigor
+Bounded (disposition 45): one spec file and tasks.md change; proposal and design are unchanged since bc55d3f7e. Verification: a meaning-preserving split, proved by a direct rehearsal.
+reviewed commit: 1de0268a8 plus this route's edits
+
+## Isolation
+none (a self-check).
+
+## Lines
+
+### review-plan-fidelity · the split spec and the tasks
+of: change › specs; change › tasks
+- **Step and product**: review-plan-fidelity, the delta spec and tasks.md.
+- **Reference**: disposition entry 45; the delta at 1de0268a8; main's accepted spec at 36e2b13e0.
+- **Result**: pass. The second and third sentences of "The testing guide defines which test-suite limits a project declares" now form the added requirement "The rule and each project's guide state the limits", and the last sentence of "Test-suite limits only go down without an owner-approved planning decision" forms "This repository's check refuses raised limits"; each moved sentence is unchanged, the two modified requirements keep every scenario, and each added requirement has scenarios that restate only its own SHALLs. No requirement's text exceeds 500 characters (largest 484). The Specification result line names thirteen added requirements and why. Task 6.1 proves it and changes no file. Rehearsal against 36e2b13e0 with `--json`: before the split `specs-invalid` with two "very long" warnings; after it `passed`. `openspec validate --strict` and `plan-readiness` pass.
+
+### incoming · Blocker 44, point 1 · two merged requirements exceed 500 characters
+of: blocker 44; disposition 45
+- **Result**: applied as above.
+
+### incoming · Blocker 44, point 2 · two follow-ups read as unconfirmed
+of: blocker 44; disposition 45
+- **Result**: overtaken: nothing for the plan; the follow-up drafts are committed by a route.
+
+### incoming · review 14 · plan-faithful · the live check's consent
+of: review 14 line 1; disposition 15
+- **Result**: overtaken: applied in entry 16 and carried out at entry 23; nothing here changes it.
+
+### incoming · review 7 and review 33 · earlier routed lines
+of: disposition 8; disposition 34
+- **Result**: overtaken: applied in entries 9 and 35 and delivered; nothing here changes them.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal; change › design
+- **Result**: pass at 1de0268a8, against the proposal and design at bc55d3f7e: the split adds no behaviour and the specification impact is unchanged. Yes.
