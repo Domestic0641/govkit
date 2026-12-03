@@ -1,62 +1,100 @@
-# Planning
+## planning · Plan the next wanted item
 
-Decide what will deliver the capability, plan the next item and write its
-tasks, in one context. Serves clauses 2, 3, 6 to 9, 13, 14 and 23.
+**Purpose:**
+Settle the wanted items that deliver what the owner asks for, have the owner
+approve the meaning of the next item's plan, and write its tasks, in one
+context.
 
-## Inputs
+**Context:**
+same
 
-The command supplies:
+**Profile:**
+planner
 
-- the capability record (Purpose, Delivered, Planned);
-- the owner's request, in their words, when there is a new one;
-- the repository's surface list, for the scan;
-- the open follow-ups for this capability;
-- on re-entry, the plan as it stands and the findings addressed to it.
+**Procedure:**
+1. observe `read-context` · Read what the command printed: the capability
+   record, the owner's request in their words when there is a new one, the
+   list of research entries with their summaries, and the open follow-ups
+   for this capability. On re-entry also the plan as it stands and the open
+   findings in its ledger. Read the research entries the summaries show to
+   be relevant.
+2. judge `settle-findings` · On re-entry: settle each open finding, as the
+   findings rule says. A finding that touches the purpose, the wanted items
+   or the meaning sends the work back through the stop that approved it.
+   - Ref: rules `findings`
+3. judge `plan-research` · Write the questions that the wanted items and
+   the meaning depend on. The first is always: which repository surfaces
+   relate to this work?
+   - Ref: rules `research`
+   - Produces: `research` › question
+4. delegate `conduct-research` · Have each question answered.
+   - Invokes: worker
+   - Passes: the questions, each with its decision, budget and stop condition
+   - Expects: `research` › report
+   - Then: `develop-items`
+5. judge `develop-items` · Settle the wanted items: the fewest that deliver
+   what the owner wants, each one outcome that can be delivered and accepted
+   on its own, with the items it depends on. The template's fields are the
+   judgments. An item says what is wanted and holds no design choice.
+   - Ref: rules `research`, `follow-ups`
+   - Produces: `capability` › wanted
+6. judge `approve-items` · Approve the wanted items?
+   - Options: approve / revise / the purpose must change
+   - Stop: when a wanted item is new or changed
+   - Ask: approve the wanted items exactly as they will be recorded,
+     together with any follow-ups to confirm.
+7. act `write-items` · Write the Wanted part exactly as approved, and the
+   approval entry.
+   - Mutates: the capability record's Wanted part
+   - Produces: `capability` › wanted; `capability-ledger` › approval
+8. judge `develop-meaning` · For one item whose dependencies are all
+   delivered, fill the Meaning part of the plan. The template's fields are
+   the judgments, the stakes among them.
+   - Ref: rules `research`, `stakes`
+   - Produces: `plan` › meaning
+9. judge `approve-meaning` · Approve the meaning?
+   - Options: approve / revise / stop after the items
+   - Stop: always
+   - Ask: approve the Meaning part exactly as it will be recorded, with the
+     Delivered text before and after. When one new item delivers what is
+     wanted and the stakes are low, ask this together with `approve-items`,
+     as one question.
+10. act `write-meaning` · Create the change's branch and worktree, and write
+    the Meaning part there exactly as approved, with the approval entry.
+    - Mutates: the plan's Meaning part
+    - Produces: `plan` › meaning; `plan-ledger` › approval
+11. act `write-tasks` · Write the tasks that deliver the meaning, as the
+    template asks. Add no decision about the meaning and omit none.
+    - Mutates: the plan's Tasks part
+    - Produces: `plan` › tasks
 
-## Judgments
+**Records:**
+- `research` › question — `plan-research` · when: something the work depends on is not yet known
+- `research` › report — `conduct-research` · when: a question was asked
+- `capability` › wanted — `develop-items`, `write-items` · when: a wanted item is new or changed
+- `capability-ledger` › approval — `write-items` · when: a wanted item is new or changed
+- `plan` › meaning — `develop-meaning`, `write-meaning` · when: the meaning was approved
+- `plan-ledger` › approval — `write-meaning` · when: the meaning was approved
+- `plan` › tasks — `write-tasks` · when: the meaning was approved
 
-Research first: scan the repository and read whatever else the risk calls
-for.
+**Routes:**
+- **plan written** → plan-review
+  - Kind: next
+  - Decided by:
+    - `approve-meaning` → approve
+    - `write-tasks`
+- **items only** → items approved
+  - Kind: end
+  - Decided by:
+    - `approve-meaning` → stop after the items
+- **purpose must change** → purpose
+  - Kind: re-route
+  - Decided by:
+    - `approve-items` → the purpose must change
 
-1. **Items.** Which items, in what order, will deliver what the owner
-   wants? For each: its outcome, its boundary, how the owner will know it is
-   done and how it contributes to the purpose. Is each one outcome that can
-   be delivered and accepted on its own? An item says what is wanted and
-   holds no design choice: if a statement depends on how the item is built,
-   it belongs to the plan.
-2. **Meaning.** For the next item: what will the change make true, which
-   decisions shape it, how will each done criterion be measured, and what
-   rigor does it need?
-3. **Tasks.** Which tasks deliver the meaning, with what proof, and which
-   worker does each?
-
-On re-entry: does a finding touch the approved meaning or the planned
-items? If so, revise them as a whole and stop for the owner once. If more
-than half of the approved meaning is replaced, hand over to a fresh context.
-If not, correct the tasks and go on.
-
-## Stops
-
-1. **Items.** Show the planned items as they will be recorded. Skipped when
-   the items are already approved and unchanged.
-2. **Meaning.** Show the Meaning part of the plan as it will be recorded.
-
-One stop, not two, when a single item delivers what is wanted and the change
-is simple: show the item and the meaning together.
-
-## Record
-
-- `capability.md`, the Planned part, and one entry in `approvals.md`,
-  committed when the items are approved.
-- `plan.md`: Meaning and Basis, committed on the change's own branch when
-  the meaning is approved; then Tasks. The command creates the branch.
-- The route is refused while any field is empty, any done criterion has no
-  measure, or any task has no proof or realizes no line of the meaning.
-
-## Routes
-
-- **plan written** → Plan review.
-- **items only** → stop after the items; the owner plans the next item
-  later.
-- **purpose must change** → Purpose.
-- **blocked** → the record cannot be completed; say what is missing.
+**Notes:**
+"revise" returns to the step that developed the text; it is not a route.
+The wanted items, their approval and the research are committed on the
+default branch; the plan and its ledger on the change's branch. When more
+than half of an approved meaning is replaced, hand planning to a fresh
+context.

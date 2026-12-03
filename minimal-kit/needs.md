@@ -1,10 +1,11 @@
 # Needs: what the cards ask of a command
 
-One row per input, check, write and git operation that a card, a record
-template or a rule asks a command to do. Step 5 of the plan matches each row
-against the old kit's machinery. A row says what is needed, not how.
+One row per input, write, check, git operation and dispatch that a card, a
+record template or a rule asks a command to do. Step 5 of the plan matches
+each row against the old kit's machinery. A row says what is needed, not
+how.
 
-Kinds: **input** (the command supplies it to the action), **write** (the
+Kinds: **input** (the command prints it for the action), **write** (the
 command writes it into a record), **check** (the command refuses the route
 until it holds), **git** (a branch, commit or merge), **dispatch** (the
 command starts another context).
@@ -13,112 +14,118 @@ command starts another context).
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| A1 | input | Print the action's card and its record template | constitution, "The action model" |
-| A2 | write | Record which inputs were supplied, and at which commit | constitution, "The action model"; clause 15 |
-| A3 | check | The record is complete before a route is taken | clause 16 |
-| A4 | check | No finding line is `open` | `rules/findings.md` |
-| A5 | git | Commit the record when the route is taken | clause 15; `rules/always.md` 2 |
-| A6 | input | Load `rules/always.md` in every session | constitution, "How guidance is delivered" |
+| A1 | input | Render the action's card, with the rules its steps `Ref` and the templates of its Records | the schema (`legacy/schema/action-schema.md` §1, §2) |
+| A2 | write | The header of each ledger entry | `records/header.md` |
+| A3 | check | Every record whose producing step ran is drafted, with no template heading left empty | every card, Records |
+| A4 | check | No finding line is `open`, unless the route is `findings` | `rules/findings.md` |
+| A5 | git | One commit per route, holding the action's records; nothing is committed before the route | the schema §1, "The one commit invariant" |
+| A6 | input | `rules/always.md` loaded in every session | `rules/always.md` |
+| A7 | check | The cards parse: step types, labels, `Produces`, `Decided by`, `Options` | the schema §9 |
+| A8 | check | A ledger entry already committed is not edited, except a bracketed status or a tick | `records/README.md` |
+| A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
 
-## Purpose
-
-| # | Kind | Need | Asked by |
-|---|---|---|---|
-| P1 | input | The owner's request, in their words | `cards/purpose.md`, Inputs |
-| P2 | input | Every existing capability record | `cards/purpose.md`, Inputs |
-| P3 | input | The repository's surface list | `cards/purpose.md`, Inputs |
-| P4 | input | The `open` follow-ups for this capability or for `new capability` | `cards/purpose.md`, Inputs |
-| P5 | write | The approvals entry's header: date, commit, what was approved | `records/approvals.md` |
-| P6 | check | No field of the Purpose part or the approvals entry is empty | `cards/purpose.md`, Record |
-| P7 | git | Commit the Purpose part and the approvals entry | `cards/purpose.md`, Record |
-
-## Planning
+## purpose
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| L1 | input | The capability record: Purpose, Delivered, Planned | `cards/planning.md`, Inputs |
-| L2 | input | The owner's request, in their words, when there is a new one | `cards/planning.md`, Inputs |
-| L3 | input | The repository's surface list | `cards/planning.md`, Inputs |
-| L4 | input | The `open` follow-ups for this capability | `cards/planning.md`, Inputs |
-| L5 | input | On re-entry: the plan as it stands and the findings addressed to it | `cards/planning.md`, Inputs |
-| L6 | write | The approvals entry's header for the planned items | `records/approvals.md` |
-| L7 | git | Commit the Planned part and the approvals entry to the default branch when the items are approved | `cards/planning.md`, Record |
-| L8 | git | Create the change's branch when the meaning is approved | `cards/planning.md`, Record |
-| L9 | git | Commit Meaning and Basis on that branch, then Tasks | `cards/planning.md`, Record |
-| L10 | write | The date and commit beside the owner's words in the Basis | `records/plan.md`, Basis |
-| L11 | check | No field of the plan is empty | `cards/planning.md`, Record |
-| L12 | check | Every done criterion of the planned item has a Measured by line | `cards/planning.md`, Record |
-| L13 | check | Every task has a proof and names a line of the Meaning that exists | `cards/planning.md`, Record |
-| L14 | write | Mark a follow-up `taken: <item>` when an approved item takes it up | `rules/follow-ups.md`, "At the target" |
+| P1 | input | The owner's request, in their words | `read-context` |
+| P2 | input | Every capability record | `read-context` |
+| P3 | input | The research entries with their summaries | `read-context` |
+| P4 | input | The `open` follow-ups for this capability or for `new capability`, with their notes | `read-context` |
+| P5 | git | Commit the Purpose part, the approval entry and any research entries on the default branch | card Notes |
 
-## Plan review
+## planning
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| R1 | input | At one commit: the Purpose, the planned item, and the plan's Meaning, Basis and Tasks | `cards/plan-review.md`, Inputs |
-| R2 | write | The commit reviewed, each input supplied, who reviewed (same context or independent, and the model) | `records/plan.md`, Plan review |
-| R3 | check | The Meaning is unchanged since its approval; write the result | `cards/plan-review.md`, Routes; `records/plan.md`, Plan review |
-| R4 | dispatch | An independent reviewer that gets R1 and nothing from the planner | `cards/plan-review.md`, Inputs |
-| R5 | check | The review is independent unless the Rigor line says the change is simple | `cards/plan-review.md`, Judgments |
-| R6 | check | Every question is answered | `cards/plan-review.md`, Record |
+| L1 | input | The capability record | `read-context` |
+| L2 | input | The owner's request, in their words, when there is a new one | `read-context` |
+| L3 | input | The research entries with their summaries | `read-context` |
+| L4 | input | The `open` follow-ups for this capability, with their notes | `read-context` |
+| L5 | input | On re-entry: the plan as it stands and the `open` findings in its ledger | `read-context` |
+| L6 | input | Which wanted items have every dependency delivered | `develop-meaning` |
+| L7 | check | Every `Depends on` names a wanted item that exists; no cycle | `records/capability.md`, Wanted |
+| L8 | git | Create the change's branch and worktree | `write-meaning` |
+| L9 | git | At the route: commit the Wanted part, its approval and the research on the default branch, then the plan and its ledger on the change's branch | card Notes |
+| L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
+| L11 | check | The Stakes line starts with `low` or `high`, and `high` has a reason | `rules/stakes.md` |
+| L12 | check | The "Delivered, before" lines are in the capability record as quoted | `records/plan.md`, Meaning |
+| L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
+| L14 | check | Every research entry number the plan cites exists | `records/plan.md`, Meaning |
+| L15 | write | A follow-up's bracket becomes `taken: <item>` when an approved item takes it up | `rules/follow-ups.md` |
 
-## Execute
-
-| # | Kind | Need | Asked by |
-|---|---|---|---|
-| E1 | input | The Tasks and, for each, the Meaning lines it realizes | `cards/execute.md`, Inputs |
-| E2 | dispatch | A worker, on the model the task names, that gets its own tasks (with E1) and nothing else | `cards/execute.md`, Inputs and Judgments |
-| E3 | write | The commit on each Evidence entry | `records/plan.md`, Evidence |
-| E4 | check | Every task has an Evidence entry with a proof observed | `cards/execute.md`, Record |
-| E5 | git | Commit each task's work and its entry on the change's branch | `records/plan.md`, Evidence |
-
-## Change review
-
-| # | Kind | Need | Asked by |
-|---|---|---|---|
-| C1 | input | The plan, the diff from the branch's start and the Evidence entries | `cards/change-review.md`, Inputs |
-| C2 | write | Every changed file with the task that names it, or "no task" | `cards/change-review.md`, Inputs; `records/plan.md`, Change review |
-| C3 | write | The commits reviewed and who reviewed | `records/plan.md`, Change review |
-| C4 | dispatch | An independent reviewer that gets C1 and C2 and nothing from the planner or executor | `cards/change-review.md`, Inputs |
-| C5 | check | The review is independent when the Rigor line says complex or high-stakes | `cards/change-review.md`, Judgments |
-| C6 | check | Every task and every done criterion has an answer, and every "no task" file is explained | `cards/change-review.md`, Record |
-| C7 | check | Each Evidence entry's commit exists on the branch | `cards/change-review.md`, Routes (blocked) |
-
-## Completion
+## plan-review
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| M1 | input | The done criteria, the Measured by lines, the Evidence and both reviews | `cards/completion.md`, Inputs |
-| M2 | input | The follow-ups this change raised | `cards/completion.md`, Inputs |
-| M3 | check | Every done criterion has evidence | `cards/completion.md`, Routes (blocked) |
-| M4 | check | No follow-up this change raised is still `offered` | `rules/follow-ups.md`, "The owner decides, once" |
-| M5 | git | On the owner's yes: merge the change's branch into the default branch | `cards/completion.md`, Record; clause 17 |
-| M6 | write | Add the Meaning's text to Delivered and remove the item from Planned | `cards/completion.md`, Record; clause 18 |
-| M7 | write | The Integrated line | `records/plan.md`, Completion |
-| M8 | input | The next planned item, if one remains | `cards/completion.md`, Routes |
+| R1 | input | At the plan's commit: the Purpose, the wanted item, the research entries the plan cites, the Meaning and the Tasks | `read-plan` |
+| R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger/plan-review.md` |
+| R3 | check | The Meaning is unchanged since its approval entry; write the result | `read-plan` |
+| R4 | dispatch | When the stakes are high: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/stakes.md`; card Notes |
+| R5 | check | When the stakes are high, the entry's reviewer is `independent` | `rules/stakes.md` |
+
+## execute
+
+| # | Kind | Need | Asked by |
+|---|---|---|---|
+| E1 | input | The Tasks and, for each, the Meaning lines it realizes | `read-tasks` |
+| E2 | dispatch | An executor in a fresh context for the whole action, when the planner hands it over | card Notes |
+| E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else | `hand-tasks` |
+| E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger/evidence.md` |
+| E5 | check | Every task has an evidence entry with a proof observed | card Records |
+| E6 | input | The model and reasoning level for each role | `config/model-roles.yaml` |
+
+## delivery-review
+
+| # | Kind | Need | Asked by |
+|---|---|---|---|
+| D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
+| D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
+| D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger/delivery-review.md` |
+| D4 | dispatch | When the stakes are high: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/stakes.md`; card Notes |
+| D5 | check | When the stakes are high, the entry's reviewer is `independent` | `rules/stakes.md` |
+| D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
+
+## completion
+
+| # | Kind | Need | Asked by |
+|---|---|---|---|
+| C1 | input | The done criteria, the Measured by lines, the evidence and both reviews | `read-evidence` |
+| C2 | input | The follow-ups this change raised | `read-evidence` |
+| C3 | check | The Delivered part on the default branch still reads as the plan's "before" | `read-evidence` |
+| C4 | check | Every done criterion has evidence, and both reviews passed | `read-evidence` |
+| C5 | check | No follow-up this change raised is still `offered` | `rules/follow-ups.md` |
+| C6 | check | After `apply-delivered`, the Delivered part reads as the plan's "after", and the item is gone from Wanted | `apply-delivered` |
+| C7 | git | On the route `accepted`: merge the change's branch into the default branch | card Notes |
+| C8 | write | The Integrated section of the completion entry | `records/plan-ledger/completion.md` |
+| C9 | input | The wanted items whose dependencies are now delivered | card Notes |
+
+## worker
+
+| # | Kind | Need | Asked by |
+|---|---|---|---|
+| W1 | input | The packet: the unit, its template, the rules it needs | `read-packet` |
+| W2 | write | Take the returned drafts into the calling action's working tree; the worker commits nothing | card Notes |
 
 ## Follow-ups
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| F1 | write | Add a follow-up line with its date and commit, so that Planning for its target sees it whatever branch raised it | `rules/follow-ups.md`; `records/follow-ups.md` |
+| F1 | write | Add a follow-up line, and its note, on the default branch whatever branch raised it | `rules/follow-ups.md` |
 | F2 | write | Change a line's bracket: `open`, `dropped` with the owner's words, `taken` | `rules/follow-ups.md` |
-| F3 | input | List the lines by target and status, and by the plan that raised them | P4, L4, M2 |
+| F3 | input | List the lines by target and status, and by the plan that raised them | P4, L4, C2 |
 
-## Asked for, but not yet possible
+## Not yet settled
 
-These rows need something the draft does not define yet.
-
-| Need | What is missing |
+| Need | What is open |
 |---|---|
-| P3, L3 | The repository surface list does not exist. Someone must say what a surface is and where the list is kept. |
-| R5, C5 | The Rigor line is free text. A command can check it only if the line starts with one fixed word: `simple`, `complex` or `high-stakes`. |
-| P7 | The cards do not say which branch the Purpose is committed to. The default branch is assumed, as for planned items. |
-| every row | Where a project keeps its records (the folder for capability records, plans and the follow-up list) is not decided. |
+| every row | The folder a project keeps its records in. The branch is settled (`records/README.md`); the path is not. |
+| P5, L9, F1, C7 | Writing to the default branch while a change's branch is checked out, and what happens when the default branch is protected. Step 3 reports how the old kit wrote to its `ideas` branch. |
+| A1, A7 | Which parts of the old schema the parser insists on that these cards leave out: the facts catalogue, the rule `Applies` field, the record catalogue. Step 3 reports it. |
+| E6 | How difficulty should change the model. An open research question; the roles file is the interim answer. |
 
 ## Clauses no command is asked to serve
 
-- Clause 19 (no credentials, personal data or raw transcripts in records):
-  no card asks for a check.
+- Clause 19 (no credentials, personal data or raw transcripts in records).
 - Clause 14, "more than half of an approved meaning is replaced": left to
-  the planner's judgment; no command measures it.
+  the planner's judgment.

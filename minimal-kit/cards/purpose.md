@@ -1,40 +1,68 @@
-# Purpose
+## purpose · Define what a capability is for
 
-Define what a capability is for. Entered when a request belongs to no
-existing capability, or when the owner wants to change a capability's
-purpose. Serves clauses 2, 6, 7 and 21.
+**Purpose:**
+Define, with the owner, why a capability exists, what it covers and what
+success means for it. Entered when a request belongs to no existing
+capability, or when the owner wants to change a capability's purpose.
 
-## Inputs
+**Context:**
+same
 
-The command supplies:
+**Profile:**
+planner
 
-- the owner's request, in their words;
-- every existing capability record;
-- the repository's surface list, for the scan;
-- the open follow-ups that name no capability or name this one.
+**Procedure:**
+1. observe `read-context` · Read what the command printed: the owner's
+   request in their words, every capability record, the list of research
+   entries with their summaries, and the open follow-ups for this capability
+   or for `new capability`. Read the research entries the summaries show to
+   be relevant.
+2. judge `covered-already` · Does an existing capability cover the request?
+   - Options: not covered / covered by another capability / changes this capability's purpose
+3. judge `plan-research` · Write the questions the purpose depends on, as the
+   question template asks.
+   - Ref: rules `research`
+   - Produces: `research` › question
+4. delegate `conduct-research` · Have each question answered.
+   - Invokes: worker
+   - Passes: the questions, each with its decision, budget and stop condition
+   - Expects: `research` › report
+   - Then: `develop-purpose`
+5. judge `develop-purpose` · Fill the Purpose part of the capability record
+   with the owner; the template's fields are the judgments.
+   - Ref: rules `research`
+   - Produces: `capability` › purpose
+6. judge `approve-purpose` · Approve the purpose?
+   - Options: approve / revise / withdraw
+   - Stop: always
+   - Ask: approve the Purpose part exactly as it will be recorded. Ask once,
+     together with any follow-ups to confirm.
+7. act `write-purpose` · Write the Purpose part exactly as approved, and the
+   approval entry.
+   - Mutates: the capability record's Purpose part
+   - Produces: `capability` › purpose; `capability-ledger` › approval
 
-## Judgments
+**Records:**
+- `research` › question — `plan-research` · when: the purpose depends on something not yet known
+- `research` › report — `conduct-research` · when: a question was asked
+- `capability` › purpose — `develop-purpose`, `write-purpose`
+- `capability-ledger` › approval — `write-purpose`
 
-1. Does an existing capability cover this request? If so, route to Planning
-   for that capability and write nothing here.
-2. What is the capability, why does it exist, who uses it and for what?
-3. What does it cover and leave out, so that no change will belong to two
-   capabilities?
-4. How will the owner know it is succeeding?
+**Routes:**
+- **approved** → planning
+  - Kind: next
+  - Decided by:
+    - `approve-purpose` → approve
+    - `write-purpose`
+- **belongs elsewhere** → planning
+  - Kind: re-route
+  - Decided by:
+    - `covered-already` → covered by another capability
+- **withdrawn** → withdrawn
+  - Kind: end
+  - Decided by:
+    - `approve-purpose` → withdraw
 
-## Stop
-
-Show the owner the Purpose part exactly as it will be recorded. Ask once.
-
-## Record
-
-- `capability.md`, the Purpose part.
-- One entry in `approvals.md`. The route is refused while any field is
-  empty.
-
-## Routes
-
-- **approved** → Planning.
-- **belongs elsewhere** → Planning for the capability that covers it.
-- **withdrawn** → nothing is recorded.
-- **blocked** → the record cannot be completed; say what is missing.
+**Notes:**
+"revise" at `approve-purpose` returns to `develop-purpose`; it is not a
+route. All commits land on the default branch.

@@ -23,21 +23,25 @@ Steps 3 and 4 can run while step 2 is being finished.
 
 ### 2. Finish the framework draft
 
-Done so far: the constitution (draft 9, not yet approved as final), the six
-cards, the three record templates and the findings rule.
-
-Also drafted, not yet approved: the always-on rules (`rules/always.md`),
-the follow-up rule and its record (`rules/follow-ups.md`,
-`records/follow-ups.md`) and `needs.md`.
+Drafted, none of it approved as final: the constitution (draft 9), seven
+cards in the old kit's action schema, the record templates (artifacts and
+ledgers), five rules, `needs.md`, `trace.md` and the interim model roles.
 
 Still to do:
 
-- the owner reads the cards in full, starting with `cards/planning.md` and
-  `records/plan.md`;
-- the owner settles the four points in `needs.md`, "Asked for, but not yet
-  possible".
+- the owner reads the cards and templates, starting with
+  `cards/planning.md` and `records/plan.md`;
+- the owner decides the proposed constitution wording
+  (`constitution-changes.md`);
+- research, to be logged as the kit's first research questions: which
+  categories should drive model choice for each phase and task, and whether
+  they are the ones that drive review isolation.
 
 ### 3. Inventory the machinery
+
+The inventory must also answer the open rows of `needs.md`, "Not yet
+settled": what the old parser requires of a card, and how the old kit wrote
+to another branch.
 
 One row per command, library module, template, config file and test under
 `legacy/` and `tests/`: what it does; what it reads and writes; what it is
@@ -84,36 +88,39 @@ kit, and what happens to their OpenSpec records.
 ## Decisions made
 
 - No OpenSpec formats: the kit uses its own record templates.
-- Two records: the capability record (Purpose, Delivered, Planned) with its
-  approvals log, and the plan (one per change).
-- No "sequence" and no "intent" as terms: a capability has planned items.
+- The cards keep the old kit's action schema (`legacy/schema/action-schema.md`):
+  typed steps, records, routes, one commit per route. Its facts catalogue,
+  fetched rules and provenance fields are left out until proven needed.
+- Records are artifacts (capability, plan) or append-only ledgers
+  (capability ledger, research, plan ledger, follow-ups).
+- Words: a **wanted item** (what the owner wants; default branch), a
+  **plan** (how; the change's branch), a **change** (the work). No
+  "sequence", "intent" or "planned item".
+- Wanted items carry their dependencies and have no other order.
+- Research is one growing record per capability, questions and reports, as
+  in the old kit. The agent chooses what to read from the entries' summary
+  lines. A report lists the related repository surfaces; no surface list is
+  supplied.
+- Stakes (low or high) decide review isolation, for now. Model choice by
+  difficulty is postponed; `config/model-roles.yaml` sets a model per role.
+- A plan's meaning shows the Delivered part before and after; Completion
+  applies exactly that.
+- A card's judgments live in its record templates. Cards and rules cite no
+  clauses; `trace.md` holds the trace.
 - Disposition is a rule (`rules/findings.md`), not an action.
-- Planned items are committed to the default branch when approved. A change
-  gets its branch when the meaning of its plan is approved.
-
-- The Purpose is committed to the default branch, as planned items are.
+- The purpose, the wanted items, research and follow-ups are committed to
+  the default branch. A change gets its branch when the meaning of its plan
+  is approved.
 - Direct work: the owner's words go in the commit message; no other record.
 - Clauses 19 and 14 ("more than half") get no command check.
-- Cards do not cite clauses; the trace from clause to card lives elsewhere.
-- A card's judgments live in its record template, not on the card.
-- There is no supplied "surface list": the relevant surfaces are a product
-  of research, written up as a report, and the plan review checks them.
-
-## Owner feedback awaiting a proposal (second read of step 2)
-
-Follow-up context and evidence; dependencies between planned items instead
-of a fixed order; a research record and a rule for research scope; one
-simple set of rigor categories for model choice and review isolation; where
-records live (default branch assumed, feasibility to check); "change" versus
-"plan" wording; fewest items possible; meaning records versus an append-only
-ledger; delegating the executor; before-and-after text for the Delivered
-part, applied by Completion.
 
 ## Open questions
 
 - How deeply `legacy/bin/` depends on OpenSpec, the ideas branch and the old
   action names (step 3 answers this).
-- The repository surface list that proves a scan does not exist yet.
+- The folder a project keeps its records in, and writing to a protected
+  default branch.
+- How difficulty should drive model choice (research first).
 - Whether to keep the word "idea" anywhere, and the kit's name without
   OpenSpec.
 - What to do with the carried-over `docs/`, `tests/`, `scripts/`,

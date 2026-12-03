@@ -1,35 +1,50 @@
-# Completion
+## completion · Accept and integrate the change
 
-Have the owner accept the change, then integrate it. Serves clauses 2, 4,
-17, 18 and 23.
+**Purpose:**
+Have the owner accept the change against the wanted item's done criteria,
+then apply the plan's change to the Delivered part and integrate the branch.
 
-## Inputs
+**Context:**
+same
 
-The command supplies: the planned item's done criteria, the plan's
-Measured by lines, the Evidence, both reviews and the follow-ups this
-change raised.
+**Profile:**
+planner
 
-## Judgments
+**Procedure:**
+1. observe `read-evidence` · Read what the command printed: the wanted
+   item's done criteria, the plan's Measured by lines, the evidence, both
+   reviews, the follow-ups this change raised, and whether the Delivered
+   part still reads as the plan's "before".
+   - Blocked if: a done criterion has no evidence, a finding is open, or the Delivered part has changed since the meaning was approved
+2. judge `accept` · Does the owner accept the change?
+   - Options: accepted / not accepted
+   - Stop: always
+   - Ask: show each done criterion with its evidence, what only the owner
+     can observe, the Delivered text before and after, and any follow-ups
+     to confirm. Ask once.
+   - Ref: rules `follow-ups`
+3. act `apply-delivered` · Apply the plan's Delivered change exactly as
+   approved, and remove the item from the Wanted part.
+   - Mutates: the capability record's Delivered and Wanted parts
+   - Produces: `plan-ledger` › completion; `capability` › delivered
 
-1. Is each done criterion shown by evidence the owner can observe? Which
-   can only the owner observe?
-2. Is anything still open: a finding, a waiver to ask for, a follow-up not
-   yet offered?
+**Records:**
+- `plan-ledger` › completion — `accept`, `apply-delivered`
+- `capability` › delivered — `apply-delivered` · when: the owner accepted
 
-## Stop
+**Routes:**
+- **accepted** → integrated
+  - Kind: end
+  - Decided by:
+    - `accept` → accepted
+    - `apply-delivered`
+- **not accepted** → planning
+  - Kind: next
+  - Decided by:
+    - `accept` → not accepted
 
-Show the owner each done criterion with its evidence, what they need to
-observe themselves, and the text that will be added to the capability's
-Delivered part. Ask once.
-
-## Record
-
-`plan.md`, the Completion section. On the owner's yes the command merges
-the branch, adds the text to Delivered, removes the item from Planned and
-writes the Integrated line.
-
-## Routes
-
-- **accepted** → integrated. If items remain in Planned, say which is next.
-- **not accepted** → the owner's reasons become findings.
-- **blocked** → the merge fails or a criterion has no evidence.
+**Notes:**
+The route command of `accepted` merges the change's branch into the default
+branch and writes the merge commit into the completion entry. It then names
+the wanted items whose dependencies are now delivered. On "not accepted",
+the owner's reasons are written as findings.

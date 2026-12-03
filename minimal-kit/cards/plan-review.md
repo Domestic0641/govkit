@@ -1,32 +1,65 @@
-# Plan review
+## plan-review · Review the plan
 
-Check the plan before anything is built. Serves clauses 10, 11 and 13.
+**Purpose:**
+Check the whole plan before anything is built: the purpose, the wanted
+item, the research, the meaning and the tasks, read together.
 
-## Inputs
+**Context:**
+same
 
-The command supplies, at one commit: the capability's Purpose, the planned
-item, and the plan's Meaning, Basis and Tasks. An independent reviewer gets
-these and nothing from the planner.
+**Profile:**
+planner
 
-## Judgments
+**Isolation:**
+by stakes
 
-The questions in the Plan review section of `plan.md`, each answered from
-the inputs read together. On re-entry after a correction, review the changed
-parts and what depends on them.
+**Procedure:**
+1. observe `read-plan` · Read, at the plan's commit: the capability's
+   Purpose, the wanted item, the research entries the plan cites, and the
+   plan's Meaning and Tasks. The command says whether the Meaning is
+   unchanged since its approval. On re-entry after a correction, review the
+   changed parts and what depends on them.
+   - Produces: `plan-ledger` › plan-review
+   - Blocked if: an input is missing, or the Meaning has changed since its approval
+2. review `research-covers` · The research covers every repository surface
+   the meaning touches, checked against the repository itself and not only
+   against the report.
+   - Of: `read-plan`
+   - Against: `research` › report; `plan` › meaning
+   - Ref: rules `research`
+   - Produces: `plan-ledger` › plan-review
+3. review `meaning-sound` · The meaning delivers the wanted item, serves the
+   purpose and is the least that is sufficient; no fewer items would do.
+   - Of: `read-plan`
+   - Against: `capability` › purpose; `capability` › wanted; `plan` › meaning
+   - Produces: `plan-ledger` › plan-review
+4. review `tasks-faithful` · The tasks carry the whole meaning and nothing
+   else, each proof would show what it claims, and a cheap executor can
+   follow each task from the repository alone.
+   - Of: `read-plan`
+   - Against: `plan` › meaning; `plan` › tasks
+   - Produces: `plan-ledger` › plan-review
+5. review `stakes-right` · The stakes are right for what a mistake would
+   cost.
+   - Of: `read-plan`
+   - Against: `plan` › meaning
+   - Ref: rules `stakes`
+   - Produces: `plan-ledger` › plan-review
 
-Independent unless the plan's rigor says the change is simple.
+**Records:**
+- `plan-ledger` › plan-review — `read-plan`, `research-covers`, `meaning-sound`, `tasks-faithful`, `stakes-right`
 
-## Stop
+**Routes:**
+- **passed** → execute
+  - Kind: next
+  - Decided by:
+    - `stakes-right`
+- **findings** → planning
+  - Kind: next
+  - Decided by:
+    - `stakes-right`
 
-None.
-
-## Record
-
-`plan.md`, the Plan review section. The route is refused while a question
-is unanswered or a finding is `open`.
-
-## Routes
-
-- **passed** → Execute.
-- **findings** → Planning, settled as `rules/findings.md` says.
-- **blocked** → an input is missing or the Meaning changed since approval.
+**Notes:**
+The template holds the questions each review step answers. When the stakes
+rule says the review is independent, the review steps run in a worker that
+gets the inputs of `read-plan` and nothing from the planner.

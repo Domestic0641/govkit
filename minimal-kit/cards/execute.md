@@ -1,36 +1,45 @@
-# Execute
+## execute · Deliver the tasks
 
-Deliver the tasks. Serves clauses 14 to 16.
+**Purpose:**
+Deliver the plan's tasks, each with its proof observed.
 
-## Inputs
+**Context:**
+either
 
-The command supplies the plan's Tasks and, for each task, the lines of the
-Meaning it realizes. A worker gets its own tasks and nothing else from the
-planner's context.
+**Profile:**
+executor
 
-## Judgments
+**Procedure:**
+1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
+   lines of the Meaning it realizes.
+   - Blocked if: a task cannot be done as written
+2. delegate `hand-tasks` · Hand the tasks on, singly or in groups, or do
+   them here when they are very small.
+   - Invokes: worker
+   - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
+   - Expects: `plan-ledger` › evidence; finding lines; follow-up lines
+   - Then: `assess-returns`
+3. judge `assess-returns` · For each returned entry: was the proof observed,
+   and does the result match the task? Correct inside the task; return
+   everything else as a finding or a follow-up.
+   - Ref: rules `findings`, `follow-ups`
+   - Produces: `plan-ledger` › evidence
 
-For each task: make the change, run the proof, compare the result with the
-one expected. A failed proof is retried only with a correction for a known
-cause; the proof itself is never changed to pass. Anything outside the task
-is returned as a finding, not fixed.
+**Records:**
+- `plan-ledger` › evidence — `hand-tasks`, `assess-returns`
 
-A separate context on the cheapest capable worker, as each task names.
-The planner's context only for a very small change or one or two small
-edits after a review.
+**Routes:**
+- **delivered** → delivery-review
+  - Kind: next
+  - Decided by:
+    - `assess-returns`
+- **findings** → planning
+  - Kind: next
+  - Decided by:
+    - `assess-returns`
 
-## Stop
-
-None.
-
-## Record
-
-`plan.md`, one Evidence entry per task. A worker returns its entries and
-findings, not its working detail. The route is refused while a task has no
-entry or no observed proof.
-
-## Routes
-
-- **delivered** → Change review.
-- **findings** → the planner, settled as `rules/findings.md` says.
-- **blocked** → a task cannot be done as written; say which and why.
+**Notes:**
+The planner may run this action here or hand it whole to an executor in a
+fresh context, which returns the evidence entries and findings and none of
+its working detail. A failed proof is retried only with a correction for a
+known cause; the proof itself is never changed to pass.

@@ -31,10 +31,15 @@ developed directly, without the kit governing it.
 
 - `minimal-kit/constitution.md`: what the kit must guarantee.
 - `minimal-kit/cards/`: the six actions (purpose, planning, plan review,
-  execute, change review, completion).
+  execute, delivery review, completion) and the worker, in the old kit's
+  action schema.
 - `minimal-kit/records/`: the record templates. They name each action's
-  judgments and proofs.
+  judgments and proofs. `records/README.md` says which are artifacts and
+  which are ledgers.
 - `minimal-kit/rules/`: rules shared by several actions.
+- `minimal-kit/needs.md`, `trace.md`, `constitution-changes.md`: what the
+  cards ask of commands, which clause each part serves, and wording
+  proposed to the owner.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and
   `legacy/bin/` its commands.
 - `docs/`, `tests/`, `scripts/`, `.agents/skills/`, `.github/`: carried over

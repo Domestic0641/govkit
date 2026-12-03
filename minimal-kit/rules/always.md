@@ -1,7 +1,6 @@
 # Always-on rules
 
-Loaded in every session, inside an action or not. Serves clauses 1, 15, 23
-and 24.
+Loaded in every session, inside an action or not.
 
 ## 1. Only the owner decides
 
@@ -27,7 +26,7 @@ and 24.
 
 - A bug or an improvement you notice that belongs to other work never joins
   what you are doing.
-- Write it down and offer it to the owner, as `rules/follow-ups.md` says.
+- Write it down and offer it to the owner, as the `follow-ups` rule says.
   Then carry on.
 
 ## 4. When the kit applies
@@ -35,8 +34,8 @@ and 24.
 - Before you write anything, ask: does this change protected meaning, that
   is, the requirements, behaviour, architecture, policies or workflow rules
   that govern what the project does?
-- **Yes:** it goes through the actions. Start with Planning for the
-  capability that covers it, or Purpose when none does.
+- **Yes:** it goes through the actions. Start with `planning` for the
+  capability that covers it, or `purpose` when none does.
 - **Yes, but the owner says to do it directly:** that holds for the scope
   the owner names and nothing beyond it. Quote their words in the commit
   message.

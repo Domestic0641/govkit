@@ -1,0 +1,55 @@
+## delivery-review · Review the delivery
+
+**Purpose:**
+Check what was built against the plan and the evidence, task by task.
+
+**Context:**
+same
+
+**Profile:**
+planner
+
+**Isolation:**
+by stakes
+
+**Procedure:**
+1. observe `read-delivery` · Read the plan, the diff from the branch's
+   start, the evidence entries, and the command's list of every changed file
+   with the task that names it. On re-entry after a correction, review the
+   corrected parts and what depends on them.
+   - Produces: `plan-ledger` › delivery-review
+   - Blocked if: an evidence entry is missing or its commit is not on the branch
+2. review `tasks-delivered` · Each task's delivery matches the task, and its
+   proof was observed and shows what the task claims.
+   - Of: `read-delivery`
+   - Against: `plan` › tasks; `plan-ledger` › evidence
+   - Produces: `plan-ledger` › delivery-review
+3. review `nothing-unplanned` · Every changed file that no task names is
+   explained.
+   - Of: `read-delivery`
+   - Against: `plan` › tasks
+   - Produces: `plan-ledger` › delivery-review
+4. review `criteria-shown` · Each done criterion of the wanted item is shown
+   by evidence, and the Delivered text the plan proposes is true of what was
+   built.
+   - Of: `read-delivery`
+   - Against: `capability` › wanted; `plan` › meaning; `plan-ledger` › evidence
+   - Produces: `plan-ledger` › delivery-review
+
+**Records:**
+- `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, `criteria-shown`
+
+**Routes:**
+- **passed** → completion
+  - Kind: next
+  - Decided by:
+    - `criteria-shown`
+- **findings** → planning
+  - Kind: next
+  - Decided by:
+    - `criteria-shown`
+
+**Notes:**
+When the stakes rule says the review is independent, the review steps run
+in a worker that gets the inputs of `read-delivery` and nothing from the
+planner or the executor.
