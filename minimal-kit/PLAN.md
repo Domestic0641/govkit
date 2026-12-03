@@ -13,7 +13,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
-| 7 | Build one thin path end to end | planner and workers | started: 7a and 7b done |
+| 7 | Build one thin path end to end | planner and workers | started: 7a to 7c done |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -85,8 +85,8 @@ test beside it (`tests/minimal/`).
 |---|---|---|
 | 7a | The loader and the schema checks: the kit's files load as one document and pass (`bin/lib/framework.mjs`, `bin/check-cards.mjs`) | done |
 | 7b | Render a card with its rules, templates and standards (`bin/lib/render.mjs`, `bin/render.mjs`; built by Sonnet 5.5 medium, reviewed in context) | done |
-| 7c | Records: write an entry with its header, list entries by summary, refuse an edit to a committed entry; the records branch (`records.mjs`, `git-store.mjs`, `route.mjs`) | next |
-| 7d | The action command: start (admission, inputs, card), route (record checks, one commit); "what is next" | |
+| 7c | Records and the records branch: paths, the guarded commit without a checkout, entries (write, list, validate, append-only), a read-only `record` command (`bin/lib/paths.mjs`, `git-store.mjs`, `records.mjs`, `store.mjs`, `bin/record.mjs`; built by Sonnet 5.5 medium; independent review on Opus 5.5 medium raised seven findings, all accepted and corrected; corrections reviewed in context) | done |
+| 7d | The action command: start (admission, inputs, card), route (record checks, one commit); "what is next" | next |
 | 7e | Planning's own checks and inputs: dependencies, Delivered changes, overlaps, research flags; the change's branch and worktree | |
 | 7f | Sessions and dispatch: a worker for research, tasks and independent reviews; the model check | |
 | 7g | Completion: apply the Delivered changes, the project's check, the merge, cleanup | |
@@ -99,6 +99,16 @@ independent review on Opus 5.5 medium; 7e Sonnet 5.5 medium; 7f and 7g
 Opus 5.5 medium, independent review on Fable 5.2 medium; 7h Haiku 5.5
 medium, as a first test of a light worker; 7i on the roles file's
 defaults.
+
+Provisional names, one constant each in `bin/lib/paths.mjs`: the branch
+`records`; on it `capabilities/<name>/` (capability.md, ledger.md,
+research.md) and `follow-ups/<id>.md`; on the default branch
+`capabilities/<name>.md` (Delivered) and `plans/<name>/`; change branches
+`change/<name>`.
+
+Left from 7c for 7d to decide: where drafts for the records branch are
+written before a route commits them; `validateEntry` accepts the header
+keys `capability` and `plan` on any record.
 
 To watch: a rendered card's size. The planning card is 19.5 KB and the
 worker card 12 KB, because the worker card shows all four templates; the
