@@ -1423,3 +1423,69 @@ of: entries 17, 20
 
 ## Limitations
 design.md decision 2's "Coverage" bullet says "in a study of 4,882 agent pull requests in Python, 64.8% changed lines that no test executed"; precisely, 64.8% of the study's 4,350 Python pull requests (of 4,882) had no changed line executed by an existing test. The wording predates the correction and does not change the decision; it is shown to the owner at the hold.
+
+---
+
+# 23 · review · review.planning / pending
+
+entry: 23
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: plan passed
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: entry 22 and the plan at 6dd07a2ae, unchanged since; the owner's reply to the held stop
+purpose: Record the owner's approval of the exact text, the six card-weight raises and the live check, and start execution
+authority: Appprve (the owner's reply to the held stop of entry 22, which asked approval of the exact rule, template and card text, the six remeasured card-weight raises, and yes to the live check: two sessions on claude-bridge/claude-sonnet-5-5 medium within $5 in total)
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: plan unchanged since entry 22 passed; owner approved the exact text, the six raises and the $5 two-session Sonnet live check; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entry 22
+
+## Coverage and rigor
+Bounded: the plan commit 6dd07a2ae is unchanged since entry 22 passed it, so no check is repeated (routing.entry-action, "Direction that is also an approval"); the recorded results of entry 22 stand. Focused, as in entry 22.
+reviewed commit: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+baseline: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+
+## Isolation
+none: in context, by the presiding planner; this entry records the owner's start of a held plan and repeats no review step.
+
+## Lines
+
+### objective-sound · the objective
+of: entry 22
+- **Result**: pass at 6dd07a2ae, against entry 22 (unchanged).
+
+### research-settled · the research
+of: entry 22
+- **Result**: pass at 6dd07a2ae, against entry 22 (unchanged).
+
+### solution-follows · the proposal and design
+of: entry 22
+- **Result**: pass at 6dd07a2ae, against entry 22 (unchanged; proposal and design unchanged since bc55d3f7e).
+
+### done-items-reached · proof
+of: entry 22
+- **Result**: pass at 6dd07a2ae, against entry 22 (unchanged).
+
+### plan-faithful · the specs, tasks and drafts
+of: entry 22
+- **Result**: pass at 6dd07a2ae, against entry 22 (unchanged). (j): the owner's words at this start add no execution direction beyond what design.md's Execution direction and task 3.1 already hold (the exact text approved before execution; the live check's yes given at that time); the planner checking its own plan.
+
+### envelope-and-sequence · effects and the item
+of: entry 22
+- **Result**: pass at 6dd07a2ae: the live check's yes is now given at the time with the exact text, as task 3.1 requires: two sessions on claude-bridge/claude-sonnet-5-5 (medium), within $5 in total; no other effect.
+
+### execute-now-or-hold · execute now
+of: entries 20, 22
+- **Result**: execute now: the meaning approved at bc55d3f7e, and the hold of entry 22 waited only for the owner's approval of the exact text, the raises and the live check, which the owner gave ("Appprve"). The change is not simple (its first plan review was isolated), so execution runs apart in an executor session.
+
+## Limitations
+The 64.8% wording in design.md's Coverage bullet stays as written, as recommended at the stop and approved with it.
