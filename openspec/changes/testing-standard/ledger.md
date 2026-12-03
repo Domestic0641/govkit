@@ -2623,3 +2623,74 @@ of: disposition 8; disposition 34
 ### meaning-still-holds · the approved meaning
 of: change › proposal; change › design
 - **Result**: pass at 1de0268a8, against the proposal and design at bc55d3f7e: the split adds no behaviour and the specification impact is unchanged. Yes.
+
+---
+
+# 47 · review · review.planning / pending
+
+entry: 47
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: plan passed
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the chain at plan commit 56bb44e03; disposition 45; change.write review 46
+purpose: review the bounded plan correction for blocker 44 point 1 before execution
+authority: execution approved at entry 23 ("Appprve"); meaning approved at bc55d3f7e
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: corrected plan passes at bounded coverage: two requirements split under 500 characters with meaning kept; task 6.1 proves the strict rehearsal; execute now, apart
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entry 46; change › specs; change › tasks
+
+## Coverage and rigor
+Bounded, set by disposition 45: only the delta spec's two split requirements, the Specification result line and task 6.1 changed; proposal and design are unchanged since bc55d3f7e (chain: changed since approval false). Verification: a meaning-preserving split of existing sentences, directly provable by the strict archive rehearsal; low risk, fully reversible. Only the checks the correction touched are repeated.
+reviewed commit: 56bb44e0307c7dd59283747f6946dbc06c4a2bb5
+baseline: 56bb44e0307c7dd59283747f6946dbc06c4a2bb5
+
+## Isolation
+none: a correction round, reviewed in context (rule review.isolation). The presiding session did not execute the delivery under review; this is the planner checking its own plan.
+
+## Lines
+
+### read-plan · the chain at the plan commit
+of: entry 46
+- **Result**: pass at 56bb44e03, against disposition 45: readiness trailer ready, openspec 1.14.1, 1 delta file rehearsed; no open lines routed here.
+
+### objective-sound · unchanged
+of: idea › intent
+- **Result**: pass at 56bb44e03, against the intent: the correction touches no objective, done item or overlap.
+
+### research-settled · unchanged
+of: research › report
+- **Result**: pass at 56bb44e03, against the research: no decision rests on new evidence.
+
+### solution-follows · proposal and design unchanged
+of: change › proposal; change › design
+- **Result**: pass at 56bb44e03, against the proposal and design at bc55d3f7e: unchanged since approval.
+
+### done-items-reached · task 6.1's proof
+of: change › tasks
+- **Step and product**: done-items-reached, task 6.1 at 56bb44e03.
+- **Reference**: disposition 45's proof; done item 1.
+- **Result**: pass. Task 6.1 names the strict rehearsal against the default and `openspec validate --strict` with the expected result (no `specs-invalid`, no warning for test-suite-contract). The planner's own rehearsal with `--json` against 36e2b13e0 returned `specs-invalid` with two "very long" warnings before the split and `passed` after it, so the proof discriminates. Done item 1's proof is otherwise unchanged.
+
+### plan-faithful · the split requirements and the result line
+of: change › specs; change › tasks
+- **Step and product**: plan-faithful, the delta spec and tasks.md at 56bb44e03.
+- **Reference**: the delta at 1de0268a8; the accepted spec at 36e2b13e0; the design's specification impact.
+- **Result**: pass. Every SHALL sentence is kept word for word, only moved into the two added requirements; the modified requirements keep every scenario; the added scenarios restate only their requirement's SHALLs. The Specification result line names thirteen added requirements and the reason. (j): no new owner direction; the Execution direction section is unchanged; this is the planner checking its own plan. (k): task 6.1 adds or changes no test.
+
+### envelope-and-sequence · within the envelope
+of: change › design; change › tasks
+- **Result**: pass at 56bb44e03, against the design's effect envelope: task 6.1 runs two local read-only checks; the change still fits sequence item 1.
+
+### execute-now-or-hold · execute now
+of: entry 23
+- **Result**: execute now. The owner approved the meaning at bc55d3f7e and execution at entry 23; this fidelity correction stays inside that meaning, so the approval persists. Apart: this change had isolated reviews, so it is not simple and execution runs in a session of its own.
