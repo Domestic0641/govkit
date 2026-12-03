@@ -1,11 +1,11 @@
-# Test rules, test groups and the test-suite contract
+# Test rules, test groups and the testing standard
 
 Use this guide when you propose, change, review or retire tests in the
 OpenSpec Governance Kit's source repository. It has three parts:
 
-- the [test-suite contract](#test-suite-contract): which limits a project
-  declares for its tests. It is guidance for any project; this repository is
-  one example of it.
+- the [testing standard](#testing-standard): this repository's level under
+  the kit's rule `verification.testing-standard`, and where this guide
+  declares each item the kit's testing-guide template asks for.
 - this repository's [test rules](#test-rules): its numbers for those limits,
   and the checks that enforce them. Read them before you add or change a test.
 - the [current test groups](#current-test-groups): why each group of tests
@@ -20,54 +20,72 @@ that list here. Update this guide when a group's purpose, protected risk,
 shared setup, trigger, limits or reason to reconsider changes, not for every
 ordinary test added to an unchanged group.
 
-## Test-suite contract
+## Testing standard
 
-A project with an automated test suite declares these limits in its testing
-guide. This is guidance: the project's own runner or check enforces it. The
-only kit check that blocks is the completion step's review of added tests
-against the declared sizes; plan and change reviews also raise a finding
-for a large test the plan does not name. The contract fixes which limits exist. The
-project measures on its own named reference machine and chooses every number.
-The numbers in this repository's [test rules](#test-rules) are an example
-only.
+The kit's rule `verification.testing-standard` is the standard; print it
+with `./osgk rule verification.testing-standard`. This section follows the
+kit's testing-guide template and does not repeat the rule. The numbers are
+this repository's own, measured on its reference machine, this 4-CPU VPS.
 
-- **Sizes.** Each test is *small* (in-process: no subprocess or network),
-  *medium* (local subprocesses, temporary repositories) or *large* (anything
-  heavier, such as network access or end-to-end runs).
-- **Lanes.** The *change lane* runs small and medium tests for every change.
-  Large tests run only in a separately started *slow lane*, never in the
-  change lane.
-- **Budget and timeout.** Each size has a per-test budget and each lane a
-  wall-clock budget, measured on the named reference machine. Each timeout is
-  about twice its budget, or a stated per-size floor if that is higher (for
-  example, a 30-second floor for small tests with a 1-second budget). Only a
-  timeout fails a run; time over budget is reported. Check what the runner's
-  timeout bounds before choosing numbers: it may cover more than one test, as
-  Node's `--test-timeout` covers a whole file.
-- **Limits list.** One checked-in list names each existing test or file
-  allowed over a default, with its measured limit or exemption and the reason.
-  New tests meet the defaults.
-- **Only down.** An ordinary change may only lower or remove limits and
-  list entries. To raise a limit, add an entry or widen an exemption, first
-  get an explicit owner-approved planning decision that records the reason and
-  the measurement. Until then, make no such edit, and do not skip or weaken
-  the project's limit check. No change may bypass the check by itself.
-- **Lowest runtime.** Run the change lane on the lowest runtime version the
-  project supports.
-- **Failure reporting.** The project's declared test command names each
-  failure in its last output lines and prints the path of its full log.
-- **Slow-lane result record.** Required only of a project that has large
-  tests. It records the commit, pass or fail, the duration, the machine and
-  the known failures. The contract does not say where the slow lane runs.
-- **Release rule.** Required only of a project that has both large tests and
-  a release process: the slow lane runs before each release, and its result
-  record is kept. Size limits and the lane timeout apply to every project.
+### Level
+
+**Growing** (owner, change `testing-standard`). Several agents share this
+host, and the full pre-integration check once grew from about 175 s to about
+520 s ([Test rules](#test-rules)).
+
+### Every level
+
+- **Sizes.** [Sizes](#sizes) and the [static check](#static-check). This
+  repository has no large tests (owner, 2026-11-16).
+- **Lanes.** The change lane is one entry point's run
+  ([How the entry points run](#how-the-entry-points-run)). There is no slow
+  lane, because there are no large or long tests.
+- **Budgets and timeouts.** [Sizes](#sizes) and
+  [Budget and timeout](#budget-and-timeout).
+- **Time target.** The change lane's 120 s budget, and 15 s for the fast
+  tier. The lowest supported runtime is not yet met
+  ([Lowest supported runtime](#lowest-supported-runtime)).
+- **Failure reporting.**
+  [How the entry points run](#how-the-entry-points-run).
+- **Limits list.** `TEST_LIMITS`
+  ([Entry rule and the limits list](#entry-rule-and-the-limits-list)), and
+  the [kit check limits](#limits).
+- **Quarantine.** The `skip` option of `node:test`, with the follow-up's
+  name as its reason.
+
+### Growing
+
+- **Time classes.** Every test is short or moderate: the size budgets (1 s
+  small, 10 s medium, 60 s a file) leave no room for a long test.
+- **Limits check.** The [static check](#static-check) compares
+  `TEST_LIMITS` with the merge base
+  ([Entry rule and the limits list](#entry-rule-and-the-limits-list)).
+- **Tests by changed path.** The kit's checks run by the
+  [changed-files map](#while-you-work-the-changed-files-run), with a fallback
+  to every checker; the
+  [pre-integration check](#pre-integration-check-selection) skips the suite
+  only for paths in its skip list. Neither selection is yet proven on a
+  sample of real changes.
+- **Lane time.** The `lane:` line of every run
+  ([Budget and timeout](#budget-and-timeout)).
+- **Slow-lane record.** None: there is no slow lane. A project with large
+  tests keeps a record of each slow-lane run: the commit, pass or fail, the
+  duration, the machine and the known failures. A project that also has a
+  release process runs the slow lane before each release and keeps its
+  record. Size limits and the lane timeout apply to every project. This
+  guide does not say where the slow lane runs.
+- **Cost review.** A test the delivery adds, or that a run reports as slow,
+  whose recorded time is over half its size budget (0.5 s small, 5 s
+  medium), or a file over 30 s.
+- **Changed lines.** Not yet measured.
+
+The items not yet met are follow-ups for idea coding-and-testing-standards.
 
 ### Share the host test lock
 
 This rule applies when a project's heavy test runs share a host that has
 `flock` with other projects. A project whose heavy runs never share a host
-need not add the lock. Like the contract, it is guidance that the project's
+need not add the lock. It is guidance that the project's
 own runner enforces. This repository's
 [`scripts/host-test-lock.mjs`](../scripts/host-test-lock.mjs) is a working
 example; it is not part of the kit's payload.
@@ -125,7 +143,7 @@ Each `tests/*.test.mjs` file has exactly one size in `TEST_SIZES` in
 | `large` | Not allowed. The owner decided on 2026-11-16 that this repository has no large tests and no slow lane, so a new large test is refused. | none |
 
 A file of either size has a budget of 60 s. This per-file budget is this
-repository's addition to the contract, which sets only per-test and lane
+repository's addition to the testing-guide template, which sets only per-test and lane
 budgets. The change lane is the wall-clock total of one entry point's runs
 (one `./osgk-test` tier, or the full pre-integration run). It has a budget of
 120 s and a timeout of 240 s. The fast tier (`./osgk-test` without arguments)
@@ -183,15 +201,16 @@ literal, so the rest of `scripts/test-inventory.mjs` may import anything.
 `TEST_LIMITS` itself must stay a plain object literal (optionally inside
 `Object.freeze`); anything else makes the base unresolved.
 
-A `ratchet` failure has no override. Fix the test so that the entry or raise
-is not needed. Otherwise the route is the contract's: an explicit
-owner-approved planning decision that records the reason and the measurement.
+A `ratchet` failure has no override, and no change may skip, weaken or bypass
+the check by itself. Fix the test so that the entry or raise is not needed.
+Otherwise the route is the testing standard's: an explicit owner-approved
+planning decision that records the reason and the measurement.
 The static check cannot see that approval and still fails such a change, so
 the plan must say how that failure is handled.
 
 ### Lowest supported runtime
 
-The contract asks for the change lane to run on the lowest runtime version the
+The testing standard asks for the change lane to run on the lowest runtime version the
 project supports. This repository does not meet that part. The kit declares no
 lowest Node.js version, and the runner starts tests with the Node that invokes
 it (`process.execPath`; v22.23.3 on the reference machine at the 2026-11
