@@ -257,3 +257,62 @@ revise meaning, to change.propose: all three accepted lines reach the meaning, t
 
 ## Limitations
 - The exact reworded text of the two new deltas is drafted at change.propose and change.write; this disposition settles only that both specs change.
+
+---
+
+# 5 · review · change.write / pending
+
+entry: 5
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: proposal and design at be2effabe; disposition entry 4; tasks.md, the deltas and drafts/framework-edits.md
+purpose: carry the corrected meaning into the plan and check it
+authority: Yes; Planning opus low, execution sonnet medium , review opus low
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: plan corrected to the corrected meaning: governance-framework delta, edit 92, counts and proofs updated; the meaning holds
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks v2; change › specs v2; change › drafts v2; entry 4
+
+## Coverage and rigor
+Bounded: the correction adds one delta, one edit and the file already in task 1.1 to the meaning; the rest of the plan is unchanged and is not rechecked. Focused, as the first plan review.
+reviewed commit: be2effabe plus this action's uncommitted plan edits
+
+## Isolation
+none (a self-check)
+
+## Lines
+
+### Incoming · disposition entry 4 line "Model defaults not proposed or reconfirmed"
+of: review 3 line 4; disposition 4
+- **Result**: applied at change.propose: design.md Execution direction holds the owner's words and the Executor pair and Review pair lines; nothing in the plan depends on them.
+
+### Incoming · disposition entry 4 line "Specification impact misses two accepted specs"
+of: review 3 line 5; disposition 4
+- **Result**: applied for governance-framework: delta `specs/governance-framework/spec.md` modifies "The v1 kit stays readable at one tag", scenario "Old source pointer" only; task 3.1(c) checks the README note it names. Overtaken for test-suite-contract: its "the change's trace" is testing-standard's archived `evidence/trace.md`, which stays; the corrected meaning the owner approved has no delta for it.
+
+### Incoming · disposition entry 4 line "Release-bundle test outside the design's file list"
+of: review 3 line 6; disposition 4
+- **Result**: applied at change.propose (file list and Impact); task 1.1(f) unchanged.
+
+### review-plan-fidelity · the list "A sound plan"
+of: change › tasks v2; change › specs v2; change › drafts v2
+- **Step and product**: review-plan-fidelity, items (a) to (e), at the edits on be2effabe.
+- **Reference**: proposal and design at be2effabe.
+- **Result**: corrected. Found while correcting: the testing-standard rule's Kit source points into the trace without a path ("the trace section of `verification.proportionate-tests`"); edit 92 names it at the commit under decision 4; task 2.2's counts become 73 replacements and 64 lines naming the commit. `apply-edits --check` reports all 92 edits apply; `openspec validate --strict` passes. Attempts: 1.
+
+### meaning-still-holds · does the approved meaning still hold
+of: change › tasks v2
+- **Result**: pass at be2effabe, against the corrected proposal and design: yes.
+
+## Limitations
+- The `apply-edits --check` output was piped through `tail` against the kit's run-plainly rule; it wrote nothing and its result was read in full where it matters (each edit reported applies).

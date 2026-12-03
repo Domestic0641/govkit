@@ -687,3 +687,11 @@ Before, removed, with nothing in its place:
 
 Before, removed, with nothing in its place:
 > | Trace a sentence back to the v1 kit | [Trace](../.openspec-kit/trace/README.md) |
+
+## Edit 92 · `.openspec-kit/framework.md`, the testing-standard rule's Kit source names the trace section at the commit (design decision 4)
+
+Before:
+> The walk to the original kit goes on through the trace section of `verification.proportionate-tests`, which change
+
+After:
+> The walk to the original kit goes on through the trace section of `verification.proportionate-tests` in `.openspec-kit/trace/table/rules.md` at commit `e214ba479`, which change
