@@ -2938,3 +2938,49 @@ resume to change.complete, the action that raised the blocker: no accepted line 
 
 ## Limitations
 The failure message of the failed run was not recovered; the cause rests on the evidence above.
+
+---
+
+# 54 · completion · change.complete / pending
+
+entry: 54
+kind: completion
+record: change-ledger
+change: testing-standard
+action: change.complete
+route: archived
+date: 2026-12-03
+session: 4636aade-d50d-4711-864b-5e3a7f4eae8b
+source: the step outputs of change.complete for change testing-standard
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 51
+base: a3e0fda1b3134024efc2be6e2904b3b86b0f4777
+summary: change testing-standard archived at openspec/changes/archive/2026-12-03-testing-standard; pre-integration check: reused from 7116a94e854b7b57c64593c3e214d070af2a77e1, on the integrated tree 7116a94e854b7b57c64593c3e214d070af2a77e1 (identical-tree)
+pending: 2, 3
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change testing-standard; branch change/testing-standard; tip at entry a3e0fda1b3134024efc2be6e2904b3b86b0f4777. Delivery commit accepted: 080a0380ee3b898b16218d0fc046c983d781e64d (review.delivery entry 50). Default tip read for the practice archive: 36e2b13e0ac0080ec623f99bf6c32eaedde4c862; for the last pre-integration check: 36e2b13e0ac0080ec623f99bf6c32eaedde4c862.
+
+## Practice archive and corrections
+Practice archive: passed at a3e0fda1b3134024efc2be6e2904b3b86b0f4777 on the default 36e2b13e0ac0080ec623f99bf6c32eaedde4c862; archive path openspec/changes/archive/2026-12-03-testing-standard; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/testing-standard/practice.json. Corrections: none.
+
+## Archive
+Archived at openspec/changes/archive/2026-12-03-testing-standard. Synchronized specs: openspec/specs/distribution-boundary/spec.md, openspec/specs/governance-framework/spec.md, openspec/specs/kit-self-governance/spec.md, openspec/specs/openspec-runtime-integration/spec.md, openspec/specs/repository-test-limits/spec.md, openspec/specs/test-suite-contract/spec.md, openspec/specs/toolkit-installation/spec.md; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (0 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 7116a94e854b7b57c64593c3e214d070af2a77e1 (default declaration: pass). Integrated tree 7116a94e854b7b57c64593c3e214d070af2a77e1 (checked tree 7116a94e854b7b57c64593c3e214d070af2a77e1): pre-integration check: reused from 7116a94e854b7b57c64593c3e214d070af2a77e1, on the integrated tree 7116a94e854b7b57c64593c3e214d070af2a77e1 (identical-tree). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at 36e2b13e0ac0080ec623f99bf6c32eaedde4c862; mode: publishing.
+
+## Success measures
+1. Success 1: a small project adopts the first rung with no new tooling — confirmed: at completion
+   Confirmed: at acceptance, the owner approved item 1 on reading the installed rule, the testing-guide template and `docs/testing.md` (acceptance entries 43 and 51), and the live check's two cases ran with no new tooling at the first rung (evidence entries 37 to 41).
+2. Success 2: a dagster-etl runtime change after the refactoring path has been used needs far fewer review rounds and less time than before — confirmed: in real u…
+   Pending: needs a dagster-etl runtime change made after the refactoring path (item 4 of the sequence) has been used; real use will show the review rounds and time against the earlier baseline in `evidence/measures.md`. Read when item 4 has been used on a dagster-etl change.
+3. Success 3: everyday test runs stay within their limits with several agents at once, on existing hardware — confirmed: in real use
+   Pending: needs real use with several agents at once on existing hardware. This completion's own checks showed group time-budget overruns under host load (the full run 373.5 s against 360 s, load 2.16 to 5 with other sessions running), so it is read from everyday runs once the host is shared, after items 3 and 4 land.
+(the measures are listed by change.complete; write each result)
+
+## Recovery
+Re-entry after blocker entry 52 (the first pre-integration check failed on group complete:28 with the host loaded, cause not established). Disposition entry 53 (route resume to change.complete) accepted the cause as host load: the change touches none of the code that test exercises, the same group passed in evidence entry 49, and a lone run at b976ce90a passed (`check-complete.mjs --only=28`, 81 s, 0 problems). The earlier run had applied nothing: no archive, link or spec change. This run started a new check at a3e0fda1b with the host quiet (load 0.80); it passed on tree 7116a94e854b7b57c64593c3e214d070af2a77e1, and this run completed the judgment rows, the archive (13 requirements added, 3 modified, none removed or renamed), the links and this entry.
