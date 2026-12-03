@@ -1,6 +1,6 @@
 # Capability ledger
 
-One ledger beside each capability record, on the default branch. It holds
+One ledger beside each capability record, on the records branch. It holds
 the owner's approvals of the purpose and the wanted items. Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited.
 

@@ -1,6 +1,6 @@
 # Research
 
-One ledger per capability, on the default branch. Questions and reports
+One ledger per capability, on the records branch. Questions and reports
 are entries of the same ledger, in the order they were written. Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited.
 The one exception is a question's `status` line, which is updated when a
