@@ -281,3 +281,118 @@ of: change › proposal and design at 91f4f01f1
 
 ## Limitations
 The card weight was measured in a trial apply, not in the worktree; execution measures it again (task 2.1). The final pen's 33 points were checked against the texts they name, not re-derived independently.
+
+---
+
+# 7 · review · review.planning / pending
+
+entry: 7
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: findings
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the planning chain at the plan commit 4b2556402
+purpose: independent review of the whole plan before execution
+authority: none needed
+base: af99a2013951f2ed35a5fd20c36deadd97527ec7
+summary: in context from the isolated Opus report: nine findings open (independence of claim tests, sources per practice, unplanned proofs, live check), owner feedback on the reviewer and the live check
+subject: intent | research | proposal and design | specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: held
+acceptance-invalidated: none
+of: change › specs and tasks at 4b2556402; change › proposal and design at 91f4f01f1; idea › intent v1
+
+## Coverage and rigor
+New: the first gate review of this plan. The review disposition entry 5 set bounded for the sequence correction, but no review.planning has reviewed this change before, so there is no baseline. Focused: the change adds one kit rule, four card lines, one readiness condition and a guide section. The text is consequential for every hosted project, but it is reversible, and the readiness code is one condition with claim tests. No experiment.
+reviewed commit: 4b2556402f2229687a3f2ee426dda50ab3fa5187
+baseline: 4b2556402f2229687a3f2ee426dda50ab3fa5187
+
+## Isolation
+dispatch reasons: the first plan review of the change, at rigor Focused
+selection source: owner-named pair, the Review pair line of the design's Execution direction
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: format problems: a line names no step (the reviewer's limitations, item 20).
+Decision: usable, with the format problem as a limitation. reviewer-dispatch marked the result inadmissible because the repository's refs and worktrees moved during the run (other sessions), so the review steps were run in context from the isolated report at 4b2556402: the presiding planner re-checked each finding against the records and the code, and this entry records the review as in context from the isolated report. This session wrote the plan, so these lines are the planner checking its own plan, with the isolated report as their input. The presiding session executed no delivery.
+Owner, during this review: "Fable shoukd be the reviewer ." On the planner's answer that a Fable plan review is not needed (Fable wrote the wording; the one isolated review is the Opus report) and the recommendation to use the allowed second Fable wording pass instead: "Yes, we can do a live check and I wonder can we use the change decision point tests apparatus for that?" On the recommendation of plain sessions (two cases, one run each, Sonnet 5.5 medium, $5 total) with a follow-up for decision-point-tests, and the paraphrase of the earlier Fable direction: "Appprve".
+
+## Lines
+
+### incoming · owner feedback on the reviewer and the live check
+of: change › design (Execution direction) at 91f4f01f1; change › tasks at 4b2556402
+- **Step and product**: owner feedback during this review (Isolation section, owner's words).
+- **Reference**: design Execution direction; task 3.1.
+- **Result**: open (owner feedback). Requested: (1) no Fable plan review; the second Fable wording pass, already allowed when the plan review changes the wording, covers the changed sentences; plan and delivery review stay Opus 5.5 medium. (2) The live check adds a review-hook case: two plain sessions (`osgk session start`), one run each, Sonnet 5.5 medium, $5 total; decision-point-tests' runner is not used, and a follow-up for change decision-point-tests offers these two cases as reusable cases if its screening keeps the runner. (3) The paraphrase of the earlier Fable direction stands as the owner's words ("Appprve"). Affected surface: design Execution direction (quoted words), tasks 3.1 and 4.1.
+
+### objective-sound · pass
+of: idea › intent v1
+- **Result**: pass at 4b2556402, against intent v1, every idea summary, the active changes and the aligned proposed ideas (isolated report line 1, re-checked).
+
+### research-settled · the independent-test practice against its evidence
+of: research › report entries 3, 12, 13; drafts › rule-draft.md Start 3
+- **Step and product**: research-settled; rule Start 3 and its Source parenthesis at 4b2556402.
+- **Reference**: research.md entry 13 (TDFlow 94.3% against 69.8% with human-written tests; supported practice "independent or human-owned tests that the patch author cannot edit"); design Risks: "a claim test changes only through a plan correction".
+- **Result**: open. The design states that a claim test changes only through a plan correction, but neither the rule nor the hooks say it, so the executor that writes the claim test in task N could change it again in task N+1 and the independence the research measured is lost. The Source sentence also says "tests they did not write" where the research measured human-written tests. Confidence: high on the gap. Smallest remedy: Start 3 adds "A later task changes a claim test only through a plan correction"; the review.delivery hook treats an unplanned edit to a claim test as a finding; the Source sentence says the research measured human-written tests and this practice approximates them. Affected surface: Edit 1 Start 3, Edit 5 (H5), trace.md row Start 3.
+
+### solution-follows · host test lock
+of: change › design at 91f4f01f1; drafts › rule-draft.md Growing
+- **Step and product**: solution-follows; the design's "What the kit lacks today" against rule Growing.
+- **Reference**: design Context ("no rule on … host locks"), decisions 1 and 6.
+- **Result**: open. Growing's entry includes "several agents share one host", but no practice tells a hosted project to share one host test lock; the lock stays in this repository's guide (decision 6), which hosted projects do not install. Decision 1's approved practice list has no lock, so adding one is a meaning change. Confidence: medium. Smallest remedy: keep it out of this change and note a follow-up for idea coding-and-testing-standards (a host-lock practice for projects whose heavy runs share a host); or a meaning correction. Affected surface: rule Growing; idea follow-ups.
+- The proposal and design are unchanged since the approval commit 91f4f01f1 (`git diff 91f4f01f1 4b2556402 -- proposal.md design.md` is empty), which the reviewer could not check.
+
+### done-items-reached · the intent's measures have no planned proof
+of: change › tasks at 4b2556402; change › design goals; spec delta
+- **Step and product**: done-items-reached; tasks 1.1 to 4.2.
+- **Reference**: design Goals ("A small project meets Start with no new tooling"; "dagster-etl's current setup maps onto Large"), self-check (d); spec delta scenarios "A small project adopts the standard" and "A large project maps onto the standard".
+- **Result**: open. No task produces either observation; trace.md maps rule practices to sources, not each dagster-etl practice to a level. Confidence: high. Smallest remedy: one task that maps each practice of dagster-etl's testing rule to a rule practice and level, or names it left out with a reason, and checks each Start practice for "no new tooling", recorded in evidence; task 4.2 depends on it. Affected surface: tasks.md.
+
+### done-items-reached · the review hooks have no live check
+of: change › tasks at 4b2556402 (task 3.1, Tests section)
+- **Step and product**: done-items-reached (e); Edits 4 and 5.
+- **Reference**: `evidence.proof-work`, "Agent behaviour claims"; `verification.proportionate-tests`, "Text assertions".
+- **Result**: open. The plan-faithful and review-delivery hooks change what reviewers raise, and their only proof is that the text is present. Remedy as the owner's feedback above: a review-hook case in the live check. Affected surface: task 3.1, design Tests (live check), the $5 cap.
+
+### done-items-reached · the live check's sample change is not drafted
+of: change › tasks at 4b2556402 (task 3.1); change folder
+- **Step and product**: done-items-reached (c); task 3.1.
+- **Reference**: `ls openspec/changes/testing-standard/evidence/` (final-wording.md, trace.md only).
+- **Result**: open. Task 3.1 names `evidence/live-check/` sample material that no task or draft supplies, so the executor would invent what the expected result depends on. Smallest remedy: draft the sample change (and the sample plan for the review case) in the change folder now. Affected surface: task 3.1, change folder.
+
+### plan-faithful · each practice names its source
+of: drafts › rule-draft.md at 4b2556402; spec delta
+- **Step and product**: plan-faithful (a); Edit 1.
+- **Reference**: spec delta "Each practice SHALL name its source"; design decision 1; `evidence/final-wording.md` "Left as they are" 7.
+- **Result**: open. Only Start 3 names a source, and Kit source points to the change's `evidence/trace.md`, a path that moves at archive. Leaving it "for size" narrowed the approved meaning. Confidence: high. Smallest remedy: a short source tag on each practice ("dagster-etl", "research" or both, from trace.md), Kit source naming the archived change's `evidence/trace.md`; re-measure card weight. Affected surface: Edit 1, Edit 8, possibly Edit 10.
+
+### plan-faithful · the claim tests are medium with no stated reason
+of: change › tasks at 4b2556402 (Tests section)
+- **Step and product**: plan-faithful (k); the four claim tests.
+- **Reference**: the new Start 2 ("a medium or large test says why no cheaper test proves its claim").
+- **Result**: open. Confidence: medium. Smallest remedy: state the reason in the Tests section (plan readiness reads the change through the OpenSpec CLI and git in a repository, so the claim is the readiness command's refusal, which no in-process test reaches; the existing Execution direction cases are medium for the same reason). Affected surface: tasks.md Tests section.
+
+### plan-faithful · the Execution direction and the disposition entries
+of: change › design (Execution direction); change-ledger entries 3, 5
+- **Step and product**: plan-faithful (j).
+- **Reference**: design Execution direction; ledger entries 3 and 5.
+- **Result**: open for the Execution direction: the earlier Fable direction is paraphrased; the owner has now confirmed the paraphrase ("Appprve") and given new direction, which the section must quote. Not a finding for entries 3 and 5: their `authority` line is written by record-header for every disposition, and an absent Owner direction section means none (the template marks it optional); the owner's words they rest on are in entry 6 of the idea ledger and in the design's Owner answers. Affected surface: design Execution direction.
+
+### plan-faithful · a research figure in the trace
+of: change › evidence/trace.md at 4b2556402
+- **Step and product**: plan-faithful (h); trace.md row Growing 3.
+- **Reference**: research.md entry 13 (4,882 PRs: 532 Java and 4,350 Python; 64.8% of the Python PRs).
+- **Result**: open (low). Smallest remedy: correct the trace.md row; the design is frozen and its sentence ("In a study of 4,882 agent pull requests in Python") is a limitation. Affected surface: evidence/trace.md.
+
+### envelope-and-sequence · the live check's recovery terms
+of: change › tasks at 4b2556402 (task 3.1); design Effect envelope
+- **Step and product**: envelope-and-sequence (b).
+- **Reference**: `recovery.bounded`, "The recovery envelope".
+- **Result**: open (low). Smallest remedy: one rerun of a case after a harness failure that produced no output, inside the same $5 total, then stop and report. Not findings: the extra files (`docs/documentation-map.md`, `.openspec-kit/trace/table/actions.md`, the readiness fixtures in other checkers) are directly related files that must change to keep the approved result consistent, which the approval reaches (`owner.authority`, "What an approval reaches"); the sequence item's wording was disposed in entry 5 (change details do not sync back into the sequence, `roadmap.relationship`), and the change fits item 1's order and dependencies. Affected surface: task 3.1.
+
+## Limitations
+The isolated reviewer had no shell: it did not verify the card-weight figures, the trial apply or dagster-etl's sources. The proposal and design were verified unchanged here; the trial figures are the planner's own. The isolated report was used as input to an in-context review, so these lines are not an independent review.
