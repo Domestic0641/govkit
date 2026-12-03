@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 4, not yet approved by the owner.
+Status: draft 5, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -22,22 +22,29 @@ Every clause serves at least one of three objectives:
 
 - **Owner:** the person who directs the project and whose decisions are its
   only authority.
-- **Intent:** the outcome the owner wants, its boundary and how to tell it is
-  done.
-- **Change:** one outcome that can be delivered, proved and accepted on its
-  own.
-- **Sequence:** an ordered list of changes that together achieve one intent.
-  It is optional: an intent that one change achieves has none. There is one
-  per intent, it is recorded with the intent and not with any one change,
-  and once approved it is protected meaning.
-- **Proposed meaning:** what the agent puts to the owner for approval: what
-  the next change will make true of the project, and the sequence when there
-  is one. The owner approves both as one thing.
+- **Idea:** one area of the project that the owner directs as a whole. A
+  simple project normally has one idea; a complex project may have several.
+  An idea is broad enough that no change belongs to two.
+- **Idea record:** the current statement of an idea, kept up to date. It
+  holds the intent, the meaning in force and the sequence. It is the home of
+  the project's current requirements; earlier versions are in the history.
+- **Intent:** what the owner wants from the idea, its boundary and how to
+  tell it is delivered.
+- **Change:** one outcome, within one idea, that can be delivered, proved
+  and accepted on its own. Its record is history: the approved edit to the
+  idea record, the tasks, the evidence, the reviews and the acceptance.
+- **Sequence:** an ordered list of changes that together achieve an intent.
+  It is optional: an intent that one change achieves has none. Once approved
+  it is protected meaning.
+- **Proposed meaning:** what the agent puts to the owner for approval: the
+  edit to the idea record that the next change will make true, with the
+  sequence when there is one. The owner approves both as one thing.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
-  define what the project does. A proposed meaning becomes protected when
+  govern what the project does. A proposed meaning becomes protected when
   the owner has approved it and the approval is recorded. From then on only
-  the owner changes it.
+  the owner changes it. The meaning in force is the protected meaning of
+  the changes the owner has accepted.
 - **Plan:** the approved meaning as recorded, with the tasks that deliver it
   and the proof each task needs, detailed enough for a cheap executor to
   deliver.
@@ -88,8 +95,8 @@ Every clause serves at least one of three objectives:
    unachieved without saying which later change completes it.
 9. **The owner approves what is recorded (outcome, owner's time).** The
    owner approves the meaning in conversation, before the plan is written.
-   The meaning is shown in the form and words in which it will be recorded,
-   and the plan carries that approved text unchanged. The rest of the plan
+   The meaning is shown in the form and words in which it will stand in the
+   idea record, and it is recorded there unchanged. The rest of the plan
    adds detail under it, makes no new decision about the meaning and omits
    none. The plan delivers the intent.
 
@@ -142,16 +149,17 @@ Every clause serves at least one of three objectives:
 19. **Records are safe to keep (outcome).** No credentials, personal data or
     raw transcripts.
 20. **Document what governs, not what the code already says (cost,
-    outcome).** The policies and requirements that govern the project are
-    written down, each in one place. What the code itself shows is not
-    documented again. A change to a governing document is a task of the
-    change that needs it, reviewed like any other.
+    outcome).** The requirements and policies that govern the project are
+    written once, in the idea record they belong to. What the code itself
+    shows is not documented again.
 
 ### Scope
 
-21. **One target per outcome (outcome, cost).** Before new work starts,
-    existing ideas and changes are checked. Work that an existing target
-    covers goes to that target.
+21. **One idea per area, one idea per change (outcome, cost).** A new
+    request goes to the idea that covers its area, and revises that idea's
+    record; a new idea is created only when none covers it. When a change
+    would cut across two ideas, the ideas are merged or the change is
+    split, as the owner decides.
 22. **Findings are settled where they are raised (cost, outcome).** The
     planner decides each finding once, on the finding's own record: accept,
     narrow or reject, with the reason. A finding that touches protected
@@ -181,8 +189,8 @@ Every action is defined by four things and nothing else:
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Intent | approves the intent | the outcome, boundary and done criteria; existing targets checked |
-| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved text; a plan that carries it and delivers the intent |
+| Intent | approves the intent | what the owner wants, its boundary and done criteria; the idea it belongs to |
+| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved edit to the idea record; tasks that deliver it and the intent |
 | Plan review | none | that the intent, research, meaning and plan were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Change review | none | each task's delivery compared with the plan and the evidence; the findings |
