@@ -21,7 +21,9 @@ for.
 1. **Items.** Which items, in what order, will deliver what the owner
    wants? For each: its outcome, its boundary, how the owner will know it is
    done and how it contributes to the purpose. Is each one outcome that can
-   be delivered and accepted on its own?
+   be delivered and accepted on its own? An item says what is wanted and
+   holds no design choice: if a statement depends on how the item is built,
+   it belongs to the plan.
 2. **Meaning.** For the next item: what will the change make true, which
    decisions shape it, how will each done criterion be measured, and what
    rigor does it need?
