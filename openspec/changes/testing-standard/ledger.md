@@ -1036,3 +1036,63 @@ of: review 14 line 5
 ## Route
 
 correct plan, to `change.write`: the line changes only the plan's wording of task 3.1, within the approved meaning. Coverage bounded. No execution is live. No other open lines.
+
+---
+
+# 16 · review · change.write / pending
+
+entry: 16
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: disposition entry 15; tasks.md, design.md, specs and drafts at 4aec34795
+purpose: Apply the accepted correction to task 3.1 and recheck the plan
+authority: none needed: the approved meaning at 06ede43d0, which the correction restores
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: task 3.1 now waits for the owner's yes given with the exact text; plan coherent, readiness ready
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: held
+acceptance-invalidated: none
+of: entry 15; change › tasks
+
+## Coverage and rigor
+Bounded: one accepted fidelity line (entry 15) changes one sentence of task 3.1. Focused, because the sentence decides whether an executor may spend model budget, and the rest of the plan is unchanged since entry 13 and the review in entry 14.
+reviewed commit: 4aec34795 plus the uncommitted task 3.1 edit this route commits
+
+## Isolation
+none: a self-check.
+
+## Lines
+
+### incoming · review 14 · plan-faithful · the live check's consent
+of: entry 14 line plan-faithful; entry 15
+- **Step and product**: incoming item, tasks.md task 3.1.
+- **Reference**: entry 15's accepted realization; design.md Effect envelope ("only on the owner's yes at that time") and Execution direction line 184.
+- **Result**: corrected, applied in 1 attempt. The sentence that rested the yes on entry 8 now says the task runs only on the owner's yes, asked with the approval of the exact text before execution and recorded in the review.planning entry that passes the plan; without it the task stops by the blocked route. No other surface named entry 8 as the consent.
+
+### incoming · the ten lines of disposition 8
+of: entry 8; entry 13
+- **Result**: pass at 4aec34795: applied in entry 13 and unchanged since; confirmed, not reapplied.
+
+### plan-documentation · the drafts
+of: change › drafts
+- **Result**: pass at 4aec34795, against design.md: the correction touches no draft.
+
+### write-plan · the specs and tasks
+of: change › tasks; change › specs
+- **Result**: pass at 4aec34795 plus the edit, against design.md and proposal.md at 06ede43d0: `openspec validate --strict` valid; `plan-readiness` ready, 1 delta file rehearsed; no Proof item removed.
+
+### review-plan-fidelity · a sound plan
+of: change › tasks
+- **Result**: pass: items (a) to (e) hold; task 3.1 now matches the Effect envelope.
+
+### meaning-still-holds · the approved meaning
+of: change › proposal and design
+- **Result**: pass: yes; the correction restores the approved meaning and changes none.
