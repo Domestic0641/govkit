@@ -2823,3 +2823,80 @@ of: change › tasks
 ### outcome-evidenced · done item 1
 of: idea › intent; entries 42, 43, 48
 - **Result**: pass at 080a0380e, against done item 1: the split keeps the spec's meaning, so the evidence entry 42 verified and the owner's acceptance in entry 43 cover is unchanged; acceptance-invalidated none. Entry 49's over-budget timings are notes, not failures.
+
+---
+
+# 51 · acceptance · change.complete / pending
+
+entry: 51
+kind: acceptance
+record: change-ledger
+change: testing-standard
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 42 at the delivery commit d5ba16afa, evidence entries 24 to 41, the intent's done items and measures
+purpose: the owner's acceptance of item 1 of coding-and-testing-standards and approval of completion
+authority: "Approve"
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: done item 1 accepted on the owner's reading; success 1 confirmed; completion approved
+of: review 50; evidence 48, 49
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1 (owner): accepted. The owner was asked on 2026-12-03 to read, at b6948e952, the installed rule (`./osgk rule verification.testing-standard`), the testing-guide template and `docs/testing.md`, and answered "Approve". Evidence: entries 24 to 32 and 37 to 41 (rule and cards installed, dagster-etl's rule mapped to levels in `evidence/measures.md`, the live check). Limitations as review entries 33 and 42 recorded them: case b's reviewer raised a minor finding item (k) does not name (point 2 failed, carried as a stated limitation, disposition entry 34); the $5 limit is met by token estimate only; group time-budget overruns under host load, no failures.
+- Done 2, 3, 4 and 6: not applicable; they belong to later items of the sequence (items 3 and 4).
+- Done 5: not applicable; delivered by item 2, change kit-checks-within-limits.
+
+## Delivery commit
+080a0380ee3b898b16218d0fc046c983d781e64d, review entry 50
+
+## Approval
+Carried from acceptance entry 43 (change.complete, no invalidated accepted claim: review entry 50 records acceptance-invalidated: none). The owner's words there: "Approve"
+
+A yes to the ask that presented the evidence above and stated what it sets going: the archive, one commit, integration into `main`, and publication and cleanup under the balanced policy. The same answer took every recommendation presented: the seven unconfirmed follow-ups confirmed for their targets; raise the standard's adoption in the dagster-etl repository; remove the worktree `/tmp/ts-trial`; close executor session f2e71a4f-35e7-4204-bd13-841719354b3d; end the archived agents 12114711-3d88-4db1-923e-b29048cf6e88 and e81c34ee-8a2e-4d0f-9275-fffa5705491a; close this planner session 809e7599-7100-4e41-a9e3-ceb7a8152137 once cleanup has reported. No waiver.
+
+## Realized
+Not asked: items 3 and 4 of the sequence remain.
+
+---
+
+# 52 · blocker · change.complete / pending
+
+entry: 52
+kind: blocker
+record: change-ledger
+change: testing-standard
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 4636aade-d50d-4711-864b-5e3a7f4eae8b
+source: change.complete ready-to-archive guard table; pre-integration check log in the change's practice-result store
+purpose: archive the accepted change testing-standard
+authority: acceptance entry 51 (owner: "Approve")
+base: b77aa9ff0c702b2cd7cf1e302f44e555e00f0ad9
+summary: pre-integration check failed: unit complete:28 failed under load; cause not established
+task: none
+step: ready-to-archive
+of: acceptance 51; review 50
+safety: no
+stop: none
+
+## What stopped
+Step `ready-to-archive`: the practice archive guard ended `integration-check-failed` and the pre-integration gate ended `fail` on tree 54aea1bc5b555b1711bf0fe3ecb49aebccabc509 against default 36e2b13e0ac0080ec623f99bf6c32eaedde4c862. Nothing was archived or changed. All other guards passed: the tasks, the delta inventory, the links, spec drift (none) and the follow-ups (none open or unconfirmed). The failing unit is `complete` test 28, "change.complete --run and --status: the steps in one call" (106.5 s against a 90 s budget). The other checkers passed. The full run took 373.5 s against 360 s, at load 2.16 on 4 cores. Several units ran over budget (execute 79.9 s against 65 s, session:21, actions:7, others).
+
+## What was tried
+One run of the check, one wait inside `--run`. No retry: the cause is not established, and `recovery.bounded` allows no run for an unknown cause.
+
+## Best explanation
+Unverified: test 28 is the slowest `complete` unit, and it ran over its budget while other sessions loaded the host (load average 4 to 5 at the time of the next reading). It may have failed on its own time limit. The log keeps only the output tail, with no failure message for test 28, so a code defect in the delivery is not excluded.
+
+## What would unblock it
+Find the failure message of `complete` test 28 by running that unit alone, with the host quiet, then decide: if it is a timing failure under load, re-run the check; if it is a defect, correct it through `change.execute` and `review.delivery`. Or an exact owner waiver of the pre-integration check naming the change, the failing result, tree id 54aea1bc5b555b1711bf0fe3ecb49aebccabc509 and the risk.
+
+## Remaining work
+The `ready-to-archive` retry; the archive; links and the integration check; the completion entry; integration and cleanup.
