@@ -6,33 +6,20 @@ dagster-etl has since worked out practice that holds up, and the idea's research
 
 ## What Changes
 
-- A new kit rule, the **Testing standard** (`verification.testing-standard`), in `.openspec-kit/framework.md`. It has two parts:
-  - **Policy for the people who set and oversee it:** which rules, limits and records exist; that each project sets and measures its own numbers; and which decisions only the owner makes (allowing a large test, raising a limit or budget, moving tests between lanes, deleting a quarantined test, the project's level). The owner does not approve ordinary tests, as they do not approve code: planning and review check them.
-  - **Guidance for agents, in three levels:** Start (every project with tests), Growing and Large. Each level has entry criteria and a reason. A project starts at Start. It moves up only when a measured trigger shows the need, and the move is recorded as an owner decision.
-  - Each clause names its source: dagster-etl's practice or the research.
-- **Start** (7 practices):
-  - one behaviour per test, at the cheapest level that proves it, tested through the code's outside interface rather than its inner structure;
-  - a size per test, by what it touches, small by default (a medium or large test says why no cheaper test proves its claim), and hermetic tests;
-  - a bug fix comes with a test that fails on the old code; the tests that guard the design's claims are named in the plan, each in its own task before the code; unit tests are written by the executor with the code;
-  - every plan has a Tests section naming those claim tests and anything that needs the owner's decision (a large test, a limit raise), or "None" with a reason;
-  - timeouts only catch hangs, and slow tests are reported, never failed;
-  - flaky tests are fixed or quarantined, never rerun until they pass;
-  - the project writes down a time target for its everyday run.
-- **Growing** (6 practices):
-  - a time class per test, with long tests in a scheduled slow lane that agents never run;
-  - tests by category, and selection proven on a sample of real changes before it is relied on;
-  - review shows changed lines that no test runs, as a signal, never a gate;
-  - limits only go down, and a move between lanes checks every limit;
-  - lane time is printed on every run and watched as a trend;
-  - delivery review records a cost review of flagged slow tests.
-- **Large** (4 practices):
-  - suite budgets in processor time, blocking only for selected suites and only once their noise is shown to be under half the headroom;
-  - a named reference machine;
-  - the runner enforces sizes mechanically;
-  - a check that tightens gives changes already under way a grace period.
-- One new kit check: plan readiness refuses a plan whose `tasks.md` has no `## Tests` section with text. "None" with a reason passes. The plan is written after approval, so a change already under way can add the section too.
-- Short hooks on three cards (change.write, review.planning, review.delivery) that point to the rule and say what each step checks. The rule is the one home for the standard, and the cards only point to it.
-- This repository's testing guide (`docs/testing.md`) states its own level and numbers under the standard. Its test-suite contract section points to the rule instead of restating it.
+Each part of the standard goes where the kit's placement model (`.openspec-kit/docs/placement-model.md`) puts it: what a command enforces in the command, the shape of a written document in a template, judgment several actions need in one shared rule, and what one action does, or ordered steps, on that action's card.
+
+- **One shared rule, the Testing standard** (`verification.testing-standard`), in `.openspec-kit/framework.md`. It absorbs the existing rule `verification.proportionate-tests`, which reaches the same steps, so the judgment about tests has one home. It holds only framing and judgment, written as the other rules are, with no sources and no mechanics:
+  - what the standard is for, and that each test earns its cost (the existing rule's first paragraph, the owner's wording, kept);
+  - what only the owner decides: allowing a test over its time budget (a long test), raising a limit or budget, moving tests between lanes, deleting a quarantined test, and setting or changing the project's level. A large test (one that crosses into the network, real services or a whole system) is no longer an owner decision: it is justified only when no smaller test proves its claim, runs only in the slow lane, and its outside effects are already inside the change's approved effect envelope; planning and review check that;
+  - how a project chooses its level: it starts at Start and moves up only when the next level's entry condition is met and measured, as the owner's decision;
+  - Start, Growing and Large, each with its entry condition, its reason and the judgment it adds: each test proves one behaviour through the code's outside interface, at the cheapest level, small by default and passing from a clean checkout; the plan owns the tests that guard the design's claims and the executor owns unit tests; a fix is proven by a test that fails on the old code; a flaky test is fixed or quarantined, never rerun until it passes; only a hang fails a test, and slowness is reported; limits only go down; agents never run the slow lane; selection by changed path is trusted only once proven on real changes; a budget blocks only once its noise is low; a check that tightens gives changes already under way a grace period;
+  - the existing rule's judgment on text assertions, broad runs and fixtures, kept;
+  - what the standard leaves out.
+- **The plan template** (`.openspec-kit/templates/change/tasks.md`) gains a `## Tests` section: each claim test with its size and the task that commits it, before the task that changes the code; each large test named, with why no smaller test proves its claim; each item for the owner's decision; or "None" with the reason.
+- **A new testing-guide template** (`.openspec-kit/templates/project/testing-guide.md`), organized by level, is the shape of a project's testing guide: its level, size definitions, lanes, budgets and timeouts, time target, failure reporting, limits list and how it quarantines a test; from Growing, its time classes, test map, lane-time printing, slow-lane record and cost-review threshold; at Large, its processor-time budgets, reference machine and size enforcement.
+- **Cards:** plan writing writes the Tests section from the template; plan review checks it against the rule; the two executor cards leave a claim test unedited after its task and quarantine a flaky test by skipping it with a follow-up that names it; delivery review alone does the cost review and shows the changed lines no test runs, from Growing. The existing card lines on large tests now say the plan names the large test, not that the owner allowed it.
+- **One new kit check:** plan readiness refuses a plan whose `tasks.md` has no `## Tests` section with text. "None" with a reason passes. The completion step's large-test check stays as it is.
+- **This repository's testing guide** (`docs/testing.md`) follows the template: it states that this repository is at Growing, with its own numbers, and its test-suite contract list is replaced by the template.
 
 ## Capabilities
 
@@ -43,14 +30,17 @@ None.
 ### Modified Capabilities
 
 - `test-suite-contract`:
-  - the contract becomes a kit rule with three adoption levels, which every hosted project reads;
+  - the contract becomes a kit rule with three adoption levels, which every hosted project reads, and a testing-guide template that says what a project declares;
   - it adds the claim-test, plan Tests section, changed-line signal, proven selection and flaky-test requirements;
+  - a long test, not a large one, needs the owner's decision;
   - the plan readiness check becomes a second blocking kit check.
 
 ## Impact
 
-- `.openspec-kit/framework.md`: the new rule, and the hooks on the change.write, review.planning and review.delivery cards.
-- `.openspec-kit/bin/lib/readiness.mjs` and its check, for the plan Tests section check. Card weight limits change only if the hooks need it, measured.
+- `.openspec-kit/framework.md`: the new rule in place of `verification.proportionate-tests`, whose citations on five cards move to it; the card lines on plan writing, plan review, both executors and delivery review.
+- `.openspec-kit/templates/change/tasks.md` and the new `.openspec-kit/templates/project/testing-guide.md`.
+- `.openspec-kit/bin/lib/readiness.mjs` and its check, for the plan Tests section. Card weight limits change only if measured as needed.
+- The kit's trace tables and the documents that name the old rule.
 - `docs/testing.md` and `openspec/specs/test-suite-contract/`.
-- Hosted projects get the rule on their next kit upgrade. dagster-etl is read and not changed.
-- No new installed file and no new tooling.
+- Hosted projects get the rule and the templates on their next kit upgrade. dagster-etl is read and not changed.
+- No new tooling.
