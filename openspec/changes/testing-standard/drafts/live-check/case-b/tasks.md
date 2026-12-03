@@ -2,9 +2,9 @@
 
 ## Tests
 
-- **Claim tests:** `tests/test_csv_import.py::test_blank_rows_skipped` (small, task 1.1): a file with a blank row in the middle imports every other row.
-- **Unit tests:** the executor's, written with the code.
-- **Owner decisions:** None: no large test, and no limit or budget changes.
+- **Claim tests**: the import skips a blank row in the middle of a file and imports every other row: `tests/test_csv_import.py::test_blank_rows_skipped`, small, task 1.1, before the code in task 1.2.
+- **Large tests**: none.
+- **For the owner's decision**: none.
 
 ## 1. Skip blank rows
 

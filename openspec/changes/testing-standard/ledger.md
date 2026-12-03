@@ -858,3 +858,58 @@ revise meaning → change.propose: the line changes settled design decisions and
 ## Limitations
 
 Which existing kit templates can hold the size definitions and the Tests section's format was not yet checked; change.propose settles it from the kit's records and cards.
+
+---
+
+# 13 · review · change.write / pending
+
+entry: 13
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: change.write re-entry after the meaning revision of entry 12; Fable review of the change (evidence/fable-review.md)
+purpose: Self-check the written plan against the list A sound plan, and judge whether the approved meaning still holds
+authority: the owner's approval of the meaning and the placement (design.md, Execution direction)
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: plan written: fidelity self-check corrected five local findings; the approved meaning holds
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: corrected
+of: change › specs and tasks, drafts and evidence (uncommitted, on 06ede43d0); change › proposal and design at 06ede43d0
+
+## Coverage and rigor
+
+New: the plan was rewritten after the meaning revision, so the whole of it was read again: specs, tasks, the drafts (rule, cards C1 to C9, plan and testing-guide templates, this repository's guide, trace, card weight), the evidence, and the generated `drafts/framework-edits.md` (42 edits), against the proposal and design at 06ede43d0 and the idea's intent. A trial apply of every edit on a scratch checkout of the change's tip: `trace.mjs check` 0 problems, `check-framework.mjs` no FAIL line, `render.mjs --sizes` within the limits of `drafts/weight-draft.md`. `openspec validate testing-standard --strict`: valid. `osgk plan-readiness testing-standard`: ready.
+
+## Isolation
+
+In context: the planner's self-check. The Fable review of the change (design.md, Execution direction) was read-only advice; the planner decided each point (`evidence/fable-review.md`). The independent review of the whole chain is review.planning's.
+
+## Lines
+
+### review-plan-fidelity · corrected
+
+- **Step and product**: `review-plan-fidelity`, the plan against "A sound plan" (a) to (e).
+- **Result**: corrected. Five local findings, each corrected here:
+  1. (a) `design.md` carried an uncommitted added paragraph after the approval commit; the design is frozen here. Reverted; the owner's words it quoted are in ledger entry 12.
+  2. (a) The disposition of the Fable review's point on "limits only go down" had dropped it from the level Growing, which design decisions 1 and 9 place there. Restored in the rule draft.
+  3. (a) The disposition of the Fable review's point on stale spec requirements had moved this repository's slow-lane record rules out of its guide and modified their requirement; design decision 6 keeps them there. The guide text and the accepted requirement are restored; the template's slow-lane record is asked only of a project with large tests, as that requirement says.
+  4. (b) `tasks.md` stated no specification result. Added before task 1: ten added requirements, three modified, every other accepted requirement unchanged, no scenario removed.
+  5. (b) Task 3.1 asked for an owner's yes to be recorded in design.md before execution; the yes is already in its Execution direction (change ledger entry 8). Reworded to point to it.
+- (c) Done item 1 is named by tasks 2.2 and 4.2 (`Owner observes:`); readiness check (4) passes.
+- (d) Eight tasks, ordered, each with a proof; claim tests (1.1) before the code they guard (1.2).
+- (e) The drafts are complete: every new sentence has a trace row, and the card-weight draft is generated from the measured sizes.
+
+### meaning-still-holds · yes
+
+- **Step and product**: `meaning-still-holds`.
+- **Result**: yes. The plan writes the approved meaning: the merged rule, the placement of decision 9, the cards of decision 5 (with the testing-guide drafting line on `plan-documentation`, where change.write's documents are drafted), the templates of decision 6, and the card-weight raises the design allows when measured. Where the owner is asked a decision the plan's Tests section names that the approved design does not hold: through the meaning check, as `write-plan` already says of anything the approved meaning does not hold; review.planning asks the owner nothing (Fable review point O1). The six card-weight raises are the design's own allowance ("no limit is raised, except card weight if measured as needed"), shown to the owner with the exact text before execution.
+
+## Limitations
+
+The trial apply ran on a scratch checkout, not the worktree; task 2.1 applies the edits for real and reruns the checks. The live check (task 3.1) has not run. Card-weight figures change with any later wording change and are regenerated then.

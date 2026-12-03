@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
-### Requirement: The testing standard's policy part
-The kit SHALL carry the testing standard as one rule, `verification.testing-standard`, in `.openspec-kit/framework.md`. Its policy part SHALL say which rules, limits and records exist, that each project sets its own numbers, that the owner does not approve ordinary tests, and which decisions only the owner makes: allowing a large test, raising a limit or budget, moving tests between lanes, deleting a quarantined test, and setting the project's level.
+### Requirement: The owner's decisions on tests
+The kit SHALL carry the testing standard as one rule, `verification.testing-standard`, in `.openspec-kit/framework.md`, in place of `verification.proportionate-tests`. The rule SHALL state that the owner does not approve ordinary tests, and that only the owner decides to allow a test over its time budget (a long test), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, and to set or change the project's level, each on a measurement.
 
 #### Scenario: An agent wants to raise a budget
 - **WHEN** an agent finds a suite over its budget and wants to raise it
@@ -9,39 +9,65 @@ The kit SHALL carry the testing standard as one rule, `verification.testing-stan
 
 #### Scenario: A plan adds only small and medium tests
 - **WHEN** a plan's tests are all small or medium and raise no limit
-- **THEN** the rule asks no owner decision about them; plan review checks them
+- **THEN** no owner decision is asked about them; plan review checks them
+
+#### Scenario: A plan needs a decision the design does not hold
+- **WHEN** writing a plan shows that it needs a long test or a raised limit that the approved design does not hold
+- **THEN** the plan does not take the decision; it leaves through the meaning check, so that the owner decides it with the meaning
+
+### Requirement: Large tests are judged against criteria
+The rule SHALL state that a large test is justified only when no smaller test proves its claim, runs only in the slow lane, and stays inside the change's approved effect envelope. A large test SHALL NOT need the owner's decision: the plan's Tests section SHALL name it with why no smaller test proves its claim, a change SHALL add no large test its plan does not name, and plan and delivery review SHALL judge it against these criteria.
+
+#### Scenario: A plan adds a large test
+- **WHEN** a plan adds a test that calls a real service
+- **THEN** its Tests section names the test and why no smaller test proves its claim, plan review judges it, and the owner is not asked to approve it
+
+#### Scenario: A delivery adds a large test the plan does not name
+- **WHEN** a delivery adds a large test that the plan's Tests section does not name
+- **THEN** delivery review records a finding, and the completion step refuses to archive the change
 
 ### Requirement: The testing standard has three adoption levels
-The rule's guidance part SHALL have three adoption levels, Start, Growing and Large, each with its entry criteria, its practices and the reason for them. A project SHALL start at Start and SHALL move up only on a measured trigger that the level names, recorded as an owner decision. Each practice SHALL name its source.
+The rule SHALL have three adoption levels, Start, Growing and Large, each with its entry condition, the reason for it and the judgment it adds. A project SHALL start at Start, a project whose testing guide names no level SHALL be at Start, and a project SHALL move up only when the next level's entry condition holds and is measured, as the owner's decision.
 
 #### Scenario: A small project adopts the standard
 - **WHEN** a small project with a few tests and no test tooling reads the rule
-- **THEN** it can meet every Start practice without new tooling, and no Growing or Large practice applies to it
+- **THEN** it can meet every Start judgment without new tooling, and no Growing or Large judgment applies to it
 
 #### Scenario: A project's everyday run passes its time target
-- **WHEN** a project at Start measures its everyday test run above the time target it wrote down
+- **WHEN** a project at Start measures its everyday test run above its time target
 - **THEN** the rule names Growing as the level to consider, and moving to it is the owner's decision
 
 #### Scenario: A large project maps onto the standard
-- **WHEN** dagster-etl's current setup is compared with the rule
-- **THEN** each of its practices maps to a practice of Large or a lower level
+- **WHEN** dagster-etl's current setup is compared with the rule and the testing-guide template
+- **THEN** each of its practices maps to a judgment or a declared item of Large or a lower level, or is named as left out with a reason
 
-### Requirement: Claim tests are named in the plan and committed before the code
-The rule SHALL require at every level that the tests guarding the design's claims (claim tests) are named in the plan and committed in their own task before the code they guard, and that a bug fix comes with a test shown failing on the old code. It SHALL NOT require test-driven development and SHALL state that this practice comes from research and is not yet proven in a hosted project.
+### Requirement: The rule holds only framing and judgment
+The rule SHALL hold only the framing and judgment that several actions need. What a command enforces, the shape of a record or document, and a step only one action takes SHALL be in the command, the template or that action's card. The rule SHALL name no source; the sources are in its Kit source and the change's trace.
+
+#### Scenario: A reader looks for how the Tests section is enforced
+- **WHEN** a person reads the rule to learn what blocks a plan without a Tests section
+- **THEN** the rule does not say; the plan readiness check refuses such a plan, and the plan template gives the section's form
+
+### Requirement: Claim tests are the plan's and come before the code
+The rule SHALL state at every level that the tests guarding the design's claims (claim tests) belong to the plan, are each committed before the code they guard and are changed afterwards only by a plan correction, and that a bug fix is proven by a test that fails on the old code. It SHALL NOT require a test-first method.
 
 #### Scenario: A plan for a bug fix
 - **WHEN** a plan fixes a bug
-- **THEN** it names the test that guards the fix and a task that commits it, shown failing on the old code, before the task that changes the code
+- **THEN** its Tests section names the test that guards the fix, which fails on the old code, and the task that commits it, before the task that changes the code
+
+#### Scenario: A claim test is edited during execution
+- **WHEN** a delivery changes a claim test after the task that committed it, with no plan correction
+- **THEN** delivery review records a finding
 
 ### Requirement: Unit tests are the executor's
-The rule SHALL leave unit tests, which follow how the code is decomposed, to the executor, written with the code. Each test SHALL be small by default and SHALL test through the code's outside interface; a medium or large test SHALL say why no cheaper test proves its claim.
+The rule SHALL leave unit tests, which follow how the code is divided, to the executor, written with the code. Each test SHALL prove one behaviour through the code's outside interface and SHALL be small unless it says why no small test proves its claim.
 
 #### Scenario: The executor splits a function
 - **WHEN** the executor breaks new code into helpers while writing it
-- **THEN** it writes their small tests with the code, and delivery review checks them against the per-test criteria and limits
+- **THEN** it writes their small tests with the code, and delivery review checks them against the project's criteria and limits
 
 ### Requirement: Every plan has a Tests section
-The rule SHALL require every plan's `tasks.md` to have a `## Tests` section that names the claim tests with their sizes and tasks, and anything that needs the owner's decision (a large test, a raised limit or budget), or says "None" with a reason. The plan readiness check SHALL refuse a plan whose `tasks.md` has no such section with text. The design SHALL NOT be required to list tests.
+Every plan's `tasks.md` SHALL have a `## Tests` section in the form of the kit's plan template (`.openspec-kit/templates/change/tasks.md`): the claim tests with their sizes and tasks, each large test, and each item for the owner's decision, or, when the plan names none of these, "None" with the reason. Plan writing SHALL write it and plan review check it. Plan readiness SHALL refuse a plan whose `tasks.md` has no such section with text. The design SHALL NOT be required to list tests.
 
 #### Scenario: A plan without the section
 - **WHEN** a plan reaches plan readiness and its `tasks.md` has no `## Tests` section, or an empty one
@@ -56,51 +82,81 @@ The rule SHALL require every plan's `tasks.md` to have a `## Tests` section that
 - **THEN** plan writing can add the Tests section to its `tasks.md`, since its frozen design need not change
 
 ### Requirement: Selection is proven and changed lines are shown
-At Growing and above, the rule SHALL state that test selection is relied on only after it is proven on a sample of real changes, that an unmapped changed path runs its whole category, and that review shows changed lines no test runs as a signal, never as a gate or a whole-project coverage target.
+At Growing and above, the rule SHALL state that selecting tests by changed path is relied on only once real changes show that it runs a test for every changed path, and delivery review SHALL record the changed lines no test runs as a signal, never as a gate or a whole-project coverage target.
 
 #### Scenario: Changed lines no test runs
 - **WHEN** a delivery at Growing or above changes lines no test executes
-- **THEN** the review shows them as a signal and does not fail the delivery for them
+- **THEN** the review records them as a signal and does not fail the delivery for them
 
 ### Requirement: Flaky tests and the slow lane
-The rule SHALL state at Start that a flaky test is fixed or quarantined with a follow-up, never rerun until it passes, and deleted only with the owner's approval. At Growing and above it SHALL state that long tests run only in a scheduled slow lane that agents never run, and that a failed slow-lane run becomes a follow-up.
+The rule SHALL state at every level that a flaky test is fixed or quarantined, never rerun until it passes, and at Growing and above that long tests run only in the slow lane, which agents never run. The executor cards SHALL quarantine a flaky test by skipping it with a follow-up that names it.
 
 #### Scenario: A flaky test fails a change's run
 - **WHEN** a test fails intermittently during a change
-- **THEN** the rule tells the agent to fix or quarantine it with a follow-up, and not to rerun until it passes
+- **THEN** the agent fixes it, or skips it with a follow-up that names it, and does not rerun it until it passes
+
+#### Scenario: A flaky claim test
+- **WHEN** the flaky test is a claim test or a task's proof
+- **THEN** the executor does not skip it; the task is blocked
+
+### Requirement: A testing-guide template
+The kit SHALL ship a testing-guide template, `.openspec-kit/templates/project/testing-guide.md`, organized by level, that gives the shape of a project's testing guide: its level, and what it declares at every level, from Growing and at Large. Plan writing SHALL write a project's guide in that form when a plan sets the project's level or changes what the guide declares.
+
+#### Scenario: A project at Start writes its guide
+- **WHEN** a plan sets a project's level to Start
+- **THEN** the guide it writes has the template's level and "Every level" sections, with the project's own numbers: sizes, lanes, budgets and timeouts, time target, failure reporting, limits list and quarantine method
+
+#### Scenario: A project moves to Growing
+- **WHEN** the owner moves a project to Growing
+- **THEN** its guide adds the template's Growing items: time classes, the limits check, tests by changed path, lane time, slow-lane record, cost-review threshold and how changed lines are seen
 
 ## MODIFIED Requirements
 
 ### Requirement: The contract is guidance that the project enforces
-The rule SHALL state that the standard is guidance that each project enforces with its own runner or check, and that the Kit workflow checks that block are two: the completion step's review of a change's added tests against the declared sizes (`change.complete`), and plan readiness's refusal of a plan with no Tests section; plan and change reviews also raise a finding for a large test the plan does not name.
+Each project SHALL enforce the testing standard with its own runner or check. The kit's workflow checks that block SHALL be two: the completion step's refusal of an added large test that the plan's Tests section does not name (`change.complete`), and plan readiness's refusal of a plan with no Tests section. Plan and delivery reviews SHALL also raise a finding for a large test the plan's Tests section does not name.
 
 #### Scenario: A project reads who enforces the contract
-- **WHEN** a project's agent reads the rule
-- **THEN** it finds that the project's own runner or check enforces it, that the Kit workflow checks that block are the completion step's review of added tests against the declared sizes and plan readiness's Tests section check, and that plan and change reviews also raise a finding for a large test the plan does not name
+- **WHEN** a project's agent asks what enforces the testing standard
+- **THEN** the project's own runner or check enforces it, the kit blocks only at plan readiness's Tests section check and at the completion step's check of added large tests, and plan and delivery reviews raise a finding for a large test the plan does not name
 
 ### Requirement: The testing guide defines which test-suite limits a project declares
-The kit's testing standard SHALL define which test-suite limits a project declares: test sizes, time classes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget or a stated per-size floor if that is higher, the limits list, the only-down rule, running the change lane on the lowest runtime version the project supports, and failure reporting. Each project's testing guide, including this repository's `docs/testing.md`, SHALL state its level and its own numbers for the parts its level requires.
+The kit's testing-guide template SHALL define which test-suite limits a project declares: test sizes, time classes, the change and slow lanes, per-test and per-lane budgets each with a timeout of about twice the budget or a floor for each size if that is higher, the limits list, the everyday run's time target on the lowest runtime version the project supports, and failure reporting. The rule SHALL state that limits only go down and that only a hang fails a test. Each project's testing guide, including this repository's `docs/testing.md`, SHALL state its level and its own numbers for the items its level requires.
 
 #### Scenario: A project adopts the contract
-- **WHEN** a project's agent reads the rule to set up test limits
-- **THEN** it finds each part it must declare at its level, and declares the numbers in its own testing guide
+- **WHEN** a project's agent reads the template to set up test limits
+- **THEN** it finds each item it must declare at its level, and declares the numbers in its own testing guide
 
 #### Scenario: A project states a timeout floor
 - **WHEN** a project declares a 30-second floor for small tests with a 1-second budget
-- **THEN** the contract accepts a 30-second small-test timeout
+- **THEN** the template accepts a 30-second small-test timeout
 
 #### Scenario: Only a timeout fails a run
 - **WHEN** a test or lane takes longer than its budget but less than its timeout
-- **THEN** the contract says the run reports the overrun and does not fail for it
+- **THEN** the rule says the run reports the overrun and does not fail for it
 
 #### Scenario: A runner timeout covers more than one test
 - **WHEN** a project's runner applies one timeout to a group of tests, as Node's `--test-timeout` does to a whole file
-- **THEN** the contract tells the project to check what the timeout bounds before choosing its numbers
+- **THEN** the template asks the project to state what the timeout bounds
 
 #### Scenario: Large tests stay out of the change lane
 - **WHEN** a test is large
-- **THEN** the contract places it only in the slow lane, never in the change lane
+- **THEN** the rule places it only in the slow lane, never in the everyday run
 
 #### Scenario: A failure is visible in a kept output tail
 - **WHEN** the project's declared test command fails
-- **THEN** the contract requires it to name each failure in its last output lines and to print the path of its full log
+- **THEN** the template asks the project to state how it names each failure in its last output lines and prints the path of its full log
+
+### Requirement: Test-suite limits only go down without an owner-approved planning decision
+The testing standard SHALL state that only the owner, on a measurement, raises a limit or budget or allows a test over its time budget, which is an entry in the project's limits list; an ordinary change may only lower or remove limits and limits-list entries. A decision the approved design does not hold SHALL leave the plan through the meaning check. This repository's testing guide SHALL state that its check refuses an added entry, a raised limit or a widened exemption compared with the merge base, and that no change may bypass the check by itself.
+
+#### Scenario: A change lowers a limit
+- **WHEN** a change lowers a limit or removes an entry
+- **THEN** the standard allows it with no further approval
+
+#### Scenario: A change raises a limit without approval
+- **WHEN** a change raises a limit, adds an entry or widens an exemption, and the approved design does not hold the owner's decision with the reason and the measurement
+- **THEN** the standard does not allow it, and the change may not bypass the check
+
+#### Scenario: An owner-approved raise
+- **WHEN** the approved design holds the owner's decision on why a limit must rise and the measurement behind the new value
+- **THEN** the standard allows the raise

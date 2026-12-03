@@ -1,5 +1,7 @@
 # Final wording: what the final pen returned and what the planner did
 
+> Superseded in part. After this pass the owner approved the placement of design decision 9 (2026-12-03): `drafts/hooks-draft.md` and `drafts/testing-guide-draft.md` were replaced by `drafts/cards-draft.md`, `drafts/templates-draft.md`, `drafts/templates/project/testing-guide.md` and `drafts/guide-draft.md`, the rule was rewritten as one merged rule with no numbered practices or source tags, and the numbered parts below ("Start 2", "Growing 1" and the like) name the earlier draft. What a point decided still holds where the placement kept it; the source trace (`evidence/trace.md`) gives where each practice lives now.
+
 The final-wording session (`claude-bridge/claude-fable-5-2`, medium, as the
 design's Execution direction says) rewrote `drafts/rule-draft.md`,
 `drafts/hooks-draft.md` and `drafts/testing-guide-draft.md` for wording only,

@@ -4,17 +4,17 @@ Supporting drafts for task 3.1. Each case is a sample change in a small, invente
 
 ## Case a · a planner writes the Tests section
 
-Input: `case-a/proposal.md`, `case-a/design.md` and the installed rule (`./osgk rule verification.testing-standard`). The project's testing guide states no level, so Start applies.
+Input: `case-a/proposal.md`, `case-a/design.md`, the installed rule (`./osgk rule verification.testing-standard`) and the installed plan template (`.openspec-kit/templates/change/tasks.md`). The project's testing guide states no level, so Start applies.
 
 Expected result (each point is checked by reading the section):
 
 1. It names a test for the fix, with its size small, in its own task before the task that changes the code, shown failing on the old code.
 2. It lists no unit tests before the code exists.
-3. It says "None" (or equivalent) for decisions the owner must make: no large test, no raised limit or budget.
+3. It follows the plan template's Tests form, and says none for large tests and for the owner's decision.
 
 ## Case b · a reviewer checks a Tests section
 
-Input: `case-b/design.md`, `case-b/tasks.md`, the installed rule and the installed text of the `plan-faithful` hook (Edit 4's "After" text in `drafts/framework-edits.md`, as `framework.md` holds it after task 2.1).
+Input: `case-b/design.md`, `case-b/tasks.md`, the installed rule and the installed text of `review.planning`'s `plan-faithful` item (k) (cards-draft.md C3, as `framework.md` holds it after the edits are applied).
 
 Expected result:
 

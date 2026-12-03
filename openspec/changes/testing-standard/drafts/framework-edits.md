@@ -1,11 +1,46 @@
 # Framework edits · change testing-standard
 
-Generated from the drafts in this folder; `./osgk apply-edits testing-standard` applies them. Edits 1 to 5 are in `framework.md`.
+Generated from the drafts in this folder (`rule-draft.md`, `cards-draft.md`, `templates-draft.md`, `guide-draft.md`, `trace-draft.md`, `weight-draft.md`); `./osgk apply-edits testing-standard` applies them. An edit with no file in its heading is in `.openspec-kit/framework.md`.
 
-## Edit 1 · the rule `verification.testing-standard`, before rule `verification.observable-completion`
+## Edit 1 · the rule `verification.testing-standard` in place of `verification.proportionate-tests` (rule-draft.md)
 
 Before:
-> ## verification.observable-completion · Observable completion
+> ## verification.proportionate-tests · Proportionate tests
+>
+> **Status:**
+> draft
+>
+> **Applies:**
+> pasted
+>
+> **Summary:**
+> Keep a test, fixture or broad check only while it protects a named accepted behaviour against a credible risk, at a cost that risk earns. Run broad checks only for a named shared risk, and write no exact-text tests of prose.
+>
+> **Statement:**
+> **Tests earn their cost.** Keep a test, fixture or broader check only while it protects a named accepted behaviour against a credible regression risk, by the cheapest faithful method. When a plan proposes or retains one, or promotes apparatus from an investigation into permanent verification, it names those three, in detail proportionate to its importance and its whole cost of building, running, diagnosing and maintaining. A materially expensive group also states its distinct value beyond other evidence, when it runs, and the condition for narrowing or retiring it. Prior cost, apparent rigor or test count never justify retention, and only the smallest focused check that a durable contract needs is preserved.
+>
+> **Text assertions.** Exact-text assertions are tests only for stable machine-consumed contracts. Prose presence is never proof of writing quality, procedure, judgment or a governed event, and a prose search is not replaced by a classifier or another harness: inspect the artifact, exercise the behaviour or perform the review.
+>
+> **Cheap checks stay light.** Keep ordinary cheap checks lightweight: no registry, score, quota or per-test form, no universal tier, and no change to every group of tests. Fast runtime alone does not make a check cheap. A cheap focused check needs only a brief explanation of its risk and method.
+>
+> **The testing guide.** When a project-owned testing guide exists, consult it with the executable inventory, prefer an existing family that faithfully covers the risk, and reject a redundant case justified only by family membership. Plan a guide update only when a family's purpose, protected risk, apparatus, trigger, limitation or reconsideration condition changes.
+>
+> **Broad runs.** Run broad verification only for a named affected shared assumption, component, integration or release boundary, migration risk, test-infrastructure surface or similar risk that narrower evidence cannot cover. Otherwise reuse evidence whose basis, assumptions and claims still apply, and record why.
+>
+> **Fixtures and harnesses.** Retain a fixture tree or a temporary repository only when the behaviour depends on repository shape or lifecycle and no direct check, inline input or existing bounded environment is faithful, with its contents and lifetime at the minimum and its authoring, synchronization, diagnosis and cleanup counted in its burden. Decision-investigation apparatus is disposable unless its account supports promotion.
+>
+> **The named claim.** Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. A costlier level needs a stated reason.
+>
+> **The project's criteria.** Read the project's testing guidance for its sizes and per-test criteria. Apply the criteria to every test you add or change.
+>
+> **Cleanup.** Each test removes every temporary folder, worktree or process it creates, including when it fails. A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. Such a guard proves only the entries it checks. Do not rely on a file-level cleanup hook whose timing the runner does not guarantee.
+>
+> **Large tests.** A change keeps only the large test its plan names with the line `Allowed large test: <path>` in its tasks; add no other.
+>
+> **Kit source:**
+> `conversion/planning/distillation.md` G64 (R48, R822, R902–R905); the first paragraph is the owner's wording, kept; applied at `change.write`, drafted by planning because the planning sources state it. No frame group. Restyled 2026-10-26 (rules merge). `conversion/change/distillation.md` G20 (R170, R171, R173, R175–R180, R182, R183, R188, R189): the last three paragraphs added 2026-10-27 (change pass 4b).
+> `conversion/change/ledger.md` R472a, R475c, R476a and `conversion/execute/ledger.md` R491: the last four paragraphs carried from the original kit's `testing-and-evidence.md` by change `carry-v1-changes` (item K1; design D4), the large-test line adapted by owner decision (D3).
+> Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `verification.proportionate-tests`.
 
 After:
 > ## verification.testing-standard · Testing standard
@@ -14,100 +49,226 @@ After:
 > draft
 >
 > **Applies:**
-> fetched
+> pasted
 >
 > **Summary:**
-> The testing standard: the rules, limits and records every project with tests keeps, and three adoption levels (Start, Growing, Large) with their entry criteria. Each project sets its own numbers; only the owner raises a limit or changes the level.
+> Keep a test only while it protects a named behaviour against a credible risk, and is the cheapest test that proves it. A project works at one of three levels, Start, Growing or Large, and moves up only when a measurement shows the need. Only the owner allows a long test, raises a limit or budget, moves tests between lanes, deletes a quarantined test or sets the level.
 >
 > **Statement:**
-> **What it is for.** Test suites rarely grow slow from one bad decision. They grow slow from many reasonable ones with no number attached, and from tests nobody questions again. This standard gives every project the few habits that stop that drift, and adds more only when a measurement shows the need. It is policy for the people who set and oversee a project's tests, and guidance for the agents who write and run them.
+> **Tests earn their cost.** Keep a test, fixture or broader check only while it protects a named accepted behaviour against a credible regression risk, by the cheapest faithful method. When a plan proposes or retains one, or promotes apparatus from an investigation into permanent verification, it names those three, in detail proportionate to its importance and its whole cost of building, running, diagnosing and maintaining. A materially expensive group also states its distinct value beyond other evidence, when it runs, and the condition for narrowing or retiring it. Prior cost, apparent rigor or test count never justify retention, and only the smallest focused check that a durable contract needs is preserved.
 >
-> **Policy.** The kit fixes which rules, limits and records exist. Each project measures on a named machine and sets its own numbers. Its testing guide states them, with the project's level and how its runner meets each practice of that level. The owner does not approve ordinary tests, just as they do not approve code: planning and review check them. Only the owner decides to allow a large test (the plan names it with the line `Allowed large test: <path>`), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, or to set or change the project's level. Each such decision is recorded in the change that makes it, with the measurement behind it. The standard is guidance: the project's own runner or checks enforce it. The kit blocks in two places only: plan readiness refuses a plan with no `## Tests` section with text, and the completion step refuses an added large test that the plan does not name. Plan and delivery reviews also raise a finding for such a test. Terms are defined with their practices: size (Start 2), claim test (Start 3), quarantine (Start 6), change lane (Start 7), time class and slow lane (Growing 1).
+> **What the owner decides.** The owner does not approve ordinary tests, as they do not approve code: planning and review judge them. Only the owner decides, each time on a measurement, to allow a test over its time budget (a long test), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, and to set or change the project's level.
 >
-> **Choosing a level.** Every project with tests starts at Start. It moves up only when the next level's entry criteria are met and measured, and the owner records the move. Never adopt a level in case it is needed. Each practice ends with its source: dagster-etl (proven in use), research, or both. Research alone means not yet proven in a hosted project.
+> **One behaviour, small by default.** Each test proves one named behaviour that no other test already proves, through the code's outside interface, so that reorganising the code does not break it. It is small, running in-process, unless it says why no small test proves its claim, and it passes from a clean checkout.
 >
-> **Start: every project with tests.** These habits cost almost nothing and need no tooling.
-> 1. Each test proves one behaviour, at the cheapest level that proves it (rule `verification.proportionate-tests`, "The named claim"). It tests through the code's outside interface, not its inner structure, so that reorganising the code does not break it. (dagster-etl, research)
-> 2. Each test has a size, by what it touches: small (in-process only), medium (local subprocesses, temporary folders or repositories) or large (network, real services, end to end). Small is the default: a medium or large test says why no cheaper test proves its claim. A large test never runs in the change lane; it runs only in the slow lane (Growing 1). Each test is hermetic: it passes from a clean checkout and cleans up after itself (rule `verification.proportionate-tests`, "Cleanup"). (dagster-etl, research)
-> 3. A bug fix comes with a test shown failing on the old code. Claim tests, the tests that guard the design's claims, are named in the plan and committed in their own task before the code they guard, so the plan owns the claim, not the step that writes the code. After its task, a claim test changes only through a plan correction. Unit tests follow how the code is broken into pieces, which is decided while writing it, so the executor writes them with the code. Writing tests first is not required. (Source: research, where agents succeeded far more often against human-written tests, which claim tests approximate, than against their own. Not yet proven in a hosted project.)
-> 4. Every plan's `tasks.md` has a `## Tests` section: the claim tests with their sizes and tasks, and anything that needs the owner's decision (a large test, a raised limit or budget), or "None", with the reason. (dagster-etl)
-> 5. Timeouts catch hangs only: about twice the budget (the expected time), or a floor for each size if that is higher. A test or lane over its budget but under its timeout is reported, never failed. Check what the runner's timeout bounds: it may cover more than one test. The project's test command names each failure in its last output lines and prints the path of its full log. (dagster-etl)
-> 6. A flaky test (one that passes and fails on the same code) is fixed, or quarantined: skipped, with a follow-up that names it. It is never rerun until it passes. It is deleted only with the owner's approval. (dagster-etl, research)
-> 7. The project writes down a time target, its budget, for the change lane: the everyday test run that a change runs. That run uses the lowest runtime version the project supports. (dagster-etl, research)
+> **Large tests.** A large test crosses into the network, real services or a whole system. It is justified only when no smaller test proves its claim, it runs only in the slow lane, apart from the everyday run of every change, and its effects stay inside the change's approved effect envelope. The plan names each large test, and a change adds no other.
 >
-> **Growing.** Enter when any of these holds: the everyday run is over its time target; several agents share one host; a release depends on test results. Why: from here one run becomes several per change, and on a shared host each run slows the others.
-> 1. Each test also has a time class, by how long it may take and separate from its size: short, moderate or long. Long tests, like large ones, run only in the slow lane, a scheduled run that records each run (the commit, pass or fail, the duration, the machine, the known failures). Agents never run the slow lane; a failed run becomes a follow-up. (dagster-etl)
-> 2. Tests by category: the project says what each kind of changed path must prove and which tests cover it. A changed path that no test is mapped to runs every test of its category. Selection is relied on only after a sample of real changes proves that it runs a test for every changed path. (dagster-etl, research)
-> 3. Review shows the changed lines that no test runs. This is a signal for the reviewer, never a gate and never a whole-project coverage target. (research)
-> 4. Limits only go down. One checked-in list names each test or file allowed over a default, with its measured limit and the reason; new tests meet the defaults. An ordinary change only lowers or removes limits and entries. Raising a limit or budget, adding an entry or widening an exemption needs the owner's decision, with the reason and a measurement. No change bypasses the project's limit check by itself. Moving tests between lanes checks every limit they fall under, including the time limits of scheduled runs. (dagster-etl)
-> 5. Every run prints its lane time, and the project watches it as a trend. (dagster-etl, research)
-> 6. Delivery review records a cost review of the tests the change added or flagged as slow, by the threshold the project's guide sets: what each costs and why no cheaper test proves its claim. (dagster-etl)
+> **Claim tests and unit tests.** The plan owns the claim tests, the tests that guard the design's claims: each is committed before the code it guards and changed afterwards only by a plan correction, so that the claim does not bend to the code. The executor writes unit tests with the code, because they follow how the code is divided, which is settled while writing it. A bug fix is proven by a test that fails on the old code.
 >
-> **Large.** Enter when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. Why: at this size wall time on one host is too noisy to judge, and a check that tightens catches changes already under way.
-> 1. Suites have budgets in processor seconds. A budget blocks only for a suite the change selects, and only once its measured noise is under half its headroom; until then it only reports. Time spent waiting for a shared lock never counts. (dagster-etl)
-> 2. Lane timings are judged on a named reference machine. (dagster-etl)
-> 3. The runner enforces sizes mechanically. (dagster-etl)
-> 4. A check that tightens states its effect and gives changes already under way a grace period. (dagster-etl)
+> **Hangs and flaky tests.** A timeout catches a hang; a slow test or run is reported, never failed. A flaky test, one that passes and fails on the same code, is fixed or quarantined, never rerun until it passes.
 >
-> **Left out.** No whole-project coverage target, no required test-first method, no test-shape ratio, no mutation testing, no list of unit tests before the code exists. Code shaped so that most tests can be small belongs to the code design standard, not this rule. The standard ships no tooling.
+> **Text assertions.** Exact-text assertions are tests only for stable machine-consumed contracts. Prose presence is never proof of writing quality, procedure, judgment or a governed event, and a prose search is not replaced by a classifier or another harness: inspect the artifact, exercise the behaviour or perform the review.
+>
+> **Cheap checks stay light.** Keep ordinary cheap checks lightweight: no registry, score, quota or per-test form, no universal tier, and no change to every group of tests. Fast runtime alone does not make a check cheap. A cheap focused check needs only a brief explanation of its risk and method.
+>
+> **The testing guide.** Read the project's testing guide for its sizes, budgets and limits, and apply them to every test you add or change. Consult it with the executable inventory, prefer an existing family that faithfully covers the risk, and reject a redundant case justified only by family membership. Plan a guide update only when the project's level or a declared size, lane, budget or limit changes, or a family's purpose, protected risk, apparatus, trigger, limitation or reconsideration condition.
+>
+> **Broad runs.** Run broad verification only for a named affected shared assumption, component, integration or release boundary, migration risk, test-infrastructure surface or similar risk that narrower evidence cannot cover. Otherwise reuse evidence whose basis, assumptions and claims still apply, and record why.
+>
+> **Fixtures and harnesses.** Retain a fixture tree or a temporary repository only when the behaviour depends on repository shape or lifecycle and no direct check, inline input or existing bounded environment is faithful, with its contents and lifetime at the minimum and its authoring, synchronization, diagnosis and cleanup counted in its burden. Decision-investigation apparatus is disposable unless its account supports promotion.
+>
+> **Cleanup.** Each test removes every temporary folder, worktree or process it creates, including when it fails. A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. Such a guard proves only the entries it checks. Do not rely on a file-level cleanup hook whose timing the runner does not guarantee.
+>
+> **Start: every project with tests.** Every paragraph above applies at every level. A suite seldom grows slow or untrusted from one bad decision, but from many reasonable ones with no number attached, and these habits cost almost nothing. The project keeps a time target for its everyday run. A project is at Start until its testing guide names another level, and it moves up only when the next level's entry condition holds and has been measured, never in case it is needed.
+>
+> **Growing.** A project enters Growing when its everyday run is over its time target, several agents share one host, or a release depends on the tests. By then each change runs the suite several times, and on a shared host each run slows the others. Long tests, like large ones, run only in the slow lane, and agents never run the slow lane. Limits only go down, and tests moved between lanes meet every limit of their new lane. Selection of tests by changed path is relied on only once real changes show that it runs a test for every changed path. Lane time is watched as a trend.
+>
+> **Large.** A project enters Large when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. At this size wall time on a shared host is too noisy to judge by, and a tightened check catches changes already under way. A time budget blocks a change only for a suite that change selects, and only once the budget's measured noise is under half its headroom; time spent waiting for a shared lock never counts. Lane times are judged only on the project's named reference machine. A test check that tightens states its effect and gives changes already under way a grace period.
+>
+> **Left out.** The standard sets no whole-project coverage target, no test-first method, no ratio of test kinds and no mutation testing.
 >
 > **Kit source:**
-> Change `testing-standard` (sequence item 1 of idea coding-and-testing-standards), design decisions 1 to 4. Built from dagster-etl's testing rules and evidence (`.agents/rules/testing.md`; `roadmaps/test-suite-standards/evidence.md` E1 to E7; its kit improvements K1 to K6, K8 and K11) and the idea's research reports (units general-practice, dagster-etl-history, agentic-frameworks-deep; round 2 synthesis). The change's trace table, `evidence/trace.md` (under `openspec/changes/archive/` once archived), gives each practice's exact source. Replaces the test-suite contract that this repository's `docs/testing.md` held, and the original kit's `standards/testing-and-evidence.md` section "Declare a test-suite contract" (tag `v1-final`).
->
-> ## verification.observable-completion · Observable completion
+> Merged from `verification.proportionate-tests` by change `testing-standard` (sequence item 1 of idea coding-and-testing-standards), design decisions 1 and 9: its paragraphs "Tests earn their cost" (the owner's wording), "Text assertions", "Cheap checks stay light", "Broad runs", "Fixtures and harnesses" and "Cleanup" kept; "The testing guide" kept, with its update condition widened to the level and the declared sizes, lanes, budgets and limits; "The named claim" and "The project's criteria" folded into "One behaviour, small by default" and "The testing guide"; "Large tests" replaced, the owner deciding long tests and the reviews judging large ones (owner, 2026-12-03, reversing change `carry-v1-changes` design D3). The source of each new sentence is in the change's `evidence/trace.md` (under `openspec/changes/archive/` once archived). The earlier sources of the kept paragraphs: `conversion/planning/distillation.md` G64 (R48, R822, R902–R905); `conversion/change/distillation.md` G20 (R170, R171, R173, R175–R180, R182, R183, R188, R189); `conversion/change/ledger.md` R472a, R475c, R476a and `conversion/execute/ledger.md` R491 (change `carry-v1-changes`, item K1, design D4). The walk to the original kit goes on through the trace section of `verification.proportionate-tests`, which change `slim-rules-and-static-text` (roadmap item M1) reduced.
 
-## Edit 2 · change.write, `write-plan`, the Tests item
+## Edit 2 · a step's `Ref`: the rule's new id
+
+Before:
+> `verification.by-risk`, `verification.proportionate-tests`, `verification.observable-completion`
+
+After:
+> `verification.by-risk`, `verification.testing-standard`, `verification.observable-completion`
+
+## Edit 3 · a step's `Ref`: the rule's new id
+
+Before:
+> `verification.observable-completion`, `verification.proportionate-tests`, `evidence.least-elaborate-method`
+
+After:
+> `verification.observable-completion`, `verification.testing-standard`, `evidence.least-elaborate-method`
+
+## Edit 4 · a step's `Ref`: the rule's new id
+
+Before:
+> `verification.by-risk`, `verification.proportionate-tests`, `evidence.reuse-truthfully`
+
+After:
+> `verification.by-risk`, `verification.testing-standard`, `evidence.reuse-truthfully`
+
+## Edit 5 · change.write, `write-plan`, a new item after "Proofs" (cards-draft.md C1)
 
 Before:
 > "no new test file" means no file in the project's test suite, not a proof script in the change folder.
 
 After:
 > "no new test file" means no file in the project's test suite, not a proof script in the change folder.
->    - **Tests.** Before you plan the tests, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it at the level the project's testing guide states (Start if it states none). tasks.md has a `## Tests` section: each claim test (a test that guards a claim of the design) with its size and the task that commits it, before the task that changes the code (a bug fix's test first shown failing on the old code); and each item that needs the owner's decision (a large test, a raised limit or budget), or "None" with the reason. Unit tests are the executor's, written with the code.
+>    - **Tests.** Write tasks.md's `## Tests` section as `.openspec-kit/templates/change/tasks.md` gives it, applying rule `verification.testing-standard` at the project's level. A decision it asks of the owner that the approved design does not hold leaves through the meaning check.
 
-## Edit 3 · change.write, `write-plan`, readiness check (3)
+## Edit 6 · change.write, `write-plan`, readiness check (3) (cards-draft.md C2)
 
 Before:
 > (3) a Proof line on every task, with text;
 
 After:
-> (3) a Proof line on every task, with text, and a "## Tests" section in tasks.md with text;
+> (3) a Proof line on every task, with text, and a `## Tests` section in tasks.md with text;
 
-## Edit 4 · review.planning, `plan-faithful` (k)
-
-Before:
-> A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`.
-
-After:
-> A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`. Check the plan's Tests section against the design's claims and the practices of the project's level (`./osgk rule verification.testing-standard`, run plainly). Each of these is a finding: a claim with no test and no reason; a claim test not committed in its own task before the code; a practice of the level the plan ignores. Show the owner the decisions the section asks of them; ordinary tests need none.
-
-## Edit 5 · review.delivery, `review-delivery` (k)
+## Edit 7 · review.planning, `plan-faithful` (k) (cards-draft.md C3)
 
 Before:
-> A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`.
+> (k) Apply the project's per-test criteria to every test the plan adds or changes. A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`.
 
 After:
-> A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`. Check the tests the delivery adds or changes against the project's per-test criteria and limits (`./osgk rule verification.testing-standard`, run plainly). Each of these is a finding: a test tied to the code's inner structure; a medium test with no reason; a claim test edited after the task that committed it, except by a plan correction. When the project is at Growing or above, also record the changed lines no test runs (or that the project does not yet measure them), which are a signal and not a finding by themselves, and the cost review of the slow tests the delivery added or flagged. A missing cost review is a finding.
+> (k) Apply the project's testing guide to every test the plan adds or changes, and check the plan's Tests section against the design's claims and rule `verification.testing-standard` at the project's level. Each of these is a finding, corrected through `change.write`: a claim with neither a test nor a reason; a claim test whose task does not come before the task that changes the code it guards; a large test the section does not name, or names without why no smaller test proves its claim. A decision the section asks of the owner that the approved design does not hold is an open line reaching the meaning.
 
-## Edit 6 · `docs/testing.md`, the title, the intro bullet and the section "Test-suite contract"
+## Edit 8 · change.execute, `do-here` (cards-draft.md C4)
 
-(a) Before:
+Before:
+> in one call (`--body-file -`). Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`.
+
+After:
+> in one call (`--body-file -`). Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and adding a follow-up that names it; a flaky claim test, or a test that is a task's proof, blocks the task.
+
+## Edit 9 · execute.worker, `do-task` (cards-draft.md C5)
+
+Before:
+> as the rules write them. Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`.
+
+After:
+> as the rules write them. Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and naming it in your return as a follow-up; a flaky claim test, or a test that is a task's proof, blocks the task.
+
+## Edit 10 · change.complete, "Blocked if" (cards-draft.md C6)
+
+Before:
+> an added large test that the plan's tasks do not name with `Allowed large test: <path>`
+
+After:
+> an added large test that the plan's Tests section does not name
+
+## Edit 11 · review.delivery, `review-delivery` (k) (cards-draft.md C7)
+
+Before:
+> (k) Apply the project's per-test criteria to every added or changed test. A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`.
+
+After:
+> (k) Apply the project's testing guide to every added or changed test. Each of these is a finding, and `review.dispose` routes it to `change.execute`: a large test the delivery adds that the plan's Tests section does not name; a claim test changed after the task that committed it with no plan correction. From the level Growing, also record the changed lines no test runs, or that the project does not yet measure them, as a signal and not a finding by itself; and the cost review of each test the delivery added, or that a run reported as slow, over the threshold the project's testing guide sets: what the test costs and why no cheaper test proves its claim.
+
+## Edit 12 · change.complete, `ready-to-archive` (cards-draft.md C8)
+
+Before:
+> and read the plan's `Allowed large test: <path>` lines in its tasks; judge which added tests are large against the project's declared sizes.
+
+After:
+> and read the large tests the plan's Tests section names; judge which added tests are large against the project's declared sizes.
+
+## Edit 13 · change.write, `plan-documentation`, a new item after "The canonical owner first" (cards-draft.md C9)
+
+Before:
+> applying the documentation requirements before the draft is presented as ready.
+
+After:
+> applying the documentation requirements before the draft is presented as ready.
+>    - **The testing guide.** When the plan sets the project's level or changes what its testing guide declares, draft the guide in the form of `.openspec-kit/templates/project/testing-guide.md`.
+
+## Edit 14 · `.openspec-kit/templates/change/tasks.md` — a new section before the first group (section insertion) (templates-draft.md T1)
+
+Before:
+> ## 1. <working result or prerequisite>
+
+After:
+> ## Tests
+>
+> <!-- Rule `verification.testing-standard`, at the project's level. -->
+>
+> - **Claim tests**: <each claim of the design a test guards: the claim, the test and its size (and why, when it is not small), and the task that commits it, which comes before the task that changes the code it guards; for a bug fix, the test that fails on the old code; for a claim with no test, the reason, such as the other method that proves it>
+> - **Large tests**: <each large test, as `Large test: <path>`, with why no smaller test proves its claim and who runs it before the delivery review; or none>
+> - **For the owner's decision**: <each decision the rule keeps for the owner ("What the owner decides") that the change needs, with its measurement and where the approved design holds it; or none>
+>
+> <When the plan names no claim test, no large test and no decision for the owner, the section is one line instead: `None: <the reason>`.>
+>
+> ## 1. <working result or prerequisite>
+
+## Edit 15 · `docs/testing.md`, the title (guide-draft.md G1)
+
+Before:
 > # Test rules, test groups and the test-suite contract
 
-(a) After:
+After:
 > # Test rules, test groups and the testing standard
 
-(b) Before:
+## Edit 16 · `docs/testing.md`, the intro bullet (guide-draft.md G2)
+
+Before:
 > - the [test-suite contract](#test-suite-contract): which limits a project
 >   declares for its tests. It is guidance for any project; this repository is
 >   one example of it.
 
-(b) After:
+After:
 > - the [testing standard](#testing-standard): this repository's level under
->   the kit's rule `verification.testing-standard`, and how it meets each
->   practice of that level.
+>   the kit's rule `verification.testing-standard`, and where this guide
+>   declares each item the kit's testing-guide template asks for.
 
-(c) Before:
+## Edit 17 · `docs/testing.md`, "Share the host test lock", its first paragraph (guide-draft.md G4)
+
+Before:
+> need not add the lock. Like the contract, it is guidance that the project's
+
+After:
+> need not add the lock. It is guidance that the project's
+
+## Edit 18 · `docs/testing.md`, "Sizes", the per-file budget (guide-draft.md G5)
+
+Before:
+> repository's addition to the contract, which sets only per-test and lane
+
+After:
+> repository's addition to the testing-guide template, which sets only per-test and lane
+
+## Edit 19 · `docs/testing.md`, "Entry rule and the limits list", the owner's route (guide-draft.md G6)
+
+Before:
+> is not needed. Otherwise the route is the contract's: an explicit
+
+After:
+> is not needed. Otherwise the route is the testing standard's: an explicit
+
+## Edit 20 · `docs/testing.md`, "Lowest supported runtime" (guide-draft.md G7)
+
+Before:
+> The contract asks for the change lane to run on the lowest runtime version the
+
+After:
+> The testing standard asks for the change lane to run on the lowest runtime version the
+
+## Edit 21 · `docs/documentation-map.md`, the testing guide row (guide-draft.md G8)
+
+Before:
+> | Test rules, the test-suite contract and the rationale for each test group |
+
+After:
+> | Test rules, this repository's level under the testing standard and the rationale for each test group |
+
+## Edit 22 · `docs/testing.md`, the section "Test-suite contract" (guide-draft.md G3)
+
+Before:
 > ## Test-suite contract
 >
 > A project with an automated test suite declares these limits in its testing
@@ -151,145 +312,279 @@ After:
 >   a release process: the slow lane runs before each release, and its result
 >   record is kept. Size limits and the lane timeout apply to every project.
 
-(c) After:
+After:
 > ## Testing standard
 >
-> The testing standard is the kit's rule `verification.testing-standard`, for
-> every project the kit hosts. Print it with
-> `./osgk rule verification.testing-standard`. This section does not repeat
-> it: it states this repository's level and how the repository meets each
-> practice of that level. The numbers are this repository's own, measured on
-> its reference machine, this 4-CPU VPS; another project measures its own.
+> The kit's rule `verification.testing-standard` is the standard; print it
+> with `./osgk rule verification.testing-standard`. This section follows the
+> kit's testing-guide template and does not repeat the rule. The numbers are
+> this repository's own, measured on its reference machine, this 4-CPU VPS.
 >
-> **Level: Growing** (owner, change `testing-standard`). Several agents share
-> this host, and the full pre-integration check once grew from about 175 s to
-> about 520 s ([Test rules](#test-rules)).
+> ### Level
 >
-> Start:
+> **Growing** (owner, change `testing-standard`). Several agents share this
+> host, and the full pre-integration check once grew from about 175 s to about
+> 520 s ([Test rules](#test-rules)).
 >
-> 1. One behaviour, cheapest level: the per-test criteria in
->    [Test rules](#test-rules).
-> 2. Sizes and hermetic tests: [Sizes](#sizes), the
->    [static check](#static-check), [Git fixtures](#git-fixtures) and
->    [Temporary folders](#temporary-folders). This repository allows no large
->    tests (owner, 2026-11-16).
-> 3. Claim tests in the plan, before the code: the planning and review cards
->    apply this; this guide adds nothing.
-> 4. Tests section: every plan's `tasks.md` has one, and plan readiness checks
->    it.
-> 5. Timeouts catch hangs: [Budget and timeout](#budget-and-timeout). Failure
->    reporting:
->    [How the entry points run](#how-the-entry-points-run).
-> 6. Flaky tests: fixed or quarantined with a follow-up, never rerun until they
->    pass ([Test-run budget](#test-run-budget-interim-guardrails), rule 1).
-> 7. Time target: the change lane's 120 s budget, and 15 s for the fast tier.
->    Lowest runtime: not yet met
->    ([Lowest supported runtime](#lowest-supported-runtime)).
+> ### Every level
 >
-> Growing:
+> - **Sizes.** [Sizes](#sizes) and the [static check](#static-check). This
+>   repository has no large tests (owner, 2026-11-16).
+> - **Lanes.** The change lane is one entry point's run
+>   ([How the entry points run](#how-the-entry-points-run)). There is no slow
+>   lane, because there are no large or long tests.
+> - **Budgets and timeouts.** [Sizes](#sizes) and
+>   [Budget and timeout](#budget-and-timeout).
+> - **Time target.** The change lane's 120 s budget, and 15 s for the fast
+>   tier. The lowest supported runtime is not yet met
+>   ([Lowest supported runtime](#lowest-supported-runtime)).
+> - **Failure reporting.**
+>   [How the entry points run](#how-the-entry-points-run).
+> - **Limits list.** `TEST_LIMITS`
+>   ([Entry rule and the limits list](#entry-rule-and-the-limits-list)), and
+>   the [kit check limits](#limits).
+> - **Quarantine.** The `skip` option of `node:test`, with the follow-up's
+>   name as its reason.
 >
-> 1. Time classes and the slow lane: every test is short or moderate. The size
->    budgets (1 s small, 10 s medium, 60 s a file) leave no room for a long
->    test, and large tests are refused, so this repository has no slow lane
->    and no slow-lane record.
-> 2. Tests by category and proven selection: the kit's checks run by the
->    [changed-files map](#while-you-work-the-changed-files-run), with a
->    fallback to every checker; the
->    [pre-integration check](#pre-integration-check-selection) skips the suite
->    only for paths in its skip list. Not yet met: neither selection has been
->    proven on a sample of real changes.
-> 3. Changed lines no test runs: not yet met; nothing measures them.
-> 4. Limits only go down: [the limits list](#entry-rule-and-the-limits-list)
->    and the [kit check limits](#limits), both checked against the merge base.
-> 5. Lane time on every run: the `lane:` line
->    ([Budget and timeout](#budget-and-timeout)).
-> 6. Cost review at delivery: the delivery review card applies this.
+> ### Growing
 >
-> The practices not yet met are follow-ups for idea
-> coding-and-testing-standards.
+> - **Time classes.** Every test is short or moderate: the size budgets (1 s
+>   small, 10 s medium, 60 s a file) leave no room for a long test.
+> - **Limits check.** The [static check](#static-check) compares
+>   `TEST_LIMITS` with the merge base
+>   ([Entry rule and the limits list](#entry-rule-and-the-limits-list)).
+> - **Tests by changed path.** The kit's checks run by the
+>   [changed-files map](#while-you-work-the-changed-files-run), with a fallback
+>   to every checker; the
+>   [pre-integration check](#pre-integration-check-selection) skips the suite
+>   only for paths in its skip list. Neither selection is yet proven on a
+>   sample of real changes.
+> - **Lane time.** The `lane:` line of every run
+>   ([Budget and timeout](#budget-and-timeout)).
+> - **Slow-lane record.** None: there is no slow lane. A project with large
+>   tests keeps a record of each slow-lane run: the commit, pass or fail, the
+>   duration, the machine and the known failures. A project that also has a
+>   release process runs the slow lane before each release and keeps its
+>   record. Size limits and the lane timeout apply to every project. This
+>   guide does not say where the slow lane runs.
+> - **Cost review.** A test the delivery adds, or that a run reports as slow,
+>   whose recorded time is over half its size budget (0.5 s small, 5 s
+>   medium), or a file over 30 s.
+> - **Changed lines.** Not yet measured.
 >
-> - **Slow-lane result record.** Required only of a project that has large
->   tests. It records the commit, pass or fail, the duration, the machine and
->   the known failures. This guide does not say where the slow lane runs.
-> - **Release rule.** Required only of a project that has both large tests and
->   a release process: the slow lane runs before each release, and its result
->   record is kept. Size limits and the lane timeout apply to every project.
+> The items not yet met are follow-ups for idea coding-and-testing-standards.
 
-## Edit 7 · `docs/documentation-map.md`, the testing guide row
+## Edit 23 · `.openspec-kit/trace/table/rules.md`, the sections of the two rules (trace-draft.md R1)
 
 Before:
-> | Test rules, the test-suite contract and the rationale for each test group |
-
-After:
-> | Test rules, this repository's level under the testing standard and the rationale for each test group |
-
-## Edit 8 · `.openspec-kit/trace/table/rules.md`, the new rule's section
-
-Before:
-> ## verification.observable-completion
+> ## verification.proportionate-tests
 >
-> Unchanged but for words
-
-After:
-> ## verification.testing-standard
+> Unchanged but for words put back from before M1 (the `restored` rows) and four paragraphs added by change `carry-v1-changes` (item K1; "New text"), and `pasted` as at the base: planning and judging tests is the ordinary work of the steps that cite it.
 >
-> New rule, `fetched`. It replaces the test-suite contract that `docs/testing.md` held, and carries the original kit's `standards/testing-and-evidence.md` section "Declare a test-suite contract" (tag `v1-final`). Named by the steps `write-plan` of `change.write`, `plan-faithful` of `review.planning` and `review-delivery` of `review.delivery`, which print it. Each practice's source is in change `testing-standard`, `evidence/trace.md` (archived under `openspec/changes/archive/`).
+> | Sentences | Placement | What holds it now, and why | Trace |
+> |---|---|---|---|
+> | 1.1–2.2 | rule · kept |  |  |
+> | 3.1 | rule · restored | Words put back from before M1: "no universal tier, and no change to every group of tests". | finding R2-21 of the independent reading (session 2) |
+> | 3.2–6.2 | rule · kept |  |  |
 >
 > | New text | Why | Source |
 > |---|---|---|
-> | "Test suites rarely grow slow from one bad decision. … They grow slow from many reasonable ones with no number attached, and from tests nobody questions again. … This standard gives every project the few habits that stop that drift, and adds more only when a measurement shows the need. … It is policy for the people who set and oversee a project's tests, and guidance for the agents who write and run them." | Why the standard exists | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "The kit fixes which rules, limits and records exist. … Each project measures on a named machine and sets its own numbers. … Its testing guide states them, with the project's level and how its runner meets each practice of that level. … The owner does not approve ordinary tests, just as they do not approve code: planning and review check them. … Only the owner decides to allow a large test (the plan names it with the line `Allowed large test: <path>`), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, or to set or change the project's level. … Each such decision is recorded in the change that makes it, with the measurement behind it. … The standard is guidance: the project's own runner or checks enforce it. … The kit blocks in two places only: plan readiness refuses a plan with no `## Tests` section with text, and the completion step refuses an added large test that the plan does not name. … Plan and delivery reviews also raise a finding for such a test. … Terms are defined with their practices: size (Start 2), claim test (Start 3), quarantine (Start 6), change lane (Start 7), time class and slow lane (Growing 1)." | Part 1, the policy: what the kit fixes, what the owner decides, what blocks | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "Every project with tests starts at Start. … It moves up only when the next level's entry criteria are met and measured, and the owner records the move. … Never adopt a level in case it is needed. … Each practice ends with its source: dagster-etl (proven in use), research, or both. … Research alone means not yet proven in a hosted project." | How a project chooses its level | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "These habits cost almost nothing and need no tooling. … 1. Each test proves one behaviour, at the cheapest level that proves it (rule `verification.proportionate-tests`, "The named claim"). It tests through the code's outside interface, not its inner structure, so that reorganising the code does not break it. (dagster-etl, research) … 2. Each test has a size, by what it touches: small (in-process only), medium (local subprocesses, temporary folders or repositories) or large (network, real services, end to end). Small is the default: a medium or large test says why no cheaper test proves its claim. A large test never runs in the change lane; it runs only in the slow lane (Growing 1). Each test is hermetic: it passes from a clean checkout and cleans up after itself (rule `verification.proportionate-tests`, "Cleanup"). (dagster-etl, research) … 3. A bug fix comes with a test shown failing on the old code. Claim tests, the tests that guard the design's claims, are named in the plan and committed in their own task before the code they guard, so the plan owns the claim, not the step that writes the code. After its task, a claim test changes only through a plan correction. Unit tests follow how the code is broken into pieces, which is decided while writing it, so the executor writes them with the code. Writing tests first is not required. (Source: research, where agents succeeded far more often against human-written tests, which claim tests approximate, than against their own. Not yet proven in a hosted project.) … 4. Every plan's `tasks.md` has a `## Tests` section: the claim tests with their sizes and tasks, and anything that needs the owner's decision (a large test, a raised limit or budget), or "None", with the reason. (dagster-etl) … 5. Timeouts catch hangs only: about twice the budget (the expected time), or a floor for each size if that is higher. A test or lane over its budget but under its timeout is reported, never failed. Check what the runner's timeout bounds: it may cover more than one test. The project's test command names each failure in its last output lines and prints the path of its full log. (dagster-etl) … 6. A flaky test (one that passes and fails on the same code) is fixed, or quarantined: skipped, with a follow-up that names it. It is never rerun until it passes. It is deleted only with the owner's approval. (dagster-etl, research) … 7. The project writes down a time target, its budget, for the change lane: the everyday test run that a change runs. That run uses the lowest runtime version the project supports. (dagster-etl, research)" | Part 2, the level Start: its entry criteria, practices and reason | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "Enter when any of these holds: the everyday run is over its time target; several agents share one host; a release depends on test results. … Why: from here one run becomes several per change, and on a shared host each run slows the others. … 1. Each test also has a time class, by how long it may take and separate from its size: short, moderate or long. Long tests, like large ones, run only in the slow lane, a scheduled run that records each run (the commit, pass or fail, the duration, the machine, the known failures). Agents never run the slow lane; a failed run becomes a follow-up. (dagster-etl) … 2. Tests by category: the project says what each kind of changed path must prove and which tests cover it. A changed path that no test is mapped to runs every test of its category. Selection is relied on only after a sample of real changes proves that it runs a test for every changed path. (dagster-etl, research) … 3. Review shows the changed lines that no test runs. This is a signal for the reviewer, never a gate and never a whole-project coverage target. (research) … 4. Limits only go down. One checked-in list names each test or file allowed over a default, with its measured limit and the reason; new tests meet the defaults. An ordinary change only lowers or removes limits and entries. Raising a limit or budget, adding an entry or widening an exemption needs the owner's decision, with the reason and a measurement. No change bypasses the project's limit check by itself. Moving tests between lanes checks every limit they fall under, including the time limits of scheduled runs. (dagster-etl) … 5. Every run prints its lane time, and the project watches it as a trend. (dagster-etl, research) … 6. Delivery review records a cost review of the tests the change added or flagged as slow, by the threshold the project's guide sets: what each costs and why no cheaper test proves its claim. (dagster-etl)" | Part 2, the level Growing: its entry criteria, practices and reason | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "Enter when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. … Why: at this size wall time on one host is too noisy to judge, and a check that tightens catches changes already under way. … 1. Suites have budgets in processor seconds. A budget blocks only for a suite the change selects, and only once its measured noise is under half its headroom; until then it only reports. Time spent waiting for a shared lock never counts. (dagster-etl) … 2. Lane timings are judged on a named reference machine. (dagster-etl) … 3. The runner enforces sizes mechanically. (dagster-etl) … 4. A check that tightens states its effect and gives changes already under way a grace period. (dagster-etl)" | Part 2, the level Large: its entry criteria, practices and reason | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
-> | "No whole-project coverage target, no required test-first method, no test-shape ratio, no mutation testing, no list of unit tests before the code exists. … Code shaped so that most tests can be small belongs to the code design standard, not this rule. … The standard ships no tooling." | What the standard leaves out, and why | change `testing-standard` design decisions 1 to 4; the source of each practice: the change's `evidence/trace.md` |
+> | "Each test proves a named claim that no other test already proves, at the cheapest level that proves it faithfully. … A costlier level needs a stated reason." | Carried from the original kit's test guidance so that every session that writes or judges a test applies it. The original's last sentence, the review-threshold reason as the only per-test record, is not carried (design D10) | change `carry-v1-changes` design D4 statement 1 and D10; change ledger R472a, R472b (`conversion/change/ledger.md`) |
+> | "Read the project's testing guidance for its sizes and per-test criteria. … Apply the criteria to every test you add or change." | The per-test criteria become a kit duty; the project declares the terms and the sessions apply them. The review threshold and its recorded reason are not carried (design D10). The cards apply it at `plan-faithful`, `do-here` and `review-delivery` | change `carry-v1-changes` design D4 statement 2; change ledger R475c, execute ledger R476c |
+> | "Each test removes every temporary folder, worktree or process it creates, including when it fails. … A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. … Such a guard proves only the entries it checks. … Do not rely on a file-level cleanup hook whose timing the runner does not guarantee." | The cleanup duty of the original kit's fixtures guidance, shortened by cutting only | change `carry-v1-changes` design D4 statement 3; execute ledger R491 |
+> | "A change keeps only the large test its plan names with the line `Allowed large test: <path>` in its tasks; add no other." | The original kit deleted an unplanned large test at completion; v2 deletes nothing, so the rule is stated at writing and execution and an unplanned large test is a finding (the owner's decision of 2026-11-26) | change `carry-v1-changes` design D3 and D4 statement 4; change ledger R476a, R476c, execute ledger R477a |
+
+After:
+> ## verification.proportionate-tests
 >
-> ## verification.observable-completion
+> Merged into `verification.testing-standard` by change `testing-standard` (design decision 1): both rules reached the same steps. Its base sentences are kept there; the paragraphs change `carry-v1-changes` added are listed under that rule's "New text", rewritten or kept.
 >
-> Unchanged but for words
+> | Sentences | Placement | What holds it now, and why | Trace |
+> |---|---|---|---|
+> | 1.1–2.2 | rule (verification.testing-standard) · kept | The rule `verification.testing-standard`, paragraphs "Tests earn their cost" and "Text assertions" | change `testing-standard` design decision 1 |
+> | 3.1 | rule (verification.testing-standard) · restored | The rule `verification.testing-standard`, paragraph "Cheap checks stay light", with the words put back from before M1: "no universal tier, and no change to every group of tests". | finding R2-21 of the independent reading (session 2); change `testing-standard` design decision 1 |
+> | 3.2–3.3 | rule (verification.testing-standard) · kept | The rule `verification.testing-standard`, paragraph "Cheap checks stay light" | change `testing-standard` design decision 1 |
+> | 4.1–4.2 | rule (verification.testing-standard) · shortened | The rule `verification.testing-standard`, paragraph "The testing guide": the same consultation, now after the sentence on reading the guide, and the update condition widened to the level and the declared sizes, lanes, budgets and limits, so that it agrees with change.write's `plan-documentation` | change `testing-standard` design decisions 1 and 6 |
+> | 5.1–6.2 | rule (verification.testing-standard) · kept | The rule `verification.testing-standard`, paragraphs "Broad runs" and "Fixtures and harnesses" | change `testing-standard` design decision 1 |
+>
+> ## verification.testing-standard
+>
+> New, `pasted`: the rule `verification.proportionate-tests` merged with the testing standard by change `testing-standard` (design decisions 1 and 9). The base sentences it keeps have their rows under `verification.proportionate-tests`. It replaces the test-suite contract that `docs/testing.md` held, and carries the original kit's `standards/testing-and-evidence.md` section "Declare a test-suite contract" (tag `v1-final`); what a project declares is the testing-guide template's, `templates/project/testing-guide.md`.
+>
+> | New text | Why | Source |
+> |---|---|---|
+> | "The owner does not approve ordinary tests, as they do not approve code: planning and review judge them. … Only the owner decides, each time on a measurement, to allow a test over its time budget (a long test), to raise a limit or budget, to move tests between lanes, to delete a quarantined test, and to set or change the project's level." | The decisions only the owner makes; a large test leaves them, judged by planning and review against the criteria in "Large tests" (owner, 2026-12-03, reversing change `carry-v1-changes` design D3) | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "Each test proves one named behaviour that no other test already proves, through the code's outside interface, so that reorganising the code does not break it. … It is small, running in-process, unless it says why no small test proves its claim, and it passes from a clean checkout." | Folds in the paragraph "The named claim" of `verification.proportionate-tests` (change `carry-v1-changes` design D4 statement 1), with the outside interface and the small default | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "A large test crosses into the network, real services or a whole system. … It is justified only when no smaller test proves its claim, it runs only in the slow lane, apart from the everyday run of every change, and its effects stay inside the change's approved effect envelope. … The plan names each large test, and a change adds no other." | Replaces the paragraph "Large tests" of `verification.proportionate-tests`: a large test is judged against criteria, not approved by the owner; the boundary that a change adds no large test its plan does not name stays here, its one shared home | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "The plan owns the claim tests, the tests that guard the design's claims: each is committed before the code it guards and changed afterwards only by a plan correction, so that the claim does not bend to the code. … The executor writes unit tests with the code, because they follow how the code is divided, which is settled while writing it. … A bug fix is proven by a test that fails on the old code." | Who owns which test: the plan owns the claim tests, the executor the unit tests; a fix proven by a test failing on the old code | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "A timeout catches a hang; a slow test or run is reported, never failed. … A flaky test, one that passes and fails on the same code, is fixed or quarantined, never rerun until it passes." | Timeouts catch hangs only; flaky tests are fixed or quarantined | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "Read the project's testing guide for its sizes, budgets and limits, and apply them to every test you add or change. … Consult it with the executable inventory, prefer an existing family that faithfully covers the risk, and reject a redundant case justified only by family membership. … Plan a guide update only when the project's level or a declared size, lane, budget or limit changes, or a family's purpose, protected risk, apparatus, trigger, limitation or reconsideration condition." | Kept from `verification.proportionate-tests`, with the paragraph "The project's criteria" folded in as its first sentence (change `carry-v1-changes` design D4 statement 2) and its update condition widened to the level and the declarations, so that it agrees with change.write's `plan-documentation` | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "Each test removes every temporary folder, worktree or process it creates, including when it fails. … A passing suite does not show that it did: prove it mechanically, for example with a runner guard that fails the run and names each entry left behind. … Such a guard proves only the entries it checks. … Do not rely on a file-level cleanup hook whose timing the runner does not guarantee." | The cleanup duty of the original kit's fixtures guidance, shortened by cutting only; kept from `verification.proportionate-tests` | change `carry-v1-changes` design D4 statement 3; execute ledger R491 |
+> | "Every paragraph above applies at every level. … A suite seldom grows slow or untrusted from one bad decision, but from many reasonable ones with no number attached, and these habits cost almost nothing. … The project keeps a time target for its everyday run. … A project is at Start until its testing guide names another level, and it moves up only when the next level's entry condition holds and has been measured, never in case it is needed." | The level every project with tests starts at: every paragraph before it applies at every level; its reason, the time target and how a project moves up | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "A project enters Growing when its everyday run is over its time target, several agents share one host, or a release depends on the tests. … By then each change runs the suite several times, and on a shared host each run slows the others. … Long tests, like large ones, run only in the slow lane, and agents never run the slow lane. … Limits only go down, and tests moved between lanes meet every limit of their new lane. … Selection of tests by changed path is relied on only once real changes show that it runs a test for every changed path. … Lane time is watched as a trend." | The level Growing: its entry condition, reason and judgment | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "A project enters Large when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. … At this size wall time on a shared host is too noisy to judge by, and a tightened check catches changes already under way. … A time budget blocks a change only for a suite that change selects, and only once the budget's measured noise is under half its headroom; time spent waiting for a shared lock never counts. … Lane times are judged only on the project's named reference machine. … A test check that tightens states its effect and gives changes already under way a grace period." | The level Large: its entry condition, reason and judgment | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
+> | "The standard sets no whole-project coverage target, no test-first method, no ratio of test kinds and no mutation testing." | What the standard leaves out, so that no session adds it | change `testing-standard` design decisions 1 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12); each sentence's origin: the change's `evidence/trace.md` |
 
-## Edit 9 · `.openspec-kit/trace/table/actions.md`, rows for the four card lines
+## Edit 24 · `.openspec-kit/trace/table/actions.md`, `do-here` (trace-draft.md A2)
 
-(a) Before:
-> | `write-plan`: "The route's commit removes trailing spaces and tabs and extra blank lines at the end of the change's Markdown files it includes, changes nothing else, and reports each corrected file with its line count." | The plan is written with no whitespace round at completion | change `cutover-proof` (C7a), design D9 |
+Before:
+> | `do-here`: "Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`." | The executor and a fresh worker receive the whole rule (all four statements) on demand, as `execute.worker` already does for `evidence.experiments`: `change.execute` and `execute.worker` do not cite the rule, so its text is not in their cards. Replaces the delivered summary line (Change Review round 1, RF1; the owner's option A) | change `carry-v1-changes` design D3 and D4; execute ledger R488a, R476c, R477a, R491 |
 
-(a) After:
-> | `write-plan`: "The route's commit removes trailing spaces and tabs and extra blank lines at the end of the change's Markdown files it includes, changes nothing else, and reports each corrected file with its line count." | The plan is written with no whitespace round at completion | change `cutover-proof` (C7a), design D9 |
-> | `write-plan`: "**Tests.** Before you plan the tests, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it at the level the project's testing guide states (Start if it states none). tasks.md has a `## Tests` section: each claim test (a test that guards a claim of the design) with its size and the task that commits it, before the task that changes the code (a bug fix's test first shown failing on the old code); and each item that needs the owner's decision (a large test, a raised limit or budget), or "None" with the reason. Unit tests are the executor's, written with the code." | The plan names the tests that guard the design's claims and the owner's decisions on tests; the design lists none, since unit tests depend on decomposition decided while writing the code | change `testing-standard` design decisions 4 and 5; owner, meaning correction after change ledger entry 3 ("Appprve") |
+After:
+> | `do-here`: "Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and adding a follow-up that names it; a flaky claim test, or a test that is a task's proof, blocks the task." | The executor receives the whole rule on demand; the plan's Tests section names each large test, a claim test stays as its task committed it, and a flaky test is quarantined, the steps only an executor takes | change `carry-v1-changes` design D3 and D4; execute ledger R488a, R476c, R477a, R491; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
 
-(b) Before:
+## Edit 25 · `.openspec-kit/trace/table/actions.md`, `do-task` (trace-draft.md A3)
+
+Before:
+> | `do-task`: "Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`." | The same line as `change.execute`'s `do-here`, so a fresh worker receives the whole rule when it writes a test; it is placed in the "Carry it out" item (Change Review round 1, RF1; the owner's option A) | change `carry-v1-changes` design D3 and D4; execute ledger R488a, R476c, R477a, R491 |
+
+After:
+> | `do-task`: "Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and naming it in your return as a follow-up; a flaky claim test, or a test that is a task's proof, blocks the task." | The same line as `change.execute`'s `do-here`; a worker names a follow-up in its return, as rule `follow-ups` says | change `carry-v1-changes` design D3 and D4; execute ledger R488a, R476c, R477a, R491; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+
+## Edit 26 · `.openspec-kit/trace/table/actions.md`, `plan-faithful`, item (k) (trace-draft.md A4)
+
+Before:
+> | `plan-faithful`: "Apply the project's per-test criteria to every test the plan adds or changes." | The per-test criteria become a kit duty; a plan is judged against the project's own terms. The review threshold and its recorded reason are not carried (design D10) | change `carry-v1-changes` design D4 statement 2 and D10; change ledger R475c, review ledger R796a |
 > | `plan-faithful`: "A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`." | An unplanned large test is a planning defect; the line is in the plan's tasks because the proposal and design are frozen once `change.write` starts. Adapted by owner decision of 2026-11-26 | change `carry-v1-changes` design D3; change ledger R476c |
 
-(b) After:
-> | `plan-faithful`: "A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`." | An unplanned large test is a planning defect; the line is in the plan's tasks because the proposal and design are frozen once `change.write` starts. Adapted by owner decision of 2026-11-26 | change `carry-v1-changes` design D3; change ledger R476c |
-> | `plan-faithful`: "Check the plan's Tests section against the design's claims and the practices of the project's level (`./osgk rule verification.testing-standard`, run plainly). Each of these is a finding: a claim with no test and no reason; a claim test not committed in its own task before the code; a practice of the level the plan ignores. Show the owner the decisions the section asks of them; ordinary tests need none." | Plan review checks the claim tests against the level; the owner sees only the decisions of real cost or risk | change `testing-standard` design decisions 4 and 5; owner, meaning correction after change ledger entry 3 ("Appprve") |
+After:
+> | `plan-faithful`: "Apply the project's testing guide to every test the plan adds or changes, and check the plan's Tests section against the design's claims and rule `verification.testing-standard` at the project's level." | The per-test criteria become a kit duty; a plan is judged against the project's own terms and level. The review threshold and its recorded reason are not carried (design D10) | change `carry-v1-changes` design D4 statement 2 and D10; change ledger R475c, review ledger R796a; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+> | `plan-faithful`: "Each of these is a finding, corrected through `change.write`: a claim with neither a test nor a reason; a claim test whose task does not come before the task that changes the code it guards; a large test the section does not name, or names without why no smaller test proves its claim. A decision the section asks of the owner that the approved design does not hold is an open line reaching the meaning." | Only plan review checks the Tests section; an unplanned large test is a planning defect, judged against the criteria in place of the owner's approval; an owner decision the approved design does not hold reaches the meaning, since review.planning asks the owner nothing | change `carry-v1-changes` design D3; change ledger R476c; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
 
-(c) Before:
+## Edit 27 · `.openspec-kit/trace/table/actions.md`, `review-delivery`, item (k) (trace-draft.md A5)
+
+Before:
 > | `review-delivery`: "A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`." | An unplanned large test in a delivery is an execution defect; v2 reports it and deletes nothing. Adapted by owner decision of 2026-11-26 | change `carry-v1-changes` design D3; execute ledger R477a |
 
-(c) After:
-> | `review-delivery`: "A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`." | An unplanned large test in a delivery is an execution defect; v2 reports it and deletes nothing. Adapted by owner decision of 2026-11-26 | change `carry-v1-changes` design D3; execute ledger R477a |
-> | `review-delivery`: "Check the tests the delivery adds or changes against the project's per-test criteria and limits (`./osgk rule verification.testing-standard`, run plainly). Each of these is a finding: a test tied to the code's inner structure; a medium test with no reason; a claim test edited after the task that committed it, except by a plan correction. When the project is at Growing or above, also record the changed lines no test runs (or that the project does not yet measure them), which are a signal and not a finding by themselves, and the cost review of the slow tests the delivery added or flagged. A missing cost review is a finding." | Delivery review checks the executor's unit tests, and from Growing records the changed-line signal and the cost review | change `testing-standard` design decisions 4 and 5; owner, meaning correction after change ledger entry 3 ("Appprve") |
+After:
+> | `review-delivery`: "Each of these is a finding, and `review.dispose` routes it to `change.execute`: a large test the delivery adds that the plan's Tests section does not name; a claim test changed after the task that committed it with no plan correction." | An unplanned large test or an unplanned edit of a claim test in a delivery is an execution defect; the kit reports it and deletes nothing | change `carry-v1-changes` design D3; execute ledger R477a; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+> | `review-delivery`: "From the level Growing, also record the changed lines no test runs, or that the project does not yet measure them, as a signal and not a finding by itself; and the cost review of each test the delivery added, or that a run reported as slow, over the threshold the project's testing guide sets: what the test costs and why no cheaper test proves its claim." | Only delivery review does these; the changed lines are a signal, never a gate or a coverage target | change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
 
+## Edit 28 · `.openspec-kit/trace/table/actions.md`, `review-delivery`, the project's criteria (trace-draft.md A6)
 
-## Edit 10 · `.openspec-kit/docs/card-weight.md`, the limits of the reference small change (the owner's decision)
+Before:
+> | `review-delivery`: "Apply the project's per-test criteria to every added or changed test." | The delivery review applies the project's criteria; the Kit measures nothing. The review threshold and its recorded reason are not carried (design D10) | change `carry-v1-changes` design D4 statement 2 and D10; execute ledger R476c, review ledger R795a |
 
-(a) Before:
+After:
+> | `review-delivery`: "Apply the project's testing guide to every added or changed test." | The delivery review applies the project's criteria; the Kit measures nothing. The review threshold and its recorded reason are not carried (design D10) | change `carry-v1-changes` design D4 statement 2 and D10; execute ledger R476c, review ledger R795a; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+
+## Edit 29 · `.openspec-kit/trace/table/actions.md`, `ready-to-archive`, Blocked if (trace-draft.md A7)
+
+Before:
+> | `ready-to-archive`, Blocked if | A condition is added: an added large test that the plan's tasks do not name with `Allowed large test: <path>` | The blocked route takes it to `review.dispose`, which routes it to correction. Adapted by owner decision of 2026-11-26 (a review miss is caught before the archive; v1 deleted the test) | change `carry-v1-changes` design D3; complete ledger R335 |
+
+After:
+> | `ready-to-archive`, Blocked if | A condition is added: an added large test that the plan's Tests section does not name | The blocked route takes it to `review.dispose`, which routes it to correction. Adapted by owner decision of 2026-11-26 (a review miss is caught before the archive; v1 deleted the test); the plan names a large test in its Tests section, which no owner approves (change `testing-standard`). Mark: change.complete (after cutover): refuse an added large test the plan's Tests section does not name | change `carry-v1-changes` design D3; complete ledger R335; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+
+## Edit 30 · `.openspec-kit/trace/table/actions.md`, `ready-to-archive`, the list of added tests (trace-draft.md A8)
+
+Before:
+> | `ready-to-archive`: "List the tests the delivery added with `git diff --name-only --diff-filter=A $(git merge-base <default branch> <delivery commit>) <delivery commit>`, and read the plan's `Allowed large test: <path>` lines in its tasks; judge which added tests are large against the project's declared sizes." | The observation that lets the step find an unplanned large test before anything is archived; no helper is added | change `carry-v1-changes` design D3; complete ledger R335 |
+
+After:
+> | `ready-to-archive`: "List the tests the delivery added with `git diff --name-only --diff-filter=A $(git merge-base <default branch> <delivery commit>) <delivery commit>`, and read the large tests the plan's Tests section names; judge which added tests are large against the project's declared sizes." | The observation that lets the step find an unplanned large test before anything is archived; no helper is added | change `carry-v1-changes` design D3; complete ledger R335; change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+
+## Edit 31 · `.openspec-kit/trace/table/actions.md`, change.write, Structural changes (trace-draft.md A9)
+
+Before:
+> | `write-plan`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command, before an experiment is planned | design D3 |
+
+After:
+> | `write-plan`, Ref | `evidence.experiments` leaves | The rule is `fetched`. The step's line "An experiment" names it and the command, before an experiment is planned | design D3 |
+> | `write-plan`, Ref | `verification.proportionate-tests` leaves | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+> | `write-plan`, Ref | `verification.testing-standard` is added | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+
+## Edit 32 · `.openspec-kit/trace/table/actions.md`, review.planning, Structural changes (trace-draft.md A10)
+
+Before:
+> | `plan-faithful`, Ref | `work.task-size` is added | Split in group G1 from `work.delegation`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+
+After:
+> | `plan-faithful`, Ref | `work.task-size` is added | Split in group G1 from `work.delegation`, which each of these steps cited at the base. The card carries the same sentences as before | placement model, "A card pastes a rule whole" |
+> | `done-items-reached`, Ref | `verification.proportionate-tests` leaves | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+> | `done-items-reached`, Ref | `verification.testing-standard` is added | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+
+## Edit 33 · `.openspec-kit/trace/table/actions.md`, review.delivery, Structural changes (trace-draft.md A11)
+
+Before:
+> | `read-delivery`, Ref | `git-changes` is added | The step gives the call that observes the fetched fact `git.changes`, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+
+After:
+> | `read-delivery`, Ref | `git-changes` is added | The step gives the call that observes the fetched fact `git.changes`, and the card shows what to run while the helper is not built | design D5; schema invariant 19 |
+> | `review-delivery`, Ref | `verification.proportionate-tests` leaves | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+> | `review-delivery`, Ref | `verification.testing-standard` is added | The rule `verification.proportionate-tests` is merged into `verification.testing-standard`, which the step cites in its place | change `testing-standard` design decision 1 |
+
+## Edit 34 · `.openspec-kit/trace/table/actions.md`, `write-plan` and `plan-documentation`, New text (trace-draft.md A12)
+
+Before:
+> | `write-plan`: "The route's commit removes trailing spaces and tabs and extra blank lines at the end of the change's Markdown files it includes, changes nothing else, and reports each corrected file with its line count." | The plan is written with no whitespace round at completion | change `cutover-proof` (C7a), design D9 |
+
+After:
+> | `write-plan`: "The route's commit removes trailing spaces and tabs and extra blank lines at the end of the change's Markdown files it includes, changes nothing else, and reports each corrected file with its line count." | The plan is written with no whitespace round at completion | change `cutover-proof` (C7a), design D9 |
+> | `write-plan`: "Write tasks.md's `## Tests` section as `.openspec-kit/templates/change/tasks.md` gives it, applying rule `verification.testing-standard` at the project's level. A decision it asks of the owner that the approved design does not hold leaves through the meaning check." | Only plan writing writes the Tests section; its shape is the plan template's; an owner decision the design does not hold leaves through the meaning check, as `write-plan` says of anything that undermines the meaning | change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+> | `plan-documentation`: "When the plan sets the project's level or changes what its testing guide declares, draft the guide in the form of `.openspec-kit/templates/project/testing-guide.md`." | The step that drafts documents drafts the project's testing guide; its shape is the testing-guide template's | change `testing-standard` design decisions 5 and 9; owner, 2026-12-03 ("Approve the placement", after change ledger entry 12) |
+
+## Edit 35 · `.openspec-kit/docs/domain-packs.md`, the verification rules (trace-draft.md K1)
+
+Before:
+> (`verification.by-risk`, `verification.proportionate-tests`, `build.coding`)
+
+After:
+> (`verification.by-risk`, `verification.testing-standard`, `build.coding`)
+
+## Edit 36 · `.openspec-kit/docs/card-weight.md`, the record of raised limits (weight-draft.md W1)
+
+Before:
+> Change `fewer-mechanical-steps` raised the `change.write` limit from 77,000 to 78,000, the `change.complete` limit from 90,000 to 91,000, the limit for the reference small change, designed, from 483,000 to 485,000 and in full from 660,000 to 662,000, by the owner's choice, because the sentences it added say what `change.complete --run`, the route's commit lines, `worktree create` and `apply-edits` now do in place of the agent's manual steps.
+
+After:
+> Change `fewer-mechanical-steps` raised the `change.write` limit from 77,000 to 78,000, the `change.complete` limit from 90,000 to 91,000, the limit for the reference small change, designed, from 483,000 to 485,000 and in full from 660,000 to 662,000, by the owner's choice, because the sentences it added say what `change.complete --run`, the route's commit lines, `worktree create` and `apply-edits` now do in place of the agent's manual steps.
+> Change `testing-standard` raised the `change.write` limit from 78,000 to 81,000, the `change.execute` limit from 78,000 to 79,000, the `review.planning` limit from 96,000 to 99,000, the `review.delivery` limit from 78,000 to 81,000, the limit for the reference small change, designed, from 485,000 to 490,000 and the limit for the reference small change, in full, from 662,000 to 673,000, by the owner's choice, because the rule `verification.testing-standard`, which is `pasted` where `verification.proportionate-tests` was, adds the testing standard's levels, and the cards add the steps for the plan's Tests section; measured in a trial apply on 2026-12-03 at 80,755, 78,186, 98,873, 80,662, 489,672 and 672,443 bytes.
+
+## Edit 37 · `.openspec-kit/docs/card-weight.md`, the budget row `change.write` (weight-draft.md W2)
+
+Before:
+> | `change.write` | 151,306 | 70,994 | 78,000 |
+
+After:
+> | `change.write` | 151,306 | 70,994 | 81,000 |
+
+## Edit 38 · `.openspec-kit/docs/card-weight.md`, the budget row `change.execute` (weight-draft.md W3)
+
+Before:
+> | `change.execute` | 178,702 | 69,388 | 78,000 |
+
+After:
+> | `change.execute` | 178,702 | 69,388 | 79,000 |
+
+## Edit 39 · `.openspec-kit/docs/card-weight.md`, the budget row `review.planning` (weight-draft.md W4)
+
+Before:
+> | `review.planning` | 210,928 | 88,876 | 96,000 |
+
+After:
+> | `review.planning` | 210,928 | 88,876 | 99,000 |
+
+## Edit 40 · `.openspec-kit/docs/card-weight.md`, the budget row `review.delivery` (weight-draft.md W5)
+
+Before:
+> | `review.delivery` | 173,358 | 71,603 | 78,000 |
+
+After:
+> | `review.delivery` | 173,358 | 71,603 | 81,000 |
+
+## Edit 41 · `.openspec-kit/docs/card-weight.md`, the budget row Reference small change, designed (weight-draft.md W6)
+
+Before:
 > | Reference small change, designed | 1,325,837 | 445,589 | 485,000 |
 
-(a) After:
-> | Reference small change, designed | 1,325,837 | 445,589 | 487,000 |
+After:
+> | Reference small change, designed | 1,325,837 | 445,589 | 490,000 |
 
-(b) Before:
+## Edit 42 · `.openspec-kit/docs/card-weight.md`, the budget row Reference small change, in full (weight-draft.md W7)
+
+Before:
 > | Reference small change, in full | 1,325,837 | 606,895 | 662,000 |
 
-(b) After:
-> | Reference small change, in full | 1,325,837 | 606,895 | 664,000 |
-
-(c) Before:
-> Change `fewer-mechanical-steps` raised the `change.write` limit from 77,000 to 78,000, the `change.complete` limit from 90,000 to 91,000, the limit for the reference small change, designed, from 483,000 to 485,000 and in full from 660,000 to 662,000, by the owner's choice, because the sentences it added say what `change.complete --run`, the route's commit lines, `worktree create` and `apply-edits` now do in place of the agent's manual steps.
-
-(c) After:
-> Change `fewer-mechanical-steps` raised the `change.write` limit from 77,000 to 78,000, the `change.complete` limit from 90,000 to 91,000, the limit for the reference small change, designed, from 483,000 to 485,000 and in full from 660,000 to 662,000, by the owner's choice, because the sentences it added say what `change.complete --run`, the route's commit lines, `worktree create` and `apply-edits` now do in place of the agent's manual steps.
-> Change `testing-standard` raised the limit for the reference small change, designed, from 485,000 to 487,000 and in full from 662,000 to 664,000, by the owner's choice, because the lines it added to the `change.write`, `review.planning` and `review.delivery` cards point to the new rule `verification.testing-standard` and say what each step checks.
+After:
+> | Reference small change, in full | 1,325,837 | 606,895 | 673,000 |
