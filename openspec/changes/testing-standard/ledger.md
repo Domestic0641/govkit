@@ -1167,3 +1167,48 @@ of: change › design; change › tasks
 ### execute-now-or-hold · hold
 of: change › design
 - **Result**: pass: hold. design.md's Execution direction records that "the owner approves the exact text of the rule, the template sections and the card lines after the plan review and before execution starts. Execution does not start by itself." That approval is a recorded dependency not yet met. The owner's yes to the live check is asked at the same time. When the owner approves, review.planning is entered again to record their words; the checks here stand while the plan is unchanged.
+
+---
+
+# 18 · review · review.planning / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: findings
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: owner feedback at the held stop of entry 17
+purpose: Record the owner's feedback on claim tests and unit tests, and their approval of option C, for disposition
+authority: none needed
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: owner feedback: one kind of test; the plan names the tests that prove it works; the executor tests each new behaviour no planned or existing test checks (option C, approved)
+subject: proposal and design | specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: held
+acceptance-invalidated: none
+of: change › drafts at e2a7e62ff; change › proposal and design at 06ede43d0
+
+## Coverage and rigor
+Bounded: the owner's feedback on the wording presented at the held stop (entry 17, plan commit e2a7e62ff). No review steps were rerun; this entry records the feedback.
+reviewed commit: e2a7e62ffb561733daa1585c6d84448c84a9a9b5
+baseline: e2a7e62ffb561733daa1585c6d84448c84a9a9b5
+
+## Isolation
+In context: owner feedback, recorded by the planner session.
+
+Owner, after the walk-through of the wording: "What's a claim test versus a unit test? I've never heard the difference." Then: "But can a unit test serve as a claim test, or are they always different? And do claim tests run in the normal suite? Or are they just run to prove that a given change is delivered successfully? In the previous version, one of the kit we had. Had automated evidence, which seems to have disappeared. I think that was maybe doing that." Then: "I think there just needs to be a little bit more. I don't want to introduce two categories of tests. I think you should just say the plan should identify tests that are required to prove that it works. The protected these are part of the protected meaning and they need to be written before the code. And then any piece of code that isn't covered directly by one of the One of the other tests gets another unit gets a unit test so that every code is covered. Is that not the principle here? And that the executor can. Like the executor can create tests that cover the code that it's writing, but it doesn't have to do that if the planner already specified a test that covers that code, if that makes sense. But you're going to need to help the Asian operationalize that distinction. That's subtle." Then: "Is this approach of forcing every code to be covered by a test thst fails if it breaks going to be overkill or is it best practice . Should we do a minimum sufficiency pass ?" Then: "So with C, would the executor ever add its own test? Or would it just do the ones that are in the plan?" Then: "Ok just clarify when the executor adds tests bs the plan . I approve c"
+
+Option C, as presented to the owner before their approval: keep one kind of test. The plan names the tests that prove the change works, written before the code and protected as part of the approved plan. The executor adds a test for each behaviour the change adds that no planned or existing test checks (anything a caller could notice, error paths included), where "checks" means the test asserts it, not merely runs it; code with no behaviour of its own (wiring, plain data, logging, generated code) needs no test of its own. The executor records only the exceptions (new behaviour left untested, with the reason); no full mapping; breaking the code to check a test is optional when unsure. Delivery review asks whether any new behaviour is untested, helped from Growing by the changed-lines report. No whole-project coverage target. Rejected alternatives presented: A, the draft as it stands (leaves agent under-testing open); B, every piece of code covered by a failing-if-broken test with a per-task mapping (costly, conflicts with "Tests earn their cost" and "Cheap checks stay light").
+
+## Lines
+
+### incoming · one kind of test, and when the executor adds tests
+of: change › proposal and design at 06ede43d0; change › drafts at e2a7e62ff
+- **Step and product**: owner feedback at the held stop (Isolation section, owner's words).
+- **Reference**: design.md decision 1 (Start judgment: "the plan owns the tests that guard the design's claims … while the executor writes unit tests with the code"), the decision's "Who writes a test", "What can be known in advance" and "Coverage" bullets (coverage a Growing signal only), the placement table rows for claim tests, and the proposal's description of the rule and cards.
+- **Result**: open (owner feedback, with the owner's approval of option C). Requested: (1) no two named categories of test: drop "claim test" and "unit test" as kinds; (2) the plan names the tests required to prove the change works; they are part of the approved plan's protected meaning, written before the code, and changed only by a plan correction; (3) the executor adds a test for each behaviour its code adds that no planned or existing test checks, and adds none where one already does; "checks" means the test would fail if that behaviour broke; code with no behaviour of its own needs no test of its own; the executor records only the new behaviour it leaves untested, with the reason; the delivery review checks for untested new behaviour, helped from Growing by the changed-lines report; (4) the wording makes plain to an agent when the executor adds a test and when the plan's test already covers the code ("clarify when the executor adds tests vs the plan"). No whole-project coverage target is added. Affected surface: design.md decision 1 and its Coverage and Who-writes bullets, the placement table, the proposal's rule and card descriptions; then `drafts/rule-draft.md`, `drafts/templates-draft.md`, `drafts/cards-draft.md` (C3, C4, C5, C7), the spec delta, the live-check cases, the trace, `drafts/framework-edits.md` and card weight.
