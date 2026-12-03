@@ -2049,3 +2049,73 @@ execution stopped at e7d2a5893 (execution-stop at entry 34); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 35 · review · change.write / pending
+
+entry: 35
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: disposition entry 34 (lines from review entry 33); tasks.md, drafts/guide-draft.md, the spec delta, docs/testing.md at e6959adf3
+purpose: apply the routed lines of disposition entry 34 to the plan
+authority: none needed: the meaning approved at bc55d3f7e and the plan approved at entry 23 ("Appprve"); disposition entry 34 routes fidelity corrections within them
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: draft G9 restores the spec-required no-bypass sentence; tasks 5.1 to 5.4 carry the three delivery lines and G9; readiness ready
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: held
+acceptance-invalidated: none
+of: change-ledger › entry 34; change › tasks
+
+## Coverage and rigor
+Bounded: the correction adds one draft section (G9) and one task group (5.1 to 5.4) and two sentences to the Tests section; no ticked task, the proposal, the design or the spec delta changes. Verification: each addition carries an accepted line's realization directly.
+reviewed commit: e6959adf35e088fa70474855447161e4f5fb097b
+
+## Isolation
+none: a self-check of change.write.
+
+## Lines
+
+### incoming · review 33 · documents-match-plan · the guide's no-bypass sentence
+of: review 33 line 5; disposition 34
+- **Result**: applied: `drafts/guide-draft.md` G9 adds "and no change may skip, weaken or bypass the check by itself" to the ratchet paragraph of "Entry rule and the limits list"; task 5.2 applies it. The spec delta already requires the sentence, so it changes no meaning.
+
+### incoming · review 33 · review-delivery · an unfilled Tests section passes readiness
+of: review 33 line 4; disposition 34
+- **Result**: applied as task 5.1 (a failing case first, then `hasTestsSection` ignores comment and heading lines); the Tests section names the fifth case and one more `check-all --changed` run.
+
+### incoming · review 33 · review-delivery · the live check's record
+of: review 33 line 2; disposition 34
+- **Result**: applied as task 5.3: complete the record from the session records without rerunning, state gaps, and restate case b's point 2 as a limitation carried to acceptance.
+
+### incoming · review 33 · outcome-evidenced · the lowest-runtime item in the measures
+of: review 33 line 7; disposition 34
+- **Result**: applied as task 5.4.
+
+### incoming · review 33 · the dagster-etl follow-up and case b over-flagged
+of: review 33 lines 3 and 6; disposition 34
+- **Result**: overtaken here: disposition 34 carries both to change.complete's acceptance stop (reach none); nothing in the plan changes for them beyond task 5.3's restatement.
+
+### incoming · review 14 · plan-faithful · the live check's consent
+of: review 14 line 1; disposition 15
+- **Result**: overtaken: applied at entry 16 and confirmed at entry 21; task 3.1 ran on the owner's yes at entry 23.
+
+### incoming · review 7 · earlier routed lines
+of: disposition 8
+- **Result**: overtaken: the ten lines disposition 8 routed were applied at entry 9 and carried through entry 21; nothing in them is unapplied.
+
+### write-plan · tasks 5.1 to 5.4 and G9
+of: change › tasks
+- **Result**: pass at e6959adf3, against "A sound plan" (a) to (e): each new task names its proof and depends on a ticked task; no ticked task edited; no proof item removed; `openspec validate --strict` valid; `plan-readiness` ready (12 checkbox lines).
+
+### meaning-still-holds · yes
+of: change › proposal; change › design
+- **Result**: pass: the corrections restore the spec delta's own requirement and complete planned evidence; the proposal and design are unchanged since bc55d3f7e.

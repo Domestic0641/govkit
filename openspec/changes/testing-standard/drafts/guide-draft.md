@@ -127,3 +127,13 @@ Before:
 
 After:
 > | Test rules, this repository's level under the testing standard and the rationale for each test group |
+
+## G9 · "Entry rule and the limits list", no bypass (added by disposition entry 34)
+
+The modified requirement "Test-suite limits only go down" asks this guide to state that no change may bypass the check by itself; G3 removed the bullet that said so. Apply by hand and rewrap the paragraph.
+
+Before:
+> A `ratchet` failure has no override. Fix the test so that the entry or raise
+
+After:
+> A `ratchet` failure has no override, and no change may skip, weaken or bypass the check by itself. Fix the test so that the entry or raise
