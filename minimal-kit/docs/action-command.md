@@ -1,6 +1,6 @@
 # Design: the action command (step 7d)
 
-Status: proposed to the owner, not built. One command drives every action.
+Status: approved by the owner; being built. One command drives every action.
 It is new code; the old kit's `action.mjs` (1,140 lines, tied to its 13
 actions) is the reference, not the base. Everything specific to an action
 comes from its card, so adding or changing a card needs no code.
@@ -96,10 +96,15 @@ review maps each changed file to a task from the files the tasks name.
 - **Standards given with the card:** 7e, when the plan's Tests and
   Documentation sections can be read.
 
-## Questions for the owner
+## Decided by the owner
 
-1. Drafts under `.kit/drafts/`, ignored by git: acceptable?
-2. "What is next" read from route commit trailers, with no state file?
-3. One commit per route, `execute` included (not one commit per task)?
-4. The owner's words passed by flag until the session layer can check
-   them?
+1. Drafts live under `.kit/drafts/`, ignored by git.
+2. "What is next" is read from route commit trailers; there is no state
+   file.
+3. One commit per route, `execute` included.
+4. The owner's words are passed by flag until the session layer can check
+   them.
+5. The command is rewritten on the old command's design, not adapted from
+   its code. Before the build, every refusal and guard of the old command
+   is listed with the failure it answers (`audit/action-guards.md`), and
+   each is carried, moved to a later part or left.
