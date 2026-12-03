@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 5, not yet approved by the owner.
+Status: draft 6, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -22,29 +22,32 @@ Every clause serves at least one of three objectives:
 
 - **Owner:** the person who directs the project and whose decisions are its
   only authority.
-- **Idea:** one area of the project that the owner directs as a whole. A
-  simple project normally has one idea; a complex project may have several.
-  An idea is broad enough that no change belongs to two.
-- **Idea record:** the current statement of an idea, kept up to date. It
-  holds the intent, the meaning in force and the sequence. It is the home of
-  the project's current requirements; earlier versions are in the history.
-- **Intent:** what the owner wants from the idea, its boundary and how to
-  tell it is delivered.
-- **Change:** one outcome, within one idea, that can be delivered, proved
-  and accepted on its own. Its record is history: the approved edit to the
-  idea record, the tasks, the evidence, the reviews and the acceptance.
+- **Capability:** one area of what the project does, which the owner
+  directs as a whole. A simple project normally has one capability; a
+  complex project may have several. A capability is broad enough that no
+  change belongs to two.
+- **Capability record:** the one record of a capability, kept up to date.
+  It has two parts. **In force** states the requirements and policies that
+  govern what exists and the owner has accepted. **Intended** holds each
+  open intent with its sequence and the approved meaning not yet delivered.
+  Earlier versions are in the history.
+- **Intent:** what the owner wants to add to a capability or change in it,
+  its boundary and how to tell it is delivered.
 - **Sequence:** an ordered list of changes that together achieve an intent.
   It is optional: an intent that one change achieves has none. Once approved
   it is protected meaning.
+- **Change:** the work that delivers one outcome of an intent, within one
+  capability, and that can be proved and accepted on its own. Its record is
+  history: the tasks, the evidence, the reviews and the acceptance.
 - **Proposed meaning:** what the agent puts to the owner for approval: the
-  edit to the idea record that the next change will make true, with the
+  text the next change will add to the capability's in-force part, with the
   sequence when there is one. The owner approves both as one thing.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
   govern what the project does. A proposed meaning becomes protected when
   the owner has approved it and the approval is recorded. From then on only
-  the owner changes it. The meaning in force is the protected meaning of
-  the changes the owner has accepted.
+  the owner changes it. It moves to the in-force part when the owner
+  accepts the change that delivers it.
 - **Plan:** the approved meaning as recorded, with the tasks that deliver it
   and the proof each task needs, detailed enough for a cheap executor to
   deliver.
@@ -96,7 +99,7 @@ Every clause serves at least one of three objectives:
 9. **The owner approves what is recorded (outcome, owner's time).** The
    owner approves the meaning in conversation, before the plan is written.
    The meaning is shown in the form and words in which it will stand in the
-   idea record, and it is recorded there unchanged. The rest of the plan
+   capability record, and it is recorded there unchanged. The rest of the plan
    adds detail under it, makes no new decision about the meaning and omits
    none. The plan delivers the intent.
 
@@ -145,21 +148,23 @@ Every clause serves at least one of three objectives:
     into the default branch only after the owner accepts it.
 18. **Completion is observable (outcome).** The owner accepts a change
     against the intent's done criteria, on evidence they can observe. Ticked
-    tasks alone prove nothing.
+    tasks alone prove nothing. On acceptance the delivered meaning moves
+    from the intended part of the capability record to the in-force part,
+    and an intent that is fully delivered is removed.
 19. **Records are safe to keep (outcome).** No credentials, personal data or
     raw transcripts.
 20. **Document what governs, not what the code already says (cost,
     outcome).** The requirements and policies that govern the project are
-    written once, in the idea record they belong to. What the code itself
-    shows is not documented again.
+    written once, in the capability record they belong to. What the code
+    itself shows is not documented again.
 
 ### Scope
 
-21. **One idea per area, one idea per change (outcome, cost).** A new
-    request goes to the idea that covers its area, and revises that idea's
-    record; a new idea is created only when none covers it. When a change
-    would cut across two ideas, the ideas are merged or the change is
-    split, as the owner decides.
+21. **One capability per area, one capability per change (outcome,
+    cost).** A new request becomes an intent on the capability that covers
+    its area; a new capability is created only when none covers it. When a
+    change would cut across two capabilities, they are merged or the change
+    is split, as the owner decides.
 22. **Findings are settled where they are raised (cost, outcome).** The
     planner decides each finding once, on the finding's own record: accept,
     narrow or reject, with the reason. A finding that touches protected
@@ -189,12 +194,12 @@ Every action is defined by four things and nothing else:
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Intent | approves the intent | what the owner wants, its boundary and done criteria; the idea it belongs to |
-| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved edit to the idea record; tasks that deliver it and the intent |
+| Intent | approves the intent | what the owner wants, its boundary and done criteria; the capability it belongs to |
+| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved text for the capability record; tasks that deliver it and the intent |
 | Plan review | none | that the intent, research, meaning and plan were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Change review | none | each task's delivery compared with the plan and the evidence; the findings |
-| Completion | accepts the change | each done criterion met on observable evidence; then integration |
+| Completion | accepts the change | each done criterion met on observable evidence; then integration and the move to in force |
 
 ## How guidance is delivered
 
