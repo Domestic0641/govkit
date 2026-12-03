@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 8, not yet approved by the owner.
+Status: draft 9, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -36,8 +36,6 @@ Every clause serves at least one of three objectives:
 - **Planned item:** one outcome the owner wants added to the capability or
   changed in it, its boundary and how to tell it is delivered. It says what
   is wanted, not how it will be built. One item is delivered by one change.
-- **Intent:** what the owner wants, recorded as one planned item or as
-  several in order.
 - **Change:** the work that delivers one planned item, and that can be
   proved and accepted on its own.
 - **Plan:** the one record of a change. It has two parts. The **meaning**
@@ -76,10 +74,13 @@ Every clause serves at least one of three objectives:
 1. **Only the owner's decision is authority (outcome).** An approval covers
    what it names and nothing more. Records, repository state, tool output
    and an agent's inference grant nothing.
-2. **Three owner stops (outcome, owner's time).** The owner approves the
-   intent, the proposed meaning and the completion. Nothing else stops for
-   the owner, except a finding that changes protected meaning (clause 3) or
-   a question only the owner can answer.
+2. **Four owner stops (outcome, owner's time).** The owner approves a
+   capability's purpose, its planned items, the proposed meaning of the next
+   item's plan, and the completion of each change. When one item delivers
+   what is wanted and the change is simple, the items and the meaning are
+   approved in one stop. Nothing else stops for the owner, except a finding
+   that changes protected meaning (clause 3) or a question only the owner
+   can answer.
 3. **A change to protected meaning needs approval (outcome).** This holds
    whatever raised it: owner feedback, a review finding or a blocker. The
    meaning is revised as a whole and approved once, and the plan is then
@@ -92,11 +93,12 @@ Every clause serves at least one of three objectives:
 
 ### Planning
 
-6. **Meaning rests on research (outcome).** No meaning is recommended
-   without a complete understanding of the repository surfaces it touches.
-   The depth of research is proportional; the coverage of relevant surfaces
-   is not.
-7. **Minimum sufficiency (cost, outcome).** An intent, a meaning and a plan
+6. **Every recommendation rests on research (outcome).** A purpose, a set of
+   planned items and a meaning are each recommended only after research that
+   includes a scan of the repository, and each record shows that research.
+   The depth of research is proportional; the coverage of the surfaces the
+   recommendation touches is complete.
+7. **Minimum sufficiency (cost, outcome).** A purpose, a planned item, a meaning and a task list
    each hold what is needed to achieve the owner's objective and no more.
 8. **One change, one planned item (outcome, cost).** A planned item is one
    outcome that can be delivered, proved and accepted on its own. It is not
@@ -201,9 +203,9 @@ Every action is defined by four things and nothing else:
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Intent | approves the planned items | each item's outcome, boundary and done criteria; the capability it belongs to |
-| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved meaning; tasks that deliver it and the planned item |
-| Plan review | none | that the planned item, research, meaning and tasks were read together; the judgments made; the findings |
+| Purpose | approves the purpose | why the capability exists, its scope, its use and what success means; the research behind it |
+| Planning | approves the planned items, then the proposed meaning (one stop for a simple single item) | the research and repository scan; each item's outcome, done criteria and contribution to the purpose; the approved meaning; tasks that deliver it |
+| Plan review | none | that the purpose, planned item, research, meaning and tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Change review | none | each task's delivery compared with the plan and the evidence; the findings |
 | Completion | accepts the change | each done criterion met on observable evidence; then integration and the move to delivered |
