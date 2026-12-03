@@ -91,6 +91,24 @@ kit, and what happens to their OpenSpec records.
 - Planned items are committed to the default branch when approved. A change
   gets its branch when the meaning of its plan is approved.
 
+- The Purpose is committed to the default branch, as planned items are.
+- Direct work: the owner's words go in the commit message; no other record.
+- Clauses 19 and 14 ("more than half") get no command check.
+- Cards do not cite clauses; the trace from clause to card lives elsewhere.
+- A card's judgments live in its record template, not on the card.
+- There is no supplied "surface list": the relevant surfaces are a product
+  of research, written up as a report, and the plan review checks them.
+
+## Owner feedback awaiting a proposal (second read of step 2)
+
+Follow-up context and evidence; dependencies between planned items instead
+of a fixed order; a research record and a rule for research scope; one
+simple set of rigor categories for model choice and review isolation; where
+records live (default branch assumed, feasibility to check); "change" versus
+"plan" wording; fewest items possible; meaning records versus an append-only
+ledger; delegating the executor; before-and-after text for the Delivered
+part, applied by Completion.
+
 ## Open questions
 
 - How deeply `legacy/bin/` depends on OpenSpec, the ideas branch and the old
