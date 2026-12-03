@@ -1357,3 +1357,69 @@ of: change › proposal and design
 
 ## Limitations
 design.md decision 2's "Coverage" bullet says "in a study of 4,882 agent pull requests in Python, 64.8%"; the study's 64.8% is of its 4,350 Python pull requests among 4,882. The wording predates this correction (it was in the design at 06ede43d0); the trace states the figure exactly. The design is frozen here, so it is left for the owner's word at the held stop.
+
+---
+
+# 22 · review · review.planning / pending
+
+entry: 22
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: hold
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the chain at plan commit 6dd07a2ae; entries 18 to 21; trial apply of the 42 edits on a clean copy
+purpose: Review the plan corrected for option C before execution
+authority: none needed: the meaning approved at bc55d3f7e ("Ok just clarify when the executor adds tests bs the plan . I approve c")
+base: aabc26aaabeae8010d6b814bae418cf9f3c1ba8b
+summary: corrected plan passes at bounded coverage; held for the owner's approval of the exact text, the six remeasured raises and the live check's yes
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: held
+acceptance-invalidated: none
+of: entries 20, 21; change › tasks; change › specs; change › drafts
+
+## Coverage and rigor
+Bounded (disposition entry 19): the correction changes who writes which tests and adds the executor's duty; the levels, owner decisions, large and long tests, envelope and live-check budget are unchanged since entry 17, so only the surfaces that named claim or unit tests, the spec delta, the trace, card weight and readiness are rechecked. Focused, because the changed sentences are what executors and reviewers act on and a wrong one would make agents over- or under-test.
+reviewed commit: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+baseline: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+
+## Isolation
+none: in context, by the presiding planner, as review.isolation gives for a correction round; the planner is checking its own plan.
+
+## Lines
+
+### objective-sound · the objective
+of: idea › intent v1
+- **Result**: pass at 6dd07a2ae, against the intent: unchanged; the correction serves done item 1 (a testing standard an agent can follow).
+
+### research-settled · the research the correction rests on
+of: research › reports
+- **Result**: pass at 6dd07a2ae: the executor's duty rests on research entry 5 item 5 and the verification table row 3 (arXiv 2607.18057: 49.6% of agent pull requests that change tested code include test changes; 64.8% of the Python ones change no line an existing test executes; error handling most under-tested) and on TDFlow for tests the patch author does not own. The design's "Coverage" bullet compresses the 64.8% figure (see Limitations); the trace states it exactly.
+
+### solution-follows · the proposal and design
+of: change › proposal and design at bc55d3f7e
+- **Result**: pass: unchanged since the approval commit bc55d3f7e; option C is the simpler of the two credible changes (B, every line with a per-task mapping, rejected for cost and against "Tests earn their cost"); one kind of test removes a distinction rather than adding one.
+
+### done-items-reached · proof
+of: idea › intent; change › tasks
+- **Result**: pass: done item 1 keeps its proofs (tasks 1.1 to 2.3, 3.1, owner item 4.2); the live check's case a point 2 now checks that a planner names only tests that prove the promises, which exercises the new wording; no Proof item removed.
+
+### plan-faithful · the specs, tasks and drafts
+of: change › specs; change › tasks; change › drafts
+- **Result**: pass: the rule paragraph, template item, cards C3, C4, C5 and C7, spec delta (eleven added requirements, the executor's duty with three scenarios), trace rows and tasks carry design decisions 1, 2 and 5 at bc55d3f7e; the trial apply shows no "claim test" or "unit test" left in `framework.md`, the plan template or `docs/testing.md`; the exceptions list is on the two executor cards (evidence entry, worker's return), which the placement test gives, since no command can judge behaviour. (j): Execution direction unchanged and still quoted; this is the planner checking its own plan. (k): the plan's own Tests section names the four readiness tests, before the code, and now says the executor adds a test for any new behaviour of task 1.2 they would not catch, with the lower-case heading as the example.
+
+### envelope-and-sequence · effects and the item
+of: change › design; change › tasks; idea › sequence v4
+- **Result**: pass: no new effect; the live check stays two Sonnet 5.5 medium sessions within $5 on the owner's yes at the time; the change still fits sequence item 1.
+
+### execute-now-or-hold · hold
+of: entries 17, 20
+- **Result**: hold: the design says the owner approves the exact text of the rule, the template sections and the card lines before execution and that execution does not start by itself; the six card-weight raises (remeasured) and the live check's yes are asked with that text.
+
+## Limitations
+design.md decision 2's "Coverage" bullet says "in a study of 4,882 agent pull requests in Python, 64.8% changed lines that no test executed"; precisely, 64.8% of the study's 4,350 Python pull requests (of 4,882) had no changed line executed by an existing test. The wording predates the correction and does not change the decision; it is shown to the owner at the hold.
