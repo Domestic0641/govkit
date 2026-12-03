@@ -2900,3 +2900,41 @@ Find the failure message of `complete` test 28 by running that unit alone, with 
 
 ## Remaining work
 The `ready-to-archive` retry; the archive; links and the integration check; the completion entry; integration and cleanup.
+
+---
+
+# 53 · review disposition · review.dispose / pending
+
+entry: 53
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: resume
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: blocker entry 52; the pre-integration check log in the practice-result store; a lone run of check-complete group 28 at b976ce90a
+purpose: settle why the pre-integration check failed and where completion goes next
+authority: the Owner direction section of this entry
+base: 5eac1ee36b33ec89928f0ec2470d08604a04b7ab
+summary: blocker accepted, cause load: complete test 28 is untouched by the change, passed on the same code at 102 s and alone at 81 s; no correction; resume change.complete on a quiet host
+of: blocker 52
+coverage: bounded
+reach: none
+round: none (not a correction route)
+
+## Lines
+
+### Blocker 52 · pre-integration check failed on complete test 28
+of: blocker 52
+- **Source**: change.complete, step ready-to-archive, worker 4636aade.
+- **Assessment**: The check failed one group, `complete` 28 ("change.complete --run and --status: the steps in one call"), at 106.5 s against a 90 s budget, with the host at load 4 to 5 from other sessions; the kept log tail has no failure message. Verified: (1) the change touches none of the code test 28 exercises: `git diff 36e2b13e0 HEAD` is empty for `check-complete.mjs`, `lib/complete*.mjs`, `lib/practice-store.mjs` and `lib/check-background.mjs`, and complete-steps does not call readiness; the delivery's code is `readiness.mjs` and group 20 of `check-actions.mjs`. (2) The same code passed group 28 in the executor's run (entry 49, 102.1 s). (3) `node .openspec-kit/bin/check-complete.mjs --only=28` at b976ce90a, load 2.25 falling, passed: "ok 28 … (80949 ms)", 0 problems. (4) The group polls with wall-clock limits (`limitMs: 60000`, `settle` with 240 × 200 ms polls, timed integration-check fixtures), so its result depends on host load. Best explanation: a load-sensitive failure of a test the change does not touch, not a defect of the delivery. Limitation: the failing assertion's message was not kept, so this is an inference, not an observed cause.
+- **Disposition**: accepted as a blocker; no correction to the change. The pre-integration check is to be run again once the host is quiet (load now 1.2), a new condition with a known cause, as the blocker's own unblock condition says (`recovery.bounded`). If it fails again on the same group with the host quiet, the cause is not load, and completion stops again by the blocked route for a real diagnosis; no third run.
+- **Class and reach**: fidelity; none; change.complete by resume.
+- **Affected surfaces and authority**: none changed. Authority: acceptance entry 51 (owner: "Approve"), carried from entry 43; completion approved, nothing new asked.
+
+## Route
+resume to change.complete, the action that raised the blocker: no accepted line reaches an earlier layer and no owner decision is needed. Coverage bounded. No live execution. No other open lines on this change. The test's load sensitivity and the log tail that drops a failing group's message belong to the kit's own checks, not to this change; the planner offers them to the owner as a follow-up after completion, so that an unconfirmed follow-up does not block this archive.
+
+## Limitations
+The failure message of the failed run was not recovered; the cause rests on the evidence above.
