@@ -1822,6 +1822,11 @@ await group(20, 'plan-readiness: each failing check gives its one exact line and
     one(`check 3, the Tests section ${k}`, run(c), NO_TESTS); }
   c = scratchChange(join(TMP, 'g20-3t-none'), {tasks: `# Tasks\n\n## Tests\n\nNone: no test changes.\n\n${TASK_BODY}`});
   r = run(c); expect(p, r.ok, `check 3, a Tests section of None: ${JSON.stringify(r.lines)}`);
+  for (const [k, t] of [['comment', '<!-- Rule `verification.testing-standard`, at the project\'s level. -->'], ['subheading', '### Large tests'], ['multi-line comment', '<!--\nname the tests\n-->']]) {
+    c = scratchChange(join(TMP, `g20-3t-${k.replace(/ /g, '-')}`), {tasks: `# Tasks\n\n## Tests\n\n${t}\n\n${TASK_BODY}`});
+    one(`check 3, a Tests section holding only a ${k}`, run(c), NO_TESTS); }
+  c = scratchChange(join(TMP, 'g20-3t-comment-text'), {tasks: `# Tasks\n\n## Tests\n\n<!-- a comment -->\nA check proves it.\n\n${TASK_BODY}`});
+  r = run(c); expect(p, r.ok, `check 3, a comment beside text is ready: ${JSON.stringify(r.lines)}`);
   c = scratchChange(join(TMP, 'g20-3t-lower'), {tasks: `# Tasks\n\n## tests\n\nA check proves it.\n\n${TASK_BODY}`});
   r = run(c); expect(p, r.ok, `check 3, a lower-case ## tests heading is read: ${JSON.stringify(r.lines)}`);
   // Change Review round 1 (RF9): a `###` section is read as the other readers read it

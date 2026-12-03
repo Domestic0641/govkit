@@ -201,9 +201,10 @@ literal, so the rest of `scripts/test-inventory.mjs` may import anything.
 `TEST_LIMITS` itself must stay a plain object literal (optionally inside
 `Object.freeze`); anything else makes the base unresolved.
 
-A `ratchet` failure has no override. Fix the test so that the entry or raise
-is not needed. Otherwise the route is the testing standard's: an explicit
-owner-approved planning decision that records the reason and the measurement.
+A `ratchet` failure has no override, and no change may skip, weaken or bypass
+the check by itself. Fix the test so that the entry or raise is not needed.
+Otherwise the route is the testing standard's: an explicit owner-approved
+planning decision that records the reason and the measurement.
 The static check cannot see that approval and still fails such a change, so
 the plan must say how that failure is handled.
 

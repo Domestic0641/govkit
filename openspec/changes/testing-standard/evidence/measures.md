@@ -70,8 +70,9 @@ Items of the template under "Every level":
 - Lanes: two runner commands (everyday run; slow run) and who starts each. Met, with a project that has no large tests naming the slow lane as empty.
 - Budgets and timeouts: numbers in the guide; the runner's own timeout where it has one, else the shell's `timeout` on the whole run, which the item allows ("one test, or a whole file"). Met, with the whole-run bound for a runner that has no per-test timeout.
 - Time target: as above. Met.
+- Lowest runtime: the template's "run on the lowest runtime version the project supports" is met with no new tooling by a project that supports one runtime version. A project that supports several needs a version manager or a matrix to run on the lowest; recorded as a limitation beside the `tee` one, not a finding. This repository does not yet meet it (`docs/testing.md`, "Lowest supported runtime"; a follow-up).
 - Failure reporting: the test command, and its last output lines naming each failure with a log path. Met when the runner prints a summary and the command is `<runner> | tee <log>`; no new tooling, but a runner that prints no failure summary would need that one line. Recorded as a limitation, not a finding.
 - Limits list: a checked-in file listing each test or file allowed over a default; the template lets the guide name an enforcing check where one exists, so a hand-kept list meets it. Met.
 - Quarantine: every runner has a skip or expected-fail mark; the item names it. Met.
 
-Result: Start is met with no new tooling; one limitation (failure reporting for a runner with no failure summary) is a single `tee` in the command.
+Result: Start is met with no new tooling; two limitations: failure reporting for a runner with no failure summary (a single `tee` in the command), and running on the lowest runtime for a project that supports several versions (a version manager or a matrix).

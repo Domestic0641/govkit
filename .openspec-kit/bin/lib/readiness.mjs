@@ -22,7 +22,8 @@ export function hasTestsSection(text) {
   const ls = String(text ?? '').split('\n'), i = ls.findIndex(l => /^## tests[ \t]*$/i.test(l));
   if (i < 0) return false;
   const j = ls.findIndex((l, k) => k > i && /^#{1,2} /.test(l));
-  return ls.slice(i + 1, j < 0 ? undefined : j).some(l => l.trim());
+  const sect = ls.slice(i + 1, j < 0 ? undefined : j).join('\n').replace(/<!--[\s\S]*?(?:-->|$)/g, '');
+  return sect.split('\n').some(l => l.trim() && !/^#{1,6}( |$)/.test(l.trim()));
 }
 
 // The idea's numbered done items, through the became lineage: the idea the change's origin entry names, whose ledger holds a

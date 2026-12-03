@@ -2182,3 +2182,199 @@ of: change › design; change › tasks
 ### execute-now-or-hold · execute now
 of: entry 23
 - **Result**: pass: no line open; the owner approved the meaning and the start at entry 23 ("Appprve"); the corrections are fidelity and bounded, so the answer persists. Execute now, apart (not a simple change), on the design's Executor pair.
+
+---
+
+# 37 · evidence · change.execute / pending
+
+entry: 37
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: f2e71a4f-35e7-4204-bd13-841719354b3d
+source: task 5.1 of tasks.md, its proof and the delivered work
+purpose: record task 5.1 as done
+authority: none needed
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: task 5.1 done: Readiness refuses a `## Tests` section that holds only HTML comments or headings, with the same line as an empty section
+task: 5.1
+outcome: done
+
+## Number
+Done item 1.
+
+## Claim
+Readiness refuses a `## Tests` section that holds only HTML comments or headings, with the same line as an empty section.
+
+## Command or observation
+Added three cases to group 20 of `check-actions.mjs` (comment-only with the plan template's comment line, a `### Large tests` subheading only, a multi-line comment only) and one case that a comment beside text is ready. Ran `node .openspec-kit/bin/check-actions.mjs 20` on the unchanged readiness code: the three refusal cases failed (`[]` returned, no refusal). Then changed `hasTestsSection` in `lib/readiness.mjs` to strip `<!-- … -->` (multi-line; an unclosed one runs to the end) and to ignore heading lines. Reran group 20: ok, 0 problems. Ran `node .openspec-kit/bin/check-all.mjs --changed` (with task 5.2's edit): no failures.
+
+## Result
+Passed. Failed run before the code change (three cases), passing run after it. The `## tests` lower-case and "None:" cases still pass. Untested: a comment that itself contains a line starting `## `, which ends the section early (the pre-existing heading rule); it only makes a refusal more likely and no plan form needs it.
+
+## Path or commit
+none
+
+## Limitation
+check-all reported per-group budget overruns (for example session:21, complete:28, execute) at load 1.83 on a shared host; there were no failures. The overruns are timing under load, not caused by this change.
+
+## Verification
+pass: the new cases fail on the old code and pass on the new; check-all --changed has no failure.
+
+---
+
+# 38 · evidence · change.execute / pending
+
+entry: 38
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: f2e71a4f-35e7-4204-bd13-841719354b3d
+source: task 5.2 of tasks.md, its proof and the delivered work
+purpose: record task 5.2 as done
+authority: none needed
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: task 5.2 done: `docs/testing.md`, "Entry rule and the limits list", states that no change may skip, weaken or bypass the ratchet check
+task: 5.2
+outcome: done
+
+## Number
+none
+
+## Claim
+`docs/testing.md`, "Entry rule and the limits list", states that no change may skip, weaken or bypass the ratchet check by itself (draft G9).
+
+## Command or observation
+Applied G9's After by hand and rewrapped the paragraph; read the paragraph back in the file. `node .openspec-kit/bin/check-all.mjs --changed` ran once with task 5.1 and reported no failure.
+
+## Result
+Passed. The paragraph reads "A `ratchet` failure has no override, and no change may skip, weaken or bypass the check by itself. Fix the test so that the entry or raise is not needed. Otherwise the route is the testing standard's: an explicit owner-approved planning decision that records the reason and the measurement."; the rest is unchanged.
+
+## Path or commit
+none
+
+## Verification
+pass: the paragraph matches G9's After, rewrapped; check-all --changed has no failure.
+
+---
+
+# 39 · evidence · change.execute / pending
+
+entry: 39
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: f2e71a4f-35e7-4204-bd13-841719354b3d
+source: task 5.3 of tasks.md, its proof and the delivered work
+purpose: record task 5.3 as done
+authority: none needed
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: task 5.3 done: The live check's record names the source or the gap for each case's task text, reply and cost, and states the dispositio
+task: 5.3
+outcome: done
+
+## Number
+none
+
+## Claim
+The live check's record names the source or the gap for each case's task text, reply and cost, and states the disposition of case b's second point, without rerunning either case.
+
+## Command or observation
+Read both sessions with `osgk session read` (case a `779f2670-…` gives a Pi record path; case b `c004292e-…` says a reviewer keeps none). Found the case b Pi record by its task text among the sessions' files, and extracted each case's task text and last reply with a read-only script. Saved `case-a-task.md`, `case-a-reply.md`, `case-b-task.md`, `case-b-reply.md` under `evidence/live-check/`. Edited `evidence/live-check.md`: cost (not recorded, cost 0 with totalFromProvider false; token figures; estimate under $1), text and reply sources, case b's tool-use observation (no tool call), and case b's second point restated as failed and carried as a stated limitation to the owner's acceptance (disposition entry 34).
+
+## Result
+Passed. All four texts were readable and are saved; the case a reply matches `lastReply` of `session read`. Cost is not obtainable and is stated so.
+
+## Path or commit
+none
+
+## Limitation
+Cost rests on a token estimate, not a recorded figure. The executor session's record was not read beyond its end reply, since both records held the task texts.
+
+## Verification
+pass: the four files exist and match the records; live-check.md names the source or gap for each text, reply and cost, and the disposition of case b's point 2.
+
+---
+
+# 40 · evidence · change.execute / pending
+
+entry: 40
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: f2e71a4f-35e7-4204-bd13-841719354b3d
+source: task 5.4 of tasks.md, its proof and the delivered work
+purpose: record task 5.4 as done
+authority: none needed
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: task 5.4 done: Part (b) of `evidence/measures.md` covers the template's "run on the lowest runtime version the project supports" item.
+task: 5.4
+outcome: done
+
+## Number
+none
+
+## Claim
+Part (b) of `evidence/measures.md` covers the template's "run on the lowest runtime version the project supports" item.
+
+## Command or observation
+Added the "Lowest runtime" item to the list of "Every level" items in part (b), and added the limitation to its Result line. Read the template (`.openspec-kit/templates/project/testing-guide.md`, Time target) to confirm the item's wording.
+
+## Result
+Passed. The item says a one-runtime project meets it with no new tooling, a several-runtime project needs a version manager or a matrix (a limitation beside the `tee` one), and this repository does not yet meet it (`docs/testing.md`, "Lowest supported runtime"; a follow-up).
+
+## Path or commit
+none
+
+## Verification
+pass: part (b) states the item as the task asks.
+
+---
+
+# 41 · evidence · change.execute / pending
+
+entry: 41
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: f2e71a4f-35e7-4204-bd13-841719354b3d
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: tests run before the delivery commit: The delivery staged for the commit passes the tests that cover what changed.
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The delivery staged for the commit passes the tests that cover what changed.
+
+## Command or observation
+With the delivery staged (`git add -A`), ran `node .openspec-kit/bin/check-all.mjs --changed` on 2026-12-03: the selected checkers complete, execute, framework, interface, measure, records, server, session and trace (and the others it selected) ran; the output ended "total 381.0 s on 4 cores at load 2.27, no failures". It includes `check-actions` group 20 with the new Tests-section cases. Earlier in this run, `node .openspec-kit/bin/check-actions.mjs 20` failed on the old readiness code (three new cases) and passed after the change.
+
+## Result
+Passed. No failing group. Several groups exceeded their per-group time budgets at load 2.27 on a shared host; these are timing notes, not failures.
+
+## Limitation
+The project's full declared pre-integration check is not run here (change.complete runs it).
+
+## Verification
+pass: the run shows no failure on the staged delivery.
