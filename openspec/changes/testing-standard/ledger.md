@@ -219,3 +219,65 @@ of: blocker 4
 ## Route
 
 `revise sequence` to `idea.propose-sequence`, the earliest and only layer reached. Coverage bounded. No execution is live. After the sequence passes, change.write is re-entered from its first step: readiness again, then the final-wording session (Fable 5.2 medium), the card-weight measurement and the route to plan review. No other open lines wait on this change.
+
+---
+
+# 6 · review · change.write / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the plan (specs, tasks, drafts) against the approved proposal and design at 91f4f01f1 and the intent
+purpose: change.write self-check before plan review
+authority: none needed
+base: af99a2013951f2ed35a5fd20c36deadd97527ec7
+summary: plan sound after the final wording; nine overlaps the final pen found and two task gaps corrected in place
+subject: specs and tasks
+coverage: new
+rigor: Focused
+result: corrected
+execution-approved: held
+acceptance-invalidated: none
+of: change › specs and tasks; change › drafts
+
+## Coverage and rigor
+Focused, new: first complete plan. Read the proposal and design at the approval commit, the spec delta, tasks.md, the four drafts and the final pen's notes (`evidence/final-wording.md` records each of its 33 points and 12 decisions and what was done). Trial apply of `drafts/framework-edits.md` in a detached worktree: all 16 edits apply, `check-framework.mjs` shows no FAIL, card weight 486,158 designed and 662,883 in full. `plan-readiness` ready; `openspec validate --strict` valid.
+
+## Isolation
+none: a self-check of change.write.
+
+## Lines
+
+### review-plan-fidelity · the rule against its spec delta
+of: change › drafts (rule-draft.md)
+- **Claim**: the final wording omitted parts the spec delta requires: that the standard is guidance; the reviews' finding for an unnamed large test; that large tests stay out of the change lane; "a test or lane" over budget; the floor "if that is higher"; the change lane and its budget; and it said the completion step refuses any test that breaks the sizes, wider than the kit does.
+- **Evidence**: spec delta requirements "The contract is guidance that the project enforces" and "The testing guide defines which test-suite limits a project declares"; `evidence/final-wording.md`, points 1 to 6 and 21.
+- **Remedy applied**: Policy, Start 2, Start 5 and Start 7 now say each; the lane definition the final pen added is dropped.
+- **Result**: corrected.
+
+### review-plan-fidelity · the rule against the accepted spec and the design
+of: change › drafts (rule-draft.md, hooks-draft.md)
+- **Claim**: Growing 4 lacked "widening an exemption" and "the reason" (accepted spec, "Test-suite limits only go down"); Growing's entry said "agents or projects", the design says "agents"; Start 2 restated cleanup that `verification.proportionate-tests` owns; Growing 2's "a path no category maps runs its whole category" had no referent; Growing 6 and H5 did not say who sets the slow threshold or what a review records when changed lines are not measured; H2 did not say which level applies when the guide states none.
+- **Evidence**: `evidence/final-wording.md`, points 8, 12, 20, 22 and decisions 6, 7, 10.
+- **Remedy applied**: each worded as the design and specs say; no practice added or moved.
+- **Result**: corrected.
+
+### review-plan-fidelity · the guide and the tasks
+of: change › drafts (testing-guide-draft.md); change › tasks
+- **Claim**: the guide did not mark the lowest runtime as not yet met, although `docs/testing.md` says the repository does not meet it, and its failure-reporting link pointed to the wrong section; task 4.1 lacked that follow-up; no task carried the design's check of dagster-etl's K9 and K10; the Tests section still showed the pre-wording card weight.
+- **Evidence**: `docs/testing.md`, "Lowest supported runtime" and "How the entry points run"; design, non-goals (K9, K10); `evidence/final-wording.md`, points 25, 27.
+- **Remedy applied**: guide Start 5 and 7 corrected; task 4.1 adds the lowest-runtime follow-up and the K9/K10 check with the two items' text; the Tests section gives the re-measured figures.
+- **Result**: corrected.
+
+### meaning-still-holds · yes
+of: change › proposal and design at 91f4f01f1
+- The meaning holds. Points the final pen raised that stay as they are, with reasons, are in `evidence/final-wording.md` ("Left as they are"); none changes the approved meaning. Plan review may judge the accepted spec's Purpose, which still names `docs/testing.md`, and the remaining "contract" wording outside the replaced guide section (points 9 to 11, 26, 29).
+- **Result**: pass.
+
+## Limitations
+The card weight was measured in a trial apply, not in the worktree; execution measures it again (task 2.1). The final pen's 33 points were checked against the texts they name, not re-derived independently.
