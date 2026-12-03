@@ -652,3 +652,56 @@ passed. check-all: actions, complete, execute, framework, interface, measure, re
 
 ## Verification
 pass: the runs above are the tests the plan's Tests section names, and none failed.
+
+---
+
+# 13 · review · review.delivery / pending
+
+entry: 13
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: review.delivery
+route: delivery passed
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: delivery aecea35f1 against baseline 0b541aee6; chain at the delivery commit
+purpose: first delivery review of the change, isolated at Focused rigor
+authority: Yes (to the corrected meaning)
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: pending: isolated delivery review
+subject: implementation
+coverage: new
+rigor: Focused
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 7–12; change › tasks v2
+
+## Coverage and rigor
+New: the first complete delivery. Focused: mechanical removals of maintenance-only kit content and pointer rewording, fully reversible by git, proved by observation; rigor above Verification, so the review runs isolated once.
+reviewed commit: aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f
+baseline: 0b541aee6dbda5c6ad8a81464539a79b0455575d
+
+## Isolation
+pending dispatch
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: owner-named pair, the Review pair line of the design's Execution direction
+selected and requested pair: claude-bridge/claude-opus-5-5 low
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 low
+validation: every line names a step, and every step has a line
+
+## Lines
+### review-delivery · Checked the delivery at aecea35f1 against baseline 0b541aee6, using tasks.md v2, the design (decisi…
+of: entries 7–12; change › tasks v2
+- **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked the delivery at aecea35f1 against baseline 0b541aee6, using tasks.md v2, the design (decisions 1–9), the two spec deltas and evidence entries 7–12. - **(a) Tasks:** all five (1.1, 2.1, 2.2, 3.1, D.1) are ticked, and each has an evidence entry whose result matches its proof. - **Folders and…
+
+### documents-match-plan · Checked against the drafts (`drafts/framework-edits.md` edits 77–92), task D.1 and design decisions…
+of: entries 7–12; change › tasks v2
+- **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked against the drafts (`drafts/framework-edits.md` edits 77–92), task D.1 and design decisions 6 and 7. - **History note:** the kit README's "Where the rest went" has the one "History" bullet. It names change `retire-conversion-trace`, commit `e214ba479` and gives the `git show` example. - **"…
+
+### outcome-evidenced · Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals a…
+of: entries 7–12; change › tasks v2
+- **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals and non-goals, and sequence item 18. - **Done item 5:** the evidence for task 2.2 shows the framework.md diff holds only the removed "Original and placement" lines and pointer lines rewritten to name `…
+
+## Limitations
