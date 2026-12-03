@@ -758,3 +758,56 @@ of: change › design (Execution direction)
 ## Limitations
 
 Rechecked at bounded coverage only. The two follow-up drafts this change wrote (`2026-12-03-host-lock-practice`, unconfirmed; `2026-12-03-testing-standard-live-cases`, open) were not committed by the routes of entries 8 and 9 and remain in the worktree's ignored `follow-ups/`; the owner is told.
+
+---
+
+# 11 · review · review.planning / pending
+
+entry: 11
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: findings
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: owner feedback at the held stop of entry 10
+purpose: Record the owner's feedback on the rule text for disposition
+authority: none needed
+base: 74e243df3e691a4f4ba68abf461ceb096ee2de72
+summary: owner feedback: the rule states policy only, aligned with other shared rules, with mechanics in cards, commands and records
+subject: proposal and design | specs and tasks
+coverage: bounded
+rigor: Focused
+result: open
+execution-approved: held
+acceptance-invalidated: none
+of: change › drafts at c4caa3333; change › proposal and design at 91f4f01f1
+
+## Coverage and rigor
+
+Bounded: the owner's feedback on the rule and hook text presented at the held stop (entry 10, plan commit c4caa3333). No review steps were rerun; this entry records the feedback.
+reviewed commit: c4caa3333d79f4ca8f01092c430baf5720ab51fb
+baseline: c4caa3333d79f4ca8f01092c430baf5720ab51fb
+
+## Isolation
+
+In context: owner feedback, recorded by the planner session.
+
+Owner, at the held stop: "Um is it about a large test or is it about a long test that I need to approve? Why does the policy need to describe what the code is doing? Specifically, the kit blocks in two places only. I don't think that's necessary. Also, we don't need to accept. Explain how the record is structured. The plan names it with the line allowed large test. None of that belongs in prose. The prose rules should not contain anything that can be in a command or be in records. Can that principle also, as a follow-up, be added somewhere in the kit so that agents stop, they don't repeat what they've put in commands or in record keeping in the rules. The rule itself, it shouldn't, the policy shouldn't talk about how it's implemented. That belongs in the action cards and in the under and the shared rules and the commands and the records that that implement it. I'm really confused. What is the draft that I'm reviewing? Is this actually going to be in kit code? It shouldn't reference DAGS or ETL or research. It should just describe the policy. Can you look at the other? If this is supposed to be a shared rule, can you look at the other shared rules and align with how those are written, please? And I honestly think most of this can be written in the record, like the definition of the sizes, or I don't know, there needs to be a consideration of what belongs. In the record, what belongs in the shared rule? What belongs in mechanical commands."
+
+## Lines
+
+### incoming · the rule states policy only
+
+of: change › drafts › rule-draft.md at c4caa3333; change › proposal and design at 91f4f01f1
+
+- **Step and product**: owner feedback at the held stop (Isolation section, owner's words).
+- **Reference**: other shared rules in `.openspec-kit/framework.md` (for example `verification.proportionate-tests`): a Summary, then short bold-titled paragraphs of policy, then Kit source; no source tags in the Statement.
+- **Result**: open (owner feedback). Requested: (1) the rule states the policy only, aligned with how the other shared rules are written; (2) it names no implementation: not where the kit blocks, not the `Allowed large test:` line or any record's structure; those live in the cards, commands and records that implement it; (3) no references to dagster-etl or research in the rule text (provenance stays in Kit source and the change's trace); (4) decide, per item, what belongs in the shared rule, what in a record or template (for example the size definitions and the project's numbers in its testing guide), and what in a command; (5) clarify which owner decision is meant: a large test (by what it touches) or a long test (by time). Affected surface: the rule's design and the proposal's description of it, `drafts/rule-draft.md`, `drafts/hooks-draft.md`, `drafts/testing-guide-draft.md`, `drafts/framework-edits.md`, the spec delta, `evidence/final-wording.md`, card weight.
+
+### incoming · principle for the kit (follow-up)
+
+of: none (another target)
+
+- **Result**: not this change's: the owner's general principle that rule prose does not repeat what commands or records hold is follow-up `2026-12-03-rules-state-policy-not-mechanics`, open, for idea action-framework.
