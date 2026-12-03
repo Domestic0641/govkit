@@ -316,3 +316,73 @@ of: change › tasks v2
 
 ## Limitations
 - The `apply-edits --check` output was piped through `tail` against the kit's run-plainly rule; it wrote nothing and its result was read in full where it matters (each edit reported applies).
+
+---
+
+# 6 · review · review.planning / pending
+
+entry: 6
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: review.planning
+route: plan passed
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: chain at plan commit 0b541aee6; entries 3 to 5
+purpose: recheck the corrected plan at bounded coverage before execution
+authority: Yes (to the corrected meaning)
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: bounded in-context recheck of the corrected plan: the three accepted lines are closed; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 3–5; change › tasks v2; change › specs v2
+
+## Coverage and rigor
+Bounded, as disposition entry 4 set: only the checks the meaning correction invalidated are repeated (specification impact, file list and envelope, execution direction, the edit list and counts). Focused, unchanged: mechanical removals, fully reversible, proved by observation.
+reviewed commit: 0b541aee6dbda5c6ad8a81464539a79b0455575d
+baseline: 0b541aee6dbda5c6ad8a81464539a79b0455575d
+
+## Isolation
+none: a bounded correction is reviewed in context (review.isolation); this is the planner checking its own plan.
+
+## Lines
+
+### read-plan · the chain at the plan commit
+of: entries 3–5
+- **Result**: pass at 0b541aee6, against the readiness trailer (ready; 2 delta files rehearsed) and the review coverage fact.
+
+### objective-sound · unchanged by the correction
+of: entry 3
+- **Result**: pass at 0b541aee6, against entry 3's line, which the correction did not touch.
+
+### research-settled · unchanged by the correction
+of: entry 3
+- **Result**: pass at 0b541aee6, against entry 3's line.
+
+### solution-follows · the corrected proposal and design
+of: change › proposal; change › design
+- **Result**: pass at 0b541aee6, against intent v3: proposal and design unchanged since the approval commit be2effabe; the file list holds the release-bundle test and both deltas.
+
+### done-items-reached · done item 6 and the proofs
+of: change › tasks v2
+- **Result**: pass at 0b541aee6, against intent v3: done item 6 is met by the recorded model direction; task 3.1(c) now checks the README note the governance-framework delta names; task 2.2's counts match `apply-edits --check` (92 edits apply).
+
+### plan-faithful · the deltas, tasks and execution direction
+of: change › specs v2; change › tasks v2; change › drafts v2
+- **Result**: pass at 0b541aee6, against design decision 9 and the Execution direction: one delta per named capability (distribution-boundary, governance-framework), no test-suite-contract delta as the corrected design says; the owner's words are quoted with one Executor pair line (Sonnet 5.5 medium) and one Review pair line (Opus 5.5 low). This is the planner checking its own plan.
+
+### envelope-and-sequence · the corrected envelope
+of: change › design; change › tasks v2
+- **Result**: pass at 0b541aee6, against the design's envelope and the sequence (v18, item 18 first): task 1.1(f)'s file is now inside the envelope; no other effect added.
+
+### execute-now-or-hold · execution
+of: change › tasks v2
+- **Result**: pass: execute now, on the owner's "Yes" to the corrected meaning; no line open, no unmet dependency.
+
+## Limitations
+- `check-execute` and the `--changed` run were not run at planning; they run in execution (tasks 1.1 and 3.1).
