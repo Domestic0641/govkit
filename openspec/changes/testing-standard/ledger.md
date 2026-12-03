@@ -1872,3 +1872,93 @@ Done item 1's reading is not claimed by this entry. It is settled only by the ow
 
 ## Verification
 pass for the preparation only: the three files exist at the paths above in the staged delivery. The owner's observation is pending.
+
+---
+
+# 33 · review · review.delivery / pending
+
+entry: 33
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.delivery
+route: findings
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the delivery at 560365a65 against the plan commit 6dd07a2ae; task evidence entries 24 to 32
+purpose: Review the first complete delivery against the approved plan before acceptance
+authority: none needed: the meaning approved at bc55d3f7e and the start at entry 23 ("Appprve")
+base: 21ed531f986b20c79221e1d08a2037f919e32555
+summary: delivery implements the plan; seven lines open: live-check record and case b's miss, the dagster-etl item, a comment-only Tests section passes readiness, the guide's missing no-bypass sentence, one measures gap
+subject: implementation
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks; change-ledger › evidence entries 24–32
+
+## Coverage and rigor
+New: the first complete delivery of this change, so the whole delivery is in scope. Focused: the delivery replaces a shared rule that every plan, executor and reviewer reads, adds a readiness refusal every future plan meets, and raises six card-weight limits; it is reversible by revert, and its agent-behaviour claim has a two-case live check whose case b missed one expected point.
+reviewed commit: 560365a6594c98f7129ae6236e6fb49a53714cf7
+baseline: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+
+## Isolation
+Ran isolated in review.worker; the result was returned inadmissible ("the repository moved (refs)": the `ideas` branch moved at 11:16 by another session; `change/testing-standard` stayed at 560365a65), so the steps were run in context by the presiding planner from the isolated report, each finding re-checked (findings 4 to 6 by direct observation). The presiding session did not execute the delivery (executor 2ddf2a1d did).
+dispatch reasons: the first delivery review of the change, at rigor Focused
+selection source: owner-named pair, the Review pair line of the design's Execution direction
+selected and requested pair: claude-bridge/claude-fable-5-2 low
+reported pair: pi-reviewer/claude-bridge/claude-fable-5-2 low
+validation: every line names a step, and every step has a line
+
+## Lines
+
+### review-delivery · tasks, specs, design and tests
+of: change › tasks; change › specs; change-ledger › evidence entries 24–32
+- **Step and product**: review-delivery (a) to (k), the diff 6dd07a2ae..560365a65.
+- **Reference**: tasks.md, the spec delta, design decisions 1, 2, 4 and 5, evidence entries 24 to 32.
+- **Result**: pass on (b) to (k) except the lines below: `hasTestsSection` and check 3b match decision 4; five medium cases in group 20, no large test; the three allowed fixtures only. Task 2.2's rendered card, which entry 27 did not observe, was observed here: `node .openspec-kit/bin/render.mjs change.write` shows the Tests item (line 52) and readiness check (3) with the Tests section (line 53); corrected, attempt 1.
+
+### review-delivery · the live check's record (task 3.1)
+of: entry 29; evidence/live-check.md
+- **Step and product**: review-delivery (a), task 3.1's proof, at 560365a65.
+- **Reference**: task 3.1: "Record each session's output, model and cost".
+- **Result**: open. Claim: the proof is partly met. Evidence: `evidence/live-check.md` holds excerpts, not the outputs, and not the task text sent; case a's cost reads 0 and case b has no record; the file says "the $5 limit is not shown to be met by a recorded figure"; both sessions ran in the change worktree with the expected points within reach, and case b's tool use is unobserved. Confidence: high (the file states each gap). Smallest remedy: add both prompts and full replies under `evidence/live-check/`, and the cost from provider usage for the two session ids or recorded as not obtainable. Surface: entry 29, `evidence/live-check.md`.
+
+### review-delivery · the dagster-etl follow-up (task 4.1)
+of: entry 30
+- **Step and product**: review-delivery (a), task 4.1's proof.
+- **Reference**: task 4.1 names five follow-ups, the dagster-etl item "for the owner's another-repository decision".
+- **Result**: open. Claim: four filed plus the K10 gap; the dagster-etl item is not filed and the owner has not been asked. Evidence: entry 30; the executor's return asks it. Confidence: high. Smallest remedy: ask the owner and record the answer. Surface: entry 30.
+
+### review-delivery · an unfilled Tests section passes readiness
+of: entry 25; .openspec-kit/bin/lib/readiness.mjs
+- **Step and product**: review-delivery (b), (k): check 3b.
+- **Reference**: spec scenario of "Every plan has a Tests section" (an empty section is refused); the plan template.
+- **Result**: open. Claim: `hasTestsSection` (readiness.mjs lines 21 to 26) counts any non-blank line, and the installed template puts `<!-- Rule `verification.testing-standard`, at the project's level. -->` under `## Tests`, so an unfilled copy of the template passes. Evidence: run here, `hasTestsSection` returns true for a section holding only that comment, and for one holding only a `###` heading; no case covers it; entry 25's untested list does not name it. Confidence: high. Smallest remedy: skip HTML-comment and heading lines when looking for text, and add one case. Surface: readiness.mjs, check-actions.mjs group 20.
+
+### documents-match-plan · the guide's no-bypass sentence
+of: docs/testing.md; drafts/guide-draft.md G3; spec "Test-suite limits only go down"
+- **Step and product**: documents-match-plan (a) to (d), the delivered docs against drafts G1 to G8, W1 to W7 and the testing-guide draft.
+- **Reference**: the modified requirement: "This repository's testing guide SHALL state ... that no change may bypass the check by itself".
+- **Result**: open. Delivered text matches the drafts, links resolve, no link to the removed anchor remains. Claim: the guide no longer states the no-bypass sentence: G3 removed the "Only down" bullet (6dd07a2ae docs/testing.md lines 50 to 54, "No change may bypass the check by itself"), and the delivered guide says only "A `ratchet` failure has no override" (line 204). Confidence: high. Smallest remedy: one sentence in "Entry rule and the limits list" that no change may skip, weaken or bypass the check by itself; the draft caused it, so it reaches the plan. Surface: docs/testing.md, drafts/guide-draft.md.
+
+### outcome-evidenced · live-check case b over-flagged
+of: entry 29; evidence/live-check.md
+- **Step and product**: outcome-evidenced (a), (b), (d): done item 1's agent-facing part.
+- **Reference**: `evidence/live-check/README.md`, case b point 2 (no finding against the first claim's test).
+- **Result**: open. Claim: case a met three of three points; case b raised a minor finding against a test that proves its claim, on the rule's "One behaviour" paragraph. Within tested conditions (one run each, Sonnet 5.5 medium) the planner hook is supported and the reviewer hook is contradicted on over-flagging; the executor's "not a defect of the delivery" is a disposition it may not make, and no follow-up carries it. Confidence: high. Smallest remedy: dispose it: a stated limitation at acceptance, or a correction to item (k) or the rule so a planned test that proves its claim draws no finding, with case b rerun. Surface: review.planning `plan-faithful` (k); the rule's "One behaviour" paragraph.
+
+### outcome-evidenced · the lowest-runtime item in the measures
+of: entry 28; evidence/measures.md
+- **Step and product**: outcome-evidenced (a), intent Success 1, task 2.3 (b).
+- **Reference**: task 2.3 (b): each "Every level" template item met with no new tooling.
+- **Result**: open (minor). Claim: part (b) marks the time target met on its number alone; the item also says "run on the lowest runtime version the project supports", not addressed, and this repository does not meet it (`docs/testing.md`, "Lowest supported runtime"). Confidence: medium. Smallest remedy: add that case to part (b) or record it as a limitation. Surface: `evidence/measures.md`.
+
+### outcome-evidenced · done item 1
+of: idea › intent v1; entries 24–32
+- **Result**: pass at 560365a65, against the intent: done item 1 is owner-observed and pending the owner's reading (task 4.2's proof is the acceptance entry, which does not yet exist); no overbuild; the six raises are the owner's (entry 23); the sequence is unchanged; lines above are the open parts.
+
+## Limitations
+The isolated reviewer had no shell: it ran no checker, apply-edits, trace or size check, saw no intermediate commits and did not read dagster-etl's rule or the follow-up files; the 42-edit count, the card sizes and the checker results rest on the executor's entries 24 to 26. `complete` groups 27 and 28 failed on timing under load in entry 25 and passed alone. The packet carried the old item (k) wording; no large test was added, so the result is unchanged.
+Waived, not passed (owner override, rule owner.overrides): the owner directed "Use fable 5.2 low" and then "Just chnage the model setting in the change model Selection and do it now". design.md's `Review pair:` line was changed from claude-bridge/claude-opus-5-5 medium to claude-bridge/claude-fable-5-2 low without the meaning-correction route (feedback, review.dispose, change.propose re-approval, change.write, review.planning). Risk: design.md now differs from its approval commit bc55d3f7e in this one line only; the reviewer's cost is higher than planned. After the dispatch the line was restored to its approved text (the review.delivery route commits only the ledger), so design.md matches bc55d3f7e; the override covered this one dispatch.
