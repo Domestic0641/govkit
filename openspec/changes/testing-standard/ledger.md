@@ -2432,3 +2432,80 @@ of: entries 39–40; evidence/live-check.md; evidence/measures.md
 
 ## Limitations
 The $5 limit is met by token estimate only; no provider cost figure exists. Group time-budget overruns in entry 41 ran under host load and were not rerun here.
+
+---
+
+# 43 · acceptance · change.complete / pending
+
+entry: 43
+kind: acceptance
+record: change-ledger
+change: testing-standard
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 42 at the delivery commit d5ba16afa, evidence entries 24 to 41, the intent's done items and measures
+purpose: the owner's acceptance of item 1 of coding-and-testing-standards and approval of completion
+authority: "Approve"
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: done item 1 accepted on the owner's reading; success 1 confirmed; completion approved
+of: review 42; evidence 37, 41, 5, 1, 4
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1 (owner): accepted. The owner was asked on 2026-12-03 to read, at b6948e952, the installed rule (`./osgk rule verification.testing-standard`), the testing-guide template and `docs/testing.md`, and answered "Approve". Evidence: entries 24 to 32 and 37 to 41 (rule and cards installed, dagster-etl's rule mapped to levels in `evidence/measures.md`, the live check). Limitations as review entries 33 and 42 recorded them: case b's reviewer raised a minor finding item (k) does not name (point 2 failed, carried as a stated limitation, disposition entry 34); the $5 limit is met by token estimate only; group time-budget overruns under host load, no failures.
+- Done 2, 3, 4 and 6: not applicable; they belong to later items of the sequence (items 3 and 4).
+- Done 5: not applicable; delivered by item 2, change kit-checks-within-limits.
+
+## Delivery commit
+d5ba16afa8627a059f3f5aac185011ee1c69bec5, review entry 42
+
+## Approval
+"Approve"
+
+A yes to the ask that presented the evidence above and stated what it sets going: the archive, one commit, integration into `main`, and publication and cleanup under the balanced policy. The same answer took every recommendation presented: the seven unconfirmed follow-ups confirmed for their targets; raise the standard's adoption in the dagster-etl repository; remove the worktree `/tmp/ts-trial`; close executor session f2e71a4f-35e7-4204-bd13-841719354b3d; end the archived agents 12114711-3d88-4db1-923e-b29048cf6e88 and e81c34ee-8a2e-4d0f-9275-fffa5705491a; close this planner session 809e7599-7100-4e41-a9e3-ceb7a8152137 once cleanup has reported. No waiver.
+
+## Realized
+Not asked: items 3 and 4 of the sequence remain.
+
+---
+
+# 44 · blocker · change.complete / pending
+
+entry: 44
+kind: blocker
+record: change-ledger
+change: testing-standard
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 5762d915-1419-45b7-9617-d43a80765b9f
+source: change.complete --run at ready-to-archive, branch tip b6948e952; openspec-archive-rehearsal against default 36e2b13e0
+purpose: archive the accepted change testing-standard
+authority: acceptance entry 43: "Approve"
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: Practice archive fails strict validation of test-suite-contract (two long requirements); two follow-ups read as unconfirmed
+task: none
+step: ready-to-archive
+of: none
+safety: no
+stop: none
+
+## What stopped
+Step ready-to-archive, four guard rows failed. (1) The practice archive returned `specs-invalid` for openspec/specs/test-suite-contract/spec.md: 6 of 7 items pass, and the strict validator raises two WARNINGs, "Requirement text is very long (>500 characters)" at requirements[1] and requirements[6]. The two dependent rows (merged-tree specs equal the default's specs; pre-integration gate) did not run. (2) The guard "no follow-up the change raised is unconfirmed" lists 2026-12-03-archive-rehearsal-ignored-files and 2026-12-03-testing-standard-trim-four-cards: each has a committed copy still `unconfirmed` beside the worktree's uncommitted copy now `open`.
+
+## What was tried
+Ran `--run`, then `osgk openspec-archive-rehearsal testing-standard --default 36e2b13e0 --json` to read the validator's detail. Nothing was changed, archived or committed.
+
+## Best explanation
+(1) The delta spec's requirements 2 and 7 in the delta's order carry more than 500 characters of text; the validator wants examples moved into scenarios or the requirement split. Reshaping a requirement is a change to the planned spec, not a mechanical formatting correction, so it is not this action's to apply (recovery.mechanical-resolution, planning.protected-meaning). (2) The owner's "Approve" confirmed the follow-ups through the helper in the worktree; the committed copies of these two were not updated, and the guard reads them as unconfirmed. The route would commit the worktree files, but the guard runs before the route.
+
+## What would unblock it
+Correct the delta spec through the plan route: shorten or split the two long requirements without changing their meaning, keeping every scenario, then re-run delivery review as review.dispose decides. Settle the two follow-ups so the guard sees them as confirmed (commit the follow-up files, or confirm them again for their targets).
+
+## Remaining work
+The whole completion: practice archive, archive, links, pre-integration check, completion entry, integration and cleanup. The acceptance entry 43 is uncommitted in the worktree and still holds.
