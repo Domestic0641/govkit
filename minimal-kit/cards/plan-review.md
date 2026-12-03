@@ -11,7 +11,7 @@ same
 planner
 
 **Isolation:**
-by stakes
+by independent-review
 
 **Procedure:**
 1. observe `read-plan` · Read, at the plan's commit: the capability's
@@ -21,45 +21,54 @@ by stakes
    changed parts and what depends on them.
    - Produces: `plan-ledger` › plan-review
    - Blocked if: an input is missing, or the Meaning has changed since its approval
-2. review `research-covers` · The research covers every repository surface
+2. review `research-sufficient` · There is enough research and evidence,
+   inside the repository and outside it, to support the approved meaning:
+   every decision and claim in it rests on a report, and no question that
+   mattered was left unasked.
+   - Of: `read-plan`
+   - Against: `research` › question; `research` › report; `plan` › meaning
+   - Ref: rules `research`
+   - Produces: `plan-ledger` › plan-review
+3. review `research-covers` · The research covers every repository surface
    the meaning touches, checked against the repository itself and not only
    against the report.
    - Of: `read-plan`
    - Against: `research` › report; `plan` › meaning
    - Ref: rules `research`
    - Produces: `plan-ledger` › plan-review
-3. review `meaning-sound` · The meaning delivers the wanted item, serves the
+4. review `meaning-sound` · The meaning delivers the wanted item, serves the
    purpose and is the least that is sufficient; no fewer items would do.
    - Of: `read-plan`
    - Against: `capability` › purpose; `capability` › wanted; `plan` › meaning
    - Produces: `plan-ledger` › plan-review
-4. review `tasks-faithful` · The tasks carry the whole meaning and nothing
+5. review `tasks-faithful` · The tasks carry the whole meaning and nothing
    else, each proof would show what it claims, and a cheap executor can
    follow each task from the repository alone.
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
-5. review `stakes-right` · The stakes are right for what a mistake would
-   cost.
+6. review `independence-right` · The plan's Independent review line is
+   right, for what a mistake would cost and for how much the plan depends
+   on judgment.
    - Of: `read-plan`
    - Against: `plan` › meaning
-   - Ref: rules `stakes`
+   - Ref: rules `independent-review`
    - Produces: `plan-ledger` › plan-review
 
 **Records:**
-- `plan-ledger` › plan-review — `read-plan`, `research-covers`, `meaning-sound`, `tasks-faithful`, `stakes-right`
+- `plan-ledger` › plan-review — `read-plan`, `research-sufficient`, `research-covers`, `meaning-sound`, `tasks-faithful`, `independence-right`
 
 **Routes:**
 - **passed** → execute
   - Kind: next
   - Decided by:
-    - `stakes-right`
+    - `independence-right`
 - **findings** → planning
   - Kind: next
   - Decided by:
-    - `stakes-right`
+    - `independence-right`
 
 **Notes:**
-The template holds the questions each review step answers. When the stakes
-rule says the review is independent, the review steps run in a worker that
+The template holds the questions each review step answers. When the
+independent-review rule says so, the review steps run in a worker that
 gets the inputs of `read-plan` and nothing from the planner.

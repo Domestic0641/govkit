@@ -10,7 +10,7 @@ same
 planner
 
 **Isolation:**
-by stakes
+by independent-review
 
 **Procedure:**
 1. observe `read-delivery` · Read the plan, the diff from the branch's
@@ -50,6 +50,6 @@ by stakes
     - `criteria-shown`
 
 **Notes:**
-When the stakes rule says the review is independent, the review steps run
+When the independent-review rule says so, the review steps run
 in a worker that gets the inputs of `read-delivery` and nothing from the
 planner or the executor.

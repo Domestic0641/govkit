@@ -1,3 +1,12 @@
+# Capability ledger
+
+One ledger beside each capability record, on the default branch. It holds
+the owner's approvals of the purpose and the wanted items. Every entry begins with the header in `header.md`, which the command writes.
+An entry is added and never edited.
+
+## Entry kind: approval
+
+```
 <header, as `header.md`; `authority` holds the owner's words>
 approved: <purpose | wanted items>
 
@@ -18,3 +27,4 @@ For wanted items only: why each item is needed, and why no two can be one.
 
 ## Follow-ups read
 Each open follow-up for this capability: taken up, left or not applicable.
+```

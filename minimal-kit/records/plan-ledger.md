@@ -1,0 +1,137 @@
+# Plan ledger
+
+One ledger beside each plan, on the change's branch. Everything that
+happens to the plan is an entry in it, in order: the approval of the
+meaning, the plan review, the evidence for each task, the delivery review
+and the completion. Every entry begins with the header in `header.md`, which the command writes.
+An entry is added and never edited. The one exception is the
+status in square brackets on a finding line.
+
+## Entry kind: approval
+
+```
+<header, as `header.md`; `authority` holds the owner's words>
+approved: <meaning | revised meaning>
+
+## Approved text
+The Meaning part as shown to the owner, which is the text now in the plan.
+
+## What changed
+For a revised meaning: what changed since the last approval, and the finding
+that caused it. Otherwise "first approval".
+
+## Follow-ups read
+Each open follow-up for this capability: taken up, left or not applicable.
+```
+
+## Entry kind: plan-review
+
+```
+<header, as `header.md`; the command writes the commit reviewed and each
+input supplied>
+reviewer: <same context | independent> · <model>
+meaning unchanged since approval: <yes | no> (written by the command)
+
+## Read together
+Purpose, wanted item, research, Meaning, Tasks: for each, one thing in it
+that the review relied on.
+
+## Research sufficient
+Is there enough research and evidence to support the approved meaning? For
+each decision and each claim in the Meaning: the report it rests on, or
+"unsupported". Was the meaning developed on a basis that is thin or
+incomplete, inside the repository or outside it? Name each question that
+should have been asked and was not.
+
+## Research covers
+Does the research cover every repository surface the meaning touches? Say
+how the repository was checked, and name any surface the reports missed.
+
+## Meaning sound
+Does the meaning deliver the wanted item and serve the purpose? Is it the
+least that is sufficient: what could go, what is missing? Could fewer wanted
+items deliver what the owner wants?
+
+## Tasks faithful
+Each meaning line and the tasks that realize it; any task that realizes
+none. Would each proof really show its done criterion? Can a cheap executor
+follow each task from the repository alone?
+
+## Independence right
+Is the plan's Independent review line right: for what a mistake would cost,
+and for how much the plan depends on judgment?
+
+## Findings
+Lines in the form the findings rule gives, or "none".
+```
+
+## Entry kind: evidence
+
+```
+<header, as `header.md`; the command writes the commit>
+task: <the task's number in the plan>
+outcome: <done | partly done | blocked>
+
+## Done
+What was changed, and where.
+
+## Proof observed
+The check that was run and its actual result. `waived`, with the owner's
+words, when the owner waived it; never `passed`.
+
+## Differs from the task
+How and why, or "no".
+
+## Findings
+Lines in the form the findings rule gives, or "none". Work that belongs
+elsewhere is a follow-up line, not a finding.
+```
+
+## Entry kind: delivery-review
+
+```
+<header, as `header.md`; the command writes the commits reviewed and every
+changed file with the task that names it, or "no task">
+reviewer: <same context | independent> · <model>
+
+## Tasks delivered
+For each task: does the delivery match the task? Was the proof observed,
+and does it show what the task claims?
+
+## Nothing unplanned
+Each changed file that no task names, explained. Or "none".
+
+## Criteria shown
+For each done criterion of the wanted item: the evidence that shows it, or
+what is missing. Is the plan's "Delivered, after" text true of what was
+built?
+
+## Findings
+Lines in the form the findings rule gives, or "none".
+```
+
+## Entry kind: completion
+
+```
+<header, as `header.md`; `authority` holds the owner's words>
+outcome: <accepted | not accepted>
+
+## Done criteria
+For each: the evidence shown to the owner, and whether the owner observed
+it or the agent reported it.
+
+## Waived
+Each requirement the owner waived, in their words. Or "none".
+
+## Follow-ups raised
+Each follow-up this change raised, with its target and its status. Or
+"none".
+
+## Not accepted
+The owner's reasons, as lines in the form the findings rule gives. Left out
+when accepted.
+
+## Integrated
+Written by the command: the merge commit, the lines changed in the
+Delivered part, and the item removed from the Wanted part.
+```

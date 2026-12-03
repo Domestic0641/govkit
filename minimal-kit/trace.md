@@ -8,25 +8,25 @@ clauses. No agent loads it; it is for checking the kit.
 |---|---|
 | 1 Only the owner's decision is authority | `rules/always.md` 1; the `authority` line of `records/header.md` |
 | 2 Four owner stops | the `Stop` steps of `cards/purpose.md`, `cards/planning.md` (two) and `cards/completion.md` |
-| 3 A change to protected meaning needs approval | `rules/findings.md`; `cards/planning.md`, `settle-findings`; `records/plan-ledger/approval.md` |
-| 4 Waivers are recorded as waivers | `records/plan-ledger/evidence.md`; `records/plan-ledger/completion.md` |
+| 3 A change to protected meaning needs approval | `rules/findings.md`; `cards/planning.md`, `settle-findings`; `records/plan-ledger.md, approval` |
+| 4 Waivers are recorded as waivers | `records/plan-ledger.md, evidence`; `records/plan-ledger.md, completion` |
 | 5 The owner is asked as little as possible | the `Ask` lines of the cards; `rules/follow-ups.md`, "The owner decides, once" |
-| 6 Every recommendation rests on research | `rules/research.md`; `records/research/`; "Research relied on" in the approval entry and the plan |
-| 7 Minimum sufficiency | `records/capability.md`, Wanted; "Why not fewer items"; `records/plan-ledger/plan-review.md`, "Meaning sound" |
+| 6 Every recommendation rests on research | `rules/research.md`; `records/research.md`; "Research relied on" in the approval entry and the plan |
+| 7 Minimum sufficiency | `records/capability.md`, Wanted; "Why not fewer items"; `records/plan-ledger.md, plan-review`, "Meaning sound" |
 | 8 One change, one wanted item | `cards/planning.md`, `develop-items`; `records/capability.md`, Wanted |
 | 9 The owner approves what is recorded | `cards/planning.md`, `approve-meaning` and `write-meaning`; `records/plan.md`, Meaning |
 | 10 Everything written is reviewed | `cards/plan-review.md`; `cards/delivery-review.md`; their re-entry lines |
-| 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger/plan-review.md` |
-| 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger/delivery-review.md` |
-| 13 Start simple | `rules/stakes.md`; `config/model-roles.yaml` |
+| 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger.md, plan-review` |
+| 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger.md, delivery-review` |
+| 13 Start simple | `rules/independent-review.md`; `config/model-roles.yaml` |
 | 14 Separate contexts where they save | `cards/execute.md`; `cards/worker.md`; `cards/planning.md`, Notes |
 | 15 Decisions, approvals and evidence are committed | `rules/always.md` 2; the one commit per route; `records/README.md` |
 | 16 A complete record is the proof | every card's Records section; the templates |
 | 17 Work happens on its own branch | `cards/planning.md`, `write-meaning`; `cards/completion.md`, route `accepted` |
-| 18 Completion is observable | `cards/completion.md`; `records/plan-ledger/completion.md`; "Delivered, before and after" in `records/plan.md` |
+| 18 Completion is observable | `cards/completion.md`; `records/plan-ledger.md, completion`; "Delivered, before and after" in `records/plan.md` |
 | 19 Records are safe to keep | nothing yet (owner: no check for now) |
 | 20 Document what governs | `records/capability.md`, Delivered |
 | 21 One capability per area | `cards/purpose.md`, `covered-already`; "Existing capabilities checked" |
 | 22 Findings are settled where raised | `rules/findings.md` |
-| 23 Noticed work becomes a follow-up | `rules/always.md` 3; `rules/follow-ups.md`; `records/follow-ups/` |
+| 23 Noticed work becomes a follow-up | `rules/always.md` 3; `rules/follow-ups.md`; `records/follow-ups.md` |
 | 24 The kit applies to protected meaning | `rules/always.md` 4 |

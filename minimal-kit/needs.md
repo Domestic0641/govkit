@@ -48,7 +48,7 @@ command starts another context).
 | L8 | git | Create the change's branch and worktree | `write-meaning` |
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the default branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
-| L11 | check | The Stakes line starts with `low` or `high`, and `high` has a reason | `rules/stakes.md` |
+| L11 | check | The Independent review line starts with `no` or `yes`, and `yes` has a reason | `rules/independent-review.md` |
 | L12 | check | The "Delivered, before" lines are in the capability record as quoted | `records/plan.md`, Meaning |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L14 | check | Every research entry number the plan cites exists | `records/plan.md`, Meaning |
@@ -59,10 +59,10 @@ command starts another context).
 | # | Kind | Need | Asked by |
 |---|---|---|---|
 | R1 | input | At the plan's commit: the Purpose, the wanted item, the research entries the plan cites, the Meaning and the Tasks | `read-plan` |
-| R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger/plan-review.md` |
+| R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger.md, plan-review` |
 | R3 | check | The Meaning is unchanged since its approval entry; write the result | `read-plan` |
-| R4 | dispatch | When the stakes are high: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/stakes.md`; card Notes |
-| R5 | check | When the stakes are high, the entry's reviewer is `independent` | `rules/stakes.md` |
+| R4 | dispatch | When the plan's Independent review line says yes: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/independent-review.md`; card Notes |
+| R5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
 
 ## execute
 
@@ -71,7 +71,7 @@ command starts another context).
 | E1 | input | The Tasks and, for each, the Meaning lines it realizes | `read-tasks` |
 | E2 | dispatch | An executor in a fresh context for the whole action, when the planner hands it over | card Notes |
 | E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else | `hand-tasks` |
-| E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger/evidence.md` |
+| E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger.md, evidence` |
 | E5 | check | Every task has an evidence entry with a proof observed | card Records |
 | E6 | input | The model and reasoning level for each role | `config/model-roles.yaml` |
 
@@ -81,9 +81,9 @@ command starts another context).
 |---|---|---|---|
 | D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
 | D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
-| D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger/delivery-review.md` |
-| D4 | dispatch | When the stakes are high: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/stakes.md`; card Notes |
-| D5 | check | When the stakes are high, the entry's reviewer is `independent` | `rules/stakes.md` |
+| D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger.md, delivery-review` |
+| D4 | dispatch | When the plan's Independent review line says yes: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
+| D5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
 | D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
 
 ## completion
@@ -97,7 +97,7 @@ command starts another context).
 | C5 | check | No follow-up this change raised is still `offered` | `rules/follow-ups.md` |
 | C6 | check | After `apply-delivered`, the Delivered part reads as the plan's "after", and the item is gone from Wanted | `apply-delivered` |
 | C7 | git | On the route `accepted`: merge the change's branch into the default branch | card Notes |
-| C8 | write | The Integrated section of the completion entry | `records/plan-ledger/completion.md` |
+| C8 | write | The Integrated section of the completion entry | `records/plan-ledger.md, completion` |
 | C9 | input | The wanted items whose dependencies are now delivered | card Notes |
 
 ## worker

@@ -92,7 +92,10 @@ kit, and what happens to their OpenSpec records.
   typed steps, records, routes, one commit per route. Its facts catalogue,
   fetched rules and provenance fields are left out until proven needed.
 - Records are artifacts (capability, plan) or append-only ledgers
-  (capability ledger, research, plan ledger, follow-ups).
+  (capability ledger, research, plan ledger, follow-ups). Each ledger is
+  one file with several entry kinds, and has one template file.
+- The plan review judges whether the research is enough to support the
+  meaning, inside the repository and outside it.
 - Words: a **wanted item** (what the owner wants; default branch), a
   **plan** (how; the change's branch), a **change** (the work). No
   "sequence", "intent" or "planned item".
@@ -101,7 +104,8 @@ kit, and what happens to their OpenSpec records.
   in the old kit. The agent chooses what to read from the entries' summary
   lines. A report lists the related repository surfaces; no surface list is
   supplied.
-- Stakes (low or high) decide review isolation, for now. Model choice by
+- A review is independent when the stakes are high or the plan depends
+  on judgment (ambiguous or complex, where a second opinion is valuable). Model choice by
   difficulty is postponed; `config/model-roles.yaml` sets a model per role.
 - A plan's meaning shows the Delivered part before and after; Completion
   applies exactly that.

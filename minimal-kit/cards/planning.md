@@ -49,15 +49,15 @@ planner
    - Produces: `capability` › wanted; `capability-ledger` › approval
 8. judge `develop-meaning` · For one item whose dependencies are all
    delivered, fill the Meaning part of the plan. The template's fields are
-   the judgments, the stakes among them.
-   - Ref: rules `research`, `stakes`
+   the judgments, the need for an independent review among them.
+   - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
 9. judge `approve-meaning` · Approve the meaning?
    - Options: approve / revise / stop after the items
    - Stop: always
    - Ask: approve the Meaning part exactly as it will be recorded, with the
      Delivered text before and after. When one new item delivers what is
-     wanted and the stakes are low, ask this together with `approve-items`,
+     wanted and no independent review is needed, ask this together with `approve-items`,
      as one question.
 10. act `write-meaning` · Create the change's branch and worktree, and write
     the Meaning part there exactly as approved, with the approval entry.

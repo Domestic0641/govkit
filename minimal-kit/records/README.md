@@ -11,14 +11,17 @@ Two kinds of record, kept apart.
   are a status in square brackets (a finding's, a follow-up's) and a
   question's tick.
 
-| Record | Kind | Lives on | Templates |
-|---|---|---|---|
-| `capability` (purpose, delivered, wanted) | artifact | default branch | `capability.md` |
-| `capability-ledger` (approval) | ledger | default branch | `capability-ledger/` |
-| `research` (question, report) | ledger, one per capability | default branch | `research/` |
-| `follow-ups` (line, note) | ledger, one per project | default branch | `follow-ups/` |
-| `plan` (meaning, tasks) | artifact | the change's branch | `plan.md` |
-| `plan-ledger` (approval, plan-review, evidence, delivery-review, completion) | ledger | the change's branch | `plan-ledger/` |
+| Record | Kind | Lives on | Entry kinds | Template |
+|---|---|---|---|---|
+| `capability` | artifact | default branch | purpose, delivered, wanted | `capability.md` |
+| `capability-ledger` | ledger, one per capability | default branch | approval | `capability-ledger.md` |
+| `research` | ledger, one per capability | default branch | question, report | `research.md` |
+| `follow-ups` | ledger, one per project | default branch | line, with an optional note | `follow-ups.md` |
+| `plan` | artifact | the change's branch | meaning, tasks | `plan.md` |
+| `plan-ledger` | ledger, one per plan | the change's branch | approval, plan-review, evidence, delivery-review, completion | `plan-ledger.md` |
+
+So a capability has one artifact and two ledgers, a plan has one artifact
+and one ledger, and the project has one follow-up list.
 
 Every ledger entry begins with the header in `header.md`, which the command
 writes. The command lists a ledger by printing each entry's header summary;

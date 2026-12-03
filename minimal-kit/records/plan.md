@@ -19,7 +19,8 @@ these words and recorded unchanged.
   alternative rejected and why>
 - **Measured by:** <for each done criterion of the wanted item, the
   evidence that will show it>
-- **Stakes:** <low | high> — <the reason, when high>
+- **Independent review:** <no | yes: high stakes | yes: depends on judgment
+  | yes: both> — <the reason, when yes>
 - **Leaves out:** <what this change will not do>
 - **Research relied on:** <research entry numbers, each with the one thing
   it settled>
