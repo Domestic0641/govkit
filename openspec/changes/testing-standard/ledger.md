@@ -2694,3 +2694,79 @@ of: change › design; change › tasks
 ### execute-now-or-hold · execute now
 of: entry 23
 - **Result**: execute now. The owner approved the meaning at bc55d3f7e and execution at entry 23; this fidelity correction stays inside that meaning, so the approval persists. Apart: this change had isolated reviews, so it is not simple and execution runs in a session of its own.
+
+---
+
+# 48 · evidence · change.execute / pending
+
+entry: 48
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 699fab5e-f01a-4666-ac62-03f749387d12
+source: task 6.1 of tasks.md, its proof and the delivered work
+purpose: record task 6.1 as done
+authority: none needed
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: task 6.1 done: The split spec `test-suite-contract` archives cleanly and the change validates strictly.
+task: 6.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The split spec `test-suite-contract` archives cleanly and the change validates strictly.
+
+## Command or observation
+`./osgk openspec-archive-rehearsal testing-standard --default main` and `npx openspec validate testing-standard --strict`, run from the change's worktree at 66108b390. No file was changed.
+
+## Result
+passed. The rehearsal reported "archive rehearsal: passed", default 36e2b13e0, and "spec openspec/specs/test-suite-contract/spec.md: the merge matches the delta archived onto the default"; no `specs-invalid` and no warning. The strict validation printed "Change 'testing-standard' is valid". Both exited 0. Supported within tested conditions.
+
+## Path or commit
+none
+
+## Verification
+pass: both commands named by the task ran and met the task's proof (no `specs-invalid`, no warning, strict validation passes).
+
+---
+
+# 49 · evidence · change.execute / pending
+
+entry: 49
+kind: evidence
+record: change-ledger
+change: testing-standard
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 699fab5e-f01a-4666-ac62-03f749387d12
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: 8873f69977075890ff80c238ab50d916ca317080
+summary: tests run before the delivery commit: The delivery at this commit passes the checkers selected for the files it changes.
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The delivery at this commit passes the checkers selected for the files it changes.
+
+## Command or observation
+`node .openspec-kit/bin/check-all.mjs --changed` from the change's worktree, on the staged delivery (this pass adds only task 6.1's evidence entry and its tick; no code file changed in this pass, the delivered files of tasks 1–5 are those of the plan commit).
+
+## Result
+passed. All ten selected checkers reported ok (actions 240.2 s, complete 752.1 s, execute 65.4 s, framework 3.1 s, interface 113.9 s, measure 8.1 s, records 70.9 s, server 0.7 s, session 287.4 s, trace 0.7 s); total 385.7 s on 4 cores, "no failures". The run listed eleven units over their time budgets (for example complete:28 at 102.1 s against 90 s); these are time notes, not failures. Task 6.1 also ran `./osgk openspec-archive-rehearsal testing-standard --default main` and `npx openspec validate testing-standard --strict`, both passed (entry 48). Supported within tested conditions. The project's full declared pre-integration check was not run: change.complete runs it.
+
+## Limitation
+Over-budget timing notes are recorded and not acted on here.
+
+## Verification
+pass: the command exited 0 with no failures.
