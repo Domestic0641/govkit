@@ -66,4 +66,4 @@ planner
 
 **Notes:**
 "revise" at `approve-purpose` returns to `develop-purpose`; it is not a
-route. All commits land on the default branch.
+route. The route commits on the records branch.

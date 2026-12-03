@@ -31,3 +31,9 @@ second record is written.
   (rule `follow-ups`).
 
 No route but `findings` is taken while a line is `open`.
+
+## Two rounds, then the owner
+
+A plan, or a delivery, that has been sent back with findings twice is not
+sent back a third time. Stop and show the owner what keeps failing and why,
+and ask how to go on.

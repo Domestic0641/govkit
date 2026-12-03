@@ -33,7 +33,9 @@ Every clause serves at least one of three objectives:
   **Delivered** states the requirements and policies that govern what
   exists and the owner has accepted. **Wanted** lists the items the owner
   wants and that are not yet delivered, each with the items it depends on.
-  They have no other order. Earlier versions are in the history.
+  They have no other order. The Delivered part is kept on the default
+  branch, beside what it governs; the rest is kept apart from the code.
+  Earlier versions are in the history.
 - **Wanted item:** one outcome the owner wants added to the capability or
   changed in it, its boundary and how to tell it is delivered. It says what
   is wanted, not how it will be built. One item is delivered by one change.

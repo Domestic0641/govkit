@@ -15,7 +15,7 @@ planner
    item's done criteria, the plan's Measured by lines, the evidence, both
    reviews, the follow-ups this change raised, and whether the Delivered
    part still reads as the plan's "before".
-   - Blocked if: a done criterion has no evidence, a finding is open, or the Delivered part has changed since the meaning was approved
+   - Blocked if: a done criterion has no evidence, a finding is open, or the Delivered file on the default branch no longer reads as the plan's "before"
 2. judge `accept` · Does the owner accept the change?
    - Options: accepted / not accepted
    - Stop: always
@@ -28,8 +28,8 @@ planner
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
 4. act `apply-delivered` · Apply the plan's Delivered change exactly as
-   approved, and remove the item from the Wanted part.
-   - Mutates: the capability record's Delivered and Wanted parts
+   approved, in the change's worktree, so that it arrives with the merge.
+   - Mutates: the capability's Delivered file
    - Produces: `capability` › delivered
 
 **Records:**
@@ -49,7 +49,10 @@ planner
     - `record-answer`
 
 **Notes:**
-The route command of `accepted` merges the change's branch into the default
-branch and writes the merge commit into the completion entry. It then names
+The route command of `accepted` first runs the project's declared check, if
+it has one, on the tree the merge would produce, and refuses when it fails.
+It then merges the change's branch into the default branch, removes the
+item from the Wanted part on the records branch, and writes the merge
+commit into the completion entry. It then names
 the wanted items whose dependencies are now delivered. On "not accepted",
 the owner's reasons are written as findings.

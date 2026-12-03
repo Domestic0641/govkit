@@ -76,8 +76,10 @@ outcome: <done | partly done | blocked>
 What was changed, and where.
 
 ## Proof observed
-The check that was run and its actual result. `waived`, with the owner's
-words, when the owner waived it; never `passed`.
+The check that was run and its actual result, ending in one word:
+`passed`; `not applicable`, with the reason; `not verified`, with the
+reason; or `waived`, with the owner's words. A check that was skipped or
+could not run is `not verified`, never `passed`.
 
 ## Differs from the task
 How and why, or "no".

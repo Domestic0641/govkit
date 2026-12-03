@@ -32,7 +32,7 @@ command starts another context).
 | P2 | input | Every capability record | `read-context` |
 | P3 | input | The research entries with their summaries | `read-context` |
 | P4 | input | The `open` follow-ups for this capability or for `new capability`, with their notes | `read-context` |
-| P5 | git | Commit the Purpose part, the approval entry and any research entries on the default branch | card Notes |
+| P5 | git | Commit the Purpose part, the approval entry and any research entries on the records branch | card Notes |
 
 ## planning
 
@@ -46,7 +46,7 @@ command starts another context).
 | L6 | input | Which wanted items have every dependency delivered | `develop-meaning` |
 | L7 | check | Every `Depends on` names a wanted item that exists; no cycle | `records/capability.md`, Wanted |
 | L8 | git | Create the change's branch and worktree | `write-meaning` |
-| L9 | git | At the route: commit the Wanted part, its approval and the research on the default branch, then the plan and its ledger on the change's branch | card Notes |
+| L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
 | L11 | check | The Independent review line starts with `no` or `yes`, and `yes` has a reason | `rules/independent-review.md` |
 | L12 | check | The "Delivered, before" lines are in the capability record as quoted | `records/plan.md`, Meaning |
@@ -98,6 +98,7 @@ command starts another context).
 | C6 | check | After `apply-delivered`, the Delivered part reads as the plan's "after", and the item is gone from Wanted | `apply-delivered` |
 | C7 | git | On the route `accepted`: merge the change's branch into the default branch | card Notes |
 | C8 | write | The Integrated section of the completion entry | `records/plan-ledger.md, completion` |
+| C10 | check | The project's declared check passes on the tree the merge would produce, when the project declares one | card Notes |
 | C9 | input | The wanted items whose dependencies are now delivered | card Notes |
 
 ## worker
@@ -111,18 +112,20 @@ command starts another context).
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| F1 | write | Add a follow-up line, and its note, on the default branch whatever branch raised it | `rules/follow-ups.md` |
-| F2 | write | Change a line's bracket: `open`, `dropped` with the owner's words, `taken` | `rules/follow-ups.md` |
-| F3 | input | List the lines by target and status, and by the plan that raised them | P4, L4, C2 |
+| F1 | write | Add a follow-up file on the records branch, whatever branch raised it | `rules/follow-ups.md` |
+| F2 | write | Change a follow-up's status: `open`, `dropped` with the owner's words, `taken` with the item | `rules/follow-ups.md` |
+| F3 | input | List the follow-ups by target and status, and by the plan that raised them | P4, L4, C2 |
 
 ## Not yet settled
 
 | Need | What is open |
 |---|---|
-| every row | The folder a project keeps its records in. The branch is settled (`records/README.md`); the path is not. |
-| P5, L9, F1, C7 | Writing to the default branch while a change's branch is checked out, and what happens when the default branch is protected. Step 3 reports how the old kit wrote to its `ideas` branch. |
-| A1, A7 | Which parts of the old schema the parser insists on that these cards leave out: the facts catalogue, the rule `Applies` field, the record catalogue. Step 3 reports it. |
+| every row | The folder names on each branch, and the name of the records branch. |
 | E6 | How difficulty should change the model. An open research question; the roles file is the interim answer. |
+
+Settled by `audit/recommendations.md`: the framework is read from files by
+a loader; records live on three branches; commits to the records branch
+reuse the old kit's guarded commit.
 
 ## Clauses no command is asked to serve
 

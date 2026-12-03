@@ -12,7 +12,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 3 | Inventory the machinery | cheap workers | done, unverified |
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
-| 6 | Owner decides the gaps and notable drops | owner | next: `audit/recommendations.md`, section 6 |
+| 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; the dropped rules await an evidence review |
 | 7 | Build one thin path end to end | planner and workers | not started |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
@@ -119,9 +119,19 @@ kit, and what happens to their OpenSpec records.
 - The worker is the only returning action; it serves research, tasks and
   independent reviews.
 - Disposition is a rule (`rules/findings.md`), not an action.
-- The purpose, the wanted items, research and follow-ups are committed to
-  the default branch. A change gets its branch when the meaning of its plan
-  is approved.
+- Records live on three branches: the purpose, wanted items, approvals,
+  research and follow-ups on a records branch that is never checked out;
+  each capability's Delivered part on the default branch; the plan and its
+  ledger on the change's branch (`audit/recommendations.md`, section 2).
+- The framework stays as files (cards, rules, records, preamble), read by
+  a loader; the old parser is kept.
+- One file per follow-up; the list is a command's output.
+- A new small action command driven by the cards; the old git, session and
+  integration modules are reused or adapted (`audit/recommendations.md`,
+  section 4).
+- Added from the old kit: the default blocked and findings routes, a stop
+  for the owner after two rounds of findings, the project's declared check
+  before the merge, and one result word per proof.
 - Direct work: the owner's words go in the commit message; no other record.
 - Clauses 19 and 14 ("more than half") get no command check.
 
@@ -129,8 +139,7 @@ kit, and what happens to their OpenSpec records.
 
 - How deeply `legacy/bin/` depends on OpenSpec, the ideas branch and the old
   action names (step 3 answers this).
-- The folder a project keeps its records in, and writing to a protected
-  default branch.
+- The folder names on each branch and the records branch's name.
 - How difficulty should drive model choice (research first).
 - Whether to keep the word "idea" anywhere, and the kit's name without
   OpenSpec.

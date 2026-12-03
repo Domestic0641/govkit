@@ -1,21 +1,15 @@
-# Follow-ups
+# Follow-up
 
-One line per follow-up, for the whole project, in the form the follow-ups
-rule gives. The command adds the date and the commit. A line is never
-deleted: its bracket shows where it stands.
-
-- [<offered | open | dropped: "owner's words" | taken: item name>] <what was
-  noticed, and why it matters> · for: <capability | new capability> · seen
-  in: <plan or "direct work"> · evidence: <where> · note: <file, or none> ·
-  <date> · <commit>
-
-## The optional note
+One file per follow-up, on the records branch. The command writes the
+header and lists follow-ups by printing each one's `summary` line. Only the
+`status` line and the `note` line change after the file is written.
 
 ```
-# <the follow-up, in one line>
-
-Written only when the line cannot carry what its reader will need. Kept
-beside the follow-up list and named on the line.
+<header, as `header.md`; `summary` is the follow-up in one line>
+for: <capability | new capability>
+seen in: <plan, or "direct work">
+status: <offered | open | dropped | taken>
+note: <dropped: the owner's words. taken: the wanted item that took it.>
 
 ## Why it matters
 How this bears on the target's purpose, wanted items or plan.
@@ -28,7 +22,8 @@ copies.
 What the owner said about it, quoted. Or "none yet".
 
 ## Possible approach
-A likely cause or a possible fix, as advice to whoever takes it up.
+A likely cause or a possible fix, as advice to whoever takes it up. Or
+"none".
 
 ## Not checked
 ```

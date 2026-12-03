@@ -96,6 +96,6 @@ planner
 **Notes:**
 "revise" returns to the step that developed the text; it is not a route.
 The wanted items, their approval and the research are committed on the
-default branch; the plan and its ledger on the change's branch. When more
+records branch; the plan and its ledger on the change's branch. When more
 than half of an approved meaning is replaced, hand planning to a fresh
 context.

@@ -13,15 +13,24 @@ Two kinds of record, kept apart.
 
 | Record | Kind | Lives on | Entry kinds | Template |
 |---|---|---|---|---|
-| `capability` | artifact | default branch | purpose, delivered, wanted | `capability.md` |
-| `capability-ledger` | ledger, one per capability | default branch | approval | `capability-ledger.md` |
-| `research` | ledger, one per capability | default branch | question, report | `research.md` |
-| `follow-ups` | ledger, one per project | default branch | line, with an optional note | `follow-ups.md` |
+| `capability`: Purpose and Wanted | artifact | the records branch | purpose, wanted | `capability.md` |
+| `capability`: Delivered | artifact | the default branch, one file per capability | delivered | `capability.md` |
+| `capability-ledger` | ledger, one per capability | the records branch | approval | `capability-ledger.md` |
+| `research` | ledger, one per capability | the records branch | question, report | `research.md` |
+| `follow-ups` | one file per follow-up | the records branch | follow-up | `follow-ups.md` |
 | `plan` | artifact | the change's branch | meaning, tasks | `plan.md` |
 | `plan-ledger` | ledger, one per plan | the change's branch | approval, plan-review, evidence, delivery-review, completion | `plan-ledger.md` |
 
-So a capability has one artifact and two ledgers, a plan has one artifact
-and one ledger, and the project has one follow-up list.
+Three branches:
+
+- **The records branch** is never checked out. Commands commit to it and
+  read from it; nothing there is edited in a working tree. It holds what
+  the owner wants and why, and what was learned.
+- **The default branch** holds each capability's Delivered part beside the
+  code it governs. It changes only when a change is merged, so a Delivered
+  part that changed underneath shows up as a merge conflict.
+- **The change's branch** holds the plan and its ledger, which arrive on
+  the default branch with the merge.
 
 Every ledger entry begins with the header in `header.md`, which the command
 writes. The command lists a ledger by printing each entry's header summary;

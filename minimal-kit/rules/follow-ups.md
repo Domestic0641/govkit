@@ -8,29 +8,29 @@ capability, another wanted item, or a capability that does not exist yet.
 Something wrong with the work in hand is a finding (rule `findings`), not a
 follow-up.
 
-## One line, written when noticed
+## One file, written when noticed
 
-A follow-up is one line in the project's follow-up list:
-
-`- [offered] <what was noticed, and why it matters> · for: <capability | new capability> · seen in: <plan or "direct work"> · evidence: <where> · note: <file, or none>`
+A follow-up is one small file, written from the follow-up template through
+the `follow-up` command. Its header names one target and gives the
+follow-up in one line; its body says why it matters, what was seen, what
+the owner said and, where it helps, a possible approach.
 
 - Name one target. If no capability covers it, the target is
   `new capability`.
 - Point to the evidence; do not copy it.
-- When the reader at the target will need more than the line can carry (the
-  context, why it matters, what the owner said, advice on an approach),
-  write a note from the note template and name it on the line.
-- A worker does not write to the list. It returns the line, and the note if
-  there is one, to the action that handed it the work.
+- Write what the reader at the target will need and no more. A section
+  that does not apply says "none".
+- A worker does not run the command. It returns the follow-up's text to the
+  action that handed it the work, which adds it.
 
-Writing the line changes nothing else: no scope is added and no other
+Writing the file changes nothing else: no scope is added and no other
 action starts.
 
 ## The owner decides, once
 
-At the next owner stop, show every `offered` line this work raised and ask
+At the next owner stop, show every `offered` follow-up this work raised and ask
 one question about them all. When the work has no stop of its own, ask at
-its end. Then rewrite the bracket:
+its end. Then set its status:
 
 - `open`: the owner said yes. `purpose` or `planning` for its target will
   read it.
@@ -39,14 +39,12 @@ its end. Then rewrite the bracket:
 When the owner raised the item themselves, write it as `open` with their
 words and do not ask again.
 
-`completion` does not ask for acceptance while a line this change raised is
-still `offered`.
+`completion` does not ask for acceptance while a follow-up this change raised
+is still `offered`.
 
 ## At the target
 
-`purpose` and `planning` read the `open` lines for their target, with their
-notes, as input to verify, not as approved scope. Each is recorded in the
-approval entry as taken up, left or not applicable. A line that is taken up
-becomes part of a wanted item, which the owner approves in the usual way,
-and its bracket becomes `taken: <item name>`. A line that is left stays
-`open`.
+`purpose` and `planning` read the `open` follow-ups for their target as input to verify, not as approved scope. Each is recorded in the
+approval entry as taken up, left or not applicable. One that is taken up becomes part of a wanted item, which the owner
+approves in the usual way, and its status becomes `taken`, naming the item.
+One that is left stays `open`.
