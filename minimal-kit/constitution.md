@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 3, not yet approved by the owner.
+Status: draft 4, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -141,24 +141,29 @@ Every clause serves at least one of three objectives:
     tasks alone prove nothing.
 19. **Records are safe to keep (outcome).** No credentials, personal data or
     raw transcripts.
+20. **Document what governs, not what the code already says (cost,
+    outcome).** The policies and requirements that govern the project are
+    written down, each in one place. What the code itself shows is not
+    documented again. A change to a governing document is a task of the
+    change that needs it, reviewed like any other.
 
 ### Scope
 
-20. **One target per outcome (outcome, cost).** Before new work starts,
+21. **One target per outcome (outcome, cost).** Before new work starts,
     existing ideas and changes are checked. Work that an existing target
     covers goes to that target.
-21. **Findings are settled where they are raised (cost, outcome).** The
+22. **Findings are settled where they are raised (cost, outcome).** The
     planner decides each finding once, on the finding's own record: accept,
     narrow or reject, with the reason. A finding that touches protected
     meaning follows clause 3. Any other is corrected and the work goes on. A
     worker corrects only what is inside its own task and returns everything
     else to the planner.
-22. **Noticed work becomes a follow-up (outcome, owner's time).** A bug or
+23. **Noticed work becomes a follow-up (outcome, owner's time).** A bug or
     an improvement seen during work is offered to the owner as a follow-up
     for the target it belongs to. It never joins the current scope by
     itself. Planning reads the open follow-ups for its target and takes up
     those that fit.
-23. **The kit applies to protected meaning (outcome, owner's time).** Work
+24. **The kit applies to protected meaning (outcome, owner's time).** Work
     that changes protected meaning goes through the actions unless the owner
     chooses otherwise for a named scope. A session with no direction from
     the owner writes nothing.
@@ -195,7 +200,7 @@ rule. A rule exists only in two cases:
 - two or more actions must judge by the same policy or criteria, which is
   then stated once and loaded by the actions that use it; or
 - it stands above every action and governs the kit as a whole. These rules
-  are always loaded, and they are the fewest that clauses 1, 15, 22 and 23
+  are always loaded, and they are the fewest that clauses 1, 15, 23 and 24
   need.
 
 ## What the kit does not guarantee
