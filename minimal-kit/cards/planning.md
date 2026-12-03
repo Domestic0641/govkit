@@ -32,6 +32,7 @@ planner
    - Passes: the questions, each with its decision, budget and stop condition
    - Expects: `research` › report
    - Then: `develop-items`
+   - Produces: `research` › report
 5. judge `develop-items` · Settle the wanted items: the fewest that deliver
    what the owner wants, each one outcome that can be delivered and accepted
    on its own, with the items it depends on. The template's fields are the
@@ -60,13 +61,13 @@ planner
      wanted and no independent review is needed, ask this together with `approve-items`,
      as one question.
 10. act `write-meaning` · Create the change's branch and worktree, and write
-    the Meaning part there exactly as approved, with the approval entry.
-    - Mutates: the plan's Meaning part
-    - Produces: `plan` › meaning; `plan-ledger` › approval
+   the Meaning part there exactly as approved, with the approval entry.
+   - Mutates: the plan's Meaning part
+   - Produces: `plan` › meaning; `plan-ledger` › approval
 11. act `write-tasks` · Write the tasks that deliver the meaning, as the
-    template asks. Add no decision about the meaning and omit none.
-    - Mutates: the plan's Tasks part
-    - Produces: `plan` › tasks
+   template asks. Add no decision about the meaning and omit none.
+   - Mutates: the plan's Tasks part
+   - Produces: `plan` › tasks
 
 **Records:**
 - `research` › question — `plan-research` · when: something the work depends on is not yet known

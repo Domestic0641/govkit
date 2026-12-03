@@ -28,6 +28,7 @@ planner
    - Passes: the questions, each with its decision, budget and stop condition
    - Expects: `research` › report
    - Then: `develop-purpose`
+   - Produces: `research` › report
 5. judge `develop-purpose` · Fill the Purpose part of the capability record
    with the owner; the template's fields are the judgments.
    - Ref: rules `research`
@@ -45,8 +46,8 @@ planner
 **Records:**
 - `research` › question — `plan-research` · when: the purpose depends on something not yet known
 - `research` › report — `conduct-research` · when: a question was asked
-- `capability` › purpose — `develop-purpose`, `write-purpose`
-- `capability-ledger` › approval — `write-purpose`
+- `capability` › purpose — `develop-purpose`, `write-purpose` · when: the owner approved
+- `capability-ledger` › approval — `write-purpose` · when: the owner approved
 
 **Routes:**
 - **approved** → planning

@@ -17,8 +17,9 @@ executor
    them here when they are very small.
    - Invokes: worker
    - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
-   - Expects: `plan-ledger` › evidence; finding lines; follow-up lines
+   - Expects: `plan-ledger` › evidence
    - Then: `assess-returns`
+   - Produces: `plan-ledger` › evidence
 3. judge `assess-returns` · For each returned entry: was the proof observed,
    and does the result match the task? Correct inside the task; return
    everything else as a finding or a follow-up.

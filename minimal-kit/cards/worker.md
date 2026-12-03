@@ -15,7 +15,7 @@ worker
    else: no summary from whoever handed the work over.
 2. act `do-unit` · Do the unit and draft the entry its template asks for.
    Correct only what is inside the unit. Draft anything else as a finding
-   line or a follow-up line.
+   line or a follow-up line inside that entry.
    - Ref: rules `findings`, `follow-ups`, `research`
    - Mutates: worktree files the unit names; the drafted entry
 3. judge `result-complete` · Is the drafted entry complete and true, with
@@ -26,7 +26,11 @@ worker
   - Kind: return
   - Decided by:
     - `result-complete`
-  - Information: drafts: `research` › report, `plan-ledger` › evidence, `plan-ledger` › plan-review or `plan-ledger` › delivery-review; finding lines; follow-up lines
+  - Information:
+    - drafts `research` › report: the answer to the questions handed over
+    - drafts `plan-ledger` › evidence: one entry per task handed over
+    - drafts `plan-ledger` › plan-review: the review, when a plan review was handed over
+    - drafts `plan-ledger` › delivery-review: the review, when a delivery review was handed over
 
 **Notes:**
 A worker commits nothing and returns no working detail. A unit it cannot

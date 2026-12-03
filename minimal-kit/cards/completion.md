@@ -23,13 +23,17 @@ planner
      can observe, the Delivered text before and after, and any follow-ups
      to confirm. Ask once.
    - Ref: rules `follow-ups`
-3. act `apply-delivered` · Apply the plan's Delivered change exactly as
+3. act `record-answer` · Write the completion entry with the owner's words:
+   the acceptance, or the reasons as findings.
+   - Mutates: the plan ledger's completion entry
+   - Produces: `plan-ledger` › completion
+4. act `apply-delivered` · Apply the plan's Delivered change exactly as
    approved, and remove the item from the Wanted part.
    - Mutates: the capability record's Delivered and Wanted parts
-   - Produces: `plan-ledger` › completion; `capability` › delivered
+   - Produces: `capability` › delivered
 
 **Records:**
-- `plan-ledger` › completion — `accept`, `apply-delivered`
+- `plan-ledger` › completion — `record-answer`
 - `capability` › delivered — `apply-delivered` · when: the owner accepted
 
 **Routes:**
@@ -42,6 +46,7 @@ planner
   - Kind: next
   - Decided by:
     - `accept` → not accepted
+    - `record-answer`
 
 **Notes:**
 The route command of `accepted` merges the change's branch into the default

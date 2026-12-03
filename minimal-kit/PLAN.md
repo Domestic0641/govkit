@@ -9,9 +9,9 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 |---|---|---|---|
 | 1 | Set up this repository | planner | done |
 | 2 | Finish the framework draft | planner (Fable) | drafted; owner to read and approve |
-| 3 | Inventory the machinery | cheap workers | running |
-| 4 | Inventory the old framework's content | cheap workers | running |
-| 5 | Review the inventories and recommend | planner (Fable) | not started |
+| 3 | Inventory the machinery | cheap workers | done, unverified |
+| 4 | Inventory the old framework's content | cheap workers | done, unverified |
+| 5 | Review the inventories and recommend | planner (Fable) | next |
 | 6 | Owner decides the gaps and notable drops | owner | not started |
 | 7 | Build one thin path end to end | planner and workers | not started |
 | 8 | Trial on a real small change | planner | not started |
@@ -55,6 +55,12 @@ guarantee it gives, in one line, and the command that enforces it, if any.
 Facts only. Output: `minimal-kit/audit/framework.md`.
 
 ### 5. Review the inventories and recommend
+
+Inputs: `audit/machinery.md` (209 rows), `audit/framework.md` (188 rows)
+and `audit/questions.md` (the parser's requirements, writing to a branch
+that is not checked out, and where the old kit keeps records). The workers'
+rows are facts gathered on Haiku and Sonnet; spot-check any row a
+recommendation rests on.
 
 Match `needs.md` against both inventories:
 
