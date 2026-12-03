@@ -1212,3 +1212,41 @@ of: change › proposal and design at 06ede43d0; change › drafts at e2a7e62ff
 - **Step and product**: owner feedback at the held stop (Isolation section, owner's words).
 - **Reference**: design.md decision 1 (Start judgment: "the plan owns the tests that guard the design's claims … while the executor writes unit tests with the code"), the decision's "Who writes a test", "What can be known in advance" and "Coverage" bullets (coverage a Growing signal only), the placement table rows for claim tests, and the proposal's description of the rule and cards.
 - **Result**: open (owner feedback, with the owner's approval of option C). Requested: (1) no two named categories of test: drop "claim test" and "unit test" as kinds; (2) the plan names the tests required to prove the change works; they are part of the approved plan's protected meaning, written before the code, and changed only by a plan correction; (3) the executor adds a test for each behaviour its code adds that no planned or existing test checks, and adds none where one already does; "checks" means the test would fail if that behaviour broke; code with no behaviour of its own needs no test of its own; the executor records only the new behaviour it leaves untested, with the reason; the delivery review checks for untested new behaviour, helped from Growing by the changed-lines report; (4) the wording makes plain to an agent when the executor adds a test and when the plan's test already covers the code ("clarify when the executor adds tests vs the plan"). No whole-project coverage target is added. Affected surface: design.md decision 1 and its Coverage and Who-writes bullets, the placement table, the proposal's rule and card descriptions; then `drafts/rule-draft.md`, `drafts/templates-draft.md`, `drafts/cards-draft.md` (C3, C4, C5, C7), the spec delta, the live-check cases, the trace, `drafts/framework-edits.md` and card weight.
+
+---
+
+# 19 · review disposition · review.dispose / pending
+
+entry: 19
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: revise meaning
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 18 (owner feedback); design.md and proposal.md at 06ede43d0; drafts at e2a7e62ff; research report on coverage and agent tests
+purpose: Dispose of the owner's feedback on the kinds of test and the executor's tests
+authority: the Owner direction section of this entry
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: owner feedback accepted: one kind of test, plan names the proving tests, executor tests each new behaviour none checks (option C); reach meaning, substance, bounded
+of: review 18 line 1
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### review 18 · one kind of test, and when the executor adds tests
+of: review 18 line 1
+
+- **Source**: owner feedback at the held stop (entry 18, Isolation section), with the owner's approval of option C as presented.
+- **Assessment**: verified against the approved meaning. design.md decision 1 names two kinds ("the plan owns the tests that guard the design's claims … while the executor writes unit tests with the code"), its "Coverage" bullet keeps changed-line coverage a signal from Growing only, and the placement table and the proposal describe "claim tests" in the rule and the cards. The feedback keeps what the research supports (tests the patch author does not own: TDFlow 94.3% against 69.8%; the plan names them before the code, changed only by a plan correction) and adds a per-change duty the design lacks: the executor tests each new behaviour that no planned or existing test checks, with "checks" meaning the test would fail if the behaviour broke, and records only what it leaves untested. The research supports a per-change signal (Ivanković et al. 2019; 64.8% of agent Python pull requests change lines no test runs; error handling most under-tested) and is against a whole-project target, which stays left out. The rejected alternatives (A, the draft; B, every piece of code covered with a per-task mapping) were presented with the cost of each. Affected: the rule's Start judgment and its "Claim tests and unit tests" paragraph; the plan template's first Tests item; the executor and review card lines (C3, C4, C5, C7); the spec delta's scenarios that name claim tests; the live-check cases and their expected points; the trace; card weight. Unchanged: the levels, the owner's five decisions, large tests, the "Left out" list, the readiness check on the Tests section, the live check's budget.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; to `change.propose`. Realization accepted: option C as presented (entry 18), with wording that tells an agent when the executor adds a test and when a planned test already covers the code.
+- **Affected surfaces and authority**: `design.md` (decision 1's Start judgment, its "Who writes a test", "What can be known in advance" and "Coverage" bullets, the placement table rows naming claim tests, the Risks lines on unit tests), `proposal.md` (the rule's, the template's and the cards' descriptions); then, through `change.write`, `drafts/rule-draft.md`, `drafts/templates-draft.md`, `drafts/cards-draft.md`, `drafts/framework-edits.md`, `specs/test-suite-contract/spec.md`, `drafts/live-check/`, the trace and weight drafts, `tasks.md`. Authority: the owner's approval of option C, "Ok just clarify when the executor adds tests bs the plan . I approve c", which change.propose checks covers the complete corrected meaning before it writes.
+- **Sequence impact**: none: the change stays sequence item 1 (testing standard); the code-design and refactoring items are untouched.
+
+## Route
+
+revise meaning, to `change.propose`: the line changes the design's approved decision on who writes which tests and adds a per-change testing duty, which is protected meaning. Coverage bounded: the result and its framing (a testing standard at three levels) stand. No execution is live. No other open lines. The owner has approved option C as presented; change.propose writes the corrected proposal and design to that approval and shows the owner the before and after.
