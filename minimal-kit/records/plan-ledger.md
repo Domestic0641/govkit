@@ -30,7 +30,7 @@ Each open follow-up for this capability: taken up, left or not applicable.
 <header, as `header.md`; the command writes the commit reviewed and each
 input supplied>
 reviewer: <same context | independent> · <model>
-meaning unchanged since approval: <yes | no> (written by the command)
+meaning-unchanged: <yes | no> (written by the command)
 
 ## Read together
 Purpose, wanted item, research, Meaning, Tasks: for each, one thing in it
