@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 2, not yet approved by the owner.
+Status: draft 3, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -27,23 +27,27 @@ Every clause serves at least one of three objectives:
 - **Change:** one outcome that can be delivered, proved and accepted on its
   own.
 - **Sequence:** an ordered list of changes that together achieve one intent.
-  It is optional: an intent that one change achieves has none. It belongs to
-  the intent, not to any one change.
+  It is optional: an intent that one change achieves has none. There is one
+  per intent, it is recorded with the intent and not with any one change,
+  and once approved it is protected meaning.
 - **Proposed meaning:** what the agent puts to the owner for approval: what
   the next change will make true of the project, and the sequence when there
   is one. The owner approves both as one thing.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
   define what the project does. A proposed meaning becomes protected when
-  the owner approves it, and from then on only the owner changes it.
-- **Plan:** the written record of an approved meaning (proposal, design,
-  specs, tasks), detailed enough for a cheap executor to deliver.
+  the owner has approved it and the approval is recorded. From then on only
+  the owner changes it.
+- **Plan:** the approved meaning as recorded, with the tasks that deliver it
+  and the proof each task needs, detailed enough for a cheap executor to
+  deliver.
 - **Review:** a reading of written work against what it must match, by
   someone other than the step that wrote it. An **independent** review is
   one made in a separate context that receives the work and its evidence,
   and no summary from whoever produced them.
-- **Record:** what an action commits. Its template names what the action
-  must show. A complete record is the action's proof.
+- **Record:** what an action commits. Its template names the judgments the
+  action must make and the proof it must give. A complete record is what
+  lets the action take a route.
 - **Finding:** anything a review, a worker or the owner raises against the
   work. A blocker is a finding that stops the action that raised it.
 - **Follow-up:** something noticed that belongs to other work.
@@ -123,11 +127,13 @@ Every clause serves at least one of three objectives:
 15. **Decisions, approvals and evidence are committed (outcome).** The
     repository is the source of truth. An action reads its inputs from the
     repository, never from memory of the conversation.
-16. **A complete record is the proof (outcome, cost).** Each action's record
-    template names what the action must show. The action's work is to fill
-    it truthfully, and it takes a route only when the record is complete. If
-    it cannot complete the record, it is blocked, and it reconstructs and
-    guesses nothing.
+16. **A complete record is the proof (outcome, cost).** Every action has a
+    record template, and the template names every judgment and proof its
+    routes require. The action's work is to fill it truthfully, and it takes
+    a route only when the record is complete. If it cannot complete the
+    record, it is blocked, and it reconstructs and guesses nothing. Each
+    delivered task traces through its record to the meaning it realizes and
+    the done criterion it serves.
 17. **Work happens on its own branch (outcome).** A change is integrated
     into the default branch only after the owner accepts it.
 18. **Completion is observable (outcome).** The owner accepts a change
@@ -181,9 +187,16 @@ Every action is defined by four things and nothing else:
 
 A guarantee is enforced in this order of preference: a command that does or
 checks it, a fact the command supplies, and prose only where judgment is
-needed (cost). Prose is stated once and loaded only by the action that uses
-it. The rules that are always loaded are the fewest that clauses 1, 15, 22
-and 23 need.
+needed (cost).
+
+An action's judgments and proofs are stated in its record template, not in a
+rule. A rule exists only in two cases:
+
+- two or more actions must judge by the same policy or criteria, which is
+  then stated once and loaded by the actions that use it; or
+- it stands above every action and governs the kit as a whole. These rules
+  are always loaded, and they are the fewest that clauses 1, 15, 22 and 23
+  need.
 
 ## What the kit does not guarantee
 
