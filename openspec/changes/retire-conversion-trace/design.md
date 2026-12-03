@@ -31,9 +31,9 @@ Non-goals:
 6. **One history note.** The kit README gets a short "History" paragraph: the conversion's trace and reference copies were removed by change `retire-conversion-trace`; they last exist at commit e214ba479, read with `git show e214ba479:.openspec-kit/trace/README.md`. Commit e214ba479 is the commit this change branched from; no tag is created, because a tag would need publishing. The README's note on old paths keeps its own content and drops its link to the trace page; the file-table rows for `reference/`, `trace/` and `bin/trace.mjs` are removed.
 7. **Other documents.** `card-weight.md`, `action-schema.md` and `placement-model.md` name the commit instead of `reference/`, or drop the sentence where it only points to the trace; `docs/README.md` and `docs/documentation-map.md` drop their trace rows. The placement model's two trace lines are removed here; change `placement-guide` rewrites the file later and its approved wording already leaves them out.
 8. **`docs/framework-history.md` does not exist**, so the item's second open question needs no answer.
-9. **Specification.** The accepted requirement "Maintenance content stays outside the payload" of `distribution-boundary` names the trace and reference among the excluded content, and its scenario uses `trace/` and `reference/` as examples. A delta removes those names; the requirement's behaviour (maintenance content is never in the payload, and a maintenance path in the manifest fails the checks) is unchanged.
+9. **Specification.** The accepted requirement "Maintenance content stays outside the payload" of `distribution-boundary` names the trace and reference among the excluded content, and its scenario uses `trace/` and `reference/` as examples. A delta removes those names; the requirement's behaviour (maintenance content is never in the payload, and a maintenance path in the manifest fails the checks) is unchanged. The accepted requirement "The v1 kit stays readable at one tag" of `governance-framework`, scenario "Old source pointer", says the trace page tells the reader to read a v1 path at `v1-final`; the page is deleted, so a delta changes that THEN to "the kit README's note on the cutover tells them to read it at `v1-final`, where it exists", which the README already says. Behaviour unchanged. `test-suite-contract`'s "the change's trace" names change testing-standard's archived `evidence/trace.md`, which stays, so that spec is untouched (plan review, change ledger entries 3 and 4).
 
-Specification impact: distribution-boundary
+Specification impact: distribution-boundary, governance-framework
 
 Files and state it may change:
 
@@ -42,7 +42,8 @@ Files and state it may change:
 - `.openspec-kit/framework.md` (Notes and Kit source only);
 - `.openspec-kit/README.md`, `.openspec-kit/docs/card-weight.md`, `.openspec-kit/docs/placement-model.md`, `.openspec-kit/schema/action-schema.md`;
 - `docs/README.md`, `docs/documentation-map.md`;
-- `openspec/specs/distribution-boundary/spec.md` through the change's delta;
+- `tests/osgk-release-bundle.test.mjs` (the `trace` and `reference` names in its maintenance pattern);
+- `openspec/specs/distribution-boundary/spec.md` and `openspec/specs/governance-framework/spec.md` through the change's deltas;
 - this change's folder.
 
 Documentation result: the kit README holds the one history note; no document links into the removed folders.
@@ -56,12 +57,17 @@ Documentation result: the kit README holds the one history note; no document lin
 
 ## Execution direction
 
-none
+Owner's words: "Planning opus low, execution sonnet medium , review opus low" (change.propose, meaning correction after change ledger entry 4; recorded in Owner answers below).
+
+Realisation: the planner session runs at Opus 5.5 low; the executor and both gate reviewers start on the pairs below.
+
+Executor pair: claude-bridge/claude-sonnet-5-5 medium
+Review pair: claude-bridge/claude-opus-5-5 low
 
 ## Effect envelope
 
 - Editing, deleting the listed paths, running the kit's checks and recording, on this VPS, inside the paths above.
-- One executor session and the plan and delivery reviews, through `claude-bridge`, at each role's default level: about $5 to $10 together, stopping at 1.5 times that.
+- One executor session and the plan and delivery reviews, through `claude-bridge` on the pairs in Execution direction (planning Opus 5.5 low, execution Sonnet 5.5 medium, review Opus 5.5 low): about $5 to $10 together, stopping at 1.5 times that.
 - Not included: publication or release, tags, Windows host actions, production or private data, permission changes, deletion outside the listed paths, edits to any other repository.
 
 ## Risks / Trade-offs
@@ -80,6 +86,8 @@ history note in the kit README naming commit e214ba479: answered: "Approve"
 no test relating to the trace left, including the install-list patterns, with a delta to `distribution-boundary`: answered: "Approve"
 follow-up `2026-12-02-retire-cutover-trace-tables` taken by this change: answered: "Approve"
 other open follow-ups stay with the idea for their items: answered: "Approve"
+done item 6, model defaults for this change: planning Opus 5.5 low, execution Sonnet 5.5 medium, review Opus 5.5 low: answered: "Planning opus low, execution sonnet medium , review opus low"
+meaning correction after the plan review (change ledger entry 4): governance-framework delta, `tests/osgk-release-bundle.test.mjs` on the file list, no test-suite-contract delta: answered: "Yes"
 
 ## Self-check
 
@@ -97,3 +105,5 @@ Checked against what-solution's list:
 Uncertain: the exact count of Kit source pointers (60 at e214ba479) may change if an overlapping change lands first; the plan recounts.
 
 Differs from the approval: nothing.
+
+Correction after the plan review (change ledger entry 4), checked against the owner's "Yes" and model answer: decision 9, the specification impact, the file list, the envelope, Execution direction and Owner answers rewritten; nothing else changed. Differs: entry 4 accepted a test-suite-contract delta; on checking, that spec's "the change's trace" is testing-standard's archived `evidence/trace.md`, which stays, so no delta, as presented to and approved by the owner. The owner's review pair (Opus 5.5 low) differs from the intent's default (Fable 5.2 low); that is the owner's reconfirmation under done item 6.

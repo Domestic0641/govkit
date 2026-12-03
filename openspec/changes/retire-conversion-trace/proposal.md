@@ -21,11 +21,12 @@ None.
 ### Modified Capabilities
 
 - `distribution-boundary`: the requirement "Maintenance content stays outside the payload" and its scenario stop naming the trace and reference copies, which no longer exist. A manifest line naming a removed path is still refused, as a path that does not exist.
+- `governance-framework`: the scenario "Old source pointer" names the kit README's note on the cutover instead of the deleted trace page; behaviour unchanged.
 
 ## Impact
 
 - `.openspec-kit/trace/`, `.openspec-kit/reference/`, `.openspec-kit/bin/trace.mjs` (removed).
 - `.openspec-kit/bin/check-all.mjs`, `check-framework.mjs`, `check-execute.mjs`, `check-map.json`, `check-limits.json`.
-- `.openspec-kit/framework.md`, `.openspec-kit/README.md`, `.openspec-kit/docs/card-weight.md`, `.openspec-kit/docs/placement-model.md`, `.openspec-kit/schema/action-schema.md`, `docs/README.md`, `docs/documentation-map.md`.
-- `openspec/specs/distribution-boundary/spec.md`, through a delta.
+- `.openspec-kit/framework.md`, `.openspec-kit/README.md`, `.openspec-kit/docs/card-weight.md`, `.openspec-kit/docs/placement-model.md`, `.openspec-kit/schema/action-schema.md`, `docs/README.md`, `docs/documentation-map.md`, `tests/osgk-release-bundle.test.mjs`.
+- `openspec/specs/distribution-boundary/spec.md` and `openspec/specs/governance-framework/spec.md`, through deltas.
 - Nothing installed in projects changes; no session reads any removed text.
