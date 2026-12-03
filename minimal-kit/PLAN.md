@@ -12,7 +12,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 3 | Inventory the machinery | cheap workers | done, unverified |
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
-| 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; the dropped rules await an evidence review |
+| 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: `audit/rules-review.md` awaits the owner |
 | 7 | Build one thin path end to end | planner and workers | not started |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
