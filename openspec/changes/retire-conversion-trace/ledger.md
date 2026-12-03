@@ -1117,3 +1117,42 @@ A decision at `review.dispose`. Recommended: a bounded correction that rewrites 
 
 ## Remaining work
 Every step of `change.complete` from `ready-to-archive` on, after the correction. Acceptance entry 21 is drafted and uncommitted in the worktree and stands.
+
+---
+
+# 23 · review disposition · review.dispose / pending
+
+entry: 23
+kind: review disposition
+record: change-ledger
+change: retire-conversion-trace
+action: review.dispose
+route: resume
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: blocker entry 22; review entry 13 line 705; disposition entry 16 line 816; link-inventory and its scanner (.openspec-kit/bin/lib/link-inventory.mjs blankCode)
+purpose: decide the link-guard blocker that stops ready-to-archive a second time
+authority: the Owner direction section of this entry
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: blocker verified, different cause: a stray backtick in review entry 13 shifts code-span pairing; the one-character record repair needs the owner; resume to change.complete
+of: blocker 22
+coverage: bounded
+reach: none
+round: none (not a correction route)
+
+## Lines
+
+### Blocker 22 · one unresolved link target at ready-to-archive
+of: blocker 22
+- **Source**: change.complete, step ready-to-archive, link guard (completion worker 2284b5b4).
+- **Assessment**: verified, but the cause differs from the blocker's explanation. The link inventory reports two hits, not one: ledger lines 816 (disposition entry 16) and 1107 (blocker entry 22). Both examples are written inside code spans and are not live links. The scanner blanks code spans by pairing backtick runs across the whole file, ignoring paragraph breaks. Line 705 (review entry 13, the done-item-5 result) ends in a truncated text with one unmatched backtick, so every later pair is shifted by one and the wrapped examples read as links. Checked: adding one closing backtick at the end of line 705, in a scratch copy, gives 0 repository-local links and 0 unresolved; the file was restored. No delivered file, requirement, proof or plan is affected; the draft links fixed after blocker 15 stay fixed.
+- **Disposition**: accepted. The repair is a one-character edit of a committed review record (entry 13), which no action may make on its own authority; the alternative (rewording entries 16 and 22) also edits records and leaves the misrendering of the rest of the ledger. Needs the owner's decision.
+- **Class and reach**: fidelity; none (no plan, meaning or delivery layer changes); returns to change.complete, whose acceptance stop asks the owner for the exact record repair.
+- **Affected surfaces and authority**: openspec/changes/retire-conversion-trace/ledger.md line 705 only, one backtick appended. Authority: the owner's words at change.complete's acceptance stop (recovery.archived-change, the exact resolution the owner granted); acceptance entry 21 otherwise stands.
+- **Sequence impact**: none.
+
+## Route
+resume to change.complete, reach none: the only need is the owner's permission for an exact record repair, which the acceptance stop can ask. Coverage bounded. No live execution. No other open lines on this change. Two kit defects are noted as unconfirmed follow-ups for idea action-framework: the scanner pairs code spans across paragraph breaks, and a review result was written truncated with an open backtick.
+
+## Limitations
+Which writer truncated line 705 was not traced.
