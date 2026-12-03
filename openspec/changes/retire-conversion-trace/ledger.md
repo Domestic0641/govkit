@@ -950,3 +950,43 @@ of: entry 6
 ### execute-now-or-hold · execute now
 of: entry 16
 - **Result**: pass at 3d516c7a4: the fix sits inside the approved meaning ("Approve", entry 1; "Yes", entry 14); execute now, here (no delivered file to change).
+
+---
+
+# 19 · evidence · change.execute / pending
+
+entry: 19
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: the draft correction at 3d516c7a4
+purpose: run the tests that cover the correction before tasks done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: link inventory: 0 unresolved; check-all --changed: no failures
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The archive link guard no longer finds unresolved targets in the change folder, and no check regressed.
+
+## Command or observation
+1. `node .openspec-kit/bin/link-inventory.mjs retire-conversion-trace`
+2. `node .openspec-kit/bin/check-all.mjs --changed`
+
+## Result
+1. passed: 1 repository-local link, 0 unsupported or ambiguous, none unresolved (was 4, blocker entry 15).
+2. passed: "no failures", total 368.7 s; six groups reported over their time budgets on a loaded host (load 6.22), reported not failed.
+
+## Limitation
+The full pre-integration check is change.complete's and was not run here.
+
+## Verification
+pass: both results observed on the worktree at e1a08e9a6.
