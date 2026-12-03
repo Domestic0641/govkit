@@ -386,3 +386,269 @@ of: change › tasks v2
 
 ## Limitations
 - `check-execute` and the `--changed` run were not run at planning; they run in execution (tasks 1.1 and 3.1).
+
+---
+
+# 7 · evidence · change.execute / pending
+
+entry: 7
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: task 1.1 of tasks.md, its proof and the delivered work
+purpose: record task 1.1 as done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: task 1.1 done: No check or test reads the trace or the reference copies any more: edits (a) to (f) of task 1.1 are made.
+task: 1.1
+outcome: done
+
+## Number
+none
+
+## Claim
+No check or test reads the trace or the reference copies any more: edits (a) to (f) of task 1.1 are made.
+
+## Command or observation
+Edited check-all.mjs, check-framework.mjs, check-execute.mjs, check-map.json, check-limits.json and tests/osgk-release-bundle.test.mjs as the task lists. Ran `node .openspec-kit/bin/check-framework.mjs`, `node .openspec-kit/bin/check-execute.mjs` (22 groups, 0 problems, 44.5 s), `node --test tests/osgk-release-bundle.test.mjs` (14 pass, 0 fail), parsed both JSON files, ran `node .openspec-kit/bin/check-all.mjs trace`, and the task's grep.
+
+## Result
+passed. check-framework prints no failing line; check-all exits 2 with `no checker named "trace"`; the grep prints nothing; both JSON files parse. The `cpSync` import was removed because nothing else used it.
+
+## Path or commit
+- .openspec-kit/bin/check-all.mjs
+- .openspec-kit/bin/check-execute.mjs
+- .openspec-kit/bin/check-framework.mjs
+- .openspec-kit/bin/check-limits.json
+- .openspec-kit/bin/check-map.json
+- tests/osgk-release-bundle.test.mjs
+
+## Verification
+pass: each proof command ran once and gave the result the task names.
+
+---
+
+# 8 · evidence · change.execute / pending
+
+entry: 8
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: task 2.1 of tasks.md, its proof and the delivered work
+purpose: record task 2.1 as done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: task 2.1 done: The trace, the reference copies and the tool are deleted.
+task: 2.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The trace, the reference copies and the tool are deleted.
+
+## Command or observation
+Ran `git rm -r -q .openspec-kit/trace .openspec-kit/reference .openspec-kit/bin/trace.mjs`; `ls` of the three paths; `git status --short`; `node .openspec-kit/bin/check-framework.mjs`.
+
+## Result
+passed. None of the three paths exists; status shows their deletions beside task 1.1's edits only; check-framework prints no failing line.
+
+## Path or commit
+- .openspec-kit/bin/trace.mjs
+- .openspec-kit/reference/framework-before-m3.md
+- .openspec-kit/reference/rules-before-m1.md
+- .openspec-kit/reference/templates-before-m3/change-ledger/review.md
+- .openspec-kit/reference/templates-before-m3/idea-ledger/sequencing-decision.md
+- .openspec-kit/reference/templates-before-m3/idea/intent.md
+- .openspec-kit/reference/templates-before-m3/idea/sequence.md
+- .openspec-kit/reference/templates-before-m3/research/plan.md
+- .openspec-kit/reference/templates-before-m3/research/report.md
+- .openspec-kit/trace/README.md
+- .openspec-kit/trace/lib/check.mjs
+- .openspec-kit/trace/lib/known-answers.mjs
+- .openspec-kit/trace/lib/ledger.mjs
+- .openspec-kit/trace/lib/original.mjs
+- .openspec-kit/trace/lib/owner.mjs
+- .openspec-kit/trace/lib/reading.mjs
+- .openspec-kit/trace/lib/split.mjs
+- .openspec-kit/trace/lib/tables.mjs
+- .openspec-kit/trace/m1/moves.md
+- .openspec-kit/trace/m1/table/01-topics.md
+- .openspec-kit/trace/m1/table/02-always-on.md
+- .openspec-kit/trace/m1/table/03-routing-pasted.md
+- .openspec-kit/trace/m1/table/04-sessions.md
+- .openspec-kit/trace/m1/table/05-planning.md
+- .openspec-kit/trace/m1/table/06-evidence.md
+- .openspec-kit/trace/m1/table/07-review-recovery.md
+- .openspec-kit/trace/m1/table/08-owner-docs.md
+- .openspec-kit/trace/table/actions.md
+- .openspec-kit/trace/table/always-on.md
+- .openspec-kit/trace/table/facts.md
+- .openspec-kit/trace/table/rules.md
+
+## Verification
+pass: the proof named by the task was observed.
+
+---
+
+# 9 · evidence · change.execute / pending
+
+entry: 9
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: task 2.2 of tasks.md, its proof and the delivered work
+purpose: record task 2.2 as done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: task 2.2 done: The 92 drafted text edits are applied; no Purpose, step, Statement, Definition, route or template of framework.md change
+task: 2.2
+outcome: done
+
+## Number
+none
+
+## Claim
+The 92 drafted text edits are applied; no Purpose, step, Statement, Definition, route or template of framework.md changed.
+
+## Command or observation
+`./osgk apply-edits retire-conversion-trace` (73 edits applied, 19 removed, 7 files written). `./osgk apply-edits retire-conversion-trace --check` (refuses only the 19 removals, edits 1 to 13, 79 to 81, 89 to 91, "the old text is not in the file", writes nothing). `grep -c 'at commit `e214ba479`' .openspec-kit/framework.md` printed 64. `git diff -U0 e214ba479 -- .openspec-kit/framework.md` filtered for lines that are neither `**Original and placement.**` removals, nor changed lines containing e214ba479, nor removed lines naming reference/ or trace/table.
+
+## Result
+passed. All four proofs match the task. The one removed line left after filtering is edit 92's Before (the testing-standard Kit source note), whose replacement contains e214ba479.
+
+## Path or commit
+- .openspec-kit/README.md
+- .openspec-kit/docs/card-weight.md
+- .openspec-kit/docs/placement-model.md
+- .openspec-kit/framework.md
+- .openspec-kit/schema/action-schema.md
+- docs/README.md
+- docs/documentation-map.md
+
+## Verification
+pass: every proof command ran and gave the stated result.
+
+---
+
+# 10 · evidence · change.execute / pending
+
+entry: 10
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: task 3.1 of tasks.md, its proof and the delivered work
+purpose: record task 3.1 as done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: task 3.1 done: The whole result holds: nothing reads the removed folders, the checks pass with no trace unit, and the old text stays re
+task: 3.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The whole result holds: nothing reads the removed folders, the checks pass with no trace unit, and the old text stays readable at the history note's commit.
+
+## Command or observation
+(a) the task's grep, lines without `e214ba479` kept: one line, `.openspec-kit/README.md:435`, inside the history note. (b) `node .openspec-kit/bin/check-all.mjs --changed` once: actions, complete, execute, framework, interface, measure, records, server and session all ok, no `trace` unit, 343.3 s, no failures. (c) `git show e214ba479:.openspec-kit/trace/README.md` begins `# The trace`. `grep -n 'v1-final' .openspec-kit/README.md` shows the "Before the cutover" note.
+
+## Result
+passed. Timing notes only: complete:28, actions:7, complete:25, actions:20, records:42 and session:20 ran over their time budgets, and execute took 57.3 s in the parallel set; none is a failure, and none is caused by this change, which only removes checks.
+
+## Path or commit
+none
+
+## Verification
+pass: each of the three proofs gave the result the task names.
+
+---
+
+# 11 · evidence · change.execute / pending
+
+entry: 11
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: task D.1 of tasks.md, its proof and the delivered work
+purpose: record task D.1 as done
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: task D.1 done: The documentation result of task 2.2 reads as edits 77 to 92 say, and no document points into the removed folders.
+task: D.1
+outcome: done
+
+## Number
+none
+
+## Claim
+The documentation result of task 2.2 reads as edits 77 to 92 say, and no document points into the removed folders.
+
+## Command or observation
+Read `.openspec-kit/README.md` "Where the rest went" (one History bullet naming `retire-conversion-trace`, commit `e214ba479` and the `git show` example) and "Before the cutover" (keeps the `v1-final` guidance, no link to the trace page). Searched the README, `docs/README.md`, `docs/documentation-map.md`, `placement-model.md`, `card-weight.md` and `action-schema.md` for `reference/`, `trace/` and `trace.mjs`.
+
+## Result
+passed. The only hits are the history note's own lines and the three pointers that name the old files at commit `e214ba479` (card-weight.md lines 232 and 267, action-schema.md line 811). The README file table has no rows for `reference/`, `trace/` or `bin/trace.mjs`; the two docs indexes have no trace row; `placement-model.md` no longer mentions the trace or the reference copy. The deletion challenge holds: every removed text stays readable at the named commit.
+
+## Path or commit
+none
+
+## Verification
+pass: each item was read and agrees with its After text in the draft.
+
+---
+
+# 12 · evidence · change.execute / pending
+
+entry: 12
+kind: evidence
+record: change-ledger
+change: retire-conversion-trace
+action: change.execute
+route: tasks done
+date: 2026-12-03
+session: cb286564-c00e-4799-a317-fe165bb204ec
+source: the tests run for the delivery before its commit
+purpose: Tests run before the delivery commit
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: tests run before the delivery commit: The tests that cover the delivery pass on the staged delivery.
+task: none
+outcome: done
+
+## Number
+none
+
+## Claim
+The tests that cover the delivery pass on the staged delivery.
+
+## Command or observation
+With the delivery staged: `node .openspec-kit/bin/check-framework.mjs`, `node .openspec-kit/bin/check-execute.mjs` and `node --test tests/osgk-release-bundle.test.mjs` ran after task 1.1's edits; `node .openspec-kit/bin/check-all.mjs --changed` (every group selected) ran after task 2.2, with the deletions and the text edits in place; the delivery staged since then changes only the change's own ledger and tasks.
+
+## Result
+passed. check-all: actions, complete, execute, framework, interface, measure, records, server and session ok, no failures, 343.3 s. The project's full pre-integration check is change.complete's.
+
+## Verification
+pass: the runs above are the tests the plan's Tests section names, and none failed.

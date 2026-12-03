@@ -26,17 +26,15 @@ So, in anything written before the cutover, read the two names like this:
   `v1-final`, the default branch's last commit before the cutover, for
   example `git show v1-final:.openspec-kit/README.md`.
 
-Archived changes, archived roadmaps, `reference/`, and the "Built by change"
-notes in `framework.md` still use the old names; they were not rewritten. The
-[trace page](trace/README.md#reading-old-paths) says the same for the trace's
-tables and ledgers.
+Archived changes, archived roadmaps and the "Built by change" notes in
+`framework.md` still use the old names; they were not rewritten.
 
 ## Install the kit in a project
 
 The kit's payload is the list of paths in `install-manifest.txt`, relative to
 this folder. The installer and the release bundler
 (`scripts/osgk-release-bundle.mjs`) both read that one list. The checkers, the
-trace, the reference copies, the front end and `vendor/` are not on it.
+front end and `vendor/` are not on it.
 
 From a checkout of this repository, run:
 
@@ -84,9 +82,6 @@ that makes it.
 | `docs/changing-the-kit.md` | How to test an edited kit, take up a fix to the governing kit mid-change, revert a merged kit change that breaks governance, and undo the cutover from v1. |
 | `docs/placement-model.md` | The test that decides where each sentence a session reads lives: in a command, a template, a rule, a card, or nowhere. Every item that changes such a sentence applies it. |
 | `templates/` | The record templates the framework names, with examples. |
-| `reference/` | The originals: `framework.md` whole as it stood before item M3 (`framework-before-m3.md`), the record templates that M3 changed (`templates-before-m3/`), and the rules and preamble topics before item M1 reduced them (`rules-before-m1.md`). Reference copies: no command reads them for an agent; `check-framework` checks that they are complete; and the install does not copy them. |
-| `trace/` | The trace from every sentence a session reads back to the original kit: one page on how to walk it ([`trace/README.md`](trace/README.md)), the placement tables (`trace/table/`), item M1's table (`trace/m1/`) and the tool's modules (`trace/lib/`). The install does not copy it. |
-| `bin/trace.mjs` | The maintainer's tool for the trace: numbers the sentences of an element, prints an original or a ledger row, and checks the tables (see `trace/README.md`). It is no command of `framework.md`, and the install does not copy it. |
 | `bin/framework-server.mjs` | The read-only front end (see below). It is not part of the payload. |
 | `bin/server/worker-edges.mjs` | The pure functions that give the front end's flowchart its worker arrows. Kept out of `bin/lib/` so the install does not ship it. |
 | `vendor/` | The two browser libraries the front end serves, `marked` and `mermaid`, with their licences and `vendor/README.md` (versions, integrity, refresh). |
@@ -139,8 +134,8 @@ that makes it.
 | `bin/checkpoint-publish.mjs`, `bin/github-repository-policy.mjs` | Publishes a topic checkpoint or `ideas` under the publication policy and reads it back (`--receive` is deferred); reads a GitHub repository's effective integration policy through `gh`. Built by change `change-complete-and-review-dispose`. |
 | `bin/check-complete.mjs` | Checks `change.complete`, `review.dispose` and their helpers with scratch Git repositories, a stubbed OpenSpec CLI and a stubbed `gh`, without a model or a Paseo daemon (`--only=<groups>`). |
 | `bin/check-actions.mjs` | Checks the action commands and their helpers (the six planning helpers, `openspec-preflight` and `plan-readiness`) without a model or a Paseo daemon. |
-| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards, the card budget and the reference copies. |
-| `bin/check-all.mjs` | Runs every group of every grouped checker as its own process, at most `--jobs` at once (default: the number of cores), starting the longest first from the times the previous run saved in `~/.cache/osgk-check-all/timings.json` (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n] [--offload] [--detach] [--status]`; every `check-*.mjs` found except itself, plus `trace.mjs check`). `complete:<groups>` passes `--only=<groups>` and `records:<groups>` passes `--section=<groups>`. A checker without groups runs whole, as do `check-interface` (its group 9 checks the output of every other group) and `check-execute`, which runs in the parallel set with the rest when the run has other checkers (`--no-time-limit`, its time printed as a note) and keeps its own limit in a run naming only `execute`. Holds the host test lock for the whole run, so a second OSGK heavy run waits; a unit is stopped after 600 s and the run after 15 minutes of holding the lock (waiting for the lock is not counted), and either limit stops the unit and the processes it started and releases the lock. `--detach` starts the run in the background with a log and a status file outside the repository and returns at once; `--status` prints its progress or its final summary. `--offload` runs the units listed in `bin/check-all-portable.txt` on the home laptop through `remote-test`, beside the rest here: each is marked `[laptop]` and the summary counts each host's units. Only listed units go there, so an unlisted group runs here and a listed group that no longer exists is reported and ignored. Nothing changes without the flag, and release or integration checks never offload. If the laptop is asleep, busy or unreachable, or its result file is missing or stale, the run falls back here with a `note:` line. A unit that fails on the laptop is rerun here and its local result counts, with a note naming it. The parent holds the host lock and the 15-minute run limit over both hosts and ends the laptop's child by the run's nonce; the child also stops itself at what is left of the run. When a group's host changes, add or remove its line after one pass on each host. Its header records the commit and date it was taken. Runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a selected group that printed no result line. |
+| `bin/check-framework.mjs` | Checks `framework.md` and the two adapter documents: the round trip, the invariants, the failing examples, the rendered cards and the card budget. |
+| `bin/check-all.mjs` | Runs every group of every grouped checker as its own process, at most `--jobs` at once (default: the number of cores), starting the longest first from the times the previous run saved in `~/.cache/osgk-check-all/timings.json` (`node bin/check-all.mjs [checker[:group,…] …] [--jobs n] [--offload] [--detach] [--status]`; every `check-*.mjs` found except itself). `complete:<groups>` passes `--only=<groups>` and `records:<groups>` passes `--section=<groups>`. A checker without groups runs whole, as do `check-interface` (its group 9 checks the output of every other group) and `check-execute`, which runs in the parallel set with the rest when the run has other checkers (`--no-time-limit`, its time printed as a note) and keeps its own limit in a run naming only `execute`. Holds the host test lock for the whole run, so a second OSGK heavy run waits; a unit is stopped after 600 s and the run after 15 minutes of holding the lock (waiting for the lock is not counted), and either limit stops the unit and the processes it started and releases the lock. `--detach` starts the run in the background with a log and a status file outside the repository and returns at once; `--status` prints its progress or its final summary. `--offload` runs the units listed in `bin/check-all-portable.txt` on the home laptop through `remote-test`, beside the rest here: each is marked `[laptop]` and the summary counts each host's units. Only listed units go there, so an unlisted group runs here and a listed group that no longer exists is reported and ignored. Nothing changes without the flag, and release or integration checks never offload. If the laptop is asleep, busy or unreachable, or its result file is missing or stale, the run falls back here with a `note:` line. A unit that fails on the laptop is rerun here and its local result counts, with a note naming it. The parent holds the host lock and the 15-minute run limit over both hosts and ends the laptop's child by the run's nonce; the child also stops itself at what is left of the run. When a group's host changes, add or remove its line after one pass on each host. Its header records the commit and date it was taken. Runs `check-actions` and `check-execute` with `--jitless --no-expose-wasm` to keep their memory and spawn cost small (a failure that appears only with JIT or Wasm enabled would not show in `check-all`; run the checker directly to see it), prints each group's seconds and a summary, and exits 1 on any failure or on a selected group that printed no result line. |
 | `bin/lib/` | The modules the front end and the conversion scripts share. |
 
 ## Read it in the browser
@@ -433,8 +428,13 @@ place:
 - **Conversion working files** (ledgers, drafts, the mapping method, status
   and handoffs) are in
   [`roadmaps/archive/2026-11-30-action-framework-conversion/workspace/`](../roadmaps/archive/2026-11-30-action-framework-conversion/workspace/README.md).
-  The trace reads its ledgers and mappings there. Roadmaps are archive-only
-  since the cutover, and strategy lives on the `ideas` branch.
+  Roadmaps are archive-only since the cutover, and strategy lives on the
+  `ideas` branch.
+- **History: the conversion's trace and reference copies.** The placement
+  tables, the reference copies of the text before roadmap items M1 and M3, and
+  the maintainer's tool `bin/trace.mjs` were removed by change
+  `retire-conversion-trace`. They last exist at commit `e214ba479`; read them
+  there, for example `git show e214ba479:.openspec-kit/trace/README.md`.
 - **Superseded history** (the sketch stage, the first draft, the inbound packet
   and provenance) is in the `imported/` folder of the change
   `bootstrap-openspec-kit2`, archived as

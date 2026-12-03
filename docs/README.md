@@ -52,7 +52,6 @@ alone. Before adding, changing, moving or retiring a test, read the
 | Build, check and reset a throwaway project for a live run | [Test environment](../.openspec-kit/docs/test-environment.md) |
 | Decide where a sentence that a session reads belongs: command, template, rule, card or nowhere | [Placement model](../.openspec-kit/docs/placement-model.md) |
 | How the session commands work with Pi and Paseo | [Harness adapters](../.openspec-kit/docs/harness-adapters.md) |
-| Trace a sentence back to the v1 kit | [Trace](../.openspec-kit/trace/README.md) |
 | Read v1 | The tag `v1-final` |
 
 Change the kit only through governed changes in this repository.

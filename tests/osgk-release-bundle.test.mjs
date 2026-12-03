@@ -259,7 +259,7 @@ test('the payload is the install manifest: every line is a kit path and the bund
   assert.deepEqual(lines, readFileSync('.openspec-kit/install-manifest.txt', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')));
   const files = payloadFiles(candidateRoot, 'HEAD').map(({ path }) => path);
   assert.ok(files.includes('.openspec-kit/bin/osgk.mjs') && files.includes('.openspec-kit/pi/session-store.js'));
-  for (const path of files) assert.ok(!/^\.openspec-kit\/(bin\/check-[^/]+|trace\/|reference\/|docs\/|vendor\/)/u.test(path), `${path} is a maintenance path`);
+  for (const path of files) assert.ok(!/^\.openspec-kit\/(bin\/check-[^/]+|docs\/|vendor\/)/u.test(path), `${path} is a maintenance path`);
   assert.ok(!files.some((path) => !path.startsWith('.openspec-kit/')), 'every payload file is under the kit folder');
 });
 

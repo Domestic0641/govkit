@@ -238,9 +238,6 @@ await group(6, 'the run block: the re-entry reading for each state; the tasks\' 
   expect(p, /- x-new · executor · running · restart: the first executor ran out of context/.test(b) && /executor restarts under a plan passed: \n- x-new restarted: the first executor ran out of context \(plan passed at abc1234\)/.test(b), `the restarts: ${r.error ?? b.slice(b.indexOf('executor and worker'), b.indexOf('executor and worker') + 500)}`);
   r = startExec(fx, s, {find: () => ({planner: null, sessions: ws})}); b = r.error ? '' : runBlockOf(s);
   expect(p, /executor restarts under a plan passed: none/.test(b), 'no restarts is not said');
-  // the marks
-  const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
-  expect(p, !/`change\.execute` are-the-tasks-done 1–11/.test(owner), 'trace.mjs owner still lists are-the-tasks-done 1–11');
   return p;
 });
 
@@ -380,8 +377,6 @@ await group(9, 'execute.worker apart: entries in the unit file, the return to ch
   const wr = S.workerRecordCheck('w-a', () => ({profile: 'worker', unit: '1.1,1.2', label: {target: 'change alpha', action: 'execute.worker'}, place: fx.wt, record: rec})) ?? '';
   expect(p, /^record check of w-a \(unit 1\.1,1\.2; osgk session read w-a, then git-changes\):\n- written by its record [^\n]*: a\.txt, b\.txt\n/.test(wr) && /- returned: every task of the unit has an entry with an outcome/.test(wr), `the wait's record check: ${wr.slice(0, 400) || 'none'}`);
   expect(p, S.workerRecordCheck('ex-1', () => ({profile: 'executor', label: {target: 'change alpha'}, place: fx.wt})) === null && S.workerRecordCheck('r-1', () => ({profile: 'worker', unit: '1.1', label: {target: 'idea one'}, place: fx.wt})) === null, 'the wait prints a record check for a session that is not a change\'s worker');
-  const owner = spawnSync(process.execPath, [join(K, 'bin/trace.mjs'), 'owner'], {encoding: 'utf8', cwd: join(K, '..')}).stdout;
-  expect(p, !/`change\.execute` (next-tasks|do-here) /.test(owner), 'trace.mjs owner still lists next-tasks or do-here');
   return p;
 });
 

@@ -1,7 +1,7 @@
 // Checks for framework.md and its tools: the content round trip, line endings, the invariant checker and its failing
 // examples, and the card renderer. Writes nothing in the repository (one failing example uses a temporary directory). Needs Node only.
 // Usage: node bin/check-framework.mjs [--framework <path>]
-import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync} from 'node:fs';
+import {readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,8 +12,6 @@ import {budgetProblems, readBudget} from './lib/budget.mjs';
 import {ADAPTER_DOCS, adapterProblems} from './lib/adapters.mjs';
 import {ACTIONS as BUILT_ACTIONS} from './lib/action-admission.mjs';
 import {OBSERVED} from './lib/action-start.mjs';
-import {run as traceCheck} from '../trace/lib/check.mjs';
-import {cases as traceKnownAnswers} from '../trace/lib/known-answers.mjs';
 import {renderCard, renderStatic, actionData, namedRules, staticItems, commandText, FACTS_LEAD} from './lib/render.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -367,37 +365,10 @@ run('adapters: a framework path whose docs/ lacks one adapter document reports i
     const out = adapterProblems(doc, join(dir, 'framework.md')).problems;
     return out.includes(`docs/${gone} is not beside the framework file`) ? [] : [`a missing docs/${gone} is not reported`]; }
   finally { rmSync(dir, {recursive: true, force: true}); } });
-// ---- the reference copies (change slim-rules-and-static-text, design D6; change adopt-outcome-cards, design D10)
-// rules-before-m1.md holds the rules and topics before item M1; framework-before-m3.md holds framework.md whole before item M3.
-// Neither reaches a session: no install list names reference/, trace/ or bin/trace.mjs.
-const REF_COPIES = [{file: 'rules-before-m1.md', mustBeNamed: true}, {file: 'framework-before-m3.md', mustBeNamed: false}];
-const readRef = file => { const p = join(dirname(frameworkPath), 'reference', file); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
-const refTexts = Object.fromEntries(REF_COPIES.map(c => [c.file, readRef(c.file)])), refText = refTexts['rules-before-m1.md'];
-const manifests = ['install-manifest.txt', join('..', '.openspec-kit', 'distribution.txt')].map(n => join(dirname(frameworkPath), n)).filter(existsSync).map(p => [p, readFileSync(p, 'utf8')]);
-const NOT_INSTALLED = ['reference/', 'trace/', 'bin/trace.mjs'];
-const referenceProblems = (d, refs, lists) => { const p = [];
-  for (const {file, mustBeNamed} of REF_COPIES) { const ref = refs[file];
-    if (ref == null) { p.push(`reference/${file} is not beside the framework file`); continue; }
-    const named = [...d.topics, ...d.rules, ...d.facts, ...d.actions].filter(x => `${x.fields['Kit source'] ?? ''}\n${x.fields.Notes ?? ''}`.includes(`reference/${file}`));
-    if (mustBeNamed && !named.length) p.push(`no rule or topic names reference/${file} in its Kit source`);
-    for (const x of named) if (!ref.includes(`\n## ${x.id} · `)) p.push(`${x.id}: no section "## ${x.id} · " in reference/${file}`); }
-  for (const [name, body] of lists) for (const n of NOT_INSTALLED) if (body.split('\n').some(l => l.trim() === n || l.trim().startsWith(n) || l.includes(`/${n}`))) p.push(`${name} has a line that names ${n}`);
-  return p; };
-run('reference copies: every item whose Kit source or Notes names one has a section in it, and no install list names reference/, trace/ or bin/trace.mjs', () => referenceProblems(doc, refTexts, manifests));
-run('reference copies: a copy with one section removed, a missing copy of each, and a manifest line "reference/" or "trace/" are each reported', () => {
-  const p = [], id = [...doc.topics, ...doc.rules].find(x => String(x.fields['Kit source'] ?? '').includes('reference/rules-before-m1.md'))?.id;
-  if (!id || refText == null) return ['no reference copy to damage'];
-  const cut = refText.replace(new RegExp(`\n## ${id.replace(/[.]/g, '\\.')} · [\\s\\S]*?(?=\n## |$)`), '');
-  if (!referenceProblems(doc, {...refTexts, 'rules-before-m1.md': cut}, manifests).some(m => m.startsWith(`${id}: no section`))) p.push('a removed section is not reported');
-  for (const {file} of REF_COPIES) if (!referenceProblems(doc, {...refTexts, [file]: null}, manifests).some(m => m === `reference/${file} is not beside the framework file`)) p.push(`a missing reference/${file} is not reported`);
-  { const d = clone(doc), a = d.actions[0]; a.fields.Notes += '\nThe original is in `reference/framework-before-m3.md`, section `## ' + a.id + '`.';
-    const m3 = refTexts['framework-before-m3.md']; if (m3 != null && !referenceProblems(d, {...refTexts, 'framework-before-m3.md': m3.replace(`\n## ${a.id} · `, '\n## gone.action · ')}, manifests).some(m => m.startsWith(`${a.id}: no section`))) p.push('an action whose Notes name the M3 copy, and whose section is gone from it, is not reported'); }
-  for (const n of ['reference/', 'trace/', 'bin/trace.mjs']) if (!referenceProblems(doc, refTexts, [['install-manifest.txt', `bin/osgk.mjs\n${n}\n`]]).some(m => m.includes(`names ${n}`))) p.push(`a manifest line "${n}" is not reported`);
-  return p; });
 // ---- the install manifest is the payload (governed cutover D13; capability distribution-boundary): every listed path exists, none is a
-// maintenance-only path (bin/check-*.mjs, trace/, reference/, docs/ and the design files), and the release bundler's list equals it.
+// maintenance-only path (bin/check-*.mjs, docs/ and the design files), and the release bundler's list equals it.
 const manifestLines = body => body.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
-const MAINTENANCE = [/^bin\/check-/, /^trace(\/|$)/, /^reference(\/|$)/, /^docs(\/|$)/, /^vendor(\/|$)/, /^bin\/framework-server\.mjs$/, /^bin\/server(\/|$)/, /^\.\./, /^\//];
+const MAINTENANCE = [/^bin\/check-/, /^docs(\/|$)/, /^vendor(\/|$)/, /^bin\/framework-server\.mjs$/, /^bin\/server(\/|$)/, /^\.\./, /^\//];
 const manifestProblems = (lines, exists, bundler) => { const p = [];
   for (const l of lines) {
     if (MAINTENANCE.some(r => r.test(l.replace(/\/$/, '')))) p.push(`the manifest lists ${l}, a maintenance path or a path outside the kit folder`);
@@ -414,24 +385,13 @@ const bundlerPaths = await (async () => { if (!existsSync(bundlerFile)) return {
 if (bundlerPaths.note) console.log(`note: the bundler list is not compared: ${bundlerPaths.note}`);
 const manifestFile = join(kitDir, 'install-manifest.txt');
 run('install manifest: every path exists, none is a maintenance path, and the release bundler\'s list equals it', () => existsSync(manifestFile) ? manifestProblems(manifestLines(readFileSync(manifestFile, 'utf8')), l => existsSync(join(kitDir, l.replace(/\/$/, ''))), bundlerPaths.paths) : ['install-manifest.txt is not beside framework.md']);
-run('install manifest: a line bin/check-x.mjs, trace/, reference/, a missing path and a bundler list that differs are each reported', () => { const p = [];
+run('install manifest: a line bin/check-x.mjs, a missing path and a bundler list that differs are each reported', () => { const p = [];
   const ok = ['bin/osgk.mjs', 'framework.md'], here = l => ok.includes(l);
   if (manifestProblems(ok, here, ok).length) p.push('a clean manifest is reported');
-  for (const l of ['bin/check-all.mjs', 'bin/check-session.mjs', 'trace/', 'reference/', 'docs/x.md']) if (!manifestProblems([...ok, l], () => true).some(m => m.includes(`lists ${l}`))) p.push(`a manifest line ${l} is not reported`);
+  for (const l of ['bin/check-all.mjs', 'bin/check-session.mjs', 'docs/x.md']) if (!manifestProblems([...ok, l], () => true).some(m => m.includes(`lists ${l}`))) p.push(`a manifest line ${l} is not reported`);
   if (!manifestProblems([...ok, 'bin/gone.mjs'], here).some(m => m.includes('does not exist'))) p.push('a missing path is not reported');
   if (!manifestProblems(ok, here, ['bin/osgk.mjs']).some(m => m.includes('bundler')) || !manifestProblems(ok, here, [...ok, 'bin/extra.mjs']).some(m => m.includes('only in the bundler [bin/extra.mjs]'))) p.push('a bundler list that differs is not reported');
   return p; });
-// ---- the placement tables (change adopt-outcome-cards, design D2): every sentence of the reference copy has one row in trace/table/,
-// and every row holds for framework.md. It reads this kit only: framework.md, reference/, trace/.
-run('placement tables: every sentence before item M3 has one row, and every row holds (node bin/trace.mjs check)', () => traceCheck({kit: kitDir}).problems);
-run('placement tables: the check gives its known answers (a scratch kit without a defect, then one planted defect for each check)', () => traceKnownAnswers().filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`));
-run('placement tables: a copy of framework.md in which one kept sentence is changed is reported', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'check-framework-')), a = 'Do not return control while useful work can proceed safely under existing authority.';
-  try { for (const n of ['reference', 'trace']) cpSync(join(kitDir, n), join(dir, n), {recursive: true});
-    const text = readFileSync(frameworkPath, 'utf8'); if (text.split(a).length !== 2) return ['the sentence to change is not in framework.md exactly once'];
-    writeFileSync(join(dir, 'framework.md'), text.replace(a, a.replace('safely ', '')));
-    return traceCheck({kit: dir}).problems.some(m => m.startsWith('owner.continue-or-stop') && m.includes('not word for word')) ? [] : ['the changed sentence of owner.continue-or-stop is not reported']; }
-  finally { rmSync(dir, {recursive: true, force: true}); } });
 // R2b D2.5, D2.6, D2.8 (Automated Evidence 6): on each card, every step line that prints a fetched rule says "run plainly"; the
 // write-plan step lists plan-readiness's checks; change.execute names the tests entry before `tasks done`; each route that
 // takes --where shows `--where here|apart`

@@ -228,7 +228,8 @@ of "The budget":
 
 The Statements alone fell from 46,893 to 37,277 bytes for the static
 items and from 166,586 to 116,503 bytes for the pasted rules. The rules and
-topics as they stood before M1 are in `reference/rules-before-m1.md`.
+topics as they stood before M1 are in
+`.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`.
 
 ## After M3
 
@@ -263,7 +264,7 @@ reference small change keeps its three sessions: the form in which one
 session runs the whole chain (`work.handed-on`) is not built, so it has no
 figure. A fetched rule is not counted in any figure: a session prints it
 only when its situation arises. The actions as they stood before M3 are
-in `reference/framework-before-m3.md`.
+in `.openspec-kit/reference/framework-before-m3.md` at commit `e214ba479`.
 
 ## How the budget changes
 
