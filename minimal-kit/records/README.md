@@ -32,6 +32,15 @@ Three branches:
 - **The change's branch** holds the plan and its ledger, which arrive on
   the default branch with the merge.
 
+Support files (a table, a log, a captured output) are kept in an
+`evidence/` folder beside the ledger whose entry names them, and are
+committed with that entry.
+
+An item's or a plan's state is never written anywhere. A command derives
+it from the entries: what was approved, reviewed, delivered and accepted.
+
+No credentials, personal data or raw transcripts in any record.
+
 Every ledger entry begins with the header in `header.md`, which the command
 writes. The command lists a ledger by printing each entry's header summary;
 the agent reads the entries the summaries show to be relevant.

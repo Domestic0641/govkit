@@ -10,18 +10,30 @@ are in the plan ledger beside it; earlier versions are in the history.
 Approved by the owner before the tasks are written. Shown to the owner in
 these words and recorded unchanged.
 
-- **Delivered, before:** <the lines of the capability's Delivered part that
-  this change replaces or removes, quoted; or "nothing: lines are only
-  added">
-- **Delivered, after:** <those lines as they will read, and each new line.
-  `completion` applies exactly this>
+- **Delivered changes:** <one line for each change to the capability's
+  Delivered part, in one of three forms. `completion` applies exactly these.
+  - `add: <the new line>`
+  - `change D<n>: <the line as it reads now>` → `<the line as it will read>`
+  - `remove D<n>: <the line as it reads now>`, because <reason>
+  - or `none`, because <why this change alters nothing the Delivered part
+    states>>
+- **Other lines affected:** <each other Delivered line or wanted item that
+  relies on a line changed or removed above, and what happens to it; or
+  "none">
+- **Shown to the owner:** <the concrete thing the owner is most likely to
+  correct later, shown at the approval and kept here: an interface, a
+  schema, an outline with one sample section, a table of what goes where.
+  Not a description of it>
 - **Decisions:** <each decision that shapes how it is built, with the
   alternative rejected and why>
 - **Measured by:** <for each done criterion of the wanted item, the
   evidence that will show it>
 - **Independent review:** <no | yes: high stakes | yes: depends on judgment
   | yes: both> — <the reason, when yes>
-- **Leaves out:** <what this change will not do>
+- **Budget:** <the cost this change is expected to take. Work stops for the
+  owner at 1.5 times it>
+- **Leaves out:** <what this change will not do; each boundary with
+  another capability or an open plan>
 - **Research relied on:** <research entry numbers, each with the one thing
   it settled>
 

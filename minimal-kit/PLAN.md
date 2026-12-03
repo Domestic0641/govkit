@@ -139,6 +139,17 @@ kit, and what happens to their OpenSpec records.
 - Not carried over: the live-check rules for agent behaviour, and the
   session hand-off rules as text (step 7 checks what the session command
   already enforces).
+- A plan states its Delivered changes as add, change and remove operations
+  on numbered lines; the command applies them. Item and plan states are
+  derived from entries, never written.
+- From the original repository's open work (`audit/underway.md`): the
+  twelve additions, the overlap inputs for planning, a derived "what is
+  next" with admission, the session label written by the command only.
+- No card for direct work for now. The owner may go direct for any work,
+  a capability change included; work that changes no Delivered line may
+  still be planned and reviewed if the owner wants.
+- `docs/placement.md` is the authoring guide for kit text;
+  `standards/live-check.md` is the old roadmap's method.
 - Added from the old kit: the default blocked and findings routes, a stop
   for the owner after two rounds of findings, the project's declared check
   before the merge, and one result word per proof.

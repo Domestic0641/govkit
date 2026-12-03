@@ -43,4 +43,5 @@ executor
 The planner may run this action here or hand it whole to an executor in a
 fresh context, which returns the evidence entries and findings and none of
 its working detail. A failed proof is retried only with a correction for a
-known cause; the proof itself is never changed to pass.
+known cause; the proof itself is never changed to pass. A costly or
+external run gets at most two more attempts.

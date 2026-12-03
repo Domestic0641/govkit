@@ -41,7 +41,9 @@ Is there enough research and evidence to support the approved meaning? For
 each decision and each claim in the Meaning: the report it rests on, or
 "unsupported". Was the meaning developed on a basis that is thin or
 incomplete, inside the repository or outside it? Name each question that
-should have been asked and was not.
+should have been asked and was not. Name each report the meaning relies on
+whose outcome is not `answered`, and each one the command flagged as older
+than its sources.
 
 ## Research covers
 Does the research cover every repository surface the meaning touches? Say
@@ -56,6 +58,11 @@ items deliver what the owner wants?
 Each meaning line and the tasks that realize it; any task that realizes
 none. Would each proof really show its done criterion? Can a cheap executor
 follow each task from the repository alone?
+
+## Delivered changes right
+Is each `change` and `remove` aimed at the right line, quoted as it reads
+now? Does any other Delivered line, wanted item or open plan rely on a line
+that is changed or removed, beyond those the plan lists?
 
 ## Tests reviewed
 For each planned test: does it protect a named behaviour against a
@@ -152,6 +159,6 @@ The owner's reasons, as lines in the form the findings rule gives. Left out
 when accepted.
 
 ## Integrated
-Written by the command: the merge commit, the lines changed in the
-Delivered part, and the item removed from the Wanted part.
+Written by the command: the merge commit, the lines added, changed and
+removed in the Delivered part, and the wanted item delivered.
 ```

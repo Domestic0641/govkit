@@ -40,8 +40,9 @@ apart. Confidence and limits.
 
 ## Repository surfaces
 Every related surface found: code, tests, configuration, documents,
-records. For each: the path, what it shows, and how it relates to the
-question. "None found" is an answer, with where was searched.
+records, other capabilities, open plans. For each: the path, what it
+shows, how it relates to the question, and one mark: `exists`, `exists but
+not used`, or `missing`. "None found" is an answer, with where was searched.
 
 ## External sources
 Each source with its locator, its date or version, and what it showed. Or

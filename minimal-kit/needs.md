@@ -22,6 +22,9 @@ command starts another context).
 | A6 | input | `rules/always.md` loaded in every session | `rules/always.md` |
 | A7 | check | The cards parse: step types, labels, `Produces`, `Decided by`, `Options` | the schema §9 |
 | A8 | check | A ledger entry already committed is not edited, except a bracketed status or a tick | `records/README.md` |
+| A10 | input | What is next for a capability or a plan, derived from its entries; a start that is out of order is refused, with the action that is next | `records/README.md`; reuse of the old admission code |
+| A11 | check | A started session's model and reasoning level are the roles file's or the owner's words; anything else is refused | `rules/independent-review.md`; `audit/underway.md`, addition 11 |
+| A12 | write | The session's label (target, action), written by the action command and never by the agent | `audit/underway.md` |
 | A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
 
 ## purpose
@@ -42,6 +45,13 @@ command starts another context).
 | L2 | input | The owner's request, in their words, when there is a new one | `read-context` |
 | L3 | input | The research entries with their summaries | `read-context` |
 | L4 | input | The `open` follow-ups for this capability, with their notes | `read-context` |
+| L18 | input | Every other capability's purpose and wanted items, in summary | `read-context` |
+| L19 | input | The open plans, with the files and Delivered lines each touches | `read-context` |
+| L20 | input | A flag on each research entry whose sources changed since its commit | `read-context` |
+| L21 | check | A report the plan cites has the outcome `answered`, or the approval entry shows the owner saw that it has not | card Notes |
+| L22 | check | Every `change` and `remove` names a Delivered line that exists and quotes it as it reads | `records/plan.md`, Meaning |
+| L23 | input | The cost so far against the plan's Budget; a stop at 1.5 times it | `records/plan.md`, Meaning (needs the old `measure` command) |
+| L24 | git | On `withdrawn`: record the owner's words; remove the branch only on their release | card Notes |
 | L5 | input | On re-entry: the plan as it stands and the `open` findings in its ledger | `read-context` |
 | L6 | input | Which wanted items have every dependency delivered | `develop-meaning` |
 | L7 | check | Every `Depends on` names a wanted item that exists; no cycle | `records/capability.md`, Wanted |
@@ -49,7 +59,6 @@ command starts another context).
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
 | L11 | check | The Independent review line starts with `no` or `yes`, and `yes` has a reason | `rules/independent-review.md` |
-| L12 | check | The "Delivered, before" lines are in the capability record as quoted | `records/plan.md`, Meaning |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
 | L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |
@@ -94,10 +103,11 @@ command starts another context).
 |---|---|---|---|
 | C1 | input | The done criteria, the Measured by lines, the evidence and both reviews | `read-evidence` |
 | C2 | input | The follow-ups this change raised | `read-evidence` |
-| C3 | check | The Delivered part on the default branch still reads as the plan's "before" | `read-evidence` |
+| C3 | check | Each Delivered line the plan changes or removes still reads, on the default branch, as the plan quotes it | `read-evidence` |
 | C4 | check | Every done criterion has evidence, and both reviews passed | `read-evidence` |
 | C5 | check | No follow-up this change raised is still `offered` | `rules/follow-ups.md` |
-| C6 | check | After `apply-delivered`, the Delivered part reads as the plan's "after", and the item is gone from Wanted | `apply-delivered` |
+| C6 | write | Apply the plan's Delivered changes line by line: add with the next number, change in place, remove; refuse if any line does not match | `apply-delivered` |
+| C11 | write | After the merge, remove the delivered item from Wanted on the records branch; safe to retry, since the item's state is derived from the completion entry | card Notes |
 | C7 | git | On the route `accepted`: merge the change's branch into the default branch | card Notes |
 | C8 | write | The Integrated section of the completion entry | `records/plan-ledger.md, completion` |
 | C10 | check | The project's declared check passes on the tree the merge would produce, when the project declares one | card Notes |

@@ -33,5 +33,6 @@ worker
     - drafts `plan-ledger` › delivery-review: the review, when a delivery review was handed over
 
 **Notes:**
-A worker commits nothing and returns no working detail. A unit it cannot
+A worker commits nothing and returns no working detail. It runs formatters
+and fixers only on the files its unit names, never on a folder. A unit it cannot
 complete is returned with what was tried and what is needed.

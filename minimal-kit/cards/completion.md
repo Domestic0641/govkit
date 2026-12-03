@@ -13,22 +13,23 @@ planner
 **Procedure:**
 1. observe `read-evidence` · Read what the command printed: the wanted
    item's done criteria, the plan's Measured by lines, the evidence, both
-   reviews, the follow-ups this change raised, and whether the Delivered
-   part still reads as the plan's "before".
-   - Blocked if: a done criterion has no evidence, a finding is open, or the Delivered file on the default branch no longer reads as the plan's "before"
+   reviews, the follow-ups this change raised, and whether each Delivered
+   line the plan changes or removes still reads as the plan quotes it.
+   - Blocked if: a done criterion has no evidence, a finding is open, or a Delivered line the plan changes or removes no longer reads as the plan quotes it
 2. judge `accept` · Does the owner accept the change?
    - Options: accepted / not accepted
    - Stop: always
    - Ask: show each done criterion with its evidence, what only the owner
-     can observe, the Delivered text before and after, and any follow-ups
+     can observe, the Delivered changes line by line, and any follow-ups
      to confirm. Ask once.
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
    the acceptance, or the reasons as findings.
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
-4. act `apply-delivered` · Apply the plan's Delivered change exactly as
-   approved, in the change's worktree, so that it arrives with the merge.
+4. act `apply-delivered` · Run the command that applies the plan's
+   Delivered changes in the change's worktree, so that they arrive with the
+   merge.
    - Mutates: the capability's Delivered file
    - Produces: `capability` › delivered
 
@@ -49,6 +50,10 @@ planner
     - `record-answer`
 
 **Notes:**
+Every check runs before the owner is asked; after the owner's yes the route
+only applies and merges, and asks nothing more. The command, not the agent,
+applies the plan's Delivered changes line by line. A completed plan is
+never reopened: a fix is a new wanted item.
 The route command of `accepted` first runs the project's declared check, if
 it has one, on the tree the merge would produce, and refuses when it fails.
 It then merges the change's branch into the default branch, removes the

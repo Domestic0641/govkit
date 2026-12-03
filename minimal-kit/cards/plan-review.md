@@ -75,6 +75,9 @@ by independent-review
     - `independence-right`
 
 **Notes:**
-The template holds the questions each review step answers. When the
+The template holds the questions each review step answers. When the owner
+asks for an independent review of a purpose or of wanted items, before any
+plan exists, the research and soundness steps run on that text and the
+entry is written to the capability ledger. When the
 independent-review rule says so, the review steps run in a worker that
 gets the inputs of `read-plan` and nothing from the planner.

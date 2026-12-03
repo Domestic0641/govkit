@@ -36,8 +36,15 @@ Loaded in every session, inside an action or not.
   that govern what the project does?
 - **Yes:** it goes through the actions. Start with `planning` for the
   capability that covers it, or `purpose` when none does.
-- **Yes, but the owner says to do it directly:** that holds for the scope
+- **Yes, but the owner says to do it directly:** the owner may choose this
+  for any work, a change to a capability included. It holds for the scope
   the owner names and nothing beyond it. Quote their words in the commit
-  message.
-- **No:** do what the owner directed, directly.
+  message. If the work makes a line of a capability's Delivered part
+  untrue, say so and offer the edit to that line under the same yes.
+- **No:** do what the owner directed, directly. The owner may still ask for
+  a plan and its reviews; such a plan says that the Delivered part does not
+  change.
 - **No direction from the owner:** write nothing.
+- Never take "directly" from urgency, small size or "just fix it": only
+  from the owner saying so. Direct work that grows past the named scope
+  pauses until the owner decides.
