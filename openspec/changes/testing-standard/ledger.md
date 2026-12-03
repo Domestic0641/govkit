@@ -81,3 +81,48 @@ of: change › proposal and design at bd152b2ce
 
 ## Limitations
 The drafts are the planner's first drafts. Fable has not yet written the final wording, and no tasks or trace table are written: those depend on the two open lines.
+
+---
+
+# 3 · review disposition · review.dispose / pending
+
+entry: 3
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: revise meaning
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: change ledger entry 2 lines 1 and 2; design.md and the spec delta at bd152b2ce; readiness.mjs check 2
+purpose: decide the two open lines change.write raised against the approved meaning
+authority: the Owner direction section of this entry
+base: 519f6625584fc62778274dc18dfb20bb15b83d9f
+summary: both lines accepted: a one-clause change.propose hook and a grace period for changes approved before the rule; reach meaning
+of: review 2 lines 1, 2
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### who writes the Test obligations section
+of: review 2 line 1
+- **Source**: change.write, step `meaning-still-holds`.
+- **Assessment**: verified. `readiness.mjs` check 2 freezes design.md at the approval commit except its Execution direction section (line 127), and decision 4 says the Test obligations section is written at change.propose as approved meaning. No card tells change.propose to write it: decision 5 approves hooks on change.write, review.planning and review.delivery only. Without a change.propose instruction, a new change's plan would be refused at readiness with no way to add the section in change.write. The response changes decision 5 (three cards become four, the fourth a single clause in `write-meaning`'s list of the design's contents) and the proposal's hook count. The alternative, exempting the section from the freeze, contradicts decision 4's choice that the obligations are approved meaning, and needs more readiness code.
+- **Disposition**: accepted, with the fourth one-clause hook (draft H1) as the recommended realization; the alternative is put to the owner as the option not recommended.
+- **Class and reach**: substance; meaning; change.propose.
+- **Affected surfaces and authority**: design.md decisions 4 and 5, Files, Risks; proposal.md What Changes and Impact (hook count); `drafts/hooks-draft.md` H1. Authority: the owner's approval at change.propose of the revised meaning.
+- **Sequence impact**: none.
+
+### changes approved before the rule
+of: review 2 line 2
+- **Source**: change.write, step `meaning-still-holds`.
+- **Assessment**: verified. The spec delta's requirement "Every plan has a Test obligations section" and decision 4 apply the readiness check to every change. Active changes approved earlier (decision-point-tests, kit-upgrade-and-release-bundle) have frozen designs with no such section, so a later plan correction of theirs would be refused, and they could not add it. The standard's own Large practice 4 asks a tightening check to give changes under way a grace period. The response limits the check to changes whose approval commit's `framework.md` holds rule `verification.testing-standard`; it changes the spec requirement, one scenario added, and decision 4.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose.
+- **Affected surfaces and authority**: design.md decision 4; the spec delta requirement "Every plan has a Test obligations section" and its scenarios (rewritten at change.write); `drafts/hooks-draft.md` H3. Authority: the owner's approval at change.propose.
+- **Sequence impact**: none.
+
+## Route
+revise meaning, to change.propose: both lines change approved meaning (decision 5's card count; decision 4's and the spec's scope), which only the owner approves. Coverage bounded: two named decisions and one requirement change; the rest of the meaning stands. change.propose asks one question covering both. No execution is live. No other open lines.
