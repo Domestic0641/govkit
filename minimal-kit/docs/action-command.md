@@ -65,8 +65,10 @@ In this order; the first failure refuses the route with one line that says
 what to fix, and nothing is committed.
 
 1. The route is one of the card's, or `blocked` or `findings`.
-2. Each record the card lists has its draft, unless the record's `when:`
-   condition makes it optional and the draft was not touched.
+2. Each record the card lists has its draft. A record whose condition
+   reads `when: on <route>` is required on that route and not collected on
+   any other. A record with any other `when:` condition is optional: it is
+   collected when its draft was touched.
 3. Each draft entry is complete (`validateEntry`): every heading filled, no
    placeholder left, every required key set.
 4. No finding line is `open`, unless the route is `findings` or `blocked`.
@@ -75,7 +77,8 @@ what to fix, and nothing is committed.
    entry's `authority` line.
 6. The action's own checks (7e for planning, 7g for completion) pass.
 
-Then it fills the `route`, `date`, `session` and `base` lines, makes the
+Then it fills the `route` and `date` lines (`session` and `base` are
+written at `start`: the base is the commit the action observed), makes the
 commits (the records branch first, then the change's branch), and prints
 the next action. When the next action runs in the same session it prints
 that card at once.

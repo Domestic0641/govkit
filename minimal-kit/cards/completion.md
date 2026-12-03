@@ -35,7 +35,7 @@ planner
 
 **Records:**
 - `plan-ledger` › completion — `record-answer`
-- `capability` › delivered — `apply-delivered` · when: the owner accepted
+- `capability` › delivered — `apply-delivered` · when: on accepted
 
 **Routes:**
 - **accepted** → integrated

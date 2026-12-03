@@ -82,9 +82,9 @@ planner
 - `research` › report — `conduct-research` · when: a question was asked
 - `capability` › wanted — `develop-items`, `write-items` · when: a wanted item is new or changed
 - `capability-ledger` › approval — `write-items` · when: a wanted item is new or changed
-- `plan` › meaning — `develop-meaning`, `write-meaning` · when: the meaning was approved
-- `plan-ledger` › approval — `write-meaning` · when: the meaning was approved
-- `plan` › tasks — `write-tasks` · when: the meaning was approved
+- `plan` › meaning — `develop-meaning`, `write-meaning` · when: on plan written
+- `plan-ledger` › approval — `write-meaning` · when: on plan written
+- `plan` › tasks — `write-tasks` · when: on plan written
 
 **Routes:**
 - **plan written** → plan-review

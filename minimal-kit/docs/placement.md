@@ -50,6 +50,7 @@ sentence stays as text and is listed in `needs.md`.
 | Standard | criteria for one kind of work | steps; what every change needs |
 | Rule | criteria two or more actions share | mechanics, step order, record shapes |
 | Always-on | what holds outside any action | what one action's session acts on |
+| Records line on a card | the entry, its producing steps, and `when: on <route>` for a record a route requires | conditions a command cannot read, where a route name would do |
 | Notes on a card | what the route's command does; rare cases | instructions the ordinary path needs |
 
 ## A change that edits the kit

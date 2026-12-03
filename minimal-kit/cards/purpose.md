@@ -46,8 +46,8 @@ planner
 **Records:**
 - `research` › question — `plan-research` · when: the purpose depends on something not yet known
 - `research` › report — `conduct-research` · when: a question was asked
-- `capability` › purpose — `develop-purpose`, `write-purpose` · when: the owner approved
-- `capability-ledger` › approval — `write-purpose` · when: the owner approved
+- `capability` › purpose — `develop-purpose`, `write-purpose` · when: on approved
+- `capability-ledger` › approval — `write-purpose` · when: on approved
 
 **Routes:**
 - **approved** → planning
