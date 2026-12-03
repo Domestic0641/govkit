@@ -42,7 +42,9 @@ developed directly, without the kit governing it.
 - `minimal-kit/preamble/`: text every card shares (the default routes).
 - `minimal-kit/bin/`: the kit's commands. `node minimal-kit/bin/check-cards.mjs`
   loads the files and runs the schema checks; its tests are in
-  `tests/minimal/` (`node --test tests/minimal/`).
+  `tests/minimal/` (`node --test tests/minimal/*.test.mjs`).
+  `node minimal-kit/bin/render.mjs <action>` prints a card as an agent
+  will see it.
 - `minimal-kit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
 - `minimal-kit/audit/`: the inventories of the old kit and the
