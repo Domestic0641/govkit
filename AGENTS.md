@@ -44,7 +44,9 @@ developed directly, without the kit governing it.
   loads the files and runs the schema checks; its tests are in
   `tests/minimal/` (`node --test tests/minimal/*.test.mjs`).
   `node minimal-kit/bin/render.mjs <action>` prints a card as an agent
-  will see it.
+  will see it. `node minimal-kit/bin/kit.mjs help` shows the action
+  command (`next`, `start`, `route`); it refuses output that is piped or
+  redirected.
 - `minimal-kit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
 - `minimal-kit/audit/`: the inventories of the old kit and the

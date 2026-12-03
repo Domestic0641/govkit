@@ -1,5 +1,5 @@
 // Reading and committing records on the records branch. Nothing here touches a working tree.
-import {branchTip, readAt, listAt, commitFiles} from './git-store.mjs';
+import {branchTip, readAt, listAt, commitFiles, ConflictError} from './git-store.mjs';
 import {RECORDS_BRANCH, recordOf} from './paths.mjs';
 import {appendOnly, parseLedger} from './records.mjs';
 
@@ -30,12 +30,14 @@ export function commitRecords({repo, files, message, afterCheck}) {
   afterCheck?.();   // a seam for tests: another writer may commit here
   // The tip may move between the check above and the commit: check again against the tip the commit is built on.
   return commitFiles({repo, branch: RECORDS_BRANCH, files, message, beforeUpdate: ctx => {
-    const late = [];
+    const late = [], latePaths = [];
     for (const f of files) {
       if (!recordOf(f.path)) continue;
       const text = ctx.old ? readAt(repo, ctx.old, f.path) : null;
-      late.push(...appendOnly(text ?? '', f.content ?? '').map(m => `${f.path}: ${m}`));
+      const m = appendOnly(text ?? '', f.content ?? '');
+      if (m.length) latePaths.push(f.path);
+      late.push(...m.map(x => `${f.path}: ${x}`));
     }
-    if (late.length) throw new Error(`a ledger may only be appended to (the branch moved while committing):\n${late.join('\n')}`);
+    if (late.length) throw new ConflictError(`a ledger may only be appended to (the branch moved while committing):\n${late.join('\n')}`, latePaths);
   }});
 }

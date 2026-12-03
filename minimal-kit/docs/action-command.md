@@ -89,6 +89,25 @@ that card at once.
 their evidence entries together. A worker commits nothing. The delivery
 review maps each changed file to a task from the files the tasks name.
 
+## When the second commit fails
+
+A route on a plan may commit twice: on the records branch, then in the
+change's worktree. If the second fails (a hook, a lock), the first stays.
+The command then holds the target in a pending state, kept in the drafts
+folder: the same route taken again finishes it without appending the
+entries a second time. Until then it refuses any `start` on the target, a
+different route, and a retry whose drafts changed. A later change of mind is
+a new entry in a later action, never an edit of what was committed.
+
+## Owner decisions only on owner routes
+
+A route is the owner's when a step that decides it has a stop. Such a route
+needs the owner's words, whatever was drafted. The command, not the agent,
+writes the `authority` line: the owner's words into the approval or
+completion entry, "none needed" into every other. On a route that is not
+the owner's, a filled approval or completion entry, or a changed capability
+record, is refused. The route `findings` needs at least one open finding.
+
 ## What this design does not do yet
 
 - **It cannot tell that the owner really answered.** The owner's words are
