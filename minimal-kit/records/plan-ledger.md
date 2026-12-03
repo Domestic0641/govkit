@@ -57,6 +57,18 @@ Each meaning line and the tasks that realize it; any task that realizes
 none. Would each proof really show its done criterion? Can a cheap executor
 follow each task from the repository alone?
 
+## Tests reviewed
+For each planned test: does it protect a named behaviour against a
+credible risk at the lowest cost? Is a test missing for a behaviour the
+meaning promises? When the plan says "none": is the reason sound?
+
+## Documentation reviewed
+For each drafted text: is it something the code cannot show (policy or
+context that shaped the code) or documentation for users? Is it written for
+its reader, and true? Then the exact edits, as "replace … with …", or a
+full rewrite, or "no edit needed". When the plan says "none": is something
+missing that a reader will need?
+
 ## Independence right
 Is the plan's Independent review line right: for what a mistake would cost,
 and for how much the plan depends on judgment?
@@ -102,6 +114,12 @@ and does it show what the task claims?
 
 ## Nothing unplanned
 Each changed file that no task names, explained. Or "none".
+
+## Tests and documents delivered
+Each planned test exists, was committed as planned and was run, with its
+result. Each document reads as the plan's reviewed wording and is true of
+what was built. Anything documented that the code already shows is named
+for removal.
 
 ## Criteria shown
 For each done criterion of the wanted item: the evidence that shows it, or

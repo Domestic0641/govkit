@@ -51,6 +51,8 @@ command starts another context).
 | L11 | check | The Independent review line starts with `no` or `yes`, and `yes` has a reason | `rules/independent-review.md` |
 | L12 | check | The "Delivered, before" lines are in the capability record as quoted | `records/plan.md`, Meaning |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
+| L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
+| L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |
 | L14 | check | Every research entry number the plan cites exists | `records/plan.md`, Meaning |
 | L15 | write | A follow-up's bracket becomes `taken: <item>` when an approved item takes it up | `rules/follow-ups.md` |
 

@@ -29,7 +29,13 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks
    - Produces: `plan-ledger` › delivery-review
-4. review `criteria-shown` · Each done criterion of the wanted item is shown
+4. review `tests-and-documents` · Each planned test was written and run,
+   and each document reads as the reviewed wording and is true of what was
+   built.
+   - Of: `read-delivery`
+   - Against: `plan` › tasks; `plan-ledger` › evidence
+   - Produces: `plan-ledger` › delivery-review
+5. review `criteria-shown` · Each done criterion of the wanted item is shown
    by evidence, and the Delivered text the plan proposes is true of what was
    built.
    - Of: `read-delivery`
@@ -37,7 +43,7 @@ by independent-review
    - Produces: `plan-ledger` › delivery-review
 
 **Records:**
-- `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, `criteria-shown`
+- `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, `tests-and-documents`, `criteria-shown`
 
 **Routes:**
 - **passed** → completion

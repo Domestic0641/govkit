@@ -198,3 +198,26 @@ instead).
 4. Documents: are the five principles the key ones? What is missing?
 5. The "owner" paragraphs in the leave-until-the-trial table: does the
    owner know of a real failure behind any of them? Those come back.
+
+## The owner's answers (after the first reading)
+
+- **Documents.** Nothing that can be read from the code is documented.
+  Only the policy and context that shaped or constrained the code, and
+  documentation for users. Written as `standards/documentation.md`.
+- **The plan shows tests and documents were considered.** The plan has a
+  Tests section and a Documentation section, always filled ("none" needs a
+  reason). The plan review records its review of each, with exact edits or
+  a rewrite for every drafted text. The delivery review records that they
+  were delivered. This replaces the proposed `Touches:` line: a section
+  that is not "none" is the trigger for its standard.
+- **Testing.** Carried whole as `standards/testing.md`, with the project
+  testing guide's template.
+- **Checking agent behaviour.** Not carried over. The old rules were not
+  effective and a change to tighten them was planned and not made. To be
+  designed again when a change needs it.
+- **Handing work to other sessions.** Not carried over as text. The failures
+  it answers were counted before the action framework automated hand-offs.
+  Step 7 checks, for each of the six lines, whether the session command
+  already does or refuses it; a line comes back only where it does not.
+- **The rest.** Listed paragraph by paragraph for the owner's review in
+  `audit/rules-left.md`.

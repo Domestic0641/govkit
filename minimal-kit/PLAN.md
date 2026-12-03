@@ -12,7 +12,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 3 | Inventory the machinery | cheap workers | done, unverified |
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
-| 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: `audit/rules-review.md` awaits the owner |
+| 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
 | 7 | Build one thin path end to end | planner and workers | not started |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
@@ -129,6 +129,16 @@ kit, and what happens to their OpenSpec records.
 - A new small action command driven by the cards; the old git, session and
   integration modules are reused or adapted (`audit/recommendations.md`,
   section 4).
+- The plan has a Tests and a Documentation section, always filled; both
+  reviews record that they reviewed them, and the plan review records exact
+  edits or a rewrite for each drafted text.
+- Standards are given by the command when their plan section is not
+  "none": `standards/testing.md` (carried whole) and
+  `standards/documentation.md` (nothing the code shows; only policy and
+  context that shaped the code, and user documentation).
+- Not carried over: the live-check rules for agent behaviour, and the
+  session hand-off rules as text (step 7 checks what the session command
+  already enforces).
 - Added from the old kit: the default blocked and findings routes, a stop
   for the owner after two rounds of findings, the project's declared check
   before the merge, and one result word per proof.

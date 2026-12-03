@@ -64,8 +64,10 @@ planner
    the Meaning part there exactly as approved, with the approval entry.
    - Mutates: the plan's Meaning part
    - Produces: `plan` › meaning; `plan-ledger` › approval
-11. act `write-tasks` · Write the tasks that deliver the meaning, as the
-   template asks. Add no decision about the meaning and omit none.
+11. act `write-tasks` · Write the plan's Tests and Documentation sections,
+   then the tasks that deliver the meaning, as the template asks. Draft each
+   document's wording in full. Add no decision about the meaning and omit
+   none.
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
 

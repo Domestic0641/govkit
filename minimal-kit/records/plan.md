@@ -25,6 +25,27 @@ these words and recorded unchanged.
 - **Research relied on:** <research entry numbers, each with the one thing
   it settled>
 
+## Tests
+
+Always filled, so that the plan shows tests were considered.
+
+- <"none", with the reason: what proves the change instead>
+- or, for each test added or changed: <the behaviour it protects> · <the
+  risk that could break it> · <why this is the cheapest test that shows
+  it> · <the task that writes it>
+
+## Documentation
+
+Always filled, so that the plan shows documentation was considered. Only
+two things are documented: the policy or context that shaped or constrained
+the code, and documentation for users. Nothing that can be read from the
+code.
+
+- <"none", with the reason>
+- or, for each document added or changed: <the file> · <its reader> ·
+  <which of the two it is> · <the task that applies it>, followed by the
+  wording, drafted here in full
+
 ## Tasks
 
 Written after the approval. Each task traces to a line of the meaning.

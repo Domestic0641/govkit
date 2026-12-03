@@ -47,7 +47,13 @@ by independent-review
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
-6. review `independence-right` · The plan's Independent review line is
+6. review `tests-and-documents` · The plan's Tests and Documentation
+   sections are sound, and each drafted text has its exact edits or rewrite
+   recorded.
+   - Of: `read-plan`
+   - Against: `plan` › meaning; `plan` › tasks
+   - Produces: `plan-ledger` › plan-review
+7. review `independence-right` · The plan's Independent review line is
    right, for what a mistake would cost and for how much the plan depends
    on judgment.
    - Of: `read-plan`
@@ -56,7 +62,7 @@ by independent-review
    - Produces: `plan-ledger` › plan-review
 
 **Records:**
-- `plan-ledger` › plan-review — `read-plan`, `research-sufficient`, `research-covers`, `meaning-sound`, `tasks-faithful`, `independence-right`
+- `plan-ledger` › plan-review — `read-plan`, `research-sufficient`, `research-covers`, `meaning-sound`, `tasks-faithful`, `tests-and-documents`, `independence-right`
 
 **Routes:**
 - **passed** → execute
