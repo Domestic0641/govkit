@@ -702,7 +702,7 @@ of: entries 7–12; change › tasks v2
 
 ### outcome-evidenced · Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals a…
 of: entries 7–12; change › tasks v2
-- **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals and non-goals, and sequence item 18. - **Done item 5:** the evidence for task 2.2 shows the framework.md diff holds only the removed "Original and placement" lines and pointer lines rewritten to name `…
+- **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals and non-goals, and sequence item 18. - **Done item 5:** the evidence for task 2.2 shows the framework.md diff holds only the removed "Original and placement" lines and pointer lines rewritten to name `…`
 
 ## Limitations
 
@@ -1156,3 +1156,41 @@ resume to change.complete, reach none: the only need is the owner's permission f
 
 ## Limitations
 Which writer truncated line 705 was not traced.
+
+---
+
+# 24 · blocker · change.complete / blocked
+
+entry: 24
+kind: blocker
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 2284b5b4-c3a5-4a6d-8e71-8e762ca8fbcb
+source: change.complete step links-and-integration-check
+purpose: record the inventory-changed stop after the archive
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: inventory recomputed from HEAD differs from the saved one: the owner-granted line-705 repair is uncommitted
+task: none
+step: links-and-integration-check
+of: none
+safety: no
+stop: integration stop
+
+## What stopped
+`links-and-integration-check` refused `inventory-changed (stop)` after `archive-change` succeeded. The inventory the step recomputes from HEAD (the committed ledger) finds two false links (ledger lines 816 and 1107, quoted examples that the stray backtick at line 705 turns into links). The saved inventory, taken in `ready-to-archive` after the owner's one-backtick repair, has none. They differ, so the step rewrote nothing.
+
+## What was tried
+Applied the owner's granted repair (one closing backtick appended at line 705 of the ledger, review entry 13, nothing else), as the owner directed at the acceptance stop: "And I want this to be completed directly. Just get it done. Stop. I don't want any more interruptions or problems." Ran `--run --judged`: ready-to-archive, resolve-before-archive and archive-change passed (practice archive passed, pre-integration check passed on tree 82e40e11b, archive at openspec/changes/archive/2026-12-03-retire-conversion-trace, comparison with the practice result passed, specs modified 2). `./osgk link-inventory retire-conversion-trace --archived` verifies 0 links at the archived location. Reran the step once: same refusal. No commit made by hand, as only a route commits governed work.
+
+## Best explanation
+The repair is in the worktree but uncommitted, and the step compares against HEAD. The earlier route commits did not include it because it was made after them. A recompute from HEAD would, if the saved file were dropped, rewrite two non-links.
+
+## What would unblock it
+A commit of the line-705 repair on the branch (the owner granted it; it is recorded in the completion entry's Recovery section), so HEAD matches the saved inventory, then re-enter `change.complete`: `--run --judged` resumes at links-and-integration-check (archive already applied in the worktree; nothing archived is reopened).
+
+## Remaining work
+links-and-integration-check, record-completion and the archived route. The worktree holds the archive move, the two spec updates and the line-705 repair, all uncommitted.
