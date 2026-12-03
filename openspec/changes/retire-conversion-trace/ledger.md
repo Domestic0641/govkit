@@ -990,3 +990,50 @@ The full pre-integration check is change.complete's and was not run here.
 
 ## Verification
 pass: both results observed on the worktree at e1a08e9a6.
+
+---
+
+# 20 · review · review.delivery / pending
+
+entry: 20
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: review.delivery
+route: delivery passed
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: delivery commit 88bc76d2f against baseline aecea35f1
+purpose: bounded in-context delivery recheck of the draft link correction
+authority: Approve (origin entry 1); Yes (entry 14)
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: bounded in-context recheck: only the draft and ledger changed; link guard 0 unresolved; delivery passed
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 16–19
+
+## Coverage and rigor
+Bounded (disposition 16): baseline aecea35f1 (passed in entry 13); only two paths changed since, the plan draft (four quoted lines) and the ledger. No delivered file, requirement or proof changed, so entry 13's conclusions stand. Verification rigor: text-only, reversible.
+reviewed commit: 88bc76d2f354295803f7c4e4e0e8a9b4b86e812d
+baseline: aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f
+
+## Isolation
+In context (a correction round, rule review.isolation). This session executed the correction under review, so this review is not independent; the delivered work itself was reviewed independently in entry 13.
+
+## Lines
+
+### review-delivery · tasks and specs
+of: entry 19
+- **Result**: pass at 88bc76d2f, against tasks.md and both deltas: all 5 tasks ticked and frozen, no delivered file changed since aecea35f1.
+
+### documents-match-plan · the draft
+of: entry 17
+- **Result**: pass at 88bc76d2f, against disposition 16: four quoted Before links are code spans; delivered documents unchanged.
+
+### outcome-evidenced · done items
+of: entry 19
+- **Result**: pass at 88bc76d2f, against entry 13 and evidence entry 19: link inventory shows none unresolved (was 4); check-all --changed no failures; acceptance (entry 14) not invalidated; sequence unchanged.
