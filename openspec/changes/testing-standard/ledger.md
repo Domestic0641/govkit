@@ -553,3 +553,117 @@ of: review 7 line 12
 ## Limitations
 
 The design's sentence "In a study of 4,882 agent pull requests in Python" stays as written in the frozen design.
+
+---
+
+# 9 · review · change.write / pending
+
+entry: 9
+kind: review
+record: change-ledger
+change: testing-standard
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: disposition entry 8 and its ten lines; tasks, drafts, evidence/trace.md, design Execution direction at a49da8cc7; Fable second-pass notes
+purpose: Apply the plan corrections routed by disposition entry 8 and check the plan again
+authority: Approve . (origin entry 1); Appprve (disposition entry 8)
+base: 74e243df3e691a4f4ba68abf461ceb096ee2de72
+summary: ten routed lines applied; second wording pass taken; readiness ready; card weight within the proposed limits
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: corrected
+execution-approved: held
+acceptance-invalidated: none
+of: review disposition 8; change › tasks; change › drafts
+
+## Coverage and rigor
+
+Bounded: the corrections are the ten lines of disposition entry 8; protected meaning is unchanged (proposal and design unchanged since 91f4f01f1 except the Execution direction, which this action writes). Focused, as at the first plan: the change edits agent-facing rules. Rechecked: every edited draft, the tasks that apply or prove them, the trace, and the card weight in a trial apply.
+reviewed commit: a49da8cc7e9bee5f948c89e69a73234d8863525a (with this action's uncommitted edits)
+
+## Isolation
+
+None: a self-check of change.write.
+
+## Lines
+
+### review-plan-fidelity · the corrected plan against "A sound plan"
+
+of: change › tasks; change › drafts
+
+- **Step and product**: `review-plan-fidelity`; tasks.md, drafts (rule, hooks, framework-edits, live-check), evidence/trace.md, design Execution direction, after the corrections.
+- **Reference**: proposal and design at 91f4f01f1; spec delta; the intent's done item 1; the list (a)–(e).
+- **Result**: corrected. The second wording pass found that the correction had dropped "not yet proven in a hosted project" from Start 3, which the spec requires; restored. It also found H5's check sentence named only unit tests, leaving the new claim-test finding outside it; now "the tests the delivery adds or changes". One attempt each. Then: `apply-edits` applies all 16 edits in a trial apply, `check-framework.mjs` has no FAIL, card weight 486,265 designed and 662,990 in full (proposed limits 487,000 and 664,000), plan-readiness ready, `openspec validate --strict` valid.
+
+### Incoming · owner feedback on the reviewer and the live check
+
+of: review 7 line 1; disposition 8
+
+- **Result**: applied. Execution direction: the owner's words (first paragraph, written by the start), the confirmed Fable wording, the second pass, no Fable plan review, the live-check bullet with follow-up `2026-12-03-testing-standard-live-cases`. Task 3.1 runs both cases.
+
+### Incoming · independence of claim tests
+
+of: review 7 line 3; disposition 8
+
+- **Result**: applied. Start 3: "After its task, a claim test changes only through a plan correction"; the Source parenthesis names human-written tests and that claim tests approximate them; H5 lists an edited claim test as a finding; trace row Start 3 updated.
+
+### Incoming · proof of the intent's measures
+
+of: review 7 line 5; disposition 8
+
+- **Result**: applied as new task 2.3 (`evidence/measures.md`: dagster-etl's rule mapped to levels; the seven Start practices checked for no new tooling); task 4.2 depends on it.
+
+### Incoming · live check of the review hooks
+
+of: review 7 line 6; disposition 8
+
+- **Result**: applied: case b in task 3.1.
+
+### Incoming · live-check sample material
+
+of: review 7 line 7; disposition 8
+
+- **Result**: applied: `drafts/live-check/` (README with each case's expected points; case a proposal and design; case b design and tasks), copied to `evidence/live-check/` by task 3.1.
+
+### Incoming · a source for each practice
+
+of: review 7 line 8; disposition 8
+
+- **Result**: applied: a tag on each of the 16 practices besides Start 3, which keeps its Source parenthesis; one sentence in "Choosing a level" explains the tags; tags follow the trace's source and last columns; Kit source and Edit 8 name the archive. Card weight re-measured (above).
+
+### Incoming · why the claim tests are medium
+
+of: review 7 line 9; disposition 8
+
+- **Result**: applied in the Tests section.
+
+### Incoming · the Execution direction quotes
+
+of: review 7 line 10; disposition 8
+
+- **Result**: applied (see the owner-feedback line).
+
+### Incoming · a research figure in the trace
+
+of: review 7 line 11; disposition 8
+
+- **Result**: applied: trace row Growing 3 now reads 64.8% of the 4,350 agent Python PRs, among 4,882 agent PRs.
+
+### Incoming · live-check recovery terms
+
+of: review 7 line 12; disposition 8
+
+- **Result**: applied in task 3.1: one rerun after a harness failure with no output, within the same $5, then stop and report.
+
+### meaning-still-holds · the approved meaning after the corrections
+
+of: change › proposal and design at 91f4f01f1
+
+- **Result**: pass at a49da8cc7, against the proposal and design: every correction realizes approved text (design Risks, spec delta, the owner's live-check direction); no practice, level, owner decision or block changed.
+
+## Limitations
+
+The live check's expected points are judged by reading, not scored. Fable's points 2, 3 and 6 were left with reasons in `evidence/final-wording.md`. The card weight was measured in a trial apply; task 2.1 measures it again.

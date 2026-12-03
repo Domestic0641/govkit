@@ -163,18 +163,21 @@ The plan names this change's tests. Expected:
 
 ## Execution direction
 
-Owner's words: "Approve ." (this change's origin entry), approving the proposal as presented, including the models below. The owner earlier directed, in this planner session, that Fable 5.2 medium writes and edits the standard's final wording, with its judgment kept to the minimum.
+The owner (change ledger entry 8): "Fable shoukd be the reviewer ." then "Yes, we can do a live check and I wonder can we use the change decision point tests apparatus for that?" then "Appprve" (to: no Fable plan review, the second Fable wording pass on changed sentences, plain-session live check of two cases at Sonnet 5.5 medium within $5, a follow-up for decision-point-tests, and the paraphrase of the Fable direction as the owner's words). This session, 2026-12-03.
+
+Owner's words: "Approve ." (this change's origin entry), approving the proposal as presented, including the models below. The owner earlier directed, in this planner session, that Fable 5.2 medium writes and edits the standard's final wording, with its judgment kept to the minimum. The owner confirmed this wording as theirs ("Appprve", change ledger entry 8).
 
 Orchestration:
 
 - **Planning** (change.write): Opus 5.5, in this planner session.
-- **Final wording:** one fresh session on `claude-bridge/claude-fable-5-2` with medium thinking, run once at the end of change.write. At most one more pass is allowed, only if the plan review changes the wording.
+- **Final wording:** one fresh session on `claude-bridge/claude-fable-5-2` with medium thinking, run once at the end of change.write. At most one more pass is allowed, only if the plan review changes the wording. The plan review changed it (change ledger entry 8), so a second pass runs on the new and changed sentences only.
   - It receives the planner's draft, a brief of principles, and the list of touched rules, card lines and spec passages, all read-only.
   - It returns the final wording and any overlaps or conflicts it finds. It makes no design decisions.
   - No other Fable use without the owner's approval.
-- **Plan review:** isolated, Opus 5.5 medium.
+- **Plan review:** isolated, Opus 5.5 medium; the correction is reviewed in context. No Fable plan review.
 - **Execution:** Sonnet 5.5 medium.
 - **Delivery review:** Opus 5.5 medium.
+- **Live check** (task 3.1): two plain sessions started with `osgk session start`, one run each, on Sonnet 5.5 medium, within $5 in total: a planner writing a Tests section and a reviewer checking one. Not decision-point-tests' runner; follow-up `2026-12-03-testing-standard-live-cases` offers the two cases to that change. The owner's yes to run it is asked with the approval of the exact text, before execution.
 
 Executor pair: claude-bridge/claude-sonnet-5-5 medium
 Review pair: claude-bridge/claude-opus-5-5 medium

@@ -45,3 +45,16 @@ wording and decided each point below. Numbers are the session's own.
 - 32, 33. The build regenerated the trace rows; card weight re-measured in the
   trial: designed 486,158 (limit 487,000), in full 662,883 (limit 664,000).
 - Decisions 2, 3, 5, 8, 9, 11, 12: kept as drafted.
+
+## Second pass (after the plan review, change ledger entries 7 and 8)
+
+Fable 5.2 medium (session ee6a6f19-bdee-4e0d-9e7f-96346f9c2612) reworded only the sentences the plan review changed: the tag sentence in "Choosing a level", the new Start 3 sentence, Start 3's Source parenthesis, the Kit source's trace sentence and the H5 findings. All five were taken. It raised six points; the planner settled them:
+
+1. Start 3 no longer said "not yet proven in a hosted project", which the spec requires: restored at the end of the Source parenthesis.
+2. Start 3's Source covers the claim-test part only; the bug-fix test and the executor's unit tests have their sources in `evidence/trace.md`. Left: the parenthesis names the practice the research qualifies, and the trace gives the rest.
+3. Start 4's `(dagster-etl)` tag although dagster-etl kept the section in the design: left, since the practice (naming the tests in planning) is what dagster-etl proved; the trace row records the move.
+4. H5's check sentence named unit tests only: now "the tests the delivery adds or changes", so the claim-test finding is in scope.
+5. The new Start 3 sentence moved to follow the claim-test sentence.
+6. The archive path names the folder only: left, since the dated folder name is not known before the archive.
+
+Its broader wording ("After its task, a claim test changes only through a plan correction") was kept: it matches the design's Risks and H5.
