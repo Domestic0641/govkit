@@ -396,3 +396,160 @@ of: change › tasks at 4b2556402 (task 3.1); design Effect envelope
 
 ## Limitations
 The isolated reviewer had no shell: it did not verify the card-weight figures, the trial apply or dagster-etl's sources. The proposal and design were verified unchanged here; the trial figures are the planner's own. The isolated report was used as input to an in-context review, so these lines are not an independent review.
+
+---
+
+# 8 · review disposition · review.dispose / pending
+
+entry: 8
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: correct plan
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 7 lines 1, 3-12; design, tasks, drafts, evidence/trace.md at a67255946; research reports 3, 12, 13
+purpose: Dispose of the plan review's findings and the owner's feedback before the plan is corrected
+authority: the Owner direction section of this entry
+base: af99a2013951f2ed35a5fd20c36deadd97527ec7
+summary: Ten lines accepted for a plan correction, host-lock line rejected to a follow-up; reach plan, fidelity, bounded
+of: review 7 lines 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Owner feedback on the reviewer and the live check
+
+of: review 7 line 1
+
+- **Source**: the owner's messages "Fable shoukd be the reviewer .", "Yes, we can do a live check and I wonder can we use the change decision point tests apparatus for that?" and "Appprve" (to the planner's recommendation).
+- **Assessment**: Three requests: no Fable plan review, with the already allowed second Fable wording pass on the changed sentences; a review-hook case added to the live check, in plain sessions, two cases, one run each, Sonnet 5.5 medium, $5 total; the paraphrase of the earlier Fable direction confirmed as the owner's words. All fit the design's Execution direction (models, at most one further Fable pass) and the approved live-check envelope; the cap and count are owner-set.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: Execution direction quotes the three messages and records the reviewer, the second pass and the live-check terms; task 3.1 runs both cases; the decision-point-tests follow-up is noted (2026-12-03-testing-standard-live-cases, open, owner's words "Appprve").
+- **Affected surfaces and authority**: design.md Execution direction; tasks.md task 3.1. Authority: origin approval "Approve ." and the owner's "Appprve".
+- **Sequence impact**: none.
+
+### Independence of claim tests
+
+of: review 7 line 3
+
+- **Source**: review.planning, research-settled.
+- **Assessment**: Verified: design Risks says a claim test changes only through a plan correction; neither the rule draft nor the hooks carry it. Research reports 12 and 13 measured human-written tests; the Start 3 Source sentence says "tests they did not write". The remedy realizes approved design text.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: Start 3 adds that a later task changes a claim test only through a plan correction; the review.delivery hook (H5) treats an unplanned claim-test edit as a finding; the Source sentence says the research measured human-written tests and this practice approximates them.
+- **Affected surfaces and authority**: drafts/rule-draft.md Start 3; drafts/hooks-draft.md H5; drafts/framework-edits.md Edits 1 and 5; evidence/trace.md row Start 3. Authority: the approval at 91f4f01f1.
+- **Sequence impact**: none.
+
+### Host test lock
+
+of: review 7 line 4
+
+- **Source**: review.planning, solution-follows.
+- **Assessment**: Verified that no practice names a host lock. Decision 1's approved practice list has none and decision 6 keeps the lock in this repository's guide; adding one changes approved meaning, and nothing this change delivers fails without it.
+- **Disposition**: rejected for this change: a separate improvement to the standard. Noted as follow-up 2026-12-03-host-lock-practice for idea coding-and-testing-standards (unconfirmed; the owner is asked at the next stop).
+- **Class and reach**: none.
+- **Affected surfaces and authority**: none in this change.
+- **Sequence impact**: none.
+
+### Proof of the intent's measures
+
+of: review 7 line 5
+
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified: design measure (d) needs that a small project meets Start with no tooling and that dagster-etl maps onto Large; trace.md maps rule practices to sources, not dagster-etl practices to levels; no task produces either.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: a new task maps each practice of dagster-etl's testing rule to a rule practice and level, or names it left out with a reason, and checks each Start practice needs no new tooling, recorded in evidence; task 4.2 depends on it.
+- **Affected surfaces and authority**: tasks.md. Authority: the approval at 91f4f01f1.
+- **Sequence impact**: none.
+
+### Live check of the review hooks
+
+of: review 7 line 6
+
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified: the hooks' only planned proof is presence of text. Same remedy as line 1.
+- **Disposition**: accepted, realized by line 1's review-hook case.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: tasks.md task 3.1; design Execution direction. Authority: the owner's "Appprve".
+- **Sequence impact**: none.
+
+### Live-check sample material
+
+of: review 7 line 7
+
+- **Source**: review.planning, done-items-reached.
+- **Assessment**: Verified: task 3.1 names `evidence/live-check/` material no task supplies, so the executor would invent what the expected result depends on.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: draft the sample change and the sample plan (missing a claim test) in the change folder now, with each case's expected result.
+- **Affected surfaces and authority**: change folder (`drafts/live-check/`); tasks.md task 3.1. Authority: the approval at 91f4f01f1.
+- **Sequence impact**: none.
+
+### A source for each practice
+
+of: review 7 line 8
+
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified: the spec delta requires each practice to name its source; only Start 3 does, and Kit source names a path that moves at archive. The earlier decision to leave sources out for size narrowed approved meaning.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: a short source tag on each practice (dagster-etl, research or both, from trace.md); Kit source names the archived change's `evidence/trace.md`; card weight re-measured and any raise shown to the owner with the text.
+- **Affected surfaces and authority**: drafts/rule-draft.md; drafts/framework-edits.md Edits 1, 8 and 10 if affected; evidence/final-wording.md. Authority: the approval at 91f4f01f1; a card-weight raise remains the owner's.
+- **Sequence impact**: none.
+
+### Why the claim tests are medium
+
+of: review 7 line 9
+
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified: the Tests section sizes them medium without a reason; readiness reads the change through the OpenSpec CLI and git, so no in-process test reaches the refusal.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: tasks.md Tests section. Authority: the approval at 91f4f01f1.
+- **Sequence impact**: none.
+
+### The Execution direction quotes
+
+of: review 7 line 10
+
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Accepted for the Execution direction, which must quote the owner's confirmation and new direction. Not a finding for entries 3 and 5, whose authority line record-header writes and whose optional Owner direction section means none.
+- **Disposition**: narrowed: the Execution direction only.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: design.md Execution direction. Authority: the owner's "Appprve".
+- **Sequence impact**: none.
+
+### A research figure in the trace
+
+of: review 7 line 11
+
+- **Source**: review.planning, plan-faithful.
+- **Assessment**: Verified: research report 13 gives 4,882 PRs (532 Java, 4,350 Python), the 64.8% applying to the Python PRs; trace.md row Growing 3 misstates it. The frozen design sentence stays and is recorded as a limitation.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write.
+- **Affected surfaces and authority**: evidence/trace.md row Growing 3. Authority: the approval at 91f4f01f1.
+- **Sequence impact**: none.
+
+### Live-check recovery terms
+
+of: review 7 line 12
+
+- **Source**: review.planning, envelope-and-sequence.
+- **Assessment**: Verified: task 3.1 has no retry term. The extra edited files and the sequence wording are not findings, as the line states.
+- **Disposition**: accepted for the recovery term.
+- **Class and reach**: fidelity; plan; change.write. Realization: one rerun of a case after a harness failure that produced no output, inside the same $5 total, then stop and report.
+- **Affected surfaces and authority**: tasks.md task 3.1. Authority: the owner's "Appprve" (cap and count).
+- **Sequence impact**: none.
+
+## Owner direction
+
+"Fable shoukd be the reviewer ." then "Yes, we can do a live check and I wonder can we use the change decision point tests apparatus for that?" then "Appprve" (to: no Fable plan review, the second Fable wording pass on changed sentences, plain-session live check of two cases at Sonnet 5.5 medium within $5, a follow-up for decision-point-tests, and the paraphrase of the Fable direction as the owner's words). This session, 2026-12-03.
+
+## Route
+
+`correct plan` to change.write: every accepted line reaches the plan, and none changes protected meaning. Coverage bounded; the corrected plan returns to review.planning in context. No execution is live. No other open lines wait on this change. The host-lock follow-up is unconfirmed and is asked at the next owner stop.
+
+## Limitations
+
+The design's sentence "In a study of 4,882 agent pull requests in Python" stays as written in the frozen design.
