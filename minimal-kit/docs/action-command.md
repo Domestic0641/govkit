@@ -108,3 +108,42 @@ review maps each changed file to a task from the files the tasks name.
    its code. Before the build, every refusal and guard of the old command
    is listed with the failure it answers (`audit/action-guards.md`), and
    each is carried, moved to a later part or left.
+
+## What is carried from the old command
+
+From `audit/action-guards.md` (370 rows: 54 generic, 316 tied to an old
+action, the idea and change targets, the `ideas` branch, OpenSpec or the
+session layer).
+
+**Carried into this part**
+
+| Guard | The failure it answers |
+|---|---|
+| Output that is piped to another program or sent to a file is refused (`output-check.mjs`, reused as it is) | a card or a route's output cut short by `head` or a redirect, so the session acted on half of it |
+| One-line refusals in the form `code (class): what happened and how to fix it. Nothing was committed.`, with the classes `retry-safe`, `stop`, `owner-action`, `blocked` | refusals that gave no way forward |
+| Unknown action, unknown route, not a git checkout, unknown option with a did-you-mean (`suggest.mjs`, reused) | typos silently ignored |
+| Everything is checked before anything is written | half-written state after a refusal |
+| A draft that does not parse, or whose body holds a second entry header (a missing `---`), is refused | two entries committed as one (found in a live run) |
+| An entry that names another action or target than the route's is refused | an entry written for other work committed here |
+| `route: pending` is filled only in the entries new in this commit | old entries rewritten |
+| Every route commit carries trailers, and the output lists each commit made, read back from git | reports that differed from what git held |
+| A review action commits nothing but its ledger entry; a dirty worktree refuses its route | a reviewer changing what it reviews |
+| A commit in the change's worktree names its paths; on failure the files are put back and unstaged | a failed commit leaving the worktree changed |
+| A whole-file record (the capability) is refused when it changed on the branch since `start` | overwriting another session's approval |
+| A conflict on the records branch is reported as retry-safe, after the command has retried the append itself | lost entries |
+| A plan's actions run in the change's worktree; a capability's in the primary checkout | commits landing on the wrong branch |
+| Text put into a card's slot is inserted literally | `$` sequences in project text read as replace patterns |
+
+**Moved to a later part**
+
+| Guard | Part |
+|---|---|
+| The owner really answered after the question (the session's own record) | 7f |
+| Session label, one planner per target, the lock, hand-off, card delivery in parts | 7f |
+| A trial merge of the default branch into the delivery before `delivered` | 7g |
+| Files changed outside what the tasks name, at `delivered` | 7e |
+| The plan has not moved since its review; the delivery has not moved since its review | 7e and 7g |
+
+**Not carried:** everything tied to ideas, sequences, research units,
+OpenSpec, task ticks, the disposer and its rounds (the round limit is in the
+findings rule; counting rounds by command is not built).
