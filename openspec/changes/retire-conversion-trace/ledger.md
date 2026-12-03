@@ -121,3 +121,79 @@ of: change › tasks v1
 ## Limitations
 - `check-execute` (about 60 s) and the full `--changed` run were not run in the scratch copy. Their edits are line removals checked by reading the diff.
 - The line numbers cited in task 1.1 are those at e214ba479. An overlapping change that merges first may move them, and task 2.2 stops on any edit that no longer applies.
+
+---
+
+# 3 · review · review.planning / pending
+
+entry: 3
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: review.planning
+route: findings
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: the planning chain at plan commit 38499667b: intent v3, research, proposal and design at 6bb5013cc, the distribution-boundary delta, tasks.md and drafts/framework-edits.md
+purpose: the independent review of the plan before execution
+authority: Approve (the owner's approval of the meaning, change.propose, entry 1)
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: isolated Focused plan review: three open lines reach the meaning (model defaults not reconfirmed, a governance-framework spec delta missing, a test file outside the envelope)
+subject: proposal and design; specs and tasks
+coverage: new
+rigor: Focused
+result: open
+execution-approved: yes
+acceptance-invalidated: none
+of: change › tasks v1; change › specs v1; change › drafts v1; entries 1–2
+
+## Coverage and rigor
+Focused, coverage new. New: this is the plan's first review, and no review disposition entry sets a baseline. Focused: the change removes two kit folders (about 1.5 MB), one tool, its checks and tests, and makes 91 scripted edits to framework.md and small edits to five documents and one spec. It touches the kit's check runner and the install-list contract, so a slip could break the full check run or the payload boundary. It changes no runtime behaviour, git can restore everything it removes, and each claim is directly provable by the check run and searches. The design compared the credible alternatives (keep the system, or archive it in place). That warrants more than Verification but no Deep challenge of the premise, which the owner settled at the approval of the meaning.
+reviewed commit: 38499667bf6935bd630967d19ad5ec47e778c389
+baseline: 38499667bf6935bd630967d19ad5ec47e778c389
+
+## Isolation
+The review steps ran isolated in review.worker (rule review.isolation: the first plan review of a change at Focused rigor).
+dispatch reasons: the first plan review of the change, at rigor Focused
+selection source: role plan-reviewer, tier default
+selected and requested pair: claude-bridge/claude-opus-5-5 medium
+reported pair: pi-reviewer/claude-bridge/claude-opus-5-5 medium
+validation: format problems: a line names no step: 10. limitations
+Decision: usable. The one format problem is the reviewer's closing limitations line, which is carried below under Limitations. The presiding session executed nothing: no delivery exists yet. The pair came from the kit's role table. The idea's intent names Fable 5.2 low as this idea's review default, which is the subject of the third line below. Containment: read-only by the provider configuration plus the post-check, which found the repository unchanged; not a sandbox.
+
+## Lines
+
+### objective-sound · the objective is sound and unique
+of: idea › intent v3
+- **Result**: pass at 38499667b, against intent v3, idea.summary, active-changes and the aligned proposed ideas (paseo-upgrade and change-follow-ups-committed-late, kept separate by sequence v18 and v19).
+
+### research-settled · the research settles the plan's decisions
+of: idea › research entries 44, 48; idea › sequence v19 item 18
+- **Result**: pass at 38499667b, against research entries 44 and 48 and the item's two open questions (settled by design decisions 4 and 8); no experiment.
+
+### solution-follows · the proposal and design follow from the objective
+of: change › proposal v1; change › design v1
+- **Result**: pass at 38499667b, against intent v3 and sequence v19 item 18. The chain reader shows proposal.md and design.md unchanged since approval commit 6bb5013cc, which closes the reviewer's limitation on that point.
+
+### done-items-reached · done items 2 and 5 reached; done item 6 not
+of: idea › intent v3 done items 2, 5, 6; change › tasks v1; change › design v1
+- **Step and product**: done-items-reached, tasks.md and design.md at 38499667b.
+- **Reference**: intent v3's done items, and the owner's words recorded at intent v3: "for this idea can you say these are the defaults but the planner should propose them and ask for reconfirm them for each change."
+- **Result**: open. Done items 2 and 5 are reached with sound proof on tasks 2.2 and 3.1. Done item 6 (must-have, observed by check: each change's planner proposes the intent's model defaults, and the owner reconfirms them inside the meaning approval) is not. The proposal for this change gave no model pairs. The design's Owner answers hold no reconfirmation, and its Effect envelope says only "at each role's default level". The kit's role table maps review to Opus 5.5 medium, whereas the intent's default for review is Fable 5.2 low; the isolated review just run used Opus 5.5 medium. Sequence item 18 does not carry the line that items 14 to 17 carry, but done item 6 applies to every change of the idea. Confidence: high, confirmed in intent v3 at eabd5cfaf. Smallest remedy: in one meaning correction, the planner proposes the intent's defaults for this change (planning Opus 5.5 medium, review Fable 5.2 low, execution Sonnet 5.5 medium) and records the owner's reconfirmation in the design's Owner answers, with the Effect envelope naming the pairs. Affected surface: design.md Owner answers, Effect envelope and Execution direction pair lines.
+
+### plan-faithful · the specs carry the specification impact
+of: change › specs v1; change › design v1 decision 9
+- **Step and product**: plan-faithful (b), the design's specification impact and the specs folder at 38499667b.
+- **Reference**: the accepted specs at e214ba479.
+- **Result**: open. The design's specification-impact statement is wrong: an accepted spec other than distribution-boundary depends on the trace page this change deletes. In `openspec/specs/governance-framework/spec.md`, line 34, the requirement "The v1 kit stays readable at one tag", scenario "Old source pointer", says "the trace page tells them to read it at `v1-final`". Task 2.1 deletes that page (`.openspec-kit/trace/README.md`). The behaviour itself survives in the kit README's "Before the cutover" note, so only the wording goes stale. Second, at lower confidence: `openspec/specs/test-suite-contract/spec.md`, line 143, says "the sources are in its Kit source and the change's trace"; testing-standard's trace rows are in `trace/table/`, which this change deletes. Confidence: high for governance-framework, medium for test-suite-contract. Smallest remedy: a meaning correction that names governance-framework (and test-suite-contract, if the owner agrees) in the specification impact. Each gets a delta that rewords the stale phrase, plus a design decision, the proposal's Capabilities, and the plan's delta and search scope. Affected surface: design decision 9 and the specification impact, proposal Capabilities, specs folder, tasks 3.1.
+
+### envelope-and-sequence · the envelope covers the tasks' effects
+of: change › design v1 Effect envelope; change › tasks v1 task 1.1
+- **Step and product**: envelope-and-sequence (a) and (c), the Effect envelope and file list against tasks.md at 38499667b; the sequence fit (d) judged after printing rule roadmap.relationship.
+- **Reference**: design.md "Files and state it may change" and Effect envelope; sequence v19 item 18.
+- **Result**: open. Task 1.1 edits `tests/osgk-release-bundle.test.mjs` (line 262, its maintenance-path pattern), but neither the design's file list nor the proposal's Impact names that file, and the envelope allows edits only "inside the paths above". Ledger entry 2 saw the gap and judged it inside decision 2; by criterion (c) an envelope wider than the one the owner confirmed is a meaning change. The sequence fit passes: the result, the scope as approved and the dependency on testing-standard (delivered) hold, and it is one change. The recovery terms are finite ($5–10, stop at 1.5×). Confidence: high. Smallest remedy: add the file to the design's file list and the proposal's Impact in the same meaning correction as the two lines above. Affected surface: design.md file list and envelope, proposal.md Impact.
+
+## Limitations
+- The reviewer had no git and no shell. The presiding session closed its git points: the merge base with origin/main is e214ba479, origin/main has not moved, `git show e214ba479:.openspec-kit/trace/README.md` resolves, and the chain reader shows proposal and design unchanged since 6bb5013cc.
+- Not run by anyone yet: `apply-edits --check`, `check-execute` and the `--changed` run. These are execution proofs.
+- The reviewer did not open `card-weight.md`, `action-schema.md` or `placement-model.md` line by line, and did not verify the run-time estimates against docs/testing.md.
