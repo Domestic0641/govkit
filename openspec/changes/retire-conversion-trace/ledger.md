@@ -887,3 +887,66 @@ of: change › tasks
 ### meaning-still-holds · yes
 of: change › design
 - **Result**: pass at 57bc6a8aa, against the approved meaning (be2effabe).
+
+---
+
+# 18 · review · review.planning / pending
+
+entry: 18
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: review.planning
+route: plan passed
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: plan commit 3d516c7a4; entries 15–17
+purpose: bounded in-context recheck of the draft link correction
+authority: Approve (origin entry 1); Yes (entry 14)
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: bounded in-context recheck: four quoted links now code spans, nothing else changed; execute now
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 16–17
+
+## Coverage and rigor
+Bounded (set by disposition 16): only the draft's four quoted lines changed (diff 57bc6a8aa..3d516c7a4: 4 lines in drafts/framework-edits.md plus ledger). Verification rigor: text-only, reversible, no requirement, task, proof or delivered file changed. Only plan-faithful (drafts) is invalidated; other checks stand from entry 6.
+reviewed commit: 3d516c7a486ea9f93a160505b1d1090bc85711cb
+baseline: 3d516c7a486ea9f93a160505b1d1090bc85711cb
+
+## Isolation
+In context (a bounded correction, rule review.isolation); the planner checking its own plan.
+
+## Lines
+
+### objective-sound · intent
+of: entry 6
+- **Result**: pass at 3d516c7a4, against entry 6 (unchanged).
+
+### research-settled · research
+of: entry 6
+- **Result**: pass at 3d516c7a4, against entry 6 (unchanged).
+
+### solution-follows · proposal and design
+of: entry 6
+- **Result**: pass at 3d516c7a4, against the approval commit be2effabe (unchanged).
+
+### done-items-reached · proofs
+of: entry 6
+- **Result**: pass at 3d516c7a4, against entry 6; no proof changed.
+
+### plan-faithful · drafts
+of: entry 17
+- **Result**: pass at 3d516c7a4, against disposition 16: exactly the four links wrapped in code spans, `openspec validate --strict` passes, readiness trailer ready.
+
+### envelope-and-sequence · effects
+of: entry 6
+- **Result**: pass at 3d516c7a4, against the design's envelope; no new effect.
+
+### execute-now-or-hold · execute now
+of: entry 16
+- **Result**: pass at 3d516c7a4: the fix sits inside the approved meaning ("Approve", entry 1; "Yes", entry 14); execute now, here (no delivered file to change).
