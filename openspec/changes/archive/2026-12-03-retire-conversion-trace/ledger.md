@@ -1194,3 +1194,47 @@ A commit of the line-705 repair on the branch (the owner granted it; it is recor
 
 ## Remaining work
 links-and-integration-check, record-completion and the archived route. The worktree holds the archive move, the two spec updates and the line-705 repair, all uncommitted.
+
+---
+
+# 25 · completion · change.complete / pending
+
+entry: 25
+kind: completion
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: archived
+date: 2026-12-03
+session: 2284b5b4-c3a5-4a6d-8e71-8e762ca8fbcb
+source: the step outputs of change.complete for change retire-conversion-trace
+purpose: Record completion before the archived route's commit
+authority: the owner's yes recorded in acceptance entry 21
+base: 2715878b79b6f719401b13c0b076945b36034319
+summary: change retire-conversion-trace archived at openspec/changes/archive/2026-12-03-retire-conversion-trace; pre-integration check: reused from 82e40e11b81c15eb24757546d1cb3b233e8fc9cd, on the integrated tree ce1a1241bf22dfdd775bef589138492d9720ea79 (only-ledger-differs)
+pending: 1, 2
+
+## Binding and checkpoints
+Repository /home/ubuntu/Dev/openspec-governance-kit; change retire-conversion-trace; branch change/retire-conversion-trace; tip at entry 2715878b79b6f719401b13c0b076945b36034319. Delivery commit accepted: 88bc76d2f354295803f7c4e4e0e8a9b4b86e812d (review.delivery entry 20). Default tip read for the practice archive: e214ba479180d8b25d1205c1968ea75630e35f08; for the last pre-integration check: e214ba479180d8b25d1205c1968ea75630e35f08.
+
+## Practice archive and corrections
+Practice archive: passed at 7d7d6cd6ae0b0224cc8fbedd8fc1b9b42aab709d on the default e214ba479180d8b25d1205c1968ea75630e35f08; archive path openspec/changes/archive/2026-12-03-retire-conversion-trace; spec combination passed. Saved practice result: /home/ubuntu/Dev/openspec-governance-kit/.git/osgk/complete/retire-conversion-trace/practice.json. Corrections: none proved mechanical by the practice archive. One owner-granted record repair (see Recovery).
+
+## Archive
+Archived at openspec/changes/archive/2026-12-03-retire-conversion-trace. Synchronized specs: openspec/specs/distribution-boundary/spec.md, openspec/specs/governance-framework/spec.md, openspec/specs/kit-self-governance/spec.md, openspec/specs/openspec-runtime-integration/spec.md, openspec/specs/repository-test-limits/spec.md, openspec/specs/test-suite-contract/spec.md, openspec/specs/toolkit-installation/spec.md; the comparison with the practice archive's saved digests passed. Links: verified from the archived location (0 repository-local links). Validation: 7 of 7 specs valid.
+
+## Pre-integration check
+Before the archive: pre-integration check: pass on tree 82e40e11b81c15eb24757546d1cb3b233e8fc9cd (default declaration: pass). Integrated tree ce1a1241bf22dfdd775bef589138492d9720ea79 (checked tree ce1a1241bf22dfdd775bef589138492d9720ea79): pre-integration check: reused from 82e40e11b81c15eb24757546d1cb3b233e8fc9cd, on the integrated tree ce1a1241bf22dfdd775bef589138492d9720ea79 (only-ledger-differs). It covers everything that is integrated except this ledger.
+
+## Integration
+Target: refs/remotes/origin/main at e214ba479180d8b25d1205c1968ea75630e35f08; mode: publishing.
+
+## Success measures
+1. Success 1: elapsed time, cost and owner steps per change trend down across changes while review findings and rework do not rise — confirmed: in real use
+   pending: needs several later changes in real use; read when the idea's measurement report exists, at the idea's close.
+2. Success 2: the owner uses v2 to improve v2, and reports the work as easier to follow and approve — confirmed: in real use
+   pending: the owner's report in real use; read at the idea's close.
+(the measures are listed by change.complete; write each result)
+
+## Recovery
+Follows blockers 22 and 24 (disposition entry 23). Earlier run applied: the archive, the two spec updates and the practice archive. At the acceptance stop the owner said: "And I want this to be completed directly. Just get it done. Stop. I don't want any more interruptions or problems." and granted one exact repair: a closing backtick appended at the end of line 705 of the ledger (review entry 13), nothing else. It stopped the link scanner pairing code spans across the file. The planner then directed a direct resume with `--run --judged`. This run completed links-and-integration-check (0 links, 7 of 7 specs valid, checked tree reused only-ledger-differs) and record-completion. The repair is not a review pass and leaves the delivery commit unchanged.
