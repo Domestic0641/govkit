@@ -831,3 +831,59 @@ execution stopped at 2f9fce5d7 (execution-stop at entry 16); stopped units: none
 discarded (the stopped units' own edits): none
 kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
 kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+
+---
+
+# 17 · review · change.write / pending
+
+entry: 17
+kind: review
+record: change-ledger
+change: retire-conversion-trace
+action: change.write
+route: plan written
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: disposition entry 16; drafts/framework-edits.md
+purpose: apply the routed link-guard correction to the plan's draft
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: four quoted links in the framework-edits draft wrapped in code spans; plan otherwise confirmed
+subject: specs and tasks
+coverage: bounded
+rigor: Verification
+result: corrected
+execution-approved: yes
+acceptance-invalidated: none
+of: entry 16
+
+## Coverage and rigor
+Bounded to the one routed line: four quoted "Before" lines in a plan draft whose edits are already applied; no requirement, task, proof or delivered file changes. Verification rigor fits a reversible text-only fix.
+reviewed commit: 57bc6a8aa
+
+## Isolation
+none (self-check).
+
+## Lines
+
+### Incoming item · Blocker 15, routed by disposition 16
+of: entry 15, entry 16
+- **Step and product**: applied at drafts/framework-edits.md lines 579, 604, 671, 689.
+- **Reference**: disposition 16 realization.
+- **Result**: corrected: each link wrapped in a code span (line 604 in a double-backtick span, as it contains backticks); attempts 1.
+
+### plan-documentation · drafts
+of: change › drafts
+- **Result**: pass at 57bc6a8aa, against design decision 4; only quoted Before text changed.
+
+### write-plan · specs and tasks
+of: change › tasks
+- **Result**: pass at 57bc6a8aa, against proposal and design; specs and tasks unchanged, all ticked, `openspec validate --strict` passes.
+
+### review-plan-fidelity · sound plan (a)–(e)
+of: change › tasks
+- **Result**: pass at 57bc6a8aa, against the list "A sound plan".
+
+### meaning-still-holds · yes
+of: change › design
+- **Result**: pass at 57bc6a8aa, against the approved meaning (be2effabe).

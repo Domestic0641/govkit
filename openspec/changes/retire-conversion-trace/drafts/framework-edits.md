@@ -576,7 +576,7 @@ After:
 Before:
 > Archived changes, archived roadmaps, `reference/`, and the "Built by change"
 > notes in `framework.md` still use the old names; they were not rewritten. The
-> [trace page](trace/README.md#reading-old-paths) says the same for the trace's
+> `[trace page](trace/README.md#reading-old-paths)` says the same for the trace's
 > tables and ledgers.
 
 After:
@@ -601,7 +601,7 @@ Before, removed, with nothing in its place:
 ## Edit 80 · `.openspec-kit/README.md`, the file table: the row `trace/` removed (design decision 6)
 
 Before, removed, with nothing in its place:
-> | `trace/` | The trace from every sentence a session reads back to the original kit: one page on how to walk it ([`trace/README.md`](trace/README.md)), the placement tables (`trace/table/`), item M1's table (`trace/m1/`) and the tool's modules (`trace/lib/`). The install does not copy it. |
+> | `trace/` | The trace from every sentence a session reads back to the original kit: one page on how to walk it (`` [`trace/README.md`](trace/README.md) ``), the placement tables (`trace/table/`), item M1's table (`trace/m1/`) and the tool's modules (`trace/lib/`). The install does not copy it. |
 
 ## Edit 81 · `.openspec-kit/README.md`, the file table: the row `bin/trace.mjs` removed (design decision 6)
 
@@ -668,7 +668,7 @@ After:
 ## Edit 88 · `.openspec-kit/docs/placement-model.md`, the trace row sentence dropped (design decision 7)
 
 Before:
->  Every later item that changes such a sentence applies it again and updates the sentence's row ([the trace](../trace/README.md)).
+>  Every later item that changes such a sentence applies it again and updates the sentence's row (`[the trace](../trace/README.md)`).
 
 After:
 >  Every later item that changes such a sentence applies it again.
@@ -686,7 +686,7 @@ Before, removed, with nothing in its place:
 ## Edit 91 · `docs/README.md`, the trace row removed (design decision 7)
 
 Before, removed, with nothing in its place:
-> | Trace a sentence back to the v1 kit | [Trace](../.openspec-kit/trace/README.md) |
+> | Trace a sentence back to the v1 kit | `[Trace](../.openspec-kit/trace/README.md)` |
 
 ## Edit 92 · `.openspec-kit/framework.md`, the testing-standard rule's Kit source names the trace section at the commit (design decision 4)
 
