@@ -1,0 +1,45 @@
+## verification.testing-standard · Testing standard
+
+**Status:**
+draft
+
+**Applies:**
+fetched
+
+**Summary:**
+The testing standard: the rules, limits and records every project with tests keeps, and three adoption levels (Start, Growing, Large) with their entry criteria. Each project sets its own numbers; only the owner raises a limit or changes the level.
+
+**Statement:**
+**What it is for.** Test suites rarely grow slow from one bad decision. They grow slow from many reasonable ones with no number attached, and from tests nobody questions again. This standard gives every project the few habits that stop that drift, and adds more only when a measurement shows the project needs them. It is policy for the people who set and oversee a project's tests, and guidance for the agents who write and run them.
+
+**Policy.** The kit fixes which rules, limits and records exist. Each project measures on a named machine, sets its own numbers and states them in its testing guide, with its level and how its runner meets each practice of that level. Only the owner decides to raise a limit or budget, to move tests between lanes, to delete a quarantined test, or to set or change the project's level; each such decision is recorded in the change that makes it, with the measurement behind it. The project's own runner or checks enforce the standard. The kit itself blocks in two places only: plan readiness refuses a design with no Test obligations section, and the completion step refuses an added test that breaks the declared sizes.
+
+**Choosing a level.** Every project with tests starts at Start. It moves up only when the entry criteria of the next level are met, measured, and the owner records the move. Never adopt a level in case it is needed.
+
+**Start: every project with tests.** These habits cost almost nothing and need no tooling.
+1. Each test proves one claim, at the cheapest level that proves it: a pure function, then in-process, then a subprocess, then a temporary repository, then the real tool. A costlier level needs a stated reason.
+2. Each test has a size by what it touches: small (in-process only), medium (local subprocesses, temporary folders or repositories) or large (network, real services, end to end). Each test is hermetic: it passes from a clean checkout and leaves nothing behind.
+3. A bug fix comes with a test shown failing on the old code. The tests that guard a change's claims are named in the plan and committed in their own task before the code they guard, so the plan, not the step that writes the code, owns the claim. Writing tests first is not required. (Source: research; agents succeed far more often against tests they did not write. Not yet proven in a hosted project.)
+4. Every change's design has a `## Test obligations` section: the tests the change adds or changes with their sizes; the tests expected to be flagged over a limit; how they are selected; the limits and budgets they touch; and the cost review. Or "None", with the reason.
+5. Timeouts catch hangs only: about twice the expected time, with a floor for each size. A test over its budget but under its timeout is reported, never failed.
+6. A flaky test (one that passes and fails on the same code) is fixed, or quarantined with a follow-up that names it. It is never rerun until it passes. It is deleted only with the owner's approval.
+7. The project writes down a time target for its everyday test run.
+
+**Growing.** Enter when any of these holds: the everyday run is over its time target; several agents or projects share one host; a release depends on test results. Why: past this point one run becomes several per change, and on a shared host each one slows the others.
+1. Each test also has a time class, separate from its size: short, moderate or long. Long tests run only in a scheduled slow lane that keeps a record of each run (the commit, pass or fail, the duration, the machine, the known failures). Agents never run the slow lane; a failed run becomes a follow-up.
+2. Tests by category: the project says what each kind of changed path must prove and which tests cover it. A changed path no category maps runs its whole category. Selection is relied on only after it is proven on a sample of real changes to run a test for every changed path.
+3. Review shows the changed lines that no test runs. It is a signal for the reviewer, never a gate, and never a whole-project coverage target.
+4. Limits only go down. Raising a limit or budget needs the owner's decision and a measurement. Moving tests between lanes checks every limit they fall under, the time limits of scheduled runs included.
+5. Every run prints its lane time, and the project watches it as a trend.
+6. Delivery review records a cost review of the slow tests the change added or flagged: what each costs and why no cheaper test proves its claim.
+
+**Large.** Enter when lane time or selection keeps slipping despite Growing, or when timings vary too much between hosts to judge. Why: at this size wall time on one host is too noisy to judge, and a check that tightens catches changes already under way.
+1. Suites have budgets in processor seconds. A budget blocks only for a suite the change selects, and only once its measured noise is under half its headroom; until then it only reports. Time spent waiting for a shared lock never counts.
+2. Lane timings are judged on a named reference machine.
+3. The runner enforces sizes mechanically.
+4. A check that tightens states its effect and gives changes already under way a grace period.
+
+**Left out.** No whole-project coverage target, no required test-first method, no test-shape ratio, no mutation testing. The standard ships no tooling.
+
+**Kit source:**
+Change `testing-standard` (sequence item 1 of idea coding-and-testing-standards), design decisions 1 to 3. Built from dagster-etl's testing rules and evidence (`.agents/rules/testing.md`; `roadmaps/test-suite-standards/evidence.md` E1 to E7; kit improvements K1, K5 and K8) and the idea's research reports (units general-practice, dagster-etl-history, agentic-frameworks-deep; round 2 synthesis). The trace table in the change's `evidence/trace.md` names the source of each practice. Replaces the test-suite contract that this repository's `docs/testing.md` held, and the original kit's `standards/testing-and-evidence.md` section "Declare a test-suite contract" (tag `v1-final`).
