@@ -37,7 +37,12 @@ these words and recorded unchanged.
 - **Research relied on:** <research entry numbers, each with the one thing
   it settled>
 
-## Tests
+## Tasks
+
+Written after the approval: the tests, the documentation, then the tasks.
+Each task traces to a line of the meaning.
+
+### Tests
 
 Always filled, so that the plan shows tests were considered.
 
@@ -46,7 +51,7 @@ Always filled, so that the plan shows tests were considered.
   risk that could break it> · <why this is the cheapest test that shows
   it> · <the task that writes it>
 
-## Documentation
+### Documentation
 
 Always filled, so that the plan shows documentation was considered. Only
 two things are documented: the policy or context that shaped or constrained
@@ -57,10 +62,6 @@ code.
 - or, for each document added or changed: <the file> · <its reader> ·
   <which of the two it is> · <the task that applies it>, followed by the
   wording, drafted here in full
-
-## Tasks
-
-Written after the approval. Each task traces to a line of the meaning.
 
 ### <n>. <task>
 

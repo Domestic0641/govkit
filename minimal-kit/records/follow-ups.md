@@ -4,6 +4,8 @@ One file per follow-up, on the records branch. The command writes the
 header and lists follow-ups by printing each one's `summary` line. Only the
 `status` line and the `note` line change after the file is written.
 
+## Entry kind: follow-up
+
 ```
 <header, as `header.md`; `summary` is the follow-up in one line>
 for: <capability | new capability>
