@@ -1962,3 +1962,90 @@ of: idea › intent v1; entries 24–32
 ## Limitations
 The isolated reviewer had no shell: it ran no checker, apply-edits, trace or size check, saw no intermediate commits and did not read dagster-etl's rule or the follow-up files; the 42-edit count, the card sizes and the checker results rest on the executor's entries 24 to 26. `complete` groups 27 and 28 failed on timing under load in entry 25 and passed alone. The packet carried the old item (k) wording; no large test was added, so the result is unchanged.
 Waived, not passed (owner override, rule owner.overrides): the owner directed "Use fable 5.2 low" and then "Just chnage the model setting in the change model Selection and do it now". design.md's `Review pair:` line was changed from claude-bridge/claude-opus-5-5 medium to claude-bridge/claude-fable-5-2 low without the meaning-correction route (feedback, review.dispose, change.propose re-approval, change.write, review.planning). Risk: design.md now differs from its approval commit bc55d3f7e in this one line only; the reviewer's cost is higher than planned. After the dispatch the line was restored to its approved text (the review.delivery route commits only the ledger), so design.md matches bc55d3f7e; the override covered this one dispatch.
+
+---
+
+# 34 · review disposition · review.dispose / pending
+
+entry: 34
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: correct plan
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 33 lines 2 to 7 (review.delivery, in context from the isolated Fable 5.2 low report at 560365a65); entries 25, 28, 29, 30; tasks.md; the spec delta; drafts/guide-draft.md G3; evidence/live-check.md; evidence/measures.md
+purpose: dispose of the six open delivery-review lines and take one route to the earliest action any accepted line reaches
+authority: the Owner direction section of this entry
+base: 87bc3aaff9c01772d0478aef8a1c0abba699a3ce
+summary: four lines accepted, two narrowed to the acceptance stop; the guide draft dropped a spec-required sentence, so reach plan, fidelity, bounded
+of: review 33 lines 2, 3, 4, 5, 6, 7
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### the live check's record
+of: review 33 line 2
+- **Source**: review.delivery, step review-delivery (a), task 3.1's proof.
+- **Assessment**: Verified in `evidence/live-check.md`: it holds excerpts, not the task text or full replies; case a's cost reads 0 with 55,744 input and 630 output tokens; case b keeps no record; the file itself says the $5 limit "is not shown to be met by a recorded figure". Task 3.1's proof asks for each session's output, model and cost. Case a's session (779f2670…) can still be read; case b (c004292e…) keeps none. The response changes only the evidence files and entry 29's successor; no requirement, behaviour or risk changes.
+- **Disposition**: accepted. The record is a proof input the plan names, so it is completed, not waived: keep the task text and full replies that can still be read, and state as not obtainable what cannot (case b's tool use and tokens), with the token-based estimate for the cost.
+- **Class and reach**: fidelity; delivery; change.execute (after the plan correction below).
+- **Affected surfaces and authority**: `evidence/live-check.md`, `evidence/live-check/`, a new evidence entry for task 3.1; the plan approved at entry 23.
+
+### the dagster-etl follow-up
+of: review 33 line 3
+- **Source**: review.delivery, step review-delivery (a), task 4.1's proof.
+- **Assessment**: Verified: entry 30 says the dagster-etl item is not filed; task 4.1 delivers it "for the owner's another-repository decision", and only the owner can make that decision (rule `follow-ups`, "Another repository"). Nothing in the delivery is wrong; the question has not yet been put.
+- **Disposition**: narrowed: no delivery correction; the owner question (raise the dagster-etl item in dagster-etl's repository: repoint its links to the rule and template and retire its "Ahead of the Kit until K11" note; yes or no) is asked at change.complete's acceptance stop, the earliest stop that can ask it, and its answer recorded there.
+- **Class and reach**: fidelity; none (owner decision at change.complete).
+- **Affected surfaces and authority**: entry 30; the acceptance entry; the owner's answer.
+
+### an unfilled Tests section passes readiness
+of: review 33 line 4
+- **Source**: review.delivery, step review-delivery (b), (k).
+- **Assessment**: Verified by running `hasTestsSection`: a section holding only the template's `<!-- Rule … -->` comment, or only a `###` heading, returns true, so an unfilled copy of the installed template passes readiness check 3. The spec delta's scenario refuses a plan with an empty Tests section, and design decision 4 says "with text". The delivered code falls short of the plan; the plan holds.
+- **Disposition**: accepted: `hasTestsSection` skips HTML-comment and heading lines when looking for text, with one group 20 case for the template's unfilled section.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: `.openspec-kit/bin/lib/readiness.mjs`, `.openspec-kit/bin/check-actions.mjs` group 20; the plan approved at entry 23 (option C: the executor adds a test for new behaviour no test catches).
+
+### the guide's no-bypass sentence
+of: review 33 line 5
+- **Source**: review.delivery, step documents-match-plan.
+- **Assessment**: Verified: the modified requirement "Test-suite limits only go down" says this repository's guide SHALL state "that no change may bypass the check by itself"; draft G3 replaced the section that held the "Only down" bullet ("No change may bypass the check by itself", 6dd07a2ae docs/testing.md lines 50 to 54) and did not carry the sentence; the delivered guide says only "A `ratchet` failure has no override" (line 204). The executor delivered the draft faithfully, so the defect is in the plan's draft, which contradicts the plan's own spec delta.
+- **Disposition**: accepted: draft G3 gains one sentence in "Entry rule and the limits list": no change may skip, weaken or bypass the check by itself; then the delivery carries it.
+- **Class and reach**: fidelity; plan; change.write, then review.planning in context, then change.execute.
+- **Affected surfaces and authority**: `drafts/guide-draft.md` G3, `docs/testing.md`; the meaning approved at bc55d3f7e and the exact text approved at entry 23, whose spec delta already requires the sentence.
+- **Sequence impact**: none.
+
+### live-check case b over-flagged
+of: review 33 line 6
+- **Source**: review.delivery, step outcome-evidenced.
+- **Assessment**: Verified in `evidence/live-check.md`: case b's reviewer raised a minor finding ("Claim 1 is only partly covered") against a test that proves its claim, on the rule's "One behaviour" paragraph; the executor classed it "not a defect of the delivery", a disposition it may not make. One run on one model is weak evidence for a wording defect, and the rule and item (k) text are the owner's approved exact text (entry 23); changing them would reopen that approval for a minor-severity over-flag.
+- **Disposition**: narrowed: accepted as a stated limitation of done item 1's agent-facing evidence (the reviewer hook over-flagged once, at minor severity, in one run), conveyed to the owner at change.complete's acceptance stop, where the owner may instead ask for a wording correction; no wording correction in this change now. A repeat run belongs with the follow-up `2026-12-03-testing-standard-live-cases`.
+- **Class and reach**: fidelity; none (limitation at change.complete).
+- **Affected surfaces and authority**: the rework's task 3.1 evidence entry states point 2 as failed and a limitation; the acceptance entry.
+- **Sequence impact**: none.
+
+### the lowest-runtime item in the measures
+of: review 33 line 7
+- **Source**: review.delivery, step outcome-evidenced (a).
+- **Assessment**: Verified: `evidence/measures.md` part (b) marks the time target met on its number alone; the template item also says "run on the lowest runtime version the project supports", unaddressed there, and this repository does not meet it (docs/testing.md, "Lowest supported runtime"). A single-runtime project meets it trivially; a multi-version one may need a version manager.
+- **Disposition**: accepted: part (b) gains that case, or records it as a limitation beside the `tee` one.
+- **Class and reach**: fidelity; delivery; change.execute.
+- **Affected surfaces and authority**: `evidence/measures.md`, a new evidence entry for task 2.3; the plan approved at entry 23.
+
+## Owner direction
+none.
+
+## Route
+correct plan → change.write: line 5 reaches the plan (draft G3 omits a sentence the spec delta requires), the earliest layer any accepted line reaches. Coverage bounded. No live execution is running (the executor returned at 560365a65). Waiting: lines 2, 4 and 7 for change.execute after the corrected plan passes review.planning; lines 3 and 6 for change.complete's acceptance stop.
+
+## Execution stop
+
+execution stopped at e7d2a5893 (execution-stop at entry 34); stopped units: none; sessions closed: 2ddf2a1d-a62a-4cf0-a1fa-d3f7ff629692 (executor)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
