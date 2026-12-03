@@ -705,3 +705,83 @@ of: entries 7–12; change › tasks v2
 - **Result**: pass at aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, against Checked against intent v3 (done items 2 and 5), evidence entries 9, 10 and 12, the design's goals and non-goals, and sequence item 18. - **Done item 5:** the evidence for task 2.2 shows the framework.md diff holds only the removed "Original and placement" lines and pointer lines rewritten to name `…
 
 ## Limitations
+
+---
+
+# 14 · acceptance · change.complete / pending
+
+entry: 14
+kind: acceptance
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: delivery review entry 13 and its evidence entries
+purpose: owner acceptance and completion approval
+authority: Yes
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: accepted: done 2 (this change's share), 5 and 6 on the evidence; 1, 3, 4, 7, 8 not applicable; completion approved
+of: review 13; evidence 7, 12, 2
+approved: yes
+realized: not asked
+local-only-grant: not asked
+pre-integration-check: not waived
+
+## Accepted
+- Done 1: not applicable; the measurement report is another sequence item.
+- Done 2: accepted on the evidence (entries 7–12, review entry 13) for this change's share: a kit edit no longer keeps a trace row, a reference copy or a trace check. The cross-change time and cost comparison is the idea's measure, not settled here.
+- Done 3: not applicable; delivered by other sequence items.
+- Done 4: not applicable; delivered by other sequence items.
+- Done 5: accepted on the evidence (task 2.2 and 3.1 evidence, review entry 13): framework.md changes only the "Original and placement" paragraphs and pointers naming `e214ba479`; the full `--changed` run passed.
+- Done 6: accepted: the design's Execution direction records the owner's model choices (Executor pair Sonnet 5.5 medium, Review pair Opus 5.5 low).
+- Done 7: not applicable; delivered by other sequence items.
+- Done 8: not applicable; delivered by other sequence items.
+
+## Delivery commit
+aecea35f1b7c5ce014cc6ba8d84ff3a802d7814f, review entry 13
+
+## Approval
+"Yes". It covers the archive, the one commit, integration into the default branch, and publication and cleanup under the installed policy (balanced), and the closing of the executor session cb286564 and, once cleanup has reported, this planner session 07331fe9, both named in the question.
+
+## Realized
+Not asked: other sequence items remain.
+
+---
+
+# 15 · blocker · change.complete / pending
+
+entry: 15
+kind: blocker
+record: change-ledger
+change: retire-conversion-trace
+action: change.complete
+route: blocked
+date: 2026-12-03
+session: f8ec72f6-b3c3-40a3-b015-ab40a845a213
+source: change.complete step ready-to-archive, link-inventory
+purpose: record the unresolved link targets that stop the archive
+authority: none needed
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: 4 unresolved link targets in the framework-edits draft block ready-to-archive
+task: none
+step: ready-to-archive
+of: none
+safety: no
+stop: none
+
+## What stopped
+`ready-to-archive` failed its link guard: 0 ambiguous, 4 unresolved link targets. All four are in `openspec/changes/retire-conversion-trace/drafts/framework-edits.md`, at lines 579, 604, 671 and 689. Each is a Markdown link inside a quoted "Before" block that records the text of a link to the trace page (`trace/README.md`), which this change deliberately deleted. Every other guard row passed or awaits judgment; the pre-integration check was running in the background and was not read.
+
+## What was tried
+Read the four lines in context and ran `./osgk link-inventory retire-conversion-trace`. Nothing was edited: the rules allow only precomputed link rewrites, and no rewrite exists for a target that no longer exists.
+
+## Best explanation
+The draft quotes the removed old text, links included, as evidence of what each edit removed. After the trace's deletion those quoted links point at nothing, and they would still point at nothing after the archive. They are quotations of removed text, not links the archived change needs to follow.
+
+## What would unblock it
+A decision at `review.dispose`. Recommended: turn the four quoted links into plain code spans (for example `trace/README.md`) in the draft, with no change to the edits' meaning, then run `delivery` review's bounded check on that draft and re-enter `change.complete`. The owner's yes to completion already covers the archive; this correction changes no accepted meaning.
+
+## Remaining work
+Every step of `change.complete` from `ready-to-archive` on, after the correction. Acceptance entry 14 is drafted and uncommitted in the worktree and stands unless the correction invalidates a done item (it should not).
