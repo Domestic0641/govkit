@@ -1096,3 +1096,74 @@ of: change › tasks
 ### meaning-still-holds · the approved meaning
 of: change › proposal and design
 - **Result**: pass: yes; the correction restores the approved meaning and changes none.
+
+---
+
+# 17 · review · review.planning / pending
+
+entry: 17
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.planning
+route: hold
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the chain at plan commit e2a7e62ff; entries 14 to 16
+purpose: Recheck the plan after the task 3.1 correction, and decide execute now or hold
+authority: none needed
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: corrected plan passes at bounded coverage; held for the owner's approval of the exact text and the live check's yes
+subject: specs and tasks
+coverage: bounded
+rigor: Focused
+result: pass
+execution-approved: held
+acceptance-invalidated: none
+of: entries 14–16; change › tasks
+
+## Coverage and rigor
+Bounded (set by disposition entry 15): between the reviewed plan of entry 14 and e2a7e62ff only task 3.1's consent sentence changed (`git diff 4aec34795 e2a7e62ff`: tasks.md one line, ledger entry 16). Only the checks that sentence touches are repeated: plan-faithful (c) and (j), done-items-reached for done item 1's live proof, and envelope-and-sequence. Every other line of entry 14 stands. Focused: the sentence governs model spend by an executor that cannot ask the owner.
+reviewed commit: e2a7e62ffb561733daa1585c6d84448c84a9a9b5
+baseline: e2a7e62ffb561733daa1585c6d84448c84a9a9b5
+
+## Isolation
+In context, by the planner: a correction round (`review.isolation`); the isolated review was entry 7's. The checks below are the planner checking its own plan.
+
+## Lines
+
+### incoming · review 14 · plan-faithful · the live check's consent
+of: entry 14 line plan-faithful; entry 15; entry 16
+- **Result**: pass at e2a7e62ff, against the Effect envelope: applied in entry 16. Task 3.1 now runs only on the owner's yes asked with the exact text before execution and recorded in the review.planning entry that passes the plan, and stops by the blocked route without it.
+
+### read-plan · coverage and rigor
+of: entries 14–16
+- **Result**: pass at e2a7e62ff: readiness trailer `ready; openspec 1.14.1; 1 delta files rehearsed`; coverage bounded, rigor Focused.
+
+### objective-sound · the objective
+of: idea › intent v1
+- **Result**: pass: unchanged since entry 14; the correction touches no objective.
+
+### research-settled · the research
+of: research reports 1–16
+- **Result**: pass: unchanged since entry 14.
+
+### solution-follows · proposal and design
+of: change › proposal; change › design
+- **Result**: pass: proposal and design unchanged since 06ede43d0 (run block); task 3.1 now agrees with design.md's Execution direction line 184 and Effect envelope.
+
+### done-items-reached · done item 1
+of: change › tasks
+- **Result**: pass at e2a7e62ff: done item 1 keeps its proofs (tasks 2.2, 2.3, 3.1, 4.1) and the owner's observation (task 4.2); task 3.1's Proof line is unchanged.
+
+### plan-faithful · the specs and tasks
+of: change › tasks; change › specs; change › drafts
+- **Result**: pass at e2a7e62ff: (a) to (k) hold as in entry 14, and (c) and (j) now hold for task 3.1: the consent is decision-bearing on the task and matches the Effect envelope and the Execution direction, with no binding words added.
+
+### envelope-and-sequence · the effects
+of: change › design; change › tasks
+- **Result**: pass: the live check stays inside the envelope (two Sonnet 5.5 medium sessions, $5 total, one rerun after a harness failure with no output), now gated on the yes at that time; item 1 of the sequence unchanged.
+
+### execute-now-or-hold · hold
+of: change › design
+- **Result**: pass: hold. design.md's Execution direction records that "the owner approves the exact text of the rule, the template sections and the card lines after the plan review and before execution starts. Execution does not start by itself." That approval is a recorded dependency not yet met. The owner's yes to the live check is asked at the same time. When the owner approves, review.planning is entered again to record their words; the checks here stand while the plan is unchanged.
