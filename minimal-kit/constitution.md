@@ -1,6 +1,6 @@
 # OSGK constitution
 
-Status: draft 7, not yet approved by the owner.
+Status: draft 8, not yet approved by the owner.
 
 This document states what the OpenSpec Governance Kit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
@@ -30,31 +30,32 @@ Every clause serves at least one of three objectives:
   It has three parts. **Purpose** says why the capability exists, its scope,
   its intended use and what success means for it at the highest level.
   **Delivered** states the requirements and policies that govern what
-  exists and the owner has accepted. **Planned** lists the intents not yet
-  delivered, each with its sequence when it has one. Earlier versions are
-  in the history.
-- **Intent:** one entry in the planned part: what the owner wants to add to
-  the capability or change in it, its boundary and how to tell it is
-  delivered. It says what is wanted, not how it will be built.
-- **Sequence:** an ordered list of changes that together achieve an intent.
-  It is optional: an intent that one change achieves has none. It is
-  recorded with its intent, and once approved it is protected meaning.
-- **Change:** the work that delivers one outcome of an intent, within one
-  capability, and that can be proved and accepted on its own.
-- **Plan:** the record of one change. It holds the approved meaning (the
-  exact text the change will add to the delivered part), the tasks that
-  deliver it and the proof each task needs, detailed enough for a cheap
-  executor to deliver. The evidence, the reviews and the acceptance are
-  recorded with it.
-- **Proposed meaning:** what the agent puts to the owner for approval: the
-  text the next change will add to the delivered part, with the sequence
-  when there is one. The owner approves both as one thing.
+  exists and the owner has accepted. **Planned** lists, in order, the items
+  the owner wants and that are not yet delivered. Earlier versions are in
+  the history.
+- **Planned item:** one outcome the owner wants added to the capability or
+  changed in it, its boundary and how to tell it is delivered. It says what
+  is wanted, not how it will be built. One item is delivered by one change.
+- **Intent:** what the owner wants, recorded as one planned item or as
+  several in order.
+- **Change:** the work that delivers one planned item, and that can be
+  proved and accepted on its own.
+- **Plan:** the one record of a change. It has two parts. The **meaning**
+  says what the change will make true (the text it will add to the
+  delivered part), the decisions that shape how it is built, how its
+  delivery will be measured and the rigor it gets. The **tasks** deliver
+  the meaning, each with the proof it needs, in enough detail for a cheap
+  executor. The evidence, the reviews and the acceptance are recorded with
+  the plan.
+- **Proposed meaning:** the meaning part of a plan, as the agent puts it to
+  the owner for approval. It may come with a revision of the planned items,
+  and the owner then approves both as one thing.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
   govern what the project does. A proposed meaning becomes protected when
   the owner has approved it and the approval is recorded. From then on only
-  the owner changes it. A capability's purpose and its delivered part are
-  protected meaning too.
+  the owner changes it. A capability's purpose, its delivered part and its
+  planned items are protected meaning too.
 - **Review:** a reading of written work against what it must match, by
   someone other than the step that wrote it. An **independent** review is
   one made in a separate context that receives the work and its evidence,
@@ -97,16 +98,17 @@ Every clause serves at least one of three objectives:
    is not.
 7. **Minimum sufficiency (cost, outcome).** An intent, a meaning and a plan
    each hold what is needed to achieve the owner's objective and no more.
-8. **One change, one outcome (outcome, cost).** A change is not a bundle of
-   outcomes joined by timing, and it is not a part that leaves the intent
-   unachieved without saying which later change completes it.
+8. **One change, one planned item (outcome, cost).** A planned item is one
+   outcome that can be delivered, proved and accepted on its own. It is not
+   a bundle of outcomes joined by timing, and the items together leave no
+   part of what the owner wants undelivered.
 9. **The owner approves what is recorded (outcome, owner's time).** The
    owner approves the meaning in conversation, before the plan is written.
    The meaning is shown in the form and words in which it will stand in the
    delivered part of the capability record, and the plan records it
    unchanged. The rest of the plan
    adds detail under it, makes no new decision about the meaning and omits
-   none. The plan delivers the intent.
+   none. The plan delivers its planned item.
 
 ### Review
 
@@ -114,8 +116,8 @@ Every clause serves at least one of three objectives:
     every part of a plan and every part of a delivery, including parts added
     or changed later.
 11. **The plan is reviewed as a whole (outcome).** The review reads the
-    intent, the research, the approved meaning and the plan together, and
-    its record shows that it did. It is independent unless the change is
+    planned item, the research, the approved meaning and the tasks
+    together, and its record shows that it did. It is independent unless the change is
     simple.
 12. **The delivery is reviewed against the plan (outcome).** The review
     compares what was delivered with the plan and the evidence, task by
@@ -152,10 +154,10 @@ Every clause serves at least one of three objectives:
 17. **Work happens on its own branch (outcome).** A change is integrated
     into the default branch only after the owner accepts it.
 18. **Completion is observable (outcome).** The owner accepts a change
-    against the intent's done criteria, on evidence they can observe. Ticked
-    tasks alone prove nothing. On acceptance the plan's approved meaning
-    moves into the delivered part of the capability record, and an intent
-    that is fully delivered leaves the planned part.
+    against the planned item's done criteria, on evidence they can observe. Ticked
+    tasks alone prove nothing. On acceptance the text the plan's meaning
+    names moves into the delivered part of the capability record, and the
+    item leaves the planned part.
 19. **Records are safe to keep (outcome).** No credentials, personal data or
     raw transcripts.
 20. **Document what governs, not what the code already says (cost,
@@ -166,8 +168,8 @@ Every clause serves at least one of three objectives:
 ### Scope
 
 21. **One capability per area, one capability per change (outcome,
-    cost).** A new request becomes an intent on the capability that covers
-    its area; a new capability is created only when none covers it. When a
+    cost).** A new request becomes planned items on the capability that
+    covers its area; a new capability is created only when none covers it. When a
     change would cut across two capabilities, they are merged or the change
     is split, as the owner decides.
 22. **Findings are settled where they are raised (cost, outcome).** The
@@ -199,9 +201,9 @@ Every action is defined by four things and nothing else:
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Intent | approves the intent | what the owner wants, its boundary and done criteria; the capability it belongs to |
-| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved meaning; tasks that deliver it and the intent |
-| Plan review | none | that the intent, research, meaning and plan were read together; the judgments made; the findings |
+| Intent | approves the planned items | each item's outcome, boundary and done criteria; the capability it belongs to |
+| Meaning and plan | approves the proposed meaning | the research and surface inventory behind the meaning; the approved meaning; tasks that deliver it and the planned item |
+| Plan review | none | that the planned item, research, meaning and tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Change review | none | each task's delivery compared with the plan and the evidence; the findings |
 | Completion | accepts the change | each done criterion met on observable evidence; then integration and the move to delivered |
