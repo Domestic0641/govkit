@@ -2770,3 +2770,56 @@ Over-budget timing notes are recorded and not acted on here.
 
 ## Verification
 pass: the command exited 0 with no failures.
+
+---
+
+# 50 · review · review.delivery / pending
+
+entry: 50
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.delivery
+route: delivery passed
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: delivery 080a0380e against baseline d5ba16afa; evidence entries 48 and 49; strict rehearsal rerun at 080a0380e
+purpose: review the correction delivering task 6.1 (blocker 44, disposition 45)
+authority: none needed
+base: 8873f69977075890ff80c238ab50d916ca317080
+summary: correction passes at bounded coverage: split spec archives under strict validation with no warning, meaning kept; no implementation file changed; acceptance stands
+subject: specs and tasks; implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: entries 48–49; change › specs; change › tasks
+
+## Coverage and rigor
+Bounded (disposition 45): since the baseline only the delta spec, tasks.md and the ledger changed; no implementation or document file. Verification: a word-for-word split of existing SHALL sentences, directly provable by the strict archive rehearsal.
+reviewed commit: 080a0380ee3b898b16218d0fc046c983d781e64d
+baseline: d5ba16afa8627a059f3f5aac185011ee1c69bec5
+
+## Isolation
+none: a correction round, reviewed in context (rule review.isolation). The presiding session did not execute the delivery; executor 699fab5e did.
+
+## Lines
+
+### read-delivery · the correction since d5ba16afa
+of: entries 48–49
+- **Result**: pass at 080a0380e, against the run block: three paths changed, all in the change folder; worktree clean; 13 of 13 tasks ticked.
+
+### review-delivery · task 6.1 and the split spec
+of: change › specs; change › tasks; entry 48
+- **Step and product**: review-delivery, the delta spec and task 6.1 at 080a0380e.
+- **Reference**: disposition 45; task 6.1's proof; the delta at d5ba16afa.
+- **Result**: pass. The diff from d5ba16afa moves the two sentences unchanged into the added requirements "The rule and each project's guide state the limits" and "This repository's check refuses raised limits", with three new scenarios restating only those SHALLs; no scenario removed. Rerun here: `openspec-archive-rehearsal testing-standard --default 36e2b13e0 --json` reports `passed` with no "very long" warning (before the split it reported `specs-invalid` with two). The executor changed no file for task 6.1, as the task said. The pre-integration check is not run here.
+
+### documents-match-plan · none changed
+of: change › tasks
+- **Result**: pass at 080a0380e, against the plan: the correction changes no delivered document; entry 42's documentation result stands.
+
+### outcome-evidenced · done item 1
+of: idea › intent; entries 42, 43, 48
+- **Result**: pass at 080a0380e, against done item 1: the split keeps the spec's meaning, so the evidence entry 42 verified and the owner's acceptance in entry 43 cover is unchanged; acceptance-invalidated none. Entry 49's over-budget timings are notes, not failures.
