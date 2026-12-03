@@ -8,9 +8,9 @@
 //   that the map does not name, and a change to check-all.mjs, check-map.json, check-limits.json or bin/check-lib/, run
 //   every checker; a changed check-<name>.mjs runs that checker; no changed file under .openspec-kit/ runs nothing and says so.
 //   --list prints the selection (one `<checker>` or `<checker>:<group>,…` a line) and runs nothing.
-//   <checker> is the short name: actions, complete, records, session, interface, execute, framework, server, trace
-//   (every bin/check-*.mjs found, plus `trace.mjs check`). With no checker, all of them run. A group list needs a
-//   checker that runs its groups separately (not framework, server, trace, interface or execute).
+//   <checker> is the short name: actions, complete, records, session, interface, execute, framework, server
+//   (every bin/check-*.mjs found). With no checker, all of them run. A group list needs a
+//   checker that runs its groups separately (not framework, server, interface or execute).
 //   --jobs is the most units at once, by default the number of cores; units start longest first by the times the
 //   previous run saved. --detach starts the run in the background and returns at once, its log and status file in
 //   ~/.cache/osgk-check-all/<key>/; --status prints its progress, or its final summary after it ends.
@@ -82,7 +82,7 @@ function readTimings() {
 }
 const timings = readTimings();
 // How each checker takes a group number; `null` means it has no subset.
-const SUBSET = {complete: n => `--only=${n}`, records: n => `--section=${n}`, framework: null, server: null, trace: null};
+const SUBSET = {complete: n => `--only=${n}`, records: n => `--section=${n}`, framework: null, server: null};
 // A checker whose groups share state runs whole (design D1). check-interface's group 9 checks OUTPUTS, which every
 // other group fills, and its guard is off under any subset (check-interface.mjs:18, :882): alone it would pass while
 // checking nothing. check-execute is the other exception: one whole unit, whose 60 s limit is checked by a run naming
@@ -90,7 +90,6 @@ const SUBSET = {complete: n => `--only=${n}`, records: n => `--section=${n}`, fr
 const NO_SPLIT = new Set(['interface', 'execute']);
 const checkers = readdirSync(bin).filter(f => /^check-.+\.mjs$/.test(f) && f !== 'check-all.mjs').sort()
   .map(f => ({name: f.slice(6, -4), args: [join(bin, f)]}));
-checkers.push({name: 'trace', args: [join(bin, 'trace.mjs'), 'check']});
 const byName = new Map(checkers.map(c => [c.name, c]));
 
 function refuse(msg) { console.error(`check-all: ${msg}`); process.exit(2); }

@@ -42,7 +42,7 @@ Every action's one default route to review.dispose, taken when a concrete blocke
 
 **Kit source:**
 `conversion/frame/distillation.md` G55 (R109, R995, R998a, R1447c, R1755b, R1817a, R1967); owner decision 2026-10-26 (Q1: an isolated review's failure is handled in `reviewer-dispatch`, not by the blocked route). `conversion/planning/distillation.md` G80 (R2d, R61d, R78a, R155a, R239): the five input, contradiction, failure, overlap and reconciliation causes and the return condition, merged from the planning group's statement, which no drafts file carried (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `history/adopted-drafts/frame.mapping.md`). G80's target "the routing layer" is not carried: the target is `review.dispose` (schema §6, owner 2026-10-26; frame departure F3). Re-entry from the first step: schema §6b. Conflict settled (owner, 2026-11-02, A3): G55's reading. G80's "one exact owner decision" is not carried; a lone remaining owner decision is asked at a step whose `Stop` permits it, and elsewhere is a blocker on this route (schema §4; A4a, 2026-11; owner, 2026-11-03, at Change Review: a need the action cannot meet within its scope is a genuine blocker). Which steps may stop for it: only a step whose `Stop` permits (schema §4, A4a, 2026-11; owner, 2026-11-02, STATUS decision log (2), restated 2026-11-03: "a non blocking stop is only possible when the action itself requires or allows user input").
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `blocked-route`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `blocked-route`.
 
 ## context-rules · Context rules
 
@@ -61,7 +61,7 @@ Read every input from the repository at the observed commit, never from memory; 
 
 **Kit source:**
 `conversion/frame/distillation.md` G56 (R226, R248, R874, R906, R914, R1018, R1042, R1088, R1120, R1127, R2292). Schema §6a; the gate actions' `Isolation` field: schema invariant 16.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `context-rules`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `context-rules`.
 
 ## record-header · Record header
 
@@ -84,7 +84,7 @@ The key: value header the record-header helper writes at the top of every entry.
 
 **Kit source:**
 `conversion/frame/distillation.md` G57 (R336, R622, R1814a). `conversion/planning/distillation.md` G81 (R45d, R50c, R51–R58, R113–R121, R133c, R506b, R1216): "the header the command writes", the reuse of an earlier owner message as the approval, and the pre-write declaration (the kit's declaration of working mode, target, authorized entry, authority evidence, workflow and gate, approved scope, branch and checkpoint) as the header plus the route's commit and trailers, merged from the planning group's statement, which no drafts file carried (PA14 catalogue merge, remediation R2+R4 part 2; the duplicates cut are in `history/adopted-drafts/frame.mapping.md`). The header's shape: owner decision of 2026-10-27 (STATUS decision log; planning decision row R1216), which both statements already carried.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `record-header`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `record-header`.
 
 ## findings-route · Default findings route
 
@@ -105,7 +105,7 @@ Every action's one default route to review.dispose, taken when its review entry 
 
 **Kit source:**
 Schema §3 (review: batches and interruption), §3a, §6 (the default `findings` route) and invariant 14. Schema §4, where a step may stop (A4a, 2026-11; owner, 2026-11-03: an owner need at a step that cannot stop takes the blocked route). Added as a preamble topic at A3 (owner, 2026-11-02; B1 card question: the default route and the open-line stop had no topic).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `findings-route`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `findings-route`.
 
 ## how-to-work · How to work an action
 
@@ -190,7 +190,7 @@ The open lines routed to this action, pasted with it and applied as its own find
 
 **Kit source:**
 `conversion/change/distillation.md` G40 (R9c, R14b, R29a, R41a, R42f, R43a, R84b, R95b, R104a, R108a, R126a); schema §6b (owner, 2026-10-26); STATUS 2026-10-26 ("the preamble's open-items fact"). The kit's packet fields, record names and label classes are cut as G40 records (M4, M8). Remediation C (2026-10-27): the whole procedure runs on every entry and the approval stop is not re-asked when unchanged (owner, AU2), except for an owner question routed to it (schema §4; A4a, 2026-11); the header line, the downstream list and the overtaken resolution (owner, the several-findings rule of 2026-10-27); the start-step sentence of 2026-10-26 is retired. The paragraphs on follow-ups: owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 after Change Review round 3 (design D10 of change `design-routing-follow-ups-and-focus`, items 4 and 5): a target's actions start with the follow-ups that are for it. Changed by the owner's answers after Change Review round 4 (design D11): the evidence is checked and not copied (for-owner Q13); an idea's follow-ups are settled when a change is proposed from it (Q12); `review.delivery` marks a delivered follow-up done (round 4 Review Finding 2). Changed by design D12: at `change.propose` the proposal and design take a follow-up, and at `change.write` the plan does (the review of D11, Review Findings 1 and 4).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `open-items`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `open-items`.
 
 ## follow-ups · Follow-ups
 
@@ -239,7 +239,7 @@ Anything noticed that belongs to another target is noted as a follow-up: one sma
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction, "Follow-ups"; the change's confirmed meaning, outcome 2), as the owner changed it on 2026-11-16: by Change Review correction CR-R2 (the change's design D9, of which items 7 to 9 stand) and then after Change Review round 3 (design D10, items 1 to 6, 8 and 11; the owner's comments and questions are Parts A and C of the change's `evidence/2026-11-16-cr3-owner-comments-packet.md`). The note's headings are the owner's answers after Change Review round 4 (design D11). The primary target and the proposed ideas are the owner's direction after the review of D11 (design D12). Like the blocker entry of the default blocked route, the record is stated once here and is listed in no action's Records (mapping, held item H-R13). Two paragraphs that made a rule every session carries agree with design D10 inside an action were removed at adoption, because `routing.primary-idea-first` and `routing.feedback` now say it themselves (mapping, "Reconciling sentences"); the last two sentences of "During execution" stay, as the rule for a follow-up. The common-purpose paragraph is in the static instruction file with the rest of this topic, as change `weight-design-catalogue` decided (its design D2; schema §8b); moving an active change under a new sequence is not designed (mapping, held item H-X2 and open question O12). Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Common purpose", step 1). How a session is started in another repository is roadmap item A6b's (mapping, held item H-A6b-8). `evidence/2026-11-15-simplest-design-review.md` Q1. Held rows: `history/adopted-drafts/routing.mapping.md`, "Rows by draft item". v1 text it replaces in part: `.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result`, `.openspec-kit/standards/roadmaps.md#Define bounded items`, `.agents/skills/osgk-improvement-capture/SKILL.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `follow-ups`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `follow-ups`.
 
 # Actions
 
@@ -326,7 +326,6 @@ planner
     - writes `idea-ledger`: disposition entry (withdrawn: why, and what was learned), with the trace table and its "Other open items", when the idea has committed records; nothing when nothing was written
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## idea.intent`. `trace/table/actions.md`, section `## idea.intent`, says where each of its sentences is now.
 Context same: `develop-objective` checks the objective against its list "A sound objective" in this session before the approval; findings that change what is presented are raised at the approval. It dispatches no reviewer unless rule review.isolation says so (the owner asked) and never calls its result independent assurance; isolation never depends on the idea's size or novelty alone. Investigation in the Explore stance is input to the objective, not a review. The Self-check section of the intent entry is the intent's fidelity proof, committed with the entry by the pursue now route.
 Context is `same` except for a correction that review.dispose classified effectively new and the owner approved, which gets a fresh planner: the contingency reads the coverage on the review entry whose line was routed here, in the idea ledger or, for a line raised against the change, in the change ledger, pasted with the open items (owner, 2026-11-02, A3: audit-rerun PA20). The Context field names `idea-ledger` only because the parser reads one record in a contingency; the schema's form names the routed entry in either ledger, by `idea-ledger` or `change-ledger` › review.coverage (schema §6a; A4a, 2026-11), and the field takes that form once the parser reads it (roadmap item C1); a first run has no such line, and a missing entry behind a Context contingency reads `same` (schema §6a, owner 2026-10-27). The owner's yes at the approval covers the fresh planner and the isolated review after it.
 "revise" at `approve-and-pursue-now` returns to `develop-objective`; it is not a route. There is no park and no resumption (owner, 2026-10-27): the pursue now route and the left for now route (owner, 2026-11-15) each commit the written intent and any supplied report, and left for now ends there and writes no state; an idea with an intent and no change naming it is not started on, however far its planning got, and planning never adopts or promotes it; the owner returns to it when they choose, through the routing layer, at whichever action its records call for, and every action re-reads the idea's records on entry, so no state is written. Carrying a relationship to other ideas (related targets, merging, splitting, folding) is the routing layer's (owner, 2026-10-24), and the owner disposes an overlap with another idea's sequence at the approval stop (owner, 2026-11-02, A3): a withdrawal drops the idea and records nothing, and a split's planning operations are approved there; a split and every overlap scenario follow `routing.primary-idea-first` and `routing.close-with-a-trace`; this action covers one idea's own path, with one escape (owner, 2026-10-25): at the approval stop the owner may route the idea to an existing target it overlaps, before the intent is written; the route commits nothing then but a follow-up for this idea, when it has committed records, and `routing.primary-idea-first` takes it from there: the route is taken with `--to "<idea <slug> | change <name>>" --entry <action id>`, which names the existing target and its entry action, and the route starts that action's session or sends the work to its planner session. A route elsewhere that writes the disposition has nothing left to route, because the other target already holds the content: routing reports the close, names that target and the commit, and enters no action. Abandoning an idea before anything is written needs no route.
@@ -409,7 +408,6 @@ planner
     - passes `idea`: intent
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## idea.research`. `trace/table/actions.md`, section `## idea.research`, says where each of its sentences is now.
 The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what would reopen them (owner, 2026-10-21/25). It is drafted before any delegation and committed by the terminal route, with the reports and the review entry. A corrected line at `review-research` (the round came back incomplete) returns to `plan-questions` for the next round inside this action, within the round limit; it is not a route. The framework's `conduct` and `another round` routes to research.execute are carried as the delegate step: a return route's caller is a delegate step and the planner's session waits (schema §3, §6; owner, 2026-10-21). The research assessment is the lines of `review-research`, one per question (owner, 2026-10-27; it was a separate `assess` step and assessment entry). "Objective in question" is an open line whose reach is the objective: the default findings route takes it to review.dispose, which routes it to idea.intent; it no longer travels forward to change.propose (owner, 2026-10-27, revising Q1 of 2026-10-25). There is no unproductive stop and no park (owner, 2026-10-27, revising Q2 of 2026-10-25): at the round limit, or when the cost passes the plan's threshold, the line stays open and review.dispose stops for the owner, who chooses another round with a changed plan or to proceed on the evidence at hand with the limitation recorded as the line's resolution.
 Drafted in pass 4b (distiller, 2026-10-25) from G13–G15 and G84.
 **Session context.** Resume: it runs in the planner session, which holds the objective that was just approved. The research itself goes to fresh workers when it is large, so that search output stays out of the planner's context (`research.execute`). Under the pattern for work handed on, the research runs in `research.execute` in either form: here, this session runs the command and its route gives the label back to this action; apart, fresh workers run it and return.
@@ -454,7 +452,6 @@ worker
     - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; idea.research adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## research.execute`. `trace/table/actions.md`, section `## research.execute`, says where each of its sentences is now.
 A returning action has no Records: its drafts are committed by idea.research's next route. Drafted in pass 4b (distiller, 2026-10-25) from G13, G16 and G85.
 **Session context.** `either`: `idea.research` chooses when it hands the questions over. Here, when the questions are small or the next steps depend on their answers: the planner session runs `./osgk research.execute <slug> --unit <name>`, keeps its profile, and the route `return` gives its label back to `idea.research`. Apart, in fresh workers, when search output would crowd the planner's context or independent questions can run at once. A follow-up on the same question resumes the worker that did it, when its session is still open. A worker whose result was off track is replaced by a fresh one.
 
@@ -532,7 +529,6 @@ planner
     - passes `research`: report
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## idea.propose-sequence`. `trace/table/actions.md`, section `## idea.propose-sequence`, says where each of its sentences is now.
 An item's status is never written: it is derived from the records (not started when no change names it; underway when a change's origin entry names it and the change has no completion entry; delivered when that change has a completion entry) and shown by the `sequence-status` helper; dropping an item, or changing an item's result, scope or order, is a governed update that re-enters this action for the owner's approval, and every review checks whether the change still fits its item (rule `roadmap.relationship`). A single change leaves no sequence entry: the sequencing decision entry records the choice, and change.propose's "several after all" route comes back here. "revise" at `approve-sequence` returns to `what-sequence`; it is not a route. Feedback on the sequence, the research or the objective goes to review.dispose (one Stage 2, 2026-10-26).
 Drafted in pass 4b (distiller, 2026-10-25) from G17–G21 and G86. The sequence's conditional record on the Records line follows schema §11.
 A2 (2026-11): the readability and link clause, now in the list "A sound sequence" of `what-sequence`, and Refs `planning.explore-stance`, `planning.protected-meaning`, `docs.one-owner` (G91: R140c, R143, R144, R480, R483, R484, R953, R975, R1001).
@@ -653,7 +649,6 @@ planner
     - writes `idea-ledger`: disposition entry (outcome withdrawn: why the objective or its solutions are unjustified, and what was learned; no change branch, worktree or folder is created), with the trace table and its 'Other open items'
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## change.propose`. `trace/table/actions.md`, section `## change.propose`, says where each of its sentences is now.
 Two escapes at `approve-meaning`, before anything is written (owner, 2026-10-25): "route elsewhere" when developing the solution shows the idea overlaps an existing idea or change, so the owner sends it there; the route, taken with `--to "<idea <slug> | change <name>>" --entry <action id>`, passes the intent and research as evidence, `routing.primary-idea-first` enters the existing target's action, with a follow-up for this idea that says it is to be closed when it has committed records, and this idea is closed as absorbed, with its trace, once that target has committed what it took (owner, 2026-10-21/24, M8). A route elsewhere that writes the disposition has nothing left to route: routing reports the close, names the target and the commit, and enters no action. "withdraw" when the solution shows the objective or its solutions unwise or unjustified; the withdrawn disposition records why and what was learned. Review comes after the proposal is written and cannot prevent the write; these escapes can. "revise" at `approve-meaning` returns to `what-solution`; it is not a route. A correction from review.dispose re-enters with the open items as input and the procedure runs whole: a fidelity line is a rewrite under the existing approval, which `approve-meaning` does not re-ask when what was approved is unchanged; a meaning line is developed again and approved again (schema §6b). Context is `same` except for a correction review.dispose classified effectively new and the owner approved, which gets a fresh planner: the contingency reads the coverage of the change ledger's review entry whose line was routed here, pasted with the open items; a first run has no such entry and the absent entry means `same`, never a block at step 0. The owner's yes at the approval covers the fresh planner and the isolated review after it. The specification impact (every accepted behaviour contract preserved, or the capabilities whose deltas will be written) is part of the design and approved with the meaning; change.write writes the specs accordingly and raises a line reaching the meaning when writing them shows the statement wrong. A written sequence alone supplies no approval and proves no prerequisite met; the origin entry is attribution, not a second lifecycle cursor (rule `roadmap.relationship`). The effect envelope's fields are in the design (Information `change`, Write rules); the Ask names what the owner must weigh. "several after all" leaves mid-procedure, before anything is written. There is no park (owner, 2026-10-27; Q3 of 2026-10-25 closed as "no home"): the owner either approves, and the proposal and design are written, or does not, and nothing is written; no approved meaning is carried outside the change folder, and when the owner returns to an idea whose meaning was never written the solution is developed and approved here again from the current records. A research review line that put the objective in question has already reached idea.intent through review.dispose by its reach, so this action does not raise it (owner, 2026-10-27, revising Q1 of 2026-10-25). The owner disposes overlap introduced by the solution at `approve-meaning` (owner, 2026-11-02, A3); routing to an existing target, every write to another idea's records, and routing for every overlap scenario, including a change already written that a new idea then affects, are the routing layer's (owner, 2026-10-21/24; roadmap item A6).
 Drafted in pass 4b (distiller, 2026-10-25) from G22–G26 and G87. Context contingency and the specification-impact statement added by the change workflow's remediation C (distiller, 2026-10-27, owner decision AU5 and leave Q4; frame row 267, change rows R28b, R28d, R44, R69m; a missing entry reads `same` by schema §6a, owner 2026-10-27, change for-owner Q1). The proposal's and design's conditional records on the Records lines follow schema §5.
 A2 (2026-11): Refs `planning.minimum-sufficiency` and `planning.explore-stance` and the later-item clause (R601c), now in the list "A sound solution" of `what-solution`; `what-solution` the spec-conflict sentence (frame rows 877, 1091); the Purpose the planning-only sentence (frame rows 819a, 912a); the design's Self-check section rests on decision row R1221.
@@ -756,7 +751,6 @@ planner
     - passes `idea`: intent, for the done items
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## change.write`. `trace/table/actions.md`, section `## change.write`, says where each of its sentences is now.
 Every complete plan and every plan revision takes the plan written route and no other: first to the independent review, never to execution; the writer neither assesses nor disposes anything, including a sequence consequence (review.dispose's reach). The route commits the specs, the tasks, the drafts and the review entry, with the run base and the commit in the header and trailers; no scope packet, claim list or limitations are handed on, since review.planning settles coverage and rigor from the records. The route's command runs `plan-readiness` (owner 2026-10-26, route commands on any route) after the drafts are prepared and before any write: a change to the proposal or design refuses `meaning-edited`, except one inside the design's Execution direction section (C5 design D14); an unready plan refuses `plan-not-ready (retry-safe)` with each exact failure, says "go back to write-plan" and commits nothing; a ready plan is committed with the trailer `Osgk-Readiness: ready; openspec <version>; <n> delta files rehearsed`, which review.planning reads (C4 design D2). On re-entry, when the start pasted routed lines, the route refuses `lines-unresolved (retry-safe)` until an entry drafted in the change ledger resolves each line by its reference as applied, rejected with the reason or overtaken with the reason; change.propose's meaning written refuses the same, and refuses `plan-edited (stop)` when its commit would change any path of the change folder but the proposal, the design, `.openspec.yaml` and the change ledger (C4 design D16).
 Context is `same`: the plan is written, and every correction to it made, in the planner's session that approved the meaning or confirmed the correction. A correction classified effectively new reaches the meaning or the objective, never the plan alone, so the fresh planner it may need is change.propose's or idea.intent's Context contingency; this action is then reached again by the meaning written route.
 Re-entry: the open items pasted by the command (preamble `open-items`) are this action's input, not a start marker. The procedure runs from `read-approved-meaning` on every entry; `plan-documentation` remakes its decision and drafts only where an item touches them and otherwise confirms them; `write-plan` revises the specs in place, revises or removes the unticked tasks an item makes wrong and adds the tasks that re-prove or unwind, and confirms what no item touches; the fidelity review and the meaning check run again over the whole plan. The tasks entry's write kind `tick` covers both writers: change.write rewrites the body (unticked tasks only), change.execute adds the completion marks. A meaning or objective correction never re-enters here; it goes to change.propose or idea.intent. "no" at `meaning-still-holds` leaves an open substance line against the meaning, including a specification-impact statement the written specs show wrong; the finding may be recorded as soon as it appears, before the plan is finished, and no element that depends on the failed meaning is written.
@@ -868,7 +862,6 @@ executor
     - writes `change-ledger`: the entry of the tests run before the commit (kind evidence). With the delivery or the correction staged, this session runs the tests that cover what was changed, chosen with the project's testing guidance where it exists, and records each command and its result. After a check failure that change.complete recorded, it reruns the failing part which that record names (its failing tests or step), together with the tests that cover what the correction changed. When the record names no failing part (a timeout, a start failure, or output that identifies nothing), it runs the tests that cover the correction and records that limitation. When the failing step the record names is the whole declared command, it reruns only the failing tests that the output names, and takes the same limited path when the output names none. A failing test is never checkpointed as complete delivery and never described as passing, and the route is not taken: the failure is a delivery defect corrected in the loop or a blocked cause. The project's full declared pre-integration check is never run here, in a first delivery or after a failure: change.complete runs it. The action's Records (the task entries with their Verification sections, which carry what the review needs: completed task numbers, exact paths and direct effects, invalidated and preserved proof claims, evidence dependencies, limitations and uncertainty) are committed by this route as by every terminal route; for an archived change they are appended to the archived ledger
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## change.execute`. `trace/table/actions.md`, section `## change.execute`, says where each of its sentences is now.
 2026-10-26: the delivery's independent review is review.delivery; this action keeps the per-unit verification (`verify-units`); a plan that cannot be executed as written takes the blocked route to review.dispose (owner 2026-10-26, AU17). Like every action, change.execute runs its whole procedure on re-entry and takes the unticked tasks in order; there is no resume point. A follow-up that a review disposition entry already names is not new, so the check before `tasks done` does not stop for it again. The command observes `plan.progress` through `openspec instructions apply --json` (C3).
 2026-10-27 (remediation R1, owner decision D and audit PA3, PA4, PA13; agent wording, draft): `plan-executable` is an observe step with `Blocked if`, no Options, and the preamble's blocked route applies (it was a judge step with yes / no; the tasks done route now names it as a precondition). "where to resume" and "the task ledger only moves forward" are replaced by the whole-action re-entry and the tasks entry's two writers. The agent's 2026-10-22 draft tag and the earlier OpenSpec skill field moved to docs/framework-history.md (PA20).
 Drafted in pass 4b (distiller, 2026-11-09, change `draft-execute-workflow`) from G1 to G8 of `conversion/execute/distillation.md`. The 2026-10-26 Note's open re-entry step ("Open for the execute workflow's pass 0 …") is not added: D3 replaces it, since on entry with a revised plan `are-the-tasks-done` reads what stays and what is reverted from the revised tasks entry (schema §6b; for-owner A3). The owner confirmed A3 on 2026-11-09 (Change Review round 1 of change `draft-execute-workflow`, its `findings.md`, Owner decision), so that sentence is removed from the drafted Note; the K card keeps it until A4b adopts this draft. The supervising agent ticks the tasks entry after verifying each unit; workers never call the CLI or tick (C3; the `plan.progress` fact says the same). The card's delegate route is the delegate step `delegate-tasks` with the act step `do-here` for the same-context option, as idea.research carries its conduct routes (schema §3, invariant 7; departure D1). `verify-units`' result is the evidence entry's Verification section (owner, A3 answer 6; departure D2); its conditional review entry exists for an open line only (departure D9, for-owner Q2). The archived correction (KM-11) is a scope condition on `are-the-tasks-done`, `next-tasks` and the tasks done route, kept by A1c: the archived-change recovery remains (departure D4). The kit's task progress lines are the start line on the worker's `do-task`, the completion line here, and the blocked route (owner, 2026-10-28, register entry `2026-10-28-restore-execute-task-progress-reporting`; for-owner Q1). The blocked route repeats the preamble's default only so the drafts render clean while the tool reads topics from `framework.md` alone (tooling T4 of the review mapping); A4b drops it at adoption. The owner's wording of the card's Purpose, the first sentence of `plan-executable`, `next-tasks`' first sentence and Options, the tasks done route's first Information line and the 2026-10-26 and 2026-10-27 Notes (the second marked "agent wording, draft" in `framework.md`) is kept word for word, each Note whole (restored in R1, AF-1) except the 2026-10-26 Note's "Open for …" sentence, removed on the owner's A3 confirmation; so is the owner's record of 2026-11-09 on a stopped worker session in `delegate-tasks` (for-owner Q3; the general rule is held for `recovery.bounded`, H-R4, owner, 2026-11-09, Change Review count 2 round 1, OF1) and the accepted recommendation of the same day on a stopped unit under a revised plan in `are-the-tasks-done` (for-owner Q4; `execution-stop`'s part held as H-K13); the rest is agent wording, marked draft.
@@ -921,7 +914,6 @@ worker
     - drafts `follow-ups`: one follow-up for each thing noticed that belongs to another target, with its one-line summary, the primary target it suggests and the analysis note under the nine headings, with "not checked" where it cannot see the list; change.execute adds them with `osgk follow-up add`, as unconfirmed
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## execute.worker`. `trace/table/actions.md`, section `## execute.worker`, says where each of its sentences is now.
 A returning action has no Records: its drafts are committed by change.execute's tasks done route after `verify-units`. Drafted in pass 4b (distiller, 2026-11-09, change `draft-execute-workflow`) from G9 to G12. The card's one step is now two: the act step `do-task` changes the working tree and carries the start line, the judge step `is-each-task-done` drafts the entry and decides the return (schema §3; departure D5). The card's Purpose and the route's Information are the owner's wording, kept word for word; the Purpose's last two sentences and the step text are agent wording, marked draft.
 **Session context.** Apart only: `change.execute` chooses for each unit (`work.handed-on`). A unit kept here, when it is small or the next units depend on it, is done under `change.execute`'s own `do-here`, with no `execute.worker` start (change `pass-offs-proven-live`, design D4). Apart, a unit starts in a fresh worker: its assignment is bounded, and several units may run at once. A unit that `verify-units` hands back for a small correction resumes the worker that did it, when that session is still open. Start a fresh worker when the result shows that the worker was off track, or when the owner's words or an agreed orchestration name another pair for the unit.
 Changed by change `carry-v1-changes` (roadmap item K1), design D4.
@@ -1035,7 +1027,6 @@ planner
     - writes `change-ledger`: review entry: an open line with what the owner did not accept and why, naming the id of each follow-up the owner answered 'not accepted' (owner feedback on the delivery, routed as far back as it reaches)
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## change.complete`. `trace/table/actions.md`, section `## change.complete`, says where each of its sentences is now.
 The `archived` route is taken only when every guard and operation is satisfied or exactly waived and the resulting state is coherent, and only for a tree whose pre-integration runs all passed, were reused or are covered by a recorded waiver. Its one commit carries the archived change, the synchronized specs, the link rewrites and the action's Records; its command, `integrate`, then merges that commit into the default branch under the installed policy, publishing or local-only, and cleans up, before any other work; the action ends there. After `integrate` returns, the report to the owner leads with the practical result and states every completed and incomplete effect, the archive and spec paths, the validation result, the completion commit and the merge, the remote state and what remains. It then lists every follow-up the change raised, numbered, each with the target it is for: first, as next steps, those the owner said to take up once the change closes, each with the action that would take it, and a proposed "Create idea <working name>?" for each proposed idea that the change raised; then the rest, by target; then each one dropped. The owner's reply is an ordinary owner message. Each next step the owner chooses is started through its ordinary action (`routing.open-items-at-a-close`, "At the close"). The `idea-ledger` disposition is written only for a sequence whose objective the owner confirmed realized at the stop. A `not accepted` answer is owner feedback: review.dispose routes it as far back as it reaches, never straight to execution. Like every action, change.complete runs its whole procedure on re-entry: there is no resume point, each step confirms what stands and remakes what an open item touches, and for a change already archived on its own branch the archived state is a scope condition on `ready-to-archive`, `resolve-before-archive`, `archive-change` and `links-and-integration-check`.
 Drafted in pass 4b (distiller, 2026-11-10, change `draft-complete-workflow`) from G1 to G8 of `conversion/complete/distillation.md`. The card's two steps are six (departures D1 and D7): the observe step `ready-to-archive` and the act steps `resolve-before-archive`, `archive-change` and `links-and-integration-check` carry the kit's guards, practice archive, archive and proof, which need the agent's judgment and change the working tree before the route's commit (schema §1, §3); the practice archive and the pre-integration check are called from those steps, the second run "before choosing the route" as the kit has it; that last check covers everything integrated except the change's ledger, which `record-completion` writes after it (owner, 2026-11-10). The three act steps and the three `pasted` rules they cite, `recovery.mechanical-resolution`, `recovery.spec-restoration` and `recovery.archived-change`, are the restructure R3 of 2026-11-10 on the owner's feedback, with its correction of the same day: layout only, every clause kept word for word (D7; `conversion/complete/restructure.md`). No `resume-archived` step (D2; schema §6b): the archived-change recovery remains, as the execute and review drafts already carry it (execute departure D4, review departure D5). The completion entry records nothing after the route's commit (D3). The owner's decision to complete past a recorded review blocker is review.dispose's round-limit stop (D4), and an owner need a blocker of this action raises is asked at `owner-acceptance` on re-entry (D5; schema §4). `owner-acceptance` states the `sequence-status` condition as step text: a judge step carries no `Blocked if`, and a fact that cannot be observed is already a blocked cause of the preamble's default route (schema §6; HANDOFF item 34: building the helper is C2's). The card's wording is kept word for word in the Purpose, in `owner-acceptance`'s sentence, first line, Options, Stop, Ask and Produces, in `record-completion`'s sentence, Mutates and Produces, in the Records, and in the `archived` and `not accepted` routes; so are the four sentences of the owner's decision of 2026-10-25 on the `sequence-status` condition in `owner-acceptance` (STATUS decision log; "Condition: … Without the helper the derivation is not accepted."; the label "M5" is dropped from their parenthesis on the owner's approval of 2026-11-10). The rest is agent wording, marked draft in `history/adopted-drafts/complete.mapping.md`.
 **Session context.** Resume for acceptance: acceptance is the owner's, and the owner is asked in the planner session. A reset needs one of the shared reasons, such as a session whose context is spent. The work after the owner's yes runs in a fresh worker session, never in the planner session (`sessions.context`, "Three contexts are fixed"); it is mostly mechanical and needs no planning context.
@@ -1180,7 +1171,6 @@ by review.isolation
     - `execute-now-or-hold` → hold
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## review.planning`. `trace/table/actions.md`, section `## review.planning`, says where each of its sentences is now.
 The action leaves only by plan passed, hold, the default findings route (an open line) or the default blocked route. Nothing here is this action's own Record except the review entry, so every finding is prior: an open line takes the findings route to review.dispose before `execute-now-or-hold` is reached (schema invariant 14). With `Isolation: by review.isolation` the six review steps run as one batch through review.worker when the rule says isolate, dispatched by `reviewer-dispatch` with the steps' criteria and `Against` entries, the coverage and rigor from the first line and any owner feedback verbatim; otherwise the presiding agent runs them. A flagged result's usable-or-unusable decision and the reviewer's selection are recorded in the entry's Isolation section (`reviewer-dispatch`). A correction routed back by review.dispose re-enters change.write (plan) or earlier; the next pass here is a bounded correction review, in context. `osgk review.planning <name>` runs from the change's worktree: it refuses a plan without its plan commit, `no-readiness` when that commit lacks its `Osgk-Readiness` trailer, `plan-moved` when a later commit touches more than the change ledger, and `dirty-worktree` for any change but this action's drafted review entry, so a second start after compaction is admitted; it prints the chain at the plan commit, the readiness trailer, the earlier review and disposition entries, `review.coverage` and `idea.summary` (C4 design D5). The routes plan passed and hold refuse `plan-moved` when their commit would change anything but the change ledger, refuse `lines-open` until each of the seven steps after `read-plan` has a line and none is open, write `Osgk-Authority` from the change ledger's origin entry at the approval commit (its `authority` and `planning-only` properties, or the `Planning only:` line of an older origin entry; `no-approval` without them), and print the acceptance preview from `tasks.md` at the reviewed commit: each task's number, result and `Proof:`, with its `Independent:` and `Isolated:` notes where given (a `Level:` line a plan still has is shown as written), the `Owner observes:` items with their done items, and the group shape. The preview records nothing as acceptance (C4 design D9). The plan passed route takes `--where here` or `--where apart`, required there and refused on any other route (C5 design D9). Apart, it prints `./osgk rule sessions.launches sessions.waiting sessions.route-kinds` (run plainly: no pipe, head, tail or redirect) and then starts the executor with `session start --profile executor --action change.execute`, on the pair the `Executor pair:` line of the plan's Execution direction names (`--pair-source plan`), otherwise on the executor role's default (C5 design D14), and the planner's turn ends. Here, refused `simple-change-only` unless the plan's review entry records no isolated review (its Isolation section's first line says in context or none), it continues with `change.execute` in this session. After apart, and after hold, the route's last line tells the agent to relay the preview to the owner as printed, with the tasks' independence notes, and to end the reply with no question (C4 design D16, its item 2 revised by C5 design D6). Execution runs in the change's worktree, made at `change.propose`. Hold is the kit's plan-only choice, an unmet recorded dependency or a declined launch. The task standard at `plan-faithful` (each task a bounded unit one worker can carry out and prove alone from repository-local sources, sized for one worker session, its inputs, dependencies and proof stated; independent tasks marked, dependent ones in order; small related tasks may be grouped; a choice the design leaves open follows the design and the research and changes no meaning) is the owner's decision on HANDOFF §c item 29 (owner, 2026-11-09, for-owner question 1), replacing the distiller's recommendation that the writer's choices be judged only against the design and the tasks entry's rules. The writer's side is held for A4b: change.write's `write-plan` writes the tasks to the same standard and its Purpose stops handing decomposition to the executor, its self-check `review-plan-fidelity` checks the same, and the sizing criterion is stated once beside `work.delegation`, which this step, change.write and change.execute's `next-tasks` cite rather than repeat (review mapping H-K6, H-K7, H-K8). Owner feedback on the plan reaches review.dispose through the routing layer, not this action. Drafted in pass 4b (distiller, S2 of change draft-review-workflow) from G1–G12; the card's six judgments (owner, 2026-10-27) kept.
 **Session context.** Resume: the action runs in the planner session, which knows exactly what was written. Its review steps run in a fresh reviewer when `review.isolation` says isolate, and that reviewer is never resumed.
 Changed by change `carry-v1-changes` (roadmap item K1), design D3 and D4.
@@ -1277,7 +1267,6 @@ by review.isolation
     - passes `idea`: intent, for the done items
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## review.delivery`. `trace/table/actions.md`, section `## review.delivery`, says where each of its sentences is now.
 The action leaves only by delivery passed, the default findings route or the default blocked route. No owner stop: acceptance is change.complete's one ask, reading the evidence this review recorded by the entry numbers the `outcome-evidenced` line names in `of`; what the owner says there is feedback, written as open lines and routed by review.dispose. Every finding here is prior (the delivery is not this action's Record), so an open line takes the findings route to review.dispose: rework for the delivery, correct plan or earlier for what the delivery revealed. Delivery passed is taken only when every line is pass or corrected, so nothing blocks acceptance (no open finding, required correction, unresolved evidence that may invalidate the plan, unbounded return or stale affected claim), the evidence shows the confirmed outcome achieved and no system-owned work was shifted to the user; for an archived change's correction the passing review is what lets completion resume. The route refuses an entry whose `reviewed commit:` is not the delivery commit. With `Isolation: by review.isolation` the three review steps run as one batch through review.worker when the rule says isolate (the first complete delivery above Verification rigor, an owner-approved effectively new plan's first delivery, or the owner's request); corrections are reviewed in context. The command observes `plan.progress` through `openspec-apply-instructions` and reads the archive rehearsal's result; the tasks done route records the tests run before its commit and no pre-integration check. The kit's one delivery check is three review steps here (departure D1 of the review mapping): the implementation, the documentation family and the outcome, each with its own line and `Against` set; `read-delivery` and `review-delivery` keep the labels the frame ledger cites. Drafted in pass 4b (distiller, S2 of change draft-review-workflow) from G13–G20.
 **Session context.** Resume: the action runs in the planner session, which holds the plan that the delivery is judged against. It never runs in a separate executor's session. When the planner's session executed a simple change itself (`work.handed-on`), the route `tasks done` continues there, and the review entry says that the review was not independent. Its review steps run in a fresh reviewer when `review.isolation` says isolate.
 Changed by change `carry-v1-changes` (roadmap item K1), design D3 and D4.
@@ -1318,7 +1307,6 @@ reviewer
     - drafts `change-ledger`: review entry lines for the calling action's review steps, one numbered line per step and per finding; the worker writes nothing in the repository and returns one result within the dispatch's ceiling, and the session then ends
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## review.worker`. `trace/table/actions.md`, section `## review.worker`, says where each of its sentences is now.
 A packet that lacks the product, a reference or the criteria is not reviewed: the worker returns no result and the dispatch handles the failure by its mode (`reviewer-dispatch`), since a worker has only its return route (departure D8). Invoked by the tool: review.planning and review.delivery carry `Isolation: by review.isolation`, and their review steps run here when rule review.isolation says isolate (the first plan review and the first delivery review above Verification rigor, an owner-approved effectively new plan and that plan's first delivery review, or the owner's request). `reviewer-dispatch` composes the packet from the calling action's review steps as defined (each criteria sentence and its `Against` entries), the coverage and rigor from the review entry's first line and any owner feedback verbatim; starts the contained session, waits within the ceiling, collects one result, post-checks the repository and ends the session; a result with format problems goes to the calling action's usable-or-unusable decision; no retry beyond the command's one corrected retry, no follow-up, no substitution. At most one isolated review per target and baseline; one dispatch serves all of the calling action's review steps; a finding starts no reviewer. The review entry it drafts for is the change ledger's in both gate actions (review.planning reads the planning chain too). `review.worker` is in the command's list of actions so that its card renders and its route is checked, but no command runs in the reviewer session, which has no shell: the card is the packet's first part, and `reviewer-dispatch` takes the return route on the worker's behalf when it collects the result. `osgk review.worker` run by hand refuses `reviewer-only (stop)` and names `reviewer-dispatch`. An incomplete packet cannot be sent: the helper refuses to start without each part (C4 design D7). Drafted in pass 4b (distiller, S2 of change draft-review-workflow) from G21–G24; the card kept, with `read-product`'s "nothing else arrives" and the return's "one result, then the session ends" from the kit's rows.
 **Session context.** Always fresh, and never resumed or branched: the review must be independent of every earlier conversation, the presiding agent's and an earlier reviewer's alike. A later round that is isolated gets a new reviewer.
 
@@ -1434,7 +1422,6 @@ planner
     - sets `idea-ledger`: review disposition: reach = none
 
 **Notes:**
-**Original and placement.** The text of this action before roadmap item M3 is `reference/framework-before-m3.md`, section `## review.dispose`. `trace/table/actions.md`, section `## review.dispose`, says where each of its sentences is now.
 The target action's command pastes the accepted lines as open items addressed to it; the action runs its whole procedure from the first step, each step confirming the records the items do not touch and remaking the ones they do (preamble `open-items`). The routes to the plan and earlier carry `execution-stop`, which stops a live execution and closes its worker sessions before the target action runs. The disposition is this action's own entry in the ledger of the layer the lines were raised against (the change ledger for a line raised against the change, the idea ledger for a line raised against the idea); the review entry it disposes is never edited, and the action a line is addressed to records the resolution in its own review entry. Resume goes to the action that raised the lines (review.planning, review.delivery or a producing action's self-check, or change.complete for an owner question its blocker raised), which runs again, records each rejected or overtaken line's resolution and takes its ordinary route; it is a re-route whose target is named by the lines' source, since the raising action varies. Rework needs the plan it corrects to have passed review with `execution-approved: yes`; the delivery then returns to review.delivery in context. The effectively-new question is asked by the proposing action's stop, which the correction route's coverage and reason prepare (for-owner Q2). This action carries no review step of its own: its output is dispositions, not protected content. Drafted in pass 4b (distiller, S2 of change draft-review-workflow) from G25–G31; departures D4 (the `resume` route and the `none` reach), D6 and D7 in `history/adopted-drafts/review.mapping.md`.
 **Session context.** Resume: findings and blockers are disposed in the planner session, in planning context, whichever session raised them. When no planner session is open, a fresh one reads the records.
 
@@ -1476,7 +1463,7 @@ What carries the rule: this rule reads and writes through command `session-label
 `.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md`
 `openspec/specs/governed-work/spec.md` (the owner-input requirements)
 The adopted Statement of `framework.md`, kept in "Classify once", "Answers", "Questions", "Feedback" and "New requests and switches". Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.owner-messages`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.owner-messages`.
 
 ## routing.working-mode · Working mode
 
@@ -1520,7 +1507,7 @@ What carries the rule: this rule reads and writes through command `session-label
 `.openspec-kit/templates/agents-block.md#DIRECT working mode`
 `.openspec-kit/templates/agents-block.md#READ-ONLY working mode`
 The adopted Statement of `framework.md`, kept in "Recommend GOVERNED" and "DIRECT". Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.working-mode`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.working-mode`.
 
 ## routing.target · Target
 
@@ -1561,7 +1548,7 @@ What carries the rule: this rule reads and writes through command `target-creati
 `.openspec-kit/standards/operations-and-handoffs.md#Check duplication before creating a target`
 The intro of each generated `openspec-*` skill (which change a request targets)
 The adopted Statement of `framework.md`, kept in "From the owner's direction", "Existing target first" and "Strategy". Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.target`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.target`.
 
 ## routing.entry-action · Entry action
 
@@ -1605,7 +1592,7 @@ What carries the rule: this rule reads and writes through command `session-label
 `.openspec-kit/templates/agents-block.md#GOVERNED working mode`
 `docs/routing-table-draft.md` (the owner's entry list of 2026-10-21 and 2026-10-22: the latest admitted action, the earliest admitted item, closed ideas, and confirmation before work; its admission evidence is the helper `admission`'s, not this rule's)
 The adopted Statement of `framework.md`, kept in "Latest admitted action" and "Nothing starts itself". Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.entry-action`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.entry-action`.
 
 ## routing.feedback · Owner feedback
 
@@ -1637,7 +1624,7 @@ What carries the rule: this rule's writes are the record template's and the rout
 `openspec/specs/governed-work/spec.md#Requirement: Reviewed-target input enters Stage 2 while explanations may stay read-only`
 `openspec/specs/change-execution/spec.md#Requirement: Unfinished-delivery feedback is preserved and routed by its effect`
 New item: the `feedback.routing` that `framework.md`'s `routing.owner-messages` and `review.dispose` name. Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.feedback`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.feedback`.
 
 ## routing.primary-idea-first · Primary idea first
 
@@ -1670,7 +1657,7 @@ Owner revision, 2026-11-15 (confirmed meaning, outcome 5: no separate related-id
 `.openspec-kit/standards/improvement-proposals.md#Disposition packets used in planning`
 `.agents/skills/osgk-change-initiate/SKILL.md#Qualify the roadmap relationship`
 Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.primary-idea-first`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.primary-idea-first`.
 
 ## routing.close-with-a-trace · Closing an idea: close with a trace
 
@@ -1700,7 +1687,7 @@ Close an idea only when its trace table shows where every part of it now lives, 
 
 **Kit source:**
 Owner revision, 2026-11-15 (confirmed meaning, outcome 5, *close with a trace*); "Primary first, then close" and "Other open items" as the owner changed them on 2026-11-16 after Change Review round 3 (the change's design D10, item 4); `evidence/2026-11-15-simplest-design-review.md` Q2 ("Content-trace rule, made checkable"). The meanings of absorbed, withdrawn and superseded are the owner's answer to for-owner Q4 after Change Review round 4 (design D11). `templates/idea/intent.md`, `templates/idea/sequence.md` and the research report entry give the rows: every heading of the two templates except the sequence's "Owner approval". Cited by `idea.intent` (`approve-and-pursue-now`) and, by held item H-R6, `change.propose` (`approve-meaning`). The template block is held item H-R5 of the mapping. Item A4 of `docs/cutover-adapter.md` describes the route elsewhere path ("Primary first, then close"). Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.close-with-a-trace`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.close-with-a-trace`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## routing.follow-up-outcomes · Settling follow-ups
 
@@ -1724,7 +1711,7 @@ At a stop, list the unconfirmed follow-ups this target raised and ask the owner 
 
 **Kit source:**
 Owner revision, 2026-11-15 (confirmed meaning, outcome 4), as the owner changed it on 2026-11-16 after Change Review round 3 (the change's design D10, items 3, 4, 6 and 7, with its clause table). D10 replaces the decisions and the `outcome` values of Change Review correction CR-R2 (design D9, items 1 to 6). Changed by the owner's answers of 2026-11-16 after Change Review round 4 (design D11): "An idea that becomes a change" (for-owner Q12), the review of proposed ideas (owner, the same day) and the proposals in "At the close" (Q5). Changed by the owner's direction after the review of D11 (design D12): "Proposed ideas" brings forward only those that align with the work, and a proposed idea is never orphaned; the sequence exception covers a follow-up for the sequence itself; and "Closing an idea" points none at the change an idea became. The planner's wording pass after the review of D12 (design D12, "After the review of D12") names `review.planning` as a comparison point with held text (H-R20) and says what noting brings forward. The rule keeps its id, so that the steps and held rows that cite it still resolve; its title was "Follow-up outcomes". `evidence/2026-11-15-simplest-design-review.md` Q3. v1 text it replaces: `.agents/skills/osgk-change-complete/SKILL.md#Stop and next action`, `.agents/skills/osgk-roadmap-develop/SKILL.md#Stop and return`. Cited by `change.complete` (`record-completion`, D5.5 edit in `history/adopted-drafts/complete.md`) and `idea.intent` (`approve-and-pursue-now`), and by held items H-R6, H-R7, H-R14 and H-R20 `change.propose` (`approve-meaning`), `change.complete` (`owner-acceptance`), `idea.propose-sequence` (`approve-sequence`) and `review.planning` (`objective-sound`, `solution-follows`). Starting a session for a follow-up the owner wants started now is A6b's to design (held item H-A6b-1 of the mapping). Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.follow-up-outcomes`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.follow-up-outcomes`.
 
 ## routing.open-items-at-a-close · Open items at a close
 
@@ -1839,7 +1826,7 @@ Know what this session is working on from its label, check every owner message a
 **Kit source:**
 What carries the rule: this rule reads and writes through command `session-label` and fact `git.changes`.
 Owner, 2026-11-15 (roadmap source direction, "No per-message hook"; confirmed meaning, outcome 6); `evidence/2026-11-15-simplest-design-review.md` Q5. Baseline it replaces at cutover: the managed block of `AGENTS.md` (`.openspec-kit/templates/agents-block.md#Frame Decision Rules`, `#Submission`), `.openspec-kit/config/agent-actions/governance/procedures/`, and the Pi extension `.openspec-kit/pi/package/extensions/index.ts`. Held rows: `history/adopted-drafts/routing.mapping.md`.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `routing.focus`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `routing.focus`.
 
 ## routing.progress · Progress updates
 
@@ -1881,7 +1868,7 @@ Each target has one planner session, where the owner works on it. If another ope
 **Kit source:**
 What carries the rule: this rule reads and writes through command `session` and fact `plan.progress`.
 Owner, 2026-11-15 (roadmap source direction: one owner-facing session per target); the change's confirmed meaning (owner, "approve", 2026-11-16: outcome part 1 and decision 1). Split by F1 on the owner's answer at the early read (owner, 2026-11-16: keep always-on only what is essential, and show the rest when needed): only the four paragraphs that apply outside any action stay here, and the rest is `sessions.planner-session`. "Never two" carries the owner's answer of the same day that another session is closed only with explicit approval; "At each owner message" carries the owner's wish to see the status of a long execution from the task ledger. Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Return to the planner` (the planner and executor labels kept in the local Paseo daemon, `mark-planner`) and `#Host memory admission` (the latest planner stays open and older ones close). Held rows: `history/adopted-drafts/sessions.mapping.md`. The exception in "Where planner actions run" was added by change `non-github-local-integration` (roadmap item K2), design D9 (owner, 2026-11-26: completion runs in a fresh worker session after the owner's yes, as in v1, shape B, with the simple-change exception dropped, "agre and approve"; audit rows 1, 2, 5, 6, 7 and 14; v1 `.agents/skills/osgk-change-review/SKILL.md:446-452` at `main@c2c5c5aa8`; conversion ledger row R240c) (divergence 3).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.planner`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.planner`.
 
 ## sessions.planner-session · Finding, becoming and replacing the planner session
 
@@ -1911,7 +1898,7 @@ Run every planner action of a target in its one planner session, which works in 
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction: one owner-facing session per target); the change's confirmed meaning (owner, "approve", 2026-11-16: outcome part 1); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 1 and its table, and section 3, item 2. These paragraphs were part of `sessions.planner` until F1 split that rule (owner, 2026-11-16, at the early read). "Taking over or replacing" is the owner's answer of the same day: another session is closed only cautiously, with explicit approval. Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Return to the planner` (the planner and executor labels kept in the local Paseo daemon, `mark-planner`), `#Work sessions` (the work identity, which the design review names as the label for an idea's planner) and `#Host memory admission` (the latest planner stays open and older ones close); `openspec/specs/roadmap-development/spec.md` (a fresh session the owner opens by hand). "A long session" takes the improvement packet `improvements/features/optimize-harness-context-compaction/` as input: the harness's own compaction is used and the kit adds none. The last two sentences of "Where planner actions run", and "A change's commands run in its worktree", carry the owner's answer after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit", N2, items 1 to 3; audit item SA-4): the session in which the owner discussed the idea stays in the primary checkout, where today's kit starts a second planner session in the change's worktree. The sentences on the name in "An idea has one too" and "How a session becomes one" carry the first point of the owner's condition on that answer. Held rows: `history/adopted-drafts/sessions.mapping.md`. "A change's commands run in its worktree" changed by item P (owner, 2026-11-17, placement decision, option 3; change `adopt-placement-decision`, design D1): the worktree is made at meaning approval, not when execution starts, and planning no longer writes the change on the default branch.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.planner-session`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.planner-session`.
 
 ## sessions.route-kinds · Three route kinds
 
@@ -1941,7 +1928,7 @@ When you take a route, its command does one of three things: continue here, hand
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 2); roadmap item A6b ("Every route says one of three things"); `evidence/2026-11-15-simplest-design-review.md` Q4, rule 2 and its table. The second kind was reworded by F1 from "start a fresh session" on the owner's correction at the early read (owner, 2026-11-16; design D5, C2, item 8), and "A new planner session" and "When a session has finished" carry the owner's answer of the same day on closing other sessions. F2 made a reset of a planner action's context a case of the third kind, where the text had it follow the second, which returns to its caller (audit item SA-10). Schema §6 (routes carry no context or profile) and §6a (Context and Profile; the reworded `same` is held item H-S1 of the mapping). Baseline it replaces at cutover: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Return to the planner` (one send to the labelled planner through `paseo send`, with a fresh planner as the reported fallback) and `#Host memory admission` (`close-source`). The improvement packets `improvements/bugs/kit-work-return-across-worktrees/` (a return that crosses worktrees, and a return to oneself) and `improvements/features/title-close-and-resume-job-workers/` (K2: a replaced worker is closed) are inputs. Every route's kind and default: `history/adopted-drafts/sessions.mapping.md`, "Route table".
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.route-kinds`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.route-kinds`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## sessions.context · Resume, branch or fresh
 
@@ -1987,7 +1974,7 @@ Nothing else is a reason.
 
 **Kit source:**
 Owner, 2026-11-16, at the early read of this design, in three messages (change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: owner's read (design D6)"): the choice between a fresh and a resumed session is about what makes the work most effective and cheapest in tokens; one shared rule with considerations for each action, and branching an idle session as a further mechanism, which also allows a change of model partway; the rule holds at every routing between actions where the session context could be reset, resuming is better in general unless there is a technical constraint or an issue, and one session is not forked into several. Design D5, "Owner corrections at the early read", C2, items 1 to 11. The list of seven reasons is the planner's reading of "a technical constraint or issue", and the owner's sheet says so. Earlier decisions it keeps: execution runs in a session of its own (owner, 2026-11-09; `history/adopted-drafts/execute.mapping.md`, Q7, point 1), and an isolated review is fresh (`review.isolation`). Schema §6a (Context: `same`, `fresh`, `fork`) and §7 (the trailers of a route's commit), as held items H-S1 and H-S2 of the mapping reword and extend them. It reverses the line of roadmap item A6b that Pi's context-carrying fork is added only if a real case shows the need (mapping, departure D5). Baseline: today's kit starts a fresh session at every lifecycle handoff (`.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`). The improvement packet `improvements/features/title-close-and-resume-job-workers/` (K3: resuming an existing worker) is an input, now taken. Resuming and branching are documented for Pi and not proven here: `docs/harness-adapters.md`. Each action's considerations: `history/adopted-drafts/sessions.mapping.md`, held item H-S30. "Three contexts are fixed" (the third sentence) and the exception in "Resume is the default" were added by change `non-github-local-integration` (roadmap item K2), design D9 (owner, 2026-11-26: completion runs in a fresh worker session after the owner's yes, as in v1, shape B, with the simple-change exception dropped, "agre and approve"; audit rows 1, 2, 5, 6, 7 and 14; v1 `.agents/skills/osgk-change-review/SKILL.md:446-452` at `main@c2c5c5aa8`; conversion ledger row R240c) (divergence 3); the owner's 2026-11-16 rule that resuming is better stands, and its reason for completion concerns acceptance, which stays in the planner session (audit row 5).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.context`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.context`.
 
 ## sessions.owner-questions · Questions come through the planner
 
@@ -2019,7 +2006,7 @@ Only the target's planner session asks the owner. A worker finishes what it safe
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction: questions come through the planner); the change's confirmed meaning (outcome part 3), as the owner corrected it at the early read (owner, 2026-11-16, three messages; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: owner's read (design D6)"; design D5, "Owner corrections at the early read", C1, items 1 to 6): the planner need not quote, may add its own view and is accountable for accurate communication; it shares the context and perspective that the worker may lack, may recommend and may correct the source agent's assumptions, and does not modify the core issue or the facts; and it may dispose of the question itself without the owner, which the owner calls a key pathway. The line between what the planner settles and what goes to the owner is the planner's reading, and the owner's sheet says so; today's kit lets Plan Review settle an Execute escalation in the same way (`.agents/skills/osgk-plan-review/SKILL.md`). `evidence/2026-11-15-simplest-design-review.md` Q4, rule 3, and section 3, items 7 and 8. Schema §4 ("Where a step may stop": a worker returns the need with its result, and `review.dispose` routes a blocker to the earliest action whose stop can ask it); preamble `blocked-route`; preamble `record-header` (`authority`). Settles A6a's held items H-A6b-5 and H-A6b-6 (`history/adopted-drafts/routing.mapping.md`). The two sentences of `history/adopted-drafts/execute.md` that name `review.dispose`'s stop are held item H-S14 of the mapping. Baseline: workers never talk to the owner (`framework.md`, profile `worker`; `history/adopted-drafts/execute.md`, `execute.worker`).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.owner-questions`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.owner-questions`.
 
 ## sessions.launches · Launches
 
@@ -2061,7 +2048,7 @@ A session outside any route needs the owner's request or yes, or a plan or an or
 
 **Kit source:**
 Owner, 2026-11-15 and 2026-11-16 (roadmap source direction; roadmap item A6b: "Route launches without manual owner steps"); the change's confirmed meaning (outcome part 4). Baseline the launches match: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch`, `#Who approves which launch`, `#Confirm the launch`, `#Bounded launch recovery`, `#Work transitions inside a stage`, `#Helper limits`; `.openspec-kit/templates/agents-block.md` (the managed block's session bullet: today every session starts through `session-handoff.mjs`, never by a direct `paseo run`, and `paseo send` is used only by the helper's return routes); `openspec/specs/governed-work/spec.md` (the launch requirements `conversion/sessions/drift.md` lists). The escalation rules are those of the roadmap `owner-configured-models-toward-automated-lifecycle-handoffs` ("No setting covers authority"; an escalation is never automatic); its `never-ask` setting and escalation ladder are its item 5, after cutover. `model-roles` (the pair, the tiers, no substitution) is adopted and is not redrafted. "The model" carries the owner's answer at the early read that a profile never fixes a model; the second row of the table and "Execution follows the approval of the meaning" carry the owner's direction that execution starts by itself after the approval of the meaning, as in today's kit (`.openspec-kit/standards/planning-and-exploration.md#Add requirements for protected planning meaning`); and "No second session for the same work" carries the owner's wish for a safeguard against overlapping sessions (owner, 2026-11-16; design D5, "Owner corrections at the early read", Q1, C3 and A8). The sentence after the table that entering an action or approving a route never covers a session outside any route keeps today's exclusion (`openspec/specs/governed-work/spec.md#Requirement: Non-change launches need an explicit owner request or offer yes`: "Lifecycle-transition approval SHALL NOT approve it"; frame rows R2311h and R2362), added by F2 (audit item SA-6). "Where a session runs" carries the owner's answers after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit"): a change's planner session stays in the primary checkout and every other session of the change runs in its worktree (N2, items 1 and 5; audit item SA-4), and the three things asked of the owner's display are the owner's requirement, in words that name no harness ("each idea/change is listed in a workspace and i can click and see the planning agent and its underlying sessions/subagents"; the owner's condition, point 5). How each harness meets them: `docs/harness-adapters.md`. Held rows and drift rows: `history/adopted-drafts/sessions.mapping.md`, "Rows by draft item". The last sentence of "Who approves which launch" was added by change `non-github-local-integration` (roadmap item K2), design D9 (owner, 2026-11-26: completion runs in a fresh worker session after the owner's yes, as in v1, shape B, with the simple-change exception dropped, "agre and approve"; audit rows 1, 2, 5, 6, 7 and 14; v1 `.agents/skills/osgk-change-review/SKILL.md:446-452` at `main@c2c5c5aa8`; conversion ledger row R240c): it restores v1, where the completion approval is the launch provenance. "Launches start by themselves" replaces v1's launch approval setting, removed by the same change, design D11 (owner, 2026-11-27: "It shoukd auto orchestrate sessions wirhjn approved model selections", "2 remove it now"); v1 (`.openspec-kit/`) still reads it.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.launches`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.launches`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## sessions.from-a-follow-up · A new planner session from a follow-up
 
@@ -2087,7 +2074,7 @@ When the owner says "now" to a follow-up, start its own planner session with one
 
 **Kit source:**
 Owner, 2026-11-15 (roadmap source direction); the change's confirmed meaning (outcome part 5); roadmap item A6b ("A new session from a follow-up": one step, a fresh planner session, found later from the idea's commits and their trailers; Pi's context-carrying fork only if a real case shows that the conversation itself was the needed input). The owner reversed that last line at the early read (owner, 2026-11-16; design D5, C2): a branch is designed now, and "Fresh, or a branch" says when it is used (mapping, departure D5). Settles A6a's held item H-A6b-1 (`history/adopted-drafts/routing.mapping.md`); the changed sentence of preamble `follow-ups`, "Start now", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` (today an owner-requested session through the helper's non-change form, into the default Paseo workspace). The lookup from commits rests on the runtime's B3 spike (`openspec/changes/archive/2026-10-28-runtime-git-pi-spike/report.md`).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.from-a-follow-up`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.from-a-follow-up`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
 ## sessions.waiting · Waiting for a session's result
 
 **Status:**
@@ -2118,7 +2105,7 @@ Wait for a short session in your own turn with `osgk session wait`; for a long o
 
 **Kit source:**
 The change's confirmed meaning, decision 5 (owner, "approve", 2026-11-16: for short sessions the planner waits in its turn; for long ones it ends its turn and the result is committed to the records; "The design must work without live delivery") and "What is uncertain" (waking an idle planner session from outside is unproven in Pi). Baseline: `.openspec-kit/standards/review-and-response.md#Freeze a contained packet`, `.openspec-kit/standards/isolated-agent-profiles.md` and `openspec/specs/governed-review/spec.md` (a running local review is polled with `review-poll` until it ends: ten minutes a call, a five-minute stall, sixty minutes in all, no partial result); `.openspec-kit/standards/harness-workspaces.md#Work sessions` ("The planner must end its turn after launching work and wait for the return without polling"). "Read what the session did" is the owner's general rule of 2026-11-09 in `history/adopted-drafts/execute.md` (`delegate-tasks`), restated here for every waiting session. "Say what is running, and how far it is" carries the owner's wish at the early read to see a status update from the task ledger during a long execution (owner, 2026-11-16; design D5, A3). Drift row SD7; the changed sentence of `reviewer-dispatch` is held item H-S12 of the mapping. The close after a wait that ended badly or was given up carries SD7's last sentence, on a review that nobody polls any more: today's helper ends a reviewer at every exit of a call, and one that no call waits for runs on (`.openspec-kit/standards/review-and-response.md#Freeze a contained packet`; `.openspec-kit/lib/session-handoff/review.mjs`). Added by F2 (audit item SA-8). The sentence on a return that arrives during a turn, and "A session that stops without returning", were added by change `session-interface-paseo-adapter` (roadmap `action-framework`, item Sa; owner, 2026-11-19, on the failure survey of today's helper).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.waiting`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.waiting`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## sessions.orchestration · Flexible orchestration
 
@@ -2153,7 +2140,7 @@ Treat the routes, profiles and models as a default pattern: the owner may prescr
 
 **Kit source:**
 Owner, 2026-11-16 (roadmap source direction, the three directions set while A6b was being started; roadmap item A6b, "Flexible orchestration"); the change's confirmed meaning, decision 4 (the four limits, with the two clarifications: "when you prescribe something in chat, your words are the approval; and an unavailable model stops the work and is never substituted"). The example the roadmap names is A6a's sittings table (`openspec/changes/archive/2026-11-16-design-routing-follow-ups-and-focus/`). Parts of the default pattern: `model-roles` (tiers; no substitution), the owner's Q7 answer on executor levels (`history/adopted-drafts/execute.mapping.md`, Q7, held for A4b and C1). Baseline for "A project's own sessions": `.openspec-kit/standards/harness-workspaces.md#Work sessions` and `#Work transitions inside a stage` (the work identity, `mark-planner --work-id`, `return --work-id`), drift rows DR7 and DR8.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.orchestration`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.orchestration`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## sessions.cleanup · Cleanup at every integration
 
@@ -2189,7 +2176,7 @@ End every integration into the default branch with cleanup, after the integratio
 
 **Kit source:**
 Owner, 2026-11-16 (roadmap item A6b, "Cleanup at every integration", A6a's held item H-L1 as the owner widened it); the change's confirmed meaning, decision 2 (the three classes, word for word). Baseline it starts from: today's `osgk branch-cleanup` and its release rules (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`: creator release for what the same operation created and finished with, owner release by exact branch); `.agents/skills/osgk-roadmap-develop/SKILL.md` (the entry inventory, the release question and the return's report: today the sweep of other leftovers runs only there; drift rows SD10 and SD11); `.openspec-kit/standards/harness-workspaces.md#Completion and retained workspaces`. It is a third moment for `osgk follow-up list --orphaned`: the amended paragraph of `routing.follow-up-outcomes`, "Cleanup", is held item H-S16 of the mapping. The replacement Definition and Effects of `branch-cleanup` are held items H-S9 and H-S10. "Removed without asking" carries the owner's answer at the early read that other sessions are closed only cautiously, with explicit approval (owner, 2026-11-16; design D5, A10). Two changes by F2: the integrated branch and its worktree are removed whichever session created them, as decision 2 has it, where today's creator release covers only what the same operation created (audit item SA-3); and the local-only route's rule of no remote query and no remote change is kept, now in `branch-cleanup`'s Effects, to which change `weight-design-catalogue` (design D4) moved it from this rule (the same standard, step 5; ledger rows complete R90b and frame R515; audit item SA-2). Three paragraphs carry the owner's answers after the audit (owner, 2026-11-16; change `design-planner-session-and-launches`, `plan-review.md`, "Execute escalation: SA-4 not fixed (design D8)"; design D5, "Owner's answers after the audit"): "From where" and "The sessions in a worktree that is removed" are N2, items 4 and 5 (audit item SA-4, replay (e)), and "The target's own planner session" is the second point of the owner's condition ("its not just a huge list of items in main checkout"), which keeps the owner's earlier answer that no planner session is closed without a yes that names it (A10). The last two sentences of "From where" and the last sentence of "Report" carry the owner's answer after the review of the delivery (owner, 2026-11-16, "approve."; the same `plan-review.md`, "Change Review round 1: possible plan change", point C; design D5, "After Change Review round 1", C). Today's cleanup fast-forwards a primary checkout only when it is not the checkout that the cleanup is called from (`.openspec-kit/standards/operations-and-handoffs.md#Assess and clean integrated residue`, step 4), and under the owner's answer after the audit the cleanup is called from the primary checkout. The reworded clause of `branch-cleanup` is held item H-S10, with clause 2 of its table. Settles A6a's held item H-L1 (`history/adopted-drafts/routing.mapping.md`). The last two sentences of "From where" are the owner's answer (a) to Q8 (owner, 2026-11-18; `roadmaps/archive/2026-11-30-action-framework-conversion/workspace/conversion/adoption/for-owner.md`, "Sessions that share the primary checkout (Q2 to Q9)"; change `adopt-placement-decision`, design D6). The first sentence of "From where" was changed by change `non-github-local-integration` (roadmap item K2), design D9 (owner, 2026-11-26: completion runs in a fresh worker session after the owner's yes, as in v1, shape B, with the simple-change exception dropped, "agre and approve"; audit rows 1, 2, 5, 6, 7 and 14; v1 `.agents/skills/osgk-change-review/SKILL.md:446-452` at `main@c2c5c5aa8`; conversion ledger row R240c) (divergence 1): the completion worker, not the planner session, runs a change's integration and cleanup.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.cleanup`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.cleanup`.
 
 ## sessions.another-repository · A session in another repository
 
@@ -2219,7 +2206,7 @@ Start a session in another repository only after the owner's yes for that sessio
 
 **Kit source:**
 The change's confirmed meaning, decision 3 (owner, "approve", 2026-11-16, word for word); roadmap item A6b. Settles A6a's held item H-A6b-8 (`history/adopted-drafts/routing.mapping.md`); step 3 of preamble `follow-ups`, "Another repository", is held item H-S18 of the mapping. Baseline: `.openspec-kit/standards/harness-workspaces.md#Owner-approved session launch` ("To open such a session in another OSGK-governed project … run that project's own helper from that project's primary checkout"; frame rows R2317 and R2319); `.openspec-kit/standards/improvement-proposals.md#Choose the repository before capture` (today the agent switches checkout itself where one is qualified, or gives a sanitized manual handoff); drift row SD5 (a session in a named place, checked before the packet).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `sessions.another-repository`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `sessions.another-repository`. Made `fetched` by change `adopt-outcome-cards` (roadmap item M3): the preamble topic `follow-ups` names the situation and the command.
 ## planning.explore-stance · Explore stance
 
 **Status:**
@@ -2244,7 +2231,7 @@ For a new or ambiguous objective, sequence or solution, work it out with the own
 
 **Kit source:**
 `conversion/planning/distillation.md` G40 (R41, R109b, R130a, R178, R249–R254, R257, R258a, R258c, R259, R260, R261b, R262a, R263, R268, R270–R273, R284, R287, R288, R292, R306, R308, R321, R334–R339, R384, R389–R391, R394, R396, R478b, R937, R1152, R1158, R1170); declared in `conversion/planning/catalogue-additions.md` (M12). R260's "one at a time … batch only when the owner asks" is cut: the owner's wording of `owner.requests` governs questions and decisions alike (owner, 2026-10-25, after the 5a audit; departure D2 closed). `conversion/frame/distillation.md` G20 (R840, R841a, R893, R894, R915, R937, R1044, R1069, R1107, R1108, R1128a, R1763); the upstream skill's name and composition cut (M12). Merged 2026-10-26 (rules merge); duplicates cut are in `history/adopted-drafts/rules.mapping.md`. A2 (2026-11): "hidden coupling and reversibility" from planning G91 (R483).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.explore-stance`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.explore-stance`.
 
 ## planning.explore-in-review · Explore stance in a review
 
@@ -2287,7 +2274,7 @@ At every planning and implementation decision, choose the smallest complete resu
 
 **Kit source:**
 `conversion/planning/distillation.md` G41 (R43b, R43c, R43g, R129b, R129d, R206, R519a, R592–R598a, R601b, R602a, R650, R818, R858, R859, R891–R894, R947, R954, R987, R1062, R1063); the first four paragraphs are the owner's wording, kept, with the frame's design conditions folded into the second. `conversion/frame/distillation.md` G21 (R778–R788, R1902c); the standard's scope sentence is the rule's Applies. Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.minimum-sufficiency`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.minimum-sufficiency`.
 
 ## planning.sufficiency-after-approval · Minimum sufficiency after approval
 
@@ -2334,7 +2321,7 @@ Plan, build, prove and accept against the result the owner confirmed, and say wh
 
 **Kit source:**
 `conversion/planning/distillation.md` G42 (R68f, R564, R565a, R565c, R567, R579a, R580a, R581, R583–R589a, R603, R853a), G43 (R43d, R605–R607, R609, R610, R658, R815, R872, R895, R896), G44 (R68h, R569–R577). `conversion/frame/distillation.md` G22 (R743b, R1737, R1902a, R2005–R2008, R2014, R2089, R2090); "roadmap objective or standalone owner objective" cut (M2). Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.outcome-fidelity`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.outcome-fidelity`.
 
 ## planning.fidelity-in-delivery · Alignment in delivery
 
@@ -2393,7 +2380,7 @@ Before any write that establishes or changes the agreed intent, explain it to th
 
 **Kit source:**
 `conversion/planning/distillation.md` G45 (R226, R262b, R331, R392b, R392c, R467b, R487–R489, R491–R493, R495, R505a, R505c, R507a, R520b, R527, R528a, R529a, R529c, R1076); the first paragraph and the no-confirmation clause are the owner's wording, kept. `conversion/frame/distillation.md` G23 (R740a, R1733, R1762b, R1809, R1810, R1813a, R1817b, R1894, R2016). Merged 2026-10-26 (rules merge). Applied to idea.intent (owner, 2026-11-02, A3: B1 input, B1b H1): for an objective, the protected meaning is its shape (outcome, boundaries, done items, measures).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.protected-meaning`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.protected-meaning`.
 Changed by change `fix-and-prove-v2-gaps` (roadmap item K3), design D2; the owner's confirmation of 2026-11-27 and the K3 review record are the sources. It adds the sentence that a bare approval answers only the stop's main question.
 
 ## planning.change-boundaries · Change boundaries
@@ -2430,7 +2417,7 @@ Make each change one sufficient outcome that can be delivered, proved and accept
 
 **Kit source:**
 `conversion/planning/distillation.md` G46 (R418b, R519b, R612–R620, R622, R623, R625–R631, R642, R646, R647, R853b, R938). `conversion/frame/distillation.md` G18 (R1838, R1902b, R2010b, R2088); "return to Roadmap Develop" cut (M2). Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.change-boundaries`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.change-boundaries`.
 
 ## planning.unique-meaning · Recommend unique, differentiated meaning per target
 
@@ -2456,7 +2443,7 @@ Where a target overlaps or closely relates to another, recommend modifying, expa
 
 **Kit source:**
 `conversion/planning/distillation.md` G48 (R741, R743–R747); the first and fourth paragraphs are the owner's wording, kept; the routing-layer half is held (M8) and no planning action cites this rule. `conversion/frame/distillation.md` G24 (R447–R450, R483, R484, R1878, R1983), the in-workflow half every later action applies; the composition worktree's mechanics (R483, R484) are `left-to:kit-mechanics`, a drop listed in `conversion/frame/for-owner.md`. Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `planning.unique-meaning`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `planning.unique-meaning`.
 
 ## planning.project-context · The project's own context
 
@@ -2501,7 +2488,7 @@ In every record and report, keep what locates a cause (stage, status, a safe err
 
 **Kit source:**
 `conversion/planning/distillation.md` G49 (R736a, R1028b, R1123, R1137); declared in `conversion/planning/catalogue-additions.md`. No frame group. Restyled 2026-10-26 (rules merge). Support-material paragraph added 2026-10-27 (remediation R1+R5, owner decision of 2026-10-27 on support material; wording confirmed by the owner, 2026-11-02, A3: audit-rerun PA32).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `records.privacy`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `records.privacy`.
 
 ## roadmap.relationship · Roadmap relationship
 
@@ -2533,7 +2520,7 @@ Keep a change and the sequence item it serves under their own authority: the ite
 
 **Kit source:**
 `conversion/planning/distillation.md` G53 (R68b, R68e, R661b, R672b, R678, R689a, R689b, R690a, R690b, R690c, R693, R807b, R824b, R924b, R925, R956, R1004–R1006, R1008); status derived: owner 2026-10-25, after the 5a audit (R1201, R1202). `conversion/frame/distillation.md` G30 (R1769). Merged 2026-10-26 (rules merge). Realization moved from the last item's delivery review to `change.complete`'s acceptance stop 2026-10-27 (remediation R1+R5, audit PA7).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `roadmap.relationship`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `roadmap.relationship`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## roadmap.sequencing · Sequencing
 
@@ -2557,7 +2544,7 @@ Propose the fewest bounded, independently useful changes that reach the objectiv
 
 **Kit source:**
 `conversion/planning/distillation.md` G54 (R129c, R644b, R649a, R651, R661a, R939, R963, R1003). No frame group. Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `roadmap.sequencing`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `roadmap.sequencing`.
 
 ## research.sources-and-depth · Research sources and depth
 
@@ -2583,7 +2570,7 @@ Start research from the decision it must settle, use the cheapest sources that c
 
 **Kit source:**
 `conversion/planning/distillation.md` G55 (R42, R130b, R174–R176, R275, R276, R278, R395, R398–R401, R402a, R432a, R469, R470a, R472b, R473b, R478a, R723, R725, R726, R810a, R828, R829, R950, R961, R962, R1033, R1037, R1043, R1094, R1100, R1101, R1166); the opening sentence, the sources paragraph and the budget-and-stop paragraph are the owner's wording, kept, with the kit's conditions folded in. No frame group. Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `research.sources-and-depth`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `research.sources-and-depth`.
 
 ## research.credible-choices · Credible choices
 
@@ -2605,7 +2592,7 @@ Develop a decision to the depth its consequence, uncertainty and reversibility w
 
 **Kit source:**
 `conversion/planning/distillation.md` G56 (R261a, R280–R283, R404, R406, R412, R413a, R417b, R418a, R1091, R1102). No frame group. Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `research.credible-choices`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `research.credible-choices`.
 
 ## evidence.validate-relative-to-claim · Validate relative to claim
 
@@ -2631,7 +2618,7 @@ Rest every claim on evidence you actually inspected, that fits the claim, and re
 
 **Kit source:**
 `conversion/planning/distillation.md` G57 (R180b, R402b, R403, R407b, R413b, R414–R416, R420, R421a, R430b, R736b, R863, R993, R1028a, R1073, R1092, R1104, R1107, R1125, R1139). `conversion/frame/distillation.md` G11 (R1282a, R1290–R1292, R1297, R1298, R1305b, R1328, R1356, R1358, R1367, R1388); the verify skill's check names and cell formats cut (the review entry's lines carry results); pass 5b moved the scope clause into the first sentence (AU7) and added R1290's, R1298's and R1356's cases (AU6). Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.validate-relative-to-claim`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.validate-relative-to-claim`.
 
 ## evidence.skipped-checks · Skipped checks
 
@@ -2672,7 +2659,7 @@ Before presenting work as confirming a claim, freeze the claim, its prediction a
 
 **Kit source:**
 `conversion/planning/distillation.md` G58 (R423–R429, R430a, R1093, R1105, R1106). No frame group. Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.exploratory-vs-confirmatory`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.exploratory-vs-confirmatory`.
 
 ## evidence.least-elaborate-method · Least elaborate method
 
@@ -2692,7 +2679,7 @@ Settle each decision with the least elaborate safe and faithful evidence that ca
 
 **Kit source:**
 `conversion/planning/distillation.md` G59 (R68q, R433a, R442, R814, R871, R1098, R1099, R1113–R1115). No frame group. Restyled 2026-10-26 (rules merge). `conversion/change/distillation.md` G21 (R69r, R149–R158a, R164, R166, R167a, R167c): the agent-behaviour and named-risk paragraphs and the sunk-effort sentence added 2026-10-27 (change pass 4b).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.least-elaborate-method`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.least-elaborate-method`.
 
 ## evidence.proof-work · Proof work in a change
 
@@ -2735,7 +2722,7 @@ Reuse earlier evidence only for what it actually showed, under its own condition
 
 **Kit source:**
 `conversion/planning/distillation.md` G60 (R70, R861); the first sentence is the owner's wording, kept. `conversion/frame/distillation.md` G10 (R1760, R1900, R2030, R2031); kit record names cut (M4); pass 5b restored "first plan" from R1900 (AU8): the plan `change.write` writes at coverage `new`. Merged 2026-10-26 (rules merge). `conversion/change/distillation.md` G22 (R71, R101a, R168, R256–R263): the last paragraph added 2026-10-27 (change pass 4b).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.reuse-truthfully`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.reuse-truthfully`.
 
 ## evidence.reuse-in-a-change · Reusing evidence in a change
 
@@ -2782,7 +2769,7 @@ Run an experiment only when it is the cheapest faithful method and a plausible r
 
 **Kit source:**
 `conversion/planning/distillation.md` G61 (R433b, R434–R441a, R443–R450, R452–R460, R462b, R1095, R1097, R1109–R1112), G62 (R1119–R1122, R1124, R1127–R1136, R1138, R1140). Departure D3: the readiness contract is linked, not restated. No frame group. Restyled 2026-10-26 (rules merge). `conversion/change/distillation.md` G23 (R194–R198, R200–R210, R212–R223): the two-lists paragraph added 2026-10-27 (change pass 4b); the rest of the readiness method's rows are already stated.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.experiments`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.experiments`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## evidence.live-behaviour-check · Live behaviour check
 
@@ -2810,7 +2797,7 @@ Check a claim about agent behaviour by running the real agent in the real runtim
 
 **Kit source:**
 `conversion/execute/distillation.md` G22 (R271, R272, R273, R275, R277, R278, R280, R281, R286, R290, R292, R293); the verdicts from G48 (R283, R284) and the model from G47 (R295: the role, the alias recorded with its build unknown; the role's declaration is held for A4b as H-K12), repeated here so the rule reads whole; `conversion/execute/catalogue-additions.md` `rule:evidence.live-behaviour-check` (new, distiller, pass 2b; for-owner assumption A1). Cited by `change.write` (`write-plan`: the scenarios, run count and envelope are planned; a held citation for A4b), `execute.worker` (`do-task`) and `change.execute` (`do-here`, `verify-units`). The kit's section "Check agent behaviour live" of `testing-and-evidence.md`, new since the change ledger, which `evidence.least-elaborate-method` names ("otherwise the claim gets a live behaviour check") and nothing held.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `evidence.live-behaviour-check`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `evidence.live-behaviour-check`.
 Made `fetched` by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20): the steps that cited it name the situation and the command.
 ## verification.by-risk · By risk
 
@@ -2830,7 +2817,7 @@ Start each proof from the claim to be proved and the risk that could make it fal
 
 **Kit source:**
 `conversion/change/distillation.md` G18 (R143–R147); the first sentence is the owner's wording in `framework.md`, kept. Cited by `change.write` when it names each task's proof and by `change.execute` and `review.delivery` when the proof is produced and checked. The standard's "Automated checks" section is the execute set's. Drafted whole 2026-10-27 (change pass 4b): no earlier workflow drafted the item.
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `verification.by-risk`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `verification.by-risk`.
 
 ## verification.testing-standard · Testing standard
 
@@ -2877,7 +2864,7 @@ Keep a test only while it protects a named behaviour against a credible risk, an
 **Left out.** The standard sets no whole-project coverage target, no test or mapping for every line of code, no test-first method, no ratio of test kinds and no mutation testing.
 
 **Kit source:**
-Merged from `verification.proportionate-tests` by change `testing-standard` (sequence item 1 of idea coding-and-testing-standards), design decisions 1 and 9: its paragraphs "Tests earn their cost" (the owner's wording), "Text assertions", "Cheap checks stay light", "Broad runs", "Fixtures and harnesses" and "Cleanup" kept; "The testing guide" kept, with its update condition widened to the level and the declared sizes, lanes, budgets and limits; "The named claim" and "The project's criteria" folded into "One behaviour, small by default" and "The testing guide"; "Large tests" replaced, the owner deciding long tests and the reviews judging large ones (owner, 2026-12-03, reversing change `carry-v1-changes` design D3). The source of each new sentence is in the change's `evidence/trace.md` (under `openspec/changes/archive/` once archived). The earlier sources of the kept paragraphs: `conversion/planning/distillation.md` G64 (R48, R822, R902–R905); `conversion/change/distillation.md` G20 (R170, R171, R173, R175–R180, R182, R183, R188, R189); `conversion/change/ledger.md` R472a, R475c, R476a and `conversion/execute/ledger.md` R491 (change `carry-v1-changes`, item K1, design D4). The walk to the original kit goes on through the trace section of `verification.proportionate-tests`, which change `slim-rules-and-static-text` (roadmap item M1) reduced.
+Merged from `verification.proportionate-tests` by change `testing-standard` (sequence item 1 of idea coding-and-testing-standards), design decisions 1 and 9: its paragraphs "Tests earn their cost" (the owner's wording), "Text assertions", "Cheap checks stay light", "Broad runs", "Fixtures and harnesses" and "Cleanup" kept; "The testing guide" kept, with its update condition widened to the level and the declared sizes, lanes, budgets and limits; "The named claim" and "The project's criteria" folded into "One behaviour, small by default" and "The testing guide"; "Large tests" replaced, the owner deciding long tests and the reviews judging large ones (owner, 2026-12-03, reversing change `carry-v1-changes` design D3). The source of each new sentence is in the change's `evidence/trace.md` (under `openspec/changes/archive/` once archived). The earlier sources of the kept paragraphs: `conversion/planning/distillation.md` G64 (R48, R822, R902–R905); `conversion/change/distillation.md` G20 (R170, R171, R173, R175–R180, R182, R183, R188, R189); `conversion/change/ledger.md` R472a, R475c, R476a and `conversion/execute/ledger.md` R491 (change `carry-v1-changes`, item K1, design D4). The walk to the original kit goes on through the trace section of `verification.proportionate-tests` in `.openspec-kit/trace/table/rules.md` at commit `e214ba479`, which change `slim-rules-and-static-text` (roadmap item M1) reduced.
 
 ## verification.observable-completion · Observable completion
 
@@ -2905,7 +2892,7 @@ Show completion with observable evidence, including the real user's or operator'
 
 **Kit source:**
 `conversion/planning/distillation.md` G63 (R854); the first sentence is the owner's wording, kept; applied at `change.write`. `conversion/frame/distillation.md` G31 (R2009, R2012, R2013). Merged 2026-10-26 (rules merge). `conversion/change/distillation.md` G19 (R69h, R191c, R265, R266, R268b, R269–R275): the division of work and the early check's record folded into the burden paragraph, the last four paragraphs added 2026-10-27 (change pass 4b).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `verification.observable-completion`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `verification.observable-completion`.
 
 ## build.coding · Coding
 
@@ -2931,7 +2918,7 @@ Make the smallest focused change that delivers the approved behaviour, following
 
 **Kit source:**
 `conversion/frame/distillation.md` G6 (R799–R810, R1190, R1236). Applies `pasted`: cited by `change.execute`, `execute.worker` and `review.delivery`, where the executor must see it in full (the scope sentence of the standard). No planning group. Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `build.coding`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `build.coding`.
 
 
 ## build.kit-fixes · A defect in the governing kit found mid-change
@@ -2977,7 +2964,7 @@ Set a review's scope, coverage and rigor from the change's stakes, and record th
 
 **Kit source:**
 `conversion/planning/distillation.md` G52 (R140a, R146c, R203, R984, R1064, R1065); the first sentence is the owner's wording, kept. `conversion/frame/distillation.md` G29 (R563, R1391–R1393, R1725, R1726b, R1749, R1750, R1751a, R1764, R1765a, R1779b, R1826b, R1837a, R1864, R2002b); "Preflight" and "Stage 1" as phases cut (M14). The coverage classes (R1749, R1864) live here; `review.isolation` refers to them. Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `review.rigor`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `review.rigor`.
 
 ## review.gate-scope · Scope of a gate review
 
@@ -3026,7 +3013,7 @@ Isolate a review only at the first plan review and the first delivery review whe
 
 **Kit source:**
 `conversion/frame/distillation.md` G28 (R1743, R1753, R1754, R1755a, R1850a; R1749 and R1864 give the coverage classes, kept under `review.rigor`); `conversion/frame/catalogue-additions.md` `rule:review.isolation`; the draft in `framework.md` (2026-10-26), which this item extends by the "may only propose", "need not say isolated", "dispatched from the planning session" and, since pass 5b (AU3; C1 kept R1743's clause "until the owner says otherwise"), "unless the owner asks for an in-context review" sentences. Owner 2026-10-25/26: isolation from the kit's coverage and rigor rules; only the two gate actions carry `Isolation`. Departure D1 (the first delivery review is isolated only above Verification rigor; the kit isolates every first delivery). Owner 2026-10-26, Q3: the kit's effectively-new later delivery (R1755a) is replaced by the carried-forward property; D4 records the rebuilt-delivery case. Planning G34 (R139, R140b, R943, R944, R970, R973, R983, R986): the kit's roadmap-review context and isolation conditions, dropped by the owner's decision of 2026-10-26 that only the gate actions carry Isolation (A2, 2026-11). Restyled 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `review.isolation`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `review.isolation`.
 The paragraph "In the same context as the work" was added by change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20, `owner-direction.md`, "The next phase": a simple change in one session; design D7).
 ## review.correction-routing · Correction routing
 
@@ -3078,7 +3065,7 @@ A plan correction after delivery reaches execution again, so that the code match
 
 **Kit source:**
 `conversion/planning/distillation.md` G51 (R146b, R522d, R633–R635, R638–R640, R700–R704, R972, R979, R1002); the one-disposer sentence and the local-finding clause are the owner's design of 2026-10-26. `conversion/frame/distillation.md` G26 (R742, R1732a, R1740b, R1766, R1767, R1768, R1774a, R1776, R1777a, R1806b, R1832c, R1837c, R1890a, R1895, R1896, R1997, R2017–R2020), G27 (R240b, R481a, R564b, R1460, R1469b, R1474, R1727b, R1770, R1772, R1815, R1816b, R1869); the kit's per-class owners cut (M2, M3); a plan correction re-enters `change.write` then `review.planning`, an implementation correction `change.execute` then `review.delivery` (4c). Departure D2: the kit's five response classes and four dispositions become accept, narrow or reject with class and reach. Merged 2026-10-26 (rules merge). 2026-10-27 (remediation R1+R5; agent wording, draft): "goes to the writing step" replaced by the whole-action re-entry (audit PA3); the round-limit stop added (owner decision B).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `review.correction-routing`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `review.correction-routing`.
 
 ## recovery.bounded · Bounded recovery
 
@@ -3112,7 +3099,7 @@ When an attempt fails, retry only with a credible correction for a known cause, 
 
 **Kit source:**
 `conversion/planning/distillation.md` G50 (R867); the first paragraph and the costly-runs lead sentence are the owner's wording, kept; the envelope paragraph is applied at `change.write` (a held workflow). `conversion/frame/distillation.md` G25 (R112, R375b, R411, R412, R414–R416, R417a, R419, R421–R423, R425–R428, R430–R432, R434, R435a, R436, R438, R1451b, R1673, R1685, R2125, R2235); "Execute to Plan Review, Plan Review to the owner" cut (the route is `review.dispose`'s, M14); pass 5b moved the scope clause into the first sentence (AU7) and wrote the range without the split parent R417 (AU16). Merged 2026-10-26 (rules merge). `conversion/change/distillation.md` G24 (R46c, R167b, R250–R254, R389b): the setup-failures paragraph added 2026-10-27 (change pass 4b); R251 and R254 are stated by `evidence.experiments` "One state per generation". The round-limit sentence rewritten 2026-10-27 (remediation R1+R5, owner decision B; agent wording, draft): it read "Review rounds have their own limit (3), set on the review actions." "When a session stops or is lost" is the owner's record of 2026-11-09 (for-owner Q3, approved as written), with its numbering kept; its first and last sentences are agent wording of the owner's words of 2026-11-09 (Change Review round 1, OA1: "Any session that is lost mid way and doesn't report back should be examined so we don't lose work"; count 2 round 1, OF1: "It's a genrnal [sic] rule applies to isolated reviewers as well. It's part of recovery.").
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `recovery.bounded`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `recovery.bounded`.
 
 ## recovery.mechanical-resolution · Mechanical resolution
 
@@ -3135,7 +3122,7 @@ Before the archive, resolve a problem without the owner only when a script prove
 
 **Kit source:**
 `conversion/complete/distillation.md` G4 (R65, R66d, R66k, R92, R96, R200, R213); `conversion/complete/catalogue-additions.md` `rule:recovery.mechanical-resolution` (new, restructure R3 of change `draft-complete-workflow`, 2026-11-10, on the owner's feedback of that day). The Statement is text that `change.complete` › `archive-change` carried before the restructure, moved word for word and split into two paragraphs at a sentence boundary (departure D7 of `history/adopted-drafts/complete.mapping.md`; `conversion/complete/restructure.md`). Cited by `change.complete` (`resolve-before-archive`, and `links-and-integration-check` for the verification of the one default update after the archive).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `recovery.mechanical-resolution`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `recovery.mechanical-resolution`.
 
 ## recovery.spec-restoration · Spec restoration
 
@@ -3155,7 +3142,7 @@ When archived specs diverge, record the paths and digests and restore them in th
 
 **Kit source:**
 `conversion/complete/distillation.md` G4 (R68b, R95, R114, R115, R116); `conversion/complete/catalogue-additions.md` `rule:recovery.spec-restoration` (new, restructure R3 of change `draft-complete-workflow`, 2026-11-10, on the owner's feedback of that day). The Statement is text that `change.complete` › `archive-change` carried before the restructure, moved word for word and split into two paragraphs at a sentence boundary (departure D7 of `history/adopted-drafts/complete.mapping.md`; `conversion/complete/restructure.md`). Cited by `change.complete` (`archive-change`).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `recovery.spec-restoration`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `recovery.spec-restoration`.
 
 ## recovery.archived-change · Archived change
 
@@ -3178,7 +3165,7 @@ For an archived change, apply only what remains of the step's work, or the exact
 
 **Kit source:**
 `conversion/complete/distillation.md` G4 (R105c, R113, R118, R217b); `conversion/complete/catalogue-additions.md` `rule:recovery.archived-change` (new, correction FB1-CR1 of change `draft-complete-workflow`, 2026-11-10, on the owner's decision of that day). The Statement is the paragraph that closed `change.complete` › `archive-change` before the restructure, moved whole and word for word, with "the above" rewritten as "the citing step's work" (departure D7 of `history/adopted-drafts/complete.mapping.md`; `conversion/complete/restructure.md`). Cited by `change.complete` (`resolve-before-archive`, `archive-change` and `links-and-integration-check`).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `recovery.archived-change`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `recovery.archived-change`.
 
 ## owner.authority · Authority
 
@@ -3230,7 +3217,7 @@ Rest every mutation, effect and lifecycle step on an explicit owner decision for
 
 **Kit source:**
 `conversion/planning/distillation.md` G65 (R4b, R45e, R50b, R84b, R103c, R134a, R180c, R219, R241, R247b, R407a, R418c, R432b, R462a, R470b, R476b, R478c, R506c, R524b, R525c, R580c, R672a, R728, R760, R768a, R781, R1007, R1050, R1060, R1071, R1083, R1108, R1146). `conversion/frame/distillation.md` G12 (R7a, R58, R85b, R172b, R174b, R384b, R387b, R392b, R417b, R452b, R466c, R568a, R569b, R763b, R1670, R1727a, R1775, R2021, R2022, R2156), G13 (R11, R134–R139, R1884, R1981), G14 (R10c, R97c, R110a, R593c, R618a, R620b, R631, R834, R931, R974, R1063, R1144, R1265, R1416, R1489, R1618, R1813b, R1885, R1948, R1975, R1982, R2115); the sentences pass 4a cut from the commands are carried here from the command groups' own rows: repository settings grant no authority (G38, R2108), command arguments and policy facts grant no permission (G39, R505), a self-consistent file is not approval (G47, R462); "the execution approval is asked once per approved meaning" is C2 (R1885). Merged 2026-10-26 (rules merge). The clause "the execution approval is asked once per approved meaning" (C2, R1885) and the first sentence of "What an approval does not reach" were reworded by roadmap item A6b on the owner's direction of 2026-11-16: execution follows the approval of the meaning (`history/adopted-drafts/sessions.mapping.md`, H-S28).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `owner.authority`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `owner.authority`.
 
 ## owner.overrides · Exact overrides
 
@@ -3277,7 +3264,7 @@ Involve the owner only where a decision needs them, and group everything that ca
 
 **Kit source:**
 `conversion/planning/distillation.md` G68 (R405, R561d); the first paragraph is the owner's wording of 2026-10-25 (after the planning 5a audit), kept; the Intent and the first two leads are the owner's example in `schema/action-schema.md` §8. `conversion/frame/distillation.md` G17 (R998b, R1597, R1661, R1890b, R1946); "do not ask the owner to choose routine Git mechanics" is the sentence pass 4a cut from `integrate`, carried from that group's own row (G39, R491); pass 5b restored R1890b's conditions (AU5). Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `owner.requests`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `owner.requests`.
 Changed by change `fix-and-prove-v2-gaps` (roadmap item K3), design D2; the owner's confirmation of 2026-11-27 and the K3 review record are the sources. It adds the sentence that asking again a question the owner did not answer is never a redundant approval.
 
 ## owner.continue-or-stop · Continue or stop
@@ -3304,7 +3291,7 @@ Continue authorized work, including the routes it needs, until it is complete, s
 
 **Kit source:**
 `conversion/planning/distillation.md` G67 (R839); the first sentence is the owner's wording, kept, with the frame's additions folded in; the permission-to-continue paragraph is applied at the execution approval (now `review.planning`'s `execute-now-or-hold`, a held workflow). `conversion/frame/distillation.md` G16 (R10a, R100, R102, R103a, R106–R108, R355b, R364b, R391b, R1200, R1877a, R1931, R1947, R2279); the kit's footer categories cut (M4). Merged 2026-10-26 (rules merge). "Why control returns" reconciled with schema §4, where a step may stop (A4a, 2026-11). The permission-to-continue paragraph and the Intent's last clause were reworded by roadmap item A6b on the owner's direction of 2026-11-16: execution follows the approval of the meaning, as in today's kit (`.openspec-kit/standards/planning-and-exploration.md#Add requirements for protected planning meaning`); the clause table is in `history/adopted-drafts/sessions.mapping.md` (H-S26).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `owner.continue-or-stop`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `owner.continue-or-stop`.
 
 ## owner.clear-communication · Clear communication
 
@@ -3332,7 +3319,7 @@ Write to the owner plainly and directly: lead with the practical point, and shap
 
 **Kit source:**
 `conversion/planning/distillation.md` G66 (R285, R496, R497, R522a, R1045); the first two sentences are the owner's wording, kept. `conversion/frame/distillation.md` G15 (R12a, R141, R143–R147, R693, R1397, R1598, R1710, R1808, R1812b, R1816a, R1888a, R1901a, R2082–R2084, R2085b); the same-context rewrite trigger cut (M7); pass 5b restored R1901a's trigger list (AU15). Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `owner.clear-communication`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `owner.clear-communication`.
 
 ## work.handed-on · Work handed on
 
@@ -3419,7 +3406,7 @@ Give each reusable piece of content one maintained home, and have other document
 
 **Kit source:**
 `conversion/planning/distillation.md` G69 (R131e, R528b, R667, R668, R676a, R886, R966); the first three paragraphs are the owner's wording, kept. `conversion/frame/distillation.md` G8 (R655–R657, R659, R660, R662, R664–R666, R668, R669, R671–R679, R698, R699, R713, R720, R749, R1887, R2057a); the documentation map's locations are `left-to:project`. Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `docs.one-owner`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `docs.one-owner`.
 
 ## docs.quality · Documentation quality
 
@@ -3447,7 +3434,7 @@ Write a durable document for its reader and their task: plain, complete, accurat
 
 **Kit source:**
 `conversion/planning/distillation.md` G70 (R885, R952); the first paragraph's opening sentences are the owner's wording, kept. `conversion/frame/distillation.md` G9 (R12c, R681, R683, R684, R686–R692, R695, R696, R1736, R1998); the agents-block trigger (R12c) is the rule's Applies. Merged 2026-10-26 (rules merge).
-Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `reference/rules-before-m1.md`, section `docs.quality`.
+Reduced by change `slim-rules-and-static-text` (roadmap item M1). The text before it: `.openspec-kit/reference/rules-before-m1.md` at commit `e214ba479`, section `docs.quality`.
 
 ## docs.agent-instructions · Agent instructions
 
@@ -3798,7 +3785,7 @@ Every idea's current summary: the `summary` line of its latest intent entry, whi
 always
 
 **Kit source:**
-decision row R1214 (owner 2026-10-27; STATUS decision log: the intent carries the idea's current summary; related targets and overlapping work are found at two layers). It also carries the ideas part of RM's candidate H4, "Target inventory" (decision J32: "the ideas part of H4 is `fact:idea.summary`"; change `weight-design-catalogue`, design D6; `catalogue-map.md`). Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `trace/table/facts.md` gives the reason.
+decision row R1214 (owner 2026-10-27; STATUS decision log: the intent carries the idea's current summary; related targets and overlapping work are found at two layers). It also carries the ideas part of RM's candidate H4, "Target inventory" (decision J32: "the ideas part of H4 is `fact:idea.summary`"; change `weight-design-catalogue`, design D6; `catalogue-map.md`). Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `.openspec-kit/trace/table/facts.md` at commit `e214ba479` gives the reason.
 ## project.inventory · Project inventory
 
 **Status:**
@@ -3865,7 +3852,7 @@ sequence-status
 always
 
 **Kit source:**
-`conversion/planning/catalogue-additions.md` `fact:sequence.item-status`; `conversion/planning/distillation.md` G88 (R1202). Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `trace/table/facts.md` gives the reason.
+`conversion/planning/catalogue-additions.md` `fact:sequence.item-status`; `conversion/planning/distillation.md` G88 (R1202). Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `.openspec-kit/trace/table/facts.md` at commit `e214ba479` gives the reason.
 ## git.changes · Worktree changes
 
 **Status:**
@@ -4425,7 +4412,7 @@ follow-up
 always
 
 **Kit source:**
-Row FN34 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`. Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `trace/table/facts.md` gives the reason.
+Row FN34 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`. Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `.openspec-kit/trace/table/facts.md` at commit `e214ba479` gives the reason.
 ## follow-ups.orphaned · Orphaned follow-ups
 
 **Status:**
@@ -4458,7 +4445,7 @@ follow-up
 always
 
 **Kit source:**
-Row FN36 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`. Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `trace/table/facts.md` gives the reason.
+Row FN36 of `conversion/mechanics/facts-needed.md`; its home in `conversion/mechanics/homes.md` (decision J33); change `weight-design-catalogue`, design D6; `catalogue-map.md`. Use is `always` since change `adopt-outcome-cards` (roadmap item M3; owner, 2026-11-20: a fact is printed when every run of the action that cites it needs it); `.openspec-kit/trace/table/facts.md` at commit `e214ba479` gives the reason.
 ## follow-ups.uncommitted · Follow-up drafts not yet committed
 
 **Status:**

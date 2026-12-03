@@ -808,7 +808,8 @@ not repeated. (The example was rewritten to the current names and shape on
 with its supplied-evidence step. The example keeps the six-step shape that
 shows every step type. Since roadmap item M3 `framework.md`'s idea.intent has four
 steps: `read-context`, `review-objective` and `review-intent` are no longer steps
-of it, and `reference/framework-before-m3.md` holds the action as it stood.)
+of it, and `.openspec-kit/reference/framework-before-m3.md` at commit `e214ba479`
+holds the action as it stood.)
 
 ## 11. Open points for the owner
 

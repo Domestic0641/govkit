@@ -30,7 +30,6 @@ repository.
 | The kit's overview and its design documents | [`.openspec-kit/README.md`](../.openspec-kit/README.md) and [`.openspec-kit/docs/`](../.openspec-kit/docs/) | Maintainers and project owners; the kit owns them |
 | Record templates and examples | `.openspec-kit/templates/` | Agents through the commands; the kit owns them |
 | Where a sentence that a session reads belongs | [Placement model](../.openspec-kit/docs/placement-model.md) | Maintainers; the kit owns it |
-| The trace back to v1, and the reference copies | `.openspec-kit/trace/` and `.openspec-kit/reference/` | Maintainers; the kit owns them; not installed |
 
 The payload is exactly what
 [`.openspec-kit/install-manifest.txt`](../.openspec-kit/install-manifest.txt)

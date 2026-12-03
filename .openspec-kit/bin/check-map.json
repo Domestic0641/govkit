@@ -718,10 +718,6 @@
   "interface:10",
   "session:8,39"
  ],
- "bin/trace.mjs": [
-  "execute:6,9",
-  "framework"
- ],
  "bin/worktree.mjs": [
   "actions",
   "complete",

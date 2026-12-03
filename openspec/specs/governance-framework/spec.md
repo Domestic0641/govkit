@@ -31,7 +31,7 @@ Before the change that removes the v1 kit is integrated, the default branch's ti
 
 #### Scenario: Old source pointer
 - **WHEN** a reader follows a `Kit source` pointer naming a v1 `.openspec-kit/...` or `openspec/specs/...` path
-- **THEN** the trace page tells them to read it at `v1-final`, where it exists
+- **THEN** the kit README's note on the cutover tells them to read it at `v1-final`, where it exists
 
 #### Scenario: Completion records the tag
 - **WHEN** the completion command integrates the change that removes v1
