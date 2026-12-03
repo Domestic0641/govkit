@@ -25,7 +25,7 @@ Before:
 > (k) Apply the project's per-test criteria to every test the plan adds or changes. A plan that adds a large test without naming it with the exact line `Allowed large test: <path>` in its tasks is a finding, corrected through `change.write`.
 
 After:
-> (k) Apply the project's testing guide to every test the plan adds or changes, and check the plan's Tests section against the design's claims and rule `verification.testing-standard` at the project's level. Each of these is a finding, corrected through `change.write`: a claim with neither a test nor a reason; a claim test whose task does not come before the task that changes the code it guards; a large test the section does not name, or names without why no smaller test proves its claim. A decision the section asks of the owner that the approved design does not hold is an open line reaching the meaning.
+> (k) Apply the project's testing guide to every test the plan adds or changes, and check the plan's Tests section against the design's claims and rule `verification.testing-standard` at the project's level. Each of these is a finding, corrected through `change.write`: a promise of the design with neither a test nor a reason; a planned test whose task does not come before the task that changes the code it proves; a large test the section does not name, or names without why no smaller test proves its claim. A decision the section asks of the owner that the approved design does not hold is an open line reaching the meaning.
 
 ## C4 · change.execute, `do-here`
 
@@ -33,7 +33,7 @@ Before:
 > in one call (`--body-file -`). Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`.
 
 After:
-> in one call (`--body-file -`). Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and adding a follow-up that names it; a flaky claim test, or a test that is a task's proof, blocks the task.
+> in one call (`--body-file -`). Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a planned test after its task only when a plan correction changes it. Before a task is done, add a test for each new behaviour no planned or existing test would catch if it broke, and list any you leave untested, with the reason, in the task's evidence entry. Quarantine a flaky test by skipping it and adding a follow-up that names it; a flaky planned test, or a test that is a task's proof, blocks the task.
 
 ## C5 · execute.worker, `do-task`
 
@@ -41,7 +41,7 @@ Before:
 > as the rules write them. Before you add or change a test, print `./osgk rule verification.proportionate-tests` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's tasks do not name with `Allowed large test: <path>`.
 
 After:
-> as the rules write them. Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a claim test after its task only when a plan correction changes it. Quarantine a flaky test by skipping it and naming it in your return as a follow-up; a flaky claim test, or a test that is a task's proof, blocks the task.
+> as the rules write them. Before you add or change a test, print `./osgk rule verification.testing-standard` (run plainly: no pipe, head, tail or redirect) and apply it; add no large test the plan's Tests section does not name, and change a planned test after its task only when a plan correction changes it. Before a task is done, add a test for each new behaviour no planned or existing test would catch if it broke, and list any you leave untested, with the reason, in your return. Quarantine a flaky test by skipping it and naming it in your return as a follow-up; a flaky planned test, or a test that is a task's proof, blocks the task.
 
 ## C6 · change.complete, "Blocked if"
 
@@ -57,7 +57,7 @@ Before:
 > (k) Apply the project's per-test criteria to every added or changed test. A large test the delivery adds that the plan's tasks do not name with `Allowed large test: <path>` is a finding, and `review.dispose` routes it to `change.execute`.
 
 After:
-> (k) Apply the project's testing guide to every added or changed test. Each of these is a finding, and `review.dispose` routes it to `change.execute`: a large test the delivery adds that the plan's Tests section does not name; a claim test changed after the task that committed it with no plan correction. From the level Growing, also record the changed lines no test runs, or that the project does not yet measure them, as a signal and not a finding by itself; and the cost review of each test the delivery added, or that a run reported as slow, over the threshold the project's testing guide sets: what the test costs and why no cheaper test proves its claim.
+> (k) Apply the project's testing guide to every added or changed test. Each of these is a finding, and `review.dispose` routes it to `change.execute`: a large test the delivery adds that the plan's Tests section does not name; a planned test changed after the task that committed it with no plan correction; new behaviour no test would catch if it broke, unless the delivery lists it with a sound reason. From the level Growing, also record the changed lines no test runs, or that the project does not yet measure them, as a signal and not a finding by itself; and the cost review of each test the delivery added, or that a run reported as slow, over the threshold the project's testing guide sets: what the test costs and why no cheaper test proves its claim.
 
 ## C8 · change.complete, `ready-to-archive`
 

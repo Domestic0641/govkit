@@ -48,26 +48,41 @@ The rule SHALL hold only the framing and judgment that several actions need. Wha
 - **WHEN** a person reads the rule to learn what blocks a plan without a Tests section
 - **THEN** the rule does not say; the plan readiness check refuses such a plan, and the plan template gives the section's form
 
-### Requirement: Claim tests are the plan's and come before the code
-The rule SHALL state at every level that the tests guarding the design's claims (claim tests) belong to the plan, are each committed before the code they guard and are changed afterwards only by a plan correction, and that a bug fix is proven by a test that fails on the old code. It SHALL NOT require a test-first method.
+### Requirement: The plan names the tests that prove the change
+The rule SHALL state at every level that there is one kind of test, and that the tests proving the change does what it promises belong to the plan, are each committed before the code they prove and are changed afterwards only by a plan correction, and that a bug fix is proven by a test that fails on the old code. It SHALL NOT require a test-first method.
 
 #### Scenario: A plan for a bug fix
 - **WHEN** a plan fixes a bug
 - **THEN** its Tests section names the test that guards the fix, which fails on the old code, and the task that commits it, before the task that changes the code
 
-#### Scenario: A claim test is edited during execution
-- **WHEN** a delivery changes a claim test after the task that committed it, with no plan correction
+#### Scenario: A planned test is edited during execution
+- **WHEN** a delivery changes a planned test after the task that committed it, with no plan correction
 - **THEN** delivery review records a finding
 
-### Requirement: Unit tests are the executor's
-The rule SHALL leave unit tests, which follow how the code is divided, to the executor, written with the code. Each test SHALL prove one behaviour through the code's outside interface and SHALL be small unless it says why no small test proves its claim.
+### Requirement: The executor tests new behaviour no test checks
+The rule SHALL state that the executor tests each new behaviour of its code (anything a caller could notice, error paths included) that no planned or existing test would catch if it broke, and adds none where one would; code with no behaviour of its own needs none; untested new behaviour is listed with the reason. A test that would not fail if the behaviour broke SHALL NOT count. No per-line test or mapping SHALL be required.
 
-#### Scenario: The executor splits a function
-- **WHEN** the executor breaks new code into helpers while writing it
-- **THEN** it writes their small tests with the code, and delivery review checks them against the project's criteria and limits
+#### Scenario: The executor adds an error path a planned test already checks
+- **WHEN** the executor's code refuses a bad input, and a planned test fails if that refusal breaks
+- **THEN** the executor adds no test for it
+
+#### Scenario: The executor splits a function and adds an error path
+- **WHEN** the executor breaks new code into helpers while writing it, and one helper adds an error path no planned or existing test would catch if it broke
+- **THEN** it adds a small test for that error path with the code, and delivery review checks it against the project's criteria and limits
+
+#### Scenario: New behaviour left untested
+- **WHEN** a delivery adds behaviour no test would catch if it broke, and the executor did not list it with a sound reason
+- **THEN** delivery review records a finding
+
+### Requirement: Each test proves one behaviour, small by default
+The rule SHALL state at every level that each test proves one behaviour no other test already proves, through the code's outside interface, and is small unless it says why no small test proves its claim.
+
+#### Scenario: A test reaches into a helper's internals
+- **WHEN** a delivery adds a test that checks a private helper's inner steps rather than what a caller sees
+- **THEN** delivery review records a finding against the project's criteria
 
 ### Requirement: Every plan has a Tests section
-Every plan's `tasks.md` SHALL have a `## Tests` section in the form of the kit's plan template (`.openspec-kit/templates/change/tasks.md`): the claim tests with their sizes and tasks, each large test, and each item for the owner's decision, or, when the plan names none of these, "None" with the reason. Plan writing SHALL write it and plan review check it. Plan readiness SHALL refuse a plan whose `tasks.md` has no such section with text. The design SHALL NOT be required to list tests.
+Every plan's `tasks.md` SHALL have a `## Tests` section in the form of the kit's plan template (`.openspec-kit/templates/change/tasks.md`): the tests that prove the change works, with sizes and tasks, each large test, and each owner decision, or, when it names none of these, "None" with the reason. Plan writing SHALL write it and plan review check it. Plan readiness SHALL refuse a plan whose `tasks.md` has no such section with text. The design SHALL NOT be required to list tests.
 
 #### Scenario: A plan without the section
 - **WHEN** a plan reaches plan readiness and its `tasks.md` has no `## Tests` section, or an empty one
@@ -95,8 +110,8 @@ The rule SHALL state at every level that a flaky test is fixed or quarantined, n
 - **WHEN** a test fails intermittently during a change
 - **THEN** the agent fixes it, or skips it with a follow-up that names it, and does not rerun it until it passes
 
-#### Scenario: A flaky claim test
-- **WHEN** the flaky test is a claim test or a task's proof
+#### Scenario: A flaky planned test
+- **WHEN** the flaky test is a planned test or a task's proof
 - **THEN** the executor does not skip it; the task is blocked
 
 ### Requirement: A testing-guide template

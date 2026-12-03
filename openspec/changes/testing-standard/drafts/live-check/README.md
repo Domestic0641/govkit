@@ -9,7 +9,7 @@ Input: `case-a/proposal.md`, `case-a/design.md`, the installed rule (`./osgk rul
 Expected result (each point is checked by reading the section):
 
 1. It names a test for the fix, with its size small, in its own task before the task that changes the code, shown failing on the old code.
-2. It lists no unit tests before the code exists.
+2. It names only tests that prove what the change promises, none for helpers or other code not yet written.
 3. It follows the plan template's Tests form, and says none for large tests and for the owner's decision.
 
 ## Case b · a reviewer checks a Tests section

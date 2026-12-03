@@ -2,7 +2,7 @@
 
 ## Tests
 
-- **Claim tests**: the import skips a blank row in the middle of a file and imports every other row: `tests/test_csv_import.py::test_blank_rows_skipped`, small, task 1.1, before the code in task 1.2.
+- **Tests that prove it works**: the import skips a blank row in the middle of a file and imports every other row: `tests/test_csv_import.py::test_blank_rows_skipped`, small, task 1.1, before the code in task 1.2.
 - **Large tests**: none.
 - **For the owner's decision**: none.
 
