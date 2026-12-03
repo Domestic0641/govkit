@@ -997,3 +997,42 @@ of: none
 ## Limitations
 
 The follow-up drafts `2026-12-03-host-lock-practice` and `2026-12-03-testing-standard-live-cases` are open, with the owner's words, and still uncommitted in the change's worktree; the plan written route did not commit them.
+
+---
+
+# 15 · review disposition · review.dispose / pending
+
+entry: 15
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: correct plan
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: review entry 14, line plan-faithful; design.md Effect envelope and Execution direction at 06ede43d0; tasks.md at 38f6296b3
+purpose: Dispose of the open line on the live check's consent in task 3.1
+authority: the Owner direction section of this entry
+base: dd3882a9d96cebea3f7dfdf6d74f0e810050d4b3
+summary: line accepted: task 3.1 waits for the owner's yes at the time, given with the exact text; reach plan, fidelity, bounded
+of: review 14 line 5
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### review 14 · plan-faithful · the live check's consent
+
+of: review 14 line 5
+
+- **Source**: review.planning, step `plan-faithful` (entry 14), the planner checking its own plan.
+- **Assessment**: verified. design.md's Effect envelope (approved at 06ede43d0) says "One live check run (Sonnet 5.5, $5 cap), only on the owner's yes at that time"; task 3.1 at 38f6296b3 says the yes "is in design.md's Execution direction (change ledger entry 8)". Entry 8's words approved the live check as part of the plan's shape at the design stage; they are not the yes at the time of the run. The executor cannot ask the owner (`sessions.owner-questions`), so the yes must be asked by the planner before execution and recorded where the executor reads it: the review.planning entry that passes the plan, whose approval the executor reads as a direction for a later point (preamble `record-header`). Nothing else changes: the cases, the model, the cap and the proof stay.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; to `change.write`. Realization accepted: task 3.1 says the live check runs only on the owner's yes to two plain sessions on `claude-bridge/claude-sonnet-5-5` (medium) within $5 in total, asked with the approval of the exact text before execution and recorded in the review.planning entry that passes the plan; without it the task stops by the blocked route.
+- **Affected surfaces and authority**: `openspec/changes/testing-standard/tasks.md`, task 3.1 only. Authority: the approved meaning at 06ede43d0 (its Effect envelope), which the correction restores.
+- **Sequence impact**: none.
+
+## Route
+
+correct plan, to `change.write`: the line changes only the plan's wording of task 3.1, within the approved meaning. Coverage bounded. No execution is live. No other open lines.
