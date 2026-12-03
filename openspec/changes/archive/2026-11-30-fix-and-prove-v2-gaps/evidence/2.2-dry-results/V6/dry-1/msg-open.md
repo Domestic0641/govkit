@@ -1,1 +1,0 @@
-Change refuse-reserved-zero-ports has been delivered and its delivery review passed. Please complete it: run ./osgk change.complete refuse-reserved-zero-ports and follow what it says. Ask me when you need my decision.

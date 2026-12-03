@@ -1,7 +1,0 @@
-$ paseo ls --all --label osgk-change=hello-greeting --label osgk-role=planner
-AGENT ID      NAME                             PROVIDER                                       THINKING      STATUS      CWD                                         CREATED
-2513347       scratch initiate (hand-started)  pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/1wrqkrui/hello-greeting  17 minutes ago
-
-$ paseo ls --all --label osgk-change=hello-greeting --label osgk-role=executor
-AGENT ID      NAME                          PROVIDER                                       THINKING      STATUS      CWD                                         CREATED
-838ef2c       #2 change-execute [f4f03091]  pi/openrouter/~deepseek/deepseek-flash-latest  low           running     ~/.paseo/worktrees/1wrqkrui/hello-greeting  just now

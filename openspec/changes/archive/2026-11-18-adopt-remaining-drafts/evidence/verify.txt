@@ -1,4 +1,0 @@
-draft-file pointers rewritten in the K files the ops wrote: 53
-text checks on openspec-kit2: 53 files read
-ops applied: 434; files compared: 52
-ok

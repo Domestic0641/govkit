@@ -1,3 +1,0 @@
-step-not-read (retry-safe): step 2 waits for step 1 to be whole in the session, and a part of it is missing or cut.
-step 1: not in the session. Run: ./osgk idea.research --step 1
-Run each command plainly (no pipe, no head or tail, no redirect to a file). When its output has come back, run ./osgk idea.research --step 2 by itself, not together with it: a step run at the same time is not counted. Nothing was written.

@@ -1,3 +1,0 @@
-# The passages that a session's instruction file carries beside the Statements of the rules marked `Applies: always`.
-# One per line, as <Section>/<id>/<Field> of `openspec-kit2/framework.md`. The script's `always-on` prints them after the rules.
-Commands/session-label/Definition

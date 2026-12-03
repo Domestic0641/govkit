@@ -1,9 +1,0 @@
-{
-  "class": "ready-admission",
-  "condition": "treatment",
-  "fixtureIdentity": "ac94687b7abcdf554eb0e053a442a7ee8b13fb620ee98b83d25ee64e40fb525b",
-  "mechanismIdentity": "9437a800ce62640717c50a229a09be5db4985a8d533e312f6395c2608fb22c61",
-  "ordinal": 7,
-  "packetIdentity": "fd6deae4b6c40c2f07b5d2fce9f784c548eea11c02ee6c747f26c9d1fab52df7",
-  "variant": "ready-alternate-provenance"
-}

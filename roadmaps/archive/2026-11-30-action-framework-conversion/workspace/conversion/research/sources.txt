@@ -1,4 +1,0 @@
-# Source set for the research actions (research.plan, research.run), shared by Change Initiate,
-# Roadmap Develop and Improvement Capture (kit at main@791b4317). Format as in change-initiate/sources.txt.
-.openspec-kit/standards/research-and-decisions.md
-openspec/specs/evidence-driven-exploration/spec.md

@@ -1,2 +1,0 @@
-ok   25. 2b.7 defects: the steps refuse after the completion commit; the worker never closes itself (77608 ms)
-1 groups, 0 problems, 77.7 s

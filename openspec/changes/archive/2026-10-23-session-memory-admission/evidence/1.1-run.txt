@@ -1,2 +1,0 @@
-AGENT ID                              STATUS      PROVIDER    CWD                                                              TITLE                        
-67bd8938-accf-4529-ad30-fea0be673d61  running     pi          /home/ubuntu/.paseo/worktrees/2zzjpg1o/session-memory-admission  OSGK scratch D4 archive check

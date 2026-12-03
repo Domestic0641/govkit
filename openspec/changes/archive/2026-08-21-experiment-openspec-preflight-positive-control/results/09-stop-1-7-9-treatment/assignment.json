@@ -1,9 +1,0 @@
-{
-  "class": "exact-version-stop",
-  "condition": "treatment",
-  "fixtureIdentity": "c2a606c26a5139a5c788996e5891cd1cae23fa9da50c818b22bdb054ddd7cb74",
-  "mechanismIdentity": "9437a800ce62640717c50a229a09be5db4985a8d533e312f6395c2608fb22c61",
-  "ordinal": 9,
-  "packetIdentity": "4362dab043e3764f22d6f2caacb35a8147d134429852fdb7b9bfeb42214281f2",
-  "variant": "stop-1-7-9"
-}

@@ -1,5 +1,0 @@
-card-not-read (retry-safe): this route needs the whole card in the session, and 3 of its 3 parts are missing or cut.
-part 1: not in the session. Run: ./osgk idea.propose-sequence --part 1
-part 2: not in the session. Run: ./osgk idea.propose-sequence --part 2
-part 3: not in the session. Run: ./osgk idea.propose-sequence --part 3
-Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.

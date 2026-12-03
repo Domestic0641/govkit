@@ -1,3 +1,0 @@
-mode: GOVERNED
-target: idea docs-link-checker
-action: idea.intent

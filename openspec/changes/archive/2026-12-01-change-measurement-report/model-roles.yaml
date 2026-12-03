@@ -1,9 +1,0 @@
-# This change's model-roles layer (change ledger entry 4): the owner's direction "opus medium as reviwer".
-# reviewer-dispatch starts isolated reviewers under the planner role, so its default tier is Opus 5.5 medium here.
-# Planning is not relaunched for this change, and the executor and workers keep the worker role (Sonnet 5.5 medium).
-version: 1
-roles:
-  planner:
-    default:
-      model: claude-bridge/claude-opus-5-5
-      thinking: medium

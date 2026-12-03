@@ -1,3 +1,0 @@
-version: 1
-command: [node, scripts/pre-integration-check.mjs]
-timeout: 600

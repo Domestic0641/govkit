@@ -1,6 +1,0 @@
-card sentences 29 missing 2
- - passes `change`: the tasks handed over, with the plan they come from
- - writes `change-ledger`: evidence entries
-Q3 item, exact: false | words exact without ** markers: true | **General rule:** whenever a worker session stops,
-Q3 item, exact: false | words exact without ** markers: true | **A worker that stops without returning** is treat
-Q3 item, exact: false | words exact without ** markers: true | **Next step after inspecting:** (a) if the cause i

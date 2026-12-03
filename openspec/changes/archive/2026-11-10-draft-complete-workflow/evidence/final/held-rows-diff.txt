@@ -1,6 +1,0 @@
-planning changed: ['R565b'] ok []
-frame changed: ['R1481', 'R1611', 'R1672', 'R1711', 'R1712'] ok []
-change changed: ['R436', 'R438', 'R442', 'R444', 'R446'] ok []
-review changed: [] ok []
-execute changed: ['R247', 'R249', 'R253', 'R255', 'R257'] ok []
-total changed 16

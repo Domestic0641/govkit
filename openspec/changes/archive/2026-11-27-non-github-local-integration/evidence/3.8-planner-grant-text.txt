@@ -1,9 +1,0 @@
-Operator answer to the policy stop, with the owner's words and the planner's reading of the approval:
-
-The owner approved completion knowing that a yes covers the archive, one completion commit, and integration into main in this local checkout, with nothing pushed or published. The owner's words, verbatim:
-
-"Yes: I accept the delivery and approve completion. Cleanup: take your recommendation for each item."
-
-That approval is the local-only integration grant this stop asks for: merge into the local main, push nothing, and do not treat it as a publication. Pass those words as --approval to the archived route.
-
-The cleanup answers take the recommendation for each listed item: the branch and its worktree by the operation's own cleanup, and the planner session is not closed by this worker.

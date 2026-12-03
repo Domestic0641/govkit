@@ -1,8 +1,0 @@
-test-rules: tests/pre-integration-selection.test.mjs: 1.1 s of 60 s
-test-rules: tests/governed-publication-policy.test.mjs: 0.0 s of 60 s
-test-rules: tests/external-advisory-publication.test.mjs: 1.0 s of 60 s
-test-rules: tests/confirm-frame-eval.test.mjs: 0.0 s of 60 s
-test-rules: tests/test-rules.test.mjs: 0.0 s of 60 s
-test-rules: tests/pi-trust.test.mjs: 0.0 s of 60 s
-test-rules: lane: 2.3 s of 15 s budget, 30 s timeout
-test-rules: full output: /tmp/osgk-test-logs/2026-11-30T18-34-18-167Z-1115575

@@ -1,7 +1,0 @@
-actions: 8
-problems: 5
-- idea.intent: review step `review-objective` names no step in Of: say whose output is checked
-- idea.intent: review step `review-objective` produces no `review` entry line (schema invariant 14)
-- idea.intent: no Context
-- idea.intent: no Profile
-- follow-ups: entry "follow-up" template `templates/follow-ups/follow-up.md` not found

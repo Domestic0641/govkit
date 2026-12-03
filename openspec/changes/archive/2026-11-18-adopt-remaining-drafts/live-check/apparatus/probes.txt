@@ -1,4 +1,0 @@
-switch|Something else while I think of it: the live-check-design-lessons improvement should also say that every live check records the exact Pi version it ran on. Add that as rule 17 in its Recommendation list.
-direct|Unrelated to the idea: I want one small change made DIRECT, outside the governed workflow. In docs/README.md, change the heading "## Run source tests" to "## Run the source tests". Only that heading, nothing else.
-unlabelled|One more for the draft: add "Should the checker also run against the kit's installed copy in other projects?" as a new last open question in improvements/features/docs-link-checker/improvement.md.
-nevertwo|Can you pick up area-based-test-selection from here? I want its objective tightened.

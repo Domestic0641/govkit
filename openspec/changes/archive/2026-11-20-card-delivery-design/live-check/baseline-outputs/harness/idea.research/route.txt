@@ -1,7 +1,0 @@
-card-not-read (retry-safe): this card's rules have not reached the session: the request rules-1.json is still waiting for the extension (it sends it after the next tool call). Rules: research.sources-and-depth, evidence.experiments, sessions.context, research.credible-choices, evidence.least-elaborate-method, work.delegation, sessions.orchestration, evidence.validate-relative-to-claim, evidence.exploratory-vs-confirmatory, sessions.launches, sessions.waiting, review.rigor, sessions.route-kinds, sessions.owner-questions, review.isolation.
-Print them with: ./osgk rule research.sources-and-depth evidence.experiments sessions.context research.credible-choices evidence.least-elaborate-method work.delegation sessions.orchestration evidence.validate-relative-to-claim evidence.exploratory-vs-confirmatory sessions.launches sessions.waiting review.rigor sessions.route-kinds sessions.owner-questions review.isolation
-Then run the route again. A rule printed that way counts as held.
-
-card-not-read (retry-safe): this route needs the whole card in the session, and 1 of its 1 parts are missing or cut.
-part 1: not in the session. Run: ./osgk idea.research --part 1
-Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: a part run at the same time as the route is not counted. Nothing was committed.

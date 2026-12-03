@@ -1,2 +1,0 @@
-Change 'draft-review-workflow' is valid
-ℹ [INFO] file: skip_specs is set in .openspec.yaml: change declares no spec-level behavior changes, zero deltas accepted

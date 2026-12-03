@@ -1,3 +1,0 @@
-card-not-read (retry-safe): this route needs the outline and every step you fetched whole in the session, and 1 part is missing or cut.
-the outline: not in the session. Run: ./osgk change.propose fixed-idea  (it starts the action again and makes the card)
-Run each command plainly (no pipe, no head or tail, no redirect to a file). When their output has come back, run the route again by itself, not together with them: an output run at the same time as the route is not counted. Nothing was committed.

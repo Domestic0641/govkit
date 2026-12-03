@@ -1,4 +1,0 @@
-file without the 25 line breaks and with the 24 markers restored: identical
-action fields, records, routes and step parts: identical
-catalogue items: identical
-FB3 layout check: pass

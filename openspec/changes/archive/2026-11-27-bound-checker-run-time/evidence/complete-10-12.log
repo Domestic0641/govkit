@@ -1,9 +1,0 @@
-complete  ok   10. change.complete steps and the blocked route (53113 ms)  [53.3 s]
-complete  1 groups, 0 problems, 53.2 s
-complete  ok   12. change.complete archived and not accepted routes (82016 ms)  [82.2 s]
-complete  1 groups, 0 problems, 82.1 s
-
---- summary
-ok   complete   135.6 s
-slowest units: complete:12 82.2 s, complete:10 53.4 s
-total 82.2 s on 4 cores at load 2.56, no failures

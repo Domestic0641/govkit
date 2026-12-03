@@ -1,2 +1,0 @@
-Change 'audit-tests' is valid
-exit=0

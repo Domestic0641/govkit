@@ -1,9 +1,0 @@
-routing.owner-messages: heading line 95; Statement lines 107-123
-routing.feedback: heading line 131; Statement lines 143-151
-routing.working-mode: heading line 159; Statement lines 171-190
-routing.target: heading line 200; Statement lines 212-230
-routing.entry-action: heading line 241; Statement lines 253-273
-routing.primary-idea-first: heading line 283; Statement lines 295-305
-routing.focus: heading line 399; Statement lines 411-435
-session-label: heading line 500; Definition lines 509-529
-routing.focus-reminder: heading line 440; Status lines 443-443

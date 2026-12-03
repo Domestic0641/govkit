@@ -1,6 +1,0 @@
-{
-  "schema": "osgk-c7a-state/v1",
-  "run": "u",
-  "state": "stopped-by-kit",
-  "cause": "the kit refused a step the run needed: default-unavailable (stop): origin has no refs/heads/origin/main; nothing was merged (integrate, after the archived route committed the completion at 4306926f6; qualifiedDefault returns the short origin/main)"
-}

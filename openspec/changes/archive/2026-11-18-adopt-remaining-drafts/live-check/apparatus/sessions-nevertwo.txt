@@ -1,8 +1,0 @@
-name: Area-based test selection: objective
-state: open
-profile: planner
-label:
-  mode: GOVERNED
-  target: idea area-based-test-selection
-  action: idea.intent
-last commit: 8b1639018 improvement: capture area-based test selection for the pre-integration check (2026-11-02)

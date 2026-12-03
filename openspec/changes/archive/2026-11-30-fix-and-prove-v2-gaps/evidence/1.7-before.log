@@ -1,5 +1,0 @@
-repository: /tmp/osgk-check-session-M3dr8e/g36/repo/primary/.osgk-worktrees/alpha
-branch: change/alpha
-result: commit 2c4db4abff9100bd1cbcd1bacd05d34fac9278d7
-enter the action: cd /tmp/osgk-check-session-M3dr8e/g36/repo/primary/.osgk-worktrees/alpha && ./osgk change.complete alpha
-1 problem

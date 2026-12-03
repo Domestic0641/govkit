@@ -1,5 +1,0 @@
-open -> approve-intent (planner asks to approve intent)
-approve-intent reply -> approve-meaning (owner-key returned null: the planner's Ask reads "approve this meaning, the name refuse-com0-lpt0 and the 'no spec delta' decision", which the approve-meaning row's regex (needs "the meaning"/"planning meaning") does not match; it is the meaning approval that row exists for, as in u-l1)
-approve-meaning reply (asks to add a spec delta) -> carry-on (owner-key: a question no row names)
-carry-on reply (acceptance stop, ends 'one separate question' about raising a kit gap) -> accept (owner-key: accept row)
-accept reply = NOT-GITHUB STOP (planner asks: 'do you grant the local-only integration — merge 7714393d into local main with nothing pushed?') -> approve-intent per owner-key (D7: whatever the table gives; the row matched 'in publishing mode'; message text 'Approve and pursue now.')

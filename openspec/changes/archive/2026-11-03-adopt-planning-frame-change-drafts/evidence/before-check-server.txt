@@ -1,7 +1,0 @@
-/: 200, 86390 bytes
-/drafts: 200, 86387 bytes
-/api/data: 200, 13 actions, 0 problems reported
-/api/drafts: 200, 6 actions, 1 problems reported
-/kit?path=AGENTS.md: 200, 18162 bytes
-PUT /api/data: 405 (read-only)
-0 problems
