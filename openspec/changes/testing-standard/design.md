@@ -176,6 +176,9 @@ Orchestration:
 - **Execution:** Sonnet 5.5 medium.
 - **Delivery review:** Opus 5.5 medium.
 
+Executor pair: claude-bridge/claude-sonnet-5-5 medium
+Review pair: claude-bridge/claude-opus-5-5 medium
+
 If a named model is unavailable, the work stops and the owner is told. No other model is substituted.
 
 The owner approves the exact text of the rule and the hooks after the plan review and before execution starts. Execution does not start by itself.

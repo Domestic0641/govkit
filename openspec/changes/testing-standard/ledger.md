@@ -126,3 +126,57 @@ of: review 2 line 2
 
 ## Route
 revise meaning, to change.propose: both lines change approved meaning (decision 5's card count; decision 4's and the spec's scope), which only the owner approves. Coverage bounded: two named decisions and one requirement change; the rest of the meaning stands. change.propose asks one question covering both. No execution is live. No other open lines.
+
+---
+
+# 4 · blocker · change.write / pending
+
+entry: 4
+kind: blocker
+record: change-ledger
+change: testing-standard
+action: change.write
+route: blocked
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: plan-readiness on the drafted plan, 2026-12-03
+purpose: Stop change.write: readiness check 4 asks this item's plan to prove done items that belong to other sequence items
+authority: the owner's approval of the meaning correction ("Appprve"), under which change.write runs
+base: 519f6625584fc62778274dc18dfb20bb15b83d9f
+summary: Sequence item 1 has no done-items line, so readiness asks for all six done items; proposed: done-items lines for items 1 to 4
+task: none
+step: write-plan
+of: none
+safety: no
+stop: none
+
+## What stopped
+
+The plan's readiness check (`write-plan`, readiness check 4) refuses the plan. `node .openspec-kit/bin/plan-readiness.mjs testing-standard` on the drafted plan reports `not ready (5)`: done items 2, 3, 4, 5 and 6 of idea coding-and-testing-standards are named by no task's Proof or Owner observes. Every other readiness check passes.
+
+The cause is in the idea's sequence (version 3, on `ideas`): item 1, "Testing standard and ladder", has no `done-items:` line. Without one, readiness asks this item's plan to prove every done item of the idea (`.openspec-kit/bin/lib/readiness.mjs`, `doneItems`, lines 38–41). Done items 2 to 6 belong to other items: the code design standard (2, and 3, which needs both standards), the refactoring path (4), the kit's own slow tests (5) and coverage tooling (6, nice-to-have). This plan cannot honestly name them.
+
+## What was tried
+
+Nothing that changes the records. The plan (tasks.md), the spec delta, the drafts and the source trace are written in the worktree and are unaffected. Naming done items 2 to 6 in this plan's proofs was rejected: it would claim proof this change does not produce.
+
+## Best explanation
+
+The sequence was written before readiness read `done-items:` lines for sequence items (task 6.1 of change `kit-breaking-defect-fixes`), and none of its four items has one.
+
+## What would unblock it
+
+A sequence correction through `idea.propose-sequence`, approved by the owner, that adds one `done-items:` line to each item:
+
+- item 1, Testing standard and ladder: `done-items: 1`
+- item 2, OSGK's own checks within limits: `done-items: 5`
+- item 3, Code design standard: `done-items: 2, 3` (done item 3 needs both standards, so the item that delivers the second one completes it)
+- item 4, Refactoring path: `done-items: 4`
+
+Done item 6 (nice-to-have, coverage tooling) is listed by no item; the sequence says so, or the owner names an item for it.
+
+The question for the owner, asked by this planner session (the target's one planner session): "May the sequence give each item the done items it completes, as listed, leaving done item 6 with no item for now?"
+
+## Remaining work
+
+On re-entry, change.write runs from its first step: the readiness check again, the final-wording session on Fable 5.2 medium, the card-weight measurement after it, then the route to plan review. Execution has not started.

@@ -32,13 +32,13 @@ Replace the whole section body with:
 >
 > Start:
 >
-> 1. One claim, cheapest level: the per-test criteria in [Test rules](#test-rules).
+> 1. One behaviour, cheapest level: the per-test criteria in [Test rules](#test-rules).
 > 2. Sizes and hermetic tests: [Sizes](#sizes), the [static check](#static-check),
 >    [Git fixtures](#git-fixtures) and [Temporary folders](#temporary-folders).
 >    This repository allows no large tests (owner, 2026-11-16).
-> 3. Guarding tests in the plan before the code: applied by the planning and
+> 3. Claim tests in the plan before the code: applied by the planning and
 >    review cards; nothing here adds to it.
-> 4. Test obligations: every design has the section; plan readiness checks it.
+> 4. Tests section: every plan's tasks.md has one; plan readiness checks it.
 > 5. Timeouts catch hangs: [Budget and timeout](#budget-and-timeout).
 > 6. Flaky tests: fixed or quarantined with a follow-up, never rerun until they
 >    pass ([Test-run budget](#test-run-budget-interim-guardrails), rule 1).
@@ -62,6 +62,13 @@ Replace the whole section body with:
 > 6. Cost review at delivery: by the delivery review card.
 >
 > The practices not yet met are follow-ups for idea coding-and-testing-standards.
+>
+> - **Slow-lane result record.** Required only of a project that has large
+>   tests. It records the commit, pass or fail, the duration, the machine and
+>   the known failures. This guide does not say where the slow lane runs.
+> - **Release rule.** Required only of a project that has both large tests and
+>   a release process: the slow lane runs before each release, and its result
+>   record is kept. Size limits and the lane timeout apply to every project.
 >
 > The lowest-runtime and failure-reporting parts of the earlier contract are
 > in [Lowest supported runtime](#lowest-supported-runtime) and
