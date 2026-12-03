@@ -197,3 +197,63 @@ of: change › design v1 Effect envelope; change › tasks v1 task 1.1
 - The reviewer had no git and no shell. The presiding session closed its git points: the merge base with origin/main is e214ba479, origin/main has not moved, `git show e214ba479:.openspec-kit/trace/README.md` resolves, and the chain reader shows proposal and design unchanged since 6bb5013cc.
 - Not run by anyone yet: `apply-edits --check`, `check-execute` and the `--changed` run. These are execution proofs.
 - The reviewer did not open `card-weight.md`, `action-schema.md` or `placement-model.md` line by line, and did not verify the run-time estimates against docs/testing.md.
+
+---
+
+# 4 · review disposition · review.dispose / pending
+
+entry: 4
+kind: review disposition
+record: change-ledger
+change: retire-conversion-trace
+action: review.dispose
+route: revise meaning
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: change-ledger entry 3 lines 4, 5 and 6 (review.planning, isolated); intent v3 at eabd5cfaf; proposal and design at 6bb5013cc; tasks.md and the delta at b736b03be; accepted specs governance-framework and test-suite-contract; testing-standard's archived design
+purpose: dispose of the three open lines of the first plan review before any correction
+authority: the Owner direction section of this entry
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: all three lines accepted, reaching the meaning: reconfirm the model defaults, add governance-framework and test-suite-contract deltas, add the release-bundle test to the file list; revise meaning, bounded
+of: review 3 lines 4, 5, 6
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### Model defaults not proposed or reconfirmed
+of: review 3 line 4
+- **Source**: review.planning, step done-items-reached, isolated reviewer.
+- **Assessment**: Intent v3 (at eabd5cfaf) sets this idea's model defaults (planning Opus 5.5 medium, review Fable 5.2 low, execution and worker gathering Sonnet 5.5 medium, live tests DeepSeek Flash low). Done item 6, must-have, observed by check, says each change's planner proposes them and the owner reconfirms them inside the meaning approval. The owner's words at the intent: "for this idea can you say these are the defaults but the planner should propose them and ask for reconfirm them for each change." The proposal for this change named no pairs, and the design's Owner answers hold no reconfirmation. The kit's role table would run reviews on Opus 5.5 medium, which differs from the intent's review default, and the isolated plan review just run used it. The response changes the design's Owner answers, the Effect envelope and the Execution direction pair lines. It changes no requirement, file or proof.
+- **Disposition**: accepted. The consequence is current: a must-have done item of the idea would fail for this change, and the executor and the delivery review would run on pairs the owner has not reconfirmed.
+- **Class and reach**: substance; meaning; change.propose asks the owner to reconfirm the defaults for this change and records the answer.
+- **Affected surfaces and authority**: design.md Owner answers, Effect envelope, Execution direction (Executor pair and Review pair lines). Needs the owner's reconfirmation at change.propose.
+- **Sequence impact**: none.
+
+### Specification impact misses two accepted specs
+of: review 3 line 5
+- **Source**: review.planning, step plan-faithful (b), isolated reviewer.
+- **Assessment**: Confirmed. `openspec/specs/governance-framework/spec.md` line 34 (requirement "The v1 kit stays readable at one tag", scenario "Old source pointer") says "the trace page tells them to read it at `v1-final`"; task 2.1 deletes that page. The guidance itself survives in the kit README's "Before the cutover" note. `openspec/specs/test-suite-contract/spec.md` line 143 says "the sources are in its Kit source and the change's trace"; testing-standard's archived design (decision 1 and lines 127, 136–137) shows that "the change's trace" means its rows in `.openspec-kit/trace/table/rules.md` and `actions.md`, which this change deletes. Both specs would state something false after archive. The response adds two deltas that reword only these phrases, with no change of behaviour, and widens design decision 9, the proposal's Capabilities, and task 3.1's search and plan-readiness's delta rehearsal.
+- **Disposition**: accepted for both specs (the reviewer's lower confidence on test-suite-contract is resolved by testing-standard's design).
+- **Class and reach**: substance; meaning (the design's specification-impact statement is wrong); change.propose.
+- **Affected surfaces and authority**: design.md decision 9 and Specification impact; proposal.md Capabilities; then, at change.write, specs/governance-framework/spec.md and specs/test-suite-contract/spec.md (new deltas) and tasks.md task 3.1. Needs the owner's approval of the corrected meaning.
+- **Sequence impact**: none.
+
+### Release-bundle test outside the design's file list
+of: review 3 line 6
+- **Source**: review.planning, step envelope-and-sequence (a) and (c), isolated reviewer.
+- **Assessment**: Confirmed: task 1.1 edits `tests/osgk-release-bundle.test.mjs` line 262; design.md's "Files and state it may change" and proposal.md's Impact do not name it, and the envelope allows edits only inside the listed paths. The edit matches the owner's "no test relating to the trace left", but the envelope is the grant, and the plan cannot widen it.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose, together with the two lines above.
+- **Affected surfaces and authority**: design.md file list (and thereby the envelope), proposal.md Impact. Needs the owner's approval of the corrected meaning.
+- **Sequence impact**: none.
+
+## Owner direction
+none
+
+## Route
+revise meaning, to change.propose: all three accepted lines reach the meaning, the earliest layer any of them reaches; none reaches the objective, research or sequence. Coverage bounded: the correction adds a reconfirmation, two wording deltas and one file to the list, and replaces neither the result nor its framing. change.propose asks the owner once, for all three, and on the yes the plan is corrected by change.write and rechecked in context at bounded coverage. No execution is live. No other open lines of this change wait.
+
+## Limitations
+- The exact reworded text of the two new deltas is drafted at change.propose and change.write; this disposition settles only that both specs change.
