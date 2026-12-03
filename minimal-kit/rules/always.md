@@ -1,5 +1,8 @@
 # Always-on rules
 
+Applies: always
+Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes protected meaning goes through the actions unless the owner says otherwise.
+
 Loaded in every session, inside an action or not.
 
 ## 1. Only the owner decides

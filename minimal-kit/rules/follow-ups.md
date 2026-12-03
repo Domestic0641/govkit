@@ -1,5 +1,8 @@
 # Follow-ups
 
+Applies: pasted
+Summary: Work noticed for another target is written as one follow-up file, offered to the owner once, and read by planning for its target. It never joins the work in hand.
+
 Shared by every action that notices work for another target or reads the
 follow-ups for its own.
 

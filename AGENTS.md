@@ -37,6 +37,16 @@ developed directly, without the kit governing it.
   judgments and proofs. `records/README.md` says which are artifacts and
   which are ledgers.
 - `minimal-kit/rules/`: rules shared by several actions.
+- `minimal-kit/standards/`: criteria for one kind of work (tests,
+  documents, live checks), given when a plan's section for it is filled.
+- `minimal-kit/preamble/`: text every card shares (the default routes).
+- `minimal-kit/bin/`: the kit's commands. `node minimal-kit/bin/check-cards.mjs`
+  loads the files and runs the schema checks; its tests are in
+  `tests/minimal/` (`node --test tests/minimal/`).
+- `minimal-kit/docs/placement.md`: where each sentence of kit text lives.
+  Read it before editing a card, rule, template or standard.
+- `minimal-kit/audit/`: the inventories of the old kit and the
+  recommendations made from them.
 - `minimal-kit/needs.md`, `trace.md`: what the cards ask of commands, and
   which clause each part serves.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and

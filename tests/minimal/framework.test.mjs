@@ -1,0 +1,48 @@
+// The loader builds one framework document from the kit's files, and the schema checks run on it.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {load, check} from '../../minimal-kit/bin/lib/framework.mjs';
+
+const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'minimal-kit');
+// A copy of the kit's text with one edit, checked, then removed.
+const withEdit = (file, from, to) => { const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try { for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(kit, d), join(dir, d), {recursive: true});
+    const p = join(dir, file), t = readFileSync(p, 'utf8'); assert.ok(t.includes(from), `${file} holds the text to edit`); writeFileSync(p, t.replace(from, to));
+    return check(load(dir)); } finally { rmSync(dir, {recursive: true, force: true}); } };
+
+test('the kit loads whole and passes the schema checks', () => {
+  const doc = load(kit);
+  assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'purpose', 'worker']);
+  const planning = doc.actions.find(a => a.id === 'planning');
+  assert.equal(planning.steps.length, 11);
+  assert.deepEqual(planning.steps.at(-1).produces, [{id: 'plan', entry: 'tasks'}]);
+  assert.equal(planning.routes.find(r => r.name === 'withdrawn').kind, 'end');
+  assert.ok(doc.rules.find(r => r.id === 'findings').fields.Statement.includes('Two rounds, then the owner'));
+  assert.equal(doc.rules.find(r => r.id === 'always').fields.Applies, 'always');
+  assert.deepEqual(doc.information.find(r => r.id === 'plan-ledger').entries.map(e => e.name), ['approval', 'plan-review', 'evidence', 'delivery-review', 'completion']);
+  assert.deepEqual(check(doc), []);
+});
+
+test('a card that cites a rule the kit does not have is reported', () => {
+  const out = withEdit('cards/execute.md', 'rules `findings`, `follow-ups`', 'rules `findings`, `no-such-rule`');
+  assert.ok(out.some(m => m.includes('no-such-rule')), out.join('\n'));
+});
+
+test('a step that produces an entry no record has is reported', () => {
+  const out = withEdit('cards/completion.md', 'Produces: `capability` › delivered', 'Produces: `capability` › shipped');
+  assert.ok(out.some(m => m.includes('shipped')), out.join('\n'));
+});
+
+test('a review step without a review entry is reported', () => {
+  const out = withEdit('cards/delivery-review.md', "   - Against: `plan` › tasks\n   - Produces: `plan-ledger` › delivery-review", "   - Against: `plan` › tasks\n   - Produces: `plan-ledger` › evidence");
+  assert.ok(out.some(m => m.includes('review entry')), out.join('\n'));
+});
+
+test('a rule file without a summary is reported', () => {
+  const out = withEdit('rules/research.md', 'Summary: ', 'Note: ');
+  assert.ok(out.some(m => m.includes('Summary is empty')), out.join('\n'));
+});

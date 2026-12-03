@@ -1,5 +1,8 @@
 # Findings
 
+Applies: pasted
+Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. After two rounds of findings the owner is asked.
+
 Shared by every action that raises or settles a finding.
 
 A finding is anything a review, a worker or the owner raises against the

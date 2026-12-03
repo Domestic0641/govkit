@@ -13,7 +13,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
-| 7 | Build one thin path end to end | planner and workers | not started |
+| 7 | Build one thin path end to end | planner and workers | started: 7a done |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -76,9 +76,26 @@ The owner sees only the proven gaps and the notable drops, in one request.
 
 ### 7. Build one thin path end to end
 
-Purpose through Completion on a toy change, in this order: session label,
-record commit and worktree; the action command (prints inputs, card and
-template); the record-completeness check; reviewer dispatch; integration.
+Purpose through Completion on a toy change. Each part takes in the old
+modules that `audit/recommendations.md` section 4 names, fixes the known
+defects that `audit/underway.md` section 3 lists for them, and adds a small
+test beside it (`tests/minimal/`).
+
+| Part | What | Status |
+|---|---|---|
+| 7a | The loader and the schema checks: the kit's files load as one document and pass (`bin/lib/framework.mjs`, `bin/check-cards.mjs`) | done |
+| 7b | Render a card with its rules, templates and standards (`render.mjs`) | next |
+| 7c | Records: write an entry with its header, list entries by summary, refuse an edit to a committed entry; the records branch (`records.mjs`, `git-store.mjs`, `route.mjs`) | |
+| 7d | The action command: start (admission, inputs, card), route (record checks, one commit); "what is next" | |
+| 7e | Planning's own checks and inputs: dependencies, Delivered changes, overlaps, research flags; the change's branch and worktree | |
+| 7f | Sessions and dispatch: a worker for research, tasks and independent reviews; the model check | |
+| 7g | Completion: apply the Delivered changes, the project's check, the merge, cleanup | |
+| 7h | Follow-ups: one file each, on the records branch | |
+| 7i | One toy change from purpose to completion in a scratch repository | |
+
+The owner's read-through of the cards and templates, the rules left behind
+(`audit/rules-left.md`) and the names (the records branch, the folders, the
+kit) can each be settled at any point before 7i.
 
 ### 8. Trial
 

@@ -1,5 +1,8 @@
 # Independent review
 
+Applies: pasted
+Summary: A review is independent when the stakes are high or the plan depends on judgment. Otherwise it is made in the context that holds the work.
+
 Shared by `planning`, which decides whether a plan needs independent
 review, and the two reviews, which act on it.
 
