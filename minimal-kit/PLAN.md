@@ -9,8 +9,8 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 |---|---|---|---|
 | 1 | Set up this repository | planner | done |
 | 2 | Finish the framework draft | planner (Fable) | drafted; owner to read and approve |
-| 3 | Inventory the machinery | cheap workers | not started |
-| 4 | Inventory the old framework's content | cheap workers | not started |
+| 3 | Inventory the machinery | cheap workers | running |
+| 4 | Inventory the old framework's content | cheap workers | running |
 | 5 | Review the inventories and recommend | planner (Fable) | not started |
 | 6 | Owner decides the gaps and notable drops | owner | not started |
 | 7 | Build one thin path end to end | planner and workers | not started |
@@ -23,7 +23,8 @@ Steps 3 and 4 can run while step 2 is being finished.
 
 ### 2. Finish the framework draft
 
-Drafted, none of it approved as final: the constitution (draft 9), seven
+Drafted, none of it approved as final: the constitution (draft 10, wording
+changes approved by the owner), seven
 cards in the old kit's action schema, the record templates (artifacts and
 ledgers), five rules, `needs.md`, `trace.md` and the interim model roles.
 
@@ -31,8 +32,6 @@ Still to do:
 
 - the owner reads the cards and templates, starting with
   `cards/planning.md` and `records/plan.md`;
-- the owner decides the proposed constitution wording
-  (`constitution-changes.md`);
 - research, to be logged as the kit's first research questions: which
   categories should drive model choice for each phase and task, and whether
   they are the ones that drive review isolation.
@@ -111,6 +110,8 @@ kit, and what happens to their OpenSpec records.
   applies exactly that.
 - A card's judgments live in its record templates. Cards and rules cite no
   clauses; `trace.md` holds the trace.
+- The worker is the only returning action; it serves research, tasks and
+  independent reviews.
 - Disposition is a rule (`rules/findings.md`), not an action.
 - The purpose, the wanted items, research and follow-ups are committed to
   the default branch. A change gets its branch when the meaning of its plan

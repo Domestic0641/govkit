@@ -37,9 +37,8 @@ developed directly, without the kit governing it.
   judgments and proofs. `records/README.md` says which are artifacts and
   which are ledgers.
 - `minimal-kit/rules/`: rules shared by several actions.
-- `minimal-kit/needs.md`, `trace.md`, `constitution-changes.md`: what the
-  cards ask of commands, which clause each part serves, and wording
-  proposed to the owner.
+- `minimal-kit/needs.md`, `trace.md`: what the cards ask of commands, and
+  which clause each part serves.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and
   `legacy/bin/` its commands.
 - `docs/`, `tests/`, `scripts/`, `.agents/skills/`, `.github/`: carried over
