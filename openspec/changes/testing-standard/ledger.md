@@ -2378,3 +2378,57 @@ The project's full declared pre-integration check is not run here (change.comple
 
 ## Verification
 pass: the run shows no failure on the staged delivery.
+
+---
+
+# 42 · review · review.delivery / pending
+
+entry: 42
+kind: review
+record: change-ledger
+change: testing-standard
+action: review.delivery
+route: delivery passed
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: the correction d4cd13ae1..d5ba16afa: readiness.mjs, check-actions.mjs group 20, docs/testing.md, evidence/live-check.md and live-check/, evidence/measures.md; evidence entries 37 to 41
+purpose: review the delivery correction of disposition 34 before acceptance
+authority: none needed: the meaning approved at bc55d3f7e and the start at entry 23 ("Appprve")
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: correction passes at bounded coverage: readiness refuses comment- or heading-only Tests sections, the guide states no bypass, the live-check record and measures are complete; two points carried to acceptance
+subject: implementation
+coverage: bounded
+rigor: Verification
+result: pass
+execution-approved: yes
+acceptance-invalidated: none
+of: change-ledger › entries 37–41; change › tasks 5.1–5.4
+
+## Coverage and rigor
+Bounded (set by disposition entry 34): the correction touches `hasTestsSection`, four group 20 cases, one paragraph of `docs/testing.md` and two evidence files; nothing else in the delivery changed since the review at entry 33, whose other lines passed. Verification: narrow, directly provable changes, each rechecked by observation here.
+reviewed commit: d5ba16afa8627a059f3f5aac185011ee1c69bec5
+baseline: 6dd07a2aec60c860a2780045db5b6d06d4be01e0
+
+## Isolation
+In context: a correction round (rule review.isolation). The presiding planner session did not execute the delivery (executor f2e71a4f did).
+
+## Lines
+
+### review-delivery · tasks 5.1 to 5.4
+of: entries 37–41; change › tasks
+- **Step and product**: review-delivery (a) to (k), the diff d4cd13ae1..d5ba16afa.
+- **Reference**: tasks 5.1 to 5.4, disposition entry 34, the spec scenario refusing an empty Tests section.
+- **Result**: pass. Observed here: `hasTestsSection` returns false for a section of only the template comment, only a `###` heading, or only a multi-line comment, and true for a filled section and for "None: …". Entry 37 records the three new cases failing on the old code and passing after; entry 41 records `check-all --changed` with no failure (group time-budget overruns under host load, no failures). The executor added a multi-line-comment case and a comment-beside-text case, and named one untested edge (a comment holding a `## ` line). (k): four medium cases beside the existing group 20 cases, no large test.
+
+### documents-match-plan · the no-bypass sentence
+of: docs/testing.md; drafts/guide-draft.md G9
+- **Result**: pass at d5ba16afa, against G9 and the modified requirement "Test-suite limits only go down": the paragraph reads as G9's After, rewrapped; nothing else in the guide changed.
+
+### outcome-evidenced · the live check and the measures
+of: entries 39–40; evidence/live-check.md; evidence/measures.md
+- **Step and product**: outcome-evidenced (a), (b), (d), done item 1.
+- **Reference**: tasks 5.3 and 5.4.
+- **Result**: pass. Both task texts and replies are saved whole under `evidence/live-check/` from the sessions' records (case b's Pi record was found, contrary to the earlier note; its reply opens "Findings on the Tests section" and matches the recorded verdict). Cost is stated not obtainable (cost 0, `totalFromProvider: false`) with token estimates (55,744/630 and 6,336/553), under $1 by estimate only. Case b's point 2 is restated as failed and a limitation for acceptance. Measures part (b) now covers the lowest-runtime item. Done item 1 remains the owner's observation at acceptance; two points go to the acceptance stop per disposition 34: the dagster-etl another-repository question and case b's over-flag limitation.
+
+## Limitations
+The $5 limit is met by token estimate only; no provider cost figure exists. Group time-budget overruns in entry 41 ran under host load and were not rerun here.
