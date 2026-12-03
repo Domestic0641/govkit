@@ -785,3 +785,49 @@ A decision at `review.dispose`. Recommended: turn the four quoted links into pla
 
 ## Remaining work
 Every step of `change.complete` from `ready-to-archive` on, after the correction. Acceptance entry 14 is drafted and uncommitted in the worktree and stands unless the correction invalidates a done item (it should not).
+
+---
+
+# 16 · review disposition · review.dispose / pending
+
+entry: 16
+kind: review disposition
+record: change-ledger
+change: retire-conversion-trace
+action: review.dispose
+route: correct plan
+date: 2026-12-03
+session: 07331fe9-e263-4b6e-bd28-c9da62a6e6e9
+source: blocker entry 15; drafts/framework-edits.md lines 579, 604, 671, 689
+purpose: dispose the link-guard blocker that stops the archive
+authority: the Owner direction section of this entry
+base: eabd5cfaf6c7bf8d4217131c72eda69c49164d49
+summary: blocker accepted: the draft's four quoted links to the deleted trace page become code spans; plan fidelity, bounded; correct plan
+of: blocker 15
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Blocker · 4 unresolved link targets in the framework-edits draft
+of: blocker 15
+- **Source**: change.complete, step ready-to-archive, link-inventory guard (completion worker f8ec72f6).
+- **Assessment**: verified. The four lines are quoted "Before" text of edits 77/78 (kit README), 88 (`placement-model.md`) and 91 (`docs/README.md`); each keeps a live Markdown link to `trace/README.md`, which task 2.1 deleted, so the archived draft would carry four dead links. The edits are already applied (task 2.2 evidence); the quotes are now only a record of removed text. Writing each link as plain text in a code span (for example `[trace page](trace/README.md#reading-old-paths)` inside backticks) keeps what was removed readable and changes no requirement, behaviour, proof or delivered file.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan (the draft is a plan artifact); change.write, realization: wrap each of the four quoted links in a code span, nothing else.
+- **Affected surfaces and authority**: `openspec/changes/retire-conversion-trace/drafts/framework-edits.md` lines 579, 604, 671, 689 only; within the approval of the meaning ("Yes", entry be2effabe) and the owner's completion "Yes" (entry 14).
+- **Sequence impact**: none.
+
+## Route
+correct plan → change.write, bounded: the draft is the plan's, so its owner corrects it; review.planning rechecks in context, then execution and the delivery review recheck in context (no delivered file changes), then change.complete resumes from ready-to-archive with acceptance entry 14 standing. No live execution to stop. No other open lines.
+
+## Limitations
+- The pre-integration check started by the worker was not read; ready-to-archive runs it again.
+
+## Execution stop
+
+execution stopped at 2f9fce5d7 (execution-stop at entry 16); stopped units: none; sessions closed: f8ec72f6-b3c3-40a3-b015-ab40a845a213 (worker)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
