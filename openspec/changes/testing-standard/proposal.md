@@ -7,14 +7,14 @@ dagster-etl has since worked out practice that holds up, and the idea's research
 ## What Changes
 
 - A new kit rule, the **Testing standard** (`verification.testing-standard`), in `.openspec-kit/framework.md`. It has two parts:
-  - **Policy for the people who set and oversee it:** which rules, limits and records exist; that each project sets and measures its own numbers; and which decisions only the owner makes (raising a limit or budget, moving tests between lanes, deleting a quarantined test, the project's level).
+  - **Policy for the people who set and oversee it:** which rules, limits and records exist; that each project sets and measures its own numbers; and which decisions only the owner makes (allowing a large test, raising a limit or budget, moving tests between lanes, deleting a quarantined test, the project's level). The owner does not approve ordinary tests, as they do not approve code: planning and review check them.
   - **Guidance for agents, in three levels:** Start (every project with tests), Growing and Large. Each level has entry criteria and a reason. A project starts at Start. It moves up only when a measured trigger shows the need, and the move is recorded as an owner decision.
   - Each clause names its source: dagster-etl's practice or the research.
 - **Start** (7 practices):
-  - one claim per test, at the cheapest level that proves it;
-  - a size per test, by what it touches, and hermetic tests;
-  - a bug fix comes with a test that fails on the old code, and the tests guarding a change are named in the plan and committed before the code;
-  - every plan has a Test obligations section;
+  - one behaviour per test, at the cheapest level that proves it, tested through the code's outside interface rather than its inner structure;
+  - a size per test, by what it touches, small by default (a medium or large test says why no cheaper test proves its claim), and hermetic tests;
+  - a bug fix comes with a test that fails on the old code; the tests that guard the design's claims are named in the plan, each in its own task before the code; unit tests are written by the executor with the code;
+  - every plan has a Tests section naming those claim tests and anything that needs the owner's decision (a large test, a limit raise), or "None" with a reason;
   - timeouts only catch hangs, and slow tests are reported, never failed;
   - flaky tests are fixed or quarantined, never rerun until they pass;
   - the project writes down a time target for its everyday run.
@@ -30,7 +30,7 @@ dagster-etl has since worked out practice that holds up, and the idea's research
   - a named reference machine;
   - the runner enforces sizes mechanically;
   - a check that tightens gives changes already under way a grace period.
-- One new kit check: plan readiness refuses a plan whose design has no `## Test obligations` section. "None" with a reason passes.
+- One new kit check: plan readiness refuses a plan whose `tasks.md` has no `## Tests` section with text. "None" with a reason passes. The plan is written after approval, so a change already under way can add the section too.
 - Short hooks on three cards (change.write, review.planning, review.delivery) that point to the rule and say what each step checks. The rule is the one home for the standard, and the cards only point to it.
 - This repository's testing guide (`docs/testing.md`) states its own level and numbers under the standard. Its test-suite contract section points to the rule instead of restating it.
 
@@ -44,13 +44,13 @@ None.
 
 - `test-suite-contract`:
   - the contract becomes a kit rule with three adoption levels, which every hosted project reads;
-  - it adds the independent-test, Test obligations, changed-line signal, proven selection and flaky-test requirements;
+  - it adds the claim-test, plan Tests section, changed-line signal, proven selection and flaky-test requirements;
   - the plan readiness check becomes a second blocking kit check.
 
 ## Impact
 
 - `.openspec-kit/framework.md`: the new rule, and the hooks on the change.write, review.planning and review.delivery cards.
-- `.openspec-kit/bin/lib/readiness.mjs` and its check, for the Test obligations check. Card weight limits change only if the hooks need it, measured.
+- `.openspec-kit/bin/lib/readiness.mjs` and its check, for the plan Tests section check. Card weight limits change only if the hooks need it, measured.
 - `docs/testing.md` and `openspec/specs/test-suite-contract/`.
 - Hosted projects get the rule on their next kit upgrade. dagster-etl is read and not changed.
 - No new installed file and no new tooling.
