@@ -180,3 +180,42 @@ The question for the owner, asked by this planner session (the target's one plan
 ## Remaining work
 
 On re-entry, change.write runs from its first step: the readiness check again, the final-wording session on Fable 5.2 medium, the card-weight measurement after it, then the route to plan review. Execution has not started.
+
+---
+
+# 5 · review disposition · review.dispose / pending
+
+entry: 5
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: revise sequence
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: blocker entry 4 (change.write / write-plan); sequence version 3 of idea coding-and-testing-standards on ideas @ 519f66255; readiness.mjs doneItems
+purpose: Dispose of the readiness blocker before the plan can pass readiness
+authority: the Owner direction section of this entry
+base: 519f6625584fc62778274dc18dfb20bb15b83d9f
+summary: Blocker accepted: each sequence item gets a done-items line; reach sequence, fidelity, bounded
+of: blocker 4
+coverage: bounded
+reach: sequence
+round: 1
+
+## Lines
+
+### Blocker entry 4
+
+of: blocker 4
+
+- **Source**: change.write, step `write-plan`, readiness check 4, blocked route (commit fe63bc9a3).
+- **Assessment**: Verified. `node .openspec-kit/bin/plan-readiness.mjs testing-standard` reports only check 4, for done items 2 to 6. Sequence version 3 on `ideas` (519f66255) has no `done-items:` line on any of its four items, and `readiness.mjs` `doneItems` (lines 38–41) then asks for every done item of the intent. Each item's `result:` already says which done item it delivers: item 1 the testing standard (done item 1); item 2 the kit's checks within limits (done item 5); item 3 the code design standard (done item 2) and, with item 1's hooks already in place, planning and review applying both standards (done item 3); item 4 the refactoring path (done item 4). Done item 6 (nice-to-have, coverage tooling) matches no item's result. Adding the lines changes no item's result, scope, order or dependency; it records the allocation the results already imply. Naming done items 2 to 6 in this plan was rejected: it would claim proof this change does not produce. The plan, spec delta, drafts and source trace committed at fe63bc9a3 are unaffected.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; sequence; addressed to `idea.propose-sequence`. Realization: item 1 `done-items: 1`; item 2 `done-items: 5`; item 3 `done-items: 2, 3`; item 4 `done-items: 4`; done item 6 named by no item, stated in the sequence as left for later unless the owner names an item for it.
+- **Affected surfaces and authority**: `ideas/coding-and-testing-standards/idea.md` (a new sequence version) and its ledger on `ideas`. A sequence correction needs the owner's approval at `idea.propose-sequence`; the planner session asks: "May the sequence give each item the done items it completes, as listed, leaving done item 6 with no item for now?"
+- **Sequence impact**: the sequence itself, by one line per item; no item's result, scope, order or dependencies change.
+
+## Route
+
+`revise sequence` to `idea.propose-sequence`, the earliest and only layer reached. Coverage bounded. No execution is live. After the sequence passes, change.write is re-entered from its first step: readiness again, then the final-wording session (Fable 5.2 medium), the card-weight measurement and the route to plan review. No other open lines wait on this change.
