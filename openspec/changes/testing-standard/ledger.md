@@ -2509,3 +2509,57 @@ Correct the delta spec through the plan route: shorten or split the two long req
 
 ## Remaining work
 The whole completion: practice archive, archive, links, pre-integration check, completion entry, integration and cleanup. The acceptance entry 43 is uncommitted in the worktree and still holds.
+
+---
+
+# 45 · review disposition · review.dispose / pending
+
+entry: 45
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: correct plan
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: blocker entry 44 (change.complete, ready-to-archive); the delta spec; plan-readiness rerun at 267b49236; main's test-suite-contract at 36e2b13e0
+purpose: dispose of the completion blocker so the accepted change can archive
+authority: the Owner direction section of this entry
+base: 2749a46f7a8244c2e1b7fae19f124f5c61eb0454
+summary: blocker accepted: two spec requirements over 500 characters, split without changing meaning; reach plan, fidelity, bounded; the follow-up drafts commit with this route
+of: blocker 44
+coverage: bounded
+reach: plan
+round: 1
+
+## Lines
+
+### Blocker 44, point 1 · two merged requirements exceed 500 characters
+of: blocker 44
+- **Source**: change.complete, step ready-to-archive, completion worker 5762d915.
+- **Assessment**: Verified. The delta's MODIFIED requirements "The testing guide defines which test-suite limits a project declares" (about 620 characters of requirement text) and "Test-suite limits only go down without an owner-approved planning decision" (about 555) exceed the strict validator's 500-character limit once merged; the accepted spec on `main` holds both under 500 (402 and 337). `openspec validate testing-standard --strict` on the delta and `plan-readiness` both pass at 267b49236, so the warning appears only in the merged-spec rehearsal. The correction changes no requirement, scenario, behaviour or proof: only how the requirement text is divided. Delivered code, rule, cards, templates and guide are untouched; done item 1 and acceptance entry 43 rest on none of the split wording.
+- **Disposition**: accepted.
+- **Class and reach**: fidelity; plan; change.write. Realization: shorten or split each of the two requirements so that every requirement's text is under 500 characters, moving whole sentences into a new requirement where needed, with every SHALL and every scenario kept and no meaning changed; proof: `openspec-archive-rehearsal testing-standard` against the default branch passes strict validation, and `openspec validate --strict` and `plan-readiness` still pass.
+- **Affected surfaces and authority**: `openspec/changes/testing-standard/specs/test-suite-contract/spec.md` only, and the plan task that applies and proves it. Authority: the meaning approved at bc55d3f7e and the execution approval at entry 23 ("Appprve"); a meaning-preserving wording correction (planning.protected-meaning, "Wording corrections").
+- **Sequence impact**: none.
+
+### Blocker 44, point 2 · two follow-ups read as unconfirmed
+of: blocker 44
+- **Source**: change.complete, step ready-to-archive, completion worker 5762d915.
+- **Assessment**: Verified. The owner's "Approve" (acceptance entry 43) confirmed both with `osgk follow-up point`; the drafts in the worktree are `open`, the committed copies `unconfirmed`, and the guard reads the committed copies. This route commits this session's follow-up drafts, which settles the point; the guard's reading is a kit gap, noted as a follow-up for idea action-framework.
+- **Disposition**: accepted; resolved by this route's commit, no correction to the change.
+- **Class and reach**: fidelity; none.
+- **Affected surfaces and authority**: the follow-up files only. Authority: acceptance entry 43, "Approve".
+
+## Route
+Correct plan, to change.write: point 1 reaches the plan (the spec delta), the earliest layer an accepted line reaches; point 2 needs no action beyond this route's commit. Coverage bounded. Then review.planning in context, execution, review.delivery in context, and change.complete; acceptance entry 43 is carried when the delivery review records `acceptance-invalidated: none`. No live execution to stop. No other open lines wait.
+
+## Limitations
+The exact character count the validator applies was not reproduced; the counts above are of the requirement text lines and agree with the validator's two warnings.
+
+## Execution stop
+
+execution stopped at 267b49236 (execution-stop at entry 45); stopped units: none; sessions closed: 5762d915-1419-45b7-9617-d43a80765b9f (worker)
+discarded (the stopped units' own edits): none
+kept, shared with another unit's drafted entry (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
+kept, not attributed by a record (unverified edits of stopped units; the revised plan unwinds or re-proves them): none
