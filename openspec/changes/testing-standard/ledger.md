@@ -811,3 +811,50 @@ of: change › drafts › rule-draft.md at c4caa3333; change › proposal and de
 of: none (another target)
 
 - **Result**: not this change's: the owner's general principle that rule prose does not repeat what commands or records hold is follow-up `2026-12-03-rules-state-policy-not-mechanics`, open, for idea action-framework.
+
+---
+
+# 12 · review disposition · review.dispose / pending
+
+entry: 12
+kind: review disposition
+record: change-ledger
+change: testing-standard
+action: review.dispose
+route: revise meaning
+date: 2026-12-03
+session: 809e7599-7100-4e41-a9e3-ceb7a8152137
+source: change ledger entry 11 (owner feedback); design.md, spec delta, drafts at da163df38
+purpose: Dispose of the owner's feedback on the rule text
+authority: the Owner direction section of this entry
+base: 74e243df3e691a4f4ba68abf461ceb096ee2de72
+summary: owner feedback accepted: the rule states policy only, other content moves to records, cards and commands; reach meaning, substance, bounded
+of: review 11 line 1
+coverage: bounded
+reach: meaning
+round: 1
+
+## Lines
+
+### the rule states policy only
+
+of: review 11 line 1
+
+- **Source**: owner feedback at the held stop (entry 11, owner's words in its Isolation section).
+- **Assessment**: The owner asks that the rule state policy only, in the form of the other shared rules, with no implementation (where the kit blocks, the `Allowed large test:` line, record structure), no source references, and a deliberate split of each item between the shared rule, a record or template, and a command. Verified: other shared rules (for example `verification.proportionate-tests`) are a Summary and short bold-titled paragraphs, with provenance only in Kit source, which cards and `osgk rule` do not print; the draft uses numbered practice lists with source tags in the Statement and a Policy paragraph that describes kit enforcement. The approved design requires what the owner now rejects: decision 1 ("the one home for the standard"; "Each practice names its source"; the Policy part naming the `Allowed large test:` line), decision 4 (enforcement listed in the rule) and the spec delta ("Each practice SHALL name its source"; the policy part's contents). The practices, the three levels, their entry criteria and reasons, the owner's decisions and the readiness check are not questioned. The response changes: the rule's architecture (rule for policy and judgment; the Tests section's format, the size and time-class definitions and the project's numbers in the records and templates that hold them; enforcement in cards and commands), the spec delta, the hooks and guide drafts, the final wording, the trace, card weight, and the live-check material that quotes the rule. On (5): the owner decision is a large test (by what it touches: network, real services); a long test (by time) needs no owner decision, only the slow lane.
+- **Disposition**: accepted.
+- **Class and reach**: substance; meaning; change.propose, which presents the restructured meaning and asks.
+- **Affected surfaces and authority**: design.md decisions 1, 4, 5, 6 and 7; proposal.md where it describes the rule; spec delta `specs/test-suite-contract/spec.md`; `drafts/rule-draft.md`, `drafts/hooks-draft.md`, `drafts/testing-guide-draft.md`, `drafts/framework-edits.md`, `drafts/live-check/`; `evidence/final-wording.md`, `evidence/trace.md`; tasks.md (2.1 to 3.1); card weight. Authority: the owner's approval at change.propose; the earlier "Approve ." no longer covers decisions 1 and 4 as written.
+- **Sequence impact**: none: the item's result (a testing standard with three levels, owner decisions and planning and review checks) stays; only where its parts live changes.
+
+## Owner direction
+
+Entry 11, owner at the held stop: "The prose rules should not contain anything that can be in a command or be in records." "The rule itself, it shouldn't, the policy shouldn't talk about how it's implemented. That belongs in the action cards and in the under and the shared rules and the commands and the records that that implement it." "It shouldn't reference DAGS or ETL or research. It should just describe the policy." "can you look at the other shared rules and align with how those are written, please?"
+
+## Route
+
+revise meaning → change.propose: the line changes settled design decisions and spec requirements, which are protected meaning. Coverage bounded: the outcome, practices, levels and owner decisions stay; their homes and wording change, so the correction does not replace the result or its framing. No live execution (held, 0 of 8 tasks). No other open lines wait. The owner's general principle is follow-up `2026-12-03-rules-state-policy-not-mechanics`, for idea action-framework.
+
+## Limitations
+
+Which existing kit templates can hold the size definitions and the Tests section's format was not yet checked; change.propose settles it from the kit's records and cards.
