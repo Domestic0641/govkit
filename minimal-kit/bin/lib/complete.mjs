@@ -115,7 +115,7 @@ function upToDate(repo, def) {
 }
 
 // ---- the route accepted, first call
-export function accepted(ctx, {t, entries, message}) {
+export function accepted(ctx, {t, entries, message, report = null}) {
   const {repo} = ctx, branch = `${CHANGE_PREFIX}${t.name}`;
   const last = trailersOf(repo, `refs/heads/${branch}`, t.label);
   if (!last || last.action !== 'delivery-review' || last.route !== 'passed')
@@ -150,6 +150,11 @@ export function accepted(ctx, {t, entries, message}) {
     const detail = Array.isArray(m.detail) ? `the merge conflicts in ${m.detail.join(', ') || '(unknown paths)'}.` : `${String(m.detail ?? '').replace(/\s+$/, '')}`;
     if (['merge-conflict', 'check-failed', 'change-failed'].includes(m.code)) throw refuse(m.code, 'blocked', detail, BACK);
     throw refuse(m.code, 'stop', detail, 'Nothing was changed.');
+  }
+  if (report) {
+    if (m.already) return report([`merge: already on ${def}`]);
+    const d = deliveredText(m.delivered);
+    return report([`merge: clean`, `check: ${m.check}`, ...(d.length ? d.map(l => `delivered: ${l.slice(2)}`) : ['delivered: no change'])], [`would commit on ${RECORDS_BRANCH}: ${capabilityFile(t.capability)}`, `would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   const a = advance({repo, base: m.base, merge: m.merge});

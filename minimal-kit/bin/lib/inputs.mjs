@@ -177,6 +177,7 @@ export function inputsBlock(ctx, t, action, n, request) {
     if (entries === null) L.push('(the research file could not be read)');
     else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
     if (!entries?.length && entries !== null) L.push('none');
+    if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports.`);
     L.push('', '## Open follow-ups', '');
     // purpose also reads the open follow-ups for a capability that does not exist yet (rules/follow-ups.md, "At the target").
     const open = openFollowUps(repo, action === 'purpose' ? [t.capability, TARGET_NEW] : [t.capability]);

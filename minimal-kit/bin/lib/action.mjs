@@ -259,6 +259,8 @@ export function start(ctx, opts) {
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
   let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
   const ws = t.kind === 'capability' ? workspaceLine(ctx, {path: repo, title: t.capability}) : null;
+  const a0 = doc.actions.find(x => x.id === action), owned = a0.routes.find(r => !(action === 'planning' && r.name === (t.kind === 'plan' ? 'items only' : 'plan written')) && r.decided.some(d => String(a0.steps.find(s => s.label === d.label)?.stop ?? '').trim()));
+  if (owned) full += `\nBefore you ask the owner, check the drafts: kit route ${action} ${t.capability}${t.kind === 'plan' ? ` --plan ${t.name}` : ''} "${owned.name}" --check\n`;
   if (ws) full += `\n${ws}\n`;
   return {output: full, drafts: paths, dir};
 }
@@ -330,7 +332,7 @@ export function route(ctx, opts) {
   const t = targetOf(opts, doc, action);
   checkAction(doc, action, t, NOTHING_COMMITTED);
   // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout.
-  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') { const done = finishedCompletion(ctx, t); if (done) return done; }
+  if (action === 'completion' && name === 'accepted' && t.kind === 'plan' && !opts.check) { const done = finishedCompletion(ctx, t); if (done) return done; }
   const branch = checkout(repo, t, NOTHING_COMMITTED);
   const a = doc.actions.find(x => x.id === action);
   const defaults = [{name: 'blocked', to: BLOCKED_TARGET, kind: 'blocked', decided: []}, {name: 'findings', to: FINDINGS_TARGET, kind: 're-route', decided: []}];
@@ -361,7 +363,7 @@ export function route(ctx, opts) {
   const stopped = r.decided.some(d => String(a.steps.find(s => s.label === d.label)?.stop ?? '').trim());
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
   const owner = String(opts.owner ?? '').replace(/\s+/g, ' ').trim();
-  if (stopped && !owner)
+  if (stopped && !owner && !opts.check)
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner; ask them, then pass their words: --owner "<their words>".`);
   // Collect the drafts.
   const collected = [];
@@ -399,7 +401,7 @@ export function route(ctx, opts) {
   const entries = [];   // {d, raw}
   for (const {d, ledger} of parsed) for (const e of ledger.entries) {
     let raw = e.raw;
-    raw = setHeader(raw, 'authority', stopped && ['approval', 'completion'].includes(d.entry) ? owner : 'none needed');
+    raw = setHeader(raw, 'authority', stopped && ['approval', 'completion'].includes(d.entry) ? owner || '(the owner, asked after this check)' : 'none needed');
     raw = setHeader(raw, 'date', today());
     if (hv(e, 'route') === 'pending') raw = setHeader(raw, 'route', name);
     if (d.entry === 'completion') raw = completionEntry(raw, name);
@@ -453,9 +455,26 @@ export function route(ctx, opts) {
   }
   // ---- Commit.
   const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nKit-Action: ${action}\nKit-Route: ${name}\nKit-Target: ${t.label}\nKit-To: ${r.to}\nKit-Session: ${session}\n` + usageTrailers(ctx, started).map(l => l + '\n').join('');
-  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') return accepted(ctx, {t, r, entries, dir, started, message, branch});
   const pathOf = d => d.id === 'capability-ledger' ? capabilityLedger(t.capability) : d.id === 'research' ? researchFile(t.capability) : planLedger(t.name);
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger');
+  // --check: everything above has run; report what the route would do and change nothing.
+  const planArg = t.kind === 'plan' ? ` --plan ${t.name}` : '';
+  const report = (mid = [], more = []) => {
+    const out = [`check passed: ${action} for ${t.label}: ${name} can be taken.`];
+    const recPaths = earlier ? [] : [...new Set([...onRecords.map(x => pathOf(x.d)), ...(cap ? [capPath] : [])])];
+    if (recPaths.length) out.push(`would commit on ${RECORDS_BRANCH}: ${recPaths.join(', ')}`);
+    if (t.kind === 'plan' && !(action === 'completion' && name === 'accepted')) {
+      const rel = planLedger(t.name), mineHere = entries.some(x => x.d.id === 'plan-ledger');
+      const dirty = isReview(a) ? [] : (git(repo, ['status', '--porcelain', '-uall']) ?? '').split('\n').filter(l => l && !/^\?\? "?\.kit\//.test(l)).map(l => l.slice(3));
+      const files = [...new Set([...dirty, ...(mineHere ? [rel] : [])])];
+      out.push(`would commit on ${branch}: ${files.length ? files.join(', ') : 'no file changes'}`);
+    }
+    out.push(...more, ...mid);
+    if (stopped) out.push(`Ask the owner, then: kit route ${action} ${t.capability}${planArg} "${name}" --owner "<their words>"`);
+    return {output: out.join('\n') + '\n', check: true};
+  };
+  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
+  if (opts.check) return report();
   const lines = [];
   if (earlier) lines.push(`commit: ${shortOf(repo, earlier)} on ${RECORDS_BRANCH}: ${pathsOf(repo, earlier)} (made by an earlier try)`);
   else if (onRecords.length || cap) {

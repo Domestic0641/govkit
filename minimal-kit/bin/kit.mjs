@@ -21,8 +21,8 @@ import {launcherFor} from './lib/launch.mjs';
 import {add as addFollowUp, set as setFollowUp, list as listFollowUps, show as showFollowUp} from './lib/follow-up.mjs';
 
 const kitRoot = join(import.meta.dirname, '..');
-const USAGE = 'usage: kit next <capability> | --plan <name> | kit start <action> <capability> [--plan <name>] [--request "<words>" | --request-file <file>] [--fresh] | kit route <action> <capability> [--plan <name>] <route name> [--owner "<words>"] | kit open <capability> <plan> --item <id> | kit hand <capability> [--plan <name>] --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] | kit hand wait <id> [--timeout <seconds>] | kit follow-up add|set|list|show … | kit status | kit help';
-const VALUE = ['--plan', '--request', '--request-file', '--owner', '--item', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status'], SWITCH = ['--fresh'];
+const USAGE = 'usage: kit next <capability> | --plan <name> | kit start <action> <capability> [--plan <name>] [--request "<words>" | --request-file <file>] [--fresh] | kit route <action> <capability> [--plan <name>] <route name> [--owner "<words>"] [--check] | kit open <capability> <plan> --item <id> | kit hand <capability> [--plan <name>] --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] | kit hand wait <id> [--timeout <seconds>] | kit follow-up add|set|list|show … | kit status | kit help';
+const VALUE = ['--plan', '--request', '--request-file', '--owner', '--item', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status'], SWITCH = ['--fresh', '--check'];
 // The options of each `kit follow-up` subcommand, and its positional words after `follow-up` (sub-command first).
 const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item', 'for'], pos: 3}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
 const usage = extra => { process.stderr.write((extra ? `${extra}. ` : '') + USAGE + '\n'); process.exit(2); };
@@ -52,7 +52,7 @@ for (let i = 0; i < rest.length; i++) {
 }
 const waiting = verb === 'hand' && pos[0] === 'wait';
 if (verb === 'follow-up' && !FOLLOW[pos[0]]) usage(`follow-up takes add, set, list or show${pos[0] ? `, not ${pos[0]}` : ''}`);
-const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: ['plan'], start: ['plan', 'request', 'request-file', 'fresh'], route: ['plan', 'owner'], open: ['item'], hand: waiting ? ['timeout'] : ['plan', 'unit', 'questions', 'tasks'], status: []}[verb];
+const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: ['plan'], start: ['plan', 'request', 'request-file', 'fresh'], route: ['plan', 'owner', 'check'], open: ['item'], hand: waiting ? ['timeout'] : ['plan', 'unit', 'questions', 'tasks'], status: []}[verb];
 for (const k of Object.keys(flags)) if (!allowed.includes(k)) usage(`--${k} is not an option of ${verb}`);
 if (flags.request !== undefined && flags['request-file'] !== undefined) usage('give --request or --request-file, not both');
 const need = verb === 'follow-up' ? [FOLLOW[pos[0]].pos, FOLLOW[pos[0]].pos] : {next: [0, 1], start: [2, 2], route: [3, Infinity], open: [2, 2], hand: [waiting ? 2 : 1, waiting ? 2 : 1], status: [0, 0]}[verb];
@@ -76,7 +76,7 @@ try {
   else if (verb === 'follow-up' && pos[0] === 'set') r = setFollowUp(ctx, {id: pos[1], status: pos[2], owner: flags.owner, item: flags.item, for: flags.for});
   else if (verb === 'follow-up' && pos[0] === 'list') r = listFollowUps(ctx, {for: flags.for, status: flags.status, plan: flags.plan});
   else if (verb === 'follow-up') r = showFollowUp(ctx, {id: pos[1]});
-  else r = route(ctx, {action: pos[0], capability: pos[1], plan: flags.plan, route: pos.slice(2).join(' '), owner: flags.owner});
+  else r = route(ctx, {action: pos[0], capability: pos[1], plan: flags.plan, route: pos.slice(2).join(' '), owner: flags.owner, check: flags.check === true});
   process.stdout.write(r.output);
 } catch (e) {
   if (e instanceof Refusal) { process.stderr.write(e.message + '\n'); process.exitCode = e.exit; }

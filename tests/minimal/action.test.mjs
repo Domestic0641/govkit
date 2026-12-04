@@ -133,7 +133,7 @@ test('start purpose writes the drafts, hides .kit/ and prints inputs, card and d
   assert.match(r.output, /# Procedure/);
   assert.doesNotMatch(r.output, /<!-- slot: inputs -->/);
   assert.match(r.output, new RegExp(`${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/capability.md\n`));
-  assert.match(r.output, /Fill each draft\. Nothing is committed until the route\.\n$/);
+  assert.match(r.output, /Fill each draft\. Nothing is committed until the route\.\n(\nBefore you ask the owner, check the drafts: .* --check\n)?$/);
   const f = join(dir, 'capability.md');
   writeFileSync(f, 'my edit\n');
   start(ctx(repo), {action: 'purpose', capability: 'demo'});
