@@ -10,8 +10,8 @@ base: f94391a84
 summary: Text recorded as approved was not the text the owner was shown.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The owner's approval then covers words they never read (clause 9).
