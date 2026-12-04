@@ -179,6 +179,14 @@ test('item-stale: a requirement the item changes moved on main since the item wa
   assert.deepEqual(state(repo, wt), s);
 }));
 
+test('Now ready leaves out an item the merge made stale; items shows it stale', () => inRepo(repo => {
+  const wt = reviewed(repo, {approve: {alpha: {change: true}, beta: {change: true}}, plan: planFor('p1', ['alpha'], [['alpha', 'Notes survive a restart']])});
+  readyCompletion(wt);
+  const out = accept(wt).output;
+  assert.match(out, /## Now ready\n\nnone\n/);
+  assert.match(itemsView(ctx(repo)).output, /^- beta: outcome of beta — stale: notes R1 changed since its base [0-9a-f]+ · touches notes · depends on nothing\n$/);
+}));
+
 test('an item no longer wanted (dropped on the records branch) is refused; nothing changes', () => inRepo(repo => {
   const wt = reviewed(repo); readyCompletion(wt);
   commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('status: wanted', 'status: dropped').replace(/^note:.*$/m, 'note: dropped: not now')}], message: 'drop\n'});

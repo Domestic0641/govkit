@@ -181,7 +181,10 @@ export function projectItems(repo, ref, {overlay = {}, except = null, plans = nu
   const wanted = Object.fromEntries(Object.entries(open).map(([id, it]) => [id, it.parsed]));
   plans = plans ?? openPlans(repo);
   const inProgress = inProgressOf(plans, except), states = itemStates(wanted, delivered, inProgress), order = orderOf(wanted, delivered);
-  return {all, open, wanted, delivered, plans, inProgress, states, order};
+  // The reasons an item that reads ready is stale (the states stay as they are: open refuses with item-stale).
+  const stale = {};
+  for (const [id, it] of Object.entries(open)) if (states[id] === 'ready') { const why = staleOf(repo, it, ref); if (why.length) stale[id] = why; }
+  return {all, open, wanted, delivered, plans, inProgress, states, stale, order};
 }
 export const touches = it => [...new Set((it?.parsed?.capabilities ?? []).map(c => c.name))];
 export function itemLine(id, it, state) {
@@ -193,9 +196,9 @@ export function itemLines(view, {capability = null, ready = false, all = false} 
   const pick = (id, it) => (!capability || touches(it).includes(capability));
   const out = [];
   for (const id of view.order) {
-    const it = view.open[id], state = view.states[id];
-    if (!pick(id, it) || (ready && state !== 'ready')) continue;
-    out.push(itemLine(id, it, state));
+    const it = view.open[id], state = view.states[id], why = view.stale?.[id];
+    if (!pick(id, it) || (ready && (state !== 'ready' || why))) continue;
+    out.push(itemLine(id, it, why ? `stale: ${why.join('; ')}` : state));
   }
   if (all && !ready) for (const id of Object.keys(view.all).sort()) {
     const it = view.all[id];

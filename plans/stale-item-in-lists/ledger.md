@@ -128,3 +128,63 @@ are few and were put to the owner.
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: stale-item-in-lists
+action: execute
+route: findings
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: none needed
+base: 6b21ec18c
+summary: Three tests written for stale items in the lists; they failed on the list lines before the code
+task: 1
+outcome: done
+
+## Done
+- `tests/govkit/action.test.mjs`: new test "items: a stale item reads stale with the reason of govkit open, for each cause, and is left out of --ready" (before "item drop"). It seeds `chg`, `twin`, `bad` and `fresh`, moves R1 and adds R2 "Notes are tidy" on main, and asserts the exact line of each plus `--ready` holding only `fresh`.
+- Same file: the test "a stale item drafted again…" now seeds `still` (stays stale). It asserts "What can be planned now" lists `old` and `fresh` and not `still`, and that `items` then shows `old` as ready and `still` as stale.
+- `tests/govkit/complete.test.mjs`: new test "Now ready leaves out an item the merge made stale; items shows it stale" (before "an item no longer wanted"). Two items change R1; the plan for `alpha` is accepted; "Now ready" is `none`; `beta` shows as `stale: notes R1 changed since its base <commit>`.
+- Not committed (the packet says commit nothing).
+
+## Proof observed
+`node --test tests/govkit/action.test.mjs tests/govkit/complete.test.mjs` before any code change: 44 passed, 3 failed. The three failures were the three new or extended tests, each on the list lines (a line reading `ready` where `stale: …` was expected, and stale items present in the ready lists). passed
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: stale-item-in-lists
+action: execute
+route: findings
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: none needed
+base: 6b21ec18c
+summary: List lines show stale items as stale; one existing assertion contradicts the new behaviour
+task: 2
+outcome: partly done
+
+## Done
+- `govkit/bin/lib/inputs.mjs`: `projectItems` now returns `stale`, `{id: staleOf(repo, item, ref)}` for each open item whose state is `ready` and that has reasons. `view.states` is unchanged. `itemLines` writes `stale: <reasons joined with "; ">` in place of the state, and leaves such an item out when `ready` is asked. No other file in `govkit/` changed.
+- Not committed (the packet says commit nothing).
+
+## Proof observed
+`node --test tests/govkit/action.test.mjs tests/govkit/complete.test.mjs tests/govkit/open.test.mjs tests/govkit/hand.test.mjs`: 84 passed, 1 failed. All three tests of task 1 pass. The failure is the existing test "two items touching two capabilities…" (`tests/govkit/complete.test.mjs`, line 113), which asserts that after the merge `gamma` reads `- gamma: outcome of gamma — ready · …`. After the merge `gamma` removes R2 (already removed) and adds "Notes have tags" (now present), so `staleOf` gives "notes R2 changed since its base 999f6bd; notes already has a requirement "Notes have tags" (R3)". The line now reads `stale: …`. The task forbids editing existing assertions, so I left it. not verified
+
+## Differs from the task
+Only in the proof: one existing assertion fails, as above. The code is as the task says.
+
+## Findings
+- [open] The existing assertion at `tests/govkit/complete.test.mjs:113` expects `gamma` to read `ready` although it is stale after the merge (R2 gone, name "Notes have tags" taken); under Decisions 1 and 3 it must read `stale: notes R2 changed since its base <commit>; notes already has a requirement "Notes have tags" (R3)`. "No existing assertion edited" (Measured by, line 5) cannot hold for it · evidence: `node --test tests/govkit/complete.test.mjs`, test "two items touching two capabilities…", line 113 · touches: tasks
