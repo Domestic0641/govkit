@@ -3,7 +3,7 @@
 Applies: pasted
 Summary: Research starts from the decision it serves, covers the repository completely first, looks outside only when called for, and stops when the decision is settled.
 
-Shared by `purpose`, `planning`, the plan review and any worker that answers
+Shared by `planning`, the plan review and any worker that answers
 a question.
 
 ## Start from the decision

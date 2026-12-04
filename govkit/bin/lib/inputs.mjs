@@ -1,42 +1,59 @@
-// What `start` prints as the inputs, and the reads of committed records and git that it and `open` share. Everything here is built
-// from committed records and git, never from drafts. It runs no write.
-import {readFileSync} from 'node:fs';
+// What `start` prints as the inputs, and the facts derived from committed records and git that it, `open`, `route` and
+// `items` share. Everything here is built from committed records and git (drafts are laid over only where a caller passes
+// them). It runs no write.
+import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {git, defaultRef, readAt, listAt, revParse} from './git-store.mjs';
+import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
-import {NAME, CHANGE_PREFIX, capabilityFile, researchFile, planFile, planLedger} from './paths.mjs';
-import {parseCapability, parsePlan, readyItems, placeholdersOf, placeholderIn} from './plan.mjs';
-import {openFollowUps, TARGET_NEW} from './follow-up.mjs';
+import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
+import {parsePlan, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
+import {followUpsOf} from './follow-up.mjs';
 
-// The placeholders of one record template (`plan` or `capability`).
+// The placeholders of one record template (`plan`, `capability`, `items`, …).
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
 export const today = () => new Date().toISOString().slice(0, 10);
 export const sessionOf = env => env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? 'unknown';
 const OPEN = /^- \[open\]/, collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
+export const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body.replace(/\n+$/, ''), f]; };
 
 // ---- git facts
 export const primaryTop = repo => /^worktree (.+)$/m.exec(git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '')?.[1] ?? repo;
 // The default ref; when it cannot be resolved, the HEAD of the primary checkout.
+// The default ref a reader uses. In a clone the resolution names the remote's branch; when the local branch of that name
+// holds everything the remote one does (a merge made here and not yet published, as the manual policy leaves it), the local
+// branch is the one to read, so what was delivered here shows as delivered and the next change starts from it.
 export function defaultOrHead(repo) {
-  try { return defaultRef(repo); } catch { return git(primaryTop(repo), ['rev-parse', 'HEAD'], {soft: true})?.trim() || 'HEAD'; }
+  let ref;
+  try { ref = defaultRef(repo); } catch { return git(primaryTop(repo), ['rev-parse', 'HEAD'], {soft: true})?.trim() || 'HEAD'; }
+  const m = /^(?:refs\/remotes\/)?([^/]+)\/(.+)$/.exec(ref);
+  if (!m || git(repo, ['show-ref', '--verify', '--quiet', `refs/remotes/${m[1]}/${m[2]}`], {soft: true}) === null) return ref;
+  const local = `refs/heads/${m[2]}`;
+  if (git(repo, ['show-ref', '--verify', '--quiet', local], {soft: true}) === null) return ref;
+  return git(repo, ['merge-base', '--is-ancestor', ref, local], {soft: true}) !== null ? m[2] : ref;
 }
-// The wanted items of a capability that a plan delivered and the owner accepted, read at `ref`.
-export function deliveredIds(repo, ref, capability) {
-  const out = [];
-  for (const p of listAt(repo, ref, 'plans')) {
-    const m = /^plans\/([^/]+)\/ledger\.md$/.exec(p);
-    if (!m) continue;
-    let accepted = false;
-    try { accepted = parseLedger(readAt(repo, ref, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* an unreadable ledger delivers nothing */ }
-    if (!accepted) continue;
-    const plan = parsePlan(readAt(repo, ref, `plans/${m[1]}/plan.md`) ?? '');
-    if (plan.capability === capability && plan.item) out.push(plan.item);
-  }
-  return [...new Set(out)];
+// In a clone: the local and the remote default branch, when both exist ({local, remote, name}), else null.
+export function defaultPair(repo) {
+  let ref;
+  try { ref = defaultRef(repo); } catch { return null; }
+  const m = /^(?:refs\/remotes\/)?([^/]+)\/(.+)$/.exec(ref);
+  if (!m) return null;
+  const remote = `refs/remotes/${m[1]}/${m[2]}`, local = `refs/heads/${m[2]}`;
+  if (!revParse(repo, remote) || !revParse(repo, local)) return null;
+  return {local, remote, name: m[2], remoteName: `${m[1]}/${m[2]}`};
 }
+// The pair when neither contains the other: what one holds the other lacks, so neither alone says what was delivered.
+export function defaultDiverged(repo) {
+  const p = defaultPair(repo);
+  if (!p) return null;
+  const anc = (a, b) => git(repo, ['merge-base', '--is-ancestor', a, b], {soft: true}) !== null;
+  return anc(p.local, p.remote) || anc(p.remote, p.local) ? null : p;
+}
+// The full commit id of a ref, or 'none': what an item's and an entry's base holds (a short id may grow ambiguous).
+export const fullRef = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || 'none';
+export const shortRef = (repo, ref) => git(repo, ['rev-parse', '--short', ref], {soft: true})?.trim() || 'none';
 // The worktree where a branch is checked out, or null.
 export function worktreeOf(repo, branch) {
   for (const block of (git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '').split('\n\n')) {
@@ -45,41 +62,158 @@ export function worktreeOf(repo, branch) {
   return null;
 }
 const readJson = path => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
-// Every local branch change/<p> is an open plan: [{plan, capability, item, text, parsed, committed}]. Its plan is read at the
-// branch tip; when the tip has none, from the branch's worktree; when there is no file either, the plan is still open and its
-// item and capability come from the start record of its drafts there, so that an item cannot be planned twice.
+
+// ---- capabilities
+// The names with a purpose on the records branch.
+export const capabilityNames = repo => [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\/purpose\.md$/.exec(p)?.[1]).filter(n => n && NAME.test(n)))].sort();
+export const requirementsAt = (repo, ref, c) => parseRequirements(readAt(repo, ref, requirementsFile(c)) ?? '').requirements;
+export const whatItIs = text => {
+  const lines = String(text).split('\n'), i = lines.findIndex(l => /^\s*-\s*\*\*What it is:\*\*/.test(l));
+  if (i < 0) return null;
+  const s = lines[i].replace(/^\s*-\s*\*\*What it is:\*\*\s*/, '').trim() || (lines.slice(i + 1).find(l => l.trim()) ?? '').trim();
+  return s || null;
+};
+
+// ---- items
+// One item file: {raw, status, summary, base, note, authority, parsed} or null when it is not one entry.
+export function readItem(text) {
+  if (text === null || text === undefined) return null;
+  let e; try { e = parseLedger(text).entries; } catch { return null; }
+  if (e.length !== 1) return null;
+  e = e[0];
+  return {raw: text, entry: e, kind: hv(e, 'kind'), record: hv(e, 'record'), status: hv(e, 'status'), summary: hv(e, 'summary'), base: hv(e, 'base'),
+    note: hv(e, 'note'), authority: hv(e, 'authority'), route: hv(e, 'route'), parsed: parseItem(e.body)};
+}
+// Every item file on the records branch: {id: item}. A file that does not parse is left out.
+export function itemsOf(repo) {
+  const out = {};
+  for (const p of listRecords(repo, 'items')) {
+    const id = /^items\/([^/]+)\.md$/.exec(p)?.[1];
+    if (!id || !NAME.test(id)) continue;
+    const it = readItem(readRecord(repo, p));
+    if (it) out[id] = it;
+  }
+  return out;
+}
+// The items that plans delivered and the owner accepted, read at `ref`: each plan whose ledger has a completion entry with
+// outcome accepted delivers the items its plan names.
+// In a clone both the local and the remote default branch are read, when both exist: a merge made here and not yet published
+// is a delivery, and so is one published from elsewhere.
+export function deliveredIds(repo, ref) {
+  const out = [], pair = defaultPair(repo);
+  for (const at of [...new Set([ref, ...(pair ? [pair.local, pair.remote] : [])])]) for (const p of listAt(repo, at, 'plans')) {
+    const m = /^plans\/([^/]+)\/ledger\.md$/.exec(p);
+    if (!m) continue;
+    let accepted = false;
+    try { accepted = parseLedger(readAt(repo, at, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* an unreadable ledger delivers nothing */ }
+    if (accepted) out.push(...parsePlan(readAt(repo, at, `plans/${m[1]}/plan.md`) ?? '').items);
+  }
+  return [...new Set(out)];
+}
+// [[id, blob]]: each item's file on the records branch at `tip` (default: its tip) as a blob id, or 'none'. A plan's review
+// records them (the trailer Govkit-Items), so that a later change of an item is seen.
+export function itemBlobs(repo, ids, tip = branchTip(repo, RECORDS_BRANCH).tip) {
+  return ids.map(id => [id, (tip && NAME.test(id) ? git(repo, ['rev-parse', '--verify', '--quiet', `${tip}:${itemFile(id)}`], {soft: true})?.trim() : null) || 'none']);
+}
+export const itemsTrailer = pairs => pairs.map(([id, b]) => `${id}=${b}`).join(', ');
+export const parseItemsTrailer = s => s == null ? null : new Map(String(s).split(',').map(x => x.trim()).filter(Boolean).map(x => x.split('=')));
+export const planText = (repo, plan) => { try { return readFileSync(join(repo, planFile(plan)), 'utf8'); } catch { return null; } };
+// The route a plan ended with on its branch, or null: its last route goes to no action (withdrawn), as `next` reads it.
+export function endedOn(repo, ref, plan) {
+  const out = git(repo, ['log', '--topo-order', '-1', '--format=%B', `--grep=^Govkit-Target: plan ${plan}$`, ref], {soft: true});
+  if (!out) return null;
+  const t = Object.fromEntries(out.split('\n').map(l => /^Govkit-(Route|To): (.*)$/.exec(l)).filter(Boolean).map(m => [m[1].toLowerCase(), m[2]]));
+  return t.route && !['findings', 'blocked'].includes(t.route) && t.to && !ACTIONS.includes(t.to) ? t.route : null;
+}
+// Every local branch change/<p> is a plan: [{plan, items, text, parsed, committed, worktree, ended}]. Its items come from the plan
+// at the branch tip; else from the plan in its worktree; else from the start record of its drafts there. A plan that ended
+// (withdrawn) keeps its branch until the owner releases it, and holds no item (inProgressOf).
 export function openPlans(repo) {
   const out = [];
   for (const ref of (git(repo, ['for-each-ref', '--format=%(refname)', `refs/heads/${CHANGE_PREFIX}`], {soft: true}) ?? '').split('\n').filter(Boolean)) {
     const plan = ref.slice(`refs/heads/${CHANGE_PREFIX}`.length);
     if (!NAME.test(plan)) continue;
+    const wt = worktreeOf(repo, `${CHANGE_PREFIX}${plan}`);
     let text = readAt(repo, ref, planFile(plan)), committed = text !== null;
-    const wt = committed ? null : worktreeOf(repo, `${CHANGE_PREFIX}${plan}`);
     if (text === null && wt) text = planText(wt, plan);
-    if (text !== null) { const parsed = parsePlan(text); out.push({plan, capability: parsed.capability, item: parsed.item, text, parsed, committed}); continue; }
-    const rec = wt ? readJson(join(wt, '.govkit', 'drafts', `plan-${plan}`, '.start.json')) : null;
-    if (rec?.item) out.push({plan, capability: rec.capability ?? '', item: rec.item, text: null, parsed: parsePlan(''), committed});
+    const parsed = parsePlan(text ?? '');
+    let items = parsed.items;
+    if (!items.length && wt) items = readJson(join(wt, draftsDir(plan), '.start.json'))?.items ?? [];
+    out.push({plan, items, text, parsed, committed, worktree: wt, ended: endedOn(repo, ref, plan)});
   }
   return out;
 }
-// id → state, for each wanted item of a parsed capability.
-export function itemStates(cap, delivered, plans, capability) {
-  const ready = new Set(readyItems(cap, delivered)), done = new Set(delivered), out = new Map();
-  for (const it of cap.wanted) {
-    if (!it.id) continue;
-    const owner = plans.find(p => p.capability === capability && p.item === it.id);
-    out.set(it.id, done.has(it.id) ? 'delivered' : owner ? `in progress: plan ${owner.plan}` : ready.has(it.id) ? 'ready' : `waiting on ${it.dependsOn.filter(d => !done.has(d)).join(', ')}`);
+// id → the open plan that names it, leaving out the plan `except`.
+export function inProgressOf(plans, except = null) {
+  const out = {};
+  for (const p of plans) if (p.plan !== except && !p.ended) for (const id of p.items) if (!(id in out)) out[id] = p.plan;
+  return out;
+}
+// Why an item is stale, or []: each requirement it changes or removes must read at the default ref as it did at its base.
+const sameReq = (a, b) => !!a && !!b && JSON.stringify([a.name, a.removed, a.sentence, a.scenarios]) === JSON.stringify([b.name, b.removed, b.sentence, b.scenarios]);
+// An add is stale when a live requirement at the default ref has its name (another plan added it since), unless the item's own
+// change or remove of that requirement frees the name.
+export function staleOf(repo, item, ref) {
+  const out = [], caps = item?.parsed?.capabilities ?? [], ops = caps.flatMap(c => c.ops.filter(o => o.op !== 'add').map(o => ({c: c.name, n: o.n})));
+  if (ops.length) {
+    const base = item.base && item.base !== 'none' ? revParse(repo, item.base) : null;
+    if (!base) return [`its base "${item.base || 'none'}" is not a commit of this repository`];
+    for (const {c, n} of ops) {
+      const then = requirementsAt(repo, base, c).find(r => r.n === n), now = requirementsAt(repo, ref, c).find(r => r.n === n);
+      if (!sameReq(then, now)) out.push(`${c} R${n} changed since its base ${shortRef(repo, base)}`);
+    }
+  }
+  for (const c of caps) {
+    const own = new Set(c.ops.filter(o => o.op !== 'add').map(o => o.n)), live = requirementsAt(repo, ref, c.name).filter(r => !r.removed && !own.has(r.n));
+    for (const o of c.ops.filter(o => o.op === 'add')) {
+      const r = live.find(x => x.name.toLowerCase() === o.name.replace(/\s+/g, ' ').trim().toLowerCase());
+      if (r) out.push(`${c.name} already has a requirement "${r.name}" (R${r.n})`);
+    }
   }
   return out;
 }
-// The files and folders of a ref's tree, listed once per call of `start` (the cache is that call's).
+// The project's items as one view. `overlay` is {id: item} of drafts laid over the records branch.
+// wanted: {id: parsed} of the items wanted and not delivered; states and order over them.
+export function projectItems(repo, ref, {overlay = {}, except = null, plans = null} = {}) {
+  const all = {...itemsOf(repo)}, delivered = deliveredIds(repo, ref);
+  for (const [id, it] of Object.entries(overlay)) all[id] = it;
+  const open = Object.fromEntries(Object.entries(all).filter(([id, it]) => it.status === 'wanted' && !delivered.includes(id)));
+  const wanted = Object.fromEntries(Object.entries(open).map(([id, it]) => [id, it.parsed]));
+  plans = plans ?? openPlans(repo);
+  const inProgress = inProgressOf(plans, except), states = itemStates(wanted, delivered, inProgress), order = orderOf(wanted, delivered);
+  return {all, open, wanted, delivered, plans, inProgress, states, order};
+}
+export const touches = it => [...new Set((it?.parsed?.capabilities ?? []).map(c => c.name))];
+export function itemLine(id, it, state) {
+  const deps = it?.parsed?.dependsOn ?? [], caps = touches(it);
+  return `- ${id}: ${it?.summary || '(no summary)'} — ${state} · touches ${caps.join(', ') || 'nothing'} · depends on ${deps.length ? deps.join(', ') : 'nothing'}`;
+}
+// The lines of `govkit items` and of the inputs' Wanted items: in orderOf order; `all` adds delivered and dropped ones.
+export function itemLines(view, {capability = null, ready = false, all = false} = {}) {
+  const pick = (id, it) => (!capability || touches(it).includes(capability));
+  const out = [];
+  for (const id of view.order) {
+    const it = view.open[id], state = view.states[id];
+    if (!pick(id, it) || (ready && state !== 'ready')) continue;
+    out.push(itemLine(id, it, state));
+  }
+  if (all && !ready) for (const id of Object.keys(view.all).sort()) {
+    const it = view.all[id];
+    if (id in view.open || !pick(id, it)) continue;
+    out.push(itemLine(id, it, view.delivered.includes(id) ? 'delivered' : it.status === 'dropped' ? `dropped${it.note ? ` (${it.note.replace(/^dropped:\s*/, '')})` : ''}` : it.status || 'no status'));
+  }
+  return out;
+}
+
+// ---- research
+// The files and folders of a ref's tree, listed once per call (the cache is that call's).
 function treeOf(cache, repo, ref) {
   if (!cache.has(ref)) {
     const files = new Set(), dirs = new Set();
     for (const f of (git(repo, ['ls-tree', '-r', '--full-tree', '--name-only', '-z', ref], {soft: true}) ?? '').split('\0')) {
       if (!f) continue;
       files.add(f);
-      for (let i = f.indexOf('/'); i >= 0; i = f.indexOf('/', i + 1)) dirs.add(f.slice(0, i));   // a folder counts when a listed path starts with it plus /
+      for (let i = f.indexOf('/'); i >= 0; i = f.indexOf('/', i + 1)) dirs.add(f.slice(0, i));
     }
     cache.set(ref, {files, dirs});
   }
@@ -101,11 +235,9 @@ function sourcesChanged(repo, ref, entry, cache) {
   return spawnSync('git', ['--literal-pathspecs', '-C', repo, 'diff', '--quiet', base, ref, '--', ...paths], {stdio: 'ignore'}).status === 1;
 }
 const FLAG = ' [sources changed]';
-const ledgerOf = (repo, capability) => { try { return parseLedger(readRecord(repo, researchFile(capability)) ?? '').entries; } catch { return null; } };
+// The project's research entries, or null when the file cannot be read.
+export const researchEntries = repo => { try { return parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { return null; } };
 
-// ---- the plan's own text
-export const planText = (repo, plan) => { try { return readFileSync(join(repo, planFile(plan)), 'utf8'); } catch { return null; } };
-const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body.replace(/\n+$/, ''), f]; };
 // The standards that go with a plan: testing when its Tests section is not none, documentation likewise.
 export function standardsFor(text) {
   if (text === null) return [];
@@ -115,100 +247,115 @@ export function standardsFor(text) {
   return out;
 }
 
-const whatItIs = text => {
-  const lines = String(text).split('\n'), i = lines.findIndex(l => /^\s*-\s*\*\*What it is:\*\*/.test(l));
-  if (i < 0) return null;
-  const s = lines[i].replace(/^\s*-\s*\*\*What it is:\*\*\s*/, '').trim() || (lines.slice(i + 1).find(l => l.trim()) ?? '').trim();
-  return s || null;
-};
-const capabilityNames = repo => [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\//.exec(p)?.[1]).filter(Boolean))];
-
-function planningBlocks(ctx, t, L, ref) {
-  const {repo} = ctx, delivered = deliveredIds(repo, ref, t.capability), plans = openPlans(repo);
-  const text = readRecord(repo, capabilityFile(t.capability)), cap = parseCapability(text ?? ''), states = itemStates(cap, delivered, plans, t.capability);
-  L.push('## Wanted items', '');
-  const mine = cap.wanted.map(i => `- ${i.id || '(no id)'}: ${i.title} — ${states.get(i.id) ?? 'no id'}`);
-  L.push(...(mine.length ? mine : ['none']), '', '## Other capabilities', '');
-  const others = capabilityNames(repo).filter(n => n !== t.capability);
-  for (const name of others) {
-    const other = readRecord(repo, capabilityFile(name)), s = other === null ? null : whatItIs(other);
-    L.push(s ? `- ${name}: ${s}` : `- ${name}`);
-    for (const i of parseCapability(other ?? '').wanted) L.push(`  - ${i.id || '(no id)'}: ${i.title}`);
+// ---- the blocks of the inputs
+function capabilitiesBlock(repo, ref, L) {
+  L.push('## Capabilities', '');
+  const names = capabilityNames(repo);
+  for (const c of names) {
+    const s = whatItIs(readRecord(repo, purposeFile(c)) ?? '');
+    L.push(s ? `- ${c}: ${s}` : `- ${c}`);
+    for (const r of requirementsAt(repo, ref, c).filter(x => !x.removed)) L.push(`  - R${r.n} · ${r.name}`);
   }
-  if (!others.length) L.push('none');
-  return {plans};
+  if (!names.length) L.push('none');
+  L.push('');
 }
-// The plan's Delivered changes on one line: the ops as written, joined with "; ", or none; "not written yet" while it holds
-// nothing or the template's own placeholders.
-function deliveredLine(parsed, holders) {
-  const d = parsed.delivered;
-  if (d.none) return 'none';
-  const line = d.ops.map(o => (o.op === 'add' ? `add: ${collapse(o.text)}` : `${o.op} D${o.n}: ${collapse(o.rest)}`)).join('; ');
-  return !line || placeholderIn(line, holders) ? 'not written yet' : line;
+function researchBlock(repo, ref, L, cache) {
+  L.push('## Research entries', '');
+  const entries = researchEntries(repo);
+  if (entries === null) L.push('(the research file could not be read)');
+  else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
+  if (entries !== null && !entries.length) L.push('none');
+  if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports.`);
+  L.push('');
 }
-function planBlocks(ctx, t, L, ref, plans) {
-  const {repo} = ctx, holders = templatePlaceholders(ctx.kitRoot, 'plan');
-  L.push('', '## Open plans', '');
-  const shown = plans.filter(p => !(t.kind === 'plan' && p.plan === t.name)), start = L.length;
-  for (const p of shown) {
-    const files = (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean);
-    L.push(`- ${p.plan} (capability ${p.capability}, item ${p.item})`, `  - Delivered changes: ${deliveredLine(p.parsed, holders)}`,
-      `  - Files: ${files.length ? files.slice(0, 20).join(', ') + (files.length > 20 ? ` (+${files.length - 20} more)` : '') : 'none'}`);
+// `## Project rules for this action`: the action's rules from govkit.yaml, then the paths to read (each must exist at the ref).
+export function rulesBlock(repo, ref, config, action) {
+  const a = config?.actions?.[action];
+  if (!a || (!a.rules.length && !a.read.length)) return [];
+  const L = ['## Project rules for this action', '', ...a.rules.map(r => `- ${r}`)];
+  if (a.read.length) {
+    if (a.rules.length) L.push('');
+    L.push('Read before you go on:', ...a.read.map(p => `- ${p}${readAt(repo, ref, p.replace(/^\.\//, '')) === null && !listAt(repo, ref, p.replace(/^\.\/|\/$/g, '')).length ? ' (missing)' : ''}`));
   }
-  if (L.length === start) L.push('none');
+  return [...L, ''];
+}
+// The item files of a plan, as they are on the records branch.
+function itemsOfPlanBlock(repo, ids, L) {
+  L.push('## Items of this plan', '');
+  for (const id of ids) {
+    const text = NAME.test(id) ? readRecord(repo, itemFile(id)) : null;
+    L.push(`### ${id}`, '', ...(text === null ? ['not on the records branch'] : fence(text)), '');
+  }
+  if (!ids.length) L.push('none', '');
+}
+function findingsBlock(repo, t, L) {
+  L.push('## Open findings', '');
+  const found = [];
+  try {
+    for (const e of parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries)
+      for (const l of e.body.split('\n')) if (OPEN.test(l)) found.push(`- entry ${e.number}: ${l}`);
+  } catch { /* no ledger yet */ }
+  L.push(...(found.length ? found : ['none']), '');
 }
 
-export function inputsBlock(ctx, t, action, n, request) {
-  const {repo, kitRoot} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`,
-    `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
-  if (request !== null) L.push("## The owner's request", '', request, '');
-  const ref = defaultOrHead(repo), cache = new Map();
-  let plans = [];
-  if (t.kind === 'capability' || action === 'planning') {
-    if (action === 'planning') ({plans} = planningBlocks(ctx, t, L, ref));
-    else {
-      L.push('## Capabilities', '');
-      const names = capabilityNames(repo);
-      for (const name of names) { const text = readRecord(repo, capabilityFile(name)), s = text === null ? null : whatItIs(text); L.push(s ? `- ${name}: ${s}` : `- ${name}`); }
-      if (!names.length) L.push('none');
-    }
-    L.push('', '## Research entries', '');
-    const entries = ledgerOf(repo, t.capability);
-    if (entries === null) L.push('(the research file could not be read)');
-    else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
-    if (!entries?.length && entries !== null) L.push('none');
-    if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports.`);
-    L.push('', '## Open follow-ups', '');
-    // purpose also reads the open follow-ups for a capability that does not exist yet (rules/follow-ups.md, "At the target").
-    const open = openFollowUps(repo, action === 'purpose' ? [t.capability, TARGET_NEW] : [t.capability]);
+// The inputs of `start`. `o`: {stage: 'intent' | 'open', dir: the drafts folder, items: the plan's items, config}.
+export function inputsBlock(ctx, t, action, n, request, o = {}) {
+  const {repo, kitRoot} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
+    `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
+  if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
+  const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
+  if (action === 'planning') {
+    capabilitiesBlock(repo, ref, L);
+    const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
+    L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');
+    L.push('## Open follow-ups', '');
+    const open = followUpsOf(repo).filter(f => f.status === 'open');
     for (const f of open) L.push(`- ${f.id} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
     if (!open.length) L.push('none');
     L.push('');
-    if (action === 'planning') {
-      planBlocks(ctx, t, L, ref, plans);
-      L.push('', '## Standards', '', `Before writing a Tests section that is not "none", read ${join(kitRoot, 'standards', 'testing.md')}. Before a Documentation section that is not "none", read ${join(kitRoot, 'standards', 'documentation.md')}.`, '');
+    researchBlock(repo, ref, L, cache);
+    L.push('## Open plans', '');
+    const shown = view.plans.filter(p => p.plan !== t.name && !p.ended);
+    for (const p of shown) {
+      const files = (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean);
+      L.push(`- ${p.plan}: items ${p.items.join(', ') || 'none yet'}`,
+        `  - Files: ${files.length ? files.slice(0, 20).join(', ') + (files.length > 20 ? ` (+${files.length - 20} more)` : '') : 'none'}`);
     }
-  }
-  if (t.kind === 'plan') {
-    L.push('## Open findings', '');
-    const found = [];
-    try {
-      for (const e of parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries)
-        for (const l of e.body.split('\n')) if (OPEN.test(l)) found.push(`- entry ${e.number}: ${l}`);
-    } catch { /* no ledger yet */ }
-    L.push(...(found.length ? found : ['none']), '');
-    const text = planText(repo, t.name);
-    L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
-    if (action === 'plan-review') {
-      L.push('## Research the plan relies on', '');
-      const cited = text === null ? [] : parsePlan(text).research.cited, entries = ledgerOf(repo, t.capability) ?? [], start = L.length;
-      for (const c of cited) {
-        const e = entries.find(x => x.number === c);
-        L.push(e ? `- #${c} ${hv(e, 'kind')} · outcome: ${hv(e, 'outcome') || '—'} · ${hv(e, 'summary')}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}` : `- #${c} missing`);
-      }
-      if (L.length === start) L.push('none');
-      L.push('');
+    if (!shown.length) L.push('none');
+    L.push('');
+    L.push(...rulesBlock(repo, ref, o.config, action));
+    L.push('## Standards', '', `Before writing a Tests section that is not "none", read ${join(kitRoot, 'standards', 'testing.md')}. Before a Documentation section that is not "none", read ${join(kitRoot, 'standards', 'documentation.md')}.`, '');
+    L.push('## Drafting', '', 'A purpose or an item is drafted on request, from the record as it stands or from the template:', '',
+      `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '', `The drafts folder: ${o.dir}`, '');
+    if (o.stage === 'open') {
+      const text = planText(repo, t.name);
+      L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
+      itemsOfPlanBlock(repo, ids, L);
+      findingsBlock(repo, t, L);
     }
+    return L.join('\n');
   }
+  findingsBlock(repo, t, L);
+  const text = planText(repo, t.name);
+  L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
+  itemsOfPlanBlock(repo, ids, L);
+  L.push('## Requirements now', '');
+  const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];
+  for (const c of caps) {
+    const req = readAt(repo, ref, requirementsFile(c));
+    L.push(`### ${c}`, '', ...(req === null ? [`none yet (${requirementsFile(c)} is not on the default branch)`] : fence(req)), '');
+  }
+  if (!caps.length) L.push('none', '');
+  if (action === 'plan-review') {
+    L.push('## Research the plan relies on', '');
+    const cited = text === null ? [] : parsePlan(text).research.cited, entries = researchEntries(repo) ?? [], start = L.length;
+    for (const c of cited) {
+      const e = entries.find(x => x.number === c);
+      L.push(e ? `- #${c} ${hv(e, 'kind')} · outcome: ${hv(e, 'outcome') || '—'} · ${hv(e, 'summary')}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}` : `- #${c} missing`);
+    }
+    if (L.length === start) L.push('none');
+    L.push('');
+  }
+  L.push(...rulesBlock(repo, ref, o.config, action));
   return L.join('\n');
 }

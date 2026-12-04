@@ -45,7 +45,7 @@ At the next owner stop, show every `offered` follow-up this work raised and ask
 one question about them all. When the work has no stop of its own, ask at
 its end. Then set its status:
 
-- `open`: the owner said yes. `purpose` or `planning` for its target will
+- `open`: the owner said yes. `planning` will
   read it.
 - `dropped`: the owner said no. Add their words.
 
@@ -57,7 +57,7 @@ is still `offered`.
 
 ## At the target
 
-`purpose` and `planning` read the `open` follow-ups for their target as input to verify, not as approved scope. Each is recorded in the
+`planning` reads the `open` follow-ups as input to verify, not as approved scope. Each is recorded in the
 approval entry as taken up, left or not applicable. One that is taken up becomes part of a wanted item, which the owner
 approves in the usual way, and its status becomes `taken`, naming the item.
 One that is left stays `open`.

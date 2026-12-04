@@ -5,43 +5,17 @@ import {mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {git, GitError, defaultResolution} from './git-store.mjs';
-import {parseReadableYaml} from './yaml.mjs';
+import {readConfig, POLICIES} from './config.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 
-const POLICIES = ['manual', 'balanced', 'always'];
 const firstLine = e => String(e?.stderr || e?.message || e || '').trim().split('\n')[0];
 const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
 const isAncestor = (repo, a, b) => git(repo, ['merge-base', '--is-ancestor', a, b], {soft: true}) !== null;
 
-// ---- the publication policy
-export function policyOf(agentsText) {
-  if (!agentsText) return 'manual';
-  const lines = String(agentsText).split('\n'), i = lines.findIndex(l => /^## Repository publication policy\s*$/.test(l));
-  if (i < 0) return 'manual';
-  for (const l of lines.slice(i + 1)) {
-    if (/^#{1,6} /.test(l)) break;
-    const m = /^Policy:\s*(\S+)\s*$/.exec(l.trim());
-    if (/^Policy:/.test(l.trim())) return m && POLICIES.includes(m[1]) ? m[1] : 'manual';
-  }
-  return 'manual';
-}
-
-// ---- the project's check: govkit.yaml at a ref (a commit, branch or tree id), read with git
-export function projectCheck(repo, ref) {
-  const text = git(repo, ['cat-file', 'blob', `${ref}:govkit.yaml`], {soft: true});
-  if (text === null) return null;
-  const bad = why => new Error(`govkit.yaml (at ${ref}) is malformed: ${why}`);
-  let doc;
-  try { doc = parseReadableYaml(text); } catch (e) { throw bad(e.message); }
-  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw bad('not a mapping');
-  if (!('check' in doc)) return null;
-  const c = doc.check;
-  if (!c || typeof c !== 'object' || Array.isArray(c)) throw bad('check is not a mapping');
-  if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
-  const timeout = c.timeout === undefined ? 600 : c.timeout;
-  if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
-  return {command: c.command, timeout};
-}
+// ---- the publication policy and the project's check: govkit.yaml at a ref (config.mjs). Both throw ConfigError when it is
+// malformed.
+export const policyOf = (repo, ref) => readConfig(repo, ref).publication;
+export const projectCheck = (repo, ref) => readConfig(repo, ref).check;
 
 // ---- the default branch's local name
 function defaultBranch(repo) {
@@ -87,7 +61,8 @@ function removeWorktree(repo, dir, parent) {
 const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
 
 // ---- build the merge in a scratch worktree; the default branch does not move
-export function buildMerge({repo, plan, capability, message, change, runCheck = true, tmp}) {
+// `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
+export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) {
   const def = defaultBranch(repo);
   if (def.error) return {ok: false, code: 'no-default', detail: def.error};
   const base = sha(repo, `refs/heads/${def.name}`);
@@ -107,7 +82,7 @@ export function buildMerge({repo, plan, capability, message, change, runCheck = 
       return fail('merge-conflict', paths);
     }
     let delivered;
-    try { delivered = change?.({dir, capability, plan})?.delivered ?? null; } catch (e) { return fail('change-failed', e?.message ?? String(e)); }
+    try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail(e?.govkitCode ?? 'change-failed', e?.message ?? String(e)); }
     git(dir, ['add', '-A']);
     let check = 'none';
     if (runCheck !== false) {
@@ -128,7 +103,7 @@ export function buildMerge({repo, plan, capability, message, change, runCheck = 
     git(dir, ['commit', '--no-verify', '-F', '-'], {input: message});
     const merge = git(dir, ['rev-parse', 'HEAD']).trim(), tree = git(dir, ['rev-parse', 'HEAD^{tree}']).trim();
     const cleanup = removeWorktree(repo, dir, parent);
-    return {ok: true, merge, base, tip, tree, delivered: {added: delivered?.added ?? [], changed: delivered?.changed ?? [], removed: delivered?.removed ?? []}, check, cleanup};
+    return {ok: true, merge, base, tip, tree, delivered, check, cleanup};
   } catch (e) {
     return fail('git-failed', firstLine(e));
   }

@@ -1,39 +1,46 @@
-// The action command's logic: `next`, `start` and `route`. Everything specific to an action comes from its card, so a new or
-// changed card needs no code here. Each function takes {repo, cwd, env, kitRoot, ...} and returns {output, ...} or throws Refusal.
-// `repo` is the top of the working tree the call runs in; the records branch is reached through it without a checkout.
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, appendFileSync, readdirSync} from 'node:fs';
-import {join, resolve, isAbsolute} from 'node:path';
-import {createHash} from 'node:crypto';
+// The action command's logic: `next`, `start`, `route` and `open`. Everything specific to an action comes from its card, so a new
+// or changed card needs no code here. Each function takes {repo, cwd, env, kitRoot, ...} and returns {output, ...} or throws
+// Refusal. Every call names one plan; before `open` it is at the intent stage (target.mjs).
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
+import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf} from './render.mjs';
-import {newEntry, validateEntry, parseLedger, serializeLedger, appendEntry, listEntries} from './records.mjs';
+import {newEntry, validateEntry, parseLedger, appendEntry, listEntries} from './records.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
-import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, capabilityFile, capabilityLedger, researchFile, planLedger, planFile, deliveredFile, worktreeDir} from './paths.mjs';
-import {parseCapability, parsePlan, parseDelivered, checkCapability, checkPlan, placeholderIn} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, deliveredIds, openPlans, itemStates, planText, standardsFor, inputsBlock, templatePlaceholders} from './inputs.mjs';
+import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
+import {parsePlan, checkPlan} from './plan.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf} from './launch.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
 import {usageLine} from './usage.mjs';
+import {readConfig, ConfigError} from './config.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
+import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, pendingCommit, ensureExcluded} from './target.mjs';
+import {DRAFT_FILE, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
-export class Refusal extends Error {
-  constructor(message, exit = 1) { super(message); this.name = 'Refusal'; this.exit = exit; }
-}
-export const NOTHING_WRITTEN = 'Nothing was written.', NOTHING_COMMITTED = 'Nothing was committed.';
-export const refuse = (code, cls, text, tail = NOTHING_COMMITTED) => new Refusal(`${code} (${cls}): ${text} ${tail}`);
+export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, ensureExcluded};
 
-// Which kinds of target each action takes (the worker is never started by this command).
-const TAKES = {purpose: ['capability'], planning: ['capability', 'plan'], 'plan-review': ['plan'], execute: ['plan'], 'delivery-review': ['plan'], completion: ['plan']};
-const LEDGERS = ['capability-ledger', 'research', 'follow-ups', 'plan-ledger'];
+const LEDGERS = ['governance-ledger', 'research', 'follow-ups', 'plan-ledger'];
 const OPEN = /^- \[open\]/, SLOT = '<!-- slot: inputs -->';
-export const sha1 = text => createHash('sha1').update(text).digest('hex');
-const firstLine = e => String(e?.message ?? e).split('\n')[0];
+
+// The project's govkit.yaml at the default ref; a malformed file refuses the call.
+// In a clone, the local and the remote default branch must not have each moved on: a change opened or merged then would
+// rest on one and miss the other.
+export function checkDiverged(repo, tail) {
+  const d = defaultDiverged(repo);
+  if (d) throw refuse('default-diverged', 'owner-action', `the local ${d.name} and ${d.remoteName} have each moved on; bring them together (git pull, or publish ${d.name}), then run it again.`, tail);
+}
+export function configOf(repo, tail) {
+  try { return readConfig(repo, defaultOrHead(repo)); }
+  catch (e) { if (e instanceof ConfigError) throw refuse('bad-config', 'stop', `${e.message}; correct it on the default branch.`, tail); throw e; }
+}
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session): (.*)$/;
-// The trailers of the newest commit reachable from `ref` whose Govkit-Target is `target` (like "plan p1"), or null.
-function trailersWhere(repo, ref, grep, wanted) {
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items): (.*)$/;
+// The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
+export function trailersWhere(repo, ref, grep, wanted) {
   const out = git(repo, ['log', '--topo-order', '--format=%H%x1f%B%x1e', `--grep=${grep}`, ref], {soft: true});
   if (!out) return null;
   for (const piece of out.split('\x1e')) {
@@ -45,7 +52,6 @@ function trailersWhere(repo, ref, grep, wanted) {
   }
   return null;
 }
-export {trailersWhere};
 export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govkit-Target: ', t => t.target === target);
 // The plan as it stood when its review passed: plans/<p>/plan.md at the newest commit on the change's branch that carries
 // Govkit-Action: plan-review, Govkit-Route: passed and this target. Execute, delivery review and completion all rest on it, so
@@ -54,10 +60,24 @@ const REVIEWED_ACTIONS = ['execute', 'delivery-review', 'completion'];
 export function reviewedPlan(repo, t) {
   return trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label);
 }
+// The review passed on what the plan was then and on each of its items as the records branch held it (Govkit-Items). A plan
+// written again after it, or an item that reads otherwise now, needs a new review.
+export const writtenPlan = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
+export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
+  const then = parseItemsTrailer(reviewed.items);
+  if (!then) return ids.length ? `the review (${shortOf(repo, reviewed.commit)}) recorded no version of the plan's items` : null;
+  const moved = blobs.filter(([id, b]) => then.get(id) !== b).map(([id]) => id);
+  return moved.length ? `the item${moved.length > 1 ? 's' : ''} ${moved.join(', ')} changed on the ${RECORDS_BRANCH} branch since the plan's review passed (${shortOf(repo, reviewed.commit)})` : null;
+}
 export function checkReviewedPlan(repo, t, tail) {
-  const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.capability} --plan ${t.name}.`, tail);
+  const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
   const reviewed = reviewedPlan(repo, t);
   if (!reviewed) throw back('no review of this plan has passed on its branch');
+  const written = writtenPlan(repo, t);
+  if (written && git(repo, ['merge-base', '--is-ancestor', written.commit, reviewed.commit], {soft: true}) === null)
+    throw refuse('plan-moved', 'stop', `the plan was written again (${shortOf(repo, written.commit)}) after its review passed (${shortOf(repo, reviewed.commit)}); review it again: govkit start plan-review ${t.name}.`, tail);
+  const moved = itemsMoved(repo, reviewed, parsePlan(readAt(repo, reviewed.commit, rel) ?? '').items);
+  if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, tail);
   const same = args => git(repo, ['diff', '--quiet', ...args, '--', rel], {soft: true}) !== null;   // exit 1 (or an error) = differs
   if (!same([reviewed.commit, 'HEAD']) || !same([reviewed.commit])) {
     const id = shortOf(repo, reviewed.commit);
@@ -65,48 +85,32 @@ export function checkReviewedPlan(repo, t, tail) {
   }
 }
 
-// ---- targets and the checkout rule
-export function targetOf({capability, plan}, doc, action) {
-  const bad = n => { if (typeof n !== 'string' || !NAME.test(n)) throw refuse('bad-name', 'retry-safe', `"${n}" is not a valid name (lower-case letters, digits and hyphens).`, NOTHING_WRITTEN); };
-  bad(capability);
-  if (plan !== undefined && plan !== null) { bad(plan); return {kind: 'plan', name: plan, label: `plan ${plan}`, capability}; }
-  return {kind: 'capability', name: capability, label: `capability ${capability}`, capability};
-}
-export const branchOf = repo => git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
-export function checkout(repo, t, tail) {
-  const b = branchOf(repo);
-  if (t.kind === 'plan' && b !== CHANGE_PREFIX + t.name) throw refuse('wrong-checkout', 'stop', `a call for ${t.label} must run in the worktree of ${CHANGE_PREFIX}${t.name}, but this checkout is on ${b ?? 'a detached HEAD'}.`, tail);
-  if (t.kind === 'capability' && b?.startsWith(CHANGE_PREFIX)) throw refuse('wrong-checkout', 'stop', `a call for ${t.label} must not run on a change branch, and this checkout is on ${b}; run it in the primary checkout.`, tail);
-  return b;
-}
-function checkAction(doc, action, t, tail) {
+// ---- actions and stages
+function checkAction(doc, action, t, stage, tail) {
   const ids = doc.actions.map(a => a.id);
   if (action === 'worker') throw refuse('worker-only', 'stop', 'the worker is started by another action, never by this command.', tail);
   if (!ids.includes(action)) throw refuse('no-such-action', 'retry-safe', `"${action}" is not an action; the actions are ${ids.filter(i => i !== 'worker').join(', ')}${didYouMean(action, ids)}.`, tail);
-  if (!TAKES[action]) throw refuse('no-such-action', 'retry-safe', `"${action}" cannot be started by this command.`, tail);
-  if (!TAKES[action].includes(t.kind)) throw refuse('wrong-target', 'retry-safe', `${action} takes a ${TAKES[action].join(' or ')} target, not a ${t.kind}${t.kind === 'capability' ? ' (add --plan <name>)' : ' (drop --plan)'}.`, tail);
+  if (!ACTIONS.includes(action)) throw refuse('no-such-action', 'retry-safe', `"${action}" cannot be started by this command.`, tail);
+  if (action !== 'planning' && stage === 'intent')
+    throw refuse('not-open', 'stop', `${action} runs on an open change, and there is no branch ${CHANGE_PREFIX}${t.name}; plan it first: govkit start planning ${t.name}, then govkit open ${t.name} --items <id>.`, tail);
 }
-const runLine = (to, t) => {
-  const takes = TAKES[to] ?? [];
-  const plan = takes.includes('plan') && (t.kind === 'plan' || !takes.includes('capability')) ? ` --plan ${t.kind === 'plan' ? t.name : '<name>'}` : '';
-  return `Run: govkit start ${to} ${t.capability}${plan}`;
-};
+const runLine = (to, t) => `Run: govkit start ${to} ${t.name}`;
+// The routes the owner decides: those decided by a step that stops for the owner.
+const ownerRoutes = a => a.routes.filter(r => r.decided.some(d => String(a.steps.find(s => s.label === d.label)?.stop ?? '').trim())).map(r => r.name);
 
 // ---- what is next
 export function nextOf(ctx, doc, t) {
   const {repo} = ctx, ids = doc.actions.map(a => a.id).filter(i => i !== 'worker');
-  if (t.kind === 'capability') {
-    const rb = branchTip(repo, RECORDS_BRANCH), last = rb.ref ? trailersOf(repo, rb.ref, t.label) : null;
-    const has = readRecord(repo, capabilityFile(t.name)) !== null;
-    return {action: has ? 'planning' : 'purpose', last, why: has ? `the capability record for ${t.name} exists on the records branch.` : `there is no capability record for ${t.name} on the records branch yet.`};
-  }
-  const exists = git(repo, ['rev-parse', '--verify', '-q', `refs/heads/${CHANGE_PREFIX}${t.name}`], {soft: true}) !== null;
   let last;
-  if (exists) last = trailersOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, t.label);
-  else {   // the branch is gone: a plan that ended left its route commits on the default branch
+  if (hasBranch(repo, t.name)) last = trailersOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, t.label);
+  else {
+    // A plan that ended left its route commits on the default branch; before `open`, its routes are on the records branch.
     let ref = null; try { ref = defaultRef(repo); } catch { /* unknown: use HEAD */ }
     last = trailersOf(repo, ref ?? 'HEAD', t.label);
-    if (!last) throw refuse('no-plan', 'stop', `there is no branch ${CHANGE_PREFIX}${t.name} and no route commit for ${t.label} on the default branch, so there is no plan ${t.name}.`);
+    if (!last) {
+      const rb = branchTip(repo, RECORDS_BRANCH), rec = rb.ref ? trailersOf(repo, rb.ref, t.label) : null;
+      return {action: 'planning', last: rec, stage: 'intent', why: rec ? `no change is open for ${t.label}; the last route was ${rec.action}: ${rec.route}, on the records branch.` : `no route has been committed for ${t.label}, and no change is open for it.`};
+    }
   }
   if (!last) return {action: 'planning', last, why: 'no route has been committed for the plan yet.'};
   const via = `the last route was ${last.action}: ${last.route}, which goes to ${last.to}.`;
@@ -114,27 +118,24 @@ export function nextOf(ctx, doc, t) {
   if (ids.includes(last.to)) return {action: last.to, last, why: via};
   return {action: null, last, ended: last.route, why: via};
 }
-export function next(ctx, {capability, plan}) {
+export function next(ctx, {name} = {}) {
   const doc = load(ctx.kitRoot);
-  const t = plan ? {kind: 'plan', name: plan, label: `plan ${plan}`, capability} : targetOf({capability}, doc);
-  if (t.kind === 'plan' && !NAME.test(plan)) throw refuse('bad-name', 'retry-safe', `"${plan}" is not a valid name.`);
-  const n = nextOf(ctx, doc, t);
+  if (name === undefined || name === null) {
+    const view = projectItems(ctx.repo, defaultOrHead(ctx.repo)), lines = itemLines(view);
+    return {output: [...(lines.length ? lines : ['none']), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'].join('\n') + '\n', action: 'planning'};
+  }
+  const t = targetOf(name, NOTHING_COMMITTED), n = nextOf(ctx, doc, t);
   const lines = [n.action ? `next: ${n.action} for ${t.label}` : `nothing: the plan ended with ${n.ended}`, n.why];
-  if (t.kind === 'capability' && n.last) lines.push(`last route: ${n.last.action}: ${n.last.route} (goes to ${n.last.to})`);
   return {output: lines.join('\n') + '\n', action: n.action, last: n.last};
 }
 
-// ---- the drafts a card asks for
-// [{file, id, entry, ledger, required, path}]: one per file; capability › purpose and wanted share capability.md.
-function draftsOf(doc, action, t) {
+// ---- the drafts a card asks for: [{file, id, entry, whens}], one per ledger entry kind. The plan's ledger is drafted only
+// once the change is open.
+function draftsOf(doc, action, stage) {
   const a = doc.actions.find(x => x.id === action), files = new Map();
   for (const r of a.records) {
-    let file, ledger = false;
-    if (r.id === 'capability' && ['purpose', 'wanted'].includes(r.entry)) file = 'capability.md';
-    else if (LEDGERS.includes(r.id)) { file = `${r.id}.${r.entry}.md`; ledger = true; }
-    else continue;   // capability › delivered and plan › *: no draft
-    if (r.id === 'plan-ledger' && t.kind !== 'plan') continue;   // a capability target has no worktree to hold the plan's ledger
-    const d = files.get(file) ?? {file, id: ledger ? r.id : 'capability', entry: ledger ? r.entry : 'purpose', ledger, whens: []};
+    if (!LEDGERS.includes(r.id) || (r.id === 'plan-ledger' && stage !== 'open')) continue;
+    const file = `${r.id}.${r.entry}.md`, d = files.get(file) ?? {file, id: r.id, entry: r.entry, whens: []};
     d.whens.push(String(r.when ?? '').trim());
     files.set(file, d);
   }
@@ -150,28 +151,7 @@ function needOf(d, name) {
   if (d.whens.some(w => w !== '' && !ON.test(w))) return 'optional';
   return 'skip';
 }
-// The commit on the records branch that an earlier try of a route made (its worktree commit then failed), while it is still on the branch.
-function pendingCommit(repo, started) {
-  if (!started?.recordsCommit) return null;
-  const tipNow = branchTip(repo, RECORDS_BRANCH).tip;
-  return tipNow && git(repo, ['merge-base', '--is-ancestor', started.recordsCommit, tipNow], {soft: true}) !== null ? started.recordsCommit : null;
-}
-export const draftDir = (repo, t) => join(repo, '.govkit', 'drafts', `${t.kind}-${t.name}`);
-export const readStart = dir => { try { return JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')); } catch { return null; } };
 const isReview = a => !a.steps.some(s => s.type === 'act') && a.steps.some(s => s.type === 'review');
-
-export function ensureExcluded(repo) {
-  const common = git(repo, ['rev-parse', '--git-common-dir']).trim(), file = join(isAbsolute(common) ? common : resolve(repo, common), 'info', 'exclude');
-  let text = ''; try { text = readFileSync(file, 'utf8'); } catch { /* none yet */ }
-  if (text.split('\n').some(l => l.trim() === '.govkit/')) return;
-  mkdirSync(join(file, '..'), {recursive: true});
-  appendFileSync(file, (text === '' || text.endsWith('\n') ? '' : '\n') + '.govkit/\n');
-}
-function capabilityText(kitRoot, name, current, withWanted) {
-  let text = current ?? `# Capability: ${name}\n\n${templateOf(kitRoot, 'capability', 'purpose')}\n`;
-  if (withWanted && !/^## Wanted\s*$/m.test(text)) text = text.replace(/\n*$/, '\n\n') + templateOf(kitRoot, 'capability', 'wanted') + '\n';
-  return text;
-}
 
 // ---- workspaces (hand-over.md, "Workspaces"): one output line; never fails the call.
 export function workspaceLine(ctx, {path, title}) {
@@ -185,22 +165,23 @@ export function workspaceLine(ctx, {path, title}) {
 // ---- start
 export function start(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action} = opts, doc = load(kitRoot);
-  const t = targetOf(opts, doc, action);
-  checkAction(doc, action, t, NOTHING_WRITTEN);
-  checkout(repo, t, NOTHING_WRITTEN);
+  const t = targetOf(opts.name), stage = stageOf(repo, t);
+  checkAction(doc, action, t, stage, NOTHING_WRITTEN);
+  checkout(repo, t, NOTHING_WRITTEN, stage);
+  const config = configOf(repo, NOTHING_WRITTEN);
   // Admission.
-  const n = nextOf(ctx, doc, t);
-  if (t.kind === 'plan') {
-    if (!['planning', 'plan-review', 'delivery-review'].includes(action) && action !== n.action)
-      throw refuse('not-next', 'stop', `the next action for ${t.label} is ${n.action ?? 'nothing (it ended)'}, not ${action}.${n.action ? ' ' + runLine(n.action, t) + '.' : ''}`, NOTHING_WRITTEN);
-  } else if (action === 'planning' && n.action === 'purpose')
-    throw refuse('no-capability', 'stop', `there is no capability record for ${t.name}; start purpose first (govkit start purpose ${t.name}).`, NOTHING_WRITTEN);
-  if (t.kind === 'plan' && REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  const n = nextOf(ctx, doc, t), ref = defaultOrHead(repo);
+  if (stage === 'open' && !['planning', 'plan-review', 'delivery-review'].includes(action) && action !== n.action)
+    throw refuse('not-next', 'stop', `the next action for ${t.label} is ${n.action ?? 'nothing (it ended)'}, not ${action}.${n.action ? ' ' + runLine(n.action, t) + '.' : ''}`, NOTHING_WRITTEN);
+  if (stage === 'intent' && listAt(repo, ref, `plans/${t.name}`).length)
+    throw refuse('plan-exists', 'stop', `plans/${t.name}/ is on the default branch: a plan of that name was opened before; choose another name.`, NOTHING_WRITTEN);
+  if (REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  const dir = draftDir(repo, t, stage), prior = readStart(dir);
   {
-    const prior0 = readStart(draftDir(repo, t)), pend = pendingCommit(repo, prior0);
-    if (pend) throw refuse('earlier-commit-pending', 'stop', `the route ${prior0.recordsRoute ?? '?'} of ${prior0.action} already committed to the records branch (${shortOf(repo, pend)}) and its commit in the worktree failed; take that route again to finish.`, NOTHING_WRITTEN);
-    if (prior0 && prior0.action !== action && !opts.fresh)
-      throw refuse('other-action-started', 'stop', `the drafts folder ${draftDir(repo, t)} belongs to ${prior0.action}, which was started for ${t.label} and not finished; finish it with govkit route ${prior0.action}, or start ${action} again with --fresh to replace the folder.`, NOTHING_WRITTEN);
+    const pend = pendingCommit(repo, prior);
+    if (pend) throw refuse('earlier-commit-pending', 'stop', `the route ${prior.recordsRoute ?? '?'} of ${prior.action} already committed to the records branch (${shortOf(repo, pend)}) and its commit in the worktree failed; take that route again to finish.`, NOTHING_WRITTEN);
+    if (prior && prior.action !== action && !opts.fresh)
+      throw refuse('other-action-started', 'stop', `the drafts folder ${dir} belongs to ${prior.action}, which was started for ${t.label} and not finished; finish it with govkit route ${prior.action} ${t.name}, or start ${action} again with --fresh to replace the folder.`, NOTHING_WRITTEN);
   }
   let request = null;
   if (opts.request != null) request = opts.request;
@@ -208,74 +189,70 @@ export function start(ctx, opts) {
     try { request = readFileSync(resolve(ctx.cwd ?? repo, opts.requestFile), 'utf8'); }
     catch (e) { throw refuse('bad-request-file', 'retry-safe', `cannot read ${opts.requestFile}: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   }
-  const standards = t.kind === 'plan' && ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
-  let inputs = inputsBlock(ctx, t, action, n, request);
+  const same = prior && prior.action === action && prior.target === t.label, keep = same && !opts.fresh;
+  // The plan's items: the committed plan's, else those `open` recorded.
+  const items = stage === 'open' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items.length ? parsePlan(readAt(repo, 'HEAD', planFile(t.name))).items : (same ? prior.items ?? [] : [])) : [];
+  const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
+  let inputs = inputsBlock(ctx, t, action, n, request, {stage, dir, items, config});
   const card = renderCard(doc, action, kitRoot, {standards});
-  if (t.kind === 'plan' && action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
-  else if (t.kind === 'plan' && action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
-  const drafts = draftsOf(doc, action, t);
-  const dir = draftDir(repo, t), prior = readStart(dir), same = prior && prior.action === action && prior.target === t.label;
+  if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
+  else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
+  const drafts = draftsOf(doc, action, stage);
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const header = {capability: t.capability, ...(t.kind === 'plan' ? {plan: t.name} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
-  const capCurrent = drafts.some(d => d.file === 'capability.md') ? readRecord(repo, capabilityFile(t.capability)) : null;
+  const header = {action, route: 'pending', date: today(), session: sessionOf(env), base};
   // Nothing has been written so far. Build the drafts to write.
-  // A plan keeps its item: the one in the committed plan, else the one the start before it recorded.
-  const itemNow = t.kind === 'plan' ? parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').item || (prior?.target === t.label ? prior.item : '') || undefined : undefined;
-  const record = {action, target: t.label, date: today(), head: git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: tip,
-    ...(t.kind === 'plan' ? {capability: t.capability, item: itemNow} : {}), drafts: {}};
+  const record = {action, target: t.label, stage, date: today(), head: git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: tip,
+    ...(stage === 'open' ? {items} : {}), drafts: {}};
   const toWrite = [];
   for (const d of drafts) {
-    const path = join(dir, d.file), kept = same && !opts.fresh && existsSync(path);
-    if (kept) {
-      const text = readFileSync(path, 'utf8'), old = prior.drafts?.[d.file];
-      if (d.file === 'capability.md' && old && sha1(text) === old.sha1 && (old.tip ?? prior.recordsTip ?? null) !== (tip ?? null)) {
-        // untouched, and the record has moved since it was copied: take the record as it is now
-        const fresh = capabilityText(kitRoot, t.capability, capCurrent, action === 'planning');
-        toWrite.push({path, text: fresh});
-        record.drafts[d.file] = {path, sha1: sha1(fresh), tip};
-        continue;
-      }
-      record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(text), ...(old?.tip !== undefined ? {tip: old.tip} : d.file === 'capability.md' ? {tip} : {})};
+    const path = join(dir, d.file);
+    if (keep && existsSync(path)) {
+      const old = prior.drafts?.[d.file];
+      record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
     } else {
-      const text = d.file === 'capability.md' ? capabilityText(kitRoot, t.capability, capCurrent, action === 'planning') : newEntry(kitRoot, d.id, d.entry, header);
+      const text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {})});
       toWrite.push({path, text});
-      record.drafts[d.file] = {path, sha1: sha1(text), ...(d.file === 'capability.md' ? {tip} : {})};
+      record.drafts[d.file] = {path, sha1: sha1(text)};
     }
   }
+  // The item and purpose drafts a restart keeps. One untouched since it was made, whose record has moved since, is made anew.
+  if (keep) for (const [file, old] of Object.entries(prior.drafts ?? {})) {
+    const m = DRAFT_FILE.exec(file), path = join(dir, file);
+    if (!m || !existsSync(path)) continue;
+    const text = readFileSync(path, 'utf8'), rel = m[1] === 'item' ? itemFile(m[2]) : purposeFile(m[2]);
+    if (sha1(text) === old.sha1 && (old.tip ?? null) !== (tip ?? null) && (old.tip ? readAt(repo, old.tip, rel) : null) !== readRecord(repo, rel)) {
+      let fresh;
+      try { fresh = draftText(ctx, m[1], m[2], readRecord(repo, rel)); } catch { continue; }   // no longer wanted: the route refuses it
+      toWrite.push({path, text: fresh});
+      record.drafts[file] = {path, sha1: sha1(fresh), tip};
+    } else record.drafts[file] = {...old, path};
+  }
   // What the calling session has used so far (docs/completion.md, "Cost"); a restart of the same action keeps the first reading.
-  const agent = env?.PASEO_AGENT_ID, keep = same && !opts.fresh;
+  const agent = env?.PASEO_AGENT_ID;
   if (keep && prior.usage0) record.usage0 = prior.usage0;
   else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
   if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
   // A kept review draft that is still as the independent reviewer returned it keeps its record.
   const ind = prior?.independent, indFile = ind ? join(dir, `plan-ledger.${ind.unit}.md`) : null;
-  if (same && !opts.fresh && ind?.unit === action && existsSync(indFile) && sha1(readFileSync(indFile, 'utf8')) === ind.sha1) record.independent = ind;
-  if (prior && !same) rmSync(dir, {recursive: true, force: true});   // drafts of another action or target are abandoned
+  if (keep && ind?.unit === action && existsSync(indFile) && sha1(readFileSync(indFile, 'utf8')) === ind.sha1) record.independent = ind;
+  if (prior && !same) rmSync(dir, {recursive: true, force: true});   // drafts of another action are abandoned
+  if (prior && same && opts.fresh) rmSync(dir, {recursive: true, force: true});
   ensureExcluded(repo);
   mkdirSync(dir, {recursive: true});
   for (const w of toWrite) writeFileSync(w.path, w.text);
   writeFileSync(join(dir, '.start.json'), JSON.stringify(record, null, 2) + '\n');
-  const paths = drafts.map(d => record.drafts[d.file].path);
+  const paths = Object.values(record.drafts).map(d => d.path);
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
   let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
-  const ws = t.kind === 'capability' ? workspaceLine(ctx, {path: repo, title: t.capability}) : null;
-  const a0 = doc.actions.find(x => x.id === action), owned = a0.routes.find(r => !(action === 'planning' && r.name === (t.kind === 'plan' ? 'items only' : 'plan written')) && r.decided.some(d => String(a0.steps.find(s => s.label === d.label)?.stop ?? '').trim()));
-  if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.capability}${t.kind === 'plan' ? ` --plan ${t.name}` : ''} "${owned.name}" --check\n`;
+  const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (stage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
+  if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  const ws = stage === 'intent' ? workspaceLine(ctx, {path: repo, title: t.name}) : null;
   if (ws) full += `\n${ws}\n`;
   return {output: full, drafts: paths, dir};
 }
 
 // ---- route
 const ledgerCount = text => { try { return listEntries(text ?? '').length; } catch { return 0; } };
-export const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-export function setHeader(raw, key, value) {
-  const lines = raw.split('\n');
-  let end = lines.indexOf(''); if (end < 0) end = lines.length;
-  const i = lines.slice(0, end).findIndex(l => l === `${key}:` || l.startsWith(`${key}: `)), line = value === '' ? `${key}:` : `${key}: ${value}`;
-  if (i >= 0) lines[i] = line; else lines.splice(end, 0, line);
-  return lines.join('\n');
-}
-const shortOf = (repo, commit) => git(repo, ['rev-parse', '--short', commit]).trim();
 // The `## Meaning` part of the plan: from its heading up to the next `## ` heading.
 function meaningPart(text) {
   const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => l === '## Meaning');
@@ -285,7 +262,7 @@ function meaningPart(text) {
 }
 // yes when the Meaning at HEAD equals the Meaning at the newest `plan written` commit of this plan on its branch.
 function meaningUnchanged(repo, t) {
-  const written = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
+  const written = writtenPlan(repo, t);
   if (!written) return false;
   const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : meaningPart(o); };
   const now = at('HEAD'), then = at(written.commit);
@@ -298,16 +275,16 @@ function checkIndependent(repo, t, action, dir, started, name) {
   const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
   const held = ind && ind.unit === action, taken = held && ind.head === head, file = `plan-ledger.${action}.md`;
   const yes = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').independentReview.value === 'yes';
-  const again = `Run govkit hand ${t.capability} --plan ${t.name} --unit ${action} again for a new one.`;
+  const again = `Run govkit hand ${t.name} --unit ${action} again for a new one.`;
   let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* absent */ }
   let reviewer = '';
   try { reviewer = text === null ? '' : parseLedger(text).entries.map(e => hv(e, 'reviewer')).find(v => /^independent/.test(v)) ?? ''; } catch { /* the parse check says why */ }
   // A review taken from a worker is committed as written; the caller may instead review in its own name when the plan allows it.
   if (held && (text === null || sha1(text) !== ind.sha1) && (reviewer || yes || text === null))
     throw refuse('review-edited', 'stop', `the draft ${file} is not as the independent reviewer returned it; an independent review is committed as it was written. ${again}`);
-  if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; write "reviewer: same context · <model>", or hand the review: govkit hand ${t.capability} --plan ${t.name} --unit ${action}.`);
+  if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; write "reviewer: same context · <model>", or hand the review: govkit hand ${t.name} --unit ${action}.`);
   if (yes && !taken && ['passed', 'findings'].includes(name))
-    throw refuse('needs-independent', 'stop', `the plan asks for an independent review; run: govkit hand ${t.capability} --plan ${t.name} --unit ${action}.`);
+    throw refuse('needs-independent', 'stop', `the plan asks for an independent review; run: govkit hand ${t.name} --unit ${action}.`);
 }
 
 // The usage trailers of a route (docs/completion.md, "Cost"): the calling session's use since the start, and each worker taken.
@@ -326,28 +303,33 @@ export function usageTrailers(ctx, started) {
   }
   return out;
 }
+const pathOf = (d, t) => d.id === 'governance-ledger' ? GOVERNANCE_LEDGER : d.id === 'research' ? RESEARCH_FILE : planLedger(t.name);
+// What can be planned now: the ready items.
+const readyLines = repo => { const l = itemLines(projectItems(repo, defaultOrHead(repo)), {ready: true}); return l.length ? l : ['none']; };
 
 export function route(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
-  const t = targetOf(opts, doc, action);
-  checkAction(doc, action, t, NOTHING_COMMITTED);
-  // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout.
-  if (action === 'completion' && name === 'accepted' && t.kind === 'plan' && !opts.check) { const done = finishedCompletion(ctx, t); if (done) return done; }
-  const branch = checkout(repo, t, NOTHING_COMMITTED);
+  const t = targetOf(opts.name, NOTHING_COMMITTED), stage = stageOf(repo, t);
+  // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout,
+  // also once its branch is gone (then nothing is left and the call says so).
+  if (action === 'completion' && name === 'accepted' && !opts.check) { const done = finishedCompletion(ctx, t); if (done) return done; }
+  checkAction(doc, action, t, stage, NOTHING_COMMITTED);
+  const branch = checkout(repo, t, NOTHING_COMMITTED, stage);
+  configOf(repo, NOTHING_COMMITTED);
   const a = doc.actions.find(x => x.id === action);
   const defaults = [{name: 'blocked', to: BLOCKED_TARGET, kind: 'blocked', decided: []}, {name: 'findings', to: FINDINGS_TARGET, kind: 're-route', decided: []}];
   const routes = [...a.routes, ...defaults.filter(d => !a.routes.some(r => r.name === d.name))], names = routes.map(r => r.name);
   const r = routes.find(x => x.name === name);
   if (!r) throw refuse('no-such-route', 'retry-safe', `"${name}" is not a route of ${action}; the routes are: ${names.join(', ')}${didYouMean(name, names)}.`);
-  if (action === 'planning' && t.kind === 'capability' && name === 'plan written')
-    throw refuse('not-open', 'retry-safe', `open the change first: govkit open ${t.capability} <plan> --item <id>.`);
-  if (action === 'planning' && t.kind === 'plan' && name === 'items only')
-    throw refuse('wrong-target', 'retry-safe', 'items only is a route of a capability target: the change is open; the routes are plan written, withdrawn, purpose must change, findings, blocked.');
+  if (action === 'planning' && stage === 'intent' && name === 'plan written')
+    throw refuse('not-open', 'retry-safe', `open the change first: govkit open ${t.name} --items <id>.`);
+  if (action === 'planning' && stage === 'open' && name === 'intent approved')
+    throw refuse('not-at-intent', 'retry-safe', `the change ${CHANGE_PREFIX}${t.name} is open, so the intent is committed with the plan: take plan written; the routes here are plan written, withdrawn, findings, blocked.`);
   // The start record.
-  const dir = draftDir(repo, t), started = readStart(dir);
+  const dir = draftDir(repo, t, stage), started = readStart(dir);
   if (!started || started.action !== action || started.target !== t.label)
-    throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.capability}${t.kind === 'plan' ? ` --plan ${t.name}` : ''}.`);
-  if (t.kind === 'plan' && REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
+    throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
+  if (REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
   const earlier = pendingCommit(repo, started);
   if (earlier) {
     if (started.recordsRoute && started.recordsRoute !== name)
@@ -360,37 +342,47 @@ export function route(ctx, opts) {
   }
   const decidedIdx = r.decided.map(d => a.steps.findIndex(s => s.label === d.label)), firstAct = a.steps.findIndex(s => s.type === 'act');
   const lenient = name === 'blocked' || name === 'findings' || ((r.kind === 're-route' || r.kind === 'end') && decidedIdx.every(i => i < (firstAct < 0 ? Infinity : firstAct)));
-  const stopped = r.decided.some(d => String(a.steps.find(s => s.label === d.label)?.stop ?? '').trim());
+  const stopped = ownerRoutes(a).includes(name);
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
-  const owner = String(opts.owner ?? '').replace(/\s+/g, ' ').trim();
+  const owner = collapse(opts.owner);
   if (stopped && !owner && !opts.check)
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner; ask them, then pass their words: --owner "<their words>".`);
+  // planning commits what the owner wants (purposes, items, their approval) only on intent approved and plan written.
+  const intentRoute = action === 'planning' && ['intent approved', 'plan written'].includes(name);
   // Collect the drafts.
   const collected = [];
-  for (const d of draftsOf(doc, action, t)) {
-    const need = needOf(d, name);
-    const path = join(dir, d.file);
+  for (const d of draftsOf(doc, action, stage)) {
+    const need = needOf(d, name), path = join(dir, d.file);
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
     const untouched = text === null || sha1(text) === started.drafts?.[d.file]?.sha1;
-    if (!untouched && !stopped && (d.file === 'capability.md' || (d.ledger && ['approval', 'completion'].includes(d.entry))))
+    if (!untouched && !stopped && ['approval', 'completion'].includes(d.entry))
       throw refuse('needs-owner-route', 'retry-safe', `${d.file} records an owner decision, and the route ${name} is not one the owner decides; take the owner's route, or put the draft back.`);
-    if (need === 'skip') continue;
+    if (need === 'skip' || (action === 'planning' && !intentRoute && d.id !== 'research')) continue;
     if (untouched) {
       if (need === 'on' || (need === 'plain' && !lenient)) throw refuse('record-missing', 'retry-safe', `the draft ${d.file} (${path}) was not filled in; fill it, or take a route that does not need it.`);
       continue;
     }
     collected.push({...d, path, text});
   }
+  // The item and purpose drafts.
+  const intent = action === 'planning'
+    ? checkIntentDrafts(ctx, {t, dir, started, route: name, ownerRoute: stopped, collect: intentRoute, earlier})
+    : {purposes: [], items: [], overlay: {}, view: null};
+  const wants = intent.purposes.length + intent.items.length;
+  if (wants && !collected.some(d => d.id === 'governance-ledger' && d.entry === 'approval'))
+    throw refuse('record-missing', 'retry-safe', `a purpose or an item is drafted, so the approval is required: fill governance-ledger.approval.md (${join(dir, 'governance-ledger.approval.md')}).`);
+  if (action === 'planning' && name === 'intent approved' && !wants)
+    throw refuse('nothing-drafted', 'retry-safe', `intent approved records purposes and items, and no item or purpose draft was changed; draft them first: govkit draft ${t.name} item <id> or govkit draft ${t.name} purpose <capability>.`);
   // Check each collected ledger draft.
   const parsed = [];
-  for (const d of collected.filter(x => x.ledger)) {
-    if (d.id === 'follow-ups') throw refuse('unsupported', 'stop', `${d.file}: a follow-up is a file of its own, and this command does not write one yet.`);
+  for (const d of collected) {
+    if (d.id === 'follow-ups') throw refuse('unsupported', 'stop', `${d.file}: a follow-up is a file of its own, and this command does not write one.`);
     let ledger;
     try { ledger = parseLedger(d.text); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${firstLine(e)}.`); }
     if (ledger.title !== '' || !ledger.entries.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: it must hold entries and nothing else (each starting with an "entry:" line).`);
     for (const e of ledger.entries) {
       if (e.body.split('\n').some(l => /^entry: /.test(l))) throw refuse('draft-invalid', 'retry-safe', `${d.file}: an entry's body holds an "entry:" line; entries are separated by a line "---" with a blank line on each side.`);
-      const want = {record: d.id, kind: d.entry, action, capability: t.capability, ...(t.kind === 'plan' ? {plan: t.name} : {})};
+      const want = {record: d.id, kind: d.entry, action, ...(d.id === 'plan-ledger' ? {plan: t.name} : {})};
       for (const [k, v] of Object.entries(want)) if (hv(e, k) !== v) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "${k}" is "${hv(e, k)}" but this call is for "${v}"; an entry written for other work is not committed here.`);
       const route = hv(e, 'route');
       if (route !== 'pending' && route !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "route" is "${route}" but this call takes "${name}".`);
@@ -398,7 +390,7 @@ export function route(ctx, opts) {
     }
     parsed.push({d, ledger});
   }
-  const entries = [];   // {d, raw}
+  const entries = [];   // {d, raw, body}
   for (const {d, ledger} of parsed) for (const e of ledger.entries) {
     let raw = e.raw;
     raw = setHeader(raw, 'authority', stopped && ['approval', 'completion'].includes(d.entry) ? owner || '(the owner, asked after this check)' : 'none needed');
@@ -406,7 +398,7 @@ export function route(ctx, opts) {
     if (hv(e, 'route') === 'pending') raw = setHeader(raw, 'route', name);
     if (d.entry === 'completion') raw = completionEntry(raw, name);
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
-      raw = setHeader(raw, 'meaning-unchanged', t.kind === 'plan' && meaningUnchanged(repo, t) ? 'yes' : 'no');
+      raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? 'yes' : 'no');
     const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});
@@ -423,79 +415,60 @@ export function route(ctx, opts) {
     const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
     if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review changes nothing it reviews, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`);
   }
-  // The capability draft.
-  const cap = collected.find(x => x.file === 'capability.md'), capPath = capabilityFile(t.capability);
-  if (cap && action === 'planning') {
-    const bad = checkCapability(parseCapability(cap.text), deliveredIds(repo, defaultOrHead(repo), t.capability), templatePlaceholders(kitRoot, 'capability'));
-    if (bad.length) throw refuse('items-invalid', 'retry-safe', `${bad.join('; ')}; fix the Wanted part of capability.md.`);
-  }
-  if (cap) {
-    const ph = placeholderIn(cap.text, templatePlaceholders(kitRoot, 'capability'));
-    if (ph) throw refuse('draft-invalid', 'retry-safe', `capability.md: a placeholder is still in the text: ${ph}; replace it with what it asks for.`);
-  }
-  if (cap && !earlier) {
-    const then = started.drafts['capability.md']?.tip ?? started.recordsTip, before = then ? readAt(repo, then, capPath) : null, now = readRecord(repo, capPath);
-    if (before !== now) throw refuse('changed', 'retry-safe', `the capability record for ${t.capability} changed on the records branch since the start; run govkit start ${action} ${t.capability}${t.kind === 'plan' ? ` --plan ${t.name}` : ''} --fresh, and redo the draft on the new text.`);
-  }
-  if (action === 'planning' && name === 'plan written' && t.kind === 'plan') {
-    const text = planText(repo, t.name);
-    if (text === null) throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
-    const plan = parsePlan(text), mismatch = [];
-    if (plan.name !== t.name) mismatch.push(`the plan's title names "${plan.name}", not ${t.name}`);
-    if (plan.capability !== t.capability) mismatch.push(`the plan names the capability "${plan.capability}", not ${t.capability}`);
-    if (mismatch.length) throw refuse('plan-invalid', 'retry-safe', `${mismatch.join('; ')}.`);
-    if (started.item && plan.item !== started.item) throw refuse('plan-invalid', 'retry-safe', `the plan was opened for the item ${started.item}; it now names ${plan.item || '(no item)'}.`);
-    const taken = openPlans(repo).find(o => o.plan !== t.name && o.capability === t.capability && plan.item && o.item === plan.item);
-    if (taken) throw refuse('item-taken', 'stop', `the item ${plan.item} is already planned by the open plan ${taken.plan}; one item has one plan.`);
-    const wanted = parseCapability(cap ? cap.text : readRecord(repo, capabilityFile(t.capability)) ?? '').wanted.find(i => i.id === plan.item) ?? null;
-    let delivered = ''; try { delivered = readFileSync(join(repo, deliveredFile(t.capability)), 'utf8'); } catch { /* none yet */ }
-    const researchCount = (ledgerCount(readRecord(repo, researchFile(t.capability)))) + entries.filter(x => x.d.id === 'research').length;
-    const bad = checkPlan(plan, {item: wanted, deliveredLines: parseDelivered(delivered), researchCount, placeholders: templatePlaceholders(kitRoot, 'plan')});
-    if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);
-  }
+  if (action === 'planning' && name === 'plan written') checkPlanWritten(ctx, {t, started, intent, entries});
   // ---- Commit.
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + usageTrailers(ctx, started).map(l => l + '\n').join('');
-  const pathOf = d => d.id === 'capability-ledger' ? capabilityLedger(t.capability) : d.id === 'research' ? researchFile(t.capability) : planLedger(t.name);
-  const onRecords = entries.filter(x => x.d.id !== 'plan-ledger');
+  // A review that passes records the version of each of the plan's items it saw.
+  const reviewedItems = action === 'plan-review' && name === 'passed' ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n` : '';
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + reviewedItems + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
+  const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: p.text, draft: p})),
+    ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
+  const expect = Object.fromEntries(artifacts.map(x => [x.path, x.draft.was]));
   // --check: everything above has run; report what the route would do and change nothing.
-  const planArg = t.kind === 'plan' ? ` --plan ${t.name}` : '';
   const report = (mid = [], more = []) => {
     const out = [`check passed: ${action} for ${t.label}: ${name} can be taken.`];
-    const recPaths = earlier ? [] : [...new Set([...onRecords.map(x => pathOf(x.d)), ...(cap ? [capPath] : [])])];
+    const recPaths = earlier ? [] : [...new Set([...onRecords.map(x => pathOf(x.d, t)), ...artifacts.map(x => x.path)])];
     if (recPaths.length) out.push(`would commit on ${RECORDS_BRANCH}: ${recPaths.join(', ')}`);
-    if (t.kind === 'plan' && !(action === 'completion' && name === 'accepted')) {
+    if (stage === 'open' && !(action === 'completion' && name === 'accepted')) {
       const rel = planLedger(t.name), mineHere = entries.some(x => x.d.id === 'plan-ledger');
       const dirty = isReview(a) ? [] : (git(repo, ['status', '--porcelain', '-uall']) ?? '').split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
       const files = [...new Set([...dirty, ...(mineHere ? [rel] : [])])];
       out.push(`would commit on ${branch}: ${files.length ? files.join(', ') : 'no file changes'}`);
     }
     out.push(...more, ...mid);
-    if (stopped) out.push(`Ask the owner, then: govkit route ${action} ${t.capability}${planArg} "${name}" --owner "<their words>"`);
+    if (stopped) out.push(`Ask the owner, then: govkit route ${action} ${t.name} "${name}" --owner "<their words>"`);
     return {output: out.join('\n') + '\n', check: true};
   };
-  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
+  if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
   if (opts.check) return report();
   const lines = [];
   if (earlier) lines.push(`commit: ${shortOf(repo, earlier)} on ${RECORDS_BRANCH}: ${pathsOf(repo, earlier)} (made by an earlier try)`);
-  else if (onRecords.length || cap) {
+  else if (onRecords.length || artifacts.length) {
     let done = null;
     for (let attempt = 1; attempt <= 3 && !done; attempt++) {
       const texts = new Map();
       for (const x of onRecords) {
-        const p = pathOf(x.d);
+        const p = pathOf(x.d, t);
         texts.set(p, appendEntry(texts.has(p) ? texts.get(p) : readRecord(repo, p) ?? '', x.raw));
       }
-      const files = [...texts].map(([path, content]) => ({path, content}));
-      if (cap) files.push({path: capPath, content: cap.text});
-      try { done = commitRecords({repo, files, message, afterCheck: ctx.afterCheck}); }
-      catch (e) { if (!(e instanceof ConflictError)) throw e; if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the same record on the records branch; run the route again. (${firstLine(e)}).`); }
+      const files = [...[...texts].map(([path, content]) => ({path, content})), ...artifacts.map(x => ({path: x.path, content: x.content}))];
+      try { done = commitRecords({repo, files, message, afterCheck: ctx.afterCheck, expect}); }
+      catch (e) {
+        if (!(e instanceof ConflictError)) throw e;
+        // Only a ledger is read again and appended to anew; an item or a purpose another session changed is not overwritten.
+        const art = artifacts.find(x => (e.paths ?? []).includes(x.path));
+        if (art) throw changedSince(art.draft, t);
+        if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the same record on the records branch; run the route again. (${firstLine(e)}).`);
+      }
     }
-    if (!done.unchanged) { started.recordsCommit = done.commit; started.recordsRoute = name;
-      started.recordsDrafts = Object.fromEntries([...onRecords.map(x => x.d), ...(cap ? [cap] : [])].map(d => [d.file, sha1(d.text)]));
-      writeFileSync(join(dir, '.start.json'), JSON.stringify(started, null, 2) + '\n'); }
+    if (!done.unchanged && stage === 'open') {
+      started.recordsCommit = done.commit; started.recordsRoute = name;
+      started.recordsDrafts = Object.fromEntries([...onRecords.map(x => x.d), ...artifacts].map(d => [d.file, sha1(d.text)]));
+      writeFileSync(join(dir, '.start.json'), JSON.stringify(started, null, 2) + '\n');
+    }
     lines.push(done.unchanged ? 'commit: none on records: the records branch already holds this text' : `commit: ${shortOf(repo, done.commit)} on ${RECORDS_BRANCH}: ${pathsOf(repo, done.commit)}`);
   }
-  if (t.kind === 'plan') {
+  if (stage === 'open') {
     const rel = planLedger(t.name), abs = join(repo, rel), mine = entries.filter(x => x.d.id === 'plan-ledger');
     let original = null; try { original = readFileSync(abs, 'utf8'); } catch { /* new */ }
     if (mine.length) {
@@ -508,6 +481,7 @@ export function route(ctx, opts) {
     const saved = git(repo, ['write-tree'], {soft: true})?.trim() || null;   // the index as the user left it
     try {
       if (review) { if (mine.length) git(repo, ['add', '--', rel]); } else git(repo, ['add', '-A']);
+      ctx.beforeBranchCommit?.();   // a seam for tests: the commit on the change's branch fails here
       // A route always leaves its trailers on the branch, even when it changes no file: that is how `next` is read.
       git(repo, ['commit', '-q', '--allow-empty', '-F', '-', ...spec], {input: message});
       const id = git(repo, ['rev-parse', 'HEAD']).trim();
@@ -519,48 +493,87 @@ export function route(ctx, opts) {
     }
   }
   if (!lines.length) lines.push('commit: none');
-  const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(t.kind === 'plan' ? [branch] : [])];
+  const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' ? [branch] : [])];
   lines.push(...publishAlways(repo, committed));
   rmSync(dir, {recursive: true, force: true});
   const out = [...lines, `next: ${r.to} for ${t.label}`];
-  if (TAKES[r.to]) out.push(runLine(r.to, t));
+  if (ACTIONS.includes(r.to)) out.push(runLine(r.to, t));
+  if (action === 'planning' && name === 'intent approved')
+    out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit open <a name> --items <id>`);
   return {output: out.join('\n') + '\n', commits: lines, to: r.to};
 }
 
-// ---- open: the change's branch and worktree, in the middle of `planning` on a capability target
-const LEDGER_DRAFT = /^(capability-ledger|research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
+// The requirement changes of a plan's items, applied together to the requirements at the default ref, as completion will.
+function checkApplicable(repo, ids, itemOf, ref, tail = NOTHING_COMMITTED) {
+  const items = Object.fromEntries(ids.map(id => [id, itemOf(id)]).filter(([, it]) => it));
+  const bad = requirementChanges(items, ids, c => readAt(repo, ref, requirementsFile(c)), 'check').filter(r => r.problems.length);
+  if (bad.length) throw refuse('items-invalid', 'retry-safe', `the item${ids.length > 1 ? 's' : ''} ${ids.join(', ')} cannot ${ids.length > 1 ? 'all ' : ''}be applied: ${bad.map(r => `${r.capability}: ${r.problems.join('; ')}`).join('; ')}; draft them so that they agree, or plan them apart.`, tail);
+}
+// plan written: the plan file, its items, its check, and the items' freshness.
+function checkPlanWritten(ctx, {t, started, intent, entries}) {
+  const {repo, kitRoot} = ctx, ref = defaultOrHead(repo), text = planText(repo, t.name);
+  if (text === null) throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
+  const plan = parsePlan(text);
+  if (plan.name !== t.name) throw refuse('plan-invalid', 'retry-safe', `the plan's title names "${plan.name}", not ${t.name}.`);
+  const atHead = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items, expected = atHead.length ? atHead : started.items ?? [];
+  const key = l => [...l].sort().join(', ');
+  if (key(plan.items) !== key(expected)) throw refuse('plan-invalid', 'retry-safe', `the plan's items are ${plan.items.join(', ') || 'none'}; the change was opened for ${expected.join(', ') || 'none'}. A plan keeps the items it was opened for.`);
+  const view = intent.view ?? projectItems(repo, ref, {except: t.name});
+  const items = Object.fromEntries(plan.items.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
+  const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
+  const bad = checkPlan(plan, {items, researchCount, placeholders: templatePlaceholders(kitRoot, 'plan')});
+  if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);
+  const taken = plan.items.filter(id => view.inProgress[id]);
+  if (taken.length) throw refuse('item-taken', 'stop', `${taken.map(id => `the item ${id} is already planned by the open plan ${view.inProgress[id]}`).join('; ')}; one item has one plan.`);
+  for (const id of plan.items) {
+    if (id in intent.overlay) continue;   // drafted in this action: approved now, against the requirements as they are now
+    const why = staleOf(repo, view.all[id], ref);
+    if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`);
+  }
+  checkApplicable(repo, plan.items, id => intent.overlay[id] ?? view.all[id], ref);
+}
+
+// ---- open <name> --items <id>[,<id>]: the change's branch and worktree, in the middle of `planning` at the intent stage
+const LEDGER_DRAFT = /^(governance-ledger|research|follow-ups|plan-ledger)\.[a-z-]+\.md$/;
 export function open(ctx, opts) {
-  const {repo, kitRoot, env} = ctx, {capability, plan, item} = opts;
+  const {repo, kitRoot, env} = ctx;
   load(kitRoot);
-  for (const n of [capability, plan])
-    if (typeof n !== 'string' || !NAME.test(n)) throw refuse('bad-name', 'retry-safe', `"${n}" is not a valid name (lower-case letters, digits and hyphens).`, NOTHING_WRITTEN);
+  const t = targetOf(opts.name, NOTHING_WRITTEN);
+  const wanted = String(opts.items ?? '').split(',').map(s => s.trim()).filter(Boolean);
+  if (!wanted.length) throw refuse('bad-items', 'retry-safe', 'name the items the change is for: --items <id>[,<id>].', NOTHING_WRITTEN);
+  for (const id of wanted) if (!NAME.test(id)) throw refuse('bad-name', 'retry-safe', `"${id}" is not a valid item id (lower-case letters, digits and hyphens).`, NOTHING_WRITTEN);
+  if (new Set(wanted).size !== wanted.length) throw refuse('bad-items', 'retry-safe', `an item is named twice in --items ${wanted.join(',')}.`, NOTHING_WRITTEN);
   const here = branchOf(repo);
   if (here?.startsWith(CHANGE_PREFIX)) throw refuse('wrong-checkout', 'stop', `opening a change must not run on a change branch, and this checkout is on ${here}; run it in the primary checkout.`, NOTHING_WRITTEN);
-  const t = {kind: 'capability', name: capability, label: `capability ${capability}`, capability}, dir = draftDir(repo, t), started = readStart(dir);
-  if (!started || started.action !== 'planning' || started.target !== t.label || !existsSync(join(dir, 'capability.md')))
-    throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}, or its drafts folder is gone; run: govkit start planning ${capability}.`, NOTHING_WRITTEN);
+  checkDiverged(repo, NOTHING_WRITTEN);
+  const ref = defaultOrHead(repo), branch = CHANGE_PREFIX + t.name, wt = join(primaryTop(repo), worktreeDir(t.name));
+  if (hasBranch(repo, t.name)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
+  const dir = draftDir(repo, t, 'intent'), started = readStart(dir);
+  if (!started || started.action !== 'planning' || started.target !== t.label)
+    throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   const earlier = pendingCommit(repo, started);
-  if (earlier) throw refuse('earlier-commit-pending', 'stop', `the route ${started.recordsRoute ?? '?'} of ${started.action} already committed to the records branch (${shortOf(repo, earlier)}) and its commit in the worktree failed; take that route again to finish.`, NOTHING_WRITTEN);
-  const ref = defaultOrHead(repo), branch = CHANGE_PREFIX + plan, wt = join(primaryTop(repo), worktreeDir(plan));
-  if (git(repo, ['rev-parse', '--verify', '-q', `refs/heads/${branch}`], {soft: true}) !== null) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
-  if (listAt(repo, ref, `plans/${plan}`).length) throw refuse('plan-exists', 'stop', `plans/${plan}/ already exists on ${ref}.`, NOTHING_WRITTEN);
+  if (earlier) throw refuse('earlier-commit-pending', 'stop', `the route ${started.recordsRoute ?? '?'} of ${started.action} already committed to the records branch (${shortOf(repo, earlier)}); take that route again to finish.`, NOTHING_WRITTEN);
+  if (listAt(repo, ref, `plans/${t.name}`).length) throw refuse('plan-exists', 'stop', `plans/${t.name}/ already exists on ${ref}.`, NOTHING_WRITTEN);
   if (existsSync(wt)) throw refuse('plan-exists', 'stop', `the folder ${wt} already exists.`, NOTHING_WRITTEN);
-  const delivered = deliveredIds(repo, ref, capability), cap = parseCapability(readFileSync(join(dir, 'capability.md'), 'utf8')), bad = checkCapability(cap, delivered, templatePlaceholders(kitRoot, 'capability'));
-  if (bad.length) throw refuse('items-invalid', 'retry-safe', `${bad.join('; ')}; fix the Wanted part of capability.md.`, NOTHING_WRITTEN);
-  const ids = cap.wanted.map(i => i.id);
-  if (!ids.includes(item)) throw refuse('no-such-item', 'retry-safe', `"${item}" is not a wanted item in capability.md; the items are ${ids.join(', ')}${didYouMean(item, ids)}.`, NOTHING_WRITTEN);
-  const state = itemStates(cap, delivered, openPlans(repo), capability).get(item);
-  if (state !== 'ready') throw refuse('item-not-ready', 'stop', `the item ${item} is not ready: ${state}.`, NOTHING_WRITTEN);
+  configOf(repo, NOTHING_WRITTEN);
+  // The drafts as they stand, checked as a planning route would (the approval is not required yet).
+  const intent = checkIntentDrafts(ctx, {t, dir, started, route: 'plan written', ownerRoute: true, collect: true, earlier: null, tail: NOTHING_WRITTEN});
+  const view = intent.view ?? projectItems(repo, ref, {except: t.name});
+  const known = [...new Set([...Object.keys(view.wanted), ...intent.items.map(x => x.id)])].sort();
+  for (const id of wanted) {
+    if (!known.includes(id)) throw refuse('no-such-item', 'retry-safe', `"${id}" is neither a drafted item nor a wanted item on ${RECORDS_BRANCH}; the items are ${known.join(', ') || 'none'}${didYouMean(id, known)}.`, NOTHING_WRITTEN);
+    const state = view.states?.[id] ?? view.states?.get?.(id);
+    if (state !== 'ready') throw refuse('item-not-ready', 'stop', `the item ${id} is not ready: ${state ?? 'unknown'}.`, NOTHING_WRITTEN);
+    if (id in intent.overlay) continue;
+    const why = staleOf(repo, view.all[id], ref);
+    if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`, NOTHING_WRITTEN);
+  }
+  checkApplicable(repo, wanted, id => intent.overlay[id] ?? view.all[id], ref, NOTHING_WRITTEN);
   // The drafts as they will be in the worktree (computed now, so that a draft that does not parse refuses before any write).
-  const newDir = join(wt, '.govkit', 'drafts', `plan-${plan}`), files = readdirSync(dir).filter(f => f !== '.start.json'), moved = new Map();
+  const newDir = join(wt, draftsDir(t.name)), files = readdirSync(dir).filter(f => f !== '.start.json'), moved = new Map();
   for (const f of files) {
-    let text = readFileSync(join(dir, f), 'utf8');
-    if (LEDGER_DRAFT.test(f)) {
-      try {
-        const ledger = parseLedger(text);
-        text = serializeLedger({...ledger, entries: ledger.entries.map(e => ({...e, raw: setHeader(e.raw, 'plan', plan)}))});
-      } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${f}: ${firstLine(e)}.`, NOTHING_WRITTEN); }
-    }
+    const text = readFileSync(join(dir, f), 'utf8');
+    if (LEDGER_DRAFT.test(f)) { try { parseLedger(text); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${f}: ${firstLine(e)}.`, NOTHING_WRITTEN); } }
     moved.set(f, text);
   }
   ensureExcluded(repo);
@@ -569,18 +582,16 @@ export function open(ctx, opts) {
     git(repo, ['worktree', 'add', '-q', '--no-track', '-b', branch, wt, ref]);
     created = true;
     ctx.afterWorktree?.(wt);
-    const planPath = join(wt, planFile(plan));
+    const planPath = join(wt, planFile(t.name));
     mkdirSync(join(planPath, '..'), {recursive: true});
-    writeFileSync(planPath, `# Plan: ${plan}\n\nCapability: ${capability} · Wanted item: ${item}\n\n${templateOf(kitRoot, 'plan', 'meaning')}\n\n${templateOf(kitRoot, 'plan', 'tasks')}\n`);
+    writeFileSync(planPath, `# Plan: ${t.name}\n\nItems: ${wanted.join(', ')}\n\n${templateOf(kitRoot, 'plan', 'meaning')}\n\n${templateOf(kitRoot, 'plan', 'tasks')}\n`);
     const base = git(wt, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-    const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {capability, plan, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base});
+    const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base});
     mkdirSync(newDir, {recursive: true});
-    const record = {action: 'planning', target: `plan ${plan}`, date: started.date, head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: started.recordsTip ?? null, capability, item, drafts: {},
-      ...(started.usage0 ? {usage0: started.usage0} : {}), ...(Array.isArray(started.hands) ? {hands: started.hands} : {})};
+    const record = {...started, stage: 'open', head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, items: wanted, drafts: {}};
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
-      const old = started.drafts?.[f], untouched = !old || sha1(readFileSync(join(dir, f), 'utf8')) === old.sha1;
-      record.drafts[f] = {...(old ?? {}), path: join(newDir, f), sha1: untouched ? sha1(text) : old.sha1};
+      record.drafts[f] = {...(started.drafts?.[f] ?? {sha1: null}), path: join(newDir, f)};   // same text, same sha1: touched stays touched
     }
     writeFileSync(join(newDir, 'plan-ledger.approval.md'), approval);
     record.drafts['plan-ledger.approval.md'] = {path: join(newDir, 'plan-ledger.approval.md'), sha1: sha1(approval)};
@@ -588,9 +599,9 @@ export function open(ctx, opts) {
     ctx.afterDrafts?.(wt);
     ok = true;
     rmSync(dir, {recursive: true, force: true});
-    const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: `${capability} · ${item}`});
-    return {output: [`opened: ${branch}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
-      `Go on in the worktree: cd ${wt}`, `Then: govkit route planning ${capability} --plan ${plan} "plan written" --owner "<their words>"`].join('\n') + '\n', worktree: wt, branch, drafts: paths};
+    const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: t.name});
+    return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
+      `Go on in the worktree: cd ${wt}`, `Then: govkit route planning ${t.name} "plan written" --owner "<their words>"`].join('\n') + '\n', worktree: wt, branch, drafts: paths};
   } catch (e) {
     if (ok) throw e;
     if (created) {
@@ -599,6 +610,7 @@ export function open(ctx, opts) {
       git(repo, ['worktree', 'prune'], {soft: true});
       git(repo, ['branch', '-D', branch], {soft: true});
     }
+    if (e instanceof Refusal) throw e;
     throw refuse('open-failed', 'stop', `${firstLine(e)}; ${created ? 'the branch and the worktree were removed' : 'nothing was created'} and the drafts are as they were.`);
   }
 }

@@ -13,24 +13,39 @@ and each step can be taken again safely if a later one fails.
 1. **Builds the merge apart.** In a scratch worktree at the default
    branch's tip it merges the change's branch without committing. A
    conflict stops here: nothing was changed.
-2. **Applies the Delivered changes** to the capability's Delivered file in
-   that tree, each line checked against what the plan quotes, and appends
-   the completion entry to the plan's ledger. So the Delivered part changes
-   only in the merge commit.
+2. **Applies the requirement changes** in that tree: for each capability
+   the plan's items touch, every add, change and remove of those items,
+   taken from the items as they are on the records branch, is applied to
+   `capabilities/<c>.md` (a new file when the capability has none yet). A
+   requirement's number is never reused; a removed one keeps its heading,
+   marked "(removed)". The completion entry is appended to the plan's
+   ledger, its `## Integrated` section naming the commit merged, each
+   requirement added, changed or removed per capability, and the items
+   delivered. So the requirements change only in the merge commit.
 3. **Runs the project's check** in that tree, when the project declares
    one. A failure stops here: nothing was changed.
 4. **Commits the merge** and moves the default branch to it, only if the
    branch is still where step 1 found it.
-5. **Removes the item from Wanted** on the records branch.
-6. **Publishes**, as the policy says.
-7. **Cleans up**: the worktree, the change's branch, its remote copy when
-   one was published, and the item's Paseo workspace (archived).
+5. **Publishes**, as the policy says.
+6. **Cleans up**: the worktree, the change's branch, its remote copy when
+   one was published, and the plan's Paseo workspace (archived).
 
-A change branch that edits the Delivered file itself is refused: Delivered
-lines change only through the plan's operations. The worktree is removed
+Nothing is written on the records branch. An item is delivered once a
+completion entry on the default branch names it: `govkit items --all`
+shows it so, and the items that depended on it become ready.
+
+Before the merge is built the route refuses, and changes nothing, when:
+an item of the plan is no longer wanted (`item-not-wanted`); a requirement
+an item changes or removes has moved on the default branch since the item
+was approved (`item-stale`); the change's branch edits a
+`capabilities/*.md` file itself, or the changes cannot be applied
+(`change-failed`): requirements change only through the items' blocks.
+`start completion` shows each of these under "The route accepted will
+refuse", and `--check` reports the merge, the check and the requirement
+lines the route would write. The worktree is removed
 only when nothing in it would be lost; otherwise it is kept and the output
 says why. A call cut short after the merge is finished by taking the route
-again, from any checkout.
+again, from any checkout: it does what is left, publication and cleanup.
 
 A conflict or a failed check is the route `blocked`: the change goes back
 through `planning`. There is no completion worker: after the owner's yes no
@@ -38,8 +53,8 @@ judgment is left, and what can fail is refused before anything is written.
 
 ## Publication policy
 
-One line in the project's `AGENTS.md`, under `## Repository publication
-policy`: `Policy: manual | balanced | always`. Carried from the old kit.
+The `publication:` key of `govkit.yaml` on the default branch: `manual |
+balanced | always`.
 
 - **manual**: nothing is pushed. The output gives the commands.
 - **balanced**: work in progress stays local. Completion pushes the default
@@ -51,7 +66,7 @@ branch and refuses to merge while the local one is behind it: a merge on a
 stale base would be rejected after the fact. A remote change branch that is
 not merged is kept and named, never deleted.
 
-No policy line, or no remote, means manual. A push is never forced. A push
+No `publication:` key, or no remote, means manual. A push is never forced. A push
 that fails does not undo the merge: the output says what was left unpushed.
 
 ## The project's check

@@ -1,0 +1,176 @@
+// The project's items and purposes as drafts and as records: `govkit draft`, the checks a planning route (and `open`) runs on
+// the item and purpose drafts, and `govkit items`, `govkit item show` and `govkit item drop`.
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {templateOf} from './render.mjs';
+import {newEntry, validateEntry, parseLedger} from './records.mjs';
+import {readRecord, listRecords, commitRecords} from './store.mjs';
+import {branchTip, readAt, ConflictError} from './git-store.mjs';
+import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
+import {checkItem, checkItems, placeholderIn} from './plan.mjs';
+import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf} from './inputs.mjs';
+import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
+import {targetOf, stageOf, checkout, draftDir, readStart, pendingCommit, sha1, setHeader, collapse, shortOf, firstLine} from './target.mjs';
+import {didYouMean} from './suggest.mjs';
+
+// item.<id>.md and purpose.<capability>.md in a drafts folder.
+export const DRAFT_FILE = /^(item|purpose)\.([a-z0-9][a-z0-9-]*)\.md$/;
+const recordPath = (kind, id) => kind === 'item' ? itemFile(id) : purposeFile(id);
+
+// ---- govkit draft <name> item <id> | purpose <capability>
+export function draft(ctx, {name, kind, id}) {
+  const {repo, kitRoot, env} = ctx, t = targetOf(name);
+  if (!['item', 'purpose'].includes(kind)) throw refuse('bad-kind', 'retry-safe', `a draft is of an item or a purpose, not "${kind}".`, NOTHING_WRITTEN);
+  if (typeof id !== 'string' || !NAME.test(id)) throw refuse('bad-name', 'retry-safe', `"${id}" is not a valid ${kind === 'item' ? 'item id' : 'capability name'} (lower-case letters, digits and hyphens).`, NOTHING_WRITTEN);
+  const stage = stageOf(repo, t);
+  checkout(repo, t, NOTHING_WRITTEN, stage);
+  const dir = draftDir(repo, t, stage), started = readStart(dir);
+  if (!started || started.action !== 'planning' || started.target !== t.label)
+    throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
+  const earlier = pendingCommit(repo, started);
+  if (earlier) throw refuse('earlier-commit-pending', 'stop', `the route ${started.recordsRoute ?? '?'} of planning already committed to the records branch (${shortOf(repo, earlier)}) and its commit in the worktree failed; take that route again to finish.`, NOTHING_WRITTEN);
+  const file = `${kind}.${id}.md`, path = join(dir, file);
+  if (existsSync(path)) throw refuse('draft-exists', 'retry-safe', `the draft ${path} already exists; edit it, or delete it to draft it again from the record.`, NOTHING_WRITTEN);
+  const current = readRecord(repo, recordPath(kind, id)), tip = branchTip(repo, RECORDS_BRANCH).tip;
+  const text = draftText(ctx, kind, id, current);
+  if (kind === 'item' && current !== null) {
+    const view = projectItems(repo, defaultOrHead(repo), {except: t.name});
+    if (view.delivered.includes(id)) throw refuse('item-not-open', 'stop', `the item ${id} was delivered; a delivered item is not drafted again (draft a new item for more).`, NOTHING_WRITTEN);
+    if (id in view.inProgress) throw refuse('item-not-open', 'stop', `the item ${id} is in progress in the plan ${view.inProgress[id]}; it is drafted there, or once that plan is withdrawn.`, NOTHING_WRITTEN);
+  }
+  writeFileSync(path, text);
+  started.drafts = {...(started.drafts ?? {}), [file]: {path, sha1: sha1(text), tip}};
+  writeFileSync(join(dir, '.start.json'), JSON.stringify(started, null, 2) + '\n');
+  return {output: `draft: ${path}\n${current === null ? `from the template: a new ${kind === 'item' ? 'item' : 'capability purpose'}` : `from the record on ${RECORDS_BRANCH}: ${recordPath(kind, id)}`}\n`, path};
+}
+// The text a draft starts from: the record as it stands (an item's header made ready for a new route), else the template.
+export function draftText(ctx, kind, id, current) {
+  const {repo, kitRoot, env} = ctx;
+  if (kind === 'purpose') return current ?? `# Capability: ${id}\n\n${templateOf(kitRoot, 'capability', 'purpose')}\n`;
+  if (current !== null) {
+    const it = readItem(current);
+    if (!it || it.status !== 'wanted') throw refuse('item-not-open', 'stop', `the item ${id} is ${it ? it.status || 'without a status' : 'not readable'}; only a wanted item is drafted again.`, NOTHING_WRITTEN);
+    let raw = current;
+    for (const [k, v] of [['action', 'planning'], ['route', 'pending'], ['date', today()], ['session', sessionOf(env)], ['authority', '']]) raw = setHeader(raw, k, v);
+    return raw;
+  }
+  return newEntry(kitRoot, 'items', 'item', {action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: fullRef(repo, defaultOrHead(repo)), status: 'wanted'});
+}
+
+// The fields a capability's Purpose holds (records/capability.md), each "- **<field>:** <text>".
+const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
+const purposeField = (text, f) => {
+  const m = new RegExp(`^- \\*\\*${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\*\\*(.*(?:\\n(?!- \\*\\*|#|\\n).*)*)`, 'm').exec(text);
+  return m ? m[1].trim() : '';
+};
+const staleRecord = (repo, tip, id, ref) => {
+  const rec = tip ? readItem(readAt(repo, tip, itemFile(id))) : null;
+  return !!rec && rec.status === 'wanted' && staleOf(repo, rec, ref).length > 0;
+};
+// ---- what a planning route (and open) checks of the item and purpose drafts
+// o: {t, dir, started, route, ownerRoute, collect, earlier, tail}. Returns {purposes, items, overlay, view}.
+export function checkIntentDrafts(ctx, o) {
+  const {repo, kitRoot} = ctx, {t, dir, started, route, tail = NOTHING_COMMITTED} = o, ref = defaultOrHead(repo);
+  const touched = [];
+  for (const [file, d] of Object.entries(started.drafts ?? {})) {
+    const m = DRAFT_FILE.exec(file);
+    if (!m) continue;
+    let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* removed: not collected */ }
+    const tip = d.tip ?? started.recordsTip ?? null;
+    // An untouched draft is not collected, unless it is an item whose record is stale: the owner may approve it again as
+    // written, against the requirements as they are now (only on the owner's route).
+    if (text === null || (sha1(text) === d.sha1 && !(o.ownerRoute && m[1] === 'item' && staleRecord(repo, tip, m[2], ref)))) continue;
+    // was: the record as it was when the draft was made; the commit is refused if the records branch holds anything else then.
+    touched.push({file, kind: m[1], id: m[2], text, path: join(dir, file), tip, was: tip ? readAt(repo, tip, recordPath(m[1], m[2])) : null});
+  }
+  if (touched.length && !o.ownerRoute)
+    throw refuse('needs-owner-route', 'retry-safe', `${touched.map(x => x.file).join(', ')} ${touched.length > 1 ? 'record' : 'records'} what the owner wants, and the route ${route} is not one the owner decides; take the owner's route, or put the draft back.`, tail);
+  const out = {purposes: [], items: [], overlay: {}, view: null};
+  if (!o.collect) return out;
+  const purposes = touched.filter(x => x.kind === 'purpose'), items = touched.filter(x => x.kind === 'item');
+  const capHolders = templatePlaceholders(kitRoot, 'capability'), itemHolders = templatePlaceholders(kitRoot, 'items');
+  for (const p of purposes) {
+    if (!p.text.startsWith(`# Capability: ${p.id}\n`)) throw refuse('draft-invalid', 'retry-safe', `${p.file}: it must begin "# Capability: ${p.id}", the capability it is the purpose of.`, tail);
+    const ph = placeholderIn(p.text, capHolders);
+    if (ph) throw refuse('draft-invalid', 'retry-safe', `${p.file}: a placeholder is still in the text: ${ph}; replace it with what it asks for.`, tail);
+    const empty = PURPOSE_FIELDS.find(f => !purposeField(p.text, f));
+    if (empty) throw refuse('draft-invalid', 'retry-safe', `${p.file}: the Purpose field "${empty}" is empty; write what it asks for.`, tail);
+    out.purposes.push({...p, capability: p.id});
+  }
+  const capabilities = [...new Set([...capabilityNames(repo), ...purposes.map(p => p.id)])];
+  for (const x of items) {
+    const it = readItem(x.text);
+    if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be one entry: a header starting with an "entry:" line, a blank line, then the body.`, tail);
+    if (it.kind !== 'item' || it.record !== 'items') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its kind and record are "${it.kind}" and "${it.record}"; an item is kind item, record items.`, tail);
+    if (it.status !== 'wanted') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its status is "${it.status}"; a drafted item is wanted (an item is dropped with govkit item drop).`, tail);
+    if (!it.summary) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its summary is empty; write the outcome in one line.`, tail);
+    if (it.authority !== '') throw refuse('authority-set', 'retry-safe', `${x.file}: the "authority" line is filled in; leave authority empty: the command writes it.`, tail);
+    if (it.route !== 'pending' && it.route !== route) throw refuse('entry-elsewhere', 'retry-safe', `${x.file}: its "route" is "${it.route}" but this call takes "${route}".`, tail);
+    const ready = parseLedger(commitText(x.text, {route, owner: 'checked', base: 'checked', session: 'checked'})).entries[0], bad = validateEntry(kitRoot, ready);
+    if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${x.file}: ${bad[0]}.`, tail);
+    const problems = checkItem(it.parsed, {id: x.id, requirementsOf: c => requirementsAt(repo, ref, c), capabilities, placeholders: itemHolders});
+    if (problems.length) throw refuse('items-invalid', 'retry-safe', `${problems.slice(0, 8).join('; ')}${problems.length > 8 ? ` (+${problems.length - 8} more)` : ''}; fix ${x.file}.`, tail);
+    out.items.push({...x, item: it});
+    out.overlay[x.id] = it;
+  }
+  const view = projectItems(repo, ref, {overlay: out.overlay, except: t.name});
+  for (const x of out.items) {
+    const why = view.delivered.includes(x.id) ? 'it was delivered' : x.id in view.inProgress ? `it is in progress in the plan ${view.inProgress[x.id]}`
+      : (() => { const rec = readItem(readRecord(repo, itemFile(x.id))); return rec && rec.status !== 'wanted' ? `it is ${rec.status}` : null; })();
+    if (why) throw refuse('item-not-open', 'stop', `the item ${x.id} cannot be changed here: ${why}.`, tail);
+  }
+  const deps = checkItems(view.wanted, view.delivered);
+  if (deps.length) throw refuse('items-invalid', 'retry-safe', `${deps.join('; ')}.`, tail);
+  if (!o.earlier) for (const x of touched) {
+    const path = recordPath(x.kind, x.id);
+    if (x.was !== readRecord(repo, path)) throw changedSince(x, t, tail);
+  }
+  out.view = view;
+  return out;
+}
+// The refusal for a record that another session changed after the draft was made.
+export const changedSince = (x, t, tail = NOTHING_COMMITTED) => refuse('changed', 'retry-safe', `${recordPath(x.kind, x.id)} changed on the records branch since ${x.file} was drafted; move the draft aside, run govkit draft ${t.name} ${x.kind} ${x.id} again, and redo the edit on the new text.`, tail);
+// An item draft as it is committed: entry 1, the route, today, the owner's words, the default ref's short id.
+export function commitText(text, {route, owner, base, session}) {
+  let raw = String(text).replace(/^entry:[^\n]*/, 'entry: 1');
+  for (const [k, v] of [['route', route], ['date', today()], ['authority', owner], ['base', base], ['session', session]]) raw = setHeader(raw, k, v);
+  return raw.endsWith('\n') ? raw : raw + '\n';
+}
+
+// ---- govkit items, item show, item drop
+const ids = repo => listRecords(repo, 'items').map(p => /^items\/([^/]+)\.md$/.exec(p)?.[1]).filter(i => i && NAME.test(i)).sort();
+export function items(ctx, opts = {}) {
+  const {repo} = ctx, capability = opts.capability === undefined ? null : collapse(opts.capability);
+  if (capability !== null && !NAME.test(capability)) throw refuse('bad-name', 'retry-safe', `"${capability}" is not a valid capability name.`, NOTHING_WRITTEN);
+  const view = projectItems(repo, defaultOrHead(repo)), lines = itemLines(view, {capability, ready: !!opts.ready, all: !!opts.all});
+  return {output: (lines.length ? lines : ['none']).join('\n') + '\n', view};
+}
+function itemText(repo, id) {
+  const raw = typeof id === 'string' && NAME.test(id) ? readRecord(repo, itemFile(id)) : null;
+  if (raw === null) { const all = ids(repo); throw refuse('no-such-item', 'retry-safe', `there is no item "${id}" on the records branch; the items are ${all.join(', ') || 'none'}${didYouMean(String(id), all)}.`, NOTHING_WRITTEN); }
+  return raw;
+}
+export function itemShow(ctx, {id}) {
+  // The record, its base shown short.
+  const raw = itemText(ctx.repo, id).replace(/^base: ([0-9a-f]{40})$/m, (l, b) => `base: ${shortRef(ctx.repo, b)}`);
+  return {output: raw.endsWith('\n') ? raw : raw + '\n'};
+}
+export function itemDrop(ctx, {id, owner}) {
+  const {repo} = ctx, raw = itemText(repo, id), it = readItem(raw);
+  if (!it || it.status !== 'wanted') throw refuse('item-not-open', 'stop', `the item ${id} is ${it ? it.status || 'without a status' : 'not readable'}; only a wanted item is dropped.`, NOTHING_COMMITTED);
+  const view = projectItems(repo, defaultOrHead(repo));
+  if (view.delivered.includes(id)) throw refuse('item-not-open', 'stop', `the item ${id} was delivered; a delivered item is not dropped.`, NOTHING_COMMITTED);
+  if (id in view.inProgress) throw refuse('item-not-open', 'stop', `the item ${id} is in progress in the plan ${view.inProgress[id]}; withdraw that plan first.`, NOTHING_COMMITTED);
+  const needed = Object.keys(view.wanted).filter(x => x !== id && (view.wanted[x].dependsOn ?? []).includes(id));
+  if (needed.length) throw refuse('item-needed', 'stop', `the wanted ${needed.length > 1 ? 'items' : 'item'} ${needed.join(', ')} ${needed.length > 1 ? 'depend' : 'depends'} on ${id}; change or drop ${needed.length > 1 ? 'them' : 'it'} first.`, NOTHING_COMMITTED);
+  const words = collapse(owner);
+  if (!words) throw refuse('needs-owner', 'owner-action', 'dropping an item is decided by the owner; ask them, then pass their words: --owner "<their words>".', NOTHING_COMMITTED);
+  const content = setHeader(setHeader(raw, 'status', 'dropped'), 'note', `dropped: ${words}`);
+  try {
+    const done = commitRecords({repo, files: [{path: itemFile(id), content: content.endsWith('\n') ? content : content + '\n'}], message: `item: ${id} dropped`, afterCheck: ctx.afterCheck, expect: {[itemFile(id)]: raw}});
+    return {output: `item: ${id} · dropped\ncommit: ${shortOf(repo, done.commit)} on ${RECORDS_BRANCH}: ${itemFile(id)}\n`};
+  } catch (e) {
+    if (e instanceof ConflictError) throw refuse('changed', 'retry-safe', `${itemFile(id)} changed on the records branch while it was being dropped; read it again (govkit item show ${id}) and ask the owner again if it still is to be dropped.`, NOTHING_COMMITTED);
+    throw e;
+  }
+}

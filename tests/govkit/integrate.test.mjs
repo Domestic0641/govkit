@@ -26,16 +26,20 @@ function setup({kit, conflict = false, plan = 'p1'} = {}) {
   return {top, repo, wt, tip, base, plan};
 }
 const scratchCount = repo => g(repo, 'worktree', 'list', '--porcelain').split('\n').filter(l => l.startsWith('worktree ')).filter(l => l.includes('kit-merge-')).length;
-const writeDelivered = ({dir}) => { write(dir, 'capabilities/demo.md', '# Delivered: demo\n\n- [D1] It works (plan `p1`)\n'); return {delivered: {added: [{n: 1, text: 'It works'}]}}; };
+// The change callback: writes a requirements file in the scratch tree and returns what it delivered. It records what it was given.
+let given = null;
+const writeDelivered = a => { given = a; write(a.dir, 'capabilities/demo.md', '# demo\n\n### R1 · It works\nIt works.\n\n(plan `p1`)\n'); return {delivered: {changes: [{capability: 'demo', added: [{n: 1, name: 'It works'}]}], items: ['alpha']}}; };
 const MSG = 'Complete p1\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p1\n';
-const build = (s, extra = {}) => buildMerge({repo: s.repo, plan: s.plan, capability: 'demo', message: MSG, change: writeDelivered, tmp: s.top, ...extra});
+const build = (s, extra = {}) => buildMerge({repo: s.repo, plan: s.plan, message: MSG, change: writeDelivered, tmp: s.top, ...extra});
 
-test('policyOf: each word, none, and a line outside the heading', () => {
-  for (const w of ['manual', 'balanced', 'always']) assert.equal(policyOf(`# A\n\n## Repository publication policy\n\nText.\nPolicy: ${w}\n`), w);
-  assert.equal(policyOf(null), 'manual');
-  assert.equal(policyOf('# A\n\n## Repository publication policy\n\nNo line.\n'), 'manual');
-  assert.equal(policyOf('# A\n\nPolicy: always\n\n## Repository publication policy\n\nText.\n\n## Next\n\nPolicy: balanced\n'), 'manual');
-  assert.equal(policyOf('## Repository publication policy\nPolicy: sometimes\n'), 'manual');
+test('policyOf: each word in govkit.yaml, none, a malformed file, and an AGENTS.md line that no longer counts', () => {
+  const s = setup();
+  assert.equal(policyOf(s.repo, 'main'), 'manual');
+  commit(s.repo, {'AGENTS.md': '# A\n\n## Repository publication policy\n\nPolicy: always\n'}, 'agents');
+  assert.equal(policyOf(s.repo, 'main'), 'manual');
+  for (const w of ['manual', 'balanced', 'always']) { commit(s.repo, {'govkit.yaml': `publication: ${w}\n`}, w); assert.equal(policyOf(s.repo, 'main'), w); }
+  commit(s.repo, {'govkit.yaml': 'publication: sometimes\n'}, 'bad');
+  assert.throws(() => policyOf(s.repo, 'main'), /publication is "sometimes"/);
 });
 
 test('projectCheck: none, good, malformed', () => {
@@ -56,10 +60,11 @@ test('buildMerge: a clean merge leaves the default branch where it was', () => {
   const r = build(s);
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.equal(r.base, s.base); assert.equal(r.tip, s.tip); assert.equal(r.check, 'none');
-  assert.deepEqual(r.delivered.added, [{n: 1, text: 'It works'}]);
+  assert.deepEqual(r.delivered, {changes: [{capability: 'demo', added: [{n: 1, name: 'It works'}]}], items: ['alpha']});
+  assert.deepEqual([given.plan, given.base, given.tip], ['p1', s.base, s.tip]);
   assert.equal(g(s.repo, 'rev-list', '--parents', '-n', '1', r.merge), `${r.merge} ${s.base} ${s.tip}`);
   assert.equal(g(s.repo, 'log', '-1', '--format=%B', r.merge), MSG.trim());
-  assert.match(g(s.repo, 'show', `${r.merge}:capabilities/demo.md`), /\[D1\] It works/);
+  assert.match(g(s.repo, 'show', `${r.merge}:capabilities/demo.md`), /### R1 · It works/);
   assert.equal(g(s.repo, 'show', `${r.merge}:b.txt`), 'b');
   assert.equal(g(s.repo, 'rev-parse', `${r.merge}^{tree}`), r.tree);
   assert.equal(g(s.repo, 'rev-parse', 'main'), s.base);
@@ -76,8 +81,8 @@ test('buildMerge: a conflict is merge-conflict, nothing left behind', () => {
 
 test('buildMerge: change throws → change-failed', () => {
   const s = setup();
-  const r = build(s, {change: () => { throw new Error('D3 is not a Delivered line'); }});
-  assert.deepEqual(r, {ok: false, code: 'change-failed', detail: 'D3 is not a Delivered line'});
+  const r = build(s, {change: () => { throw new Error('R3 is not a requirement of demo'); }});
+  assert.deepEqual(r, {ok: false, code: 'change-failed', detail: 'R3 is not a requirement of demo'});
   assert.equal(scratchCount(s.repo), 0);
 });
 

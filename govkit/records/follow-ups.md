@@ -14,7 +14,8 @@ status: <offered | open | dropped | taken>
 note: <dropped: the owner's words. taken: the wanted item that took it.>
 
 ## Why it matters
-How this bears on the target's purpose, wanted items or plan.
+How this bears on the target's purpose or requirements, a wanted item or a
+plan.
 
 ## What was seen
 What happened, with links to the commit, file or entry that shows it. No

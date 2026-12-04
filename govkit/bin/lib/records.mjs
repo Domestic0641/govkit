@@ -85,7 +85,7 @@ export function newEntry(kitRoot, record, kind, header = {}) {
   return lines.join('\n') + '\n\n' + (first < 0 ? '' : t.slice(first).join('\n')) + '\n';
 }
 
-// Why an entry is not complete: an array of plain messages, empty when it is.
+// Why an entry is not complete: an array of plain messages, empty when it is. An item's body is not checked here.
 export function validateEntry(kitRoot, entry) {
   const out = [], L = label(entry), keys = entry.header.map(h => h.key), value = k => (get(entry, k) ?? '').trim();
   let def = null;
@@ -102,6 +102,8 @@ export function validateEntry(kitRoot, entry) {
     if (def.enums[h.key] && v !== '' && !def.enums[h.key].includes(v)) out.push(`${L}: "${h.key}" is "${v}"; it must be one of ${def.enums[h.key].join(' | ')}`);
     if (/<[^<>]+>/.test(v)) out.push(`${L}: "${h.key}" still holds a placeholder: ${v}`);
   }
+  // An item's body has a `## Capability: <name>` section for each capability it touches: checkItem (plan.mjs) checks it.
+  if (def.record === 'items') return out;
   const heads = [], text = {};
   let cur = null;
   for (const l of entry.body.split('\n')) {

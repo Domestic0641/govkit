@@ -16,11 +16,12 @@ const withEdit = (file, from, to) => { const dir = mkdtempSync(join(tmpdir(), 'k
 
 test('the kit loads whole and passes the schema checks', () => {
   const doc = load(kit);
-  assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'purpose', 'worker']);
+  assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'worker']);
   const planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 11);
+  assert.equal(planning.steps.length, 15);
   assert.deepEqual(planning.steps.at(-1).produces, [{id: 'plan', entry: 'tasks'}]);
   assert.equal(planning.routes.find(r => r.name === 'withdrawn').kind, 'end');
+  assert.equal(planning.routes.find(r => r.name === 'intent approved').kind, 'end');
   assert.ok(doc.rules.find(r => r.id === 'findings').fields.Statement.includes('Two rounds, then the owner'));
   assert.equal(doc.rules.find(r => r.id === 'always').fields.Applies, 'always');
   assert.deepEqual(doc.information.find(r => r.id === 'plan-ledger').entries.map(e => e.name), ['approval', 'plan-review', 'evidence', 'delivery-review', 'completion']);
@@ -33,7 +34,7 @@ test('a card that cites a rule the kit does not have is reported', () => {
 });
 
 test('a step that produces an entry no record has is reported', () => {
-  const out = withEdit('cards/completion.md', 'Produces: `capability` › delivered', 'Produces: `capability` › shipped');
+  const out = withEdit('cards/completion.md', 'Produces: `capability` › requirements', 'Produces: `capability` › shipped');
   assert.ok(out.some(m => m.includes('shipped')), out.join('\n'));
 });
 

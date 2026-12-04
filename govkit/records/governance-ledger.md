@@ -1,0 +1,65 @@
+# Governance ledger
+
+One ledger for the project, on the records branch (`ledger.md`). It holds
+every approval of what is wanted: the capability purposes and the wanted
+items an intent conversation wrote, and what the owner chose to do next.
+Every entry begins with the header in `header.md`, which the command writes.
+An entry is added and never edited.
+
+## Entry kind: approval
+
+```
+<header, as `header.md`; leave `authority` empty: the command writes the
+owner's words there from the route>
+concerns: <the capabilities and items this approval covers, by name and id>
+
+## Approved
+Each purpose and each item approved, by name or id, new or changed. The text
+approved is the text of those files at this commit; it is not repeated here.
+
+## How it was worked out
+The request in the owner's words, and the points the conversation settled:
+what was proposed and changed, and what the owner ruled out.
+
+## Research relied on
+Each research entry the intent rests on, by number, with the one thing in
+it that shaped the intent or ruled something out. Or "none needed", with
+the reason.
+
+## Capabilities and overlaps
+Why each requirement belongs to the capability it is in. Each overlap with
+another item or an open plan: taken in, kept apart (name the boundary), or
+sent on as a follow-up. Or "none found".
+
+## Why these items
+Why each item is needed, and why no two can be one.
+
+## What comes next
+What each item depends on, or that nothing depends on anything. What the
+owner said matters most. The item or items to work on next, and why.
+
+## Follow-ups read
+Each open follow-up read: taken up (by which item), left or not applicable.
+Or "none open".
+```
+
+## Entry kind: review
+
+```
+<header, as `header.md`>
+reviewer: <independent> · <model>
+concerns: <the capabilities and items reviewed>
+
+## What was reviewed
+The purposes and items, the research they cite and the approval entry.
+
+## Research sufficient
+Is there enough research and evidence to support this intent?
+
+## Sound and minimal
+Does it serve the owner's request? Could fewer items deliver it? Is each
+requirement in the right capability, and are its scenarios complete?
+
+## Findings
+Lines in the form the findings rule gives, or "none".
+```

@@ -1,3 +1,1 @@
-check:
-  command: ["sh", "-c", "node --test tests/govkit/*.test.mjs"]
-  timeout: 600
+publication: manual

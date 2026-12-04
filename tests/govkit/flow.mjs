@@ -1,0 +1,84 @@
+// Shared by the completion, hand-over and follow-up tests: a plan carried from its items to the point where completion is next.
+// Builds on fixtures.mjs; every call runs without a launcher unless a test passes one.
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {git, ctx, intentDir, fill, PLAN} from './fixtures.mjs';
+
+export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
+export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
+
+// An item body from blocks: {capability: ['### add · …\n…', …]}, depending on `deps`.
+export function body(blocks, deps = []) {
+  return `## Outcome
+It works.
+
+## Leaves out
+Sync.
+
+## Depends on
+${deps.length ? deps.map(d => `- \`${d}\`: it builds on it`).join('\n') : 'none'}
+
+${Object.entries(blocks).map(([c, list]) => `## Capability: ${c}\n\n${list.join('\n\n')}`).join('\n\n')}
+
+## Follow-ups taken up
+none
+`;
+}
+export const add = (name, scenario = `When ${name.toLowerCase()} is tried, then it works.`) => `### add · ${name}\n${name} holds.\n\n- ${scenario}`;
+export const change = (n, name, scenario = `When ${name.toLowerCase()} is tried again, then it still works.`) => `### change R${n} · ${name}\n${name} holds, now better.\n\n- ${scenario}`;
+export const remove = (n, name) => `### remove R${n} · ${name}\nBecause it is no longer wanted.`;
+
+// A plan for `items` with one Measured-by line for each scenario ([id, requirement name, scenario number]).
+export function planFor(name, items, measured, {independent = 'no', research = 'none needed, because nothing is unknown.'} = {}) {
+  return PLAN(name, items)
+    .replace(/- \*\*Measured by:\*\*\n(  - .*\n)+/, `- **Measured by:**\n${measured.map(([id, req, n = 1]) => `  - ${id} · ${req} · ${n}: a test shows it`).join('\n')}\n`)
+    .replace('- **Independent review:** no', `- **Independent review:** ${independent}`)
+    .replace('- **Research relied on:** none needed, because nothing is unknown.', `- **Research relied on:** ${research}`)
+    .replace('- **Realizes:** Notes can be searched', '- **Realizes:** Shown to the owner');
+}
+
+// Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
+export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
+  start(ctx(repo), {action: 'planning', name});
+  const wt = open(ctx(repo), {name, items: items.join(',')}).worktree;
+  writeFileSync(join(wt, 'plans', name, 'plan.md'), plan);
+  fill(join(draftsIn(wt, name), 'plan-ledger.approval.md'));
+  route(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
+  return wt;
+}
+export function passPlanReview(wt, name = 'p1') {
+  start(ctx(wt), {action: 'plan-review', name});
+  fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});
+  return route(ctx(wt), {action: 'plan-review', name, route: 'passed'});
+}
+export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}) {
+  start(ctx(wt), {action: 'execute', name});
+  for (const [p, t] of Object.entries(files)) writeFileSync(join(wt, p), t);
+  fill(join(draftsIn(wt, name), 'plan-ledger.evidence.md'), {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'}});
+  return route(ctx(wt), {action: 'execute', name, route: 'delivered'});
+}
+export function passDeliveryReview(wt, name = 'p1') {
+  start(ctx(wt), {action: 'delivery-review', name});
+  fill(join(draftsIn(wt, name), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
+  return route(ctx(wt), {action: 'delivery-review', name, route: 'passed'});
+}
+// From open to completion next. `beforeReview(wt)` runs on the branch before the delivery review (to add work to it).
+export function toCompletion(repo, o = {}) {
+  const name = o.name ?? 'p1', wt = openAndPlan(repo, o);
+  passPlanReview(wt, name);
+  execute(wt, name, o.files);
+  o.beforeReview?.(wt);
+  passDeliveryReview(wt, name);
+  return wt;
+}
+// start completion and fill its draft as accepted.
+export function readyCompletion(wt, name = 'p1', c = ctx(wt)) {
+  const out = start(c, {action: 'completion', name}).output;
+  fill(join(draftsIn(wt, name), 'plan-ledger.completion.md'), {extra: {outcome: 'accepted', summary: 'COMPLETION-MARK'}});
+  return out;
+}
+export const OWNER = 'Yes, I accept it as it is';
+export const accept = (dir, name = 'p1', extra = {}) => route({...ctx(dir), ...extra}, {action: 'completion', name, route: 'accepted', owner: OWNER});
+export const tipOf = (repo, b) => git(repo, 'rev-parse', '--verify', '-q', b).trim();
+export {intentDir};

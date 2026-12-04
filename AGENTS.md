@@ -60,9 +60,11 @@ status` shows where things stand. Where a card or a message says `govkit
   `node govkit/bin/govkit.mjs`.
 - Run every `bin/govkit` command plainly: never pipe, cut or redirect its
   output.
-- `bin/govkit next <capability>` says which action is next. `bin/govkit
-  start <action> <capability>` prints the action's card, which says what to
-  do. An action ends with `bin/govkit route …`.
+- Every change has a name. `bin/govkit next` shows the capabilities and
+  the wanted items; `bin/govkit next <name>` says which action is next for
+  that change. `bin/govkit start <action> <name>` prints the action's card,
+  which says what to do. An action ends with `bin/govkit route …`.
+  `planning` comes first: it works out with the owner what is wanted.
 - Where a card says to ask the owner, stop, ask in the reply, and wait for
   the answer.
 - **If a merged change breaks the kit**, so that `bin/govkit` itself fails:
@@ -136,29 +138,31 @@ Loaded in every session, inside an action or not.
   is, the requirements, behaviour, architecture, policies or workflow rules
   that govern what the project does?
 - **Yes:** it goes through the actions. Start with `planning` for the
-  capability that covers it, or `purpose` when none does.
+  request; it works out with the owner what is wanted before anything is planned.
 - **Yes, but the owner says to do it directly:** the owner may choose this
   for any work, a change to a capability included. It holds for the scope
   the owner names and nothing beyond it. Quote their words in the commit
-  message. If the work makes a line of a capability's Delivered part
-  untrue, say so and offer the edit to that line under the same yes.
+  message. If the work makes one of a capability's requirements
+  untrue, say so and offer the edit to that requirement under the same yes.
 - **No:** do what the owner directed, directly. The owner may still ask for
-  a plan and its reviews; such a plan says that the Delivered part does not
-  change.
+  a plan and its reviews; such a plan says that no requirement
+  changes.
 - **No direction from the owner:** write nothing.
 - Never take "directly" from urgency, small size or "just fix it": only
   from the owner saying so. Direct work that grows past the named scope
   pauses until the owner decides.
 <!-- END GOVKIT STATIC RULES -->
 
-## Repository publication policy
+## Project settings
 
-Policy: manual
+`govkit.yaml` holds what this project sets for the kit: the publication
+policy (`manual` here), the check run before a merge, and any rules of its
+own for an action.
 
 ## What is where
 
 - `govkit/constitution.md`: what the kit must guarantee.
-- `govkit/cards/`: the six actions (purpose, planning, plan review,
+- `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
   action schema.
 - `govkit/records/`: the record templates. They name each action's

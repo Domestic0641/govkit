@@ -72,11 +72,11 @@ test('a tip that moves is rebuilt on another path and a conflict on the same pat
 const E = n => `entry: ${n}\nkind: report\nrecord: research\ndate: 2026-12-01\nsummary: s\n\n## Answer\ntext\n`;
 
 test('commitRecords refuses an edited earlier entry and accepts a new one', () => scratch(repo => {
-  const path = 'capabilities/c/research.md';
+  const path = 'plans/p1/ledger.md';
   commitRecords({repo, files: [{path, content: `# T\n\n---\n\n${E(1)}`}], message: 'first'});
   assert.equal(readRecord(repo, path).includes('text'), true);
   assert.equal(readRecord(repo, 'nope.md'), null);
-  assert.deepEqual(listRecords(repo, 'capabilities'), [path]);
+  assert.deepEqual(listRecords(repo, 'plans'), [path]);
   const tip = branchTip(repo, RECORDS_BRANCH).tip;
   assert.throws(() => commitRecords({repo, files: [{path, content: `# T\n\n---\n\n${E(1).replace('text', 'edited')}`}], message: 'bad'}), /append/);
   assert.throws(() => commitRecords({repo, files: [{path, content: null}], message: 'bad'}), /append/);
@@ -110,7 +110,7 @@ test('deleting from a branch that does not exist throws and creates nothing', ()
 }));
 
 test('commitRecords refuses a stale text that would overwrite another writer, also when the tip moves after the first check', () => scratch(repo => {
-  const path = 'capabilities/c/research.md';
+  const path = 'research.md';
   commitRecords({repo, files: [{path, content: `# T\n\n---\n\n${E(1)}`}], message: 'first'});
   const stale = `# T\n\n---\n\n${E(1)}\n---\n\n${E(2).replace('text', 'mine')}`;
   const theirs = `# T\n\n---\n\n${E(1)}\n---\n\n${E(2).replace('text', 'theirs')}`;
@@ -123,6 +123,6 @@ test('commitRecords refuses a stale text that would overwrite another writer, al
 }));
 
 test('commitRecords refuses a new ledger that does not parse', () => scratch(repo => {
-  assert.throws(() => commitRecords({repo, files: [{path: 'capabilities/c/research.md', content: '# T\n\n---\n\nnot an entry\n'}], message: 'bad'}));
+  assert.throws(() => commitRecords({repo, files: [{path: 'research.md', content: '# T\n\n---\n\nnot an entry\n'}], message: 'bad'}));
   assert.equal(branchTip(repo, RECORDS_BRANCH).tip, null);
 }));

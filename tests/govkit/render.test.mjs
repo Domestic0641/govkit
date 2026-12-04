@@ -10,15 +10,15 @@ const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 const doc = load(kit);
 
 test('every action renders and starts with the inputs slot', () => {
-  assert.equal(doc.actions.length, 7);
+  assert.equal(doc.actions.length, 6);
   for (const a of doc.actions) assert.ok(renderCard(doc, a.id, kit).startsWith('<!-- slot: inputs -->\n\n'), a.id);
 });
 
 test('the planning card holds its steps, templates, rule, default routes, and not the always rule', () => {
   const card = renderCard(doc, 'planning', kit), planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 11);
+  assert.equal(planning.steps.length, 15);
   for (const s of planning.steps) assert.ok(card.includes('`' + s.label + '`'), s.label);
-  assert.ok(card.includes('**Delivered changes:**'));
+  assert.ok(card.includes('## Template: `items` › item'));
   assert.ok(card.includes('### Tests'));
   assert.ok(card.includes('Two rounds, then the owner'));
   assert.ok(card.includes('- **blocked** → planning') && card.includes('See: `blocked-route`'));

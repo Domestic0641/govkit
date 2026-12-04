@@ -1,483 +1,409 @@
-// The action command: next, start and route, on scratch repositories.
+// The action command at the intent stage: next, start planning, draft, the planning routes before `open`, the items commands,
+// govkit.yaml, and the command line. On scratch repositories; no test starts a session.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readdirSync, mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, mkdirSync, chmodSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {readFileSync, writeFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
-import {execFileSync, spawnSync} from 'node:child_process';
-import {Refusal, next, start, route, trailersOf} from '../../govkit/bin/lib/action.mjs';
+import {spawnSync} from 'node:child_process';
+import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
+import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PURPOSE} from './fixtures.mjs';
 
-const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = join(kitRoot, 'bin', 'govkit.mjs');
-const NOLAUNCH = {...process.env, GOVKIT_LAUNCHER: 'none'};   // no test starts a session
-const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
+const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
+const take = (repo, name, o = {}) => route(ctx(repo), {action: 'planning', name: 'p1', route: name, ...o});
+const draftItem = (repo, id, body = itemBody(), name = 'p1') => { draft(ctx(repo), {name, kind: 'item', id}); writeItem(join(intentDir(repo, name), `item.${id}.md`), body); };
+const records = repo => git(repo, 'log', '--format=%s', 'records').trim().split('\n');
+const config = (repo, text) => { writeFileSync(join(repo, 'govkit.yaml'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'config'); };
 
-// Runs fn(repo) in a scratch repository on branch main with one commit; removes it afterwards, even on failure.
-function inRepo(fn) {
-  const repo = mkdtempSync(join(tmpdir(), 'kit-action-test-'));
-  try {
-    git(repo, 'init', '-q', '-b', 'main');
-    git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
-    writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
-    return fn(repo);
-  } finally { rmSync(repo, {recursive: true, force: true}); }
-}
-const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, env, kitRoot});
-const refused = (code, fn) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`) && e.exit === 1, `expected ${code}`);
-const draftDir = (repo, name, kind = 'capability') => join(repo, '.govkit', 'drafts', `${kind}-${name}`);
-
-// Fills a draft entry so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
-function fill(file, {extra = {}, open = false} = {}) {
-  const out = [], defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
-  let header = true, first = true;
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
-    if (header) {
-      if (line === '') header = false;
-      const m = /^([a-z-]+):$/.exec(line);
-      out.push(m && (m[1] !== 'authority' || extra.authority) ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
-    } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); if (open && first) out.push('- [open] a finding'); first = false; }
-    else if (line === '' || line.startsWith('<')) { /* guidance dropped */ }
-  }
-  writeFileSync(file, out.join('\n').replace(/\n*$/, '\n'));
-}
-const fillAll = (dir, files, opts) => files.forEach(f => fill(join(dir, f), opts));
-const edit = (file, from, to) => writeFileSync(file, readFileSync(file, 'utf8').replace(from, to));
-const touchCap = dir => writeFileSync(join(dir, 'capability.md'), readFileSync(join(dir, 'capability.md'), 'utf8').replace(/<[^<>]+>/g, 'filled') + '\nEdited.\n');
-const approve = (repo, owner = 'yes, as written') => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo'); touchCap(dir); fill(join(dir, 'capability-ledger.approval.md'));
-  return route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner});
-};
-// A capability with one wanted item, and a plan for it that passes the plan check.
-const CAP_ONE = `# Capability: demo
-
-## Purpose
-
-- **What it is:** a demo thing.
-
-## Wanted
-
-### Alpha
-
-- **Id:** alpha
-- **Outcome:** it works
-- **Leaves out:** nothing
-- **Done when:**
-  - \`1. it starts\`
-- **Contributes:** the purpose
-- **Depends on:** none
-`;
-const PLAN_ONE = `# Plan: p1
-
-Capability: demo · Wanted item: alpha
-
-## Meaning
-
-- **Delivered changes:** add: Alpha works.
-- **Other lines affected:** none
-- **Shown to the owner:** a table
-- **Decisions:** use A
-- **Measured by:**
-  - \`1. a test run\`
-- **Independent review:** no
-- **Budget:** one hour
-- **Leaves out:** nothing
-- **Research relied on:** none needed, because nothing is unknown
-
-## Tasks
-
-### Tests
-
-- none, because nothing
-
-### Documentation
-
-- none, because nothing
-
-### 1. Do it
-
-- **Realizes:** Delivered changes
-- **Do:** it
-- **Proof:** passes
-- **Where:** here
-`;
-// A change branch with a plan, whose last route is `planning: plan written`; for a later action, a `plan-review: passed` route
-// follows it (execute, delivery review and completion rest on a reviewed plan).
-function onPlan(repo, to = 'plan-review') {
-  git(repo, 'checkout', '-q', '-b', 'change/p1');
-  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true}); writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), PLAN_ONE);
-  git(repo, 'add', '-A');
-  const route = (action, name, next) => git(repo, 'commit', '-q', '--allow-empty', '-m', `${action}: ${name} (plan p1)\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: plan p1\nGovkit-To: ${next}\nGovkit-Session: s0`);
-  route('planning', 'plan written', to === 'plan-review' ? to : 'plan-review');
-  if (to !== 'plan-review') route('plan-review', 'passed', to);
-}
-
-test('next: purpose for a new capability, planning after purpose is approved', () => inRepo(repo => {
-  assert.match(next(ctx(repo), {capability: 'demo'}).output, /^next: purpose for capability demo\n/);
-  approve(repo);
-  const out = next(ctx(repo), {capability: 'demo'}).output;
-  assert.match(out, /^next: planning for capability demo\n/);
-  assert.match(out, /last route: purpose: approved/);
+// ---- next
+test('next: with no name the project view and how to start; with a name, planning until a change is open', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'Notes are tidy'}}});
+  const all = next(ctx(repo), {});
+  assert.equal(all.output, '- alpha: outcome of alpha — ready · touches notes · depends on nothing\n- beta: outcome of beta — waiting on alpha · touches notes · depends on alpha\nnext: planning (govkit start planning <a name> --request "<what the owner asks>")\n');
+  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno route has been committed for plan p1, and no change is open for it\.\n$/);
+  approveIntent(repo, {items: {gamma: {add: 'Notes have tags'}}});
+  assert.match(next(ctx(repo), {name: 'p1'}).output, /^next: planning for plan p1\nno change is open for plan p1; the last route was planning: intent approved, on the records branch\.\n$/);
+  refused('bad-name', () => next(ctx(repo), {name: 'Bad'}), 'retry-safe');
 }));
 
-test('start purpose writes the drafts, hides .govkit/ and prints inputs, card and draft paths; a restart keeps edits, --fresh replaces', () => inRepo(repo => {
-  const r = start(ctx(repo), {action: 'purpose', capability: 'demo', request: 'A place for $& demo notes'});
+// ---- start
+test('start planning at the intent stage: the three drafts in the primary checkout, .govkit/ hidden, the inputs, the hint', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const r = plan(repo, {request: 'I want search'}), dir = intentDir(repo);
+  assert.equal(r.dir, dir);
+  assert.deepEqual(r.drafts.map(p => p.slice(dir.length + 1)).sort(), ['governance-ledger.approval.md', 'research.question.md', 'research.report.md']);
+  const s = JSON.parse(read(join(dir, '.start.json')));
+  assert.equal(s.target, 'plan p1'); assert.equal(s.stage, 'intent'); assert.equal(s.action, 'planning');
+  assert.match(read(join(repo, '.git', 'info', 'exclude')), /^\.govkit\/$/m);
   assert.equal(git(repo, 'status', '--porcelain'), '');
-  assert.match(readFileSync(join(repo, '.git', 'info', 'exclude'), 'utf8'), /^\.govkit\/$/m);
-  const dir = draftDir(repo, 'demo');
-  for (const f of ['capability.md', 'capability-ledger.approval.md', 'research.question.md', 'research.report.md', '.start.json']) assert.ok(existsSync(join(dir, f)), f);
-  assert.match(readFileSync(join(dir, 'capability.md'), 'utf8'), /^# Capability: demo\n[\s\S]*## Purpose/);
-  assert.doesNotMatch(readFileSync(join(dir, 'capability.md'), 'utf8'), /## Delivered/);
-  assert.match(r.output, /# Inputs[\s\S]*## The owner's request\n\nA place for \$& demo notes\n/);
-  assert.match(r.output, /# Procedure/);
-  assert.doesNotMatch(r.output, /<!-- slot: inputs -->/);
-  assert.match(r.output, new RegExp(`${dir.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/capability.md\n`));
-  assert.match(r.output, /Fill each draft\. Nothing is committed until the route\.\n(\nBefore you ask the owner, check the drafts: .* --check\n)?$/);
-  const f = join(dir, 'capability.md');
-  writeFileSync(f, 'my edit\n');
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  assert.equal(readFileSync(f, 'utf8'), 'my edit\n');
-  start(ctx(repo), {action: 'purpose', capability: 'demo', fresh: true});
-  assert.match(readFileSync(f, 'utf8'), /^# Capability: demo/);
+  const o = r.output;
+  assert.match(o, /- Target: plan p1\n- Stage: intent \(no change is open yet\)/);
+  assert.match(o, /## The owner's request\n\nI want search\n/);
+  assert.match(o, /## Capabilities\n\n- notes: keeps notes\.\n  - R1 · Notes survive a restart\n/);
+  assert.match(o, /## Wanted items\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n/);
+  assert.match(o, /## Open follow-ups\n\nnone\n/);
+  assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
+  assert.match(o, /## Open plans\n\nnone\n/);
+  assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\nThe drafts folder: .*plan-p1\n/);
+  assert.ok(!/## Project rules for this action/.test(o), 'no rules block without govkit.yaml');
+  assert.ok(!/## The plan as it stands/.test(o), 'no re-entry blocks at the intent stage');
+  assert.match(o, /Before you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
 }));
 
-
-test('route purpose approved: needs the owner, refuses an unfilled draft, then commits to the records branch only', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo'), head = git(repo, 'rev-parse', 'HEAD');
-  touchCap(dir); fill(join(dir, 'capability-ledger.approval.md'));
-  refused('needs-owner', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved'}));
-  edit(join(dir, 'capability-ledger.approval.md'), /summary: .*/, 'summary:');
-  refused('draft-invalid', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes, as written'}));
-  fill(join(dir, 'capability-ledger.approval.md'));
-  const r = route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes, as written'});
-  assert.match(r.output, /^commit: [0-9a-f]+ on records: capabilities\/demo\/capability\.md, capabilities\/demo\/ledger\.md\nnext: planning for capability demo\nRun: govkit start planning demo\n$/);
-  const ledger = readRecord(repo, 'capabilities/demo/ledger.md');
-  assert.match(ledger, /^entry: 1\n[\s\S]*^route: approved$[\s\S]*^authority: yes, as written$/m);
-  assert.match(readRecord(repo, 'capabilities/demo/capability.md'), /Edited\./);
-  assert.equal(git(repo, 'rev-parse', 'HEAD'), head);
-  assert.equal(git(repo, 'status', '--porcelain'), '');
-  const t = trailersOf(repo, 'refs/heads/records', 'capability demo');
-  assert.deepEqual({...t, commit: 0}, {commit: 0, action: 'purpose', route: 'approved', target: 'capability demo', to: 'planning', session: 's1'});
-  assert.match(git(repo, 'log', '-1', '--format=%B', 'records'), /^purpose: approved \(capability demo\)\n\nGovkit-Action: purpose\nGovkit-Route: approved\nGovkit-Target: capability demo\nGovkit-To: planning\nGovkit-Session: s1\n/);
-  assert.ok(!existsSync(dir));
+test('start: a restart keeps the drafts and the item drafts; --fresh replaces them', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  const dir = intentDir(repo), q = join(dir, 'research.question.md');
+  edit(q, 'summary:', 'summary: kept');
+  draftItem(repo, 'alpha');
+  plan(repo);
+  assert.match(read(q), /^summary: kept$/m);
+  assert.ok(existsSync(join(dir, 'item.alpha.md')));
+  assert.ok(JSON.parse(read(join(dir, '.start.json'))).drafts['item.alpha.md']);
+  plan(repo, {fresh: true});
+  assert.match(read(q), /^summary:$/m);
+  assert.ok(!existsSync(join(dir, 'item.alpha.md')));
 }));
 
-test('a second purpose run appends entry 2 and leaves entry 1 as it was', () => inRepo(repo => {
-  approve(repo);
-  const one = readRecord(repo, 'capabilities/demo/ledger.md');
-  approve(repo, 'yes again');
-  const two = readRecord(repo, 'capabilities/demo/ledger.md');
-  assert.ok(two.startsWith(one));
-  assert.match(two.slice(one.length), /^\n---\n\nentry: 2\n/);
-  assert.match(two, /^authority: yes again$/m);
+test('start refuses what is not allowed, each before any write', () => inRepo(repo => {
+  seed(repo);
+  refused('bad-name', () => start(ctx(repo), {action: 'planning', name: 'Bad Name'}), 'retry-safe');
+  refused('worker-only', () => start(ctx(repo), {action: 'worker', name: 'p1'}), 'stop');
+  assert.throws(() => start(ctx(repo), {action: 'purpose', name: 'p1'}), e => e instanceof Refusal && /^no-such-action \(retry-safe\): "purpose" is not an action/.test(e.message));
+  assert.throws(() => start(ctx(repo), {action: 'plan-review', name: 'p1'}), e => e instanceof Refusal && /^not-open \(stop\): plan-review runs on an open change.*govkit open p1 --items <id>\. Nothing was written\.$/.test(e.message));
+  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true}); writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), '# Plan: p1\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'an old plan');
+  refused('plan-exists', () => plan(repo), 'stop');
+  git(repo, 'checkout', '-q', '-b', 'change/other');
+  assert.throws(() => start(ctx(repo), {action: 'planning', name: 'p2'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): plan p2 has no change open, so its calls run in the primary checkout, and this checkout is on change\/other\./.test(e.message));
+  assert.ok(!existsSync(join(repo, '.govkit')));
 }));
 
-test('route withdrawn with untouched drafts commits nothing', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const r = route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'withdrawn', owner: 'no'});
-  assert.match(r.output, /^commit: none\nnext: withdrawn for capability demo\n$/);
-  assert.equal(readRecord(repo, 'capabilities/demo/ledger.md'), null);
-  assert.ok(!existsSync(draftDir(repo, 'demo')));
+// ---- draft
+test('draft: a new item and a new purpose come from the templates; an existing one from its record', () => inRepo(repo => {
+  const base = seed(repo, {items: {alpha: {}}});
+  plan(repo);
+  const dir = intentDir(repo);
+  assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
+  const beta = read(join(dir, 'item.beta.md'));
+  assert.match(beta, /^entry: \?\nkind: item\nrecord: items\naction: planning\nroute: pending\n[\s\S]*^authority:$\n^base: [0-9a-f]+$\n^summary:$\n^status: wanted$\n^note:$\n\n## Outcome\n/m);
+  assert.match(draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}).output, /from the template: a new capability purpose\n$/);
+  assert.match(read(join(dir, 'purpose.tags.md')), /^# Capability: tags\n\n## Purpose\n[\s\S]*- \*\*What it is:\*\* <one or two sentences>/);
+  assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output, /from the record on records: items\/alpha\.md\n$/);
+  const alpha = read(join(dir, 'item.alpha.md'));
+  assert.match(alpha, /^route: pending$/m); assert.match(alpha, /^authority:$/m); assert.match(alpha, new RegExp(`^base: ${base}$`, 'm'));
+  assert.equal(alpha.slice(alpha.indexOf('\n\n')), itemRecord('alpha').slice(itemRecord('alpha').indexOf('\n\n')), 'the body is the record\'s');
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
+  assert.equal(read(join(dir, 'purpose.notes.md')), PURPOSE('notes'));
+  const s = JSON.parse(read(join(dir, '.start.json')));
+  for (const f of ['item.alpha.md', 'item.beta.md', 'purpose.notes.md', 'purpose.tags.md']) assert.ok(s.drafts[f]?.sha1 && s.drafts[f].tip, f);
 }));
 
-test('start and route refuse what is not allowed', () => inRepo(repo => {
-  refused('no-capability', () => start(ctx(repo), {action: 'planning', capability: 'nope'}));
-  refused('wrong-checkout', () => start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1'}));
-  refused('worker-only', () => start(ctx(repo), {action: 'worker', capability: 'demo'}));
-  refused('no-such-action', () => start(ctx(repo), {action: 'purpse', capability: 'demo'}));
-  refused('not-started', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved'}));
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  assert.throws(() => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'aproved'}),
-    e => e instanceof Refusal && /^no-such-route \(/.test(e.message) && /approved, belongs elsewhere, withdrawn, blocked, findings/.test(e.message) && /did you mean approved/.test(e.message));
+test('draft refuses: not started, a bad kind or id, a draft that exists, an item that is not wanted', () => inRepo(repo => {
+  seed(repo, {items: {gone: {status: 'dropped', note: 'dropped: no'}}});
+  refused('not-started', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}), 'retry-safe');
+  plan(repo);
+  refused('bad-kind', () => draft(ctx(repo), {name: 'p1', kind: 'task', id: 'alpha'}), 'retry-safe');
+  refused('bad-name', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'Alpha'}), 'retry-safe');
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
+  refused('draft-exists', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}), 'retry-safe');
+  refused('item-not-open', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'gone'}), 'stop');
+  assert.ok(!existsSync(join(intentDir(repo), 'item.gone.md')));
 }));
 
-test('a plan: next is read from the trailers; execute is not next; the review commits only its ledger', () => inRepo(repo => {
-  onPlan(repo);
-  assert.match(next(ctx(repo), {capability: 'demo', plan: 'p1'}).output, /^next: plan-review for plan p1\n/);
-  refused('not-next', () => start(ctx(repo), {action: 'execute', capability: 'demo', plan: 'p1'}));
-  const r = start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1'});
-  const dir = draftDir(repo, 'p1', 'plan'), d = join(dir, 'plan-ledger.plan-review.md');
-  assert.ok(existsSync(d));
-  assert.match(r.output, /## Open findings\n\nnone\n/);
-  assert.match(readFileSync(d, 'utf8'), /^plan: p1$/m);
-  refused('record-missing', () => route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'passed'}));
-  fill(d);
-  const out = route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'passed'}).output;
-  assert.match(out, /^commit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md\nnext: execute for plan p1\nRun: govkit start execute demo --plan p1\n$/);
-  assert.match(readFileSync(join(repo, 'plans/p1/ledger.md'), 'utf8'), /^# Plan ledger: p1\n\n---\n\nentry: 1\n[\s\S]*^route: passed$[\s\S]*^authority: none needed$/m);
-  assert.equal(trailersOf(repo, 'HEAD', 'plan p1').route, 'passed');
-  assert.equal(git(repo, 'show', '--name-only', '--format=', 'HEAD').trim(), 'plans/p1/ledger.md');
-  assert.match(next(ctx(repo), {capability: 'demo', plan: 'p1'}).output, /^next: execute for plan p1\n/);
+// ---- intent approved
+test('intent approved: purposes, items, the approval and research in one records commit, with the owner\'s words and base', () => inRepo(repo => {
+  const base = seed(repo);
+  plan(repo);
+  const dir = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writeFileSync(join(dir, 'purpose.tags.md'), PURPOSE('tags'));
+  draftItem(repo, 'alpha');
+  draftItem(repo, 'beta', itemBody({cap: 'tags', add: 'Notes have tags', deps: ['alpha']}));
+  fill(join(dir, 'governance-ledger.approval.md'));
+  fill(join(dir, 'research.question.md'), {extra: {status: 'answered'}});
+  const before = records(repo).length;
+  const out = take(repo, 'intent approved', {owner: 'yes, both, as shown'}).output;
+  assert.equal(records(repo).length, before + 1, 'one commit');
+  assert.deepEqual(git(repo, 'show', '--name-only', '--format=', 'records').trim().split('\n').sort(), ['capabilities/tags/purpose.md', 'items/alpha.md', 'items/beta.md', 'ledger.md', 'research.md']);
+  const msg = git(repo, 'log', '-1', '--format=%B', 'records');
+  assert.match(msg, /^planning: intent approved \(plan p1\)\n\nGovkit-Action: planning\nGovkit-Route: intent approved\nGovkit-Target: plan p1\nGovkit-To: intent recorded\nGovkit-Session: s1\n/);
+  assert.equal(readRecord(repo, 'capabilities/tags/purpose.md'), PURPOSE('tags'));
+  const alpha = readRecord(repo, 'items/alpha.md');
+  assert.match(alpha, /^entry: 1\nkind: item\nrecord: items\naction: planning\nroute: intent approved\n/);
+  assert.match(alpha, /^authority: yes, both, as shown$/m);
+  // The base is stored as the full commit id (r5 finding 9), shown short by item show.
+  const full = git(repo, 'rev-parse', base).trim();
+  assert.match(alpha, new RegExp(`^base: ${full}$`, 'm'));
+  assert.match(itemShow(ctx(repo), {id: 'alpha'}).output, new RegExp(`^base: ${base}$`, 'm'));
+  assert.match(alpha, new RegExp(`^date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
+  assert.match(readRecord(repo, 'ledger.md'), /^entry: 1\nkind: approval\nrecord: governance-ledger\n[\s\S]*^authority: yes, both, as shown$/m);
+  assert.match(readRecord(repo, 'research.md'), /^entry: 1\nkind: question\n[\s\S]*^authority: none needed$/m);
+  assert.match(out, /^commit: [0-9a-f]+ on records: /);
+  assert.match(out, /\n## What can be planned now\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n\nRun: govkit start planning <a name>\nThen: govkit open <a name> --items <id>\n$/);
+  assert.ok(!/beta.*ready/.test(out.slice(out.indexOf('## What can'))), 'beta waits on alpha');
+  assert.ok(!existsSync(dir), 'the drafts folder is removed');
+  assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '', 'no branch is made');
 }));
 
-test('an open finding refuses passed and is committed on findings; then planning is next', () => inRepo(repo => {
-  onPlan(repo);
-  start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1'});
-  const d = join(draftDir(repo, 'p1', 'plan'), 'plan-ledger.plan-review.md');
-  fill(d, {open: true});
-  refused('findings-open', () => route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'passed'}));
-  assert.match(route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'findings'}).output, /^commit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md\nnext: planning for plan p1\n/);
-  const n = next(ctx(repo), {capability: 'demo', plan: 'p1'});
-  assert.equal(n.action, 'planning');
-  const s = start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'});
-  assert.match(s.output, /## Open findings\n\n- entry 1: - \[open\] a finding\n/);
+test('intent approved refuses: no owner, nothing drafted, no approval, a placeholder, a bad item, an authority filled in', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  const dir = intentDir(repo), appr = join(dir, 'governance-ledger.approval.md');
+  refused('needs-owner', () => take(repo, 'intent approved'), 'owner-action');
+  fill(appr);
+  refused('nothing-drafted', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
+  edit(join(dir, 'purpose.tags.md'), '<one or two sentences>', 'tags notes.');
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\): purpose\.tags\.md: a placeholder is still in the text: <the owner's objective it serves>/.test(e.message));
+  writeFileSync(join(dir, 'purpose.tags.md'), PURPOSE('tags'));
+  draftItem(repo, 'alpha', itemBody({cap: 'nowhere'}));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha", capability "nowhere": no such capability; fix item\.alpha\.md\./.test(e.message));
+  writeItem(join(dir, 'item.alpha.md'), itemBody({deps: ['ghost']}));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha" depends on "ghost", which is neither wanted nor delivered/.test(e.message));
+  writeItem(join(dir, 'item.alpha.md'), itemBody());
+  edit(join(dir, 'item.alpha.md'), /^status: wanted$/m, 'status: dropped');
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\): item\.alpha\.md: its status is "dropped"/.test(e.message));
+  edit(join(dir, 'item.alpha.md'), /^status: dropped$/m, 'status: wanted');
+  edit(join(dir, 'item.alpha.md'), /^authority:$/m, 'authority: me');
+  refused('authority-set', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
+  edit(join(dir, 'item.alpha.md'), /^authority: me$/m, 'authority:');
+  const saved = read(appr); writeFileSync(appr, saved.replace(/^summary: .*$/m, 'summary:'));   // touched, but a key is empty
+  refused('draft-invalid', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
+  assert.equal(records(repo).length, 1, 'nothing was committed');
+  writeFileSync(appr, saved);
+  take(repo, 'intent approved', {owner: 'yes'});
+  assert.equal(records(repo).length, 2);
 }));
 
-test('a review refuses to commit while another tracked file is modified', () => inRepo(repo => {
-  onPlan(repo);
-  start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1'});
-  fill(join(draftDir(repo, 'p1', 'plan'), 'plan-ledger.plan-review.md'));
-  writeFileSync(join(repo, 'README.md'), 'changed\n');
-  assert.throws(() => route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'passed'}), e => e instanceof Refusal && /^dirty-worktree \(stop\).*README\.md/.test(e.message));
-  assert.ok(!existsSync(join(repo, 'plans/p1/ledger.md')));
+test('intent approved: an approval is required once a purpose or an item is drafted', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  draftItem(repo, 'alpha');
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-missing \(retry-safe\): a purpose or an item is drafted, so the approval is required/.test(e.message));
 }));
 
-test('an entry that names another capability is refused', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo'), d = join(dir, 'capability-ledger.approval.md');
-  touchCap(dir); fill(d); edit(d, 'capability: demo', 'capability: other');
-  refused('entry-elsewhere', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}));
-  fill(d); writeFileSync(d, readFileSync(d, 'utf8') + '\nentry: 2\n');
-  refused('draft-invalid', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}));
+test('an item delivered, dropped or in progress is not drafted over; a record that moved since the draft is changed', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}, beta: {add: 'B works'}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
+  plan(repo);
+  const dir = intentDir(repo);
+  fill(join(dir, 'governance-ledger.approval.md'));
+  // Drafted while open; then alpha is delivered (a plan on main with an accepted completion), gamma dropped, delta taken by a plan.
+  draftItem(repo, 'alpha', itemBody({add: 'Other'}));
+  draftItem(repo, 'gamma', itemBody({add: 'G works better'}));
+  draftItem(repo, 'delta', itemBody({add: 'D works better'}));
+  mkdirSync(join(repo, 'plans', 'old'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'old', 'plan.md'), '# Plan: old\n\nItems: alpha\n');
+  writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
+  itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
+  start(ctx(repo), {action: 'planning', name: 'p9'}); open(ctx(repo), {name: 'p9', items: 'delta'});
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item alpha cannot be changed here: it was delivered\./.test(e.message));
+  rmSync(join(dir, 'item.alpha.md'));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item gamma cannot be changed here: it is dropped\./.test(e.message));
+  rmSync(join(dir, 'item.gamma.md'));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item delta cannot be changed here: it is in progress in the plan p9\./.test(e.message));
+  rmSync(join(dir, 'item.delta.md'));
+  draftItem(repo, 'beta', itemBody({add: 'B works better'}));
+  const moved = readRecord(repo, 'items/beta.md').replace('summary: outcome of beta', 'summary: changed elsewhere');
+  commitRecords({repo, files: [{path: 'items/beta.md', content: moved}], message: 'another session'});
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^changed \(retry-safe\): items\/beta\.md changed on the records branch since item\.beta\.md was drafted; .*govkit draft p1 item beta again/.test(e.message));
 }));
 
-test('the capability file changing on the records branch since start is refused', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo');
-  touchCap(dir); fill(join(dir, 'capability-ledger.approval.md'));
-  commitRecords({repo, files: [{path: 'capabilities/demo/capability.md', content: '# Capability: demo\n\nSomeone else.\n'}], message: 'other session'});
-  refused('changed', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}));
-  assert.ok(existsSync(dir));
+test('intent routes: plan written needs an open change; withdrawn, blocked and findings commit research only', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  const dir = intentDir(repo);
+  assert.throws(() => take(repo, 'plan written', {owner: 'yes'}), e => e instanceof Refusal && /^not-open \(retry-safe\): open the change first: govkit open p1 --items <id>\. Nothing was committed\.$/.test(e.message));
+  draftItem(repo, 'alpha');
+  assert.throws(() => take(repo, 'blocked'), e => e instanceof Refusal && /^needs-owner-route \(retry-safe\): item\.alpha\.md records what the owner wants/.test(e.message));
+  refused('needs-owner', () => take(repo, 'withdrawn'), 'owner-action');
+  fill(join(dir, 'research.question.md'), {extra: {status: 'open'}});
+  const out = take(repo, 'withdrawn', {owner: 'stop this'}).output;
+  assert.deepEqual(git(repo, 'show', '--name-only', '--format=', 'records').trim().split('\n'), ['research.md']);
+  assert.match(out, /^commit: [0-9a-f]+ on records: research\.md\nnext: withdrawn for plan p1\n$/);
+  assert.equal(readRecord(repo, 'items/alpha.md'), null);
+  // findings: research with an open finding line, at the intent stage.
+  plan(repo);
+  fill(join(dir, 'research.question.md'), {extra: {status: 'open'}, open: true});
+  assert.match(take(repo, 'findings').output, /^commit: [0-9a-f]+ on records: research\.md\nnext: planning for plan p1\nRun: govkit start planning p1\n$/);
 }));
 
-test('govkit.mjs: help prints the usage; output piped to head is refused', () => inRepo(repo => {
-  const h = spawnSync('node', [KIT, 'help'], {encoding: 'utf8', env: NOLAUNCH});
-  assert.equal(h.status, 0); assert.match(h.stdout, /^usage: govkit next/);
-  const p = spawnSync('bash', ['-c', `node "${KIT}" next demo | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
+test('intent approved is refused once the change is open; a planning route on a change branch for another plan is refused', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  plan(repo);
+  git(repo, 'branch', 'change/p1');
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): the change change\/p1 is open/.test(e.message));
+}));
+
+// ---- items, item show, item drop
+test('items: in order, by capability, ready only, and all; item show prints the file', () => inRepo(repo => {
+  seed(repo, {items: {beta: {deps: ['alpha'], add: 'B'}, alpha: {}, other: {cap: 'notes', add: 'C'}, gone: {status: 'dropped', note: 'dropped: not now', add: 'D'}}});
+  const lines = items(ctx(repo)).output.split('\n');
+  assert.deepEqual(lines.map(l => l.split(':')[0]), ['- alpha', '- beta', '- other', '']);
+  assert.match(items(ctx(repo), {ready: true}).output, /^- alpha: .*\n- other: .*\n$/);
+  assert.equal(items(ctx(repo), {capability: 'tags'}).output, 'none\n');
+  assert.match(items(ctx(repo), {all: true}).output, /\n- gone: outcome of gone — dropped \(not now\) · touches notes · depends on nothing\n$/);
+  refused('bad-name', () => items(ctx(repo), {capability: 'Bad'}), 'retry-safe');
+  assert.equal(itemShow(ctx(repo), {id: 'alpha'}).output, readRecord(repo, 'items/alpha.md'));
+  assert.throws(() => itemShow(ctx(repo), {id: 'alpah'}), e => e instanceof Refusal && /^no-such-item \(retry-safe\): there is no item "alpah" on the records branch; the items are alpha, beta, gone, other.*alpha/.test(e.message));
+}));
+
+test('item drop: needs the owner; refuses an item another wanted item depends on, or one in progress; then commits', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'B'}, solo: {add: 'S'}}});
+  refused('needs-owner', () => itemDrop(ctx(repo), {id: 'beta'}), 'owner-action');
+  assert.throws(() => itemDrop(ctx(repo), {id: 'alpha', owner: 'no'}), e => e instanceof Refusal && /^item-needed \(stop\): the wanted item beta depends on alpha/.test(e.message));
+  git(repo, 'branch', 'change/p9');
+  const wt = join(repo, '.govkit', 'worktrees', 'p9');
+  git(repo, 'worktree', 'add', '-q', wt, 'change/p9');
+  mkdirSync(join(wt, '.govkit', 'drafts', 'plan-p9'), {recursive: true});
+  writeFileSync(join(wt, '.govkit', 'drafts', 'plan-p9', '.start.json'), JSON.stringify({items: ['solo']}));
+  assert.throws(() => itemDrop(ctx(repo), {id: 'solo', owner: 'no'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item solo is in progress in the plan p9/.test(e.message));
+  const out = itemDrop(ctx(repo), {id: 'beta', owner: 'not any more'}).output;
+  assert.match(out, /^item: beta · dropped\ncommit: [0-9a-f]+ on records: items\/beta\.md\n$/);
+  const beta = readRecord(repo, 'items/beta.md');
+  assert.match(beta, /^status: dropped$/m); assert.match(beta, /^note: dropped: not any more$/m);
+  refused('item-not-open', () => itemDrop(ctx(repo), {id: 'beta', owner: 'again'}), 'stop');
+  refused('no-such-item', () => itemDrop(ctx(repo), {id: 'nope', owner: 'x'}), 'retry-safe');
+}));
+
+// ---- govkit.yaml
+test('govkit.yaml: the action\'s rules and read paths in the inputs, a missing path marked; a malformed file refuses', () => inRepo(repo => {
+  seed(repo);
+  config(repo, 'publication: manual\nactions:\n  planning:\n    rules:\n      - Ask before naming a capability.\n    read:\n      - README.md\n      - docs/missing.md\n  execute:\n    rules:\n      - Not shown to planning.\n');
+  const o = plan(repo).output;
+  assert.match(o, /## Project rules for this action\n\n- Ask before naming a capability\.\n\nRead before you go on:\n- README\.md\n- docs\/missing\.md \(missing\)\n/);
+  assert.ok(!o.includes('Not shown to planning'));
+  config(repo, 'publication: sometimes\n');
+  assert.throws(() => plan(repo), e => e instanceof Refusal && /^bad-config \(stop\): govkit\.yaml .*malformed.*Nothing was written\.$/.test(e.message));
+  assert.throws(() => take(repo, 'blocked'), e => e instanceof Refusal && /^bad-config \(stop\): .*Nothing was committed\.$/.test(e.message));
+  config(repo, 'actions:\n  planning:\n    colour: blue\n');
+  refused('bad-config', () => plan(repo), 'stop');
+}));
+
+// ---- the command line
+const kit = (repo, ...args) => spawnSync('node', [KIT, ...args], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
+test('govkit.mjs: the usage names the new commands; old forms are usage errors; draft, items and item run', () => inRepo(repo => {
+  const h = kit(repo, 'help');
+  assert.equal(h.status, 0);
+  for (const s of ['govkit next [<name>]', 'govkit draft <name> item <id>', 'govkit open <name> --items <id>[,<id>]', 'govkit items [--capability <c>] [--ready] [--all]', 'govkit item drop <id> --owner']) assert.ok(h.stdout.includes(s), s);
+  assert.equal(kit(repo, 'start', 'planning', 'demo', '--plan', 'p1').status, 2);
+  assert.equal(kit(repo, 'open', 'demo', 'p1', '--item', 'a').status, 2);
+  assert.equal(kit(repo, 'item', 'list').status, 2);
+  seed(repo, {items: {alpha: {}}});
+  assert.equal(kit(repo, 'start', 'planning', 'p1').status, 0);
+  const d = kit(repo, 'draft', 'p1', 'item', 'beta');
+  assert.equal(d.status, 0); assert.match(d.stdout, /^draft: .*item\.beta\.md\n/);
+  assert.match(kit(repo, 'items', '--ready').stdout, /^- alpha: /);
+  assert.equal(kit(repo, 'item', 'show', 'alpha').stdout, readRecord(repo, 'items/alpha.md'));
+  const r = kit(repo, 'route', 'planning', 'p1', 'intent', 'approved');
+  assert.equal(r.status, 1); assert.match(r.stderr, /^needs-owner \(owner-action\)/);
+  const p = spawnSync('bash', ['-c', `node "${KIT}" items | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.match(p.stdout, /^output-cut \(retry-safe\)/);
-  const bad = spawnSync('node', [KIT, 'start', 'purpose'], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
-  assert.equal(bad.status, 2); assert.match(bad.stderr, /^usage: /);
 }));
 
-// ---- corrections after the independent review
-const install = (repo, body) => { const h = join(repo, '.git', 'hooks', 'pre-commit'); writeFileSync(h, `#!/bin/sh\n${body}\n`); chmodSync(h, 0o755); };
-const planningDrafts = (repo, withCap = true) => {   // planning on plan p1 with the two approval drafts filled (and the capability draft, which the plan check reads)
-  start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'});
-  const dir = draftDir(repo, 'p1', 'plan');
-  if (withCap) writeFileSync(join(dir, 'capability.md'), CAP_ONE);
-  fill(join(dir, 'plan-ledger.approval.md'), {extra: {approved: 'meaning'}}); fill(join(dir, 'capability-ledger.approval.md'));
-  return dir;
-};
-const planWritten = repo => route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'plan written', owner: 'approved by me'});
-const count = (text, re) => (text.match(re) ?? []).length;
-
-test('1 an owner-decided route needs --owner whatever the drafts are', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  refused('needs-owner', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved'}));
-  assert.throws(() => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'withdrawn'}), e => e instanceof Refusal && /^needs-owner \(owner-action\)/.test(e.message));
-  onPlan(repo);
-  start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'});
-  refused('needs-owner', () => route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'withdrawn'}));
+// ---- a record changed by another session between the checks and the commit (r5 finding 2)
+test('a concurrent change to an item or a purpose between the check and the commit is refused changed; a ledger is retried', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  plan(repo);
+  const dir = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
+  edit(join(dir, 'item.alpha.md'), 'It works.', 'It works, MINE.');
+  fill(join(dir, 'governance-ledger.approval.md'));
+  let n = 0;
+  const theirs = readRecord(repo, 'items/alpha.md').replace('It works.', 'It works, THEIRS.');
+  const other = () => { if (n++) return; commitRecords({repo, files: [{path: 'items/alpha.md', content: theirs}], message: 'other session'}); };
+  assert.throws(() => route({...ctx(repo), afterCheck: other}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}),
+    e => e instanceof Refusal && /^changed \(retry-safe\): items\/alpha\.md changed on the records branch since item\.alpha\.md was drafted; .*Nothing was committed\.$/.test(e.message));
+  assert.equal(records(repo)[0], 'other session');
+  assert.equal(readRecord(repo, 'items/alpha.md'), theirs);
+  // The same for a purpose.
+  rmSync(join(dir, 'item.alpha.md'));
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
+  edit(join(dir, 'purpose.notes.md'), 'keeps notes.', 'keeps notes, MINE.');
+  n = 0;
+  const purpose = readRecord(repo, 'capabilities/notes/purpose.md').replace('keeps notes.', 'keeps notes, THEIRS.');
+  const other2 = () => { if (n++) return; commitRecords({repo, files: [{path: 'capabilities/notes/purpose.md', content: purpose}], message: 'other session 2'}); };
+  refused('changed', () => route({...ctx(repo), afterCheck: other2}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  assert.equal(readRecord(repo, 'capabilities/notes/purpose.md'), purpose);
+  // A ledger another session appended to meanwhile is read again and the route goes through.
+  rmSync(join(dir, 'purpose.notes.md'));
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
+  edit(join(dir, 'purpose.notes.md'), 'keeps notes, THEIRS.', 'keeps notes, MINE.');
+  n = 0;
+  const entry = 'entry: 1\nkind: approval\nrecord: governance-ledger\naction: planning\nroute: intent approved\ndate: 2026-01-01\nsession: s9\nauthority: theirs\nbase: none\nsummary: theirs\n\n## Approved\nx\n';
+  const ledger = () => { if (n++) return; commitRecords({repo, files: [{path: 'ledger.md', content: appendEntry('', entry)}], message: 'other ledger'}); };
+  const out = route({...ctx(repo), afterCheck: ledger}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}).output;
+  assert.match(out, /^commit: [0-9a-f]+ on records: capabilities\/notes\/purpose\.md, ledger\.md\n/);
+  assert.equal(records(repo)[1], 'other ledger');
+  assert.match(readRecord(repo, 'ledger.md'), /^authority: theirs$[\s\S]*^authority: yes$/m);
 }));
 
-test('2 a retry after a failed worktree commit does not append to the records branch again', () => inRepo(repo => {
-  onPlan(repo);
-  planningDrafts(repo);
-  install(repo, 'exit 1');
-  refused('commit-failed', () => planWritten(repo));
-  assert.equal(count(readRecord(repo, 'capabilities/demo/ledger.md'), /^entry: /gm), 1);
-  assert.ok(existsSync(draftDir(repo, 'p1', 'plan')));
-  assert.ok(JSON.parse(readFileSync(join(draftDir(repo, 'p1', 'plan'), '.start.json'), 'utf8')).recordsCommit);
-  rmSync(join(repo, '.git', 'hooks', 'pre-commit'));
-  const out = planWritten(repo).output;
-  assert.match(out, /commit: [0-9a-f]+ on records: .*\(made by an earlier try\)\ncommit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md/);
-  assert.equal(count(readRecord(repo, 'capabilities/demo/ledger.md'), /^entry: /gm), 1);
-  assert.equal(count(readFileSync(join(repo, 'plans/p1/ledger.md'), 'utf8'), /^entry: /gm), 1);
-  assert.equal(git(repo, 'log', '--format=%s', 'records').trim().split('\n').length, 1);
+test('item drop: an item changed by another session between the check and the commit is refused changed', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const theirs = readRecord(repo, 'items/alpha.md').replace('It works.', 'It works, THEIRS.');
+  let n = 0;
+  const other = () => { if (n++) return; commitRecords({repo, files: [{path: 'items/alpha.md', content: theirs}], message: 'other session'}); };
+  refused('changed', () => itemDrop({...ctx(repo), afterCheck: other}, {id: 'alpha', owner: 'not now'}), 'retry-safe');
+  assert.equal(readRecord(repo, 'items/alpha.md'), theirs);
 }));
 
-test('3 a plan route always leaves a trailer commit, so next is never stale', () => inRepo(repo => {
-  onPlan(repo, 'execute');
-  start(ctx(repo), {action: 'execute', capability: 'demo', plan: 'p1'});
-  const before = git(repo, 'rev-parse', 'HEAD');
-  const out = route(ctx(repo), {action: 'execute', capability: 'demo', plan: 'p1', route: 'blocked'}).output;
-  assert.match(out, /^commit: [0-9a-f]+ on change\/p1: no file changes\n/);
-  assert.notEqual(git(repo, 'rev-parse', 'HEAD'), before);
-  assert.equal(trailersOf(repo, 'HEAD', 'plan p1').route, 'blocked');
-  assert.equal(next(ctx(repo), {capability: 'demo', plan: 'p1'}).action, 'planning');
-  start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'});
-  route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'withdrawn', owner: 'stop'});
-  assert.match(next(ctx(repo), {capability: 'demo', plan: 'p1'}).output, /^nothing: the plan ended with withdrawn\n/);
+// ---- a stale item approved again as written (r5 finding 7)
+test('a stale item drafted again and left as it is is collected by intent approved; it is then fresh, and an untouched fresh draft is not', () => inRepo(repo => {
+  seed(repo, {items: {old: {change: true}, fresh: {}}});
+  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
+  git(repo, 'commit', '-q', '-am', 'R1 moved');
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'q'});
+  refused('item-stale', () => open(c, {name: 'q', items: 'old'}), 'owner-action');
+  draft(c, {name: 'q', kind: 'item', id: 'old'}); draft(c, {name: 'q', kind: 'item', id: 'fresh'});
+  fill(join(intentDir(repo, 'q'), 'governance-ledger.approval.md'));
+  const out = route(c, {action: 'planning', name: 'q', route: 'intent approved', owner: 'yes, still as written'}).output;
+  assert.match(out, /items\/old\.md/); assert.doesNotMatch(out, /items\/fresh\.md/);
+  const rec = readRecord(repo, 'items/old.md');
+  assert.match(rec, new RegExp(`^base: ${git(repo, 'rev-parse', '--short', 'HEAD').trim()}`, 'm'));
+  assert.match(rec, /^authority: .*yes, still as written/m);
+  start(c, {action: 'planning', name: 'q2'});
+  assert.match(open(c, {name: 'q2', items: 'old'}).output, /^opened: change\/q2\n/);
 }));
 
-test('4 a record is required on the routes its "when: on" names, and collected on no other', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo');
-  touchCap(dir);
-  refused('record-missing', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}));
-  fill(join(dir, 'capability-ledger.approval.md'));
-  const r = route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'withdrawn', owner: 'no'});
-  assert.match(r.output, /^commit: none\n/);
-  assert.equal(readRecord(repo, 'capabilities/demo/ledger.md'), null);
-  assert.equal(readRecord(repo, 'capabilities/demo/capability.md'), null);
+// ---- govkit draft refuses an item that is not open, at once (r5 finding 9)
+test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-not-open at once; nothing is written', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
+  mkdirSync(join(repo, 'plans', 'old'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'old', 'plan.md'), '# Plan: old\n\nItems: alpha\n');
+  writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
+  itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
+  start(ctx(repo), {action: 'planning', name: 'p9'}); open(ctx(repo), {name: 'p9', items: 'delta'});
+  plan(repo);
+  const dir = intentDir(repo), before = read(join(dir, '.start.json'));
+  for (const [id, re] of [['alpha', /^item-not-open \(stop\): the item alpha was delivered; .*Nothing was written\.$/],
+    ['gamma', /^item-not-open \(stop\): the item gamma is dropped; only a wanted item is drafted again\. Nothing was written\.$/],
+    ['delta', /^item-not-open \(stop\): the item delta is in progress in the plan p9; .*Nothing was written\.$/]]) {
+    assert.throws(() => draft(ctx(repo), {name: 'p1', kind: 'item', id}), e => e instanceof Refusal && re.test(e.message), id);
+    assert.ok(!existsSync(join(dir, `item.${id}.md`)), id);
+  }
+  assert.equal(read(join(dir, '.start.json')), before);
 }));
 
-test('5 start of another action on a target with drafts is refused unless --fresh', () => inRepo(repo => {
-  approve(repo);
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  assert.throws(() => start(ctx(repo), {action: 'planning', capability: 'demo'}), e => e instanceof Refusal && /^other-action-started \(stop\).*capability-demo.*purpose/.test(e.message));
-  start(ctx(repo), {action: 'planning', capability: 'demo', fresh: true});
-  assert.equal(JSON.parse(readFileSync(join(draftDir(repo, 'demo'), '.start.json'), 'utf8')).action, 'planning');
-  assert.ok(existsSync(join(draftDir(repo, 'demo'), 'capability.md')));
-  assert.match(readFileSync(join(draftDir(repo, 'demo'), 'capability.md'), 'utf8'), /^## Wanted$/m);
-}));
-
-test('6 the capability draft: Wanted is added when planning starts; a placeholder left is refused', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo');
-  assert.doesNotMatch(readFileSync(join(dir, 'capability.md'), 'utf8'), /## Wanted/);
-  writeFileSync(join(dir, 'capability.md'), readFileSync(join(dir, 'capability.md'), 'utf8') + '\nEdited.\n');
-  fill(join(dir, 'capability-ledger.approval.md'));
-  assert.throws(() => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\).*<one or two sentences>/.test(e.message));
-  touchCap(dir);
-  route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
-  start(ctx(repo), {action: 'planning', capability: 'demo'});
-  assert.match(readFileSync(join(draftDir(repo, 'demo'), 'capability.md'), 'utf8'), /^## Wanted$/m);
-}));
-
-test('7 the command writes authority: the owner on approval entries only; a filled authority is refused', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo');
-  touchCap(dir); fill(join(dir, 'capability-ledger.approval.md'), {extra: {authority: 'I say so'}});
-  refused('authority-set', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'}));
-  edit(join(dir, 'capability-ledger.approval.md'), /^authority: .*/m, 'authority:');
-  fill(join(dir, 'research.question.md'));
-  route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes, as written'});
-  assert.match(readRecord(repo, 'capabilities/demo/ledger.md'), /^authority: yes, as written$/m);
-  const research = readRecord(repo, 'capabilities/demo/research.md');
-  assert.match(research, /^authority: none needed$/m);
-  assert.doesNotMatch(research, /yes, as written/);
-}));
-
-test('7b each new entry is dated today at the route; session and base stay as start wrote them', () => inRepo(repo => {
-  start(ctx(repo, {GOVKIT_SESSION: 'first'}), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo'), d = join(dir, 'capability-ledger.approval.md');
-  touchCap(dir); fill(d); edit(d, /^date: .*/m, 'date: 2000-01-01');
-  route(ctx(repo, {GOVKIT_SESSION: 'second'}), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
-  const ledger = readRecord(repo, 'capabilities/demo/ledger.md');
-  assert.match(ledger, new RegExp(`^date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
-  assert.match(ledger, /^session: first$/m);
-}));
-
-test('8 a failed worktree commit leaves the files the user had staged staged', () => inRepo(repo => {
-  onPlan(repo);
-  planningDrafts(repo);
-  writeFileSync(join(repo, 'staged.txt'), 'mine\n'); git(repo, 'add', 'staged.txt');
-  writeFileSync(join(repo, 'loose.txt'), 'loose\n');
-  install(repo, 'exit 1');
-  refused('commit-failed', () => planWritten(repo));
-  assert.equal(git(repo, 'diff', '--cached', '--name-only').trim(), 'staged.txt');
-  assert.ok(!existsSync(join(repo, 'plans/p1/ledger.md')));
-}));
-
-test('9 a tip that moved between the check and the update is a conflict: the route retries and both entries stay once', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  const dir = draftDir(repo, 'demo'), d = join(dir, 'capability-ledger.approval.md');
-  touchCap(dir); fill(d);
-  const other = readFileSync(d, 'utf8').replace('summary: a summary', 'summary: other session').replace(/^authority:.*$/m, 'authority: none needed');
-  let fired = 0;
-  const c = {...ctx(repo), afterCheck() { if (fired++) return; commitRecords({repo, files: [{path: 'capabilities/demo/ledger.md', content: appendEntry(readRecord(repo, 'capabilities/demo/ledger.md') ?? '', other)}], message: 'other session'}); }};
-  route(c, {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
-  const ledger = readRecord(repo, 'capabilities/demo/ledger.md');
-  assert.equal(count(ledger, /^entry: /gm), 2);
-  assert.equal(count(ledger, /^summary: other session$/gm), 1);
-  assert.equal(count(ledger, /^summary: a summary$/gm), 1);
-}));
-
-test('10 plan states: a plan whose branch is gone is read from the default branch; planning cannot take plan written on a capability target (not-open, was not-built)', () => inRepo(repo => {
-  git(repo, 'commit', '-q', '--allow-empty', '-m', 'completion: accepted (plan p2)\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p2\nGovkit-To: integrated\nGovkit-Session: s0');
-  assert.match(next(ctx(repo), {capability: 'demo', plan: 'p2'}).output, /^nothing: the plan ended with accepted\n/);
-  refused('no-plan', () => next(ctx(repo), {capability: 'demo', plan: 'p3'}));
-  assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', route: 'plan written', owner: 'yes'}), e => e instanceof Refusal && /^not-open \(retry-safe\): open the change first: govkit open demo <plan> --item <id>/.test(e.message));
-}));
-
-test('11 the output check runs first, help and usage errors included', () => inRepo(repo => {
-  const h = spawnSync('bash', ['-c', `node "${KIT}" help | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
-  assert.match(h.stdout, /^output-cut \(retry-safe\)/);
-  const u = spawnSync('bash', ['-c', `node "${KIT}" start purpose | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
-  assert.match(u.stdout, /^output-cut \(retry-safe\)/);
-}));
-
-// ---- corrections after the second review
-const snap = dir => ['capability-ledger.approval.md', 'plan-ledger.approval.md', '.start.json'].map(f => readFileSync(join(dir, f), 'utf8')).join('\0');
-
-test('12 a pending records commit blocks start of any action, with or without --fresh; the retry then writes each entry once', () => inRepo(repo => {
-  onPlan(repo);
-  const dir = planningDrafts(repo);
-  install(repo, 'exit 1');
-  refused('commit-failed', () => planWritten(repo));
-  const before = snap(dir);
-  assert.throws(() => start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'}), e => e instanceof Refusal && /^earlier-commit-pending \(stop\).*plan written.*Nothing was written\.$/.test(e.message));
-  assert.throws(() => start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', fresh: true}), e => e instanceof Refusal && /^earlier-commit-pending \(stop\)/.test(e.message));
-  refused('earlier-commit-pending', () => start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', fresh: true}));
-  assert.equal(snap(dir), before);
-  rmSync(join(repo, '.git', 'hooks', 'pre-commit'));
-  planWritten(repo);
-  assert.equal(count(readRecord(repo, 'capabilities/demo/ledger.md'), /^entry: /gm), 1);
-  assert.equal(count(readFileSync(join(repo, 'plans/p1/ledger.md'), 'utf8'), /^entry: /gm), 1);
-}));
-
-test('13 a retry with a changed or missing records-branch draft is refused', () => inRepo(repo => {
-  onPlan(repo);
-  const dir = planningDrafts(repo);
-  install(repo, 'exit 1');
-  refused('commit-failed', () => planWritten(repo));
-  const d = join(dir, 'capability-ledger.approval.md'), saved = readFileSync(d, 'utf8');
-  edit(d, 'summary: a summary', 'summary: changed later');
-  assert.throws(() => planWritten(repo), e => e instanceof Refusal && /^earlier-commit-differs \(stop\).*capability-ledger\.approval\.md/.test(e.message));
-  rmSync(d);
-  refused('earlier-commit-differs', () => planWritten(repo));
-  assert.equal(git(repo, 'log', '--format=%s', 'records').trim().split('\n').length, 1);
-  writeFileSync(d, saved); rmSync(join(repo, '.git', 'hooks', 'pre-commit'));
-  planWritten(repo);
-  assert.equal(count(readRecord(repo, 'capabilities/demo/ledger.md'), /^entry: /gm), 1);
-}));
-
-test('14 in the pending state another route is refused and names the route to take again', () => inRepo(repo => {
-  onPlan(repo);
-  planningDrafts(repo);
-  install(repo, 'exit 1');
-  refused('commit-failed', () => planWritten(repo));
-  assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'blocked'}), e => e instanceof Refusal && /^earlier-commit-pending \(stop\).*plan written/.test(e.message));
-}));
-
-test('15 owner-only records are refused on a route the owner does not decide', () => inRepo(repo => {
-  onPlan(repo);
-  planningDrafts(repo, false);
-  assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'blocked'}), e => e instanceof Refusal && /^needs-owner-route \(retry-safe\).*approval\.md.*blocked/.test(e.message));
-}));
-
-test('15b a capability.md touched on blocked is refused', () => inRepo(repo => {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  touchCap(draftDir(repo, 'demo'));
-  refused('needs-owner-route', () => route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'blocked'}));
-}));
-
-test('15c completion: a filled completion draft is refused on blocked and committed on not accepted', () => inRepo(repo => {
-  onPlan(repo, 'completion');
-  start(ctx(repo), {action: 'completion', capability: 'demo', plan: 'p1'});
-  const dir = draftDir(repo, 'p1', 'plan'), files = readdirSync(dir).filter(f => /completion/.test(f));
-  assert.ok(files.length);
-  fillAll(dir, files, {extra: {outcome: 'not accepted'}});
-  refused('needs-owner-route', () => route(ctx(repo), {action: 'completion', capability: 'demo', plan: 'p1', route: 'blocked'}));
-  const out = route(ctx(repo), {action: 'completion', capability: 'demo', plan: 'p1', route: 'not accepted', owner: 'no'}).output;
-  assert.match(out, /^commit: /);
-}));
-
-test('16 the route findings needs an open finding line', () => inRepo(repo => {
-  onPlan(repo);
-  start(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1'});
-  refused('no-finding', () => route(ctx(repo), {action: 'plan-review', capability: 'demo', plan: 'p1', route: 'findings'}));
+// ---- a purpose draft must be the purpose of its capability (r5 finding 9)
+test('intent approved: a purpose draft that is empty, headed for another capability, or with an empty Purpose field is draft-invalid', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  const dir = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const p = join(dir, 'purpose.tags.md');
+  for (const [text, re] of [
+    ['', /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# Capability: tags"/],
+    [PURPOSE('other'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# Capability: tags"/],
+    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Why it exists" is empty/],
+    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Success" is empty/]]) {
+    writeFileSync(p, text);
+    assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && re.test(e.message), JSON.stringify(text.slice(0, 30)));
+  }
+  writeFileSync(p, PURPOSE('tags'));
+  assert.match(take(repo, 'intent approved', {owner: 'yes'}).output, /^commit: /);
 }));

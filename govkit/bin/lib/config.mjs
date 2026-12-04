@@ -1,0 +1,53 @@
+// The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
+//   publication: manual | balanced | always      (default manual)
+//   check: {command: [<strings>], timeout: <seconds, default 600>}
+//   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
+import {git} from './git-store.mjs';
+import {parseReadableYaml} from './yaml.mjs';
+
+export const POLICIES = ['manual', 'balanced', 'always'];
+export const CONFIG_FILE = 'govkit.yaml';
+const TOP = ['publication', 'check', 'actions'], ACTION_KEYS = ['rules', 'read'];
+export class ConfigError extends Error {
+  constructor(message) { super(message); this.name = 'ConfigError'; }
+}
+const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.trim() !== '' && !x.includes('\n'));
+
+// The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
+export function parseConfig(text, where = CONFIG_FILE) {
+  const bad = why => new ConfigError(`${where} is malformed: ${why}`);
+  const out = {publication: 'manual', check: null, actions: {}};
+  if (text === null || text === undefined) return out;
+  let doc;
+  try { doc = parseReadableYaml(String(text)); } catch (e) { throw bad(e.message); }
+  if (!isMap(doc)) throw bad('it is not a mapping');
+  for (const k of Object.keys(doc)) if (!TOP.includes(k)) throw bad(`"${k}" is not a setting; the settings are ${TOP.join(', ')}`);
+  if ('publication' in doc) {
+    if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);
+    out.publication = doc.publication;
+  }
+  if ('check' in doc) {
+    const c = doc.check;
+    if (!isMap(c)) throw bad('check is not a mapping');
+    if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
+    const timeout = c.timeout === undefined ? 600 : c.timeout;
+    if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
+    out.check = {command: c.command, timeout};
+  }
+  if ('actions' in doc) {
+    if (!isMap(doc.actions)) throw bad('actions is not a mapping');
+    for (const [name, a] of Object.entries(doc.actions)) {
+      if (!isMap(a)) throw bad(`actions.${name} is not a mapping`);
+      for (const k of Object.keys(a)) if (!ACTION_KEYS.includes(k)) throw bad(`actions.${name}.${k} is not a setting; an action has ${ACTION_KEYS.join(' and ')}`);
+      for (const k of ACTION_KEYS) if (k in a && !lines(a[k])) throw bad(`actions.${name}.${k} is not a list of one-line strings`);
+      out.actions[name] = {rules: a.rules ?? [], read: a.read ?? []};
+    }
+  }
+  return out;
+}
+// The settings at a ref (a commit, branch or tree id). No file: the defaults.
+export function readConfig(repo, ref) {
+  const text = git(repo, ['cat-file', 'blob', `${ref}:${CONFIG_FILE}`], {soft: true});
+  return parseConfig(text, `${CONFIG_FILE} (at ${String(ref).replace(/^refs\/heads\//, '')})`);
+}

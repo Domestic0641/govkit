@@ -1,12 +1,12 @@
-// Parsers and checks for the capability record and the plan. Pure: they take text and return values; they read no file
+// Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; they read no file
 // and run no git. Nothing here throws on odd input: what is missing comes back as '', [] or null, and the checks say so.
 import {NAME} from './paths.mjs';
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
 
-const MEANING_LABELS = ['Delivered changes', 'Other lines affected', 'Shown to the owner', 'Decisions', 'Measured by',
-  'Independent review', 'Budget', 'Leaves out', 'Research relied on'];
+const MEANING_LABELS = ['Shown to the owner', 'Decisions', 'Measured by', 'Independent review', 'Budget', 'Leaves out',
+  'Research relied on'];
 
 // ---- small helpers
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -75,68 +75,262 @@ function dependsTokens(value) {
   return (items.length ? items.map(lead) : [lead(head)]).filter(t => t && NAME.test(t));
 }
 
-// ---- capability record
-export function parseCapability(text) {
-  const lines = String(text ?? '').split('\n');
-  const name = /^# Capability:[ \t]*(.+?)\s*$/m.exec(String(text ?? ''))?.[1] ?? '';
-  const wantedLines = section(lines, /^## Wanted\s*$/, /^## /);
-  const blocks = [];
-  for (const l of wantedLines) {
-    const h = /^### (.*)$/.exec(l);
-    if (h) blocks.push({title: h[1].trim(), lines: []});
-    else if (blocks.length) blocks.at(-1).lines.push(l);
+// ---- requirements files
+const REQ_HEAD = /^### R(\d+)[ \t]*·[ \t]*(.*?)\s*$/;
+const isHeading = l => /^#{1,6} /.test(l);
+// Scenarios (`- When …`, with indented continuation lines), the sentence and the plan tail of a block's body lines.
+function blockParts(lines) {
+  const scenarios = [], prose = [];
+  let cur = null, plan = null;
+  for (const l of lines) {
+    const pm = /^\(plan `([^`]*)`\)\s*$/.exec(l.trim());
+    if (pm) { plan = pm[1]; cur = null; continue; }
+    if (/^- When\b/.test(l)) { cur = [l.slice(2)]; scenarios.push(cur); continue; }
+    if (/^- /.test(l)) { cur = null; continue; }
+    if (cur && /^\s+\S/.test(l)) { cur.push(l.trim()); continue; }
+    if (!l.trim()) { cur = null; continue; }
+    if (!scenarios.length) prose.push(l.trim());
   }
-  const wanted = blocks.map(b => {
-    const bl = bullets(b.lines), depends = byLabel(bl, 'Depends on');
-    return {
-      title: b.title,
-      id: unquote(collapse(byLabel(bl, 'Id'))),
-      outcome: byLabel(bl, 'Outcome'),
-      leavesOut: byLabel(bl, 'Leaves out'),
-      doneWhen: numbered(subItems(byLabel(bl, 'Done when')).items),
-      contributes: byLabel(bl, 'Contributes'),
-      dependsOn: dependsTokens(depends),
-      dependsNone: startsNone(depends),
-      dependsText: depends, // not in the stated shape: kept so that a placeholder in a reason can be found
-    };
-  });
-  return {name, wanted};
+  return {sentence: collapse(prose.join(' ')), scenarios: scenarios.map(s => collapse(s.join(' '))), plan};
+}
+// The blocks of a requirements file, with their line ranges [start, end) in `lines`.
+function scanRequirements(text) {
+  const lines = String(text ?? '').split('\n'), blocks = [];
+  let group = '';
+  for (let i = 0; i < lines.length; i++) {
+    const g = /^## (.*?)\s*$/.exec(lines[i]);
+    if (g) { group = g[1]; continue; }
+    const m = REQ_HEAD.exec(lines[i]);
+    if (!m) continue;
+    let end = i + 1;
+    while (end < lines.length && !isHeading(lines[end])) end++;
+    while (end > i + 1 && !lines[end - 1].trim()) end--;
+    const removed = /\s\(removed\)$/.test(m[2]), name = m[2].replace(/\s*\(removed\)$/, '').trim();
+    blocks.push({n: Number(m[1]), name, removed, start: i, end, group, ...blockParts(lines.slice(i + 1, end))});
+    i = end - 1;
+  }
+  return {lines, blocks};
+}
+export function parseRequirements(text) {
+  try {
+    const {blocks} = scanRequirements(text);
+    const title = /^# (.+?)\s*$/m.exec(String(text ?? ''))?.[1] ?? '';
+    return {title, requirements: blocks.map(({n, name, removed, sentence, scenarios, plan, group}) => ({n, name, removed, sentence, scenarios, plan, group}))};
+  } catch { return {title: '', requirements: []}; }
+}
+// n → lower-case name of each live requirement once `ops` (valid change and remove ops on them) are made.
+function finalNames(live, ops) {
+  const out = new Map(live.map(r => [r.n, collapse(r.name).toLowerCase()]));
+  for (const op of ops) {
+    if (!out.has(op.n)) continue;
+    if (op.op === 'remove') out.delete(op.n); else if (op.op === 'change') out.set(op.n, collapse(op.name).toLowerCase());
+  }
+  return out;
+}
+const clashes = (names, n) => [...names].some(([m, k]) => m !== n && k === names.get(n));
+const renderBlock = (n, name, sentence, scenarios, plan) =>
+  [`### R${n} · ${name}`, sentence, '', ...scenarios.map(s => `- ${s}`), '', `(plan \`${plan}\`)`];
+export function applyRequirements(text, ops, {capability, plan} = {}) {
+  const input = text ?? '';
+  const {lines: orig, blocks} = scanRequirements(input);
+  const base = input ? orig : [`# ${capability}`, ''];
+  const problems = [], seen = new Set(), live = blocks.filter(b => !b.removed);
+  let top = blocks.reduce((m, b) => Math.max(m, b.n), 0);
+  const replace = [], adds = [], added = [], changed = [], removed = [];
+  for (const op of ops ?? []) {
+    if (op?.op === 'add') adds.push(op);
+    else if (op?.op === 'change' || op?.op === 'remove') {
+      if (seen.has(op.n)) { problems.push(`R${op.n} is changed or removed twice`); continue; }
+      seen.add(op.n);
+      const b = blocks.find(x => x.n === op.n);
+      if (!b) problems.push(`${op.op} R${op.n}: no such requirement in ${capability}`);
+      else if (b.removed) problems.push(`${op.op} R${op.n}: it was removed`);
+      else replace.push({b, op});
+    } else problems.push(`not a requirement change: ${JSON.stringify(op)}`);
+  }
+  // The live names once the changes and removes are made: a change may not take a name another requirement has, and an add
+  // may take a name a change or remove has freed.
+  const after = finalNames(live, replace.map(x => x.op));
+  for (const {b, op} of replace) if (op.op === 'change' && clashes(after, b.n)) problems.push(`change R${b.n} "${op.name}": a requirement of that name already exists in ${capability}`);
+  const names = new Set(after.values());
+  for (const op of adds) {
+    const key = collapse(op.name).toLowerCase();
+    if (names.has(key)) problems.push(`add "${op.name}": a requirement of that name already exists in ${capability}`);
+    else names.add(key);
+  }
+  if (problems.length) return {text: input, added: [], changed: [], removed: [], problems};
+  const lines = [...base];
+  if (input) {
+    for (const {b, op} of replace.sort((x, y) => y.b.start - x.b.start)) {
+      if (op.op === 'change') {
+        lines.splice(b.start, b.end - b.start, ...renderBlock(b.n, op.name, collapse(op.sentence), (op.scenarios ?? []).map(collapse), plan));
+        changed.push({n: b.n, name: op.name});
+      } else {
+        lines.splice(b.start, b.end - b.start, `### R${b.n} · ${b.name} (removed)`, `(plan \`${plan}\`)`);
+        removed.push({n: b.n, name: b.name});
+      }
+    }
+    changed.reverse(); removed.reverse();
+  }
+  for (const op of adds) {
+    const n = ++top;
+    while (lines.length && !lines.at(-1).trim()) lines.pop();
+    lines.push('', ...renderBlock(n, op.name, collapse(op.sentence), (op.scenarios ?? []).map(collapse), plan));
+    added.push({n, name: op.name});
+  }
+  let out = lines.join('\n').replace(/\n+$/, '');
+  return {text: `${out}\n`, added, changed, removed, problems};
 }
 
-// ---- Delivered file
-export function parseDelivered(text) {
+// ---- wanted items
+function splitSections(body, level) {
+  const out = [], re = new RegExp(`^${level} (.*?)\\s*$`);
+  let cur = null;
+  for (const l of String(body ?? '').split('\n')) {
+    const m = re.exec(l);
+    if (m) { cur = {heading: m[1], lines: []}; out.push(cur); }
+    else if (cur && !(level === '##' && /^## /.test(l))) cur.lines.push(l);
+  }
+  return out;
+}
+const textOf = s => (s ? s.lines.join('\n').trim() : '');
+function parseOps(sec) {
+  const ops = [], bad = [];
+  // Blocks are `### ` headings; a `## ` heading cannot occur inside a section.
+  for (const b of splitSections(sec.lines.join('\n'), '###')) {
+    const body = b.lines.join('\n').trim(), h = b.heading;
+    let m, op;
+    if ((m = /^add[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'add', name: m[1].trim()};
+    else if ((m = /^change[ \t]+R(\d+)[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'change', n: Number(m[1]), name: m[2].trim()};
+    else if ((m = /^remove[ \t]+R(\d+)[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'remove', n: Number(m[1]), name: m[2].trim()};
+    else { bad.push(`"${quote(h)}" is not add · …, change R<n> · … or remove R<n> · …`); continue; }
+    if (op.op === 'remove') {
+      op.reason = collapse(body).replace(/^Because\b[\s,:]*/i, '').replace(/\.$/, '').trim();
+      if (!/^Because\b/i.test(collapse(body))) op.reason = '';
+    } else {
+      const parts = blockParts(b.lines);
+      op.sentence = parts.sentence; op.scenarios = parts.scenarios;
+      if (!op.sentence) { bad.push(`${op.op} "${op.name}" has no sentence`); continue; }
+    }
+    op.raw = `### ${h}\n${body}`;
+    ops.push(op);
+  }
+  return {ops, bad};
+}
+export function parseItem(body) {
+  try {
+    const secs = splitSections(body, '##'), find = re => secs.find(s => re.test(s.heading));
+    const depends = textOf(find(/^Depends on$/i)), sections = secs.map(s => s.heading);
+    const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
+    return {
+      outcome: textOf(find(/^Outcome$/i)), leavesOut: textOf(find(/^Leaves out$/i)),
+      dependsOn: dependsTokens(depends), dependsNone: startsNone(depends), dependsText: depends,
+      capabilities, followUps: textOf(find(/^Follow-ups taken up$/i)), sections,
+    };
+  } catch { return {outcome: '', leavesOut: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
+}
+
+const WHEN_THEN = /^When\b[\s\S]*\bthen\b/i;
+const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
+export function checkItem(item, {id = '?', requirementsOf = () => [], capabilities = [], placeholders = []} = {}) {
+  const out = [], it = item ?? {}, who = `item "${id}"`, caps = it.capabilities ?? [];
+  if (!String(it.outcome ?? '').trim()) out.push(`${who}: Outcome is empty`);
+  if (!String(it.leavesOut ?? '').trim()) out.push(`${who}: Leaves out is empty`);
+  if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
+  if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
+  if (!caps.length) out.push(`${who} has no "## Capability:" section`);
+  for (const n of dupes(caps.map(c => c.name))) out.push(`${who}: capability "${n}" has two sections`);
+  const where = (k, v) => hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
+  where('Outcome', it.outcome); where('Leaves out', it.leavesOut); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
+  for (const c of caps) {
+    const w = `${who}, capability "${c.name}"`;
+    where(`capability "${c.name}"`, c.name);
+    if (!capabilities.includes(c.name)) out.push(`${w}: no such capability`);
+    if (!c.ops.length && !c.bad.length) out.push(`${w}: the section has no block`);
+    for (const b of c.bad) out.push(`${w}: ${b}`);
+    for (const op of c.ops) where(`${op.op} "${op.name}"`, op.raw);
+    if (!capabilities.includes(c.name)) continue;
+    const reqs = requirementsOf(c.name) ?? [], after = finalNames(reqs.filter(r => !r.removed), c.ops.filter(o => o.op !== 'add'));
+    const liveNames = new Set(after.values()), seenN = new Set(), seenAdd = new Set();
+    for (const op of c.ops) {
+      if (op.op !== 'remove') {
+        if (!op.scenarios.length) out.push(`${w}: ${op.op} "${op.name}" has no scenario`);
+        op.scenarios.forEach((s, i) => { if (!WHEN_THEN.test(s)) out.push(`${w}: ${op.op} "${op.name}", scenario ${i + 1} is not "When …, then …"`); });
+      }
+      if (op.op === 'remove' && !op.reason) out.push(`${w}: remove R${op.n} has no reason ("Because …")`);
+      if (op.op === 'add') {
+        const k = op.name.toLowerCase();
+        if (liveNames.has(k)) out.push(`${w}: add "${op.name}": a requirement of that name already exists`);
+        else if (seenAdd.has(k)) out.push(`${w}: add "${op.name}" appears twice`);
+        seenAdd.add(k);
+      } else {
+        const r = reqs.find(x => x.n === op.n);
+        if (!r) out.push(`${w}: ${op.op} R${op.n}: no such requirement`);
+        else if (r.removed) out.push(`${w}: ${op.op} R${op.n}: it was removed`);
+        else if (op.op === 'change' && !seenN.has(op.n) && clashes(after, op.n)) out.push(`${w}: change R${op.n} "${op.name}": a requirement of that name already exists`);
+        if (seenN.has(op.n)) out.push(`${w}: R${op.n} is changed or removed twice`);
+        seenN.add(op.n);
+      }
+    }
+  }
+  return out;
+}
+
+// Ids of each cycle among the edges {id: [ids]}.
+function cyclesOf(edges) {
+  const reach = id => {
+    const seen = new Set(), stack = [...(edges.get(id) ?? [])];
+    while (stack.length) { const x = stack.pop(); if (!seen.has(x)) { seen.add(x); stack.push(...(edges.get(x) ?? [])); } }
+    return seen;
+  };
+  const reaches = new Map([...edges.keys()].map(id => [id, reach(id)])), grouped = new Set(), out = [];
+  for (const [a, r] of reaches) {
+    if (!r.has(a) || grouped.has(a)) continue;
+    const group = [...reaches.keys()].filter(b => b === a || (r.has(b) && reaches.get(b).has(a)));
+    group.forEach(g => grouped.add(g));
+    out.push(group.sort());
+  }
+  return out;
+}
+const depsIn = (items, id) => (items[id]?.dependsOn ?? []).filter(d => d !== id);
+export function checkItems(items, delivered = []) {
+  const out = [], done = new Set(delivered), ids = Object.keys(items ?? {}).sort();
+  for (const id of ids) for (const d of depsIn(items, id)) {
+    if (!(d in items) && !done.has(d)) out.push(`item "${id}" depends on "${d}", which is neither wanted nor delivered`);
+  }
+  const edges = new Map(ids.map(id => [id, depsIn(items, id).filter(d => d in items)]));
+  for (const g of cyclesOf(edges)) out.push(`the items depend on each other in a cycle: ${g.join(', ')}`);
+  return out;
+}
+export function itemStates(items, delivered = [], inProgress = {}) {
+  const done = new Set(delivered), out = {};
+  for (const id of Object.keys(items ?? {})) {
+    const waiting = depsIn(items, id).filter(d => !done.has(d));
+    out[id] = done.has(id) ? 'delivered' : id in (inProgress ?? {}) ? `in progress: plan ${inProgress[id]}`
+      : waiting.length ? `waiting on ${waiting.join(', ')}` : 'ready';
+  }
+  return out;
+}
+export function orderOf(items, delivered = []) {
+  const ids = Object.keys(items ?? {}).sort(), placed = new Set(), out = [];
+  const visit = (id, path) => {
+    if (placed.has(id) || path.includes(id)) return;
+    for (const d of depsIn(items, id).filter(x => x in items).sort()) visit(d, [...path, id]);
+    placed.add(id); out.push(id);
+  };
+  ids.forEach(id => visit(id, []));
+  return out;
+}
+export function scenariosOf(items, ids) {
   const out = [];
-  for (const l of String(text ?? '').split('\n')) {
-    const m = /^- \[D(\d+)\]\s+(.*?)(?:\s+\(plan `([^`]*)`\))?\s*$/.exec(l);
-    if (m) out.push({n: Number(m[1]), text: m[2].trim(), plan: m[3] ?? null});
+  for (const id of ids ?? []) for (const c of items?.[id]?.capabilities ?? []) for (const op of c.ops) {
+    if (op.op === 'remove') continue;
+    op.scenarios.forEach((text, i) => out.push({item: id, capability: c.name, requirement: op.name, scenario: i + 1, text}));
   }
   return out;
 }
 
 // ---- plan
-function parseOp(s) {
-  s = unquote(s, true);
-  let m = /^add:\s*(.+)$/s.exec(s);
-  if (m) return {op: 'add', text: m[1].trim()};
-  m = /^(change|remove)\s+D(\d+):\s*(.*)$/s.exec(s);
-  if (m) return {op: m[1], n: Number(m[2]), rest: m[3].trim()};
-  return null;
-}
-function parseDeliveredChanges(value) {
-  const {head, items} = subItems(value), ops = [], bad = [];
-  // `none, because <reason>` is the value itself or its only sub-line, with or without backticks round it.
-  const headNone = startsNone(unquote(head, true)), soleNone = !head && items.length === 1 && startsNone(unquote(items[0], true));
-  const none = headNone || soleNone, text = soleNone ? unquote(items[0], true) : unquote(head, true);
-  const noneReason = none ? (/\bbecause\b\s*(.*)$/is.exec(collapse(text))?.[1] ?? '').trim() : '';
-  // The first line counts only when it is itself an operation; otherwise it is the lead-in.
-  const first = head && !none ? parseOp(head) : null;
-  if (first) ops.push(first);
-  for (const it of soleNone ? [] : items) {
-    const op = parseOp(it);
-    if (op && (op.op !== 'add' || op.text)) ops.push(op); else bad.push(it);
-  }
-  return {none, noneReason, ops, bad};
-}
 // The first bullet of a section, with its continuation lines joined.
 function firstBullet(lines) {
   const i = lines.findIndex(l => /^- /.test(l));
@@ -150,130 +344,71 @@ function parseNoneSection(text) {
   const reason = none ? first.replace(/^["“‘']?none["”’']?/i, '').replace(/^[\s,;:.\-—–]*(because\b[\s,:]*)?/i, '').trim() : '';
   return {none, reason, text, filled: lines.some(l => /^- /.test(l))};   // the lead-in sentences alone are not filled
 }
-export function parsePlan(text) {
-  text = String(text ?? '');
-  const lines = text.split('\n');
-  const name = /^# Plan:[ \t]*(.+?)\s*$/m.exec(text)?.[1] ?? '';
-  const head = /^Capability:[ \t]*(.*?)[ \t]*·[ \t]*Wanted item:[ \t]*(.*?)[ \t]*$/m.exec(text);
-  const meaningList = bullets(section(lines, /^## Meaning\s*$/, /^## /));
-  const meaning = {};
-  for (const b of meaningList) meaning[b.label] = b.value;
-  const M = label => byLabel(meaningList, label);
-
-  const review = collapse(M('Independent review')), word = /^[a-z]+/i.exec(review)?.[0].toLowerCase();
-  const reviewValue = word === 'yes' || word === 'no' ? word : '';
-  const research = M('Research relied on');
-
-  // Everything after "## Tasks", split on "### " headings.
-  const blocks = [];
-  for (const l of section(lines, /^## Tasks\s*$/, /^## /)) {
-    const h = /^### (.*)$/.exec(l);
-    if (h) blocks.push({title: h[1].trim(), lines: []});
-    else if (blocks.length) blocks.at(-1).lines.push(l);
-  }
-  const body = b => b.lines.join('\n').trim();
-  const find = re => blocks.find(b => re.test(b.title));
-  const tests = find(/^tests$/i), docs = find(/^documentation$/i);
-  const tasks = [];
-  for (const b of blocks) {
-    const m = /^(\S+?)\.\s*(.*)$/.exec(b.title);
-    if (!m || b === tests || b === docs) continue;
-    const bl = bullets(b.lines);
-    tasks.push({n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: byLabel(bl, 'Realizes'),
-      do: byLabel(bl, 'Do'), proof: byLabel(bl, 'Proof'), where: byLabel(bl, 'Where')});
-  }
-  return {
-    name,
-    capability: head ? unquote(head[1]) : '',
-    item: head ? unquote(head[2]) : '',
-    meaning,
-    delivered: parseDeliveredChanges(M('Delivered changes')),
-    measuredBy: numbered(subItems(M('Measured by')).items),
-    independentReview: {value: reviewValue, reason: reviewValue === 'yes' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
-    research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
-    tests: parseNoneSection(tests ? body(tests) : ''),
-    documentation: parseNoneSection(docs ? body(docs) : ''),
-    tasks,
-  };
-}
-
-// For a change op: the new text, when the op quotes the current line and gives `→ <to>`. For a remove op: the reason,
-// when it quotes the current line and gives `, because <reason>`. Otherwise null.
-export function changeParts(op, line, plan = null) {
-  if (!op || (op.op !== 'change' && op.op !== 'remove')) return null;
-  const rest = collapse(op.rest), cur = collapse(line);
-  if (!cur) return null;
-  // The Delivered line may be quoted with its ` (plan `<name>`)` tail.
-  const tail0 = plan ? ` (plan \`${plan}\`)` : null, quoted = tail0 ? [cur + tail0, `\`${cur}\`` + tail0] : [];
-  for (const prefix of [...quoted, cur, `\`${cur}\``]) {
-    if (!rest.startsWith(prefix)) continue;
-    const tail = rest.slice(prefix.length);
-    if (op.op === 'change') {
-      const m = /^\s*→\s*(.*)$/.exec(tail), to = m ? unquote(m[1]) : '';
-      if (to) return {to};
-    } else {
-      const m = /^\s*,\s*because\s+(.+)$/i.exec(tail);
-      if (m && m[1].trim()) return {reason: m[1].trim()};
-    }
-  }
-  return null;
-}
-
-// ---- checks
-export function checkCapability(cap, delivered = [], placeholders = []) {
-  const out = [], items = cap?.wanted ?? [], done = new Set(delivered);
-  const name = it => (it.id ? `item "${it.id}"` : `item "${it.title}"`);
-  const ids = items.map(i => i.id).filter(Boolean), wantedIds = new Set(ids);
-  for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) out.push(`two items have the Id "${id}"`);
-  for (const it of items) {
-    const who = name(it);
-    if (!it.id) out.push(`${who} has no Id`);
-    else {
-      if (!NAME.test(it.id)) out.push(`${who}: the Id is not a valid name (lower-case letters, digits and hyphens)`);
-      if (done.has(it.id)) out.push(`${who}: the Id is already delivered`);
-    }
-    if (!it.doneWhen.length) out.push(`${who} has no done criterion`);
-    const nums = it.doneWhen.map(d => d.n);
-    for (const n of new Set(nums.filter((x, i) => nums.indexOf(x) !== i))) out.push(`${who}: done criterion number ${n} is used twice`);
-    if (!it.dependsNone && !it.dependsOn.length) out.push(`${who}: Depends on is neither "none" nor names an id`);
-    for (const d of it.dependsOn) {
-      if (d === it.id) out.push(`${who} depends on itself`);
-      else if (!wantedIds.has(d) && !done.has(d)) out.push(`${who} depends on "${d}", which is neither a wanted item nor delivered`);
-    }
-    const fields = {title: it.title, Id: it.id, Outcome: it.outcome, 'Leaves out': it.leavesOut, Contributes: it.contributes,
-      'Depends on': it.dependsText ?? ''};
-    for (const [k, v] of Object.entries(fields)) hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
-    it.doneWhen.forEach(d => hasPlaceholder(`${who}: done criterion ${d.n}`, d.text, out, placeholders));
-  }
-  // Cycles among wanted items (a self-dependency is reported above).
-  const edges = new Map(items.filter(i => i.id).map(i => [i.id, i.dependsOn.filter(d => d !== i.id && wantedIds.has(d))]));
-  const reach = id => {
-    const seen = new Set(), stack = [...(edges.get(id) ?? [])];
-    while (stack.length) { const x = stack.pop(); if (!seen.has(x)) { seen.add(x); stack.push(...(edges.get(x) ?? [])); } }
-    return seen;
-  };
-  const reaches = new Map([...edges.keys()].map(id => [id, reach(id)])), grouped = new Set();
-  for (const [a, r] of reaches) {
-    if (!r.has(a) || grouped.has(a)) continue;
-    const group = [...reaches.keys()].filter(b => b === a || (r.has(b) && reaches.get(b).has(a)));
-    group.forEach(g => grouped.add(g));
-    out.push(`the items depend on each other in a cycle: ${group.join(', ')}`);
+function parseMeasured(value) {
+  const out = [];
+  for (const t of subItems(value).items) {
+    const m = /^(\S+?)\s*·\s*(.+?)\s*·\s*(\d+)\s*:\s*(.*)$/s.exec(unquote(t, true));
+    if (m) out.push({item: unquote(m[1]), requirement: m[2].trim(), scenario: Number(m[3]), text: m[4].trim()});
   }
   return out;
 }
+export function parsePlan(text) {
+  try {
+    text = String(text ?? '');
+    const lines = text.split('\n');
+    const name = /^# Plan:[ \t]*(.+?)\s*$/m.exec(text)?.[1] ?? '';
+    const itemsLine = /^Items:[ \t]*(.*?)[ \t]*$/m.exec(text)?.[1] ?? '';
+    const meaningList = bullets(section(lines, /^## Meaning\s*$/, /^## /));
+    const meaning = {};
+    for (const b of meaningList) meaning[b.label] = b.value;
+    const M = label => byLabel(meaningList, label);
 
-export function readyItems(cap, delivered = []) {
-  const done = new Set(delivered);
-  return (cap?.wanted ?? []).filter(i => i.id && i.dependsOn.every(d => done.has(d))).map(i => i.id);
+    const review = collapse(M('Independent review')), word = /^[a-z]+/i.exec(review)?.[0].toLowerCase();
+    const reviewValue = word === 'yes' || word === 'no' ? word : '';
+    const research = M('Research relied on');
+
+    const blocks = [];
+    for (const l of section(lines, /^## Tasks\s*$/, /^## /)) {
+      const h = /^### (.*)$/.exec(l);
+      if (h) blocks.push({title: h[1].trim(), lines: []});
+      else if (blocks.length) blocks.at(-1).lines.push(l);
+    }
+    const body = b => b.lines.join('\n').trim();
+    const find = re => blocks.find(b => re.test(b.title));
+    const tests = find(/^tests$/i), docs = find(/^documentation$/i);
+    const tasks = [];
+    for (const b of blocks) {
+      const m = /^(\S+?)\.\s*(.*)$/.exec(b.title);
+      if (!m || b === tests || b === docs) continue;
+      const bl = bullets(b.lines);
+      tasks.push({n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: byLabel(bl, 'Realizes'),
+        do: byLabel(bl, 'Do'), proof: byLabel(bl, 'Proof'), where: byLabel(bl, 'Where')});
+    }
+    return {
+      name,
+      items: itemsLine.split(',').map(s => unquote(s.trim())).filter(Boolean),
+      meaning,
+      measuredBy: parseMeasured(M('Measured by')),
+      independentReview: {value: reviewValue, reason: reviewValue === 'yes' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
+      research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
+      tests: parseNoneSection(tests ? body(tests) : ''),
+      documentation: parseNoneSection(docs ? body(docs) : ''),
+      tasks,
+    };
+  } catch {
+    return {name: '', items: [], meaning: {}, measuredBy: [], independentReview: {value: '', reason: ''}, research: {none: false, cited: []},
+      tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
+  }
 }
 
-export function checkPlan(plan, {item = null, deliveredLines = [], researchCount = 0, placeholders = []} = {}) {
-  const out = [], p = plan ?? {};
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = []} = {}) {
+  const out = [], p = plan ?? {}, ids = p.items ?? [];
   if (!p.name) out.push('the plan has no name in its title');
-  if (!p.capability) out.push('the plan names no capability');
-  if (!p.item) out.push('the plan names no wanted item');
-  for (const [k, v] of [['name', p.name], ['capability', p.capability], ['wanted item', p.item]]) hasPlaceholder(`the plan's ${k}`, v, out, placeholders);
-  if (!item && p.item) out.push(`the wanted item ${p.item} is not in the capability record`);
+  if (!ids.length) out.push('the plan names no item');
+  hasPlaceholder("the plan's name", p.name, out, placeholders);
+  ids.forEach(id => hasPlaceholder('the plan\'s Items line', id, out, placeholders));
+  for (const id of dupes(ids)) out.push(`the plan names item "${id}" twice`);
+  for (const id of new Set(ids)) if (!items?.[id]) out.push(`the item "${id}" is not found`);
 
   const meaning = p.meaning ?? {}, M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
   const present = new Set();
@@ -284,26 +419,19 @@ export function checkPlan(plan, {item = null, deliveredLines = [], researchCount
   hasPlaceholder('Tests', p.tests?.text, out, placeholders);
   hasPlaceholder('Documentation', p.documentation?.text, out, placeholders);
 
-  const d = p.delivered ?? {none: false, ops: [], bad: []};
-  if (present.has('Delivered changes')) {
-    if (!d.none && !d.ops.length && !d.bad.length) out.push('Delivered changes: neither "none" nor any change is given');
-    if (d.none && !d.noneReason) out.push('Delivered changes: "none" has no reason ("none, because …")');
-    if (d.none && d.ops.length) out.push('Delivered changes: "none" is given together with changes');
-    for (const b of d.bad) out.push(`Delivered changes: "${quote(b)}" is not add:, change D<n>: or remove D<n>:`);
-    const seen = new Set();
-    for (const op of d.ops) {
-      if (op.op === 'add') continue;
-      if (seen.has(op.n)) out.push(`Delivered changes: D${op.n} is changed or removed twice`);
-      seen.add(op.n);
-      const line = deliveredLines.find(l => l.n === op.n);
-      if (!line) out.push(`Delivered changes: D${op.n} is not a Delivered line`);
-      else if (!changeParts(op, line.text, line.plan)) out.push(`Delivered changes: ${op.op} D${op.n} does not quote D${op.n} as it reads: ${line.text}`);
+  if (present.has('Measured by')) {
+    const lines = p.measuredBy ?? [], same = (a, b) => collapse(a).toLowerCase() === collapse(b).toLowerCase();
+    const scen = scenariosOf(items, [...new Set(ids)]);
+    for (const s of scen) {
+      if (!lines.some(m => m.item === s.item && same(m.requirement, s.requirement) && m.scenario === s.scenario)) {
+        out.push(`Measured by: ${s.item} · ${s.requirement} · scenario ${s.scenario} has no line`);
+      }
     }
-  }
-  if (present.has('Measured by') && item) {
-    const have = new Set((p.measuredBy ?? []).map(m => m.n)), want = new Set(item.doneWhen.map(c => c.n));
-    for (const n of want) if (!have.has(n)) out.push(`Measured by: done criterion ${n} has no line`);
-    for (const n of have) if (!want.has(n)) out.push(`Measured by: ${n} is not a done criterion of the wanted item`);
+    for (const m of lines) {
+      if (!scen.some(s => m.item === s.item && same(m.requirement, s.requirement) && m.scenario === s.scenario)) {
+        out.push(`Measured by: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items`);
+      }
+    }
   }
   if (present.has('Independent review')) {
     const r = p.independentReview ?? {};
@@ -313,7 +441,7 @@ export function checkPlan(plan, {item = null, deliveredLines = [], researchCount
   if (present.has('Research relied on')) {
     const r = p.research ?? {none: false, cited: []};
     if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
-    for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the capability's research (it holds ${researchCount})`);
+    for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
   }
   for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]]) {
     if (!s || !s.filled) out.push(`${label}: not filled (the section holds no bullet)`);
@@ -325,54 +453,17 @@ export function checkPlan(plan, {item = null, deliveredLines = [], researchCount
   const nums = tasks.map(t => t.n);
   for (const n of new Set(nums.filter((x, i) => x !== null && nums.indexOf(x) !== i))) out.push(`Tasks: number ${n} is used twice`);
   if (tasks.length && nums.some((n, i) => n !== i + 1)) out.push(`Tasks: numbers must run 1, 2, 3… (found ${nums.map(n => n ?? '?').join(', ')})`);
+  const reqNames = [...new Set(ids)].flatMap(id => (items?.[id]?.capabilities ?? []).flatMap(c => c.ops.map(o => o.name.toLowerCase())));
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const [k, v] of [['Realizes', t.realizes], ['Do', t.do], ['Proof', t.proof], ['Where', t.where]]) {
       if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
     }
-    if (t.realizes && !MEANING_LABELS.some(l => t.realizes.toLowerCase().includes(l.toLowerCase()))) {
-      out.push(`${who}: Realizes names none of the Meaning labels`);
+    const r = String(t.realizes ?? '').toLowerCase();
+    if (r && !MEANING_LABELS.some(l => r.includes(l.toLowerCase())) && !reqNames.some(n => r.includes(n))) {
+      out.push(`${who}: Realizes names none of the Meaning labels or requirements`);
     }
     hasPlaceholder(who, [t.title, t.realizes, t.do, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
-}
-
-// ---- applying a plan's Delivered changes
-// Applies parsed ops ({op: 'add', text} or {op: 'change'|'remove', n, rest}) to a Delivered file's text. A removed line stays
-// as `- [D<n>] removed (plan …)`, so its number is never reused. Any problem: the text comes back unchanged.
-const DLINE = /^- \[D(\d+)\]\s/;
-export function applyDelivered(text, ops, {capability, plan} = {}) {
-  const input = text ?? '';
-  let lines = input ? String(input).split('\n') : [`# Delivered: ${capability}`, ''];
-  const added = [], changed = [], removed = [], problems = [];
-  const render = (n, t) => `- [D${n}] ${t} (plan \`${plan}\`)`;
-  let top = 0;
-  for (const l of lines) { const m = DLINE.exec(l); if (m) top = Math.max(top, Number(m[1])); }
-  for (const op of ops ?? []) {
-    if (op?.op === 'add') {
-      const n = ++top, line = render(n, op.text);
-      // After the last Delivered line, or at the end (before trailing blank lines).
-      let at = -1;
-      lines.forEach((l, i) => { if (DLINE.test(l)) at = i; });
-      if (at < 0) { at = lines.length; while (at > 0 && !lines[at - 1].trim()) at--; if (at > 0 && /^#/.test(lines[at - 1])) { lines.splice(at, 0, ''); at++; } }
-      else at++;
-      lines.splice(at, 0, line);
-      added.push({n, text: op.text});
-      continue;
-    }
-    if (op?.op !== 'change' && op?.op !== 'remove') { problems.push(`not a Delivered change: ${JSON.stringify(op)}`); continue; }
-    const i = lines.findIndex(l => Number(DLINE.exec(l)?.[1]) === op.n);
-    if (i < 0) { problems.push(`D${op.n} is not a Delivered line`); continue; }
-    const cur = parseDelivered(lines[i])[0];
-    if (cur.text === 'removed') { problems.push(`D${op.n} was removed and cannot be ${op.op === 'change' ? 'changed' : 'removed'}`); continue; }
-    const parts = changeParts(op, cur.text, cur.plan);
-    if (!parts) { problems.push(`${op.op} D${op.n} does not quote D${op.n} as it reads: ${cur.text}`); continue; }
-    if (op.op === 'change') { lines[i] = render(op.n, parts.to); changed.push({n: op.n, from: cur.text, to: parts.to}); }
-    else { lines[i] = render(op.n, 'removed'); removed.push({n: op.n, text: cur.text}); }
-  }
-  if (problems.length) return {text: input, added: [], changed: [], removed: [], problems};
-  let out = lines.join('\n');
-  if (!out.endsWith('\n')) out += '\n';
-  return {text: out, added, changed, removed, problems};
 }

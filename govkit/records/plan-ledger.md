@@ -14,15 +14,17 @@ status in square brackets on a finding line.
 writes the owner's words there from the route>
 approved: <meaning | revised meaning>
 
-## Approved text
-The Meaning part as shown to the owner, which is the text now in the plan.
+## Approved
+The Meaning part of the plan at this commit, for the items it names. The
+text is not repeated here.
 
 ## What changed
 For a revised meaning: what changed since the last approval, and the finding
 that caused it. Otherwise "first approval".
 
 ## Follow-ups read
-Each open follow-up for this capability: taken up, left or not applicable.
+Each open follow-up that bears on these items: taken up, left or not
+applicable. Or "none open".
 ```
 
 ## Entry kind: plan-review
@@ -34,7 +36,7 @@ reviewer: <same context | independent> · <model>
 meaning-unchanged: <yes | no> (written by the command)
 
 ## Read together
-Purpose, wanted item, research, Meaning, Tasks: for each, one thing in it
+Purposes, wanted items, research, Meaning, Tasks: for each, one thing in it
 that the review relied on.
 
 ## Research sufficient
@@ -51,19 +53,19 @@ Does the research cover every repository surface the meaning touches? Say
 how the repository was checked, and name any surface the reports missed.
 
 ## Meaning sound
-Does the meaning deliver the wanted item and serve the purpose? Is it the
-least that is sufficient: what could go, what is missing? Could fewer wanted
-items deliver what the owner wants?
+Does the meaning deliver its items and serve the purposes? Is it the least
+that is sufficient: what could go, what is missing? Is each scenario one
+the change can be accepted against?
 
 ## Tasks faithful
 Each meaning line and the tasks that realize it; any task that realizes
-none. Would each proof really show its done criterion? Can a cheap executor
+none. Would each proof really show its scenario? Can a cheap executor
 follow each task from the repository alone?
 
-## Delivered changes right
-Is each `change` and `remove` aimed at the right line, quoted as it reads
-now? Does any other Delivered line, wanted item or open plan rely on a line
-that is changed or removed, beyond those the plan lists?
+## Requirement changes right
+Is each `change` and `remove` in the items aimed at the right requirement?
+Does any other requirement, wanted item or open plan rely on one that is
+changed or removed?
 
 ## Tests reviewed
 For each planned test: does it protect a named behaviour against a
@@ -131,10 +133,10 @@ result. Each document reads as the plan's reviewed wording and is true of
 what was built. Anything documented that the code already shows is named
 for removal.
 
-## Criteria shown
-For each done criterion of the wanted item: the evidence that shows it, or
-what is missing. Are the plan's Delivered changes, once applied, true of
-what was built?
+## Scenarios shown
+For each scenario of each requirement the items add or change: the evidence
+that shows it, or what is missing. Are the requirements, once changed as the
+items say, true of what was built?
 
 ## Findings
 Lines in the form the findings rule gives, or "none".
@@ -147,9 +149,10 @@ Lines in the form the findings rule gives, or "none".
 writes the owner's words there from the route>
 outcome: <accepted | not accepted>
 
-## Done criteria
-For each: the evidence shown to the owner, and whether the owner observed
-it or the agent reported it.
+## Scenarios
+For each scenario of each requirement the items add or change: the evidence
+shown to the owner, and whether the owner observed it or the agent reported
+it.
 
 ## Waived
 Each requirement the owner waived, in their words. Or "none".
@@ -163,7 +166,7 @@ The owner's reasons, as lines in the form the findings rule gives. When
 accepted: "none".
 
 ## Integrated
-Written by the command: the commit merged, the lines added, changed and
-removed in the Delivered part, and the wanted item delivered. The entry
+Written by the command: the commit merged, the requirements added, changed
+and removed in each capability, and the items delivered. The entry
 arrives on the default branch in the merge commit itself.
 ```

@@ -1,8 +1,8 @@
 ## plan-review · Review the plan
 
 **Purpose:**
-Check the whole plan before anything is built: the purpose, the wanted
-item, the research, the meaning and the tasks, read together.
+Check the whole plan before anything is built: the purposes, the wanted
+items, the research, the meaning and the tasks, read together.
 
 **Context:**
 same
@@ -14,8 +14,9 @@ planner
 by independent-review
 
 **Procedure:**
-1. observe `read-plan` · Read, at the plan's commit: the capability's
-   Purpose, the wanted item, the research entries the plan cites, and the
+1. observe `read-plan` · Read, at the plan's commit: the
+   purposes of the capabilities touched, the wanted items, the research
+   entries the plan cites, and the
    plan's Meaning and Tasks. The command says whether the Meaning is
    unchanged since its approval. On re-entry after a correction, review the
    changed parts and what depends on them.
@@ -36,10 +37,10 @@ by independent-review
    - Against: `research` › report; `plan` › meaning
    - Ref: rules `research`
    - Produces: `plan-ledger` › plan-review
-4. review `meaning-sound` · The meaning delivers the wanted item, serves the
-   purpose and is the least that is sufficient; no fewer items would do.
+4. review `meaning-sound` · The meaning delivers its items, serves the
+   purposes and is the least that is sufficient; no fewer items would do.
    - Of: `read-plan`
-   - Against: `capability` › purpose; `capability` › wanted; `plan` › meaning
+   - Against: `capability` › purpose; `items` › item; `plan` › meaning
    - Produces: `plan-ledger` › plan-review
 5. review `tasks-faithful` · The tasks carry the whole meaning and nothing
    else, each proof would show what it claims, and a cheap executor can

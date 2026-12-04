@@ -2,18 +2,18 @@
 // repositories with a fake `paseo` in the OS temp folder. The real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, realpathSync, chmodSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, chmodSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {execFileSync, spawnSync} from 'node:child_process';
+import {spawnSync} from 'node:child_process';
 import {Refusal, start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, PLAN, kitRoot} from './fixtures.mjs';
+import {draftsIn, openAndPlan} from './flow.mjs';
 
-const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
-const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
 
@@ -47,21 +47,12 @@ function fake(over = {}) {
 }
 
 // ---- scratch repositories and the steps to a started action
-function inRepo(fn) {
-  const repo = mkdtempSync(join(tmpdir(), 'govkit-hand-test-'));
-  try {
-    git(repo, 'init', '-q', '-b', 'main');
-    git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
-    writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
-    return fn(realpathSync(repo));
-  } finally { rmSync(repo, {recursive: true, force: true}); }
-}
-const ctx = (repo, extra = {}) => ({repo, cwd: repo, env: {GOVKIT_SESSION: 's1'}, kitRoot, pollMs: 5, ...extra});
+const inRepo = fn => inScratch(fn, 'govkit-hand-test-');
+const ctx = (repo, extra = {}) => ({...baseCtx(repo), pollMs: 5, ...extra});
 const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`) && (!re || re.test(e.message)), `expected ${code}`);
-const drafts = (repo, name = 'demo', kind = 'capability') => join(repo, '.govkit', 'drafts', `${kind}-${name}`);
 // Fills each entry of a ledger text: empty header lines (not authority), and each section.
 function fillText(text, extra = {}) {
-  const defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
+  const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
     const out = []; let header = true;
     for (const line of piece.split('\n')) {
@@ -75,43 +66,11 @@ function fillText(text, extra = {}) {
   }).join(SEP) + '\n';
 }
 const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(file, 'utf8'), extra));
-const ITEM = (title, id) => `### ${title}\n\n- **Id:** ${id}\n- **Outcome:** it works\n- **Leaves out:** nothing\n- **Done when:**\n  - \`1. it starts\`\n- **Contributes:** the purpose\n- **Depends on:** none\n`;
-const PURPOSE = '# Capability: demo\n\n## Purpose\n\n- **What it is:** a demo thing.\n';
-const CAP = `${PURPOSE}\n## Wanted\n\n${ITEM('Alpha', 'alpha')}\n${ITEM('Beta', 'beta')}`;
-const PLAN = (review = 'no') => `# Plan: p1
-
-Capability: demo · Wanted item: alpha
-
-## Meaning
-
-- **Delivered changes:** add: Alpha works.
-- **Other lines affected:** none
-- **Shown to the owner:** a table
-- **Decisions:** use A
-- **Measured by:**
-  - \`1. a test run\`
-- **Independent review:** ${review}
-- **Budget:** one hour
-- **Leaves out:** nothing
-- **Research relied on:** none needed, because nothing is unknown
-
-## Tasks
-
-### Tests
-
-- run the unit tests TESTS-MARK
-
-### Documentation
-
-- none, because nothing
-
-### 1. Do it
-
-- **Realizes:** Delivered changes
-- **Do:** TASK-ONE-MARK
-- **Proof:** passes
-- **Where:** here
-
+// The plan for alpha, with two tasks and marks to find in the packets.
+const HPLAN = (review = 'no') => `${PLAN('p1')
+  .replace('- **Independent review:** no', `- **Independent review:** ${review}`)
+  .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
+  .replace('- **Do:** add the find command', '- **Do:** TASK-ONE-MARK')}
 ### 2. Do more
 
 - **Realizes:** Decisions
@@ -119,36 +78,30 @@ Capability: demo · Wanted item: alpha
 - **Proof:** passes
 - **Where:** here
 `;
-// Planning started on the capability with its drafts filled, and a research question drafted.
+// The project seeded, alpha and beta wanted (by plan p0), and planning started for p1 at the intent stage. Returns its drafts folder.
 function begin(repo) {
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  writeFileSync(join(drafts(repo), 'capability.md'), PURPOSE); fill(join(drafts(repo), 'capability-ledger.approval.md'));
-  route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
-  start(ctx(repo), {action: 'planning', capability: 'demo'});
-  const dir = drafts(repo);
-  writeFileSync(join(dir, 'capability.md'), CAP); fill(join(dir, 'capability-ledger.approval.md'));
-  return dir;
+  seed(repo);
+  approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  return intentDir(repo, 'p1');
 }
-const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {capability: 'demo', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
-// Opened, the plan written and routed: plan-review is next. Returns the worktree.
-function planned(repo, review = 'no', begun = false, text = PLAN(review)) {
+const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
+// Opened for alpha, the plan written and routed: plan-review is next. Returns the worktree.
+function planned(repo, review = 'no', begun = false, text = HPLAN(review)) {
   if (!begun) begin(repo);
-  const wt = open(ctx(repo), {capability: 'demo', plan: 'p1', item: 'alpha'}).worktree, d = drafts(wt, 'p1', 'plan');
-  writeFileSync(join(wt, 'plans/p1/plan.md'), text);
-  fill(join(d, 'plan-ledger.approval.md'), {approved: 'meaning'});
-  route(ctx(wt), {action: 'planning', capability: 'demo', plan: 'p1', route: 'plan written', owner: 'yes'});
-  return wt;
+  return openAndPlan(repo, {plan: text});
 }
-const P = {capability: 'demo', plan: 'p1'};
+const P = {name: 'p1'};
+const drafts = wt => draftsIn(wt);
 const passReview = wt => {
   start(ctx(wt), {action: 'plan-review', ...P});
-  fill(join(drafts(wt, 'p1', 'plan'), 'plan-ledger.plan-review.md'));
+  fill(join(drafts(wt), 'plan-ledger.plan-review.md'));
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
 };
 const delivered = wt => {
   start(ctx(wt), {action: 'execute', ...P});
   writeFileSync(join(wt, 'alpha.txt'), 'DELIVERED-FILE\n');
-  fill(join(drafts(wt, 'p1', 'plan'), 'plan-ledger.evidence.md'), {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'});
+  fill(join(drafts(wt), 'plan-ledger.evidence.md'), {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'});
   route(ctx(wt), {action: 'execute', ...P, route: 'delivered'});
 };
 const packetOf = (repo, id) => readFileSync(join(repo, '.govkit', 'hand', id, 'packet.md'), 'utf8');
@@ -167,21 +120,21 @@ test('render: only keeps the templates listed; without it the worker card shows 
 test('B packet research: the questions picked, only the report template, the skeleton; the worker started in the workspace', () => inRepo(repo => {
   const dir = begin(repo), {l, calls} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'QUESTION-ONE') .replace(/\n$/, '') + SEP + question(2, 'QUESTION-TWO'));
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research', questions: '2'});
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research', questions: '2'});
   assert.match(r.id, /^research-\d{14}$/);
   const p = packetOf(repo, r.id);
   assert.deepEqual(templates(p), ['research › report']);
   assert.ok(p.includes('QUESTION-TWO') && !p.includes('QUESTION-ONE'));
-  assert.ok(!p.includes('Wanted') && !p.includes('capability-ledger'), 'nothing of the other drafts');
-  assert.match(p, /^# Inputs\n\n- Target: capability demo\n- Unit: research 2\n/);
+  assert.ok(!p.includes('## Outcome') && !p.includes('governance-ledger'), 'nothing of the other drafts');
+  assert.match(p, /^# Inputs\n\n- Target: plan p1\n- Unit: research 2\n/);
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
-  assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\ncapability: demo\naction: planning\nroute: pending\n/);
+  assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
-  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'worker · research 2 · demo']);
-  assert.ok(run.includes('--workspace') && run.includes('w1') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=none'));
+  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'worker · research 2 · p1']);
+  assert.ok(run.includes('--workspace') && run.includes('w1') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes('demo')));
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes('p1')));
   const h = handJson(repo, r.id);
   assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, 'w1'); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
@@ -193,23 +146,29 @@ test('B packet tasks: the tasks asked, the Meaning they realize, Tests and Docum
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
   assert.deepEqual(templates(p), ['plan-ledger › evidence']);
   assert.ok(p.includes('TASK-TWO-MARK') && !p.includes('TASK-ONE-MARK') && p.includes('TESTS-MARK'));
-  assert.ok(p.includes('### Meaning: Decisions') && !p.includes('### Meaning: Delivered changes'));
+  assert.ok(p.includes('### Meaning: Decisions') && !p.includes('### Meaning: Shown to the owner'));
   assert.ok(p.includes('### Tests') && p.includes('### Documentation'));
   assert.match(skeleton(p), /\ntask: 2\n/);
   assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'worker · tasks 2 · p1');
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes('demo · alpha')));
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
   const two = hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'});
   assert.equal(skeleton(packetOf(wt, two.id)).split(SEP).length, 2);
 }));
 
-test('B packet plan-review and delivery-review: purpose, item, plan; evidence, range and stat for delivery', () => inRepo(repo => {
+test('B packet plan-review and delivery-review: purpose, items, requirements now, plan; evidence, range and stat for delivery', () => inRepo(repo => {
   const wt = planned(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), p = packetOf(wt, r.id);
   assert.deepEqual(templates(p), ['plan-ledger › plan-review']);
-  assert.ok(p.includes('### Purpose') && p.includes('a demo thing') && p.includes('### Wanted item: alpha') && p.includes('- **Id:** alpha') && !p.includes('- **Id:** beta'));
-  assert.ok(p.includes('### The plan') && p.includes('TASK-ONE-MARK'));
-  assert.ok(!p.includes('### Evidence'));
+  // The packet's unit, in order: the purpose of each capability the items touch, each item's file, the requirements now, the plan.
+  const unit = p.slice(p.indexOf('## The unit'));
+  const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^(add|change|remove|R\d)/.test(h));
+  assert.deepEqual(heads.slice(0, 4), ['Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
+  assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# Capability: notes\n[\s\S]*keeps notes\./);
+  assert.match(unit, /### Item: alpha\n\n`{4}markdown\nentry: 1\nkind: item\n[\s\S]*status: wanted\n[\s\S]*### add · Notes can be searched\n/);
+  assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
+  assert.match(unit, /### Requirements now: notes\n\n`{4}markdown\n# notes\n[\s\S]*### R1 · Notes survive a restart\n/);
+  assert.ok(unit.includes('TASK-ONE-MARK') && !unit.includes('### Evidence'));
   assert.ok(calls().find(c => c[0] === 'run').includes('claude-bridge/claude-opus-5-5'));
   assert.equal(handJson(wt, r.id).role, 'plan-reviewer');
   // the hand is taken, then the review passes, then delivery
@@ -219,6 +178,7 @@ test('B packet plan-review and delivery-review: purpose, item, plan; evidence, r
   start(ctx(wt), {action: 'delivery-review', ...P});
   const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), q = packetOf(wt, d.id);
   assert.deepEqual(templates(q), ['plan-ledger › delivery-review']);
+  assert.ok(q.includes('### Item: alpha') && q.includes('### Requirements now: notes'));
   assert.ok(q.includes('### Evidence entry') && q.includes('EVIDENCE-MARK') && q.includes('### Range') && /[0-9a-f]+\.\.[0-9a-f]+/.test(q) && q.includes('alpha.txt'));
   assert.equal(handJson(wt, d.id).role, 'planner');
   assert.ok(q.includes('# Standards'));
@@ -227,18 +187,18 @@ test('B packet plan-review and delivery-review: purpose, item, plan; evidence, r
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
 test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-questions, no-such-task, dirty-worktree, no-such-model; nothing written', () => inRepo(repo => {
   const {l, calls} = fake();
-  refused('not-started', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}));
+  refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
-  refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand research/);
-  refused('no-launcher', () => hand(ctx(repo), {capability: 'demo', unit: 'research'}));
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), /not filled in/);
+  refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand research/);
+  refused('no-launcher', () => hand(ctx(repo), {name: 'p1', unit: 'research'}));
+  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /not filled in/);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research', questions: '2'}), /no question 2/);
+  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research', questions: '2'}), /no question 2/);
   writeFileSync(join(dir, 'research.question.md'), 'not a ledger\n\n---\n\nentry: ?\nbad line here\n');
-  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}));
+  refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {capability: 'demo', unit: 'research'}));
-  hand(ctx(repo, {launcher: fake({'provider models pi': {err: 'cannot say', code: 1}}).l}), {capability: 'demo', unit: 'research'});   // null: accepted
+  refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
+  hand(ctx(repo, {launcher: fake({'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
   const wt = planned(repo, 'no', true);
   refused('wrong-checkout', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'plan-review'}));
@@ -257,13 +217,13 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
 test('B launch-failed leaves no hand folder; worker-out blocks a second hand, a stale one is marked failed', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  refused('launch-failed', () => hand(ctx(repo, {launcher: fake({run: {err: 'daemon down', code: 1}}).l}), {capability: 'demo', unit: 'research'}), /daemon down/);
+  refused('launch-failed', () => hand(ctx(repo, {launcher: fake({run: {err: 'daemon down', code: 1}}).l}), {name: 'p1', unit: 'research'}), /daemon down/);
   assert.ok(noHand(repo));
   const {l, set} = fake({inspect: {out: {Status: 'running'}}});
-  const first = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), new RegExp(first.id));
+  const first = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(first.id));
   set({inspect: {out: {Status: 'idle'}}});
-  const second = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  const second = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   assert.notEqual(second.id, first.id);
   assert.equal(handJson(repo, first.id).state, 'failed');
 }));
@@ -272,7 +232,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const {l, set} = fake({inspect: {out: {Status: 'running'}}});
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id, timeout: 0});
   assert.equal(w.state, 'running'); assert.match(w.output, /running \(session a1\)/);
   assert.equal(readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8'), before);
@@ -282,9 +242,9 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   assert.equal(handJson(repo, r.id).state, 'failed');
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'failed');
   // a wrong entry: the fake worker writes an evidence entry for a research hand
-  const wrong = fillText(newEntry(kitRoot, 'plan-ledger', 'evidence', {capability: 'demo', action: 'planning', route: 'pending', date: 'd', session: 's', base: 'b'}));
+  const wrong = fillText(newEntry(kitRoot, 'plan-ledger', 'evidence', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's', base: 'b'}));
   const {l: l2} = fake({run: {out: {id: 'a2'}, result: wrong}});
-  const r2 = hand(ctx(repo, {launcher: l2}), {capability: 'demo', unit: 'research'});
+  const r2 = hand(ctx(repo, {launcher: l2}), {name: 'p1', unit: 'research'});
   const f2 = handWait(ctx(repo, {launcher: l2}), {id: r2.id});
   assert.equal(f2.state, 'failed'); assert.match(f2.output, /"kind" is "evidence", not "report"/);
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8').includes('Filled in.'), false);
@@ -293,7 +253,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
 test('wait: returned and taken for research and tasks (appended to a touched draft); a second wait changes nothing', () => inRepo(repo => {
   const dir = begin(repo), {l} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id});
   assert.equal(w.state, 'returned');
@@ -305,7 +265,7 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   // tasks: the evidence draft already holds an entry, so the returned ones are appended
   const wt = planned(repo, 'no', true); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
-  const ev = join(drafts(wt, 'p1', 'plan'), 'plan-ledger.evidence.md');
+  const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});
   const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'});
   writeResult(wt, t.id, {outcome: 'done'});
@@ -316,12 +276,12 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   assert.equal((git(wt, 'show', 'HEAD:plans/p1/ledger.md').match(/kind: evidence/g) ?? []).length, 3);
 }));
 
-const reviewDraft = wt => join(drafts(wt, 'p1', 'plan'), 'plan-ledger.plan-review.md');
+const reviewDraft = wt => join(drafts(wt), 'plan-ledger.plan-review.md');
 test('D independent review: needs-independent; the returned review committed as written; review-edited', () => inRepo(repo => {
   const wt = planned(repo, 'yes: the plan is large'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   fill(reviewDraft(wt));
-  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /run: govkit hand demo --plan p1 --unit plan-review/);
+  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /run: govkit hand p1 --unit plan-review/);
   const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
   writeResult(wt, r.id);
   handWait(ctx(wt, {launcher: l}), {id: r.id});
@@ -345,57 +305,57 @@ test('D a plan that says no needs no independent review, and refuses a draft tha
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
 }));
 
-test('C workspaces: start on a capability and open print the workspace line with a launcher; no line and no call without one', () => inRepo(repo => {
+test('C workspaces: start at the intent stage and open print the workspace line with a launcher; no line and no call without one', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
   const {l, calls} = fake();
-  const s = start(ctx(repo, {launcher: l}), {action: 'purpose', capability: 'demo'});
-  assert.match(s.output, /\nworkspace: demo \(w1\)\n$/);
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(repo) && c.includes('demo')));
-  assert.ok(!start(ctx(repo), {action: 'purpose', capability: 'demo'}).output.includes('workspace:'));
+  const s = start(ctx(repo, {launcher: l}), {action: 'planning', name: 'p1'});
+  assert.match(s.output, /\nworkspace: p1 \(w1\)\n$/);
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(repo) && c.includes('p1')));
   const n = calls().length;
-  begin(repo);   // start and route with no launcher: no call
+  assert.ok(!start(ctx(repo), {action: 'planning', name: 'p1'}).output.includes('workspace:'));
   assert.equal(calls().length, n);
-  const o = open(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {capability: 'demo', plan: 'p1', item: 'alpha'});
+  const o = open(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: not made \(no daemon\)$/m);
   assert.ok(existsSync(o.worktree));
 }));
 
-test('C open with a launcher names the item workspace on the worktree; status lists capabilities, open plans and workers', () => inRepo(repo => {
+test('C open with a launcher names the plan workspace on the worktree; status lists capabilities, wanted items, open plans and workers', () => inRepo(repo => {
   begin(repo);
-  const {l, calls} = fake(), o = open(ctx(repo, {launcher: l}), {capability: 'demo', plan: 'p1', item: 'alpha'});
-  assert.match(o.output, /^workspace: demo · alpha \(w1\)$/m);
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(o.worktree) && c.includes('demo · alpha')));
+  const {l, calls} = fake(), o = open(ctx(repo, {launcher: l}), {name: 'p1', items: 'alpha'});
+  assert.match(o.output, /^workspace: p1 \(w1\)$/m);
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(o.worktree) && c.includes('p1')));
   const wt = o.worktree;
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN());
-  fill(join(drafts(wt, 'p1', 'plan'), 'plan-ledger.approval.md'), {approved: 'meaning'});
+  writeFileSync(join(wt, 'plans/p1/plan.md'), HPLAN());
+  fillFile(join(drafts(wt), 'plan-ledger.approval.md'));
   route(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'yes'});
   start(ctx(wt), {action: 'plan-review', ...P});
   const {l: l2} = fake({inspect: {out: {Status: 'running'}}}), r = hand(ctx(wt, {launcher: l2}), {...P, unit: 'plan-review'});
   const out = status(ctx(repo, {launcher: l2})).output;
-  assert.match(out, /^## Capabilities\n\n- demo: next planning\n/);
-  assert.match(out, /## Open plans\n\n- p1 \(capability demo, item alpha\): next plan-review\n/);
+  assert.match(out, /^## Capabilities\n\n- notes: 1 requirement\n\n## Wanted items\n\n- alpha: outcome of alpha — in progress: plan p1 · touches notes · depends on nothing\n- beta: outcome of beta — ready · touches notes · depends on nothing\n\n/);
+  assert.match(out, /## Open plans\n\n- p1 \(items alpha\): next plan-review\n {2}- cost so far: /);
   assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · running · session a1 · claude-bridge/claude-opus-5-5`));
   assert.match(status(ctx(repo, {launcher: fake().l})).output, /ended \(idle\); run: govkit hand wait plan-review-/);
 }));
 
 test('status with nothing says none under each heading', () => inRepo(repo => {
-  assert.equal(status(ctx(repo)).output, '## Capabilities\n\nnone\n\n## Open plans\n\nnone\n\n## Workers\n\nnone\n');
+  assert.equal(status(ctx(repo)).output, '## Capabilities\n\nnone\n\n## Wanted items\n\nnone\n\n## Open plans\n\nnone\n\n## Workers\n\nnone\n');
 }));
 
 test('govkit.mjs: hand and status verbs, with GOVKIT_LAUNCHER=none', () => inRepo(repo => {
   const KIT = join(kitRoot, 'bin', 'govkit.mjs'), run = (...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
   const s = run('status'); assert.equal(s.status, 0); assert.match(s.stdout, /^## Capabilities\n\nnone\n/);
-  assert.match(run('hand', 'demo').stderr, /hand needs --unit/);
+  assert.match(run('hand', 'p1').stderr, /hand needs --unit/);
   assert.match(run('hand', 'wait', 'research-20260101000000', '--unit', 'x').stderr, /--unit is not an option of hand/);
   assert.match(run('hand', 'wait', 'nope').stderr, /^no-such-hand \(retry-safe\)/);
-  assert.match(run('hand', 'demo', '--unit', 'research').stderr, /^not-started \(retry-safe\)/);
+  assert.match(run('hand', 'p1', '--unit', 'research').stderr, /^not-started \(retry-safe\)/);
   begin(repo);
-  writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
-  assert.match(run('hand', 'demo', '--unit', 'research').stderr, /^no-launcher \(stop\)/);
+  writeFileSync(join(intentDir(repo, 'p1'), 'research.question.md'), question(1, 'Q1'));
+  assert.match(run('hand', 'p1', '--unit', 'research').stderr, /^no-launcher \(stop\)/);
   assert.match(run('help').stdout, /govkit hand wait <id>/);
 }));
 
 // ---- the corrections after the review of the hand-over
-const startJson = wt => JSON.parse(readFileSync(join(drafts(wt, 'p1', 'plan'), '.start.json'), 'utf8'));
+const startJson = wt => JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8'));
 const commitFile = (wt, name) => { writeFileSync(join(wt, name), 'x\n'); git(wt, 'add', name); git(wt, 'commit', '-q', '-m', name); };
 const takeReview = (wt, l) => { const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}); writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id}); return r; };
 
@@ -445,24 +405,24 @@ test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const {l, set} = fake({run: {out: 'started, maybe'}});
   let id;
-  assert.throws(() => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}),
+  assert.throws(() => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}),
     e => e instanceof Refusal && e.message.startsWith('launch-uncertain (stop)') && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]));
   const h = handJson(repo, id); assert.equal(h.state, 'unknown'); assert.equal('ref' in h, false);
   set({});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), new RegExp(`govkit hand wait ${id}`));
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(`govkit hand wait ${id}`));
   assert.match(status(ctx(repo, {launcher: l})).output, new RegExp(`${id}: .*unknown`));
   assert.equal(handWait(ctx(repo, {launcher: l}), {id}).state, 'failed');
   assert.equal(handJson(repo, id).state, 'failed');
-  hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
 }));
 
 test('fix 5: an unknown worker state counts as out; wait polls through it and changes nothing at the timeout; status shows it', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const {l, set} = fake({inspect: {out: {Status: 'running'}}});
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   set({inspect: {err: 'daemon down', code: 1}});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), /unknown \(daemon down\)/);
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /unknown \(daemon down\)/);
   const before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id, timeout: 0});
   assert.equal(w.state, 'unknown'); assert.match(w.output, /unknown: daemon down/);
@@ -473,16 +433,16 @@ test('fix 5: an unknown worker state counts as out; wait polls through it and ch
 test('fix 6: an ended worker whose result is waiting blocks a new hand; it is not marked failed', () => inRepo(repo => {
   const dir = begin(repo), {l} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'WAITING'});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'}), new RegExp(`result is waiting: run govkit hand wait ${r.id} first`));
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(`result is waiting: run govkit hand wait ${r.id} first`));
   assert.equal(handJson(repo, r.id).state, 'running');
 }));
 
 test('fix 7: a result taken twice (a wait cut short) is not appended twice', () => inRepo(repo => {
   const dir = begin(repo), {l} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
-  const r = hand(ctx(repo, {launcher: l}), {capability: 'demo', unit: 'research'});
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'ONCE'});
   handWait(ctx(repo, {launcher: l}), {id: r.id});
   const report = readFileSync(join(dir, 'research.report.md'), 'utf8'), file = join(repo, '.govkit', 'hand', r.id, 'hand.json');
@@ -492,7 +452,7 @@ test('fix 7: a result taken twice (a wait cut short) is not appended twice', () 
 }));
 
 test('fix 8: a task the plan text has no "### <n>." block for refuses no-such-task', () => inRepo(repo => {
-  const wt = planned(repo, 'no', false, PLAN('no').replace('### 1. Do it', '### 01. Do it')), {l} = fake();
+  const wt = planned(repo, 'no', false, HPLAN('no').replace('### 1. Add search', '### 01. Add search')), {l} = fake();
   passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /no block "### 1\."/);
@@ -506,4 +466,23 @@ test('fix 9: starting the same review again keeps the independent record while t
   start(ctx(wt), {action: 'plan-review', ...P});
   assert.deepEqual(startJson(wt).independent, ind);
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
+}));
+
+test('research handed at the intent stage is taken in the primary checkout; once the plan is opened meanwhile, in its worktree', () => inRepo(repo => {
+  const dir = begin(repo), {l} = fake();
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
+  const r = hand(ctx(repo, {launcher: l}), {...P, unit: 'research'});
+  assert.equal(handJson(repo, r.id).action, 'planning');
+  writeResult(repo, r.id, {summary: 'AT-INTENT', outcome: 'answered'});
+  assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'returned');
+  assert.match(readFileSync(join(dir, 'research.report.md'), 'utf8'), /summary: AT-INTENT/);
+  // A second question handed at the intent stage; the change is opened before the worker returns.
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q2'));
+  const r2 = hand(ctx(repo, {launcher: l}), {...P, unit: 'research'});
+  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
+  writeResult(repo, r2.id, {summary: 'AFTER-OPEN', outcome: 'answered'});
+  const w = handWait(ctx(repo, {launcher: l}), {id: r2.id});
+  assert.equal(w.state, 'returned', w.output);
+  assert.ok(w.output.includes(`taken into: ${join(draftsIn(wt), 'research.report.md')}`), w.output);
+  assert.match(readFileSync(join(draftsIn(wt), 'research.report.md'), 'utf8'), /summary: AFTER-OPEN/);
 }));

@@ -25,7 +25,7 @@ second record is written.
   `corrected`. It returns everything else as `open`.
 - **The planner** settles every other finding, by what it touches:
   - **purpose, wanted items or meaning:** protected meaning. Revise it as a
-    whole in `planning` (or `purpose`), ask the owner once, then update the
+    whole in `planning`, ask the owner once, then update the
     tasks.
   - **tasks:** correct the plan in `planning`, then review the changed
     tasks.
