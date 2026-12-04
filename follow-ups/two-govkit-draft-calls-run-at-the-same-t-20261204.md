@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Two govkit draft calls run at the same time lose one draft's registration: the file exists but no route collects it.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note: open: The follow-ups are good
+status: dropped
+note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit 0c455bffb)
 
 ## Why it matters
 The item or purpose is silently left out of the route's check and commit; the first sign is an unrelated refusal (here: no such capability).
