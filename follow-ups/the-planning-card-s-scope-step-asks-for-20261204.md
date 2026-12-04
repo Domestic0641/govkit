@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: The planning card's scope step asks for the whole division of a project with no capabilities; the owner wanted only the capabilities the request needs.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: The follow-ups are good
 
 ## Why it matters
 Dividing a whole project before its first small change is work no request asked for, and the constitution's minimum sufficiency speaks against it.
