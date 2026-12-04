@@ -88,3 +88,54 @@ a capability that does not exist yet; each is left:
 - `two-govkit-draft-calls-run-at-the-same-t-20261204`: left.
 - `the-planning-card-s-scope-step-asks-for-20261204`: left.
 - `small-unclear-points-met-in-planning-s-i-20261204`: left.
+
+---
+
+entry: 2
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: I approve what you've proposed now with the reduced scope.
+base: 7e630ff63
+summary: The item stale-shown-in-lists reduced to the least that is sufficient: stale replaces ready only.
+concerns: capability wanted-items; item stale-shown-in-lists (changed)
+
+## Approved
+- The item `stale-shown-in-lists`, changed: the scenario "When a stale item
+  is also waiting on another item, or in progress in a plan, then the list
+  shows both facts" is removed, and Leaves out says so.
+
+## How it was worked out
+At the approval of the meaning the owner asked: "But the agent will be
+consuming this list, like not me, right? Do you do a minimum sufficiency
+pass?" The planner had not, and made one against the request. It found the
+scenario above beyond the request, which is about an item wrongly shown as
+ready: a waiting item cannot be opened anyway, and an item in progress is
+caught by completion's own check. The planner proposed removing it, with
+four parts of the proposed meaning (tests through every list, a timing
+measure, a documentation sentence, and part of the budget). The owner
+approved the reduced scope.
+
+## Research relied on
+- Report 2: one function builds every item list, so the remaining five
+  scenarios still cover every list.
+
+## Capabilities and overlaps
+Unchanged: the requirement stays in `wanted-items`; the boundary with the
+item `wanted-items-compatible` is unchanged. No open plan.
+
+## Why these items
+Unchanged. The item is smaller, not divided.
+
+## What comes next
+`stale-shown-in-lists` is planned now, alone, in the plan
+`stale-item-in-lists`. `wanted-items-compatible` stays wanted.
+
+## Follow-ups read
+Eight follow-ups exist, all raised in this planning against the kit itself
+and for a capability that does not exist yet; none bears on this item, and
+each is left: the six open ones (three of them raised by the owner at this
+approval) and the two still offered.
