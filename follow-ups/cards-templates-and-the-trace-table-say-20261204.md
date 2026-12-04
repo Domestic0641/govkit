@@ -10,8 +10,8 @@ base: f94391a84
 summary: Cards, templates and the trace table say the command does things that are not built.
 for: new capability
 seen-in: direct work
-status: open
-note: open: Yes to both
+status: dropped
+note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit e16905353)
 
 ## Why it matters
 An agent and the owner rely on checks that do not exist.
