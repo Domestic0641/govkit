@@ -10,8 +10,8 @@ base: f94391a84
 summary: Small robustness defects found by reading and reproducing the code.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 Each fails rarely, with a raw message or silently.
