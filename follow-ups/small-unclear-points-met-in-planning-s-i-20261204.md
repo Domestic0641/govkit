@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Small unclear points met in planning's intent part: the research drafts, the follow-up command's usage, and where the ready list is printed.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: The follow-ups are good
 
 ## Why it matters
 Each cost a guess or a failed call; none blocked the work.
