@@ -10,8 +10,8 @@ base: f94391a84
 summary: The README, docs, GitHub workflow and .agents/skills still describe the old kit.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 A reader or an agent is sent to paths that do not exist; the workflow would fail if it ran.
