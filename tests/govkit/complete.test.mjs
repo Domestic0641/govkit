@@ -110,7 +110,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   assert.match(git(repo, 'show', 'main:capabilities/tags.md'), /^# tags\n\n### R1 · Tags are listed\nTags are listed holds\.\n/);
   const e = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
   assert.match(e.body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- notes: added R3 · Notes have tags\n- notes: changed R1 · Notes survive a restart\n- notes: removed R2 · Notes can be listed\n- tags: added R1 · Tags are listed\n- Items delivered: alpha, beta\n*$/);
-  assert.match(itemsView(ctx(repo), {all: true}).output, /^- gamma: outcome of gamma — ready · touches notes · depends on nothing\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n- beta: outcome of beta — delivered · touches notes, tags · depends on nothing\n$/);
+  assert.match(itemsView(ctx(repo), {all: true}).output, /^- gamma: outcome of gamma — stale: notes R2 changed since its base [0-9a-f]+; notes already has a requirement "Notes have tags" \(R3\) · touches notes · depends on nothing\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n- beta: outcome of beta — delivered · touches notes, tags · depends on nothing\n$/);
 }));
 
 test('merge-conflict, check-failed and change-failed refuse and change nothing', () => {

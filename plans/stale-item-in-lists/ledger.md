@@ -298,3 +298,31 @@ back to narrow a proof would cost more than the run.
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: stale-item-in-lists
+action: execute
+route: delivered
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: none needed
+base: d28b427f1
+summary: Task 3: the one assertion that expected gamma to read ready now expects its stale line.
+task: 3
+outcome: done
+
+## Done
+In `tests/govkit/complete.test.mjs` (test "two items touching two capabilities…", line 113), the last assertion's first line changed from `gamma … — ready` to `gamma … — stale: notes R2 changed since its base [0-9a-f]+; notes already has a requirement "Notes have tags" \(R3\)`, the rest unchanged.
+
+## Proof observed
+`node --test tests/govkit/action.test.mjs tests/govkit/complete.test.mjs tests/govkit/open.test.mjs tests/govkit/hand.test.mjs`: 85 tests, 85 pass, 0 fail. passed
+
+## Differs from the task
+Not in the work. In the record: the worker wrote this entry inside a markdown fence, so `govkit hand wait` refused its result ("the result holds text before its first entry"). The planner copied the entry here from the result file, unchanged but for this section, after reading the diff (one assertion changed, as the entry says).
+
+## Findings
+none
