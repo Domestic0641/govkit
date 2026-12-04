@@ -194,3 +194,105 @@ The meaning: nothing. The tasks: the seven findings of the plan review
 ## Follow-ups read
 As in entry 1. The follow-up on a later item on model selection and
 context management is filed with the owner's yes.
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: owner-facing-approvals
+action: plan-review
+route: findings
+date: 2026-12-04
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: e4d310f7c
+summary: Second review, of the corrected tasks: the meaning is unchanged and sound and the seven earlier corrections hold, but the check still cannot store the fingerprint before the owner is asked, because it refuses an unfilled approval entry first; six findings, all on the tasks.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+- Purposes: `owner-approvals` Success, "never finds recorded as approved something they did not see"; `work-contexts` Success, "tasks and reviews are made by fresh workers".
+- Wanted items: `approved-is-shown`, "unchanged since the last check run before the owner was asked"; `owner-side-of-planning`, the scenario "When the intent is one small item, then the intent and the meaning are approved in one stop", which carries no condition about review; `fresh-workers-do-the-work`, scenario 3.
+- Research: report #4, point (h) (`--check` "runs everything above it ... and then returns a report") and point (i) (`needs-independent` refuses `passed` when the plan says `yes` and no review was taken).
+- Meaning: the decision "Approved means shown" ("The approval entry itself, written after the answer, is not compared") and the decision "Fresh workers" ("reads 'yes' by default"). The Meaning part at e4d310f7c is the same text as at 515fd0f9c (compared).
+- Tasks: task 2's new order of the meaning stage, task 3's "stores it whenever the Meaning part passes its own checks", task 4's "keeps the start record", task 5's "the shared fixture plan's line ... to `yes`".
+- Ledger: entry 2 (the first review's seven findings, each marked corrected) and entry 3; each correction was looked up in the plan's diff from 515fd0f9c.
+- Repository, read at e4d310f7c: `govkit/bin/lib/action.mjs` 95-636 whole, `plan.mjs` 340-476, `items.mjs` 70-135, `records.mjs` 85-125, `render.mjs` 35-132, `hand.mjs` 255-300, `complete.mjs` 150-240, `framework.mjs` 225-330; the cards `planning`, `execute`, `plan-review`, `delivery-review`, `completion`; the rule `independent-review`; the templates `plan`, `plan-ledger`, `governance-ledger`; `govkit/constitution.md` whole; `trace.md`, `needs.md`, `docs/action-command.md`, `docs/hand-over.md` 60-110, `docs/completion.md` (Cost); `tests/govkit/fixtures.mjs`, `flow.mjs`, `check-route.test.mjs` 20-70, `plan.test.mjs` 388-414; `govkit.yaml`. No test was run.
+
+## Research sufficient
+The meaning rests on report #4, outcome `answered`; the packet flags no report as older than its sources. Each decision and what it rests on is as the first review recorded (ledger entry 2), and the Meaning has not changed since: Approvals #4 (a); Approve and plan now #4 (d); Approved means shown #4 (h); Capabilities and say-back #4 (b), (c); Measured by #4 (g); Fresh workers #4 (f), (i); the constitution wording #4 (a), (i). None is unsupported as a decision.
+
+The corrected tasks rest on reading done after the first review that no report records. That reading answered the four questions the first review named, and left these unasked:
+1. Which refusals come before the plan check in a `plan written --check`, and before the store point in `intent approved --check` and `accepted --check`? (An unfilled approval or completion entry is refused `record-missing` first: `action.mjs:374-377, 386-387`. Finding 1.)
+2. What do the shared test helpers do when the fixture plan says `yes`? (`passPlanReview` and `passDeliveryReview` take `passed` in the same context, which `needs-independent` refuses. Finding 2.)
+3. Which tests read text that task 2 changes? (`plan.test.mjs:395` uses the Where placeholder of the real template. Finding 2.)
+4. What does a start record that outlives a route carry into the next one? (`usage0` and `hands`, from which every route writes its usage trailers. Finding 3.)
+The basis is otherwise enough; no question outside the repository arises.
+
+## Research covers
+Checked by reading the files listed under "Read together", by one search of `govkit/`, `AGENTS.md` and `README.md` for the phrases the meaning changes, and one search of `tests/govkit/` for the card and template text the tasks change.
+
+Report #4 lists the surfaces the meaning touches. Surfaces it did not read or weigh that the tasks now depend on:
+- `govkit/bin/lib/action.mjs:366-389`: the order of the route's checks; the draft collection refuses before any plan check.
+- `govkit/bin/lib/action.mjs:305-318` and `govkit/bin/lib/usage.mjs`: the usage trailers taken from the start record.
+- `govkit/bin/lib/render.mjs:51-58` (`splitOf`) and `action.mjs:160-163`: a `when: on <route>, <route>` list is split at commas, and the stage split is worked out from the `next` routes.
+- `tests/govkit/flow.mjs:33-47` (`planFor`, `passPlanReview`, `passDeliveryReview`), `tests/govkit/hand.test.mjs:72`, `tests/govkit/plan.test.mjs:7, 395`.
+- `govkit/docs/action-command.md:173`, `govkit/needs.md` row L8, `govkit/trace.md` row 17: statements the tasks make untrue.
+
+## Meaning sound
+Unchanged since the owner approved it, and still sound: each decision answers a requirement of its items, as the first review set out, and nothing in it could go. The reading this time found no decision the repository contradicts. Two points bear on it without changing it:
+- "The approval entry itself, written after the answer, is not compared" is a decision the command does not yet allow: today a check passes only with the approval entry filled (finding 1). The tasks must make the command agree with the meaning, not the other way round.
+- "Planning stops only where a decision is needed · 5" (one stop for one small item) has no condition in the item or in clause 2. The card's present condition would narrow it once "yes" is the default (finding 4).
+
+Each of the twenty Measured by lines names something the owner can see. Line "Fresh workers by default · 1" now has task 6 behind it.
+
+## Tasks faithful
+Meaning line → tasks: Shown to the owner → task 1; Approvals, Capabilities, Measured by → task 2; Approve and plan now → task 4; Approved means shown → task 3 (with task 2's order); Fresh workers → tasks 2 and 5; Measured by, fresh-workers line 1 → task 6. No task realizes nothing.
+
+The seven corrections of the first review are in the plan as their lines say. What they leave:
+- Task 2 with task 3 (finding 1): task 2 puts the check before the ask and the approval entry after the answer; task 3 names only the refusal "Tests, Documentation or the tasks are not yet written". With the approval entry unfilled, the check refuses `record-missing` before it reaches the plan, so nothing is stored, the route then refuses `no-check`, and the first check that can store runs after the owner's yes. That is the first review's first finding again, by another door. The same holds for `intent approved` (the approval entry is required once an item is drafted) and for `accepted` (the completion entry is required, and the card writes it after the answer).
+- Task 5 (finding 2): `yes` in the shared fixture makes every flow helper that passes a review in its own context fail.
+- Task 4 (finding 3): the kept start record carries the usage reading and the hands of the intent stage into `plan written`, so they are counted twice against the Budget.
+- Task 2 (finding 4): the one-stop sentence of `approve-intent` is not mentioned.
+- Task 4 (finding 5): the route's name holds a comma.
+
+Proofs: tasks 1, 4, 5 and 6 would show what they claim. Task 3's third test would show its scenario only if the approval entry is unfilled when the check runs, which the Tests line does not say. Task 2's proof shows the cards load; the wording is for the delivery review.
+
+Cheap executor: tasks 1 and 6, yes. Task 2, yes, apart from findings 1 and 4; `check-cards` will tell it that the record line `plan › meaning` must name the step that now writes it. Tasks 3, 4 and 5, not yet (findings 1, 2, 3).
+
+Small points, no finding: task 1 and task 2 both say they apply the trace rows; the row 7 edit is in neither task's list by number, and task 1's proof allows "only those ... rows" (9, 11, 12, 14). Say in task 1 that it applies every row edit of the Documentation section and drop the sentence from task 2. Task 5's "none for `yes`" should read "`yes` needs none", so that a `yes` with a reason, as this plan has, still passes. The last line `open` prints (`action.mjs:624`, "Then: ... plan written --owner") will be out of step with the new order; the executor of task 3 may correct it.
+
+Where lines: every task goes to a worker and says so. One worker at a time runs for a plan (`docs/hand-over.md`), so worker A's files and worker B's do not collide if A goes first; the plan's numbering implies that order and the whole-suite run at the end of task 6 depends on it.
+
+## Requirement changes right
+Every requirement in the three items is an `add`, in two capabilities with no requirements on the default branch. There is no `change` and no `remove`. The branches show one open change, this one, so no other plan relies on these items.
+
+## Tests reviewed
+- Refuses a draft changed since the check; refuses without a check: each one behaviour, one in-process call, the cheapest faithful proof. Right.
+- The real-order test (Meaning checked with no task, tasks written, route records; Meaning edited, route refuses): the right test for the credible risk. It must also be run with the approval entry not yet filled when the check runs, or it passes while the scenario fails (finding 1).
+- `accepted` after the completion entry is written: right. It should take its check before the completion entry is filled, for the same reason.
+- "Approve and plan now ..." through `open` and `plan written` with one approval on records: right. Add one assertion: the usage of the intent stage is not on the `plan written` commit again (finding 3), or leave that to the executor's own tests and say so.
+- The Independent review line tests, changed in place: right.
+- "A taken evidence entry names its worker", with the fake launcher: right, and cheap.
+- Helpers updated, not bypassed, and one whole-suite run as worker B's last proof: right; a shared assumption changes, which the standard allows a broad run for. The line "the shared fixture plan's `Independent review: no` becomes `yes`" is wrong (finding 2).
+- Missing: the test `plan.test.mjs:395` reads the Where placeholder that task 2 rewrites; no task changes it (finding 2).
+- No test for card and template wording: sound.
+
+## Documentation reviewed
+- `govkit/constitution.md`: the owner's approved wording; no edit needed.
+- `govkit/trace.md` rows 7, 9, 11, 12, 14 as drafted: true to the tasks; no edit needed to their wording. Missing: row 17 names `write-meaning` as the step that puts work on its own branch; after task 2 that step is `develop-meaning`. Replace "`cards/planning.md`, `write-meaning`;" with "`cards/planning.md`, `develop-meaning`;" in row 17.
+- `govkit/needs.md` row L11 as drafted: no edit needed. Missing: row L8, "Create the change's branch and worktree | `write-meaning`": replace `write-meaning` with `develop-meaning`.
+- `govkit/docs/action-command.md`, the two edits as drafted: written for their reader and true once finding 1 is corrected; replace "a check (`--check`) must have passed before" with "a check (`--check`) must have been run before", since the meaning's check is stored although the tasks are not yet written. Missing: in "What the command checks in a plan", replace "The independent-review line says `no`, or `yes` with a reason." with "The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit."
+(finding 6)
+
+## Independence right
+"yes: both" is right. The change rewrites the constitution and the rule every later approval is recorded by, and a fault in the fingerprint either blocks every owner route or gives false assurance. It depends on judgment: both reviews found the same kind of fault, in the order of steps, that the author's context did not see. The owner asked for both reviews to be handed over.
+
+## Findings
+- [open] The fingerprint still cannot be stored before the owner is asked. Task 2 has the check run before the ask and the approval entry written after the answer; but a `--check` refuses `record-missing` for an unfilled `plan-ledger` approval on `plan written`, for an unfilled `governance-ledger` approval once an item or purpose is drafted, and for an unfilled completion entry on `accepted`, before it reaches the plan check or any point where task 3 could store. Task 3 excepts only the refusal for unwritten Tests, Documentation and tasks. Say in task 3 that under `--check` an owner route does not refuse an approval or completion entry that is not yet filled (it reports it as still to write, stores the fingerprints, and the real route still requires the entry), and in the Tests line for the real-order test and for `accepted` that the check is taken with that entry unfilled. The other way, drafting the approval entry before the check, contradicts the meaning's "written after the answer" · evidence: `govkit/bin/lib/action.mjs:368-377, 386-387, 432, 441-457`; `govkit/cards/planning.md:113-115`; `govkit/cards/completion.md:27-31, 39`; `tests/govkit/check-route.test.mjs:27, 43` (both existing check tests fill the approval first); plan tasks 2 and 3, Tests lines 3 and 4 · touches: tasks
+- [open] Task 5 and the Tests section change the shared fixture plan's line to `yes`. The helpers `passPlanReview` and `passDeliveryReview` take `passed` in the same context, which the command refuses `needs-independent` when the plan says `yes`; every flow through `toCompletion` (the `complete`, `open`, `follow-up` and `usage` tests) would fail. The fixture should read `no: <a reason>`, and the two `.replace('- **Independent review:** no', …)` calls that depend on its exact text change with it. Also unassigned: `tests/govkit/plan.test.mjs:395` uses the Where placeholder of the real template, which task 2 rewrites, and `plan.test.mjs` is in the project's merge check; give that test to task 5 · evidence: `govkit/bin/lib/action.mjs:300-301`; `tests/govkit/flow.mjs:36, 50-54, 61-65`; `tests/govkit/fixtures.mjs:147`; `tests/govkit/hand.test.mjs:72`; `tests/govkit/plan.test.mjs:7, 395`; `govkit.yaml`; plan task 5 and the last Tests line · touches: tasks
+- [open] Task 4 keeps the start record across the route `intent approved, plan now` and does not say what of it is reset. Every route writes its usage trailers from the record's first usage reading and its list of hands; kept as they are, the session's use up to the intent approval and each research worker are written again on the `plan written` commit and counted twice in the plan's cost, which is what the Budget stop is measured against. Say that the kept record takes a new usage reading and an empty list of hands at the route (and drops the intent check's fingerprints, so `plan written` needs its own check) · evidence: `govkit/bin/lib/action.mjs:247-251, 305-318, 436, 611`; `govkit/docs/completion.md:84-91`; plan task 4 · touches: tasks
+- [open] Task 2 rewrites the `approve-intent` Ask line and does not say what becomes of its sentence "When the intent is one small item and no independent review is needed, ask this together with `approve-meaning`, as one question." Once "yes" is the default, the condition "no independent review is needed" would allow one stop only for a small, bounded, low-risk edit, which neither the item's scenario nor clause 2 says; dropped, the scenario has no wording at all. Say that the sentence stays without that condition, and that for one stop the change is opened and the Meaning written and checked before the single ask · evidence: `govkit/cards/planning.md:73-76`; `govkit/constitution.md:92-93`; item `owner-side-of-planning`, "Planning stops only where a decision is needed", scenario 5; plan task 2 · touches: tasks
+- [open] The route name `intent approved, plan now` holds a comma, and a record's `when: on <route>, <route>` condition is split at commas in two places, so this route could never be named in such a condition and would be read as two routes if it were. The name is not in the meaning or the items; choose one without a comma (for example `intent approved and planning`) in tasks 3 and 4, the Tests section and the `action-command.md` edit · evidence: `govkit/bin/lib/action.mjs:160-163`; `govkit/bin/lib/render.mjs:52`; plan tasks 3 and 4 · touches: tasks
+- [open] The Documentation section leaves three statements untrue after the tasks: `govkit/docs/action-command.md` "The independent-review line says `no`, or `yes` with a reason"; `govkit/needs.md` row L8 and `govkit/trace.md` row 17, which name `write-meaning` as the step that creates the change's branch, where task 2 moves that to `develop-meaning`. The drafted `action-command.md` edit also says a check "must have passed", where the meaning's check is stored without passing. The exact edits are in "Documentation reviewed"; add them to the section and to tasks 5, 2 and 3 · evidence: `govkit/docs/action-command.md:173`; `govkit/needs.md` row L8; `govkit/trace.md:26`; plan Documentation section · touches: tasks
