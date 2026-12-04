@@ -49,5 +49,6 @@ adding one.
 - **Done when:** <the criteria the owner can observe, one line each:
   - `<n>. <criterion>`>
 - **Contributes:** <which part of the purpose or its success it serves>
-- **Depends on:** <the ids of the items that must be delivered first, each
-  with the reason, or "none">
+- **Depends on:** <"none", or the items that must be delivered first, one
+  line each:
+  - `<id>`: <the reason>>

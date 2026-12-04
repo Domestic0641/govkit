@@ -13,10 +13,10 @@ these words and recorded unchanged.
 - **Delivered changes:** <one line for each change to the capability's
   Delivered part, in one of three forms. `completion` applies exactly these.
   - `add: <the new line>`
-  - `change D<n>: <the line as it reads now>` → `<the line as it will read>`
-  - `remove D<n>: <the line as it reads now>`, because <reason>
-  - or `none`, because <why this change alters nothing the Delivered part
-    states>>
+  - `change D<n>: <the line as it reads now> → <the line as it will read>`
+  - `remove D<n>: <the line as it reads now>, because <reason>`
+  - or `none, because <why this change alters nothing the Delivered part
+    states>`>
 - **Other lines affected:** <each other Delivered line or wanted item that
   relies on a line changed or removed above, and what happens to it; or
   "none">
