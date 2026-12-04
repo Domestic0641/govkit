@@ -42,7 +42,7 @@ items: the requirements they add, change or remove. The meaning says how.
   - `stale-shown-in-lists · A stale item is shown as stale · 2: a test for each other cause (an added requirement whose name is taken; a base that is not a commit) shows the line with "stale:" and that reason`
   - `stale-shown-in-lists · A stale item is shown as stale · 3: tests show the stale item absent from govkit items --ready, from "What can be planned now" after intent approved, and from "Now ready" after a completion that made it stale`
   - `stale-shown-in-lists · A stale item is shown as stale · 4: a test drafts the stale item again and takes intent approved; its line then reads "ready"`
-  - `stale-shown-in-lists · A stale item is shown as stale · 5: the existing tests that assert list lines by their exact text pass unchanged`
+  - `stale-shown-in-lists · A stale item is shown as stale · 5: the existing tests that assert list lines by their exact text pass unchanged, but for one assertion in tests/govkit/complete.test.mjs, which expected a stale item (gamma, after the merge of its test) to read "ready" and is corrected to its stale line`
 - **Independent review:** no
 - **Budget:** 8 US dollars of model cost.
 - **Leaves out:** Making planning or the plan review refuse on a stale or
@@ -115,11 +115,11 @@ code.
   (c) a new test in which two items change the same requirement, the plan
   for the first is accepted, and the output's "Now ready" does not hold the
   second, while `items` shows it as `stale: notes R1 changed since its base
-  <commit>`. Commit the tests before task 2.
+  <commit>`.
 - **Proof:** `node --test tests/govkit/action.test.mjs
   tests/govkit/complete.test.mjs`: the three new or extended tests fail on
   the list lines, and every other test passes.
-- **Where:** here: the tests fix the promise before the code.
+- **Where:** a worker (the owner, 2026-12-04: "you need to delegate this to the worker"). Done: evidence entry 3.
 
 ### 2. Show a stale item as stale in the list lines
 
@@ -134,6 +134,22 @@ code.
   `hand.mjs` or `complete.mjs`.
 - **Proof:** `node --test tests/govkit/action.test.mjs
   tests/govkit/complete.test.mjs tests/govkit/open.test.mjs
-  tests/govkit/hand.test.mjs`: all pass, the tests of task 1 among them and
-  no existing assertion edited.
-- **Where:** here: one function in one file.
+  tests/govkit/hand.test.mjs`: the tests of task 1 pass and no existing
+  assertion is edited; the one existing assertion that fails is corrected
+  by task 3.
+- **Where:** a worker (the owner, as for task 1). Done: evidence entry 4.
+
+### 3. Correct the one assertion that expected a stale item to read ready
+
+- **Realizes:** Measured by, line 5.
+- **Do:** In `tests/govkit/complete.test.mjs`, in the test "two items
+  touching two capabilities…", the last assertion expects the first line
+  of `items --all` to be `- gamma: outcome of gamma — ready · touches notes
+  · depends on nothing`. After that test's merge `gamma` is stale: change
+  the expected state from `ready` to `stale: notes R2 changed since its
+  base <commit>; notes already has a requirement "Notes have tags" (R3)`,
+  matching the commit as `[0-9a-f]+`. Change nothing else.
+- **Proof:** `node --test tests/govkit/action.test.mjs
+  tests/govkit/complete.test.mjs tests/govkit/open.test.mjs
+  tests/govkit/hand.test.mjs`: all pass.
+- **Where:** a worker (the owner, as for task 1).

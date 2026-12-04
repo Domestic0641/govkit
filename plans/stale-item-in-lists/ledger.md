@@ -187,4 +187,37 @@ outcome: partly done
 Only in the proof: one existing assertion fails, as above. The code is as the task says.
 
 ## Findings
-- [open] The existing assertion at `tests/govkit/complete.test.mjs:113` expects `gamma` to read `ready` although it is stale after the merge (R2 gone, name "Notes have tags" taken); under Decisions 1 and 3 it must read `stale: notes R2 changed since its base <commit>; notes already has a requirement "Notes have tags" (R3)`. "No existing assertion edited" (Measured by, line 5) cannot hold for it · evidence: `node --test tests/govkit/complete.test.mjs`, test "two items touching two capabilities…", line 113 · touches: tasks
+- [accepted] The existing assertion at `tests/govkit/complete.test.mjs:113` expects `gamma` to read `ready` although it is stale after the merge (R2 gone, name "Notes have tags" taken); under Decisions 1 and 3 it must read `stale: notes R2 changed since its base <commit>; notes already has a requirement "Notes have tags" (R3)`. "No existing assertion edited" (Measured by, line 5) cannot hold for it · evidence: `node --test tests/govkit/complete.test.mjs`, test "two items touching two capabilities…", line 113 · touches: meaning · accepted: the assertion recorded the defect itself (a stale item shown as ready); it touches the meaning, not only the tasks, because Measured by line 5 says the existing list assertions pass unchanged. The line is revised to except this one assertion, the owner is asked, and task 3 corrects it.
+
+---
+
+entry: 5
+kind: approval
+record: plan-ledger
+plan: stale-item-in-lists
+action: planning
+route: plan written
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: approve the change though.
+base: ece915e2b
+summary: Revised meaning of plan stale-item-in-lists: one existing assertion that expected a stale item to read ready is corrected, not kept.
+approved: revised meaning
+
+## Approved
+The Meaning part of the plan at this commit, for the item
+`stale-shown-in-lists`. The text is not repeated here.
+
+## What changed
+Measured by, line 5, only. It said the existing tests that assert list
+lines pass unchanged. The finding in evidence entry 4 showed one existing
+assertion (`tests/govkit/complete.test.mjs`, "two items touching two
+capabilities…") expected a stale item to read `ready`: it recorded the
+defect this change removes. The line now excepts that assertion, which
+task 3 corrects. In the tasks: the Where lines say a worker, on the owner's
+direction; "Commit the tests before task 2" is removed from task 1, because
+a worker commits nothing and the route makes one commit; task 3 is added.
+
+## Follow-ups read
+None bears on this item. Six open follow-ups against the kit itself are
+left; two are still offered.
