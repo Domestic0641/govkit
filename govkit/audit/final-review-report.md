@@ -135,3 +135,20 @@ To be recorded later, through planning, if the owner agrees:
 - A worker's scratch test created a Paseo project `r1` with a workspace `foo`; the workspace is archived (owner's direction), the empty project remains.
 - Test files were each run once; all 264 tests passed.
 - Codex could not be tested: its login rejected the configured model.
+
+## 10. The owner's decisions (2026-12-04)
+
+Asked two questions: whether the 13 offered follow-ups are approved as
+open, with the merge and the sharpening recommended in section 5; and
+whether "not yet: the eight conditions, then a second trial" is accepted.
+The owner answered: "Yes to both".
+
+- The 13 follow-ups are open, with those words. The fourteenth new one, the
+  project objectives, was open already, filed with the owner's own words.
+- The cutover is not made now. It waits for the eight conditions of
+  section 2 and a second trial.
+- The merge and the sharpening of section 5 are not made on the follow-up
+  records, which the kit does not let anyone rewrite or join. They are made
+  when planning takes the follow-ups up: both approval follow-ups into one
+  item, and the implementation-correction follow-up with the cause this
+  review found.
