@@ -58,8 +58,8 @@ status` shows where things stand. Where a card or a message says `govkit
   governs that change; the new code takes over once the change is merged.
   To try the code being changed, run its tests, or call it directly with
   `node govkit/bin/govkit.mjs`.
-- Run every `bin/govkit` command plainly: never pipe, cut or redirect its
-  output.
+- A card is read whole: do not cut the output of `bin/govkit start` (its
+  first line says how long it is). Other commands may be piped.
 - Every change has a name. `bin/govkit next` shows the capabilities and
   the wanted items; `bin/govkit next <name>` says which action is next for
   that change. `bin/govkit start <action> <name>` prints the action's card,
@@ -201,8 +201,7 @@ own for an action.
   `tests/govkit/` (`node --test tests/govkit/*.test.mjs`).
   `node govkit/bin/render.mjs <action>` prints a card as an agent
   will see it. `node govkit/bin/govkit.mjs help` shows the action
-  command (`next`, `start`, `open`, `hand`, `status`, `route`); it refuses output that is piped or
-  redirected.
+  command (`next`, `start`, `open`, `hand`, `status`, `route`).
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
 - `govkit/audit/`: the inventories of the old kit and the

@@ -256,7 +256,7 @@ this repository with the owner answering the stops.
 - The kit's standards are read from the kit's own folder, outside the
   project; the install step (step 9) settles where they live.
 - A piped kit call shows the agent nothing when its harness merges the two
-  output streams into the pipe.
+  output streams into the pipe (settled: the piped-output refusal is removed).
 
 ## Follow-ups (owner's, open)
 

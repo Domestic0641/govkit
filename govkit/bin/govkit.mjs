@@ -12,9 +12,7 @@
 //   govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>] | govkit follow-up show <id>
 //   govkit status
 //   govkit help
-import {writeSync} from 'node:fs';
 import {join} from 'node:path';
-import {outputTarget, outputCutLine, samePlace} from './lib/output-check.mjs';
 import {didYouMean} from './lib/suggest.mjs';
 import {git} from './lib/git-store.mjs';
 import {Refusal, next, start, route, open} from './lib/action.mjs';
@@ -31,15 +29,6 @@ const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-c
 const usage = extra => { process.stderr.write((extra ? `${extra}. ` : '') + USAGE + '\n'); process.exit(2); };
 
 const argv = process.argv.slice(2), [verb, ...rest] = argv;
-
-// Step 0 of every call: where the output goes.
-const t = outputTarget();
-if (!t.ok) {
-  const line = outputCutLine(t.where, argv).replace('./osgk ', 'govkit ') + '\n';
-  try { writeSync(1, line); } catch { /* the reader is gone */ }
-  if (!samePlace(1, 2)) try { writeSync(2, line); } catch { /* ignore */ }
-  process.exit(1);
-}
 
 if (verb === 'help' || verb === '--help' || verb === '-h') { process.stdout.write(USAGE + '\n'); process.exit(0); }
 const VERBS = ['next', 'start', 'route', 'draft', 'open', 'items', 'item', 'hand', 'follow-up', 'status'];

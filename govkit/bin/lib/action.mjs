@@ -261,6 +261,7 @@ export function start(ctx, opts) {
   if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const ws = stage === 'intent' ? workspaceLine(ctx, {path: repo, title: t.name}) : null;
   if (ws) full += `\n${ws}\n`;
+  full = `This output is ${full.split('\n').length + 1} lines. Read it whole.\n\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
   return {output: full, drafts: paths, dir};
 }
 

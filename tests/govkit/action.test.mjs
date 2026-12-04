@@ -314,7 +314,9 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
   const r = kit(repo, 'route', 'planning', 'p1', 'intent', 'approved');
   assert.equal(r.status, 1); assert.match(r.stderr, /^needs-owner \(owner-action\)/);
   const p = spawnSync('bash', ['-c', `node "${KIT}" items | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
-  assert.match(p.stdout, /^output-cut \(retry-safe\)/);
+  assert.equal(p.status, 0); assert.match(p.stdout, /^- alpha: /);
+  const s1 = kit(repo, 'start', 'planning', 'p2'), n = s1.stdout.split('\n').length - 1;
+  assert.equal(s1.stdout.split('\n')[0], `This output is ${n} lines. Read it whole.`); assert.equal(s1.stdout.split('\n')[1], '');
 }));
 
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)

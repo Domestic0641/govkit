@@ -200,7 +200,7 @@ session layer).
 
 | Guard | The failure it answers |
 |---|---|
-| Output that is piped to another program or sent to a file is refused (`output-check.mjs`, reused as it is) | a card or a route's output cut short by `head` or a redirect, so the session acted on half of it |
+| The first line of `start`'s output says how many lines it has | a card cut short by `head` or a redirect, so the session acted on half of it |
 | One-line refusals in the form `code (class): what happened and how to fix it. Nothing was committed.`, with the classes `retry-safe`, `stop`, `owner-action`, `blocked` | refusals that gave no way forward |
 | Unknown action, unknown route, not a git checkout, unknown option with a did-you-mean (`suggest.mjs`, reused) | typos silently ignored |
 | Everything is checked before anything is written | half-written state after a refusal |
