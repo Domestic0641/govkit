@@ -14,6 +14,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
 | 7 | Build one thin path end to end | planner and workers | done |
+| 7j | Rebuild the front half (owner, 2026-12-04) | planner and workers | built on branch `intent-rebuild`; independent review under way; not yet on `main` |
 | 8 | Trial on a real small change | planner | next |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -124,6 +125,16 @@ dispatch (7f) should give a worker only its unit's template.
 The owner's read-through of the cards and templates, the rules left behind
 (`audit/rules-left.md`) and the names (the records branch, the folders, the
 kit) can each be settled at any point before 7i.
+
+### 7j. Front half rebuilt (owner, 2026-12-04)
+
+Decided by the owner: a capability is a purpose and requirements with
+scenarios; the wanted items are one set for the project, one file each;
+the intent is the first part of `planning` (no `purpose` action); one
+governance ledger and one research ledger for the project; what a project
+sets for the kit is in `govkit.yaml`. Design: `docs/front-half-proposal.md`.
+Where each record lives: `records/README.md`. Built by Sonnet (the plan
+module) and Opus (the commands), on the branch `intent-rebuild`.
 
 ### 8. Trial
 
