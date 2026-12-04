@@ -1,7 +1,10 @@
 # Proposal: capabilities as specs, one set of wanted items, a defining conversation
 
 Status: proposed on 2026-12-04 from the owner's direction in conversation.
-Not approved; nothing here is built. It replaces the front half of the
+The constitution (draft 11) now carries section 5's wording, with the first
+action named `intent` and a clause on order (9a). Nothing here is built.
+Still open: whether `intent` and `planning` are two actions, as written
+here, or two parts of one. It replaces the front half of the
 workflow (`purpose`, the items part of `planning`) and the shape of three
 records. The constitution wording below is for the owner to approve or
 change.
@@ -22,7 +25,7 @@ change.
   likely sequence are worked out from the items, their dependencies and the
   capabilities they name. Nothing is stored for them.
 - **What is wanted is worked out with the owner in conversation**, in one
-  action, `define`, and approved once at its end as exact text.
+  action, `intent`, and approved once at its end as exact text.
 
 ## 2. Records
 
@@ -38,7 +41,7 @@ On the records branch:
     items/<id>.md               one file per wanted item
     follow-ups/<id>.md          one file per follow-up
     research.md                 one ledger for the project; entries name capabilities
-    ledger.md                   one ledger for the project: each approval by `define`
+    ledger.md                   one ledger for the project: each approval by `intent`
 
 ### A capability's requirements (`capabilities/<name>.md`)
 
@@ -117,7 +120,7 @@ rest is as today.
 
 | Action | Owner stop | What changes |
 |---|---|---|
-| `define` (was `purpose`, plus the items part of `planning`) | approves the purposes and items it wrote, once, at the end | new: see below |
+| `intent` (was `purpose`, plus the items part of `planning`) | approves the purposes and items it wrote, once, at the end | new: see below |
 | `planning` | approves the plan's meaning | no longer defines what is wanted; takes one or more ready items |
 | `plan-review`, `execute`, `delivery-review` | none | read items and requirements where they read the wanted item and Delivered lines |
 | `completion` | accepts the change | applies each item's requirement changes; accepts against scenarios |
@@ -125,10 +128,10 @@ rest is as today.
 So there are three owner stops for a change: what is wanted, how it will be
 built, and acceptance. Today there are four, of which two may be joined.
 
-### `define` · Work out with the owner what is wanted
+### `intent` · Work out with the owner what is wanted
 
 Started for a request, or for the project when it has no capabilities yet:
-`govkit start define <topic>`.
+`govkit start intent <topic>`.
 
 1. observe `read-context` · What the command printed: the request in the
    owner's words; every capability's purpose and the names of its
@@ -154,10 +157,14 @@ Started for a request, or for the project when it has no capabilities yet:
    scenarios, the edge cases the research found among them, and ask which
    are right, wrong or missing. A requirement says what is true, never how
    it is built.
-8. judge `approve` · Stop: always. Show the exact text of each purpose
+8. judge `order` · Say what each item depends on, or that nothing depends
+   on anything, and so what can be done first. Ask what matters most to the
+   owner, where that is not already known, and recommend what to work on
+   next. The owner's choice is recorded with the approval.
+9. judge `approve` · Stop: always. Show the exact text of each purpose
    written or changed and of each item, as they will be recorded. Options:
    approve / revise / withdraw.
-9. act `write` · Write them exactly as approved, and the approval entry.
+10. act `write` · Write them exactly as approved, and the approval entry.
 
 How the conversation is held (in the card's notes, not a rule):
 
@@ -169,7 +176,7 @@ How the conversation is held (in the card's notes, not a rule):
 - Scenarios are the questions: "when X, then Y: is that right?"
 - Stop when another round would not change what is recorded.
 
-Routes: `defined` → planning (for an item that is ready); `withdrawn`;
+Routes: `intent approved` → planning (for an item that is ready); `withdrawn`;
 `blocked`; `findings`.
 
 ### `planning` · Plan one or more ready items
@@ -293,12 +300,12 @@ row reads "each scenario met on observable evidence".
 - Records and parsers: the requirements file, the item file, the plan head
   and meaning; the checks on each (ids, dependencies and cycles across the
   project, scenarios present, a changed requirement still as it read).
-- Commands: `define` in place of `purpose`; targets without a capability
-  argument (`govkit start define <topic>`, `govkit open <plan> --items`);
+- Commands: `intent` in place of `purpose`; targets without a capability
+  argument (`govkit start intent <topic>`, `govkit open <plan> --items`);
   item states and views (`govkit items [--capability <name>] [--ready]`);
   completion applying several items to several capabilities; the project
   ledger and research ledger; `govkit.yaml` actions and publication.
-- Cards and templates: `define`, `planning`, the three records above; small
+- Cards and templates: `intent`, `planning`, the three records above; small
   wording changes in the other four cards and the worker's packet.
 - Tests: most of the action, open, plan and completion tests are rewritten.
 
@@ -307,7 +314,7 @@ merge, publication, cost, follow-ups) stays.
 
 ## 7. Open points for the owner
 
-1. The name `define` for the first action.
+1. (settled: the first action is named `intent`.)
 2. One project research ledger and one project approval ledger, in place
    of one each per capability.
 3. Delivered item files stay on the records branch as history; views show

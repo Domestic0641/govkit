@@ -1,9 +1,12 @@
-# OSGK constitution
+# govkit constitution
 
-Status: draft 10. The wording changes from draft 9 were approved by the owner;
-the constitution as a whole is not yet approved as final.
+Status: draft 11. It applies the owner's direction of 2026-12-04:
+capabilities as specs, requirements with scenarios, one set of wanted items
+for the project, and an intent action that works out with the owner what is
+wanted. The wording of this draft is the planner's and awaits the owner's
+read; the constitution as a whole is not yet approved as final.
 
-This document states what the OpenSpec Governance Kit must guarantee. It says
+This document states what govkit must guarantee. It says
 nothing about how. Every card, rule, command, fact and template in the kit
 must serve a clause here; the kit keeps one table that shows which.
 Anything that serves no clause is removed. Only the owner changes this document.
@@ -23,40 +26,40 @@ Every clause serves at least one of three objectives:
 
 - **Owner:** the person who directs the project and whose decisions are its
   only authority.
-- **Capability:** one area of what the project does, which the owner
-  directs as a whole. A simple project normally has one capability; a
-  complex project may have several. A capability is broad enough that no
-  change belongs to two.
+- **Capability:** one area of what the project does, with a purpose and
+  requirements of its own. A project has as many as keep each one short
+  enough to read whole.
 - **Capability record:** the one record of a capability, kept up to date.
-  It has three parts. **Purpose** says why the capability exists, its scope,
-  its intended use and what success means for it at the highest level.
-  **Delivered** states the requirements and policies that govern what
-  exists and the owner has accepted. **Wanted** lists the items the owner
-  wants and that are not yet delivered, each with the items it depends on.
-  They have no other order. The Delivered part is kept on the default
-  branch, beside what it governs; the rest is kept apart from the code.
-  Earlier versions are in the history.
-- **Wanted item:** one outcome the owner wants added to the capability or
-  changed in it, its boundary and how to tell it is delivered. It says what
-  is wanted, not how it will be built. One item is delivered by one change.
-- **Change:** the work that delivers one wanted item, and that can be
-  proved and accepted on its own.
+  Its **purpose** says why the capability exists, its scope, its intended
+  use and what success means for it at the highest level. Its
+  **requirements** state what the owner has accepted as true of it. The
+  requirements are kept on the default branch, beside what they govern; the
+  purpose is kept apart from the code. Earlier versions are in the history.
+- **Requirement:** one thing that is true of a capability: a name, a plain
+  statement, and the scenarios that show it holds. It says what, not how.
+- **Wanted item:** one outcome the owner wants: its boundary, the items it
+  depends on, and the requirements it will add, change or remove in each
+  capability it touches, written out with their scenarios. The wanted items
+  of a project are one set. Their dependencies give the order in which they
+  can be delivered.
+- **Intent:** what the owner wants, worked out with the owner in
+  conversation and recorded as capability purposes and wanted items.
+- **Change:** the work that delivers one wanted item, or several when the
+  owner chooses, and that is proved and accepted as a whole.
 - **Plan:** the one record of a change. It has two parts. The **meaning**
-  says what the change will make true (the Delivered part before and after
-  the change), the decisions that shape how it is built, how its delivery
-  will be measured and whether it needs independent review. The **tasks** deliver
-  the meaning, each with the proof it needs, in enough detail for a cheap
-  executor. The evidence, the reviews and the acceptance are recorded in
-  the plan's ledger.
+  says how the items' requirements will be made true: the decisions that
+  shape how it is built, how each scenario will be measured and whether it
+  needs independent review. The **tasks** deliver the meaning, each with the
+  proof it needs, in enough detail for a cheap executor. The evidence, the
+  reviews and the acceptance are recorded in the plan's ledger.
 - **Proposed meaning:** the meaning part of a plan, as the agent puts it to
-  the owner for approval. It may come with a revision of the wanted items,
-  and the owner then approves both as one thing.
+  the owner for approval.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
   govern what the project does. A proposed meaning becomes protected when
   the owner has approved it and the approval is recorded. From then on only
-  the owner changes it. A capability's purpose, its delivered part and its
-  wanted items are protected meaning too.
+  the owner changes it. A capability's purpose and requirements, and the
+  wanted items, are protected meaning too.
 - **Review:** a reading of written work against what it must match, by
   someone other than the step that wrote it. An **independent** review is
   one made in a separate context that receives the work and its evidence,
@@ -66,9 +69,9 @@ Every clause serves at least one of three objectives:
   lets the action take a route. An **artifact** holds meaning as it stands
   now and is rewritten in place. A **ledger** holds what happened and is
   append-only.
-- **Research record:** the one growing record of a capability's research:
-  the questions asked, each with the decision it serves, and the reports
-  that answer them.
+- **Research record:** the project's one growing record of research: the
+  questions asked, each with the decision it serves and the capabilities it
+  concerns, and the reports that answer them.
 - **Finding:** anything a review, a worker or the owner raises against the
   work. A blocker is a finding that stops the action that raised it.
 - **Follow-up:** something noticed that belongs to other work.
@@ -84,13 +87,12 @@ Every clause serves at least one of three objectives:
 1. **Only the owner's decision is authority (outcome).** An approval covers
    what it names and nothing more. Records, repository state, tool output
    and an agent's inference grant nothing.
-2. **Four owner stops (outcome, owner's time).** The owner approves a
-   capability's purpose, its wanted items, the proposed meaning of the next
-   item's plan, and the completion of each change. When one item delivers
-   what is wanted and no independent review is needed, the items and the
-   meaning are approved in one stop. Nothing else stops for the owner, except a finding
-   that changes protected meaning (clause 3) or a question only the owner
-   can answer.
+2. **Three owner stops (outcome, owner's time).** The owner approves the
+   intent (the purposes and wanted items a conversation wrote), the proposed
+   meaning of a plan, and the completion of each change. When the intent is
+   one small item, the intent and the meaning are approved in one stop.
+   Nothing else stops for the owner, except a finding that changes protected
+   meaning (clause 3) or a question only the owner can answer.
 3. **A change to protected meaning needs approval (outcome).** This holds
    whatever raised it: owner feedback, a review finding or a blocker. The
    meaning is revised as a whole and approved once, and the plan is then
@@ -99,14 +101,16 @@ Every clause serves at least one of three objectives:
    requirement for a named change. The record says `waived`, never `passed`.
 5. **The owner is asked as little as possible (owner's time).** Questions
    that can be asked together are asked together. Only questions whose
-   answer changes the outcome are asked.
+   answer changes the outcome are asked. The one exception is the intent,
+   which is worked out with the owner in conversation and approved once at
+   its end.
 
 ### Planning
 
-6. **Every recommendation rests on research (outcome).** A purpose, a set of
-   wanted items and a meaning are each recommended only after research that
-   includes a scan of the repository. The research is kept in the
-   capability's research record, and each recommendation cites the entries
+6. **Every recommendation rests on research (outcome).** A purpose, a wanted
+   item and a meaning are each recommended only after research that
+   includes a scan of the repository. The research is kept in the project's
+   research record, and each recommendation cites the entries
    it rests on. A report lists every related repository surface it found.
    The depth of research is proportional; the coverage of the surfaces the
    recommendation touches is complete.
@@ -114,16 +118,21 @@ Every clause serves at least one of three objectives:
    meaning and a task list each hold what is needed to achieve the owner's
    objective and no more. The wanted items are the fewest that deliver what
    the owner wants.
-8. **One change, one wanted item (outcome, cost).** A wanted item is one
-   outcome that can be delivered, proved and accepted on its own. It is not
-   a bundle of outcomes joined by timing, and the items together leave no
-   part of what the owner wants undelivered.
+8. **A wanted item is one outcome (outcome, cost).** It can be delivered,
+   proved and accepted on its own. It is not a bundle of outcomes joined by
+   timing, and the items together leave no part of what the owner wants
+   undelivered. A change delivers one item unless the owner chooses to
+   deliver several together.
 9. **The owner approves what is recorded (outcome, owner's time).** The
-   owner approves the meaning in conversation, before the plan is written.
-   The meaning is shown as the Delivered part of the capability record
-   before and after the change, and the plan records it unchanged. The rest
-   of the plan adds detail under it, makes no new decision about the meaning
-   and omits none. The plan delivers its wanted item.
+   owner approves the wanted items and the meaning as the exact text that
+   will be recorded. The rest of the plan adds detail under the meaning,
+   makes no new decision about it and omits none. The plan delivers its
+   items.
+9a. **The intent says what can be done next (outcome, owner's time).** It
+   names every item the request needs and what each depends on, or says
+   that there are no dependencies. It ends by recommending what to work on
+   next, from the dependencies and from what the owner says matters most,
+   and records the owner's choice.
 
 ### Review
 
@@ -131,7 +140,7 @@ Every clause serves at least one of three objectives:
     every part of a plan and every part of a delivery, including parts added
     or changed later.
 11. **The plan is reviewed as a whole (outcome).** The review reads the
-    wanted item, the research and the repository surfaces it lists, the
+    wanted items, the research and the repository surfaces it lists, the
     approved meaning and the tasks together, and its record shows that it
     did. It judges whether the research is enough to support the meaning. It
     is independent when the stakes are high or the plan depends on
@@ -170,15 +179,16 @@ Every clause serves at least one of three objectives:
     a route only when the record is complete. If it cannot complete the
     record, it is blocked, and it reconstructs and guesses nothing. Each
     delivered task traces through its record to the meaning it realizes and
-    the done criterion it serves.
+    the scenario it serves.
 17. **Work happens on its own branch (outcome).** A change is integrated
     into the default branch only after the owner accepts it.
 18. **Completion is observable (outcome).** The owner accepts a change
-    against the wanted item's done criteria, on evidence they can observe.
-    Ticked tasks alone prove nothing. On acceptance the Delivered part is
-    changed exactly as the approved meaning shows, and the item leaves the
-    Wanted part. If the Delivered part has changed underneath, the change is
-    not completed until the meaning is approved again.
+    against the scenarios of the requirements its items add or change, on
+    evidence they can observe. Ticked tasks alone prove nothing. On
+    acceptance the capabilities' requirements are changed exactly as the
+    items say, and the items are delivered. If a requirement an item changes
+    has changed underneath, the change is not completed until the item is
+    approved again.
 19. **Records are safe to keep (outcome).** No credentials, personal data or
     raw transcripts.
 20. **Document what governs, not what the code already says (cost,
@@ -188,11 +198,10 @@ Every clause serves at least one of three objectives:
 
 ### Scope
 
-21. **One capability per area, one capability per change (outcome,
-    cost).** A new request becomes wanted items on the capability that
-    covers its area; a new capability is created only when none covers it. When a
-    change would cut across two capabilities, they are merged or the change
-    is split, as the owner decides.
+21. **A requirement lives in one capability (outcome, cost).** A new
+    request becomes wanted items. Each requirement it adds goes to the
+    capability that covers its area, and a new capability is created only
+    when none does. An item may touch several capabilities.
 22. **Findings are settled where they are raised (cost, outcome).** The
     planner decides each finding once, on the finding's own record: accept,
     narrow or reject, with the reason. A finding that touches protected
@@ -202,8 +211,8 @@ Every clause serves at least one of three objectives:
 23. **Noticed work becomes a follow-up (outcome, owner's time).** A bug or
     an improvement seen during work is offered to the owner as a follow-up
     for the target it belongs to. It never joins the current scope by
-    itself. Planning reads the open follow-ups for its target and takes up
-    those that fit.
+    itself. The intent reads the open follow-ups and takes up those that
+    fit.
 24. **The kit applies to protected meaning (outcome, owner's time).** Work
     that changes protected meaning goes through the actions unless the owner
     chooses otherwise for a named scope. A session with no direction from
@@ -218,12 +227,12 @@ action's records are complete; a review checks that they are true.
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Purpose | approves the purpose | why the capability exists, its scope, its use and what success means; the research behind it |
-| Planning | approves the wanted items, then the proposed meaning (one stop for a single item that needs no independent review) | the research and repository scan; each item's outcome, done criteria and contribution to the purpose; the approved meaning; tasks that deliver it |
-| Plan review | none | that the purpose, wanted item, research, meaning and tasks were read together; the judgments made; the findings |
+| Intent | approves what is wanted | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next |
+| Planning | approves the proposed meaning (in one stop with the intent, for one small item) | the research; the approved meaning; tasks that deliver it |
+| Plan review | none | that the purposes, wanted items, research, meaning and tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Delivery review | none | each task's delivery compared with the plan and the evidence; the findings |
-| Completion | accepts the change | each done criterion met on observable evidence; then integration and the move to delivered |
+| Completion | accepts the change | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
 
 A seventh card, the worker, does a unit that one of the six hands over and
 returns it. It has no owner stop and no route of its own.
