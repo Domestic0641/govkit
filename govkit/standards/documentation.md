@@ -17,7 +17,7 @@ writes a document, and to both reviewers.
 3. **One maintained source.** Each such statement lives in one place, and
    other places link to it. Before changing a statement, find every other
    place that makes it. A governing requirement or policy belongs in the
-   capability's Delivered part.
+   capability's requirements.
 
 ## How it is written
 

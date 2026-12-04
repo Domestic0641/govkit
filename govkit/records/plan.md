@@ -1,6 +1,6 @@
 # Plan: <name>
 
-Capability: <name> · Wanted item: <item id>
+Items: <item id>[, <item id>]
 
 This is the current plan. Its approvals, reviews, evidence and completion
 are in the plan ledger beside it; earlier versions are in the history.
@@ -8,33 +8,25 @@ are in the plan ledger beside it; earlier versions are in the history.
 ## Meaning
 
 Approved by the owner before the tasks are written. Shown to the owner in
-these words and recorded unchanged.
+these words and recorded unchanged. What the change makes true is in its
+items: the requirements they add, change or remove. The meaning says how.
 
-- **Delivered changes:** <one line for each change to the capability's
-  Delivered part, in one of three forms. `completion` applies exactly these.
-  - `add: <the new line>`
-  - `change D<n>: <the line as it reads now> → <the line as it will read>`
-  - `remove D<n>: <the line as it reads now>, because <reason>`
-  - or `none, because <why this change alters nothing the Delivered part
-    states>`>
-- **Other lines affected:** <each other Delivered line or wanted item that
-  relies on a line changed or removed above, and what happens to it; or
-  "none">
 - **Shown to the owner:** <the concrete thing the owner is most likely to
   correct later, shown at the approval and kept here: an interface, a
   schema, an outline with one sample section, a table of what goes where.
   Not a description of it>
 - **Decisions:** <each decision that shapes how it is built, with the
   alternative rejected and why>
-- **Measured by:** <one line for each done criterion of the wanted item,
-  with the criterion's number:
-  - `<n>. <the evidence that will show it>`>
+- **Measured by:** <one line for each scenario of each requirement the
+  items add or change:
+  - `<item id> · <requirement name> · <scenario number>: <the evidence that
+    will show it>`>
 - **Independent review:** <no | yes: high stakes | yes: depends on judgment
   | yes: both> — <the reason, when yes>
 - **Budget:** <the cost this change is expected to take. Work stops for the
   owner at 1.5 times it>
 - **Leaves out:** <what this change will not do; each boundary with
-  another capability or an open plan>
+  another item or an open plan>
 - **Research relied on:** <the research entries this meaning rests on, as
   `#<n>` each with the one thing it settled; or "none needed", with the
   reason>

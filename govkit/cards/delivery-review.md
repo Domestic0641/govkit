@@ -35,11 +35,11 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-5. review `criteria-shown` · Each done criterion of the wanted item is shown
+5. review `criteria-shown` · Each scenario of the requirements the items add or change is shown
    by evidence, and the Delivered text the plan proposes is true of what was
    built.
    - Of: `read-delivery`
-   - Against: `capability` › wanted; `plan` › meaning; `plan-ledger` › evidence
+   - Against: `items` › item; `plan` › meaning; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
 
 **Records:**

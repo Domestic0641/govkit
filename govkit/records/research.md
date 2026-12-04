@@ -1,6 +1,6 @@
 # Research
 
-One ledger per capability, on the records branch. Questions and reports
+One ledger for the project, on the records branch (`research.md`). Questions and reports
 are entries of the same ledger, in the order they were written. Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited.
 The one exception is a question's `status` line, which is updated when a
@@ -10,6 +10,7 @@ report answers it.
 
 ```
 <header, as `header.md`; `summary` is the question in one line>
+concerns: <the capabilities, items or plan the answer serves>
 status: <open | answered by report <n> | deferred until <condition>>
 
 ## Question
@@ -31,6 +32,7 @@ Answered here, or handed to a worker: which, and why.
 
 ```
 <header, as `header.md`; `summary` is the answer in one line>
+concerns: <the capabilities, items or plan the answer serves>
 answers: <question entry numbers>
 outcome: <answered | stopped at the budget | blocked>
 
