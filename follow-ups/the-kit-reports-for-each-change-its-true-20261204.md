@@ -10,8 +10,8 @@ base: f94391a84
 summary: The kit reports for each change its true cost, active time, owner stops and corrections.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The three objectives cannot be tracked without it; the old kit had a measure command.
