@@ -10,8 +10,8 @@ base: f94391a84
 summary: Cards, templates and the trace table say the command does things that are not built.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 An agent and the owner rely on checks that do not exist.
