@@ -1,7 +1,9 @@
 // Renders one action of the kit as the Markdown card an agent works from, and the static text of a session's instruction file.
 // Reads only: the parsed document and the template and standard files under the kit root. Every line of text comes from the kit's files;
-// the card adds headings and the input slot.
-import {readFileSync, existsSync} from 'node:fs';
+// the card adds headings and the input slot. An agent's card prints each thing once and only when needed: the steps of the stage it is at,
+// one line per record (the draft file holds the template), per rule and per standard (a command prints each whole). The whole form
+// (`whole`: every template, rule and standard in full) is what a worker's packet carries, since a worker cannot run kit commands.
+import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 
@@ -29,9 +31,69 @@ export function templateOf(kitRoot, recordId, entryName) {
 // The static text: each preamble topic, then each rule that applies always; each is `## <title>`, a blank line and the Statement.
 export const renderStatic = doc => [...doc.topics, ...doc.rules.filter(r => appliesOf(r) === 'always')].map(x => `## ${x.title}\n\n${x.fields.Statement}\n\n`).join('').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 
-// options: given (ids of rules the session already holds), standards (ids of standards to append), only ([{id, entry}]: of the
-// templates the card shows, show only these).
+// The entries a returning action drafts (no Records): those its route's drafts items name (parse keeps them as `› entry: …` in the detail), else the steps' Produces.
+const returnedOf = a => {
+  const drafted = a.routes[0].info.filter(x => x.mode === 'drafts').map(x => { const m = String(x.detail).match(/^›\s*([^:]+?)\s*(?::|$)/); return m ? {id: x.id, entry: m[1]} : null; }).filter(Boolean);
+  return (drafted.length ? drafted : a.steps.flatMap(s => s.produces ?? [])).filter((x, i, all) => all.findIndex(y => y.id === x.id && y.entry === x.entry) === i);
+};
+// The standards of the kit: the names, one text each.
+export const standardNames = kitRoot => existsSync(join(kitRoot, 'standards')) ? readdirSync(join(kitRoot, 'standards')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)).sort() : [];
+export const standardText = (kitRoot, id) => readFileSync(join(kitRoot, 'standards', `${id}.md`), 'utf8').trim() + '\n';
+// What `govkit rule <name>` prints: the rule whole, as the old card printed it.
+export const ruleText = r => `## Rule \`${r.id}\` · ${r.title}\n\n${r.fields.Statement}\n`;
+export const firstSentence = text => { const t = String(text ?? '').replace(/\s+/g, ' ').trim(); return /^.*?[.!?](?=\s|$)/.exec(t)?.[0] ?? t; };
+// The first sentence of a standard's opening paragraph: when it is given.
+const standardLine = (kitRoot, id) => firstSentence(standardText(kitRoot, id).split(/\n\s*\n/).slice(1).find(p => !/^(#|<!--)/.test(p.trim())) ?? '');
+
+// An action that works at two stages (planning): its records name a `next` route that only the open stage takes, and an `end` route is decided
+// before that. The open stage begins at the first step that produces such a record; the intent stage is the steps before it. The steps that
+// cite the findings rule (settling them) belong to the open stage too. null when the action has no such split.
+export function splitOf(a) {
+  const on = r => /^on (.+)$/.exec(String(r.when ?? '').trim())?.[1].split(',').map(x => x.trim()) ?? [], nexts = a.routes.filter(r => r.kind === 'next').map(r => r.name);
+  const at = a.records.filter(r => on(r).some(n => nexts.includes(n))).flatMap(r => r.steps).map(l => a.steps.findIndex(s => s.label === l)).filter(i => i >= 0);
+  if (!at.length) return null;
+  const cut = Math.min(...at);
+  if (!a.routes.some(r => r.kind === 'end' && r.decided.some(d => a.steps.findIndex(s => s.label === d.label) < cut))) return null;
+  return {cut, settle: a.steps.map((s, i) => i).filter(i => i < cut && a.steps[i].ref.rules.includes('findings'))};
+}
+const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 1][1] = n : r.push([n, n]), r), []).map(([x, y]) => x === y ? `${x}` : `${x}-${y}`).join(', ');
+
+// options: stage ('intent' | 'open': the steps of that stage, for an action that has two), where ({'<record> › <entry>': where its draft is}),
+// standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
+  if (options.whole) return wholeCard(doc, actionId, kitRoot, options);
+  const a = doc.actions.find(x => x.id === actionId);
+  if (!a) throw new Error(`no action ${actionId}`);
+  const standards = options.standards ?? [];
+  for (const id of standards) if (!existsSync(join(kitRoot, 'standards', `${id}.md`))) throw new Error(`no standard ${id} (standards/${id}.md)`);
+  if (options.notice) return `<!-- slot: inputs -->\n\n${options.notice}\n`;
+  const returning = a.routes.length === 1 && a.routes[0].kind === 'return', split = options.stage ? splitOf(a) : null, f = a.fields;
+  const all = a.steps.map((s, i) => i), idx = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
+  const steps = idx.map(i => a.steps[i]), labels = new Set(steps.map(s => s.label)), where = options.where ?? {};
+  const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
+    `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
+  if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
+    : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
+  out.push(...idx.flatMap(i => stepLines(a.steps[i], i)), '', '# Records', '');
+  if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
+  else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
+  out.push('', 'The draft file holds the template: its fields are the judgments to make.', '', '# Routes', '',
+    ...a.routes.filter(r => !r.decided.length || r.decided.some(d => labels.has(d.label))).flatMap(routeLines));
+  if (!returning) {
+    if (!a.routes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');
+    if (!a.routes.some(r => r.name === 'findings')) out.push(`- **findings** → ${FINDINGS_TARGET}`, '  - Kind: re-route', '  - See: `findings-route`');
+  }
+  out.push('');
+  if (f.Notes) out.push('# Notes', '', f.Notes, '');
+  const rules = rulesOf({steps}).map(id => doc.rules.find(r => r.id === id)).filter(r => r && appliesOf(r) !== 'always');
+  if (rules.length) out.push('# Rules', '', ...rules.map(r => `- \`${r.id}\` · ${firstSentence(r.fields.Summary)} · \`govkit rule ${r.id}\``), '');
+  if (standards.length) out.push('# Standards', '', ...standards.map(id => `- \`${id}\` · ${standardLine(kitRoot, id)} · \`govkit standard ${id}\``), '');
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+}
+
+// The whole form: every template, every rule and standard in full. options: given (ids of rules the session already holds), standards
+// (ids of standards to append), only ([{id, entry}]: of the templates the card shows, show only these).
+function wholeCard(doc, actionId, kitRoot, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
   const given = new Set(options.given ?? []);
@@ -47,10 +109,8 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
 
   out.push('# Records and templates', '');
   let shown;
-  if (returning) {   // no Records: the entries the route's drafts items name (parse keeps them as `› entry: …` in the detail), else the steps' Produces
-    const drafted = a.routes[0].info.filter(x => x.mode === 'drafts').map(x => { const m = String(x.detail).match(/^›\s*([^:]+?)\s*(?::|$)/); return m ? {id: x.id, entry: m[1]} : null; }).filter(Boolean);
-    shown = (drafted.length ? drafted : a.steps.flatMap(s => s.produces ?? [])).filter((x, i, all) => all.findIndex(y => y.id === x.id && y.entry === x.entry) === i);
-  } else { out.push(...a.records.map(recordLine), ''); shown = a.records; }
+  if (returning) shown = returnedOf(a);
+  else { out.push(...a.records.map(recordLine), ''); shown = a.records; }
   if (options.only) shown = shown.filter(r => options.only.some(o => o.id === r.id && o.entry === r.entry));
   for (const r of shown) out.push(`## Template: \`${r.id}\` › ${r.entry}`, '', ...fence(templateOf(kitRoot, r.id, r.entry)), '');
 

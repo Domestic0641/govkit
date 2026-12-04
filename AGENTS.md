@@ -202,9 +202,11 @@ own for an action.
   loads the files and runs the schema checks; its tests are in
   `tests/govkit/` (`node --test tests/govkit/*.test.mjs`).
   `node govkit/bin/render.mjs <action>` prints a card as an agent
-  will see it. `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
-  `route`, `draft`, `open`, `items`, `item show` and `item drop`, `hand` and
-  `hand wait`, `follow-up`, `status`, `help`.
+  will see it (`--whole`: with every template, rule and standard in full).
+  `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
+  `rule` and `standard` (each prints one text whole), `route`, `draft`, `open`,
+  `items`, `item show` and `item drop`, `hand` and `hand wait`, `follow-up`,
+  `status`, `help`.
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
 - `govkit/audit/`: the inventories of the old kit and the

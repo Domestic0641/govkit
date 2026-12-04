@@ -10,7 +10,8 @@ comes from its card, so adding or changing a card needs no code.
 | Call | What it does |
 |---|---|
 | `govkit next [<name>]` | Says which action is next for the plan, and why; with no name, the project view. Reads only. |
-| `govkit start <action> <name>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
+| `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. A repeat in one session prints a line in place of the card; `--full` prints the card again. |
+| `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
 | `govkit route <action> <name> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
 | `govkit hand <name> --unit <unit>` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). |
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `set <id> taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. |
@@ -55,14 +56,45 @@ file in the same moment.
 
 ## What `start` prints
 
+Each thing is printed once, and only when it is needed.
+
 1. The inputs, in the card's slot: the target and its state; the owner's
    request when one is passed in; the lists the card's first step names
    (the capabilities with their requirements, the wanted items in order,
    open follow-ups, research entries by summary, open plans, open
-   findings). The plan-specific inputs come with 7e.
-2. The card, as `render` builds it: procedure, templates, routes, notes,
-   the rules it cites.
+   findings). The plan is read from its file in the worktree: the inputs
+   give its path and print the Meaning part for the plan review, the
+   delivery review and completion, the Tasks part for execute, and the path
+   alone for planning at the open stage.
+2. The card, as `render` builds it for an agent: the purpose; the steps of
+   the stage (`planning` has an intent stage, which prints the steps up to
+   writing the intent, and an open stage, which prints the step that
+   settles findings and the steps from developing the meaning on; the
+   routes and records shown are those of the printed steps); one line per
+   record (the entry, when it is written, and the path of its draft file or
+   the `govkit draft …` command that makes it: the draft file holds the
+   template, so no template is printed); the notes; one line per rule the
+   printed steps cite (its name, its first sentence, `govkit rule <name>`);
+   one line per standard the plan calls for (`govkit standard <name>`).
 3. The path of each draft file it wrote.
+
+Once per session. The command keeps, for each session (`GOVKIT_SESSION` or
+`PI_SESSION_ID`), the file `.govkit/sessions/<session>.json` in the primary
+checkout: the card of each action and stage the session was given, each by
+a hash of its text, and the rules and standards it asked for. A repeat
+`start` of a card the session holds, unchanged, prints the inputs, the
+drafts list and the route hint, and in place of the card one line:
+`You hold the <action> card (printed earlier in this session). To print it
+again: govkit start <action> <name> --full`. A card the kit has changed
+since is printed again. With no session id nothing is remembered. A rule or
+standard is printed whole each time it is asked for.
+
+A worker's packet (`hand-over.md`) is the other form: the worker card with
+its template and the full text of the rules and standards its unit uses,
+because a worker cannot run a command to read them.
+`node govkit/bin/render.mjs <action> [--stage intent|open]` prints the
+agent's card; `--whole` prints the form with every template, rule and
+standard in full.
 
 ## What `route` checks, for every action
 

@@ -114,8 +114,8 @@ const templates = packet => [...packet.matchAll(/^## Template: `([^`]+)` › (.+
 
 test('render: only keeps the templates listed; without it the worker card shows all four', () => {
   const doc = load(kitRoot);
-  assert.equal(templates(renderCard(doc, 'worker', kitRoot)).length, 4);
-  assert.deepEqual(templates(renderCard(doc, 'worker', kitRoot, {only: [{id: 'plan-ledger', entry: 'evidence'}]})), ['plan-ledger › evidence']);
+  assert.equal(templates(renderCard(doc, 'worker', kitRoot, {whole: true})).length, 4);
+  assert.deepEqual(templates(renderCard(doc, 'worker', kitRoot, {whole: true, only: [{id: 'plan-ledger', entry: 'evidence'}]})), ['plan-ledger › evidence']);
 });
 
 test('B packet research: the questions picked, only the report template, the skeleton; the worker started in the workspace', () => inRepo(repo => {
@@ -127,6 +127,7 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.deepEqual(templates(p), ['research › report']);
   assert.ok(p.includes('QUESTION-TWO') && !p.includes('QUESTION-ONE'));
   assert.ok(!p.includes('## Outcome') && !p.includes('governance-ledger'), 'nothing of the other drafts');
+  assert.ok(p.includes('## Rule `research` · Research') && p.includes('## Rule `findings` · Findings') && !p.includes('govkit rule'), 'a worker gets its rules whole: it cannot run a command to read one');
   assert.match(p, /^# Inputs\n\n- Target: plan p1\n- Unit: research 2\n/);
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);

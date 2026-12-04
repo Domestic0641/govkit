@@ -20,6 +20,7 @@ by independent-review
    plan's Meaning and Tasks. The command says whether the Meaning is
    unchanged since its approval. On re-entry after a correction, review the
    changed parts and what depends on them.
+   - Ref: rules `findings`
    - Produces: `plan-ledger` › plan-review
    - Blocked if: an input is missing, or the Meaning has changed since its approval
 2. review `research-sufficient` · There is enough research and evidence,

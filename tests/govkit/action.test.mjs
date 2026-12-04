@@ -10,6 +10,7 @@ import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
+import {rule, standard} from '../../govkit/bin/lib/session.mjs';
 import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PURPOSE} from './fixtures.mjs';
 
 const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
@@ -44,13 +45,72 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## The owner's request\n\nI want search\n/);
   assert.match(o, /## Capabilities\n\n- notes: keeps notes\.\n  - R1 · Notes survive a restart\n/);
   assert.match(o, /## Wanted items\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n/);
-  assert.match(o, /## Open follow-ups\n\nnone\n/);
+  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped\n\nnone\n/);
   assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
   assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\nThe drafts folder: .*plan-p1\n/);
   assert.ok(!/## Project rules for this action/.test(o), 'no rules block without govkit.yaml');
   assert.ok(!/## The plan as it stands/.test(o), 'no re-entry blocks at the intent stage');
   assert.match(o, /Before you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
+}));
+
+test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
+  seed(repo);
+  const o = plan(repo).output;
+  assert.match(o, /^Intent stage: steps 1-11 of 15\./m);
+  const stepped = l => new RegExp(`^\\d+\\. \\w+ \`${l}\``, 'm').test(o);   // as a step; the unedited sentences and the withdrawn route still name them
+  for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
+  for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
+  assert.ok(o.includes('- **intent approved** → intent recorded') && o.includes('- **withdrawn**') && !o.includes('- **plan written**'));
+  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]* · draft: [^\n]*research\.question\.md\n/);
+  assert.match(o, /- `items` › item — [^\n]* · draft: govkit draft p1 item <id>\n/);
+  assert.ok(o.includes('The draft file holds the template: its fields are the judgments to make.'));
+  assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
+  assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
+  assert.ok(!o.includes('Two rounds, then the owner'), 'a rule is printed by its command, not on the card');
+}));
+
+test('start twice in one session: the second prints the inputs, the drafts and the hint, and one line instead of the card; --full, another session and no session print it', () => inRepo(repo => {
+  seed(repo);
+  const card = o => /^# Procedure$/m.test(o), notice = 'You hold the planning card (printed earlier in this session). To print it again: govkit start planning p1 --full\n';
+  assert.ok(card(plan(repo).output));
+  const again = plan(repo).output;
+  assert.ok(!card(again) && !/^# Records$/m.test(again) && !/^# Routes$/m.test(again));
+  assert.ok(again.includes(notice) && again.includes('# Inputs') && again.includes('## Capabilities') && again.includes('# Drafts\n\n- ') && again.includes('--check\n'));
+  assert.match(again, /^This output is (\d+) lines\. Read it whole\.\n/);
+  assert.equal(Number(/^This output is (\d+) lines/.exec(again)[1]), again.split('\n').length - 1);
+  assert.ok(card(plan(repo, {full: true}).output), '--full prints the card');
+  assert.ok(!card(plan(repo).output), 'and it is still held');
+  const other = o => start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1', ...o}).output;
+  assert.ok(card(other()) && !card(other()), 'another session is given the card once itself');
+  const none = () => start(ctx(repo, {}), {action: 'planning', name: 'p1'}).output;
+  assert.ok(card(none()) && card(none()), 'no session id: nothing is remembered');
+  assert.ok(!existsSync(join(repo, '.govkit', 'sessions', 'unknown.json')));
+  const file = join(repo, '.govkit', 'sessions', 's1.json'), held = JSON.parse(read(file));
+  assert.deepEqual(Object.keys(held.procedures), ['planning:intent']);
+  writeFileSync(file, JSON.stringify({procedures: {'planning:intent': 'changed'}}));
+  assert.ok(card(plan(repo).output), 'a card that is not the one held (the kit changed) is printed again');
+  assert.equal(git(repo, 'status', '--porcelain'), '');
+}));
+
+test('rule and standard print one text whole every time and note it for the session; an unknown name is refused with the names', () => inRepo(repo => {
+  seed(repo);
+  const a = rule(ctx(repo), {name: 'findings'}).output;
+  assert.ok(a.startsWith('## Rule `findings` · Findings\n\n') && a.includes('Two rounds, then the owner'));
+  assert.equal(rule(ctx(repo), {name: 'findings'}).output, a, 'asked again, printed again');
+  assert.ok(standard(ctx(repo), {name: 'testing'}).output.startsWith('# Testing standard'));
+  const held = JSON.parse(read(join(repo, '.govkit', 'sessions', 's1.json')));
+  assert.deepEqual([Object.keys(held.rules), Object.keys(held.standards)], [['findings'], ['testing']]);
+  refused('no-such-rule', () => rule(ctx(repo), {name: 'nope'}), 'retry-safe');
+  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are findings, follow-ups, independent-review, research\./);
+  assert.throws(() => standard(ctx(repo), {name: 'nope'}), /no-such-standard.*the standards are documentation, live-check, testing, testing-guide\./);
+  assert.throws(() => rule(ctx(repo), {name: 'always'}), /no-such-rule/);
+  const cli = (...args) => spawnSync('node', [KIT, ...args], {cwd: repo, env: {...NOLAUNCH, GOVKIT_SESSION: 's3'}, encoding: 'utf8'});
+  assert.equal(cli('rule', 'findings').stdout, a);
+  assert.equal(cli('rule', 'nope').status, 1);
+  assert.match(cli('rule', 'nope').stderr, /^no-such-rule \(retry-safe\)/);
+  assert.equal(cli('rule').status, 2);
+  assert.ok(JSON.parse(read(join(repo, '.govkit', 'sessions', 's3.json'))).rules.findings);
 }));
 
 test('start: a restart keeps the drafts and the item drafts; --fresh replaces them', () => inRepo(repo => {
@@ -302,7 +362,7 @@ const kit = (repo, ...args) => spawnSync('node', [KIT, ...args], {cwd: repo, enc
 test('govkit.mjs: the usage names the new commands; old forms are usage errors; draft, items and item run', () => inRepo(repo => {
   const h = kit(repo, 'help');
   assert.equal(h.status, 0);
-  for (const s of ['govkit next [<name>]', 'govkit draft <name> item <id>', 'govkit open <name> --items <id>[,<id>]', 'govkit items [--capability <c>] [--ready] [--all]', 'govkit item drop <id> --owner']) assert.ok(h.stdout.includes(s), s);
+  for (const s of ['govkit next [<name>]', 'govkit draft <name> item <id>', 'govkit open <name> --items <id>[,<id>]', 'govkit items [--capability <c>] [--ready] [--all]', 'govkit item drop <id> --owner', '[--fresh] [--full]', 'govkit rule <name>', 'govkit standard <name>']) assert.ok(h.stdout.includes(s), s);
   assert.equal(kit(repo, 'start', 'planning', 'demo', '--plan', 'p1').status, 2);
   assert.equal(kit(repo, 'open', 'demo', 'p1', '--item', 'a').status, 2);
   assert.equal(kit(repo, 'item', 'list').status, 2);

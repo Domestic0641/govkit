@@ -8,7 +8,7 @@ import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
+import {parsePlan, planPart, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
@@ -301,6 +301,18 @@ function findingsBlock(repo, t, L) {
   L.push(...(found.length ? found : ['none']), '');
 }
 
+// The plan is read from its file in the worktree: the inputs give its path, and the part an action starts from (planning: the path only).
+// The two reviews judge the whole plan, so they are given it whole.
+const PLAN_PART = {completion: 'Meaning', execute: 'Tasks'}, PLAN_WHOLE = ['plan-review', 'delivery-review'];
+function planBlock(repo, name, text, action, L) {
+  L.push('## The plan as it stands', '');
+  if (text === null) { L.push('not written yet', ''); return; }
+  L.push(`Path: ${join(repo, planFile(name))}`, '');
+  if (PLAN_WHOLE.includes(action)) { L.push('The whole plan as it stands.', '', ...fence(text.replace(/\n+$/, '')), ''); return; }
+  const part = PLAN_PART[action];
+  if (part) { const body = planPart(text, part); L.push(`The ${part} part as it stands; read the rest of the plan in that file.`, '', ...(body === null ? [`(the plan has no "## ${part}" part)`] : fence(body)), ''); }
+}
+
 // The lines of `## Changed files`: each file that differs between the change branch's merge base with the default branch and HEAD,
 // leaving out plans/<name>/, with the numbers of the tasks whose text in the plan names it (its full path or its base name).
 export function changedFilesLines(repo, name, text) {
@@ -314,7 +326,7 @@ export function changedFilesLines(repo, name, text) {
 
 // The inputs of `start`. `o`: {stage: 'intent' | 'open', dir: the drafts folder, items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
-  const {repo, kitRoot} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
+  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
     `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
@@ -339,12 +351,11 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     if (!shown.length) L.push('none');
     L.push('');
     L.push(...rulesBlock(repo, ref, o.config, action));
-    L.push('## Standards', '', `Before writing a Tests section that is not "none", read ${join(kitRoot, 'standards', 'testing.md')}. Before a Documentation section that is not "none", read ${join(kitRoot, 'standards', 'documentation.md')}.`, '');
+    L.push('## Standards', '', 'Before writing a Tests section that is not "none", read `govkit standard testing`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
     L.push('## Drafting', '', 'A purpose or an item is drafted on request, from the record as it stands or from the template:', '',
       `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '', `The drafts folder: ${o.dir}`, '');
     if (o.stage === 'open') {
-      const text = planText(repo, t.name);
-      L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
+      planBlock(repo, t.name, planText(repo, t.name), action, L);
       itemsOfPlanBlock(repo, ids, L);
       findingsBlock(repo, t, L);
     }
@@ -352,7 +363,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   }
   findingsBlock(repo, t, L);
   const text = planText(repo, t.name);
-  L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
+  planBlock(repo, t.name, text, action, L);
   itemsOfPlanBlock(repo, ids, L);
   if (action === 'delivery-review') { const l = changedFilesLines(repo, t.name, text); L.push('## Changed files', '', ...(l.length ? l : ['none']), ''); }
   L.push('## Requirements now', '');

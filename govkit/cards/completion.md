@@ -26,6 +26,7 @@ planner
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
    the acceptance, or the reasons as findings.
+   - Ref: rules `findings`
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
 4. act `apply-delivered` · Take the route `accepted`. The command applies

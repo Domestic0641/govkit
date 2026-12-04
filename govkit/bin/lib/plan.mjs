@@ -352,6 +352,13 @@ function parseMeasured(value) {
   }
   return out;
 }
+// One `## <heading>` part of the plan: from its heading up to the next `## ` heading; null when there is none.
+export function planPart(text, heading) {
+  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => l === `## ${heading}`);
+  if (i < 0) return null;
+  const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
+  return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
+}
 export function parsePlan(text) {
   try {
     text = String(text ?? '');

@@ -17,6 +17,7 @@ by independent-review
    start, the evidence entries, and the command's list of every changed file
    with the task that names it. On re-entry after a correction, review the
    corrected parts and what depends on them.
+   - Ref: rules `findings`, `independent-review`
    - Produces: `plan-ledger` › delivery-review
    - Blocked if: an evidence entry is missing or its commit is not on the branch
 2. review `tasks-delivered` · Each task's delivery matches the task, and its

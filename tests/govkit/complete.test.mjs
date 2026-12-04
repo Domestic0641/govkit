@@ -98,6 +98,8 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   const plan = planFor('p1', ['alpha', 'beta'], [['alpha', 'Notes survive a restart'], ['beta', 'Notes have tags'], ['beta', 'Tags are listed']]);
   const wt = toCompletion(repo, {items: ['alpha', 'beta'], plan});
   const shown = readyCompletion(wt);
+  assert.match(shown, /\n- `plan-ledger` › completion — `record-answer` · draft: [^\n]*plan-ledger\.completion\.md\n- `capability` › requirements — `apply-delivered` · when: on accepted\n\n/);
+  assert.ok(shown.includes('`govkit rule findings`') && shown.includes('## Scenarios') && !shown.includes('## Template'));
   assert.match(shown, /## Requirement changes\n\n### notes\n\n- added R3 · Notes have tags\n- changed R1 · Notes survive a restart\n- removed R2 · Notes can be listed\n\n### tags\n\n- added R1 · Tags are listed\n\nItems delivered by a yes: alpha, beta\n/);
   assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1: When notes survive a restart is tried again, then it still works\.\n {2}- Measured by: a test shows it\n- beta · Notes have tags · 1: /);
   const out = accept(wt).output;

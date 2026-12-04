@@ -219,7 +219,8 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'});
   const o = start(ctx(wt), {action: 'planning', name: 'p1'}).output;
   assert.match(o, /- Stage: open \(change\/p1\)/);
-  assert.match(o, /## The plan as it stands\n\n`+markdown\n# Plan: p1\n/);
+  assert.match(o, /## The plan as it stands\n\nPath: [^\n]*plans\/p1\/plan\.md\n\n## Items of this plan/);   // planning reads the plan from its file
+  assert.ok(!o.includes('- **Decisions:**') && !o.includes('### 1. Add search'));
   assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\nentry: 1\nkind: item\n/);
   assert.match(o, /## Open findings\n\n- entry 2: - \[open\] a finding\n/);
   assert.match(o, /govkit route planning p1 "plan written" --check\n$/);
@@ -239,11 +240,15 @@ test('the other actions: their inputs name the plan\'s items and the requirement
   assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\nentry: 1\n/);
   assert.match(o, /## Requirements now\n\n### notes\n\n`+markdown\n# notes\n/);
   assert.match(o, /## Research the plan relies on\n\nnone\n/);
+  assert.match(o, /## The plan as it stands\n\nPath: [^\n]*plans\/p1\/plan\.md\n\nThe whole plan as it stands\.\n\n`+markdown\n# Plan: p1\n/);
+  assert.ok(o.includes('## Meaning') && o.includes('### 1. Add search'), 'a review judges the whole plan, so it is given it whole');
   refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
   refused('plan-moved', () => start(ctx(wt), {action: 'delivery-review', name: 'p1'}), 'stop');
   passReview(wt);
   const e = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
   assert.match(e, /## Items of this plan\n\n### alpha\n/);
+  assert.match(e, /The Tasks part as it stands[^\n]*\n\n`+markdown\n## Tasks\n\n### Tests\n/);
+  assert.ok(e.includes('### 1. Add search') && !e.includes('- **Decisions:**'));
   const p = join(wt, 'plans/p1/plan.md');
   writeFileSync(p, read(p).replace('one hour', 'two hours'));
   assert.throws(() => route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}), e => e instanceof Refusal && /^plan-moved \(stop\): the plan changed after its review passed \([0-9a-f]+\)\. Put it back: git checkout/.test(e.message));

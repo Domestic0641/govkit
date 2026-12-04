@@ -9,12 +9,13 @@ import {newEntry, validateEntry, parseLedger, appendEntry, listEntries} from './
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {parsePlan, checkPlan} from './plan.mjs';
+import {parsePlan, checkPlan, planPart} from './plan.mjs';
 import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
 import {usageLine} from './usage.mjs';
+import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded} from './target.mjs';
@@ -164,6 +165,10 @@ function needOf(d, name) {
   if (d.whens.some(w => w !== '' && !ON.test(w))) return 'optional';
   return 'skip';
 }
+// Where each record of the card is written, for its line on the card: the draft file the command made, or the command that makes it.
+const whereOf = (a, t, stage, drafts, repo) => Object.fromEntries(a.records.map(r => [`${r.id} › ${r.entry}`, drafts[`${r.id}.${r.entry}.md`]?.path
+  ?? (r.entry === 'purpose' ? `govkit draft ${t.name} purpose <capability>` : r.entry === 'item' ? `govkit draft ${t.name} item <id>`
+    : r.id === 'plan' ? (stage === 'open' ? join(repo, planFile(t.name)) : `the plan file, made by govkit open ${t.name} --items <id>`) : null)]).filter(([, w]) => w));
 const isReview = a => !a.steps.some(s => s.type === 'act') && a.steps.some(s => s.type === 'review');
 
 // ---- workspaces (hand-over.md, "Workspaces"): one output line; never fails the call.
@@ -207,7 +212,6 @@ export function start(ctx, opts) {
   const items = stage === 'open' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items.length ? parsePlan(readAt(repo, 'HEAD', planFile(t.name))).items : (same ? prior.items ?? [] : [])) : [];
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   let inputs = inputsBlock(ctx, t, action, n, request, {stage, dir, items, config});
-  const card = renderCard(doc, action, kitRoot, {standards});
   if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
   const drafts = draftsOf(doc, action, stage);
@@ -255,6 +259,11 @@ export function start(ctx, opts) {
   for (const w of toWrite) writeFileSync(w.path, w.text);
   updateStart(dir, () => record);
   const paths = Object.values(record.drafts).map(d => d.path);
+  // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
+  const key = `${action}:${stage}`, hash = sha1(renderCard(doc, action, kitRoot, {stage})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
+  const card = holds ? renderCard(doc, action, kitRoot, {notice: `You hold the ${action} card (printed earlier in this session). To print it again: govkit start ${action} ${t.name} --full`})
+    : renderCard(doc, action, kitRoot, {stage, standards, where: whereOf(doc.actions.find(x => x.id === action), t, stage, record.drafts, repo)});
+  if (!holds) remember(ctx, 'procedures', key, hash);
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
   let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
   const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (stage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
@@ -265,18 +274,11 @@ export function start(ctx, opts) {
 
 // ---- route
 const ledgerCount = text => { try { return listEntries(text ?? '').length; } catch { return 0; } };
-// The `## Meaning` part of the plan: from its heading up to the next `## ` heading.
-function meaningPart(text) {
-  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => l === '## Meaning');
-  if (i < 0) return null;
-  const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
-  return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
-}
 // yes when the Meaning at HEAD equals the Meaning at the newest `plan written` commit of this plan on its branch.
 function meaningUnchanged(repo, t) {
   const written = writtenPlan(repo, t);
   if (!written) return false;
-  const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : meaningPart(o); };
+  const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : planPart(o, 'Meaning'); };
   const now = at('HEAD'), then = at(written.commit);
   return now !== null && now === then;
 }

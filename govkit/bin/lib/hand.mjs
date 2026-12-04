@@ -175,8 +175,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   const inputs = ['# Inputs', '', `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
     'The result is the entry (or entries) below, filled in. Keep every header line as given; fill `summary` and the lines after `base`. Leave `authority` empty.', '',
     '## Result to fill', '', 'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '', ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
-  // A worker gets the full text of the rules its unit uses; the research rule is long and only research needs it whole.
-  const card = renderCard(doc, 'worker', kitRoot, {only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
+  // A worker gets the full text of the rules its unit uses (it cannot run a command to read one); the research rule is long and only research needs it whole.
+  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
   const packet = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n'));
   const wsTitle = t.name;
   const title = `worker · ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''} · ${t.name}`;
