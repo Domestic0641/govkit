@@ -8,6 +8,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {NAME, CHANGE_PREFIX, capabilityFile, researchFile, planFile, planLedger} from './paths.mjs';
 import {parseCapability, parsePlan, readyItems, placeholdersOf, placeholderIn} from './plan.mjs';
+import {openFollowUps, TARGET_NEW} from './follow-up.mjs';
 
 // The placeholders of one record template (`plan` or `capability`).
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
@@ -177,14 +178,11 @@ export function inputsBlock(ctx, t, action, n, request) {
     else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
     if (!entries?.length && entries !== null) L.push('none');
     L.push('', '## Open follow-ups', '');
-    const open = [];
-    for (const p of listRecords(repo, 'follow-ups')) {
-      try {
-        const e = parseLedger(readRecord(repo, p) ?? '').entries[0];
-        if (e && hv(e, 'status') === 'open' && hv(e, 'for') === t.capability) open.push(`- ${hv(e, 'summary')} (${p})`);
-      } catch { /* an unreadable follow-up is not listed */ }
-    }
-    L.push(...(open.length ? open : ['none']), '');
+    // purpose also reads the open follow-ups for a capability that does not exist yet (rules/follow-ups.md, "At the target").
+    const open = openFollowUps(repo, action === 'purpose' ? [t.capability, TARGET_NEW] : [t.capability]);
+    for (const f of open) L.push(`- ${f.id} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
+    if (!open.length) L.push('none');
+    L.push('');
     if (action === 'planning') {
       planBlocks(ctx, t, L, ref, plans);
       L.push('', '## Standards', '', `Before writing a Tests section that is not "none", read ${join(kitRoot, 'standards', 'testing.md')}. Before a Documentation section that is not "none", read ${join(kitRoot, 'standards', 'documentation.md')}.`, '');

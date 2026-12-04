@@ -8,7 +8,7 @@ header and lists follow-ups by printing each one's `summary` line. Only the
 
 ```
 <header, as `header.md`; `summary` is the follow-up in one line>
-for: <capability | new capability>
+for: <the capability's name, or "new capability">
 seen-in: <plan, or "direct work">
 status: <offered | open | dropped | taken>
 note: <dropped: the owner's words. taken: the wanted item that took it.>

@@ -15,6 +15,7 @@ import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './i
 import {archiveWorkspace} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv} from './action.mjs';
+import {followUpsOf} from './follow-up.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -73,6 +74,10 @@ export function completionBlocks(ctx, t) {
   let check;
   try { const c = projectCheck(repo, 'HEAD'); check = c ? `${c.command.join(' ')} (limit ${c.timeout} s)` : 'no check declared'; } catch (e) { check = `${firstLine(e)}: the route accepted will refuse`; }
   const wt = worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`);
+  L.push('', '## Follow-ups this change raised', '');
+  const raised = followUpsOf(repo).filter(f => f.seenIn === t.name);
+  for (const f of raised) L.push(`- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`);
+  if (!raised.length) L.push('none');
   L.push('', '## What a yes sets going', '', `- merge ${CHANGE_PREFIX}${t.name} into ${def}`, `- check: ${check}`,
     `- publication: policy ${policy}: ${policy === 'manual' || !remote ? `nothing is pushed${remote ? '' : ' (no remote origin)'}` : `pushes ${def} and ${RECORDS_BRANCH} to origin, and deletes origin's ${CHANGE_PREFIX}${t.name}`}`,
     `- cleanup: the worktree ${wt ?? '(none)'}, the branch ${CHANGE_PREFIX}${t.name}${ctx.launcher ? `, the workspace ${t.capability} · ${plan.item}` : ''}`,
@@ -115,6 +120,9 @@ export function accepted(ctx, {t, entries, message}) {
   const last = trailersOf(repo, `refs/heads/${branch}`, t.label);
   if (!last || last.action !== 'delivery-review' || last.route !== 'passed')
     throw refuse('not-next', 'stop', `completion follows delivery-review: passed, and the last route on ${branch} is ${last ? `${last.action}: ${last.route}` : 'none'}.`);
+  // The owner decides the follow-ups this change raised before the merge (rules/follow-ups.md, "The owner decides, once").
+  const offered = followUpsOf(repo).filter(f => f.seenIn === t.name && f.status === 'offered');
+  if (offered.length) throw refuse('follow-ups-offered', 'owner-action', `follow-ups this change raised are still offered: ${offered.map(f => f.id).join(', ')}. Ask the owner about them once; for each, run kit follow-up set <id> open --owner "<their words>" to take it up, or kit follow-up set <id> dropped --owner "<their words>" to drop it; then take the route again.`, 'Nothing was changed.');
   const dirty = (git(repo, ['status', '--porcelain', '--untracked-files=no']) ?? '').split('\n').filter(Boolean).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `the worktree has uncommitted changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; commit them through a route or put them back.`);
   const tip = sha(repo, `refs/heads/${branch}`), plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);

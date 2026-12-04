@@ -13,7 +13,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
-| 7 | Build one thin path end to end | planner and workers | started: 7a to 7g done |
+| 7 | Build one thin path end to end | planner and workers | started: 7a to 7h done |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -90,8 +90,8 @@ test beside it (`tests/minimal/`).
 | 7e | Opening a change and checking the plan: `kit open` (branch, worktree, plan from the template, drafts moved); the plan and wanted-item checks at planning's routes (`bin/lib/plan.mjs`); planning's inputs (item states, other capabilities, open plans, research whose sources changed); standards given when the plan has tests or documents; the plan held fixed after its review; `meaning-unchanged` written by the command. Built by Sonnet 5.5 medium in two parts; two independent reviews on Opus 5.5 medium, thirteen then five findings; all corrected except two low ones about hand edits (see below). The last three corrections were checked by tests and a hand run, not reviewed independently again. | done |
 | 7f | Handing work over: the launcher (`bin/lib/launch.mjs`: Paseo, with a plain command line as fallback), `kit hand` and `kit hand wait` (`bin/lib/hand.mjs`), a Paseo workspace per capability and per item, the independent-review check at the route, `kit status`. Design in `docs/hand-over.md`; the old session code's refusals listed in `audit/session-guards.md`. Built by Opus 5.5 medium in two parts; independent review on Fable 5.2 medium, nine findings, all corrected; the corrections checked by tests, not reviewed again. One live run against the real Paseo (a research question, returned and taken). Not carried, by the owner's decision: the owner-turn check, the per-target lock, session labels as rules, messages between sessions. | done |
 | 7g | Completion: the merge built apart in a scratch worktree, the Delivered changes applied there (`applyDelivered`), the project's check (`kit.yaml`), the default branch advanced, the item removed from Wanted, publication under the policy line in `AGENTS.md` (manual, balanced, always), cleanup (`bin/lib/integrate.mjs`, `complete.mjs`); usage recorded in route trailers and cost shown from `config/prices.yaml` (`usage.mjs`). Design in `docs/completion.md`. Built by Opus 5.5 medium in two parts; independent review on Fable 5.2 medium, seven findings, all corrected (the review read the code and did not run trials of its own; the corrections were not reviewed again). One hand run through the real command from purpose to completion, with a bare remote and the balanced policy: merged, pushed, cleaned up, and a second call changed nothing. | done |
-| 7h | Follow-ups: one file each, on the records branch | next |
-| 7i | One toy change from purpose to completion in a scratch repository | |
+| 7h | Follow-ups: `kit follow-up add | set | list | show` (`bin/lib/follow-up.mjs`), one file each on the records branch, written when noticed; shown to `purpose` and `planning` for their target and to `completion` for its plan; `accepted` refused while one the change raised is still `offered`. Built by Haiku 5.5 medium (the light-worker experiment: one run, no corrections needed, one sound finding about the template); reviewed in context by tests and a hand run, not independently. | done |
+| 7i | One toy change from purpose to completion in a scratch repository | next |
 
 Models for each part: 7c Sonnet 5.5 medium, independent review on Opus 5.5
 medium; 7d designed on Fable 5.2 medium, built by Sonnet 5.5 medium,
