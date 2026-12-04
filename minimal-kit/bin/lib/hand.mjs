@@ -11,7 +11,8 @@ import {git, readAt} from './git-store.mjs';
 import {HAND, NAME, capabilityFile, researchFile, planFile, planLedger} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor} from './inputs.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords} from './launch.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
+import {planCostLine} from './complete.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -266,7 +267,10 @@ export function handWait(ctx, {id, timeout = 540}) {
     if (!untouched && entries.every(e => have.includes(e.raw.trim()))) written = cur;
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
   }
-  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ended: new Date().toISOString()});
+  // What the worker used, for the route's Kit-Worker-Usage trailer (docs/completion.md, "Cost").
+  const usage = h.ref ? usageOf(l, h.ref) : null, now = readStart(dir) ?? started;
+  if (!(now.hands ?? []).includes(id)) { now.hands = [...(now.hands ?? []), id]; writeJson(join(dir, '.start.json'), now); }
+  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ended: new Date().toISOString()});
   return {output: [`${id}: returned`, `taken into: ${draftPath}`, ...(s.cost != null ? [`cost: ${s.cost}`] : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
@@ -285,6 +289,7 @@ export function status(ctx) {
   for (const p of plans) {
     let n; try { n = nextOf(ctx, doc, {kind: 'plan', name: p.plan, label: `plan ${p.plan}`, capability: p.capability}).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
     L.push(`- ${p.plan} (capability ${p.capability || '?'}, item ${p.item || '?'}): next ${n ?? 'nothing'}`);
+    try { L.push(`  - ${planCostLine(ctx, {kind: 'plan', name: p.plan, label: `plan ${p.plan}`, capability: p.capability}, p.text)}`); } catch { /* no cost line */ }
   }
   if (!plans.length) L.push('none');
   L.push('', '## Workers', '');

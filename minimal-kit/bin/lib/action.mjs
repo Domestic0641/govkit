@@ -13,7 +13,9 @@ import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, capabilityFile, capabilityLedger, r
 import {parseCapability, parsePlan, parseDelivered, checkCapability, checkPlan, placeholderIn} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, deliveredIds, openPlans, itemStates, planText, standardsFor, inputsBlock, templatePlaceholders} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace} from './launch.mjs';
+import {ensureWorkspace, usageOf} from './launch.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry} from './complete.mjs';
+import {usageLine} from './usage.mjs';
 
 export class Refusal extends Error {
   constructor(message, exit = 1) { super(message); this.name = 'Refusal'; this.exit = exit; }
@@ -43,6 +45,7 @@ function trailersWhere(repo, ref, grep, wanted) {
   }
   return null;
 }
+export {trailersWhere};
 export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Kit-Target: ', t => t.target === target);
 // The plan as it stood when its review passed: plans/<p>/plan.md at the newest commit on the change's branch that carries
 // Kit-Action: plan-review, Kit-Route: passed and this target. Execute, delivery review and completion all rest on it, so
@@ -206,7 +209,10 @@ export function start(ctx, opts) {
     catch (e) { throw refuse('bad-request-file', 'retry-safe', `cannot read ${opts.requestFile}: ${firstLine(e)}.`, NOTHING_WRITTEN); }
   }
   const standards = t.kind === 'plan' && ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
-  const card = renderCard(doc, action, kitRoot, {standards}), inputs = inputsBlock(ctx, t, action, n, request);
+  let inputs = inputsBlock(ctx, t, action, n, request);
+  const card = renderCard(doc, action, kitRoot, {standards});
+  if (t.kind === 'plan' && action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
+  else if (t.kind === 'plan' && action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
   const drafts = draftsOf(doc, action, t);
   const dir = draftDir(repo, t), prior = readStart(dir), same = prior && prior.action === action && prior.target === t.label;
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
@@ -236,6 +242,11 @@ export function start(ctx, opts) {
       record.drafts[d.file] = {path, sha1: sha1(text), ...(d.file === 'capability.md' ? {tip} : {})};
     }
   }
+  // What the calling session has used so far (docs/completion.md, "Cost"); a restart of the same action keeps the first reading.
+  const agent = env?.PASEO_AGENT_ID, keep = same && !opts.fresh;
+  if (keep && prior.usage0) record.usage0 = prior.usage0;
+  else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
+  if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
   // A kept review draft that is still as the independent reviewer returned it keeps its record.
   const ind = prior?.independent, indFile = ind ? join(dir, `plan-ledger.${ind.unit}.md`) : null;
   if (same && !opts.fresh && ind?.unit === action && existsSync(indFile) && sha1(readFileSync(indFile, 'utf8')) === ind.sha1) record.independent = ind;
@@ -297,10 +308,29 @@ function checkIndependent(repo, t, action, dir, started, name) {
     throw refuse('needs-independent', 'stop', `the plan asks for an independent review; run: kit hand ${t.capability} --plan ${t.name} --unit ${action}.`);
 }
 
+// The usage trailers of a route (docs/completion.md, "Cost"): the calling session's use since the start, and each worker taken.
+export function usageTrailers(ctx, started) {
+  const out = [], u0 = started?.usage0, l = ctx.launcher;
+  if (u0?.ref && l?.kind === 'paseo' && ctx.env?.PASEO_AGENT_ID === u0.ref) {
+    const now = usageOf(l, u0.ref);
+    if (now) out.push(`Kit-Usage: ${usageLine({model: now.model, input: Math.max(0, now.input - (u0.input ?? 0)), output: Math.max(0, now.output - (u0.output ?? 0)), cached: Math.max(0, now.cached - (u0.cached ?? 0))})}`);
+  }
+  for (const id of Array.isArray(started?.hands) ? started.hands : []) {
+    for (const top of [...new Set([ctx.repo, primaryTop(ctx.repo)])]) {
+      let h = null; try { h = JSON.parse(readFileSync(join(top, '.kit', 'hand', String(id), 'hand.json'), 'utf8')); } catch { continue; }
+      if (h?.usage?.model) out.push(`Kit-Worker-Usage: ${usageLine(h.usage)}`);
+      break;
+    }
+  }
+  return out;
+}
+
 export function route(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
   const t = targetOf(opts, doc, action);
   checkAction(doc, action, t, NOTHING_COMMITTED);
+  // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout.
+  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') { const done = finishedCompletion(ctx, t); if (done) return done; }
   const branch = checkout(repo, t, NOTHING_COMMITTED);
   const a = doc.actions.find(x => x.id === action);
   const defaults = [{name: 'blocked', to: BLOCKED_TARGET, kind: 'blocked', decided: []}, {name: 'findings', to: FINDINGS_TARGET, kind: 're-route', decided: []}];
@@ -372,6 +402,7 @@ export function route(ctx, opts) {
     raw = setHeader(raw, 'authority', stopped && ['approval', 'completion'].includes(d.entry) ? owner : 'none needed');
     raw = setHeader(raw, 'date', today());
     if (hv(e, 'route') === 'pending') raw = setHeader(raw, 'route', name);
+    if (d.entry === 'completion') raw = completionEntry(raw, name);
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', t.kind === 'plan' && meaningUnchanged(repo, t) ? 'yes' : 'no');
     const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
@@ -421,7 +452,8 @@ export function route(ctx, opts) {
     if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);
   }
   // ---- Commit.
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nKit-Action: ${action}\nKit-Route: ${name}\nKit-Target: ${t.label}\nKit-To: ${r.to}\nKit-Session: ${session}\n`;
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nKit-Action: ${action}\nKit-Route: ${name}\nKit-Target: ${t.label}\nKit-To: ${r.to}\nKit-Session: ${session}\n` + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  if (action === 'completion' && name === 'accepted' && t.kind === 'plan') return accepted(ctx, {t, r, entries, dir, started, message, branch});
   const pathOf = d => d.id === 'capability-ledger' ? capabilityLedger(t.capability) : d.id === 'research' ? researchFile(t.capability) : planLedger(t.name);
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger');
   const lines = [];
@@ -468,6 +500,8 @@ export function route(ctx, opts) {
     }
   }
   if (!lines.length) lines.push('commit: none');
+  const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(t.kind === 'plan' ? [branch] : [])];
+  lines.push(...publishAlways(repo, committed));
   rmSync(dir, {recursive: true, force: true});
   const out = [...lines, `next: ${r.to} for ${t.label}`];
   if (TAKES[r.to]) out.push(runLine(r.to, t));
@@ -522,7 +556,8 @@ export function open(ctx, opts) {
     const base = git(wt, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
     const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {capability, plan, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base});
     mkdirSync(newDir, {recursive: true});
-    const record = {action: 'planning', target: `plan ${plan}`, date: started.date, head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: started.recordsTip ?? null, capability, item, drafts: {}};
+    const record = {action: 'planning', target: `plan ${plan}`, date: started.date, head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: started.recordsTip ?? null, capability, item, drafts: {},
+      ...(started.usage0 ? {usage0: started.usage0} : {}), ...(Array.isArray(started.hands) ? {hands: started.hands} : {})};
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
       const old = started.drafts?.[f], untouched = !old || sha1(readFileSync(join(dir, f), 'utf8')) === old.sha1;

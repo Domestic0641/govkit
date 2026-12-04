@@ -159,3 +159,32 @@ export function lastWords(l, ref, {logFile, lines = 20} = {}) {
     return '';
   }
 }
+
+// What a Paseo agent has used so far: {model, input, output, cached}, or null (the command-line form, or any failure).
+export function usageOf(l, ref) {
+  try {
+    if (!l || l.kind !== 'paseo' || !ref || String(ref).startsWith('pid:')) return null;
+    const r = runJson(l, ['inspect', String(ref), '--json']);
+    if (!r.ok || !r.json || typeof r.json !== 'object') return null;
+    const u = r.json.LastUsage ?? {}, num = x => { const v = Number(x); return Number.isFinite(v) && v >= 0 ? Math.floor(v) : null; };
+    const input = num(u.InputTokens), output = num(u.OutputTokens), cached = num(u.CachedTokens) ?? 0, model = r.json.Model;
+    if (input === null || output === null || typeof model !== 'string' || !model) return null;
+    return {model, input, output, cached};
+  } catch { return null; }
+}
+
+// Archives the workspace ensureWorkspace would find for this folder and title. {archived, id, why}; never throws.
+export function archiveWorkspace(l, {repo, path, title}) {
+  try {
+    if (!l || l.kind !== 'paseo') return {archived: false, id: null, why: 'no workspace without Paseo'};
+    const projects = runJson(l, ['project', 'ls', '--json']);
+    if (!projects.ok) return {archived: false, id: null, why: projects.why};
+    if (!(Array.isArray(projects.json) ? projects.json : []).some(p => p?.path === repo)) return {archived: false, id: null, why: `no Paseo project for ${repo}`};
+    const spaces = runJson(l, ['workspace', 'ls', '--json']);
+    if (!spaces.ok) return {archived: false, id: null, why: spaces.why};
+    const found = (Array.isArray(spaces.json) ? spaces.json : []).find(w => w?.cwd === path && w?.name === title), id = found ? idOf(found, ['workspaceId', 'id']) : null;
+    if (!id) return {archived: false, id: null, why: `no workspace "${title}" at ${path}`};
+    const r = run(l, ['workspace', 'archive', id]);
+    return r.ok ? {archived: true, id} : {archived: false, id, why: r.why};
+  } catch (e) { return {archived: false, id: null, why: firstLine(e?.message)}; }
+}

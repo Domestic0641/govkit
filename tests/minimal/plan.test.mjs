@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseCapability, parseDelivered, parsePlan, changeParts, checkCapability, readyItems, checkPlan} from '../../minimal-kit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseCapability, parseDelivered, parsePlan, changeParts, checkCapability, readyItems, checkPlan, applyDelivered} from '../../minimal-kit/bin/lib/plan.mjs';
 
 const TEMPLATES = '../../minimal-kit/records/';
 const PH_PLAN = placeholdersOf(readFileSync(new URL(`${TEMPLATES}plan.md`, import.meta.url), 'utf8'));
@@ -375,4 +375,73 @@ test('changeParts accepts the current line followed by its (plan `name`) tail as
   assert.equal(changeParts({op: 'change', n: 3, rest: 'Uses `git` for history. (plan `other`) → x'}, 'Uses `git` for history.', 'early'), null);
   const p = PLAN.replace('change D1: Records are kept. →', 'change D1: Records are kept. (plan `early`) →');
   assert.deepEqual(problems(p).filter(x => /D1/.test(x)), []);
+});
+
+// ---- applyDelivered
+const DFILE = '# Delivered: demo\n\nSome lead-in.\n\n- [D1] It starts (plan `p1`)\n- [D2] It stops (plan `p1`)\n\nA closing note.\n';
+const add = text => ({op: 'add', text});
+const chg = (n, rest) => ({op: 'change', n, rest});
+const rem = (n, rest) => ({op: 'remove', n, rest});
+
+test('applyDelivered: add to a new file', () => {
+  for (const t of [null, '']) {
+    const r = applyDelivered(t, [add('It works')], {capability: 'demo', plan: 'p2'});
+    assert.deepEqual(r.problems, []);
+    assert.equal(r.text, '# Delivered: demo\n\n- [D1] It works (plan `p2`)\n');
+    assert.deepEqual(r.added, [{n: 1, text: 'It works'}]);
+    assert.deepEqual(parseDelivered(r.text), [{n: 1, text: 'It works', plan: 'p2'}]);
+  }
+});
+
+test('applyDelivered: add to an existing file keeps other lines', () => {
+  const r = applyDelivered(DFILE, [add('It runs')], {capability: 'demo', plan: 'p2'});
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.text, DFILE.replace('(plan `p1`)\n\n', '(plan `p1`)\n- [D3] It runs (plan `p2`)\n\n'));
+  assert.match(r.text, /Some lead-in\.\n/);
+  assert.match(r.text, /A closing note\.\n$/);
+});
+
+test('applyDelivered: change rewrites the line in place', () => {
+  const r = applyDelivered(DFILE, [chg(1, '`It starts` → `It starts fast`')], {capability: 'demo', plan: 'p2'});
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.changed, [{n: 1, from: 'It starts', to: 'It starts fast'}]);
+  assert.equal(r.text, DFILE.replace('- [D1] It starts (plan `p1`)', '- [D1] It starts fast (plan `p2`)'));
+});
+
+test('applyDelivered: remove keeps the number, and a later add does not reuse it', () => {
+  const r = applyDelivered(DFILE, [rem(2, '`It stops`, because it never stops')], {capability: 'demo', plan: 'p2'});
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.removed, [{n: 2, text: 'It stops'}]);
+  assert.match(r.text, /^- \[D2\] removed \(plan `p2`\)$/m);
+  assert.deepEqual(parseDelivered(r.text).find(l => l.n === 2), {n: 2, text: 'removed', plan: 'p2'});
+  // the last line removed: the highest number is still 2
+  const r2 = applyDelivered(r.text, [add('Next')], {capability: 'demo', plan: 'p3'});
+  assert.deepEqual(r2.added, [{n: 3, text: 'Next'}]);
+});
+
+test('applyDelivered: a quote that does not match leaves the text unchanged', () => {
+  const r = applyDelivered(DFILE, [add('New'), chg(1, '`It begins` → `x`')], {capability: 'demo', plan: 'p2'});
+  assert.equal(r.text, DFILE);
+  assert.equal(r.problems.length, 1);
+  assert.match(r.problems[0], /does not quote D1/);
+  const missing = applyDelivered(DFILE, [rem(9, '`x`, because y')], {capability: 'demo', plan: 'p2'});
+  assert.equal(missing.text, DFILE);
+  assert.match(missing.problems[0], /D9 is not a Delivered line/);
+});
+
+test('applyDelivered: a change or remove of a removed line is a problem', () => {
+  const gone = DFILE.replace('- [D2] It stops (plan `p1`)', '- [D2] removed (plan `p0`)');
+  for (const op of [chg(2, '`removed` → `back`'), rem(2, '`removed`, because again')]) {
+    const r = applyDelivered(gone, [op], {capability: 'demo', plan: 'p2'});
+    assert.equal(r.text, gone);
+    assert.match(r.problems[0], /D2 was removed/);
+  }
+});
+
+test('applyDelivered: two ops in one call', () => {
+  const r = applyDelivered(DFILE, [chg(2, 'It stops (plan `p1`) → It halts'), add('It resumes')], {capability: 'demo', plan: 'p2'});
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(parseDelivered(r.text), [
+    {n: 1, text: 'It starts', plan: 'p1'}, {n: 2, text: 'It halts', plan: 'p2'}, {n: 3, text: 'It resumes', plan: 'p2'}]);
+  assert.match(r.text, /A closing note\.\n$/);
 });

@@ -337,3 +337,42 @@ export function checkPlan(plan, {item = null, deliveredLines = [], researchCount
   }
   return out;
 }
+
+// ---- applying a plan's Delivered changes
+// Applies parsed ops ({op: 'add', text} or {op: 'change'|'remove', n, rest}) to a Delivered file's text. A removed line stays
+// as `- [D<n>] removed (plan …)`, so its number is never reused. Any problem: the text comes back unchanged.
+const DLINE = /^- \[D(\d+)\]\s/;
+export function applyDelivered(text, ops, {capability, plan} = {}) {
+  const input = text ?? '';
+  let lines = input ? String(input).split('\n') : [`# Delivered: ${capability}`, ''];
+  const added = [], changed = [], removed = [], problems = [];
+  const render = (n, t) => `- [D${n}] ${t} (plan \`${plan}\`)`;
+  let top = 0;
+  for (const l of lines) { const m = DLINE.exec(l); if (m) top = Math.max(top, Number(m[1])); }
+  for (const op of ops ?? []) {
+    if (op?.op === 'add') {
+      const n = ++top, line = render(n, op.text);
+      // After the last Delivered line, or at the end (before trailing blank lines).
+      let at = -1;
+      lines.forEach((l, i) => { if (DLINE.test(l)) at = i; });
+      if (at < 0) { at = lines.length; while (at > 0 && !lines[at - 1].trim()) at--; if (at > 0 && /^#/.test(lines[at - 1])) { lines.splice(at, 0, ''); at++; } }
+      else at++;
+      lines.splice(at, 0, line);
+      added.push({n, text: op.text});
+      continue;
+    }
+    if (op?.op !== 'change' && op?.op !== 'remove') { problems.push(`not a Delivered change: ${JSON.stringify(op)}`); continue; }
+    const i = lines.findIndex(l => Number(DLINE.exec(l)?.[1]) === op.n);
+    if (i < 0) { problems.push(`D${op.n} is not a Delivered line`); continue; }
+    const cur = parseDelivered(lines[i])[0];
+    if (cur.text === 'removed') { problems.push(`D${op.n} was removed and cannot be ${op.op === 'change' ? 'changed' : 'removed'}`); continue; }
+    const parts = changeParts(op, cur.text, cur.plan);
+    if (!parts) { problems.push(`${op.op} D${op.n} does not quote D${op.n} as it reads: ${cur.text}`); continue; }
+    if (op.op === 'change') { lines[i] = render(op.n, parts.to); changed.push({n: op.n, from: cur.text, to: parts.to}); }
+    else { lines[i] = render(op.n, 'removed'); removed.push({n: op.n, text: cur.text}); }
+  }
+  if (problems.length) return {text: input, added: [], changed: [], removed: [], problems};
+  let out = lines.join('\n');
+  if (!out.endsWith('\n')) out += '\n';
+  return {text: out, added, changed, removed, problems};
+}

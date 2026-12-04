@@ -1,7 +1,8 @@
 # Completion: the merge, publication and cost
 
-Status: being built (step 7g). The publication policy is the owner's
-(2026-12-04: "balanced", as in the old kit); the rest is proposed.
+Status: built (step 7g). The publication policy is the owner's (2026-12-04:
+"balanced", as in the old kit); the rest is proposed and awaits the owner's
+read.
 
 ## What the route `accepted` does
 
@@ -25,6 +26,12 @@ and each step can be taken again safely if a later one fails.
 7. **Cleans up**: the worktree, the change's branch, its remote copy when
    one was published, and the item's Paseo workspace (archived).
 
+A change branch that edits the Delivered file itself is refused: Delivered
+lines change only through the plan's operations. The worktree is removed
+only when nothing in it would be lost; otherwise it is kept and the output
+says why. A call cut short after the merge is finished by taking the route
+again, from any checkout.
+
 A conflict or a failed check is the route `blocked`: the change goes back
 through `planning`. There is no completion worker: after the owner's yes no
 judgment is left, and what can fail is refused before anything is written.
@@ -39,6 +46,11 @@ policy`: `Policy: manual | balanced | always`. Carried from the old kit.
   branch and the records branch, and deletes the change's remote branch.
 - **always**: as balanced, and every route also pushes its branch.
 
+When the policy publishes, the command first fetches the remote's default
+branch and refuses to merge while the local one is behind it: a merge on a
+stale base would be rejected after the fact. A remote change branch that is
+not merged is kept and named, never deleted.
+
 No policy line, or no remote, means manual. A push is never forced. A push
 that fails does not undo the merge: the output says what was left unpushed.
 
@@ -47,7 +59,7 @@ that fails does not undo the merge: the output says what was left unpushed.
 `kit.yaml` at the repository's top:
 
     check:
-      command: [npm, test]
+      command: ["npm", "test"]
       timeout: 600
 
 No file means no check, and the output says so. It should be the project's
@@ -57,7 +69,8 @@ completions.
 ## Cost
 
 Every route commit records what its action used: the tokens of the calling
-session and of each worker it handed to, as Paseo reports them. Cost is
+session and of each worker it handed to, as Paseo reports them (a running
+total for each session; the commit records the difference). Cost is
 worked out when it is shown, from `config/prices.yaml` (dollars per million
 tokens, with its source and date). `kit status` and completion's inputs
 show the cost of a plan beside its Budget.
