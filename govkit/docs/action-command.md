@@ -9,27 +9,29 @@ comes from its card, so adding or changing a card needs no code.
 
 | Call | What it does |
 |---|---|
-| `govkit next <capability>` or `govkit next --plan <name>` | Says which action is next for the target, and why. Reads only. |
-| `govkit start <action> <target>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
-| `govkit route <action> <target> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
+| `govkit next [<name>]` | Says which action is next for the plan, and why; with no name, the project view. Reads only. |
+| `govkit start <action> <name>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
+| `govkit route <action> <name> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
 | `govkit hand <name> --unit <unit>` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). |
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `set <id> taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. |
 
-`<target>` is a capability name, or `--plan <name>` once a plan exists.
+Every call names one plan (`<name>`); there is no capability target. Before
+`govkit open` the plan is a planning session with no branch (the intent
+stage): its calls run in the primary checkout. After it, they run in the
+change's worktree.
 The command's name (`kit` here) is provisional.
 
 ## What is next: read from the route commits
 
 Every route commit carries three trailers: the action, the route and the
 target. The next action is the target of the last route committed for
-that capability or plan, as the card's Routes section gives it. Nothing
-else stores state.
+that plan, as the card's Routes section gives it. Before the branch exists,
+`planning` is next. Nothing else stores state.
 
 - `start` refuses an action that is not next, and names the one that is.
-- Always allowed: `purpose` for a new name; `planning` for an existing
-  capability (a new request, or re-entry with findings); a review the
-  owner asks for.
+- Always allowed: `planning` (a new request, or re-entry with findings); a
+  review the owner asks for.
 - A plan whose last route is `findings` or `blocked` is next at
   `planning`.
 
@@ -40,8 +42,8 @@ So the action needs a place to write before the route:
 
 | What is written | Where the draft is | What the route does |
 |---|---|---|
-| A ledger entry (any ledger) | `.govkit/drafts/<target>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
-| The capability's Purpose and Wanted parts | `.govkit/drafts/<target>/capability.md`, made by `start` from the current text or the template | commits the whole file to the records branch; refuses if the file changed there since `start` |
+| A ledger entry (any ledger) | `.govkit/drafts/plan-<name>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
+| An item or a purpose | `item.<id>.md` or `purpose.<capability>.md` in the drafts folder, made by `govkit draft` from the present record or the template | commits the whole file to the records branch (`items/<id>.md`, `capabilities/<c>/purpose.md`); refuses if the file changed there since the draft was made |
 | The plan | `plans/<name>/plan.md` in the change's worktree, edited in place | commits it on the change's branch |
 | The work of the tasks | the change's worktree, edited in place | commits them on the change's branch; the requirements files (`capabilities/<c>.md`) are written only by completion's merge |
 
@@ -55,8 +57,9 @@ file in the same moment.
 
 1. The inputs, in the card's slot: the target and its state; the owner's
    request when one is passed in; the lists the card's first step names
-   (research entries by summary, open follow-ups, other capabilities in
-   summary, open findings). The plan-specific inputs come with 7e.
+   (the capabilities with their requirements, the wanted items in order,
+   open follow-ups, research entries by summary, open plans, open
+   findings). The plan-specific inputs come with 7e.
 2. The card, as `render` builds it: procedure, templates, routes, notes,
    the rules it cites.
 3. The path of each draft file it wrote.
@@ -112,16 +115,17 @@ record, is refused. The route `findings` needs at least one open finding.
 
 ## Opening a change
 
-`planning` starts on a capability and ends on a plan. In between, `govkit open
-<capability> <plan> --item <id>` creates the branch `change/<plan>` from the
+`planning` starts on a plan name and ends on a plan. In between, `govkit open
+<name> --items <id>[,<id>]` creates the branch `change/<name>` from the
 default branch, a worktree under `.govkit/worktrees/`, and the plan from its
 template, and moves the action's drafts into the worktree. The same action
-goes on there as a plan-target action. If any step fails, the branch and
+goes on there. If any step fails, the branch and
 worktree are removed and the drafts stay where they were.
 
-An item is opened only when it is ready: every item it depends on is
-delivered, and no open plan names it. A plan keeps the item it was opened
-for. These states are derived, never written: an item is delivered when a
+An item is opened only when it is ready: it is wanted, every item it
+depends on is delivered, no open plan names it, and it is not stale (its
+`change` and `remove` blocks still match the requirements at the default
+branch). A plan keeps the items it was opened for. These states are derived, never written: an item is delivered when a
 plan that names it has an accepted completion entry on the default branch,
 and in progress when a change branch names it.
 
@@ -133,15 +137,15 @@ are mechanical; whether the plan is right is the review's judgment.
 - Every field of the Meaning is filled, and no placeholder of the template
   is left. Only the template's own placeholders count, so a plan may hold
   angle brackets of its own.
-- Each `change` or `remove` names a Delivered line that exists and quotes it
-  as it reads.
-- Every done criterion of the item has a Measured-by line.
+- Its items are the ones stored at `open`.
+- Every scenario of the items' requirement blocks has a Measured-by line.
 - The independent-review line says `no`, or `yes` with a reason.
 - The research it cites exists. The Tests and Documentation sections are
   filled. Every task has its four fields and names a line of the Meaning.
 
 The wanted items are checked whenever they change: ids unique, every
-dependency a real item, no cycle.
+dependency a real item, no cycle. Each item's body is checked on its own
+(`checkItem`) against the requirements at the default branch.
 
 ## The plan does not move after its review
 
@@ -206,9 +210,9 @@ session layer).
 | Every route commit carries trailers, and the output lists each commit made, read back from git | reports that differed from what git held |
 | A review action commits nothing but its ledger entry; a dirty worktree refuses its route | a reviewer changing what it reviews |
 | A commit in the change's worktree names its paths; on failure the files are put back and unstaged | a failed commit leaving the worktree changed |
-| A whole-file record (the capability) is refused when it changed on the branch since `start` | overwriting another session's approval |
+| A whole-file record (an item or a purpose) is refused when it changed on the branch since `start` | overwriting another session's approval |
 | A conflict on the records branch is reported as retry-safe, after the command has retried the append itself | lost entries |
-| A plan's actions run in the change's worktree; a capability's in the primary checkout | commits landing on the wrong branch |
+| A plan's actions run in the change's worktree; planning before `open` in the primary checkout | commits landing on the wrong branch |
 | Text put into a card's slot is inserted literally | `$` sequences in project text read as replace patterns |
 
 **Moved to a later part**

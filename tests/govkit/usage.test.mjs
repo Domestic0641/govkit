@@ -9,6 +9,8 @@ import {execFileSync} from 'node:child_process';
 import {usageLine, parseUsage, costOf, costLine, usageOfTarget, loadPrices} from '../../govkit/bin/lib/usage.mjs';
 import {start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {hand, handWait} from '../../govkit/bin/lib/hand.mjs';
+import {intentDir, fill, seed, itemBody, writeItem} from './fixtures.mjs';
+import {draft} from '../../govkit/bin/lib/items.mjs';
 import {SEP, newEntry} from '../../govkit/bin/lib/records.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
@@ -89,7 +91,6 @@ function newRepo() {
   return repo;
 }
 const ctx = (repo, extra = {}) => ({repo, cwd: repo, env: {GOVKIT_SESSION: 's1'}, kitRoot, pollMs: 5, ...extra});
-const drafts = (repo, name = 'demo', kind = 'capability') => join(repo, '.govkit', 'drafts', `${kind}-${name}`);
 function fillText(text, extra = {}) {
   const defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
@@ -104,46 +105,47 @@ function fillText(text, extra = {}) {
     return out.join('\n');
   }).join(SEP) + '\n';
 }
-const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(file, 'utf8'), extra));
-const PURPOSE = '# Capability: demo\n\n## Purpose\n\n- **What it is:** a demo thing.\n';
 const lastBody = (repo, ref) => git(repo, 'log', '-1', '--format=%B', ref);
+// planning at the intent stage with one drafted item, ready for `intent approved`.
+function draftIntent(c, repo) {
+  start(c, {action: 'planning', name: 'p1'});
+  const dir = intentDir(repo, 'p1');
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  return dir;
+}
 
 test('start then route writes Govkit-Usage with the difference; without a launcher no trailer is written', () => {
   const repo = newRepo(), {l, set} = fake(), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
-  start(ctx(repo, {launcher: l, env}), {action: 'purpose', capability: 'demo'});
-  assert.deepEqual(JSON.parse(readFileSync(join(drafts(repo), '.start.json'), 'utf8')).usage0, {ref: 'me', model: 'claude-bridge/claude-opus-5-5', input: 100, output: 10, cached: 1000});
-  writeFileSync(join(drafts(repo), 'capability.md'), PURPOSE); fill(join(drafts(repo), 'capability-ledger.approval.md'));
+  seed(repo);
+  draftIntent(ctx(repo, {launcher: l, env}), repo);
+  assert.deepEqual(JSON.parse(readFileSync(join(intentDir(repo), '.start.json'), 'utf8')).usage0, {ref: 'me', model: 'claude-bridge/claude-opus-5-5', input: 100, output: 10, cached: 1000});
   set({'inspect me': used('claude-bridge/claude-opus-5-5', 350, 40, 900)});
-  route(ctx(repo, {launcher: l, env}), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
+  route(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'});
   assert.match(lastBody(repo, 'records'), /\nGovkit-Usage: model=claude-bridge\/claude-opus-5-5;in=250;out=30;cached=0\n/);
   // No launcher: nothing recorded, no trailer.
   const other = newRepo();
-  start(ctx(other, {env}), {action: 'purpose', capability: 'demo'});
-  assert.equal(JSON.parse(readFileSync(join(drafts(other), '.start.json'), 'utf8')).usage0, undefined);
-  writeFileSync(join(drafts(other), 'capability.md'), PURPOSE); fill(join(drafts(other), 'capability-ledger.approval.md'));
-  route(ctx(other, {env}), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
+  seed(other);
+  draftIntent(ctx(other, {env}), other);
+  assert.equal(JSON.parse(readFileSync(join(intentDir(other), '.start.json'), 'utf8')).usage0, undefined);
+  route(ctx(other, {env}), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'});
   assert.ok(!/Govkit-(Worker-)?Usage/.test(lastBody(other, 'records')));
 });
 
 test('a taken hand adds Govkit-Worker-Usage to the route', () => {
   const repo = newRepo(), {l} = fake(), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
-  start(ctx(repo), {action: 'purpose', capability: 'demo'});
-  writeFileSync(join(drafts(repo), 'capability.md'), PURPOSE); fill(join(drafts(repo), 'capability-ledger.approval.md'));
-  route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner: 'yes'});
-  start(ctx(repo, {launcher: l, env}), {action: 'planning', capability: 'demo'});
-  const q = fillText(newEntry(kitRoot, 'research', 'question', {capability: 'demo', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}));
-  writeFileSync(join(drafts(repo), 'research.question.md'), q);
-  const h = hand(ctx(repo, {launcher: l, env}), {capability: 'demo', unit: 'research'});
+  seed(repo);
+  const c = ctx(repo, {launcher: l, env}), dir = draftIntent(c, repo);
+  const q = fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}));
+  writeFileSync(join(dir, 'research.question.md'), q);
+  const h = hand(c, {name: 'p1', unit: 'research'});
   const packet = readFileSync(join(repo, '.govkit', 'hand', h.id, 'packet.md'), 'utf8');
   const skeleton = /## Result to fill\n\n(`{4,})markdown\n([\s\S]*?)\n\1\n/.exec(packet)[2] + '\n';
   writeFileSync(join(repo, '.govkit', 'hand', h.id, 'result.md'), fillText(skeleton, {outcome: 'answered'}));
-  assert.equal(handWait(ctx(repo, {launcher: l, env}), {id: h.id}).state, 'returned');
-  assert.deepEqual(JSON.parse(readFileSync(join(drafts(repo), '.start.json'), 'utf8')).hands, [h.id]);
+  assert.equal(handWait(c, {id: h.id}).state, 'returned');
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')).hands, [h.id]);
   assert.deepEqual(JSON.parse(readFileSync(join(repo, '.govkit', 'hand', h.id, 'hand.json'), 'utf8')).usage, {model: 'claude-bridge/claude-sonnet-5-5', input: 50, output: 5, cached: 500});
-  // the route that collects the research: planning's items only, with the capability draft as it is
-  writeFileSync(join(drafts(repo), 'capability.md'), `${PURPOSE}\n## Wanted\n\n### Alpha\n\n- **Id:** alpha\n- **Outcome:** it works\n- **Leaves out:** nothing\n- **Done when:**\n  - \`1. it starts\`\n- **Contributes:** the purpose\n- **Depends on:** none\n`);
-  fill(join(drafts(repo), 'capability-ledger.approval.md'));
-  route(ctx(repo, {launcher: l, env}), {action: 'planning', capability: 'demo', route: 'items only', owner: 'yes'});
+  route(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'});
   const body = lastBody(repo, 'records');
   assert.match(body, /\nGovkit-Worker-Usage: model=claude-bridge\/claude-sonnet-5-5;in=50;out=5;cached=500\n/);
   assert.match(body, /\nGovkit-Usage: model=claude-bridge\/claude-opus-5-5;in=0;out=0;cached=0\n/);

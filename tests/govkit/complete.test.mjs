@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {start, route, next} from '../../govkit/bin/lib/action.mjs';
+import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -290,7 +291,23 @@ test('a cut call in a clone (default through origin/HEAD, policy manual) is fini
   assert.match(out, /by an earlier call/);
   assert.match(out, /\nnot pushed: the policy is manual\n {2}to publish: git push origin main records && git push origin --delete change\/p1\n/);
   assert.equal(existsSync(wt), false);
-  // In a clone the default ref is origin/HEAD, so delivery shows once origin/main has the merge (see the report's findings).
-  git(repo, 'fetch', '-q', '.', 'main:refs/remotes/origin/main');
+  // The local main holds everything origin/main does, so it is the one read: delivery shows at once (beta, which depends on the delivered alpha, is ready), before any publishing.
   assert.match(itemsView(ctx(repo)).output, /^- beta: .* — ready/);
+});
+
+test('in a clone whose local default branch is behind the remote one, the remote ref is the one read', () => {
+  const up = tmp('kit-complete-up-');
+  git(up, 'init', '-q', '-b', 'main');
+  git(up, 'config', 'user.name', 'U'); git(up, 'config', 'user.email', 'u@example.com');
+  writeFileSync(join(up, 'README.md'), 'hello\n'); git(up, 'add', '-A'); git(up, 'commit', '-q', '-m', 'first');
+  const repo = tmp('kit-complete-clone-');
+  execFileSync('git', ['clone', '-q', up, repo]);
+  assert.equal(git(repo, 'rev-parse', 'main').trim(), git(repo, 'rev-parse', 'origin/main').trim());
+  assert.equal(defaultOrHead(repo), 'main', 'level with the remote: the local branch');
+  writeFileSync(join(up, 'more.txt'), 'more\n'); git(up, 'add', '-A'); git(up, 'commit', '-q', '-m', 'second');
+  git(repo, 'fetch', '-q', 'origin');
+  const ref = defaultOrHead(repo);
+  assert.match(ref, /^(refs\/remotes\/)?origin\/main$/);
+  assert.equal(git(repo, 'rev-parse', ref).trim(), git(up, 'rev-parse', 'main').trim());
+  assert.notEqual(git(repo, 'rev-parse', 'main').trim(), git(repo, 'rev-parse', ref).trim());
 });

@@ -22,8 +22,17 @@ export const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)
 // ---- git facts
 export const primaryTop = repo => /^worktree (.+)$/m.exec(git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '')?.[1] ?? repo;
 // The default ref; when it cannot be resolved, the HEAD of the primary checkout.
+// The default ref a reader uses. In a clone the resolution names the remote's branch; when the local branch of that name
+// holds everything the remote one does (a merge made here and not yet published, as the manual policy leaves it), the local
+// branch is the one to read, so what was delivered here shows as delivered and the next change starts from it.
 export function defaultOrHead(repo) {
-  try { return defaultRef(repo); } catch { return git(primaryTop(repo), ['rev-parse', 'HEAD'], {soft: true})?.trim() || 'HEAD'; }
+  let ref;
+  try { ref = defaultRef(repo); } catch { return git(primaryTop(repo), ['rev-parse', 'HEAD'], {soft: true})?.trim() || 'HEAD'; }
+  const m = /^(?:refs\/remotes\/)?([^/]+)\/(.+)$/.exec(ref);
+  if (!m || git(repo, ['show-ref', '--verify', '--quiet', `refs/remotes/${m[1]}/${m[2]}`], {soft: true}) === null) return ref;
+  const local = `refs/heads/${m[2]}`;
+  if (git(repo, ['show-ref', '--verify', '--quiet', local], {soft: true}) === null) return ref;
+  return git(repo, ['merge-base', '--is-ancestor', ref, local], {soft: true}) !== null ? m[2] : ref;
 }
 export const shortRef = (repo, ref) => git(repo, ['rev-parse', '--short', ref], {soft: true})?.trim() || 'none';
 // The worktree where a branch is checked out, or null.
