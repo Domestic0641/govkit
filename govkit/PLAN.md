@@ -212,6 +212,20 @@ kit, and what happens to their OpenSpec records.
 - What to do with the carried-over `docs/`, `tests/`, `scripts/`,
   `.agents/skills/` and `.github/`.
 
+## Renamed, and governing itself (owner, 2026-12-04)
+
+The kit is govkit: folder `govkit/`, command `govkit`, `.govkit/`,
+`govkit.yaml`, `Govkit-` trailers, `GOVKIT_` settings. The repository
+folder and remote are not yet renamed. Whether the name is taken elsewhere
+was not checked.
+
+This repository can be changed through govkit when the owner asks.
+`bin/govkit` runs the kit as committed on `main`, unpacked into a cache
+folder named by its git id, so a change to the kit never alters the command
+governing that change. Shown once: in a worktree whose `govkit.mjs` was
+edited, `bin/govkit` ran main's code. Step 8, the trial, is a change in
+this repository with the owner answering the stops.
+
 ## Raised by the toy run, for the owner to decide
 
 - The approval entries repeat the approved text that the same commit
