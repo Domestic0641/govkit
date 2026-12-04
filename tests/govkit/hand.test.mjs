@@ -1,4 +1,4 @@
-// `govkit hand`, `govkit hand wait`, `govkit status`, the workspaces of start and open, and the independent review at the route; on scratch
+// `govkit hand`, `govkit hand wait`, `govkit status`, the workspaces of open and withdrawn, and the independent review at the route; on scratch
 // repositories with a fake `paseo` in the OS temp folder. The real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -107,7 +107,7 @@ const delivered = wt => {
 const packetOf = (repo, id) => readFileSync(join(repo, '.govkit', 'hand', id, 'packet.md'), 'utf8');
 const handJson = (repo, id) => JSON.parse(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'));
 // The result a worker would write: the skeleton of the packet, filled.
-const skeleton = packet => /## Result to fill\n\n(`{4,})markdown\n([\s\S]*?)\n\1\n/.exec(packet)[2] + '\n';
+const skeleton = packet => /## Result to fill\n\n[^\n]*\n\n(`{4,})markdown\n([\s\S]*?)\n\1\n/.exec(packet)[2] + '\n';
 const writeResult = (repo, id, extra) => writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), fillText(skeleton(packetOf(repo, id)), extra));
 const templates = packet => [...packet.matchAll(/^## Template: `([^`]+)` › (.+)$/gm)].map(m => `${m[1]} › ${m[2]}`);
 
@@ -250,6 +250,22 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8').includes('Filled in.'), false);
 }));
 
+test('wait: a result in a code fence, or with CRLF line ends and a BOM, is taken as the entries; prose before the entry still fails', () => inRepo(repo => {
+  const dir = begin(repo), {l} = fake({inspect: {out: {Status: 'idle'}}});
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
+  const text = () => fillText(skeleton(packetOf(repo, id)), {summary: 'RESULT-MARK'});
+  let id;
+  for (const [wrap, want] of [[t => '```markdown\n' + t + '```\n', 'returned'], [t => '\uFEFF\n' + t.replace(/\n/g, '\r\n'), 'returned'], [t => 'Here is the result:\n\n' + t, 'failed']]) {
+    id = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id;
+    writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), wrap(text()));
+    const w = handWait(ctx(repo, {launcher: l}), {id});
+    assert.equal(w.state, want);
+    if (want === 'failed') assert.match(w.output, /the result holds text before its first entry/);
+    else { const r = readFileSync(join(dir, 'research.report.md'), 'utf8'); assert.ok(r.includes('RESULT-MARK') && !r.includes('```') && !r.includes('\r')); rmSync(join(dir, 'research.report.md')); }
+  }
+  assert.ok(packetOf(repo, id).includes('The result file is plain text that begins with the line "entry:"; do not put it in a code fence.'));
+}));
+
 test('wait: returned and taken for research and tasks (appended to a touched draft); a second wait changes nothing', () => inRepo(repo => {
   const dir = begin(repo), {l} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -305,18 +321,27 @@ test('D a plan that says no needs no independent review, and refuses a draft tha
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
 }));
 
-test('C workspaces: start at the intent stage and open print the workspace line with a launcher; no line and no call without one', () => inRepo(repo => {
+test('C workspaces: start makes none; open prints the workspace line on the worktree with a launcher; no line and no call without one', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
   const {l, calls} = fake();
   const s = start(ctx(repo, {launcher: l}), {action: 'planning', name: 'p1'});
-  assert.match(s.output, /\nworkspace: p1 \(w1\)\n$/);
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(repo) && c.includes('p1')));
-  const n = calls().length;
-  assert.ok(!start(ctx(repo), {action: 'planning', name: 'p1'}).output.includes('workspace:'));
-  assert.equal(calls().length, n);
+  assert.ok(!s.output.includes('workspace:'));
+  assert.equal(calls().length, 0);
   const o = open(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: not made \(no daemon\)$/m);
   assert.ok(existsSync(o.worktree));
+}));
+
+test('C a worker handed at the intent stage gets the workspace on the primary checkout; withdrawn archives the plan\'s workspaces on the primary and the worktree, and keeps what fails', () => inRepo(repo => {
+  begin(repo);
+  const o = open(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
+  const list = [{workspaceId: 'wA', name: 'p1', cwd: repo}, {workspaceId: 'wB', name: 'p1', cwd: wt}, {workspaceId: 'wC', name: 'other', cwd: repo}, {workspaceId: 'wD', name: 'p1', cwd: '/elsewhere'}];
+  const {l, calls} = fake({'project ls': {out: [{projectId: 'p1', path: repo}]}, 'workspace ls': {out: list}, 'workspace archive': {out: ''}, 'workspace archive wB': {err: 'busy', code: 1}});
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  const out = route(ctx(wt, {launcher: l}), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'drop this plan'}).output;
+  assert.deepEqual(calls().filter(c => c[1] === 'archive').map(c => c[2]), ['wA', 'wB']);
+  assert.match(out, /^removed: workspace p1 \(wA, archived\)$/m);
+  assert.match(out, /^kept: workspace wB \(busy\)$/m);
 }));
 
 test('C open with a launcher names the plan workspace on the worktree; status lists capabilities, wanted items, open plans and workers', () => inRepo(repo => {

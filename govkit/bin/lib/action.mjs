@@ -10,17 +10,17 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {parsePlan, checkPlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace, usageOf} from './launch.mjs';
+import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
 import {usageLine} from './usage.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
-import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, pendingCommit, ensureExcluded} from './target.mjs';
+import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded} from './target.mjs';
 import {DRAFT_FILE, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
-export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, ensureExcluded};
+export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
 
 const LEDGERS = ['governance-ledger', 'research', 'follow-ups', 'plan-ledger'];
 const OPEN = /^- \[open\]/, SLOT = '<!-- slot: inputs -->';
@@ -253,14 +253,12 @@ export function start(ctx, opts) {
   ensureExcluded(repo);
   mkdirSync(dir, {recursive: true});
   for (const w of toWrite) writeFileSync(w.path, w.text);
-  writeFileSync(join(dir, '.start.json'), JSON.stringify(record, null, 2) + '\n');
+  updateStart(dir, () => record);
   const paths = Object.values(record.drafts).map(d => d.path);
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
   let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
   const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (stage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
   if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
-  const ws = stage === 'intent' ? workspaceLine(ctx, {path: repo, title: t.name}) : null;
-  if (ws) full += `\n${ws}\n`;
   full = `This output is ${full.split('\n').length + 1} lines. Read it whole.\n\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
   return {output: full, drafts: paths, dir};
 }
@@ -478,7 +476,8 @@ export function route(ctx, opts) {
     if (!done.unchanged && stage === 'open') {
       started.recordsCommit = done.commit; started.recordsRoute = name;
       started.recordsDrafts = Object.fromEntries([...onRecords.map(x => x.d), ...artifacts].map(d => [d.file, sha1(d.text)]));
-      writeFileSync(join(dir, '.start.json'), JSON.stringify(started, null, 2) + '\n');
+      const note = {recordsCommit: started.recordsCommit, recordsRoute: started.recordsRoute, recordsDrafts: started.recordsDrafts};
+      updateStart(dir, cur => ({...(cur ?? started), ...note}));
     }
     lines.push(done.unchanged ? 'commit: none on records: the records branch already holds this text' : `commit: ${shortOf(repo, done.commit)} on ${RECORDS_BRANCH}: ${pathsOf(repo, done.commit)}`);
   }
@@ -510,7 +509,12 @@ export function route(ctx, opts) {
   const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' ? [branch] : [])];
   lines.push(...publishAlways(repo, committed));
   rmSync(dir, {recursive: true, force: true});
-  const out = [...lines, `next: ${r.to} for ${t.label}`];
+  const spaces = [];
+  if (name === 'withdrawn' && ctx.launcher) {
+    const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
+    spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
+  }
+  const out = [...lines, ...spaces, `next: ${r.to} for ${t.label}`];
   if (ACTIONS.includes(r.to)) out.push(runLine(r.to, t));
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit open <a name> --items <id>`);
@@ -584,7 +588,7 @@ export function open(ctx, opts) {
   }
   checkApplicable(repo, wanted, id => intent.overlay[id] ?? view.all[id], ref, NOTHING_WRITTEN);
   // The drafts as they will be in the worktree (computed now, so that a draft that does not parse refuses before any write).
-  const newDir = join(wt, draftsDir(t.name)), files = readdirSync(dir).filter(f => f !== '.start.json'), moved = new Map();
+  const newDir = join(wt, draftsDir(t.name)), files = readdirSync(dir).filter(f => !f.startsWith('.start.')), moved = new Map();
   for (const f of files) {
     const text = readFileSync(join(dir, f), 'utf8');
     if (LEDGER_DRAFT.test(f)) { try { parseLedger(text); } catch (e) { throw refuse('draft-invalid', 'retry-safe', `${f}: ${firstLine(e)}.`, NOTHING_WRITTEN); } }
@@ -609,7 +613,7 @@ export function open(ctx, opts) {
     }
     writeFileSync(join(newDir, 'plan-ledger.approval.md'), approval);
     record.drafts['plan-ledger.approval.md'] = {path: join(newDir, 'plan-ledger.approval.md'), sha1: sha1(approval)};
-    writeFileSync(join(newDir, '.start.json'), JSON.stringify(record, null, 2) + '\n');
+    updateStart(newDir, () => record);
     ctx.afterDrafts?.(wt);
     ok = true;
     rmSync(dir, {recursive: true, force: true});

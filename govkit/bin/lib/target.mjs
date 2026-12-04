@@ -1,7 +1,7 @@
 // The target of a call (one plan, by name), its stage, the checkout rule, and the drafts folder with its start record.
 // Before `govkit open` a plan is at the intent stage: no branch, calls in the primary checkout, drafts in
 // <primary>/.govkit/drafts/plan-<name>/. After it, change/<name> exists and every call runs in its worktree.
-import {readFileSync, mkdirSync, appendFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync, rmSync, rmdirSync, statSync} from 'node:fs';
 import {join, resolve, isAbsolute} from 'node:path';
 import {createHash} from 'node:crypto';
 import {git, branchTip} from './git-store.mjs';
@@ -43,6 +43,26 @@ export function checkout(repo, t, tail, stage = stageOf(repo, t)) {
 // The drafts folder of the plan's actions: in the primary checkout at the intent stage, in the worktree after `open`.
 export const draftDir = (repo, t, stage = stageOf(repo, t)) => join(stage === 'open' ? repo : primaryTop(repo), draftsDir(t.name));
 export const readStart = dir => { try { return JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')); } catch { return null; } };
+// Changes `.start.json` under a lock (a folder `.start.lock`, stale after 10 s): reads the file inside the lock, gives it to
+// `fn` (null when absent), writes what `fn` returns to a temp file and renames it over, so no reader sees half a file.
+export function updateStart(dir, fn) {
+  const lock = join(dir, '.start.lock'), file = join(dir, '.start.json'), pause = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+  mkdirSync(dir, {recursive: true});
+  for (let tries = 0; ; tries++) {
+    try { mkdirSync(lock); break; } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      let age = 0; try { age = Date.now() - statSync(lock).mtimeMs; } catch { continue; }   // gone meanwhile: take it
+      if (age > 10_000 || tries > 1000) { try { rmdirSync(lock); } catch { /* another took it */ } continue; }
+      pause(5 + Math.floor(Math.random() * 15));
+    }
+  }
+  try {
+    const next = fn(readStart(dir)), tmp = `${file}.${process.pid}.tmp`;
+    writeFileSync(tmp, JSON.stringify(next, null, 2) + '\n');
+    renameSync(tmp, file);
+    return next;
+  } finally { rmSync(lock, {recursive: true, force: true}); }
+}
 // The commit on the records branch that an earlier try of a route made (its worktree commit then failed), while it is still on the branch.
 export function pendingCommit(repo, started) {
   if (!started?.recordsCommit) return null;

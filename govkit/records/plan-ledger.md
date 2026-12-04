@@ -91,7 +91,7 @@ Lines in the form the findings rule gives, or "none".
 
 ```
 <header, as `header.md`; the command writes the commit. One entry for each
-task: several entries in one draft are separated by a line `---` with a
+task. Several entries in one draft are separated by a line `---` with a
 blank line on each side>
 task: <the task's number in the plan>
 outcome: <done | partly done | blocked>

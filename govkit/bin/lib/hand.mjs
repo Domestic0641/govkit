@@ -13,7 +13,7 @@ import {parsePlan} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -26,6 +26,15 @@ const ID = /^(research|tasks|plan-review|delivery-review)-\d{14}(-\d+)?$/;
 const REVIEWS = ['plan-review', 'delivery-review'];
 
 const fence = body => { const n = Math.max(4, ...[...String(body).matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', String(body).replace(/\n+$/, ''), f]; };
+// A worker's file as text to parse: no BOM, LF line ends, no blank lines at either end, and one enclosing code fence removed.
+export function normalResult(text) {
+  if (text === null) return null;
+  const trim = ls => { let i = 0, j = ls.length; while (i < j && ls[i].trim() === '') i++; while (j > i && ls[j - 1].trim() === '') j--; return ls.slice(i, j); };
+  let ls = trim(String(text).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n'));
+  const open = /^(`{3,})[\w+.-]*[ \t]*$/.exec(ls[0] ?? ''), close = ls.length > 1 ? /^(`{3,})[ \t]*$/.exec(ls.at(-1)) : null;
+  if (open && close && close[1].length >= open[1].length) ls = trim(ls.slice(1, -1));
+  return ls.length ? ls.join('\n') + '\n' : '';
+}
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const writeJson = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
@@ -67,7 +76,7 @@ function researchInputs(dir, started, questions) {
   if (text === null) throw no(`there is no draft ${file} in ${dir}; draft the questions there first.`);
   if (started.drafts?.[file] && sha1(text) === started.drafts[file].sha1) throw no(`the draft ${file} is not filled in; draft the questions first.`);
   let entries;
-  try { const l = parseLedger(text); if (l.title !== '') throw new Error('it holds text before its first entry'); entries = l.entries; } catch (e) { throw no(`${file}: ${firstLine(e)}.`); }
+  try { const l = parseLedger(normalResult(text)); if (l.title !== '') throw new Error('it holds text before its first entry'); entries = l.entries; } catch (e) { throw no(`${file}: ${firstLine(e)}.`); }
   if (!entries.length) throw no(`${file} holds no question.`);
   const picks = questions === undefined ? entries.map((_, i) => i + 1) : questions;
   if (picks === null) throw no('--questions takes positions like 1,2.');
@@ -163,7 +172,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
     .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
     'The result is the entry (or entries) below, filled in. Keep every header line as given; fill `summary` and the lines after `base`. Leave `authority` empty.', '',
-    '## Result to fill', '', ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
+    '## Result to fill', '', 'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '', ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
   // A worker gets the full text of the rules its unit uses; the research rule is long and only research needs it whole.
   const card = renderCard(doc, 'worker', kitRoot, {only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
   const packet = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n'));
@@ -239,7 +248,7 @@ export function handWait(ctx, {id, timeout = 540}) {
       : {output: `${id}: running (session ${h.ref})\nThen: govkit hand wait ${id}\n`, state: 'running'};
     sleep(Math.min(pollMs, until - Date.now()));
   }
-  let text = null; try { text = readFileSync(join(folder, 'result.md'), 'utf8'); } catch { /* absent */ }
+  let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
   const why = resultProblem(h, text);
   if (why) {
     const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
@@ -263,8 +272,8 @@ export function handWait(ctx, {id, timeout = 540}) {
   if (REVIEWS.includes(h.unit)) {
     written = setHeader(entries[0].raw, 'reviewer', `independent · ${h.model}`).replace(/\n*$/, '\n');
     writeFileSync(draftPath, written);
-    started.independent = {unit: h.unit, hand: id, head: h.head, sha1: sha1(written)};
-    writeJson(join(dir, '.start.json'), started);
+    const independent = {unit: h.unit, hand: id, head: h.head, sha1: sha1(written)};
+    updateStart(dir, cur => ({...(cur ?? started), independent}));
   } else {
     writeJson(file, {...h, taking: true});
     let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* absent */ }
@@ -276,8 +285,8 @@ export function handWait(ctx, {id, timeout = 540}) {
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
   }
   // What the worker used, for the route's Govkit-Worker-Usage trailer (docs/completion.md, "Cost").
-  const usage = h.ref ? usageOf(l, h.ref) : null, now = readStart(dir) ?? started;
-  if (!(now.hands ?? []).includes(id)) { now.hands = [...(now.hands ?? []), id]; writeJson(join(dir, '.start.json'), now); }
+  const usage = h.ref ? usageOf(l, h.ref) : null;
+  updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(id) ? now : {...now, hands: [...(now.hands ?? []), id]}; });
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ended: new Date().toISOString()});
   return {output: [`${id}: returned`, `taken into: ${draftPath}`, ...(s.cost != null ? [`cost: ${s.cost}`] : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};

@@ -2,9 +2,10 @@
 // govkit.yaml, and the command line. On scratch repositories; no test starts a session.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
+import {readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -427,3 +428,19 @@ test('intent approved: a purpose draft that is empty, headed for another capabil
   writeFileSync(p, PURPOSE('tags'));
   assert.match(take(repo, 'intent approved', {owner: 'yes'}).output, /^commit: /);
 }));
+
+test('draft: several draft processes at once each leave their registration in .start.json', async () => {
+  const repo = mkdtempSync(join(tmpdir(), 'kit-test-'));   // not inRepo: that removes the folder when its function returns, before the processes end
+  try {
+    git(repo, 'init', '-q', '-b', 'main'); git(repo, 'config', 'user.name', 'Test'); git(repo, 'config', 'user.email', 'test@example.com');
+    writeFileSync(join(repo, 'README.md'), 'hello\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'first');
+    seed(repo, {items: {alpha: {}}});
+    assert.equal(kit(repo, 'start', 'planning', 'p1').status, 0);
+    const ids = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8'];
+    const codes = await Promise.all(ids.map(id => new Promise(done => { const c = spawn('node', [KIT, 'draft', 'p1', 'item', id], {cwd: repo, env: NOLAUNCH, stdio: 'ignore'}); c.on('close', done); })));
+    assert.deepEqual(codes, ids.map(() => 0));
+    const started = JSON.parse(read(join(intentDir(repo), '.start.json')));
+    assert.deepEqual(Object.keys(started.drafts).filter(f => f.startsWith('item.')).sort(), ids.map(id => `item.${id}.md`));
+    assert.deepEqual(readdirSync(intentDir(repo)).filter(f => f.startsWith('.start.')), ['.start.json']);
+  } finally { rmSync(repo, {recursive: true, force: true}); }
+});

@@ -182,18 +182,25 @@ export function usageOf(l, ref) {
   } catch { return null; }
 }
 
-// Archives the workspace ensureWorkspace would find for this folder and title. {archived, id, why}; never throws.
-export function archiveWorkspace(l, {repo, path, title}) {
+// Archives every workspace titled `title` whose folder is one of `paths` (a plan's workspaces: the primary checkout and the
+// change's worktree). {archived: [id], kept: [{id, why}]}; never throws. Nothing to archive is neither.
+export function archiveWorkspaces(l, {repo, paths, title}) {
+  const out = {archived: [], kept: []};
   try {
-    if (!l || l.kind !== 'paseo') return {archived: false, id: null, why: 'no workspace without Paseo'};
+    if (!l || l.kind !== 'paseo') return out;
     const projects = runJson(l, ['project', 'ls', '--json']);
-    if (!projects.ok) return {archived: false, id: null, why: projects.why};
-    if (!(Array.isArray(projects.json) ? projects.json : []).some(p => p?.path === repo)) return {archived: false, id: null, why: `no Paseo project for ${repo}`};
+    if (!projects.ok) { out.kept.push({id: null, why: projects.why}); return out; }
+    if (!(Array.isArray(projects.json) ? projects.json : []).some(p => p?.path === repo)) return out;
     const spaces = runJson(l, ['workspace', 'ls', '--json']);
-    if (!spaces.ok) return {archived: false, id: null, why: spaces.why};
-    const found = (Array.isArray(spaces.json) ? spaces.json : []).find(w => w?.cwd === path && w?.name === title), id = found ? idOf(found, ['workspaceId', 'id']) : null;
-    if (!id) return {archived: false, id: null, why: `no workspace "${title}" at ${path}`};
-    const r = run(l, ['workspace', 'archive', id]);
-    return r.ok ? {archived: true, id} : {archived: false, id, why: r.why};
-  } catch (e) { return {archived: false, id: null, why: firstLine(e?.message)}; }
+    if (!spaces.ok) { out.kept.push({id: null, why: spaces.why}); return out; }
+    for (const w of Array.isArray(spaces.json) ? spaces.json : []) {
+      const id = w?.name === title && paths.includes(w?.cwd) ? idOf(w, ['workspaceId', 'id']) : null;
+      if (!id) continue;
+      const r = run(l, ['workspace', 'archive', id]);
+      if (r.ok) out.archived.push(id); else out.kept.push({id, why: r.why});
+    }
+  } catch (e) { out.kept.push({id: null, why: firstLine(e?.message)}); }
+  return out;
 }
+// The lines of an archive: `removed` entries and `kept` entries, as the completion and the withdrawn route print them.
+export const archiveNotes = (r, title) => ({removed: r.archived.map(id => `workspace ${title} (${id}, archived)`), kept: r.kept.map(k => `workspace ${k.id ?? title} (${k.why})`)});

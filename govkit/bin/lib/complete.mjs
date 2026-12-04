@@ -14,7 +14,7 @@ import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, 
 import {parsePlan, scenariosOf, applyRequirements} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs} from './inputs.mjs';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
-import {archiveWorkspace} from './launch.mjs';
+import {archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
 import {followUpsOf} from './follow-up.mjs';
@@ -286,9 +286,8 @@ function finish(ctx, t, info) {
     const cl = cleanup({repo: primary, plan: t.name});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
     if (ctx.launcher) {
-      const w = archiveWorkspace(ctx.launcher, {repo: primary, path: wtPath, title: t.name});
-      if (w.archived) removed.push(`workspace ${t.name} (${w.id}, archived)`);
-      else if (w.id) kept.push(`workspace ${w.id} (${w.why})`);
+      const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name}), t.name);
+      removed.push(...w.removed); kept.push(...w.kept);
     }
     const drafts = join(wtPath, '.govkit', 'drafts', `plan-${t.name}`);
     if (existsSync(drafts)) { rmSync(drafts, {recursive: true, force: true}); removed.push(drafts); }

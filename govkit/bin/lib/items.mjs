@@ -10,7 +10,7 @@ import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
 import {checkItem, checkItems, placeholderIn} from './plan.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
-import {targetOf, stageOf, checkout, draftDir, readStart, pendingCommit, sha1, setHeader, collapse, shortOf, firstLine} from './target.mjs';
+import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, setHeader, collapse, shortOf, firstLine} from './target.mjs';
 import {didYouMean} from './suggest.mjs';
 
 // item.<id>.md and purpose.<capability>.md in a drafts folder.
@@ -39,8 +39,7 @@ export function draft(ctx, {name, kind, id}) {
     if (id in view.inProgress) throw refuse('item-not-open', 'stop', `the item ${id} is in progress in the plan ${view.inProgress[id]}; it is drafted there, or once that plan is withdrawn.`, NOTHING_WRITTEN);
   }
   writeFileSync(path, text);
-  started.drafts = {...(started.drafts ?? {}), [file]: {path, sha1: sha1(text), tip}};
-  writeFileSync(join(dir, '.start.json'), JSON.stringify(started, null, 2) + '\n');
+  updateStart(dir, cur => { const o = cur ?? started; return {...o, drafts: {...(o.drafts ?? {}), [file]: {path, sha1: sha1(text), tip}}}; });
   return {output: `draft: ${path}\n${current === null ? `from the template: a new ${kind === 'item' ? 'item' : 'capability purpose'}` : `from the record on ${RECORDS_BRANCH}: ${recordPath(kind, id)}`}\n`, path};
 }
 // The text a draft starts from: the record as it stands (an item's header made ready for a new route), else the template.

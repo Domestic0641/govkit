@@ -5,7 +5,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync} from 'n
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {resolveRole, launcherFor, ensureWorkspace, hasModel, startWorker, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -68,6 +68,14 @@ test('ensureWorkspace creates the project and the workspace when missing', () =>
   const c = calls();
   assert.deepEqual(c.find(a => a[0] === 'project' && a[1] === 'create'), ['project', 'create', '/new', '--json']);
   assert.deepEqual(c.find(a => a[0] === 'workspace' && a[1] === 'create'), ['workspace', 'create', '--isolation', 'local', '--path', '/r/wt', '--project', 'p9', '--title', 'change c', '--json']);
+});
+
+test('archiveWorkspaces archives each workspace of the title on the given folders, and keeps a failure with its reason', () => {
+  const spaces = [{workspaceId: 'w1', name: 'p', cwd: '/r'}, {workspaceId: 'w2', name: 'p', cwd: '/r/wt'}, {workspaceId: 'w3', name: 'q', cwd: '/r'}, {workspaceId: 'w4', name: 'p', cwd: '/x'}];
+  const {l, calls} = fakePaseo({'project ls': {out: PROJECTS}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}, 'workspace archive w2': {err: 'busy', code: 1}});
+  assert.deepEqual(archiveWorkspaces(l, {repo: '/r', paths: ['/r', '/r/wt'], title: 'p'}), {archived: ['w1'], kept: [{id: 'w2', why: 'busy'}]});
+  assert.deepEqual(calls().filter(c => c[1] === 'archive').map(c => c[2]), ['w1', 'w2']);
+  assert.deepEqual(archiveWorkspaces({kind: 'cli', cli: 'pi'}, {repo: '/r', paths: ['/r'], title: 'p'}), {archived: [], kept: []});
 });
 
 test('ensureWorkspace gives {id: null} when a command fails, and without Paseo', () => {

@@ -39,10 +39,13 @@ Another host is another form of this module, and nothing else changes.
 ## Workspaces
 
 Targets are plans now, so a workspace is one per plan (decision 2 above
-spoke of items and capabilities). `govkit start` at the intent stage makes
-sure the plan's workspace exists on the primary checkout, and `govkit open`
-makes it on the new worktree; the title is the plan's name. Neither fails
-when the workspace cannot be made: the output says so, and the work goes
+spoke of items and capabilities); the title is the plan's name. `govkit
+start` makes none. `govkit open` makes one on the new worktree, and `govkit
+hand` makes one on the folder its worker runs in (the primary checkout,
+for a worker handed before `open`). When the plan ends, by `accepted` or
+by the route `withdrawn`, every workspace titled with the plan's name on
+the primary checkout or on the worktree is archived. No workspace step
+fails a call: the output says what was not made or kept, and the work goes
 on.
 
 ## `govkit hand`
