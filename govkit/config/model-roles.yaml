@@ -1,9 +1,4 @@
-# The kit's model roles (framework.md, command model-roles; design D3). The lowest layer: the host file
-# ($XDG_CONFIG_HOME/osgk/model-roles.yaml or ~/.config/osgk/model-roles.yaml), the project's .osgk/model-roles.yaml and a
-# change's openspec/changes/<name>/model-roles.yaml (read at the tip of change/<name>) override it, in that order. Each
-# layer replaces a named tier whole. Only this file maps profiles and keys to roles: a `workflows` list in a higher layer
-# is ignored. The same file may set `session-adapter`; with no layer setting it the adapter is detected. v2 ignores v1's
-# launch approval key.
+# The kit's model roles (framework.md, command model-roles; design D3). Only this file maps profiles and keys to roles.
 version: 1
 roles:
   planner:

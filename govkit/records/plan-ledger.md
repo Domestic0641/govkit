@@ -30,8 +30,8 @@ applicable. Or "none open".
 ## Entry kind: plan-review
 
 ```
-<header, as `header.md`; the command writes the commit reviewed and each
-input supplied>
+<header, as `header.md`; `base` is the commit reviewed, written by the
+command>
 reviewer: <same context | independent> · <model>
 meaning-unchanged: <yes | no> (written by the command)
 
@@ -90,8 +90,8 @@ Lines in the form the findings rule gives, or "none".
 ## Entry kind: evidence
 
 ```
-<header, as `header.md`; the command writes the commit. One entry for each
-task. Several entries in one draft are separated by a line `---` with a
+<header, as `header.md`; `base` is the commit at the start, written by the
+command. One entry for each task. Several entries in one draft are separated by a line `---` with a
 blank line on each side>
 task: <the task's number in the plan>
 outcome: <done | partly done | blocked>
@@ -116,8 +116,9 @@ elsewhere is a follow-up line, not a finding.
 ## Entry kind: delivery-review
 
 ```
-<header, as `header.md`; the command writes the commits reviewed and every
-changed file with the task that names it, or "no task">
+<header, as `header.md`; `base` is the commit reviewed, written by the
+command. The start prints every changed file with the task that names it,
+or "no task">
 reviewer: <same context | independent> · <model>
 
 ## Tasks delivered

@@ -1,5 +1,4 @@
-# Estimated cost per million tokens, in US dollars (command measure). A host file ($XDG_CONFIG_HOME/osgk/prices.yaml or
-# ~/.config/osgk/prices.yaml) and the project's .osgk/prices.yaml replace a model's prices whole, in that order.
+# Estimated cost per million tokens, in US dollars (command measure).
 # Assumes 5-minute cache writes, global routing, no batch or fast-mode pricing.
 version: 1
 source: platform.claude.com/docs/en/about-claude/pricing

@@ -247,6 +247,7 @@ test('start planning lists every open follow-up, whatever its target, and not th
   assert.match(block, new RegExp(`- ${other} · for other · Open for other`));
   assert.match(block, new RegExp(`- ${forNew} · for new capability · Make a capability`));
   assert.doesNotMatch(block, new RegExp(offeredMine));
+  assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped\n/);
 }));
 
 // ---- completion: the follow-ups a change raised
@@ -264,6 +265,7 @@ test('start completion lists the follow-ups this plan raised, not another plan\'
   const block = out.slice(out.indexOf('## Follow-ups this change raised'), out.indexOf('## What a yes sets going'));
   assert.match(block, new RegExp(`- ${mine} · offered · for notes · Raised by p1`));
   assert.doesNotMatch(block, new RegExp(other));
+  assert.match(block, /\nFollow-ups this change raised: 1 offered, 0 open, 0 taken, 0 dropped\n/);
 }));
 
 test('accepted refuses while a follow-up this change raised is offered, and nothing moves', () => inRepo(repo => {

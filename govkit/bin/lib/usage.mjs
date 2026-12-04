@@ -62,7 +62,7 @@ export function costLine(cost, prices, {budget, today} = {}) {
   const t = cost?.tokens ?? {input: 0, output: 0, cached: 0};
   if (!cost || (t.input + t.output + t.cached === 0 && !cost.unpriced?.length)) return 'cost so far: not recorded' + (budget ? ` · budget: ${budget}` : '');
   const usd = cost.usd === null ? 'unknown' : `about $${cost.usd.toFixed(2)}`;
-  let line = `cost so far: ${usd} at list prices (${n(t.input)} tokens in, ${n(t.output)} out, ${n(t.cached)} cached)`;
+  let line = `cost so far: ${usd} at list prices (${n(t.input)} tokens in, ${n(t.output)} out, ${n(t.cached)} cached; cache-write tokens are not reported by the launcher and are not counted)`;
   if (budget) line += ` · budget: ${budget}`;
   if (cost.unpriced?.length) line += ` · no price for ${cost.unpriced.join(', ')}`;
   const now = today ?? new Date().toISOString().slice(0, 10);

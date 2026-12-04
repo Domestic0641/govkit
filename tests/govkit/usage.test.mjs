@@ -40,8 +40,8 @@ test('costOf: two models, cached tokens at the cache-read price, a model with no
 test('costLine: each clause, and no usage', () => {
   const c = costOf([{model: 'a', input: 1000, output: 200, cached: 3000}, {model: 'q', input: 1, output: 0, cached: 0}], PRICES);
   assert.equal(costLine(c, PRICES, {budget: 'one hour', today: '2027-02-15'}),
-    'cost so far: about $0.01 at list prices (1,001 tokens in, 200 out, 3,000 cached) · budget: one hour · no price for q · the price table is dated 2026-11-30, older than 60 days');
-  assert.equal(costLine(costOf([{model: 'a', input: 1e6, output: 0, cached: 0}], PRICES), PRICES, {today: '2026-12-04'}), 'cost so far: about $2.00 at list prices (1,000,000 tokens in, 0 out, 0 cached)');
+    'cost so far: about $0.01 at list prices (1,001 tokens in, 200 out, 3,000 cached; cache-write tokens are not reported by the launcher and are not counted) · budget: one hour · no price for q · the price table is dated 2026-11-30, older than 60 days');
+  assert.equal(costLine(costOf([{model: 'a', input: 1e6, output: 0, cached: 0}], PRICES), PRICES, {today: '2026-12-04'}), 'cost so far: about $2.00 at list prices (1,000,000 tokens in, 0 out, 0 cached; cache-write tokens are not reported by the launcher and are not counted)');
   assert.equal(costLine(costOf([], PRICES), PRICES, {today: '2026-12-04'}), 'cost so far: not recorded');
 });
 
@@ -140,7 +140,7 @@ test('a taken hand adds Govkit-Worker-Usage to the route', () => {
   writeFileSync(join(dir, 'research.question.md'), q);
   const h = hand(c, {name: 'p1', unit: 'research'});
   const packet = readFileSync(join(repo, '.govkit', 'hand', h.id, 'packet.md'), 'utf8');
-  const skeleton = /## Result to fill\n\n(`{4,})markdown\n([\s\S]*?)\n\1\n/.exec(packet)[2] + '\n';
+  const skeleton = /## Result to fill\n\n[^\n]*\n\n(`{4,})markdown\n([\s\S]*?)\n\1\n/.exec(packet)[2] + '\n';
   writeFileSync(join(repo, '.govkit', 'hand', h.id, 'result.md'), fillText(skeleton, {outcome: 'answered'}));
   assert.equal(handWait(c, {id: h.id}).state, 'returned');
   assert.deepEqual(JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')).hands, [h.id]);
@@ -149,6 +149,18 @@ test('a taken hand adds Govkit-Worker-Usage to the route', () => {
   const body = lastBody(repo, 'records');
   assert.match(body, /\nGovkit-Worker-Usage: model=claude-bridge\/claude-sonnet-5-5;in=50;out=5;cached=500\n/);
   assert.match(body, /\nGovkit-Usage: model=claude-bridge\/claude-opus-5-5;in=0;out=0;cached=0\n/);
+});
+
+test('a failed hand keeps its usage, and the route writes Govkit-Worker-Usage', () => {
+  const repo = newRepo(), {l} = fake(), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  seed(repo);
+  const c = ctx(repo, {launcher: l, env}), dir = draftIntent(c, repo);
+  writeFileSync(join(dir, 'research.question.md'), fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'})));
+  const h = hand(c, {name: 'p1', unit: 'research'});
+  assert.equal(handWait(c, {id: h.id}).state, 'failed');
+  assert.deepEqual(JSON.parse(readFileSync(join(repo, '.govkit', 'hand', h.id, 'hand.json'), 'utf8')).usage, {model: 'claude-bridge/claude-sonnet-5-5', input: 50, output: 5, cached: 500});
+  route(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'});
+  assert.match(lastBody(repo, 'records'), /\nGovkit-Worker-Usage: model=claude-bridge\/claude-sonnet-5-5;in=50;out=5;cached=500\n/);
 });
 
 test('usageLine: a model name with spaces, semicolons or other characters still parses back', () => {

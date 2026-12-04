@@ -9,7 +9,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
 import {parsePlan, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
-import {followUpsOf} from './follow-up.mjs';
+import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));
@@ -301,6 +301,17 @@ function findingsBlock(repo, t, L) {
   L.push(...(found.length ? found : ['none']), '');
 }
 
+// The lines of `## Changed files`: each file that differs between the change branch's merge base with the default branch and HEAD,
+// leaving out plans/<name>/, with the numbers of the tasks whose text in the plan names it (its full path or its base name).
+export function changedFilesLines(repo, name, text) {
+  const base = git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true})?.trim();
+  if (!base) return ['unknown (HEAD has no merge base with the default branch)'];
+  const files = (git(repo, ['diff', '--name-only', base, 'HEAD'], {soft: true}) ?? '').split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
+  const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, text: [t.title, t.realizes, t.do, t.proof, t.where].join('\n')}));
+  const names = (path, t) => [path, path.split('/').at(-1)].some(x => new RegExp(`(?<![\\w./-])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(t));
+  return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
+}
+
 // The inputs of `start`. `o`: {stage: 'intent' | 'open', dir: the drafts folder, items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
   const {repo, kitRoot} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
@@ -312,7 +323,8 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
     L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');
     L.push('## Open follow-ups', '');
-    const open = followUpsOf(repo).filter(f => f.status === 'open');
+    const all = followUpsOf(repo), open = all.filter(f => f.status === 'open');
+    L.push(`Follow-ups: ${countsLine(all)}`, '');
     for (const f of open) L.push(`- ${f.id} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
     if (!open.length) L.push('none');
     L.push('');
@@ -342,6 +354,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   const text = planText(repo, t.name);
   L.push('## The plan as it stands', '', ...(text === null ? ['not written yet'] : fence(text)), '');
   itemsOfPlanBlock(repo, ids, L);
+  if (action === 'delivery-review') { const l = changedFilesLines(repo, t.name, text); L.push('## Changed files', '', ...(l.length ? l : ['none']), ''); }
   L.push('## Requirements now', '');
   const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];
   for (const c of caps) {

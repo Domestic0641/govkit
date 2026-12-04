@@ -17,7 +17,7 @@ import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './i
 import {archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
-import {followUpsOf} from './follow-up.mjs';
+import {followUpsOf, countsLine} from './follow-up.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
@@ -117,6 +117,7 @@ export function completionBlocks(ctx, t) {
   const wt = worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`);
   L.push('', '## Follow-ups this change raised', '');
   const raised = followUpsOf(repo).filter(f => f.seenIn === t.name);
+  if (raised.length) L.push(`Follow-ups this change raised: ${countsLine(raised)}`, '');
   for (const f of raised) L.push(`- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`);
   if (!raised.length) L.push('none');
   L.push('', '## What a yes sets going', '', `- merge ${CHANGE_PREFIX}${t.name} into ${def}, with the requirement changes above and the completion entry`, `- check: ${check}`,

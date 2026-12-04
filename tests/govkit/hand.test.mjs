@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {Refusal, start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
@@ -175,13 +176,20 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id});
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
   delivered(wt);
-  start(ctx(wt), {action: 'delivery-review', ...P});
+  const sd = start(ctx(wt), {action: 'delivery-review', ...P}).output;
+  assert.match(sd, /## Changed files\n\n- alpha\.txt · no task\n\n/);
+  assert.ok(!/plans\/p1/.test(sd.slice(sd.indexOf('## Changed files'), sd.indexOf('## Requirements now'))));
   const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), q = packetOf(wt, d.id);
   assert.deepEqual(templates(q), ['plan-ledger › delivery-review']);
   assert.ok(q.includes('### Item: alpha') && q.includes('### Requirements now: notes'));
   assert.ok(q.includes('### Evidence entry') && q.includes('EVIDENCE-MARK') && q.includes('### Range') && /[0-9a-f]+\.\.[0-9a-f]+/.test(q) && q.includes('alpha.txt'));
   assert.equal(handJson(wt, d.id).role, 'planner');
   assert.ok(q.includes('# Standards'));
+  assert.match(q, /### Changed files\n\n- alpha\.txt · no task\n/);
+  // A task whose text names the file, by its base name or its path, is listed with its number.
+  const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
+  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('the tests pass', 'the tests pass for alpha.txt')), ['- alpha.txt · task 1']);
+  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('the tests pass', 'see xalpha.txt')), ['- alpha.txt · no task']);
 }));
 
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;

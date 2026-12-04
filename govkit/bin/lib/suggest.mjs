@@ -23,10 +23,3 @@ export function didYouMean(word, known) {
   const n = nearest(word, Array.isArray(known) ? known : optionsIn(known));
   return n ? ` (did you mean ${n}?)` : '';
 }
-
-// The exact call to run instead, with the dropped options removed. `flags` in the order given; a `true` value is a
-// switch. A value is quoted for the shell when it holds anything but plain characters.
-const q = v => /^[A-Za-z0-9_./:@,+=-]+$/.test(v) ? v : `'${String(v).replace(/'/g, `'\\''`)}'`;
-export function exactCall(prefix, flags, drop = [], positional = []) {
-  return [prefix, ...positional.map(q), ...Object.entries(flags).filter(([k]) => !drop.includes(k)).flatMap(([k, v]) => v === true ? [`--${k}`] : [`--${k}`, q(v)])].join(' ');
-}

@@ -40,10 +40,8 @@ export function followUpsOf(repo) {
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
-// The open follow-ups whose target is one of `targets`.
-export function openFollowUps(repo, targets) {
-  return followUpsOf(repo).filter(f => f.status === 'open' && targets.includes(f.for));
-}
+// One line of counts by status, computed from the follow-ups given: `2 offered, 5 open, 1 taken, 0 dropped`.
+export const countsLine = list => STATUSES.map(s => `${list.filter(f => f.status === s).length} ${s}`).join(', ');
 
 // Whether the item has a file on the records branch (a delivered or dropped item's file stays).
 const itemExists = (repo, item) => NAME.test(item) && readRecord(repo, itemFile(item)) !== null;

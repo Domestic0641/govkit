@@ -10,7 +10,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines} from './inputs.mjs';
+import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
@@ -122,6 +122,8 @@ function reviewInputs(repo, t, unit) {
     for (const e of evidence) inputs.push({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')});
     if (!evidence.length) inputs.push({heading: 'Evidence', body: 'none'});
     const from = reviewedPlan(repo, t)?.commit, range = from ? `${git(repo, ['rev-parse', '--short', from]).trim()}..${git(repo, ['rev-parse', '--short', 'HEAD']).trim()}` : null;
+    const files = changedFilesLines(repo, t.name, text);
+    inputs.push({heading: 'Changed files', body: files.length ? files.join('\n') : 'none'});
     inputs.push({heading: 'Range', body: range ?? 'none (no review of this plan has passed)'});
     inputs.push({heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
   }
@@ -249,22 +251,28 @@ export function handWait(ctx, {id, timeout = 540}) {
     sleep(Math.min(pollMs, until - Date.now()));
   }
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
-  const why = resultProblem(h, text);
-  if (why) {
-    const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
-    writeJson(file, {...h, state: 'failed', why, workerState: s.state, cost: s.cost, ended: new Date().toISOString()});
-    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)'].join('\n') + '\n', state: 'failed'};
-  }
-  // Take the result into the calling action's drafts.
+  // What the worker used, kept whether or not its result is taken, for the route's Govkit-Worker-Usage trailer (docs/completion.md, "Cost").
+  const usage = h.ref ? usageOf(l, h.ref) : null, kept = usage ? {usage} : {};
   const t = targetOf(h.plan, NOTHING_WRITTEN);
   // The drafts of the action that handed it: in the worktree once the change is open (research handed at the intent stage is
   // taken there when the change was opened meanwhile), else in the primary checkout.
   const top = stageOf(repo, t) === 'open' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
-  if (!started || started.action !== h.action || started.target !== h.target)
+  const live = started && started.action === h.action && started.target === h.target;
+  const noteHand = () => updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(id) ? now : {...now, hands: [...(now.hands ?? []), id]}; });
+  const why = resultProblem(h, text);
+  if (why) {
+    const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
+    writeJson(file, {...h, state: 'failed', why, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
+    if (live && usage) noteHand();
+    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)'].join('\n') + '\n', state: 'failed'};
+  }
+  // Take the result into the calling action's drafts.
+  if (!live)
     throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then run govkit hand wait ${id}.`, NOTHING_WRITTEN);
   if (REVIEWS.includes(h.unit) && h.head !== headOf(repo)) {
     const moved = "the plan's branch moved since the review was handed; hand it again";
-    writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ended: new Date().toISOString()});
+    writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
+    if (usage) noteHand();
     return {output: `${id}: failed: ${moved}\n`, state: 'failed'};
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
@@ -284,10 +292,8 @@ export function handWait(ctx, {id, timeout = 540}) {
     if (!untouched && entries.every(e => have.includes(e.raw.trim()))) written = cur;
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
   }
-  // What the worker used, for the route's Govkit-Worker-Usage trailer (docs/completion.md, "Cost").
-  const usage = h.ref ? usageOf(l, h.ref) : null;
-  updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(id) ? now : {...now, hands: [...(now.hands ?? []), id]}; });
-  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...(usage ? {usage} : {}), ended: new Date().toISOString()});
+  noteHand();
+  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()});
   return {output: [`${id}: returned`, `taken into: ${draftPath}`, ...(s.cost != null ? [`cost: ${s.cost}`] : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }

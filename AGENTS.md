@@ -193,15 +193,18 @@ own for an action.
   judgments and proofs. `records/README.md` says which are artifacts and
   which are ledgers.
 - `govkit/rules/`: rules shared by several actions.
-- `govkit/standards/`: criteria for one kind of work (tests,
-  documents, live checks), given when a plan's section for it is filled.
+- `govkit/standards/`: criteria for one kind of work. The command gives
+  `testing` when the plan's Tests section is not "none" and
+  `documentation` when its Documentation section is not "none". The other
+  standards are read by whoever the cards name.
 - `govkit/preamble/`: text every card shares (the default routes).
 - `govkit/bin/`: the kit's commands. `node govkit/bin/check-cards.mjs`
   loads the files and runs the schema checks; its tests are in
   `tests/govkit/` (`node --test tests/govkit/*.test.mjs`).
   `node govkit/bin/render.mjs <action>` prints a card as an agent
-  will see it. `node govkit/bin/govkit.mjs help` shows the action
-  command (`next`, `start`, `open`, `hand`, `status`, `route`).
+  will see it. `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
+  `route`, `draft`, `open`, `items`, `item show` and `item drop`, `hand` and
+  `hand wait`, `follow-up`, `status`, `help`.
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
 - `govkit/audit/`: the inventories of the old kit and the
@@ -211,7 +214,9 @@ own for an action.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and
   `legacy/bin/` its commands.
 - `bin/govkit`: runs the kit as committed on `main` (see above).
-  `govkit.yaml`: the check that completion runs before it merges.
+  `govkit.yaml`: the publication policy and the check that completion runs
+  before it merges (the framework, plan, records, render, git-store, launch,
+  usage, integrate and check-route tests).
 - `docs/`, `tests/`, `scripts/`, `.agents/skills/`, `.github/`: carried over
   from the old repository and not yet sorted. Many refer to paths that no
   longer exist here.
