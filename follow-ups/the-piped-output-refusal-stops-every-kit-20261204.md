@@ -10,8 +10,8 @@ base: f94391a84
 summary: The piped-output refusal stops every kit command under plain Claude Code, and the owner wants it gone.
 for: new capability
 seen-in: direct work
-status: open
-note: open: Yes to both
+status: dropped
+note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit 2b2b56092)
 
 ## Why it matters
 The kit cannot be used outside pi and Antigravity, and each refusal is a wasted call.
