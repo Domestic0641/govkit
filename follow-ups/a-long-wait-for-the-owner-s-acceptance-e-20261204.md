@@ -10,8 +10,8 @@ base: f94391a84
 summary: A long wait for the owner's acceptance expires the cache and re-bills the whole planning context.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 About a quarter of the trial's cost was one request after an 87-minute wait.
