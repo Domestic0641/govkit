@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseLedger, serializeLedger, newEntry, validateEntry, appendEntry, appendOnly, listEntries, entryDef, HEADER_KEYS, REQUIRED} from '../../govkit/bin/lib/records.mjs';
-import {capabilityLedger, planFile, recordOf, followUpFile} from '../../govkit/bin/lib/paths.mjs';
+import {purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir, recordOf, followUpFile, GOVERNANCE_LEDGER, RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
-const HEADER = {action: 'purpose', route: 'next', date: '2026-12-03', session: 's1', authority: 'none needed', base: 'abc1234', summary: 'one line'};
+const HEADER = {action: 'planning', route: 'next', date: '2026-12-03', session: 's1', authority: 'none needed', base: 'abc1234', summary: 'one line'};
 
 // A draft with every required value and every section filled.
 function filled(record, kind, extra = {}) {
@@ -42,14 +42,24 @@ test('appendEntry numbers 1 then 2 and leaves earlier bytes alone', () => {
 });
 
 test('a new entry reports what is unfilled; a filled one reports nothing', () => {
-  const draft = parsed(newEntry(kit, 'research', 'question', {action: 'purpose'}));
+  const draft = parsed(newEntry(kit, 'research', 'question', {action: 'planning'}));
   const msgs = validateEntry(kit, draft);
   for (const k of ['route', 'date', 'session', 'authority', 'base', 'summary']) assert.ok(msgs.some(m => m.includes(`"${k}"`)), k);
   assert.ok(!msgs.some(m => m.includes('"entry"')), 'a draft number is allowed');
   for (const h of entryDef(kit, 'research', 'question').sections) assert.ok(msgs.some(m => m.includes(h)), h);
-  assert.deepEqual(validateEntry(kit, parsed(filled('research', 'question', {status: 'open'}))), []);
-  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p', capability: 'c'}))), []);
+  assert.deepEqual(validateEntry(kit, parsed(filled('research', 'question', {status: 'open', concerns: 'notes'}))), []);
+  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p'}))), []);
   assert.deepEqual(REQUIRED.filter(k => !HEADER_KEYS.includes(k)), []);
+  assert.ok(!HEADER_KEYS.includes('capability') && !REQUIRED.includes('capability'), 'the header has no capability line');
+});
+
+test('an item entry: its header and status are checked; its body is left to checkItem', () => {
+  const item = newEntry(kit, 'items', 'item', {...HEADER, summary: '', status: 'wanted'});
+  assert.ok(validateEntry(kit, parsed(item)).some(m => /"summary"/.test(m)), 'an empty summary is reported');
+  const body = '\n## Outcome\nx\n\n## Capability: notes\n\n### add · A\nB.\n\n- When a, then b.\n';
+  const ok = item.slice(0, item.indexOf('\n\n')).replace(/^summary:$/m, 'summary: one line') + '\n' + body;
+  assert.deepEqual(validateEntry(kit, parsed(ok)), [], 'sections that vary are not compared with the template');
+  assert.ok(validateEntry(kit, parsed(ok.replace('status: wanted', 'status: maybe'))).some(m => /"status"/.test(m)));
 });
 
 test('an unknown kind, a wrong heading order, a bad enum value and a placeholder are each reported', () => {
@@ -87,13 +97,20 @@ test('listEntries gives the summaries', () => {
 });
 
 test('paths name branches and folders, and refuse bad names', () => {
-  assert.equal(capabilityLedger('a-1'), 'capabilities/a-1/ledger.md');
+  assert.equal(purposeFile('a-1'), 'capabilities/a-1/purpose.md');
+  assert.equal(itemFile('alpha'), 'items/alpha.md');
+  assert.equal(requirementsFile('a-1'), 'capabilities/a-1.md');
   assert.equal(planFile('p'), 'plans/p/plan.md');
-  assert.deepEqual(recordOf('capabilities/a/research.md'), {record: 'research', capability: 'a'});
+  assert.equal(planLedger('p'), 'plans/p/ledger.md');
+  assert.equal(draftsDir('p'), '.govkit/drafts/plan-p');
+  assert.deepEqual([GOVERNANCE_LEDGER, RESEARCH_FILE], ['ledger.md', 'research.md']);
+  assert.equal(recordOf(GOVERNANCE_LEDGER)?.record, 'governance-ledger');
+  assert.equal(recordOf(RESEARCH_FILE)?.record, 'research');
   assert.deepEqual(recordOf('plans/p/ledger.md'), {record: 'plan-ledger', plan: 'p'});
   assert.deepEqual(recordOf(followUpFile('f1')), {record: 'follow-ups'});
-  assert.equal(recordOf('capabilities/a/capability.md'), null);
-  assert.throws(() => capabilityLedger('Bad Name'));
+  assert.equal(recordOf('items/alpha.md'), null, 'an item is an artifact, not a ledger');
+  assert.equal(recordOf('capabilities/a/purpose.md'), null, 'a purpose is an artifact, not a ledger');
+  assert.throws(() => itemFile('Bad Name'));
   assert.throws(() => planFile('../x'));
 });
 
@@ -106,9 +123,9 @@ test('appendOnly reports a changed title block and a change of trailing spaces',
 });
 
 test('validateEntry reports empty template keys and placeholders inside values, but not an empty note', () => {
-  const ev = filled('plan-ledger', 'evidence', {plan: 'p', capability: 'c'}).replace(/^outcome:.*$/m, 'outcome:');
+  const ev = filled('plan-ledger', 'evidence', {plan: 'p'}).replace(/^outcome:.*$/m, 'outcome:');
   assert.ok(validateEntry(kit, parsed(ev)).some(m => /"outcome"/.test(m)));
-  const pr = filled('plan-ledger', 'plan-review', {plan: 'p', capability: 'c'}).replace(/^meaning-unchanged:.*$/m, 'meaning-unchanged: <yes | no> (written by the command)');
+  const pr = filled('plan-ledger', 'plan-review', {plan: 'p'}).replace(/^meaning-unchanged:.*$/m, 'meaning-unchanged: <yes | no> (written by the command)');
   assert.ok(validateEntry(kit, parsed(pr)).some(m => /meaning-unchanged/.test(m)));
   const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered'}).replace(/^note:.*$/m, 'note:');
   assert.deepEqual(validateEntry(kit, parsed(f)), []);

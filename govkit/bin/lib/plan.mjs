@@ -425,7 +425,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   if (present.has('Research relied on')) {
     const r = p.research ?? {none: false, cited: []};
     if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
-    for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the capability's research (it holds ${researchCount})`);
+    for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
   }
   for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]]) {
     if (!s || !s.filled) out.push(`${label}: not filled (the section holds no bullet)`);

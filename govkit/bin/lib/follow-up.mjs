@@ -5,10 +5,10 @@
 import {parseLedger, newEntry, entryDef, validateEntry} from './records.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {git, ConflictError} from './git-store.mjs';
-import {NAME, CHANGE_PREFIX, capabilityFile, followUpFile} from './paths.mjs';
-import {parseCapability} from './plan.mjs';
-import {refuse, branchOf, setHeader, NOTHING_WRITTEN, NOTHING_COMMITTED} from './action.mjs';
-import {today, sessionOf, defaultOrHead, deliveredIds} from './inputs.mjs';
+import {NAME, CHANGE_PREFIX, purposeFile, itemFile, followUpFile} from './paths.mjs';
+import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
+import {branchOf, setHeader} from './target.mjs';
+import {today, sessionOf} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 
 export const TARGET_NEW = 'new capability';
@@ -45,11 +45,10 @@ export function openFollowUps(repo, targets) {
   return followUpsOf(repo).filter(f => f.status === 'open' && targets.includes(f.for));
 }
 
-// Whether a wanted item is on a capability's record, or delivered by an accepted plan (on the default branch).
+// Whether the item has a file on the records branch (a delivered item's file stays).
+// REBUILD: the spec's `set … taken --item <id>` needs only items/<id>.md; `capability` is no longer used here.
 function heldBy(repo, capability, item) {
-  const rec = readRecord(repo, capabilityFile(capability));
-  const wanted = rec === null ? [] : parseCapability(rec).wanted.map(i => i.id);
-  return wanted.includes(item) || deliveredIds(repo, defaultOrHead(repo), capability).includes(item);
+  return NAME.test(item) && readRecord(repo, itemFile(item)) !== null;
 }
 
 // The file's text for a new follow-up: the header that newEntry writes, then the template's sections with the given words.
@@ -65,7 +64,7 @@ export function add(ctx, opts = {}) {
   const {repo, kitRoot, env} = ctx;
   const target = targetOf(opts.for);
   if (!target) throw refuse('no-capability', 'retry-safe', '--for is required: a capability name, or new.', NOTHING_WRITTEN);
-  if (target !== TARGET_NEW && (!NAME.test(target) || readRecord(repo, capabilityFile(target)) === null))
+  if (target !== TARGET_NEW && (!NAME.test(target) || readRecord(repo, purposeFile(target)) === null))
     throw refuse('no-capability', 'retry-safe', `there is no capability record for ${target} on the records branch; use the name of a capability that has one, or --for new when the work is for a capability that does not exist yet.`, NOTHING_WRITTEN);
   const summary = text(opts.summary);
   if (summary === '' || /\n/.test(summary)) throw refuse('bad-summary', 'retry-safe', '--summary is required, and it is one line.', NOTHING_WRITTEN);
@@ -80,7 +79,7 @@ export function add(ctx, opts = {}) {
   if (slug === '') throw refuse('bad-summary', 'retry-safe', '--summary needs a letter or a digit to name the follow-up by.', NOTHING_WRITTEN);
   const stem = `${slug}-${today().replace(/-/g, '')}`, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const bodies = {why, seen, quote: owner ? `"${owner}"` : 'none yet', approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'};
-  const header = {...(target === TARGET_NEW ? {} : {capability: target}), action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
+  const header = {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
     authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, status, note: ''};
   const problems = validateEntry(kitRoot, parseLedger(entryText(kitRoot, header, bodies)).entries[0]);
   if (problems.length) throw refuse('draft-invalid', 'retry-safe', `${problems[0]}.`, NOTHING_WRITTEN);
@@ -113,6 +112,7 @@ export function set(ctx, opts = {}) {
   } else {
     if (!item) throw refuse('needs-item', 'retry-safe', '--item <id> is required for taken: the wanted item that took the follow-up.', NOTHING_WRITTEN);
     let cap;
+    // REBUILD: the spec drops --for for a follow-up whose target is a new capability (its note is then `taken: <id>`).
     if (target === TARGET_NEW) {
       if (!forCap) throw refuse('needs-for', 'retry-safe', '--for <capability> is required: the capability that took a follow-up for a new capability.', NOTHING_WRITTEN);
       if (!NAME.test(forCap)) throw refuse('bad-name', 'retry-safe', `"${forCap}" is not a valid capability name.`, NOTHING_WRITTEN);
@@ -122,9 +122,8 @@ export function set(ctx, opts = {}) {
       cap = target; note = `taken: ${item}`;
     }
     if (!heldBy(repo, cap, item)) {
-      const rec = readRecord(repo, capabilityFile(cap));
-      const wanted = rec === null ? [] : parseCapability(rec).wanted.map(i => i.id).filter(Boolean);
-      throw refuse('no-such-item', 'retry-safe', `${cap} has no wanted item "${item}" on the records branch, and no accepted plan delivered it; its wanted items are ${wanted.join(', ') || 'none'}${didYouMean(item, wanted)}.`, NOTHING_WRITTEN);
+      const ids = listRecords(repo, 'items').map(p => p.replace(/^items\//, '').replace(/\.md$/, ''));
+      throw refuse('no-such-item', 'retry-safe', `there is no item "${item}" on the records branch; the items are ${ids.join(', ') || 'none'}${didYouMean(item, ids)}.`, NOTHING_WRITTEN);
     }
   }
   const content = setHeader(setHeader(raw, 'status', status), 'note', note);

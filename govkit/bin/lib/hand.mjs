@@ -8,7 +8,7 @@ import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
-import {HAND, NAME, capabilityFile, researchFile, planFile, planLedger} from './paths.mjs';
+import {HAND, NAME, RESEARCH_FILE, itemFile, planFile, planLedger} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
@@ -16,7 +16,7 @@ import {planCostLine} from './complete.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
-const UNITS = {research: ['purpose', 'planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
+const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
 const TEMPLATE = {research: {id: 'research', entry: 'report'}, tasks: {id: 'plan-ledger', entry: 'evidence'},
   'plan-review': {id: 'plan-ledger', entry: 'plan-review'}, 'delivery-review': {id: 'plan-ledger', entry: 'delivery-review'}};
 const WORKFLOW = {research: 'worker', tasks: 'worker', 'plan-review': 'stage-1-plan-review', 'delivery-review': 'stage-1-change-review'};
@@ -95,11 +95,11 @@ function tasksInputs(repo, t, tasks) {
 function reviewInputs(repo, t, unit) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
-  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), cap = readRecord(repo, capabilityFile(t.capability)) ?? '';
-  const inputs = [{heading: 'Purpose', body: fence(part(cap, /^## Purpose\s*$/, /^## /) ?? 'none').join('\n')}];
-  const item = blocksOf(cap, 'Wanted').find(b => new RegExp(`^- \\*\\*Id:\\*\\*\\s*\`?${plan.item}\`?\\s*$`, 'm').test(b.text));
-  inputs.push({heading: `Wanted item: ${plan.item || 'none'}`, body: item ? fence(item.text).join('\n') : 'not found in the capability record'});
-  let research = []; try { research = parseLedger(readRecord(repo, researchFile(t.capability)) ?? '').entries; } catch { /* listed as missing */ }
+  // REBUILD: hand-over (out of this rebuild's scope): the review packet's inputs; for now the plan's items as their files.
+  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [];
+  for (const id of plan.items) { const it = readRecord(repo, itemFile(id)); inputs.push({heading: `Item: ${id}`, body: it ? fence(it).join('\n') : 'not found on the records branch'}); }
+  if (!plan.items.length) inputs.push({heading: 'Items', body: 'none'});
+  let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
   for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
   inputs.push({heading: 'The plan', body: fence(text).join('\n')});
   if (unit === 'delivery-review') {
@@ -115,12 +115,13 @@ function reviewInputs(repo, t, unit) {
 }
 
 // ---- hand
-export function hand(ctx, {capability, plan, unit, questions, tasks}) {
+// REBUILD: hand-over (out of this rebuild's scope): edited only to load with plan-only targets (a plan at either stage).
+export function hand(ctx, {name, unit, questions, tasks}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
-  const t = targetOf({capability, plan}, doc);
+  const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
-  const dir = draftDir(repo, t), started = readStart(dir), on = `${t.capability}${t.kind === 'plan' ? ` --plan ${t.name}` : ''}`;
+  const dir = draftDir(repo, t), started = readStart(dir), on = t.name;
   if (!started || started.target !== t.label) throw refuse('not-started', 'retry-safe', `no action was started for ${t.label}; a unit is handed from inside a started action (govkit start <action> ${on}).`, NOTHING_WRITTEN);
   const action = started.action;
   if (!UNITS[unit].includes(action)) {
@@ -139,19 +140,19 @@ export function hand(ctx, {capability, plan, unit, questions, tasks}) {
     if (existsSync(join(d, 'result.md'))) throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} has ended; its result is waiting: run govkit hand wait ${h.id} first.`, NOTHING_WRITTEN);
     stale.push({d, h, s});
   }
-  if (t.kind === 'plan' && ['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
     : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit);
   const role = resolveRole(kitRoot, WORKFLOW[unit]);
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`});
-  const standards = t.kind === 'plan' && ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
+  const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   let id = `${unit}-${stamp()}`, folder = join(repo, HAND, id);
   for (let k = 2; existsSync(folder); k++) { id = `${unit}-${stamp()}-${k}`; folder = join(repo, HAND, id); }
   const packetPath = join(folder, 'packet.md'), resultPath = join(folder, 'result.md'), head = headOf(repo);
   const base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const header = {capability: t.capability, ...(t.kind === 'plan' ? {plan: t.name} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
+  const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
     .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
@@ -160,8 +161,7 @@ export function hand(ctx, {capability, plan, unit, questions, tasks}) {
   // A worker gets the full text of the rules its unit uses; the research rule is long and only research needs it whole.
   const card = renderCard(doc, 'worker', kitRoot, {only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
   const packet = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n'));
-  const item = t.kind === 'plan' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').item || started.item || t.name) : null;
-  const wsTitle = t.kind === 'plan' ? `${t.capability} · ${item}` : t.capability;
+  const wsTitle = t.name;
   const title = `worker · ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''} · ${t.name}`;
   ensureExcluded(repo);
   mkdirSync(folder, {recursive: true});
@@ -171,11 +171,11 @@ export function hand(ctx, {capability, plan, unit, questions, tasks}) {
   try {
     ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
     ref = startWorker(l, {workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
-      labels: {'govkit-capability': t.capability, 'govkit-plan': t.kind === 'plan' ? t.name : 'none', 'govkit-unit': unit, 'govkit-hand': id},
+      labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
       prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. When you are done, write the result file it names and reply with one line.`, logFile}).ref;
   } catch (e) {
     if (e?.uncertain) {
-      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, capability: t.capability, plan: t.kind === 'plan' ? t.name : null, numbers: got.numbers, head,
+      writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
         role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, workspace: ws.id ?? null,
         state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
@@ -183,7 +183,7 @@ export function hand(ctx, {capability, plan, unit, questions, tasks}) {
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
-  const record = {id, unit, action, target: t.label, capability: t.capability, plan: t.kind === 'plan' ? t.name : null, numbers: got.numbers, head,
+  const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
     role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile};
   writeJson(join(folder, 'hand.json'), record);
@@ -200,7 +200,7 @@ function resultProblem(h, text) {
   if (ledger.title !== '') return 'the result holds text before its first entry';
   const tpl = TEMPLATE[h.unit], want = h.unit === 'tasks' ? h.numbers.length : 1;
   if (ledger.entries.length !== want) return `the result holds ${ledger.entries.length} entries; ${want} ${want === 1 ? 'was' : 'were'} asked for`;
-  const fields = {kind: tpl.entry, record: tpl.id, capability: h.capability, plan: h.plan ?? '', action: h.action};
+  const fields = {kind: tpl.entry, record: tpl.id, ...(tpl.id === 'plan-ledger' ? {plan: h.plan ?? ''} : {}), action: h.action};
   for (const e of ledger.entries) {
     for (const [k, v] of Object.entries(fields)) if (hv(e, k) !== v) return `entry ${e.number ?? '?'}: its "${k}" is "${hv(e, k)}", not "${v}"`;
     if (!hv(e, 'summary')) return `entry ${e.number ?? '?'}: its summary is empty`;
@@ -241,7 +241,7 @@ export function handWait(ctx, {id, timeout = 540}) {
     return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)'].join('\n') + '\n', state: 'failed'};
   }
   // Take the result into the calling action's drafts.
-  const t = h.plan ? {kind: 'plan', name: h.plan, label: `plan ${h.plan}`, capability: h.capability} : {kind: 'capability', name: h.capability, label: `capability ${h.capability}`, capability: h.capability};
+  const t = targetOf(h.plan, NOTHING_WRITTEN);
   const dir = draftDir(repo, t), started = readStart(dir);
   if (!started || started.action !== h.action || started.target !== h.target)
     throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then run govkit hand wait ${id}.`, NOTHING_WRITTEN);
@@ -277,19 +277,18 @@ export function handWait(ctx, {id, timeout = 540}) {
 
 // ---- status
 export function status(ctx) {
+  // REBUILD: govkit status (out of this rebuild's scope): Capabilities with requirement counts, Wanted items; edited only to load.
   const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''];
   const caps = [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\//.exec(p)?.[1]).filter(n => n && NAME.test(n)))];
-  for (const name of caps) {
-    let n; try { n = nextOf(ctx, doc, {kind: 'capability', name, label: `capability ${name}`, capability: name}).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
-    L.push(`- ${name}: next ${n ?? 'nothing'}`);
-  }
+  for (const name of caps) L.push(`- ${name}`);
   if (!caps.length) L.push('none');
   L.push('', '## Open plans', '');
   const plans = openPlans(repo);
   for (const p of plans) {
-    let n; try { n = nextOf(ctx, doc, {kind: 'plan', name: p.plan, label: `plan ${p.plan}`, capability: p.capability}).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
-    L.push(`- ${p.plan} (capability ${p.capability || '?'}, item ${p.item || '?'}): next ${n ?? 'nothing'}`);
-    try { L.push(`  - ${planCostLine(ctx, {kind: 'plan', name: p.plan, label: `plan ${p.plan}`, capability: p.capability}, p.text)}`); } catch { /* no cost line */ }
+    const pt = {kind: 'plan', name: p.plan, label: `plan ${p.plan}`};
+    let n; try { n = nextOf(ctx, doc, pt).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
+    L.push(`- ${p.plan} (items ${p.items.join(', ') || '?'}): next ${n ?? 'nothing'}`);
+    try { L.push(`  - ${planCostLine(ctx, pt, p.text)}`); } catch { /* no cost line */ }
   }
   if (!plans.length) L.push('none');
   L.push('', '## Workers', '');
