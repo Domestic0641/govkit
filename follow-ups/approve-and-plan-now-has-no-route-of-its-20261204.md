@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Approve and plan now has no route of its own, and starting planning again reprints the whole card and every template.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: I approved the follow-ups.
 
 ## Why it matters
 The planner must take the route defined for approve and stop, then start again; about 500 lines are printed a second time.
