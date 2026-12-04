@@ -5,23 +5,24 @@ project: what the owner wants, a plan, its review, the work, its review and
 the owner's acceptance. It replaces the OpenSpec Governance Kit (OSGK), from
 whose repository it was cloned (remote `legacy`).
 
-There are two ways to work here, and the owner says which:
+There are two ways to work here:
 
-- **Direct work**, as the next section says. This is the default, and it is
-  how the kit itself has been built so far.
-- **A change through govkit**, when the owner asks for one. The section
-  "Changes through govkit" says how.
+- **Through govkit: the default for anything that concerns a capability.**
+  That is any change to what the kit must do or how it behaves: its
+  requirements, behaviour, architecture, policies or workflow rules. The
+  section "Changes through govkit" says how, and rule 4 there says exactly
+  when the kit applies.
+- **Directly: for any other work, or when the owner asks for it.** The owner
+  may ask for direct work on anything, a capability included; it holds for
+  the scope they name. The section "Direct work" says how.
 
-## How to work here
+## In both
 
 - **The spec is `govkit/constitution.md`.** Every card, rule, command
   and template must serve one of its clauses. Only the owner changes it.
 - **The plan is `govkit/PLAN.md`.** Read it at the start of a session,
   work on the step it marks as next, and update its status when a step
   finishes.
-- **The owner approves in chat.** Show a draft's substance in the reply and
-  wait for a yes before treating it as settled. Commit work as you go, on
-  `main`, with plain commit messages.
 - **`legacy/` is material, not rules.** It is the old kit (formerly
   `.openspec-kit/`): the source to reuse and the reference for the gap
   check. Nothing runs from it and nothing in it binds this repository. Do
@@ -34,6 +35,16 @@ There are two ways to work here, and the owner says which:
 - **Keep test runs small.** Run only the tests that cover what changed,
   once, and no single test command for more than 10 minutes. Never rerun a
   failure to see whether it passes.
+
+## Direct work
+
+- **The owner approves in chat.** Show a draft's substance in the reply and
+  wait for a yes before treating it as settled.
+- Commit work as you go, on `main`, with plain commit messages. When the
+  owner chose direct work for something a capability covers, quote their
+  words in the commit message.
+- **The plan is `govkit/PLAN.md`** for the remaining steps of building the
+  kit. Read it at the start of a session of direct work.
 
 ## Changes through govkit
 
@@ -54,6 +65,11 @@ status` shows where things stand. Where a card or a message says `govkit
   do. An action ends with `bin/govkit route …`.
 - Where a card says to ask the owner, stop, ask in the reply, and wait for
   the answer.
+- **If a merged change breaks the kit**, so that `bin/govkit` itself fails:
+  set `GOVKIT_SELF_COMMIT=<a commit of main from before the break>` to run
+  the kit as it was then, tell the owner, and repair `main` by a change of
+  its own, or directly if the owner says so. Use the pin for nothing else,
+  and drop it once `main` is sound.
 
 The rules below apply to every action of a change through govkit.
 

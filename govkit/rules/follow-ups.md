@@ -29,6 +29,16 @@ the owner said and, where it helps, a possible approach.
 Writing the file changes nothing else: no scope is added and no other
 action starts.
 
+## A defect in the kit
+
+A defect in the kit itself, found during other work, is a follow-up like
+any other, for the kit. Do not fix it inside the work in hand, and do not
+work round it silently: the follow-up says what you did instead.
+
+If it blocks the work, take the route `blocked` and name the follow-up. The
+defect is corrected in a small change of its own, which is merged first; the
+blocked work then goes on with the corrected kit.
+
 ## The owner decides, once
 
 At the next owner stop, show every `offered` follow-up this work raised and ask

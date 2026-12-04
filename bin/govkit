@@ -8,8 +8,14 @@
 set -e
 common=$(git rev-parse --path-format=absolute --git-common-dir)
 branch=${GOVKIT_SELF_BRANCH:-main}
-tree=$(git --git-dir="$common" rev-parse --verify -q "refs/heads/$branch:govkit") || {
-  echo "govkit: no govkit/ folder on the branch $branch" >&2; exit 1; }
+ref="refs/heads/$branch"
+# The way out when a merged change broke the kit: run it as it was at a named commit (AGENTS.md says when).
+if [ -n "${GOVKIT_SELF_COMMIT:-}" ]; then
+  ref=$GOVKIT_SELF_COMMIT
+  echo "govkit: running the kit as of $ref (GOVKIT_SELF_COMMIT), not the tip of $branch" >&2
+fi
+tree=$(git --git-dir="$common" rev-parse --verify -q "$ref:govkit") || {
+  echo "govkit: no govkit/ folder at $ref" >&2; exit 1; }
 dir="${XDG_CACHE_HOME:-$HOME/.cache}/govkit/self/$tree"
 if [ ! -f "$dir/bin/govkit.mjs" ]; then
   tmp="$dir.tmp.$$"; mkdir -p "$tmp"
