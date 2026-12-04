@@ -1,0 +1,48 @@
+## execute · Deliver the tasks
+
+**Purpose:**
+Deliver the plan's tasks, each with its proof observed.
+
+**Context:**
+either
+
+**Profile:**
+executor
+
+**Procedure:**
+1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
+   lines of the Meaning it realizes.
+   - Blocked if: a task cannot be done as written
+2. delegate `hand-tasks` · Hand the tasks on, singly or in groups (`govkit hand
+   --unit tasks --tasks <n,…>`, then `govkit hand wait`), or do
+   them here when they are very small.
+   - Invokes: worker
+   - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
+   - Expects: `plan-ledger` › evidence
+   - Then: `assess-returns`
+   - Produces: `plan-ledger` › evidence
+3. judge `assess-returns` · For each returned entry: was the proof observed,
+   and does the result match the task? Correct inside the task; return
+   everything else as a finding or a follow-up.
+   - Ref: rules `findings`, `follow-ups`
+   - Produces: `plan-ledger` › evidence
+
+**Records:**
+- `plan-ledger` › evidence — `hand-tasks`, `assess-returns`
+
+**Routes:**
+- **delivered** → delivery-review
+  - Kind: next
+  - Decided by:
+    - `assess-returns`
+- **findings** → planning
+  - Kind: next
+  - Decided by:
+    - `assess-returns`
+
+**Notes:**
+The planner may run this action here or hand it whole to an executor in a
+fresh context, which returns the evidence entries and findings and none of
+its working detail. A failed proof is retried only with a correction for a
+known cause; the proof itself is never changed to pass. A costly or
+external run gets at most two more attempts.

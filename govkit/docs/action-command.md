@@ -1,0 +1,213 @@
+# Design: the action command (step 7d)
+
+Status: approved by the owner; being built. One command drives every action.
+It is new code; the old kit's `action.mjs` (1,140 lines, tied to its 13
+actions) is the reference, not the base. Everything specific to an action
+comes from its card, so adding or changing a card needs no code.
+
+## The verbs
+
+| Call | What it does |
+|---|---|
+| `govkit next <capability>` or `govkit next --plan <name>` | Says which action is next for the target, and why. Reads only. |
+| `govkit start <action> <target>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
+| `govkit route <action> <target> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
+| `kit record list / show / check` | Built in 7c. |
+
+`<target>` is a capability name, or `--plan <name>` once a plan exists.
+The command's name (`kit` here) is provisional.
+
+## What is next: read from the route commits
+
+Every route commit carries three trailers: the action, the route and the
+target. The next action is the target of the last route committed for
+that capability or plan, as the card's Routes section gives it. Nothing
+else stores state.
+
+- `start` refuses an action that is not next, and names the one that is.
+- Always allowed: `purpose` for a new name; `planning` for an existing
+  capability (a new request, or re-entry with findings); a review the
+  owner asks for.
+- A plan whose last route is `findings` or `blocked` is next at
+  `planning`.
+
+## Where drafts live
+
+Steps only change the working tree; nothing is committed until the route.
+So the action needs a place to write before the route:
+
+| What is written | Where the draft is | What the route does |
+|---|---|---|
+| A ledger entry (any ledger) | `.govkit/drafts/<target>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
+| The capability's Purpose and Wanted parts | `.govkit/drafts/<target>/capability.md`, made by `start` from the current text or the template | commits the whole file to the records branch; refuses if the file changed there since `start` |
+| The plan | `plans/<name>/plan.md` in the change's worktree, edited in place | commits it on the change's branch |
+| The work of the tasks, and the Delivered file | the change's worktree, edited in place | commits them on the change's branch |
+
+`.govkit/` is ignored through the repository's own exclude file, so it never
+shows as a change. A ledger entry is appended at commit time, on the tip as
+it then is: two sessions adding entries to one ledger do not overwrite each
+other, and the second is told to try again only if both touched the same
+file in the same moment.
+
+## What `start` prints
+
+1. The inputs, in the card's slot: the target and its state; the owner's
+   request when one is passed in; the lists the card's first step names
+   (research entries by summary, open follow-ups, other capabilities in
+   summary, open findings). The plan-specific inputs come with 7e.
+2. The card, as `render` builds it: procedure, templates, routes, notes,
+   the rules it cites.
+3. The path of each draft file it wrote.
+
+## What `route` checks, for every action
+
+In this order; the first failure refuses the route with one line that says
+what to fix, and nothing is committed.
+
+1. The route is one of the card's, or `blocked` or `findings`.
+2. Each record the card lists has its draft. A record whose condition
+   reads `when: on <route>` is required on that route and not collected on
+   any other. A record with any other `when:` condition is optional: it is
+   collected when its draft was touched.
+3. Each draft entry is complete (`validateEntry`): every heading filled, no
+   placeholder left, every required key set.
+4. No finding line is `open`, unless the route is `findings` or `blocked`.
+5. When the route is decided by a step that stops for the owner, the
+   owner's words are passed (`--owner "<words>"`) and are written into the
+   entry's `authority` line.
+6. The action's own checks (7e for planning, 7g for completion) pass.
+
+Then it fills the `route` and `date` lines (`session` and `base` are
+written at `start`: the base is the commit the action observed), makes the
+commits (the records branch first, then the change's branch), and prints
+the next action. When the next action runs in the same session it prints
+that card at once.
+
+## One commit per route, execution included
+
+`execute` makes one commit when its route is taken: all the tasks' work and
+their evidence entries together. A worker commits nothing. The delivery
+review maps each changed file to a task from the files the tasks name.
+
+## When the second commit fails
+
+A route on a plan may commit twice: on the records branch, then in the
+change's worktree. If the second fails (a hook, a lock), the first stays.
+The command then holds the target in a pending state, kept in the drafts
+folder: the same route taken again finishes it without appending the
+entries a second time. Until then it refuses any `start` on the target, a
+different route, and a retry whose drafts changed. A later change of mind is
+a new entry in a later action, never an edit of what was committed.
+
+## Owner decisions only on owner routes
+
+A route is the owner's when a step that decides it has a stop. Such a route
+needs the owner's words, whatever was drafted. The command, not the agent,
+writes the `authority` line: the owner's words into the approval or
+completion entry, "none needed" into every other. On a route that is not
+the owner's, a filled approval or completion entry, or a changed capability
+record, is refused. The route `findings` needs at least one open finding.
+
+## Opening a change
+
+`planning` starts on a capability and ends on a plan. In between, `govkit open
+<capability> <plan> --item <id>` creates the branch `change/<plan>` from the
+default branch, a worktree under `.govkit/worktrees/`, and the plan from its
+template, and moves the action's drafts into the worktree. The same action
+goes on there as a plan-target action. If any step fails, the branch and
+worktree are removed and the drafts stay where they were.
+
+An item is opened only when it is ready: every item it depends on is
+delivered, and no open plan names it. A plan keeps the item it was opened
+for. These states are derived, never written: an item is delivered when a
+plan that names it has an accepted completion entry on the default branch,
+and in progress when a change branch names it.
+
+## What the command checks in a plan
+
+At `plan written` the command refuses a plan that is not whole. The checks
+are mechanical; whether the plan is right is the review's judgment.
+
+- Every field of the Meaning is filled, and no placeholder of the template
+  is left. Only the template's own placeholders count, so a plan may hold
+  angle brackets of its own.
+- Each `change` or `remove` names a Delivered line that exists and quotes it
+  as it reads.
+- Every done criterion of the item has a Measured-by line.
+- The independent-review line says `no`, or `yes` with a reason.
+- The research it cites exists. The Tests and Documentation sections are
+  filled. Every task has its four fields and names a line of the Meaning.
+
+The wanted items are checked whenever they change: ids unique, every
+dependency a real item, no cycle.
+
+## The plan does not move after its review
+
+From `plan-review: passed` on, `execute`, `delivery-review` and `completion`
+refuse to start or to route when the plan differs from the reviewed one.
+The way back is the route `findings`, after which `planning` changes the
+plan and it is reviewed again. The command writes each review entry's
+`meaning-unchanged` line: whether the Meaning still reads as the owner
+approved it.
+
+## What this design does not do yet
+
+- **It cannot tell that the owner really answered.** The owner's words are
+  passed by the agent. The old kit checked the session's own record for an
+  owner turn after the question; that check comes with the session layer
+  (7f).
+- **Session label, model check, dispatch:** 7f.
+- **Standards given with the card:** 7e, when the plan's Tests and
+  Documentation sections can be read.
+
+## Decided by the owner
+
+1. Drafts live under `.govkit/drafts/`, ignored by git.
+2. "What is next" is read from route commit trailers; there is no state
+   file.
+3. One commit per route, `execute` included.
+4. The owner's words are passed by flag until the session layer can check
+   them.
+5. The command is rewritten on the old command's design, not adapted from
+   its code. Before the build, every refusal and guard of the old command
+   is listed with the failure it answers (`audit/action-guards.md`), and
+   each is carried, moved to a later part or left.
+
+## What is carried from the old command
+
+From `audit/action-guards.md` (370 rows: 54 generic, 316 tied to an old
+action, the idea and change targets, the `ideas` branch, OpenSpec or the
+session layer).
+
+**Carried into this part**
+
+| Guard | The failure it answers |
+|---|---|
+| Output that is piped to another program or sent to a file is refused (`output-check.mjs`, reused as it is) | a card or a route's output cut short by `head` or a redirect, so the session acted on half of it |
+| One-line refusals in the form `code (class): what happened and how to fix it. Nothing was committed.`, with the classes `retry-safe`, `stop`, `owner-action`, `blocked` | refusals that gave no way forward |
+| Unknown action, unknown route, not a git checkout, unknown option with a did-you-mean (`suggest.mjs`, reused) | typos silently ignored |
+| Everything is checked before anything is written | half-written state after a refusal |
+| A draft that does not parse, or whose body holds a second entry header (a missing `---`), is refused | two entries committed as one (found in a live run) |
+| An entry that names another action or target than the route's is refused | an entry written for other work committed here |
+| `route: pending` is filled only in the entries new in this commit | old entries rewritten |
+| Every route commit carries trailers, and the output lists each commit made, read back from git | reports that differed from what git held |
+| A review action commits nothing but its ledger entry; a dirty worktree refuses its route | a reviewer changing what it reviews |
+| A commit in the change's worktree names its paths; on failure the files are put back and unstaged | a failed commit leaving the worktree changed |
+| A whole-file record (the capability) is refused when it changed on the branch since `start` | overwriting another session's approval |
+| A conflict on the records branch is reported as retry-safe, after the command has retried the append itself | lost entries |
+| A plan's actions run in the change's worktree; a capability's in the primary checkout | commits landing on the wrong branch |
+| Text put into a card's slot is inserted literally | `$` sequences in project text read as replace patterns |
+
+**Moved to a later part**
+
+| Guard | Part |
+|---|---|
+| The owner really answered after the question (the session's own record) | 7f |
+| Session label, one planner per target, the lock, hand-off, card delivery in parts | 7f |
+| A trial merge of the default branch into the delivery before `delivered` | 7g |
+| Files changed outside what the tasks name, at `delivered` | 7e |
+| The plan has not moved since its review; the delivery has not moved since its review | 7e and 7g |
+
+**Not carried:** everything tied to ideas, sequences, research units,
+OpenSpec, task ticks, the disposer and its rounds (the round limit is in the
+findings rule; counting rounds by command is not built).

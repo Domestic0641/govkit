@@ -1,0 +1,105 @@
+# Handing work to a worker
+
+Status: approved by the owner on 2026-12-04; built (step 7f).
+
+## Decided by the owner
+
+1. Workers are started through Paseo, so that every session can be watched
+   there. A plain command line is the fallback on a host without Paseo.
+2. One Paseo workspace for each wanted item, on the change's worktree, and
+   one for each capability, on the primary checkout. Every session for an
+   item or a capability belongs in its workspace.
+3. The owner's answer is not checked against the session record. The route
+   needs the owner's words and records them; no failure has shown that more
+   is needed.
+4. Session labels as rules, the per-target lock and messages between
+   sessions are not carried. A worker's session carries a readable name.
+
+## What the old kit had
+
+About 2,800 lines in ten files (`audit/session-guards.md`, an unverified
+inventory: 97 refusals and guards, 27 fixed limits). A session was created,
+held, labelled, verified, sent a packet, polled and closed; one planner
+held a lock per target; sessions returned results to each other by packets.
+
+## The launcher
+
+One module knows how a session is started (`bin/lib/launch.mjs`). It has
+two forms with the same four operations: make sure a workspace exists,
+start a worker, read a worker's state, read its last words.
+
+- **Paseo.** `paseo workspace create` on a folder with a title; `paseo run
+  --background` in that workspace with a title, labels, the provider, model
+  and reasoning level; `paseo inspect` for the state. Used when the `paseo`
+  command is present.
+- **Command line.** `pi -p`, detached, its output to a file. No workspace.
+
+Another host is another form of this module, and nothing else changes.
+
+## Workspaces
+
+`govkit start` on a capability makes sure the capability's workspace exists
+(title: the capability's name). `govkit open` creates the item's workspace on
+the new worktree (title: `<capability> · <item>`). Neither fails when the
+workspace cannot be made: the output says so, and the work goes on.
+
+## `govkit hand`
+
+`govkit hand <capability> [--plan <name>] --unit research | tasks |
+plan-review | delivery-review [--questions <n,…> | --tasks <n,…>]`
+
+It is called inside a started action, and the unit must suit the action:
+research in `purpose` and `planning`, tasks in `execute`, each review in
+its own action.
+
+- **The packet** is the worker card with only the unit's template, the
+  rules the unit needs, and the unit's inputs: the questions as drafted; or
+  the tasks with the Meaning lines they realize and the plan's Tests and
+  Documentation sections; or, for a review, the purpose, the wanted item,
+  the research the plan cites, the plan, and for a delivery review the
+  evidence and the range of commits. Nothing else from the calling context.
+- **The worker** runs in the item's workspace (the capability's, before a
+  change is opened), named `worker · <unit> · <plan or capability>`, on the
+  model its role has in `config/model-roles.yaml`. A model the host does
+  not offer is refused.
+- **Roles.** Research and tasks run on the worker role. An independent plan
+  review runs on the plan-reviewer role. A delivery review, independent or
+  not, runs on the planner role: it has no reviewer profile of its own
+  (owner, 2026-12-04).
+- **The result** is the entry the unit's template asks for, written by the
+  worker to a file the packet names. The worker commits nothing.
+- `govkit hand wait <id>` waits and reports `running`, `returned` or `failed`
+  (the session ended with no valid result). On `returned` it puts the entry
+  into the calling action's drafts, once.
+- One worker at a time for a target.
+- A start that may have happened is never denied. When Paseo does not
+  answer, the hand is kept in the state `unknown` and blocks another hand
+  until it is settled; the session can be found in Paseo by its
+  `govkit-hand` label. A finished worker's result that has not been taken
+  also blocks another hand, so that paid work is not thrown away.
+
+## Independent review
+
+When the plan's Independent review line says yes, `plan-review` and
+`delivery-review` take the route `passed` or `findings` only with a
+returned review for the commit under review, and the entry must be as the
+reviewer wrote it. The command writes the entry's `reviewer` line.
+
+A review belongs to the commit it was handed at: if the branch has moved,
+the review is handed again. A review taken from a worker is committed as
+written on every route, whatever the plan says. A reviewer line that says
+`independent` is refused without such a review.
+
+## `govkit status`
+
+One screen: each capability and what is next for it; each open plan, its
+item and what is next; each worker handed out, its unit and state.
+
+## Not carried
+
+- Holding, labelling, verifying and closing sessions; packets between
+  sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
+- Starting a whole action in a fresh session by command. Every action can
+  be started in any session, since its state is in git and its drafts; the
+  owner opens the session in the item's workspace.
+- The check that the owner took a turn after a question.
