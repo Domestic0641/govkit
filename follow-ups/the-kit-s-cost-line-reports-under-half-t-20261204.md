@@ -10,8 +10,8 @@ base: f94391a84
 summary: The kit's cost line reports under half the real cost.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The budget and the efficiency objective are judged on a wrong number.
