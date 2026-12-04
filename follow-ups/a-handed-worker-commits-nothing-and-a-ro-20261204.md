@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: A handed worker commits nothing and a route makes one commit, so a plan cannot have tests committed before the code they prove, as the testing standard asks.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: I approved the follow-ups.
 
 ## Why it matters
 The standard says each planned test 'is committed before the code it proves'; the kit's own flow makes that impossible when both tasks are in one hand-over.
