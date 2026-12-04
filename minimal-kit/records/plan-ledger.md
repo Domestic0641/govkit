@@ -159,6 +159,7 @@ The owner's reasons, as lines in the form the findings rule gives. Left out
 when accepted.
 
 ## Integrated
-Written by the command: the merge commit, the lines added, changed and
-removed in the Delivered part, and the wanted item delivered.
+Written by the command: the commit merged, the lines added, changed and
+removed in the Delivered part, and the wanted item delivered. The entry
+arrives on the default branch in the merge commit itself.
 ```

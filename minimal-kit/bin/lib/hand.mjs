@@ -156,7 +156,8 @@ export function hand(ctx, {capability, plan, unit, questions, tasks}) {
   const inputs = ['# Inputs', '', `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
     'The result is the entry (or entries) below, filled in. Keep every header line as given; fill `summary` and the lines after `base`. Leave `authority` empty.', '',
     '## Result to fill', '', ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
-  const card = renderCard(doc, 'worker', kitRoot, {only: [tpl], standards});
+  // A worker gets the full text of the rules its unit uses; the research rule is long and only research needs it whole.
+  const card = renderCard(doc, 'worker', kitRoot, {only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
   const packet = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n'));
   const item = t.kind === 'plan' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').item || started.item || t.name) : null;
   const wsTitle = t.kind === 'plan' ? `${t.capability} · ${item}` : t.capability;

@@ -27,9 +27,9 @@ planner
    the acceptance, or the reasons as findings.
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
-4. act `apply-delivered` · Run the command that applies the plan's
-   Delivered changes in the change's worktree, so that they arrive with the
-   merge.
+4. act `apply-delivered` · Take the route `accepted`. The command applies
+   the plan's Delivered changes, merges and publishes; nothing is applied by
+   hand.
    - Mutates: the capability's Delivered file
    - Produces: `capability` › delivered
 
