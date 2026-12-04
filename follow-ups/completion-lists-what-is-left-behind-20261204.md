@@ -1,0 +1,29 @@
+entry: 1
+kind: follow-up
+record: follow-ups
+action: follow-up
+route: none
+date: 2026-12-04
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f94391a84
+summary: Completion lists what is left behind.
+for: new capability
+seen-in: direct work
+status: offered
+note:
+
+## Why it matters
+The owner finds stray workspaces and files later, by accident.
+
+## What was seen
+Trial: a Paseo workspace for the change on the main checkout is still listed, and two files remain in /tmp/gk-aside. govkit/audit/final-review-report.md section 3.
+
+## Owner's words
+none yet
+
+## Possible approach
+Print leftovers (branches, worktrees, workspaces) at completion; the old kit had a cleanup list.
+
+## Not checked
+none
