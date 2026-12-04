@@ -7,16 +7,16 @@
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join, sep} from 'node:path';
-import {git, readAt} from './git-store.mjs';
+import {git, readAt, branchTip} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, applyRequirements} from './plan.mjs';
-import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf} from './inputs.mjs';
+import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs} from './inputs.mjs';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspace} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
-import {refuse, trailersWhere, trailersOf, hv} from './action.mjs';
+import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, checkDiverged} from './action.mjs';
 import {followUpsOf} from './follow-up.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -48,10 +48,12 @@ export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t, readAt
 // ---- the requirement changes of a plan's items (docs/completion.md)
 // The plan's items as they are on the records branch, and why one cannot be delivered: missing, not wanted, delivered by
 // another plan, or stale (a requirement it changes or removes no longer reads as it did when the item was approved).
+// `blobs`: each item's blob id at the records tip the items were read at (compared with what the plan's review saw).
 export function planItems(repo, ids, ref) {
-  const items = {}, notWanted = [], stale = [], delivered = deliveredIds(repo, ref);
+  const items = {}, notWanted = [], stale = [], delivered = deliveredIds(repo, ref), tip = branchTip(repo, RECORDS_BRANCH).tip;
+  const blobs = itemBlobs(repo, ids, tip);
   for (const id of ids) {
-    const it = NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null;
+    const it = NAME.test(id) && tip ? readItem(readAt(repo, tip, itemFile(id))) : null;
     if (!it) { notWanted.push(`the item ${id} is not on the ${RECORDS_BRANCH} branch`); continue; }
     items[id] = it;
     if (it.status !== 'wanted') { notWanted.push(`the item ${id} is ${it.status || 'without a status'}${it.note ? ` (${it.note})` : ''}`); continue; }
@@ -59,7 +61,7 @@ export function planItems(repo, ids, ref) {
     const why = staleOf(repo, it, ref);
     if (why.length) stale.push(`the item ${id} is stale: ${why.join('; ')}`);
   }
-  return {items, notWanted, stale};
+  return {items, notWanted, stale, blobs};
 }
 // For each capability the items touch, in the order the plan names them: every op of the plan's items for it, applied to the
 // requirements file as `textOf(c)` gives it. [{capability, text, added, changed, removed, problems}]
@@ -108,7 +110,8 @@ export function completionBlocks(ctx, t) {
   }
   L.push(`Items delivered by a yes: ${plan.items.join(', ') || 'none'}`);
   if (refuses.length) L.push('', 'The route accepted will refuse:', ...refuses.map(x => `- ${x}`));
-  const def = defaultName(repo), policy = policyOf(repo, ref), remote = git(repo, ['remote', 'get-url', 'origin'], {soft: true}) !== null;
+  // The policy as it is where the merge will be built: the local default branch, before the merge (what accepted reads).
+  const def = defaultName(repo), policy = policyOf(repo, sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : ref), remote = git(repo, ['remote', 'get-url', 'origin'], {soft: true}) !== null;
   let check;
   try { const c = projectCheck(repo, 'HEAD'); check = c ? `${c.command.join(' ')} (limit ${c.timeout} s)` : 'no check declared'; } catch (e) { check = `${firstLine(e)}: the route accepted will refuse`; }
   const wt = worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`);
@@ -139,8 +142,7 @@ export function completionEntry(raw, name) {
 }
 
 // Under balanced or always, the merge is published, so it must not be built on a default that origin has moved past.
-function upToDate(repo, def) {
-  const policy = policyOf(repo, defaultOrHead(repo));
+function upToDate(repo, def, policy) {
   if (!['balanced', 'always'].includes(policy) || git(repo, ['remote', 'get-url', 'origin'], {soft: true}) === null) return;
   try {
     execFileSync('git', ['-C', repo, 'fetch', '-q', 'origin', def], {timeout: 60000, env: {...process.env, GIT_TERMINAL_PROMPT: '0'}, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
@@ -165,18 +167,26 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `the worktree has uncommitted changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; commit them through a route or put them back.`);
   const tip = sha(repo, `refs/heads/${branch}`), plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
   const mine = entries.filter(x => x.d.id === 'plan-ledger');
-  upToDate(repo, def);
-  // The items as they are on the records branch, unless the merge is already on the default branch (then a later call finishes).
+  checkDiverged(repo, 'Nothing was changed.');
   const defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
+  // The publication policy is read once, at the merge's base: a change that edits it takes effect from the next completion.
+  const policy = policyOf(repo, defRef);
+  upToDate(repo, def, policy);
+  // The items as they are on the records branch, unless the merge is already on the default branch (then a later call finishes).
   const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
+    const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
+    if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, 'Nothing was changed.');
     if (!plan.items.length) throw refuse('plan-invalid', 'stop', `the plan at ${short(repo, tip)} names no item.`, 'Nothing was changed.');
     if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a plan delivers only wanted items. Take the route blocked: planning settles it with the owner.`, 'Nothing was changed.');
     if (got.stale.length) throw refuse('item-stale', 'owner-action', `${got.stale.join('; ')}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
   }
   // In the merge's scratch tree: the requirement changes of the plan's items, and the plan's ledger entries with Integrated.
   const change = ({dir, base}) => {
+    // Staleness again, against the default tip actually merged (it may have moved since the check above).
+    const stale = plan.items.flatMap(id => { const why = got.items[id] ? staleOf(repo, got.items[id], base) : []; return why.length ? [`the item ${id} is stale: ${why.join('; ')}`] : []; });
+    if (stale.length) throw Object.assign(new Error(stale.join('; ')), {govkitCode: 'item-stale'});
     const edits = editsRequirements(repo, base, tip);
     if (edits.length) throw new Error(`the change's branch edits ${edits.join(', ')} directly; requirements change only through the blocks of the plan's items.`);
     const read = c => { try { return readFileSync(join(dir, requirementsFile(c)), 'utf8'); } catch { return null; } };
@@ -200,8 +210,10 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     writeFileSync(lpath, ledger);
     return {delivered: {changes, items: plan.items}};
   };
+  ctx.beforeMerge?.();   // a seam for tests: the default branch may move here
   const m = buildMerge({repo, plan: t.name, message, change, runCheck: true});
   if (!m.ok) {
+    if (m.code === 'item-stale') throw refuse('item-stale', 'owner-action', `${m.detail}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
     const detail = Array.isArray(m.detail) ? `the merge conflicts in ${m.detail.join(', ') || '(unknown paths)'}.` : `${String(m.detail ?? '').replace(/\s+$/, '')}`;
     if (['merge-conflict', 'check-failed', 'change-failed'].includes(m.code)) throw refuse(m.code, 'blocked', detail, BACK);
     throw refuse(m.code, 'stop', detail, 'Nothing was changed.');
@@ -211,6 +223,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered)], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
+  if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');
   const a = advance({repo, base: m.base, merge: m.merge});
   if (!a.ok) {
     if (a.code === 'default-moved') throw refuse('default-moved', 'retry-safe', `${a.detail}; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');
@@ -218,7 +231,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     throw refuse(a.code, 'stop', a.detail, 'Nothing was changed.');
   }
   ctx.afterAdvance?.();   // a seam for tests: a call cut here is finished by the next one
-  return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered});
+  return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy});
 }
 
 // ---- the route accepted, when the merge is already on the default branch
@@ -258,7 +271,8 @@ function finish(ctx, t, info) {
   if (!info.already) L.push(`check: ${info.check}`, ...deliveredLines(info.delivered));
   // publication
   try {
-    const policy = policyOf(repo, defTip), branches = [def, ...(sha(repo, `refs/heads/${RECORDS_BRANCH}`) ? [RECORDS_BRANCH] : [])];
+    // The policy at the merge's base: given by the call that merged, else read at the merge's first parent.
+    const policy = info.policy ?? policyOf(repo, `${info.merge}^1`), branches = [def, ...(sha(repo, `refs/heads/${RECORDS_BRANCH}`) ? [RECORDS_BRANCH] : [])];
     const pub = publish({repo, policy, branches, deleteRemote: [branch]});
     if (pub.deleted.length) changed = true;
     L.push(...pushLines(repo, pub, {def, change: branch}));

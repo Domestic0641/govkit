@@ -5,9 +5,10 @@ import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, next, start, route} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PURPOSE} from './fixtures.mjs';
 
 const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
@@ -132,7 +133,10 @@ test('intent approved: purposes, items, the approval and research in one records
   const alpha = readRecord(repo, 'items/alpha.md');
   assert.match(alpha, /^entry: 1\nkind: item\nrecord: items\naction: planning\nroute: intent approved\n/);
   assert.match(alpha, /^authority: yes, both, as shown$/m);
-  assert.match(alpha, new RegExp(`^base: ${base}$`, 'm'));
+  // The base is stored as the full commit id (r5 finding 9), shown short by item show.
+  const full = git(repo, 'rev-parse', base).trim();
+  assert.match(alpha, new RegExp(`^base: ${full}$`, 'm'));
+  assert.match(itemShow(ctx(repo), {id: 'alpha'}).output, new RegExp(`^base: ${base}$`, 'm'));
   assert.match(alpha, new RegExp(`^date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
   assert.match(readRecord(repo, 'ledger.md'), /^entry: 1\nkind: approval\nrecord: governance-ledger\n[\s\S]*^authority: yes, both, as shown$/m);
   assert.match(readRecord(repo, 'research.md'), /^entry: 1\nkind: question\n[\s\S]*^authority: none needed$/m);
@@ -181,18 +185,26 @@ test('intent approved: an approval is required once a purpose or an item is draf
 }));
 
 test('an item delivered, dropped or in progress is not drafted over; a record that moved since the draft is changed', () => inRepo(repo => {
-  seed(repo, {items: {alpha: {}, beta: {add: 'B works'}}});
-  // alpha delivered: a plan on main with an accepted completion.
+  seed(repo, {items: {alpha: {}, beta: {add: 'B works'}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
+  plan(repo);
+  const dir = intentDir(repo);
+  fill(join(dir, 'governance-ledger.approval.md'));
+  // Drafted while open; then alpha is delivered (a plan on main with an accepted completion), gamma dropped, delta taken by a plan.
+  draftItem(repo, 'alpha', itemBody({add: 'Other'}));
+  draftItem(repo, 'gamma', itemBody({add: 'G works better'}));
+  draftItem(repo, 'delta', itemBody({add: 'D works better'}));
   mkdirSync(join(repo, 'plans', 'old'), {recursive: true});
   writeFileSync(join(repo, 'plans', 'old', 'plan.md'), '# Plan: old\n\nItems: alpha\n');
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
-  plan(repo);
-  const dir = intentDir(repo);
-  fill(join(dir, 'governance-ledger.approval.md'));
-  draftItem(repo, 'alpha', itemBody({add: 'Other'}));
+  itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
+  start(ctx(repo), {action: 'planning', name: 'p9'}); open(ctx(repo), {name: 'p9', items: 'delta'});
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item alpha cannot be changed here: it was delivered\./.test(e.message));
   rmSync(join(dir, 'item.alpha.md'));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item gamma cannot be changed here: it is dropped\./.test(e.message));
+  rmSync(join(dir, 'item.gamma.md'));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item delta cannot be changed here: it is in progress in the plan p9\./.test(e.message));
+  rmSync(join(dir, 'item.delta.md'));
   draftItem(repo, 'beta', itemBody({add: 'B works better'}));
   const moved = readRecord(repo, 'items/beta.md').replace('summary: outcome of beta', 'summary: changed elsewhere');
   commitRecords({repo, files: [{path: 'items/beta.md', content: moved}], message: 'another session'});
@@ -289,4 +301,109 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
   assert.equal(r.status, 1); assert.match(r.stderr, /^needs-owner \(owner-action\)/);
   const p = spawnSync('bash', ['-c', `node "${KIT}" items | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.match(p.stdout, /^output-cut \(retry-safe\)/);
+}));
+
+// ---- a record changed by another session between the checks and the commit (r5 finding 2)
+test('a concurrent change to an item or a purpose between the check and the commit is refused changed; a ledger is retried', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  plan(repo);
+  const dir = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
+  edit(join(dir, 'item.alpha.md'), 'It works.', 'It works, MINE.');
+  fill(join(dir, 'governance-ledger.approval.md'));
+  let n = 0;
+  const theirs = readRecord(repo, 'items/alpha.md').replace('It works.', 'It works, THEIRS.');
+  const other = () => { if (n++) return; commitRecords({repo, files: [{path: 'items/alpha.md', content: theirs}], message: 'other session'}); };
+  assert.throws(() => route({...ctx(repo), afterCheck: other}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}),
+    e => e instanceof Refusal && /^changed \(retry-safe\): items\/alpha\.md changed on the records branch since item\.alpha\.md was drafted; .*Nothing was committed\.$/.test(e.message));
+  assert.equal(records(repo)[0], 'other session');
+  assert.equal(readRecord(repo, 'items/alpha.md'), theirs);
+  // The same for a purpose.
+  rmSync(join(dir, 'item.alpha.md'));
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
+  edit(join(dir, 'purpose.notes.md'), 'keeps notes.', 'keeps notes, MINE.');
+  n = 0;
+  const purpose = readRecord(repo, 'capabilities/notes/purpose.md').replace('keeps notes.', 'keeps notes, THEIRS.');
+  const other2 = () => { if (n++) return; commitRecords({repo, files: [{path: 'capabilities/notes/purpose.md', content: purpose}], message: 'other session 2'}); };
+  refused('changed', () => route({...ctx(repo), afterCheck: other2}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  assert.equal(readRecord(repo, 'capabilities/notes/purpose.md'), purpose);
+  // A ledger another session appended to meanwhile is read again and the route goes through.
+  rmSync(join(dir, 'purpose.notes.md'));
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
+  edit(join(dir, 'purpose.notes.md'), 'keeps notes, THEIRS.', 'keeps notes, MINE.');
+  n = 0;
+  const entry = 'entry: 1\nkind: approval\nrecord: governance-ledger\naction: planning\nroute: intent approved\ndate: 2026-01-01\nsession: s9\nauthority: theirs\nbase: none\nsummary: theirs\n\n## Approved\nx\n';
+  const ledger = () => { if (n++) return; commitRecords({repo, files: [{path: 'ledger.md', content: appendEntry('', entry)}], message: 'other ledger'}); };
+  const out = route({...ctx(repo), afterCheck: ledger}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}).output;
+  assert.match(out, /^commit: [0-9a-f]+ on records: capabilities\/notes\/purpose\.md, ledger\.md\n/);
+  assert.equal(records(repo)[1], 'other ledger');
+  assert.match(readRecord(repo, 'ledger.md'), /^authority: theirs$[\s\S]*^authority: yes$/m);
+}));
+
+test('item drop: an item changed by another session between the check and the commit is refused changed', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const theirs = readRecord(repo, 'items/alpha.md').replace('It works.', 'It works, THEIRS.');
+  let n = 0;
+  const other = () => { if (n++) return; commitRecords({repo, files: [{path: 'items/alpha.md', content: theirs}], message: 'other session'}); };
+  refused('changed', () => itemDrop({...ctx(repo), afterCheck: other}, {id: 'alpha', owner: 'not now'}), 'retry-safe');
+  assert.equal(readRecord(repo, 'items/alpha.md'), theirs);
+}));
+
+// ---- a stale item approved again as written (r5 finding 7)
+test('a stale item drafted again and left as it is is collected by intent approved; it is then fresh, and an untouched fresh draft is not', () => inRepo(repo => {
+  seed(repo, {items: {old: {change: true}, fresh: {}}});
+  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
+  git(repo, 'commit', '-q', '-am', 'R1 moved');
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'q'});
+  refused('item-stale', () => open(c, {name: 'q', items: 'old'}), 'owner-action');
+  draft(c, {name: 'q', kind: 'item', id: 'old'}); draft(c, {name: 'q', kind: 'item', id: 'fresh'});
+  fill(join(intentDir(repo, 'q'), 'governance-ledger.approval.md'));
+  const out = route(c, {action: 'planning', name: 'q', route: 'intent approved', owner: 'yes, still as written'}).output;
+  assert.match(out, /items\/old\.md/); assert.doesNotMatch(out, /items\/fresh\.md/);
+  const rec = readRecord(repo, 'items/old.md');
+  assert.match(rec, new RegExp(`^base: ${git(repo, 'rev-parse', '--short', 'HEAD').trim()}`, 'm'));
+  assert.match(rec, /^authority: .*yes, still as written/m);
+  start(c, {action: 'planning', name: 'q2'});
+  assert.match(open(c, {name: 'q2', items: 'old'}).output, /^opened: change\/q2\n/);
+}));
+
+// ---- govkit draft refuses an item that is not open, at once (r5 finding 9)
+test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-not-open at once; nothing is written', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
+  mkdirSync(join(repo, 'plans', 'old'), {recursive: true});
+  writeFileSync(join(repo, 'plans', 'old', 'plan.md'), '# Plan: old\n\nItems: alpha\n');
+  writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
+  itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
+  start(ctx(repo), {action: 'planning', name: 'p9'}); open(ctx(repo), {name: 'p9', items: 'delta'});
+  plan(repo);
+  const dir = intentDir(repo), before = read(join(dir, '.start.json'));
+  for (const [id, re] of [['alpha', /^item-not-open \(stop\): the item alpha was delivered; .*Nothing was written\.$/],
+    ['gamma', /^item-not-open \(stop\): the item gamma is dropped; only a wanted item is drafted again\. Nothing was written\.$/],
+    ['delta', /^item-not-open \(stop\): the item delta is in progress in the plan p9; .*Nothing was written\.$/]]) {
+    assert.throws(() => draft(ctx(repo), {name: 'p1', kind: 'item', id}), e => e instanceof Refusal && re.test(e.message), id);
+    assert.ok(!existsSync(join(dir, `item.${id}.md`)), id);
+  }
+  assert.equal(read(join(dir, '.start.json')), before);
+}));
+
+// ---- a purpose draft must be the purpose of its capability (r5 finding 9)
+test('intent approved: a purpose draft that is empty, headed for another capability, or with an empty Purpose field is draft-invalid', () => inRepo(repo => {
+  seed(repo);
+  plan(repo);
+  const dir = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const p = join(dir, 'purpose.tags.md');
+  for (const [text, re] of [
+    ['', /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# Capability: tags"/],
+    [PURPOSE('other'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# Capability: tags"/],
+    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Why it exists" is empty/],
+    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Success" is empty/]]) {
+    writeFileSync(p, text);
+    assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && re.test(e.message), JSON.stringify(text.slice(0, 30)));
+  }
+  writeFileSync(p, PURPOSE('tags'));
+  assert.match(take(repo, 'intent approved', {owner: 'yes'}).output, /^commit: /);
 }));

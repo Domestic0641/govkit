@@ -118,6 +118,16 @@ export function parseRequirements(text) {
     return {title, requirements: blocks.map(({n, name, removed, sentence, scenarios, plan, group}) => ({n, name, removed, sentence, scenarios, plan, group}))};
   } catch { return {title: '', requirements: []}; }
 }
+// n → lower-case name of each live requirement once `ops` (valid change and remove ops on them) are made.
+function finalNames(live, ops) {
+  const out = new Map(live.map(r => [r.n, collapse(r.name).toLowerCase()]));
+  for (const op of ops) {
+    if (!out.has(op.n)) continue;
+    if (op.op === 'remove') out.delete(op.n); else if (op.op === 'change') out.set(op.n, collapse(op.name).toLowerCase());
+  }
+  return out;
+}
+const clashes = (names, n) => [...names].some(([m, k]) => m !== n && k === names.get(n));
 const renderBlock = (n, name, sentence, scenarios, plan) =>
   [`### R${n} · ${name}`, sentence, '', ...scenarios.map(s => `- ${s}`), '', `(plan \`${plan}\`)`];
 export function applyRequirements(text, ops, {capability, plan} = {}) {
@@ -125,16 +135,11 @@ export function applyRequirements(text, ops, {capability, plan} = {}) {
   const {lines: orig, blocks} = scanRequirements(input);
   const base = input ? orig : [`# ${capability}`, ''];
   const problems = [], seen = new Set(), live = blocks.filter(b => !b.removed);
-  const names = new Set(live.map(b => b.name.toLowerCase()));
   let top = blocks.reduce((m, b) => Math.max(m, b.n), 0);
   const replace = [], adds = [], added = [], changed = [], removed = [];
   for (const op of ops ?? []) {
-    if (op?.op === 'add') {
-      const key = collapse(op.name).toLowerCase();
-      if (names.has(key)) problems.push(`add "${op.name}": a requirement of that name already exists in ${capability}`);
-      else names.add(key);
-      adds.push(op);
-    } else if (op?.op === 'change' || op?.op === 'remove') {
+    if (op?.op === 'add') adds.push(op);
+    else if (op?.op === 'change' || op?.op === 'remove') {
       if (seen.has(op.n)) { problems.push(`R${op.n} is changed or removed twice`); continue; }
       seen.add(op.n);
       const b = blocks.find(x => x.n === op.n);
@@ -142,6 +147,16 @@ export function applyRequirements(text, ops, {capability, plan} = {}) {
       else if (b.removed) problems.push(`${op.op} R${op.n}: it was removed`);
       else replace.push({b, op});
     } else problems.push(`not a requirement change: ${JSON.stringify(op)}`);
+  }
+  // The live names once the changes and removes are made: a change may not take a name another requirement has, and an add
+  // may take a name a change or remove has freed.
+  const after = finalNames(live, replace.map(x => x.op));
+  for (const {b, op} of replace) if (op.op === 'change' && clashes(after, b.n)) problems.push(`change R${b.n} "${op.name}": a requirement of that name already exists in ${capability}`);
+  const names = new Set(after.values());
+  for (const op of adds) {
+    const key = collapse(op.name).toLowerCase();
+    if (names.has(key)) problems.push(`add "${op.name}": a requirement of that name already exists in ${capability}`);
+    else names.add(key);
   }
   if (problems.length) return {text: input, added: [], changed: [], removed: [], problems};
   const lines = [...base];
@@ -235,8 +250,8 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
     for (const b of c.bad) out.push(`${w}: ${b}`);
     for (const op of c.ops) where(`${op.op} "${op.name}"`, op.raw);
     if (!capabilities.includes(c.name)) continue;
-    const reqs = requirementsOf(c.name) ?? [], liveNames = new Set(reqs.filter(r => !r.removed).map(r => r.name.toLowerCase()));
-    const seenN = new Set(), seenAdd = new Set();
+    const reqs = requirementsOf(c.name) ?? [], after = finalNames(reqs.filter(r => !r.removed), c.ops.filter(o => o.op !== 'add'));
+    const liveNames = new Set(after.values()), seenN = new Set(), seenAdd = new Set();
     for (const op of c.ops) {
       if (op.op !== 'remove') {
         if (!op.scenarios.length) out.push(`${w}: ${op.op} "${op.name}" has no scenario`);
@@ -252,6 +267,7 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
         const r = reqs.find(x => x.n === op.n);
         if (!r) out.push(`${w}: ${op.op} R${op.n}: no such requirement`);
         else if (r.removed) out.push(`${w}: ${op.op} R${op.n}: it was removed`);
+        else if (op.op === 'change' && !seenN.has(op.n) && clashes(after, op.n)) out.push(`${w}: change R${op.n} "${op.name}": a requirement of that name already exists`);
         if (seenN.has(op.n)) out.push(`${w}: R${op.n} is changed or removed twice`);
         seenN.add(op.n);
       }

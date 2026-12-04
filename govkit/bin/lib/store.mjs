@@ -16,7 +16,9 @@ export function listRecords(repo, dir) {
   return tip ? listAt(repo, tip, dir) : [];
 }
 // Commits files ({path, content}) to the records branch. A ledger that already exists may only grow (see appendOnly).
-export function commitRecords({repo, files, message, afterCheck}) {
+// `expect` ({path: text or null}) names artifacts (items, purposes) as the caller read them: if one reads otherwise at the tip
+// the commit is built on, nothing is committed and a ConflictError names it (another session changed it meanwhile).
+export function commitRecords({repo, files, message, afterCheck, expect = {}}) {
   const problems = [];
   for (const f of files) {
     if (!recordOf(f.path)) continue;
@@ -39,5 +41,7 @@ export function commitRecords({repo, files, message, afterCheck}) {
       late.push(...m.map(x => `${f.path}: ${x}`));
     }
     if (late.length) throw new ConflictError(`a ledger may only be appended to (the branch moved while committing):\n${late.join('\n')}`, latePaths);
+    const moved = Object.entries(expect).filter(([path, text]) => (ctx.old ? readAt(repo, ctx.old, path) : null) !== (text ?? null)).map(([path]) => path);
+    if (moved.length) throw new ConflictError(`another session changed ${moved.join(', ')} on the records branch since it was read; nothing was committed`, moved);
   }});
 }

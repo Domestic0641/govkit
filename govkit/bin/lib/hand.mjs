@@ -8,7 +8,7 @@ import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
-import {HAND, NAME, CHANGE_PREFIX, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir} from './paths.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
@@ -296,6 +296,11 @@ export function status(ctx) {
   L.push('', '## Open plans', '');
   const plans = openPlans(repo);
   for (const p of plans) {
+    if (p.ended) {
+      const wt = p.worktree ?? join(primaryTop(repo), worktreeDir(p.plan));
+      L.push(`- ${p.plan} (items ${p.items.join(', ') || '?'}): ended with ${p.ended}; it holds no item. On the owner's release, remove it: ${p.worktree ? `git worktree remove ${wt} && ` : ''}git branch -D ${CHANGE_PREFIX}${p.plan}`);
+      continue;
+    }
     const pt = {kind: 'plan', name: p.plan, label: `plan ${p.plan}`};
     let n; try { n = nextOf(ctx, doc, pt).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
     L.push(`- ${p.plan} (items ${p.items.join(', ') || '?'}): next ${n ?? 'nothing'}`);

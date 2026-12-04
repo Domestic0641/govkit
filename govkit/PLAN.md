@@ -14,7 +14,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
 | 7 | Build one thin path end to end | planner and workers | done |
-| 7j | Rebuild the front half (owner, 2026-12-04) | planner and workers | built on branch `intent-rebuild`; independent review under way; not yet on `main` |
+| 7j | Rebuild the front half (owner, 2026-12-04) | planner and workers | done; one independent review (Fable), 9 findings corrected, corrections not re-reviewed |
 | 8 | Trial on a real small change | planner | next |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -135,6 +135,15 @@ governance ledger and one research ledger for the project; what a project
 sets for the kit is in `govkit.yaml`. Design: `docs/front-half-proposal.md`.
 Where each record lives: `records/README.md`. Built by Sonnet (the plan
 module) and Opus (the commands), on the branch `intent-rebuild`.
+
+Left open after the review: `govkit items` shows a stale item as ready
+(`open` refuses it); dropping an item of a reviewed plan is reported at
+completion as `plan-moved`, without naming the drop; the `default-moved`
+refusal for a policy changed by the change itself has no test; a process
+that dies between the records commit and its note leaves a retry refused
+`changed`; an item in progress in another clone shows as ready here; hand
+over, follow-ups and the balanced and always policies were not covered by
+the review.
 
 ### 8. Trial
 

@@ -82,7 +82,7 @@ export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) 
       return fail('merge-conflict', paths);
     }
     let delivered;
-    try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail('change-failed', e?.message ?? String(e)); }
+    try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail(e?.govkitCode ?? 'change-failed', e?.message ?? String(e)); }
     git(dir, ['add', '-A']);
     let check = 'none';
     if (runCheck !== false) {

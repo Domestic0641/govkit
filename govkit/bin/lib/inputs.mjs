@@ -4,10 +4,10 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {git, defaultRef, readAt, listAt, revParse} from './git-store.mjs';
+import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
-import {NAME, CHANGE_PREFIX, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
+import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
 import {parsePlan, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
 import {followUpsOf} from './follow-up.mjs';
 
@@ -34,6 +34,25 @@ export function defaultOrHead(repo) {
   if (git(repo, ['show-ref', '--verify', '--quiet', local], {soft: true}) === null) return ref;
   return git(repo, ['merge-base', '--is-ancestor', ref, local], {soft: true}) !== null ? m[2] : ref;
 }
+// In a clone: the local and the remote default branch, when both exist ({local, remote, name}), else null.
+export function defaultPair(repo) {
+  let ref;
+  try { ref = defaultRef(repo); } catch { return null; }
+  const m = /^(?:refs\/remotes\/)?([^/]+)\/(.+)$/.exec(ref);
+  if (!m) return null;
+  const remote = `refs/remotes/${m[1]}/${m[2]}`, local = `refs/heads/${m[2]}`;
+  if (!revParse(repo, remote) || !revParse(repo, local)) return null;
+  return {local, remote, name: m[2], remoteName: `${m[1]}/${m[2]}`};
+}
+// The pair when neither contains the other: what one holds the other lacks, so neither alone says what was delivered.
+export function defaultDiverged(repo) {
+  const p = defaultPair(repo);
+  if (!p) return null;
+  const anc = (a, b) => git(repo, ['merge-base', '--is-ancestor', a, b], {soft: true}) !== null;
+  return anc(p.local, p.remote) || anc(p.remote, p.local) ? null : p;
+}
+// The full commit id of a ref, or 'none': what an item's and an entry's base holds (a short id may grow ambiguous).
+export const fullRef = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || 'none';
 export const shortRef = (repo, ref) => git(repo, ['rev-parse', '--short', ref], {soft: true})?.trim() || 'none';
 // The worktree where a branch is checked out, or null.
 export function worktreeOf(repo, branch) {
@@ -78,20 +97,37 @@ export function itemsOf(repo) {
 }
 // The items that plans delivered and the owner accepted, read at `ref`: each plan whose ledger has a completion entry with
 // outcome accepted delivers the items its plan names.
+// In a clone both the local and the remote default branch are read, when both exist: a merge made here and not yet published
+// is a delivery, and so is one published from elsewhere.
 export function deliveredIds(repo, ref) {
-  const out = [];
-  for (const p of listAt(repo, ref, 'plans')) {
+  const out = [], pair = defaultPair(repo);
+  for (const at of [...new Set([ref, ...(pair ? [pair.local, pair.remote] : [])])]) for (const p of listAt(repo, at, 'plans')) {
     const m = /^plans\/([^/]+)\/ledger\.md$/.exec(p);
     if (!m) continue;
     let accepted = false;
-    try { accepted = parseLedger(readAt(repo, ref, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* an unreadable ledger delivers nothing */ }
-    if (accepted) out.push(...parsePlan(readAt(repo, ref, `plans/${m[1]}/plan.md`) ?? '').items);
+    try { accepted = parseLedger(readAt(repo, at, p) ?? '').entries.some(e => hv(e, 'kind') === 'completion' && hv(e, 'outcome') === 'accepted'); } catch { /* an unreadable ledger delivers nothing */ }
+    if (accepted) out.push(...parsePlan(readAt(repo, at, `plans/${m[1]}/plan.md`) ?? '').items);
   }
   return [...new Set(out)];
 }
+// [[id, blob]]: each item's file on the records branch at `tip` (default: its tip) as a blob id, or 'none'. A plan's review
+// records them (the trailer Govkit-Items), so that a later change of an item is seen.
+export function itemBlobs(repo, ids, tip = branchTip(repo, RECORDS_BRANCH).tip) {
+  return ids.map(id => [id, (tip && NAME.test(id) ? git(repo, ['rev-parse', '--verify', '--quiet', `${tip}:${itemFile(id)}`], {soft: true})?.trim() : null) || 'none']);
+}
+export const itemsTrailer = pairs => pairs.map(([id, b]) => `${id}=${b}`).join(', ');
+export const parseItemsTrailer = s => s == null ? null : new Map(String(s).split(',').map(x => x.trim()).filter(Boolean).map(x => x.split('=')));
 export const planText = (repo, plan) => { try { return readFileSync(join(repo, planFile(plan)), 'utf8'); } catch { return null; } };
-// Every local branch change/<p> is an open plan: [{plan, items, text, parsed, committed, worktree}]. Its items come from the plan
-// at the branch tip; else from the plan in its worktree; else from the start record of its drafts there.
+// The route a plan ended with on its branch, or null: its last route goes to no action (withdrawn), as `next` reads it.
+export function endedOn(repo, ref, plan) {
+  const out = git(repo, ['log', '--topo-order', '-1', '--format=%B', `--grep=^Govkit-Target: plan ${plan}$`, ref], {soft: true});
+  if (!out) return null;
+  const t = Object.fromEntries(out.split('\n').map(l => /^Govkit-(Route|To): (.*)$/.exec(l)).filter(Boolean).map(m => [m[1].toLowerCase(), m[2]]));
+  return t.route && !['findings', 'blocked'].includes(t.route) && t.to && !ACTIONS.includes(t.to) ? t.route : null;
+}
+// Every local branch change/<p> is a plan: [{plan, items, text, parsed, committed, worktree, ended}]. Its items come from the plan
+// at the branch tip; else from the plan in its worktree; else from the start record of its drafts there. A plan that ended
+// (withdrawn) keeps its branch until the owner releases it, and holds no item (inProgressOf).
 export function openPlans(repo) {
   const out = [];
   for (const ref of (git(repo, ['for-each-ref', '--format=%(refname)', `refs/heads/${CHANGE_PREFIX}`], {soft: true}) ?? '').split('\n').filter(Boolean)) {
@@ -103,26 +139,36 @@ export function openPlans(repo) {
     const parsed = parsePlan(text ?? '');
     let items = parsed.items;
     if (!items.length && wt) items = readJson(join(wt, draftsDir(plan), '.start.json'))?.items ?? [];
-    out.push({plan, items, text, parsed, committed, worktree: wt});
+    out.push({plan, items, text, parsed, committed, worktree: wt, ended: endedOn(repo, ref, plan)});
   }
   return out;
 }
 // id → the open plan that names it, leaving out the plan `except`.
 export function inProgressOf(plans, except = null) {
   const out = {};
-  for (const p of plans) if (p.plan !== except) for (const id of p.items) if (!(id in out)) out[id] = p.plan;
+  for (const p of plans) if (p.plan !== except && !p.ended) for (const id of p.items) if (!(id in out)) out[id] = p.plan;
   return out;
 }
 // Why an item is stale, or []: each requirement it changes or removes must read at the default ref as it did at its base.
 const sameReq = (a, b) => !!a && !!b && JSON.stringify([a.name, a.removed, a.sentence, a.scenarios]) === JSON.stringify([b.name, b.removed, b.sentence, b.scenarios]);
+// An add is stale when a live requirement at the default ref has its name (another plan added it since), unless the item's own
+// change or remove of that requirement frees the name.
 export function staleOf(repo, item, ref) {
-  const out = [], ops = (item?.parsed?.capabilities ?? []).flatMap(c => c.ops.filter(o => o.op !== 'add').map(o => ({c: c.name, n: o.n})));
-  if (!ops.length) return out;
-  const base = item.base && item.base !== 'none' ? revParse(repo, item.base) : null;
-  if (!base) return [`its base "${item.base || 'none'}" is not a commit of this repository`];
-  for (const {c, n} of ops) {
-    const then = requirementsAt(repo, base, c).find(r => r.n === n), now = requirementsAt(repo, ref, c).find(r => r.n === n);
-    if (!sameReq(then, now)) out.push(`${c} R${n} changed since its base ${shortRef(repo, base)}`);
+  const out = [], caps = item?.parsed?.capabilities ?? [], ops = caps.flatMap(c => c.ops.filter(o => o.op !== 'add').map(o => ({c: c.name, n: o.n})));
+  if (ops.length) {
+    const base = item.base && item.base !== 'none' ? revParse(repo, item.base) : null;
+    if (!base) return [`its base "${item.base || 'none'}" is not a commit of this repository`];
+    for (const {c, n} of ops) {
+      const then = requirementsAt(repo, base, c).find(r => r.n === n), now = requirementsAt(repo, ref, c).find(r => r.n === n);
+      if (!sameReq(then, now)) out.push(`${c} R${n} changed since its base ${shortRef(repo, base)}`);
+    }
+  }
+  for (const c of caps) {
+    const own = new Set(c.ops.filter(o => o.op !== 'add').map(o => o.n)), live = requirementsAt(repo, ref, c.name).filter(r => !r.removed && !own.has(r.n));
+    for (const o of c.ops.filter(o => o.op === 'add')) {
+      const r = live.find(x => x.name.toLowerCase() === o.name.replace(/\s+/g, ' ').trim().toLowerCase());
+      if (r) out.push(`${c.name} already has a requirement "${r.name}" (R${r.n})`);
+    }
   }
   return out;
 }
@@ -269,7 +315,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push('');
     researchBlock(repo, ref, L, cache);
     L.push('## Open plans', '');
-    const shown = view.plans.filter(p => p.plan !== t.name);
+    const shown = view.plans.filter(p => p.plan !== t.name && !p.ended);
     for (const p of shown) {
       const files = (git(repo, ['diff', '--name-only', `${ref}...${CHANGE_PREFIX}${p.plan}`], {soft: true}) ?? '').split('\n').filter(Boolean);
       L.push(`- ${p.plan}: items ${p.items.join(', ') || 'none yet'}`,

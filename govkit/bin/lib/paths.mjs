@@ -5,6 +5,8 @@ export const WORKTREES = '.govkit/worktrees';
 export const DRAFTS = '.govkit/drafts';
 export const HAND = '.govkit/hand';
 export const NAME = /^[a-z0-9][a-z0-9-]*$/;
+// The actions the command starts. planning runs at both stages; the others only once the change is open.
+export const ACTIONS = ['planning', 'plan-review', 'execute', 'delivery-review', 'completion'];
 
 const named = (name, make) => {
   if (typeof name !== 'string' || !NAME.test(name)) throw new Error(`"${name}" is not a valid name (lower-case letters, digits and hyphens, starting with a letter or digit)`);

@@ -8,33 +8,37 @@ import {renderCard, templateOf} from './render.mjs';
 import {newEntry, validateEntry, parseLedger, appendEntry, listEntries} from './records.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
-import {NAME, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir} from './paths.mjs';
+import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {parsePlan, checkPlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf} from './launch.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
 import {usageLine} from './usage.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, pendingCommit, ensureExcluded} from './target.mjs';
-import {DRAFT_FILE, draftText, checkIntentDrafts, commitText} from './items.mjs';
+import {DRAFT_FILE, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, ensureExcluded};
 
-// The actions this command starts. planning runs at both stages; the others only once the change is open.
-const ACTIONS = ['planning', 'plan-review', 'execute', 'delivery-review', 'completion'];
 const LEDGERS = ['governance-ledger', 'research', 'follow-ups', 'plan-ledger'];
 const OPEN = /^- \[open\]/, SLOT = '<!-- slot: inputs -->';
 
 // The project's govkit.yaml at the default ref; a malformed file refuses the call.
+// In a clone, the local and the remote default branch must not have each moved on: a change opened or merged then would
+// rest on one and miss the other.
+export function checkDiverged(repo, tail) {
+  const d = defaultDiverged(repo);
+  if (d) throw refuse('default-diverged', 'owner-action', `the local ${d.name} and ${d.remoteName} have each moved on; bring them together (git pull, or publish ${d.name}), then run it again.`, tail);
+}
 export function configOf(repo, tail) {
   try { return readConfig(repo, defaultOrHead(repo)); }
   catch (e) { if (e instanceof ConfigError) throw refuse('bad-config', 'stop', `${e.message}; correct it on the default branch.`, tail); throw e; }
 }
 
 // ---- trailers
-const TRAILER = /^Govkit-(Action|Route|Target|To|Session): (.*)$/;
+const TRAILER = /^Govkit-(Action|Route|Target|To|Session|Items): (.*)$/;
 // The trailers of the newest commit reachable from `ref` whose message matches `grep` and that `wanted` accepts, or null.
 export function trailersWhere(repo, ref, grep, wanted) {
   const out = git(repo, ['log', '--topo-order', '--format=%H%x1f%B%x1e', `--grep=${grep}`, ref], {soft: true});
@@ -56,10 +60,24 @@ const REVIEWED_ACTIONS = ['execute', 'delivery-review', 'completion'];
 export function reviewedPlan(repo, t) {
   return trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label);
 }
+// The review passed on what the plan was then and on each of its items as the records branch held it (Govkit-Items). A plan
+// written again after it, or an item that reads otherwise now, needs a new review.
+export const writtenPlan = (repo, t) => trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
+export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
+  const then = parseItemsTrailer(reviewed.items);
+  if (!then) return ids.length ? `the review (${shortOf(repo, reviewed.commit)}) recorded no version of the plan's items` : null;
+  const moved = blobs.filter(([id, b]) => then.get(id) !== b).map(([id]) => id);
+  return moved.length ? `the item${moved.length > 1 ? 's' : ''} ${moved.join(', ')} changed on the ${RECORDS_BRANCH} branch since the plan's review passed (${shortOf(repo, reviewed.commit)})` : null;
+}
 export function checkReviewedPlan(repo, t, tail) {
   const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
   const reviewed = reviewedPlan(repo, t);
   if (!reviewed) throw back('no review of this plan has passed on its branch');
+  const written = writtenPlan(repo, t);
+  if (written && git(repo, ['merge-base', '--is-ancestor', written.commit, reviewed.commit], {soft: true}) === null)
+    throw refuse('plan-moved', 'stop', `the plan was written again (${shortOf(repo, written.commit)}) after its review passed (${shortOf(repo, reviewed.commit)}); review it again: govkit start plan-review ${t.name}.`, tail);
+  const moved = itemsMoved(repo, reviewed, parsePlan(readAt(repo, reviewed.commit, rel) ?? '').items);
+  if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, tail);
   const same = args => git(repo, ['diff', '--quiet', ...args, '--', rel], {soft: true}) !== null;   // exit 1 (or an error) = differs
   if (!same([reviewed.commit, 'HEAD']) || !same([reviewed.commit])) {
     const id = shortOf(repo, reviewed.commit);
@@ -244,7 +262,7 @@ function meaningPart(text) {
 }
 // yes when the Meaning at HEAD equals the Meaning at the newest `plan written` commit of this plan on its branch.
 function meaningUnchanged(repo, t) {
-  const written = trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'plan written' && c.target === t.label);
+  const written = writtenPlan(repo, t);
   if (!written) return false;
   const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : meaningPart(o); };
   const now = at('HEAD'), then = at(written.commit);
@@ -399,10 +417,13 @@ export function route(ctx, opts) {
   }
   if (action === 'planning' && name === 'plan written') checkPlanWritten(ctx, {t, started, intent, entries});
   // ---- Commit.
-  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + usageTrailers(ctx, started).map(l => l + '\n').join('');
-  const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = shortRef(repo, defaultOrHead(repo));
-  const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: p.text})),
-    ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session})}))];
+  // A review that passes records the version of each of the plan's items it saw.
+  const reviewedItems = action === 'plan-review' && name === 'passed' ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n` : '';
+  const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + reviewedItems + usageTrailers(ctx, started).map(l => l + '\n').join('');
+  const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
+  const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: p.text, draft: p})),
+    ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
+  const expect = Object.fromEntries(artifacts.map(x => [x.path, x.draft.was]));
   // --check: everything above has run; report what the route would do and change nothing.
   const report = (mid = [], more = []) => {
     const out = [`check passed: ${action} for ${t.label}: ${name} can be taken.`];
@@ -431,8 +452,14 @@ export function route(ctx, opts) {
         texts.set(p, appendEntry(texts.has(p) ? texts.get(p) : readRecord(repo, p) ?? '', x.raw));
       }
       const files = [...[...texts].map(([path, content]) => ({path, content})), ...artifacts.map(x => ({path: x.path, content: x.content}))];
-      try { done = commitRecords({repo, files, message, afterCheck: ctx.afterCheck}); }
-      catch (e) { if (!(e instanceof ConflictError)) throw e; if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the same record on the records branch; run the route again. (${firstLine(e)}).`); }
+      try { done = commitRecords({repo, files, message, afterCheck: ctx.afterCheck, expect}); }
+      catch (e) {
+        if (!(e instanceof ConflictError)) throw e;
+        // Only a ledger is read again and appended to anew; an item or a purpose another session changed is not overwritten.
+        const art = artifacts.find(x => (e.paths ?? []).includes(x.path));
+        if (art) throw changedSince(art.draft, t);
+        if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the same record on the records branch; run the route again. (${firstLine(e)}).`);
+      }
     }
     if (!done.unchanged && stage === 'open') {
       started.recordsCommit = done.commit; started.recordsRoute = name;
@@ -476,6 +503,12 @@ export function route(ctx, opts) {
   return {output: out.join('\n') + '\n', commits: lines, to: r.to};
 }
 
+// The requirement changes of a plan's items, applied together to the requirements at the default ref, as completion will.
+function checkApplicable(repo, ids, itemOf, ref, tail = NOTHING_COMMITTED) {
+  const items = Object.fromEntries(ids.map(id => [id, itemOf(id)]).filter(([, it]) => it));
+  const bad = requirementChanges(items, ids, c => readAt(repo, ref, requirementsFile(c)), 'check').filter(r => r.problems.length);
+  if (bad.length) throw refuse('items-invalid', 'retry-safe', `the item${ids.length > 1 ? 's' : ''} ${ids.join(', ')} cannot ${ids.length > 1 ? 'all ' : ''}be applied: ${bad.map(r => `${r.capability}: ${r.problems.join('; ')}`).join('; ')}; draft them so that they agree, or plan them apart.`, tail);
+}
 // plan written: the plan file, its items, its check, and the items' freshness.
 function checkPlanWritten(ctx, {t, started, intent, entries}) {
   const {repo, kitRoot} = ctx, ref = defaultOrHead(repo), text = planText(repo, t.name);
@@ -497,6 +530,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries}) {
     const why = staleOf(repo, view.all[id], ref);
     if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`);
   }
+  checkApplicable(repo, plan.items, id => intent.overlay[id] ?? view.all[id], ref);
 }
 
 // ---- open <name> --items <id>[,<id>]: the change's branch and worktree, in the middle of `planning` at the intent stage
@@ -511,6 +545,7 @@ export function open(ctx, opts) {
   if (new Set(wanted).size !== wanted.length) throw refuse('bad-items', 'retry-safe', `an item is named twice in --items ${wanted.join(',')}.`, NOTHING_WRITTEN);
   const here = branchOf(repo);
   if (here?.startsWith(CHANGE_PREFIX)) throw refuse('wrong-checkout', 'stop', `opening a change must not run on a change branch, and this checkout is on ${here}; run it in the primary checkout.`, NOTHING_WRITTEN);
+  checkDiverged(repo, NOTHING_WRITTEN);
   const ref = defaultOrHead(repo), branch = CHANGE_PREFIX + t.name, wt = join(primaryTop(repo), worktreeDir(t.name));
   if (hasBranch(repo, t.name)) throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, 'intent'), started = readStart(dir);
@@ -533,6 +568,7 @@ export function open(ctx, opts) {
     const why = staleOf(repo, view.all[id], ref);
     if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`, NOTHING_WRITTEN);
   }
+  checkApplicable(repo, wanted, id => intent.overlay[id] ?? view.all[id], ref, NOTHING_WRITTEN);
   // The drafts as they will be in the worktree (computed now, so that a draft that does not parse refuses before any write).
   const newDir = join(wt, draftsDir(t.name)), files = readdirSync(dir).filter(f => f !== '.start.json'), moved = new Map();
   for (const f of files) {

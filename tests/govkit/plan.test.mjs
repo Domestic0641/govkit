@@ -229,6 +229,21 @@ for (const [name, ops, re] of [
     assert.deepEqual([r.added, r.changed, r.removed], [[], [], []]);
   });
 }
+test('applyRequirements: a change that renames to the name of another live requirement is a problem', () => {
+  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'notes print in ORDER', sentence: 's', scenarios: ['When a, then b.']}], {capability: 'notes', plan: 'p'});
+  assert.ok(r.problems.some(x => /change R1 "notes print in ORDER": a requirement of that name already exists in notes/.test(x)), r.problems.join('|'));
+  assert.equal(r.text, REQS);
+  const add2 = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Fresh', sentence: 's', scenarios: ['When a, then b.']}, add('fresh')], {capability: 'notes', plan: 'p'});
+  assert.ok(add2.problems.some(x => /add "fresh": a requirement of that name already exists/.test(x)), add2.problems.join('|'));
+});
+test('applyRequirements: an add of a name that a change or remove in the same call frees is no problem', () => {
+  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes persist', sentence: 's', scenarios: ['When a, then b.']}, add('Notes survive a restart')], {capability: 'notes', plan: 'p'});
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.added, [{n: 4, name: 'Notes survive a restart'}]);
+  assert.deepEqual(applyRequirements(REQS, [{op: 'remove', n: 3, name: 'x', reason: 'r'}, add('Notes print in order')], {capability: 'notes', plan: 'p'}).problems, []);
+  // A change that keeps its own name is no clash with itself.
+  assert.deepEqual(applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes survive a restart', sentence: 's', scenarios: ['When a, then b.']}], {capability: 'notes', plan: 'p'}).problems, []);
+});
 test('applyRequirements: an add may reuse the name of a removed requirement', () => {
   assert.deepEqual(applyRequirements(REQS, [add('Old thing')], {capability: 'notes', plan: 'p'}).problems, []);
 });
@@ -295,6 +310,15 @@ for (const [name, [from, to], re] of ITEM_CASES) {
     assert.ok(out.some(x => re.test(x)), out.join('|'));
   });
 }
+test('checkItem: a rename onto another live name is reported; an add of a name the item frees is not', () => {
+  const noRemove = mutate(ITEM_A, '### remove R3 · Notes print in order\nBecause order is now set by search.', '');
+  const clash = checkItem(parseItem(mutate(noRemove, '### change R1 · Notes survive a restart', '### change R1 · Notes print in order')), itemCtx());
+  assert.ok(clash.some(x => /change R1 "Notes print in order": a requirement of that name already exists/.test(x)), clash.join('|'));
+  const freed = checkItem(parseItem(mutate(ITEM_A, '### add · Notes can be searched', '### add · Notes print in order')), itemCtx());
+  assert.deepEqual(freed, [], 'R3 is removed by the item, so its name may be added');
+  const renamed = checkItem(parseItem(mutate(mutate(ITEM_A, '### change R1 · Notes survive a restart', '### change R1 · Notes persist'), '### add · Notes can be searched', '### add · Notes survive a restart')), itemCtx());
+  assert.deepEqual(renamed, [], 'R1 is renamed by the item, so its old name may be added');
+});
 test('checkItem: a bullet that does not start "When" is not a scenario', () => {
   const out = checkItem(parseItem(mutate(ITEM_A, '- When it ends, then the exit code is 0.', '- Then it ends, when 0.')), itemCtx());
   assert.ok(out.some(x => /has no scenario/.test(x)));
