@@ -221,3 +221,80 @@ a worker commits nothing and the route makes one commit; task 3 is added.
 ## Follow-ups read
 None bears on this item. Six open follow-ups against the kit itself are
 left; two are still offered.
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: stale-item-in-lists
+action: plan-review
+route: passed
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: none needed
+base: cd455b98a
+summary: Revised plan stale-item-in-lists reviewed in the planning context (the changed parts): passed, no findings.
+reviewer: same context · claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+A re-entry after a correction: the changed parts and what depends on them
+were reviewed; the rest stands as in review entry 2.
+- Purpose and item: unchanged since entry 2.
+- Research: report 2, unchanged.
+- Meaning: Measured by line 5, the only line changed.
+- Tasks: task 3 (new), the Where lines, and the sentence removed from
+  task 1.
+- Evidence entry 4: the finding that caused the revision.
+
+## Research sufficient
+Yes. The changed line rests on an observation, not on a report: the test
+run in evidence entry 4, and the assertion itself, read here at
+`tests/govkit/complete.test.mjs` ("two items touching two capabilities…",
+its last assertion). `gamma` there removes R2, which the merge has already
+removed, and adds "Notes have tags", which the merge has added: it is stale
+by `staleOf`. Report 2 did not list this assertion among the list
+assertions; it named the test files and not each assertion, which was
+enough for the meaning but not for the promise "pass unchanged". No new
+question is needed: the run showed this is the only one.
+
+## Research covers
+Checked against the run in evidence entry 4 over the four test files that
+assert list lines: 84 passed and one failed, this assertion. No other
+surface is touched by the revision.
+
+## Meaning sound
+Yes. Scenario 5 of the requirement ("when an item is not stale, its line
+reads as it did before") is still measured: every other exact-line
+assertion passes unchanged, and the one excepted is of a stale item, so its
+correction is scenario 1 and 2 at work, not a breach of 5. Nothing is added
+beyond the correction.
+
+## Tasks faithful
+- Measured by line 5: task 3, with the proof of task 2.
+- Tasks 1 and 2 are done (evidence entries 3 and 4); their text changes
+  only in Where and in the sentence about committing, which the kit's one
+  commit for each route made impossible.
+- Task 3 names the file, the test, the assertion and the exact new text; a
+  cheap executor can follow it. Its proof shows what it claims.
+
+## Requirement changes right
+Unchanged since entry 2: one requirement added, none changed or removed.
+
+## Tests reviewed
+No test is added by the revision; one assertion is corrected, and it then
+protects the new behaviour at a merge with several causes at once, at no
+cost. Task 3's proof runs four test files where one
+(`tests/govkit/complete.test.mjs`) would do, since the code has not changed
+since the run in evidence entry 4. It is left as written: sending the plan
+back to narrow a proof would cost more than the run.
+
+## Documentation reviewed
+"none" still sound; no edit needed.
+
+## Independence right
+"no" is still right: the revision corrects one test assertion.
+
+## Findings
+none
