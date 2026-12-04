@@ -1,81 +1,91 @@
-# Handing work to a worker, and checking the owner's answer
+# Handing work to a worker
 
-Status: proposed for step 7f; not approved, not built.
+Status: approved by the owner on 2026-12-04; being built (step 7f).
+
+## Decided by the owner
+
+1. Workers are started through Paseo, so that every session can be watched
+   there. A plain command line is the fallback on a host without Paseo.
+2. One Paseo workspace for each wanted item, on the change's worktree, and
+   one for each capability, on the primary checkout. Every session for an
+   item or a capability belongs in its workspace.
+3. The owner's answer is not checked against the session record. The route
+   needs the owner's words and records them; no failure has shown that more
+   is needed.
+4. Session labels as rules, the per-target lock and messages between
+   sessions are not carried. A worker's session carries a readable name.
 
 ## What the old kit had
 
 About 2,800 lines in ten files (`audit/session-guards.md`, an unverified
-inventory: 97 refusals and guards, 27 fixed limits). Every launch went
-through Paseo: a session was created, held, labelled, verified, sent a
-packet, polled, and closed. A launch through `pi` alone was never built.
-Sessions carried labels, one planner held a lock per target, and sessions
-returned results to each other by packets.
+inventory: 97 refusals and guards, 27 fixed limits). A session was created,
+held, labelled, verified, sent a packet, polled and closed; one planner
+held a lock per target; sessions returned results to each other by packets.
 
-## What this kit needs
+## The launcher
 
-Three things, from `needs.md`:
+One module knows how a session is started (`bin/lib/launch.mjs`). It has
+two forms with the same four operations: make sure a workspace exists,
+start a worker, read a worker's state, read its last words.
 
-1. A worker in a fresh context for research questions, for tasks, and for
-   an independent review, given its unit and nothing else.
-2. The model and reasoning level for each role, from the roles file.
-3. Proof that the owner answered after being asked.
+- **Paseo.** `paseo workspace create` on a folder with a title; `paseo run
+  --background` in that workspace with a title, labels, the provider, model
+  and reasoning level; `paseo inspect` for the state. Used when the `paseo`
+  command is present.
+- **Command line.** `pi -p`, detached, its output to a file. No workspace.
 
-## Proposed
+Another host is another form of this module, and nothing else changes.
 
-**One verb, `kit hand`.** It builds the packet, starts one worker, and
-brings the result back.
+## Workspaces
 
-- `kit hand <capability> [--plan <name>] --unit research | tasks |
-  plan-review | delivery-review [--questions <n,…> | --tasks <n,…>]`
-- The packet is the worker card with only the unit's template, the rules
-  the unit needs, and the unit's inputs read at a commit: the questions; or
-  the tasks with the Meaning lines they realize; or, for a review, the
-  purpose, the wanted item, the cited research, the plan and the evidence.
-  Nothing from the calling context goes in.
-- The worker is started with `pi -p --no-session --model <pair>`, detached
-  from the caller's shell, in the change's worktree (or the primary
-  checkout for research). Its reply goes to a file under `.kit/hand/<id>/`.
-- `kit hand wait <id>` waits up to a limit and prints the state: running,
-  returned, failed (no reply, or the process ended without one). A run is
-  never started twice for one unit while one is running.
-- The caller takes the returned entry into its own drafts. The worker
-  commits nothing. For a review, the command writes the entry's
-  `reviewer: independent · <model>` line from the run's record.
-- At `plan-review: passed` and `delivery-review: passed`: when the plan
-  says `Independent review: yes`, the route refuses unless a returned
-  review run exists for the commit reviewed.
+`kit start` on a capability makes sure the capability's workspace exists
+(title: the capability's name). `kit open` creates the item's workspace on
+the new worktree (title: `<capability> · <item>`). Neither fails when the
+workspace cannot be made: the output says so, and the work goes on.
 
-**Models.** The roles file gives each profile its model and reasoning
-level; the project may override it in one file. `kit hand` refuses a model
-the host does not offer. No plan or task names a model.
+## `kit hand`
 
-**The owner's answer.** `kit ask <action> <capability> [--plan <name>]`
-marks the time a stop's question was put. A route that needs the owner's
-words then passes only when the session's own record shows an owner turn
-after that time. Only times are read, never words. When the session record
-cannot be read, the route still passes and the entry says `owner turn: not
-verified`.
+`kit hand <capability> [--plan <name>] --unit research | tasks |
+plan-review | delivery-review [--questions <n,…> | --tasks <n,…>]`
+
+It is called inside a started action, and the unit must suit the action:
+research in `purpose` and `planning`, tasks in `execute`, each review in
+its own action.
+
+- **The packet** is the worker card with only the unit's template, the
+  rules the unit needs, and the unit's inputs: the questions as drafted; or
+  the tasks with the Meaning lines they realize and the plan's Tests and
+  Documentation sections; or, for a review, the purpose, the wanted item,
+  the research the plan cites, the plan, and for a delivery review the
+  evidence and the range of commits. Nothing else from the calling context.
+- **The worker** runs in the item's workspace (the capability's, before a
+  change is opened), named `worker · <unit> · <plan or capability>`, on the
+  model its role has in `config/model-roles.yaml`. A model the host does
+  not offer is refused.
+- **The result** is the entry the unit's template asks for, written by the
+  worker to a file the packet names. The worker commits nothing.
+- `kit hand wait <id>` waits and reports `running`, `returned` or `failed`
+  (the session ended with no valid result). On `returned` it puts the entry
+  into the calling action's drafts, once.
+- One worker at a time for a target.
+
+## Independent review
+
+When the plan's Independent review line says yes, `plan-review` and
+`delivery-review` take the route `passed` or `findings` only with a
+returned review for the commit under review, and the entry must be as the
+reviewer wrote it. The command writes the entry's `reviewer` line.
+
+## `kit status`
+
+One screen: each capability and what is next for it; each open plan, its
+item and what is next; each worker handed out, its unit and state.
 
 ## Not carried
 
-- Paseo sessions: create, hold, label, verify, send, poll, close.
-- Session labels and the per-target lock. A started action already holds
-  its target: its drafts folder refuses another action.
-- Packets between sessions (`return`, `send`, `wait`, `branch`).
+- Holding, labelling, verifying and closing sessions; packets between
+  sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
 - Starting a whole action in a fresh session by command. Every action can
   be started in any session, since its state is in git and its drafts; the
-  owner opens the session.
-
-## Why `pi -p` and not Paseo
-
-Every worker that built this kit (about twenty runs) was started that way.
-Two faults were seen, and the design answers both: a run ended with no
-reply (so a missing reply is a state, `failed`, not a wait), and a run died
-with the shell that started it (so runs are detached).
-
-## Questions for the owner
-
-1. Launch through `pi -p` alone, with no Paseo path?
-2. Check the owner's answer from the session record, by time only?
-3. Leave out labels, the lock and the session verbs?
-4. When the session record cannot be read: pass and mark it, or refuse?
+  owner opens the session in the item's workspace.
+- The check that the owner took a turn after a question.
