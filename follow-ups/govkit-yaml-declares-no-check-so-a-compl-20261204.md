@@ -10,8 +10,8 @@ base: f94391a84
 summary: govkit.yaml declares no check, so a completion merges with none, while AGENTS.md says there is one.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The trial merged to main with no project check run.
