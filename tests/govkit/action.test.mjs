@@ -250,6 +250,20 @@ test('items: in order, by capability, ready only, and all; item show prints the 
   assert.throws(() => itemShow(ctx(repo), {id: 'alpah'}), e => e instanceof Refusal && /^no-such-item \(retry-safe\): there is no item "alpah" on the records branch; the items are alpha, beta, gone, other.*alpha/.test(e.message));
 }));
 
+test('items: a stale item reads stale with the reason of govkit open, for each cause, and is left out of --ready', () => inRepo(repo => {
+  const base = seed(repo, {items: {chg: {change: true}, twin: {add: 'Notes are tidy'}, bad: {change: true, base: 'not-a-commit'}, fresh: {add: 'Notes have tags'}}});
+  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.')
+    + '\n### R2 · Notes are tidy\nNotes are tidy.\n\n- When a note is added, then it is tidy.\n\n(plan `other`)\n');
+  git(repo, 'commit', '-q', '-am', 'R1 moved, R2 added');
+  const line = id => items(ctx(repo)).output.split('\n').find(l => l.startsWith(`- ${id}: `));
+  const short = git(repo, 'rev-parse', '--short', base).trim();
+  assert.equal(line('chg'), `- chg: outcome of chg — stale: notes R1 changed since its base ${short} · touches notes · depends on nothing`);
+  assert.equal(line('twin'), '- twin: outcome of twin — stale: notes already has a requirement "Notes are tidy" (R2) · touches notes · depends on nothing');
+  assert.equal(line('bad'), '- bad: outcome of bad — stale: its base "not-a-commit" is not a commit of this repository · touches notes · depends on nothing');
+  assert.equal(line('fresh'), '- fresh: outcome of fresh — ready · touches notes · depends on nothing');
+  assert.equal(items(ctx(repo), {ready: true}).output, '- fresh: outcome of fresh — ready · touches notes · depends on nothing\n');
+}));
+
 test('item drop: needs the owner; refuses an item another wanted item depends on, or one in progress; then commits', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}, beta: {deps: ['alpha'], add: 'B'}, solo: {add: 'S'}}});
   refused('needs-owner', () => itemDrop(ctx(repo), {id: 'beta'}), 'owner-action');
@@ -351,7 +365,7 @@ test('item drop: an item changed by another session between the check and the co
 
 // ---- a stale item approved again as written (r5 finding 7)
 test('a stale item drafted again and left as it is is collected by intent approved; it is then fresh, and an untouched fresh draft is not', () => inRepo(repo => {
-  seed(repo, {items: {old: {change: true}, fresh: {}}});
+  seed(repo, {items: {old: {change: true}, fresh: {}, still: {change: true}}});
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved');
   const c = ctx(repo);
@@ -361,6 +375,10 @@ test('a stale item drafted again and left as it is is collected by intent approv
   fill(join(intentDir(repo, 'q'), 'governance-ledger.approval.md'));
   const out = route(c, {action: 'planning', name: 'q', route: 'intent approved', owner: 'yes, still as written'}).output;
   assert.match(out, /items\/old\.md/); assert.doesNotMatch(out, /items\/fresh\.md/);
+  const planned = out.split('## What can be planned now')[1];
+  assert.match(planned, /\n- old: /); assert.match(planned, /\n- fresh: /); assert.doesNotMatch(planned, /\n- still: /);
+  assert.match(items(ctx(repo)).output, /\n- old: outcome of old — ready · /);
+  assert.match(items(ctx(repo)).output, /\n- still: outcome of still — stale: notes R1 changed since its base /);
   const rec = readRecord(repo, 'items/old.md');
   assert.match(rec, new RegExp(`^base: ${git(repo, 'rev-parse', '--short', 'HEAD').trim()}`, 'm'));
   assert.match(rec, /^authority: .*yes, still as written/m);
