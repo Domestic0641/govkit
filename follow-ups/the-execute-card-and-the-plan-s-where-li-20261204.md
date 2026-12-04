@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: The execute card and the plan's Where line let the planner do tasks in its own context; the owner wants tasks handed to a worker.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: I approved the follow-ups.
 
 ## Why it matters
 The planner's context is the costliest place to write code and tests; in the trial it started to, on its own judgment that the tasks were very small.
