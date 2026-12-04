@@ -4,7 +4,7 @@
 Deliver the plan's tasks, each with its proof observed.
 
 **Context:**
-either
+same
 
 **Profile:**
 executor

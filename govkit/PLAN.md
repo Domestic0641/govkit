@@ -15,7 +15,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
 | 7 | Build one thin path end to end | planner and workers | done |
 | 7j | Rebuild the front half (owner, 2026-12-04) | planner and workers | done; one independent review (Fable), 9 findings corrected, corrections not re-reviewed |
-| 8 | Trial on a real small change | planner | next |
+| 8 | Trial on a real small change | a new Paseo session, the owner answering | started 2026-12-04: the item list shows a stale item as ready |
 | 9 | Decide the cutover and migration | owner | not started |
 
 Steps 3 and 4 can run while step 2 is being finished.
@@ -264,6 +264,11 @@ this repository with the owner answering the stops.
   the cost line should show for them (owner, 2026-12-04: "make it a follow
   up"). Belongs with the open research on how difficulty should drive the
   model: both feed the budget and the model tiers.
+- Research, after the trial and with its evidence (owner, 2026-12-04): how
+  the planning session divides, sizes, assigns and parallelises the work it
+  hands over, for the best result at the least cost and time. One topic
+  with the model-choice research above. Until then the cards say nothing
+  more than they do; one worker at a time for a change.
 
 ## Parked (not built until proven needed)
 
