@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Small unclear points met in planning's meaning part: the Budget line names no unit, and the inputs cut a capability's purpose mid-sentence.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: I approved the follow-ups.
 
 ## Why it matters
 The budget was a guess, and the Capabilities list is hard to read.
