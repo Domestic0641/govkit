@@ -139,3 +139,96 @@ Eight follow-ups exist, all raised in this planning against the kit itself
 and for a capability that does not exist yet; none bears on this item, and
 each is left: the six open ones (three of them raised by the owner at this
 approval) and the two still offered.
+
+---
+
+entry: 3
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved
+date: 2026-12-04
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: Approve
+base: b80a089d0
+summary: Two new capabilities (owner-approvals, work-contexts) and three items: owner-side-of-planning, approved-is-shown, fresh-workers-do-the-work.
+concerns: owner-approvals, work-contexts
+
+## Approved
+New purposes: `owner-approvals`, `work-contexts`. New items:
+`owner-side-of-planning`, `approved-is-shown`, `fresh-workers-do-the-work`.
+The owner approved this summary, as shown (they asked not to approve the
+full record text: "I don't need to approve the complete text of the
+capability and item records"):
+
+**1. The owner's side of planning** · capability **owner-approvals** (new)
+Planning stops you only to settle something unclear or to approve. Each approval is a plain summary like this one: every item's overview with its capability highlighted, what a yes sets going and what was cut. The summary is recorded with your approval, and the records are written to match it. A new capability is proposed only when no existing one's purpose fits. "Approve and plan now" carries straight on to the plan, and one small item is one stop. "Measured by" says what you'll see, never which tests, so a test fix is not a change of meaning. Constitution clause 9 changes from "exact text" to "a plain summary".
+
+**2. Approved means shown** · capability **owner-approvals**
+The kit refuses to record your approval if any draft changed after the check I ran just before asking you, or if I ran no check at all.
+
+**3. Fresh workers by default** · capability **work-contexts** (new)
+Tasks and both reviews go to a fresh worker, except a small, bounded, low-risk edit, which the planner may do and review itself, saying why it qualifies. Constitution clauses 13 and 14 change to match. Finer criteria and model choice are left to a later item on model selection and context management.
+
+**New capability owner-approvals:** how the kit asks you to decide and what it records as your decision. Items 1 and 2 belong here: both are about the moment you decide.
+**New capability work-contexts:** what the planning session does itself and what goes to a fresh worker. Item 3 belongs here. The only existing capability, wanted-items, is about the forward plan, so neither fits there.
+
+## How it was worked out
+The request, in the owner's words: "Three things, as one change. (1) The
+planning and execute cards, for the owner's side: [...] (2) What is recorded
+as approved is what the owner was shown [...] (3) Plan review and delivery
+review are made by a fresh worker by default [...]" (the full request is in
+the start record). The owner also directed, in the same message: take up
+the open follow-ups that fit; take the two approval follow-ups into one
+item; for the implementation-corrections follow-up, the cause is an
+implementation promise written into the protected meaning, not a missing
+route. No say-back stop was made: the request was clear. The planner
+proposed the three items along the request's three parts, moving
+in-context execution into `fresh-workers-do-the-work`. The owner asked
+for research and a criterion for in-context work, for capabilities to be
+shown with each item and why, and for summary-level approval; then
+directed: "For now the default behaviour shoukd be fresh review and fresh
+worker except for small bounded low risk edits." Finer criteria were left
+to a later item on model selection and context management.
+
+## Research relied on
+#4 (answering question #3): every surface for the request; in particular that "approve and plan
+now" has no route, that `--check` stores nothing and nothing compares a
+draft with its last check, and that the review default sits in clause 13,
+the independent-review rule, the plan line and `needs-independent`.
+
+## Capabilities and overlaps
+The kit had no capability for its own working, so two are proposed, only
+those the request needs. Asking, presenting and recording approvals belong
+to `owner-approvals`; where tasks and reviews run belongs to
+`work-contexts`. Overlap with the wanted item `wanted-items-compatible`:
+none; it touches only `wanted-items`. No open plans.
+
+## Why these items
+`owner-side-of-planning` is how the owner is asked, and is card text with
+one route. `approved-is-shown` is a guard in the command that the owner can
+see refuse; it stands alone. `fresh-workers-do-the-work` changes who does
+the work and the reviews, and the constitution with it. Each can be
+accepted without the others; merging any two would join a wording change
+to a command guard or to a change of the constitution.
+
+## What comes next
+Nothing depends on anything. The owner answered "Approve". The three are
+planned together now, as one change, under the owner's opening direction
+for this trial: "You are the planning session for one change" and "Three
+things, as one change". The follow-up offered for a later item on model
+selection and context management was not yet answered; it is not filed.
+
+## Follow-ups read
+Taken up by `owner-side-of-planning`: what-the-owner-is-asked-to-approve-shoul-20261204
+and the-proposed-capabilities-and-wanted-ite-20261204 (the two approval
+follow-ups, as one item), planning-stops-to-say-the-request-back-o-20261204,
+the-planning-card-s-scope-step-asks-for-20261204,
+approve-and-plan-now-has-no-route-of-its-20261204 (its card-reprint half
+was done directly on 2026-12-04), minimum-sufficiency-is-always-considered-20261204,
+the-kit-should-tell-an-implementation-co-20261204 (with the cause the
+review found). Taken up by `approved-is-shown`:
+text-recorded-as-approved-was-not-the-te-20261204. Taken up by
+`fresh-workers-do-the-work`: the-execute-card-and-the-plan-s-where-li-20261204,
+reviews-made-by-the-plan-s-author-in-its-20261204. Left, as not asked for:
+the other 13 open follow-ups.
