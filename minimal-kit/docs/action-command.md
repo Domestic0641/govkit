@@ -108,6 +108,48 @@ completion entry, "none needed" into every other. On a route that is not
 the owner's, a filled approval or completion entry, or a changed capability
 record, is refused. The route `findings` needs at least one open finding.
 
+## Opening a change
+
+`planning` starts on a capability and ends on a plan. In between, `kit open
+<capability> <plan> --item <id>` creates the branch `change/<plan>` from the
+default branch, a worktree under `.kit/worktrees/`, and the plan from its
+template, and moves the action's drafts into the worktree. The same action
+goes on there as a plan-target action. If any step fails, the branch and
+worktree are removed and the drafts stay where they were.
+
+An item is opened only when it is ready: every item it depends on is
+delivered, and no open plan names it. A plan keeps the item it was opened
+for. These states are derived, never written: an item is delivered when a
+plan that names it has an accepted completion entry on the default branch,
+and in progress when a change branch names it.
+
+## What the command checks in a plan
+
+At `plan written` the command refuses a plan that is not whole. The checks
+are mechanical; whether the plan is right is the review's judgment.
+
+- Every field of the Meaning is filled, and no placeholder of the template
+  is left. Only the template's own placeholders count, so a plan may hold
+  angle brackets of its own.
+- Each `change` or `remove` names a Delivered line that exists and quotes it
+  as it reads.
+- Every done criterion of the item has a Measured-by line.
+- The independent-review line says `no`, or `yes` with a reason.
+- The research it cites exists. The Tests and Documentation sections are
+  filled. Every task has its four fields and names a line of the Meaning.
+
+The wanted items are checked whenever they change: ids unique, every
+dependency a real item, no cycle.
+
+## The plan does not move after its review
+
+From `plan-review: passed` on, `execute`, `delivery-review` and `completion`
+refuse to start or to route when the plan differs from the reviewed one.
+The way back is the route `findings`, after which `planning` changes the
+plan and it is reviewed again. The command writes each review entry's
+`meaning-unchanged` line: whether the Meaning still reads as the owner
+approved it.
+
 ## What this design does not do yet
 
 - **It cannot tell that the owner really answered.** The owner's words are

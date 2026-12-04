@@ -1,6 +1,7 @@
 // The one place that names the kit's branches and record folders.
 export const RECORDS_BRANCH = 'records';
 export const CHANGE_PREFIX = 'change/';
+export const WORKTREES = '.kit/worktrees';
 export const NAME = /^[a-z0-9][a-z0-9-]*$/;
 
 const named = (name, make) => {
@@ -15,6 +16,7 @@ export const followUpFile = id => named(id, n => `follow-ups/${n}.md`);
 // On the default branch and the change's branch.
 export const deliveredFile = name => named(name, n => `capabilities/${n}.md`);
 export const planFile = plan => named(plan, n => `plans/${n}/plan.md`);
+export const worktreeDir = plan => named(plan, n => `${WORKTREES}/${n}`);
 export const planLedger = plan => named(plan, n => `plans/${n}/ledger.md`);
 
 const KINDS = [

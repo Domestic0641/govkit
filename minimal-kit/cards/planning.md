@@ -65,8 +65,10 @@ planner
      Delivered text before and after. When one new item delivers what is
      wanted and no independent review is needed, ask this together with `approve-items`,
      as one question.
-10. act `write-meaning` · Create the change's branch and worktree, and write
-   the Meaning part there exactly as approved, with the approval entry.
+10. act `write-meaning` · Open the change with the command (`kit open`): it
+   creates the change's branch and worktree and the plan from its template,
+   and moves this action's drafts there. Go on in that worktree. Write the
+   Meaning part exactly as approved, with the approval entry.
    - Mutates: the plan's Meaning part
    - Produces: `plan` › meaning; `plan-ledger` › approval
 11. act `write-tasks` · Write the plan's Tests and Documentation sections,

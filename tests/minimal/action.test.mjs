@@ -42,18 +42,74 @@ function fill(file, {extra = {}, open = false} = {}) {
 }
 const fillAll = (dir, files, opts) => files.forEach(f => fill(join(dir, f), opts));
 const edit = (file, from, to) => writeFileSync(file, readFileSync(file, 'utf8').replace(from, to));
-const touchCap = dir => writeFileSync(join(dir, 'capability.md'), readFileSync(join(dir, 'capability.md'), 'utf8').replace(/<[^<>\n]+>/g, 'filled') + '\nEdited.\n');
+const touchCap = dir => writeFileSync(join(dir, 'capability.md'), readFileSync(join(dir, 'capability.md'), 'utf8').replace(/<[^<>]+>/g, 'filled') + '\nEdited.\n');
 const approve = (repo, owner = 'yes, as written') => {
   start(ctx(repo), {action: 'purpose', capability: 'demo'});
   const dir = draftDir(repo, 'demo'); touchCap(dir); fill(join(dir, 'capability-ledger.approval.md'));
   return route(ctx(repo), {action: 'purpose', capability: 'demo', route: 'approved', owner});
 };
-// A change branch with a plan, whose last route is `planning: plan written`.
+// A capability with one wanted item, and a plan for it that passes the plan check.
+const CAP_ONE = `# Capability: demo
+
+## Purpose
+
+- **What it is:** a demo thing.
+
+## Wanted
+
+### Alpha
+
+- **Id:** alpha
+- **Outcome:** it works
+- **Leaves out:** nothing
+- **Done when:**
+  - \`1. it starts\`
+- **Contributes:** the purpose
+- **Depends on:** none
+`;
+const PLAN_ONE = `# Plan: p1
+
+Capability: demo · Wanted item: alpha
+
+## Meaning
+
+- **Delivered changes:** add: Alpha works.
+- **Other lines affected:** none
+- **Shown to the owner:** a table
+- **Decisions:** use A
+- **Measured by:**
+  - \`1. a test run\`
+- **Independent review:** no
+- **Budget:** one hour
+- **Leaves out:** nothing
+- **Research relied on:** none needed, because nothing is unknown
+
+## Tasks
+
+### Tests
+
+- none, because nothing
+
+### Documentation
+
+- none, because nothing
+
+### 1. Do it
+
+- **Realizes:** Delivered changes
+- **Do:** it
+- **Proof:** passes
+- **Where:** here
+`;
+// A change branch with a plan, whose last route is `planning: plan written`; for a later action, a `plan-review: passed` route
+// follows it (execute, delivery review and completion rest on a reviewed plan).
 function onPlan(repo, to = 'plan-review') {
   git(repo, 'checkout', '-q', '-b', 'change/p1');
-  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true}); writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), '# Plan p1\n');
+  mkdirSync(join(repo, 'plans', 'p1'), {recursive: true}); writeFileSync(join(repo, 'plans', 'p1', 'plan.md'), PLAN_ONE);
   git(repo, 'add', '-A');
-  git(repo, 'commit', '-q', '-m', `planning: plan written (plan p1)\n\nKit-Action: planning\nKit-Route: plan written\nKit-Target: plan p1\nKit-To: ${to}\nKit-Session: s0`);
+  const route = (action, name, next) => git(repo, 'commit', '-q', '--allow-empty', '-m', `${action}: ${name} (plan p1)\n\nKit-Action: ${action}\nKit-Route: ${name}\nKit-Target: plan p1\nKit-To: ${next}\nKit-Session: s0`);
+  route('planning', 'plan written', to === 'plan-review' ? to : 'plan-review');
+  if (to !== 'plan-review') route('plan-review', 'passed', to);
 }
 
 test('next: purpose for a new capability, planning after purpose is approved', () => inRepo(repo => {
@@ -206,9 +262,10 @@ test('kit.mjs: help prints the usage; output piped to head is refused', () => in
 
 // ---- corrections after the independent review
 const install = (repo, body) => { const h = join(repo, '.git', 'hooks', 'pre-commit'); writeFileSync(h, `#!/bin/sh\n${body}\n`); chmodSync(h, 0o755); };
-const planningDrafts = repo => {   // planning on plan p1 with the two approval drafts filled
+const planningDrafts = (repo, withCap = true) => {   // planning on plan p1 with the two approval drafts filled (and the capability draft, which the plan check reads)
   start(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1'});
   const dir = draftDir(repo, 'p1', 'plan');
+  if (withCap) writeFileSync(join(dir, 'capability.md'), CAP_ONE);
   fill(join(dir, 'plan-ledger.approval.md'), {extra: {approved: 'meaning'}}); fill(join(dir, 'capability-ledger.approval.md'));
   return dir;
 };
@@ -338,11 +395,11 @@ test('9 a tip that moved between the check and the update is a conflict: the rou
   assert.equal(count(ledger, /^summary: a summary$/gm), 1);
 }));
 
-test('10 plan states: a plan whose branch is gone is read from the default branch; planning cannot write the plan on a capability target', () => inRepo(repo => {
+test('10 plan states: a plan whose branch is gone is read from the default branch; planning cannot take plan written on a capability target (not-open, was not-built)', () => inRepo(repo => {
   git(repo, 'commit', '-q', '--allow-empty', '-m', 'completion: accepted (plan p2)\n\nKit-Action: completion\nKit-Route: accepted\nKit-Target: plan p2\nKit-To: integrated\nKit-Session: s0');
   assert.match(next(ctx(repo), {capability: 'demo', plan: 'p2'}).output, /^nothing: the plan ended with accepted\n/);
   refused('no-plan', () => next(ctx(repo), {capability: 'demo', plan: 'p3'}));
-  assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', route: 'plan written', owner: 'yes'}), e => e instanceof Refusal && /^not-built \(stop\).*branch/.test(e.message));
+  assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', route: 'plan written', owner: 'yes'}), e => e instanceof Refusal && /^not-open \(retry-safe\): open the change first: kit open demo <plan> --item <id>/.test(e.message));
 }));
 
 test('11 the output check runs first, help and usage errors included', () => inRepo(repo => {
@@ -397,7 +454,7 @@ test('14 in the pending state another route is refused and names the route to ta
 
 test('15 owner-only records are refused on a route the owner does not decide', () => inRepo(repo => {
   onPlan(repo);
-  planningDrafts(repo);
+  planningDrafts(repo, false);
   assert.throws(() => route(ctx(repo), {action: 'planning', capability: 'demo', plan: 'p1', route: 'blocked'}), e => e instanceof Refusal && /^needs-owner-route \(retry-safe\).*approval\.md.*blocked/.test(e.message));
 }));
 

@@ -13,7 +13,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
-| 7 | Build one thin path end to end | planner and workers | started: 7a to 7d done |
+| 7 | Build one thin path end to end | planner and workers | started: 7a to 7e done |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -87,8 +87,8 @@ test beside it (`tests/minimal/`).
 | 7b | Render a card with its rules, templates and standards (`bin/lib/render.mjs`, `bin/render.mjs`; built by Sonnet 5.5 medium, reviewed in context) | done |
 | 7c | Records and the records branch: paths, the guarded commit without a checkout, entries (write, list, validate, append-only), a read-only `record` command (`bin/lib/paths.mjs`, `git-store.mjs`, `records.mjs`, `store.mjs`, `bin/record.mjs`; built by Sonnet 5.5 medium; independent review on Opus 5.5 medium raised seven findings, all accepted and corrected; corrections reviewed in context) | done |
 | 7d | The action command: `kit next`, `kit start`, `kit route` (`bin/kit.mjs`, `bin/lib/action.mjs`; design in `docs/action-command.md`; the old command's 370 refusals and guards listed in `audit/action-guards.md`; built by Sonnet 5.5 medium; two independent reviews on Opus 5.5 medium, eleven then four findings, all accepted and corrected; the last corrections checked by tests, not reviewed independently again). It does not yet create a change's branch, apply Delivered changes or merge. | done |
-| 7e | Planning's own checks and inputs: dependencies, Delivered changes, overlaps, research flags; the change's branch and worktree | next |
-| 7f | Sessions and dispatch: a worker for research, tasks and independent reviews; the model check | |
+| 7e | Opening a change and checking the plan: `kit open` (branch, worktree, plan from the template, drafts moved); the plan and wanted-item checks at planning's routes (`bin/lib/plan.mjs`); planning's inputs (item states, other capabilities, open plans, research whose sources changed); standards given when the plan has tests or documents; the plan held fixed after its review; `meaning-unchanged` written by the command. Built by Sonnet 5.5 medium in two parts; two independent reviews on Opus 5.5 medium, thirteen then five findings; all corrected except two low ones about hand edits (see below). The last three corrections were checked by tests and a hand run, not reviewed independently again. | done |
+| 7f (next) | Sessions and dispatch: a worker for research, tasks and independent reviews; the model check | |
 | 7g | Completion: apply the Delivered changes, the project's check, the merge, cleanup | |
 | 7h | Follow-ups: one file each, on the records branch | |
 | 7i | One toy change from purpose to completion in a scratch repository | |
@@ -105,6 +105,8 @@ Provisional names, one constant each in `bin/lib/paths.mjs`: the branch
 research.md) and `follow-ups/<id>.md`; on the default branch
 `capabilities/<name>.md` (Delivered) and `plans/<name>/`; change branches
 `change/<name>`.
+
+Left open from 7e, both low and both needing hand work outside the command: an opened, uncommitted plan loses its hold on its item when its worktree is deleted by hand (the second plan is still refused at `plan written`); a plan's item can be changed by a hand commit followed by re-entry to planning. Not carried from the old command: the check of out-of-scope files at `delivered`, since a plan here declares no file list; `delivery-review` judges it. For 7g: the delivered state of an item is read from an accepted completion entry on the default branch, so completion must land that entry with the merge and before it removes the item from Wanted. Worktrees are under `.kit/worktrees/` (provisional, in `paths.mjs`).
 
 Left open: `validateEntry` accepts the header keys `capability` and `plan`
 on any record. `planning`, `plan-review` and `delivery-review` may be
