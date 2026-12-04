@@ -46,7 +46,8 @@ adding one.
 
 - **Outcome:** <what will be true when it is delivered>
 - **Leaves out:** <the boundary>
-- **Done when:** <numbered criteria the owner can observe>
+- **Done when:** <the criteria the owner can observe, one line each:
+  - `<n>. <criterion>`>
 - **Contributes:** <which part of the purpose or its success it serves>
-- **Depends on:** <the items that must be delivered first, each with the
-  reason, or "none">
+- **Depends on:** <the ids of the items that must be delivered first, each
+  with the reason, or "none">

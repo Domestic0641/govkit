@@ -1,6 +1,6 @@
 # Plan: <name>
 
-Capability: <name> · Wanted item: <item name>
+Capability: <name> · Wanted item: <item id>
 
 This is the current plan. Its approvals, reviews, evidence and completion
 are in the plan ledger beside it; earlier versions are in the history.
@@ -26,16 +26,18 @@ these words and recorded unchanged.
   Not a description of it>
 - **Decisions:** <each decision that shapes how it is built, with the
   alternative rejected and why>
-- **Measured by:** <for each done criterion of the wanted item, the
-  evidence that will show it>
+- **Measured by:** <one line for each done criterion of the wanted item,
+  with the criterion's number:
+  - `<n>. <the evidence that will show it>`>
 - **Independent review:** <no | yes: high stakes | yes: depends on judgment
   | yes: both> — <the reason, when yes>
 - **Budget:** <the cost this change is expected to take. Work stops for the
   owner at 1.5 times it>
 - **Leaves out:** <what this change will not do; each boundary with
   another capability or an open plan>
-- **Research relied on:** <research entry numbers, each with the one thing
-  it settled>
+- **Research relied on:** <the research entries this meaning rests on, as
+  `#<n>` each with the one thing it settled; or "none needed", with the
+  reason>
 
 ## Tasks
 
