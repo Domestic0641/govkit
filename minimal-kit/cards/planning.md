@@ -26,7 +26,8 @@ planner
    - Ref: rules `findings`
 3. judge `plan-research` · Write the questions that the wanted items and
    the meaning depend on. The first is always: which repository surfaces
-   relate to this work?
+   relate to this work? A question a report already answers for the
+   present commit is cited, not asked again.
    - Ref: rules `research`
    - Produces: `research` › question
 4. delegate `conduct-research` · Have each question answered: here, or by a

@@ -10,7 +10,8 @@ status in square brackets on a finding line.
 ## Entry kind: approval
 
 ```
-<header, as `header.md`; `authority` holds the owner's words>
+<header, as `header.md`; leave `authority` empty: the command
+writes the owner's words there from the route>
 approved: <meaning | revised meaning>
 
 ## Approved text
@@ -87,7 +88,9 @@ Lines in the form the findings rule gives, or "none".
 ## Entry kind: evidence
 
 ```
-<header, as `header.md`; the command writes the commit>
+<header, as `header.md`; the command writes the commit. One entry for each
+task: several entries in one draft are separated by a line `---` with a
+blank line on each side>
 task: <the task's number in the plan>
 outcome: <done | partly done | blocked>
 
@@ -140,7 +143,8 @@ Lines in the form the findings rule gives, or "none".
 ## Entry kind: completion
 
 ```
-<header, as `header.md`; `authority` holds the owner's words>
+<header, as `header.md`; leave `authority` empty: the command
+writes the owner's words there from the route>
 outcome: <accepted | not accepted>
 
 ## Done criteria
@@ -155,8 +159,8 @@ Each follow-up this change raised, with its target and its status. Or
 "none".
 
 ## Not accepted
-The owner's reasons, as lines in the form the findings rule gives. Left out
-when accepted.
+The owner's reasons, as lines in the form the findings rule gives. When
+accepted: "none".
 
 ## Integrated
 Written by the command: the commit merged, the lines added, changed and

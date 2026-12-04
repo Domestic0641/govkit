@@ -8,7 +8,8 @@ An entry is added and never edited.
 ## Entry kind: approval
 
 ```
-<header, as `header.md`; `authority` holds the owner's words>
+<header, as `header.md`; leave `authority` empty: the command
+writes the owner's words there from the route>
 approved: <purpose | wanted items | merge or closure>
 
 ## Approved text
