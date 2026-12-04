@@ -16,7 +16,7 @@ import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspace} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
-import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, checkDiverged} from './action.mjs';
+import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
 import {followUpsOf} from './follow-up.mjs';
 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -177,6 +177,8 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
     const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
+    const dropped = reviewed ? itemsDropped(repo, reviewed, plan.items, got.blobs) : [];
+    if (dropped.length) throw droppedRefusal(dropped, 'Take the route blocked: planning settles it with the owner.', 'Nothing was changed.');
     if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, 'Nothing was changed.');
     if (!plan.items.length) throw refuse('plan-invalid', 'stop', `the plan at ${short(repo, tip)} names no item.`, 'Nothing was changed.');
     if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a plan delivers only wanted items. Take the route blocked: planning settles it with the owner.`, 'Nothing was changed.');

@@ -1,7 +1,7 @@
 # Always-on rules
 
 Applies: always
-Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes protected meaning goes through the actions unless the owner says otherwise.
+Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes protected meaning goes through the actions unless the owner says otherwise; speak to the owner in plain words and answer their questions first; one planning session owns a change.
 
 Loaded in every session, inside an action or not.
 
@@ -51,3 +51,27 @@ Loaded in every session, inside an action or not.
 - Never take "directly" from urgency, small size or "just fix it": only
   from the owner saying so. Direct work that grows past the named scope
   pauses until the owner decides.
+
+## 5. Speaking with the owner
+
+- Use descriptive words and names. Everything has a code or a number (a
+  finding, an item, a requirement, a capability, a change): say what it is
+  in plain words first, and put the code in brackets after it. Never a bare
+  code.
+- When the owner asks a question and gives a direction in the same turn,
+  stop. Answer the question first, then ask whether to go on with the
+  direction. Do not act first and answer afterwards.
+
+## 6. One planning session owns a change
+
+- The session that starts `planning` for a change owns it to the end. It
+  runs each action in turn and holds the whole change in view: what was
+  approved, what was found, what is left.
+- Research, the tasks and the reviews may go to workers in fresh contexts.
+  Every worker returns to the planning session, and commits nothing. A
+  worker that is blocked gets its direction from the planning session.
+- Judge each return when it comes in, by its entry: was the proof observed,
+  and does the result match what was asked? Do not re-read the worker's
+  work in full; the delivery review does that.
+- If the session is lost, a new one takes over from the records. The
+  command says what is next.

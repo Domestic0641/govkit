@@ -10,7 +10,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {parsePlan, checkPlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
@@ -69,6 +69,17 @@ export function itemsMoved(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
   const moved = blobs.filter(([id, b]) => then.get(id) !== b).map(([id]) => id);
   return moved.length ? `the item${moved.length > 1 ? 's' : ''} ${moved.join(', ')} changed on the ${RECORDS_BRANCH} branch since the plan's review passed (${shortOf(repo, reviewed.commit)})` : null;
 }
+// Items of the reviewed plan that changed since its review and are now dropped on the records branch: the refusal names
+// the drop and the owner's words (its note), not a bare change.
+export function itemsDropped(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) {
+  const then = parseItemsTrailer(reviewed.items), tip = branchTip(repo, RECORDS_BRANCH).tip;
+  if (!then || !tip) return [];
+  return blobs.filter(([id, b]) => then.get(id) !== b).flatMap(([id]) => {
+    const it = NAME.test(id) ? readItem(readAt(repo, tip, itemFile(id))) : null;
+    return it?.status === 'dropped' ? [`the item ${id} was dropped${it.note ? ` (${it.note})` : ''}`] : [];
+  });
+}
+export const droppedRefusal = (dropped, why, tail) => refuse('item-not-wanted', 'stop', `${dropped.join('; ')}; the plan cannot be completed with it. ${why}`, tail);
 export function checkReviewedPlan(repo, t, tail) {
   const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
   const reviewed = reviewedPlan(repo, t);
@@ -76,7 +87,9 @@ export function checkReviewedPlan(repo, t, tail) {
   const written = writtenPlan(repo, t);
   if (written && git(repo, ['merge-base', '--is-ancestor', written.commit, reviewed.commit], {soft: true}) === null)
     throw refuse('plan-moved', 'stop', `the plan was written again (${shortOf(repo, written.commit)}) after its review passed (${shortOf(repo, reviewed.commit)}); review it again: govkit start plan-review ${t.name}.`, tail);
-  const moved = itemsMoved(repo, reviewed, parsePlan(readAt(repo, reviewed.commit, rel) ?? '').items);
+  const planned = parsePlan(readAt(repo, reviewed.commit, rel) ?? '').items, dropped = itemsDropped(repo, reviewed, planned);
+  if (dropped.length) throw droppedRefusal(dropped, `Take the route blocked: planning settles it with the owner.`, tail);
+  const moved = itemsMoved(repo, reviewed, planned);
   if (moved) throw refuse('plan-moved', 'stop', `${moved}; review the plan again: govkit start plan-review ${t.name}.`, tail);
   const same = args => git(repo, ['diff', '--quiet', ...args, '--', rel], {soft: true}) !== null;   // exit 1 (or an error) = differs
   if (!same([reviewed.commit, 'HEAD']) || !same([reviewed.commit])) {

@@ -183,10 +183,11 @@ test('an item no longer wanted (dropped on the records branch) is refused; nothi
   const wt = reviewed(repo); readyCompletion(wt);
   commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('status: wanted', 'status: dropped').replace(/^note:.*$/m, 'note: dropped: not now')}], message: 'drop\n'});
   const s = state(repo, wt);
-  // The drop changed the item since the plan's review (r5 finding 1), so the route's own check refuses first.
-  throwsWith(() => accept(wt), /^plan-moved \(stop\): the item alpha changed on the records branch since the plan's review passed/);
+  // The drop changed the item since the plan's review, and the refusal says so, with the owner's words, not plan-moved.
+  throwsWith(() => accept(wt), /^item-not-wanted \(stop\): the item alpha was dropped \(dropped: not now\); the plan cannot be completed with it\./);
   // accepted itself compares too.
-  throwsWith(() => acceptedRoute(ctx(wt), {t: {kind: 'plan', name: 'p1', label: 'plan p1'}, entries: [], message: 'x'}), /^plan-moved \(stop\)/);
+  throwsWith(() => acceptedRoute(ctx(wt), {t: {kind: 'plan', name: 'p1', label: 'plan p1'}, entries: [], message: 'x'}), /^item-not-wanted \(stop\): the item alpha was dropped/);
+  throwsWith(() => start(ctx(wt), {action: 'completion', name: 'p1', fresh: true}), /^item-not-wanted \(stop\): the item alpha was dropped/);
   assert.deepEqual(state(repo, wt), s);
 }));
 
@@ -199,6 +200,14 @@ test('--check: what the route would do, and nothing changes; after a cut call it
   refused('needs-owner', () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}), 'owner-action');
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
   assert.match(route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output, /\nmerge: already on main\n/);
+}));
+
+test('default-moved: the publication policy at the merge base differs from the one read before the merge', () => inRepo(repo => {
+  const wt = reviewed(repo); readyCompletion(wt);
+  const change = tipOf(repo, 'change/p1'), records = tipOf(repo, 'records');
+  throwsWith(() => accept(wt, 'p1', {beforeMerge: () => commitOnMain(repo, {'govkit.yaml': 'publication: balanced\n'}, 'policy')}), /^default-moved \(retry-safe\): main moved and its publication policy with it; take the route again/);
+  assert.equal(tipOf(repo, 'change/p1'), change); assert.equal(tipOf(repo, 'records'), records);
+  assert.ok(existsSync(wt));
 }));
 
 test('default-moved: the default branch moved while the merge was built', () => inRepo(repo => {

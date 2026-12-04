@@ -137,9 +137,7 @@ Where each record lives: `records/README.md`. Built by Sonnet (the plan
 module) and Opus (the commands), on the branch `intent-rebuild`.
 
 Left open after the review: `govkit items` shows a stale item as ready
-(`open` refuses it); dropping an item of a reviewed plan is reported at
-completion as `plan-moved`, without naming the drop; the `default-moved`
-refusal for a policy changed by the change itself has no test; a process
+(`open` refuses it; kept as the trial change); a process
 that dies between the records commit and its note leaves a retry refused
 `changed`; an item in progress in another clone shows as ready here; hand
 over, follow-ups and the balanced and always policies were not covered by
