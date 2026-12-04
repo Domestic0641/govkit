@@ -94,6 +94,16 @@ test('startWorker passes each option to paseo run', () => {
   assert.deepEqual(calls()[0], ['run', '--background', '--json', '--workspace', 'w1', '--cwd', '/r/wt', '--title', 'T', '--provider', 'pi', '--model', 'a/m', '--thinking', 'low', '--label', 'change=c1', '--label', 'action=execute', 'do it']);
   startWorker(l, {...opts, workspace: null});
   assert.ok(!calls()[1].includes('--workspace'));
+  // With no workspace Paseo would run in the caller's own: ask for a new one on this folder.
+  assert.deepEqual(calls()[1].slice(3, 5), ['--new-workspace', 'local']);
+});
+
+test('startWorker stops a session Paseo started in another folder', () => {
+  const {l, calls} = fakePaseo({'run': {out: {agentId: 'ag9', cwd: '/somewhere/else'}}, 'archive': {out: {}}});
+  assert.throws(() => startWorker(l, {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p'}), /started the session in \/somewhere\/else, not in \/r\/wt/);
+  assert.deepEqual(calls()[1].slice(0, 3), ['archive', 'ag9', '--force']);
+  const ok = fakePaseo({'run': {out: {agentId: 'ag1', cwd: '/r/wt'}}});
+  assert.equal(startWorker(ok.l, {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p'}).ref, 'ag1');
 });
 
 test('startWorker throws the first line of a failure', () => {

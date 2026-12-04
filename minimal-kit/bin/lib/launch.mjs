@@ -1,6 +1,7 @@
 // How a session is started (hand-over.md, "The launcher"). Two forms with the same operations: Paseo, used when its
 // command is present, and the plain command line (`pi -p`, detached, output to a file). Every external call runs through
 // spawnSync with an argument array and a 60 second limit; nothing here prints. Node built-ins only.
+import {resolve} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {readFileSync, openSync, closeSync, existsSync, statSync} from 'node:fs';
 import {join, delimiter} from 'node:path';
@@ -90,7 +91,9 @@ export function hasModel(l, {provider, model}) {
 export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile}) {
   if (l.kind === 'paseo') {
     const args = ['run', '--background', '--json'];
-    if (workspace) args.push('--workspace', workspace);
+    // Called from inside a session, Paseo runs in the CALLER's workspace and ignores --cwd unless told otherwise
+    // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or a new one on this folder.
+    if (workspace) args.push('--workspace', workspace); else args.push('--new-workspace', 'local');
     args.push('--cwd', cwd, '--title', title, '--provider', provider, '--model', model, '--thinking', thinking);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
@@ -100,6 +103,12 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
     if (!r.ok) throw r.timedOut || r.exitedZero ? uncertain(r.why) : new Error(r.why);
     const ref = idOf(r.json, ['id', 'agentId', 'Id']);
     if (!ref) throw uncertain('paseo run gave no agent id');
+    // The session must be in the folder asked for. If Paseo says otherwise, stop it: it would work on the wrong files.
+    const where = r.json?.cwd ?? r.json?.Cwd;
+    if (where && resolve(where) !== resolve(cwd)) {
+      runJson(l, ['archive', ref, '--force', '--json']);
+      throw new Error(`paseo started the session in ${where}, not in ${cwd}; it was stopped and archived`);
+    }
     return {ref, kind: 'paseo'};
   }
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
