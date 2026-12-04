@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: The kit creates duplicate Paseo workspaces for one change and for main, and does not clean them up.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: dropped
+note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit 0c455bffb)
 
 ## Why it matters
 The owner's workspace list fills with duplicates that nothing removes.
