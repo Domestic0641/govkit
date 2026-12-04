@@ -10,8 +10,8 @@ base: f94391a84
 summary: Two things the old kit showed the owner at approval are missing with no recorded decision: the risky effects named one by one, and approve but hold before execution.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 On a hosted project a plan can reach production or private data with nothing naming it for the owner.
