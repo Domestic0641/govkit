@@ -40,7 +40,8 @@ apart. Confidence and limits.
 
 ## Repository surfaces
 Every related surface found: code, tests, configuration, documents,
-records, other capabilities, open plans. For each: the path, what it
+records, other capabilities, open plans. For each: the path from the
+repository's top folder in backticks, what it
 shows, how it relates to the question, and one mark: `exists`, `exists but
 not used`, or `missing`. "None found" is an answer, with where was searched.
 

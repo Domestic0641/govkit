@@ -29,7 +29,8 @@ export function templateOf(kitRoot, recordId, entryName) {
 // The static text: each preamble topic, then each rule that applies always; each is `## <title>`, a blank line and the Statement.
 export const renderStatic = doc => [...doc.topics, ...doc.rules.filter(r => appliesOf(r) === 'always')].map(x => `## ${x.title}\n\n${x.fields.Statement}\n\n`).join('').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 
-// options: given (ids of rules the session already holds), standards (ids of standards to append).
+// options: given (ids of rules the session already holds), standards (ids of standards to append), only ([{id, entry}]: of the
+// templates the card shows, show only these).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
@@ -50,6 +51,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
     const drafted = a.routes[0].info.filter(x => x.mode === 'drafts').map(x => { const m = String(x.detail).match(/^›\s*([^:]+?)\s*(?::|$)/); return m ? {id: x.id, entry: m[1]} : null; }).filter(Boolean);
     shown = (drafted.length ? drafted : a.steps.flatMap(s => s.produces ?? [])).filter((x, i, all) => all.findIndex(y => y.id === x.id && y.entry === x.entry) === i);
   } else { out.push(...a.records.map(recordLine), ''); shown = a.records; }
+  if (options.only) shown = shown.filter(r => options.only.some(o => o.id === r.id && o.entry === r.entry));
   for (const r of shown) out.push(`## Template: \`${r.id}\` › ${r.entry}`, '', ...fence(templateOf(kitRoot, r.id, r.entry)), '');
 
   out.push('# Routes', '', ...a.routes.flatMap(routeLines));

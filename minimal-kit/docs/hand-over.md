@@ -1,6 +1,6 @@
 # Handing work to a worker
 
-Status: approved by the owner on 2026-12-04; being built (step 7f).
+Status: approved by the owner on 2026-12-04; built (step 7f).
 
 ## Decided by the owner
 
@@ -62,12 +62,21 @@ its own action.
   change is opened), named `worker · <unit> · <plan or capability>`, on the
   model its role has in `config/model-roles.yaml`. A model the host does
   not offer is refused.
+- **Roles.** Research and tasks run on the worker role. An independent plan
+  review runs on the plan-reviewer role. A delivery review, independent or
+  not, runs on the planner role: it has no reviewer profile of its own
+  (owner, 2026-12-04).
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
 - `kit hand wait <id>` waits and reports `running`, `returned` or `failed`
   (the session ended with no valid result). On `returned` it puts the entry
   into the calling action's drafts, once.
 - One worker at a time for a target.
+- A start that may have happened is never denied. When Paseo does not
+  answer, the hand is kept in the state `unknown` and blocks another hand
+  until it is settled; the session can be found in Paseo by its
+  `kit-hand` label. A finished worker's result that has not been taken
+  also blocks another hand, so that paid work is not thrown away.
 
 ## Independent review
 
@@ -75,6 +84,11 @@ When the plan's Independent review line says yes, `plan-review` and
 `delivery-review` take the route `passed` or `findings` only with a
 returned review for the commit under review, and the entry must be as the
 reviewer wrote it. The command writes the entry's `reviewer` line.
+
+A review belongs to the commit it was handed at: if the branch has moved,
+the review is handed again. A review taken from a worker is committed as
+written on every route, whatever the plan says. A reviewer line that says
+`independent` is refused without such a review.
 
 ## `kit status`
 

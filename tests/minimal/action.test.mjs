@@ -10,6 +10,7 @@ import {readRecord, commitRecords} from '../../minimal-kit/bin/lib/store.mjs';
 import {appendEntry} from '../../minimal-kit/bin/lib/records.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'minimal-kit'), KIT = join(kitRoot, 'bin', 'kit.mjs');
+const NOLAUNCH = {...process.env, KIT_LAUNCHER: 'none'};   // no test starts a session
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 
 // Runs fn(repo) in a scratch repository on branch main with one commit; removes it afterwards, even on failure.
@@ -28,7 +29,7 @@ const draftDir = (repo, name, kind = 'capability') => join(repo, '.kit', 'drafts
 
 // Fills a draft entry so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
 function fill(file, {extra = {}, open = false} = {}) {
-  const out = [], defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'independent · test'};
+  const out = [], defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
   let header = true, first = true;
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     if (header) {
@@ -252,11 +253,11 @@ test('the capability file changing on the records branch since start is refused'
 }));
 
 test('kit.mjs: help prints the usage; output piped to head is refused', () => inRepo(repo => {
-  const h = spawnSync('node', [KIT, 'help'], {encoding: 'utf8'});
+  const h = spawnSync('node', [KIT, 'help'], {encoding: 'utf8', env: NOLAUNCH});
   assert.equal(h.status, 0); assert.match(h.stdout, /^usage: kit next/);
-  const p = spawnSync('bash', ['-c', `node "${KIT}" next demo | head -5`], {cwd: repo, encoding: 'utf8'});
+  const p = spawnSync('bash', ['-c', `node "${KIT}" next demo | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.match(p.stdout, /^output-cut \(retry-safe\)/);
-  const bad = spawnSync('node', [KIT, 'start', 'purpose'], {cwd: repo, encoding: 'utf8'});
+  const bad = spawnSync('node', [KIT, 'start', 'purpose'], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.equal(bad.status, 2); assert.match(bad.stderr, /^usage: /);
 }));
 
@@ -403,9 +404,9 @@ test('10 plan states: a plan whose branch is gone is read from the default branc
 }));
 
 test('11 the output check runs first, help and usage errors included', () => inRepo(repo => {
-  const h = spawnSync('bash', ['-c', `node "${KIT}" help | head -5`], {cwd: repo, encoding: 'utf8'});
+  const h = spawnSync('bash', ['-c', `node "${KIT}" help | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.match(h.stdout, /^output-cut \(retry-safe\)/);
-  const u = spawnSync('bash', ['-c', `node "${KIT}" start purpose | head -5`], {cwd: repo, encoding: 'utf8'});
+  const u = spawnSync('bash', ['-c', `node "${KIT}" start purpose | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.match(u.stdout, /^output-cut \(retry-safe\)/);
 }));
 

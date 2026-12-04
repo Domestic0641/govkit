@@ -13,7 +13,8 @@ executor
 1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
    lines of the Meaning it realizes.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Hand the tasks on, singly or in groups, or do
+2. delegate `hand-tasks` · Hand the tasks on, singly or in groups (`kit hand
+   --unit tasks --tasks <n,…>`, then `kit hand wait`), or do
    them here when they are very small.
    - Invokes: worker
    - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context

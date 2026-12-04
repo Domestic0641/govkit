@@ -13,18 +13,19 @@ import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, capabilityFile, capabilityLedger, r
 import {parseCapability, parsePlan, parseDelivered, checkCapability, checkPlan, placeholderIn} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, deliveredIds, openPlans, itemStates, planText, standardsFor, inputsBlock, templatePlaceholders} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
+import {ensureWorkspace} from './launch.mjs';
 
 export class Refusal extends Error {
   constructor(message, exit = 1) { super(message); this.name = 'Refusal'; this.exit = exit; }
 }
-const NOTHING_WRITTEN = 'Nothing was written.', NOTHING_COMMITTED = 'Nothing was committed.';
-const refuse = (code, cls, text, tail = NOTHING_COMMITTED) => new Refusal(`${code} (${cls}): ${text} ${tail}`);
+export const NOTHING_WRITTEN = 'Nothing was written.', NOTHING_COMMITTED = 'Nothing was committed.';
+export const refuse = (code, cls, text, tail = NOTHING_COMMITTED) => new Refusal(`${code} (${cls}): ${text} ${tail}`);
 
 // Which kinds of target each action takes (the worker is never started by this command).
 const TAKES = {purpose: ['capability'], planning: ['capability', 'plan'], 'plan-review': ['plan'], execute: ['plan'], 'delivery-review': ['plan'], completion: ['plan']};
 const LEDGERS = ['capability-ledger', 'research', 'follow-ups', 'plan-ledger'];
 const OPEN = /^- \[open\]/, SLOT = '<!-- slot: inputs -->';
-const sha1 = text => createHash('sha1').update(text).digest('hex');
+export const sha1 = text => createHash('sha1').update(text).digest('hex');
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 
 // ---- trailers
@@ -47,10 +48,10 @@ export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Kit-
 // Kit-Action: plan-review, Kit-Route: passed and this target. Execute, delivery review and completion all rest on it, so
 // each refuses, at start and at every route, when the plan at HEAD or in the worktree is not that plan (git compares them, not bytes).
 const REVIEWED_ACTIONS = ['execute', 'delivery-review', 'completion'];
-function reviewedPlan(repo, t) {
+export function reviewedPlan(repo, t) {
   return trailersWhere(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, '^Kit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label);
 }
-function checkReviewedPlan(repo, t, tail) {
+export function checkReviewedPlan(repo, t, tail) {
   const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: kit start planning ${t.capability} --plan ${t.name}.`, tail);
   const reviewed = reviewedPlan(repo, t);
   if (!reviewed) throw back('no review of this plan has passed on its branch');
@@ -62,14 +63,14 @@ function checkReviewedPlan(repo, t, tail) {
 }
 
 // ---- targets and the checkout rule
-function targetOf({capability, plan}, doc, action) {
+export function targetOf({capability, plan}, doc, action) {
   const bad = n => { if (typeof n !== 'string' || !NAME.test(n)) throw refuse('bad-name', 'retry-safe', `"${n}" is not a valid name (lower-case letters, digits and hyphens).`, NOTHING_WRITTEN); };
   bad(capability);
   if (plan !== undefined && plan !== null) { bad(plan); return {kind: 'plan', name: plan, label: `plan ${plan}`, capability}; }
   return {kind: 'capability', name: capability, label: `capability ${capability}`, capability};
 }
-const branchOf = repo => git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
-function checkout(repo, t, tail) {
+export const branchOf = repo => git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
+export function checkout(repo, t, tail) {
   const b = branchOf(repo);
   if (t.kind === 'plan' && b !== CHANGE_PREFIX + t.name) throw refuse('wrong-checkout', 'stop', `a call for ${t.label} must run in the worktree of ${CHANGE_PREFIX}${t.name}, but this checkout is on ${b ?? 'a detached HEAD'}.`, tail);
   if (t.kind === 'capability' && b?.startsWith(CHANGE_PREFIX)) throw refuse('wrong-checkout', 'stop', `a call for ${t.label} must not run on a change branch, and this checkout is on ${b}; run it in the primary checkout.`, tail);
@@ -89,7 +90,7 @@ const runLine = (to, t) => {
 };
 
 // ---- what is next
-function nextOf(ctx, doc, t) {
+export function nextOf(ctx, doc, t) {
   const {repo} = ctx, ids = doc.actions.map(a => a.id).filter(i => i !== 'worker');
   if (t.kind === 'capability') {
     const rb = branchTip(repo, RECORDS_BRANCH), last = rb.ref ? trailersOf(repo, rb.ref, t.label) : null;
@@ -152,11 +153,11 @@ function pendingCommit(repo, started) {
   const tipNow = branchTip(repo, RECORDS_BRANCH).tip;
   return tipNow && git(repo, ['merge-base', '--is-ancestor', started.recordsCommit, tipNow], {soft: true}) !== null ? started.recordsCommit : null;
 }
-const draftDir = (repo, t) => join(repo, '.kit', 'drafts', `${t.kind}-${t.name}`);
-const readStart = dir => { try { return JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')); } catch { return null; } };
+export const draftDir = (repo, t) => join(repo, '.kit', 'drafts', `${t.kind}-${t.name}`);
+export const readStart = dir => { try { return JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')); } catch { return null; } };
 const isReview = a => !a.steps.some(s => s.type === 'act') && a.steps.some(s => s.type === 'review');
 
-function ensureExcluded(repo) {
+export function ensureExcluded(repo) {
   const common = git(repo, ['rev-parse', '--git-common-dir']).trim(), file = join(isAbsolute(common) ? common : resolve(repo, common), 'info', 'exclude');
   let text = ''; try { text = readFileSync(file, 'utf8'); } catch { /* none yet */ }
   if (text.split('\n').some(l => l.trim() === '.kit/')) return;
@@ -167,6 +168,15 @@ function capabilityText(kitRoot, name, current, withWanted) {
   let text = current ?? `# Capability: ${name}\n\n${templateOf(kitRoot, 'capability', 'purpose')}\n`;
   if (withWanted && !/^## Wanted\s*$/m.test(text)) text = text.replace(/\n*$/, '\n\n') + templateOf(kitRoot, 'capability', 'wanted') + '\n';
   return text;
+}
+
+// ---- workspaces (hand-over.md, "Workspaces"): one output line; never fails the call.
+export function workspaceLine(ctx, {path, title}) {
+  if (!ctx.launcher) return null;
+  try {
+    const w = ensureWorkspace(ctx.launcher, {repo: primaryTop(ctx.repo), path, title});
+    return w.id ? `workspace: ${title} (${w.id})` : `workspace: not made (${w.why ?? 'no id'})`;
+  } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
 // ---- start
@@ -226,6 +236,9 @@ export function start(ctx, opts) {
       record.drafts[d.file] = {path, sha1: sha1(text), ...(d.file === 'capability.md' ? {tip} : {})};
     }
   }
+  // A kept review draft that is still as the independent reviewer returned it keeps its record.
+  const ind = prior?.independent, indFile = ind ? join(dir, `plan-ledger.${ind.unit}.md`) : null;
+  if (same && !opts.fresh && ind?.unit === action && existsSync(indFile) && sha1(readFileSync(indFile, 'utf8')) === ind.sha1) record.independent = ind;
   if (prior && !same) rmSync(dir, {recursive: true, force: true});   // drafts of another action or target are abandoned
   ensureExcluded(repo);
   mkdirSync(dir, {recursive: true});
@@ -233,14 +246,16 @@ export function start(ctx, opts) {
   writeFileSync(join(dir, '.start.json'), JSON.stringify(record, null, 2) + '\n');
   const paths = drafts.map(d => record.drafts[d.file].path);
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
-  const full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
+  let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
+  const ws = t.kind === 'capability' ? workspaceLine(ctx, {path: repo, title: t.capability}) : null;
+  if (ws) full += `\n${ws}\n`;
   return {output: full, drafts: paths, dir};
 }
 
 // ---- route
 const ledgerCount = text => { try { return listEntries(text ?? '').length; } catch { return 0; } };
-const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-function setHeader(raw, key, value) {
+export const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
+export function setHeader(raw, key, value) {
   const lines = raw.split('\n');
   let end = lines.indexOf(''); if (end < 0) end = lines.length;
   const i = lines.slice(0, end).findIndex(l => l === `${key}:` || l.startsWith(`${key}: `)), line = value === '' ? `${key}:` : `${key}: ${value}`;
@@ -264,6 +279,23 @@ function meaningUnchanged(repo, t) {
   return now !== null && now === then;
 }
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
+
+// On every route of a review action (hand-over.md, "Independent review").
+function checkIndependent(repo, t, action, dir, started, name) {
+  const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
+  const held = ind && ind.unit === action, taken = held && ind.head === head, file = `plan-ledger.${action}.md`;
+  const yes = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').independentReview.value === 'yes';
+  const again = `Run kit hand ${t.capability} --plan ${t.name} --unit ${action} again for a new one.`;
+  let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* absent */ }
+  let reviewer = '';
+  try { reviewer = text === null ? '' : parseLedger(text).entries.map(e => hv(e, 'reviewer')).find(v => /^independent/.test(v)) ?? ''; } catch { /* the parse check says why */ }
+  // A review taken from a worker is committed as written; the caller may instead review in its own name when the plan allows it.
+  if (held && (text === null || sha1(text) !== ind.sha1) && (reviewer || yes || text === null))
+    throw refuse('review-edited', 'stop', `the draft ${file} is not as the independent reviewer returned it; an independent review is committed as it was written. ${again}`);
+  if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; write "reviewer: same context · <model>", or hand the review: kit hand ${t.capability} --plan ${t.name} --unit ${action}.`);
+  if (yes && !taken && ['passed', 'findings'].includes(name))
+    throw refuse('needs-independent', 'stop', `the plan asks for an independent review; run: kit hand ${t.capability} --plan ${t.name} --unit ${action}.`);
+}
 
 export function route(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
@@ -346,6 +378,8 @@ export function route(ctx, opts) {
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});
   }
+  // An independent review (hand-over.md, "Independent review").
+  if (['plan-review', 'delivery-review'].includes(action)) checkIndependent(repo, t, action, dir, started, name);
   // Open findings.
   if (entries.some(x => x.body.split('\n').some(l => OPEN.test(l))) && name !== 'findings' && name !== 'blocked')
     throw refuse('findings-open', 'retry-safe', `a draft holds a finding that is still open; take the route findings (or blocked), or settle the finding first.`);
@@ -500,8 +534,8 @@ export function open(ctx, opts) {
     ctx.afterDrafts?.(wt);
     ok = true;
     rmSync(dir, {recursive: true, force: true});
-    const paths = Object.values(record.drafts).map(d => d.path);
-    return {output: [`opened: ${branch}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`),
+    const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: `${capability} · ${item}`});
+    return {output: [`opened: ${branch}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
       `Go on in the worktree: cd ${wt}`, `Then: kit route planning ${capability} --plan ${plan} "plan written" --owner "<their words>"`].join('\n') + '\n', worktree: wt, branch, drafts: paths};
   } catch (e) {
     if (ok) throw e;

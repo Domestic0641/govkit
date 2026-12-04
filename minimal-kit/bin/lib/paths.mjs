@@ -2,6 +2,7 @@
 export const RECORDS_BRANCH = 'records';
 export const CHANGE_PREFIX = 'change/';
 export const WORKTREES = '.kit/worktrees';
+export const HAND = '.kit/hand';
 export const NAME = /^[a-z0-9][a-z0-9-]*$/;
 
 const named = (name, make) => {

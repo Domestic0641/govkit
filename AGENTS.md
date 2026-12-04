@@ -45,7 +45,7 @@ developed directly, without the kit governing it.
   `tests/minimal/` (`node --test tests/minimal/*.test.mjs`).
   `node minimal-kit/bin/render.mjs <action>` prints a card as an agent
   will see it. `node minimal-kit/bin/kit.mjs help` shows the action
-  command (`next`, `start`, `open`, `route`); it refuses output that is piped or
+  command (`next`, `start`, `open`, `hand`, `status`, `route`); it refuses output that is piped or
   redirected.
 - `minimal-kit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.

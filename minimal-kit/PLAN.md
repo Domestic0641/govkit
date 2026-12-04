@@ -13,7 +13,7 @@ of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 | 4 | Inventory the old framework's content | cheap workers | done, unverified |
 | 5 | Review the inventories and recommend | planner (Fable) | done |
 | 6 | Owner decides the gaps and notable drops | owner | structure and gaps decided; rules: the owner is reviewing `audit/rules-left.md` |
-| 7 | Build one thin path end to end | planner and workers | started: 7a to 7e done |
+| 7 | Build one thin path end to end | planner and workers | started: 7a to 7f done |
 | 8 | Trial on a real small change | planner | not started |
 | 9 | Decide the cutover and migration | owner | not started |
 
@@ -88,8 +88,8 @@ test beside it (`tests/minimal/`).
 | 7c | Records and the records branch: paths, the guarded commit without a checkout, entries (write, list, validate, append-only), a read-only `record` command (`bin/lib/paths.mjs`, `git-store.mjs`, `records.mjs`, `store.mjs`, `bin/record.mjs`; built by Sonnet 5.5 medium; independent review on Opus 5.5 medium raised seven findings, all accepted and corrected; corrections reviewed in context) | done |
 | 7d | The action command: `kit next`, `kit start`, `kit route` (`bin/kit.mjs`, `bin/lib/action.mjs`; design in `docs/action-command.md`; the old command's 370 refusals and guards listed in `audit/action-guards.md`; built by Sonnet 5.5 medium; two independent reviews on Opus 5.5 medium, eleven then four findings, all accepted and corrected; the last corrections checked by tests, not reviewed independently again). It does not yet create a change's branch, apply Delivered changes or merge. | done |
 | 7e | Opening a change and checking the plan: `kit open` (branch, worktree, plan from the template, drafts moved); the plan and wanted-item checks at planning's routes (`bin/lib/plan.mjs`); planning's inputs (item states, other capabilities, open plans, research whose sources changed); standards given when the plan has tests or documents; the plan held fixed after its review; `meaning-unchanged` written by the command. Built by Sonnet 5.5 medium in two parts; two independent reviews on Opus 5.5 medium, thirteen then five findings; all corrected except two low ones about hand edits (see below). The last three corrections were checked by tests and a hand run, not reviewed independently again. | done |
-| 7f | Sessions and dispatch: a worker for research, tasks and independent reviews; the model check | next |
-| 7g | Completion: apply the Delivered changes, the project's check, the merge, cleanup | |
+| 7f | Handing work over: the launcher (`bin/lib/launch.mjs`: Paseo, with a plain command line as fallback), `kit hand` and `kit hand wait` (`bin/lib/hand.mjs`), a Paseo workspace per capability and per item, the independent-review check at the route, `kit status`. Design in `docs/hand-over.md`; the old session code's refusals listed in `audit/session-guards.md`. Built by Opus 5.5 medium in two parts; independent review on Fable 5.2 medium, nine findings, all corrected; the corrections checked by tests, not reviewed again. One live run against the real Paseo (a research question, returned and taken). Not carried, by the owner's decision: the owner-turn check, the per-target lock, session labels as rules, messages between sessions. | done |
+| 7g | Completion: apply the Delivered changes, the project's check, the merge, cleanup | next |
 | 7h | Follow-ups: one file each, on the records branch | |
 | 7i | One toy change from purpose to completion in a scratch repository | |
 
@@ -107,6 +107,8 @@ research.md) and `follow-ups/<id>.md`; on the default branch
 `change/<name>`.
 
 Left open from 7e, both low and both needing hand work outside the command: an opened, uncommitted plan loses its hold on its item when its worktree is deleted by hand (the second plan is still refused at `plan written`); a plan's item can be changed by a hand commit followed by re-entry to planning. Not carried from the old command: the check of out-of-scope files at `delivered`, since a plan here declares no file list; `delivery-review` judges it. For 7g: the delivered state of an item is read from an accepted completion entry on the default branch, so completion must land that entry with the merge and before it removes the item from Wanted. Worktrees are under `.kit/worktrees/` (provisional, in `paths.mjs`).
+
+Left open from 7f: only a research hand-over was run live; tasks and the two reviews were run against a fake Paseo only. Paseo reports a cost of 0 for sessions on the `pi` provider, so the budget stop still needs the parked `measure` command (token counts are reported). A worker that never ends is reported `running` at every wait and nothing stops it. A delivery review runs on the planner role (owner, 2026-12-04).
 
 Left open: `validateEntry` accepts the header keys `capability` and `plan`
 on any record. `planning`, `plan-review` and `delivery-review` may be

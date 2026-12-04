@@ -29,7 +29,8 @@ planner
    relate to this work?
    - Ref: rules `research`
    - Produces: `research` › question
-4. delegate `conduct-research` · Have each question answered.
+4. delegate `conduct-research` · Have each question answered: here, or by a
+   worker (`kit hand --unit research`, then `kit hand wait`).
    - Invokes: worker
    - Passes: the questions, each with its decision, budget and stop condition
    - Expects: `research` › report

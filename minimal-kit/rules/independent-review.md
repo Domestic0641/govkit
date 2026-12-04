@@ -25,7 +25,11 @@ owner asks for is independent unless they say otherwise.
 ## What independent means
 
 The review is made in a fresh context that receives the work and its
-evidence, and no summary from whoever produced them.
+evidence, and no summary from whoever produced them. The review action
+hands it over with `kit hand --unit plan-review` or `--unit
+delivery-review`, and `kit hand wait` brings the reviewer's entry back. It
+is committed as the reviewer wrote it; the action decides the route from
+it.
 
 ## What this does not decide
 

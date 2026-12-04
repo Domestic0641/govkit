@@ -28,7 +28,7 @@ const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal &&
 const drafts = (repo, name = 'demo', kind = 'capability') => join(repo, '.kit', 'drafts', `${kind}-${name}`);
 
 function fill(file, extra = {}) {
-  const out = [], defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'independent · test'};
+  const out = [], defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
   let header = true;
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     if (header) {
@@ -294,7 +294,7 @@ test('D execute refuses a plan that changed after its review passed', () => inRe
 }));
 
 test('kit.mjs: open needs --item; --item belongs to open only', () => {
-  const run = (...a) => spawnSync('node', [KIT, ...a], {encoding: 'utf8'});
+  const run = (...a) => spawnSync('node', [KIT, ...a], {encoding: 'utf8', env: {...process.env, KIT_LAUNCHER: 'none'}});
   assert.match(run('help').stdout, /kit open <capability> <plan> --item <id>/);
   const a = run('open', 'demo', 'p1'); assert.equal(a.status, 2); assert.match(a.stderr, /open needs --item/);
   const b = run('next', 'demo', '--item', 'x'); assert.equal(b.status, 2); assert.match(b.stderr, /--item is not an option of next/);
