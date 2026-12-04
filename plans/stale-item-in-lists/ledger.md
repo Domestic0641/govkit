@@ -326,3 +326,66 @@ Not in the work. In the record: the worker wrote this entry inside a markdown fe
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: stale-item-in-lists
+action: delivery-review
+route: passed
+date: 2026-12-04
+session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+authority: none needed
+base: 22eacac66
+summary: Delivery of plan stale-item-in-lists reviewed in the planning context: passed, no findings.
+reviewer: same context · claude-fable-5-2
+
+## Tasks delivered
+The whole diff from `main` was read: 35 lines added and 6 removed in three
+files. The test runs were made by the worker and are reported in its
+evidence entries; the reviewer did not run them again.
+- Task 1: matches. `tests/govkit/action.test.mjs` has the new test of the
+  three causes and of `--ready`, and the extended test of approving again;
+  `tests/govkit/complete.test.mjs` has the new "Now ready" test. Proof
+  observed by the worker (evidence entry 3): 44 passed and the 3 new or
+  extended tests failed, on the list lines, before the code.
+- Task 2: matches. `govkit/bin/lib/inputs.mjs` only: `projectItems`
+  returns `stale` for items whose state is `ready`, `view.states` is as it
+  was, and `itemLines` writes `stale: …` and skips such an item when
+  `ready` is asked. No caller changed. Proof observed (entry 4): 84 passed,
+  one failed, the assertion task 3 corrects.
+- Task 3: matches: one assertion changed, nothing else. Proof observed
+  (entry 7): 85 of 85 pass in the four files. The entry was copied by the
+  planner from the worker's result file, as it says.
+
+## Nothing unplanned
+none: the three changed files are the ones the tasks name; the others are
+the plan and its ledger.
+
+## Tests and documents delivered
+The three planned tests exist and were run, with the results above. They
+were not committed before the code: the worker commits nothing and the
+route made one commit of tests and code (ece915e2b); the revised plan
+dropped that sentence, and the worker's run before the code stands for it.
+No document was planned.
+
+## Scenarios shown
+- 1: the test of the three causes, item `chg`: its exact line reads
+  `stale: notes R1 changed since its base <commit>`.
+- 2: the same test, items `twin` (name taken) and `bad` (base not a
+  commit), each by its exact line.
+- 3: `--ready` holds only the fresh item (same test); "What can be planned
+  now" after `intent approved` leaves out `still` (the extended test); "Now
+  ready" after a completion reads `none` where `beta` was made stale by the
+  merge (the new completion test).
+- 4: the extended test: `old`, approved again, reads `ready`.
+- 5: every other exact-line assertion in the four files passes unchanged;
+  the one for `gamma` reads its stale line, as the revised meaning says.
+The requirement, once added as the item says, is true of what was built,
+within the boundary the item's Leaves out gives: an item that is waiting or
+in progress is not marked.
+
+## Findings
+none
