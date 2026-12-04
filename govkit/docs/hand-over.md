@@ -38,28 +38,33 @@ Another host is another form of this module, and nothing else changes.
 
 ## Workspaces
 
-`govkit start` on a capability makes sure the capability's workspace exists
-(title: the capability's name). `govkit open` creates the item's workspace on
-the new worktree (title: `<capability> · <item>`). Neither fails when the
-workspace cannot be made: the output says so, and the work goes on.
+Targets are plans now, so a workspace is one per plan (decision 2 above
+spoke of items and capabilities). `govkit start` at the intent stage makes
+sure the plan's workspace exists on the primary checkout, and `govkit open`
+makes it on the new worktree; the title is the plan's name. Neither fails
+when the workspace cannot be made: the output says so, and the work goes
+on.
 
 ## `govkit hand`
 
-`govkit hand <capability> [--plan <name>] --unit research | tasks |
-plan-review | delivery-review [--questions <n,…> | --tasks <n,…>]`
+`govkit hand <name> --unit research | tasks | plan-review |
+delivery-review [--questions <n,…> | --tasks <n,…>]`, where `<name>` is the
+plan's.
 
 It is called inside a started action, and the unit must suit the action:
-research in `purpose` and `planning`, tasks in `execute`, each review in
-its own action.
+research in `planning`, at either stage, tasks in `execute`, each review
+in its own action.
 
 - **The packet** is the worker card with only the unit's template, the
   rules the unit needs, and the unit's inputs: the questions as drafted; or
   the tasks with the Meaning lines they realize and the plan's Tests and
-  Documentation sections; or, for a review, the purpose, the wanted item,
-  the research the plan cites, the plan, and for a delivery review the
-  evidence and the range of commits. Nothing else from the calling context.
-- **The worker** runs in the item's workspace (the capability's, before a
-  change is opened), named `worker · <unit> · <plan or capability>`, on the
+  Documentation sections; or, for a review, the purpose of each capability
+  the plan's items touch, each item's file, those capabilities'
+  requirements at the default branch, the research the plan cites, the
+  plan, and for a delivery review the evidence, the range of commits and
+  its diff stat. Nothing else from the calling context.
+- **The worker** runs in the plan's workspace, named
+  `worker · <unit> · <plan>`, on the
   model its role has in `config/model-roles.yaml`. A model the host does
   not offer is refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan
@@ -70,7 +75,9 @@ its own action.
   worker to a file the packet names. The worker commits nothing.
 - `govkit hand wait <id>` waits and reports `running`, `returned` or `failed`
   (the session ended with no valid result). On `returned` it puts the entry
-  into the calling action's drafts, once.
+  into the calling action's drafts, once: in the worktree once the change
+  is open (also for research handed at the intent stage), otherwise in the
+  primary checkout.
 - One worker at a time for a target.
 - A start that may have happened is never denied. When Paseo does not
   answer, the hand is kept in the state `unknown` and blocks another hand
@@ -92,8 +99,9 @@ written on every route, whatever the plan says. A reviewer line that says
 
 ## `govkit status`
 
-One screen: each capability and what is next for it; each open plan, its
-item and what is next; each worker handed out, its unit and state.
+One screen: each capability with its number of live requirements; the
+wanted items, with their state; each open plan, its items, what is next and
+its cost; each worker handed out, its unit and state.
 
 ## Not carried
 
@@ -101,5 +109,5 @@ item and what is next; each worker handed out, its unit and state.
   sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
 - Starting a whole action in a fresh session by command. Every action can
   be started in any session, since its state is in git and its drafts; the
-  owner opens the session in the item's workspace.
+  owner opens the session in the plan's workspace.
 - The check that the owner took a turn after a question.

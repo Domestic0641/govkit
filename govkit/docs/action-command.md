@@ -12,7 +12,9 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit next <capability>` or `govkit next --plan <name>` | Says which action is next for the target, and why. Reads only. |
 | `govkit start <action> <target>` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. |
 | `govkit route <action> <target> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
-| `kit record list / show / check` | Built in 7c. |
+| `govkit hand <name> --unit <unit>` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). |
+| `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `set <id> taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. |
+| `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. |
 
 `<target>` is a capability name, or `--plan <name>` once a plan exists.
 The command's name (`kit` here) is provisional.
@@ -41,7 +43,7 @@ So the action needs a place to write before the route:
 | A ledger entry (any ledger) | `.govkit/drafts/<target>/<record>.<kind>.md`, made by `start` from the template with the header filled | validates it, numbers it, appends it to the ledger as it stands at the tip, commits |
 | The capability's Purpose and Wanted parts | `.govkit/drafts/<target>/capability.md`, made by `start` from the current text or the template | commits the whole file to the records branch; refuses if the file changed there since `start` |
 | The plan | `plans/<name>/plan.md` in the change's worktree, edited in place | commits it on the change's branch |
-| The work of the tasks, and the Delivered file | the change's worktree, edited in place | commits them on the change's branch |
+| The work of the tasks | the change's worktree, edited in place | commits them on the change's branch; the requirements files (`capabilities/<c>.md`) are written only by completion's merge |
 
 `.govkit/` is ignored through the repository's own exclude file, so it never
 shows as a change. A ledger entry is appended at commit time, on the tip as
@@ -149,6 +151,17 @@ The way back is the route `findings`, after which `planning` changes the
 plan and it is reviewed again. The command writes each review entry's
 `meaning-unchanged` line: whether the Meaning still reads as the owner
 approved it.
+
+## Completion
+
+The route `completion … accepted` applies the requirement changes of the
+plan's items in the merge it builds, writes the completion entry's
+`## Integrated` section there, merges, publishes and cleans up; it writes
+nothing on the records branch. It refuses `item-not-wanted`, `item-stale`
+and `change-failed` (among them a branch that edits `capabilities/*.md`)
+before anything is written. `--check` shows what the route would do. A call
+cut short after the merge is finished by taking the route again, from any
+checkout. `completion.md` has the details.
 
 ## What this design does not do yet
 

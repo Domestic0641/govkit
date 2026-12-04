@@ -61,7 +61,8 @@ function removeWorktree(repo, dir, parent) {
 const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
 
 // ---- build the merge in a scratch worktree; the default branch does not move
-export function buildMerge({repo, plan, capability, message, change, runCheck = true, tmp}) {
+// `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
+export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) {
   const def = defaultBranch(repo);
   if (def.error) return {ok: false, code: 'no-default', detail: def.error};
   const base = sha(repo, `refs/heads/${def.name}`);
@@ -81,7 +82,7 @@ export function buildMerge({repo, plan, capability, message, change, runCheck = 
       return fail('merge-conflict', paths);
     }
     let delivered;
-    try { delivered = change?.({dir, capability, plan})?.delivered ?? null; } catch (e) { return fail('change-failed', e?.message ?? String(e)); }
+    try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail('change-failed', e?.message ?? String(e)); }
     git(dir, ['add', '-A']);
     let check = 'none';
     if (runCheck !== false) {
@@ -102,7 +103,7 @@ export function buildMerge({repo, plan, capability, message, change, runCheck = 
     git(dir, ['commit', '--no-verify', '-F', '-'], {input: message});
     const merge = git(dir, ['rev-parse', 'HEAD']).trim(), tree = git(dir, ['rev-parse', 'HEAD^{tree}']).trim();
     const cleanup = removeWorktree(repo, dir, parent);
-    return {ok: true, merge, base, tip, tree, delivered: {added: delivered?.added ?? [], changed: delivered?.changed ?? [], removed: delivered?.removed ?? []}, check, cleanup};
+    return {ok: true, merge, base, tip, tree, delivered, check, cleanup};
   } catch (e) {
     return fail('git-failed', firstLine(e));
   }

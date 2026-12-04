@@ -8,12 +8,12 @@ import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
-import {HAND, NAME, RESEARCH_FILE, itemFile, planFile, planLedger} from './paths.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir} from './paths.mjs';
 import {parsePlan} from './plan.mjs';
-import {today, sessionOf, primaryTop, openPlans, planText, standardsFor} from './inputs.mjs';
+import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -95,10 +95,15 @@ function tasksInputs(repo, t, tasks) {
 function reviewInputs(repo, t, unit) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
-  // REBUILD: hand-over (out of this rebuild's scope): the review packet's inputs; for now the plan's items as their files.
-  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [];
-  for (const id of plan.items) { const it = readRecord(repo, itemFile(id)); inputs.push({heading: `Item: ${id}`, body: it ? fence(it).join('\n') : 'not found on the records branch'}); }
-  if (!plan.items.length) inputs.push({heading: 'Items', body: 'none'});
+  // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
+  // capability's requirements at the default ref, the research the plan cites, and the plan.
+  const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [], ref = defaultOrHead(repo), caps = [];
+  const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
+  for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
+  for (const c of caps) { const p = readRecord(repo, purposeFile(c)); inputs.push({heading: `Purpose: ${c}`, body: p ? fence(p).join('\n') : `none (${purposeFile(c)} is not on the records branch)`}); }
+  for (const it of items) inputs.push({heading: `Item: ${it.id}`, body: it.raw ? fence(it.raw).join('\n') : 'not found on the records branch'});
+  if (!items.length) inputs.push({heading: 'Items', body: 'none'});
+  for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); inputs.push({heading: `Requirements now: ${c}`, body: r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`}); }
   let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
   for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
   inputs.push({heading: 'The plan', body: fence(text).join('\n')});
@@ -115,7 +120,8 @@ function reviewInputs(repo, t, unit) {
 }
 
 // ---- hand
-// REBUILD: hand-over (out of this rebuild's scope): edited only to load with plan-only targets (a plan at either stage).
+// A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
+// the others from inside the open change's worktree.
 export function hand(ctx, {name, unit, questions, tasks}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
@@ -242,7 +248,9 @@ export function handWait(ctx, {id, timeout = 540}) {
   }
   // Take the result into the calling action's drafts.
   const t = targetOf(h.plan, NOTHING_WRITTEN);
-  const dir = draftDir(repo, t), started = readStart(dir);
+  // The drafts of the action that handed it: in the worktree once the change is open (research handed at the intent stage is
+  // taken there when the change was opened meanwhile), else in the primary checkout.
+  const top = stageOf(repo, t) === 'open' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
   if (!started || started.action !== h.action || started.target !== h.target)
     throw refuse('not-started', 'stop', `the result of ${id} is valid, but ${h.action} is no longer started for ${h.target}; start it again, then run govkit hand wait ${id}.`, NOTHING_WRITTEN);
   if (REVIEWS.includes(h.unit) && h.head !== headOf(repo)) {
@@ -277,11 +285,14 @@ export function handWait(ctx, {id, timeout = 540}) {
 
 // ---- status
 export function status(ctx) {
-  // REBUILD: govkit status (out of this rebuild's scope): Capabilities with requirement counts, Wanted items; edited only to load.
-  const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''];
-  const caps = [...new Set(listRecords(repo, 'capabilities').map(p => /^capabilities\/([^/]+)\//.exec(p)?.[1]).filter(n => n && NAME.test(n)))];
-  for (const name of caps) L.push(`- ${name}`);
+  const {repo, kitRoot} = ctx, doc = load(kitRoot), L = ['## Capabilities', ''], ref = defaultOrHead(repo);
+  const caps = capabilityNames(repo);
+  for (const c of caps) { const n = requirementsAt(repo, ref, c).filter(r => !r.removed).length; L.push(`- ${c}: ${n} requirement${n === 1 ? '' : 's'}`); }
   if (!caps.length) L.push('none');
+  L.push('', '## Wanted items', '');
+  let wanted;
+  try { wanted = itemLines(projectItems(repo, ref)); } catch (e) { wanted = [`unknown (${firstLine(e)})`]; }
+  L.push(...(wanted.length ? wanted : ['none']));
   L.push('', '## Open plans', '');
   const plans = openPlans(repo);
   for (const p of plans) {

@@ -8,7 +8,7 @@
 //   govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>"
 //   govkit hand <name> --unit <unit> [--questions <n,…>] [--tasks <n,…>] | govkit hand wait <id> [--timeout <seconds>]
 //   govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]
-//   govkit follow-up set <id> open|dropped|taken [--owner "<their words>"] [--item <id>] [--for <capability>]
+//   govkit follow-up set <id> open|dropped|taken [--owner "<their words>"] [--item <id>]
 //   govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>] | govkit follow-up show <id>
 //   govkit status
 //   govkit help
@@ -27,7 +27,7 @@ const kitRoot = join(import.meta.dirname, '..');
 const USAGE = 'usage: govkit next [<name>] | govkit start <action> <name> [--request "<words>" | --request-file <file>] [--fresh] | govkit route <action> <name> <route name> [--owner "<words>"] [--check] | govkit draft <name> item <id> | govkit draft <name> purpose <capability> | govkit open <name> --items <id>[,<id>] | govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>" | govkit hand <name> --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] | govkit hand wait <id> [--timeout <seconds>] | govkit follow-up add|set|list|show … | govkit status | govkit help';
 const VALUE = ['--plan', '--request', '--request-file', '--owner', '--item', '--items', '--capability', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status'], SWITCH = ['--fresh', '--check', '--ready', '--all'];
 // The options of each `govkit follow-up` subcommand, and its positional words after `follow-up` (sub-command first).
-const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item', 'for'], pos: 3}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
+const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item'], pos: 3}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
 const usage = extra => { process.stderr.write((extra ? `${extra}. ` : '') + USAGE + '\n'); process.exit(2); };
 
 const argv = process.argv.slice(2), [verb, ...rest] = argv;
@@ -81,7 +81,7 @@ try {
   else if (verb === 'item' && pos[0] === 'show') r = itemShow(ctx, {id: pos[1]});
   else if (verb === 'item') r = itemDrop(ctx, {id: pos[1], owner: flags.owner});
   else if (verb === 'follow-up' && pos[0] === 'add') r = addFollowUp(ctx, {for: flags.for, summary: flags.summary, why: flags.why, seen: flags.seen, approach: flags.approach, notChecked: flags['not-checked'], seenIn: flags['seen-in'], owner: flags.owner});
-  else if (verb === 'follow-up' && pos[0] === 'set') r = setFollowUp(ctx, {id: pos[1], status: pos[2], owner: flags.owner, item: flags.item, for: flags.for});
+  else if (verb === 'follow-up' && pos[0] === 'set') r = setFollowUp(ctx, {id: pos[1], status: pos[2], owner: flags.owner, item: flags.item});
   else if (verb === 'follow-up' && pos[0] === 'list') r = listFollowUps(ctx, {for: flags.for, status: flags.status, plan: flags.plan});
   else if (verb === 'follow-up') r = showFollowUp(ctx, {id: pos[1]});
   else r = route(ctx, {action: pos[0], name: pos[1], route: pos.slice(2).join(' '), owner: flags.owner, check: flags.check === true});

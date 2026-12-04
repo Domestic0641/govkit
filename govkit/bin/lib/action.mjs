@@ -292,9 +292,10 @@ const readyLines = repo => { const l = itemLines(projectItems(repo, defaultOrHea
 export function route(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
   const t = targetOf(opts.name, NOTHING_COMMITTED), stage = stageOf(repo, t);
-  checkAction(doc, action, t, stage, NOTHING_COMMITTED);
-  // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout.
+  // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout,
+  // also once its branch is gone (then nothing is left and the call says so).
   if (action === 'completion' && name === 'accepted' && !opts.check) { const done = finishedCompletion(ctx, t); if (done) return done; }
+  checkAction(doc, action, t, stage, NOTHING_COMMITTED);
   const branch = checkout(repo, t, NOTHING_COMMITTED, stage);
   configOf(repo, NOTHING_COMMITTED);
   const a = doc.actions.find(x => x.id === action);

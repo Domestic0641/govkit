@@ -1,15 +1,18 @@
-// Completion on a plan target (docs/completion.md): what `start completion` adds to the inputs, the route `accepted` (build the
-// merge apart, move the default branch, then records, publication and cleanup), and the cost lines that start and status show.
+// Completion on a plan (docs/completion.md): what `start completion` adds to the inputs, the route `accepted` (build the merge
+// apart with the requirement changes of the plan's items, move the default branch, then publication and cleanup), and the cost
+// lines that start and status show. An item's delivery is derived from the completion entry the merge carries: nothing is
+// written to the records branch.
 // Every check comes before the first write; after the default branch moves nothing is refused, and the route can be taken
 // again to finish.
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join, sep} from 'node:path';
-import {git, readAt, defaultRef, branchTip} from './git-store.mjs';
+import {git, readAt} from './git-store.mjs';
+import {readRecord} from './store.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
-import {CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir} from './paths.mjs';
-import {parsePlan, scenariosOf} from './plan.mjs';
-import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines} from './inputs.mjs';
+import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
+import {parsePlan, scenariosOf, applyRequirements} from './plan.mjs';
+import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf} from './inputs.mjs';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspace} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
@@ -42,14 +45,43 @@ export function planCostLine(ctx, t, text = null) {
 }
 export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t, readAt(ctx.repo, 'HEAD', planFile(t.name))), ''].join('\n');
 
+// ---- the requirement changes of a plan's items (docs/completion.md)
+// The plan's items as they are on the records branch, and why one cannot be delivered: missing, not wanted, delivered by
+// another plan, or stale (a requirement it changes or removes no longer reads as it did when the item was approved).
+export function planItems(repo, ids, ref) {
+  const items = {}, notWanted = [], stale = [], delivered = deliveredIds(repo, ref);
+  for (const id of ids) {
+    const it = NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null;
+    if (!it) { notWanted.push(`the item ${id} is not on the ${RECORDS_BRANCH} branch`); continue; }
+    items[id] = it;
+    if (it.status !== 'wanted') { notWanted.push(`the item ${id} is ${it.status || 'without a status'}${it.note ? ` (${it.note})` : ''}`); continue; }
+    if (delivered.includes(id)) { notWanted.push(`the item ${id} was delivered by another plan`); continue; }
+    const why = staleOf(repo, it, ref);
+    if (why.length) stale.push(`the item ${id} is stale: ${why.join('; ')}`);
+  }
+  return {items, notWanted, stale};
+}
+// For each capability the items touch, in the order the plan names them: every op of the plan's items for it, applied to the
+// requirements file as `textOf(c)` gives it. [{capability, text, added, changed, removed, problems}]
+export function requirementChanges(items, ids, textOf, plan) {
+  const ops = new Map();
+  for (const id of ids) for (const c of items[id]?.parsed?.capabilities ?? []) ops.set(c.name, [...(ops.get(c.name) ?? []), ...c.ops]);
+  return [...ops].map(([capability, list]) => ({capability, ...applyRequirements(textOf(capability), list, {capability, plan})}));
+}
+const changeLines = r => [...r.added.map(a => `added R${a.n} · ${a.name}`), ...r.changed.map(c => `changed R${c.n} · ${c.name}`), ...r.removed.map(x => `removed R${x.n} · ${x.name}`)];
+const deliveredText = changes => changes.flatMap(r => changeLines(r).map(l => `${r.capability}: ${l}`));
+// The output lines of a merge's requirement changes and items.
+const deliveredLines = d => [...(deliveredText(d?.changes ?? []).map(l => `requirement: ${l}`)), ...(d?.changes?.some(r => changeLines(r).length) ? [] : ['requirements: no change']), `items delivered: ${(d?.items ?? []).join(', ') || 'none'}`];
+// A branch that edits a requirements file directly: requirements change only through the items' blocks.
+const REQ_FILE = /^capabilities\/[^/]+\.md$/;
+const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
+
 // ---- what start completion shows (docs/completion.md)
-const deliveredText = r => [...r.added.map(a => `- add D${a.n}: ${a.text}`), ...r.changed.map(c => `- change D${c.n}: ${c.from} → ${c.to}`), ...r.removed.map(x => `- remove D${x.n}: ${x.text}`)];
 export function completionBlocks(ctx, t) {
-  const {repo} = ctx, L = [], text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text);
-  // REBUILD: completion's inputs (spec "Completion"): the scenarios with their Measured-by lines, then the rest below.
-  const view = projectItems(repo, defaultOrHead(repo));
+  const {repo} = ctx, L = [], text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ref = defaultOrHead(repo);
+  const got = planItems(repo, plan.items, ref);
   L.push('## Scenarios', '');
-  const scen = scenariosOf(Object.fromEntries(Object.entries(view.all).map(([id, it]) => [id, it.parsed])), plan.items);
+  const scen = scenariosOf(Object.fromEntries(Object.entries(got.items).map(([id, it]) => [id, it.parsed])), plan.items);
   for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario}: ${c.text}`, `  - Measured by: ${plan.measuredBy.find(m => m.item === c.item && m.requirement.toLowerCase() === c.requirement.toLowerCase() && m.scenario === c.scenario)?.text ?? 'no line in the plan'}`);
   if (!scen.length) L.push('none');
   let entries = [];
@@ -63,9 +95,19 @@ export function completionBlocks(ctx, t) {
     const e = entries.filter(x => hv(x, 'kind') === kind).at(-1);
     L.push(e ? `- ${kind}: route ${hv(e, 'route')} · reviewer ${hv(e, 'reviewer') || '—'} · ${hv(e, 'summary')}` : `- ${kind}: none`);
   }
-  // REBUILD: "## Requirement changes": applyRequirements per capability the items touch, or the problems.
-  L.push('', '## Requirement changes', '', 'not shown yet: completion is being rebuilt; the route accepted will refuse.');
-  const ref = defaultOrHead(repo);
+  L.push('', '## Requirement changes', '');
+  const refuses = [...got.notWanted, ...got.stale], tip = sha(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`), base = sha(repo, ref);
+  const edits = tip && base ? editsRequirements(repo, base, tip) : [];
+  if (edits.length) refuses.push(`the branch edits ${edits.join(', ')} directly`);
+  for (const r of requirementChanges(got.items, plan.items, c => readAt(repo, ref, requirementsFile(c)), t.name)) {
+    L.push(`### ${r.capability}`, '');
+    if (r.problems.length) L.push(...r.problems.map(p => `- cannot be applied: ${p}`));
+    else { const l = changeLines(r); L.push(...(l.length ? l.map(x => `- ${x}`) : ['- no change'])); }
+    L.push('');
+    if (r.problems.length) refuses.push(`the changes to ${r.capability} cannot be applied`);
+  }
+  L.push(`Items delivered by a yes: ${plan.items.join(', ') || 'none'}`);
+  if (refuses.length) L.push('', 'The route accepted will refuse:', ...refuses.map(x => `- ${x}`));
   const def = defaultName(repo), policy = policyOf(repo, ref), remote = git(repo, ['remote', 'get-url', 'origin'], {soft: true}) !== null;
   let check;
   try { const c = projectCheck(repo, 'HEAD'); check = c ? `${c.command.join(' ')} (limit ${c.timeout} s)` : 'no check declared'; } catch (e) { check = `${firstLine(e)}: the route accepted will refuse`; }
@@ -74,7 +116,7 @@ export function completionBlocks(ctx, t) {
   const raised = followUpsOf(repo).filter(f => f.seenIn === t.name);
   for (const f of raised) L.push(`- ${f.id} · ${f.status} · for ${f.for} · ${f.summary}`);
   if (!raised.length) L.push('none');
-  L.push('', '## What a yes sets going', '', `- merge ${CHANGE_PREFIX}${t.name} into ${def}`, `- check: ${check}`,
+  L.push('', '## What a yes sets going', '', `- merge ${CHANGE_PREFIX}${t.name} into ${def}, with the requirement changes above and the completion entry`, `- check: ${check}`,
     `- publication: policy ${policy}: ${policy === 'manual' || !remote ? `nothing is pushed${remote ? '' : ' (no remote origin)'}` : `pushes ${def} and ${RECORDS_BRANCH} to origin, and deletes origin's ${CHANGE_PREFIX}${t.name}`}`,
     `- cleanup: the worktree ${wt ?? '(none)'}, the branch ${CHANGE_PREFIX}${t.name}${ctx.launcher ? `, the workspace ${t.name}` : ''}`,
     '', costBlock(ctx, t));
@@ -124,11 +166,40 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   const tip = sha(repo, `refs/heads/${branch}`), plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
   const mine = entries.filter(x => x.d.id === 'plan-ledger');
   upToDate(repo, def);
-  // REBUILD: apply the requirement changes of the plan's items (applyRequirements per capability), refuse item-stale and
-  // items no longer wanted, refuse a branch that edits capabilities/*.md, and write the Integrated section. Until then the
-  // merge is never built: the change step fails and nothing is changed.
-  const change = () => { throw new Error('completion is being rebuilt: the requirement changes of the items are not applied yet'); };
-  void mine; void plan;
+  // The items as they are on the records branch, unless the merge is already on the default branch (then a later call finishes).
+  const defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
+  const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
+  const got = planItems(repo, plan.items, defRef);
+  if (!merged) {
+    if (!plan.items.length) throw refuse('plan-invalid', 'stop', `the plan at ${short(repo, tip)} names no item.`, 'Nothing was changed.');
+    if (got.notWanted.length) throw refuse('item-not-wanted', 'stop', `${got.notWanted.join('; ')}; a plan delivers only wanted items. Take the route blocked: planning settles it with the owner.`, 'Nothing was changed.');
+    if (got.stale.length) throw refuse('item-stale', 'owner-action', `${got.stale.join('; ')}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
+  }
+  // In the merge's scratch tree: the requirement changes of the plan's items, and the plan's ledger entries with Integrated.
+  const change = ({dir, base}) => {
+    const edits = editsRequirements(repo, base, tip);
+    if (edits.length) throw new Error(`the change's branch edits ${edits.join(', ')} directly; requirements change only through the blocks of the plan's items.`);
+    const read = c => { try { return readFileSync(join(dir, requirementsFile(c)), 'utf8'); } catch { return null; } };
+    const changes = requirementChanges(got.items, plan.items, read, t.name);
+    const bad = changes.filter(r => r.problems.length);
+    if (bad.length) throw new Error(`the requirement changes cannot be applied: ${bad.map(r => `${r.capability}: ${r.problems.join('; ')}`).join('; ')}`);
+    for (const r of changes) {
+      if (!changeLines(r).length) continue;
+      const path = join(dir, requirementsFile(r.capability));
+      mkdirSync(join(path, '..'), {recursive: true});
+      writeFileSync(path, r.text);
+    }
+    const lines = deliveredText(changes);
+    const body = [`- Merged: ${short(repo, tip)} (${branch}) into ${def}`, ...(lines.length ? lines.map(l => `- ${l}`) : ['- Requirements: no change']),
+      `- Items delivered: ${plan.items.join(', ')}`].join('\n');
+    const lpath = join(dir, planLedger(t.name));
+    let ledger = null; try { ledger = readFileSync(lpath, 'utf8'); } catch { /* new */ }
+    ledger = ledger ?? `# Plan ledger: ${t.name}\n`;
+    for (const x of mine) ledger = appendEntry(ledger, x.d.entry === 'completion' ? setIntegrated(x.raw, body) : x.raw);
+    mkdirSync(join(lpath, '..'), {recursive: true});
+    writeFileSync(lpath, ledger);
+    return {delivered: {changes, items: plan.items}};
+  };
   const m = buildMerge({repo, plan: t.name, message, change, runCheck: true});
   if (!m.ok) {
     const detail = Array.isArray(m.detail) ? `the merge conflicts in ${m.detail.join(', ') || '(unknown paths)'}.` : `${String(m.detail ?? '').replace(/\s+$/, '')}`;
@@ -137,8 +208,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   }
   if (report) {
     if (m.already) return report([`merge: already on ${def}`]);
-    const d = deliveredText(m.delivered);
-    return report([`merge: clean`, `check: ${m.check}`, ...(d.length ? d.map(l => `delivered: ${l.slice(2)}`) : ['delivered: no change'])], [`would commit on ${def}: the merge of ${branch}`]);
+    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered)], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   const a = advance({repo, base: m.base, merge: m.merge});
@@ -180,25 +250,20 @@ export function publishAlways(repo, branches) {
   return pushLines(repo, publish({repo, policy: 'always', branches}));
 }
 
-// Steps 5 to 7: none refuses; each says what it did or left.
+// Publication and cleanup: none refuses; each says what it did or left. The finishing call does what an earlier call left.
 function finish(ctx, t, info) {
   const {repo} = ctx, primary = primaryTop(repo), def = defaultName(repo), defTip = sha(repo, `refs/heads/${def}`) ?? defaultOrHead(repo), branch = `${CHANGE_PREFIX}${t.name}`;
   const L = [info.already ? `merged: ${short(repo, info.merge)} into ${def} (by an earlier call)` : `merged: ${short(repo, info.merge)} into ${def} (${info.how})`];
   let changed = false;
-  if (!info.already) {
-    L.push(`check: ${info.check}`);
-    const d = deliveredText(info.delivered);
-    L.push(...(d.length ? d.map(l => `delivered: ${l.slice(2)}`) : ['delivered: no change']));
-  }
-  // REBUILD: no step edits the records branch after the merge any more (an item's delivery is derived); step 5 is gone.
-  // 6. publication
+  if (!info.already) L.push(`check: ${info.check}`, ...deliveredLines(info.delivered));
+  // publication
   try {
     const policy = policyOf(repo, defTip), branches = [def, ...(sha(repo, `refs/heads/${RECORDS_BRANCH}`) ? [RECORDS_BRANCH] : [])];
     const pub = publish({repo, policy, branches, deleteRemote: [branch]});
     if (pub.deleted.length) changed = true;
     L.push(...pushLines(repo, pub, {def, change: branch}));
   } catch (e) { L.push(`not pushed: ${firstLine(e)}`); }
-  // 7. cleanup, from the primary checkout (the caller may stand in the worktree being removed)
+  // cleanup, from the primary checkout (the caller may stand in the worktree being removed)
   const wt = worktreeOf(repo, branch), wtPath = wt ?? join(primary, worktreeDir(t.name)), removed = [], kept = [];
   try {
     if (wt && within(process.cwd(), wt)) process.chdir(primary);
