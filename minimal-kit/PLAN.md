@@ -212,6 +212,13 @@ kit, and what happens to their OpenSpec records.
 - What to do with the carried-over `docs/`, `tests/`, `scripts/`,
   `.agents/skills/` and `.github/`.
 
+## Follow-ups (owner's, open)
+
+- Research: how people on a subscription estimate cost or usage, and what
+  the cost line should show for them (owner, 2026-12-04: "make it a follow
+  up"). Belongs with the open research on how difficulty should drive the
+  model: both feed the budget and the model tiers.
+
 ## Parked (not built until proven needed)
 
 - Nothing yet.
