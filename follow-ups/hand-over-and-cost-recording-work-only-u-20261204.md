@@ -10,8 +10,8 @@ base: f94391a84
 summary: Hand-over and cost recording work only under Paseo or pi.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The kit is not portable to other harnesses for anything but planning in one context.
