@@ -10,8 +10,8 @@ base: f94391a84
 summary: Completion lists what is left behind.
 for: new capability
 seen-in: direct work
-status: offered
-note:
+status: open
+note: open: Yes to both
 
 ## Why it matters
 The owner finds stray workspaces and files later, by accident.
