@@ -34,7 +34,7 @@ for (let n = argv.length; n > 0; n--) {
 }
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
-const MODELS = ['claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5'];
+const MODELS = ['claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
 const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
   'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
 function fake(over = {}) {
@@ -171,7 +171,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
   assert.match(unit, /### Requirements now: notes\n\n`{4}markdown\n# notes\n[\s\S]*### R1 · Notes survive a restart\n/);
   assert.ok(unit.includes('TASK-ONE-MARK') && !unit.includes('### Evidence'));
-  assert.ok(calls().find(c => c[0] === 'run').includes('claude-bridge/claude-opus-5-5'));
+  assert.ok(calls().find(c => c[0] === 'run').includes('claude-bridge/claude-fable-5-2'));
   assert.equal(handJson(wt, r.id).role, 'plan-reviewer');
   // the hand is taken, then the review passes, then delivery
   writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id});
@@ -184,7 +184,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   assert.deepEqual(templates(q), ['plan-ledger › delivery-review']);
   assert.ok(q.includes('### Item: alpha') && q.includes('### Requirements now: notes'));
   assert.ok(q.includes('### Evidence entry') && q.includes('EVIDENCE-MARK') && q.includes('### Range') && /[0-9a-f]+\.\.[0-9a-f]+/.test(q) && q.includes('alpha.txt'));
-  assert.equal(handJson(wt, d.id).role, 'planner');
+  assert.equal(handJson(wt, d.id).role, 'plan-reviewer');
   assert.ok(q.includes('# Standards'));
   assert.match(q, /### Changed files\n\n- alpha\.txt · no task\n/);
   // A task whose text names the file, by its base name or its path, is listed with its number.
@@ -311,12 +311,12 @@ test('D independent review: needs-independent; the returned review committed as 
   writeResult(wt, r.id);
   handWait(ctx(wt, {launcher: l}), {id: r.id});
   const taken = readFileSync(reviewDraft(wt), 'utf8');
-  assert.match(taken, /^reviewer: independent · claude-bridge\/claude-opus-5-5$/m);
+  assert.match(taken, /^reviewer: independent · claude-bridge\/claude-fable-5-2$/m);
   writeFileSync(reviewDraft(wt), taken.replace('Filled in.', 'Edited.'));
   refused('review-edited', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}));
   writeFileSync(reviewDraft(wt), taken);
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-opus-5-5/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-fable-5-2/);
 }));
 
 test('D a plan that says no needs no independent review, and refuses a draft that claims one', () => inRepo(repo => {
@@ -367,7 +367,7 @@ test('C open with a launcher names the plan workspace on the worktree; status li
   const out = status(ctx(repo, {launcher: l2})).output;
   assert.match(out, /^## Capabilities\n\n- notes: 1 requirement\n\n## Wanted items\n\n- alpha: outcome of alpha — in progress: plan p1 · touches notes · depends on nothing\n- beta: outcome of beta — ready · touches notes · depends on nothing\n\n/);
   assert.match(out, /## Open plans\n\n- p1 \(items alpha\): next plan-review\n {2}- cost so far: /);
-  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · running · session a1 · claude-bridge/claude-opus-5-5`));
+  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · running · session a1 · claude-bridge/claude-fable-5-2`));
   assert.match(status(ctx(repo, {launcher: fake().l})).output, /ended \(idle\); run: govkit hand wait plan-review-/);
 }));
 
