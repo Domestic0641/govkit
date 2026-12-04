@@ -328,3 +328,113 @@ review, each corrected as its line says.
 
 ## Follow-ups read
 As in entry 1.
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: owner-facing-approvals
+action: plan-review
+route: passed
+date: 2026-12-04
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 7ebf8a2e9
+summary: Third review, of the tasks corrected twice: the meaning is unchanged and sound, the thirteen earlier corrections hold, and the tasks now deliver it; no finding, eight points left for the delivery review to check, one follow-up for the kit.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+- Purposes: `owner-approvals` Success, "never finds recorded as approved something they did not see"; `work-contexts` Success, "tasks and reviews are made by fresh workers".
+- Wanted items: `approved-is-shown`, "unchanged since the last check run before the owner was asked", and its Leaves out, "It cannot prove what the owner actually read"; `owner-side-of-planning`, the scenario "for a project with none or with some, then only those the request needs are proposed"; `fresh-workers-do-the-work`, scenario 1.
+- Research: report #4, point (d) (`plan written` also commits the intent drafts, so one stop already works in the command) and point (h) (`--check` stores nothing).
+- Meaning: the decisions "Approved means shown" and "Approve and plan now", and the twenty Measured by lines. The Meaning part at 7ebf8a2e9 is the same text as at 515fd0f9c, the first `plan written` (compared by diff).
+- Tasks: task 3's "Under `--check`, an owner route does not refuse an approval entry or a completion entry that is not yet filled", task 4's "a new usage reading, an empty list of hands and no stored fingerprints", task 5's fixture line `no: a fixture plan, reviewed in the test's own context`, and the route name `intent approved and planning`.
+- Ledger: entries 2 and 4 (thirteen findings, each marked corrected) and entry 5; each of the six corrections of the second review was looked up in the plan's diff from e0a973ad7.
+- Repository, read at 7ebf8a2e9: `govkit/bin/lib/action.mjs` 95-636 whole, `plan.mjs` 340-476, `items.mjs` 70-135, `records.mjs` 85-125, `render.mjs` 25-132, `framework.mjs` 225-400, `hand.mjs` 225-300, `complete.mjs` 150-240; `govkit/constitution.md` 40-235; the cards `planning` and `execute` whole, `plan-review` 36-85, `delivery-review` 50-66, `completion` 12-60; the rule `independent-review`; the templates `plan`, `plan-ledger` (approval, plan-review, evidence), `governance-ledger` (approval), `header`; `trace.md`, `needs.md` 40-100, `docs/action-command.md` 95-200, `docs/hand-over.md` 60-105, `docs/placement.md`, `standards/live-check.md`, `config/model-roles.yaml`, `govkit.yaml`; in `tests/govkit/`, `render.test.mjs` 30-60, `action.test.mjs` 45-70 and searches of every file. No test was run.
+
+## Research sufficient
+The meaning rests on report #4, outcome `answered`. The packet flags no report as older than its sources, and `main` still stands at the report's base (b80a089d0), so nothing it read has moved.
+
+Each decision and what it rests on: Approvals, #4 (a); Approve and plan now, #4 (d); Approved means shown, #4 (h); Capabilities and the say-back, #4 (b), (c); Measured by, #4 (g); Fresh workers, #4 (f), (i); the constitution wording, #4 (a), (i). None is unsupported. The claims that rest on the owner's words and not on research ("the owner said they do not need" the record text; "in both trials meant a second start") have the right source: the follow-ups taken up.
+
+The basis was thin where the two earlier reviews said, and the reading done since has filled it: every question they named is now answered in the tasks. Three questions no report or review asked, which I checked myself:
+1. Does a second `next` route, or moving `govkit open` into `develop-meaning`, shift the card's stage split? It does not: `splitOf` cuts at the first step named on a record with `when: on <a next route>` (`render.mjs:51-58`), which stays `develop-meaning` while that step stays on the `plan › meaning` record line; the new route shows at the intent stage because `approve-intent` decides it.
+2. What does a second `start` of the same action do to the start record? It builds the record anew and carries over only the drafts, the first usage reading, the hands and a returned review (`action.mjs:221-254`), so stored fingerprints are dropped and the owner route then refuses `no-check`. That fails on the safe side.
+3. Does anything validate entries already committed against a template that gains a section? No: `validateEntry` runs only on drafts (`action.mjs:416`, `items.mjs:108`, `follow-up.mjs:79`), so the approval entries already in the ledgers are not made invalid by `## Shown to the owner`.
+No question outside the repository arises.
+
+## Research covers
+Checked by reading the files listed under "Read together", by one search of `govkit/`, `AGENTS.md`, `README.md` and `govkit.yaml` for the phrases the meaning changes ("stakes", "depends on judgment", "same context", "exact text", "exactly as", "very small", "say back", "plan now", "--check"), and by searches of `tests/govkit/` for the card, template and route text the tasks change.
+
+Report #4, with the two earlier reviews, covers every surface the meaning touches. Each place the search found that states what the change makes untrue is named in a task or in the Documentation section: the constitution (task 1); `cards/planning.md` 27-30, 44-51, 70-99, `cards/execute.md` 16-18, `cards/plan-review.md` 46-48 and 58-60, the rule, `records/plan.md` 10-12, 20-25 and 65, `records/plan-ledger.md` 82-84 and the two approval templates (task 2); `docs/action-command.md` 99-121, 173 and 198, `needs.md` rows L8 and L11, `trace.md` rows 7, 9, 11, 12, 14 and 17.
+
+Surfaces not weighed before, none of which changes the plan:
+- `govkit/docs/placement.md`, "A change that edits the kit": it asks for a placement table as the meaning's "Shown to the owner", for the wording of a card or rule to be drafted in the plan, and for a live check when the text changes what an agent does. See "Documentation reviewed" and "Meaning sound".
+- `tests/govkit/render.test.mjs:49` asserts the intent stage's routes as an exact list, which task 4 lengthens; `tests/govkit/open.test.mjs:62` asserts the last line `open` prints.
+- `govkit/PLAN.md:175` repeats the old review default. It is the build plan's own history and is left as it is.
+- `govkit/docs/hand-over.md:73-76` is already untrue on `main` (the follow-up line under Findings).
+
+## Meaning sound
+Unchanged since the owner approved it, and sound. Each decision answers a requirement of its items: the summary asks and the recorded summary (An approval is a plain summary; The minimum is shown before the approval), the route (Planning stops only where a decision is needed, scenario 4), the fingerprint (What is recorded as approved is what was shown), the scope and say-back wording (A new capability needs a reason; scenarios 1 to 3), the template and execute wording (The meaning is measured by what the owner will observe), the default "yes" and the Where line (Fresh workers by default). The constitution wording changes one definition and clauses 9 and 11 to 14, which is what the items name, and I found no other clause it contradicts.
+
+Least that is sufficient: yes. Keeping the review line's name, judging the Where line by review and not by command, and comparing only the Meaning part of the plan are each the cheaper choice and are argued. Nothing could go. Nothing is missing from the meaning.
+
+Can the change be accepted against each scenario? The seven lines of `approved-is-shown` and of "Fresh workers by default" are shown by the command and its tests. Of the thirteen lines of `owner-side-of-planning`, one is shown by a test (scenario 4 of "Planning stops only where a decision is needed", the route); the others say what the owner will get "at the next intent approval", "at the next meaning approval" and the like. The kit that governs this change is the one on `main`, so those can be observed only in the first change planned after the merge; at completion the evidence for them is the delivered card and template text, and the completion entry should say so and not call them shown. The owner approved these lines in these words three times, the completion ask has a place for "what only the owner can observe", and the kit's live-check standard is marked "not yet tried" and was not asked for; so this is recorded here and is not a finding.
+
+## Tasks faithful
+Meaning line → tasks: Shown to the owner → task 1; Decisions: Approvals, Capabilities, Measured by → task 2; Approved means shown → task 3, with task 2's order of the meaning stage; Approve and plan now → task 4; Fresh workers → tasks 2 and 5; Measured by, fresh-workers line 1 → task 6. No task realizes nothing, and no meaning line is without a task.
+
+The six corrections of the second review are in the plan as their lines say, and each now agrees with the code:
+- The check before the ask (task 3): the two refusals that came first, `record-missing` for the unfilled approval or completion entry (`action.mjs:376, 387`), are lifted under `--check` only; the Meaning's own problems can be told from the rest because `checkPlan` labels each message (`plan.mjs:420-476`).
+- The fixture (task 5): `no: <reason>` keeps `passPlanReview` and `passDeliveryReview` clear of `needs-independent`, which reads only the value (`action.mjs:291`).
+- The kept start record (task 4): a new usage reading and no hands stop the double count in `usageTrailers`; `open` copies the record whole into the worktree (`action.mjs:611`), and the drafts it removed are skipped there and at `plan written` because an absent draft reads as untouched (`items.mjs:77`, `action.mjs:371`).
+- The one-stop sentence (task 2): `open` already accepts drafted, unapproved items (`action.mjs:580`), so the change can be opened and the Meaning checked before the single ask.
+- The route name has no comma.
+
+Would each proof show its scenario? Tasks 3 to 6: yes; each names a test that takes the real order of calls, and the last proof of task 6 runs the whole suite once. Task 1: yes, a diff read against the meaning. Task 2: `check-cards` and one render show that the cards load and the text is there; whether the wording does what the items ask is for the delivery review.
+
+Can a cheap executor follow each task from the repository alone? Yes. Each names its files, the code path and, where the order of work matters, the order. Points the delivery review should check, none of which needs the plan changed:
+1. `scope` (task 2): the present sentence "For a project with no capabilities yet, propose the whole division first" must go or be rewritten; the item's scenario covers "a project with none", and the task says only what the step proposes.
+2. Task 3: a draft the check never saw (an item or purpose drafted after it) must count as changed, not as absent from the comparison.
+3. Task 3: the `no-check` refusal belongs after the draft checks, where the drafted `action-command.md` text puts it ("after item 5"); placed earlier it would mask the refusals that about twenty existing tests in `action.test.mjs` assert on an owner route.
+4. Task 4: "Then: govkit open … and its items" has no plan to read items from; it should print the ready items as `intent approved` does, since one item is the default for a plan.
+5. Tests the tasks break and do not name, all found by the whole-suite run: `render.test.mjs:49` (the intent stage's route list, task 4) and, if the executor corrects the last line `open` prints to the new order, `open.test.mjs:62`.
+6. Task 2's proof runs neither `render.test.mjs` nor `framework.test.mjs`, which assert the planning card's structure (the stage cut at step 12, the step labels); a fault there surfaces only in worker B's run at the end of task 6 and would come back to the planner.
+7. The trace rows 7 and 17 are given to task 1 by the Documentation section and to task 2 by the tasks; one worker does both, so nothing is lost.
+8. The proof of task 6 says the whole suite runs "under 10 minutes"; no measurement stands behind that (the open follow-up on slow tests says the files were never timed apart). If it does not, the run is split by file, not repeated.
+
+Where lines: every task goes to a worker and says so, which is right under the meaning's own default. Worker A (tasks 1 and 2) must finish before worker B starts: tasks 4 and 5 edit files and placeholders task 2 writes. The numbering gives that order and one worker runs at a time for a plan.
+
+The Budget line still reads $5 with a stop at $7.50; the owner's answer in ledger entry 5 sets the stop at $12. The planner holds that answer; the command's cost block will not.
+
+## Requirement changes right
+Every requirement in the three items is an `add`, in two capabilities (`owner-approvals`, `work-contexts`) that have a purpose on the records branch and no requirements on the default branch. There is no `change` and no `remove`, so none can be aimed wrong. The two other wanted items on the records branch (`stale-shown-in-lists`, `wanted-items-compatible`) touch only `wanted-items`, and `git branch -a` shows one `change/` branch, this one; nothing else relies on these requirements.
+
+## Tests reviewed
+- "An owner route refuses a draft changed since the check" and "… refuses without a check": one behaviour each, one in-process call on a scratch repository; the cheapest faithful proof. Right.
+- "An owner route records unchanged drafts; tasks and withdraw are not compared", in the real order with the approval entry unfilled at the check: this is the test for the fault both earlier reviews found, and it now takes the order in which the fault would show. Right. It holds three behaviours; acceptable as one scratch run.
+- "accepted compares nothing written after the answer", the check taken with the completion entry unfilled: right.
+- "Approve and plan now records the intent and goes on to the meaning", through `open` and `plan written` with one approval on records: right. The double count of usage is left to the executor's own tests; under the testing standard that is where it belongs.
+- The Independent review line tests in `plan.test.mjs`, changed in place with the case `no: <reason>`: right.
+- "A taken evidence entry names its worker", with the fake launcher: right, and cheap.
+- Existing tests updated to run the check and not given a bypass, the fixture and the placeholder test assigned, and one whole-suite run as worker B's last proof: right; a shared assumption changes, which the standard allows a broad run for.
+- Missing: nothing the meaning promises of the command is without a test. One case the executor should add under the standard's own rule, because no planned test would fail without it: a draft added after the check (point 2 above).
+- No test for card and template wording: sound; prose presence is not a test.
+
+## Documentation reviewed
+- `govkit/constitution.md` · policy, for the owner and every agent · the owner's approved wording, compared clause by clause with the present text at lines 49-52, 78-81, 126-130, 142-169: each replacement lands on a sentence that exists, and "the second and third sentences" of clause 14 is exact with the bold title counted first. No edit needed, and none is open to a review.
+- `govkit/trace.md` rows 7, 9, 11, 12, 14 and 17 as drafted · policy context, for whoever edits the kit · each is true to what the tasks build; rows 2, 5 and 13 stay true as they are. No edit needed.
+- `govkit/needs.md` rows L8 and L11 as drafted: true after tasks 2 and 5. No edit needed.
+- `govkit/docs/action-command.md`, the three edits as drafted: something the code cannot show (why a check must come first, and what the tie does not prove), written for its reader and true to tasks 3 and 5. No edit needed.
+- Not drafted in the plan: the new wording of the planning, execute and plan-review cards, the rule and the templates, which task 2 describes by content and leaves to worker A. `docs/placement.md` asks that such wording be drafted in the plan so that the plan review can give exact edits, and the project's own instructions put final wording on a stronger model than the worker role's. Both earlier reviews took the description as enough, the content of each sentence is fixed by the meaning's decisions and by task 2, and the delivery review is independent and reads every changed sentence against the items' scenarios. I leave it there and raise no finding; the delivery review should give exact edits where the wording falls short, most of all for the rule, which every later plan is judged by.
+- Nothing else is missing that a reader will need.
+
+## Independence right
+"yes: both" is right. A mistake would be costly in the sense of the definition this change itself writes: it rewrites the constitution and the rule by which every later approval is recorded, and a fault in the fingerprint either blocks every owner route or gives false assurance. It depends on judgment: two reviews in a row found a fault in the order of steps that the author's context did not see. The owner asked for both reviews to be handed over, which alone settles it. Under the new default the line would read "yes" with no reason needed, and task 5 keeps a "yes" with a reason valid.
+
+## Findings
+none
+
+Follow-up, for the kit (target: `work-contexts`, hand-over), not part of this change: `govkit/docs/hand-over.md:73-76` says a delivery review "runs on the planner role: it has no reviewer profile of its own", while `govkit/config/model-roles.yaml` gives both reviews to the plan-reviewer role since commit b80a089d0, which changed the file and the tests and not this document. Why it matters: the document is the one place that says which model made a review the owner relies on. Evidence: `govkit/config/model-roles.yaml` (role `plan-reviewer`, its comment and workflows); `git show --stat b80a089d0`. Possible approach: correct the two sentences in a direct edit.
