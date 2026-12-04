@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: A worker's result wrapped in a markdown fence fails the hand-over, though the work and the entry inside are sound.
 for: new capability
 seen-in: stale-item-in-lists
-status: offered
-note:
+status: open
+note: open: I approved the follow-ups.
 
 ## Why it matters
 The hand is marked failed and cannot be waited for again; the planner must copy the entry by hand.
