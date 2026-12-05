@@ -10,8 +10,8 @@ base: b80a089d0
 summary: govkit hand wait printed 'cost: 0' for a research worker that ran for several minutes.
 for: new capability
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 The cost line under-reports a worker's cost, against the trial's cost target.
