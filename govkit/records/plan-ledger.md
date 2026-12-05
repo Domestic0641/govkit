@@ -34,6 +34,7 @@ recorded: <time the route recorded the entry> (written by the command)
 > For a revised meaning, you write it: what changed since the last approval,
 > and the finding that caused it. The command writes "first approval" for a
 > first one.
+> Any section may be answered "not applicable: <why>".
 
 ## Follow-ups read
 > (written by the command)
@@ -52,23 +53,63 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 
 ## Read
 > What was read, in one or two lines: the commit, and the purposes, items,
-> research, Meaning and Tasks the review relied on.
+> research, Meaning and Tasks the review relied on. On a re-check after a
+> correction, read the earlier review's findings in the plan ledger and
+> `git diff <the commit the earlier review saw>..HEAD`; review the changed
+> parts and what depends on them.
+> Any section may be answered "not applicable: <why>".
+
+## Do the tasks carry the whole meaning and nothing more?
+> Level check. Each scenario of the items has a task that delivers it. The
+> files and entries the tasks name exist. A cheap executor can do each task as
+> written from the repository alone. Each proof would show what it claims and
+> is one named test or one short check (a suite or a long job is a finding).
+> Each Where line that keeps a task here is right: the task is a small,
+> bounded, low-risk edit. Say what you checked and what it showed, or point to
+> a finding ("see finding 2").
+
+## Are the Tests and Documentation sections sound?
+> Level check. The plan's Tests and Documentation sections are sound, and each
+> document names its file, its reader and its point. Say what you checked and
+> what it showed.
+
+## Are the stated risks true, and what was left out?
+> Level review. Test each risk and assumption the plan states: is the
+> assumption true, and is the damage limited as the plan claims? Name one the
+> plan leaves out, or say why there is none. The research covers every
+> repository surface the meaning touches: check it against the repository
+> itself, not only against the report.
+
+## Can the tasks deliver the meaning and serve the purposes?
+> Level review. The tasks can deliver the meaning. The meaning delivers its
+> items and serves their purposes. Say what you read and what it showed.
+
+## Is the research enough to judge the approach?
+> Level challenge. Say whether the research is enough to judge the approach
+> and its alternatives, and what it rests on. If it is not, the finding is the
+> question that must be answered first, not an opinion. Every decision and
+> claim in the meaning rests on a report, and no question that mattered was
+> left unasked.
+
+## Is there a better way the plan did not list?
+> Level challenge. Test the plan's "Simpler alternatives considered". Look for
+> a simpler or better way that was not listed, or say why none exists, and say
+> what would make the approach fail. You may read the code and look things up;
+> say what you read. Write each alternative under Findings too: as a note, or
+> as an open line when it should change the work.
+
+## Is the plan's level right?
+> The level on the plan's Review line, and the reason under Why, are right for
+> this change: weigh the factors of the rule `independent-review` yourself. A
+> level that is too light is a finding that touches the meaning.
 
 ## Findings
-> Lines in the form the findings rule gives, or "none". A line that does not
-> touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-> Notes alone allow the route `passed`. At level challenge, give the
-> alternatives you found here, one line each, as notes, or as open lines when
-> the plan should change; or say that none is better.
-
-## Answers
-> The command writes one line for each step of your level, in the card's order:
-> `- <step> · <question>: <answer>`. Answer each in one line: what you checked
-> and what it showed, or a pointer to a finding ("see finding 2"). For
-> `review-risks` name a risk or assumption the plan left out, or say why there
-> is none. For `challenge-research` say whether the research is enough and what
-> it rests on. For `challenge-alternatives` name an alternative the plan did not
-> list, or say why none exists.
+> One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
+> <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
+> touch the meaning and is harmless if left to the executor is a note:
+> `- [note] <the claim> · evidence: <where>`. Notes alone allow the route
+> `passed`. Work that belongs to other work is a follow-up, not a finding.
+> A correction that changed the meaning is a finding that touches the meaning.
 ```
 
 A re-check made in the planner's context is a short entry, made with
@@ -80,13 +121,17 @@ A re-check made in the planner's context is a short entry, made with
 ## What was corrected
 > What the planner changed since the last review, and the finding that
 > caused it.
+> Any section may be answered "not applicable: <why>".
 
 ## Checked against
 > What the corrected text was read against: the finding, the commit, the
 > parts of the plan the correction touches.
 
 ## Findings
-> Lines in the form the findings rule gives, or "none".
+> One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
+> <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
+> touch the meaning and is harmless if left to the executor is a note:
+> `- [note] <the claim> · evidence: <where>`.
 ```
 
 ## Entry kind: evidence
@@ -100,7 +145,9 @@ outcome: <done | partly done | blocked>
 worker: <the hand that did the tasks, with its model; `here` when the planning session did them>
 
 ## Done
-> What was changed, and where.
+> What was changed, and where. For a document, its file, its reader and the
+> point it makes (rule `documentation`: `govkit standard documentation`).
+> Any section may be answered "not applicable: <why>".
 
 ## Proof observed
 > The check that was run and its actual result, ending in one word:
@@ -112,8 +159,11 @@ worker: <the hand that did the tasks, with its model; `here` when the planning s
 > How and why, or "no".
 
 ## Findings
-> Lines in the form the findings rule gives, or "none". Work that belongs
-> elsewhere is a follow-up line, not a finding.
+> One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
+> <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
+> touch the meaning and is harmless if left to the executor is a note:
+> `- [note] <the claim> · evidence: <where>`.
+> Work that belongs elsewhere is a follow-up, not a finding.
 ```
 
 ## Entry kind: delivery-review
@@ -139,18 +189,43 @@ reviewer: <same context | independent> · <model>
 > differs from the task, the project check, and the `flags:` line. Judge each
 > flag.
 
-## Findings
-> Lines in the form the findings rule gives, or "none". A line that does not
-> touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-> Notes alone allow the route `passed`. Give any better way you found here, one
-> line each, as notes, or as open lines when the delivery should change.
+## What was read and what the check flagged?
+> The mechanical check above, the plan, the evidence entries, and the list of
+> every changed file with the task that names it. On a re-check after a
+> correction, read the earlier review's findings and `git diff <the commit the
+> earlier review saw>..HEAD`, and review the corrected parts and what depends
+> on them. Say what you read and what the check flagged.
+> Any section may be answered "not applicable: <why>".
 
-## Answers
-> The command writes one line for each step of the delivery review, in the
-> card's order: `- <step> · <question>: <answer>`. Answer each in one line: what
-> you checked and what it showed, or a pointer to a finding ("see finding 2").
-> For each scenario the plan has the owner confirm, add a line
+## Is each task delivered as planned?
+> Read the diff task by task. The proof's result in the mechanical check shows
+> what the task claims. Do not run again a proof the command ran; you may
+> probe where a proof is thin, and say what you ran. The worker's evidence is
+> its account, not the proof. A failing proof is a finding; a run stopped at
+> the limit is a finding that the proof is too slow; a proof that is an
+> observation is judged from what it names.
+
+## Did anything unplanned change?
+> Every changed file no task names is explained, and each other change is
+> inside its task.
+
+## Were the planned tests and documents made?
+> Each planned test was written and run. Each document makes its planned point
+> to its reader and is true of what was built.
+
+## Is each scenario shown by evidence?
+> Each scenario of the requirements the items add or change is shown by
+> evidence, and the Delivered text the plan proposes is true of what was
+> built. For each scenario the plan has the owner confirm, add a line
 > `To check: <what to look at or run, and what they should see>`.
+
+## Findings
+> One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
+> <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
+> touch the meaning and is harmless if left to the executor is a note:
+> `- [note] <the claim> · evidence: <where>`. Notes alone allow the route
+> `passed`. Work that belongs to other work is a follow-up, not a finding.
+> A correction that changed the meaning is a finding that touches the meaning.
 ```
 
 ## Entry kind: completion
@@ -166,6 +241,7 @@ outcome: <accepted | not accepted>
 > `owner`, the result is `observed: <what the owner observed, in their words>`,
 > or `observed: accepted without observing: <their words>`. For a row marked
 > `proof`, it is `accepted on the proof: <which>`. The check lists the rows.
+> Any section may be answered "not applicable: <why>".
 
 ## Waived
 > Each requirement the owner waived, in their words. Or "none".
@@ -175,8 +251,9 @@ outcome: <accepted | not accepted>
 > "none".
 
 ## Not accepted
-> The owner's reasons, as lines in the form the findings rule gives. When
-> accepted: "none".
+> The owner's reasons, one line each: `- [open] <the claim> · evidence:
+> <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`.
+> When accepted: "none".
 
 ## Integrated
 > (written by the command)

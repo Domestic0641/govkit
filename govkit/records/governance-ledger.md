@@ -18,6 +18,7 @@ recorded: <time the route recorded the entry> (written by the command)
 ## Approved
 > Each purpose and each item approved, by name or id, new or changed. The text
 > approved is the text of those files at this commit; it is not repeated here.
+> Any section may be answered "not applicable: <why>".
 
 ## Shown to the owner
 > (written by the command)
@@ -64,6 +65,7 @@ concerns: <the capabilities and items reviewed>
 
 ## What was reviewed
 > The purposes and items, the research they cite and the approval entry.
+> Any section may be answered "not applicable: <why>".
 
 ## Research sufficient
 > Is there enough research and evidence to support this intent?
@@ -73,7 +75,10 @@ concerns: <the capabilities and items reviewed>
 > requirement in the right capability, and are its scenarios complete?
 
 ## Findings
-> Lines in the form the findings rule gives, or "none".
+> One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
+> <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
+> touch the meaning and is harmless if left to the executor is a note:
+> `- [note] <the claim> · evidence: <where>`.
 ```
 
 ## Entry kind: withdrawn

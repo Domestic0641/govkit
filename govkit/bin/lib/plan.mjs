@@ -63,6 +63,8 @@ function unquote(s, whole = false) {
 }
 // The placeholders of a template: every innermost `<…>` span, whitespace collapsed (one can run over a line break), unique.
 // Only the template's own spans count, so that `a < b`, `Map<string, number>` or `<details>` in a filled text are not problems.
+// A template's instruction lines (`> `) are for the writer and are never part of what is written.
+export const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
 export const placeholdersOf = templateText => [...new Set(collapse(templateText).match(/<[^<>]+>/g) ?? [])];
 // The first span of `list` found in a text. A short span (under 12 characters, like `<n>` or `<id>`) is also used as ordinary
 // notation inside code, so it counts only outside backtick code spans; a long one counts anywhere. No list: nothing is checked.
@@ -276,6 +278,7 @@ function labelled(text) {
 // An item: `# <title>`, then the sections; the foot (`## Record`) is not part of what is given here.
 export function parseItem(body) {
   try {
+    body = dropInstructionLines(body);
     const secs = splitSections(body, '##'), find = re => secs.find(s => re.test(s.heading));
     const depends = textOf(find(/^Depends on$/i)), sections = secs.map(s => s.heading);
     const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
@@ -435,14 +438,14 @@ export const refersTo = (m, s) => m.item === s.item && sameText(m.requirement, s
 export const shownFor = (rows, s) => (rows ?? []).find(m => refersTo(m, s));
 // The Meaning, the part the owner approves: from the Items line to where the Tasks begin (the end of Research relied on); null with no Items line.
 export function meaningOf(text) {
-  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => /^Items:/.test(l));
+  const lines = dropInstructionLines(text).split('\n'), i = lines.findIndex(l => /^Items:/.test(l));
   if (i < 0) return null;
   const j = lines.findIndex((l, k) => k > i && /^## Tasks\s*$/.test(l));
   return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
 }
 // One `## <heading>` part of the plan: from its heading up to the next `## ` heading; null when there is none.
 export function planPart(text, heading) {
-  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => l === `## ${heading}`);
+  const lines = dropInstructionLines(text).split('\n'), i = lines.findIndex(l => l === `## ${heading}`);
   if (i < 0) return null;
   const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
   return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
@@ -524,7 +527,7 @@ function parseReview(head) {
 }
 export function parsePlan(text) {
   try {
-    text = String(text ?? '');
+    text = dropInstructionLines(text);
     const top = [], sections = [], blocks = [];
     let mode = 'top', cur = null;
     for (const l of text.split('\n')) {

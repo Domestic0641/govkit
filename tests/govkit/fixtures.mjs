@@ -44,21 +44,17 @@ export function submitAll(c, name) {
 export const route = (c, o) => { try { submitAll(c, o.name); } catch (e) { if (!(e instanceof Refusal)) throw e; } return realRoute(c, o); };
 export const edit = (file, from, to) => { writeFileSync(file, read(file).replace(from, to)); submitDraft(file); };
 
-// A pre-filled line of a review entry's Answers section, answered so that it is accepted.
-export const ANSWERS = {'review-risks': 'checked the risks against the repository; left out: none, each is covered', 'challenge-research': 'enough, it rests on the cited reports', 'challenge-alternatives': 'read the code; not listed: none, no simpler way exists'};
-export const answered = l => l.replace(/^(- ([a-z-]+) · [^:]*:) .*$/, (all, head, id) => `${head} ${ANSWERS[id] ?? 'checked it against the plan and found it sound'}`);
 
 // Fills a ledger draft so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
 export function fill(file, {extra = {}, open = false} = {}) {
   const out = [], defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', 're-check': 'in context: a small edit made in the test', reviewer: 'same context · test', concerns: 'none'};
-  let header = true, first = true, answers = false;
+  let header = true, first = true;
   for (const line of read(file).split('\n')) {
     if (header) {
       if (line === '') header = false;
       const m = /^([a-z-]+):$/.exec(line);
       out.push(m && (m[1] !== 'authority' || extra.authority) ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
-    } else if (/^## /.test(line)) { answers = line === '## Answers'; out.push(line, ...(answers ? [] : ['Filled in.'])); if (open && first) out.push('- [open] a finding'); first = false; }
-    else if (answers && line.startsWith('- ')) out.push(answered(line));
+    } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); if (open && first) out.push('- [open] a finding'); first = false; }
     else if (line === '' || line.startsWith('<')) { /* guidance dropped */ }
   }
   let text = out.join('\n').replace(/\n*$/, '\n');

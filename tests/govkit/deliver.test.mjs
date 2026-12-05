@@ -78,7 +78,7 @@ test('start delivery-review runs the check, prints it, fills the draft and store
   assert.match(out, /## Mechanical check\n\nTasks: all\./);
   assert.match(out, /\nflags: none\n/);
   const draft = read(draftOf(wt));
-  assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0 · [\d.]+ s\n {4}\(no output\)\n\n## Mechanical check\n- Size: 1 file changed, \+1 -0 lines\n[\s\S]*\nflags: none\n\n## Findings\n/);
+  assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0 · [\d.]+ s\n {4}\(no output\)\n\n## Mechanical check\n- Size: 1 file changed, \+1 -0 lines\n[\s\S]*\nflags: none\n\n## /);
   const stored = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
   assert.equal(stored.head, git(wt, 'rev-parse', 'HEAD').trim());
   assert.equal(stored.flags.length, 0);

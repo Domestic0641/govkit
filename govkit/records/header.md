@@ -6,8 +6,6 @@ action: <the action that wrote it>
 route: <the route it left by>
 date: <yyyy-mm-dd>
 session: <session id>
-source: <what the action read or worked on>
-purpose: <what it set out to do, and why>
 authority: <written by the command: the owner's words given at the route, or none needed>
 base: <commit observed at entry>
 summary: <the result, in one line; this is what a list of entries shows>

@@ -65,7 +65,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
-  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
+  assert.match(p, /^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
   assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'), 'one row for each scenario of the items, the last cell left to fill');
   assert.ok(!p.includes('<scenario name>'));
   assert.match(p, /\n## Tasks\n/);
@@ -167,7 +167,7 @@ test('before the owner\'s yes only the drafts folder holds the plan: no branch, 
   const made = draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
   assert.equal(made.path, join(dir, 'plan.md'));
   const p = read(join(dir, 'plan.md'));
-  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
+  assert.match(p, /^# Plan: p1\n\n(?:> [^\n]*\n)*Items: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
   assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'));
   assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).items, ['alpha']);
   refused('draft-exists', () => draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}), 'retry-safe');

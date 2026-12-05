@@ -293,7 +293,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   // The result section ends the packet, and the last part, so that it is read last.
   const result = ['## Result to fill', '',
     'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '',
-    ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Write findings as the findings rule gives. Answer every line under Answers.`, ''] : []), ...fence(skeleton), ''].join('\n');
+    ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.`, ''] : []), ...fence(skeleton), '',
+    ...(REVIEWS.includes(unit) ? [`Answer every section; each carries its instruction. When the result is written, check it: \`govkit record submit ${t.name} ${unit} --file ${shownPath(ctx, resultPath)}\`. It lists what is missing; fix that in the result file and run it again until it says complete.`, ''] : [])].join('\n');
   // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
   const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
@@ -441,7 +442,7 @@ export function handWait(ctx, {id, timeout = 540}) {
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
-    ...(receipt ? [`receipt: ${receipt.complete ? 'complete' : `incomplete: ${receipt.count} section${receipt.count === 1 ? '' : 's'}; run ${submitLine(h.plan, draftFile)}`}`] : []),
+    ...(receipt ? [`receipt: ${receipt.complete ? 'complete' : `INCOMPLETE: ${receipt.count} section${receipt.count === 1 ? '' : 's'} (${[...receipt.rows.filter(x => x.status !== 'ok').map(x => x.name.replace(/^## /, '')), ...receipt.problems].join('; ')}); answer them in the draft, then run ${submitLine(h.plan, draftFile)}`}`] : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
 

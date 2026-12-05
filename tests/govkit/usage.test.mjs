@@ -9,7 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {usageLine, parseUsage, costOf, costLine, usageOfTarget, loadPrices} from '../../govkit/bin/lib/usage.mjs';
 import {start, open} from '../../govkit/bin/lib/action.mjs';
 import {hand, handWait} from '../../govkit/bin/lib/hand.mjs';
-import {intentDir, fill, seed, itemBody, writeItem, checked, answered, route} from './fixtures.mjs';
+import {intentDir, fill, seed, itemBody, writeItem, checked, route} from './fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {SEP, newEntry} from '../../govkit/bin/lib/records.mjs';
 
@@ -94,14 +94,13 @@ const ctx = (repo, extra = {}) => ({repo, cwd: repo, env: {GOVKIT_SESSION: 's1'}
 function fillText(text, extra = {}) {
   const defaults = {approved: 'purpose', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
-    const out = []; let header = true, answers = false;
+    const out = []; let header = true;
     for (const line of piece.split('\n')) {
       if (header) {
         if (line === '') header = false;
         const m = /^([a-z-]+):$/.exec(line);
         out.push(m && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
-      } else if (/^## /.test(line)) { answers = line === '## Answers'; out.push(line, ...(answers ? [] : ['Filled in.'])); }
-      else if (answers && line.startsWith('- ')) out.push(answered(line));
+      } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); }
     }
     return out.join('\n');
   }).join(SEP) + '\n';

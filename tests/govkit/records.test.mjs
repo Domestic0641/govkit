@@ -151,59 +151,48 @@ test('a re-check in the planner\'s context may be the short entry; an independen
     assert.deepEqual(validateEntry(kit, parsed(short('same context · test', kind))), [], kind);
     assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /is not one of the template's headings/.test(m)), kind);
   }
-  assert.deepEqual(validateEntry(kit, parsed(answeredAll(filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'same context · test', 'meaning-unchanged': 'yes'})))), [], 'the full form is still accepted');
+  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'same context · test', 'meaning-unchanged': 'yes'}))), [], 'the full form is still accepted');
   const approval = filled('plan-ledger', 'approval', {plan: 'p', approved: 'meaning', checked: 'c', recorded: 'r'});
   assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');
 });
 
-test('the two independent reviews hold short sections: Read, Findings, Answers; Proofs run, Mechanical check, Findings, Answers', () => {
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', '## Findings', '## Answers']);
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', '## Findings', '## Answers']);
-  const old = filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'independent · test', 'meaning-unchanged': 'yes'}).replace('## Answers', '## Research covers');
-  const msg = validateEntry(kit, parsed(old))[0];
-  assert.ok(msg.endsWith('"## Research covers" is not one of the template\'s headings. The template\'s headings, each once and in this order: ## Read | ## Findings | ## Answers (a re-check with "reviewer: same context" holds only: ## What was corrected | ## Checked against | ## Findings)'), msg);
-  assert.ok(!/the body's sections/.test(msg) && msg.split('## Findings').length === 3, 'each heading of the template is listed once');
+const Q = {'check-tasks': '## Do the tasks carry the whole meaning and nothing more?', 'check-documents': '## Are the Tests and Documentation sections sound?', 'review-risks': '## Are the stated risks true, and what was left out?', 'review-meaning': '## Can the tasks deliver the meaning and serve the purposes?', 'challenge-research': '## Is the research enough to judge the approach?', 'challenge-alternatives': '## Is there a better way the plan did not list?', 'level-right': "## Is the plan's level right?"};
+const DQ = ['## What was read and what the check flagged?', '## Is each task delivered as planned?', '## Did anything unplanned change?', '## Were the planned tests and documents made?', '## Is each scenario shown by evidence?'];
+
+test('the two independent reviews hold one section for each question of their level', () => {
+  const heads = text => text.split('\n').filter(l => l.startsWith('## '));
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', ...Object.values(Q), '## Findings']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', ...DQ, '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'check')), ['## Read', Q['check-tasks'], Q['check-documents'], Q['level-right'], '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'review')), ['## Read', ...['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'level-right'].map(k => Q[k]), '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'challenge')), ['## Read', ...Object.values(Q), '## Findings']);
+  assert.deepEqual(heads(review('delivery-review')), ['## Proofs run', '## Mechanical check', ...DQ, '## Findings']);
+  const msg = validateEntry(kit, parsed(review('plan-review', 'check').replace(Q['check-documents'], '## Research covers')))[0];
+  assert.ok(msg.includes('"## Research covers" is not one of the template\'s headings'), msg);
 });
 
-// A review draft as the command makes it, with every section but Answers filled; `answers` replaces the Answers lines when given.
-const review = (kind, level, {answers, findings = 'none', reviewer = 'independent · test'} = {}) => {
+// A review draft as the command makes it, with every section filled.
+const review = (kind, level, {findings = 'none', reviewer = 'independent · test'} = {}) => {
   const made = newEntry(kit, 'plan-ledger', kind, {...HEADER, plan: 'p', reviewer, 'meaning-unchanged': 'yes', ...(level ? {level} : {})});
   const [head, ...secs] = made.split('\n## ');
-  return head + secs.map(sec => '\n## ' + (sec.startsWith('Answers\n') ? sec : sec.startsWith('Findings\n') ? `Findings\n${findings}\n` : `${sec.split('\n')[0]}\nFilled in.\n`)).join('').replace(/## Answers\n[\s\S]*$/, m => answers ? `## Answers\n${answers}\n` : m);
+  return head + secs.map(sec => '\n## ' + (sec.startsWith('Findings\n') ? `Findings\n${findings}\n` : `${sec.split('\n')[0]}\nFilled in.\n`)).join('');
 };
-const lines = text => text.split('\n').filter(l => l.startsWith('- ') && l.includes(' · '));
-const ids = text => lines(text).map(l => l.split(' ')[1]);
-const GOOD = {'review-risks': 'read the risks, all hold; left out: none, each is covered', 'challenge-research': 'enough, it rests on report 1', 'challenge-alternatives': 'read the code; not listed: none, no simpler way'};
-const answeredAll = text => text.replace(/^(- ([a-z-]+) · [^:]*:) .*$/gm, (a, h, id) => `${h} ${GOOD[id] ?? 'checked it against the plan and it holds'}`);
 const problems = text => validateEntry(kit, parsed(text));
-const set = (text, id, answer) => text.replace(new RegExp(`^(- ${id} · [^:]*:) .*$`, 'm'), `$1 ${answer}`);
 
-test('a review draft is written with one Answers line for each step of its level, in the card\'s order', () => {
-  const check = ['check-tasks', 'check-documents', 'level-right'], rev = ['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'level-right'];
-  assert.deepEqual(ids(review('plan-review', 'check')), check);
-  assert.deepEqual(ids(review('plan-review', 'review')), rev);
-  assert.deepEqual(ids(review('plan-review', 'challenge')), ['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'challenge-research', 'challenge-alternatives', 'level-right']);
-  assert.deepEqual(ids(review('delivery-review')), ['read-delivery', 'tasks-delivered', 'nothing-unplanned', 'tests-and-documents', 'criteria-shown']);
-  assert.match(lines(review('plan-review', 'check'))[0], /^- check-tasks · do the tasks carry the whole meaning and nothing more: <.+>$/);
-  assert.ok(!review('plan-review', 'check').includes('read-plan'), 'the Read section holds the read step');
+test('each question section carries its criteria as an instruction, and an unanswered one is named', () => {
+  const made = newEntry(kit, 'plan-ledger', 'plan-review', {...HEADER, plan: 'p', level: 'review'});
+  assert.match(made, /## Are the stated risks true, and what was left out\?\n> Level review\. Test each risk/);
+  assert.ok(!made.includes('Is the research enough'), 'a section of a deeper level is not made');
+  assert.ok(problems(made).every(m => !/Answers/.test(m)));
+  assert.ok(problems(made.replace(/(## Is the plan's level right\?\n)(> .*\n)+/, '$1')).some(m => /section "## Is the plan's level right\?" is empty/.test(m)));
 });
 
-test('an answered review entry is accepted at each level and in the delivery review', () => {
+test('an answered review entry is accepted at each level and in the delivery review; the words are never judged', () => {
   for (const [kind, level] of [['plan-review', 'check'], ['plan-review', 'review'], ['plan-review', 'challenge'], ['delivery-review']]) {
-    assert.deepEqual(problems(answeredAll(review(kind, level))), [], `${kind} ${level}`);
-    assert.deepEqual(problems(answeredAll(review(kind, level, {reviewer: 'same context · test'}))), [], `${kind} ${level} in context`);
+    assert.deepEqual(problems(review(kind, level)), [], `${kind} ${level}`);
+    assert.deepEqual(problems(review(kind, level, {reviewer: 'same context · test'})), [], `${kind} ${level} in context`);
+    assert.deepEqual(problems(review(kind, level).replace('\nFilled in.\n', '\nnot applicable: no tests in this plan\n')), [], 'not applicable is an answer');
   }
-  assert.ok(problems(review('plan-review', 'check')).some(m => /Answers, step check-tasks: still the template's text/.test(m)), 'the pre-filled lines are not answers');
-});
-
-test('a review entry is refused for a missing or unanswered line only; the words are never judged', () => {
-  const ok = answeredAll(review('plan-review', 'challenge')), one = text => { const m = problems(text); return m.length === 1 && !m[0].includes('\n') ? m[0] : m; };
-  assert.match(one(ok.replace(/^- review-meaning · .*\n/m, '')), /Answers, step review-meaning: missing/);
-  assert.match(one(set(ok, 'check-tasks', '')), /Answers, step check-tasks: still the template's text/);
-  for (const bare of ['sound', 'ok', 'none', 'yes', 'it is fine']) assert.deepEqual(problems(set(ok, 'check-tasks', bare)), [], bare);
-  assert.deepEqual(problems(set(ok, 'review-risks', 'read every risk and found them true')), []);
-  assert.deepEqual(problems(set(ok, 'challenge-research', 'the reports cover each question asked')), []);
-  assert.deepEqual(problems(set(ok, 'challenge-alternatives', 'read the code and found nothing simpler')), []);
 });
 
 test('the short re-check form is not asked for Answers', () => {

@@ -23,7 +23,7 @@ import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
-import {gateProblems, gateRefusal, kindOfFile, submitLine} from './record-cmd.mjs';
+import {gate, gateRefusal, kindOfFile, submitLine} from './record-cmd.mjs';
 import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
@@ -547,16 +547,17 @@ export function route(ctx, opts) {
     }
     collected.push({...d, path, text});
   }
-  // The gate: a record this route commits is submitted, unchanged since its receipt, and complete.
+  // The gate: a record this route commits is validated here when it was never submitted or changed since its receipt; the route refuses only for what is missing or wrong.
   {
-    const files = collected.filter(d => !d.commandOnly).map(d => ({file: d.file, text: d.text}));
+    const files = collected.filter(d => !d.commandOnly).map(d => ({file: d.file, text: d.text, path: d.path}));
     if (intentRoute) for (const [file, old] of Object.entries(started.drafts ?? {})) {
       if (!DRAFT_FILE.test(file)) continue;
       let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* removed */ }
-      if (text !== null && sha1(text) !== old.sha1) files.push({file, text});
+      if (text !== null && sha1(text) !== old.sha1) files.push({file, text, path: join(dir, file)});
     }
-    const lacking = gateProblems(started, t.name, files);
-    if (lacking.length) throw gateRefusal(lacking);
+    const {problems, texts} = gate(ctx, {t, stage, dir, started, name: t.name, files});
+    for (const d of collected) if (texts[d.file] !== undefined) d.text = texts[d.file];
+    if (problems.length) throw gateRefusal(problems);
   }
   // The item and purpose drafts.
   const intent = action === 'planning'

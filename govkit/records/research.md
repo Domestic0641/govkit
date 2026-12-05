@@ -16,6 +16,7 @@ status: <open | answered by report <n> | deferred until <condition>>
 ## Question
 > The question, and the decision it serves: what will be decided differently
 > depending on the answer.
+> Any section may be answered "not applicable: <why>".
 
 ## Where to look
 > The repository first. External sources only when the research rule's
@@ -39,6 +40,7 @@ outcome: <answered | stopped at the budget | blocked>
 ## Answer
 > The answer to each question. What was observed and what was inferred, kept
 > apart. Confidence and limits.
+> Any section may be answered "not applicable: <why>".
 
 ## Repository surfaces
 > Every related surface found: code, tests, configuration, documents,
@@ -74,6 +76,7 @@ concerns: <the capabilities, items or plan the answer serves>
 
 ## Question
 > The question, and the decision it serves. One or two lines.
+> Any section may be answered "not applicable: <why>".
 
 ## What was read
 > The code, tests and records read: each path from the repository's top folder

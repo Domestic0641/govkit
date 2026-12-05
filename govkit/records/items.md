@@ -18,34 +18,41 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 # <title: a plain outcome in under twelve words>
 
 ## Why
-<At most two short sentences, about 60 words: what is wrong today, in the
-owner's terms. What the owner wants instead belongs under What changes.>
+> What is wrong today, in the owner's terms, in at most two short sentences
+> (about 60 words). What the owner wants instead belongs under What changes.
+> Any section may be answered "not applicable: <why>".
 
 ## Contributes to
-<One bullet for each capability the item touches, named as in its
-Capability section, then one Objective bullet.>
-- <capability>: <what this item does for that capability's purpose, one sentence>
-- Objective: <an objective the owner has stated for the project (its rules
-  file or the owner's words), and how this item serves it>
+> One bullet for each capability the item touches, named as in its Capability
+> section: `- <capability>: <what this item does for that capability's
+> purpose, one sentence>`. Then one Objective bullet: `- Objective: <an
+> objective the owner has stated for the project (its rules file or the
+> owner's words), and how this item serves it>`. The project has no approved
+> objectives record yet; the command only checks that the bullet is there.
 
 ## What changes
-<Three to five bullets in plain words, with no file or function names.>
-- <What will be true when it is delivered, in the owner's terms.>
+> Three to five bullets in plain words, with no file or function names: what
+> will be true when it is delivered, in the owner's terms. An item says what
+> is wanted, never how it will be built.
 
 ## You will see
-<One to three bullets.>
-- <What the owner can look at or do to know it works.>
+> One to three bullets: what the owner can look at or do to know it works.
 
 ## Not included
-- <What a reader might expect that this item does not do.>
+> What a reader might expect that this item does not do, one bullet each.
 
 ## Depends on
-<"none", or one line for each item that must be delivered first:>
-- `<id>`: <the reason>
+> "none", or one line for each item that must be delivered first:
+> `- <id>: <the reason>`.
 
 ## Capability: <name>
-<One section for each capability the item touches. Each of the three groups
-below may be left out.>
+> One section for each capability the item touches; each of the three groups
+> below may be left out. The owner accepts a change against the scenarios of
+> the requirements an item adds or changes. A scenario has a short name, one
+> `- WHEN` line and one or more `- THEN` lines; its name is unique within its
+> requirement and has no colon. A requirement is one plain sentence: what will
+> be true. A changed requirement is written whole, as it will read, with
+> every scenario.
 
 ### Added requirements
 
@@ -71,7 +78,7 @@ below may be left out.>
 Because <the reason>.
 
 ## Follow-ups taken up
-<Each follow-up this item answers, by id. Or "none".>
+> Each follow-up this item answers, by id. Or "none".
 
 ## Record
 - <header, as `header.md`; `summary` is the outcome in one line; leave
@@ -80,13 +87,7 @@ Because <the reason>.
 - note: <dropped: the owner's words>
 ```
 
-The owner accepts a change against the scenarios of the requirements its
-items add or change. A scenario has a short name, one `- WHEN` line and one
-or more `- THEN` lines. Its name is unique within its requirement. A plan
-may refer to a scenario by its number or its name.
+A plan refers to a scenario by its name.
 
-The Objective bullet names an objective the owner has stated for the project.
-The project has no approved objectives record yet; the command only checks
-that the bullet is there. Items written before `Contributes to` and `You will
-see` existed still read and show; they are checked again only when drafted
-again.
+Items written before `Contributes to` and `You will see` existed still read
+and show; they are checked again only when drafted again.

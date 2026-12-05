@@ -56,25 +56,38 @@ function entryText(kitRoot, header, bodies) {
 }
 
 // ---- add
-export function add(ctx, opts = {}) {
-  const {repo, kitRoot, env} = ctx;
-  const target = targetOf(opts.for);
+// The target of a follow-up: a capability that has a purpose, or `new`. Throws a refusal naming the repair.
+export function checkTarget(repo, value) {
+  const target = targetOf(value);
   if (!target) throw refuse('no-capability', 'retry-safe', '--for is required: a capability name, or new.', NOTHING_WRITTEN);
   if (target !== TARGET_NEW && (!NAME.test(target) || readRecord(repo, purposeFile(target)) === null))
-    throw refuse('no-capability', 'retry-safe', `there is no purpose for ${target} on the records branch (${NAME.test(target) ? purposeFile(target) : 'capabilities/<name>/purpose.md'}); use the name of a capability that has one, or --for new when the work is for a capability that does not exist yet.`, NOTHING_WRITTEN);
-  const summary = text(opts.summary);
+    throw refuse('no-capability', 'retry-safe', `there is no purpose for ${target} on the records branch (${NAME.test(target) ? purposeFile(target) : 'capabilities/<name>/purpose.md'}); use the name of a capability that has one, or new when the work is for one that does not exist yet.`, NOTHING_WRITTEN);
+  return target;
+}
+// The plan the follow-up was seen in: given, else the change's branch, else direct work.
+export function seenInOf(repo, value) {
+  let seenIn = collapse(value);
+  if (seenIn === '') { const b = branchOf(repo); seenIn = b?.startsWith(CHANGE_PREFIX) ? b.slice(CHANGE_PREFIX.length) : 'direct work'; }
+  if (seenIn !== 'direct work' && !NAME.test(seenIn)) throw refuse('bad-name', 'retry-safe', `--seen-in "${seenIn}" is neither a plan's name nor "direct work".`, NOTHING_WRITTEN);
+  return seenIn;
+}
+// `follow-up add` with flags is the short form, for a follow-up of one line or two; a longer one goes through a draft: govkit record new <plan|-> follow-up.
+export function add(ctx, opts = {}) {
+  const {repo} = ctx, target = checkTarget(repo, opts.for), summary = text(opts.summary);
   if (summary === '' || /\n/.test(summary)) throw refuse('bad-summary', 'retry-safe', '--summary is required, and it is one line.', NOTHING_WRITTEN);
   const why = text(opts.why), seen = text(opts.seen);
   if (why === '') throw refuse('missing', 'retry-safe', '--why is required: how this bears on the target.', NOTHING_WRITTEN);
   if (seen === '') throw refuse('missing', 'retry-safe', '--seen is required: what happened, with the commit, file or entry that shows it.', NOTHING_WRITTEN);
-  let seenIn = collapse(opts.seenIn);
-  if (seenIn === '') { const b = branchOf(repo); seenIn = b?.startsWith(CHANGE_PREFIX) ? b.slice(CHANGE_PREFIX.length) : 'direct work'; }
-  if (seenIn !== 'direct work' && !NAME.test(seenIn)) throw refuse('bad-name', 'retry-safe', `--seen-in "${seenIn}" is neither a plan's name nor "direct work".`, NOTHING_WRITTEN);
-  const owner = collapse(opts.owner), status = owner ? 'open' : 'offered';
+  const r = commitFollowUp(ctx, {target, summary, seenIn: seenInOf(repo, opts.seenIn), owner: collapse(opts.owner), bodies: {why, seen, approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'}});
+  return {...r, output: r.output + 'This is the short form, for a follow-up of a line or two; for more text: govkit record new <plan|-> follow-up.\n'};
+}
+// The checked follow-up written to the records branch in its own commit: `bodies` {why, seen, approach, notChecked} (and quote), the owner's words (status open) or none (offered).
+export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies}) {
+  const {repo, kitRoot, env} = ctx, status = owner ? 'open' : 'offered';
   const slug = summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
-  if (slug === '') throw refuse('bad-summary', 'retry-safe', '--summary needs a letter or a digit to name the follow-up by.', NOTHING_WRITTEN);
+  if (slug === '') throw refuse('bad-summary', 'retry-safe', 'the follow-up needs a letter or a digit in its first line, to name it by.', NOTHING_WRITTEN);
   const stem = `${slug}-${today().replace(/-/g, '')}`, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const bodies = {why, seen, quote: owner ? `"${owner}"` : 'none yet', approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'};
+  bodies = {quote: owner ? `"${owner}"` : 'none yet', ...bodies};
   const header = {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
     authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, status, note: ''};
   const problems = validateEntry(kitRoot, footEntry(entryText(kitRoot, header, bodies)));

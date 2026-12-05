@@ -8,7 +8,7 @@ import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {branchTip, readAt, ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
-import {checkItem, checkItems, itemNotes, placeholderIn, scenarioLines} from './plan.mjs';
+import {checkItem, checkItems, itemNotes, placeholderIn, scenarioLines, dropInstructionLines} from './plan.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf, whatItIs} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, collapse, shortOf, firstLine} from './target.mjs';
@@ -60,6 +60,7 @@ export function draftText(ctx, kind, id, current) {
 // The fields a capability's Purpose holds (records/capability.md), each "- **<field>:** <text>".
 const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
 export const purposeField = (text, f) => {
+  text = dropInstructionLines(text);
   const m = new RegExp(`^- \\*\\*${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\*\\*(.*(?:\\n(?!- \\*\\*|#|\\n).*)*)`, 'm').exec(text);
   return m ? m[1].trim() : '';
 };

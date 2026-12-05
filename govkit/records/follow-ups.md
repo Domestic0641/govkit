@@ -13,26 +13,29 @@ foot, under `## Record`.
 # <the follow-up in one line>
 
 ## Why it matters
-<How this bears on the target's purpose or requirements, a wanted item or a
-plan.>
+> How this bears on the target's purpose or requirements, a wanted item or a
+> plan. Write what the reader at the target will need and no more.
+> Any section may be answered "not applicable: <why>".
 
 ## What was seen
-<What happened, with links to the commit, file or entry that shows it. No
-copies.>
+> What happened, with links to the commit, file or entry that shows it. Point
+> to the evidence; do not copy it.
 
 ## Owner's words
-<What the owner said about it, quoted. Or "none yet".>
+> (written by the command)
+> What the owner said about it, quoted, from `--owner` when the owner raised
+> it; else "none yet".
 
 ## Possible approach
-<A likely cause or a possible fix, as advice to whoever takes it up. Or
-"none".>
+> A likely cause or a possible fix, as advice to whoever takes it up. Or
+> "none".
 
 ## Not checked
-<What was not looked at, or "nothing".>
+> What was not looked at, or "nothing".
 
 ## Record
 - <header, as `header.md`; `summary` is the follow-up in one line>
-- for: <the capability's name, or "new capability">
+- for: <the capability that is the target, or "new" when no capability covers it>
 - seen-in: <plan, or "direct work">
 - status: <offered | open | dropped | taken>
 - note: <dropped: the owner's words. taken: the wanted item that took it.>

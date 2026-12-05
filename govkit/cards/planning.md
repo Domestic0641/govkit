@@ -71,14 +71,7 @@ planner
    on anything, and so what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
    next.
-10. act `write-intent` · Write the purposes and the items, and the approval
-   entry's other sections. In an item, Why is two sentences. Say what the
-   item does for each capability it touches (each has its own Capability
-   section and Contributes-to bullet) and which objective it serves. "You
-   will see" is what the owner can observe. The command writes "Shown to
-   the owner" from the items and purposes, so write nothing there; say why
-   each part that remains is needed. "What comes next" holds your recommendation, which
-   is printed last; the route taken records the owner's choice. Then check the drafts: `govkit route planning <name>
+10. act `write-intent` · Write the purposes and the items with `govkit record new <plan name> item <id>` and `purpose <capability>`, and the approval entry's other sections: why each part that remains is needed, and "What comes next", your recommendation. The command writes "Shown to the owner". Then check the drafts: `govkit route planning <name>
    "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
@@ -93,31 +86,20 @@ planner
      then put as one decision in one ask, and the owner's one answer is
      passed to both routes.
 12. judge `develop-meaning` · For the item or items to build now, each with
-   its dependencies delivered, draft the plan (`govkit record new <plan name> plan
-   --items <id>[,<id>]`): it writes `plan.md` from its template into this
-   action's drafts folder; `govkit record submit <plan name> plan` checks it. No branch or worktree exists until the owner says
-   yes. The plan has its Items line and a row in "How each scenario is
-   shown" for each scenario of the items. Write the Meaning part of that
-   draft. The template's
-   fields are the judgments, the Review and Why lines among them: weigh the
-   factors the rule gives and set the level of the plan review
-   (check, review or challenge). The owner may change it with one word:
-   `govkit level`. In the scenario table, mark each row `owner` or `proof` under
-   Confirmed by; the scenarios the owner would notice in practice are `owner`.
-   One item is the default; several only
-   when the owner says so or they cannot be delivered apart.
+   its dependencies delivered, draft the plan: `govkit record new <plan name> plan
+   --items <id>[,<id>]`; write its Meaning part and check it with `govkit record
+   submit <plan name> plan`. No branch or worktree exists until the owner says
+   yes. Weigh the factors the rule gives and set the level of the plan review.
+   One item is the default; several only when the owner says so or they cannot
+   be delivered apart.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
-13. act `write-meaning` · The owner approves the plan's Executive summary,
-   so write it for them: short bullets, one plain sentence each, saying
-   what will be built, what each item adds, what it does in practice and
-   what was left out. Put in "What changes where" the concrete thing they
-   are most likely to correct. For a first approval write nothing in the
-   approval entry: the command fills it from the plan. For a revised
-   meaning write "What changed" and the `re-check` line (`in context: <why
-   the revision is a small, bounded, low-risk edit>` or `fresh reviewer`).
-   Then run `govkit route planning <plan name> "plan written" --check`,
-   which stores the fingerprint of what the owner will be shown.
+13. act `write-meaning` · Write the plan-ledger approval entry: for a first
+   approval nothing, the command fills it from the plan; for a revised meaning,
+   "What changed" and the `re-check` line (`in context: <why the revision is a
+   small, bounded, low-risk edit>` or `fresh reviewer`). Then run `govkit route
+   planning <plan name> "plan written" --check`, which stores the fingerprint of
+   what the owner will be shown.
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
 14. judge `approve-meaning` · Approve the meaning?
@@ -129,17 +111,11 @@ planner
      --items <id>[,<id>] --approved "<their words>"`. It makes the branch
      and worktree and moves the plan draft and the drafts there. On no,
      the drafts are deleted and nothing else exists.
-15. act `write-tasks` · In the worktree, write the plan's Tests and Documentation sections,
-   then the tasks that deliver the meaning, as the template asks. Read the
-   code each task changes, at the current commit, before writing it; search
-   the tests, cards and rules for what the task reverses, and name what you
-   find on the Read line; hand
-   to a research worker (`govkit hand --unit research`) any task whose
-   feasibility is unclear. A step states the outcome and names one file;
-   do not prescribe wording. A task of more than about eight steps is two
-   tasks. For a document name the file, the reader and the point; the
-   task writes the wording and the delivery review reads it. Add no
-   decision about the meaning and omit none.
+15. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
+   sections, then the tasks, as the template asks. Read the code each task
+   changes, at the current commit, before writing it. Hand a task whose
+   feasibility is unclear to a research worker (`govkit hand --unit research`).
+   Add no decision about the meaning and omit none.
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
 

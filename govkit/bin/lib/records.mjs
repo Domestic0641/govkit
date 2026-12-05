@@ -25,7 +25,7 @@ export function sectionsOf(body) {
 export const answerOf = lines => lines.filter(l => !isInstruction(l)).join('\n').trim();
 // The body with the instruction lines of every section that holds an answer taken out.
 export const withoutInstructions = body => String(body ?? '').split('\n').reduce((acc, l) => { if (HEADING.test(l)) acc.push({heading: l, lines: []}); else if (acc.length) acc.at(-1).lines.push(l); else acc.push({heading: null, lines: [l]}); return acc; }, [])
-  .map(s => s.heading === null ? s.lines : [s.heading, ...(answerOf(s.lines) === '' ? s.lines : s.lines.filter(l => !isInstruction(l)))]).flat().join('\n');
+  .map(s => s.heading === null ? s.lines.filter(l => !isInstruction(l)) : [s.heading, ...(answerOf(s.lines) === '' ? s.lines : s.lines.filter(l => !isInstruction(l)))]).flat().join('\n');
 
 // ---- parse and serialize
 function parseEntry(piece, at) {
@@ -93,22 +93,18 @@ const OPTIONAL = ['note', 're-check', 'level'], LEGACY = ['depth'];
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];
 
-// ---- the Answers section of a review entry: one line for each step of the reviewer's level
-const ANSWERS = '## Answers', PLACEHOLDER = /<[^<>]+>/;
-const isReview = (record, kind) => record === 'plan-ledger' && ['plan-review', 'delivery-review'].includes(kind);
-const levelOfEntry = (kind, level) => kind === 'delivery-review' ? 'challenge' : LEVELS.includes(level) ? level : 'review';
-// A step's placeholder: the instruction an unanswered line carries.
-const HINT = {'review-risks': '<what you checked, and any risk or assumption the plan left out (or why there is none)>', 'challenge-research': '<is the research enough, and what it rests on>',
-  'challenge-alternatives': '<what you read, and any alternative the plan did not list (or why none exists)>'};
-// The steps of a card that carry a line: those of the level; a plan review's read step has its own section, Read.
-const answerSteps = (kitRoot, kind, level) => (load(kitRoot).actions.find(a => a.id === kind)?.steps ?? []).filter(s => inLevel(s.label, levelOfEntry(kind, level)) && (kind === 'delivery-review' || s.type !== 'observe'));
-export const answerLines = (kitRoot, kind, level) => answerSteps(kitRoot, kind, level).map(s => `- ${s.label} · ${String(s.ask ?? '').replace(/\s+/g, ' ').trim() || s.label.replace(/-/g, ' ')}: ${HINT[s.label] ?? '<what you checked and what it showed>'}`);
-// The Answers lines that are missing or still the template's text: [{step, why}]. Only presence is checked, never the words.
-export function answerGaps(kitRoot, kind, level, body) {
-  const found = {};
-  for (const l of body.split('\n')) { const m = /^- ([a-z][a-z0-9-]*) · [^:]*:\s*(.*)$/.exec(l); if (m) found[m[1]] ??= m[2].trim(); }
-  // An entry written before the levels has no level: it owes the steps it lists.
-  return answerSteps(kitRoot, kind, level).filter(s => LEVELS.includes(level) || kind === 'delivery-review' || found[s.label] !== undefined).flatMap(s => { const a = found[s.label]; return a === undefined ? [{step: s.label, why: 'missing'}] : a === '' || PLACEHOLDER.test(a) ? [{step: s.label, why: 'still the template\'s text'}] : []; });
+// ---- the question sections of a review entry: one section for each question of the reviewer's level
+// A card step with an `Ask:` line is a question; its section heading is the question, capitalised, with a "?". The template holds every
+// question's section with its instruction; an entry keeps those of its level.
+export const questionHeading = ask => { const q = String(ask).replace(/\s+/g, ' ').trim(); return `## ${q[0].toUpperCase()}${q.slice(1)}?`; };
+const levelOfEntry = (kind, level) => kind === 'delivery-review' ? 'challenge' : LEVELS.includes(level) ? level : 'check';
+// The questions of a review card: Map(heading → step label).
+export const questionsOf = (kitRoot, kind) => new Map((load(kitRoot).actions.find(a => a.id === kind)?.steps ?? []).filter(s => s.ask).map(s => [questionHeading(s.ask), s.label]));
+// The sections an entry of this level holds, in the template's order.
+export function sectionsFor(kitRoot, def, level) {
+  if (def.record !== 'plan-ledger' || !['plan-review', 'delivery-review'].includes(def.kind)) return def.sections;
+  const q = questionsOf(kitRoot, def.kind), at = levelOfEntry(def.kind, level);
+  return def.sections.filter(h => !q.has(h) || inLevel(q.get(h), at));
 }
 
 const line = (key, value) => value === '' || value == null ? `${key}:` : `${key}: ${value}`;
@@ -123,9 +119,10 @@ export function newEntry(kitRoot, record, kind, header = {}) {
   }
   for (const k of def.keys) lines.push(line(k, given[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
-  if (isReview(record, kind)) {   // a review entry opens with one line for each step of its level
-    const at = t.findIndex(l => l === ANSWERS);
-    if (at >= 0) { const end = t.findIndex((l, i) => i > at && HEADING.test(l)), keep = t.slice(at + 1, end < 0 ? t.length : end).filter(isInstruction); t.splice(at + 1, (end < 0 ? t.length : end) - at - 1, ...keep, ...answerLines(kitRoot, kind, given.level), ''); }
+  if (foot < 0 && first >= 0) {   // a review entry holds the question sections of its level
+    const keep = new Set(sectionsFor(kitRoot, def, given.level)), out = []; let on = true;
+    for (const l of t.slice(first)) { if (HEADING.test(l)) on = keep.has(l); if (on) out.push(l); }
+    t.splice(first, t.length - first, ...out);
   }
   if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
   return lines.join('\n') + '\n\n' + (first < 0 ? '' : t.slice(first).join('\n')) + '\n';
@@ -156,16 +153,15 @@ export function validateEntry(kitRoot, entry) {
     if (HEADING.test(l)) { cur = l; heads.push(l); text[l] = []; } else if (cur) text[cur].push(l);
   }
   const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
-  const want = short ? SHORT_SECTIONS : def.sections;
+  const want = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, value('level'));
   if (JSON.stringify(heads) !== JSON.stringify(want)) {
     const extra = heads.filter(h => !want.includes(h)), missing = want.filter(h => !heads.includes(h));
     const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';
-    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${def.sections.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
+    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${want.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
   }
   else for (const h of heads) {
     if (answerOf(text[h]) === '') out.push(`${L}: section "${h}" is empty`);
   }
-  if (!short && isReview(def.record, def.kind) && heads.includes(ANSWERS)) for (const g of answerGaps(kitRoot, def.kind, value('level'), text[ANSWERS].join('\n'))) out.push(`${L}: Answers, step ${g.step}: ${g.why}`);
   return out;
 }
 

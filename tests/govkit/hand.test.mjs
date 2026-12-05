@@ -13,7 +13,7 @@ import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, answered, route} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];
@@ -56,14 +56,13 @@ const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal &&
 function fillText(text, extra = {}) {
   const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
-    const out = []; let header = true, answers = false;
+    const out = []; let header = true;
     for (const line of piece.split('\n')) {
       if (header) {
         if (line === '') header = false;
         const m = /^([a-z-]+):$/.exec(line);
         out.push(m && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
-      } else if (/^## /.test(line)) { answers = line === '## Answers'; out.push(line, ...(answers ? [] : ['Filled in.'])); }
-      else if (answers && line.startsWith('- ')) out.push(answered(line));
+      } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); }
     }
     return out.join('\n');
   }).join(SEP) + '\n';
@@ -173,7 +172,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^((Added|Changed|Removed) requirements|Requirement:|Scenario:|R\d)/.test(h));
   assert.deepEqual(heads.slice(0, 5), ['Review level', 'Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
   assert.match(unit, /at the level check\. Do these steps/);
-  assert.ok(unit.includes('Check: the tasks carry') && !unit.includes('Review: test each') && !unit.includes('Challenge:'), 'a check packet holds the check steps only');
+  assert.ok(unit.includes('Check the tasks against the meaning') && !unit.includes('Review the risks') && !unit.includes('Challenge the'), 'a check packet holds the check steps only');
   assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# notes\n[\s\S]*keeps notes\./);
   assert.match(unit, /### Item: alpha\n\n`{4}markdown\n# It works\n[\s\S]*#### Requirement: Notes can be searched\n[\s\S]*- status: wanted\n/);
   assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
@@ -347,7 +346,7 @@ for (const [level, challenge] of [['challenge', true], ['review', false]]) test(
   const wt = planned(repo, level);
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
-  assert.ok(p.includes(`at the level ${level}. Do these steps`) && p.includes('Review: test each risk') && p.includes('Challenge: test the plan') === challenge);
+  assert.ok(p.includes(`at the level ${level}. Do these steps`) && p.includes('Review the risks and assumptions') && p.includes('Challenge the alternatives') === challenge);
   assert.match(p, new RegExp(`^level: ${level}$`, 'm'));
 }));
 
@@ -629,7 +628,7 @@ test('re-review: a second plan review gets the earlier findings, the plan diff a
   assert.ok(!p.includes('# Testing standard') && p.includes('`govkit standard testing`'), 'standards by name');
   assert.ok(!p.includes('The repository first, and completely') && /## Not included here\n\n- \*\*Research\*\* \(`research`\)[^\n]*`govkit rule research` prints it\./.test(p));
   assert.ok(p.includes('## Rule `findings` · Findings'));
-  assert.match(p, /## Result to fill\n\nThe result file is plain text[^\n]*\n\nFor a section the corrections do not touch, write `unchanged since entry 2`\. Write findings as the findings rule gives\. Answer every line under Answers\.\n\n`{4}markdown\nentry: \?\nkind: plan-review\n/);
+  assert.match(p, /## Result to fill\n\nThe result file is plain text[^\n]*\n\nFor a section the corrections do not touch, write `unchanged since entry 2`\. Answer every section\.\n\n`{4}markdown\nentry: \?\nkind: plan-review\n/);
   assert.equal(count(p, /^kind: plan-review$/gm), 1);
   // `unchanged since entry <n>` fills a section: the route takes the entry
   const f = reviewDraft(wt);

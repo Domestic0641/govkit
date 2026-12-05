@@ -15,16 +15,20 @@ header at the foot, under `## Record`.
 # <capability name>
 
 ## Purpose
-
-Worked out with the owner in `planning`, in its intent part. Approved by
-the owner.
+> One bullet for each field, a bold label then the text:
+> What it is: one or two sentences.
+> Why it exists: the owner's objective it serves.
+> Who uses it, and for what: the intended use.
+> Scope: what it covers, then what it leaves out, after a slash.
+> Success: how the owner will know the capability is succeeding, at the
+> highest level.
+> Any section may be answered "not applicable: <why>".
 
 - **What it is:** <one or two sentences>
 - **Why it exists:** <the owner's objective it serves>
 - **Who uses it, and for what:** <the intended use>
 - **Scope:** <what it covers> / <what it leaves out>
-- **Success:** <how the owner will know the capability is succeeding, at the
-  highest level>
+- **Success:** <how the owner will know the capability is succeeding>
 
 ## Record
 - <header, as `header.md`; leave `authority` and `summary` empty: the command
@@ -41,6 +45,8 @@ edits this file by hand, except in direct work the owner approved.
 # <capability name>
 
 ## Requirements
+> (written by the command)
+> Written by completion when the owner accepts a change: the requirement changes of the items delivered. A requirement's number never changes and is never reused.
 
 ### Requirement: <name> (R<n>)
 <One plain sentence: what is true. Not how it is built.>
