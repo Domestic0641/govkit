@@ -769,4 +769,34 @@ Every requirement in the three items is an `add`; there is no `change` and no `r
 "yes: both" is right, for the reasons entry 6 gave, and this round bears it out: the fault below lies in a sentence about when the owner is stopped, in a change whose subject is that.
 
 ## Findings
-- [open] Task 7 (c) has the execute card say that a planned test or proof that has to change "is corrected in the plan's tasks, through planning, without a stop for the owner". The command does not allow that: the only route from planning back to the review is `plan written`, which is refused `needs-owner` without the owner's words whatever changed, requires a filled approval entry and, since task 3, a check; `checkReviewedPlan` then requires the plan to be reviewed again. This change's own three corrections of tasks each stopped the owner (entries 3, 5 and 14), and the offered follow-up "A plan review's findings on the tasks alone cannot go back to review without a new owner approval" records the same. The sentence also departs from the meaning it is said to realize: the decision says a changed test "is an implementation correction", and its Measured by line says "you are not stopped for it; the change appears in the evidence", where the task puts the change in the plan's tasks and, in practice, before the owner. A card that promises "without a stop for the owner" on an owner route invites recording an approval that was not given. Reword (c) so that it is true of the kit as it is: either the correction stays in execute, decided by the planning session and not the worker, recorded in the evidence and judged by the delivery review (wording under "Documentation reviewed"; it keeps the meaning word for word, and the testing standard's "plan correction" must then be read as the planner's correction), or it says "through planning" and drops "without a stop for the owner", in which case that Measured by line cannot be shown for a planned test until the follow-up is delivered, which touches the meaning and is the owner's to decide · evidence: plan task 7 (c); `govkit/bin/lib/action.mjs:363-367` and `88-93`; `govkit/cards/planning.md` Routes; ledger entries 3, 5, 14; `records:follow-ups/a-plan-review-s-findings-on-the-tasks-al-20261204.md`; the plan's Meaning, decision "Measured by" and its second Measured by line · touches: tasks
+- [corrected] Task 7 (c) has the execute card say that a planned test or proof that has to change "is corrected in the plan's tasks, through planning, without a stop for the owner". The command does not allow that: the only route from planning back to the review is `plan written`, which is refused `needs-owner` without the owner's words whatever changed, requires a filled approval entry and, since task 3, a check; `checkReviewedPlan` then requires the plan to be reviewed again. This change's own three corrections of tasks each stopped the owner (entries 3, 5 and 14), and the offered follow-up "A plan review's findings on the tasks alone cannot go back to review without a new owner approval" records the same. The sentence also departs from the meaning it is said to realize: the decision says a changed test "is an implementation correction", and its Measured by line says "you are not stopped for it; the change appears in the evidence", where the task puts the change in the plan's tasks and, in practice, before the owner. A card that promises "without a stop for the owner" on an owner route invites recording an approval that was not given. Reword (c) so that it is true of the kit as it is: either the correction stays in execute, decided by the planning session and not the worker, recorded in the evidence and judged by the delivery review (wording under "Documentation reviewed"; it keeps the meaning word for word, and the testing standard's "plan correction" must then be read as the planner's correction), or it says "through planning" and drops "without a stop for the owner", in which case that Measured by line cannot be shown for a planned test until the follow-up is delivered, which touches the meaning and is the owner's to decide · evidence: plan task 7 (c); `govkit/bin/lib/action.mjs:363-367` and `88-93`; `govkit/cards/planning.md` Routes; ledger entries 3, 5, 14; `records:follow-ups/a-plan-review-s-findings-on-the-tasks-al-20261204.md`; the plan's Meaning, decision "Measured by" and its second Measured by line · touches: tasks · corrected: task 7 (c) takes the reviewer's wording, the owner's choice X after the third send-back
+
+---
+
+entry: 16
+kind: approval
+record: plan-ledger
+plan: owner-facing-approvals
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: X
+base: 8f51c59e2
+summary: Task 7 (c) takes the plan reviewer's wording, the owner's choice X after the plan was sent back a third time.
+approved: meaning
+
+## Approved
+The Meaning part as approved in entry 1, unchanged, with task 7 (c)
+reworded. Under the two-rounds rule the owner was shown what keeps
+failing (one sentence promising a tasks correction without an owner
+stop, untrue of the kit) and offered X (the reviewer's wording, quoted to
+them in full), Y (drop the sentence, a follow-up) or Z (pause), with X
+recommended, about $14-15 expected and the stop to be raised to $16. They
+answered "X". The $16 was not confirmed: the stop stays at $14.
+
+## What changed
+The meaning: nothing. The tasks: task 7 (c) reworded.
+
+## Follow-ups read
+As in entry 1.
