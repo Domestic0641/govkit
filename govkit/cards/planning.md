@@ -93,8 +93,11 @@ planner
    moves this action's drafts there. The plan has its Items line and a row
    in "How each scenario is shown" for each scenario of the items. Go on in
    that worktree and write the Meaning part of the plan. The template's
-   fields are the judgments, the Independent review line among them: it is
-   "yes" unless the change is a small, bounded, low-risk edit. One item is the default; several only
+   fields are the judgments, the Review and Why lines among them: weigh the
+   factors the rule gives and set a depth for the plan and one for the
+   delivery. In the scenario table, mark each row `owner` or `proof` under
+   Confirmed by; the scenarios the owner would notice in practice are `owner`.
+   One item is the default; several only
    when the owner says so or they cannot be delivered apart.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning

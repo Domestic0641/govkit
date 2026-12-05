@@ -159,7 +159,8 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
 
 Items: ${items.join(', ')}
-Independent review: no: a fixture plan, reviewed in the test's own context
+Review: plan verification · delivery verification
+Why: a fixture plan, reviewed in the test's own context
 
 ## Executive summary
 
@@ -174,9 +175,9 @@ Independent review: no: a fixture plan, reviewed in the test's own context
 
 ## How each scenario is shown
 
-| Item | Requirement | Scenario | What the owner will see |
-|---|---|---|---|
-${items.map(id => `| ${id} | Notes can be searched | A word finds a note | a test finds milk |`).join('\n')}
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+${items.map(id => `| ${id} | Notes can be searched | A word finds a note | a test finds milk | proof |`).join('\n')}
 
 ## Not included
 

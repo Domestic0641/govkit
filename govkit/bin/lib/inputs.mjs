@@ -9,8 +9,23 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, depthOf, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
+
+// What a review of one depth asks: that depth's paragraph in the rule independent-review, without its label.
+export function depthAsk(doc, depth) {
+  const lines = String(doc.rules.find(r => r.id === 'independent-review')?.fields.Statement ?? '').split('\n'), name = depth.charAt(0).toUpperCase() + depth.slice(1);
+  const i = lines.findIndex(l => l.startsWith(`- **${name}.**`));
+  if (i < 0) return '';
+  const out = [lines[i].replace(/^- \*\*[^*]+\*\*\s*/, '')];
+  for (let j = i + 1; j < lines.length && /^ {2}\S/.test(lines[j]); j++) out.push(lines[j].trim());
+  return out.join(' ');
+}
+// The lines that tell a review its depth: `Review depth: <depth>` and what that depth asks; '' when the plan sets none.
+export function depthText(doc, plan, action) {
+  const depth = depthOf(plan, action);
+  return depth ? `This is the ${action === 'plan-review' ? 'plan' : 'delivery'} review, at the depth ${depth}.\n\n${depthAsk(doc, depth)}` : '';
+}
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
 export const templatePlaceholders = (kitRoot, name) => placeholdersOf(readFileSync(join(kitRoot, 'records', `${name}.md`), 'utf8'));

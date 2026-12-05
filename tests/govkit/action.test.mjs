@@ -543,7 +543,7 @@ test('delivery corrected goes to execute only with the reviewed plan', () => inR
 
 test('a re-review may be made in context after an independent review', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Independent review: .*/m, 'Independent review: yes')});
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan focused · delivery focused')});
   const review = () => { start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md')); return join(draftsIn(wt), 'plan-ledger.plan-review.md'); };
   // the first review in context is refused
   const file = review();
@@ -562,6 +562,23 @@ test('a re-review may be made in context after an independent review', () => inR
   refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');
 }));
 
+test('review depth: Verification is taken in context, any other depth needs an independent reviewer; the draft and the packet carry the depth', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan deep · delivery verification')}), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
+  const r = start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  assert.match(read(file), /^depth: deep$/m);
+  assert.match(r.output, /deep/i);
+  fill(file);
+  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
+}));
+
+test('an old "Independent review: no" line reads as Verification: the review is taken in context', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*\nWhy: .*/m, 'Independent review: no: a one-line edit')});
+  start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
+  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+}));
+
 test('plan written with --unchanged records the reason and needs no owner; the next plan review quotes it', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'plan written'}, ledger = () => read(join(wt, 'plans/p1/ledger.md'));
@@ -576,7 +593,7 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   refused('open-findings', () => route(ctx(wt), {...args, unchanged: 'the Decisions wording is plainer'}), 'retry-safe');
   settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'corrected', touches: 'meaning', why: 'worded again'});
   // the lines the owner approved from are not wording: each is refused, naming it
-  for (const [from, to, line] of [['sync.', 'sync, and more.', 'Not included'], ['a test finds milk', 'a test finds bread', 'How each scenario is shown'], ['A sample.', 'Another sample.', 'Executive summary'], ['Independent review: no:', 'Independent review: yes:', 'Independent review']]) {
+  for (const [from, to, line] of [['sync.', 'sync, and more.', 'Not included'], ['a test finds milk', 'a test finds bread', 'How each scenario is shown'], ['A sample.', 'Another sample.', 'Executive summary'], ['Review: plan verification', 'Review: plan deep', 'Review']]) {
     const was = read(p); writeFileSync(p, was.replace(from, to));
     assert.throws(() => route(ctx(wt), {...args, unchanged: 'wording'}), e => e.message.startsWith('unchanged-refused (retry-safe): ') && e.message.includes(`"${line}"`) && e.message.includes('only in Decisions and Research relied on'), line);
     writeFileSync(p, was);
@@ -655,7 +672,7 @@ test('a review with only [note] lines takes the route passed; findings needs an 
 
 test('re-check: a revised Meaning is re-reviewed in context only when the approval says so; a short same-context entry is accepted', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Independent review: .*/m, 'Independent review: yes')}), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan focused · delivery focused')}), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
   const review = (short = false) => {
     start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
     const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'); fill(file);

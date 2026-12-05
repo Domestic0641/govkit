@@ -59,32 +59,36 @@ by independent-review
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
-7. review `independence-right` · A "no" on the plan's Independent review
-   line, and its reason, are right: the change is a small, bounded,
-   low-risk edit. A "yes" needs no judging.
+7. review `depth-right` · The depths on the plan's Review line, and the
+   reason under Why, are right for this change: weigh the factors of the
+   rule yourself. A depth that is too light is a finding that touches the
+   meaning.
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Ref: rules `independent-review`
    - Produces: `plan-ledger` › plan-review
 
 **Records:**
-- `plan-ledger` › plan-review — `read-plan`, `research-sufficient`, `research-covers`, `meaning-sound`, `tasks-faithful`, `tests-and-documents`, `independence-right`
+- `plan-ledger` › plan-review — `read-plan`, `research-sufficient`, `research-covers`, `meaning-sound`, `tasks-faithful`, `tests-and-documents`, `depth-right`
 
 **Routes:**
 - **passed** → execute
   - Kind: next
   - Decided by:
-    - `independence-right`
+    - `depth-right`
 - **findings** → planning
   - Kind: next
   - Decided by:
-    - `independence-right`
+    - `depth-right`
 
 **Notes:**
 A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: what was read in a line or two, the findings, and one line for each thing judged sound. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
 The template holds the questions each review step answers. When the owner
 asks for an independent review of a purpose or of wanted items, before any
 plan exists, the research and soundness steps run on that text and the
-entry is written to the capability ledger. When the
-independent-review rule says so, the review steps run in a worker that
-gets the inputs of `read-plan` and nothing from the planner.
+entry is written to the capability ledger. When the plan's
+Review line gives the plan a depth above Verification, the first review
+steps run in a worker that gets the inputs of `read-plan` and nothing from
+the planner. The review is told its depth and works to it (rule
+`independent-review`); at Deep and Adversarial it also looks for a simpler or
+better way to the same outcome and writes what it finds under Findings.

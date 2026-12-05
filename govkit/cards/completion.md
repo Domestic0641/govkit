@@ -20,13 +20,20 @@ planner
 2. judge `accept` · Does the owner accept the change?
    - Options: accepted / not accepted
    - Stop: always
-   - Ask: show each scenario with its evidence, what only the owner
-     can observe, the requirements as they will read, and every offered
-     follow-up the check (`accepted --check`) listed. Ask once; one yes
-     accepts, merges and keeps them all.
+   - Ask: write the message in plain words, in three parts. (1) What was
+     delivered: what is different for the owner now. (2) The proof: what
+     was run and what it showed. (3) For you to check: a short numbered
+     list from the `owner` rows the check (`accepted --check`) printed,
+     each one concrete thing to look at or run and what the owner should
+     see, with anything that can be shown printed in the message itself.
+     Then every offered follow-up the check listed, and the ask. Ask once;
+     one yes accepts, merges and keeps them all.
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
-   the acceptance, or the reasons as findings.
+   the acceptance, or the reasons as findings. Under Scenarios write one
+   line for each row: for an `owner` row what the owner observed, in their
+   words, or "accepted without observing: <their words>"; for a `proof` row
+   "accepted on the proof: <which>".
    - Ref: rules `findings`
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion

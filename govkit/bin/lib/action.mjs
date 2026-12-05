@@ -10,10 +10,10 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, meaningOf, orderOf, meaningDraft, scenariosOf, tasksPartProblem} from './plan.mjs';
+import {DEPTHS, depthOf, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, meaningOf, orderOf, meaningDraft, scenariosOf, tasksPartProblem} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf} from './finding.mjs';
 import {set as setFollowUp, followUpsOf} from './follow-up.mjs';
-import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {depthText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
@@ -239,6 +239,7 @@ export function start(ctx, opts) {
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   let inputs = inputsBlock(ctx, t, action, n, request, {stage, items, config});
   if (action === 'plan-review' && unchangedReasons(repo, t).length) inputs = inputs.replace(/\n+$/, '\n\n') + `Written with --unchanged since the last plan review: ${unchangedReasons(repo, t).join('; ')}\n`;
+  if (isReviewEntry(action) && depthText(doc, parsePlan(planText(repo, t.name) ?? ''), action)) inputs = inputs.replace(/\n+$/, '\n\n') + `${depthText(doc, parsePlan(planText(repo, t.name) ?? ''), action)}\n`;
   if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
   const drafts = draftsOf(doc, action, stage);
@@ -254,7 +255,8 @@ export function start(ctx, opts) {
       const old = prior.drafts?.[d.file];
       record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
     } else {
-      const text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {})});
+      const depth = isReviewEntry(d.entry) ? depthOf(parsePlan(planText(repo, t.name) ?? ''), d.entry) : '';
+      const text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(depth ? {depth} : {})});
       toWrite.push({path, text});
       record.drafts[d.file] = {path, sha1: sha1(text)};
     }
@@ -355,11 +357,12 @@ function approvedPlan(repo, t) {
 }
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
 
+const isReviewEntry = x => x === 'plan-review' || x === 'delivery-review';
 // On every route of a review action (hand-over.md, "Independent review").
 function checkIndependent(repo, t, action, dir, started, name) {
   const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
   const held = ind && ind.unit === action, taken = held && ind.head === head, file = `plan-ledger.${action}.md`;
-  const yes = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').independentReview.value === 'yes';
+  const depth = depthOf(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), action), yes = DEPTHS.includes(depth) && depth !== 'verification';
   const again = `Run govkit hand ${t.name} --unit ${action} again for a new one.`;
   let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* absent */ }
   let reviewer = '';
@@ -374,7 +377,7 @@ function checkIndependent(repo, t, action, dir, started, name) {
   const last = f => es.findLastIndex(f), indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer'))), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
   const fresh = action === 'plan-review' && prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
   if (!taken && ['passed', 'findings'].includes(name) && (fresh || (yes && indAt < 0)))
-    throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.` : `the plan asks for an independent review; run: govkit hand ${t.name} --unit ${action}.`);
+    throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.` : `the plan's Review line gives this review the depth ${depth}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
 }
 
 // The usage trailers of a route (docs/completion.md, "Cost"): the calling session's use since the start, and each worker taken.
@@ -532,6 +535,7 @@ export function route(ctx, opts) {
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
+    if (isReviewEntry(d.entry)) raw = setHeader(raw, 'depth', depthOf(parsePlan(planText(repo, t.name) ?? ''), d.entry));
     const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});

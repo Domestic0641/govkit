@@ -101,7 +101,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   assert.match(shown, /\n- `plan-ledger` › completion — `record-answer` · draft: [^\n]*plan-ledger\.completion\.md\n- `capability` › requirements — `apply-delivered` · when: on accepted\n\n/);
   assert.ok(shown.includes('`govkit rule findings`') && shown.includes('## Scenarios') && !shown.includes('## Template'));
   assert.match(shown, /## Requirement changes\n\n### notes\n\n- added R3 · Notes have tags\n- changed R1 · Notes survive a restart\n- removed R2 · Notes can be listed\n\n### tags\n\n- added R1 · Tags are listed\n\nItems delivered by a yes: alpha, beta\n/);
-  assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1 \(It is tried again\): WHEN notes survive a restart is tried again; THEN it still works\n {2}- What the owner will see: a test shows it\n- beta · Notes have tags · 1 \(It is tried\): /);
+  assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1 \(It is tried again\): WHEN notes survive a restart is tried again; THEN it still works\n {2}- What the owner will see: a test shows it\n {2}- Confirmed by: proof\n- beta · Notes have tags · 1 \(It is tried\): /);
   const out = accept(wt).output;
   assert.match(out, /\nrequirement: notes: added R3 · Notes have tags\nrequirement: notes: changed R1 · Notes survive a restart\nrequirement: notes: removed R2 · Notes can be listed\nrequirement: tags: added R1 · Tags are listed\nitems delivered: alpha, beta\n/);
   const notes = git(repo, 'show', 'main:capabilities/notes.md');
@@ -200,11 +200,24 @@ test('an item no longer wanted (dropped on the records branch) is refused; nothi
   assert.deepEqual(state(repo, wt), s);
 }));
 
+test('a plan row confirmed by the owner: the entry may not read "agent reported" for every owner row; written as observed, it is taken', () => inRepo(repo => {
+  const wt = reviewed(repo, {plan: planFor('p1', ['alpha'], [['alpha', 'Notes can be searched']]).replace('| proof |', '| owner |')}), draftFile = join(draftsIn(wt), 'plan-ledger.completion.md');
+  const out = readyCompletion(wt);
+  assert.match(out, /\n {2}- Confirmed by: owner\n/);
+  assert.match(route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output, /Rows the owner confirms[^\n]*\n- alpha · Notes can be searched · A word finds a note[^\n]*\n/);
+  const was = read(draftFile), sc = (line) => was.replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, `## Scenarios\n- alpha · Notes can be searched · 1 (A word finds a note): ${line}\n`);
+  assert.ok(sc('x') !== was, 'the draft has a Scenarios section');
+  writeFileSync(draftFile, sc('agent reported'));
+  refused('owner-rows-unobserved', () => finish(wt), 'retry-safe');
+  writeFileSync(draftFile, sc('the owner saw the note come back after a restart'));
+  assert.match(finish(wt).output, /^merged: /);
+}));
+
 test('--check: what the route would do, and nothing changes; after a cut call it says the merge is already on main', () => inRepo(repo => {
   const wt = reviewed(repo); readyCompletion(wt);
   const s = state(repo, wt);
   const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
-  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\ncheck: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
+  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\ncheck: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
   assert.deepEqual(state(repo, wt), s);
   refused('needs-owner', () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}), 'owner-action');
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
@@ -244,7 +257,7 @@ test('a call cut after the default branch moved is finished by a second call fro
 
 test('start completion prints the scenarios, evidence, reviews, requirement changes, what a yes sets going, and the cost', () => inRepo(repo => {
   const wt = reviewed(repo), out = readyCompletion(wt);
-  assert.match(out, /## Scenarios\n\n- alpha · Notes can be searched · 1 \(A word finds a note\): WHEN a note holds "milk" and `find milk` runs; THEN the note is printed\n {2}- What the owner will see: a test finds milk\n/);
+  assert.match(out, /## Scenarios\n\n- alpha · Notes can be searched · 1 \(A word finds a note\): WHEN a note holds "milk" and `find milk` runs; THEN the note is printed\n {2}- What the owner will see: a test finds milk\n {2}- Confirmed by: proof\n/);
   assert.match(out, /## Evidence\n\nentry: \d+\nkind: evidence\n[\s\S]*summary: EVIDENCE-MARK/);
   assert.match(out, /## Reviews\n\n- plan-review: route passed · reviewer same context · test · PLAN-REVIEW-MARK\n- delivery-review: route passed · reviewer same context · test · DELIVERY-REVIEW-MARK\n/);
   assert.match(out, /## Requirement changes\n\n### notes\n\n- added R2 · Notes can be searched\n\nItems delivered by a yes: alpha\n\n## Follow-ups this change raised\n\nnone\n/);

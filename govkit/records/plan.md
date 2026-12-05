@@ -9,6 +9,8 @@ down to the end of Research relied on. The owner approves the Executive
 summary; the rest of the Meaning is what it rests on. The Tasks are written
 after the approval.
 
+- **Review:** how deep the plan review and the delivery review go
+  (rule `independent-review`), and why. The owner sees it and may overrule it.
 - **Executive summary:** short bullets, one plain sentence each: what will be
   built, what each item adds, what it does in practice, what is left out.
   It is what the owner reviews and approves.
@@ -19,7 +21,10 @@ after the approval.
   its reason and what was rejected.
 - **How each scenario is shown:** one row for each scenario the items add or
   change, by its scenario name, in what the owner will see. It names no
-  test, file or command. `govkit open` writes the rows; fill the last cell.
+  test, file or command. `govkit open` writes the rows; fill the last two
+  cells. Confirmed by is `owner` (the owner looks at or runs something) or
+  `proof` (a test or check shows it); the scenarios the owner would notice
+  in practice are `owner`.
 - **Not included:** what this change will not do; each boundary with another
   item or an open plan.
 - **Research relied on:** the research entries the Meaning rests on, as `#n`
@@ -34,7 +39,8 @@ task traces to a requirement of the items.
 
 ```
 Items: <item id>[, <item id>]
-Independent review: <yes | no: why the change is a small, bounded, low-risk edit>
+Review: plan <verification | focused | deep | adversarial> · delivery <verification | focused | deep | adversarial>
+Why: <one or two plain lines naming the factors that decided the depths>
 
 ## Executive summary
 - <what the owner reviews and approves, one plain sentence>
@@ -55,9 +61,9 @@ Independent review: <yes | no: why the change is a small, bounded, low-risk edit
 
 ## How each scenario is shown
 
-| Item | Requirement | Scenario | What the owner will see |
-|---|---|---|---|
-| <item id> | <requirement name> | <scenario name> | <what the owner will see> |
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| <item id> | <requirement name> | <scenario name> | <what the owner will see> | <owner or proof> |
 
 ## Not included
 - <what this change will not do>

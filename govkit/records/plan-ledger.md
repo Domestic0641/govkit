@@ -44,6 +44,7 @@ applicable. Or "none open". The command fills it.
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command>
 reviewer: <same context | independent> · <model>
+depth: <verification | focused | deep | adversarial>
 meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
 
 ## Read
@@ -55,11 +56,13 @@ only the sections "What was corrected", "Checked against" and "Findings".
 ## Findings
 Lines in the form the findings rule gives, or "none". A line that does not
 touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-Notes alone allow the route `passed`.
+Notes alone allow the route `passed`. At depth deep or adversarial, give the
+alternatives you found here, one line each, as notes, or as open lines when
+the plan should change; or say that none is better.
 
 ## Sound
 One line for each thing judged sound that a reader would want to know: the
-meaning, the research, the tasks, the tests, the independence. A line each,
+meaning, the research, the tasks, the tests, the depth. A line each,
 not a section each.
 ```
 
@@ -97,6 +100,7 @@ elsewhere is a follow-up line, not a finding.
 command. The start prints every changed file with the task that names it,
 or "no task">
 reviewer: <same context | independent> · <model>
+depth: <verification | focused | deep | adversarial>
 
 ## Proofs run
 For each task: the proof's command, run once under `timeout 120`, its exit
@@ -110,7 +114,9 @@ tasks' proofs and says so under "Checked against".
 ## Findings
 Lines in the form the findings rule gives, or "none". A line that does not
 touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-Notes alone allow the route `passed`.
+Notes alone allow the route `passed`. At depth deep or adversarial, give the
+alternatives you found here, one line each, as notes, or as open lines when
+the delivery should change; or say that none is better.
 
 ## Sound
 One line for each thing judged sound that a reader would want to know:
@@ -126,9 +132,12 @@ writes the owner's words there from the route>
 outcome: <accepted | not accepted>
 
 ## Scenarios
-For each scenario of each requirement the items add or change: the evidence
-shown to the owner, and whether the owner observed it or the agent reported
-it.
+One line for each scenario of each requirement the items add or change, as
+`- <item> · <requirement> · <scenario>: <result>`. For a row the plan marks
+`owner`, the result is what the owner observed, in their words, or
+`accepted without observing: <their words>`. For a row marked `proof`, it
+is `accepted on the proof: <which>`. The check lists the rows and their
+lines. A result of "agent reported" is refused when every `owner` row has it.
 
 ## Waived
 Each requirement the owner waived, in their words. Or "none".

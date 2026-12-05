@@ -6,8 +6,12 @@ import {NAME} from './paths.mjs';
 export const PLACEHOLDER = /<[^<>\n]+>/;
 
 // The parts of the Meaning a plan must hold (What changes where is optional); a task may also realize the first of them.
-const MEANING_LABELS = ['Independent review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included', 'Research relied on'];
+const MEANING_LABELS = ['Review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included', 'Research relied on'];
 const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
+// The depths of a review (rule independent-review), lightest first.
+export const DEPTHS = ['verification', 'focused', 'deep', 'adversarial'];
+// The depth set for an action's review: the plan's for plan-review, the delivery's for delivery-review ('' when not set).
+export const depthOf = (plan, action) => plan?.review?.[action === 'plan-review' ? 'plan' : 'delivery'] ?? '';
 
 // ---- small helpers
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -380,16 +384,16 @@ export function planPart(text, heading) {
   const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
   return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
 }
-// The table of "How each scenario is shown": `head` its header and separator lines, `rows` {item, requirement, scenario, text, raw} for each row of four
-// cells (the scenario is a number or a name), `bad` the rows that have another number of cells.
+// The table of "How each scenario is shown": `head` its header and separator lines, `rows` {item, requirement, scenario, text, confirmedBy, raw} for each
+// row of five cells (the scenario is a number or a name; a plan from before the fifth column has four, and an empty confirmedBy), `bad` the rows with another number of cells.
 function parseShown(text) {
   const head = [], rows = [], bad = [];
   for (const l of String(text ?? '').split('\n')) {
     if (!/^\s*\|/.test(l)) continue;
     const raw = l.trim(), cells = raw.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
     if (!head.length || cells.every(c => /^:?-+:?$/.test(c))) head.push(raw);
-    else if (cells.length !== 4) bad.push(raw);
-    else rows.push({item: unquote(cells[0]), requirement: unquote(cells[1]), scenario: /^\d+$/.test(cells[2]) ? Number(cells[2]) : unquote(cells[2]), text: cells[3], raw});
+    else if (cells.length !== 4 && cells.length !== 5) bad.push(raw);
+    else rows.push({item: unquote(cells[0]), requirement: unquote(cells[1]), scenario: /^\d+$/.test(cells[2]) ? Number(cells[2]) : unquote(cells[2]), text: cells[3], confirmedBy: unquote(cells[4] ?? '').toLowerCase(), raw});
   }
   return {head, rows, bad};
 }
@@ -421,6 +425,16 @@ function parseTask(b) {
     where: (labels.where ?? []).join('\n'), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
 const NO_SHOWN = {head: [], rows: [], bad: []};
+// The Review line and its Why, from the lines above the Meaning's first heading: {plan, delivery, why, line, legacy}. A plan written with the old
+// `Independent review: yes | no: <reason>` line is read as focused for both reviews (yes) or verification for both (no), `legacy` set to the old word.
+function parseReview(head) {
+  const at = re => re.exec(head)?.[1], line = collapse(at(/^Review:[ \t]*(.*?)[ \t]*$/m) ?? '');
+  const why = collapse((/^Why:[ \t]*([^\n]*(?:\n(?![ \t]*\n)[^\n]*)*)/m.exec(head)?.[1] ?? ''));
+  if (line) { const m = /^plan[ \t]+([a-z]+)[ \t]*[·,;][ \t]*delivery[ \t]+([a-z]+)\s*$/i.exec(line); return {plan: m?.[1].toLowerCase() ?? '', delivery: m?.[2].toLowerCase() ?? '', why, line, legacy: ''}; }
+  const old = collapse(at(/^Independent review:[ \t]*(.*?)[ \t]*$/m) ?? ''), word = /^[a-z]+/i.exec(old)?.[0].toLowerCase();
+  if (word === 'yes' || word === 'no') return {plan: word === 'yes' ? 'focused' : 'verification', delivery: word === 'yes' ? 'focused' : 'verification', why: word === 'no' && old.includes(':') ? old.slice(old.indexOf(':') + 1).trim() : '', line: old, legacy: word};
+  return {plan: '', delivery: '', why, line: old, legacy: old ? 'bad' : ''};
+}
 export function parsePlan(text) {
   try {
     text = String(text ?? '');
@@ -436,11 +450,11 @@ export function parsePlan(text) {
       else if (mode === 'meaning') cur.lines.push(l);
       else if (mode === 'tasks') { const b = /^### (.*)$/.exec(l); if (b) blocks.push({title: b[1].trim(), lines: []}); else if (blocks.length) blocks.at(-1).lines.push(l); }
     }
-    const head = top.join('\n'), review = collapse(/^Independent review:[ \t]*(.*?)[ \t]*$/m.exec(head)?.[1] ?? ''), word = /^[a-z]+/i.exec(review)?.[0].toLowerCase();
-    const meaning = {'Independent review': review};
+    const head = top.join('\n'), review = parseReview(head);
+    const meaning = {Review: review.line, ...(review.legacy ? {} : {Why: review.why})};
     for (const s of sections) meaning[s.heading] = s.lines.join('\n').trim();
     const M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
-    const reviewValue = word === 'yes' || word === 'no' ? word : '', research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
+    const research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
     const body = b => b.lines.join('\n').trim(), find = re => blocks.find(b => re.test(b.title)), tests = find(/^tests$/i), docs = find(/^documentation$/i);
     return {
       name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(head)?.[1] ?? '',
@@ -448,14 +462,14 @@ export function parsePlan(text) {
       meaning,
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
-      independentReview: {value: reviewValue, reason: reviewValue === 'no' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
+      review,
       research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
       tests: parseNoneSection(tests ? body(tests) : ''),
       documentation: parseNoneSection(docs ? body(docs) : ''),
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, decisions: [], shown: NO_SHOWN, independentReview: {value: '', reason: ''}, research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, decisions: [], shown: NO_SHOWN, review: parseReview(''), research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -486,8 +500,11 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   if (present.has('How each scenario is shown')) {
     const shown = p.shown ?? NO_SHOWN, rows = shown.rows, scen = scenariosOf(items, [...new Set(ids)]);
-    for (const b of shown.bad) out.push(`How each scenario is shown: the row "${quote(b)}" has not four cells (Item, Requirement, Scenario, What the owner will see)`);
-    for (const m of rows) if (!m.text) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} says nothing in its last cell`);
+    for (const b of shown.bad) out.push(`How each scenario is shown: the row "${quote(b)}" has not five cells (Item, Requirement, Scenario, What the owner will see, Confirmed by)`);
+    for (const m of rows) {
+      if (!m.text) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} says nothing in "What the owner will see"`);
+      if (!['owner', 'proof'].includes(m.confirmedBy)) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} needs "owner" or "proof" in Confirmed by${m.confirmedBy ? ` (it says "${m.confirmedBy}")` : ''}`);
+    }
     for (const s of scen) {
       if (!rows.some(m => refersTo(m, s))) out.push(`How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
     }
@@ -497,10 +514,14 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items${valid.length ? `; the scenarios of that requirement are ${valid.map(s => `${s.scenario} "${s.name}"`).join(', ')}` : ''}`);
     }
   }
-  if (present.has('Independent review')) {
-    const r = p.independentReview ?? {};
-    if (r.value !== 'no' && r.value !== 'yes') out.push('Independent review: the value is neither "no" nor "yes"');
-    else if (r.value === 'no' && !r.reason) out.push('Independent review: "no" needs the reason the change is a small, bounded, low-risk edit');
+  if (present.has('Review')) {
+    const r = p.review ?? {};
+    if (r.legacy === 'bad') out.push('Review: the old "Independent review" line is neither "yes" nor "no"; write "Review: plan <depth> · delivery <depth>"');
+    else if (r.legacy === 'no' && !r.why) out.push('Review: "no" needs the reason the change is a small, bounded, low-risk edit');
+    else if (!r.legacy) {
+      for (const [which, d] of [['plan', r.plan], ['delivery', r.delivery]]) if (!DEPTHS.includes(d)) out.push(`Review: the ${which} depth is ${d ? `"${d}"` : 'missing'}; it is one of ${DEPTHS.join(', ')} (write "Review: plan <depth> · delivery <depth>")`);
+      if (!r.why) out.push('Review: the Why line is missing; say in one or two lines which factors decided the depths');
+    }
   }
   if (present.has('Research relied on')) {
     const r = p.research ?? {none: false, cited: []};
@@ -541,11 +562,16 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
 // What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, and how it is reviewed),
 // then what a yes sets going. The plan file keeps its own section names; the owner is not shown them.
 const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
+// How a depth reads to the owner, for the plan and for the delivery.
+const PLAN_HOW = {verification: 'checked here, by the planner, against what it says', focused: 'by a fresh reviewer, who challenges its main risks and assumptions',
+  deep: 'by a fresh reviewer, in depth (looking for alternatives)', adversarial: 'by a fresh reviewer, as hard as possible (challenging the idea itself)'};
+const DELIVERY_HOW = {verification: 'checked here against its tests', focused: 'by a fresh reviewer, who challenges its main risks',
+  deep: 'by a fresh reviewer, in depth (looking for a simpler or better way)', adversarial: 'by a fresh reviewer, as hard as possible (looking for what would break it)'};
 export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
 export function planHow(plan) {
-  const where = planPartOf(plan, 'What changes where'), r = plan.independentReview ?? {value: '', reason: ''}, raw = planPartOf(plan, 'Independent review');
-  const review = r.value === 'yes' ? 'by a fresh reviewer who did not write the plan' : r.value === 'no' ? `in the planner's own context${r.reason ? `, because ${r.reason}` : ''}` : raw;
-  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `How it is reviewed: ${review}`].join('\n');
+  const where = planPartOf(plan, 'What changes where'), r = plan.review ?? parseReview(''), raw = planPartOf(plan, 'Review');
+  const how = DEPTHS.includes(r.plan) && DEPTHS.includes(r.delivery) ? `the plan ${PLAN_HOW[r.plan]}; the result ${DELIVERY_HOW[r.delivery]}.${r.why ? ` Why: ${r.why}` : ''}` : raw;
+  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `How it is reviewed: ${how}`].join('\n');
 }
 const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : [])].join('\n');
 export function planShown(plan) { return [planHow(plan), '', yesBlock([PLAN_YES])].join('\n'); }
@@ -621,15 +647,15 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
 }
 
 // The parts a wording change (`plan written --unchanged`) may not touch: the Items line and every part of the Meaning but Decisions and Research relied on.
-const PROTECTED = ['Independent review', 'Executive summary', 'What changes where', 'How each scenario is shown', 'Not included'];
+const PROTECTED = ['Review', 'Why', 'Executive summary', 'What changes where', 'How each scenario is shown', 'Not included'];
 export function protectedChanges(then, now) {
   const a = parsePlan(then), b = parsePlan(now), at = (p, label) => collapse(p.meaning[Object.keys(p.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '');
   return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l))];
 }
 
 // The Meaning of a new plan, from its template: the Items line is written and the scenario table holds a row for each scenario of the items
-// (`scenarios`, as scenariosOf gives them), its last cell left as the template's placeholder.
+// (`scenarios`, as scenariosOf gives them), its last two cells left as the template has them (a placeholder, and empty).
 export function meaningDraft(template, ids, scenarios) {
-  const row = /^\|.*<scenario name>.*\|[ \t]*$/m, cell = s => `| ${s.item} | ${s.requirement} | ${s.name} | <what the owner will see> |`;
+  const row = /^\|.*<scenario name>.*\|[ \t]*$/m, cell = s => `| ${s.item} | ${s.requirement} | ${s.name} | <what the owner will see> |  |`;
   return String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`).replace(row, scenarios.map(cell).join('\n')).replace(/\n\n\n+/g, '\n\n');
 }

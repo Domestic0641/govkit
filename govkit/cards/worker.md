@@ -14,7 +14,8 @@ worker
 1. observe `read-packet` · Read the packet and the repository. Use nothing
    else: no summary from whoever handed the work over. A task handed after
    a delivery review with findings is given the lines to fix in its packet,
-   and corrects only what they name for the task.
+   and corrects only what they name for the task. A review packet says how
+   deep the review goes; review to that depth.
 2. act `do-unit` · Do the unit and draft the entry its template asks for.
    Correct only what is inside the unit. Draft anything else as a finding
    line or a follow-up line inside that entry.

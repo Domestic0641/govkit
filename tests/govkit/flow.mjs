@@ -40,11 +40,11 @@ export const change = (n, name, s = {when: `${name.toLowerCase()} is tried again
 export const remove = (n, name) => ({group: 'Removed', text: `#### Requirement: ${name} (R${n})\nBecause it is no longer wanted.`});
 
 // A plan for `items` with one row of the scenario table for each scenario ([id, requirement name, scenario name]).
-export function planFor(name, items, shown, {independent = 'no: a fixture plan, reviewed in the test\'s own context', research = 'none needed, because nothing is unknown.'} = {}) {
+export function planFor(name, items, shown, {review = 'plan verification · delivery verification', research = 'none needed, because nothing is unknown.'} = {}) {
   return PLAN(name, items)
     .replace(/^\| (?!Item|---).*\n/gm, '')
-    .replace('|---|---|---|---|\n', `|---|---|---|---|\n${shown.map(([id, req, sc = 1]) => `| ${id} | ${req} | ${sc} | a test shows it |`).join('\n')}\n`)
-    .replace(/^Independent review: .*/m, `Independent review: ${independent}`)
+    .replace('|---|---|---|---|---|\n', `|---|---|---|---|---|\n${shown.map(([id, req, sc = 1]) => `| ${id} | ${req} | ${sc} | a test shows it | proof |`).join('\n')}\n`)
+    .replace(/^Review: .*/m, `Review: ${review}`)
     .replace('- none needed, because nothing is unknown.', `- ${research}`)
     .replace('Realizes: Notes can be searched', `Realizes: ${[...new Set(shown.map(m => m[1]))].join('; ')}`);
 }

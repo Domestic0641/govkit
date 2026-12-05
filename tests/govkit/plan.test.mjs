@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft} from '../../govkit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, depthOf} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -128,10 +128,12 @@ Output is tidy.
 none
 `;
 
+const NEW = "Review: plan focused · delivery verification\nWhy: a sample plan, reviewed in the test's own context";
 const PLAN = `# Plan: search-notes
 
 Items: item-a, item-b
-Independent review: no: a sample plan, reviewed in the test's own context
+Review: plan focused · delivery verification
+Why: a sample plan, reviewed in the test's own context
 
 ## Executive summary
 
@@ -153,13 +155,13 @@ Independent review: no: a sample plan, reviewed in the test's own context
 
 ## How each scenario is shown
 
-| Item | Requirement | Scenario | What the owner will see |
-|---|---|---|---|
-| item-a | Notes can be searched | A word finds a note | a test finds milk |
-| item-a | Notes can be searched | 2 | a test finds nothing |
-| item-a | Notes survive a restart | A note outlives the terminal | a restart test |
-| item-a | Shell exits cleanly | It ends | exit code check |
-| item-b | Notes print tidily | A note prints | a print test |
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| item-a | Notes can be searched | A word finds a note | a test finds milk | owner |
+| item-a | Notes can be searched | 2 | a test finds nothing | proof |
+| item-a | Notes survive a restart | A note outlives the terminal | a restart test | proof |
+| item-a | Shell exits cleanly | It ends | exit code check | proof |
+| item-b | Notes print tidily | A note prints | a print test | owner |
 
 ## Not included
 
@@ -442,10 +444,10 @@ test('parsePlan on a sound example: two items', () => {
   assert.equal(p.name, 'search-notes');
   assert.deepEqual(p.items, ['item-a', 'item-b']);
   assert.equal(p.shown.rows.length, 5);
-  assert.deepEqual(p.shown.rows[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 'A word finds a note', text: 'a test finds milk', raw: '| item-a | Notes can be searched | A word finds a note | a test finds milk |'});
+  assert.deepEqual(p.shown.rows[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 'A word finds a note', text: 'a test finds milk', confirmedBy: 'owner', raw: '| item-a | Notes can be searched | A word finds a note | a test finds milk | owner |'});
   assert.equal(p.shown.rows[1].scenario, 2);
   assert.deepEqual(p.decisions, [{title: 'How to search', choice: 'plain grep over the file.', why: 'it is enough.', rejected: 'an index, as too big.'}]);
-  assert.deepEqual(p.independentReview, {value: 'no', reason: "a sample plan, reviewed in the test's own context"});
+  assert.deepEqual([p.review.plan, p.review.delivery, p.review.why, p.review.legacy], ['focused', 'verification', "a sample plan, reviewed in the test's own context", '']);
   assert.deepEqual(p.research, {none: false, cited: [1]});
   assert.equal(p.tests.filled, true);
   assert.deepEqual([p.documentation.none, p.documentation.reason], [true, 'no user-facing text changes.']);
@@ -455,11 +457,16 @@ test('parsePlan on a sound example: two items', () => {
   assert.doesNotThrow(() => parsePlan(null));
   assert.deepEqual(parsePlan('').items, []);
 });
-test('parsePlan: review and research values', () => {
-  const q = parsePlan(mutate(mutate(PLAN, 'Independent review: no: a sample plan, reviewed in the test\'s own context', 'Independent review: no: a one-line edit'), '#1 the file format.', 'none needed, nothing to look up'));
-  assert.deepEqual(q.independentReview, {value: 'no', reason: 'a one-line edit'});
-  assert.deepEqual(parsePlan(mutate(PLAN, 'Independent review: no: a sample plan, reviewed in the test\'s own context', 'Independent review: yes')).independentReview, {value: 'yes', reason: ''});
+test('parsePlan: the Review line and its Why, in any case and over two lines; the old line is read as focused or verification', () => {
+  const q = parsePlan(mutate(mutate(PLAN, NEW, 'Review: Plan Deep · Delivery ADVERSARIAL\nWhy: it is hard to undo,\n  and several approaches are credible.'), '#1 the file format.', 'none needed, nothing to look up'));
+  assert.deepEqual([q.review.plan, q.review.delivery, q.review.why], ['deep', 'adversarial', 'it is hard to undo, and several approaches are credible.']);
   assert.deepEqual(q.research, {none: true, cited: []});
+  const old = (line, depths) => { const o = parsePlan(mutate(PLAN, NEW, line)).review; assert.deepEqual([o.plan, o.delivery, o.legacy], depths, line); return o; };
+  old('Independent review: yes', ['focused', 'focused', 'yes']);
+  assert.equal(old('Independent review: no: a one-line edit', ['verification', 'verification', 'no']).why, 'a one-line edit');
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, NEW, 'Independent review: no: a one-line edit')), planCtx()), [], 'a plan with the old line still passes its check');
+  assert.equal(depthOf(parsePlan(PLAN), 'plan-review'), 'focused');
+  assert.equal(depthOf(parsePlan(PLAN), 'delivery-review'), 'verification');
 });
 test('parsePlan on a finished plan in the old shape does not throw and finds its tasks', () => {
   const old = '# Plan: old\n\nItems: a\n\n## Meaning\n\n- **Shown to the owner:** s\n- **Measured by:**\n  - a · R · 1: z\n- **Independent review:** no: small\n- **Leaves out:** x.\n\n## Tasks\n\n### 1. T\n\n- **Realizes:** R\n- **Do:** thing\n- **Proof:** p\n- **Where:** here\n';
@@ -471,7 +478,7 @@ test('parsePlan on a finished plan in the old shape does not throw and finds its
 test('checkPlan returns [] for the sound example', () => {
   assert.deepEqual(checkPlan(parsePlan(PLAN), planCtx()), []);
 });
-const ROW_A1 = '| item-a | Notes can be searched | A word finds a note | a test finds milk |\n';
+const ROW_A1 = '| item-a | Notes can be searched | A word finds a note | a test finds milk | owner |\n';
 const PLAN_CASES = [
   ['no name', ['# Plan: search-notes', '# Plan:'], /no name/],
   ['no item', ['Items: item-a, item-b', 'Items:'], /names no item/],
@@ -479,7 +486,7 @@ const PLAN_CASES = [
   ['an item that is missing', ['Items: item-a, item-b', 'Items: item-a, item-b, item-c'], /"item-c" is not found/],
   ['a missing Not included', ['## Not included\n\n- syncing.\n\n', ''], /"Not included" is missing or empty/],
   ['an empty Executive summary', ['- Notes can be searched with `find`.\n- Output is tidy.\n', ''], /"Executive summary" is missing or empty/],
-  ['a missing Independent review line', ["Independent review: no: a sample plan, reviewed in the test's own context\n", ''], /"Independent review" is missing or empty/],
+  ['a missing Review line', [NEW + '\n', ''], /"Review" is missing or empty/],
   ['a placeholder in the Meaning', ['- syncing.', '- <what this change will not do>'], /"Not included" still holds/],
   ['a placeholder over a line break', ['- syncing.', '- <what this change\n  will not do>'], /"Not included" still holds/],
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
@@ -487,13 +494,19 @@ const PLAN_CASES = [
   ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
   ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
   ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
-  ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
-  ['a row with a name that is no scenario, naming the valid ones', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | Nothing like it | x |\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
+  ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x | proof |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
+  ['a row with a name that is no scenario, naming the valid ones', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | Nothing like it | x | proof |\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
   ['a row for the wrong requirement', ['| item-b | Notes print tidily |', '| item-b | Notes print neatly |'], /matches no scenario/],
-  ['a row with three cells', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | x |\n'], /has not four cells/],
-  ['a row with an empty last cell', ['| a test finds milk |', '|  |'], /says nothing in its last cell/],
-  ['an Independent review that is neither', ["Independent review: no: a sample plan, reviewed in the test's own context", 'Independent review: maybe'], /neither "no" nor "yes"/],
-  ['Independent review no without a reason', ["Independent review: no: a sample plan, reviewed in the test's own context", 'Independent review: no'], /"no" needs the reason the change is a small, bounded, low-risk edit/],
+  ['a row with three cells', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | x |\n'], /has not five cells/],
+  ['a row with nothing to see', ['| a test finds milk | owner |', '|  | owner |'], /says nothing in "What the owner will see"/],
+  ['a row with an empty Confirmed by', ['| a test finds milk | owner |', '| a test finds milk |  |'], /needs "owner" or "proof" in Confirmed by/],
+  ['an old four-cell row', ['| a test finds milk | owner |', '| a test finds milk |'], /needs "owner" or "proof" in Confirmed by/],
+  ['a Confirmed by that is neither', ['| a test finds milk | owner |', '| a test finds milk | agent |'], /needs "owner" or "proof" in Confirmed by \(it says "agent"\)/],
+  ['a Review depth that is no depth', ['Review: plan focused ·', 'Review: plan thorough ·'], /the plan depth is "thorough"/],
+  ['a Review line with no delivery depth', ['Review: plan focused · delivery verification', 'Review: plan focused'], /the delivery depth is missing/],
+  ['a Review with no Why', ["\nWhy: a sample plan, reviewed in the test's own context", ''], /the Why line is missing/],
+  ['an old Independent review that is neither', [NEW, 'Independent review: maybe'], /neither "yes" nor "no"/],
+  ['an old Independent review no without a reason', [NEW, 'Independent review: no'], /"no" needs the reason/],
   ['Research that is neither', ['#1 the file format.', 'a lot'], /neither "none" nor any/],
   ['Research out of range', ['#1 the file', '#5 the file'], /#5 is not an entry/],
   ['Tests missing', ['### Tests\n\n- Search · a missing file · cheapest at unit level · task 1\n\n', ''], /Tests: not filled/],
@@ -562,22 +575,23 @@ test('the raw plan template parses without throwing and checkPlan reports its pl
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
-  for (const label of ['Independent review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included']) {
+  for (const label of ['Review', 'Why', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included']) {
     assert.ok(out.some(x => x.includes(`Meaning: "${label}" still holds the placeholder`)), `no placeholder for ${label}`);
   }
 });
-test('meaningDraft: the Items line and one row for each scenario, the last cell left as the placeholder', () => {
+test('meaningDraft: the Items line and one row for each scenario, the last two cells left as the template has them', () => {
   const tpl = read('plan.md'), meaning = tpl.slice(tpl.indexOf('Items: <item id>'), tpl.indexOf('```', tpl.indexOf('Items: <item id>')));
   const out = meaningDraft(meaning, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
   assert.ok(out.startsWith('Items: item-a, item-b\n'));
-  assert.ok(out.includes('| item-a | Notes can be searched | A word finds a note | <what the owner will see> |\n| item-a | Notes can be searched | No note matches | <what the owner will see> |'));
+  assert.ok(out.includes('| item-a | Notes can be searched | A word finds a note | <what the owner will see> |  |\n| item-a | Notes can be searched | No note matches | <what the owner will see> |  |'));
   assert.ok(!out.includes('<scenario name>'));
 });
 
 const REF_PLAN = (task = {}) => `# Plan: x
 
 Items: a
-Independent review: no: small
+Review: plan verification · delivery verification
+Why: small
 
 ## Executive summary
 
@@ -585,9 +599,9 @@ Independent review: no: small
 
 ## How each scenario is shown
 
-| Item | Requirement | Scenario | What the owner will see |
-|---|---|---|---|
-| a | Notes can be searched | 1 | z |
+| Item | Requirement | Scenario | What the owner will see | Confirmed by |
+|---|---|---|---|---|
+| a | Notes can be searched | 1 | z | proof |
 
 ## Not included
 
@@ -625,7 +639,9 @@ test('protectedChanges: the Items line and the parts a wording change may not to
   assert.deepEqual(protectedChanges(a, a.replace('- s\n', '- a wording\n')), ['Executive summary']);
   assert.deepEqual(protectedChanges(a, a.replace('sync.', 'sync and sync.').replace('Items: a', 'Items: a, b')), ['Items', 'Not included']);
   assert.deepEqual(protectedChanges(a, a.replace('| z |', '| y |')), ['How each scenario is shown']);
-  assert.deepEqual(protectedChanges(a, a.replace('no: small', 'yes')), ['Independent review']);
+  assert.deepEqual(protectedChanges(a, a.replace('| proof |', '| owner |')), ['How each scenario is shown']);
+  assert.deepEqual(protectedChanges(a, a.replace('plan verification', 'plan deep')), ['Review']);
+  assert.deepEqual(protectedChanges(a, a.replace('Why: small', 'Why: it is small')), ['Why']);
   assert.deepEqual(protectedChanges(a, a.replace('run it', 'run it twice')), []);
   assert.deepEqual(protectedChanges(a, a.replace('## Not included', '## Decisions\n\n### D\n- **Choice:** c\n\n## Not included')), []);
 });
@@ -638,12 +654,12 @@ test('intentShown numbers the items and names what each depends on; a new capabi
 });
 test('planShown and meaningOf: what the owner is put, and the span the approval covers', () => {
   const p = parsePlan(PLAN), shown = planShown(p);
-  assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Independent review'));
-  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: in the planner's own context, because a sample plan, reviewed in the test's own context\n"));
+  assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Review:'));
+  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: the plan by a fresh reviewer, who challenges its main risks and assumptions; the result checked here against its tests. Why: a sample plan, reviewed in the test's own context\n"));
   assert.ok(shown.endsWith("### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built."));
   assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
   const m = meaningOf(PLAN);
-  assert.ok(m.startsWith('Items: item-a, item-b\nIndependent review:') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));
+  assert.ok(m.startsWith('Items: item-a, item-b\nReview: plan focused') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));
   assert.equal(meaningOf('no items here'), null);
   assert.ok(planPart(PLAN, 'Tasks').startsWith('## Tasks') && planPart(PLAN, 'Nope') === null);
 });

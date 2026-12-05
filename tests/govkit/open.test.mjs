@@ -65,8 +65,8 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
-  assert.match(p, /^# Plan: p1\n\nItems: alpha\nIndependent review: <[^\n]*\n\n## Executive summary\n/);
-  assert.ok(p.includes('|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |\n\n## Not included'), 'one row for each scenario of the items, the last cell left to fill');
+  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: plan <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
+  assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'), 'one row for each scenario of the items, the last cell left to fill');
   assert.ok(!p.includes('<scenario name>'));
   assert.match(p, /\n## Tasks\n/);
   assert.ok(!existsSync(dir), 'the intent drafts folder is gone');
@@ -170,7 +170,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): the plan's items are beta; the change was opened for alpha\. A plan keeps the items it was opened for\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p2'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): the plan's title names "p2", not p1\./.test(e.message));
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('| alpha | Notes can be searched | A word finds a note | a test finds milk |\n', ''));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('| alpha | Notes can be searched | A word finds a note | a test finds milk | proof |\n', ''));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): How each scenario is shown: alpha · Notes can be searched · scenario 1 "A word finds a note" has no row/.test(e.message));
   rmSync(join(wt, 'plans/p1/plan.md'));
   refused('no-plan-file', () => takePlan(wt), 'retry-safe');
@@ -187,7 +187,7 @@ test('plan written refuses a stale item; intent approved is refused on an open c
   begin(repo); const wt = doOpen(repo, 'old').worktree;
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved after open');
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['old']).replace('| old | Notes can be searched | A word finds a note | a test finds milk |', '| old | Notes survive a restart | 1 | a restart test |').replace('Realizes: Notes can be searched', 'Realizes: Notes survive a restart'));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['old']).replace('| old | Notes can be searched | A word finds a note | a test finds milk | proof |', '| old | Notes survive a restart | 1 | a restart test | proof |').replace('Realizes: Notes can be searched', 'Realizes: Notes survive a restart'));
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^item-stale \(owner-action\): the item old is stale: notes R1 changed since its base/.test(e.message));
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), e => e instanceof Refusal && /^not-at-intent \(retry-safe\)/.test(e.message));
@@ -380,7 +380,7 @@ test('plan written: a task of more than eight steps is a note in the output, not
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}).output, /^commit: /);
   const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
   assert.equal(e.header.find(x => x.key === 'summary').value, 'A sample.');
-  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: in the planner\'s own context, because a fixture plan') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
+  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: the plan checked here, by the planner, against what it says; the result checked here against its tests. Why: a fixture plan') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
 }));
 
 test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {

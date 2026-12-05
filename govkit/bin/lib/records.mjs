@@ -70,8 +70,8 @@ export function entryDef(kitRoot, record, kind) {
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
-// Keys a template names that an entry may leave empty: a note, and the re-check line of a first approval.
-const OPTIONAL = ['note', 're-check'];
+// Keys a template names that an entry may leave empty: a note, the re-check line of a first approval, and the depth of a review written before reviews had one.
+const OPTIONAL = ['note', 're-check', 'depth'];
 // The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];

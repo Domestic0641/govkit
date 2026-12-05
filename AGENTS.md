@@ -154,6 +154,10 @@ Loaded in every session, inside an action or not.
 
 ## 5. Speaking with the owner
 
+- Talk to the owner in plain everyday words. Say what changes for them in
+  practice and what could go wrong. Keep the kit's vocabulary, file names,
+  test names and codes out of it, unless the owner asks or it is the thing
+  to check.
 - Use descriptive words and names. Everything has a code or a number (a
   finding, an item, a requirement, a capability, a change): say what it is
   in plain words first, and put the code in brackets after it. Never a bare

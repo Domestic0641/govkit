@@ -75,13 +75,35 @@ const deliveredLines = d => [...(deliveredText(d?.changes ?? []).map(l => `requi
 const REQ_FILE = /^capabilities\/[^/]+\.md$/;
 const editsRequirements = (repo, base, tip) => (git(repo, ['diff', '--name-only', `${base}...${tip}`], {soft: true}) ?? '').split('\n').filter(p => REQ_FILE.test(p));
 
+// ---- who confirms each scenario (the plan's Confirmed by column)
+// [{key, by, text}] for each scenario of the plan's items: `key` is "<item> · <requirement> · <scenario name>" (`also`: with the number, as start completion prints it), `by` the row's Confirmed by ('' for a plan from before the column).
+const confirmRows = (items, plan) => scenariosOf(Object.fromEntries(Object.entries(items).map(([id, it]) => [id, it.parsed])), plan.items).map(s => {
+  const row = shownFor(plan.shown.rows, s);
+  return {key: `${s.item} · ${s.requirement} · ${s.name}`, also: `${s.item} · ${s.requirement} · ${s.scenario} (${s.name})`, by: row?.confirmedBy ?? '', text: row?.text ?? 'no row in the plan'};
+});
+// The check's lines: the rows by who confirms them, and how the completion entry's Scenarios should read.
+const confirmLines = rows => {
+  const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${r.text}`), L = [];
+  if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line says what the owner observed, in their words, or "accepted without observing: <their words>"):', ...list(by('owner')));
+  if (by('proof').length) L.push('Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):', ...list(by('proof')));
+  if (rows.some(r => !['owner', 'proof'].includes(r.by))) L.push('Rows the plan does not mark:', ...list(rows.filter(r => !['owner', 'proof'].includes(r.by))));
+  return L.length ? L : ['no scenarios'];
+};
+// The `owner` rows whose line in a completion entry's Scenarios section reads "agent reported", and how many `owner` rows there are.
+export function unobserved(rows, entryBody) {
+  const section = /^## Scenarios\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(entryBody ?? '')?.[1] ?? '', norm = s => String(s).replace(/\s+/g, ' ').trim().toLowerCase();
+  const lines = section.split('\n').filter(l => /^- /.test(l)).map(l => norm(l.slice(2)));
+  const owner = rows.filter(r => r.by === 'owner');
+  return {owner: owner.length, agent: owner.filter(r => lines.some(l => (l.startsWith(`${norm(r.key)}:`) || l.startsWith(`${norm(r.also)}:`)) && /agent reported/.test(l)))};
+}
+
 // ---- what start completion shows (docs/completion.md)
 export function completionBlocks(ctx, t) {
   const {repo} = ctx, L = [], text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), ref = defaultOrHead(repo);
   const got = planItems(repo, plan.items, ref);
   L.push('## Scenarios', '');
   const scen = scenariosOf(Object.fromEntries(Object.entries(got.items).map(([id, it]) => [id, it.parsed])), plan.items);
-  for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}): ${c.text}`, `  - What the owner will see: ${shownFor(plan.shown.rows, c)?.text ?? 'no row in the plan'}`);
+  for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}): ${c.text}`, `  - What the owner will see: ${shownFor(plan.shown.rows, c)?.text ?? 'no row in the plan'}`, `  - Confirmed by: ${shownFor(plan.shown.rows, c)?.confirmedBy || 'not marked'}`);
   if (!scen.length) L.push('none');
   let entries = [];
   try { entries = parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries; } catch { /* none yet */ }
@@ -174,6 +196,9 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
+    const rows = confirmRows(got.items, plan), done = mine.find(x => x.d.entry === 'completion'), seen = done ? unobserved(rows, parseLedger(done.raw).entries[0].body) : {owner: 0, agent: []};
+    if (seen.owner && seen.agent.length === seen.owner)
+      throw refuse('owner-rows-unobserved', 'retry-safe', `every scenario the plan marks "owner" reads "agent reported" in the completion entry's Scenarios section; the owner is to look at them. Write what the owner observed (their words), or "accepted without observing: <their words>", for each: ${seen.agent.map(r => r.key).join('; ')}.`, 'Nothing was changed.');
     const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
     const dropped = reviewed ? itemsDropped(repo, reviewed, plan.items, got.blobs) : [];
     if (dropped.length) throw droppedRefusal(dropped, 'Take the route blocked: planning settles it with the owner.', 'Nothing was changed.');
@@ -221,7 +246,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   if (report) {
     const note = offered.length ? [`offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
-    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered), ...note], [`would commit on ${def}: the merge of ${branch}`]);
+    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');
