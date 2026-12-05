@@ -14,6 +14,11 @@ low-risk edit, and a re-review of corrections, is done or reviewed in the
 planner's own context. A plan with over half its meaning replaced is new:
 its review is a first review.
 
+After a revised meaning, the planner writes on the approval entry's
+`re-check` line either `in context:` and why the revision is a small,
+bounded, low-risk edit, or `fresh reviewer`. Only the first lets the re-review
+be made in context.
+
 A **small, bounded, low-risk edit** is work small enough to do and check in
 one pass, confined to named lines or files, whose mistake would be easy to
 see and undo and would reach no data, money, security or outside people.

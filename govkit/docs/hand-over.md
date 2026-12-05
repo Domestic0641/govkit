@@ -65,21 +65,36 @@ in its own action.
   the plan's items touch, each item's file, those capabilities'
   requirements at the default branch, the research the plan cites, the
   plan, and for a delivery review the evidence, the range of commits and
-  its diff stat. Nothing else from the calling context.
+  its diff stat. The result section is last. A tasks packet also prints the
+  `- [note]` lines of the plan's plan reviews, and, when handed after a
+  delivery review with findings, that entry's number and its `open` and
+  `note` lines and its `corrected` lines that touch the delivery. Nothing else from the calling
+  context.
 - **A re-review** is a review of a kind the plan's ledger already holds
   (a committed review with route `findings` or `passed`). Its packet says so
-  first, and gives the earlier finding lines with their settlements, the
-  diff since the commit the latest such review read (for a delivery review,
-  without `plans/<name>/`, with the evidence added since and the changed
-  files), whether the Meaning is unchanged since its approval, and the other
-  inputs and the standards by path or name only. The research rule is named,
-  not carried. The result skeleton lets a section the corrections do not touch
-  read `unchanged since entry <n>`. When the diff touches the Meaning, the
-  packet is the full first-review packet with the diff added.
-- **The launch prompt** gives the packet's line count and, for a packet over
-  700 lines or 40,000 characters, the parts of at most 600 lines to read in
-  order. The research rule is carried whole for research and for a first plan
-  review; every other packet names it with `govkit rule research`.
+  first, and gives the finding lines, with their settlements, of the newest
+  such review only (the entry numbers of the earlier ones are named, their
+  findings having been settled before it), the diff since the commit that
+  review read (for a delivery review, without `plans/<name>/`, with the
+  evidence added since and the changed files), what the Meaning is, and the
+  other inputs and the standards by path or name only. The research rule is
+  named, not carried. The result section lets a part the corrections do not
+  touch read `unchanged since entry <n>`. The Meaning is one of three things:
+  unchanged since its approval; changed since the earlier review (the packet
+  says so first, gives the Meaning's diff, and has it reviewed where it
+  changed and where the tasks depend on it); or, after `plan written
+  --unchanged`, "changed in wording only, as the planner says: <why>", with
+  the diff against the last owner-approved Meaning, for the reviewer to judge
+  that reason. When more than half of the Meaning's lines changed since the
+  earlier review, the packet is a first review again, says so, and is the
+  full packet.
+- **The launch prompt** gives the packet's line count. A packet over 36,000
+  characters is also written as part files `packet.1.md`, `packet.2.md`, …
+  beside it, each at most 36,000 characters, cut at a heading or a blank
+  line, and the prompt names them to read in order, each whole (the host's
+  reading tool stops at 50 KB). The part files are removed when the hand is taken or has failed. The research rule is carried whole for
+  research and for a first plan review; every other packet names it with
+  `govkit rule research`.
 - **The worker** runs in the plan's workspace, named
   `worker · <unit> · <plan>`, on the
   model its role has in `config/model-roles.yaml`. A model the host does
@@ -91,7 +106,9 @@ in its own action.
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
 - `govkit hand wait <id>` waits and reports `running`, `returned` or `failed`
-  (the session ended with no valid result). On `returned` it puts the entry
+  (the session ended with no valid result). A returned worker's cost is
+  printed when the launcher reports one; a cost of 0 is "not reported by the
+  launcher". On `returned` it puts the entry
   into the calling action's drafts, once: in the worktree once the change
   is open (also for research handed at the intent stage), otherwise in the
   primary checkout.

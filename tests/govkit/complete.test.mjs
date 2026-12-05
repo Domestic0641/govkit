@@ -64,7 +64,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.match(out, /\nnot pushed: the policy is manual\n/);
   assert.match(out, /\ncheck: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
   assert.match(out, /## Now ready\n\n- beta: outcome of beta — ready · touches notes · depends on alpha\n/);
-  assert.match(out, /\ncost so far: not recorded · budget: one hour\nnext: integrated for plan p1\n$/);
+  assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n$/);
   // Delivery is derived: alpha is delivered, beta is ready.
   assert.equal(itemsView(ctx(repo)).output, '- beta: outcome of beta — ready · touches notes · depends on alpha\n');
   assert.match(itemsView(ctx(repo), {all: true}).output, /\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n$/);
@@ -250,7 +250,7 @@ test('start completion prints the scenarios, evidence, reviews, requirement chan
   assert.match(out, /## Reviews\n\n- plan-review: route passed · reviewer same context · test · PLAN-REVIEW-MARK\n- delivery-review: route passed · reviewer same context · test · DELIVERY-REVIEW-MARK\n/);
   assert.match(out, /## Requirement changes\n\n### notes\n\n- added R2 · Notes can be searched\n\nItems delivered by a yes: alpha\n\n## Follow-ups this change raised\n\nnone\n/);
   assert.match(out, /## What a yes sets going\n\n- merge change\/p1 into main, with the requirement changes above and the completion entry\n- check: no check declared\n- publication: policy manual: nothing is pushed \(no remote origin\)\n- cleanup: the worktree .*p1, the branch change\/p1\n/);
-  assert.match(out, /## Cost\n\ncost so far: not recorded · budget: one hour\n/);
+  assert.match(out, /## Cost\n\ncost so far: not recorded\n/);
   assert.doesNotMatch(out, /will refuse/);
 }));
 

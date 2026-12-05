@@ -13,6 +13,7 @@ An entry is added and never edited.
 owner's words there from the route>
 concerns: <the capabilities and items this approval covers, by name and id>
 checked: <time of the check> (written by the command)
+recorded: <time the route recorded the entry> (written by the command)
 
 ## Approved
 Each purpose and each item approved, by name or id, new or changed. The text

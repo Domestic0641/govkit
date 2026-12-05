@@ -30,7 +30,7 @@ export const edit = (file, from, to) => writeFileSync(file, read(file).replace(f
 
 // Fills a ledger draft so that validateEntry passes: every empty header value, every section. `authority` stays empty unless given.
 export function fill(file, {extra = {}, open = false} = {}) {
-  const out = [], defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
+  const out = [], defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', 're-check': 'in context: a small edit made in the test', reviewer: 'same context · test', concerns: 'none'};
   let header = true, first = true;
   for (const line of read(file).split('\n')) {
     if (header) {
@@ -147,7 +147,6 @@ Items: ${items.join(', ')}
 - **Measured by:**
 ${items.map(id => `  - ${id} · Notes can be searched · 1: a test finds milk`).join('\n')}
 - **Independent review:** no: a fixture plan, reviewed in the test's own context
-- **Budget:** one hour
 - **Leaves out:** sync.
 - **Research relied on:** none needed, because nothing is unknown.
 
@@ -164,6 +163,7 @@ ${items.map(id => `  - ${id} · Notes can be searched · 1: a test finds milk`).
 ### 1. Add search
 
 - **Realizes:** Notes can be searched
+- **Read:** \`README.md\`
 - **Do:** add the find command
 - **Proof:** the tests pass
 - **Where:** here

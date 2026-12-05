@@ -48,7 +48,7 @@ test('a new entry reports what is unfilled; a filled one reports nothing', () =>
   assert.ok(!msgs.some(m => m.includes('"entry"')), 'a draft number is allowed');
   for (const h of entryDef(kit, 'research', 'question').sections) assert.ok(msgs.some(m => m.includes(h)), h);
   assert.deepEqual(validateEntry(kit, parsed(filled('research', 'question', {status: 'open', concerns: 'notes'}))), []);
-  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p', checked: '2026-12-05T00:00:00.000Z'}))), []);
+  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p', checked: '2026-12-05T00:00:00.000Z', recorded: '2026-12-05T00:00:01.000Z'}))), []);
   assert.deepEqual(REQUIRED.filter(k => !HEADER_KEYS.includes(k)), []);
   assert.ok(!HEADER_KEYS.includes('capability') && !REQUIRED.includes('capability'), 'the header has no capability line');
 });
@@ -136,4 +136,18 @@ test('appendEntry accepts exactly one entry with no title', () => {
   assert.throws(() => appendEntry('', '# Title\n\n---\n\n' + e));
   assert.throws(() => appendEntry('', e + '\n---\n\n' + e));
   assert.throws(() => appendEntry('', 'entry: 1\nnot a header\n'));
+});
+
+test('a re-check in the planner\'s context may be the short entry; an independent review keeps the full template', () => {
+  const short = (reviewer, kind = 'plan-review') => {
+    const full = filled('plan-ledger', kind, {plan: 'p', reviewer, 'meaning-unchanged': 'yes'});
+    return full.slice(0, full.indexOf('\n\n')) + '\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
+  };
+  for (const kind of ['plan-review', 'delivery-review']) {
+    assert.deepEqual(validateEntry(kit, parsed(short('same context · test', kind))), [], kind);
+    assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /the body's sections are/.test(m)), kind);
+  }
+  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'same context · test', 'meaning-unchanged': 'yes'}))), [], 'the full form is still accepted');
+  const approval = filled('plan-ledger', 'approval', {plan: 'p', approved: 'meaning', checked: 'c', recorded: 'r'});
+  assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');
 });

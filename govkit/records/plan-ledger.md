@@ -12,23 +12,25 @@ status in square brackets on a finding line.
 ```
 <header, as `header.md`; leave `authority` empty: the command
 writes the owner's words there from the route>
-approved: <meaning | revised meaning>
+approved: <meaning | revised meaning> (written by the command)
+re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">
 checked: <time of the check> (written by the command)
+recorded: <time the route recorded the entry> (written by the command)
 
 ## Approved
 The Meaning part of the plan at this commit, for the items it names. The
-text is not repeated here.
+text is not repeated here. The command fills it.
 
 ## Shown to the owner
 The summary the owner was shown, word for word, including what was left out.
 
 ## What changed
 For a revised meaning: what changed since the last approval, and the finding
-that caused it. Otherwise "first approval".
+that caused it. The command writes "first approval" for a first one.
 
 ## Follow-ups read
 Each open follow-up that bears on these items: taken up, left or not
-applicable. Or "none open".
+applicable. Or "none open". The command fills it.
 ```
 
 ## Entry kind: plan-review
@@ -41,7 +43,9 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 
 ## Read together
 Purposes, wanted items, research, Meaning, Tasks: for each, one thing in it
-that the review relied on.
+that the review relied on. A re-check in the planner's context (`reviewer:
+same context`) is a short entry instead, with only the sections "What was
+corrected", "Checked against" and "Findings".
 
 ## Research sufficient
 Is there enough research and evidence to support the approved meaning? For
@@ -88,7 +92,9 @@ Is a "no" on the plan's Independent review line right: is the change a
 small, bounded, low-risk edit?
 
 ## Findings
-Lines in the form the findings rule gives, or "none".
+Lines in the form the findings rule gives, or "none". A line that does not
+touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
+Notes alone allow the route `passed`.
 ```
 
 ## Entry kind: evidence
@@ -128,7 +134,9 @@ reviewer: <same context | independent> · <model>
 
 ## Tasks delivered
 For each task: does the delivery match the task, and does its proof, as run
-in "Proofs run", show what the task claims?
+in "Proofs run", show what the task claims? A re-check in the planner's
+context (`reviewer: same context`) is a short entry instead, with only the
+sections "What was corrected", "Checked against" and "Findings".
 
 ## Proofs run
 For each task: the proof's command, run once under `timeout 120`, its exit
@@ -151,7 +159,9 @@ that shows it, or what is missing. Are the requirements, once changed as the
 items say, true of what was built?
 
 ## Findings
-Lines in the form the findings rule gives, or "none".
+Lines in the form the findings rule gives, or "none". A line that does not
+touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
+Notes alone allow the route `passed`.
 ```
 
 ## Entry kind: completion

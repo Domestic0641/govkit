@@ -20,8 +20,9 @@ planner
    the project's own rules for this action. On re-entry also the plan as it
    stands and the open findings in its ledger. Read the research entries
    the summaries show to be relevant.
-2. judge `settle-findings` · On re-entry: settle each open finding, as the
-   findings rule says. A finding that touches a purpose, a wanted item or
+2. judge `settle-findings` · On re-entry: list the findings (`govkit finding
+   list <name>`) and settle each open one, as the findings rule says, with
+   `govkit finding settle`; do not edit the ledger by hand. A finding that touches a purpose, a wanted item or
    the meaning sends the work back through the stop that approved it.
    - Ref: rules `findings`
 3. judge `understand` · Runs only when the request is unclear: ask only
@@ -29,7 +30,8 @@ planner
    goes straight on to `plan-research`. With no request, the work starts at
    `develop-meaning` for items that exist.
 4. judge `plan-research` · Write the questions that the intent and the
-   meaning depend on. The first is always: which repository surfaces
+   meaning depend on, and hand them after the owner has said what is wanted
+   (the request, or their answer to the first ask), not before. The first is always: which repository surfaces
    relate to this work? A question a report already answers for the
    present commit is cited, not asked again.
    - Ref: rules `research`
@@ -85,8 +87,9 @@ planner
      unchanged, and ask; show the full text only when the owner asks. "What
      comes next" holds the recommendation, and the route taken records the
      owner's choice. When the intent is one small item, the change is opened and the Meaning
-     written and checked before this stop, which then holds two asks, the
-     intent and the meaning, each answered with its own yes.
+     written and checked before this stop. The intent and the meaning are
+     then put as one decision in one ask, and the owner's one answer is
+     passed to both routes.
 12. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, open the change (`govkit open`): it creates
    the change's branch and worktree and the plan from its template, and
@@ -101,7 +104,10 @@ planner
    owner" section holds in full the plain summary of the Meaning the next
    step gives: what will be built and what each item adds, with its
    capability highlighted; what it does in practice; what was left out;
-   what a yes sets going. Say why each part that remains is needed. Then
+   what a yes sets going. Say why each part that remains is needed. Write
+   only that section; for a revised meaning also "What changed" and the
+   `re-check` line (`in context: <why the revision is a small, bounded,
+   low-risk edit>` or `fresh reviewer`). The command fills the rest. Then
    run `govkit route planning <plan name> "plan written" --check`, which
    stores the fingerprint of what the owner will be shown.
    - Mutates: the plan-ledger approval entry
@@ -113,7 +119,9 @@ planner
      unchanged, and ask; show the full text only when the owner asks.
 15. act `write-tasks` · Write the plan's Tests and Documentation sections,
    then the tasks that deliver the meaning, as the template asks. Read the
-   code each task changes, at the current commit, before writing it; hand
+   code each task changes, at the current commit, before writing it; search
+   the tests, cards and rules for what the task reverses, and name what you
+   find on the Read line; hand
    to a research worker (`govkit hand --unit research`) any task whose
    feasibility is unclear. Draft each document's wording in full. Add no
    decision about the meaning and omit none.

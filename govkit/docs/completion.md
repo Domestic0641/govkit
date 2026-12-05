@@ -88,7 +88,8 @@ session and of each worker it handed to, as Paseo reports them (a running
 total for each session; the commit records the difference). Cost is
 worked out when it is shown, from `config/prices.yaml` (dollars per million
 tokens, with its source and date). `govkit status` and completion's inputs
-show the cost of a plan beside its Budget.
+show the cost of a plan so far. A plan has no budget; the cost is for
+measuring afterwards.
 
 It is an estimate at list prices, not what a subscription costs. Paseo
 reports cached tokens as one figure, so cache writes are priced as reads.

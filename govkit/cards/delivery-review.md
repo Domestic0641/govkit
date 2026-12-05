@@ -66,6 +66,7 @@ by independent-review
     - `criteria-shown`
 
 **Notes:**
+A re-check in the planner's context is written as the short entry the template shows. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
 When the independent-review rule says so, the review steps run
 in a worker that gets the inputs of `read-delivery` and nothing from the
 planner or the executor.

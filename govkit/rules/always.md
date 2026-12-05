@@ -58,9 +58,13 @@ Loaded in every session, inside an action or not.
   finding, an item, a requirement, a capability, a change): say what it is
   in plain words first, and put the code in brackets after it. Never a bare
   code.
+- Text for the owner is short paragraphs or bullets, the practical point
+  first, so that it can be read quickly.
 - Every ask gives the options, recommends one and ends "Say yes to <the
-  recommended option>". One decision per yes. At completion one yes
-  accepts, merges and keeps every offered follow-up.
+  recommended option>". One decision per yes. One stop holds one ask. At
+  completion one yes accepts, merges and keeps every offered follow-up.
+- When the owner answers with a choice among the options just offered ("A",
+  "I choose A") and no question, act on it. Do not ask for a yes again.
 - When the owner asks a question and gives a direction in the same turn,
   stop. Answer the question first, then ask whether to go on with the
   direction. Do not act first and answer afterwards.

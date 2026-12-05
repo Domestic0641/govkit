@@ -25,7 +25,7 @@ by independent-review
    changed the meaning is a finding that touches the meaning.
    - Ref: rules `findings`
    - Produces: `plan-ledger` › plan-review
-   - Blocked if: an input is missing, or the Meaning has changed since its approval, unless its `meaning-unchanged` line says it was written with `--unchanged`; then judge the reason
+   - Blocked if: an input is missing, or the Meaning has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason
 2. review `research-sufficient` · There is enough research and evidence,
    inside the repository and outside it, to support the approved meaning:
    every decision and claim in it rests on a report, and no question that
@@ -82,6 +82,7 @@ by independent-review
     - `independence-right`
 
 **Notes:**
+A re-check in the planner's context is written as the short entry the template shows. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
 The template holds the questions each review step answers. When the owner
 asks for an independent review of a purpose or of wanted items, before any
 plan exists, the research and soundness steps run on that text and the

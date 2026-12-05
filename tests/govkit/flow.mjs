@@ -35,7 +35,7 @@ export function planFor(name, items, measured, {independent = 'no: a fixture pla
     .replace(/- \*\*Measured by:\*\*\n(  - .*\n)+/, `- **Measured by:**\n${measured.map(([id, req, n = 1]) => `  - ${id} · ${req} · ${n}: a test shows it`).join('\n')}\n`)
     .replace(/- \*\*Independent review:\*\* .*/, `- **Independent review:** ${independent}`)
     .replace('- **Research relied on:** none needed, because nothing is unknown.', `- **Research relied on:** ${research}`)
-    .replace('- **Realizes:** Notes can be searched', '- **Realizes:** Shown to the owner');
+    .replace('- **Realizes:** Notes can be searched', `- **Realizes:** ${[...new Set(measured.map(m => m[1]))].join(', ')}`);
 }
 
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.

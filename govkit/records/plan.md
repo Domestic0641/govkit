@@ -22,8 +22,6 @@ items: the requirements they add, change or remove. The meaning says how.
   - `<item id> · <requirement name> · <scenario number>: <what the owner
     will see>`>
 - **Independent review:** <yes | no: why the change is a small, bounded, low-risk edit>
-- **Budget:** <the cost this change is expected to take. Work stops for the
-  owner at 1.5 times it>
 - **Leaves out:** <what this change will not do; each boundary with
   another item or an open plan>
 - **Research relied on:** <the research entries this meaning rests on, as
@@ -59,6 +57,9 @@ code.
 ### <n>. <task>
 
 - **Realizes:** <the line of the meaning>
+- **Read:** <the files read to write the task, each in backticks: the code, the
+  tests and the texts it changes, and any test, card or rule that today says
+  the opposite>
 - **Do:** <what to change, where>
 - **Proof:** <the check or observation, and its expected result>
 - **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>

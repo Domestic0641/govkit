@@ -8,6 +8,7 @@ import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs
 import {sha1} from '../../govkit/bin/lib/target.mjs';
 import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
+import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
 import {git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE} from './fixtures.mjs';
@@ -86,7 +87,7 @@ test('open two items, one of them a draft only; plan written commits the intent 
   assert.ok(existsSync(join(nd, 'item.beta.md')));
   assert.match(read(join(wt, 'plans/p1/plan.md')), /^Items: alpha, beta$/m);
   // the plan for both: beta's scenario is its own requirement
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['alpha', 'beta']).replace('  - beta · Notes can be searched · 1', '  - beta · Notes have tags · 1'));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['alpha', 'beta']).replace('  - beta · Notes can be searched · 1', '  - beta · Notes have tags · 1').replace('Realizes:** Notes can be searched', 'Realizes:** Notes can be searched; Notes have tags'));
   fill(join(nd, 'plan-ledger.approval.md'));
   refused('record-missing', () => takePlan(wt), 'retry-safe');   // beta is drafted, so the governance approval is required
   fill(join(nd, 'governance-ledger.approval.md'));
@@ -183,7 +184,7 @@ test('plan written refuses a stale item; intent approved is refused on an open c
   begin(repo); const wt = doOpen(repo, 'old').worktree;
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved after open');
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['old']).replace('  - old · Notes can be searched · 1: a test finds milk', '  - old · Notes survive a restart · 1: a restart test').replace('Realizes:** Notes can be searched', 'Realizes:** Decisions'));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['old']).replace('  - old · Notes can be searched · 1: a test finds milk', '  - old · Notes survive a restart · 1: a restart test').replace('Realizes:** Notes can be searched', 'Realizes:** Notes survive a restart'));
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^item-stale \(owner-action\): the item old is stale: notes R1 changed since its base/.test(e.message));
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), e => e instanceof Refusal && /^not-at-intent \(retry-safe\)/.test(e.message));
@@ -224,12 +225,13 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\nentry: 1\nkind: item\n/);
   assert.match(o, /## Open findings\n\n- entry 2: - \[open\] a finding\n/);
   assert.match(o, /govkit route planning p1 "plan written" --check\n$/);
+  settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'accepted', touches: 'meaning', why: 'the Meaning is revised'});
   assert.deepEqual(JSON.parse(read(join(draftsIn(wt), '.start.json'))).items, ['alpha']);
   assert.ok(existsSync(join(draftsIn(wt), 'plan-ledger.approval.md')));
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('one hour', 'two hours').replace('Items: alpha', 'Items: alpha, other'));
-  fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('plain grep', 'a slower grep').replace('Items: alpha', 'Items: alpha, other'));
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning', 're-check': 'in context: the revision is one small edit'}});
   refused('plan-invalid', () => takePlan(wt), 'retry-safe');
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('one hour', 'two hours'));
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('plain grep', 'a slower grep'));
   takePlan(wt, 'the revision, yes');
   assert.equal(count(read(join(wt, 'plans/p1/ledger.md')), /^kind: approval$/gm), 2);
 }));
@@ -244,6 +246,7 @@ test('plan written after findings on the tasks needs no owner, no check and no a
   findings();
   assert.match(start(ctx(wt), {action: 'planning', name: 'p1'}).output, /\nThe Meaning is unchanged since its approval \([0-9a-f]+\)\. To send corrected tasks back, no owner is needed: govkit route planning p1 "plan written"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route planning p1 "plan written" --check\n$/);
   writeFileSync(p, read(p).replace('add the find command', 'add the find command, with a flag'));
+  settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'the tasks were corrected'});
   const r = route(ctx(wt), args);
   assert.match(r.output, /\nthe Meaning is unchanged since its approval \([0-9a-f]+\): no approval is needed to send the corrected tasks back\nnext: plan-review for plan p1\n/);
   assert.equal(count(ledger(), /^kind: approval$/gm), 1, 'nothing was recorded as approved');
@@ -255,7 +258,8 @@ test('plan written after findings on the tasks needs no owner, no check and no a
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
   refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
-  writeFileSync(p, read(p).replace('one hour', 'two hours'));
+  writeFileSync(p, read(p).replace('plain grep', 'a slower grep'));
+  settle(ctx(wt), {name: 'p1', ref: '3.1', status: 'corrected', touches: 'meaning', why: 'the Meaning is revised'});
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   assert.doesNotMatch(route(ctx(wt), {...args, check: true}).output, /unchanged since its approval/);
   refused('needs-owner', () => route(ctx(wt), args), 'owner-action');
@@ -279,7 +283,7 @@ test('the other actions: their inputs name the plan\'s items and the requirement
   assert.match(e, /The Tasks part as it stands[^\n]*\n\n`+markdown\n## Tasks\n\n### Tests\n/);
   assert.ok(e.includes('### 1. Add search') && !e.includes('- **Decisions:**'));
   const p = join(wt, 'plans/p1/plan.md');
-  writeFileSync(p, read(p).replace('one hour', 'two hours'));
+  writeFileSync(p, read(p).replace('plain grep', 'a slower grep'));
   assert.throws(() => route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}), e => e instanceof Refusal && /^plan-moved \(stop\): the plan changed after its review passed \([0-9a-f]+\)\. Put it back: git checkout/.test(e.message));
 }));
 
@@ -295,7 +299,7 @@ test('the command writes meaning-unchanged: yes after a Tasks edit, no after a M
   assert.deepEqual(review(), ['yes']);
   writeFileSync(p, read(p).replace('add the find command', 'add the find command again')); git(wt, 'commit', '-q', '-am', 'tasks edit');
   assert.deepEqual(review(), ['yes', 'yes']);
-  writeFileSync(p, read(p).replace('one hour', 'two hours')); git(wt, 'commit', '-q', '-am', 'meaning edit');
+  writeFileSync(p, read(p).replace('plain grep', 'a slower grep')); git(wt, 'commit', '-q', '-am', 'meaning edit');
   assert.deepEqual(review(), ['yes', 'yes', 'no']);
 }));
 
@@ -362,4 +366,18 @@ test('item-taken: plan written for an item another open plan holds (two opens th
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^item-taken \(stop\): the item alpha is already planned by the open plan p9; one item has one plan\. Nothing was committed\.$/.test(e.message));
   assert.equal(git(repo, 'rev-parse', 'change/p1').trim(), tip);
   git(repo, 'worktree', 'remove', '--force', other);
+}));
+
+test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  begin(repo); const wt = doOpen(repo).worktree, d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  fill(join(d, 'plan-ledger.approval.md'));
+  const bad = PLAN('p1').replace('- **Realizes:** Notes can be searched\n- **Read:** `README.md`\n', '- **Realizes:** Decisions\n').replace('add the find command', 'edit `govkit/nope.mjs` and `new: govkit/fresh.mjs` as entry 7 says, and run `node --test`');
+  writeFileSync(join(wt, 'plans/p1/plan.md'), bad);
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.startsWith('plan-invalid (retry-safe): ') && e.message.split('\n').length === 4
+    && e.message.includes('Realizes line names the requirement "Notes can be searched" (item alpha)') && e.message.includes('Read is empty')
+    && e.message.includes('Do names govkit/nope.mjs, which is not in the repository at HEAD') && !e.message.includes('govkit/fresh.mjs') && e.message.includes('cites entry 7'), 'one line each, all at once');
+  // the same plan with its repairs is taken (the approval entry is entry 2 once written: a citation of it holds)
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('add the find command', 'edit `README.md` and `new: govkit/fresh.mjs` as entry 1 says'));
+  assert.match(takePlan(wt, 'yes').output, /^commit: /);
 }));

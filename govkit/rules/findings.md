@@ -1,7 +1,7 @@
 # Findings
 
 Applies: pasted
-Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. After two rounds of findings the owner is asked.
+Summary: A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. After two rounds of findings since the owner last answered, the owner is asked.
 
 Shared by every action that raises or settles a finding.
 
@@ -16,8 +16,8 @@ A finding is one line in the ledger entry of the action that raised it:
 `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`
 
 Whoever settles it rewrites the bracket and adds the reason on the same
-line: `accepted`, `narrowed` (say to what), `rejected` or `corrected`. No
-second record is written.
+line: `accepted`, `narrowed` (say to what), `rejected`, `dropped` or `corrected`.
+`govkit finding settle` does it for the planner. No second record is written.
 
 ## Who settles it
 
@@ -40,10 +40,18 @@ second record is written.
 - Something that belongs to other work is not a finding. It is a follow-up
   (rule `follow-ups`).
 
-No route but `findings` is taken while a line is `open`.
+A finding that does not touch the meaning and is harmless if left to the
+executor is a note: `- [note] <the claim> · evidence: <where>`. A review
+with notes and no `open` line takes the route `passed`; no review round
+follows notes. The `findings` route is for `open` lines.
+
+No route but `findings` is taken while a line is `open`. `plan written`,
+`delivery corrected`, `delivered` and `accepted` are refused until each is
+settled (`govkit finding settle`).
 
 ## Two rounds, then the owner
 
-A plan, or a delivery, that has been sent back with findings twice is not
-sent back a third time. Stop and show the owner what keeps failing and why,
-and ask how to go on.
+A plan, or a delivery, that has been sent back with findings twice since
+the owner last answered on this change is not sent back a third time. The
+count starts again at each answer from the owner. Stop and show the owner
+what keeps failing and why, and ask how to go on.

@@ -14,7 +14,8 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
 | `govkit route <action> <name> <route>` | Checks the drafts and the route; makes the route's one commit on each branch it touches; says what is next. |
 | `govkit hand <name> --unit <unit>` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). |
-| `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `set <id> taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. |
+| `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `set <id> taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
+| `govkit finding list <plan>` and `govkit finding settle <plan> <entry>.<n> <corrected\|accepted\|dropped> --touches <meaning\|tasks\|delivery> --why "<one line>"` | `list` prints the open and note lines of the plan's ledger and its drafts, numbered `<entry>.<n>`. `settle` rewrites that one `open` line in the ledger in the worktree, in the form the findings rule gives, and prints it; the next route commits it. It refuses an unknown or an already settled line. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. |
 
 Every call names one plan (`<name>`); there is no capability target. Before
@@ -109,7 +110,7 @@ what to fix, and nothing is committed.
    collected when its draft was touched.
 3. Each draft entry is complete (`validateEntry`): every heading filled, no
    placeholder left, every required key set.
-4. No finding line is `open`, unless the route is `findings` or `blocked`.
+4. No finding line is `open`, unless the route is `findings` or `blocked`. A `[note]` line does not count. `plan written`, `delivery corrected`, `delivered` and `accepted` are also refused (`open-findings`) while the plan's ledger in the worktree, or the draft, holds an `open` line: `govkit finding settle` settles it first.
 5. When the route is decided by a step that stops for the owner, the
    owner's words are passed (`--owner "<words>"`) and are written into the
    entry's `authority` line.
@@ -121,7 +122,15 @@ what to fix, and nothing is committed.
    still written after the answer and is not compared, and the check lists
    any offered follow-up instead of refusing. The check prints the approval's
    "Shown to the owner" section as the text to put to the owner, and the
-   route writes the time of the check in the entry's `checked:` line.
+   route writes the time of the check in the entry's `checked:` line and the
+   time of its own call in `recorded:`. In a plan's approval entry the agent
+   writes only the summary, and for a revised meaning "What changed" and the
+   `re-check:` line; the route writes `approved:` (`meaning` or `revised meaning`),
+   "Approved", "Follow-ups read" and, for a first approval, "What changed". A
+   revised meaning with no `re-check:` line, or one that is neither `in context: <why>`
+   nor `fresh reviewer`, is refused. The check prints the line under the summary. When
+   the Meaning passes but the tasks are not yet written, the check prints the
+   summary too.
    Otherwise the route is refused (`no-check`, `changed-since-check`) and
    the changed text is shown to the owner again. This ties what is recorded as approved to
    what was checked before the owner was asked; it cannot prove what the
@@ -142,6 +151,10 @@ what to fix, and nothing is committed.
    the commit's `Govkit-Meaning-Unchanged` trailer, and the next plan
    review's `meaning-unchanged` line quotes it; that review judges it, and a
    correction that did change the meaning is a finding for the owner.
+   It is refused (`unchanged-refused`, naming the line) when the `Items:` line or
+   the Meaning's "Shown to the owner", "Measured by", "Leaves out" or "Independent
+   review" differs from the approved Meaning. `accepted --check` prints every
+   `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
    `delivery corrected`, a planning route to execute, is taken after a
    delivery review's findings that need only the delivery corrected. It needs
@@ -208,7 +221,12 @@ are mechanical; whether the plan is right is the review's judgment.
 - Every scenario of the items' requirement blocks has a Measured-by line.
 - The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit.
 - The research it cites exists. The Tests and Documentation sections are
-  filled. Every task has its four fields and names a line of the Meaning.
+  filled. Every task has its fields (a Read line too) and names a line of the Meaning.
+- Every requirement the items add or change is named by a task's Realizes line.
+  A backticked repository path (a `/` and an extension) on a task's Do, Proof or Read
+  line exists at HEAD, unless `new:` stands before it. Every "entry N" a task cites
+  is in the plan's ledger. Every task's Read line names a file that exists. All
+  problems are listed at once. Plans already finished are not re-checked.
 
 The wanted items are checked whenever they change: ids unique, every
 dependency a real item, no cycle. Each item's body is checked on its own
@@ -221,7 +239,10 @@ refuse to start or to route when the plan differs from the reviewed one.
 The way back is the route `findings`, after which `planning` changes the
 plan and it is reviewed again. The command writes each review entry's
 `meaning-unchanged` line: whether the Meaning still reads as the owner
-approved it.
+approved it. After a revised Meaning, a plan review may be made in context only
+when the newest approval entry's `re-check:` line says `in context: …`; else it
+needs an independent one (`needs-independent`). A review in context is a short entry
+(`reviewer: same context`, with only "What was corrected", "Checked against" and "Findings").
 
 ## Completion
 

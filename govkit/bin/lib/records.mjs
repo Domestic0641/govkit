@@ -68,6 +68,10 @@ export function entryDef(kitRoot, record, kind) {
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
+// Keys a template names that an entry may leave empty: a note, and the re-check line of a first approval.
+const OPTIONAL = ['note', 're-check'];
+// The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
+export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];
 
 const line = (key, value) => value === '' || value == null ? `${key}:` : `${key}: ${value}`;
@@ -96,7 +100,7 @@ export function validateEntry(kitRoot, entry) {
   if (!def) return out;
   const allowed = new Set([...headerKeys(kitRoot), ...def.keys]);
   for (const k of new Set(keys)) if (!allowed.has(k)) out.push(`${L}: key "${k}" is neither a header key nor one of the template's keys`);
-  for (const k of def.keys) if (k !== 'note' && value(k) === '') out.push(`${L}: the template's key "${k}" is missing or empty`);
+  for (const k of def.keys) if (!OPTIONAL.includes(k) && value(k) === '') out.push(`${L}: the template's key "${k}" is missing or empty`);
   for (const h of entry.header) {
     const v = h.value.trim();
     if (def.enums[h.key] && v !== '' && !def.enums[h.key].includes(v)) out.push(`${L}: "${h.key}" is "${v}"; it must be one of ${def.enums[h.key].join(' | ')}`);
@@ -109,7 +113,9 @@ export function validateEntry(kitRoot, entry) {
   for (const l of entry.body.split('\n')) {
     if (HEADING.test(l)) { cur = l; heads.push(l); text[l] = []; } else if (cur) text[cur].push(l);
   }
-  if (JSON.stringify(heads) !== JSON.stringify(def.sections)) out.push(`${L}: the body's sections are [${heads.join(' | ')}]; they must be exactly [${def.sections.join(' | ')}], in that order`);
+  const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
+  const want = short ? SHORT_SECTIONS : def.sections;
+  if (JSON.stringify(heads) !== JSON.stringify(want)) out.push(`${L}: the body's sections are [${heads.join(' | ')}]; they must be exactly [${def.sections.join(' | ')}], in that order${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" may hold only [${SHORT_SECTIONS.join(' | ')}])` : ''}`);
   else for (const h of heads) {
     const t = text[h].join('\n').trim();
     if (t === '') out.push(`${L}: section "${h}" is empty`);

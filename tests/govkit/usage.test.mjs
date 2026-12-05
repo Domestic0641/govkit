@@ -39,8 +39,8 @@ test('costOf: two models, cached tokens at the cache-read price, a model with no
 
 test('costLine: each clause, and no usage', () => {
   const c = costOf([{model: 'a', input: 1000, output: 200, cached: 3000}, {model: 'q', input: 1, output: 0, cached: 0}], PRICES);
-  assert.equal(costLine(c, PRICES, {budget: 'one hour', today: '2027-02-15'}),
-    'cost so far: about $0.01 at list prices (1,001 tokens in, 200 out, 3,000 cached; cache-write tokens are not reported by the launcher and are not counted) · budget: one hour · no price for q · the price table is dated 2026-11-30, older than 60 days');
+  assert.equal(costLine(c, PRICES, {today: '2027-02-15'}),
+    'cost so far: about $0.01 at list prices (1,001 tokens in, 200 out, 3,000 cached; cache-write tokens are not reported by the launcher and are not counted) · no price for q · the price table is dated 2026-11-30, older than 60 days');
   assert.equal(costLine(costOf([{model: 'a', input: 1e6, output: 0, cached: 0}], PRICES), PRICES, {today: '2026-12-04'}), 'cost so far: about $2.00 at list prices (1,000,000 tokens in, 0 out, 0 cached; cache-write tokens are not reported by the launcher and are not counted)');
   assert.equal(costLine(costOf([], PRICES), PRICES, {today: '2026-12-04'}), 'cost so far: not recorded');
 });

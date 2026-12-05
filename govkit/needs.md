@@ -50,7 +50,6 @@ command starts another context).
 | L20 | input | A flag on each research entry whose sources changed since its commit | `read-context` |
 | L21 | check | A report the plan cites has the outcome `answered`, or the approval entry shows the owner saw that it has not | card Notes |
 | L22 | check | Every `change` and `remove` names a Delivered line that exists and quotes it as it reads | `records/plan.md`, Meaning |
-| L23 | input | The cost so far against the plan's Budget; a stop at 1.5 times it | `records/plan.md`, Meaning (needs the old `measure` command) |
 | L24 | git | On `withdrawn`: record the owner's words; remove the branch only on their release | card Notes |
 | L5 | input | On re-entry: the plan as it stands and the `open` findings in its ledger | `read-context` |
 | L6 | input | Which wanted items have every dependency delivered | `develop-meaning` |

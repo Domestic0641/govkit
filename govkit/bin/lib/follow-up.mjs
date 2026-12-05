@@ -110,7 +110,7 @@ export function set(ctx, opts = {}) {
       const ids = listRecords(repo, 'items').map(p => p.replace(/^items\//, '').replace(/\.md$/, ''));
       throw refuse('no-such-item', 'retry-safe', `there is no item "${item}" on the records branch; the items are ${ids.join(', ') || 'none'}${didYouMean(item, ids)}.`, NOTHING_WRITTEN);
     }
-    note = `taken: ${item}`;
+    note = `taken: ${item}${owner ? ` (the owner said: ${owner})` : ''}`;
   }
   const content = setHeader(setHeader(raw, 'status', status), 'note', note);
   try {

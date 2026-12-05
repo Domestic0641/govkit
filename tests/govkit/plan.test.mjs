@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan} from '../../govkit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -360,7 +360,7 @@ test('parsePlan on a sound example: two items', () => {
   const p = parsePlan(PLAN);
   assert.equal(p.name, 'search-notes');
   assert.deepEqual(p.items, ['item-a', 'item-b']);
-  assert.equal(p.meaning['Budget'], 'one hour');
+  assert.equal(p.meaning['Budget'], 'one hour', 'a finished plan keeps its Budget line, and it still parses');
   assert.equal(p.measuredBy.length, 5);
   assert.deepEqual(p.measuredBy[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 1, text: 'a test finds milk'});
   assert.deepEqual(p.independentReview, {value: 'no', reason: "a sample plan, reviewed in the test's own context"});
@@ -386,11 +386,11 @@ const PLAN_CASES = [
   ['no item', ['Items: item-a, item-b', 'Items:'], /names no item/],
   ['an item named twice', ['Items: item-a, item-b', 'Items: item-a, item-a'], /names item "item-a" twice/],
   ['an item that is missing', ['Items: item-a, item-b', 'Items: item-a, item-b, item-c'], /"item-c" is not found/],
-  ['a missing Meaning label', ['- **Budget:** one hour\n', ''], /"Budget" is missing or empty/],
-  ['an empty Meaning label', ['**Budget:** one hour', '**Budget:**'], /"Budget" is missing or empty/],
+  ['a missing Meaning label', ['- **Leaves out:** syncing.\n', ''], /"Leaves out" is missing or empty/],
+  ['an empty Meaning label', ['**Leaves out:** syncing.', '**Leaves out:**'], /"Leaves out" is missing or empty/],
   ['a placeholder in the head', ['# Plan: search-notes', '# Plan: <name>'], /name still holds the placeholder "<name>"/],
-  ['a placeholder in the Meaning', ['one hour', '<the cost this change is expected to take. Work stops for the owner at 1.5 times it>'], /"Budget" still holds/],
-  ['a placeholder over a line break', ['one hour', '<the cost this change is expected\n  to take. Work stops for the owner at 1.5 times it>'], /"Budget" still holds/],
+  ['a placeholder in the Meaning', ['syncing.', '<what this change will not do; each boundary with another item or an open plan>'], /"Leaves out" still holds/],
+  ['a placeholder over a line break', ['syncing.', '<what this change will not do; each boundary\n  with another item or an open plan>'], /"Leaves out" still holds/],
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
   ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
   ['a placeholder in a task', ['- **Where:** here\n\n### 2.', '- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
@@ -443,7 +443,51 @@ test('the raw plan template parses without throwing and checkPlan reports its pl
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
-  for (const label of ['Shown to the owner', 'Decisions', 'Measured by', 'Budget', 'Leaves out']) {  // not Research relied on: its placeholder holds an inner <n>, so no whole span is found
+  for (const label of ['Shown to the owner', 'Decisions', 'Measured by', 'Leaves out']) {  // not Research relied on: its placeholder holds an inner <n>, so no whole span is found
     assert.ok(out.some(x => x.includes(`Meaning: "${label}" still holds the placeholder`)), `no placeholder for ${label}`);
   }
+});
+
+const REF_PLAN = (task = {}) => `# Plan: x
+
+Items: a
+
+## Meaning
+
+- **Shown to the owner:** s
+- **Measured by:**
+  - a · Notes can be searched · 1: z
+- **Leaves out:** sync.
+
+## Tasks
+
+### 1. T
+
+- **Realizes:** ${task.realizes ?? 'a · Notes can be searched'}
+${task.read === null ? '' : `- **Read:** ${task.read ?? '`README.md`'}\n`}- **Do:** ${task.do ?? 'change `govkit/bin/lib/plan.mjs`'}
+- **Proof:** ${task.proof ?? 'run it'}
+- **Where:** here
+`;
+const REF_ITEMS = {a: {capabilities: [{name: 'notes', ops: [{op: 'add', name: 'Notes can be searched', scenarios: ['When a, then b.']}]}]}};
+const HAS = p => ['README.md', 'govkit/bin/lib/plan.mjs'].includes(p);
+
+test('checkPlanRefs: a requirement no task names, a path not at HEAD, an entry not in the ledger and a missing Read line are each one line', () => {
+  const run = task => checkPlanRefs(parsePlan(REF_PLAN(task)), {items: REF_ITEMS, has: HAS, entries: [1, 2]});
+  assert.deepEqual(run({}), []);
+  assert.deepEqual(run({realizes: 'Shown to the owner'}), ['Tasks: no task\'s Realizes line names the requirement "Notes can be searched" (item a)']);
+  assert.deepEqual(run({do: 'change `tests/govkit/nope.test.mjs`, make `new: tests/govkit/other.test.mjs`, and `node --test`'}).length, 1);
+  assert.match(run({proof: 'run `tests/govkit/nope.test.mjs`'})[0], /^task 1: Proof names tests\/govkit\/nope\.test\.mjs, which is not in the repository at HEAD/);
+  assert.deepEqual(run({do: 'make `new: tests/x/y.mjs` as entry 2 says'}), []);
+  assert.deepEqual(run({do: 'as entry 7 and entry 9 say'}), ['task 1: cites entry 7, and the plan\'s ledger holds no such entry', 'task 1: cites entry 9, and the plan\'s ledger holds no such entry']);
+  assert.deepEqual(run({read: null}), ['task 1: Read is empty; name the code, tests and texts read to write the task']);
+  assert.deepEqual(run({read: '`gone.md`'}).map(m => m.replace(/^task 1: /, '')), ['Read names gone.md, which is not in the repository at HEAD (put "new:" before it if the task makes it)', 'Read names no file that exists at HEAD']);
+  assert.equal(checkPlanRefs(parsePlan(REF_PLAN({realizes: 'x', do: 'entry 8 `a/b.c`', read: null})), {items: REF_ITEMS, has: HAS, entries: []}).length, 4, 'all problems at once');
+});
+
+test('protectedChanges: the Items line and the Meaning lines a wording change may not touch', () => {
+  const a = REF_PLAN();
+  assert.deepEqual(protectedChanges(a, a.replace('s\n', 'a wording\n').replace('Items: a', 'Items: a')), ['Shown to the owner']);
+  assert.deepEqual(protectedChanges(a, a.replace('sync.', 'sync and sync.').replace('Items: a', 'Items: a, b')), ['Items', 'Leaves out']);
+  assert.deepEqual(protectedChanges(a, a.replace('a · Notes can be searched · 1: z', 'a · Notes can be searched · 1: y')), ['Measured by']);
+  assert.deepEqual(protectedChanges(a, a.replace('run it', 'run it twice')), []);
 });

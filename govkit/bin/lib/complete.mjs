@@ -19,7 +19,6 @@ import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
-const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
@@ -35,15 +34,13 @@ function defaultName(repo) {
 }
 
 // ---- cost
-export function planCostLine(ctx, t, text = null) {
+export function planCostLine(ctx, t) {
   const {repo, kitRoot} = ctx;
   const refs = [`refs/heads/${CHANGE_PREFIX}${t.name}`, `refs/heads/${RECORDS_BRANCH}`, defaultOrHead(repo)];
-  if (text === null) text = readAt(repo, refs.find(r => sha(repo, r)) ?? 'HEAD', planFile(t.name)) ?? readAt(repo, defaultOrHead(repo), planFile(t.name));
-  const meaning = parsePlan(text ?? '').meaning, key = Object.keys(meaning).find(k => k.toLowerCase() === 'budget');
   const prices = loadPrices(kitRoot);
-  return costLine(costOf(usageOfTarget(repo, refs, t.label), prices), prices, {budget: key ? collapse(meaning[key]) : null});
+  return costLine(costOf(usageOfTarget(repo, refs, t.label), prices), prices);
 }
-export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t, readAt(ctx.repo, 'HEAD', planFile(t.name))), ''].join('\n');
+export const costBlock = (ctx, t) => ['## Cost', '', planCostLine(ctx, t), ''].join('\n');
 
 // ---- the requirement changes of a plan's items (docs/completion.md)
 // The plan's items as they are on the records branch, and why one cannot be delivered: missing, not wanted, delivered by

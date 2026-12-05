@@ -5,7 +5,7 @@ import {NAME} from './paths.mjs';
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
 
-const MEANING_LABELS = ['Shown to the owner', 'Decisions', 'Measured by', 'Independent review', 'Budget', 'Leaves out',
+const MEANING_LABELS = ['Shown to the owner', 'Decisions', 'Measured by', 'Independent review', 'Leaves out',
   'Research relied on'];
 
 // ---- small helpers
@@ -389,7 +389,7 @@ export function parsePlan(text) {
       if (!m || b === tests || b === docs) continue;
       const bl = bullets(b.lines);
       tasks.push({n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: byLabel(bl, 'Realizes'),
-        do: byLabel(bl, 'Do'), proof: byLabel(bl, 'Proof'), where: byLabel(bl, 'Where')});
+        do: byLabel(bl, 'Do'), proof: byLabel(bl, 'Proof'), read: byLabel(bl, 'Read'), where: byLabel(bl, 'Where')});
     }
     return {
       name,
@@ -476,4 +476,54 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     hasPlaceholder(who, [t.title, t.realizes, t.do, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
+}
+
+// ---- what `plan written` checks of a plan against the repository and its ledger (the checks that need no judgment)
+// A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
+const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
+// [{path, isNew}] for the paths a line names in backticks. A path is new when `new:` stands before it, inside the backticks or just outside.
+function pathsIn(line, slash) {
+  const out = [];
+  for (const m of String(line).matchAll(/`([^`]+)`/g)) {
+    const fresh = /^\s*new:/i.test(m[1]) || /\bnew:\s*$/i.test(line.slice(0, m.index));
+    for (const w of m[1].replace(/^\s*new:/i, '').split(/\s+/)) {
+      const path = w.replace(/:\d+(-\d+)?$/, '');
+      if (PATH.test(path) && (!slash || path.includes('/'))) out.push({path: path.replace(/^\.\//, ''), isNew: fresh});
+    }
+  }
+  return out;
+}
+// Problems, one line each, in the plan's tasks: a requirement no task names, a path that is not in the repository, a ledger entry
+// that does not exist, a missing or empty Read line. `has(path)`: the file is in the repository at HEAD; `entries`: the numbers of the plan ledger's entries.
+export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []} = {}) {
+  const out = [], tasks = plan?.tasks ?? [];
+  if (!tasks.length) return out;
+  const named = new Set(), realized = tasks.map(t => String(t.realizes ?? '').toLowerCase());
+  for (const s of scenariosOf(items, [...new Set(plan.items ?? [])])) {
+    const key = `${s.item} · ${s.requirement}`.toLowerCase();
+    if (named.has(key)) continue;
+    named.add(key);
+    if (!realized.some(r => r.includes(s.requirement.toLowerCase()))) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
+  }
+  for (const t of tasks) {
+    const who = `task ${t.n ?? '?'}`;
+    for (const [label, text] of [['Do', t.do], ['Proof', t.proof], ['Read', t.read]]) {
+      for (const line of String(text ?? '').split('\n'))
+        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !has(p.path)) out.push(`${who}: ${label} names ${p.path}, which is not in the repository at HEAD (put "new:" before it if the task makes it)`);
+    }
+    if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task`);
+    else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD`);
+    const text = [t.title, t.realizes, t.do, t.proof, t.read, t.where].join('\n'), cited = new Set();
+    for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
+    for (const m of text.matchAll(/(?<!records |research |governance )\bentries (\d+(?:(?:,| and| to|-)\s*\d+)*)/gi)) for (const n of m[1].match(/\d+/g)) cited.add(Number(n));
+    for (const n of [...cited].sort((a, b) => a - b)) if (!entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
+  }
+  return out;
+}
+
+// The Meaning lines (and the Items line) the owner approved from: `plan written --unchanged` may not change them.
+const PROTECTED = ['Shown to the owner', 'Measured by', 'Leaves out', 'Independent review'];
+export function protectedChanges(then, now) {
+  const a = parsePlan(then), b = parsePlan(now), at = (p, label) => collapse(p.meaning[Object.keys(p.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '');
+  return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l))];
 }
