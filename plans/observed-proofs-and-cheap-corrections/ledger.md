@@ -511,3 +511,87 @@ Minor wording choices where the task gave the content only: the placement of the
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: delivery-review
+route: findings
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 5b2751915
+summary: All three tasks are delivered as written and every proof passed when this review ran it, but the check prints only the first line of a multi-line "Shown to the owner" summary, and three smaller gaps are open.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Tasks delivered
+Each proof was run once by this review, in the worktree at 5b2751915, under `timeout 120` (this entry's template has no "Proofs run" section yet, so the runs are recorded here).
+
+- **Task 1 (the approval is guarded as shown):** the delivery matches the task, except for the defect in the first finding. Read in `govkit/bin/lib/action.mjs`: an unwritten approval entry is refused `record-missing` under `--check`; approval drafts are fingerprinted without the `authority`, `date`, `route` and `checked` header lines (`withoutRouteLines`); the check stores its time and the owner route writes `checked:`; the early-Meaning message carries the `write-tasks` step; `open` ends with the `--check` line; both ledger templates hold `checked:`; the planning card puts `write-intent` and `write-meaning` before their asks. Proofs:
+  - `node --test --test-name-pattern "an approval changed after the check is refused|an owner route refuses a draft changed since the check|an owner route records unchanged drafts" tests/govkit/check-route.test.mjs` · exit 0 · last lines: `# tests 3`, `# pass 3`, `# fail 0`, `# duration_ms 3343`.
+  - `node --test --test-name-pattern "open one wanted item" tests/govkit/open.test.mjs` · exit 0 · last lines: `# tests 1`, `# pass 1`, `# fail 0`, `# duration_ms 803`.
+  The proof shows the guard and the `checked:` line. It does not show that the check prints the whole summary: every test summary is one line (see the first finding).
+- **Task 2 (corrections go only as far back as they must):** the delivery matches the task. Read: `delivery corrected` runs `checkReviewedPlan`; `--unchanged` is refused for an empty reason, a line break, `<` or `>`, with `--owner`, with an item or purpose drafted, and on a plan with no approval, and writes the `Govkit-Meaning-Unchanged` trailer; `checkIndependent` allows a same-context review once the ledger at HEAD holds an entry of that action whose `reviewer` starts with `independent`; `accepted --check` lists offered follow-ups and the real route still refuses. The three differences the evidence names (the route also listed on the intent stage; `--unchanged` ignored when the Meaning is as approved; refused with `--owner`) are as described; the first is the fourth finding. Proofs:
+  - `node --test --test-name-pattern "delivery corrected goes to execute|a re-review may be made in context|plan written with --unchanged" tests/govkit/action.test.mjs` · exit 0 · `# tests 3`, `# pass 3`, `# fail 0`, `# duration_ms 7125`.
+  - `node --test tests/govkit/render.test.mjs` · exit 0 · `# tests 10`, `# pass 10`, `# fail 0`, `# duration_ms 123`.
+  - `node --test --test-name-pattern "accepted --check lists offered|validateEntry reports empty template keys" tests/govkit/check-route.test.mjs tests/govkit/records.test.mjs` · exit 0 · `# tests 2`, `# pass 2`, `# fail 0`, `# duration_ms 2376`.
+- **Task 3 (the cards, rules and constitution say it):** the delivery matches the task, bullet by bullet: the findings rule, both review cards' step 1, the "Proofs run" section and step 2 of the delivery-review card, `tasks-faithful` and the testing standard's "A proof is small", the worker card's sentence, the execute card, the independent-review rule, the follow-ups rule and the completion ask, always-on rule 5 with AGENTS.md regenerated (its diff is only that rule), and the constitution's clauses 11, 12, 13 and definition, which read as the approved wording. The task asked for a strong model and a Sonnet worker did it; read closely, the wording is plain and faithful, and I found no sentence that says something the task did not. Replacing the old "It is made by a fresh worker" sentence in clauses 11 and 12 rather than adding after it is what the task's "end" wording means. Proof:
+  - `node govkit/bin/check-cards.mjs` · exit 0 · `6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems`.
+  The proof shows only that the files load and pass the schema; the wording was judged by reading.
+
+No run reached the two-minute limit. The evidence entries' full-suite runs (295 pass) are the worker's account and were not repeated.
+
+## Nothing unplanned
+- `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`: the plan's Documentation section, applied by tasks 1 and 2 ("apply the documentation for task …"). Planned.
+- `govkit/rules/always.md`: the source of the always-on rule "Speaking with the owner", which task 3 names as "its source". Planned.
+- `tests/govkit/hand.test.mjs`: not named by any task. Two assertions searched a whole packet for the word "re-review", which the cards and rules now contain, and now search for "This is a re-review". A needed consequence of task 3's wording, named in evidence entry 7; nothing else in the file changed.
+- `plans/observed-proofs-and-cheap-corrections/ledger.md` (in the diff stat): the evidence entries the route committed.
+
+## Tests and documents delivered
+- Tests: each planned test exists under the planned name and was run above with exit 0: "an approval changed after the check is refused and the check prints its summary…", the two changed check-route tests, "open one wanted item", "delivery corrected goes to execute only with the reviewed plan", "a re-review may be made in context after an independent review", "plan written with --unchanged records the reason and needs no owner…", "accepted --check lists offered follow-ups; the route still refuses them", `render.test.mjs` whole, the `records.test.mjs` template line, and `check-cards.mjs`. The tests and the code are in one commit (5b2751915), as the execute route makes them; they were not committed before the code. The `--unchanged` test does not try a second `plan written` after the trailer, and no test uses a summary of more than one line.
+- Documents: `action-command.md` item 5 holds the plan's first text word for word (the old "otherwise the route is refused" clause now follows it as its own sentence, which reads a little abruptly but is true), the changed `needs-owner` sentence, and the second and third texts word for word. `hand-over.md` holds its paragraph word for word. Each is true of the code, with one exception: "The check prints the approval's 'Shown to the owner' section" is true only of a one-line section (first finding), and "that review judges it" depends on a reason the reviewer is not shown (third finding). Nothing documented merely repeats the code.
+
+## Scenarios shown
+**shown-summary-checked · What is recorded as approved is what was shown**
+- 1 (the check prints the summary): shown for a one-line summary by the new check-route test; NOT shown for a summary of several lines, where only the first line is printed. First finding.
+- 2 (a changed approval is refused and named): shown by the new test and "an owner route refuses a draft changed since the check" (`changed-since-check`, names `governance-ledger.approval.md`).
+- 3 (no check, refused): the existing test "an owner route refuses without a check" is unchanged; the code path is untouched.
+- 4 (only the owner's words, route, date and time of check differ): shown by the new test (`checked` equals the stored time, `authority` the words, the body as checked) and by `withoutRouteLines`.
+- 5 (another next step: the route records it, the approval is not rewritten): shown by the planning card (`write-intent`, `approve-intent`: "What comes next" holds the recommendation; the route taken records the owner's choice) and by the guard, which refuses a rewritten entry.
+
+**corrections-cost-their-worth · Fresh workers by default**
+- 1, 2 (Where lines): unchanged behaviour; this plan's three tasks each name a worker.
+- 3 (first reviews by fresh workers): the test's first half (`needs-independent` for a first same-context review), the independent-review rule and constitution clauses 11 to 13; this review is one.
+- 4 (a small edit's reviews in context): unchanged.
+- 5 (a re-review in the planner's context, reading earlier findings and the diff): the test's second half, step 1 of both review cards, the findings rule.
+- 6 (over half the meaning replaced: new plan, first review): the planning card's Notes, the findings rule and the independent-review rule. The command does not measure it, as the plan decided; note that after such a restart the command would still accept a same-context review, since an independent one is on the branch.
+
+**corrections-cost-their-worth · A correction goes only as far back as it must**
+- 1 (the planner settles what a finding touches and writes why): the findings rule.
+- 2 (a wording-only correction, no owner, reason recorded): the `--unchanged` test (trailer, no new approval, `meaning-unchanged: wording: …` in the next review's entry).
+- 3 (a correction that did change the meaning is a finding): step 1 of both review cards and plan-review's "Blocked if". Weakened by the third finding: the reviewer is not shown the reason.
+- 4 (delivery-only finding straight to execute): the `delivery corrected` test (refused `plan-moved` on a changed plan; taken with no owner; execute starts), the planning route, the execute and worker cards.
+- 5 (a meaning change stops for the owner): the same test's `needs-owner` refusal without the flag; the findings rule.
+
+**proofs-observed-by-review · The delivery review observes each proof**
+- 1 (command, exit code, last lines per task): the delivery-review card step 2 and the "Proofs run" template section; done in this entry. The second half, "or what it observed when the proof is not a command", is in neither. Second finding.
+- 2 (a failing proof is a finding), 4 (stopped at two minutes, a finding that it is too slow), 5 (the evidence is the worker's account), 6 (a re-review reruns only corrected tasks' proofs): the delivery-review card step 2, the template, the execute card.
+- 3 (a suite-sized proof is a finding at plan review): the plan-review card `tasks-faithful` and the testing standard.
+
+**asks-and-task-writing · Every ask can be answered with one word**
+- 1, 2, 3: always-on rule 5 in `rules/always.md` and AGENTS.md; the two asks with their own yes in `approve-intent`; the completion card's ask, the follow-ups rule and the `accepted --check` test.
+
+**asks-and-task-writing · Tasks are written from the code they change**
+- 1 (the step is printed at that moment): the changed test "an owner route records unchanged drafts" asserts the message holds the `write-tasks` step.
+- 2 (unclear feasibility to a research worker): the `write-tasks` step.
+
+The requirements, changed as the items say, are true of what was built except where the findings say: R6's first scenario for a summary longer than one line, and the first scenario of "The delivery review observes each proof" for a proof that is not a command.
+
+## Findings
+- [open] The check prints only the first line of a "Shown to the owner" section that has more than one line: in `shownOf` the pattern `/^## Shown to the owner\n([\s\S]*?)(?=\n## |$)/m` has the `m` flag, so `$` matches at the end of the first line and the lazy match stops there. Run in node on a body with a sentence, a table and a closing paragraph, the pattern returned only the sentence. The card now tells the planner to show the owner the printed text unchanged, so the owner would be shown one line of a summary whose whole text is recorded as approved. Every test summary is one line ("Filled in.", "Alpha adds search; nothing else."), so no test sees it. Correct the pattern (end at the next `## ` heading or the end of the text) and give the new test a summary of several lines with a blank line in it · evidence: `govkit/bin/lib/action.mjs:38` (`shownOf`), `tests/govkit/check-route.test.mjs` "an approval changed after the check…" · touches: delivery
+- [open] The requirement's scenario says the reviewer records "the command, its exit code and its last lines, or what it observed when the proof is not a command"; the delivery-review card and the "Proofs run" template section say only the command case, and task 3 did not ask for the other. A proof that is an observation (as two of this plan's scenarios are shown by reading cards) has no place said for it · evidence: `govkit/cards/delivery-review.md` step 2, `govkit/records/plan-ledger.md` "Proofs run", item proofs-observed-by-review scenario 1, plan task 3 · touches: tasks
+- [open] The plan-review card says to judge the `--unchanged` reason when the entry's `meaning-unchanged` line says so, but the command writes that line at the route, after the review is written, and nothing shows the reviewer the reason before: the bounded packet prints "Unchanged since its approval: yes" after such a commit (the baseline has moved to it), and `start` prints no reason. The reason can be found only in the commit's trailer by `git log`. Also, a second `plan written` (the free route) before the next review becomes the newest such commit, without the trailer, so that review's line reads `yes` and the reason never reaches the ledger. Print the trailer's reason in the plan-review inputs (and keep it until a plan review has quoted it), or say on the card where to read it · evidence: `govkit/bin/lib/hand.mjs:158`, `govkit/bin/lib/action.mjs` (`meaningUnchanged`, the `meaning-unchanged` line in `route`), `govkit/cards/plan-review.md` step 1 · touches: tasks
+- [open] The intent stage of the planning card now lists the route `delivery corrected` → execute, because `settle-findings` is a step of both stages; no change is open at that stage, so the route can never be taken there and only misleads. Low: show it on the open stage only · evidence: `tests/govkit/render.test.mjs` (intent routes list), evidence entry 8 "Differs from the task" (1), `node govkit/bin/render.mjs planning` · touches: delivery
