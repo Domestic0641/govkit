@@ -212,3 +212,112 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 6
+kind: delivery-review
+record: plan-ledger
+plan: correction-rounds-stop
+action: delivery-review
+route: passed
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: none needed
+base: 635242b5d
+summary: The delivery does both tasks as planned and every proof passed; the one unplanned file is a forced one-line test update; three notes, no open finding.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern "rounds since the owner" tests/govkit/action.test.mjs` · exit 0 · 5.4 s
+    # Subtest: rounds since the owner: a third round's correction needs the owner, whose answer is recorded
+    ok 2 - rounds since the owner: a third round's correction needs the owner, whose answer is recorded
+      ---
+      duration_ms: 5208.82512
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5373.946035
+- task 1 · `node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs` · exit 0 · 0.6 s
+    # Subtest: templateOf throws for an entry that does not exist
+    ok 32 - templateOf throws for an entry that does not exist
+      ---
+      duration_ms: 1.606208
+      type: 'test'
+      ...
+    1..32
+    # tests 32
+    # suites 0
+    # pass 32
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 552.327167
+- task 2 · `node govkit/bin/render.mjs planning --whole` · exit 0 · 0.1 s
+    ## What independent means
+    
+    The review is made in a fresh context that receives the work and its
+    evidence, and no summary from whoever produced them. The review action
+    hands it over with `govkit hand --unit plan-review` or `--unit
+    delivery-review` with `--wait`, which brings the reviewer's entry back. It
+    is committed as the reviewer wrote it; the action decides the route from
+    it. The reviewer is told its level.
+    
+    ## What this does not decide
+    
+    Models. Each role (planner, plan reviewer, executor, worker) has a default
+    model and reasoning level in `config/model-roles.yaml`, so no task names a
+    model. How stakes and difficulty should change the model is an open
+    research question.
+- task 2 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 8 profiles: no problems
+
+## Mechanical check
+- Size: 11 files changed, +151 -13 lines
+- Changed, and no step or Read line names it: tests/govkit/framework.test.mjs
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 4): `tests/govkit/framework.test.mjs` line 27 asserts the plan ledger's entry kinds exactly; it failed once `owner-answer` was added to the README (step 1.7), so I added `'owner-answer'` to that list (before `completion`). The plan said no existing test changes; this one line was forced by 1.7. Also, the stop check comes before the open-findings check, so at three rounds a route with an open finding is refused with owner-action first. The owner-answer entry's `route` header holds the route the owner's words let through (`plan written` or `delivery corrected`). Under `--check` the entry is not built (nothing is written).
+- Open or note findings in the evidence: 4.1 [note] The tests/govkit/framework.test.mjs entry-kind list changed with step 1.7 and was not in the task's file list · evidence: tests/govkit/framework.test.mjs:27
+- Project check: `node --test tests/govkit/action.test.mjs tests/govkit/check-route.test.mjs tests/govkit/foot.test.mjs tests/govkit/migrate.test.mjs tests/govkit/convenience.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/complete.test.mjs tests/govkit/deliver.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/framework.test.mjs tests/govkit/git-store.test.mjs tests/govkit/hand.test.mjs tests/govkit/integrate.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs tests/govkit/usage.test.mjs` passed · 194.9 s
+flags: unplanned file (1); differs from the task, task 1
+
+## What was read and what the check flagged?
+Read: the packet whole (purpose, item, requirements, research #9, the plan, evidence entries 4 and 5, the mechanical check, the changed files), and `git diff d2d835c67..635242b5d` for all eleven changed files under `govkit/` and `tests/`, with the surrounding code of `route` and `start` in `govkit/bin/lib/action.mjs`, `inputsBlock` in `govkit/bin/lib/inputs.mjs`, `parseLedger` in `govkit/bin/lib/records.mjs`, and the `withdrawn` entry kind in `govkit/records/governance-ledger.md` for comparison. A first review, not a re-check. The check flagged two things: one changed file that no step names (`tests/govkit/framework.test.mjs`), and that task 1's evidence differs from the task (that file, the order of the stop and the open-findings guard, the `route` header of the owner-answer entry, nothing built under `--check`). All four proofs exited 0 and the project check passed.
+
+## Is each task delivered as planned?
+- Task 1: yes. 1.1 `roundsSince` in `finding.mjs` counts plan-review and delivery-review entries with route `findings` after the last entry whose authority is not "none needed", returns their numbers, and throws on a ledger that cannot be parsed. 1.2 the `owner-answer` kind is in `plan-ledger.md`, shaped like the governance ledger's `withdrawn`. 1.3 in `route`, on an open change, `plan written` without a new approval (unchanged Meaning or `--unchanged`) and `delivery corrected` are refused with `owner-action` at three or more unless `--owner` is given, with nothing written, also under `--check`; the message names the rounds, says to show the owner what keeps failing and why, and how to retake the route; `--unchanged` with `--owner` stays refused and at three says a wording change goes as a revised Meaning. 1.4 with `--owner` the route appends a validated owner-answer entry in the same commit; below three nothing new is written. 1.5 planning's inputs print the count line on an open change. 1.6 the `start planning` hint is replaced at three. 1.7 and 1.8 the README row and the header's `kind` line list `owner-answer`. 1.9 both tests are there. Both proofs passed in the command's run. A `plan written` with a changed Meaning still takes the ordinary owner route and writes an approval entry, which restarts the count, as the plan decided.
+- Probe (the planned test passes the owner's words only on `delivery corrected`): I ran a copy of the second test outside the repository with the final route changed to `plan written --owner` on an unchanged Meaning; it passed, and the owner-answer entry's `route` was `plan written`. The copy is deleted; nothing in the worktree changed.
+- The three points where the evidence differs beyond the test file are within the task: the stop coming before the open-findings guard changes only which refusal is seen first (an open finding still refuses the route when `--owner` is given, and nothing is written); the entry's `route` header and writing nothing under `--check` are what 1.2 to 1.4 ask.
+- Task 2: yes. 2.1 `rules/findings.md` says the command holds the limit, what counts, which routes are refused, and how the owner's answer is passed and recorded. 2.2 the trace row names `roundsSince`, the stop in `route` and the `owner-answer` entry. 2.3 `action-command.md` has the paragraph after the two exceptions and the corrected "Not carried" sentence. Both proofs passed; the rendered rule text is in `rules/findings.md` as changed, which the render reads.
+
+## Did anything unplanned change?
+One file: `tests/govkit/framework.test.mjs`, one line, adding `'owner-answer'` to the exact list of the plan ledger's entry kinds. It is forced by step 1.2 (the new kind in the template the test loads) and the task's own second proof runs that test, so it could not pass otherwise. The plan's "No existing test changes" was wrong on this one line; it is a note, not a change of meaning. Every other change is inside its task. `plans/correction-rounds-stop/ledger.md` in the diff stat is the change's own evidence.
+
+## Were the planned tests and documents made?
+- Tests: both planned tests are in `tests/govkit/action.test.mjs` and passed in the command's run (2 pass, 0 fail). The first proves, from inline ledger texts, that plan and delivery reviews count together, that an evidence entry with route findings, a blocked review and owner words on a reviewer line do not count, that an approval and an owner-answer restart the count, and that an unreadable ledger throws. The second proves the three refusals and the `--check` refusal with nothing committed, the count and hint in `start planning`, and the recorded answer after which the count is 0. It uses the existing flow fixtures and `inRepo`, which cleans up. Both would fail if the behaviour broke.
+- Documents: `rules/findings.md` (the agents; policy) makes its point and is true of the code. `trace.md` names the three parts correctly. `action-command.md` is true of the code: both exceptions and `delivery corrected` hold below three, the route appends the entry, `start planning` prints the count and names `--owner` at three, `--unchanged` stays refused with `--owner`; it points to the rule rather than restating it. `records/README.md` and `records/header.md` list the kind.
+
+## Is each scenario shown by evidence?
+- A third round (owner confirms): the refusal is built and tested (three routes and `--check` refused with `owner-action`, nothing committed).
+  To check: read the message in `govkit/bin/lib/action.mjs` at the line beginning `if (!owner) throw refuse('owner-action'`. It should read: "<route> is refused: 3 review rounds with findings (plan-review and delivery-review entries …) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again." To see it run: `node --test --test-name-pattern "a third round" tests/govkit/action.test.mjs` should pass 1 test.
+- Plan and delivery count together: shown. The first test counts entries 2, 5 and 6 (two plan reviews, one delivery review) as three; the second stops a run with two plan rounds and one delivery round at the third.
+- Only reviews count: shown by the first test (an evidence entry with route findings and a blocked plan review leave the count at 1).
+- The owner answers: shown by the second test: the ledger's last entry is `owner-answer` with the owner's words as authority, committed with the route, and the count is then 0; the route went through.
+- No separate counter: shown. `roundsSince` takes only the ledger's text, the diff adds no file or stored state, and the first test proves the count from text alone.
+- The plan proposes no Delivered text, so there is none to judge.
+
+## What could be improved
+none
+
+## Findings
+- [note] The plan said no existing test changes, but the exact list of plan-ledger entry kinds in the framework test had to gain `owner-answer`; the one line is forced by step 1.2 and is correct · evidence: tests/govkit/framework.test.mjs:27
+- [note] The count line in planning's inputs compares with a literal 3 while the route and the hint use `STOP_AT`; they agree today and would drift only if the constant changed · evidence: govkit/bin/lib/inputs.mjs, `roundsLine`
+- [note] The planned test passes the owner's words only on `delivery corrected`; `plan written --owner` at the stop is not exercised by a committed test, though a probe of it passed · evidence: tests/govkit/action.test.mjs, "a third round's correction needs the owner"
