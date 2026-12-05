@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {parseLedger, serializeLedger, newEntry, validateEntry, appendEntry, appendOnly, listEntries, entryDef, HEADER_KEYS, REQUIRED} from '../../govkit/bin/lib/records.mjs';
 import {purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir, recordOf, followUpFile, GOVERNANCE_LEDGER, RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 
@@ -12,11 +13,12 @@ const HEADER = {action: 'planning', route: 'next', date: '2026-12-03', session: 
 // A draft with every required value and every section filled.
 function filled(record, kind, extra = {}) {
   const def = entryDef(kit, record, kind);
-  let t = newEntry(kit, record, kind, {...HEADER, ...extra});
+  const made = newEntry(kit, record, kind, {...HEADER, ...extra}), at = made.indexOf('\n## Record\n'), foot = at < 0 ? '' : made.slice(at);   // a record with a foot keeps it last
+  let t = at < 0 ? made : made.slice(0, at);
   for (const h of def.sections) t = def.guidance[h] === '' ? t.trimEnd() + `\nFilled for ${h.slice(3)}.\n` : t.replace(def.guidance[h], `Filled for ${h.slice(3)}.`);   // an empty guidance is the last section's
-  return t;
+  return t + foot;
 }
-const parsed = text => parseLedger(text).entries[0];
+const parsed = text => (/^entry:/.test(text) ? parseLedger(text).entries[0] : footEntry(text));
 
 test('a ledger round-trips byte for byte', () => {
   const text = '# Title\n\nsome words\n\n---\n\nentry: 1\nkind: approval\n\n## A\nx\n\n---\n\nentry: 2\nkind: approval\n\n## A\ny\n\n---\n\nentry: 3\nkind: approval\n\n## A\nz\n';
@@ -56,10 +58,10 @@ test('a new entry reports what is unfilled; a filled one reports nothing', () =>
 test('an item entry: its header and status are checked; its body is left to checkItem', () => {
   const item = newEntry(kit, 'items', 'item', {...HEADER, summary: '', status: 'wanted'});
   assert.ok(validateEntry(kit, parsed(item)).some(m => /"summary"/.test(m)), 'an empty summary is reported');
-  const body = '\n## Outcome\nx\n\n## Capability: notes\n\n### add · A\nB.\n\n- When a, then b.\n';
-  const ok = item.slice(0, item.indexOf('\n\n')).replace(/^summary:$/m, 'summary: one line') + '\n' + body;
+  const body = '# One line\n\n## Why\nx\n\n## Capability: notes\n\n### Added requirements\n\n#### Requirement: A\nB.\n\n##### Scenario: S\n- WHEN a\n- THEN b\n';
+  const ok = body + item.slice(item.indexOf('\n## Record')).replace(/^- summary:$/m, '- summary: one line');
   assert.deepEqual(validateEntry(kit, parsed(ok)), [], 'sections that vary are not compared with the template');
-  assert.ok(validateEntry(kit, parsed(ok.replace('status: wanted', 'status: maybe'))).some(m => /"status"/.test(m)));
+  assert.ok(validateEntry(kit, parsed(ok.replace('- status: wanted', '- status: maybe'))).some(m => /"status"/.test(m)));
 });
 
 test('an unknown kind, a wrong heading order, a bad enum value and a placeholder are each reported', () => {
@@ -69,7 +71,7 @@ test('an unknown kind, a wrong heading order, a bad enum value and a placeholder
   assert.ok(validateEntry(kit, parsed(swapped)).some(m => /sections/.test(m)));
   const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered', note: 'n'});
   assert.deepEqual(validateEntry(kit, parsed(f)), []);
-  assert.ok(validateEntry(kit, parsed(f.replace('status: offered', 'status: maybe'))).some(m => /"status"/.test(m) && /offered/.test(m)));
+  assert.ok(validateEntry(kit, parsed(f.replace('- status: offered', '- status: maybe'))).some(m => /"status"/.test(m) && /offered/.test(m)));
   assert.ok(validateEntry(kit, parsed(ok.replace('route: next', 'route: <the route>'))).some(m => /placeholder/.test(m)));
   assert.ok(validateEntry(kit, parsed(ok.replace('session: s1', 'extra: 1\nsession: s1'))).some(m => /"extra"/.test(m)));
 });
@@ -127,7 +129,7 @@ test('validateEntry reports empty template keys and placeholders inside values, 
   assert.ok(validateEntry(kit, parsed(ev)).some(m => /"outcome"/.test(m)));
   const pr = filled('plan-ledger', 'plan-review', {plan: 'p'}).replace(/^meaning-unchanged:.*$/m, 'meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)');
   assert.ok(validateEntry(kit, parsed(pr)).some(m => /meaning-unchanged/.test(m)));
-  const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered'}).replace(/^note:.*$/m, 'note:');
+  const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered'}).replace(/^- note:.*$/m, '- note:');
   assert.deepEqual(validateEntry(kit, parsed(f)), []);
 });
 

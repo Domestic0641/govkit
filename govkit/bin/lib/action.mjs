@@ -6,6 +6,7 @@ import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, splitOf} from './render.mjs';
 import {newEntry, validateEntry, entryDef, parseLedger, appendEntry, listEntries, SEP} from './records.mjs';
+import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
@@ -546,7 +547,7 @@ export function route(ctx, opts) {
   const reviewedItems = action === 'plan-review' && name === 'passed' ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n` : '';
   const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + reviewedItems + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
-  const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: p.text, draft: p})),
+  const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
     ...intent.items.map(x => ({file: x.file, text: x.text, path: itemFile(x.id), content: commitText(x.text, {route: name, owner, base, session}), draft: x}))];
   const expect = Object.fromEntries(artifacts.map(x => [x.path, x.draft.was]));
   // --check: everything above has run; report what the route would do and change nothing.
@@ -655,7 +656,7 @@ function checkApplicable(repo, ids, itemOf, ref, tail = NOTHING_COMMITTED) {
 function takeFollowUps(ctx, items, owner) {
   const out = [];
   for (const x of items) {
-    const section = /^## Follow-ups taken up\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(parseLedger(x.text).entries[0]?.body ?? '')?.[1] ?? '';
+    const section = /^## Follow-ups taken up\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(footEntry(x.text)?.body ?? '')?.[1] ?? '';
     for (const m of section.matchAll(/^- (\S+)(.*)$/gm)) {
       const id = m[1].replace(/^`|`$/g, ''), rest = m[2].trim();
       if (!NAME.test(id)) continue;

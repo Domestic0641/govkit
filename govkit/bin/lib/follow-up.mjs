@@ -2,12 +2,13 @@
 // command writes it (`add`), the owner settles it (`set`), and the reads (`list`, `show`, and the shared `followUpsOf`)
 // serve the inputs of planning and completion's list. A follow-up is for a capability that has a purpose, or for a new one.
 // Every write goes through commitRecords, so a follow-up file may only change its `status` and `note` lines once it exists.
-import {parseLedger, newEntry, entryDef, validateEntry} from './records.mjs';
+import {newEntry, entryDef, validateEntry} from './records.mjs';
+import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {git, ConflictError} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, purposeFile, itemFile, followUpFile} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
-import {branchOf, setHeader} from './target.mjs';
+import {branchOf} from './target.mjs';
 import {today, sessionOf} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 
@@ -27,14 +28,14 @@ const targetOf = v => { const s = collapse(v); return s === '' ? '' : s === 'new
 export const followUpIds = repo => listRecords(repo, 'follow-ups').map(idOf).filter(i => NAME.test(i));
 
 // Every follow-up on the records branch, newest first by date then id: [{id, status, for, seenIn, date, summary, note}].
-// A file that does not parse is left out.
+// A file that is not a title, sections and a foot is left out.
 export function followUpsOf(repo) {
   const out = [];
   for (const path of listRecords(repo, 'follow-ups')) {
     const id = idOf(path);
     if (!NAME.test(id)) continue;
     let e;
-    try { e = parseLedger(readRecord(repo, path) ?? '').entries[0]; } catch { continue; }
+    e = footEntry(readRecord(repo, path) ?? '');
     if (!e) continue;
     out.push({id, status: hv(e, 'status'), for: hv(e, 'for'), seenIn: hv(e, 'seen-in'), date: hv(e, 'date'), summary: hv(e, 'summary'), note: hv(e, 'note')});
   }
@@ -46,12 +47,12 @@ export const countsLine = list => STATUSES.map(s => `${list.filter(f => f.status
 // Whether the item has a file on the records branch (a delivered or dropped item's file stays).
 const itemExists = (repo, item) => NAME.test(item) && readRecord(repo, itemFile(item)) !== null;
 
-// The file's text for a new follow-up: the header that newEntry writes, then the template's sections with the given words.
+// The file's text for a new follow-up: its title (the summary), the template's sections with the given words, and the foot that newEntry writes.
 function entryText(kitRoot, header, bodies) {
-  const made = newEntry(kitRoot, 'follow-ups', 'follow-up', header).replace(/^entry: \?$/m, 'entry: 1');
-  const def = entryDef(kitRoot, 'follow-ups', 'follow-up'), head = made.slice(0, made.indexOf('\n\n'));
+  const made = newEntry(kitRoot, 'follow-ups', 'follow-up', header).replace(/^- entry: \?$/m, '- entry: 1');
+  const def = entryDef(kitRoot, 'follow-ups', 'follow-up'), foot = made.slice(made.indexOf('\n## Record\n') + 1);
   const byHeading = Object.fromEntries(Object.entries(SECTIONS).map(([k, h]) => [h, bodies[k]]));
-  return `${head}\n\n${def.sections.map(h => `${h}\n${byHeading[h]}`).join('\n\n')}\n`;
+  return `# ${header.summary}\n\n${def.sections.map(h => `${h}\n${byHeading[h]}`).join('\n\n')}\n\n${foot}`;
 }
 
 // ---- add
@@ -76,7 +77,7 @@ export function add(ctx, opts = {}) {
   const bodies = {why, seen, quote: owner ? `"${owner}"` : 'none yet', approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'};
   const header = {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
     authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, status, note: ''};
-  const problems = validateEntry(kitRoot, parseLedger(entryText(kitRoot, header, bodies)).entries[0]);
+  const problems = validateEntry(kitRoot, footEntry(entryText(kitRoot, header, bodies)));
   if (problems.length) throw refuse('draft-invalid', 'retry-safe', `${problems[0]}.`, NOTHING_WRITTEN);
   for (let attempt = 1; attempt <= 3; attempt++) {
     let id = stem, n = 1;
@@ -96,7 +97,7 @@ export function set(ctx, opts = {}) {
   const {repo} = ctx, id = collapse(opts.id), status = collapse(opts.status), ids = followUpIds(repo);
   const raw = NAME.test(id) ? readRecord(repo, followUpFile(id)) : null;
   if (raw === null) throw refuse('no-such-follow-up', 'retry-safe', `there is no follow-up "${id}"${didYouMean(id, ids)}; the follow-ups are ${ids.join(', ') || 'none'}.`, NOTHING_WRITTEN);
-  const e = parseLedger(raw).entries[0], cur = hv(e, 'status'), target = hv(e, 'for'), allowed = MOVES[cur] ?? [];
+  const e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), target = hv(e, 'for'), allowed = MOVES[cur] ?? [];
   if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${allowed.join(' or ') || 'nothing'}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
   const owner = collapse(opts.owner), item = collapse(opts.item);
   let note;
@@ -112,7 +113,7 @@ export function set(ctx, opts = {}) {
     }
     note = `taken: ${item}${owner ? ` (the owner said: ${owner})` : ''}`;
   }
-  const content = setHeader(setHeader(raw, 'status', status), 'note', note);
+  const content = setFoot(setFoot(raw, 'status', status), 'note', note);
   try {
     const done = commitRecords({repo, files: [{path: followUpFile(id), content}], message: `follow-up: ${id} ${status}`});
     return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n`, id, status};

@@ -46,16 +46,31 @@ export function fill(file, {extra = {}, open = false} = {}) {
 // The requirements of capability `notes` on main: R1.
 export const REQS = `# notes
 
-## Storage
+## Requirements
 
-### R1 · Notes survive a restart
+### Requirement: Notes survive a restart (R1)
 Notes are kept in a file.
 
-- When a note is added and the terminal is closed, then \`list\` shows it.
+#### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it
 
 (plan \`seed\`)
 `;
-export const PURPOSE = c => `# Capability: ${c}
+// What a record of an item, purpose or follow-up ends with, as the commands write it.
+export const foot = (kind, record, {base = 'none', summary = 'a summary', status, note = ''} = {}) => `## Record
+- entry: 1
+- kind: ${kind}
+- record: ${record}
+- action: planning
+- route: intent approved
+- date: 2026-01-01
+- session: s0
+- authority: yes
+- base: ${base}
+- summary: ${summary}${status ? `\n- status: ${status}\n- note:${note ? ` ${note}` : ''}` : ''}
+`;
+export const PURPOSE_BODY = c => `# ${c}
 
 ## Purpose
 
@@ -65,12 +80,19 @@ export const PURPOSE = c => `# Capability: ${c}
 - **Scope:** notes / no sync
 - **Success:** the owner remembers.
 `;
-// An item body that adds one requirement to `cap` (and depends on `deps`), or changes R1 of notes when `change`.
+// The purpose as a record on the records branch.
+export const PURPOSE = c => `${PURPOSE_BODY(c)}\n${foot('purpose', 'capability', {summary: 'keeps notes.'})}`;
+// An item body (title to follow-ups) that adds one requirement to `cap` (and depends on `deps`), or changes R1 of notes when `change`.
 export function itemBody({cap = 'notes', deps = [], add = 'Notes can be searched', change = false} = {}) {
-  return `## Outcome
-It works.
+  return `# It works
 
-## Leaves out
+## Why
+Notes are lost. The owner wants them kept.
+
+## What changes
+- It works.
+
+## Not included
 Sync.
 
 ## Depends on
@@ -78,28 +100,37 @@ ${deps.length ? deps.map(d => `- \`${d}\`: it builds on it`).join('\n') : 'none'
 
 ## Capability: ${cap}
 
-${change ? `### change R1 · Notes survive a restart
+${change ? `### Changed requirements
+
+#### Requirement: Notes survive a restart (R1)
 Notes are kept in a database.
 
-- When a note is added and the terminal is closed, then \`list\` shows it.` : `### add · ${add}
+##### Scenario: A note is kept after the terminal closes
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it` : `### Added requirements
+
+#### Requirement: ${add}
 Searching finds notes by a word.
 
-- When a note holds "milk" and \`find milk\` runs, then the note is printed.`}
+##### Scenario: A word finds a note
+- WHEN a note holds "milk" and \`find milk\` runs
+- THEN the note is printed`}
 
 ## Follow-ups taken up
 none
 `;
 }
-// Writes an item draft: its header as drafted (summary filled), the body given.
+// Writes a draft: the body given, then the foot the draft has (its summary set when one is given).
 export function writeItem(file, body, summary = `outcome of ${file.replace(/.*item\.|\.md$/g, '')}`) {
-  const text = read(file), head = text.slice(0, text.indexOf('\n\n'));
-  writeFileSync(file, `${head.replace(/^summary:.*$/m, `summary: ${summary}`)}\n\n${body}`);
+  const text = read(file), at = text.indexOf('\n## Record\n'), head = text.slice(at + 1).replace(/^- summary:.*$/m, `- summary: ${summary}`);
+  writeFileSync(file, `${body.replace(/\n+$/, '')}\n\n${head}`);
 }
+// Writes a purpose draft for capability `c`, keeping the foot of the draft.
+export const writePurpose = (file, c, body = PURPOSE_BODY(c)) => writeItem(file, body, 'keeps notes.');
 // Seeds the project: the notes purpose on the records branch, its requirements on main.
 export function seed(repo, {items = {}} = {}) {
-  writeFileSync(join(repo, 'notes.md'), REQS);
   execFileSync('mkdir', ['-p', join(repo, 'capabilities')]);
-  execFileSync('mv', [join(repo, 'notes.md'), join(repo, 'capabilities', 'notes.md')]);
+  writeFileSync(join(repo, 'capabilities', 'notes.md'), REQS);
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'requirements');
   const base = git(repo, 'rev-parse', '--short', 'HEAD').trim();
   const files = [{path: 'capabilities/notes/purpose.md', content: PURPOSE('notes')}];
@@ -108,21 +139,10 @@ export function seed(repo, {items = {}} = {}) {
   return base;
 }
 export function itemRecord(id, {base = 'none', status = 'wanted', note = '', ...o} = {}) {
-  return `entry: 1
-kind: item
-record: items
-action: planning
-route: intent approved
-date: 2026-01-01
-session: s0
-authority: yes
-base: ${base}
-summary: outcome of ${id}
-status: ${status}
-note: ${note}
-
-${itemBody(o)}`;
+  return `${itemBody(o)}\n${foot('item', 'items', {base, summary: `outcome of ${id}`, status, note})}`;
 }
+// An item record with the body given (title to follow-ups) and the foot of itemRecord.
+export const withBody = (id, base, text, o = {}) => { const r = itemRecord(id, {base, ...o}); return `${text.replace(/\n+$/, '')}\n\n${r.slice(r.indexOf('## Record'))}`; };
 // An owner route as the card asks: the check first (it stores the fingerprints), then the route with the owner's words.
 export const checked = (c, args) => { route(c, {...args, check: true}); return route(c, args); };
 // planning at the intent stage, with drafted items (id → itemBody options) and purposes, then intent approved.
@@ -130,7 +150,7 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
   const c = env ? ctx(repo, env) : ctx(repo);
   start(c, {action: 'planning', name});
   const dir = intentDir(repo, name);
-  for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writeFileSync(join(dir, `purpose.${p}.md`), PURPOSE(p)); }
+  for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writePurpose(join(dir, `purpose.${p}.md`), p); }
   for (const [id, o] of Object.entries(items)) { draft(c, {name, kind: 'item', id}); writeItem(join(dir, `item.${id}.md`), itemBody(o)); }
   fill(join(dir, 'governance-ledger.approval.md'));
   return checked(c, {action: 'planning', name, route: 'intent approved', owner});

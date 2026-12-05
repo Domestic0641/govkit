@@ -28,7 +28,7 @@ function setup({kit, conflict = false, plan = 'p1'} = {}) {
 const scratchCount = repo => g(repo, 'worktree', 'list', '--porcelain').split('\n').filter(l => l.startsWith('worktree ')).filter(l => l.includes('kit-merge-')).length;
 // The change callback: writes a requirements file in the scratch tree and returns what it delivered. It records what it was given.
 let given = null;
-const writeDelivered = a => { given = a; write(a.dir, 'capabilities/demo.md', '# demo\n\n### R1 · It works\nIt works.\n\n(plan `p1`)\n'); return {delivered: {changes: [{capability: 'demo', added: [{n: 1, name: 'It works'}]}], items: ['alpha']}}; };
+const writeDelivered = a => { given = a; write(a.dir, 'capabilities/demo.md', '# demo\n\n## Requirements\n\n### Requirement: It works (R1)\nIt works.\n\n(plan `p1`)\n'); return {delivered: {changes: [{capability: 'demo', added: [{n: 1, name: 'It works'}]}], items: ['alpha']}}; };
 const MSG = 'Complete p1\n\nGovkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p1\n';
 const build = (s, extra = {}) => buildMerge({repo: s.repo, plan: s.plan, message: MSG, change: writeDelivered, tmp: s.top, ...extra});
 
@@ -64,7 +64,7 @@ test('buildMerge: a clean merge leaves the default branch where it was', () => {
   assert.deepEqual([given.plan, given.base, given.tip], ['p1', s.base, s.tip]);
   assert.equal(g(s.repo, 'rev-list', '--parents', '-n', '1', r.merge), `${r.merge} ${s.base} ${s.tip}`);
   assert.equal(g(s.repo, 'log', '-1', '--format=%B', r.merge), MSG.trim());
-  assert.match(g(s.repo, 'show', `${r.merge}:capabilities/demo.md`), /### R1 · It works/);
+  assert.match(g(s.repo, 'show', `${r.merge}:capabilities/demo.md`), /### Requirement: It works \(R1\)/);
   assert.equal(g(s.repo, 'show', `${r.merge}:b.txt`), 'b');
   assert.equal(g(s.repo, 'rev-parse', `${r.merge}^{tree}`), r.tree);
   assert.equal(g(s.repo, 'rev-parse', 'main'), s.base);

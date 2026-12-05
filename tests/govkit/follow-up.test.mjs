@@ -8,7 +8,8 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
 import {add, set, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
+import {validateEntry} from '../../govkit/bin/lib/records.mjs';
+import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today} from '../../govkit/bin/lib/inputs.mjs';
 import {seed, PURPOSE, approveIntent, read} from './fixtures.mjs';
@@ -42,7 +43,7 @@ const SECTIONS = ['## Why it matters', '## What was seen', "## Owner's words", '
 const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'status', 'note'];
 // The file's entry; it passes validateEntry.
 const checkEntry = (repo, id) => {
-  const e = parseLedger(readRecord(repo, PATH(id))).entries[0];
+  const e = footEntry(readRecord(repo, PATH(id)));
   assert.deepEqual(validateEntry(kitRoot, e), []);
   return e;
 };
@@ -76,7 +77,8 @@ test('add writes one entry with every header line and section; offered without a
   assert.match(text, /## What was seen\nThe run at abc1234 failed\.\n/);
   assert.match(text, /## Owner's words\nnone yet\n/);
   assert.match(text, /## Possible approach\nLook at the parser\.\n/);
-  assert.match(text, /## Not checked\nThe Windows path\.\n$/);
+  assert.match(text, /## Not checked\nThe Windows path\.\n\n## Record\n- entry: 1\n/);
+  assert.ok(text.startsWith('# Check the alpha path\n\n## Why it matters\n'), 'the title is the summary, first');
   assert.equal(git(repo, 'log', '-1', '--format=%s', 'records').trim(), `follow-up: ${id} (notes)`);
 }));
 
@@ -203,8 +205,8 @@ test('set changes only the status and note lines', () => inRepo(repo => {
   const after = readRecord(repo, PATH(id)).split('\n');
   assert.equal(after.length, before.length);
   const differ = before.map((l, i) => [l, after[i]]).filter(([a, b]) => a !== b);
-  assert.deepEqual(differ.map(([a]) => a.split(':')[0]), ['status', 'note']);
-  assert.deepEqual(differ.map(([, b]) => b), ['status: open', 'note: open: yes, go']);
+  assert.deepEqual(differ.map(([a]) => a.split(':')[0]), ['- status', '- note']);
+  assert.deepEqual(differ.map(([, b]) => b), ['- status: open', '- note: open: yes, go']);
 }));
 
 // ---- list and show

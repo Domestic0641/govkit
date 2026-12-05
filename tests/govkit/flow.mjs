@@ -8,26 +8,36 @@ import {git, ctx, intentDir, fill, checked, PLAN} from './fixtures.mjs';
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
 
-// An item body from blocks: {capability: ['### add · …\n…', …]}, depending on `deps`.
+// An item body from blocks: {capability: [{group, text}, …]}, depending on `deps`. A block is made by add, change or remove.
 export function body(blocks, deps = []) {
-  return `## Outcome
-It works.
+  const caps = Object.entries(blocks).map(([c, list]) => {
+    const groups = ['Added', 'Changed', 'Removed'].map(g => [g, list.filter(b => b.group === g)]).filter(([, l]) => l.length);
+    return `## Capability: ${c}\n\n${groups.map(([g, l]) => `### ${g} requirements\n\n${l.map(b => b.text).join('\n\n')}`).join('\n\n')}`;
+  });
+  return `# It works
 
-## Leaves out
+## Why
+Notes are lost. The owner wants them kept.
+
+## What changes
+- It works.
+
+## Not included
 Sync.
 
 ## Depends on
 ${deps.length ? deps.map(d => `- \`${d}\`: it builds on it`).join('\n') : 'none'}
 
-${Object.entries(blocks).map(([c, list]) => `## Capability: ${c}\n\n${list.join('\n\n')}`).join('\n\n')}
+${caps.join('\n\n')}
 
 ## Follow-ups taken up
 none
 `;
 }
-export const add = (name, scenario = `When ${name.toLowerCase()} is tried, then it works.`) => `### add · ${name}\n${name} holds.\n\n- ${scenario}`;
-export const change = (n, name, scenario = `When ${name.toLowerCase()} is tried again, then it still works.`) => `### change R${n} · ${name}\n${name} holds, now better.\n\n- ${scenario}`;
-export const remove = (n, name) => `### remove R${n} · ${name}\nBecause it is no longer wanted.`;
+const scen = (name, s) => `##### Scenario: ${name}\n- WHEN ${s.when}\n- THEN ${s.then}`;
+export const add = (name, s = {when: `${name.toLowerCase()} is tried`, then: 'it works'}) => ({group: 'Added', text: `#### Requirement: ${name}\n${name} holds.\n\n${scen('It is tried', s)}`});
+export const change = (n, name, s = {when: `${name.toLowerCase()} is tried again`, then: 'it still works'}) => ({group: 'Changed', text: `#### Requirement: ${name} (R${n})\n${name} holds, now better.\n\n${scen('It is tried again', s)}`});
+export const remove = (n, name) => ({group: 'Removed', text: `#### Requirement: ${name} (R${n})\nBecause it is no longer wanted.`});
 
 // A plan for `items` with one Measured-by line for each scenario ([id, requirement name, scenario number]).
 export function planFor(name, items, measured, {independent = 'no: a fixture plan, reviewed in the test\'s own context', research = 'none needed, because nothing is unknown.'} = {}) {

@@ -13,7 +13,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody} from './fixtures.mjs';
 import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
 
 const made = [];
@@ -52,7 +52,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
   const parents = git(repo, 'rev-list', '--parents', '-n', '1', 'main').trim().split(' ');
   assert.equal(parents.length, 3, 'a two-parent merge');
   assert.match(out, new RegExp(`^merged: ${git(repo, 'rev-parse', '--short', 'main').trim()} into main \\((fast-forward|ref)\\)\\n`));
-  assert.match(git(repo, 'show', 'main:capabilities/notes.md'), /\n### R2 · Notes can be searched\nSearching finds notes by a word\.\n\n- When a note holds "milk" and `find milk` runs, then the note is printed\.\n\n\(plan `p1`\)\n$/);
+  assert.match(git(repo, 'show', 'main:capabilities/notes.md'), /\n### Requirement: Notes can be searched \(R2\)\nSearching finds notes by a word\.\n\n#### Scenario: A word finds a note\n- WHEN a note holds "milk" and `find milk` runs\n- THEN the note is printed\n\n\(plan `p1`\)\n$/);
   const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
   assert.equal(hv(c, 'kind'), 'completion'); assert.equal(hv(c, 'authority'), OWNER); assert.equal(hv(c, 'outcome'), 'accepted');
   assert.match(c.body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- notes: added R2 · Notes can be searched\n- Items delivered: alpha\n*$/);
@@ -79,10 +79,10 @@ test('accepted, no remote: the merge with the requirement added and the completi
 
 test('two items touching two capabilities: add, change and remove applied, numbers never reused, a new requirements file', () => inRepo(repo => {
   seed(repo);
-  commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### R2 · Notes can be listed\nA list shows every note.\n\n- When two notes exist and \`list\` runs, then both are printed.\n\n(plan \`seed\`)\n`});
+  commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### Requirement: Notes can be listed (R2)\nA list shows every note.\n\n#### Scenario: Two notes exist\n- WHEN two notes exist and \`list\` runs\n- THEN both are printed\n\n(plan \`seed\`)\n`});
   const c = ctx(repo);
   start(c, {action: 'planning', name: 'p0'});
-  draft(c, {name: 'p0', kind: 'purpose', id: 'tags'}); writeFileSync(join(intentDir(repo, 'p0'), 'purpose.tags.md'), PURPOSE('tags'));
+  draft(c, {name: 'p0', kind: 'purpose', id: 'tags'}); writePurpose(join(intentDir(repo, 'p0'), 'purpose.tags.md'), 'tags');
   draft(c, {name: 'p0', kind: 'item', id: 'alpha'});
   writeItem(join(intentDir(repo, 'p0'), 'item.alpha.md'), body({notes: [change(1, 'Notes survive a restart'), remove(2, 'Notes can be listed')]}));
   draft(c, {name: 'p0', kind: 'item', id: 'beta'});
@@ -101,15 +101,15 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   assert.match(shown, /\n- `plan-ledger` › completion — `record-answer` · draft: [^\n]*plan-ledger\.completion\.md\n- `capability` › requirements — `apply-delivered` · when: on accepted\n\n/);
   assert.ok(shown.includes('`govkit rule findings`') && shown.includes('## Scenarios') && !shown.includes('## Template'));
   assert.match(shown, /## Requirement changes\n\n### notes\n\n- added R3 · Notes have tags\n- changed R1 · Notes survive a restart\n- removed R2 · Notes can be listed\n\n### tags\n\n- added R1 · Tags are listed\n\nItems delivered by a yes: alpha, beta\n/);
-  assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1: When notes survive a restart is tried again, then it still works\.\n {2}- Measured by: a test shows it\n- beta · Notes have tags · 1: /);
+  assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1 \(It is tried again\): WHEN notes survive a restart is tried again; THEN it still works\n {2}- Measured by: a test shows it\n- beta · Notes have tags · 1 \(It is tried\): /);
   const out = accept(wt).output;
   assert.match(out, /\nrequirement: notes: added R3 · Notes have tags\nrequirement: notes: changed R1 · Notes survive a restart\nrequirement: notes: removed R2 · Notes can be listed\nrequirement: tags: added R1 · Tags are listed\nitems delivered: alpha, beta\n/);
   const notes = git(repo, 'show', 'main:capabilities/notes.md');
-  assert.match(notes, /### R1 · Notes survive a restart\nNotes survive a restart holds, now better\.\n\n- When notes survive a restart is tried again, then it still works\.\n\n\(plan `p1`\)\n/);
-  assert.match(notes, /### R2 · Notes can be listed \(removed\)\n\(plan `p1`\)\n/);
-  assert.match(notes, /### R3 · Notes have tags\n/);
-  assert.doesNotMatch(notes, /### R2 · Notes have tags/);
-  assert.match(git(repo, 'show', 'main:capabilities/tags.md'), /^# tags\n\n### R1 · Tags are listed\nTags are listed holds\.\n/);
+  assert.match(notes, /### Requirement: Notes survive a restart \(R1\)\nNotes survive a restart holds, now better\.\n\n#### Scenario: It is tried again\n- WHEN notes survive a restart is tried again\n- THEN it still works\n\n\(plan `p1`\)\n/);
+  assert.match(notes, /### Requirement: Notes can be listed \(R2\) \(removed\)\n\(plan `p1`\)\n/);
+  assert.match(notes, /### Requirement: Notes have tags \(R3\)\n/);
+  assert.doesNotMatch(notes, /Requirement: Notes have tags \(R2\)/);
+  assert.match(git(repo, 'show', 'main:capabilities/tags.md'), /^# tags\n\n## Requirements\n\n### Requirement: Tags are listed \(R1\)\nTags are listed holds\.\n/);
   const e = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
   assert.match(e.body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- notes: added R3 · Notes have tags\n- notes: changed R1 · Notes survive a restart\n- notes: removed R2 · Notes can be listed\n- tags: added R1 · Tags are listed\n- Items delivered: alpha, beta\n*$/);
   assert.match(itemsView(ctx(repo), {all: true}).output, /^- gamma: outcome of gamma — stale: notes R2 changed since its base [0-9a-f]+; notes already has a requirement "Notes have tags" \(R3\) · touches notes · depends on nothing\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n- beta: outcome of beta — delivered · touches notes, tags · depends on nothing\n$/);
@@ -134,7 +134,7 @@ test('merge-conflict, check-failed and change-failed refuse and change nothing',
   // Main gained a requirement of the name alpha adds: the item is stale (r5 finding 5), shown and refused before any merge.
   inRepo(repo => {
     const wt = reviewed(repo);
-    commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### R2 · Notes can be searched\nBy hand.\n\n- When a word is given, then notes are found.\n\n(plan \`other\`)\n`});
+    commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### Requirement: Notes can be searched (R2)\nBy hand.\n\n#### Scenario: A word is given\n- WHEN a word is given\n- THEN notes are found\n\n(plan \`other\`)\n`});
     const shown = readyCompletion(wt);
     assert.match(shown, /## Requirement changes\n\n### notes\n\n- cannot be applied: add "Notes can be searched": a requirement of that name already exists in notes\n/);
     assert.match(shown, /The route accepted will refuse:\n- the item alpha is stale: notes already has a requirement "Notes can be searched" \(R2\)\n- the changes to notes cannot be applied\n/);
@@ -145,10 +145,9 @@ test('merge-conflict, check-failed and change-failed refuse and change nothing',
   // The requirement changes cannot be applied though no item is stale: alpha renames R1 to a name main has since added.
   inRepo(repo => {
     const base = seed(repo);
-    const r = itemRecord('alpha', {base});
-    commitRecords({repo, message: 'alpha', files: [{path: 'items/alpha.md', content: r.slice(0, r.indexOf('\n\n') + 2) + body({notes: [change(1, 'Notes persist')]})}]});
+    commitRecords({repo, message: 'alpha', files: [{path: 'items/alpha.md', content: withBody('alpha', base, body({notes: [change(1, 'Notes persist')]}))}]});
     const wt = toCompletion(repo, {plan: planFor('p1', ['alpha'], [['alpha', 'Notes persist']])});
-    commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### R2 · Notes persist\nBy hand.\n\n- When a, then b.\n\n(plan \`other\`)\n`});
+    commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### Requirement: Notes persist (R2)\nBy hand.\n\n#### Scenario: A\n- WHEN a\n- THEN b\n\n(plan \`other\`)\n`});
     const shown = readyCompletion(wt);
     assert.match(shown, /- cannot be applied: change R1 "Notes persist": a requirement of that name already exists in notes\n/);
     assert.doesNotMatch(shown, /is stale/);
@@ -161,7 +160,7 @@ test('merge-conflict, check-failed and change-failed refuse and change nothing',
 
 test('change-failed: the change branch edits a requirements file directly', () => inRepo(repo => {
   const wt = reviewed(repo);
-  writeFileSync(join(wt, 'capabilities/notes.md'), `${REQS}\n### R2 · By hand\nEdited.\n`);
+  writeFileSync(join(wt, 'capabilities/notes.md'), `${REQS}\n### Requirement: By hand (R2)\nEdited.\n`);
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'edit requirements');
   const shown = readyCompletion(wt);
   assert.match(shown, /The route accepted will refuse:\n- the branch edits capabilities\/notes\.md directly\n/);
@@ -191,7 +190,7 @@ test('Now ready leaves out an item the merge made stale; items shows it stale', 
 
 test('an item no longer wanted (dropped on the records branch) is refused; nothing changes', () => inRepo(repo => {
   const wt = reviewed(repo); readyCompletion(wt);
-  commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('status: wanted', 'status: dropped').replace(/^note:.*$/m, 'note: dropped: not now')}], message: 'drop\n'});
+  commitRecords({repo, files: [{path: 'items/alpha.md', content: readRecord(repo, 'items/alpha.md').replace('- status: wanted', '- status: dropped').replace(/^- note:.*$/m, '- note: dropped: not now')}], message: 'drop\n'});
   const s = state(repo, wt);
   // The drop changed the item since the plan's review, and the refusal says so, with the owner's words, not plan-moved.
   throwsWith(() => accept(wt), /^item-not-wanted \(stop\): the item alpha was dropped \(dropped: not now\); the plan cannot be completed with it\./);
@@ -245,7 +244,7 @@ test('a call cut after the default branch moved is finished by a second call fro
 
 test('start completion prints the scenarios, evidence, reviews, requirement changes, what a yes sets going, and the cost', () => inRepo(repo => {
   const wt = reviewed(repo), out = readyCompletion(wt);
-  assert.match(out, /## Scenarios\n\n- alpha · Notes can be searched · 1: When a note holds "milk" and `find milk` runs, then the note is printed\.\n {2}- Measured by: a test finds milk\n/);
+  assert.match(out, /## Scenarios\n\n- alpha · Notes can be searched · 1 \(A word finds a note\): WHEN a note holds "milk" and `find milk` runs; THEN the note is printed\n {2}- Measured by: a test finds milk\n/);
   assert.match(out, /## Evidence\n\nentry: \d+\nkind: evidence\n[\s\S]*summary: EVIDENCE-MARK/);
   assert.match(out, /## Reviews\n\n- plan-review: route passed · reviewer same context · test · PLAN-REVIEW-MARK\n- delivery-review: route passed · reviewer same context · test · DELIVERY-REVIEW-MARK\n/);
   assert.match(out, /## Requirement changes\n\n### notes\n\n- added R2 · Notes can be searched\n\nItems delivered by a yes: alpha\n\n## Follow-ups this change raised\n\nnone\n/);

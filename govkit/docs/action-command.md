@@ -218,7 +218,7 @@ are mechanical; whether the plan is right is the review's judgment.
   is left. Only the template's own placeholders count, so a plan may hold
   angle brackets of its own.
 - Its items are the ones stored at `open`.
-- Every scenario of the items' requirement blocks has a Measured-by line.
+- Every scenario of the items' requirement blocks has a Measured-by line. A line names its scenario by number or by name; a name that matches none is refused, and the valid names are given.
 - The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit.
 - The research it cites exists. The Tests and Documentation sections are
   filled. Every task has its fields (a Read line too) and names a line of the Meaning.

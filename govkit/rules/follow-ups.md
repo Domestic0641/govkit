@@ -14,9 +14,10 @@ follow-up.
 ## One file, written when noticed
 
 A follow-up is one small file, written from the follow-up template through
-the `follow-up` command. Its header names one target and gives the
-follow-up in one line; its body says why it matters, what was seen, what
-the owner said and, where it helps, a possible approach.
+the `follow-up` command. It starts with the follow-up in one line. Its body
+says why it matters, what was seen, what the owner said and, where it
+helps, a possible approach. Its header, which names one target, is at the
+foot, under `## Record`.
 
 - Name one target. If no capability covers it, the target is
   `new capability`.

@@ -3,14 +3,15 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {templateOf} from './render.mjs';
-import {newEntry, validateEntry, parseLedger} from './records.mjs';
+import {newEntry, validateEntry} from './records.mjs';
+import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {branchTip, readAt, ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
-import {checkItem, checkItems, placeholderIn} from './plan.mjs';
-import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf} from './inputs.mjs';
+import {checkItem, checkItems, placeholderIn, scenarioLines} from './plan.mjs';
+import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf, whatItIs} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
-import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, setHeader, collapse, shortOf, firstLine} from './target.mjs';
+import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, collapse, shortOf, firstLine} from './target.mjs';
 import {didYouMean} from './suggest.mjs';
 
 // item.<id>.md and purpose.<capability>.md in a drafts folder.
@@ -42,18 +43,18 @@ export function draft(ctx, {name, kind, id}) {
   updateStart(dir, cur => { const o = cur ?? started; return {...o, drafts: {...(o.drafts ?? {}), [file]: {path, sha1: sha1(text), tip}}}; });
   return {output: `draft: ${path}\n${current === null ? `from the template: a new ${kind === 'item' ? 'item' : 'capability purpose'}` : `from the record on ${RECORDS_BRANCH}: ${recordPath(kind, id)}`}\n`, path};
 }
-// The text a draft starts from: the record as it stands (an item's header made ready for a new route), else the template.
+// The text a draft starts from: the record as it stands (its header made ready for a new route), else the template.
 export function draftText(ctx, kind, id, current) {
-  const {repo, kitRoot, env} = ctx;
-  if (kind === 'purpose') return current ?? `# Capability: ${id}\n\n${templateOf(kitRoot, 'capability', 'purpose')}\n`;
+  const {repo, kitRoot, env} = ctx, record = kind === 'purpose' ? ['capability', 'purpose'] : ['items', 'item'];
   if (current !== null) {
-    const it = readItem(current);
-    if (!it || it.status !== 'wanted') throw refuse('item-not-open', 'stop', `the item ${id} is ${it ? it.status || 'without a status' : 'not readable'}; only a wanted item is drafted again.`, NOTHING_WRITTEN);
+    const it = kind === 'item' ? readItem(current) : footEntry(current) && {status: 'wanted'};
+    if (!it || it.status !== 'wanted') throw refuse('item-not-open', 'stop', `the ${kind} ${id} is ${it ? it.status || 'without a status' : 'not readable (it needs a title first and a "## Record" foot: run bin/migrate-records.mjs)'}; only a wanted ${kind} is drafted again.`, NOTHING_WRITTEN);
     let raw = current;
-    for (const [k, v] of [['action', 'planning'], ['route', 'pending'], ['date', today()], ['session', sessionOf(env)], ['authority', '']]) raw = setHeader(raw, k, v);
+    for (const [k, v] of [['action', 'planning'], ['route', 'pending'], ['date', today()], ['session', sessionOf(env)], ['authority', '']]) raw = setFoot(raw, k, v);
     return raw;
   }
-  return newEntry(kitRoot, 'items', 'item', {action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: fullRef(repo, defaultOrHead(repo)), status: 'wanted'});
+  const text = newEntry(kitRoot, ...record, {action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: fullRef(repo, defaultOrHead(repo)), ...(kind === 'item' ? {status: 'wanted'} : {})});
+  return kind === 'purpose' ? text.replace(/^# .*/, `# ${id}`) : text;
 }
 
 // The fields a capability's Purpose holds (records/capability.md), each "- **<field>:** <text>".
@@ -88,24 +89,31 @@ export function checkIntentDrafts(ctx, o) {
   if (!o.collect) return out;
   const purposes = touched.filter(x => x.kind === 'purpose'), items = touched.filter(x => x.kind === 'item');
   const capHolders = templatePlaceholders(kitRoot, 'capability'), itemHolders = templatePlaceholders(kitRoot, 'items');
+  const checkHeader = (x, kind, record) => {
+    const e = footEntry(x.text), at = k => (e?.header.find(h => h.key === k)?.value ?? '').trim();
+    if (!e) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
+    if (at('kind') !== kind || at('record') !== record) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its kind and record are "${at('kind')}" and "${at('record')}"; ${kind === 'item' ? 'an item is kind item, record items' : 'a purpose is kind purpose, record capability'}.`, tail);
+    if (at('authority') !== '') throw refuse('authority-set', 'retry-safe', `${x.file}: the "authority" line is filled in; leave authority empty: the command writes it.`, tail);
+    if (at('route') !== 'pending' && at('route') !== route) throw refuse('entry-elsewhere', 'retry-safe', `${x.file}: its "route" is "${at('route')}" but this call takes "${route}".`, tail);
+    return {at, bad: validateEntry(kitRoot, footEntry(commitText(x.text, {route, owner: 'checked', base: 'checked', session: 'checked'})))};
+  };
   for (const p of purposes) {
-    if (!p.text.startsWith(`# Capability: ${p.id}\n`)) throw refuse('draft-invalid', 'retry-safe', `${p.file}: it must begin "# Capability: ${p.id}", the capability it is the purpose of.`, tail);
+    if (!p.text.startsWith(`# ${p.id}\n`)) throw refuse('draft-invalid', 'retry-safe', `${p.file}: it must begin "# ${p.id}", the capability it is the purpose of.`, tail);
     const ph = placeholderIn(p.text, capHolders);
     if (ph) throw refuse('draft-invalid', 'retry-safe', `${p.file}: a placeholder is still in the text: ${ph}; replace it with what it asks for.`, tail);
     const empty = PURPOSE_FIELDS.find(f => !purposeField(p.text, f));
     if (empty) throw refuse('draft-invalid', 'retry-safe', `${p.file}: the Purpose field "${empty}" is empty; write what it asks for.`, tail);
+    const {bad} = checkHeader(p, 'purpose', 'capability');
+    if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${p.file}: ${bad[0]}.`, tail);
     out.purposes.push({...p, capability: p.id});
   }
   const capabilities = [...new Set([...capabilityNames(repo), ...purposes.map(p => p.id)])];
   for (const x of items) {
     const it = readItem(x.text);
-    if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be one entry: a header starting with an "entry:" line, a blank line, then the body.`, tail);
-    if (it.kind !== 'item' || it.record !== 'items') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its kind and record are "${it.kind}" and "${it.record}"; an item is kind item, record items.`, tail);
+    if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
     if (it.status !== 'wanted') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its status is "${it.status}"; a drafted item is wanted (an item is dropped with govkit item drop).`, tail);
     if (!it.summary) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its summary is empty; write the outcome in one line.`, tail);
-    if (it.authority !== '') throw refuse('authority-set', 'retry-safe', `${x.file}: the "authority" line is filled in; leave authority empty: the command writes it.`, tail);
-    if (it.route !== 'pending' && it.route !== route) throw refuse('entry-elsewhere', 'retry-safe', `${x.file}: its "route" is "${it.route}" but this call takes "${route}".`, tail);
-    const ready = parseLedger(commitText(x.text, {route, owner: 'checked', base: 'checked', session: 'checked'})).entries[0], bad = validateEntry(kitRoot, ready);
+    const {bad} = checkHeader(x, 'item', 'items');
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${x.file}: ${bad[0]}.`, tail);
     const problems = checkItem(it.parsed, {id: x.id, requirementsOf: c => requirementsAt(repo, ref, c), capabilities, placeholders: itemHolders});
     if (problems.length) throw refuse('items-invalid', 'retry-safe', `${problems.slice(0, 8).join('; ')}${problems.length > 8 ? ` (+${problems.length - 8} more)` : ''}; fix ${x.file}.`, tail);
@@ -129,10 +137,13 @@ export function checkIntentDrafts(ctx, o) {
 }
 // The refusal for a record that another session changed after the draft was made.
 export const changedSince = (x, t, tail = NOTHING_COMMITTED) => refuse('changed', 'retry-safe', `${recordPath(x.kind, x.id)} changed on the records branch since ${x.file} was drafted; move the draft aside, run govkit draft ${t.name} ${x.kind} ${x.id} again, and redo the edit on the new text.`, tail);
-// An item draft as it is committed: entry 1, the route, today, the owner's words, the default ref's short id.
+// An item or purpose draft as it is committed: entry 1, the route, today, the owner's words, the default ref's short id. A purpose
+// with no summary gets its "What it is" line.
 export function commitText(text, {route, owner, base, session}) {
-  let raw = String(text).replace(/^entry:[^\n]*/, 'entry: 1');
-  for (const [k, v] of [['route', route], ['date', today()], ['authority', owner], ['base', base], ['session', session]]) raw = setHeader(raw, k, v);
+  let raw = setFoot(String(text), 'entry', '1');
+  for (const [k, v] of [['route', route], ['date', today()], ['authority', owner], ['base', base], ['session', session]]) raw = setFoot(raw, k, v);
+  const e = footEntry(raw), at = k => e?.header.find(h => h.key === k)?.value.trim();
+  if (at('kind') === 'purpose' && !at('summary')) raw = setFoot(raw, 'summary', collapse(whatItIs(raw)));
   return raw.endsWith('\n') ? raw : raw + '\n';
 }
 
@@ -151,8 +162,9 @@ function itemText(repo, id) {
 }
 export function itemShow(ctx, {id}) {
   // The record, its base shown short.
-  const raw = itemText(ctx.repo, id).replace(/^base: ([0-9a-f]{40})$/m, (l, b) => `base: ${shortRef(ctx.repo, b)}`);
-  return {output: raw.endsWith('\n') ? raw : raw + '\n'};
+  const raw = itemText(ctx.repo, id).replace(/^- base: ([0-9a-f]{40})$/m, (l, b) => `- base: ${shortRef(ctx.repo, b)}`);
+  const lines = scenarioLines({[id]: readItem(raw)?.parsed ?? {capabilities: []}}, [id]);
+  return {output: (raw.endsWith('\n') ? raw : raw + '\n') + (lines.length ? `\nScenarios (a plan may refer to one by its number or its name):\n${lines.join('\n')}\n` : '')};
 }
 export function itemDrop(ctx, {id, owner}) {
   const {repo} = ctx, raw = itemText(repo, id), it = readItem(raw);
@@ -164,7 +176,7 @@ export function itemDrop(ctx, {id, owner}) {
   if (needed.length) throw refuse('item-needed', 'stop', `the wanted ${needed.length > 1 ? 'items' : 'item'} ${needed.join(', ')} ${needed.length > 1 ? 'depend' : 'depends'} on ${id}; change or drop ${needed.length > 1 ? 'them' : 'it'} first.`, NOTHING_COMMITTED);
   const words = collapse(owner);
   if (!words) throw refuse('needs-owner', 'owner-action', 'dropping an item is decided by the owner; ask them, then pass their words: --owner "<their words>".', NOTHING_COMMITTED);
-  const content = setHeader(setHeader(raw, 'status', 'dropped'), 'note', `dropped: ${words}`);
+  const content = setFoot(setFoot(raw, 'status', 'dropped'), 'note', `dropped: ${words}`);
   try {
     const done = commitRecords({repo, files: [{path: itemFile(id), content: content.endsWith('\n') ? content : content + '\n'}], message: `item: ${id} dropped`, afterCheck: ctx.afterCheck, expect: {[itemFile(id)]: raw}});
     return {output: `item: ${id} · dropped\ncommit: ${shortOf(repo, done.commit)} on ${RECORDS_BRANCH}: ${itemFile(id)}\n`};

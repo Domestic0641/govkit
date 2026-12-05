@@ -2,8 +2,11 @@
 import {branchTip, readAt, listAt, commitFiles, ConflictError} from './git-store.mjs';
 import {RECORDS_BRANCH, recordOf} from './paths.mjs';
 import {appendOnly, parseLedger} from './records.mjs';
+import {footEntry, footChanges} from './foot.mjs';
 
 const tipOf = repo => branchTip(repo, RECORDS_BRANCH).tip;
+// What a new text of a ledger or follow-up file changes beyond what it allows. A follow-up has its header at the foot: only status and note change.
+const changes = (path, old, now) => recordOf(path).record !== 'follow-ups' ? appendOnly(old, now ?? '') : old === '' ? [] : footChanges(old, now ?? '');
 
 // The file's text at the records branch's tip, or null when the branch or the file does not exist.
 export function readRecord(repo, path) {
@@ -23,9 +26,10 @@ export function commitRecords({repo, files, message, afterCheck, expect = {}}) {
   for (const f of files) {
     if (!recordOf(f.path)) continue;
     const old = readRecord(repo, f.path);
-    if (old !== null) problems.push(...appendOnly(old, f.content ?? '').map(m => `${f.path}: ${m}`));
+    if (old !== null) problems.push(...changes(f.path, old, f.content).map(m => `${f.path}: ${m}`));
     else if (f.content !== null) {
-      try { parseLedger(f.content); } catch (e) { problems.push(`${f.path}: ${e.message}`); }
+      if (recordOf(f.path).record === 'follow-ups') { if (!footEntry(f.content)) problems.push(`${f.path}: it has no "## Record" foot`); }
+      else try { parseLedger(f.content); } catch (e) { problems.push(`${f.path}: ${e.message}`); }
     }
   }
   if (problems.length) throw new Error(`a ledger may only be appended to:\n${problems.join('\n')}`);
@@ -36,7 +40,7 @@ export function commitRecords({repo, files, message, afterCheck, expect = {}}) {
     for (const f of files) {
       if (!recordOf(f.path)) continue;
       const text = ctx.old ? readAt(repo, ctx.old, f.path) : null;
-      const m = appendOnly(text ?? '', f.content ?? '');
+      const m = changes(f.path, text ?? '', f.content);
       if (m.length) latePaths.push(f.path);
       late.push(...m.map(x => `${f.path}: ${x}`));
     }

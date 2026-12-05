@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges} from '../../govkit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, measuredFor} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -9,35 +9,47 @@ const PH_ITEMS = placeholdersOf(read('items.md'));
 
 const REQS = `# notes
 
-Prose before the groups.
+Prose before the requirements.
 
-## Storage
+## Requirements
 
-### R1 · Notes survive a restart
+### Requirement: Notes survive a restart (R1)
 Notes are kept in a file, so they are still listed in a new terminal.
 
-- When a note is added and the terminal is closed, then \`list\` in a new
-  terminal shows it.
-- When no note was ever added, then \`list\` prints nothing and succeeds.
+#### Scenario: A note outlives the terminal
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` in a new
+  terminal shows it
+
+#### Scenario: No note was added
+- WHEN no note was ever added
+- THEN \`list\` prints nothing
+- THEN it succeeds
 
 (plan \`keep-notes\`)
 
-### R2 · Old thing (removed)
+### Requirement: Old thing (R2) (removed)
 (plan \`tidy\`)
 
-## Output
-
-### R3 · Notes print in order
+### Requirement: Notes print in order (R3)
 Notes are listed oldest first.
 
-- When two notes exist, then the older is printed first.
+#### Scenario: Two notes exist
+- WHEN two notes exist
+- THEN the older is printed first
 `;
 
-const ITEM_A = `## Outcome
-Notes are kept between runs
-and can be searched.
+const ITEM_A = `# Notes are kept and searched
 
-## Leaves out
+## Why
+Notes are lost between runs
+and cannot be searched.
+
+## What changes
+- Notes are kept between runs.
+- Notes can be searched.
+
+## Not included
 Syncing between machines.
 
 ## Depends on
@@ -45,34 +57,57 @@ none
 
 ## Capability: notes
 
-### add · Notes can be searched
+### Added requirements
+
+#### Requirement: Notes can be searched
 Searching finds notes by a word.
 
-- When a note holds "milk" and \`find milk\` runs, then the note is printed.
-- When no note matches, then nothing is printed and it succeeds.
+##### Scenario: A word finds a note
+- WHEN a note holds "milk" and \`find milk\` runs
+- THEN the note is printed
 
-### change R1 · Notes survive a restart
+##### Scenario: No note matches
+- WHEN no note matches
+- THEN nothing is printed
+- THEN it succeeds
+
+### Changed requirements
+
+#### Requirement: Notes survive a restart (R1)
 Notes are kept in a file.
 
-- When a note is added and the terminal is closed, then \`list\` shows it.
+##### Scenario: A note outlives the terminal
+- WHEN a note is added and the terminal is closed
+- THEN \`list\` shows it
 
-### remove R3 · Notes print in order
+### Removed requirements
+
+#### Requirement: Notes print in order (R3)
 Because order is now set by search.
 
 ## Capability: shell
 
-### add · Shell exits cleanly
+### Added requirements
+
+#### Requirement: Shell exits cleanly
 The shell exits with 0.
 
-- When it ends, then the exit code is 0.
+##### Scenario: It ends
+- WHEN it ends
+- THEN the exit code is 0
 
 ## Follow-ups taken up
 none
 `;
-const ITEM_B = `## Outcome
-Tidy output.
+const ITEM_B = `# Tidy output
 
-## Leaves out
+## Why
+Output is untidy.
+
+## What changes
+- Output is tidy.
+
+## Not included
 Colour.
 
 ## Depends on
@@ -80,10 +115,14 @@ Colour.
 
 ## Capability: notes
 
-### add · Notes print tidily
+### Added requirements
+
+#### Requirement: Notes print tidily
 Output is tidy.
 
-- When a note prints, then it is on one line.
+##### Scenario: A note prints
+- WHEN a note prints
+- THEN it is on one line
 
 ## Follow-ups taken up
 none
@@ -147,7 +186,7 @@ test('PLACEHOLDER matches an angle-bracket word on one line', () => {
 });
 test('placeholdersOf: the innermost spans of a template, collapsed and unique', () => {
   assert.deepEqual(placeholdersOf('a <one\n  two> b <x <inner> y> <one two> `<n>`'), ['<one two>', '<inner>', '<n>']);
-  assert.ok(PH_PLAN.includes('<n>') && PH_ITEMS.includes('<requirement name>'));
+  assert.ok(PH_PLAN.includes('<n>') && PH_ITEMS.includes('<short name>'));
 });
 test('placeholderIn: a short span counts only outside code, a long one anywhere; no list checks nothing', () => {
   const list = ['<n>', '<the new line>'];
@@ -162,50 +201,52 @@ test('placeholderIn: a short span counts only outside code, a long one anywhere;
 test('parseRequirements on a sound file', () => {
   const r = parseRequirements(REQS);
   assert.equal(r.title, 'notes');
-  assert.deepEqual(r.requirements.map(x => [x.n, x.name, x.removed, x.group, x.plan]), [
-    [1, 'Notes survive a restart', false, 'Storage', 'keep-notes'],
-    [2, 'Old thing', true, 'Storage', 'tidy'],
-    [3, 'Notes print in order', false, 'Output', null]]);
+  assert.deepEqual(r.requirements.map(x => [x.n, x.name, x.removed, x.plan]), [
+    [1, 'Notes survive a restart', false, 'keep-notes'],
+    [2, 'Old thing', true, 'tidy'],
+    [3, 'Notes print in order', false, null]]);
   assert.equal(r.requirements[0].sentence, 'Notes are kept in a file, so they are still listed in a new terminal.');
-  assert.deepEqual(r.requirements[0].scenarios, [
-    'When a note is added and the terminal is closed, then `list` in a new terminal shows it.',
-    'When no note was ever added, then `list` prints nothing and succeeds.']);
+  assert.deepEqual(r.requirements[0].scenarios.map(x => [x.name, x.when, x.then]), [
+    ['A note outlives the terminal', ['a note is added and the terminal is closed'], ['`list` in a new terminal shows it']],
+    ['No note was added', ['no note was ever added'], ['`list` prints nothing', 'it succeeds']]]);
+  assert.equal(r.requirements[0].scenarios[1].text, 'WHEN no note was ever added; THEN `list` prints nothing; THEN it succeeds');
   assert.deepEqual(r.requirements[1].scenarios, []);
 });
 test('parseRequirements: null, empty and odd input give none and never throw', () => {
-  for (const x of [null, undefined, '', 'just prose', '### R1 ·']) assert.doesNotThrow(() => parseRequirements(x));
+  for (const x of [null, undefined, '', 'just prose', '### Requirement: (R1']) assert.doesNotThrow(() => parseRequirements(x));
   assert.deepEqual(parseRequirements(null), {title: '', requirements: []});
   assert.deepEqual(parseRequirements('').requirements, []);
 });
 
 // ---- applyRequirements
-const add = (name, sentence = 'It is so.', scenarios = ['When x, then y.']) => ({op: 'add', name, sentence, scenarios});
+const SC = [{name: 'It works', when: ['a'], then: ['b']}];
+const add = (name, sentence = 'It is so.', scenarios = SC) => ({op: 'add', name, sentence, scenarios});
 test('applyRequirements: add to a new file', () => {
   const r = applyRequirements(null, [add('First'), add('Second')], {capability: 'notes', plan: 'p1'});
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.added, [{n: 1, name: 'First'}, {n: 2, name: 'Second'}]);
-  assert.ok(r.text.startsWith('# notes\n\n### R1 · First\nIt is so.\n\n- When x, then y.\n\n(plan `p1`)\n\n### R2 · Second'));
+  assert.ok(r.text.startsWith('# notes\n\n## Requirements\n\n### Requirement: First (R1)\nIt is so.\n\n#### Scenario: It works\n- WHEN a\n- THEN b\n\n(plan `p1`)\n\n### Requirement: Second (R2)'));
   assert.deepEqual(parseRequirements(r.text).requirements.map(x => x.n), [1, 2]);
-  assert.equal(applyRequirements('', [add('A')], {capability: 'c', plan: 'p'}).text.startsWith('# c\n\n### R1'), true);
+  assert.equal(applyRequirements('', [add('A')], {capability: 'c', plan: 'p'}).text.startsWith('# c\n\n## Requirements\n\n### Requirement: A (R1)'), true);
 });
 test('applyRequirements: add to an existing file keeps other text and takes the next number', () => {
   const r = applyRequirements(REQS, [add('Fourth')], {capability: 'notes', plan: 'p2'});
   assert.deepEqual(r.added, [{n: 4, name: 'Fourth'}]);
   assert.ok(r.text.startsWith(REQS.trimEnd()));
-  assert.ok(r.text.includes('Prose before the groups.') && r.text.includes('## Output'));
+  assert.ok(r.text.includes('Prose before the requirements.') && r.text.includes('## Requirements'));
   assert.ok(r.text.endsWith('(plan `p2`)\n'));
 });
 test('applyRequirements: change rewrites in place; remove leaves the heading and plan; other text kept', () => {
   const r = applyRequirements(REQS, [
-    {op: 'change', n: 1, name: 'Notes persist', sentence: 'Kept.', scenarios: ['When a, then b.']},
+    {op: 'change', n: 1, name: 'Notes persist', sentence: 'Kept.', scenarios: SC},
     {op: 'remove', n: 3, name: 'Notes print in order', reason: 'gone'}], {capability: 'notes', plan: 'p3'});
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.changed, [{n: 1, name: 'Notes persist'}]);
   assert.deepEqual(r.removed, [{n: 3, name: 'Notes print in order'}]);
   const p = parseRequirements(r.text).requirements;
   assert.deepEqual(p.map(x => [x.n, x.name, x.removed, x.plan]), [[1, 'Notes persist', false, 'p3'], [2, 'Old thing', true, 'tidy'], [3, 'Notes print in order', true, 'p3']]);
-  assert.deepEqual(p[0].scenarios, ['When a, then b.']);
-  assert.ok(r.text.includes('Prose before the groups.\n\n## Storage\n\n### R1 · Notes persist') && r.text.includes('## Output\n\n### R3 · Notes print in order (removed)\n(plan `p3`)\n'));
+  assert.deepEqual(p[0].scenarios.map(x => x.text), ['WHEN a; THEN b']);
+  assert.ok(r.text.includes('Prose before the requirements.\n\n## Requirements\n\n### Requirement: Notes persist (R1)') && r.text.includes('### Requirement: Notes print in order (R3) (removed)\n(plan `p3`)\n'));
 });
 test('applyRequirements: a removed number is never reused', () => {
   const r = applyRequirements(REQS, [add('New')], {capability: 'notes', plan: 'p'});
@@ -230,19 +271,19 @@ for (const [name, ops, re] of [
   });
 }
 test('applyRequirements: a change that renames to the name of another live requirement is a problem', () => {
-  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'notes print in ORDER', sentence: 's', scenarios: ['When a, then b.']}], {capability: 'notes', plan: 'p'});
+  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'notes print in ORDER', sentence: 's', scenarios: SC}], {capability: 'notes', plan: 'p'});
   assert.ok(r.problems.some(x => /change R1 "notes print in ORDER": a requirement of that name already exists in notes/.test(x)), r.problems.join('|'));
   assert.equal(r.text, REQS);
-  const add2 = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Fresh', sentence: 's', scenarios: ['When a, then b.']}, add('fresh')], {capability: 'notes', plan: 'p'});
+  const add2 = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Fresh', sentence: 's', scenarios: SC}, add('fresh')], {capability: 'notes', plan: 'p'});
   assert.ok(add2.problems.some(x => /add "fresh": a requirement of that name already exists/.test(x)), add2.problems.join('|'));
 });
 test('applyRequirements: an add of a name that a change or remove in the same call frees is no problem', () => {
-  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes persist', sentence: 's', scenarios: ['When a, then b.']}, add('Notes survive a restart')], {capability: 'notes', plan: 'p'});
+  const r = applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes persist', sentence: 's', scenarios: SC}, add('Notes survive a restart')], {capability: 'notes', plan: 'p'});
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.added, [{n: 4, name: 'Notes survive a restart'}]);
   assert.deepEqual(applyRequirements(REQS, [{op: 'remove', n: 3, name: 'x', reason: 'r'}, add('Notes print in order')], {capability: 'notes', plan: 'p'}).problems, []);
   // A change that keeps its own name is no clash with itself.
-  assert.deepEqual(applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes survive a restart', sentence: 's', scenarios: ['When a, then b.']}], {capability: 'notes', plan: 'p'}).problems, []);
+  assert.deepEqual(applyRequirements(REQS, [{op: 'change', n: 1, name: 'Notes survive a restart', sentence: 's', scenarios: SC}], {capability: 'notes', plan: 'p'}).problems, []);
 });
 test('applyRequirements: an add may reuse the name of a removed requirement', () => {
   assert.deepEqual(applyRequirements(REQS, [add('Old thing')], {capability: 'notes', plan: 'p'}).problems, []);
@@ -251,27 +292,31 @@ test('applyRequirements: an add may reuse the name of a removed requirement', ()
 // ---- parseItem
 test('parseItem on a sound example: two capability sections', () => {
   const it = itemA();
-  assert.equal(it.outcome, 'Notes are kept between runs\nand can be searched.');
-  assert.equal(it.leavesOut, 'Syncing between machines.');
+  assert.equal(it.title, 'Notes are kept and searched');
+  assert.equal(it.why, 'Notes are lost between runs\nand cannot be searched.');
+  assert.equal(it.whatChanges, '- Notes are kept between runs.\n- Notes can be searched.');
+  assert.equal(it.notIncluded, 'Syncing between machines.');
   assert.equal(it.dependsNone, true);
   assert.deepEqual(it.dependsOn, []);
   assert.equal(it.followUps, 'none');
-  assert.deepEqual(it.sections, ['Outcome', 'Leaves out', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections, ['Why', 'What changes', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
   assert.deepEqual(it.capabilities.map(c => [c.name, c.ops.map(o => [o.op, o.n, o.name]), c.bad]), [
     ['notes', [['add', undefined, 'Notes can be searched'], ['change', 1, 'Notes survive a restart'], ['remove', 3, 'Notes print in order']], []],
     ['shell', [['add', undefined, 'Shell exits cleanly']], []]]);
   const ops = it.capabilities[0].ops;
   assert.equal(ops[0].sentence, 'Searching finds notes by a word.');
-  assert.equal(ops[0].scenarios.length, 2);
+  assert.deepEqual(ops[0].scenarios.map(x => [x.name, x.when, x.then]), [
+    ['A word finds a note', ['a note holds "milk" and `find milk` runs'], ['the note is printed']],
+    ['No note matches', ['no note matches'], ['nothing is printed', 'it succeeds']]]);
   assert.equal(ops[2].reason, 'order is now set by search');
-  assert.ok(ops[0].raw.includes('### add · Notes can be searched'));
+  assert.ok(ops[0].raw.includes('#### Requirement: Notes can be searched'));
 });
 test('parseItem: dependencies, bad blocks, odd input', () => {
   assert.deepEqual(itemB().dependsOn, ['item-a']);
   assert.equal(itemB().dependsNone, false);
-  const it = parseItem('## Capability: c\n\n### rename · X\ntext\n\n### add · Y\n\n- When a, then b.\n');
+  const it = parseItem('## Capability: c\n\n### Renamed requirements\n\n#### Requirement: X\ntext\n\n### Added requirements\n\n#### Requirement: Y\n\n##### Scenario: S\n- WHEN a\n- THEN b\n');
   assert.equal(it.capabilities[0].bad.length, 2);
-  assert.ok(/not add/.test(it.capabilities[0].bad[0]) && /no sentence/.test(it.capabilities[0].bad[1]));
+  assert.ok(/not Added requirements/.test(it.capabilities[0].bad[0]) && /no sentence/.test(it.capabilities[0].bad[1]));
   for (const x of [null, '', 'prose']) assert.doesNotThrow(() => parseItem(x));
   assert.deepEqual(parseItem(null).capabilities, []);
 });
@@ -281,27 +326,37 @@ test('checkItem returns [] for the sound examples', () => {
   assert.deepEqual(checkItem(itemA(), itemCtx()), []);
   assert.deepEqual(checkItem(itemB(), itemCtx({id: 'item-b'})), []);
 });
+const SHELL_REQ = '#### Requirement: Shell exits cleanly\nThe shell exits with 0.\n\n##### Scenario: It ends\n- WHEN it ends\n- THEN the exit code is 0\n';
 const ITEM_CASES = [
-  ['an empty Outcome', ['## Outcome\nNotes are kept between runs\nand can be searched.\n', '## Outcome\n'], /Outcome is empty/],
-  ['an empty Leaves out', ['Syncing between machines.', ''], /Leaves out is empty/],
+  ['no title', ['# Notes are kept and searched\n', ''], /has no title/],
+  ['an empty Why', ['Notes are lost between runs\nand cannot be searched.', ''], /Why is empty/],
+  ['an empty What changes', ['- Notes are kept between runs.\n- Notes can be searched.', ''], /What changes is empty/],
+  ['an empty Not included', ['Syncing between machines.', ''], /Not included is empty/],
   ['a Depends on that is neither', ['## Depends on\nnone', '## Depends on\nsoon'], /Depends on is neither/],
   ['a dependency on itself', ['## Depends on\nnone', '## Depends on\n- `item-a`: why'], /depends on itself/],
   ['no capability section', [ITEM_A.slice(ITEM_A.indexOf('## Capability: notes'), ITEM_A.indexOf('## Follow-ups')), ''], /no "## Capability:" section/],
   ['an unknown capability', ['## Capability: shell', '## Capability: other'], /"other": no such capability/],
   ['the same capability twice', ['## Capability: shell', '## Capability: notes'], /"notes" has two sections/],
-  ['a capability section with no block', ['### add · Shell exits cleanly\nThe shell exits with 0.\n\n- When it ends, then the exit code is 0.\n', ''], /the section has no block/],
-  ['a bad block', ['### add · Shell exits cleanly', '### invent · Shell exits cleanly'], /not add/],
-  ['an add with no scenario', ['- When it ends, then the exit code is 0.', ''], /has no scenario/],
-  ['a scenario without then', ['When it ends, then the exit code is 0.', 'When it ends, the exit code is 0.'], /scenario 1 is not "When/],
-  ['a change of an absent number', ['change R1 ·', 'change R8 ·'], /change R8: no such requirement/],
-  ['a change of a removed number', ['change R1 ·', 'change R2 ·'], /change R2: it was removed/],
-  ['a remove of an absent number', ['remove R3 ·', 'remove R7 ·'], /remove R7: no such requirement/],
-  ['two blocks on one number', ['remove R3 · Notes print in order', 'remove R1 · Notes print in order'], /R1 is changed or removed twice/],
-  ['an add of a live name', ['add · Notes can be searched', 'add · notes survive a restart'], /already exists/],
-  ['two adds of one name', ['### add · Shell exits cleanly', '### add · Notes can be searched\nA.\n\n- When a, then b.\n\n### add · NOTES can be searched'], /appears twice|already exists/],
+  ['a capability section with no block', ['### Added requirements\n\n' + SHELL_REQ, ''], /the section has no block/],
+  ['a bad group', ['### Added requirements\n\n#### Requirement: Shell', '### Invented requirements\n\n#### Requirement: Shell'], /not Added requirements/],
+  ['a requirement with no sentence', ['The shell exits with 0.\n', ''], /no sentence/],
+  ['an add with no scenario', ['##### Scenario: It ends\n- WHEN it ends\n- THEN the exit code is 0\n', ''], /has no scenario/],
+  ['a scenario with no name', ['##### Scenario: It ends', '##### Scenario:'], /scenario 1 has no name/],
+  ['a scenario with a colon in its name', ['##### Scenario: It ends', '##### Scenario: It: ends'], /may not hold a colon/],
+  ['a scenario without then', ['- THEN the exit code is 0', ''], /needs a "- THEN" line/],
+  ['a scenario with two WHEN lines', ['- WHEN it ends\n', '- WHEN it ends\n- WHEN it ends again\n'], /needs exactly one "- WHEN" line/],
+  ['a scenario name used twice', ['##### Scenario: No note matches', '##### Scenario: A word finds a note'], /the name "A word finds a note" is used twice in this requirement/],
+  ['a change of an absent number', ['Notes survive a restart (R1)', 'Notes survive a restart (R8)'], /change R8: no such requirement/],
+  ['a change of a removed number', ['Notes survive a restart (R1)', 'Notes survive a restart (R2)'], /change R2: it was removed/],
+  ['a remove of an absent number', ['Notes print in order (R3)', 'Notes print in order (R7)'], /remove R7: no such requirement/],
+  ['a change with no number', ['Notes survive a restart (R1)', 'Notes survive a restart'], /has no number/],
+  ['an add with a number', ['Requirement: Shell exits cleanly', 'Requirement: Shell exits cleanly (R4)'], /has a number/],
+  ['two blocks on one number', ['Notes print in order (R3)', 'Notes print in order (R1)'], /R1 is changed or removed twice/],
+  ['an add of a live name', ['Requirement: Notes can be searched', 'Requirement: notes survive a restart'], /already exists/],
+  ['two adds of one name', ['#### Requirement: Shell exits cleanly', '#### Requirement: Notes can be searched\nA.\n\n##### Scenario: S\n- WHEN a\n- THEN b\n\n#### Requirement: NOTES can be searched\nB.\n\n##### Scenario: S\n- WHEN a\n- THEN b\n\n#### Requirement: Shell exits cleanly'], /appears twice|already exists/],
   ['a remove without a reason', ['Because order is now set by search.', 'Order goes.'], /has no reason/],
-  ['a placeholder in the outcome', ['Syncing between machines.', 'Syncing <the reason>.'], /Leaves out still holds the placeholder "<the reason>"/],
-  ['a placeholder in a block', ['Searching finds notes by a word.', '<one plain sentence: what will be true>'], /still holds the placeholder "<one plain sentence/],
+  ['a placeholder in the Not included', ['Syncing between machines.', 'Syncing <the reason>.'], /Not included still holds the placeholder "<the reason>"/],
+  ['a placeholder in a block', ['Searching finds notes by a word.', '<One plain sentence: what will be true.>'], /still holds the placeholder "<One plain sentence/],
 ];
 for (const [name, [from, to], re] of ITEM_CASES) {
   test(`checkItem reports ${name}`, () => {
@@ -311,16 +366,16 @@ for (const [name, [from, to], re] of ITEM_CASES) {
   });
 }
 test('checkItem: a rename onto another live name is reported; an add of a name the item frees is not', () => {
-  const noRemove = mutate(ITEM_A, '### remove R3 · Notes print in order\nBecause order is now set by search.', '');
-  const clash = checkItem(parseItem(mutate(noRemove, '### change R1 · Notes survive a restart', '### change R1 · Notes print in order')), itemCtx());
+  const noRemove = mutate(ITEM_A, '### Removed requirements\n\n#### Requirement: Notes print in order (R3)\nBecause order is now set by search.\n', '');
+  const clash = checkItem(parseItem(mutate(noRemove, 'Requirement: Notes survive a restart (R1)', 'Requirement: Notes print in order (R1)')), itemCtx());
   assert.ok(clash.some(x => /change R1 "Notes print in order": a requirement of that name already exists/.test(x)), clash.join('|'));
-  const freed = checkItem(parseItem(mutate(ITEM_A, '### add · Notes can be searched', '### add · Notes print in order')), itemCtx());
+  const freed = checkItem(parseItem(mutate(ITEM_A, 'Requirement: Notes can be searched', 'Requirement: Notes print in order')), itemCtx());
   assert.deepEqual(freed, [], 'R3 is removed by the item, so its name may be added');
-  const renamed = checkItem(parseItem(mutate(mutate(ITEM_A, '### change R1 · Notes survive a restart', '### change R1 · Notes persist'), '### add · Notes can be searched', '### add · Notes survive a restart')), itemCtx());
+  const renamed = checkItem(parseItem(mutate(mutate(ITEM_A, 'Requirement: Notes survive a restart (R1)', 'Requirement: Notes persist (R1)'), 'Requirement: Notes can be searched', 'Requirement: Notes survive a restart')), itemCtx());
   assert.deepEqual(renamed, [], 'R1 is renamed by the item, so its old name may be added');
 });
-test('checkItem: a bullet that does not start "When" is not a scenario', () => {
-  const out = checkItem(parseItem(mutate(ITEM_A, '- When it ends, then the exit code is 0.', '- Then it ends, when 0.')), itemCtx());
+test('checkItem: a scenario written as an old-style bullet is not a scenario', () => {
+  const out = checkItem(parseItem(mutate(ITEM_A, '##### Scenario: It ends\n- WHEN it ends\n- THEN the exit code is 0', '- When it ends, then the exit code is 0.')), itemCtx());
   assert.ok(out.some(x => /has no scenario/.test(x)));
 });
 test('checkItem: never throws on odd input', () => {
@@ -347,11 +402,12 @@ test('itemStates and orderOf', () => {
 });
 test('scenariosOf: every scenario of every add or change block, numbered from 1', () => {
   const s = scenariosOf({'item-a': itemA(), 'item-b': itemB()}, ['item-a', 'item-b']);
-  assert.deepEqual(s.map(x => [x.item, x.capability, x.requirement, x.scenario]), [
-    ['item-a', 'notes', 'Notes can be searched', 1], ['item-a', 'notes', 'Notes can be searched', 2],
-    ['item-a', 'notes', 'Notes survive a restart', 1], ['item-a', 'shell', 'Shell exits cleanly', 1],
-    ['item-b', 'notes', 'Notes print tidily', 1]]);
-  assert.ok(s[0].text.startsWith('When a note holds'));
+  assert.deepEqual(s.map(x => [x.item, x.capability, x.requirement, x.scenario, x.name]), [
+    ['item-a', 'notes', 'Notes can be searched', 1, 'A word finds a note'], ['item-a', 'notes', 'Notes can be searched', 2, 'No note matches'],
+    ['item-a', 'notes', 'Notes survive a restart', 1, 'A note outlives the terminal'], ['item-a', 'shell', 'Shell exits cleanly', 1, 'It ends'],
+    ['item-b', 'notes', 'Notes print tidily', 1, 'A note prints']]);
+  assert.ok(s[0].text.startsWith('WHEN a note holds'));
+  assert.deepEqual(scenarioLines({'item-a': itemA()}, ['item-a']).slice(0, 2), ['- item-a · Notes can be searched · 1 (A word finds a note)', '- item-a · Notes can be searched · 2 (No note matches)']);
   assert.deepEqual(scenariosOf({}, ['nope']), []);
 });
 
@@ -394,8 +450,9 @@ const PLAN_CASES = [
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
   ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
   ['a placeholder in a task', ['- **Where:** here\n\n### 2.', '- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
-  ['a scenario with no Measured-by line', [MB_A1, ''], /item-a · Notes can be searched · scenario 1 has no line/],
+  ['a scenario with no Measured-by line', [MB_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no line/],
   ['a Measured-by line matching no scenario', [MB_A1, MB_A1 + '  - item-a · Notes can be searched · 7: x\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
+  ['a Measured-by line with a name that is no scenario, naming the valid ones', [MB_A1, MB_A1 + '  - item-a · Notes can be searched · Nothing like it: x\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
   ['a Measured-by line for the wrong requirement', ['item-b · Notes print tidily · 1', 'item-b · Notes print neatly · 1'], /matches no scenario/],
   ['an Independent review that is neither', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** maybe'], /neither "no" nor "yes"/],
   ['Independent review no without a reason', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** no'], /"no" needs the reason the change is a small, bounded, low-risk edit/],
@@ -419,6 +476,15 @@ for (const [name, [from, to], re] of PLAN_CASES) {
     assert.ok(out.some(x => re.test(x)), out.join('|'));
   });
 }
+test('checkPlan: a Measured-by line may refer to a scenario by its name, in any case', () => {
+  const named = mutate(PLAN, 'item-a · Notes can be searched · 2: a test finds nothing', 'item-a · Notes can be searched · no NOTE matches: a test finds nothing');
+  assert.deepEqual(checkPlan(parsePlan(named), planCtx()), []);
+  const p = parsePlan(named), sc = scenariosOf({'item-a': itemA()}, ['item-a']);
+  assert.equal(measuredFor(p.measuredBy, sc[1]).text, 'a test finds nothing');
+  assert.equal(measuredFor(p.measuredBy, sc[0]).text, 'a test finds milk');
+  const twice = mutate(named, '  - item-a · Notes survive', '  - item-a · Notes can be searched · 2: again\n  - item-a · Notes survive');
+  assert.deepEqual(checkPlan(parsePlan(twice), planCtx()), [], 'a scenario given twice is not a problem of its own');
+});
 test('checkPlan: a Realizes may name a requirement of the items, in any case', () => {
   assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, '- **Realizes:** Decisions', '- **Realizes:** NOTES PRINT TIDILY')), planCtx()), []);
 });
@@ -431,9 +497,8 @@ test('checkPlan: ordinary angle brackets are not placeholders; with no list noth
 test('the raw item template parses without throwing and reports placeholders', () => {
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
-  const body = m[1].slice(m[1].indexOf('## Outcome'));
-  const it = parseItem(body);
-  assert.deepEqual(it.sections.slice(0, 3), ['Outcome', 'Leaves out', 'Depends on']);
+  const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
+  assert.deepEqual(it.sections.slice(0, 4), ['Why', 'What changes', 'Not included', 'Depends on']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -468,7 +533,7 @@ ${task.read === null ? '' : `- **Read:** ${task.read ?? '`README.md`'}\n`}- **Do
 - **Proof:** ${task.proof ?? 'run it'}
 - **Where:** here
 `;
-const REF_ITEMS = {a: {capabilities: [{name: 'notes', ops: [{op: 'add', name: 'Notes can be searched', scenarios: ['When a, then b.']}]}]}};
+const REF_ITEMS = {a: {capabilities: [{name: 'notes', ops: [{op: 'add', name: 'Notes can be searched', scenarios: SC}]}]}};
 const HAS = p => ['README.md', 'govkit/bin/lib/plan.mjs'].includes(p);
 
 test('checkPlanRefs: a requirement no task names, a path not at HEAD, an entry not in the ledger and a missing Read line are each one line', () => {

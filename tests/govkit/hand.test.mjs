@@ -129,7 +129,7 @@ test('B packet research: the questions picked, only the report template, the ske
   const p = packetOf(repo, r.id);
   assert.deepEqual(templates(p), []);
   assert.ok(p.includes('QUESTION-TWO') && !p.includes('QUESTION-ONE'));
-  assert.ok(!p.includes('## Outcome') && !p.includes('governance-ledger'), 'nothing of the other drafts');
+  assert.ok(!p.includes('## Why') && !p.includes('governance-ledger'), 'nothing of the other drafts');
   assert.ok(p.includes('## Rule `research` · Research') && p.includes('## Rule `findings` · Findings') && !p.includes('govkit rule'), 'a worker gets its rules whole: it cannot run a command to read one');
   assert.match(p, /^# Inputs\n\n- Target: plan p1\n- Unit: research 2\n/);
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
@@ -167,12 +167,12 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   assert.deepEqual(templates(p), []);
   // The packet's unit, in order: the purpose of each capability the items touch, each item's file, the requirements now, the plan.
   const unit = p.slice(p.indexOf('## The unit'));
-  const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^(add|change|remove|R\d)/.test(h));
+  const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^((Added|Changed|Removed) requirements|Requirement:|Scenario:|R\d)/.test(h));
   assert.deepEqual(heads.slice(0, 4), ['Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
-  assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# Capability: notes\n[\s\S]*keeps notes\./);
-  assert.match(unit, /### Item: alpha\n\n`{4}markdown\nentry: 1\nkind: item\n[\s\S]*status: wanted\n[\s\S]*### add · Notes can be searched\n/);
+  assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# notes\n[\s\S]*keeps notes\./);
+  assert.match(unit, /### Item: alpha\n\n`{4}markdown\n# It works\n[\s\S]*#### Requirement: Notes can be searched\n[\s\S]*- status: wanted\n/);
   assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
-  assert.match(unit, /### Requirements now: notes\n\n`{4}markdown\n# notes\n[\s\S]*### R1 · Notes survive a restart\n/);
+  assert.match(unit, /### Requirements now: notes\n\n`{4}markdown\n# notes\n[\s\S]*### Requirement: Notes survive a restart \(R1\)\n/);
   assert.ok(unit.includes('TASK-ONE-MARK') && !unit.includes('### Evidence'));
   assert.ok(calls().find(c => c[0] === 'run').includes('claude-bridge/claude-fable-5-2'));
   assert.equal(handJson(wt, r.id).role, 'plan-reviewer');

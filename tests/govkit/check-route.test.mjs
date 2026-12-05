@@ -7,7 +7,7 @@ import {start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, PURPOSE} from './fixtures.mjs';
+import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
@@ -31,7 +31,7 @@ test('intent approved --check: refuses as the route would, passes without --owne
   seed(repo);
   start(ctx(repo), {action: 'planning', name: 'p1'});
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
-  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writeFileSync(join(dir, 'purpose.tags.md'), PURPOSE('tags'));
+  draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'nowhere'}));
   fill(join(dir, 'governance-ledger.approval.md'));
   const [a, b] = both(ctx(repo), args);
@@ -43,7 +43,7 @@ test('intent approved --check: refuses as the route would, passes without --owne
   assert.deepEqual(snap(repo, repo), before);
   assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['governance-ledger.approval.md', 'item.alpha.md', 'purpose.tags.md']);
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
-  assert.match(readRecord(repo, 'items/alpha.md'), /^authority: yes$/m);
+  assert.match(readRecord(repo, 'items/alpha.md'), /^- authority: yes$/m);
 }));
 
 test('plan written and a review route pass --check and change nothing; the real routes then succeed', () => inRepo(repo => {
@@ -64,7 +64,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n(governance-ledger.approval.md)\nFilled in.\n\n(plan-ledger.approval.md)\nFilled in.\n');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
-  assert.match(readRecord(repo, 'items/beta.md'), /^route: plan written$/m);
+  assert.match(readRecord(repo, 'items/beta.md'), /^- route: plan written$/m);
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(d, 'plan-ledger.plan-review.md'));
   before = snap(repo, repo, wt);
   out = route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed', check: true}).output;
@@ -236,7 +236,7 @@ test('approve and plan now records the intent and goes on to the meaning', () =>
   refused('no-check', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}), 'stop');
   checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'});
   assert.equal(parseLedger(readRecord(repo, 'ledger.md')).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value.trim() === 'approval')).length, 1);
-  assert.match(readRecord(repo, 'items/alpha.md'), /^route: intent approved and planning$/m);
+  assert.match(readRecord(repo, 'items/alpha.md'), /^- route: intent approved and planning$/m);
   assert.match(git(wt, 'log', '--format=%B', '-1'), /Govkit-Route: plan written/);
   assert.match(git(repo, 'log', '--format=%B', '-1', 'records'), /Govkit-Route: intent approved and planning\nGovkit-Target: plan p1\nGovkit-To: planning/);
 }));

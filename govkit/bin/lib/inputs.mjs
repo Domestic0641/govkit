@@ -7,8 +7,9 @@ import {spawnSync} from 'node:child_process';
 import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
+import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, planPart, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf} from './plan.mjs';
+import {parsePlan, planPart, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
@@ -75,12 +76,11 @@ export const whatItIs = text => {
 };
 
 // ---- items
-// One item file: {raw, status, summary, base, note, authority, parsed} or null when it is not one entry.
+// One item file: {raw, status, summary, base, note, authority, parsed} or null when it is not an item with a foot.
 export function readItem(text) {
   if (text === null || text === undefined) return null;
-  let e; try { e = parseLedger(text).entries; } catch { return null; }
-  if (e.length !== 1) return null;
-  e = e[0];
+  const e = footEntry(text);
+  if (!e || e.header[0]?.key !== 'entry') return null;
   return {raw: text, entry: e, kind: hv(e, 'kind'), record: hv(e, 'record'), status: hv(e, 'status'), summary: hv(e, 'summary'), base: hv(e, 'base'),
     note: hv(e, 'note'), authority: hv(e, 'authority'), route: hv(e, 'route'), parsed: parseItem(e.body)};
 }
@@ -290,6 +290,8 @@ function itemsOfPlanBlock(repo, ids, L) {
     L.push(`### ${id}`, '', ...(text === null ? ['not on the records branch'] : fence(text)), '');
   }
   if (!ids.length) L.push('none', '');
+  const parsed = Object.fromEntries(ids.map(id => [id, readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null)?.parsed]).filter(([, p]) => p));
+  L.push('### Scenarios to measure', '', 'A Measured by line refers to a scenario by its number or its name.', '', ...(scenarioLines(parsed, ids).length ? scenarioLines(parsed, ids) : ['none']), '');
 }
 function findingsBlock(repo, t, L) {
   L.push('## Open findings', '');

@@ -13,7 +13,7 @@ clauses. No agent loads it; it is for checking the kit.
 | 5 The owner is asked as little as possible | the `Ask` lines of the cards; `rules/follow-ups.md`, "The owner decides, once" |
 | 6 Every recommendation rests on research | `rules/research.md`; `records/research.md`; `cards/planning.md`, `plan-research` and `conduct-research`; "Research relied on" in `records/plan.md`; `cards/plan-review.md`, `research-sufficient` and `research-covers` |
 | 7 Minimum sufficiency | `cards/planning.md`, `shape-items`, and the "left out" part of `approve-intent` and `approve-meaning`; `cards/plan-review.md`, `meaning-sound`; `records/plan-ledger.md, plan-review`, "Meaning sound" |
-| 8 A wanted item is one outcome | `cards/planning.md`, `shape-items` and `develop-meaning`; `records/items.md`, "Outcome" and "Leaves out" |
+| 8 A wanted item is one outcome | `cards/planning.md`, `shape-items` and `develop-meaning`; `records/items.md`, "Why", "What changes" and "Not included" |
 | 9a The intent says what can be done next | `cards/planning.md`, `order`; "Depends on" in `records/items.md` |
 | 9 The owner approves a plain summary of what is recorded | `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval`; `records/plan.md`, Meaning; the check fingerprint on owner routes in `bin/lib/action.mjs` |
 | 10 Everything written is reviewed | `cards/plan-review.md`; `cards/delivery-review.md`; their re-entry lines |

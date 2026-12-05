@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
+import {FOOT} from './foot.mjs';
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
@@ -45,19 +46,20 @@ export function entryDef(kitRoot, record, kind) {
   const info = load(kitRoot).information.find(i => i.id === record);
   if (!info) throw new Error(`the kit has no record "${record}"`);
   if (!(info.entries ?? []).some(e => e.name === kind)) throw new Error(`record "${record}" has no entry kind "${kind}"`);
-  const lines = templateOf(kitRoot, record, kind).split('\n'), first = lines.findIndex(l => HEADING.test(l));
-  const end = first < 0 ? lines.length : first, keys = [], enums = {};
-  for (const l of lines.slice(1, end)) {
-    const m = /^([a-z][a-z-]*): (.*)$/.exec(l);
+  const lines = templateOf(kitRoot, record, kind).split('\n'), foot = lines.indexOf(FOOT), first = lines.findIndex(l => HEADING.test(l));
+  // A template with a foot (an item, a purpose, a follow-up) has its header lines "- key: value" under `## Record`, at the end.
+  const end = foot >= 0 ? foot : first < 0 ? lines.length : first, keys = [], enums = {}, keyLine = foot >= 0 ? /^- ([a-z][a-z-]*): (.*)$/ : /^([a-z][a-z-]*): (.*)$/;
+  for (const l of foot >= 0 ? lines.slice(foot + 1) : lines.slice(1, end)) {
+    const m = keyLine.exec(l);
     if (!m) continue;
     keys.push(m[1]);
     const e = /^<([^<>]*)>$/.exec(m[2].trim());
     if (e && e[1].includes('|')) enums[m[1]] = e[1].split('|').map(s => s.trim());
   }
   const sections = [], guidance = {};
-  if (first >= 0) {
+  if (first >= 0 && first < (foot >= 0 ? foot : lines.length)) {
     let cur = null;
-    for (const l of lines.slice(first)) {
+    for (const l of lines.slice(first, foot >= 0 ? foot : lines.length)) {
       if (HEADING.test(l)) { cur = l; sections.push(l); guidance[l] = []; } else guidance[cur].push(l);
     }
     for (const h of sections) guidance[h] = guidance[h].join('\n').trim();
@@ -85,11 +87,12 @@ export function newEntry(kitRoot, record, kind, header = {}) {
     else if (has(k) || REQUIRED.includes(k)) lines.push(line(k, has(k) ? given[k] : ''));
   }
   for (const k of def.keys) lines.push(line(k, given[k] ?? ''));
-  const t = templateOf(kitRoot, record, kind).split('\n'), first = t.findIndex(l => HEADING.test(l));
+  const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
+  if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
   return lines.join('\n') + '\n\n' + (first < 0 ? '' : t.slice(first).join('\n')) + '\n';
 }
 
-// Why an entry is not complete: an array of plain messages, empty when it is. An item's body is not checked here.
+// Why an entry is not complete: an array of plain messages, empty when it is. The body of an item or a purpose is not checked here.
 export function validateEntry(kitRoot, entry) {
   const out = [], L = label(entry), keys = entry.header.map(h => h.key), value = k => (get(entry, k) ?? '').trim();
   let def = null;
@@ -107,7 +110,7 @@ export function validateEntry(kitRoot, entry) {
     if (/<[^<>]+>/.test(v)) out.push(`${L}: "${h.key}" still holds a placeholder: ${v}`);
   }
   // An item's body has a `## Capability: <name>` section for each capability it touches: checkItem (plan.mjs) checks it.
-  if (def.record === 'items') return out;
+  if (def.record === 'items' || def.record === 'capability') return out;
   const heads = [], text = {};
   let cur = null;
   for (const l of entry.body.split('\n')) {

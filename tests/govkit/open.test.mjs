@@ -11,7 +11,7 @@ import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody} from './fixtures.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -94,8 +94,8 @@ test('open two items, one of them a draft only; plan written commits the intent 
   const before = records(repo).length, out = takePlan(wt, 'both, as shown').output;
   assert.match(out, /^commit: [0-9a-f]+ on records: items\/beta\.md, ledger\.md\ncommit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md, plans\/p1\/plan\.md\nnext: plan-review for plan p1\nRun: govkit start plan-review p1\n$/);
   assert.equal(records(repo).length, before + 1);
-  assert.match(readRecord(repo, 'items/beta.md'), /^authority: both, as shown$/m);
-  assert.match(readRecord(repo, 'items/beta.md'), /^route: plan written$/m);
+  assert.match(readRecord(repo, 'items/beta.md'), /^- authority: both, as shown$/m);
+  assert.match(readRecord(repo, 'items/beta.md'), /^- route: plan written$/m);
   assert.equal(count(readRecord(repo, 'ledger.md'), /^authority: both, as shown$/gm), 1);
   assert.match(read(join(wt, 'plans/p1/ledger.md')), /^authority: both, as shown$/m);
   for (const ref of ['records', 'change/p1']) assert.match(git(repo, 'log', '-1', '--format=%B', ref), /Govkit-Route: plan written\nGovkit-Target: plan p1\n/);
@@ -168,7 +168,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p2'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): the plan's title names "p2", not p1\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('alpha · Notes can be searched · 1:', 'alpha · Notes can be searched · 2:'));
-  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Measured by: alpha · Notes can be searched · scenario 1 has no line/.test(e.message));
+  assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Measured by: alpha · Notes can be searched · scenario 1 "A word finds a note" has no line/.test(e.message));
   rmSync(join(wt, 'plans/p1/plan.md'));
   refused('no-plan-file', () => takePlan(wt), 'retry-safe');
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
@@ -222,7 +222,7 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   assert.match(o, /- Stage: open \(change\/p1\)/);
   assert.match(o, /## The plan as it stands\n\nPath: [^\n]*plans\/p1\/plan\.md\n\n## Items of this plan/);   // planning reads the plan from its file
   assert.ok(!o.includes('- **Decisions:**') && !o.includes('### 1. Add search'));
-  assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\nentry: 1\nkind: item\n/);
+  assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\n# It works\n/);
   assert.match(o, /## Open findings\n\n- entry 2: - \[open\] a finding\n/);
   assert.match(o, /govkit route planning p1 "plan written" --check\n$/);
   settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'accepted', touches: 'meaning', why: 'the Meaning is revised'});
@@ -270,7 +270,7 @@ test('plan written after findings on the tasks needs no owner, no check and no a
 test('the other actions: their inputs name the plan\'s items and the requirements now; plan-moved as today', () => inRepo(repo => {
   const wt = planned(repo);
   const o = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;
-  assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\nentry: 1\n/);
+  assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\n# It works\n/);
   assert.match(o, /## Requirements now\n\n### notes\n\n`+markdown\n# notes\n/);
   assert.match(o, /## Research the plan relies on\n\nnone\n/);
   assert.match(o, /## The plan as it stands\n\nPath: [^\n]*plans\/p1\/plan\.md\n\nThe whole plan as it stands\.\n\n`+markdown\n# Plan: p1\n/);
@@ -321,7 +321,6 @@ test('a withdrawn plan holds no item: the item is ready again, can be dropped or
 }));
 
 // ---- items that cannot all be applied (r5 finding 5)
-const withBody = (id, base, text) => { const r = itemRecord(id, {base}); return r.slice(0, r.indexOf('\n\n') + 2) + text; };
 test('open and plan written refuse items whose requirement changes cannot all be applied; an add of a name now live makes an item stale', () => inRepo(repo => {
   const base = seed(repo);
   commitRecords({repo, message: 'items', files: [
@@ -343,7 +342,7 @@ test('open and plan written refuse items whose requirement changes cannot all be
   fill(join(draftsIn(wt), 'plan-ledger.approval.md')); fill(join(draftsIn(wt), 'governance-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^items-invalid \(retry-safe\): the items x, y cannot all be applied: notes: add "Ex": a requirement of that name already exists in notes; .*Nothing was committed\.$/.test(e.message));
   // Another plan delivered "Notes are tidy" since c was approved: c is stale.
-  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')) + '\n### R2 · Notes are tidy\nThey are tidy.\n\n- When a, then b.\n\n(plan `other`)\n');
+  writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')) + '\n### Requirement: Notes are tidy (R2)\nThey are tidy.\n\n#### Scenario: A\n- WHEN a\n- THEN b\n\n(plan `other`)\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'another plan delivered');
   start(ctx(repo), {action: 'planning', name: 'p2'});
   assert.throws(() => open(ctx(repo), {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));

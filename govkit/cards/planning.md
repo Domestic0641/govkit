@@ -60,8 +60,8 @@ planner
    - Produces: `items` › item
 8. judge `shape-requirements` · Take one item at a time. For each
    capability it touches, propose the requirements it adds, changes or
-   removes: a name, one plain sentence, and its scenarios. Offer concrete
-   scenarios, the edge cases the research found among them, and ask which
+   removes: a name, one plain sentence, and its scenarios (each a short
+   name, a WHEN and a THEN). Offer concrete scenarios, the edge cases the research found among them, and ask which
    are right, wrong or missing. A requirement says what is true and holds
    no design choice.
    - Produces: `items` › item
@@ -167,7 +167,7 @@ How the intent is worked out: it is a conversation, approved once at its
 end. Propose, then ask: never open with a question the request or the
 repository could answer. One thing at a time: the division, then the items,
 then one item's requirements. Say what you assumed, so the owner can
-correct it. Use scenarios as the questions: "when X, then Y: is that
+correct it. Use scenarios as the questions: "WHEN X, THEN Y: is that
 right?" Stop when another round would not change what is recorded.
 "revise" returns to the step that developed the text; it is not a route.
 The purposes, the items, their approval and the research are committed on

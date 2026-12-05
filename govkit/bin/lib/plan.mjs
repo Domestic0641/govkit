@@ -75,38 +75,44 @@ function dependsTokens(value) {
   return (items.length ? items.map(lead) : [lead(head)]).filter(t => t && NAME.test(t));
 }
 
-// ---- requirements files
-const REQ_HEAD = /^### R(\d+)[ \t]*·[ \t]*(.*?)\s*$/;
-const isHeading = l => /^#{1,6} /.test(l);
-// Scenarios (`- When …`, with indented continuation lines), the sentence and the plan tail of a block's body lines.
+// ---- requirements files and requirement blocks
+// A requirements file is `# <capability>`, `## Requirements`, then `### Requirement: <name> (R<n>)` blocks (a removed one adds
+// `(removed)`). A block holds one sentence, `#### Scenario: <name>` parts and the `(plan `<name>`)` mark. In an item the same block is
+// `#### Requirement: <name>` (with `(R<n>)` for a change or a remove) and its scenarios are `#####`.
+const REQ_HEAD = /^### Requirement:[ \t]*(.*?)[ \t]+\(R(\d+)\)(?:[ \t]+\((removed)\))?[ \t]*$/;
+const SCEN_HEAD = /^#{4,5} Scenario:[ \t]*(.*?)\s*$/;
+// A scenario is {name, when: [...], then: [...], text}: the lines `- WHEN …` and `- THEN …` under its heading.
+export const scenarioText = s => [...s.when.map(w => `WHEN ${w}`), ...s.then.map(t => `THEN ${t}`)].join('; ');
+const normScenario = s => ({name: collapse(s.name), when: (s.when ?? []).map(collapse), then: (s.then ?? []).map(collapse)});
+// The sentence, the scenarios and the plan tail of a block's body lines.
 function blockParts(lines) {
   const scenarios = [], prose = [];
-  let cur = null, plan = null;
+  let cur = null, part = null, plan = null;
   for (const l of lines) {
     const pm = /^\(plan `([^`]*)`\)\s*$/.exec(l.trim());
-    if (pm) { plan = pm[1]; cur = null; continue; }
-    if (/^- When\b/.test(l)) { cur = [l.slice(2)]; scenarios.push(cur); continue; }
-    if (/^- /.test(l)) { cur = null; continue; }
-    if (cur && /^\s+\S/.test(l)) { cur.push(l.trim()); continue; }
-    if (!l.trim()) { cur = null; continue; }
-    if (!scenarios.length) prose.push(l.trim());
+    if (pm) { plan = pm[1]; cur = part = null; continue; }
+    const sm = SCEN_HEAD.exec(l);
+    if (sm) { cur = {name: collapse(sm[1]), when: [], then: []}; scenarios.push(cur); part = null; continue; }
+    const bm = /^- (WHEN|THEN)\b[ \t]*(.*)$/.exec(l);
+    if (cur && bm) { part = [bm[2]]; cur[bm[1] === 'WHEN' ? 'when' : 'then'].push(part); continue; }
+    if (/^- /.test(l)) { part = null; continue; }
+    if (part && /^\s+\S/.test(l)) { part.push(l.trim()); continue; }
+    if (!l.trim()) { part = null; continue; }
+    if (!cur) prose.push(l.trim());
   }
-  return {sentence: collapse(prose.join(' ')), scenarios: scenarios.map(s => collapse(s.join(' '))), plan};
+  const done = scenarios.map(s => { const o = {name: s.name, when: s.when.map(p => collapse(p.join(' '))), then: s.then.map(p => collapse(p.join(' ')))}; return {...o, text: scenarioText(o)}; });
+  return {sentence: collapse(prose.join(' ')), scenarios: done, plan};
 }
 // The blocks of a requirements file, with their line ranges [start, end) in `lines`.
 function scanRequirements(text) {
   const lines = String(text ?? '').split('\n'), blocks = [];
-  let group = '';
   for (let i = 0; i < lines.length; i++) {
-    const g = /^## (.*?)\s*$/.exec(lines[i]);
-    if (g) { group = g[1]; continue; }
     const m = REQ_HEAD.exec(lines[i]);
     if (!m) continue;
     let end = i + 1;
-    while (end < lines.length && !isHeading(lines[end])) end++;
+    while (end < lines.length && !/^#{1,3} /.test(lines[end])) end++;
     while (end > i + 1 && !lines[end - 1].trim()) end--;
-    const removed = /\s\(removed\)$/.test(m[2]), name = m[2].replace(/\s*\(removed\)$/, '').trim();
-    blocks.push({n: Number(m[1]), name, removed, start: i, end, group, ...blockParts(lines.slice(i + 1, end))});
+    blocks.push({n: Number(m[2]), name: m[1].trim(), removed: !!m[3], start: i, end, ...blockParts(lines.slice(i + 1, end))});
     i = end - 1;
   }
   return {lines, blocks};
@@ -115,7 +121,7 @@ export function parseRequirements(text) {
   try {
     const {blocks} = scanRequirements(text);
     const title = /^# (.+?)\s*$/m.exec(String(text ?? ''))?.[1] ?? '';
-    return {title, requirements: blocks.map(({n, name, removed, sentence, scenarios, plan, group}) => ({n, name, removed, sentence, scenarios, plan, group}))};
+    return {title, requirements: blocks.map(({n, name, removed, sentence, scenarios, plan}) => ({n, name, removed, sentence, scenarios, plan}))};
   } catch { return {title: '', requirements: []}; }
 }
 // n → lower-case name of each live requirement once `ops` (valid change and remove ops on them) are made.
@@ -128,12 +134,13 @@ function finalNames(live, ops) {
   return out;
 }
 const clashes = (names, n) => [...names].some(([m, k]) => m !== n && k === names.get(n));
+const renderScenarios = (scenarios, level) => (scenarios ?? []).map(normScenario).flatMap(s => ['', `${level} Scenario: ${s.name}`, ...s.when.map(w => `- WHEN ${w}`), ...s.then.map(t => `- THEN ${t}`)]);
 const renderBlock = (n, name, sentence, scenarios, plan) =>
-  [`### R${n} · ${name}`, sentence, '', ...scenarios.map(s => `- ${s}`), '', `(plan \`${plan}\`)`];
+  [`### Requirement: ${name} (R${n})`, sentence, ...renderScenarios(scenarios, '####'), '', `(plan \`${plan}\`)`];
 export function applyRequirements(text, ops, {capability, plan} = {}) {
   const input = text ?? '';
   const {lines: orig, blocks} = scanRequirements(input);
-  const base = input ? orig : [`# ${capability}`, ''];
+  const base = input ? orig : [`# ${capability}`, '', '## Requirements'];
   const problems = [], seen = new Set(), live = blocks.filter(b => !b.removed);
   let top = blocks.reduce((m, b) => Math.max(m, b.n), 0);
   const replace = [], adds = [], added = [], changed = [], removed = [];
@@ -163,10 +170,10 @@ export function applyRequirements(text, ops, {capability, plan} = {}) {
   if (input) {
     for (const {b, op} of replace.sort((x, y) => y.b.start - x.b.start)) {
       if (op.op === 'change') {
-        lines.splice(b.start, b.end - b.start, ...renderBlock(b.n, op.name, collapse(op.sentence), (op.scenarios ?? []).map(collapse), plan));
+        lines.splice(b.start, b.end - b.start, ...renderBlock(b.n, op.name, collapse(op.sentence), op.scenarios, plan));
         changed.push({n: b.n, name: op.name});
       } else {
-        lines.splice(b.start, b.end - b.start, `### R${b.n} · ${b.name} (removed)`, `(plan \`${plan}\`)`);
+        lines.splice(b.start, b.end - b.start, `### Requirement: ${b.name} (R${b.n}) (removed)`, `(plan \`${plan}\`)`);
         removed.push({n: b.n, name: b.name});
       }
     }
@@ -175,7 +182,7 @@ export function applyRequirements(text, ops, {capability, plan} = {}) {
   for (const op of adds) {
     const n = ++top;
     while (lines.length && !lines.at(-1).trim()) lines.pop();
-    lines.push('', ...renderBlock(n, op.name, collapse(op.sentence), (op.scenarios ?? []).map(collapse), plan));
+    lines.push('', ...renderBlock(n, op.name, collapse(op.sentence), op.scenarios, plan));
     added.push({n, name: op.name});
   }
   let out = lines.join('\n').replace(/\n+$/, '');
@@ -194,54 +201,62 @@ function splitSections(body, level) {
   return out;
 }
 const textOf = s => (s ? s.lines.join('\n').trim() : '');
+const GROUPS = {added: 'add', changed: 'change', removed: 'remove'};
+// The requirement changes of one `## Capability:` section: `### Added|Changed|Removed requirements`, each holding `#### Requirement:` blocks.
 function parseOps(sec) {
   const ops = [], bad = [];
-  // Blocks are `### ` headings; a `## ` heading cannot occur inside a section.
-  for (const b of splitSections(sec.lines.join('\n'), '###')) {
-    const body = b.lines.join('\n').trim(), h = b.heading;
-    let m, op;
-    if ((m = /^add[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'add', name: m[1].trim()};
-    else if ((m = /^change[ \t]+R(\d+)[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'change', n: Number(m[1]), name: m[2].trim()};
-    else if ((m = /^remove[ \t]+R(\d+)[ \t]*·[ \t]*(.+)$/.exec(h))) op = {op: 'remove', n: Number(m[1]), name: m[2].trim()};
-    else { bad.push(`"${quote(h)}" is not add · …, change R<n> · … or remove R<n> · …`); continue; }
-    if (op.op === 'remove') {
-      op.reason = collapse(body).replace(/^Because\b[\s,:]*/i, '').replace(/\.$/, '').trim();
-      if (!/^Because\b/i.test(collapse(body))) op.reason = '';
-    } else {
-      const parts = blockParts(b.lines);
-      op.sentence = parts.sentence; op.scenarios = parts.scenarios;
-      if (!op.sentence) { bad.push(`${op.op} "${op.name}" has no sentence`); continue; }
+  for (const g of splitSections(sec.lines.join('\n'), '###')) {
+    const kind = /^(Added|Changed|Removed) requirements$/i.exec(g.heading.trim())?.[1].toLowerCase();
+    if (!kind) { bad.push(`"${quote(g.heading)}" is not Added requirements, Changed requirements or Removed requirements`); continue; }
+    const blocks = splitSections(g.lines.join('\n'), '####');
+    if (!blocks.length) bad.push(`${g.heading} holds no "#### Requirement: <name>" block`);
+    for (const b of blocks) {
+      const body = b.lines.join('\n').trim(), h = b.heading, m = /^Requirement:[ \t]*(.*?)(?:[ \t]+\(R(\d+)\))?$/.exec(h.trim()), opName = GROUPS[kind];
+      if (!m || !m[1]) { bad.push(`"${quote(h)}" is not "Requirement: <name>"`); continue; }
+      const op = {op: opName, name: m[1].trim()};
+      if (opName === 'add' && m[2]) { bad.push(`add "${op.name}" has a number (R${m[2]}); a new requirement is numbered when the change is accepted`); continue; }
+      if (opName !== 'add') {
+        if (!m[2]) { bad.push(`${opName} "${op.name}" has no number: write "(R<n>)" after its name`); continue; }
+        op.n = Number(m[2]);
+      }
+      if (opName === 'remove') {
+        op.reason = /^Because\b/i.test(collapse(body)) ? collapse(body).replace(/^Because\b[\s,:]*/i, '').replace(/\.$/, '').trim() : '';
+      } else {
+        const parts = blockParts(b.lines);
+        op.sentence = parts.sentence; op.scenarios = parts.scenarios;
+        if (!op.sentence) { bad.push(`${op.op} "${op.name}" has no sentence`); continue; }
+      }
+      op.raw = `#### ${h}\n${body}`;
+      ops.push(op);
     }
-    op.raw = `### ${h}\n${body}`;
-    ops.push(op);
   }
   return {ops, bad};
 }
+// An item: `# <title>`, then the sections; the foot (`## Record`) is not part of what is given here.
 export function parseItem(body) {
   try {
     const secs = splitSections(body, '##'), find = re => secs.find(s => re.test(s.heading));
     const depends = textOf(find(/^Depends on$/i)), sections = secs.map(s => s.heading);
     const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
     return {
-      outcome: textOf(find(/^Outcome$/i)), leavesOut: textOf(find(/^Leaves out$/i)),
+      title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), notIncluded: textOf(find(/^Not included$/i)),
       dependsOn: dependsTokens(depends), dependsNone: startsNone(depends), dependsText: depends,
       capabilities, followUps: textOf(find(/^Follow-ups taken up$/i)), sections,
     };
-  } catch { return {outcome: '', leavesOut: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
+  } catch { return {title: '', why: '', whatChanges: '', notIncluded: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
 }
 
-const WHEN_THEN = /^When\b[\s\S]*\bthen\b/i;
 const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 export function checkItem(item, {id = '?', requirementsOf = () => [], capabilities = [], placeholders = []} = {}) {
   const out = [], it = item ?? {}, who = `item "${id}"`, caps = it.capabilities ?? [];
-  if (!String(it.outcome ?? '').trim()) out.push(`${who}: Outcome is empty`);
-  if (!String(it.leavesOut ?? '').trim()) out.push(`${who}: Leaves out is empty`);
+  if (!String(it.title ?? '').trim()) out.push(`${who} has no title ("# <title>" on the first line)`);
+  for (const [k, v] of [['Why', it.why], ['What changes', it.whatChanges], ['Not included', it.notIncluded]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
   if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
   if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
   if (!caps.length) out.push(`${who} has no "## Capability:" section`);
   for (const n of dupes(caps.map(c => c.name))) out.push(`${who}: capability "${n}" has two sections`);
   const where = (k, v) => hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
-  where('Outcome', it.outcome); where('Leaves out', it.leavesOut); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
+  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Not included', it.notIncluded); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
   for (const c of caps) {
     const w = `${who}, capability "${c.name}"`;
     where(`capability "${c.name}"`, c.name);
@@ -255,7 +270,16 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
     for (const op of c.ops) {
       if (op.op !== 'remove') {
         if (!op.scenarios.length) out.push(`${w}: ${op.op} "${op.name}" has no scenario`);
-        op.scenarios.forEach((s, i) => { if (!WHEN_THEN.test(s)) out.push(`${w}: ${op.op} "${op.name}", scenario ${i + 1} is not "When …, then …"`); });
+        const names = new Set();
+        op.scenarios.forEach((s, i) => {
+          const sw = `${w}: ${op.op} "${op.name}", scenario ${i + 1}`, key = s.name.toLowerCase();
+          if (!s.name) out.push(`${sw} has no name ("##### Scenario: <name>")`);
+          else if (s.name.includes(':')) out.push(`${sw} "${s.name}": a name may not hold a colon`);
+          else if (names.has(key)) out.push(`${sw}: the name "${s.name}" is used twice in this requirement`);
+          names.add(key);
+          if (s.when.length !== 1) out.push(`${sw} needs exactly one "- WHEN" line`);
+          if (!s.then.length) out.push(`${sw} needs a "- THEN" line`);
+        });
       }
       if (op.op === 'remove' && !op.reason) out.push(`${w}: remove R${op.n} has no reason ("Because …")`);
       if (op.op === 'add') {
@@ -325,7 +349,7 @@ export function scenariosOf(items, ids) {
   const out = [];
   for (const id of ids ?? []) for (const c of items?.[id]?.capabilities ?? []) for (const op of c.ops) {
     if (op.op === 'remove') continue;
-    op.scenarios.forEach((text, i) => out.push({item: id, capability: c.name, requirement: op.name, scenario: i + 1, text}));
+    op.scenarios.forEach((s, i) => out.push({item: id, capability: c.name, requirement: op.name, scenario: i + 1, name: s.name, text: s.text}));
   }
   return out;
 }
@@ -344,11 +368,17 @@ function parseNoneSection(text) {
   const reason = none ? first.replace(/^["“‘']?none["”’']?/i, '').replace(/^[\s,;:.\-—–]*(because\b[\s,:]*)?/i, '').trim() : '';
   return {none, reason, text, filled: lines.some(l => /^- /.test(l))};   // the lead-in sentences alone are not filled
 }
+// The scenarios of items as lines "- <item> · <requirement> · <number> (<name>)": what a Measured-by line may refer to, by number or by name.
+export const scenarioLines = (items, ids) => scenariosOf(items, ids).map(c => `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name})`);
+// A Measured-by line names its scenario by number or by name. `s` is a scenario of scenariosOf.
+const sameText = (a, b) => collapse(a).toLowerCase() === collapse(b).toLowerCase();
+export const refersTo = (m, s) => m.item === s.item && sameText(m.requirement, s.requirement) && (typeof m.scenario === 'number' ? m.scenario === s.scenario : sameText(m.scenario, s.name));
+export const measuredFor = (measuredBy, s) => (measuredBy ?? []).find(m => refersTo(m, s));
 function parseMeasured(value) {
   const out = [];
   for (const t of subItems(value).items) {
-    const m = /^(\S+?)\s*·\s*(.+?)\s*·\s*(\d+)\s*:\s*(.*)$/s.exec(unquote(t, true));
-    if (m) out.push({item: unquote(m[1]), requirement: m[2].trim(), scenario: Number(m[3]), text: m[4].trim()});
+    const m = /^(\S+?)\s*·\s*(.+?)\s*·\s*([^:]+?)\s*:\s*(.*)$/s.exec(unquote(t, true));
+    if (m) out.push({item: unquote(m[1]), requirement: m[2].trim(), scenario: /^\d+$/.test(m[3]) ? Number(m[3]) : m[3].trim(), text: m[4].trim()});
   }
   return out;
 }
@@ -430,17 +460,14 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   hasPlaceholder('Documentation', p.documentation?.text, out, placeholders);
 
   if (present.has('Measured by')) {
-    const lines = p.measuredBy ?? [], same = (a, b) => collapse(a).toLowerCase() === collapse(b).toLowerCase();
-    const scen = scenariosOf(items, [...new Set(ids)]);
+    const lines = p.measuredBy ?? [], scen = scenariosOf(items, [...new Set(ids)]);
     for (const s of scen) {
-      if (!lines.some(m => m.item === s.item && same(m.requirement, s.requirement) && m.scenario === s.scenario)) {
-        out.push(`Measured by: ${s.item} · ${s.requirement} · scenario ${s.scenario} has no line`);
-      }
+      if (!lines.some(m => refersTo(m, s))) out.push(`Measured by: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no line`);
     }
     for (const m of lines) {
-      if (!scen.some(s => m.item === s.item && same(m.requirement, s.requirement) && m.scenario === s.scenario)) {
-        out.push(`Measured by: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items`);
-      }
+      if (scen.some(s => refersTo(m, s))) continue;
+      const valid = scen.filter(s => m.item === s.item && sameText(m.requirement, s.requirement));
+      out.push(`Measured by: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items${valid.length ? `; the scenarios of that requirement are ${valid.map(s => `${s.scenario} "${s.name}"`).join(', ')}` : ''}`);
     }
   }
   if (present.has('Independent review')) {
