@@ -109,3 +109,32 @@ One follow-up, returned as text for the planning session to add (for the capabil
 - [note] "Plans opened before this change are not looked at again" (Not included) reads as if open changes were exempt; as built, a change open at the merge with three rounds since the owner's last words is stopped at its next correction. Only this change is open now, so nothing is affected. · evidence: plan.md Not included; `git branch` shows one change branch
 - [note] The owner's words written on the plan's Review line by `govkit level --owner` are recorded with the change and do not restart the count, like the reviewer line the Decisions reject; the item's scenario "The owner answers" is thus met only for answers that become a ledger entry. This errs towards asking the owner sooner. · evidence: plan.md Decisions "What counts as a round and as the owner's answer"; govkit/docs/action-command.md:21
 - [note] Task 2's proof shows that the rule renders and the cards load, not that the text makes the point; the delivery review reads the wording, as the documentation standard has it. · evidence: plan.md task 2 Proof
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: correction-rounds-stop
+action: plan-review
+route: passed
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: none needed
+base: 2213544e5
+summary: Re-check of the two corrected task findings: both are met; the notes on header.md and an unparsable ledger are folded into task 1.
+reviewer: same context · claude-bridge/claude-opus-5-5
+level: review
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 2.1: `govkit/docs/action-command.md` added to Documentation and as step 2.3 of task 2 (the two `plan written` exceptions hold below three rounds; the "not built" sentence goes); task 2's title, Read and Where lines follow.
+- Finding 2.2: new step 1.6 replaces the `start planning` hint "no owner is needed" at three rounds; the second test now asserts the hint.
+- Notes 2.3 and 2.4 folded in: step 1.8 lists `owner-answer` in `govkit/records/header.md`; step 1.1 refuses an unparsable ledger.
+
+## Checked against
+The two findings of entry 2; `git diff a85b3a62a..ff81d79f6 -- plans/correction-rounds-stop/plan.md`; `govkit/docs/action-command.md` lines 166-177 and 357-358; `govkit/bin/lib/action.mjs` lines 320-323 (the hint); `govkit/records/header.md` line 2. The Meaning is unchanged (the route said so); each step names one file.
+
+## Findings
+none
