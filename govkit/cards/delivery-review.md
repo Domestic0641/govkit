@@ -67,9 +67,6 @@ by independent-review
 
 **Notes:**
 A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: the proofs run, the findings, and one line for each thing judged sound. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
-When the plan's Review line gives the delivery a depth above
-Verification, the first review steps run in a worker that gets the inputs of
-`read-delivery` and nothing from the planner or the executor. The review is
-told its depth and works to it (rule `independent-review`); at Deep and
-Adversarial it also looks for a simpler or better way to the same outcome and
-writes what it finds under Findings.
+The first review steps run in a worker that gets the inputs of
+`read-delivery` and nothing from the planner or the executor (rule
+`independent-review`).

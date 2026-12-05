@@ -17,6 +17,7 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit measure <plan> [--json]` | After the fact, from the hosts' session logs: one line per session (role, model, turns, tokens, cost), the total, the share by role, the elapsed time, the owner's messages in the planning session and the number of review entries. Names the sessions it could not find. Reads only. |
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
 | `govkit finding list <plan>` and `govkit finding settle <plan> <entry>.<n> <corrected\|accepted\|dropped> --touches <meaning\|tasks\|delivery> --why "<one line>"` | `list` prints the open and note lines of the plan's ledger and its drafts, numbered `<entry>.<n>`. `settle` rewrites that one `open` line in the ledger in the worktree, in the form the findings rule gives, and prints it; the next route commits it. It refuses an unknown or an already settled line. |
+| `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` | Sets the level of the plan review: rewrites the plan's Review line in the worktree and adds ` · set by the owner: <words>` (or ` · raised: <reason>`) to its Why line. The owner may change it up or down at any stop, with no new approval of the Meaning: the Review and Why lines are not part of what is compared with the approval. An agent may only raise it, with `--why`; a lowering without `--owner` is refused (`lower-needs-owner`). It commits the plan file alone, with a `Govkit-Level` trailer naming the level and the words, so a review can follow; it is refused (`plan-changed`) when the plan holds other uncommitted changes. Before the change is open the planner writes the Review line itself. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. |
 
 Every call names one plan (`<name>`); there is no capability target. A call runs from the repository's top folder or from the plan's worktree: the command finds the worktree from the name. A file it names is given as a path that works from where the call was typed. Before
@@ -164,10 +165,10 @@ what to fix, and nothing is committed.
    review's `meaning-unchanged` line quotes it; that review judges it, and a
    correction that did change the meaning is a finding for the owner.
    It is refused (`unchanged-refused`, naming the line) when the `Items:` line or
-   the Meaning's Independent review, Executive summary, What changes where,
-   How each scenario is shown or Not included differs from the approved
+   the Meaning's Executive summary, What changes where, Simpler alternatives
+   considered, Risks and assumptions, How each scenario is shown or Not included differs from the approved
    Meaning: a wording change is possible only in Decisions and Research
-   relied on, and the refusal says so. `accepted --check` prints every
+   relied on (and the level of the review, which is changed with `govkit level`), and the refusal says so. `accepted --check` prints every
    `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
    `delivery corrected`, a planning route to execute, is taken after a
@@ -233,8 +234,8 @@ are mechanical; whether the plan is right is the review's judgment.
   angle brackets of its own.
 - Its items are the ones stored at `open`.
 - Every scenario of the items' requirement blocks has a row in "How each scenario is shown". A row names its scenario by name or by number; a name that matches none is refused, and the valid names are given. `govkit open` writes the rows.
-- The Executive summary, Decisions, Not included and Research relied on are filled; each decision has its choice, why and rejected.
-- The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit.
+- The Executive summary, Simpler alternatives considered (one to three bullets), Decisions, Risks and assumptions, Not included and Research relied on are filled; each decision has its choice, why and rejected. Each bullet of Risks and assumptions is `Assumes: … (checked: <how> | not checked)` or `Risk: … → <what limits the damage>`, or the section says "none" with the reason. An unchecked assumption on a plan at the level `check` gets a note ("consider review").
+- The Review line says `check`, `review` or `challenge`, and a Why line says which factors decided it. A plan finished before the three levels is read by its old line (`Independent review: yes | no`, or `Review: plan <depth> · delivery <depth>`).
 - The research it cites exists. The Tests and Documentation sections are
   filled. Every task has its fields (a Read line too) and names a requirement of the items, or the Executive summary, What changes where or Decisions, in its Realizes line.
 - Every step of a task is `<n>.<m> <file>: <what becomes true>`, numbered in order, and names a file or `(no file)`. A task of more than eight steps gets a note in the check output ("consider splitting"), not a refusal.

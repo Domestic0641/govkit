@@ -6,12 +6,47 @@ import {NAME} from './paths.mjs';
 export const PLACEHOLDER = /<[^<>\n]+>/;
 
 // The parts of the Meaning a plan must hold (What changes where is optional); a task may also realize the first of them.
-const MEANING_LABELS = ['Review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included', 'Research relied on'];
+const MEANING_LABELS = ['Review', 'Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
 const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
-// The depths of a review (rule independent-review), lightest first.
-export const DEPTHS = ['verification', 'focused', 'deep', 'adversarial'];
-// The depth set for an action's review: the plan's for plan-review, the delivery's for delivery-review ('' when not set).
-export const depthOf = (plan, action) => plan?.review?.[action === 'plan-review' ? 'plan' : 'delivery'] ?? '';
+// The levels of the plan review (rule independent-review), lightest first; each adds to the one below.
+export const LEVELS = ['check', 'review', 'challenge'];
+// What the four depths of the first version of the rule read as: Verification is a check, Focused a review, Deep and Adversarial a challenge.
+const OLD_LEVEL = {verification: 'check', focused: 'review', deep: 'challenge', adversarial: 'challenge'};
+// A step of the plan-review card belongs to the level its label begins with (`check-…`, `review-…`, `challenge-…`); any other step belongs to every level.
+// A card is printed to a level with the steps of that level and of those below it.
+export const inLevel = (label, level) => { const at = LEVELS.findIndex(l => String(label).startsWith(`${l}-`)); return at < 0 || at <= LEVELS.indexOf(level); };
+// The level a plan sets, '' when it sets none.
+export const levelOf = plan => plan?.review?.level ?? '';
+// The level of a plan's text: check, review or challenge. A plan that sets none is read as review: the safer of the two that are not the lightest.
+export const planLevel = text => levelOf(parsePlan(text)) || 'review';
+// The plan text without its Review and Why lines. The owner may change the level at any stop (govkit level), and that is not a change of the Meaning they approved.
+export function withoutLevel(text) {
+  const lines = String(text ?? '').split('\n'), end = lines.findIndex(l => /^## /.test(l)), out = [];
+  let why = false;
+  lines.forEach((l, i) => {
+    const top = end < 0 || i < end;
+    if (top && /^(Review|Independent review):/.test(l)) { why = false; return; }
+    if (top && /^Why:/.test(l)) { why = true; return; }
+    if (why && top && l.trim()) return;
+    why = false; out.push(l);
+  });
+  return out.join('\n');
+}
+// The Meaning as it is compared with its approval: without the Review and Why lines.
+export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutLevel(m); };
+// A line diff of two texts (blank lines left out): -  and + lines in order, and how much changed against how long the longer text is.
+export function lineDiff(a, b) {
+  const x = String(a ?? '').split('\n').filter(l => l.trim()), y = String(b ?? '').split('\n').filter(l => l.trim()), m = x.length, n = y.length;
+  const L = Array.from({length: m + 1}, () => new Array(n + 1).fill(0)), out = [];
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, del = 0, add = 0;
+  while (i < m || j < n) {
+    if (i < m && j < n && x[i] === y[j]) { i++; j++; }
+    else if (j >= n || (i < m && L[i + 1][j] >= L[i][j + 1])) { out.push('-' + x[i++]); del++; }
+    else { out.push('+' + y[j++]); add++; }
+  }
+  return {text: out.join('\n'), changed: Math.max(del, add), length: Math.max(m, n)};
+}
 
 // ---- small helpers
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -397,6 +432,25 @@ function parseShown(text) {
   }
   return {head, rows, bad};
 }
+// The bullets at column 0 of a section, each with its continuation lines joined on.
+const topBullets = text => { const out = []; for (const l of String(text ?? '').split('\n')) { if (/^- /.test(l)) out.push(l.slice(2)); else if (out.length && l.trim() && !/^#{1,6} /.test(l)) out[out.length - 1] += ` ${l.trim()}`; } return out.map(collapse); };
+// "Risks and assumptions": bullets `Assumes: <…> (checked: <how> | not checked)` and `Risk: <…> → <what limits the damage>`, or "none" with a reason.
+// `bad` holds a line for each bullet that is neither.
+function parseRisks(text) {
+  const none = parseNoneSection(text), assumptions = [], risks = [], bad = [];
+  if (!none.none) for (const b of topBullets(text)) {
+    const a = /^Assumes:\s*(.*)$/i.exec(b), r = /^Risk:\s*(.*)$/i.exec(b);
+    if (a) {
+      const c = /^(.*?)\s*\((not checked|checked:\s*(.+?))\)\s*\.?$/i.exec(a[1]);
+      if (c && c[1]) assumptions.push({text: c[1], checked: !/^not checked$/i.test(c[2]), how: c[3] ?? ''});
+      else bad.push(`"${quote(b)}" does not end with "(checked: <how>)" or "(not checked)"`);
+    } else if (r) {
+      const at = r[1].search(/→|->/), cause = at < 0 ? '' : r[1].slice(0, at).trim(), limit = at < 0 ? '' : r[1].slice(at).replace(/^(→|->)\s*/, '').trim();
+      if (cause && limit) risks.push({text: cause, limit}); else bad.push(`"${quote(b)}" has no "→ <what limits the damage>"`);
+    } else bad.push(`"${quote(b)}" starts with neither "Assumes:" nor "Risk:"`);
+  }
+  return {none: none.none, reason: none.reason, assumptions, risks, bad, filled: none.filled};
+}
 const parseDecisions = text => splitSections(text, '###').map(d => { const b = bullets(d.lines); return {title: d.heading.trim(), choice: byLabel(b, 'Choice'), why: byLabel(b, 'Why'), rejected: byLabel(b, 'Rejected')}; });
 // A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
 const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
@@ -425,15 +479,20 @@ function parseTask(b) {
     where: (labels.where ?? []).join('\n'), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
 const NO_SHOWN = {head: [], rows: [], bad: []};
-// The Review line and its Why, from the lines above the Meaning's first heading: {plan, delivery, why, line, legacy}. A plan written with the old
-// `Independent review: yes | no: <reason>` line is read as focused for both reviews (yes) or verification for both (no), `legacy` set to the old word.
+// The Review line and its Why, from the lines above the Meaning's first heading: {level, why, line, legacy}. Two older forms are read for history:
+// the four-depth line `Review: plan <depth> · delivery <depth>` (legacy 'depths'; the plan's depth is the level) and `Independent review: yes | no: <reason>`
+// (legacy 'yes' is a review, 'no' a check; 'bad' is neither).
 function parseReview(head) {
   const at = re => re.exec(head)?.[1], line = collapse(at(/^Review:[ \t]*(.*?)[ \t]*$/m) ?? '');
   const why = collapse((/^Why:[ \t]*([^\n]*(?:\n(?![ \t]*\n)[^\n]*)*)/m.exec(head)?.[1] ?? ''));
-  if (line) { const m = /^plan[ \t]+([a-z]+)[ \t]*[·,;][ \t]*delivery[ \t]+([a-z]+)\s*$/i.exec(line); return {plan: m?.[1].toLowerCase() ?? '', delivery: m?.[2].toLowerCase() ?? '', why, line, legacy: ''}; }
+  if (line) {
+    const m = /^plan[ \t]+([a-z]+)[ \t]*[·,;][ \t]*delivery[ \t]+[a-z]+\s*$/i.exec(line), word = line.toLowerCase();
+    if (m) return {level: OLD_LEVEL[m[1].toLowerCase()] ?? '', why, line, legacy: 'depths'};
+    return {level: LEVELS.includes(word) ? word : '', why, line, legacy: ''};
+  }
   const old = collapse(at(/^Independent review:[ \t]*(.*?)[ \t]*$/m) ?? ''), word = /^[a-z]+/i.exec(old)?.[0].toLowerCase();
-  if (word === 'yes' || word === 'no') return {plan: word === 'yes' ? 'focused' : 'verification', delivery: word === 'yes' ? 'focused' : 'verification', why: word === 'no' && old.includes(':') ? old.slice(old.indexOf(':') + 1).trim() : '', line: old, legacy: word};
-  return {plan: '', delivery: '', why, line: old, legacy: old ? 'bad' : ''};
+  if (word === 'yes' || word === 'no') return {level: word === 'yes' ? 'review' : 'check', why: word === 'no' && old.includes(':') ? old.slice(old.indexOf(':') + 1).trim() : '', line: old, legacy: word};
+  return {level: '', why, line: old, legacy: old ? 'bad' : ''};
 }
 export function parsePlan(text) {
   try {
@@ -451,7 +510,7 @@ export function parsePlan(text) {
       else if (mode === 'tasks') { const b = /^### (.*)$/.exec(l); if (b) blocks.push({title: b[1].trim(), lines: []}); else if (blocks.length) blocks.at(-1).lines.push(l); }
     }
     const head = top.join('\n'), review = parseReview(head);
-    const meaning = {Review: review.line, ...(review.legacy ? {} : {Why: review.why})};
+    const meaning = {Review: review.line, ...(['yes', 'no', 'bad'].includes(review.legacy) ? {} : {Why: review.why})};
     for (const s of sections) meaning[s.heading] = s.lines.join('\n').trim();
     const M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
     const research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
@@ -460,6 +519,8 @@ export function parsePlan(text) {
       name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(head)?.[1] ?? '',
       items: (/^Items:[ \t]*(.*?)[ \t]*$/m.exec(head)?.[1] ?? '').split(',').map(s => unquote(s.trim())).filter(Boolean),
       meaning,
+      alternatives: topBullets(M('Simpler alternatives considered')),
+      risks: parseRisks(M('Risks and assumptions')),
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
       review,
@@ -469,7 +530,7 @@ export function parsePlan(text) {
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, decisions: [], shown: NO_SHOWN, review: parseReview(''), research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, review: parseReview(''), research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -516,11 +577,24 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   if (present.has('Review')) {
     const r = p.review ?? {};
-    if (r.legacy === 'bad') out.push('Review: the old "Independent review" line is neither "yes" nor "no"; write "Review: plan <depth> · delivery <depth>"');
+    if (r.legacy === 'bad') out.push(`Review: the old "Independent review" line is neither "yes" nor "no"; write "Review: ${LEVELS.join(' | ')}"`);
     else if (r.legacy === 'no' && !r.why) out.push('Review: "no" needs the reason the change is a small, bounded, low-risk edit');
-    else if (!r.legacy) {
-      for (const [which, d] of [['plan', r.plan], ['delivery', r.delivery]]) if (!DEPTHS.includes(d)) out.push(`Review: the ${which} depth is ${d ? `"${d}"` : 'missing'}; it is one of ${DEPTHS.join(', ')} (write "Review: plan <depth> · delivery <depth>")`);
-      if (!r.why) out.push('Review: the Why line is missing; say in one or two lines which factors decided the depths');
+    else if (r.legacy !== 'yes' && r.legacy !== 'no') {
+      if (!LEVELS.includes(r.level)) out.push(`Review: the level is ${r.line ? `"${quote(r.line)}"` : 'missing'}; it is one of ${LEVELS.join(', ')} (write "Review: <level>")`);
+      if (!r.why) out.push('Review: the Why line is missing; say in one or two lines which factors decided the level');
+    }
+  }
+  if (present.has('Simpler alternatives considered')) {
+    const n = (p.alternatives ?? []).length;
+    if (!n) out.push('Simpler alternatives considered: holds no bullet; give one to three simpler options, or one bullet saying this is the simplest way, and why');
+    else if (n > 3) out.push(`Simpler alternatives considered: holds ${n} bullets; one to three`);
+  }
+  if (present.has('Risks and assumptions')) {
+    const k = p.risks ?? {none: false, assumptions: [], risks: [], bad: []};
+    if (k.none) { if (!k.reason) out.push('Risks and assumptions: "none" has no reason'); }
+    else {
+      if (!k.assumptions.length && !k.risks.length && !k.bad.length) out.push('Risks and assumptions: holds no bullet; write "Assumes:" and "Risk:" bullets, or "none" with the reason');
+      for (const b of k.bad) out.push(`Risks and assumptions: ${b}`);
     }
   }
   if (present.has('Research relied on')) {
@@ -559,19 +633,18 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   return out;
 }
-// What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, and how it is reviewed),
+// What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, the simpler alternatives, the risks and assumptions, and how it is reviewed),
 // then what a yes sets going. The plan file keeps its own section names; the owner is not shown them.
 const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
-// How a depth reads to the owner, for the plan and for the delivery.
-const PLAN_HOW = {verification: 'checked here, by the planner, against what it says', focused: 'by a fresh reviewer, who challenges its main risks and assumptions',
-  deep: 'by a fresh reviewer, in depth (looking for alternatives)', adversarial: 'by a fresh reviewer, as hard as possible (challenging the idea itself)'};
-const DELIVERY_HOW = {verification: 'checked here against its tests', focused: 'by a fresh reviewer, who challenges its main risks',
-  deep: 'by a fresh reviewer, in depth (looking for a simpler or better way)', adversarial: 'by a fresh reviewer, as hard as possible (looking for what would break it)'};
+// How a level reads to the owner.
+const LEVEL_HOW = {check: 'checked here, by the planner, that it is complete and consistent', review: 'by a fresh reviewer, who tests each risk and assumption it states',
+  challenge: 'by a fresh reviewer, who also looks for a simpler or better way and for what would make it fail'};
 export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
 export function planHow(plan) {
-  const where = planPartOf(plan, 'What changes where'), r = plan.review ?? parseReview(''), raw = planPartOf(plan, 'Review');
-  const how = DEPTHS.includes(r.plan) && DEPTHS.includes(r.delivery) ? `the plan ${PLAN_HOW[r.plan]}; the result ${DELIVERY_HOW[r.delivery]}.${r.why ? ` Why: ${r.why}` : ''}` : raw;
-  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `How it is reviewed: ${how}`].join('\n');
+  const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
+  const r = plan.review ?? parseReview(''), how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
+  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
+    ...part('Risks and assumptions', 'Risks and assumptions'), '', `How it is reviewed: ${how}`].join('\n');
 }
 const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : [])].join('\n');
 export function planShown(plan) { return [planHow(plan), '', yesBlock([PLAN_YES])].join('\n'); }
@@ -600,8 +673,9 @@ export function askShown(spec, plan) {
   const p = intentParts(spec);
   return [...p.blocks, planHow(plan), yesBlock([...p.yes, PLAN_YES], p.next)].join('\n\n');
 }
-// Notes about a plan that do not refuse it: a task of more than eight steps.
-export const planNotes = plan => (plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`);
+// Notes about a plan that do not refuse it: a task of more than eight steps, and an assumption not checked under the level check.
+export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),
+  ...(plan?.review?.level === 'check' && (plan.risks?.assumptions ?? []).some(a => !a.checked) ? ['an unchecked assumption with level check: consider review'] : [])];
 
 // ---- what `plan written` checks of a plan against the repository and its ledger (the checks that need no judgment)
 // [{path, isNew}] for the paths a line names in backticks. A path is new when `new:` stands before it, inside the backticks or just outside.
@@ -647,7 +721,8 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
 }
 
 // The parts a wording change (`plan written --unchanged`) may not touch: the Items line and every part of the Meaning but Decisions and Research relied on.
-const PROTECTED = ['Review', 'Why', 'Executive summary', 'What changes where', 'How each scenario is shown', 'Not included'];
+// The Review and Why lines are not among them: the owner changes the level with `govkit level`, at any stop.
+const PROTECTED = ['Executive summary', 'What changes where', 'Simpler alternatives considered', 'Risks and assumptions', 'How each scenario is shown', 'Not included'];
 export function protectedChanges(then, now) {
   const a = parsePlan(then), b = parsePlan(now), at = (p, label) => collapse(p.meaning[Object.keys(p.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '');
   return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l))];

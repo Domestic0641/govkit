@@ -70,8 +70,9 @@ export function entryDef(kitRoot, record, kind) {
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
-// Keys a template names that an entry may leave empty: a note, the re-check line of a first approval, and the depth of a review written before reviews had one.
-const OPTIONAL = ['note', 're-check', 'depth'];
+// Keys a template names that an entry may leave empty: a note, the re-check line of a first approval, and the level of a review written before reviews had one.
+// An entry written before the three levels may still hold `depth:` (any review entry).
+const OPTIONAL = ['note', 're-check', 'level'], LEGACY = ['depth'];
 // The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];
@@ -101,7 +102,7 @@ export function validateEntry(kitRoot, entry) {
     if (value(k) === '') out.push(`${L}: required key "${k}" is missing or empty`);
   }
   if (!def) return out;
-  const allowed = new Set([...headerKeys(kitRoot), ...def.keys]);
+  const allowed = new Set([...headerKeys(kitRoot), ...LEGACY, ...def.keys]);
   for (const k of new Set(keys)) if (!allowed.has(k)) out.push(`${L}: key "${k}" is neither a header key nor one of the template's keys`);
   for (const k of def.keys) if (!OPTIONAL.includes(k) && value(k) === '') out.push(`${L}: the template's key "${k}" is missing or empty`);
   for (const h of entry.header) {

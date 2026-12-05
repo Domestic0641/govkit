@@ -9,8 +9,8 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, depthOf, meaningOf} from './plan.mjs';
-import {depthText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff} from './plan.mjs';
+import {levelText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
@@ -143,19 +143,6 @@ function tasksInputs(repo, t, tasks) {
 }
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
 const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
-// A line diff of two texts (blank lines left out): `-` and `+` lines in order, and how much changed against how long the longer text is.
-function lineDiff(a, b) {
-  const x = String(a ?? '').split('\n').filter(l => l.trim()), y = String(b ?? '').split('\n').filter(l => l.trim()), m = x.length, n = y.length;
-  const L = Array.from({length: m + 1}, () => new Array(n + 1).fill(0)), out = [];
-  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  let i = 0, j = 0, del = 0, add = 0;
-  while (i < m || j < n) {
-    if (i < m && j < n && x[i] === y[j]) { i++; j++; }
-    else if (j >= n || (i < m && L[i + 1][j] >= L[i][j + 1])) { out.push(`-${x[i++]}`); del++; }
-    else { out.push(`+${y[j++]}`); add++; }
-  }
-  return {text: out.join('\n'), changed: Math.max(del, add), length: Math.max(m, n)};
-}
 // The Meaning the owner last approved, and the reasons given with `--unchanged` since: the `plan written` commits oldest first. A write with
 // the trailer leaves the approved Meaning where it was; one without it that moved the Meaning carried the owner's approval.
 function approvedMeaning(repo, t) {
@@ -166,7 +153,7 @@ function approvedMeaning(repo, t) {
     if (at < 0) continue;
     for (const l of piece.slice(at + 1).split('\n')) { const x = /^Govkit-(Action|Route|Target|Meaning-Unchanged): (.*)$/.exec(l); if (x) m[x[1].toLowerCase()] = x[2]; }
     if (m.action !== 'planning' || m.route !== 'plan written' || m.target !== t.label) continue;
-    const now = meaningOf(readAt(repo, piece.slice(0, at).trim(), planFile(t.name)) ?? '');
+    const now = approvedOf(readAt(repo, piece.slice(0, at).trim(), planFile(t.name)) ?? '');
     if (m['meaning-unchanged']) reasons.push(m['meaning-unchanged']);
     else if (text === null || now !== prev) { text = now; reasons = []; }
     prev = now;
@@ -184,11 +171,11 @@ function reviewInputs(repo, t, unit, doc) {
   let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = last && git(repo, ['rev-parse', '--verify', '-q', `${from}^{commit}`], {soft: true}) !== null;
-  const meaningAt = c => meaningOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
+  const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
-  const told = depthText(doc, plan, unit);
-  if (told) inputs.push({heading: 'Review depth', body: told});
+  const told = levelText(doc, plan, unit);
+  if (told) inputs.push({heading: 'Review level', body: told});
   const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
   for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
   // By name only in a bounded re-review; the text otherwise.
@@ -286,8 +273,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   for (let k = 2; existsSync(folder); k++) { id = `${unit}-${stamp()}-${k}`; folder = join(repo, HAND, id); }
   const packetPath = join(folder, 'packet.md'), resultPath = join(folder, 'result.md'), head = headOf(repo);
   const base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const depth = REVIEWS.includes(unit) ? depthOf(parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), unit) : '';
-  const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(depth ? {depth} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
+  const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
+  const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
     .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',

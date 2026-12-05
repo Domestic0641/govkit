@@ -6,6 +6,7 @@
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
+import {inLevel} from './plan.mjs';
 
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 const appliesOf = r => String(r.fields.Applies).trim();
@@ -58,7 +59,8 @@ export function splitOf(a) {
 }
 const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 1][1] = n : r.push([n, n]), r), []).map(([x, y]) => x === y ? `${x}` : `${x}-${y}`).join(', ');
 
-// options: stage ('intent' | 'open': the steps of that stage, for an action that has two), where ({'<record> › <entry>': where its draft is}),
+// options: stage ('intent' | 'open': the steps of that stage, for an action that has two), level (the plan review's level: the steps of that level and below),
+// where ({'<record> › <entry>': where its draft is}),
 // standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
   if (options.whole) return wholeCard(doc, actionId, kitRoot, options);
@@ -68,7 +70,8 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   for (const id of standards) if (!existsSync(join(kitRoot, 'standards', `${id}.md`))) throw new Error(`no standard ${id} (standards/${id}.md)`);
   if (options.notice) return `<!-- slot: inputs -->\n\n${options.notice}\n`;
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return', split = options.stage ? splitOf(a) : null, f = a.fields;
-  const all = a.steps.map((s, i) => i), idx = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
+  const all = a.steps.map((s, i) => i), staged = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
+  const idx = options.level ? staged.filter(i => inLevel(a.steps[i].label, options.level)) : staged;
   const steps = idx.map(i => a.steps[i]), labels = new Set(steps.map(s => s.label)), where = options.where ?? {};
   // On the intent stage a step that only settles findings does not decide a route: a route decided by such steps alone prints on the open stage.
   const deciding = split && options.stage === 'intent' ? new Set(steps.filter((s, k) => !split.settle.includes(idx[k])).map(s => s.label)) : labels;
@@ -76,9 +79,10 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
     `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
+  if (idx.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');
   out.push(...idx.flatMap(i => stepLines(a.steps[i], i)), '', '# Records', '');
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
-  else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
+  else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(options.level ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
   out.push('', 'The draft file holds the template: its fields are the judgments to make.', '', '# Routes', '',
     ...a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label))).flatMap(routeLines));
   if (!returning) {

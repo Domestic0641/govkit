@@ -96,8 +96,9 @@ planner
    in "How each scenario is shown" for each scenario of the items. Go on in
    that worktree and write the Meaning part of the plan. The template's
    fields are the judgments, the Review and Why lines among them: weigh the
-   factors the rule gives and set a depth for the plan and one for the
-   delivery. In the scenario table, mark each row `owner` or `proof` under
+   factors the rule gives and set the level of the plan review
+   (check, review or challenge). The owner may change it with one word:
+   `govkit level`. In the scenario table, mark each row `owner` or `proof` under
    Confirmed by; the scenarios the owner would notice in practice are `owner`.
    One item is the default; several only
    when the owner says so or they cannot be delivered apart.

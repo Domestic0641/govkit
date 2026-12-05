@@ -69,7 +69,7 @@ function fillText(text, extra = {}) {
 }
 const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(file, 'utf8'), extra));
 // The plan for alpha, with two tasks and marks to find in the packets.
-const HPLAN = (review = 'plan verification · delivery verification') => `${PLAN('p1')
+const HPLAN = (review = 'check') => `${PLAN('p1')
   .replace(/^Review: .*/m, `Review: ${review}`)
   .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
   .replace('the find command is described', 'TASK-ONE-MARK')}
@@ -170,7 +170,9 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   // The packet's unit, in order: the purpose of each capability the items touch, each item's file, the requirements now, the plan.
   const unit = p.slice(p.indexOf('## The unit'));
   const heads = [...unit.matchAll(/^### (.+)$/gm)].map(m => m[1]).filter(h => !/^((Added|Changed|Removed) requirements|Requirement:|Scenario:|R\d)/.test(h));
-  assert.deepEqual(heads.slice(0, 5), ['Review depth', 'Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
+  assert.deepEqual(heads.slice(0, 5), ['Review level', 'Purpose: notes', 'Item: alpha', 'Requirements now: notes', 'The plan']);
+  assert.match(unit, /at the level check\. Do these steps/);
+  assert.ok(unit.includes('Check: the tasks carry') && !unit.includes('Review: test each') && !unit.includes('Challenge:'), 'a check packet holds the check steps only');
   assert.match(unit, /### Purpose: notes\n\n`{4}markdown\n# notes\n[\s\S]*keeps notes\./);
   assert.match(unit, /### Item: alpha\n\n`{4}markdown\n# It works\n[\s\S]*#### Requirement: Notes can be searched\n[\s\S]*- status: wanted\n/);
   assert.ok(!unit.includes('Notes have tags'), 'beta is not an item of the plan');
@@ -320,7 +322,7 @@ test('a taken evidence entry names its worker', () => inRepo(repo => {
 
 const reviewDraft = wt => join(drafts(wt), 'plan-ledger.plan-review.md');
 test('D independent review: needs-independent; the returned review committed as written; review-edited', () => inRepo(repo => {
-  const wt = planned(repo, 'plan focused · delivery focused'), {l} = fake();
+  const wt = planned(repo, 'review'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   fill(reviewDraft(wt));
   refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /run: govkit hand p1 --unit plan-review/);
@@ -336,7 +338,15 @@ test('D independent review: needs-independent; the returned review committed as 
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-fable-5-2/);
 }));
 
-test('D a plan at Verification depth needs no independent review, and refuses a draft that claims one', () => inRepo(repo => {
+for (const [level, challenge] of [['challenge', true], ['review', false]]) test(`B the plan-review packet at the level ${level} holds ${challenge ? 'every step' : 'the steps up to review'}`, () => inRepo(repo => {
+  const wt = planned(repo, level);
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
+  assert.ok(p.includes(`at the level ${level}. Do these steps`) && p.includes('Review: test each risk') && p.includes('Challenge: test the plan') === challenge);
+  assert.match(p, new RegExp(`^level: ${level}$`, 'm'));
+}));
+
+test('D a plan at the level check needs no independent review, and refuses a draft that claims one', () => inRepo(repo => {
   const wt = planned(repo);
   start(ctx(wt), {action: 'plan-review', ...P});
   fill(reviewDraft(wt), {reviewer: 'independent · someone'});
@@ -411,7 +421,7 @@ const commitFile = (wt, name) => { writeFileSync(join(wt, name), 'x\n'); git(wt,
 const takeReview = (wt, l) => { const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}); writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id}); return r; };
 
 test('fix 1: a review whose branch moved since it was handed is failed and not taken; the record keeps the hand head', () => inRepo(repo => {
-  const wt = planned(repo, 'plan focused · delivery focused'), {l} = fake();
+  const wt = planned(repo, 'review'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   const before = readFileSync(reviewDraft(wt), 'utf8');
   const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
@@ -510,7 +520,7 @@ test('fix 8: a task the plan text has no "### <n>." block for refuses no-such-ta
 }));
 
 test('fix 9: starting the same review again keeps the independent record while the draft is as taken', () => inRepo(repo => {
-  const wt = planned(repo, 'plan focused · delivery focused'), {l} = fake();
+  const wt = planned(repo, 'review'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   takeReview(wt, l);
   const ind = startJson(wt).independent;
@@ -624,7 +634,7 @@ test('re-review: a second plan review gets the earlier findings, the plan diff a
 }));
 
 const replaceMeaning = t => t.replace(/^Items:[\s\S]*?\n## Tasks/m, `Items: alpha
-Review: plan verification · delivery verification
+Review: check
 Why: a fixture plan, reviewed in the test's own context
 
 ## Executive summary
@@ -632,6 +642,10 @@ Why: a fixture plan, reviewed in the test's own context
 - Other.
 - Another thing.
 - And one more.
+
+## Simpler alternatives considered
+
+- Another route altogether: far too big.
 
 ## Decisions
 
@@ -644,6 +658,11 @@ Why: a fixture plan, reviewed in the test's own context
 - **Choice:** one file.
 - **Why:** it is simple.
 - **Rejected:** a database.
+
+## Risks and assumptions
+
+- Assumes: nobody else writes the file (not checked)
+- Risk: two writers clash → the last write wins
 
 ## How each scenario is shown
 

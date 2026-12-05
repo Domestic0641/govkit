@@ -6,7 +6,8 @@ import {readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, route, open, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
+import {level} from '../../govkit/bin/lib/level.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -543,7 +544,7 @@ test('delivery corrected goes to execute only with the reviewed plan', () => inR
 
 test('a re-review may be made in context after an independent review', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan focused · delivery focused')});
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: review')});
   const review = () => { start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md')); return join(draftsIn(wt), 'plan-ledger.plan-review.md'); };
   // the first review in context is refused
   const file = review();
@@ -562,17 +563,63 @@ test('a re-review may be made in context after an independent review', () => inR
   refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');
 }));
 
-test('review depth: Verification is taken in context, any other depth needs an independent reviewer; the draft and the packet carry the depth', () => inRepo(repo => {
+test('review level: a check is taken in context, a review or a challenge needs an independent reviewer; the draft and the card carry the level', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan deep · delivery verification')}), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: challenge')}), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
   const r = start(ctx(wt), {action: 'plan-review', name: 'p1'});
-  assert.match(read(file), /^depth: deep$/m);
-  assert.match(r.output, /deep/i);
+  assert.match(read(file), /^level: challenge$/m);
+  assert.match(r.output, /challenge/i);
+  assert.match(r.output, /\d\. review `challenge-alternatives`/);
   fill(file);
   refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
 }));
 
-test('an old "Independent review: no" line reads as Verification: the review is taken in context', () => inRepo(repo => {
+test('the plan-review card of a check prints only the check steps', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;
+  assert.match(c, /\d\. review `check-tasks`/); assert.doesNotMatch(c, /\d\. review `(review-risks|challenge-alternatives)`/); assert.match(c, /^Level check: steps/m);
+  assert.match(read(join(draftsIn(wt), 'plan-ledger.plan-review.md')), /^level: check$/m);
+}));
+
+test('an old entry header with `depth:` is still a valid entry', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo);
+  start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  const f = join(draftsIn(wt), 'plan-ledger.plan-review.md');
+  fill(f); edit(f, /^level:.*$/m, 'depth: verification');
+  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+}));
+
+test('govkit level: an agent may raise it with a reason, only the owner lowers it, and the approval of the Meaning stands', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {name: 'p1'}, review = () => /^Review: (.*)$/m.exec(read(p))[1];
+  refused('no-reason', () => level(ctx(wt), {...args, level: 'review'}), 'retry-safe');
+  refused('bad-level', () => level(ctx(wt), {...args, level: 'deep', why: 'x'}), 'retry-safe');
+  refused('bad-words', () => level(ctx(wt), {...args, level: 'review', why: 'two\nlines'}), 'retry-safe');
+  assert.equal(review(), 'check');
+  assert.match(level(ctx(wt), {...args, level: 'challenge', why: 'it touches the store'}).output, /check → challenge/);
+  assert.equal(review(), 'challenge');
+  assert.match(read(p), /^Why: a fixture plan, reviewed in the test's own context · raised: it touches the store$/m);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /^level: challenge \(plan p1\)\n\nGovkit-Level: challenge · raised: it touches the store\n/);
+  assert.equal(git(wt, 'status', '--porcelain', '--', 'plans').trim(), '', 'the change is committed alone');
+  refused('lower-needs-owner', () => level(ctx(wt), {...args, level: 'review', why: 'less'}), 'stop');
+  assert.equal(review(), 'challenge');
+  assert.match(level(ctx(wt), {...args, level: 'check', owner: 'a check is enough'}).output, /challenge → check/);
+  assert.equal(review(), 'check');
+  assert.match(read(p), /raised: it touches the store · set by the owner: a check is enough$/m);
+  assert.match(level(ctx(wt), {...args, level: 'check', owner: 'again'}).output, /already check/);
+  // other edits to the plan, not yet committed, refuse it
+  writeFileSync(p, read(p).replace('plain grep', 'a plain grep'));
+  refused('plan-changed', () => level(ctx(wt), {...args, level: 'review', why: 'x'}), 'stop');
+  writeFileSync(p, read(p).replace('a plain grep', 'plain grep'));
+  // the Meaning's approval is not disturbed: a check passes in context
+  start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
+  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+  assert.match(git(wt, 'log', '--format=%B', '-3'), /^Govkit-Level: check · set by the owner: a check is enough$/m);
+  assert.equal(meaningUnchanged(wt, {name: 'p1', label: 'plan p1'}), true);
+}));
+
+test('an old "Independent review: no" line reads as a check: the review is taken in context', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*\nWhy: .*/m, 'Independent review: no: a one-line edit')});
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
@@ -593,7 +640,7 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   refused('open-findings', () => route(ctx(wt), {...args, unchanged: 'the Decisions wording is plainer'}), 'retry-safe');
   settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'corrected', touches: 'meaning', why: 'worded again'});
   // the lines the owner approved from are not wording: each is refused, naming it
-  for (const [from, to, line] of [['sync.', 'sync, and more.', 'Not included'], ['a test finds milk', 'a test finds bread', 'How each scenario is shown'], ['A sample.', 'Another sample.', 'Executive summary'], ['Review: plan verification', 'Review: plan deep', 'Review']]) {
+  for (const [from, to, line] of [['sync.', 'sync, and more.', 'Not included'], ['a test finds milk', 'a test finds bread', 'How each scenario is shown'], ['A sample.', 'Another sample.', 'Executive summary'], ['a long file is slow', 'a long file is very slow', 'Risks and assumptions']]) {
     const was = read(p); writeFileSync(p, was.replace(from, to));
     assert.throws(() => route(ctx(wt), {...args, unchanged: 'wording'}), e => e.message.startsWith('unchanged-refused (retry-safe): ') && e.message.includes(`"${line}"`) && e.message.includes('only in Decisions and Research relied on'), line);
     writeFileSync(p, was);
@@ -672,7 +719,7 @@ test('a review with only [note] lines takes the route passed; findings needs an 
 
 test('re-check: a revised Meaning is re-reviewed in context only when the approval says so; a short same-context entry is accepted', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: plan focused · delivery focused')}), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: review')}), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md');
   const review = (short = false) => {
     start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
     const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'); fill(file);

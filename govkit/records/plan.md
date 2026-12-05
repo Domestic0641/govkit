@@ -9,16 +9,23 @@ down to the end of Research relied on. The owner approves the Executive
 summary; the rest of the Meaning is what it rests on. The Tasks are written
 after the approval.
 
-- **Review:** how deep the plan review and the delivery review go
-  (rule `independent-review`), and why. The owner sees it and may overrule it.
+- **Review:** how the plan is reviewed (rule `independent-review`): `check`,
+  `review` or `challenge`; and why. The level sets the review steps. The owner
+  sees it and may change it with one word (`govkit level`).
 - **Executive summary:** short bullets, one plain sentence each: what will be
   built, what each item adds, what it does in practice, what is left out.
   It is what the owner reviews and approves.
 - **What changes where:** optional. The concrete thing the owner is most
   likely to correct later: a table or an outline of what changes where, an
   interface, a schema. Not a description of it.
+- **Simpler alternatives considered:** one to three bullets, each a simpler
+  way that was weighed and why it was not chosen; or one bullet saying this
+  is the simplest way, and why. The owner sees it.
 - **Decisions:** each decision that shapes how it is built, with its choice,
   its reason and what was rejected.
+- **Risks and assumptions:** `Assumes: <what is taken as true> (checked:
+  <how> | not checked)` and `Risk: <what could go wrong> → <what limits the
+  damage>`, one bullet each; or "none", with the reason. The owner sees it.
 - **How each scenario is shown:** one row for each scenario the items add or
   change, by its scenario name, in what the owner will see. It names no
   test, file or command. `govkit open` writes the rows; fill the last two
@@ -39,8 +46,8 @@ task traces to a requirement of the items.
 
 ```
 Items: <item id>[, <item id>]
-Review: plan <verification | focused | deep | adversarial> · delivery <verification | focused | deep | adversarial>
-Why: <one or two plain lines naming the factors that decided the depths>
+Review: <check | review | challenge>
+Why: <one or two plain lines naming the factors that decided the level>
 
 ## Executive summary
 - <what the owner reviews and approves, one plain sentence>
@@ -52,12 +59,19 @@ Why: <one or two plain lines naming the factors that decided the depths>
 |---|---|---|
 | <part> | <place> | <what changes> |
 
+## Simpler alternatives considered
+- <a simpler way, and why it was not chosen; or "this is the simplest way", and why>
+
 ## Decisions
 
 ### <decision>
 - **Choice:** <what was chosen>
 - **Why:** <why>
 - **Rejected:** <the alternative, and why not>
+
+## Risks and assumptions
+- Assumes: <what is taken as true> (checked: <how> | not checked)
+- Risk: <what could go wrong> → <what limits the damage>
 
 ## How each scenario is shown
 

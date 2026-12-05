@@ -1,10 +1,10 @@
-# Review depth
+# Review level
 
 Applies: pasted
-Summary: Weigh the stakes, the difficulty and the value of a second opinion to pick how deep each review goes: Verification, Focused, Deep or Adversarial. From Focused up, a fresh reviewer makes the first review. Cost is one factor, never the only one.
+Summary: Weigh the stakes, the difficulty and the value of a second opinion to pick how the plan is reviewed: a check, a review or a challenge. From review up, a fresh reviewer makes the first plan review. Cost is one factor, never the only one.
 
-Shared by `planning`, which sets the depths, and the two reviews and
-`execute`, which act on them.
+Shared by `planning`, which sets the level, and the two reviews and
+`execute`, which act on it.
 
 ## What to weigh
 
@@ -31,27 +31,29 @@ Toward a lighter one:
 - What already checks it: tests that would catch the mistake, the owner's
   own eyes at acceptance.
 
-## The four depths
+## The three levels
 
-- **Verification.** Narrow, reversible, directly provable work. Confirm it
-  does what it says.
-- **Focused.** Bounded risks, assumptions or alternatives. Challenge those.
-- **Deep.** Consequential interactions, uncertainty or several credible
-  approaches. Probe the premises, the coupling and the alternatives. Say
-  whether a simpler or better way reaches the same outcome, and write the
-  alternatives under Findings: as notes, or as open lines when they should
-  change the work.
-- **Adversarial.** High-risk, hard to reverse, complex or rich in
-  alternatives. Challenge the premise itself and look for the counterexample.
-  Give alternatives as Deep does.
+Each level does what the one below it does, and adds to it. The plan-review
+card has the steps; the reviewer is given those of its level.
+
+- **Check.** The planner, in its own context, confirms the plan is complete
+  and consistent: every scenario has a task, the files it names exist, and
+  the tasks can be done as written.
+- **Review.** A fresh reviewer makes the Check, then tests each stated risk
+  and assumption: is it true, is the damage limited as claimed, and can the
+  tasks deliver the meaning.
+- **Challenge.** A fresh reviewer makes the Review, then says whether the
+  research is enough to judge the approach and its alternatives; if not,
+  the finding is the question that must be answered first, not an opinion.
+  It tests the plan's "Simpler alternatives considered", looks for a simpler
+  or better way that was not listed, and says what would make the approach
+  fail. It may read the code and look things up, and says what it read.
 
 ## Who reviews
 
-- **Verification** is done in the planner's own context.
-- **Focused, Deep and Adversarial** are done by a fresh reviewer at the
-  first plan review and at the first delivery review.
-- The depth is settled separately for the plan and for the delivery. A plan
-  is mostly judgment; a delivery is mostly "does it do what the plan says".
+- A **check** is done in the planner's own context.
+- A **review** or a **challenge** is done by a fresh reviewer at the first
+  plan review.
 - A re-review of corrections is made in the planner's context. A plan with
   over half its meaning replaced is new: its review is a first review.
 - After a revised meaning, the planner writes on the approval entry's
@@ -67,10 +69,12 @@ here says so on its Where line.
 
 ## The decision
 
-The planner writes the depths on the plan's Review line, and under Why one
-or two plain lines naming the factors that decided them. The owner sees
-them in what they approve and may overrule them with a word. A plan review
-that finds a depth too light raises a finding.
+The planner writes the level on the plan's Review line, and under Why one
+or two plain lines naming the factors that decided it. The owner sees them
+in what they approve. They may change the level with a word, at any stop,
+with no new approval of the Meaning and no extra review round. The planner
+may raise the level on its own; only the owner lowers it. A plan review
+that finds a level too light raises a finding.
 
 ## What independent means
 
@@ -79,7 +83,7 @@ evidence, and no summary from whoever produced them. The review action
 hands it over with `govkit hand --unit plan-review` or `--unit
 delivery-review` with `--wait`, which brings the reviewer's entry back. It
 is committed as the reviewer wrote it; the action decides the route from
-it. The reviewer is told its depth.
+it. The reviewer is told its level.
 
 ## What this does not decide
 

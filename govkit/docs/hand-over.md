@@ -125,7 +125,7 @@ in its own action.
 
 ## Independent review
 
-When the plan's Independent review line says yes, `plan-review` and
+When the plan's Review line says `review` or `challenge`, `plan-review` and
 `delivery-review` take the route `passed` or `findings` only with a
 returned review for the commit under review, and the entry must be as the
 reviewer wrote it. The command writes the entry's `reviewer` line.

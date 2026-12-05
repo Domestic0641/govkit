@@ -57,7 +57,7 @@ command starts another context).
 | L8 | git | Create the change's branch and worktree | `develop-meaning` |
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every scenario of the wanted item has a row in How each scenario is shown | `records/plan.md`, Meaning |
-| L11 | check | The Independent review line starts with `yes` or `no`, and `no` has a reason: why the change is a small, bounded, low-risk edit | `rules/independent-review.md` |
+| L11 | check | The Review line says `check`, `review` or `challenge`, with a Why | `rules/independent-review.md` |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
 | L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |
@@ -71,7 +71,7 @@ command starts another context).
 | R1 | input | At the plan's commit: the Purpose, the wanted item, the research entries the plan cites, the Meaning and the Tasks | `read-plan` |
 | R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger.md, plan-review` |
 | R3 | check | The Meaning is unchanged since its approval entry; write the result | `read-plan` |
-| R4 | dispatch | When the plan's Independent review line says yes: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/independent-review.md`; card Notes |
+| R4 | dispatch | When the plan's Review line says review or challenge: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/independent-review.md`; card Notes |
 | R5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
 
 ## execute
@@ -92,7 +92,7 @@ command starts another context).
 | D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
 | D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
 | D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger.md, delivery-review` |
-| D4 | dispatch | When the plan's Independent review line says yes: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
+| D4 | dispatch | When the plan's Review line says review or challenge: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
 | D5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
 | D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
 

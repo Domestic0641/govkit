@@ -44,7 +44,7 @@ applicable. Or "none open". The command fills it.
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command>
 reviewer: <same context | independent> · <model>
-depth: <verification | focused | deep | adversarial>
+level: <check | review | challenge>
 meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
 
 ## Read
@@ -56,13 +56,13 @@ only the sections "What was corrected", "Checked against" and "Findings".
 ## Findings
 Lines in the form the findings rule gives, or "none". A line that does not
 touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-Notes alone allow the route `passed`. At depth deep or adversarial, give the
+Notes alone allow the route `passed`. At level challenge, give the
 alternatives you found here, one line each, as notes, or as open lines when
 the plan should change; or say that none is better.
 
 ## Sound
 One line for each thing judged sound that a reader would want to know: the
-meaning, the research, the tasks, the tests, the depth. A line each,
+meaning, the risks, the research, the tasks, the tests, the level. A line each,
 not a section each.
 ```
 
@@ -100,7 +100,6 @@ elsewhere is a follow-up line, not a finding.
 command. The start prints every changed file with the task that names it,
 or "no task">
 reviewer: <same context | independent> · <model>
-depth: <verification | focused | deep | adversarial>
 
 ## Proofs run
 For each task: the proof's command, run once under `timeout 120`, its exit
@@ -114,9 +113,8 @@ tasks' proofs and says so under "Checked against".
 ## Findings
 Lines in the form the findings rule gives, or "none". A line that does not
 touch the meaning and is harmless if left to the executor is a note: `- [note] …`.
-Notes alone allow the route `passed`. At depth deep or adversarial, give the
-alternatives you found here, one line each, as notes, or as open lines when
-the delivery should change; or say that none is better.
+Notes alone allow the route `passed`. Give any better way you found here, one
+line each, as notes, or as open lines when the delivery should change.
 
 ## Sound
 One line for each thing judged sound that a reader would want to know:

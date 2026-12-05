@@ -159,12 +159,16 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
 
 Items: ${items.join(', ')}
-Review: plan verification · delivery verification
+Review: check
 Why: a fixture plan, reviewed in the test's own context
 
 ## Executive summary
 
 - A sample.
+
+## Simpler alternatives considered
+
+- Reading the file by hand: slower, and no better.
 
 ## Decisions
 
@@ -172,6 +176,11 @@ Why: a fixture plan, reviewed in the test's own context
 - **Choice:** plain grep.
 - **Why:** it is enough.
 - **Rejected:** an index, as too big.
+
+## Risks and assumptions
+
+- Assumes: the notes file stays small (checked: read the sample)
+- Risk: a long file is slow to search → the search stops at the first match
 
 ## How each scenario is shown
 

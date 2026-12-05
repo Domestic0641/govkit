@@ -19,7 +19,7 @@ clauses. No agent loads it; it is for checking the kit.
 | 10 Everything written is reviewed | `cards/plan-review.md`; `cards/delivery-review.md`; their re-entry lines |
 | 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger.md, plan-review`; `rules/independent-review.md` |
 | 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger.md, delivery-review`; `rules/independent-review.md` |
-| 13 Start simple | `rules/independent-review.md`; the Review line in `records/plan.md`; `cards/plan-review.md`, `depth-right`; `config/model-roles.yaml` |
+| 13 Start simple | `rules/independent-review.md`; the Review line in `records/plan.md`; `cards/plan-review.md`, `level-right`; `config/model-roles.yaml` |
 | 14 Separate contexts where they save | `cards/execute.md`; `cards/worker.md`; "Where" in `records/plan.md`; `cards/planning.md`, Notes |
 | 15 Decisions, approvals and evidence are committed | `rules/always.md` 2; the one commit per route; `records/README.md` |
 | 16 A complete record is the proof | every card's Records section; the templates |

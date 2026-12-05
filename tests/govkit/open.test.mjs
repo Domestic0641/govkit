@@ -65,7 +65,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
-  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: plan <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
+  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
   assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'), 'one row for each scenario of the items, the last cell left to fill');
   assert.ok(!p.includes('<scenario name>'));
   assert.match(p, /\n## Tasks\n/);
@@ -380,7 +380,7 @@ test('plan written: a task of more than eight steps is a note in the output, not
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}).output, /^commit: /);
   const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
   assert.equal(e.header.find(x => x.key === 'summary').value, 'A sample.');
-  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: the plan checked here, by the planner, against what it says; the result checked here against its tests. Why: a fixture plan') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
+  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: checked here, by the planner, that it is complete and consistent. Why: a fixture plan') && e.body.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && e.body.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
 }));
 
 test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {
