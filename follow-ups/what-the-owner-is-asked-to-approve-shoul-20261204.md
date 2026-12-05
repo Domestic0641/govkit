@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: What the owner is asked to approve should be human-friendly: explained simply, in practical terms and consequences, with the paperwork under the hood; look at how the original OSGK shared meaning with the owner.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: taken
+note: taken: owner-side-of-planning
 
 ## Why it matters
 The owner does not like reviewing purposes, items and meanings in the record's format, and never had to approve specs that way in the old kit.
