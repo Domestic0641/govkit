@@ -138,3 +138,77 @@ The two findings of entry 2; `git diff a85b3a62a..ff81d79f6 -- plans/correction-
 
 ## Findings
 none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: correction-rounds-stop
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: none needed
+base: d2d835c67
+summary: task 1: the route command counts the rounds and stops the third correction
+task: 1
+outcome: done
+worker: tasks-20261205224838 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/finding.mjs`: new exported `roundsSince(text)` gives `{count, entries}`: plan-review and delivery-review entries with route `findings` after the last entry whose authority is not "none needed". A ledger that cannot be parsed throws (not counted as zero).
+- `govkit/records/plan-ledger.md`: new entry kind `owner-answer` (whole entry written by the command; authority is the owner's words; summary says how many rounds; section "Rounds answered" lists the review entries).
+- `govkit/bin/lib/action.mjs`: `STOP_AT = 3`. In `route`, on an open change, `plan written` taken ownerless (Meaning unchanged or `--unchanged`) and `delivery corrected` are refused with `owner-action` at three or more rounds unless `--owner` is given (also under `--check`; nothing written). The refusal names the rounds and says to show the owner what keeps failing and why, and to retake the route with `--owner "<their words>"`. With `--owner` the route appends an owner-answer entry (`ownerAnswerEntry`, built like `withdrawnEntry`, validated) to the plan ledger in the same commit; below three nothing new is written. `--unchanged` with `--owner` stays refused, and at three or more the message adds that a wording change goes as a revised Meaning with the owner. An unreadable ledger at those routes is refused (`ledger-unreadable`). The `start planning` hint for an unchanged Meaning is replaced at three or more rounds by one that says the owner's answer is needed first and how to pass it with `--owner`.
+- `govkit/bin/lib/inputs.mjs`: planning's inputs on an open change print, under the open findings, "Rounds since the owner's last answer: N (entries …)." and at three or more that the corrections need the owner's answer first.
+- `govkit/records/README.md`: plan-ledger row lists `owner-answer`. `govkit/records/header.md`: `kind` line lists `owner-answer`. (Readers: whoever reads the records; point: the plan ledger holds the owner-answer kind.)
+- `tests/govkit/action.test.mjs`: the two tests named in Tests ("rounds since the owner: counted from the ledger text alone" and "…a third round's correction needs the owner, whose answer is recorded").
+
+## Proof observed
+- `node --test --test-name-pattern "rounds since the owner" tests/govkit/action.test.mjs`: 2 pass, 0 fail.
+- `node --test tests/govkit/framework.test.mjs tests/govkit/records.test.mjs tests/govkit/render.test.mjs`: 32 pass, 0 fail (after the one-line change under "Differs").
+- Also run: whole `tests/govkit/action.test.mjs` 41 pass, 0 fail; `node govkit/bin/check-cards.mjs`: no problems.
+passed
+
+## Differs from the task
+`tests/govkit/framework.test.mjs` line 27 asserts the plan ledger's entry kinds exactly; it failed once `owner-answer` was added to the README (step 1.7), so I added `'owner-answer'` to that list (before `completion`). The plan said no existing test changes; this one line was forced by 1.7. Also, the stop check comes before the open-findings check, so at three rounds a route with an open finding is refused with owner-action first. The owner-answer entry's `route` header holds the route the owner's words let through (`plan written` or `delivery corrected`). Under `--check` the entry is not built (nothing is written).
+
+## What could be improved
+none
+
+## Findings
+- [note] The tests/govkit/framework.test.mjs entry-kind list changed with step 1.7 and was not in the task's file list · evidence: tests/govkit/framework.test.mjs:27
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: correction-rounds-stop
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: none needed
+base: d2d835c67
+summary: task 2: the findings rule, the trace and the command's design say the command holds the limit
+task: 2
+outcome: done
+worker: here · claude-bridge/claude-opus-5-5
+
+## Done
+- `govkit/rules/findings.md`, "Two rounds, then the owner" (reader: the agents running the kit; policy): plan and delivery reviews count together, a worker's finding or a blocker is not a round, the command counts from the plan's ledger and refuses `plan written` without a new approval and `delivery corrected` at three, `start planning` prints the count; the owner's answer is passed with `--owner` and recorded, restarting the count.
+- `govkit/trace.md` (reader: whoever maintains the kit; context): the row for the requirement names `roundsSince` in `bin/lib/finding.mjs`, the stop in `route` and the `owner-answer` entry beside the rule.
+- `govkit/docs/action-command.md` (reader: whoever maintains the kit; context): a paragraph after the two `plan written` exceptions says they and `delivery corrected` hold below three rounds, what happens at three, what `start planning` prints and that `--unchanged` stays refused with `--owner`; the "Not carried" sentence no longer says counting rounds is not built.
+
+## Proof observed
+`node govkit/bin/render.mjs planning --whole` prints the new "Two rounds, then the owner" text (lines 644-656 of its output); `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 8 profiles: no problems", exit 0. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none

@@ -257,6 +257,22 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 > A correction that changed the meaning is a finding that touches the meaning.
 ```
 
+## Entry kind: owner-answer
+
+```
+<header, as `header.md`; the command writes the whole entry when the owner
+answers at the third round of findings: `authority` holds the owner's words,
+`summary` says how many rounds they answer, and `route` is the route the
+owner's words let through>
+
+## Rounds answered
+> (written by the command)
+> Any section may be answered "not applicable: <why>".
+> The plan-review and delivery-review entries with findings since the
+> owner's last words, which these words answer. The count of rounds starts
+> again from this entry. Written by the command.
+```
+
 ## Entry kind: completion
 
 ```

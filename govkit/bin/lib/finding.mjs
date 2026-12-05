@@ -20,6 +20,21 @@ export function findingsOf(text, label = null) {
   });
   return out;
 }
+// The review rounds since the owner last answered, from a plan ledger's text alone: {count, entries} for the plan-review and delivery-review
+// entries with route `findings` after the last entry whose authority is not "none needed" (an approval, an owner-answer, a completion).
+// A ledger that cannot be parsed throws, so that a count never falls to zero by mistake.
+export function roundsSince(text) {
+  let ledger;
+  try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
+  const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
+  let entries = [];
+  ledger.entries.forEach((e, k) => {
+    const authority = get(e, 'authority');
+    if (authority !== '' && authority !== 'none needed') entries = [];
+    else if (['plan-review', 'delivery-review'].includes(get(e, 'kind')) && get(e, 'route') === 'findings') entries.push(e.number ?? k + 1);
+  });
+  return {count: entries.length, entries};
+}
 export const idOf = f => `${f.entry}.${f.n}`;
 const clip = (s, n = 90) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 export const readLedger = (repo, plan) => { try { return readFileSync(join(repo, planLedger(plan)), 'utf8'); } catch { return ''; } };

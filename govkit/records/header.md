@@ -1,5 +1,5 @@
 entry: <number, chronological in this ledger>
-kind: <approval | review | withdrawn | question | report | note | item | purpose | follow-up | plan-review | evidence | delivery-review | completion>
+kind: <approval | review | withdrawn | question | report | note | item | purpose | follow-up | plan-review | evidence | delivery-review | owner-answer | completion>
 record: <governance-ledger | research | items | capability | follow-ups | plan-ledger>
 plan: <name, for a plan-ledger entry>
 action: <the action that wrote it>

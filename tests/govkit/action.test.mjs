@@ -11,7 +11,7 @@ import {level} from '../../govkit/bin/lib/level.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {settle, list as listFindings} from '../../govkit/bin/lib/finding.mjs';
+import {settle, list as listFindings, roundsSince} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
 import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
@@ -768,4 +768,54 @@ test('intent approved sets taken the follow-ups an item lists, with the item\'s 
   assert.match(out, /not marked: no-such-follow-up \(there is no follow-up/);
   assert.match(readRecord(repo, `follow-ups/${one}.md`), /^- status: taken\n- note: taken: alpha \(the owner said: yes, as shown\)$/m);
   assert.match(readRecord(repo, `follow-ups/${two}.md`), /^- status: open$/m);
+}));
+
+// ---- rounds since the owner
+const entryText = (n, kind, route, authority = 'none needed') => `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: p1\naction: x\nroute: ${route}\ndate: 2026-12-05\nsession: s\nauthority: ${authority}\nbase: abc\nsummary: s\n\n## Findings\nnone\n`;
+const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(i + 1, ...e).replace(/\n$/, ''))].join('\n\n---\n\n') + '\n';
+
+test('rounds since the owner: counted from the ledger text alone', () => {
+  const same = (es, count, entries) => assert.deepEqual(roundsSince(ledgerOf(...es)), {count, entries});
+  same([], 0, []);
+  // plan and delivery reviews with findings count together, after the approval
+  same([['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'], ['plan-review', 'findings']], 3, [2, 5, 6]);
+  // an execute entry with route findings, a blocked entry and owner words on a reviewer line do not count
+  same([['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings']], 1, [4]);
+  assert.equal(roundsSince(ledgerOf(['approval', 'plan written', 'yes'], ['plan-review', 'findings'])).count, 1);
+  assert.equal(roundsSince(ledgerOf(['approval', 'plan written', 'yes']).replace('summary: s\n\n## Findings', 'reviewer: independent · the owner said: ok\nsummary: s\n\n## Findings')).count, 0);
+  // an entry that holds the owner's words restarts the count: an approval, an owner-answer
+  same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['delivery-review', 'findings'], ['owner-answer', 'plan written', 'carry on'], ['plan-review', 'findings']], 1, [5]);
+  same([['plan-review', 'findings'], ['approval', 'plan written', 'a revised meaning, yes']], 0, []);
+  // a ledger that cannot be read is refused, not counted as none
+  assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
+});
+
+test('rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'plan written'}, back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  // two plan-review rounds, each corrected freely
+  for (const ref of ['2.1', '3.1']) { findingsOnPlan(wt); settle(c, {name: 'p1', ref, status: 'corrected', touches: 'tasks', why: 'fixed'}); route(c, written); }
+  assert.match(start(c, {action: 'planning', name: 'p1', fresh: true}).output, /Rounds since the owner's last answer: 2 \(entries 2, 3\)\.\n/);
+  start(c, {action: 'plan-review', name: 'p1', fresh: true});
+  // the third, a delivery-review round
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
+  for (const o of [written, back, {...written, check: true}, {...written, unchanged: 'wording only'}]) {
+    assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 review rounds') && e.message.includes('--owner "<their words>"'));
+    assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
+  }
+  refused('unchanged-refused', () => route(c, {...written, unchanged: 'wording', owner: 'yes'}), 'retry-safe');
+  const out = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
+  assert.match(out, /Rounds since the owner's last answer: 3 \(entries 2, 3, 6\)\. The corrections need the owner's answer first/);
+  assert.match(out, /The owner's answer is needed first: 3 review rounds/);
+  assert.doesNotMatch(out, /no owner is needed/);
+  // with the owner's words the route is taken and the answer is recorded; the count starts again
+  route(c, {...back, owner: 'Carry on, I have seen the failures'});
+  const last = parseLedger(read(ledger)).entries.at(-1), has = k => last.header.find(h => h.key === k).value;
+  assert.deepEqual([has('kind'), has('authority'), has('route'), has('summary')], ['owner-answer', 'Carry on, I have seen the failures', 'delivery corrected', 'the owner answered 3 rounds of findings']);
+  assert.match(last.body, /- entry 2\n- entry 3\n- entry 6\n/);
+  assert.equal(roundsSince(read(ledger)).count, 0);
+  assert.equal(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), read(ledger));
 }));

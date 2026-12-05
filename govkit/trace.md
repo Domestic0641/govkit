@@ -90,4 +90,4 @@ has a row. No agent loads it; it is for checking the kit.
 | A fresh reviewer sees the work, not the author's account of it | `rules/independent-review.md`, "What independent means"; `bin/lib/hand.mjs` (`govkit hand --unit plan-review`) |
 | Findings are settled where they are raised | `rules/findings.md`; `bin/lib/finding.mjs` (`govkit finding settle`); the default findings route in `preamble/findings-route.md` |
 | A correction goes only as far back as it must | `rules/findings.md`, "Who settles it"; `cards/planning.md`, `settle-findings`; `cards/execute.md`, `hand-tasks` |
-| After two rounds of findings the owner is asked | `rules/findings.md`, "Two rounds, then the owner" |
+| After two rounds of findings the owner is asked | `rules/findings.md`, "Two rounds, then the owner"; `bin/lib/finding.mjs` (`roundsSince`), the stop in `bin/lib/action.mjs` (`route`) and the `owner-answer` entry in `records/plan-ledger.md` |
