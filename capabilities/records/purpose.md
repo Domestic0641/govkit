@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on.
 - **Why it exists:** An agent keeps no memory between sessions, so the records are the project's memory, and they are the owner's check on what the agent says it did.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** A new session can carry on from the records alone, the agent rarely has a record refused at a route, and the owner never finds a record that says something that did not happen.
 
 ## Record
-- entry: 1
+- entry: 2
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: 2b789f5ad
 - summary: What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on.

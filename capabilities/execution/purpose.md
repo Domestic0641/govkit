@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** How the tasks of a change are carried out: by whom, in which context, and where the work is kept.
 - **Why it exists:** To do each piece of work where it costs least, and to keep the planning session's context clear.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** The planning session plans and decides, its context stays clear through a whole change, and no worker is started for work that was cheaper to do in place.
 
 ## Record
-- entry: 3
+- entry: 4
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: 58e9ffa41
 - summary: How the tasks of a change are carried out: by whom, in which context, and where the work is kept.

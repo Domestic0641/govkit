@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item.
 - **Why it exists:** To give the owner one frame for deciding what the project does next and how, and to make sure a plan is something the owner can judge before anything is built.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** The owner can see at any time what is wanted and what can be done next, every opportunity to improve reaches the owner, and plans are built as approved without the owner having to correct them.
 
 ## Record
-- entry: 1
+- entry: 2
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: ccc0001cd
 - summary: How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item.

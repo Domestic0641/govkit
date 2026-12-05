@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** What the planner finds out before it recommends anything, and where that is kept.
 - **Why it exists:** So that what the owner is asked to approve rests on what is actually in the repository, not on the agent's assumptions.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** Plans do not fail on something the repository would have shown, and the same question is not researched twice.
 
 ## Record
-- entry: 1
+- entry: 2
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: 2b789f5ad
 - summary: What the planner finds out before it recommends anything, and where that is kept.

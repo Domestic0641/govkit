@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it.
 - **Why it exists:** So that the owner gets what was approved, with mistakes caught by a check whose effort matches the risk of the change.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** Every plan and delivery has a recorded check, small changes are not slowed by heavy review, risky ones are not passed on a light one, and the owner rarely finds a mistake a review should have caught.
 
 ## Record
-- entry: 1
+- entry: 2
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: 2b789f5ad
 - summary: How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it.

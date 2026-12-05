@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Drafted by direct work on 2026-12-05. Not yet read by the owner.
+Drafted by direct work on 2026-12-05. Approved by the owner.
 
 - **What it is:** When the owner is stopped, how they are asked, and what is recorded as their answer.
 - **Why it exists:** So that the owner decides quickly, in plain terms, and what is recorded as approved is exactly what the owner saw.
@@ -11,13 +11,13 @@ Drafted by direct work on 2026-12-05. Not yet read by the owner.
 - **Success:** The owner is stopped only where a decision is needed, understands each ask without reading records, and never finds recorded as approved something they did not see.
 
 ## Record
-- entry: 3
+- entry: 4
 - kind: purpose
 - record: capability
 - action: direct
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: none yet: drafted by direct work, to be read by the owner
+- authority: All are approved
 - base: 58e9ffa41
 - summary: When the owner is stopped, how they are asked, and what is recorded as their answer.
