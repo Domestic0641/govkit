@@ -10,8 +10,8 @@ base: 6783853a3
 summary: govkit hand wait prints cost: 0 for a returned worker while the change's real cost keeps growing.
 for: new capability
 seen-in: observed-proofs-and-cheap-corrections
-status: offered
-note:
+status: open
+note: open: Yes
 
 ## Why it matters
 The planner reported no spend against the budget for the whole planning stage, and the overrun showed only at execute.
