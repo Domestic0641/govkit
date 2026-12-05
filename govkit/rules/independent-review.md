@@ -33,7 +33,7 @@ A task kept here says the same on its Where line.
 The review is made in a fresh context that receives the work and its
 evidence, and no summary from whoever produced them. The review action
 hands it over with `govkit hand --unit plan-review` or `--unit
-delivery-review`, and `govkit hand wait` brings the reviewer's entry back. It
+delivery-review` with `--wait`, which brings the reviewer's entry back. It
 is committed as the reviewer wrote it; the action decides the route from
 it.
 

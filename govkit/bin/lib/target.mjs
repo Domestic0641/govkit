@@ -2,7 +2,7 @@
 // Before `govkit open` a plan is at the intent stage: no branch, calls in the primary checkout, drafts in
 // <primary>/.govkit/drafts/plan-<name>/. After it, change/<name> exists and every call runs in its worktree.
 import {readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync, rmSync, rmdirSync, statSync} from 'node:fs';
-import {join, resolve, isAbsolute} from 'node:path';
+import {join, resolve, isAbsolute, relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {git, branchTip} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir} from './paths.mjs';
@@ -29,6 +29,18 @@ export function targetOf(name, tail = NOTHING_WRITTEN) {
 export const branchOf = repo => git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
 export const hasBranch = (repo, name) => git(repo, ['rev-parse', '--verify', '-q', `refs/heads/${CHANGE_PREFIX}${name}`], {soft: true}) !== null;
 export const stageOf = (repo, t) => hasBranch(repo, t.name) ? 'open' : 'intent';
+// The folder where a call for plan `name` runs, whichever checkout it was typed in: the plan's worktree once its change is open,
+// else the primary checkout (an intent-stage call typed in another plan's worktree still belongs there).
+export function planCheckout(repo, name) {
+  if (typeof name !== 'string' || !NAME.test(name)) return repo;
+  if (hasBranch(repo, name)) return worktreeOf(repo, CHANGE_PREFIX + name) ?? repo;
+  return branchOf(repo)?.startsWith(CHANGE_PREFIX) ? primaryTop(repo) : repo;
+}
+// A path as the caller can use it from where the command was run: relative to that folder when that is shorter, else absolute.
+export function shownPath(ctx, p) {
+  const r = relative(ctx.cwd ?? ctx.repo, p);
+  return r === '' ? '.' : r.length < String(p).length ? r : p;
+}
 // The checkout rule; returns the branch the call runs on.
 export function checkout(repo, t, tail, stage = stageOf(repo, t)) {
   const b = branchOf(repo);

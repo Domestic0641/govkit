@@ -326,7 +326,7 @@ export function changedFilesLines(repo, name, text) {
   return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
 }
 
-// The inputs of `start`. `o`: {stage: 'intent' | 'open', dir: the drafts folder, items: the plan's items, config}.
+// The inputs of `start`. `o`: {stage: 'intent' | 'open', items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
   const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
     `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
@@ -355,7 +355,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push(...rulesBlock(repo, ref, o.config, action));
     L.push('## Standards', '', 'Before writing a Tests section that is not "none", read `govkit standard testing`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
     L.push('## Drafting', '', 'A purpose or an item is drafted on request, from the record as it stands or from the template:', '',
-      `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '', `The drafts folder: ${o.dir}`, '');
+      `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '');
     if (o.stage === 'open') {
       planBlock(repo, t.name, planText(repo, t.name), action, L);
       itemsOfPlanBlock(repo, ids, L);

@@ -37,7 +37,7 @@ planner
    - Ref: rules `research`
    - Produces: `research` › question
 5. delegate `conduct-research` · Have each question answered: here, or by a
-   worker (`govkit hand --unit research`, then `govkit hand wait`).
+   worker (`govkit hand --unit research --wait`).
    - Invokes: worker
    - Passes: the questions, each with its decision, budget and stop condition
    - Expects: `research` › report

@@ -534,8 +534,23 @@ test('research handed at the intent stage is taken in the primary checkout; once
   writeResult(repo, r2.id, {summary: 'AFTER-OPEN', outcome: 'answered'});
   const w = handWait(ctx(repo, {launcher: l}), {id: r2.id});
   assert.equal(w.state, 'returned', w.output);
-  assert.ok(w.output.includes(`taken into: ${join(draftsIn(wt), 'research.report.md')}`), w.output);
+  assert.ok(w.output.includes(`taken into: ${join(draftsIn(wt), 'research.report.md').slice(repo.length + 1)}`), w.output);
   assert.match(readFileSync(join(draftsIn(wt), 'research.report.md'), 'utf8'), /summary: AFTER-OPEN/);
+}));
+
+test('hand starts the action itself when this session started it before; the wait prints findings and what was done; the report header answers the questions handed', () => inRepo(repo => {
+  const dir = begin(repo), {l} = fake();
+  rmSync(join(dir, '.start.json'));   // the start record is gone; the session still remembers it
+  assert.throws(() => hand(ctx(repo, {launcher: l}), {...P, unit: 'research'}), e => e instanceof Refusal && e.message.startsWith('no-questions'), 'past the start check: the action was started again');
+  assert.ok(existsSync(join(dir, '.start.json')));
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
+  const r = hand(ctx(repo, {launcher: l}), {...P, unit: 'research', questions: '1'});
+  assert.match(packetOf(repo, r.id), /^answers: 1$/m);
+  writeResult(repo, r.id, {summary: 'S', outcome: 'answered'});
+  const result = join(repo, '.govkit', 'hand', r.id, 'result.md');
+  writeFileSync(result, readFileSync(result, 'utf8').replace(/## Answer\n[^\n]*/, '## Answer\nTHE-ANSWER-LINE\n- [open] a finding the reader must see'));
+  const w = handWait(ctx(repo, {launcher: l}), {id: r.id});
+  assert.ok(w.output.includes('findings:\n- [open] a finding the reader must see') && w.output.includes('THE-ANSWER-LINE') && w.output.includes('cost: 0.25'), w.output);
 }));
 
 // ---- a re-review is bounded to what changed; a packet is read once

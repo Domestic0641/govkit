@@ -20,7 +20,7 @@ helps, a possible approach. Its header, which names one target, is at the
 foot, under `## Record`.
 
 - Name one target. If no capability covers it, the target is
-  `new capability`.
+  `new` (`--for new`).
 - Point to the evidence; do not copy it.
 - Write what the reader at the target will need and no more. A section
   that does not apply says "none".

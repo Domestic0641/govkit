@@ -33,7 +33,7 @@ Answered here, or handed to a worker: which, and why.
 ```
 <header, as `header.md`; `summary` is the answer in one line>
 concerns: <the capabilities, items or plan the answer serves>
-answers: <question entry numbers>
+answers: <question entry numbers> (written by the command for a handed report)
 outcome: <answered | stopped at the budget | blocked>
 
 ## Answer

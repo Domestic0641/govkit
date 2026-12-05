@@ -52,7 +52,8 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped\n\nnone\n/);
   assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
-  assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\nThe drafts folder: .*plan-p1\n/);
+  assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\n/);
+  assert.ok(!o.includes('The drafts folder:') && o.includes('# Drafts\n\nIn .govkit/drafts/plan-p1:\n\n- research.question.md\n'), 'the drafts folder is printed once, short, with the files under it');
   assert.ok(!/## Project rules for this action/.test(o), 'no rules block without govkit.yaml');
   assert.ok(!/## The plan as it stands/.test(o), 'no re-entry blocks at the intent stage');
   assert.match(o, /Before you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
@@ -74,16 +75,18 @@ test('start planning at the intent stage prints the steps up to write-intent and
   assert.ok(!o.includes('Two rounds, then the owner'), 'a rule is printed by its command, not on the card');
 }));
 
-test('start twice in one session: the second prints the inputs, the drafts and the hint, and one line instead of the card; --full, another session and no session print it', () => inRepo(repo => {
+test('start twice in one session with nothing committed between: the second prints what is new and one line instead of the card; --full, another session and no session print the card', () => inRepo(repo => {
   seed(repo);
   const card = o => /^# Procedure$/m.test(o), notice = 'You hold the planning card (printed earlier in this session). To print it again: govkit start planning p1 --full\n';
   assert.ok(card(plan(repo).output));
   const again = plan(repo).output;
   assert.ok(!card(again) && !/^# Records$/m.test(again) && !/^# Routes$/m.test(again));
-  assert.ok(again.includes(notice) && again.includes('# Inputs') && again.includes('## Capabilities') && again.includes('# Drafts\n\n- ') && again.includes('--check\n'));
+  assert.ok(again.startsWith('This output is') && again.includes('# Start again: planning for plan p1') && again.includes('--full') && again.includes('Findings open or noted: none') && again.includes('# Drafts\n\nIn .govkit/drafts/plan-p1:\n\n- ') && again.includes('--check\n'));
+  assert.ok(!again.includes('## Capabilities'), 'the inputs are not printed again');
   assert.match(again, /^This output is (\d+) lines\. Read it whole\.\n/);
   assert.equal(Number(/^This output is (\d+) lines/.exec(again)[1]), again.split('\n').length - 1);
-  assert.ok(card(plan(repo, {full: true}).output), '--full prints the card');
+  const fullOut = plan(repo, {full: true}).output;
+  assert.ok(card(fullOut) && fullOut.includes('## Capabilities'), '--full prints the card and the inputs');
   assert.ok(!card(plan(repo).output), 'and it is still held');
   const other = o => start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1', ...o}).output;
   assert.ok(card(other()) && !card(other()), 'another session is given the card once itself');

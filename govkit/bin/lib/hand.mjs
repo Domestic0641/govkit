@@ -14,7 +14,8 @@ import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, default
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
+import {shownPath} from './target.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -248,7 +249,9 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
-  const dir = draftDir(repo, t), started = readStart(dir), on = t.name;
+  const dir = draftDir(repo, t), on = t.name;
+  let started = readStart(dir), auto = null;
+  if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit]); started = auto ? auto[0] : null; }
   if (!started || started.target !== t.label) throw refuse('not-started', 'retry-safe', `no action was started for ${t.label}; a unit is handed from inside a started action (govkit start <action> ${on}).`, NOTHING_WRITTEN);
   const action = started.action;
   if (!UNITS[unit].includes(action)) {
@@ -280,7 +283,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   for (let k = 2; existsSync(folder); k++) { id = `${unit}-${stamp()}-${k}`; folder = join(repo, HAND, id); }
   const packetPath = join(folder, 'packet.md'), resultPath = join(folder, 'result.md'), head = headOf(repo);
   const base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
-  const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
+  const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
     .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
@@ -322,8 +325,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
     role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile};
   writeJson(join(folder, 'hand.json'), record);
-  return {output: [`handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`,
-    `model: ${role.model} · ${role.thinking}`, `packet: ${packetPath}`, `Then: govkit hand wait ${id}`].join('\n') + '\n', id};
+  return {output: [...(auto ? [auto[1]] : []), `handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`,
+    `model: ${role.model} · ${role.thinking}`, `packet: ${shownPath(ctx, packetPath)}`, `Then: govkit hand wait ${id}`].join('\n') + '\n', id};
 }
 
 // ---- wait
@@ -348,9 +351,17 @@ function resultProblem(h, text) {
 }
 // The part files of a split packet are only for the worker to read; they go when the hand is taken or has failed.
 const dropParts = folder => { try { for (const f of readdirSync(folder)) if (/^packet\.\d+\.md$/.test(f)) rmSync(join(folder, f)); } catch { /* none */ } };
+// What a returned result says, in a few lines: its open and noted findings (or "findings: none"), and the first lines of what it did.
+function resultSummary(text) {
+  const found = findingsOf(text).filter(f => f.status === 'open' || f.status === 'note').map(f => f.line);
+  const m = /^## (?:Done|Read|Answer)\n+([\s\S]*?)(?=\n## |$)/m.exec(text), did = (m?.[1] ?? '').split('\n').filter(x => x.trim()).slice(0, 3);
+  return [...(found.length ? ['findings:', ...found] : ['findings: none']), ...(did.length ? ['did:', ...did.map(x => `  ${x.length > 160 ? x.slice(0, 159) + '…' : x}`)] : [])];
+}
 export function handWait(ctx, {id, timeout = 540}) {
-  const {repo} = ctx, l = ctx.launcher;
+  const l = ctx.launcher;
   if (typeof id !== 'string' || !ID.test(id)) throw refuse('no-such-hand', 'retry-safe', `"${id}" is not a hand id (like tasks-20261204120000).`, NOTHING_WRITTEN);
+  // The hand is kept in the checkout it was handed from: this one, the primary one or a worktree.
+  const repo = [ctx.repo, primaryTop(ctx.repo), ...worktrees(ctx.repo)].find(d => existsSync(join(d, HAND, id, 'hand.json'))) ?? ctx.repo;
   const folder = join(repo, HAND, id), file = join(folder, 'hand.json'), h = readJson(file);
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
@@ -416,7 +427,7 @@ export function handWait(ctx, {id, timeout = 540}) {
   }
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
-  return {output: [`${id}: returned`, `taken into: ${draftPath}`, s.cost ? `cost: ${s.cost}` : 'cost: not reported by the launcher',
+  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), s.cost ? `cost: ${s.cost}` : 'cost: not reported by the launcher',
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
 

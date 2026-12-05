@@ -106,10 +106,13 @@ in its own action.
   (owner, 2026-12-04).
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
-- `govkit hand wait <id>` waits and reports `running`, `returned` or `failed`
+- `govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the
+  hand, waits and reports `running`, `returned` or `failed`
   (the session ended with no valid result). A returned worker's cost is
   printed when the launcher reports one; a cost of 0 is "not reported by the
-  launcher". On `returned` it puts the entry
+  launcher". On `returned` it also prints the result's open and noted findings
+  (or `findings: none`) and the first lines of what it did, so the result need
+  not be read by hand. It puts the entry
   into the calling action's drafts, once: in the worktree once the change
   is open (also for research handed at the intent stage), otherwise in the
   primary checkout.

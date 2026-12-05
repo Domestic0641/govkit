@@ -84,7 +84,7 @@ export function add(ctx, opts = {}) {
     while (readRecord(repo, followUpFile(id)) !== null) id = `${stem}-${++n}`;
     try {
       const done = commitRecords({repo, files: [{path: followUpFile(id), content: entryText(kitRoot, header, bodies)}], message: `follow-up: ${id} (${target})`});
-      return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n`, id};
+      return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n${status === 'offered' ? 'It is offered: the owner is asked about it at acceptance.\n' : ''}`, id};
     } catch (e) {
       if (!(e instanceof ConflictError)) throw e;
       if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the follow-ups on the records branch at the same time (${String(e.message).split('\n')[0]}); run the command again.`);
@@ -93,13 +93,11 @@ export function add(ctx, opts = {}) {
 }
 
 // ---- set
+// One or several follow-ups to one status in one commit: `ids`, or `plan` (every follow-up that plan raised that can make the move).
 export function set(ctx, opts = {}) {
-  const {repo} = ctx, id = collapse(opts.id), status = collapse(opts.status), ids = followUpIds(repo);
-  const raw = NAME.test(id) ? readRecord(repo, followUpFile(id)) : null;
-  if (raw === null) throw refuse('no-such-follow-up', 'retry-safe', `there is no follow-up "${id}"${didYouMean(id, ids)}; the follow-ups are ${ids.join(', ') || 'none'}.`, NOTHING_WRITTEN);
-  const e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), target = hv(e, 'for'), allowed = MOVES[cur] ?? [];
-  if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${allowed.join(' or ') || 'nothing'}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
-  const owner = collapse(opts.owner), item = collapse(opts.item);
+  const {repo} = ctx, status = collapse(opts.status), known = followUpIds(repo), owner = collapse(opts.owner), item = collapse(opts.item), plan = opts.plan === undefined ? undefined : collapse(opts.plan);
+  const ids = plan === undefined ? [...new Set((opts.ids ?? (opts.id === undefined ? [] : [opts.id])).map(collapse))] : followUpsOf(repo).filter(f => f.seenIn === plan && (MOVES[f.status] ?? []).includes(status)).map(f => f.id);
+  if (!ids.length) throw refuse('no-such-follow-up', 'retry-safe', plan === undefined ? 'name a follow-up id, or --plan <name>.' : `plan ${plan} raised no follow-up that can move to ${status || 'no status'} (govkit follow-up list --plan ${plan}).`, NOTHING_WRITTEN);
   let note;
   if (status !== 'taken') {
     if (item) throw refuse('bad-option', 'retry-safe', `--item is for taken only, and this move is to ${status}.`, NOTHING_WRITTEN);
@@ -108,17 +106,25 @@ export function set(ctx, opts = {}) {
   } else {
     if (!item) throw refuse('needs-item', 'retry-safe', '--item <id> is required for taken: the wanted item that took the follow-up.', NOTHING_WRITTEN);
     if (!itemExists(repo, item)) {
-      const ids = listRecords(repo, 'items').map(p => p.replace(/^items\//, '').replace(/\.md$/, ''));
-      throw refuse('no-such-item', 'retry-safe', `there is no item "${item}" on the records branch; the items are ${ids.join(', ') || 'none'}${didYouMean(item, ids)}.`, NOTHING_WRITTEN);
+      const found = listRecords(repo, 'items').map(p => p.replace(/^items\//, '').replace(/\.md$/, ''));
+      throw refuse('no-such-item', 'retry-safe', `there is no item "${item}" on the records branch; the items are ${found.join(', ') || 'none'}${didYouMean(item, found)}.`, NOTHING_WRITTEN);
     }
     note = `taken: ${item}${owner ? ` (the owner said: ${owner})` : ''}`;
   }
-  const content = setFoot(setFoot(raw, 'status', status), 'note', note);
+  const files = [], lines = [];
+  for (const id of ids) {   // every id is checked before anything is written
+    const raw = NAME.test(id) ? readRecord(repo, followUpFile(id)) : null;
+    if (raw === null) throw refuse('no-such-follow-up', 'retry-safe', `there is no follow-up "${id}"${didYouMean(id, known)}; the follow-ups are ${known.join(', ') || 'none'}.`, NOTHING_WRITTEN);
+    const e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), allowed = MOVES[cur] ?? [];
+    if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${allowed.join(' or ') || 'nothing'}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
+    files.push({path: followUpFile(id), content: setFoot(setFoot(raw, 'status', status), 'note', note)});
+    lines.push(`follow-up: ${id} · ${status} · for ${hv(e, 'for')}`);
+  }
   try {
-    const done = commitRecords({repo, files: [{path: followUpFile(id), content}], message: `follow-up: ${id} ${status}`});
-    return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n`, id, status};
+    const done = commitRecords({repo, files, message: `follow-up: ${ids.join(', ')} ${status}`});
+    return {output: `${lines.join('\n')}\ncommit: ${shortOf(repo, done.commit)} on records: ${ids.map(id => `follow-ups/${id}.md`).join(', ')}\n`, id: ids[0], ids, status};
   } catch (err) {
-    if (err instanceof ConflictError) throw refuse('clash', 'retry-safe', `the follow-up changed on the records branch at the same time (${String(err.message).split('\n')[0]}); run the command again.`, NOTHING_COMMITTED);
+    if (err instanceof ConflictError) throw refuse('clash', 'retry-safe', `a follow-up changed on the records branch at the same time (${String(err.message).split('\n')[0]}); run the command again.`, NOTHING_COMMITTED);
     throw err;
   }
 }
