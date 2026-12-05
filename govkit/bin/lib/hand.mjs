@@ -9,7 +9,7 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planPart} from './plan.mjs';
+import {parsePlan, meaningOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
@@ -114,15 +114,19 @@ function tasksInputs(repo, t, tasks) {
   if (tasks === null) throw no('--tasks takes task numbers like 1,2.');
   const have = plan.tasks.map(x => x.n);
   for (const n of tasks) if (!have.includes(n)) throw no(`the plan has no task ${n}; its tasks are ${have.join(', ') || 'none'}.`);
-  const blocks = blocksOf(text, 'Tasks'), inputs = [], labels = [];
+  const blocks = blocksOf(text, 'Tasks'), inputs = [], rows = [], parts = [];
   for (const n of tasks) {
     const b = blocks.find(x => new RegExp(`^${n}\\.`).test(x.title));
     if (!b) throw no(`the plan's text has no block "### ${n}." for task ${n}; write its heading as "### ${n}. <title>".`);
     inputs.push({heading: `Task ${n}`, body: fence(b.text).join('\n')});
     const realizes = plan.tasks.find(x => x.n === n).realizes.toLowerCase();
-    for (const label of Object.keys(plan.meaning)) if (realizes.includes(label.toLowerCase()) && !labels.includes(label)) labels.push(label);
+    for (const r of plan.shown.rows) if (realizes.includes(r.requirement.toLowerCase()) && !rows.includes(r.raw)) rows.push(r.raw);
+    for (const label of ['What changes where', 'Decisions']) if (realizes.includes(label.toLowerCase()) && plan.meaning[label] && !parts.includes(label)) parts.push(label);
   }
-  for (const label of labels) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
+  // The worker is given the Executive summary, the rows of the scenario table for the requirements its tasks realize, and any other part they name.
+  inputs.push({heading: 'Meaning: Executive summary', body: plan.meaning['Executive summary'] ?? ''});
+  if (rows.length) inputs.push({heading: 'Meaning: How each scenario is shown (the rows for the requirements these tasks realize)', body: [...plan.shown.head, ...rows].join('\n')});
+  for (const label of parts) inputs.push({heading: `Meaning: ${label}`, body: plan.meaning[label]});
   for (const name of ['Tests', 'Documentation']) { const b = blocks.find(x => x.title.toLowerCase() === name.toLowerCase()); inputs.push({heading: name, body: b ? fence(b.text).join('\n') : 'none'}); }
   const ledgerText = readAt(repo, 'HEAD', planLedger(t.name)) ?? '', found = findingsOf(ledgerText);
   let ledger = []; try { ledger = parseLedger(ledgerText).entries; } catch { /* none */ }
@@ -160,7 +164,7 @@ function approvedMeaning(repo, t) {
     if (at < 0) continue;
     for (const l of piece.slice(at + 1).split('\n')) { const x = /^Govkit-(Action|Route|Target|Meaning-Unchanged): (.*)$/.exec(l); if (x) m[x[1].toLowerCase()] = x[2]; }
     if (m.action !== 'planning' || m.route !== 'plan written' || m.target !== t.label) continue;
-    const now = planPart(readAt(repo, piece.slice(0, at).trim(), planFile(t.name)) ?? '', 'Meaning');
+    const now = meaningOf(readAt(repo, piece.slice(0, at).trim(), planFile(t.name)) ?? '');
     if (m['meaning-unchanged']) reasons.push(m['meaning-unchanged']);
     else if (text === null || now !== prev) { text = now; reasons = []; }
     prev = now;
@@ -178,7 +182,7 @@ function reviewInputs(repo, t, unit) {
   let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
   const known = last && git(repo, ['rev-parse', '--verify', '-q', `${from}^{commit}`], {soft: true}) !== null;
-  const meaningAt = c => planPart(readAt(repo, c, planFile(t.name)) ?? '', 'Meaning'), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
+  const meaningAt = c => meaningOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
   const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));

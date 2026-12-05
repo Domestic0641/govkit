@@ -55,8 +55,7 @@ by independent-review
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
 6. review `tests-and-documents` · The plan's Tests and Documentation
-   sections are sound, and each drafted text has its exact edits or rewrite
-   recorded.
+   sections are sound, and each document names its file, reader and point.
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
@@ -82,7 +81,7 @@ by independent-review
     - `independence-right`
 
 **Notes:**
-A re-check in the planner's context is written as the short entry the template shows. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
+A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: what was read in a line or two, the findings, and one line for each thing judged sound. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
 The template holds the questions each review step answers. When the owner
 asks for an independent review of a purpose or of wanted items, before any
 plan exists, the research and soundness steps run on that text and the

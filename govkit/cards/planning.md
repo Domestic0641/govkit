@@ -93,23 +93,24 @@ planner
 12. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, open the change (`govkit open`): it creates
    the change's branch and worktree and the plan from its template, and
-   moves this action's drafts there. Go on in that worktree and write the
-   Meaning part of the plan. The template's fields are the judgments, the
-   Independent review line among them: it is "yes" unless the change is a
-   small, bounded, low-risk edit. One item is the default; several only
+   moves this action's drafts there. The plan has its Items line and a row
+   in "How each scenario is shown" for each scenario of the items. Go on in
+   that worktree and write the Meaning part of the plan. The template's
+   fields are the judgments, the Independent review line among them: it is
+   "yes" unless the change is a small, bounded, low-risk edit. One item is the default; several only
    when the owner says so or they cannot be delivered apart.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
-13. act `write-meaning` · Write the approval entry, whose "Shown to the
-   owner" section holds in full the plain summary of the Meaning the next
-   step gives: what will be built and what each item adds, with its
-   capability highlighted; what it does in practice; what was left out;
-   what a yes sets going. Say why each part that remains is needed. Write
-   only that section; for a revised meaning also "What changed" and the
-   `re-check` line (`in context: <why the revision is a small, bounded,
-   low-risk edit>` or `fresh reviewer`). The command fills the rest. Then
-   run `govkit route planning <plan name> "plan written" --check`, which
-   stores the fingerprint of what the owner will be shown.
+13. act `write-meaning` · The owner approves the plan's Executive summary,
+   so write it for them: short bullets, one plain sentence each, saying
+   what will be built, what each item adds, what it does in practice and
+   what was left out. Put in "What changes where" the concrete thing they
+   are most likely to correct. For a first approval write nothing in the
+   approval entry: the command fills it from the plan. For a revised
+   meaning write "What changed" and the `re-check` line (`in context: <why
+   the revision is a small, bounded, low-risk edit>` or `fresh reviewer`).
+   Then run `govkit route planning <plan name> "plan written" --check`,
+   which stores the fingerprint of what the owner will be shown.
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
 14. judge `approve-meaning` · Approve the meaning?
@@ -123,7 +124,10 @@ planner
    the tests, cards and rules for what the task reverses, and name what you
    find on the Read line; hand
    to a research worker (`govkit hand --unit research`) any task whose
-   feasibility is unclear. Draft each document's wording in full. Add no
+   feasibility is unclear. A step states the outcome and names one file;
+   do not prescribe wording. A task of more than about eight steps is two
+   tasks. For a document name the file, the reader and the point; the
+   task writes the wording and the delivery review reads it. Add no
    decision about the meaning and omit none.
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks

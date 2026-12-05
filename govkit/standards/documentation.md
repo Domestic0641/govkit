@@ -28,9 +28,11 @@ writes a document, and to both reviewers.
 
 ## Who does what
 
-6. **Planning drafts the wording** in the plan's Documentation section, in
-   full, so that it can be reviewed before anything is built.
-7. **The plan review reviews the writing** and records exact edits or a
-   rewrite for each drafted text, or "no edit needed".
-8. **Execution applies the reviewed wording** and checks it against what
-   was built. **The delivery review** confirms it was applied and is true.
+6. **Planning names each document** in the plan's Documentation section:
+   the file, the reader, which of the two kinds it is and the point to
+   make. It does not write the wording.
+7. **The plan review checks the plan** for each document: the file, the
+   reader and the point are right.
+8. **The task writes the wording** and checks it against what was built.
+   **The delivery review** reads it and confirms it makes the point and is
+   true.

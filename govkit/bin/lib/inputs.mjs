@@ -9,7 +9,7 @@ import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, planPart, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
@@ -291,7 +291,7 @@ function itemsOfPlanBlock(repo, ids, L) {
   }
   if (!ids.length) L.push('none', '');
   const parsed = Object.fromEntries(ids.map(id => [id, readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null)?.parsed]).filter(([, p]) => p));
-  L.push('### Scenarios to measure', '', 'A Measured by line refers to a scenario by its number or its name.', '', ...(scenarioLines(parsed, ids).length ? scenarioLines(parsed, ids) : ['none']), '');
+  L.push('### Scenarios to show', '', 'A row of How each scenario is shown names a scenario by its name.', '', ...(scenarioLines(parsed, ids).length ? scenarioLines(parsed, ids) : ['none']), '');
 }
 function findingsBlock(repo, t, L) {
   L.push('## Open findings', '');
@@ -312,7 +312,7 @@ function planBlock(repo, name, text, action, L) {
   L.push(`Path: ${join(repo, planFile(name))}`, '');
   if (PLAN_WHOLE.includes(action)) { L.push('The whole plan as it stands.', '', ...fence(text.replace(/\n+$/, '')), ''); return; }
   const part = PLAN_PART[action];
-  if (part) { const body = planPart(text, part); L.push(`The ${part} part as it stands; read the rest of the plan in that file.`, '', ...(body === null ? [`(the plan has no "## ${part}" part)`] : fence(body)), ''); }
+  if (part) { const body = part === 'Meaning' ? meaningOf(text) : planPart(text, part); L.push(`The ${part} part as it stands; read the rest of the plan in that file.`, '', ...(body === null ? [`(the plan has no ${part === 'Meaning' ? 'Items line' : `"## ${part}" part`})`] : fence(body)), ''); }
 }
 
 // The lines of `## Changed files`: each file that differs between the change branch's merge base with the default branch and HEAD,
@@ -321,7 +321,7 @@ export function changedFilesLines(repo, name, text) {
   const base = git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true})?.trim();
   if (!base) return ['unknown (HEAD has no merge base with the default branch)'];
   const files = (git(repo, ['diff', '--name-only', base, 'HEAD'], {soft: true}) ?? '').split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
-  const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, text: [t.title, t.realizes, t.do, t.proof, t.where].join('\n')}));
+  const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, text: [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n')}));
   const names = (path, t) => [path, path.split('/').at(-1)].some(x => new RegExp(`(?<![\\w./-])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(t));
   return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
 }

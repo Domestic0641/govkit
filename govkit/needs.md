@@ -56,7 +56,7 @@ command starts another context).
 | L7 | check | Every `Depends on` names a wanted item that exists; no cycle | `records/capability.md`, Wanted |
 | L8 | git | Create the change's branch and worktree | `develop-meaning` |
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
-| L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
+| L10 | check | Every scenario of the wanted item has a row in How each scenario is shown | `records/plan.md`, Meaning |
 | L11 | check | The Independent review line starts with `yes` or `no`, and `no` has a reason: why the change is a small, bounded, low-risk edit | `rules/independent-review.md` |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
@@ -100,7 +100,7 @@ command starts another context).
 
 | # | Kind | Need | Asked by |
 |---|---|---|---|
-| C1 | input | The done criteria, the Measured by lines, the evidence and both reviews | `read-evidence` |
+| C1 | input | The done criteria, the How each scenario is shown rows, the evidence and both reviews | `read-evidence` |
 | C2 | input | The follow-ups this change raised | `read-evidence` |
 | C3 | check | Each Delivered line the plan changes or removes still reads, on the default branch, as the plan quotes it | `read-evidence` |
 | C4 | check | Every done criterion has evidence, and both reviews passed | `read-evidence` |

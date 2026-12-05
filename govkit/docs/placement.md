@@ -55,16 +55,16 @@ sentence stays as text and is listed in `needs.md`.
 
 ## A change that edits the kit
 
-- **A placement table.** The plan's "Shown to the owner" is a table with
+- **A placement table.** The plan's "What changes where" is a table with
   one row per sentence or decision: the item, its place by the test, why,
   and whether it exists already (and where), exists but nothing reaches it,
   or is missing. A removal names what holds its purpose.
 - **Both reviews check each row** against the test.
 - **Read first.** Read the whole card or rule you would change, and its
   neighbours. Prefer changing existing text to adding text.
-- **Write in final form.** Draft the wording in the plan's Documentation
-  section, so the plan review can give exact edits. Then write it in place
-  and reread the whole card or rule.
+- **Write in final form.** The plan's Documentation section names the file,
+  the reader and the point; the task writes the wording in place, and the
+  delivery review reads it. Reread the whole card or rule.
 - **Coin no new name** where an existing one serves. Each duty says which
   action does it, and when.
 - **A live check** follows `standards/live-check.md` when the text changes

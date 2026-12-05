@@ -64,8 +64,9 @@ Each thing is printed once, and only when it is needed.
    (the capabilities with their requirements, the wanted items in order,
    open follow-ups, research entries by summary, open plans, open
    findings). The plan is read from its file in the worktree: the inputs
-   give its path and print the Meaning part for the plan review, the
-   delivery review and completion, the Tasks part for execute, and the path
+   give its path and print the whole plan for the plan review and the
+   delivery review, the Meaning (from the Items line to the end of Research
+   relied on) for completion, the Tasks part for execute, and the path
    alone for planning at the open stage.
 2. The card, as `render` builds it for an agent: the purpose; the steps of
    the stage (`planning` has an intent stage, which prints the steps up to
@@ -123,10 +124,13 @@ what to fix, and nothing is committed.
    any offered follow-up instead of refusing. The check prints the approval's
    "Shown to the owner" section as the text to put to the owner, and the
    route writes the time of the check in the entry's `checked:` line and the
-   time of its own call in `recorded:`. In a plan's approval entry the agent
-   writes only the summary, and for a revised meaning "What changed" and the
-   `re-check:` line; the route writes `approved:` (`meaning` or `revised meaning`),
-   "Approved", "Follow-ups read" and, for a first approval, "What changed". A
+   time of its own call in `recorded:`. A plan's approval entry is written by
+   the command from the plan: `summary` (the first Executive summary bullet),
+   `approved:` (`meaning` or `revised meaning`), "Shown to the owner" (the plan's
+   Executive summary, its What changes where when it has one, and its
+   Independent review line), "Approved", "Follow-ups read" and, for a first
+   approval, "What changed". The fingerprint covers that text. For a revised
+   meaning the agent writes "What changed" and the `re-check:` line. A
    revised meaning with no `re-check:` line, or one that is neither `in context: <why>`
    nor `fresh reviewer`, is refused. The check prints the line under the summary. When
    the Meaning passes but the tasks are not yet written, the check prints the
@@ -152,8 +156,10 @@ what to fix, and nothing is committed.
    review's `meaning-unchanged` line quotes it; that review judges it, and a
    correction that did change the meaning is a finding for the owner.
    It is refused (`unchanged-refused`, naming the line) when the `Items:` line or
-   the Meaning's "Shown to the owner", "Measured by", "Leaves out" or "Independent
-   review" differs from the approved Meaning. `accepted --check` prints every
+   the Meaning's Independent review, Executive summary, What changes where,
+   How each scenario is shown or Not included differs from the approved
+   Meaning: a wording change is possible only in Decisions and Research
+   relied on, and the refusal says so. `accepted --check` prints every
    `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
    `delivery corrected`, a planning route to execute, is taken after a
@@ -218,13 +224,15 @@ are mechanical; whether the plan is right is the review's judgment.
   is left. Only the template's own placeholders count, so a plan may hold
   angle brackets of its own.
 - Its items are the ones stored at `open`.
-- Every scenario of the items' requirement blocks has a Measured-by line. A line names its scenario by number or by name; a name that matches none is refused, and the valid names are given.
+- Every scenario of the items' requirement blocks has a row in "How each scenario is shown". A row names its scenario by name or by number; a name that matches none is refused, and the valid names are given. `govkit open` writes the rows.
+- The Executive summary, Decisions, Not included and Research relied on are filled; each decision has its choice, why and rejected.
 - The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit.
 - The research it cites exists. The Tests and Documentation sections are
-  filled. Every task has its fields (a Read line too) and names a line of the Meaning.
+  filled. Every task has its fields (a Read line too) and names a requirement of the items, or the Executive summary, What changes where or Decisions, in its Realizes line.
+- Every step of a task is `<n>.<m> <file>: <what becomes true>`, numbered in order, and names a file or `(no file)`. A task of more than eight steps gets a note in the check output ("consider splitting"), not a refusal.
 - Every requirement the items add or change is named by a task's Realizes line.
-  A backticked repository path (a `/` and an extension) on a task's Do, Proof or Read
-  line exists at HEAD, unless `new:` stands before it. Every "entry N" a task cites
+  The file of a step, and a backticked repository path (a `/` and an extension) on a task's Proof or Read
+  line, exists at HEAD, unless `new:` stands before it. Every "entry N" a task cites
   is in the plan's ledger. Every task's Read line names a file that exists. All
   problems are listed at once. Plans already finished are not re-checked.
 

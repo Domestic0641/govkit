@@ -39,13 +39,14 @@ export const add = (name, s = {when: `${name.toLowerCase()} is tried`, then: 'it
 export const change = (n, name, s = {when: `${name.toLowerCase()} is tried again`, then: 'it still works'}) => ({group: 'Changed', text: `#### Requirement: ${name} (R${n})\n${name} holds, now better.\n\n${scen('It is tried again', s)}`});
 export const remove = (n, name) => ({group: 'Removed', text: `#### Requirement: ${name} (R${n})\nBecause it is no longer wanted.`});
 
-// A plan for `items` with one Measured-by line for each scenario ([id, requirement name, scenario number]).
-export function planFor(name, items, measured, {independent = 'no: a fixture plan, reviewed in the test\'s own context', research = 'none needed, because nothing is unknown.'} = {}) {
+// A plan for `items` with one row of the scenario table for each scenario ([id, requirement name, scenario name]).
+export function planFor(name, items, shown, {independent = 'no: a fixture plan, reviewed in the test\'s own context', research = 'none needed, because nothing is unknown.'} = {}) {
   return PLAN(name, items)
-    .replace(/- \*\*Measured by:\*\*\n(  - .*\n)+/, `- **Measured by:**\n${measured.map(([id, req, n = 1]) => `  - ${id} · ${req} · ${n}: a test shows it`).join('\n')}\n`)
-    .replace(/- \*\*Independent review:\*\* .*/, `- **Independent review:** ${independent}`)
-    .replace('- **Research relied on:** none needed, because nothing is unknown.', `- **Research relied on:** ${research}`)
-    .replace('- **Realizes:** Notes can be searched', `- **Realizes:** ${[...new Set(measured.map(m => m[1]))].join(', ')}`);
+    .replace(/^\| (?!Item|---).*\n/gm, '')
+    .replace('|---|---|---|---|\n', `|---|---|---|---|\n${shown.map(([id, req, sc = 1]) => `| ${id} | ${req} | ${sc} | a test shows it |`).join('\n')}\n`)
+    .replace(/^Independent review: .*/m, `Independent review: ${independent}`)
+    .replace('- none needed, because nothing is unknown.', `- ${research}`)
+    .replace('Realizes: Notes can be searched', `Realizes: ${[...new Set(shown.map(m => m[1]))].join('; ')}`);
 }
 
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
@@ -53,7 +54,6 @@ export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(n
   start(ctx(repo), {action: 'planning', name});
   const wt = open(ctx(repo), {name, items: items.join(',')}).worktree;
   writeFileSync(join(wt, 'plans', name, 'plan.md'), plan);
-  fill(join(draftsIn(wt, name), 'plan-ledger.approval.md'));
   checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;
 }

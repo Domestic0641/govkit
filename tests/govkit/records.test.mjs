@@ -153,3 +153,10 @@ test('a re-check in the planner\'s context may be the short entry; an independen
   const approval = filled('plan-ledger', 'approval', {plan: 'p', approved: 'meaning', checked: 'c', recorded: 'r'});
   assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');
 });
+
+test('the two independent reviews hold short sections: Read, Findings, Sound; Proofs run, Findings, Sound', () => {
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', '## Findings', '## Sound']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Findings', '## Sound']);
+  const old = filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'independent · test', 'meaning-unchanged': 'yes'}).replace('## Sound', '## Research covers');
+  assert.match(validateEntry(kit, parsed(old))[0], /the body's sections are \[## Read \| ## Findings \| ## Research covers\]; they must be exactly \[## Read \| ## Findings \| ## Sound\]/);
+});

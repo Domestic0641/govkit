@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, measuredFor} from '../../govkit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, meaningOf, planPart, meaningDraft} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -131,21 +131,43 @@ none
 const PLAN = `# Plan: search-notes
 
 Items: item-a, item-b
+Independent review: no: a sample plan, reviewed in the test's own context
 
-## Meaning
+## Executive summary
 
-- **Shown to the owner:** a sample of the \`find\` output.
-- **Decisions:** plain grep over the file; an index was rejected as too big.
-- **Measured by:**
-  - \`item-a · Notes can be searched · 1: a test finds milk\`
-  - item-a · Notes can be searched · 2: a test finds nothing
-  - item-a · Notes survive a restart · 1: a restart test
-  - item-a · Shell exits cleanly · 1: exit code check
-  - item-b · Notes print tidily · 1: a print test
-- **Independent review:** no: a sample plan, reviewed in the test's own context
-- **Budget:** one hour
-- **Leaves out:** syncing.
-- **Research relied on:** #1 the file format.
+- Notes can be searched with \`find\`.
+- Output is tidy.
+
+## What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| search | the shell | a find command |
+
+## Decisions
+
+### How to search
+- **Choice:** plain grep over the file.
+- **Why:** it is enough.
+- **Rejected:** an index, as too big.
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see |
+|---|---|---|---|
+| item-a | Notes can be searched | A word finds a note | a test finds milk |
+| item-a | Notes can be searched | 2 | a test finds nothing |
+| item-a | Notes survive a restart | A note outlives the terminal | a restart test |
+| item-a | Shell exits cleanly | It ends | exit code check |
+| item-b | Notes print tidily | A note prints | a print test |
+
+## Not included
+
+- syncing.
+
+## Research relied on
+
+- #1 the file format.
 
 ## Tasks
 
@@ -159,17 +181,20 @@ Items: item-a, item-b
 
 ### 1. Add search
 
-- **Realizes:** Notes can be searched
-- **Do:** add the find command
-- **Proof:** the tests pass
-- **Where:** here
+Realizes: Notes can be searched
+Read: \`README.md\`
+- 1.1 \`govkit/bin/lib/plan.mjs\`: the find command exists
+- 1.2 (no file): the command is tried by hand
+Proof: the tests pass
+Where: here
 
 ### 2. Tidy
 
-- **Realizes:** Decisions
-- **Do:** print on one line
-- **Proof:** the print test passes
-- **Where:** here
+Realizes: Decisions
+Read: \`README.md\`
+- 2.1 \`new: tests/x.test.mjs\`: output prints on one line
+Proof: the print test passes
+Where: here
 `;
 
 const CAPS = ['notes', 'shell'];
@@ -416,46 +441,59 @@ test('parsePlan on a sound example: two items', () => {
   const p = parsePlan(PLAN);
   assert.equal(p.name, 'search-notes');
   assert.deepEqual(p.items, ['item-a', 'item-b']);
-  assert.equal(p.meaning['Budget'], 'one hour', 'a finished plan keeps its Budget line, and it still parses');
-  assert.equal(p.measuredBy.length, 5);
-  assert.deepEqual(p.measuredBy[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 1, text: 'a test finds milk'});
+  assert.equal(p.shown.rows.length, 5);
+  assert.deepEqual(p.shown.rows[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 'A word finds a note', text: 'a test finds milk', raw: '| item-a | Notes can be searched | A word finds a note | a test finds milk |'});
+  assert.equal(p.shown.rows[1].scenario, 2);
+  assert.deepEqual(p.decisions, [{title: 'How to search', choice: 'plain grep over the file.', why: 'it is enough.', rejected: 'an index, as too big.'}]);
   assert.deepEqual(p.independentReview, {value: 'no', reason: "a sample plan, reviewed in the test's own context"});
   assert.deepEqual(p.research, {none: false, cited: [1]});
   assert.equal(p.tests.filled, true);
   assert.deepEqual([p.documentation.none, p.documentation.reason], [true, 'no user-facing text changes.']);
-  assert.deepEqual(p.tasks.map(t => [t.n, t.title, t.where]), [[1, 'Add search', 'here'], [2, 'Tidy', 'here']]);
+  assert.deepEqual(p.tasks.map(t => [t.n, t.title, t.where, t.steps.length]), [[1, 'Add search', 'here', 2], [2, 'Tidy', 'here', 1]]);
+  assert.deepEqual(p.tasks[0].steps.map(s => [s.n, s.m, s.file, s.isNew, s.noFile]), [[1, 1, 'govkit/bin/lib/plan.mjs', false, false], [1, 2, null, false, true]]);
+  assert.deepEqual([p.tasks[1].steps[0].file, p.tasks[1].steps[0].isNew], ['tests/x.test.mjs', true]);
   assert.doesNotThrow(() => parsePlan(null));
   assert.deepEqual(parsePlan('').items, []);
 });
 test('parsePlan: review and research values', () => {
-  const q = parsePlan(mutate(mutate(PLAN, '**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** no: a one-line edit'), '#1 the file format.', 'none needed, nothing to look up'));
+  const q = parsePlan(mutate(mutate(PLAN, 'Independent review: no: a sample plan, reviewed in the test\'s own context', 'Independent review: no: a one-line edit'), '#1 the file format.', 'none needed, nothing to look up'));
   assert.deepEqual(q.independentReview, {value: 'no', reason: 'a one-line edit'});
-  assert.deepEqual(parsePlan(mutate(PLAN, '**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** yes')).independentReview, {value: 'yes', reason: ''});
+  assert.deepEqual(parsePlan(mutate(PLAN, 'Independent review: no: a sample plan, reviewed in the test\'s own context', 'Independent review: yes')).independentReview, {value: 'yes', reason: ''});
   assert.deepEqual(q.research, {none: true, cited: []});
+});
+test('parsePlan on a finished plan in the old shape does not throw and finds its tasks', () => {
+  const old = '# Plan: old\n\nItems: a\n\n## Meaning\n\n- **Shown to the owner:** s\n- **Measured by:**\n  - a · R · 1: z\n- **Independent review:** no: small\n- **Leaves out:** x.\n\n## Tasks\n\n### 1. T\n\n- **Realizes:** R\n- **Do:** thing\n- **Proof:** p\n- **Where:** here\n';
+  const p = parsePlan(old);
+  assert.deepEqual([p.name, p.items, p.tasks.map(t => t.n), p.shown.rows], ['old', ['a'], [1], []]);
+  assert.ok(meaningOf(old).startsWith('Items: a') && meaningOf(old).includes('Leaves out'));
+  assert.doesNotThrow(() => { protectedChanges(old, old); planShown(p); planNotes(p); });
 });
 test('checkPlan returns [] for the sound example', () => {
   assert.deepEqual(checkPlan(parsePlan(PLAN), planCtx()), []);
 });
-const MB_A1 = '  - `item-a · Notes can be searched · 1: a test finds milk`\n';
+const ROW_A1 = '| item-a | Notes can be searched | A word finds a note | a test finds milk |\n';
 const PLAN_CASES = [
   ['no name', ['# Plan: search-notes', '# Plan:'], /no name/],
   ['no item', ['Items: item-a, item-b', 'Items:'], /names no item/],
   ['an item named twice', ['Items: item-a, item-b', 'Items: item-a, item-a'], /names item "item-a" twice/],
   ['an item that is missing', ['Items: item-a, item-b', 'Items: item-a, item-b, item-c'], /"item-c" is not found/],
-  ['a missing Meaning label', ['- **Leaves out:** syncing.\n', ''], /"Leaves out" is missing or empty/],
-  ['an empty Meaning label', ['**Leaves out:** syncing.', '**Leaves out:**'], /"Leaves out" is missing or empty/],
-  ['a placeholder in the head', ['# Plan: search-notes', '# Plan: <name>'], /name still holds the placeholder "<name>"/],
-  ['a placeholder in the Meaning', ['syncing.', '<what this change will not do; each boundary with another item or an open plan>'], /"Leaves out" still holds/],
-  ['a placeholder over a line break', ['syncing.', '<what this change will not do; each boundary\n  with another item or an open plan>'], /"Leaves out" still holds/],
+  ['a missing Not included', ['## Not included\n\n- syncing.\n\n', ''], /"Not included" is missing or empty/],
+  ['an empty Executive summary', ['- Notes can be searched with `find`.\n- Output is tidy.\n', ''], /"Executive summary" is missing or empty/],
+  ['a missing Independent review line', ["Independent review: no: a sample plan, reviewed in the test's own context\n", ''], /"Independent review" is missing or empty/],
+  ['a placeholder in the Meaning', ['- syncing.', '- <what this change will not do>'], /"Not included" still holds/],
+  ['a placeholder over a line break', ['- syncing.', '- <what this change\n  will not do>'], /"Not included" still holds/],
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
   ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
-  ['a placeholder in a task', ['- **Where:** here\n\n### 2.', '- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
-  ['a scenario with no Measured-by line', [MB_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no line/],
-  ['a Measured-by line matching no scenario', [MB_A1, MB_A1 + '  - item-a · Notes can be searched · 7: x\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
-  ['a Measured-by line with a name that is no scenario, naming the valid ones', [MB_A1, MB_A1 + '  - item-a · Notes can be searched · Nothing like it: x\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
-  ['a Measured-by line for the wrong requirement', ['item-b · Notes print tidily · 1', 'item-b · Notes print neatly · 1'], /matches no scenario/],
-  ['an Independent review that is neither', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** maybe'], /neither "no" nor "yes"/],
-  ['Independent review no without a reason', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** no'], /"no" needs the reason the change is a small, bounded, low-risk edit/],
+  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
+  ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
+  ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
+  ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
+  ['a row with a name that is no scenario, naming the valid ones', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | Nothing like it | x |\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
+  ['a row for the wrong requirement', ['| item-b | Notes print tidily |', '| item-b | Notes print neatly |'], /matches no scenario/],
+  ['a row with three cells', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | x |\n'], /has not four cells/],
+  ['a row with an empty last cell', ['| a test finds milk |', '|  |'], /says nothing in its last cell/],
+  ['an Independent review that is neither', ["Independent review: no: a sample plan, reviewed in the test's own context", 'Independent review: maybe'], /neither "no" nor "yes"/],
+  ['Independent review no without a reason', ["Independent review: no: a sample plan, reviewed in the test's own context", 'Independent review: no'], /"no" needs the reason the change is a small, bounded, low-risk edit/],
   ['Research that is neither', ['#1 the file format.', 'a lot'], /neither "none" nor any/],
   ['Research out of range', ['#1 the file', '#5 the file'], /#5 is not an entry/],
   ['Tests missing', ['### Tests\n\n- Search · a missing file · cheapest at unit level · task 1\n\n', ''], /Tests: not filled/],
@@ -464,11 +502,14 @@ const PLAN_CASES = [
   ['no task', [PLAN.slice(PLAN.indexOf('### 1. Add search')), ''], /no task/],
   ['a repeated task number', ['### 2. Tidy', '### 1. Tidy'], /number 1 is used twice/],
   ['task numbers that skip', ['### 2. Tidy', '### 3. Tidy'], /must run 1, 2, 3/],
-  ['an empty Do', ['- **Do:** add the find command', '- **Do:**'], /task 1: Do is empty/],
-  ['an empty Realizes', ['- **Realizes:** Notes can be searched', '- **Realizes:**'], /task 1: Realizes is empty/],
-  ['an empty Proof', ['- **Proof:** the tests pass', '- **Proof:**'], /task 1: Proof is empty/],
-  ['an empty Where', ['- **Where:** here\n\n### 2.', '- **Where:**\n\n### 2.'], /task 1: Where is empty/],
-  ['a Realizes that names nothing', ['- **Realizes:** Notes can be searched', '- **Realizes:** something unrelated'], /Realizes names none/],
+  ['an empty Realizes', ['Realizes: Notes can be searched', 'Realizes:'], /task 1: Realizes is empty/],
+  ['an empty Proof', ['Proof: the tests pass', 'Proof:'], /task 1: Proof is empty/],
+  ['an empty Where', ['Where: here\n\n### 2.', 'Where:\n\n### 2.'], /task 1: Where is empty/],
+  ['a task with no step', ['- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand\n', ''], /task 1: no step/],
+  ['a step with no file', ['- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 the find command exists'], /step 1\.1 names no file/],
+  ['a step numbered wrong', ['- 1.2 (no file)', '- 1.3 (no file)'], /step 1\.3 should be numbered 1\.2/],
+  ['a step that says nothing', ['- 1.2 (no file): the command is tried by hand', '- 1.2 (no file):'], /step 1\.2 does not say what becomes true/],
+  ['a Realizes that names nothing', ['Realizes: Notes can be searched', 'Realizes: something unrelated'], /Realizes names none/],
 ];
 for (const [name, [from, to], re] of PLAN_CASES) {
   test(`checkPlan reports ${name}`, () => {
@@ -476,21 +517,34 @@ for (const [name, [from, to], re] of PLAN_CASES) {
     assert.ok(out.some(x => re.test(x)), out.join('|'));
   });
 }
-test('checkPlan: a Measured-by line may refer to a scenario by its name, in any case', () => {
-  const named = mutate(PLAN, 'item-a · Notes can be searched · 2: a test finds nothing', 'item-a · Notes can be searched · no NOTE matches: a test finds nothing');
+test('checkPlan: a row may name its scenario by name or number, in any case', () => {
+  const named = mutate(PLAN, '| item-a | Notes can be searched | 2 | a test finds nothing |', '| item-a | Notes can be searched | no NOTE matches | a test finds nothing |');
   assert.deepEqual(checkPlan(parsePlan(named), planCtx()), []);
   const p = parsePlan(named), sc = scenariosOf({'item-a': itemA()}, ['item-a']);
-  assert.equal(measuredFor(p.measuredBy, sc[1]).text, 'a test finds nothing');
-  assert.equal(measuredFor(p.measuredBy, sc[0]).text, 'a test finds milk');
-  const twice = mutate(named, '  - item-a · Notes survive', '  - item-a · Notes can be searched · 2: again\n  - item-a · Notes survive');
-  assert.deepEqual(checkPlan(parsePlan(twice), planCtx()), [], 'a scenario given twice is not a problem of its own');
+  assert.equal(shownFor(p.shown.rows, sc[1]).text, 'a test finds nothing');
+  assert.equal(shownFor(p.shown.rows, sc[0]).text, 'a test finds milk');
 });
-test('checkPlan: a Realizes may name a requirement of the items, in any case', () => {
-  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, '- **Realizes:** Decisions', '- **Realizes:** NOTES PRINT TIDILY')), planCtx()), []);
+test('checkPlan: a Realizes may name a requirement of the items, in any case, or the Executive summary', () => {
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: NOTES PRINT TIDILY')), planCtx()), []);
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: Executive summary')), planCtx()), []);
+});
+test('checkPlan: a step may name a file in backticks, bare, with new:, or with a line', () => {
+  for (const step of ['`new: a/b.mjs`', 'new: a/b.mjs', 'a/b.mjs', '`a/b.mjs` (the parser)']) {
+    const p = parsePlan(mutate(PLAN, '- 2.1 `new: tests/x.test.mjs`: output', `- 2.1 ${step}: output`));
+    assert.equal(p.tasks[1].steps[0].file, 'a/b.mjs', step);
+    assert.deepEqual(checkPlan(p, planCtx()), [], step);
+  }
 });
 test('checkPlan: ordinary angle brackets are not placeholders; with no list nothing is checked', () => {
-  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'one hour', 'a < b and Map<string, number>')), planCtx()), []);
-  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'one hour', '<the cost>')), planCtx({placeholders: undefined})), []);
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'it is enough.', 'a < b and Map<string, number>')), planCtx()), []);
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'it is enough.', '<the cost>')), planCtx({placeholders: undefined})), []);
+});
+test('planNotes: more than eight steps is a note, not a problem', () => {
+  const steps = Array.from({length: 9}, (_, k) => `- 1.${k + 1} (no file): step ${k + 1}`).join('\n');
+  const big = mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand', steps);
+  assert.deepEqual(checkPlan(parsePlan(big), planCtx()), []);
+  assert.deepEqual(planNotes(parsePlan(big)), ['task 1 has 9 steps; consider splitting it into two tasks']);
+  assert.deepEqual(planNotes(parsePlan(PLAN)), []);
 });
 
 // ---- the raw templates
@@ -504,34 +558,49 @@ test('the raw item template parses without throwing and reports placeholders', (
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
 });
 test('the raw plan template parses without throwing and checkPlan reports its placeholders', () => {
-  const p = parsePlan(read('plan.md'));
+  const p = parsePlan(read('plan.md').slice(read('plan.md').indexOf('Items: <item id>')));
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
-  for (const label of ['Shown to the owner', 'Decisions', 'Measured by', 'Leaves out']) {  // not Research relied on: its placeholder holds an inner <n>, so no whole span is found
+  for (const label of ['Independent review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included']) {
     assert.ok(out.some(x => x.includes(`Meaning: "${label}" still holds the placeholder`)), `no placeholder for ${label}`);
   }
+});
+test('meaningDraft: the Items line and one row for each scenario, the last cell left as the placeholder', () => {
+  const tpl = read('plan.md'), meaning = tpl.slice(tpl.indexOf('Items: <item id>'), tpl.indexOf('```', tpl.indexOf('Items: <item id>')));
+  const out = meaningDraft(meaning, ['item-a', 'item-b'], scenariosOf({'item-a': itemA()}, ['item-a']));
+  assert.ok(out.startsWith('Items: item-a, item-b\n'));
+  assert.ok(out.includes('| item-a | Notes can be searched | A word finds a note | <what the owner will see> |\n| item-a | Notes can be searched | No note matches | <what the owner will see> |'));
+  assert.ok(!out.includes('<scenario name>'));
 });
 
 const REF_PLAN = (task = {}) => `# Plan: x
 
 Items: a
+Independent review: no: small
 
-## Meaning
+## Executive summary
 
-- **Shown to the owner:** s
-- **Measured by:**
-  - a · Notes can be searched · 1: z
-- **Leaves out:** sync.
+- s
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see |
+|---|---|---|---|
+| a | Notes can be searched | 1 | z |
+
+## Not included
+
+- sync.
 
 ## Tasks
 
 ### 1. T
 
-- **Realizes:** ${task.realizes ?? 'a · Notes can be searched'}
-${task.read === null ? '' : `- **Read:** ${task.read ?? '`README.md`'}\n`}- **Do:** ${task.do ?? 'change `govkit/bin/lib/plan.mjs`'}
-- **Proof:** ${task.proof ?? 'run it'}
-- **Where:** here
+Realizes: ${task.realizes ?? 'Notes can be searched'}
+${task.read === null ? '' : `Read: ${task.read ?? '`README.md`'}\n`}- 1.1 ${task.step ?? '`govkit/bin/lib/plan.mjs`'}: it changes
+Proof: ${task.proof ?? 'run it'}
+Where: here
 `;
 const REF_ITEMS = {a: {capabilities: [{name: 'notes', ops: [{op: 'add', name: 'Notes can be searched', scenarios: SC}]}]}};
 const HAS = p => ['README.md', 'govkit/bin/lib/plan.mjs'].includes(p);
@@ -539,20 +608,34 @@ const HAS = p => ['README.md', 'govkit/bin/lib/plan.mjs'].includes(p);
 test('checkPlanRefs: a requirement no task names, a path not at HEAD, an entry not in the ledger and a missing Read line are each one line', () => {
   const run = task => checkPlanRefs(parsePlan(REF_PLAN(task)), {items: REF_ITEMS, has: HAS, entries: [1, 2]});
   assert.deepEqual(run({}), []);
-  assert.deepEqual(run({realizes: 'Shown to the owner'}), ['Tasks: no task\'s Realizes line names the requirement "Notes can be searched" (item a)']);
-  assert.deepEqual(run({do: 'change `tests/govkit/nope.test.mjs`, make `new: tests/govkit/other.test.mjs`, and `node --test`'}).length, 1);
+  assert.deepEqual(run({realizes: 'Executive summary'}), ['Tasks: no task\'s Realizes line names the requirement "Notes can be searched" (item a)']);
+  assert.equal(run({step: '`tests/govkit/nope.test.mjs`'}).length, 1);
+  assert.match(run({step: '`tests/govkit/nope.test.mjs`'})[0], /^task 1: step 1\.1 names tests\/govkit\/nope\.test\.mjs, which is not in the repository at HEAD/);
+  assert.deepEqual(run({step: '`new: tests/govkit/other.test.mjs`'}), []);
   assert.match(run({proof: 'run `tests/govkit/nope.test.mjs`'})[0], /^task 1: Proof names tests\/govkit\/nope\.test\.mjs, which is not in the repository at HEAD/);
-  assert.deepEqual(run({do: 'make `new: tests/x/y.mjs` as entry 2 says'}), []);
-  assert.deepEqual(run({do: 'as entry 7 and entry 9 say'}), ['task 1: cites entry 7, and the plan\'s ledger holds no such entry', 'task 1: cites entry 9, and the plan\'s ledger holds no such entry']);
+  assert.deepEqual(run({proof: 'make `new: tests/x/y.mjs` as entry 2 says'}), []);
+  assert.deepEqual(run({proof: 'as entry 7 and entry 9 say'}), ['task 1: cites entry 7, and the plan\'s ledger holds no such entry', 'task 1: cites entry 9, and the plan\'s ledger holds no such entry']);
   assert.deepEqual(run({read: null}), ['task 1: Read is empty; name the code, tests and texts read to write the task']);
   assert.deepEqual(run({read: '`gone.md`'}).map(m => m.replace(/^task 1: /, '')), ['Read names gone.md, which is not in the repository at HEAD (put "new:" before it if the task makes it)', 'Read names no file that exists at HEAD']);
-  assert.equal(checkPlanRefs(parsePlan(REF_PLAN({realizes: 'x', do: 'entry 8 `a/b.c`', read: null})), {items: REF_ITEMS, has: HAS, entries: []}).length, 4, 'all problems at once');
+  assert.equal(checkPlanRefs(parsePlan(REF_PLAN({realizes: 'x', proof: 'entry 8 `a/b.c`', read: null})), {items: REF_ITEMS, has: HAS, entries: []}).length, 4, 'all problems at once');
 });
 
-test('protectedChanges: the Items line and the Meaning lines a wording change may not touch', () => {
+test('protectedChanges: the Items line and the parts a wording change may not touch', () => {
   const a = REF_PLAN();
-  assert.deepEqual(protectedChanges(a, a.replace('s\n', 'a wording\n').replace('Items: a', 'Items: a')), ['Shown to the owner']);
-  assert.deepEqual(protectedChanges(a, a.replace('sync.', 'sync and sync.').replace('Items: a', 'Items: a, b')), ['Items', 'Leaves out']);
-  assert.deepEqual(protectedChanges(a, a.replace('a · Notes can be searched · 1: z', 'a · Notes can be searched · 1: y')), ['Measured by']);
+  assert.deepEqual(protectedChanges(a, a.replace('- s\n', '- a wording\n')), ['Executive summary']);
+  assert.deepEqual(protectedChanges(a, a.replace('sync.', 'sync and sync.').replace('Items: a', 'Items: a, b')), ['Items', 'Not included']);
+  assert.deepEqual(protectedChanges(a, a.replace('| z |', '| y |')), ['How each scenario is shown']);
+  assert.deepEqual(protectedChanges(a, a.replace('no: small', 'yes')), ['Independent review']);
   assert.deepEqual(protectedChanges(a, a.replace('run it', 'run it twice')), []);
+  assert.deepEqual(protectedChanges(a, a.replace('## Not included', '## Decisions\n\n### D\n- **Choice:** c\n\n## Not included')), []);
+});
+test('planShown and meaningOf: what the owner is put, and the span the approval covers', () => {
+  const p = parsePlan(PLAN), shown = planShown(p);
+  assert.ok(shown.startsWith('### Executive summary\n\n- Notes can be searched'));
+  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.endsWith("Independent review: no: a sample plan, reviewed in the test's own context"));
+  assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
+  const m = meaningOf(PLAN);
+  assert.ok(m.startsWith('Items: item-a, item-b\nIndependent review:') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));
+  assert.equal(meaningOf('no items here'), null);
+  assert.ok(planPart(PLAN, 'Tasks').startsWith('## Tasks') && planPart(PLAN, 'Nope') === null);
 });

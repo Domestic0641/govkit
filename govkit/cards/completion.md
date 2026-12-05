@@ -13,7 +13,7 @@ planner
 
 **Procedure:**
 1. observe `read-evidence` · Read what the command printed: the wanted
-   items' requirements and scenarios, the plan's Measured by lines, the evidence, both
+   items' requirements and scenarios, the plan's "How each scenario is shown" rows, the evidence, both
    reviews, the follow-ups this change raised, and whether each Delivered
    line the plan changes or removes still reads as the plan quotes it.
    - Blocked if: a scenario has no evidence, a finding is open, or a requirement an item changes or removes has changed since the item was approved

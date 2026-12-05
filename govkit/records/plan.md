@@ -1,65 +1,99 @@
-# Plan: <name>
+# Plan
 
+One file per change, on the change's branch: `plans/<plan>/plan.md`. Its
+approvals, reviews, evidence and completion are in the plan ledger beside
+it; earlier versions are in the history.
+
+The Meaning is the part the owner approves: everything from the Items line
+down to the end of Research relied on. The owner approves the Executive
+summary; the rest of the Meaning is what it rests on. The Tasks are written
+after the approval.
+
+- **Executive summary:** short bullets, one plain sentence each: what will be
+  built, what each item adds, what it does in practice, what is left out.
+  It is what the owner reviews and approves.
+- **What changes where:** optional. The concrete thing the owner is most
+  likely to correct later: a table or an outline of what changes where, an
+  interface, a schema. Not a description of it.
+- **Decisions:** each decision that shapes how it is built, with its choice,
+  its reason and what was rejected.
+- **How each scenario is shown:** one row for each scenario the items add or
+  change, by its scenario name, in what the owner will see. It names no
+  test, file or command. `govkit open` writes the rows; fill the last cell.
+- **Not included:** what this change will not do; each boundary with another
+  item or an open plan.
+- **Research relied on:** the research entries the Meaning rests on, as `#n`
+  each with the one thing it settled; or "none needed", with the reason.
+
+A task states outcomes. Each step names one file and says what becomes true
+there; a step with no file says `(no file)`. Do not prescribe wording: the
+task writes it. A task of more than about eight steps is two tasks. Each
+task traces to a requirement of the items.
+
+## Entry kind: meaning
+
+```
 Items: <item id>[, <item id>]
+Independent review: <yes | no: why the change is a small, bounded, low-risk edit>
 
-This is the current plan. Its approvals, reviews, evidence and completion
-are in the plan ledger beside it; earlier versions are in the history.
+## Executive summary
+- <what the owner reviews and approves, one plain sentence>
 
-## Meaning
+## What changes where
+<optional: the concrete thing the owner is most likely to correct; delete this section when there is none>
 
-Approved by the owner before the tasks are written. Approved by the owner from the summary recorded in the approval entry. What the change makes true is in its
-items: the requirements they add, change or remove. The meaning says how.
+| Part | Where | What changes |
+|---|---|---|
+| <part> | <place> | <what changes> |
 
-- **Shown to the owner:** <the concrete thing the owner is most likely to
-  correct later, shown at the approval and kept here: an interface, a
-  schema, an outline with one sample section, a table of what goes where.
-  Not a description of it>
-- **Decisions:** <each decision that shapes how it is built, with the
-  alternative rejected and why>
-- **Measured by:** <one line for each scenario of each requirement the
-  items add or change, in what the owner will observe, naming no test,
-  file or command:
-  - `<item id> · <requirement name> · <scenario number>: <what the owner
-    will see>`>
-- **Independent review:** <yes | no: why the change is a small, bounded, low-risk edit>
-- **Leaves out:** <what this change will not do; each boundary with
-  another item or an open plan>
-- **Research relied on:** <the research entries this meaning rests on, as
-  `#<n>` each with the one thing it settled; or "none needed", with the
-  reason>
+## Decisions
 
+### <decision>
+- **Choice:** <what was chosen>
+- **Why:** <why>
+- **Rejected:** <the alternative, and why not>
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see |
+|---|---|---|---|
+| <item id> | <requirement name> | <scenario name> | <what the owner will see> |
+
+## Not included
+- <what this change will not do>
+
+## Research relied on
+- <`#n` and the one thing it settled; or "none needed", with the reason>
+```
+
+## Entry kind: tasks
+
+```
 ## Tasks
 
 Written after the approval: the tests, the documentation, then the tasks.
-Each task traces to a line of the meaning.
 
 ### Tests
 
 Always filled, so that the plan shows tests were considered.
 
 - <"none", with the reason: what proves the change instead>
-- or, for each test added or changed: <the behaviour it protects> · <the
-  risk that could break it> · <why this is the cheapest test that shows
-  it> · <the task that writes it>
+- or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>
 
 ### Documentation
 
-Always filled, so that the plan shows documentation was considered. Only
-two things are documented: the policy or context that shaped or constrained
-the code, and documentation for users. Nothing that can be read from the
-code.
+Always filled, so that the plan shows documentation was considered. Only two
+things are documented: the policy or context that shaped or constrained the
+code, and documentation for users. Nothing that can be read from the code.
 
 - <"none", with the reason>
-- or, for each document added or changed: <the file> · <its reader> ·
-  <which of the two it is> · <the task that applies it>, followed by the
-  wording, drafted here in full
+- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>
 
 ### <n>. <task>
-
-- **Realizes:** <the line of the meaning>
-- **Read:** <the files read to write the task, each in backticks: the code, the
-  tests and the texts it changes, and any test, card or rule that today says
-  the opposite>
-- **Do:** <what to change, where>
-- **Proof:** <the check or observation, and its expected result>
-- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>
+Realizes: <the names of the requirements it realizes, separated by semicolons>
+Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
+- <n>.1 <file>: <what becomes true there>
+- <n>.2 (no file): <what becomes true>
+Proof: <one named test or one short check, and its expected result>
+Where: <a worker, or here: why it is a small, bounded, low-risk edit>
+```

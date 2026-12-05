@@ -159,16 +159,32 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
 
 Items: ${items.join(', ')}
+Independent review: no: a fixture plan, reviewed in the test's own context
 
-## Meaning
+## Executive summary
 
-- **Shown to the owner:** a sample.
-- **Decisions:** plain grep.
-- **Measured by:**
-${items.map(id => `  - ${id} · Notes can be searched · 1: a test finds milk`).join('\n')}
-- **Independent review:** no: a fixture plan, reviewed in the test's own context
-- **Leaves out:** sync.
-- **Research relied on:** none needed, because nothing is unknown.
+- A sample.
+
+## Decisions
+
+### Search
+- **Choice:** plain grep.
+- **Why:** it is enough.
+- **Rejected:** an index, as too big.
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see |
+|---|---|---|---|
+${items.map(id => `| ${id} | Notes can be searched | A word finds a note | a test finds milk |`).join('\n')}
+
+## Not included
+
+- sync.
+
+## Research relied on
+
+- none needed, because nothing is unknown.
 
 ## Tasks
 
@@ -182,9 +198,9 @@ ${items.map(id => `  - ${id} · Notes can be searched · 1: a test finds milk`).
 
 ### 1. Add search
 
-- **Realizes:** Notes can be searched
-- **Read:** \`README.md\`
-- **Do:** add the find command
-- **Proof:** the tests pass
-- **Where:** here
+Realizes: Notes can be searched
+Read: \`README.md\`
+- 1.1 \`README.md\`: the find command is described
+Proof: the tests pass
+Where: here
 `;

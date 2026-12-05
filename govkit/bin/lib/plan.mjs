@@ -5,8 +5,9 @@ import {NAME} from './paths.mjs';
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
 
-const MEANING_LABELS = ['Shown to the owner', 'Decisions', 'Measured by', 'Independent review', 'Leaves out',
-  'Research relied on'];
+// The parts of the Meaning a plan must hold (What changes where is optional); a task may also realize the first of them.
+const MEANING_LABELS = ['Independent review', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included', 'Research relied on'];
+const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
 
 // ---- small helpers
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -34,13 +35,6 @@ export function placeholderIn(text, list) {
 const quote = s => (s.length > 50 ? `${s.slice(0, 47)}...` : s);
 const hasPlaceholder = (where, s, out, list) => { const p = placeholderIn(s, list); if (p) out.push(`${where} still holds the placeholder "${quote(p)}"`); };
 
-// The lines after the first line that matches `from`, up to the next line that matches `to`.
-function section(lines, from, to) {
-  const i = lines.findIndex(l => from.test(l));
-  if (i < 0) return [];
-  const rest = lines.slice(i + 1), j = rest.findIndex(l => to.test(l));
-  return j < 0 ? rest : rest.slice(0, j);
-}
 // Bullets `- **Label:** value` at column 0. A value runs on over later lines until the next bullet at column 0 or a heading.
 function bullets(lines) {
   const out = [];
@@ -65,8 +59,6 @@ function subItems(value) {
   }
   return {head: collapse(head.join(' ')), items: items.map(collapse)};
 }
-const NUMBERED = /^`?(\d+)\.\s*(.*?)`?$/;
-const numbered = items => items.map(t => NUMBERED.exec(t)).filter(Boolean).map(m => ({n: Number(m[1]), text: m[2].trim()}));
 
 // A dependency is the leading backticked token of each sub-line (or of the value when it has no sub-line); backticked words
 // in a reason are not dependencies.
@@ -368,19 +360,18 @@ function parseNoneSection(text) {
   const reason = none ? first.replace(/^["“‘']?none["”’']?/i, '').replace(/^[\s,;:.\-—–]*(because\b[\s,:]*)?/i, '').trim() : '';
   return {none, reason, text, filled: lines.some(l => /^- /.test(l))};   // the lead-in sentences alone are not filled
 }
-// The scenarios of items as lines "- <item> · <requirement> · <number> (<name>)": what a Measured-by line may refer to, by number or by name.
+// The scenarios of items as lines "- <item> · <requirement> · <number> (<name>)": what a row of the plan's scenario table may name, by name or by number.
 export const scenarioLines = (items, ids) => scenariosOf(items, ids).map(c => `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name})`);
-// A Measured-by line names its scenario by number or by name. `s` is a scenario of scenariosOf.
+// A row names its scenario by its name (or number). `s` is a scenario of scenariosOf.
 const sameText = (a, b) => collapse(a).toLowerCase() === collapse(b).toLowerCase();
 export const refersTo = (m, s) => m.item === s.item && sameText(m.requirement, s.requirement) && (typeof m.scenario === 'number' ? m.scenario === s.scenario : sameText(m.scenario, s.name));
-export const measuredFor = (measuredBy, s) => (measuredBy ?? []).find(m => refersTo(m, s));
-function parseMeasured(value) {
-  const out = [];
-  for (const t of subItems(value).items) {
-    const m = /^(\S+?)\s*·\s*(.+?)\s*·\s*([^:]+?)\s*:\s*(.*)$/s.exec(unquote(t, true));
-    if (m) out.push({item: unquote(m[1]), requirement: m[2].trim(), scenario: /^\d+$/.test(m[3]) ? Number(m[3]) : m[3].trim(), text: m[4].trim()});
-  }
-  return out;
+export const shownFor = (rows, s) => (rows ?? []).find(m => refersTo(m, s));
+// The Meaning, the part the owner approves: from the Items line to where the Tasks begin (the end of Research relied on); null with no Items line.
+export function meaningOf(text) {
+  const lines = String(text ?? '').split('\n'), i = lines.findIndex(l => /^Items:/.test(l));
+  if (i < 0) return null;
+  const j = lines.findIndex((l, k) => k > i && /^## Tasks\s*$/.test(l));
+  return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
 }
 // One `## <heading>` part of the plan: from its heading up to the next `## ` heading; null when there is none.
 export function planPart(text, heading) {
@@ -389,51 +380,82 @@ export function planPart(text, heading) {
   const j = lines.findIndex((l, k) => k > i && /^## /.test(l));
   return lines.slice(i, j < 0 ? lines.length : j).join('\n').trimEnd();
 }
+// The table of "How each scenario is shown": `head` its header and separator lines, `rows` {item, requirement, scenario, text, raw} for each row of four
+// cells (the scenario is a number or a name), `bad` the rows that have another number of cells.
+function parseShown(text) {
+  const head = [], rows = [], bad = [];
+  for (const l of String(text ?? '').split('\n')) {
+    if (!/^\s*\|/.test(l)) continue;
+    const raw = l.trim(), cells = raw.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+    if (!head.length || cells.every(c => /^:?-+:?$/.test(c))) head.push(raw);
+    else if (cells.length !== 4) bad.push(raw);
+    else rows.push({item: unquote(cells[0]), requirement: unquote(cells[1]), scenario: /^\d+$/.test(cells[2]) ? Number(cells[2]) : unquote(cells[2]), text: cells[3], raw});
+  }
+  return {head, rows, bad};
+}
+const parseDecisions = text => splitSections(text, '###').map(d => { const b = bullets(d.lines); return {title: d.heading.trim(), choice: byLabel(b, 'Choice'), why: byLabel(b, 'Why'), rejected: byLabel(b, 'Rejected')}; });
+// A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
+const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
+// A step: `- <n>.<m> <file>: <what becomes true>`; the file may stand in backticks, be marked `new:`, or be `(no file)`. `file` is null when none is named.
+const STEP = /^- (\d+)\.(\d+)[ \t]+(.*)$/, FILE_PART = /^(new:[ \t]*)?`?(new:[ \t]*)?([^\s`:()]+)`?(?:[ \t]*\([^)]*\))?[ \t]*:[ \t]*(.*)$/s;
+function parseStep(line) {
+  const m = STEP.exec(line), rest = m[3].trim();
+  if (/^\(no file\)/i.test(rest)) return {n: Number(m[1]), m: Number(m[2]), file: null, isNew: false, noFile: true, text: rest.replace(/^\(no file\)[ \t]*:?[ \t]*/i, '')};
+  const f = FILE_PART.exec(rest);
+  return {n: Number(m[1]), m: Number(m[2]), file: f && PATH.test(f[3]) ? f[3].replace(/^\.\//, '') : null, isNew: !!(f && (f[1] || f[2])), noFile: false, text: f ? f[4].trim() : rest};
+}
+const TASK_LABEL = /^(Realizes|Read|Proof|Where):[ \t]*(.*)$/;
+// A task block: its labelled lines (a line with no label goes on the one before it, up to a blank line or a bullet) and its steps.
+function parseTask(b) {
+  const m = /^(\S+?)\.\s*(.*)$/.exec(b.title), labels = {}, steps = [];
+  let cur = null;
+  for (const l of b.lines) {
+    const lm = TASK_LABEL.exec(l);
+    if (lm) cur = labels[lm[1].toLowerCase()] = [lm[2].trim()];
+    else if (STEP.test(l)) cur = steps[steps.push([l.trim()]) - 1];
+    else if (!l.trim() || /^[-*] /.test(l)) cur = null;
+    else if (cur) cur.push(l.trim());
+  }
+  const lines = steps.map(s => s.join(' '));
+  return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'), read: (labels.read ?? []).join('\n'), proof: (labels.proof ?? []).join('\n'),
+    where: (labels.where ?? []).join('\n'), steps: lines.map(parseStep), stepsText: lines.join('\n')};
+}
+const NO_SHOWN = {head: [], rows: [], bad: []};
 export function parsePlan(text) {
   try {
     text = String(text ?? '');
-    const lines = text.split('\n');
-    const name = /^# Plan:[ \t]*(.+?)\s*$/m.exec(text)?.[1] ?? '';
-    const itemsLine = /^Items:[ \t]*(.*?)[ \t]*$/m.exec(text)?.[1] ?? '';
-    const meaningList = bullets(section(lines, /^## Meaning\s*$/, /^## /));
-    const meaning = {};
-    for (const b of meaningList) meaning[b.label] = b.value;
-    const M = label => byLabel(meaningList, label);
-
-    const review = collapse(M('Independent review')), word = /^[a-z]+/i.exec(review)?.[0].toLowerCase();
-    const reviewValue = word === 'yes' || word === 'no' ? word : '';
-    const research = M('Research relied on');
-
-    const blocks = [];
-    for (const l of section(lines, /^## Tasks\s*$/, /^## /)) {
-      const h = /^### (.*)$/.exec(l);
-      if (h) blocks.push({title: h[1].trim(), lines: []});
-      else if (blocks.length) blocks.at(-1).lines.push(l);
+    const top = [], sections = [], blocks = [];
+    let mode = 'top', cur = null;
+    for (const l of text.split('\n')) {
+      const h = /^## (.+?)\s*$/.exec(l);
+      if (h) {
+        if (mode !== 'after' && /^tasks$/i.test(h[1])) mode = 'tasks';
+        else if (mode === 'tasks' || mode === 'after') mode = 'after';
+        else { mode = 'meaning'; sections.push(cur = {heading: h[1], lines: []}); }
+      } else if (mode === 'top') top.push(l);
+      else if (mode === 'meaning') cur.lines.push(l);
+      else if (mode === 'tasks') { const b = /^### (.*)$/.exec(l); if (b) blocks.push({title: b[1].trim(), lines: []}); else if (blocks.length) blocks.at(-1).lines.push(l); }
     }
-    const body = b => b.lines.join('\n').trim();
-    const find = re => blocks.find(b => re.test(b.title));
-    const tests = find(/^tests$/i), docs = find(/^documentation$/i);
-    const tasks = [];
-    for (const b of blocks) {
-      const m = /^(\S+?)\.\s*(.*)$/.exec(b.title);
-      if (!m || b === tests || b === docs) continue;
-      const bl = bullets(b.lines);
-      tasks.push({n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: byLabel(bl, 'Realizes'),
-        do: byLabel(bl, 'Do'), proof: byLabel(bl, 'Proof'), read: byLabel(bl, 'Read'), where: byLabel(bl, 'Where')});
-    }
+    const head = top.join('\n'), review = collapse(/^Independent review:[ \t]*(.*?)[ \t]*$/m.exec(head)?.[1] ?? ''), word = /^[a-z]+/i.exec(review)?.[0].toLowerCase();
+    const meaning = {'Independent review': review};
+    for (const s of sections) meaning[s.heading] = s.lines.join('\n').trim();
+    const M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
+    const reviewValue = word === 'yes' || word === 'no' ? word : '', research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
+    const body = b => b.lines.join('\n').trim(), find = re => blocks.find(b => re.test(b.title)), tests = find(/^tests$/i), docs = find(/^documentation$/i);
     return {
-      name,
-      items: itemsLine.split(',').map(s => unquote(s.trim())).filter(Boolean),
+      name: /^# Plan:[ \t]*(.+?)\s*$/m.exec(head)?.[1] ?? '',
+      items: (/^Items:[ \t]*(.*?)[ \t]*$/m.exec(head)?.[1] ?? '').split(',').map(s => unquote(s.trim())).filter(Boolean),
       meaning,
-      measuredBy: parseMeasured(M('Measured by')),
+      decisions: parseDecisions(M('Decisions')),
+      shown: parseShown(M('How each scenario is shown')),
       independentReview: {value: reviewValue, reason: reviewValue === 'no' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
       research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
       tests: parseNoneSection(tests ? body(tests) : ''),
       documentation: parseNoneSection(docs ? body(docs) : ''),
-      tasks,
+      tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, measuredBy: [], independentReview: {value: '', reason: ''}, research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, decisions: [], shown: NO_SHOWN, independentReview: {value: '', reason: ''}, research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -459,15 +481,20 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   hasPlaceholder('Tests', p.tests?.text, out, placeholders);
   hasPlaceholder('Documentation', p.documentation?.text, out, placeholders);
 
-  if (present.has('Measured by')) {
-    const lines = p.measuredBy ?? [], scen = scenariosOf(items, [...new Set(ids)]);
+  if (present.has('Decisions')) for (const d of p.decisions ?? []) for (const [k, v] of [['Choice', d.choice], ['Why', d.why], ['Rejected', d.rejected]]) {
+    if (!v.trim()) out.push(`Decisions: "${d.title}" has no ${k}`);
+  }
+  if (present.has('How each scenario is shown')) {
+    const shown = p.shown ?? NO_SHOWN, rows = shown.rows, scen = scenariosOf(items, [...new Set(ids)]);
+    for (const b of shown.bad) out.push(`How each scenario is shown: the row "${quote(b)}" has not four cells (Item, Requirement, Scenario, What the owner will see)`);
+    for (const m of rows) if (!m.text) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} says nothing in its last cell`);
     for (const s of scen) {
-      if (!lines.some(m => refersTo(m, s))) out.push(`Measured by: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no line`);
+      if (!rows.some(m => refersTo(m, s))) out.push(`How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
     }
-    for (const m of lines) {
+    for (const m of rows) {
       if (scen.some(s => refersTo(m, s))) continue;
       const valid = scen.filter(s => m.item === s.item && sameText(m.requirement, s.requirement));
-      out.push(`Measured by: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items${valid.length ? `; the scenarios of that requirement are ${valid.map(s => `${s.scenario} "${s.name}"`).join(', ')}` : ''}`);
+      out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items${valid.length ? `; the scenarios of that requirement are ${valid.map(s => `${s.scenario} "${s.name}"`).join(', ')}` : ''}`);
     }
   }
   if (present.has('Independent review')) {
@@ -493,21 +520,33 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   const reqNames = [...new Set(ids)].flatMap(id => (items?.[id]?.capabilities ?? []).flatMap(c => c.ops.map(o => o.name.toLowerCase())));
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
-    for (const [k, v] of [['Realizes', t.realizes], ['Do', t.do], ['Proof', t.proof], ['Where', t.where]]) {
+    for (const [k, v] of [['Realizes', t.realizes], ['Proof', t.proof], ['Where', t.where]]) {
       if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
     }
     const r = String(t.realizes ?? '').toLowerCase();
-    if (r && !MEANING_LABELS.some(l => r.includes(l.toLowerCase())) && !reqNames.some(n => r.includes(n))) {
-      out.push(`${who}: Realizes names none of the Meaning labels or requirements`);
+    if (r && !REALIZABLE.some(l => r.includes(l.toLowerCase())) && !reqNames.some(n => r.includes(n))) {
+      out.push(`${who}: Realizes names none of the requirements of the items (nor Executive summary, What changes where or Decisions)`);
     }
-    hasPlaceholder(who, [t.title, t.realizes, t.do, t.proof, t.where].join(' '), out, placeholders);
+    if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
+    (t.steps ?? []).forEach((s, i) => {
+      const at = `${who}: step ${s.n}.${s.m}`;
+      if (s.n !== t.n || s.m !== i + 1) out.push(`${at} should be numbered ${t.n ?? '?'}.${i + 1}`);
+      if (!s.file && !s.noFile) out.push(`${at} names no file; give the file's path, or write "(no file)" when the step has none`);
+      if (!s.text) out.push(`${at} does not say what becomes true`);
+    });
+    hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
 }
+// What the owner is shown of a plan, to approve: its Executive summary, What changes where when it has one, and the Independent review line.
+export function planShown(plan) {
+  const part = label => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '', where = part('What changes where');
+  return ['### Executive summary', '', part('Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `Independent review: ${part('Independent review')}`].join('\n');
+}
+// Notes about a plan that do not refuse it: a task of more than eight steps.
+export const planNotes = plan => (plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`);
 
 // ---- what `plan written` checks of a plan against the repository and its ledger (the checks that need no judgment)
-// A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
-const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
 // [{path, isNew}] for the paths a line names in backticks. A path is new when `new:` stands before it, inside the backticks or just outside.
 function pathsIn(line, slash) {
   const out = [];
@@ -532,15 +571,17 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     named.add(key);
     if (!realized.some(r => r.includes(s.requirement.toLowerCase()))) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
   }
+  const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD (put "new:" before it if the task makes it)`;
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
-    for (const [label, text] of [['Do', t.do], ['Proof', t.proof], ['Read', t.read]]) {
+    for (const s of t.steps) if (s.file && !s.isNew && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
+    for (const [label, text] of [['Proof', t.proof], ['Read', t.read]]) {
       for (const line of String(text ?? '').split('\n'))
-        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !has(p.path)) out.push(`${who}: ${label} names ${p.path}, which is not in the repository at HEAD (put "new:" before it if the task makes it)`);
+        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !has(p.path)) out.push(missing(who, label, p.path));
     }
     if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task`);
     else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD`);
-    const text = [t.title, t.realizes, t.do, t.proof, t.read, t.where].join('\n'), cited = new Set();
+    const text = [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n'), cited = new Set();
     for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
     for (const m of text.matchAll(/(?<!records |research |governance )\bentries (\d+(?:(?:,| and| to|-)\s*\d+)*)/gi)) for (const n of m[1].match(/\d+/g)) cited.add(Number(n));
     for (const n of [...cited].sort((a, b) => a - b)) if (!entries.includes(n)) out.push(`${who}: cites entry ${n}, and the plan's ledger holds no such entry`);
@@ -548,9 +589,16 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
   return out;
 }
 
-// The Meaning lines (and the Items line) the owner approved from: `plan written --unchanged` may not change them.
-const PROTECTED = ['Shown to the owner', 'Measured by', 'Leaves out', 'Independent review'];
+// The parts a wording change (`plan written --unchanged`) may not touch: the Items line and every part of the Meaning but Decisions and Research relied on.
+const PROTECTED = ['Independent review', 'Executive summary', 'What changes where', 'How each scenario is shown', 'Not included'];
 export function protectedChanges(then, now) {
   const a = parsePlan(then), b = parsePlan(now), at = (p, label) => collapse(p.meaning[Object.keys(p.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '');
   return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l))];
+}
+
+// The Meaning of a new plan, from its template: the Items line is written and the scenario table holds a row for each scenario of the items
+// (`scenarios`, as scenariosOf gives them), its last cell left as the template's placeholder.
+export function meaningDraft(template, ids, scenarios) {
+  const row = /^\|.*<scenario name>.*\|[ \t]*$/m, cell = s => `| ${s.item} | ${s.requirement} | ${s.name} | <what the owner will see> |`;
+  return String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`).replace(row, scenarios.map(cell).join('\n')).replace(/\n\n\n+/g, '\n\n');
 }

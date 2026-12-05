@@ -70,16 +70,16 @@ function fillText(text, extra = {}) {
 const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(file, 'utf8'), extra));
 // The plan for alpha, with two tasks and marks to find in the packets.
 const HPLAN = (review = 'no: a hand-test plan, reviewed in its own context') => `${PLAN('p1')
-  .replace(/- \*\*Independent review:\*\* .*/, `- **Independent review:** ${review}`)
+  .replace(/^Independent review: .*/m, `Independent review: ${review}`)
   .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
-  .replace('- **Do:** add the find command', '- **Do:** TASK-ONE-MARK')}
+  .replace('the find command is described', 'TASK-ONE-MARK')}
 ### 2. Do more
 
-- **Realizes:** Decisions
-- **Read:** \`README.md\`
-- **Do:** TASK-TWO-MARK
-- **Proof:** passes
-- **Where:** here
+Realizes: Decisions
+Read: \`README.md\`
+- 2.1 \`README.md\`: TASK-TWO-MARK
+Proof: passes
+Where: here
 `;
 // The project seeded, alpha and beta wanted (by plan p0), and planning started for p1 at the intent stage. Returns its drafts folder.
 function begin(repo) {
@@ -151,9 +151,11 @@ test('B packet tasks: the tasks asked, the Meaning they realize, Tests and Docum
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
   assert.deepEqual(templates(p), []);
   assert.ok(p.includes('TASK-TWO-MARK') && !p.includes('TASK-ONE-MARK') && p.includes('TESTS-MARK'));
-  assert.ok(p.includes('### Meaning: Decisions') && !p.includes('### Meaning: Shown to the owner'));
+  assert.ok(p.includes('### Meaning: Decisions') && p.includes('### Meaning: Executive summary') && !p.includes('### Meaning: How each scenario is shown') && !p.includes('### Meaning: Not included'), 'task 2 realizes Decisions: no scenario rows');
   assert.ok(p.includes('### Tests') && p.includes('### Documentation'));
   assert.match(skeleton(p), /\ntask: 2\n/);
+  const one = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
+  assert.ok(one.includes('### Meaning: How each scenario is shown (the rows for the requirements these tasks realize)\n\n| Item |') && one.includes('| alpha | Notes can be searched | A word finds a note |') && !one.includes('### Meaning: Decisions'));
   assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'worker · tasks 2 · p1');
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
   const two = hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'});
@@ -551,7 +553,7 @@ function sendBack(wt, edit, meaning = false, unchanged) {
   return checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the revision, yes'});
 }
 const handed = (wt, unit, extra = {}) => packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit, ...extra}).id);
-const fixTask = t => t.replace('TASK-TWO-MARK', 'TASK-TWO-FIXED'), fixMeaning = t => t.replace('plain grep', 'plain grep and an index');
+const fixTask = t => t.replace('TASK-TWO-MARK', 'TASK-TWO-FIXED'), fixMeaning = t => t.replace('- **Choice:** plain grep.', '- **Choice:** plain grep and an index.');
 const count = (text, re) => (text.match(re) ?? []).length;
 // The plan delivered, its delivery review returned findings, the plan corrected and passed again, and the correction delivered, with the
 // delivery review started again. Returns the packet of the first delivery review.
@@ -591,7 +593,7 @@ test('re-review: a second plan review gets the earlier findings, the plan diff a
   assert.match(p, /^# Inputs\n\nThis is a re-review\. An earlier review read everything at [0-9a-f]+\. Check the corrections made since, and what depends on them; do not review again what is unchanged\. A correction you prescribe is checked against the command and the standards as the plan is\.\n\n- Target/);
   assert.match(p, /### Earlier findings, with their settlements\n\nEntry 2 \(findings\):\n- \[corrected\] a finding · touches: tasks · why: done in the test\n/);
   assert.match(p, /### Meaning\n\nUnchanged since its approval: yes\.\n/);
-  assert.match(p, /### Diff since the earlier review \([0-9a-f]+\.\.[0-9a-f]+\)\n\n`{4}diff\n[\s\S]*\n-- \*\*Do:\*\* TASK-TWO-MARK\n\+- \*\*Do:\*\* TASK-TWO-FIXED\n/);
+  assert.match(p, /### Diff since the earlier review \([0-9a-f]+\.\.[0-9a-f]+\)\n\n`{4}diff\n[\s\S]*\n-- 2\.1 `README\.md`: TASK-TWO-MARK\n\+- 2\.1 `README\.md`: TASK-TWO-FIXED\n/);
   assert.ok(p.includes(join(wt, 'plans', 'p1', 'plan.md')) && p.includes('### Item: alpha\n\nitems/alpha.md on the records branch') && p.includes('### Purpose: notes\n\ncapabilities/notes/purpose.md'));
   assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('TASK-ONE-MARK') && !p.includes('Notes survive a restart'), 'no input text, no plan text beyond the diff');
   assert.ok(!p.includes('# Testing standard') && p.includes('`govkit standard testing`'), 'standards by name');
@@ -601,20 +603,48 @@ test('re-review: a second plan review gets the earlier findings, the plan diff a
   assert.equal(count(p, /^kind: plan-review$/gm), 1);
   // `unchanged since entry <n>` fills a section: the route takes the entry
   const f = reviewDraft(wt);
-  fillFile(f); writeFileSync(f, readFileSync(f, 'utf8').replace(/^(## Research covers\n)Filled in\./m, '$1unchanged since entry 2'));
+  fillFile(f); writeFileSync(f, readFileSync(f, 'utf8').replace(/^(## Sound\n)Filled in\./m, '$1unchanged since entry 2'));
   assert.match(route(ctx(wt), {...P, action: 'plan-review', route: 'passed'}).output, /^commit: /m);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /## Research covers\nunchanged since entry 2\n/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /## Sound\nunchanged since entry 2\n/);
 }));
 
-const replaceMeaning = t => t.replace(/## Meaning[\s\S]*?\n## Tasks/, `## Meaning
+const replaceMeaning = t => t.replace(/^Items:[\s\S]*?\n## Tasks/m, `Items: alpha
+Independent review: no: a fixture plan, reviewed in the test's own context
 
-- **Shown to the owner:** other.
-- **Decisions:** an index.
-- **Measured by:**
-  - alpha · Notes can be searched · 1: a test finds milk
-- **Independent review:** no: a fixture plan, reviewed in the test's own context
-- **Leaves out:** nothing.
-- **Research relied on:** none needed, since the notes are small.
+## Executive summary
+
+- Other.
+- Another thing.
+- And one more.
+
+## Decisions
+
+### Search
+- **Choice:** an index.
+- **Why:** it is faster.
+- **Rejected:** plain grep.
+
+### Storage
+- **Choice:** one file.
+- **Why:** it is simple.
+- **Rejected:** a database.
+
+## How each scenario is shown
+
+| Item | Requirement | Scenario | What the owner will see |
+|---|---|---|---|
+| alpha | Notes can be searched | A word finds a note | a test finds milk |
+
+## Not included
+
+- nothing.
+- no colour.
+- no sync.
+
+## Research relied on
+
+- none needed, since the notes are small.
+- and nothing else.
 
 ## Tasks`);
 
@@ -625,7 +655,7 @@ test('re-review: a changed Meaning gives the bounded packet with the Meaning dif
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review, which read everything at [0-9a-f]+\. Review the Meaning where it changed and where the tasks depend on it\. /);
-  assert.match(p, /### Meaning\n\nThe Meaning changed since the earlier review\. [^\n]*\n\n`{4}diff\n-- \*\*Decisions:\*\* plain grep\.\n\+- \*\*Decisions:\*\* plain grep and an index\.\n`{4}\n/);
+  assert.match(p, /### Meaning\n\nThe Meaning changed since the earlier review\. [^\n]*\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n`{4}\n/);
   assert.ok(!p.includes('keeps notes.') && !p.includes('TESTS-MARK') && !p.includes('# Testing standard') && p.includes('Earlier findings') && p.includes('Not included here'));
 }));
 
@@ -660,7 +690,7 @@ test('re-review: after --unchanged, with the Meaning not moved since the earlier
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = handed(wt, 'plan-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review\. An earlier review/);
-  assert.match(p, /### Meaning\n\nChanged in wording only, as the planner says: the index is an implementation detail\. Judge that reason\.\n\nAgainst the Meaning the owner last approved:\n\n`{4}diff\n-- \*\*Decisions:\*\* plain grep\.\n\+- \*\*Decisions:\*\* plain grep and an index\.\n/);
+  assert.match(p, /### Meaning\n\nChanged in wording only, as the planner says: the index is an implementation detail\. Judge that reason\.\n\nAgainst the Meaning the owner last approved:\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n/);
   assert.ok(!p.includes('Unchanged since its approval'));
 }));
 
@@ -721,7 +751,7 @@ test('re-review: a changed Meaning gives the bounded delivery-review packet with
   redelivered(wt, fixMeaning, true);
   const p = handed(wt, 'delivery-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review/);
-  assert.match(p, /### Meaning\n\nThe Meaning changed[^\n]*\n\n`{4}diff\n-- \*\*Decisions:\*\* plain grep\.\n\+- \*\*Decisions:\*\* plain grep and an index\.\n/);
+  assert.match(p, /### Meaning\n\nThe Meaning changed[^\n]*\n\n`{4}diff\n-- \*\*Choice:\*\* plain grep\.\n\+- \*\*Choice:\*\* plain grep and an index\.\n/);
   assert.ok(!p.includes('keeps notes.') && !p.includes('EVIDENCE-MARK') && p.includes('EVIDENCE-TWO') && p.includes('Earlier findings'));
   assert.match(p, /### Diff since the earlier review[^\n]*\n\n`{4}diff\n[\s\S]*\+FIX-MARK\n/);
 }));

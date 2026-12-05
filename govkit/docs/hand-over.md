@@ -60,8 +60,9 @@ in its own action.
 
 - **The packet** is the worker card, the result skeleton (the unit's
   template, filled with its header, printed once), the rules the unit needs, and the unit's inputs: the questions as drafted; or
-  the tasks with the Meaning lines they realize and the plan's Tests and
-  Documentation sections; or, for a review, the purpose of each capability
+  the tasks with the Executive summary, the scenario rows for the
+  requirements they realize and any other Meaning part they name, and the
+  plan's Tests and Documentation sections; or, for a review, the purpose of each capability
   the plan's items touch, each item's file, those capabilities'
   requirements at the default branch, the research the plan cites, the
   plan, and for a delivery review the evidence, the range of commits and

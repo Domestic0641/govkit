@@ -40,8 +40,8 @@ by independent-review
    - Against: `plan` › tasks
    - Produces: `plan-ledger` › delivery-review
 4. review `tests-and-documents` · Each planned test was written and run,
-   and each document reads as the reviewed wording and is true of what was
-   built.
+   and each document makes its planned point to its reader and is true of
+   what was built.
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
@@ -66,7 +66,7 @@ by independent-review
     - `criteria-shown`
 
 **Notes:**
-A re-check in the planner's context is written as the short entry the template shows. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
+A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: the proofs run, the findings, and one line for each thing judged sound. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
 When the independent-review rule says so, the review steps run
 in a worker that gets the inputs of `read-delivery` and nothing from the
 planner or the executor.

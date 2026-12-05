@@ -7,6 +7,7 @@ import {start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
+import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
 import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -61,7 +62,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n(governance-ledger.approval.md)\nFilled in.\n\n(plan-ledger.approval.md)\nFilled in.\n');
+  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n(governance-ledger.approval.md)\nFilled in.\n\n(plan-ledger.approval.md)\n' + planShown(parsePlan(PLAN())) + '\n');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
   assert.match(readRecord(repo, 'items/beta.md'), /^- route: plan written$/m);
@@ -162,11 +163,10 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   const wt = planAt(repo), d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'}, plan = join(wt, 'plans/p1/plan.md');
   // the real order: the Meaning and the approval entry are written, and checked with no task; the check refuses an approval entry not written
   writeFileSync(plan, MEANING_ONLY());
-  refused('record-missing', () => route(ctx(wt), {...args, check: true}), 'retry-safe');
-  fill(join(d, 'plan-ledger.approval.md')); fill(join(d, 'governance-ledger.approval.md'));
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*[Tt]he approval entry is written before the check and the owner asked after it.*after their answer write the tasks, then take the route with --owner\./.test(e.message) && e.message.includes('`write-tasks`'));
+  fill(join(d, 'governance-ledger.approval.md'));   // the plan's approval entry needs no writing: the command fills it from the plan
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./.test(e.message) && e.message.includes('`write-tasks`'));
   // the early check prints the summary the owner is asked about, as the full check does
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.includes('\n\nPut this to the owner:\n\n') && e.message.includes('Filled in.') && e.message.indexOf('Put this to the owner') < e.message.indexOf('`write-tasks`'));
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.includes('\n\nPut this to the owner:\n\n') && e.message.includes('### Executive summary') && e.message.indexOf('Put this to the owner') < e.message.indexOf('`write-tasks`'));
   assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, PLAN());
@@ -246,9 +246,9 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), approval = join(d, 'plan-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
   writeFileSync(plan, PLAN());
   fill(approval); fill(join(d, 'governance-ledger.approval.md'));
-  // the agent writes only the summary; the command's sections hold the template's guidance and `approved` is wrong
-  const shown = 'Alpha adds search.\n\n### A heading of its own\n\nMore of the summary.';
-  const guided = read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`).replace(/approved: .*/, 'approved: revised meaning').replace('## Approved\nFilled in.', '## Approved\nThe Meaning part of the plan at this commit, for the items it names. The\ntext is not repeated here. The command fills it.').replace('## What changed\nFilled in.', '## What changed\n').replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n');
+  // the agent writes nothing of it; the command's sections hold the template's guidance and `approved` is wrong
+  const shown = planShown(parsePlan(PLAN()));
+  const guided = read(approval).replace(/approved: .*/, 'approved: revised meaning').replace('## Approved\nFilled in.', '## Approved\nThe Meaning part of the plan at this commit, for the items it names. The\ntext is not repeated here. The command fills it.').replace('## What changed\nFilled in.', '## What changed\n').replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n');
   writeFileSync(approval, guided);
   const out = route(ctx(wt), {...args, check: true}).output;
   assert.ok(out.includes(`\nPut this to the owner:\n\n`) && out.includes(shown), out);
@@ -259,6 +259,7 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   assert.match(h('recorded'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   assert.match(h('checked'), /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   assert.match(e.body, /## Approved\nThe Meaning part of plans\/p1\/plan\.md as checked \(fingerprint [0-9a-f]{12}\)\.\n/);
+  assert.ok(e.body.includes(`## Shown to the owner\n${shown}\n`), 'the command wrote what the owner was shown, from the plan');
   assert.match(e.body, /## What changed\nfirst approval\n/);
   assert.match(e.body, /## Follow-ups read\nnone open\n/);
   // a revised meaning: its re-check line is shown under the summary
@@ -266,5 +267,5 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
-  assert.match(route(ctx(wt), {...args, check: true}).output, /\nFilled in\.\n\nre-check: in context: one word of a decision\n/);
+  assert.match(route(ctx(wt), {...args, check: true}).output, /\nIndependent review: no: [^\n]*\n\nre-check: in context: one word of a decision\n/);
 }));

@@ -11,7 +11,7 @@ import {git, readAt, branchTip} from './git-store.mjs';
 import {readRecord} from './store.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
-import {parsePlan, scenariosOf, measuredFor, applyRequirements} from './plan.mjs';
+import {parsePlan, scenariosOf, shownFor, applyRequirements} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs} from './inputs.mjs';
 import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {archiveWorkspaces, archiveNotes} from './launch.mjs';
@@ -81,7 +81,7 @@ export function completionBlocks(ctx, t) {
   const got = planItems(repo, plan.items, ref);
   L.push('## Scenarios', '');
   const scen = scenariosOf(Object.fromEntries(Object.entries(got.items).map(([id, it]) => [id, it.parsed])), plan.items);
-  for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}): ${c.text}`, `  - Measured by: ${measuredFor(plan.measuredBy, c)?.text ?? 'no line in the plan'}`);
+  for (const c of scen) L.push(`- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name}): ${c.text}`, `  - What the owner will see: ${shownFor(plan.shown.rows, c)?.text ?? 'no row in the plan'}`);
   if (!scen.length) L.push('none');
   let entries = [];
   try { entries = parseLedger(readFileSync(join(repo, planLedger(t.name)), 'utf8')).entries; } catch { /* none yet */ }
