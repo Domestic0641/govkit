@@ -26,7 +26,7 @@ Which model, and whether the reviewer may edit a draft directly.
 - authority: I want to ensure documentation is written by a strong model [...] in context of all the documentation. [...] Should we just build it into the plan that documentation work is assigned to a specific planning model during execution vs writing drafts multiple times?
 - base: 01e6fe883
 - summary: Tasks that write cards, rules, the constitution or documents go once to a named strong model, with the related documentation in context.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: open
 - note:

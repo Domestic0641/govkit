@@ -26,7 +26,7 @@ How to tell 'effectively new' by command (for example, the share of the Meaning 
 - authority: the fresh review happened twice but usually we only require that when the plan is effectively new; multiple fresh reviews should be exceptional [...] reviews appear to be run in full and isolated each time and multiple times
 - base: 01e6fe883
 - summary: A re-review is bounded to what changed: one full fresh review of a plan and of a delivery, and a second full fresh review only when the plan is effectively new.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: taken
 - note: taken: corrections-cost-their-worth (the owner said: Yes)

@@ -26,7 +26,7 @@ none
 - authority: Yes
 - base: 94a189017
 - summary: The execute card and the testing standard disagree on who may change a planned test.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: open
 - note:

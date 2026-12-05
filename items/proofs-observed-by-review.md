@@ -20,7 +20,7 @@ proofs at a re-review, beyond those of the corrected tasks.
 ## Depends on
 none
 
-## Capability: work-contexts
+## Capability: execution
 
 ### Added requirements
 

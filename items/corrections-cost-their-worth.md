@@ -24,7 +24,7 @@ Counting review rounds by command: the two-rounds rule stays as written.
 ## Depends on
 none
 
-## Capability: work-contexts
+## Capability: execution
 
 ### Added requirements
 

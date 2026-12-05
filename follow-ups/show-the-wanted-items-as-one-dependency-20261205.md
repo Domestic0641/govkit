@@ -4,7 +4,7 @@
 The owner sees the wanted items as a portfolio whose dependencies form a graph, to plan from; the kit shows a list with each item's dependencies, not a drawn graph
 
 ## What was seen
-govkit items prints one line per item with what it depends on; capabilities/wanted-items.md, The wanted items are one set, planned as a whole
+govkit items prints one line per item with what it depends on; capabilities/planning.md, The wanted items are one set, planned as a whole
 
 ## Owner's words
 none yet
@@ -26,7 +26,6 @@ What form the owner wants: text tree, a diagram file, or both
 - authority: none needed
 - base: d5ddc50cf
 - summary: Show the wanted items as one dependency graph
-- for: wanted-items
+- for: planning
 - seen-in: direct work
-- status: dropped
-- note: dropped: filed again for the capability planning, which replaced wanted-items; not a decision of the owner
+- status: offered

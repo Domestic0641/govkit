@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Written by direct work on 2026-12-05, when the constitution's clauses became requirements. Approved by the owner.
+Drafted by direct work on 2026-12-05. Not yet read by the owner.
 
 - **What it is:** How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it.
 - **Why it exists:** So that the owner gets what was approved, with mistakes caught by a check whose effort matches the risk of the change.
@@ -18,6 +18,6 @@ Written by direct work on 2026-12-05, when the constitution's clauses became req
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: I'd actually prefer for you to just directly convert it; Yes, you all your other recommendations.
+- authority: none yet: drafted by direct work, to be read by the owner
 - base: 2b789f5ad
 - summary: How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it.

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Written by direct work on 2026-12-05, when the constitution's clauses became requirements. Approved by the owner.
+Drafted by direct work on 2026-12-05. Not yet read by the owner.
 
 - **What it is:** What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on.
 - **Why it exists:** An agent keeps no memory between sessions, so the records are the project's memory, and they are the owner's check on what the agent says it did.
@@ -18,6 +18,6 @@ Written by direct work on 2026-12-05, when the constitution's clauses became req
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: I'd actually prefer for you to just directly convert it; Yes, you all your other recommendations.
+- authority: none yet: drafted by direct work, to be read by the owner
 - base: 2b789f5ad
 - summary: What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on.

@@ -26,7 +26,7 @@ What Paseo allows for renaming or moving a running agent.
 - authority: once the agent is working on an item or a change would like the session name to be renamed or it to be moved to the appropriate workspace; currently the planner session is on main workspace and the workers on the branch check out workspace
 - base: 01e6fe883
 - summary: Once work starts on a change, the planning session is renamed for it or moved to the change's workspace, beside its workers.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: open
 - note:

@@ -20,7 +20,7 @@ stays open).
 ## Depends on
 none
 
-## Capability: work-contexts
+## Capability: execution
 
 ### Added requirements
 

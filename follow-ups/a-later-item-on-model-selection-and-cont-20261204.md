@@ -26,7 +26,7 @@ none
 - authority: Yes to both
 - base: b80a089d0
 - summary: A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: open
 - note:

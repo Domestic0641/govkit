@@ -26,7 +26,7 @@ Whether a resumed reviewer is still independent enough; what Paseo allows.
 - authority: Yes
 - base: 94a189017
 - summary: A re-review resumes the first reviewer's session instead of starting a fresh one.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: dropped
 - note: dropped: Yes (answered another way: who re-checks is set by the re-check rule, commit 892231f65)

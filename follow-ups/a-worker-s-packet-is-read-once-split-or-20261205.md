@@ -26,7 +26,7 @@ none
 - authority: Yes
 - base: 94a189017
 - summary: A worker's packet is read once: split or announced by line ranges, the template printed once, standards by name, and no rule called already held that was never given.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: dropped
 - note: dropped: Yes (delivered directly in commit 892231f65)

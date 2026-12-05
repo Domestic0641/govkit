@@ -40,7 +40,7 @@ Every ask to the owner lays out the options, recommends one, and says what a one
 - WHEN the owner is asked to accept a change
 - THEN one yes accepts it, merges it and keeps every follow-up offered to the owner during the change
 
-## Capability: work-contexts
+## Capability: execution
 
 ### Added requirements
 

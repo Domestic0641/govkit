@@ -26,7 +26,7 @@ none
 - authority: Yes
 - base: 94a189017
 - summary: Before a plan goes to its review, the planner has read the code its tasks change, or a cheap worker has checked that each task can be done as written.
-- for: work-contexts
+- for: execution
 - seen-in: owner-facing-approvals
 - status: taken
 - note: taken: asks-and-task-writing (the owner said: Yes)

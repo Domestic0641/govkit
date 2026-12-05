@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Written by direct work on 2026-12-05, from the capability `wanted-items`, which it replaces. Approved by the owner.
+Drafted by direct work on 2026-12-05. Not yet read by the owner.
 
 - **What it is:** How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item.
 - **Why it exists:** To give the owner one frame for deciding what the project does next and how, and to make sure a plan is something the owner can judge before anything is built.
@@ -18,6 +18,6 @@ Written by direct work on 2026-12-05, from the capability `wanted-items`, which 
 - route: none
 - date: 2026-12-05
 - session: direct
-- authority: All of wanted items and planning and even follow-ups, they all belong in planning.
+- authority: none yet: drafted by direct work, to be read by the owner
 - base: ccc0001cd
 - summary: How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item.
