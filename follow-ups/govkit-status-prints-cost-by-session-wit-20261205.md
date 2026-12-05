@@ -28,5 +28,5 @@ Where cache-write counts can come from (Paseo reports its own dollar figure).
 - summary: govkit status prints cost by session with the counts it can compute, and an end report quotes it.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318: govkit measure gives true cost by session, elapsed time, owner messages and reviews; active time and corrections are not counted)

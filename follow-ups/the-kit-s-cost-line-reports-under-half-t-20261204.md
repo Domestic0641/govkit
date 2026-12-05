@@ -28,5 +28,5 @@ What Paseo's LastUsage counts between two readings.
 - summary: The kit's cost line reports under half the real cost.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes to both
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318: govkit measure gives true cost by session, elapsed time, owner messages and reviews; active time and corrections are not counted)

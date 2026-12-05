@@ -28,5 +28,5 @@ none
 - summary: A change's cost is measured reliably afterwards, as the old kit's measure command did, with every token kind counted, in place of a budget set beforehand.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318: govkit measure gives true cost by session, elapsed time, owner messages and reviews; active time and corrections are not counted)

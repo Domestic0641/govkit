@@ -28,5 +28,5 @@ How much of the old measure code can be reused.
 - summary: The kit reports for each change its true cost, active time, owner stops and corrections.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes to both
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318: govkit measure gives true cost by session, elapsed time, owner messages and reviews; active time and corrections are not counted)
