@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Planning stops to say the request back only when it truly does not understand; otherwise it goes straight to the proposed intent and asks its questions there.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: taken
+note: taken: owner-side-of-planning
 
 ## Why it matters
 The first stop of the trial cost the owner a turn that the proposal itself would have covered.
