@@ -28,5 +28,5 @@ Whether the route should record which recommendation the yes took.
 - summary: Every ask to the owner lays out the options, recommends one, and says what a one-word yes will do; at completion the yes covers the merge and all offered follow-ups.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: taken
+- note: taken: asks-and-task-writing (the owner said: Yes)
