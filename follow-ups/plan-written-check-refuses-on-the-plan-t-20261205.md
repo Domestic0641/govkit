@@ -28,5 +28,5 @@ none
 - summary: plan written --check refuses on the plan template's placeholder task before the tasks are due, so the Meaning cannot be checked for the owner until that block is deleted.
 - for: owner-approvals
 - seen-in: intent-ask-from-items
-- status: open
-- note: open: Yes
+- status: dropped
+- note: dropped: Yes (delivered directly in the commit after aa7ac71ba, batch 3)
