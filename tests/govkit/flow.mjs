@@ -2,8 +2,8 @@
 // Builds on fixtures.mjs; every call runs without a launcher unless a test passes one.
 import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route} from '../../govkit/bin/lib/action.mjs';
-import {git, ctx, intentDir, fill, checked, PLAN, openChange} from './fixtures.mjs';
+import {start} from '../../govkit/bin/lib/action.mjs';
+import {git, ctx, intentDir, fill, checked, PLAN, openChange, route} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);

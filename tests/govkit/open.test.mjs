@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, next, start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {sha1} from '../../govkit/bin/lib/target.mjs';
 import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
-import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody} from './fixtures.mjs';
+import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route} from './fixtures.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);

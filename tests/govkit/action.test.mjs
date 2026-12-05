@@ -6,7 +6,7 @@ import {readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync,
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, route, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -14,7 +14,7 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, PURPOSE, PURPOSE_BODY, writePurpose, openChange} from './fixtures.mjs';
+import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, body, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 
@@ -68,8 +68,8 @@ test('start planning at the intent stage prints the steps up to write-intent and
   for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
   for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
   assert.ok(o.includes('- **intent approved** → intent recorded') && o.includes('- **withdrawn**') && !o.includes('- **plan written**'));
-  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]* · draft: [^\n]*research\.question\.md\n/);
-  assert.match(o, /- `items` › item — [^\n]* · draft: govkit draft p1 item <id>\n/);
+  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]* · draft: [^\n]*research\.question\.md[^\n]*\n/);
+  assert.match(o, /- `items` › item — [^\n]* · draft: govkit record new p1 item --id <id>\n/);
   assert.ok(o.includes('The draft file holds the template: its fields are the judgments to make.'));
   assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
   assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
@@ -227,10 +227,10 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   refused('nothing-drafted', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
   edit(join(dir, 'purpose.tags.md'), '<one or two sentences>', 'tags notes.');
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\): purpose\.tags\.md: a placeholder is still in the text: <the owner's objective it serves>/.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*a placeholder is still in the text: <the owner's objective it serves>/.test(e.message));
   writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha', itemBody({cap: 'nowhere'}));
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha", capability "nowhere": no such capability; fix item\.alpha\.md\./.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): item\.alpha\.md: incomplete, .*capability "nowhere": no such capability/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody({deps: ['ghost']}));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha" depends on "ghost", which is neither wanted nor delivered/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody());
@@ -241,7 +241,7 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   refused('authority-set', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
   edit(join(dir, 'item.alpha.md'), /^- authority: me$/m, '- authority:');
   const saved = read(appr); writeFileSync(appr, saved.replace(/^summary: .*$/m, 'summary:'));   // touched, but a key is empty
-  refused('draft-invalid', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
+  refused('record-incomplete', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
   assert.equal(records(repo).length, 1, 'nothing was committed');
   writeFileSync(appr, saved);
   take(repo, 'intent approved', {owner: 'yes'});
@@ -488,10 +488,10 @@ test('intent approved: a purpose draft that is empty, headed for another capabil
   fill(join(dir, 'governance-ledger.approval.md'));
   const p = join(dir, 'purpose.tags.md'), orig = read(p);
   for (const [text, re] of [
-    ['', /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# tags"/],
-    [PURPOSE('other'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: it must begin "# tags"/],
-    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Why it exists" is empty/],
-    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^draft-invalid \(retry-safe\): purpose\.tags\.md: the Purpose field "Success" is empty/]]) {
+    ['', /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*it must begin "# tags"/],
+    [PURPOSE('other'), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*it must begin "# tags"/],
+    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*missing .*Why it exists/],
+    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*missing .*Success/]]) {
     writeFileSync(p, text);
     assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && re.test(e.message), JSON.stringify(text.slice(0, 30)));
   }

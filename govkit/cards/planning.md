@@ -93,9 +93,9 @@ planner
      then put as one decision in one ask, and the owner's one answer is
      passed to both routes.
 12. judge `develop-meaning` · For the item or items to build now, each with
-   its dependencies delivered, draft the plan (`govkit draft <plan name> plan
+   its dependencies delivered, draft the plan (`govkit record new <plan name> plan
    --items <id>[,<id>]`): it writes `plan.md` from its template into this
-   action's drafts folder. No branch or worktree exists until the owner says
+   action's drafts folder; `govkit record submit <plan name> plan` checks it. No branch or worktree exists until the owner says
    yes. The plan has its Items line and a row in "How each scenario is
    shown" for each scenario of the items. Write the Meaning part of that
    draft. The template's

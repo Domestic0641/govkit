@@ -3,9 +3,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route} from '../../govkit/bin/lib/action.mjs';
+import {start} from '../../govkit/bin/lib/action.mjs';
 import {validateEntry, parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo, ctx, seed, approveIntent, kitRoot as KIT, openChange} from './fixtures.mjs';
+import {git, inRepo, ctx, seed, approveIntent, kitRoot as KIT, openChange, route} from './fixtures.mjs';
 import {draftsIn} from './flow.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 

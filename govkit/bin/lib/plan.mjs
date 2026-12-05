@@ -291,8 +291,10 @@ export function parseItem(body) {
 const WHY_SENTENCES = 2, WHY_WORDS = 60, TITLE_WORDS = 12;
 const sentencesOf = s => collapse(s).split(/(?<=[.!?])\s+(?=\S)/).filter(Boolean);
 const wordsOf = s => collapse(s).split(' ').filter(Boolean).length;
-// Notes about a drafted item that do not refuse it: a title of more than twelve words.
-export const itemNotes = (item, id = '?') => wordsOf(item?.title) > TITLE_WORDS ? [`item "${id}": the title has ${wordsOf(item.title)} words; a plain outcome fits in ${TITLE_WORDS} or fewer`] : [];
+// Notes about a drafted item that do not refuse it: a title of more than twelve words, a Why longer than two sentences or sixty words.
+export const itemNotes = (item, id = '?') => [
+  ...(wordsOf(item?.title) > TITLE_WORDS ? [`item "${id}": the title has ${wordsOf(item.title)} words; a plain outcome fits in ${TITLE_WORDS} or fewer`] : []),
+  ...(sentencesOf(item?.why).length > WHY_SENTENCES || wordsOf(item?.why) > WHY_WORDS ? [`item "${id}": the Why has ${sentencesOf(item.why).length} sentences and ${wordsOf(item.why)} words; ${WHY_SENTENCES} short sentences (about ${WHY_WORDS} words) say what is wrong today, in the owner's terms`] : [])];
 const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 export function checkItem(item, {id = '?', requirementsOf = () => [], capabilities = [], placeholders = []} = {}) {
   const out = [], it = item ?? {}, who = `item "${id}"`, caps = it.capabilities ?? [];
@@ -300,8 +302,6 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
   for (const [k, v] of [['Why', it.why], ['What changes', it.whatChanges], ['Not included', it.notIncluded]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
   if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
   if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
-  const sentences = sentencesOf(it.why).length, words = wordsOf(it.why);
-  if (sentences > WHY_SENTENCES || words > WHY_WORDS) out.push(`${who}: Why has ${sentences} sentences and ${words} words; keep it to ${WHY_SENTENCES} short sentences (about ${WHY_WORDS} words): what is wrong today, in the owner's terms`);
   if (!String(it.see ?? '').trim()) out.push(`${who}: "## You will see" is missing or empty; say what the owner can look at or do to know it works`);
   const bl = it.contributes ?? [], objective = bl.filter(b => /^objective$/i.test(b.label)), forCap = bl.filter(b => !/^objective$/i.test(b.label));
   if (!bl.length) out.push(`${who}: "## Contributes to" is missing or empty; give one "- <capability>: <what the item does for it>" bullet for each capability section and one "- Objective: <objective it serves and how>"`);

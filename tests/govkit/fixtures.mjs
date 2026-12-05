@@ -1,13 +1,15 @@
 // Shared by the action-command tests: scratch repositories, refusals, and drafts filled as an agent would fill them.
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {Refusal, start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, route as realRoute, open, draftPlan, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
 import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
+import {scenarioRows} from '../../govkit/bin/lib/complete.mjs';
+import {recordSubmit, kindOfFile} from '../../govkit/bin/lib/record-cmd.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 
 export const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = join(kitRoot, 'bin', 'govkit.mjs');
@@ -28,7 +30,19 @@ export const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, en
 export const refused = (code, fn, cls) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (${cls ?? ''}`) && e.exit === 1 && !e.message.includes('\n'), `expected ${code}${cls ? ` (${cls})` : ''}`);
 export const intentDir = (repo, name = 'p1') => join(repo, '.govkit', 'drafts', `plan-${name}`);
 export const read = f => readFileSync(f, 'utf8');
-export const edit = (file, from, to) => writeFileSync(file, read(file).replace(from, to));
+// Submits a draft file as an agent would (`govkit record submit`); a file that is not a draft is left alone. Returns the receipt, or null.
+export function submitDraft(file) {
+  const m = /^(.*)\/\.govkit\/drafts\/plan-([^/]+)\/([^/]+)$/.exec(file), k = m && kindOfFile(m[3]);
+  if (!k) return null;
+  try { const r = recordSubmit(ctx(m[1]), {name: m[2], kind: k.kind, id: k.id}); if (process.env.DBG && !r.complete) console.error('INCOMPLETE', file.split('/').pop(), r.output); return r; } catch (e) { if (e instanceof Refusal) { if (process.env.DBG) console.error('SUBMIT REFUSED', file.split('/').pop(), e.message); return null; } throw e; }
+}
+// The agent's step before a route: every draft changed since `start` made it is submitted (`govkit record submit`).
+export function submitAll(c, name) {
+  const t = targetOf(name), dir = draftDir(c.repo, t, stageOf(c.repo, t)), st = readStart(dir);
+  for (const [file, d] of Object.entries(st?.drafts ?? {})) { const p = join(dir, file); if (existsSync(p) && sha1(readFileSync(p, 'utf8')) !== d.sha1) submitDraft(p); }
+}
+export const route = (c, o) => { try { submitAll(c, o.name); } catch (e) { if (!(e instanceof Refusal)) throw e; } return realRoute(c, o); };
+export const edit = (file, from, to) => { writeFileSync(file, read(file).replace(from, to)); submitDraft(file); };
 
 // A pre-filled line of a review entry's Answers section, answered so that it is accepted.
 export const ANSWERS = {'review-risks': 'checked the risks against the repository; left out: none, each is covered', 'challenge-research': 'enough, it rests on the cited reports', 'challenge-alternatives': 'read the code; not listed: none, no simpler way exists'};
@@ -47,7 +61,14 @@ export function fill(file, {extra = {}, open = false} = {}) {
     else if (answers && line.startsWith('- ')) out.push(answered(line));
     else if (line === '' || line.startsWith('<')) { /* guidance dropped */ }
   }
-  writeFileSync(file, out.join('\n').replace(/\n*$/, '\n'));
+  let text = out.join('\n').replace(/\n*$/, '\n');
+  const m = /^(.*)\/\.govkit\/drafts\/plan-([^/]+)\/plan-ledger\.completion\.md$/.exec(file);
+  if (m) {   // a completion entry holds a line for each scenario of the plan, as the owner's rows read
+    const rows = scenarioRows(ctx(m[1]), {name: m[2]}).map(r => `- ${r.key}: ${r.by === 'owner' ? 'observed: the owner looked at it and it works' : 'accepted on the proof: the test'}`);
+    text = text.replace('## Scenarios\nFilled in.', `## Scenarios\n${rows.join('\n') || 'none'}`);
+  }
+  writeFileSync(file, text);
+  submitDraft(file);
 }
 
 // The requirements of capability `notes` on main: R1.
@@ -138,6 +159,7 @@ none
 export function writeItem(file, body, summary = `outcome of ${file.replace(/.*item\.|\.md$/g, '')}`) {
   const text = read(file), at = text.indexOf('\n## Record\n'), head = text.slice(at + 1).replace(/^- summary:.*$/m, `- summary: ${summary}`);
   writeFileSync(file, `${body.replace(/\n+$/, '')}\n\n${head}`);
+  submitDraft(file);
 }
 // Writes a purpose draft for capability `c`, keeping the foot of the draft.
 export const writePurpose = (file, c, body = PURPOSE_BODY(c)) => writeItem(file, body, 'keeps notes.');

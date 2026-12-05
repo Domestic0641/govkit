@@ -12,11 +12,13 @@ const HEADER = {action: 'planning', route: 'next', date: '2026-12-03', session: 
 
 // A draft with every required value and every section filled.
 function filled(record, kind, extra = {}) {
-  const def = entryDef(kit, record, kind);
   const made = newEntry(kit, record, kind, {...HEADER, ...extra}), at = made.indexOf('\n## Record\n'), foot = at < 0 ? '' : made.slice(at);   // a record with a foot keeps it last
-  let t = at < 0 ? made : made.slice(0, at);
-  for (const h of def.sections) t = def.guidance[h] === '' ? t.trimEnd() + `\nFilled for ${h.slice(3)}.\n` : t.replace(def.guidance[h], `Filled for ${h.slice(3)}.`);   // an empty guidance is the last section's
-  return t + foot;
+  const out = [];
+  for (const l of (at < 0 ? made : made.slice(0, at)).split('\n')) {
+    if (/^## /.test(l)) out.push(l, `Filled for ${l.slice(3)}.`);
+    else if (!l.startsWith('>')) out.push(l);   // the instructions go; the answers are written
+  }
+  return out.join('\n').replace(/\n+$/, '\n') + foot;
 }
 const parsed = text => (/^entry:/.test(text) ? parseLedger(text).entries[0] : footEntry(text));
 
@@ -191,22 +193,17 @@ test('an answered review entry is accepted at each level and in the delivery rev
     assert.deepEqual(problems(answeredAll(review(kind, level))), [], `${kind} ${level}`);
     assert.deepEqual(problems(answeredAll(review(kind, level, {reviewer: 'same context · test'}))), [], `${kind} ${level} in context`);
   }
-  assert.ok(problems(review('plan-review', 'check')).some(m => /check-tasks.*placeholder/.test(m)), 'the pre-filled lines are not answers');
+  assert.ok(problems(review('plan-review', 'check')).some(m => /Answers, step check-tasks: still the template's text/.test(m)), 'the pre-filled lines are not answers');
 });
 
-test('a review entry is refused for a missing line, a thin answer and the three specific steps', () => {
+test('a review entry is refused for a missing or unanswered line only; the words are never judged', () => {
   const ok = answeredAll(review('plan-review', 'challenge')), one = text => { const m = problems(text); return m.length === 1 && !m[0].includes('\n') ? m[0] : m; };
-  assert.match(one(ok.replace(/^- review-meaning · .*\n/m, '')), /Answers has no line for step review-meaning/);
-  assert.match(one(set(ok, 'check-tasks', '')), /step check-tasks: the answer is empty or still a placeholder/);
-  for (const bare of ['sound', 'ok', 'none', 'n/a', 'passed', 'yes', 'it is fine']) assert.match(one(set(ok, 'check-tasks', bare)), /step check-tasks: .* too short/, bare);
-  assert.deepEqual(problems(set(ok, 'check-tasks', 'see finding 2')), []);
-  assert.match(one(set(ok, 'review-risks', 'read every risk and found them true')), /step review-risks: .*"left out:"/);
-  assert.match(one(set(ok, 'review-risks', 'read the risks; left out:')), /step review-risks/);
-  assert.match(one(set(ok, 'challenge-research', 'the reports cover each question asked')), /step challenge-research: begin with "enough" or "not enough"/);
-  assert.match(one(set(ok, 'challenge-research', 'not enough, the second question is open')), /step challenge-research: "not enough" needs a finding line/);
-  const open = answeredAll(review('plan-review', 'challenge', {findings: '- [open] the second question must be answered first'}));
-  assert.deepEqual(problems(set(open, 'challenge-research', 'not enough, see finding 1 above')), []);
-  assert.match(one(set(ok, 'challenge-alternatives', 'read the code and found nothing simpler')), /step challenge-alternatives: .*"not listed:"/);
+  assert.match(one(ok.replace(/^- review-meaning · .*\n/m, '')), /Answers, step review-meaning: missing/);
+  assert.match(one(set(ok, 'check-tasks', '')), /Answers, step check-tasks: still the template's text/);
+  for (const bare of ['sound', 'ok', 'none', 'yes', 'it is fine']) assert.deepEqual(problems(set(ok, 'check-tasks', bare)), [], bare);
+  assert.deepEqual(problems(set(ok, 'review-risks', 'read every risk and found them true')), []);
+  assert.deepEqual(problems(set(ok, 'challenge-research', 'the reports cover each question asked')), []);
+  assert.deepEqual(problems(set(ok, 'challenge-alternatives', 'read the code and found nothing simpler')), []);
 });
 
 test('the short re-check form is not asked for Answers', () => {

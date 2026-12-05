@@ -6,13 +6,13 @@ import {mkdtempSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {add, set, list, show, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today} from '../../govkit/bin/lib/inputs.mjs';
-import {seed, PURPOSE, approveIntent, read} from './fixtures.mjs';
+import {seed, PURPOSE, approveIntent, read, route} from './fixtures.mjs';
 import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');

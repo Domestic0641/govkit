@@ -6,10 +6,10 @@ import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
-import {start, route, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {deliverCheck, deliverCheckCommand, needsFresh, changedAgain, commandsOf} from '../../govkit/bin/lib/deliver.mjs';
 import {validateEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo, ctx, refused, fill, read, seed, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, fill, read, seed, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};

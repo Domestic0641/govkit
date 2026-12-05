@@ -16,42 +16,43 @@ checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 
 ## Approved
-Each purpose and each item approved, by name or id, new or changed. The text
-approved is the text of those files at this commit; it is not repeated here.
+> Each purpose and each item approved, by name or id, new or changed. The text
+> approved is the text of those files at this commit; it is not repeated here.
 
 ## Shown to the owner
-Written by the command from the items and purposes and the "What comes
-next" section: each item as a block, a new capability explained once, and
-"If you say yes" last. Leave it as the template gives it; whatever is
-written here is replaced. The owner is shown this text, and the check
-fingerprints its inputs.
+> (written by the command)
+> Written by the command from the items and purposes and the "What comes
+> next" section: each item as a block, a new capability explained once, and
+> "If you say yes" last. Leave it as the template gives it; whatever is
+> written here is replaced. The owner is shown this text, and the check
+> fingerprints its inputs.
 
 ## How it was worked out
-The request in the owner's words, and the points the conversation settled:
-what was proposed and changed, and what the owner ruled out.
+> The request in the owner's words, and the points the conversation settled:
+> what was proposed and changed, and what the owner ruled out.
 
 ## Research relied on
-Each research entry the intent rests on, by number, with the one thing in
-it that shaped the intent or ruled something out. Or "none needed", with
-the reason.
+> Each research entry the intent rests on, by number, with the one thing in
+> it that shaped the intent or ruled something out. Or "none needed", with
+> the reason.
 
 ## Capabilities and overlaps
-Why each requirement belongs to the capability it is in. Each overlap with
-another item or an open plan: taken in, kept apart (name the boundary), or
-sent on as a follow-up. Or "none found".
+> Why each requirement belongs to the capability it is in. Each overlap with
+> another item or an open plan: taken in, kept apart (name the boundary), or
+> sent on as a follow-up. Or "none found".
 
 ## Why these items
-Why each item is needed, and why no two can be one.
+> Why each item is needed, and why no two can be one.
 
 ## What comes next
-The recommendation, which is printed last in the text the owner is shown:
-the item or items to work on next, and why. Also what each item depends
-on, or that nothing depends on anything, and what the owner said matters
-most.
+> The recommendation, which is printed last in the text the owner is shown:
+> the item or items to work on next, and why. Also what each item depends
+> on, or that nothing depends on anything, and what the owner said matters
+> most.
 
 ## Follow-ups read
-Each open follow-up read: taken up (by which item), left or not applicable.
-Or "none open".
+> Each open follow-up read: taken up (by which item), left or not applicable.
+> Or "none open".
 ```
 
 ## Entry kind: review
@@ -62,17 +63,17 @@ reviewer: <independent> · <model>
 concerns: <the capabilities and items reviewed>
 
 ## What was reviewed
-The purposes and items, the research they cite and the approval entry.
+> The purposes and items, the research they cite and the approval entry.
 
 ## Research sufficient
-Is there enough research and evidence to support this intent?
+> Is there enough research and evidence to support this intent?
 
 ## Sound and minimal
-Does it serve the owner's request? Could fewer items deliver it? Is each
-requirement in the right capability, and are its scenarios complete?
+> Does it serve the owner's request? Could fewer items deliver it? Is each
+> requirement in the right capability, and are its scenarios complete?
 
 ## Findings
-Lines in the form the findings rule gives, or "none".
+> Lines in the form the findings rule gives, or "none".
 ```
 
 ## Entry kind: withdrawn
@@ -84,7 +85,8 @@ plan and whether its branch was removed>
 concerns: <the items the plan was for>
 
 ## What was withdrawn
-The plan and its items. With nothing committed on the change's branch, the
-command removes the branch, its worktree, its drafts and its workspaces; a
-branch that holds commits is kept. Written by the command.
+> (written by the command)
+> The plan and its items. With nothing committed on the change's branch, the
+> command removes the branch, its worktree, its drafts and its workspaces; a
+> branch that holds commits is kept. Written by the command.
 ```

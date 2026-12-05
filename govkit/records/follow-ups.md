@@ -13,21 +13,22 @@ foot, under `## Record`.
 # <the follow-up in one line>
 
 ## Why it matters
-How this bears on the target's purpose or requirements, a wanted item or a
-plan.
+<How this bears on the target's purpose or requirements, a wanted item or a
+plan.>
 
 ## What was seen
-What happened, with links to the commit, file or entry that shows it. No
-copies.
+<What happened, with links to the commit, file or entry that shows it. No
+copies.>
 
 ## Owner's words
-What the owner said about it, quoted. Or "none yet".
+<What the owner said about it, quoted. Or "none yet".>
 
 ## Possible approach
-A likely cause or a possible fix, as advice to whoever takes it up. Or
-"none".
+<A likely cause or a possible fix, as advice to whoever takes it up. Or
+"none".>
 
 ## Not checked
+<What was not looked at, or "nothing".>
 
 ## Record
 - <header, as `header.md`; `summary` is the follow-up in one line>

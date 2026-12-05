@@ -14,18 +14,18 @@ concerns: <the capabilities, items or plan the answer serves>
 status: <open | answered by report <n> | deferred until <condition>>
 
 ## Question
-The question, and the decision it serves: what will be decided differently
-depending on the answer.
+> The question, and the decision it serves: what will be decided differently
+> depending on the answer.
 
 ## Where to look
-The repository first. External sources only when the research rule's
-conditions hold; name which one does.
+> The repository first. External sources only when the research rule's
+> conditions hold; name which one does.
 
 ## Budget and stop
-How much effort the answer is worth, and when to stop.
+> How much effort the answer is worth, and when to stop.
 
 ## Handed to
-Answered here, or handed to a worker: which, and why.
+> Answered here, or handed to a worker: which, and why.
 ```
 
 ## Entry kind: report
@@ -37,29 +37,29 @@ answers: <question entry numbers> (written by the command for a handed report)
 outcome: <answered | stopped at the budget | blocked>
 
 ## Answer
-The answer to each question. What was observed and what was inferred, kept
-apart. Confidence and limits.
+> The answer to each question. What was observed and what was inferred, kept
+> apart. Confidence and limits.
 
 ## Repository surfaces
-Every related surface found: code, tests, configuration, documents,
-records, other capabilities, open plans. For each: the path from the
-repository's top folder in backticks, what it
-shows, how it relates to the question, and one mark: `exists`, `exists but
-not used`, or `missing`. "None found" is an answer, with where was searched.
+> Every related surface found: code, tests, configuration, documents,
+> records, other capabilities, open plans. For each: the path from the
+> repository's top folder in backticks, what it
+> shows, how it relates to the question, and one mark: `exists`, `exists but
+> not used`, or `missing`. "None found" is an answer, with where was searched.
 
 ## External sources
-Each source with its locator, its date or version, and what it showed. Or
-"none needed".
+> Each source with its locator, its date or version, and what it showed. Or
+> "none needed".
 
 ## What this changes
-What the answer rules in or out for the purpose, the wanted items or the
-meaning.
+> What the answer rules in or out for the purpose, the wanted items or the
+> meaning.
 
 ## Not checked
-What was left unread or untested, and why.
+> What was left unread or untested, and why.
 
 ## Supersedes
-An earlier report this one overturns, and the finding overturned. Or "none".
+> An earlier report this one overturns, and the finding overturned. Or "none".
 ```
 
 ## Entry kind: note
@@ -73,12 +73,12 @@ that needs a worker is a question and a report.
 concerns: <the capabilities, items or plan the answer serves>
 
 ## Question
-The question, and the decision it serves. One or two lines.
+> The question, and the decision it serves. One or two lines.
 
 ## What was read
-The code, tests and records read: each path from the repository's top folder
-in backticks. One or two lines.
+> The code, tests and records read: each path from the repository's top folder
+> in backticks. One or two lines.
 
 ## Answer
-What the repository shows, and how sure that is. One or two lines.
+> What the repository shows, and how sure that is. One or two lines.
 ```

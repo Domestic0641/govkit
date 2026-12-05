@@ -627,11 +627,12 @@ test('checkItem: Contributes to and You will see are required, one bullet for ea
   const bare = ITEM_A.replace(/## Contributes to[\s\S]*?## What changes/, '## What changes');
   has(checkItem(parseItem(bare), itemCtx()), /"## Contributes to" is missing/);
 });
-test('checkItem: Why over two sentences or 60 words is refused with the count; a long title is a note', () => {
-  const run = why => checkItem(parseItem(mutate(ITEM_A, 'Notes are lost between runs\nand cannot be searched.', why)), itemCtx());
-  assert.deepEqual(run('Notes are lost. They cannot be searched.'), []);
-  assert.ok(run('One. Two. Three.').some(x => /Why has 3 sentences and 3 words/.test(x)));
-  assert.ok(run(Array(61).fill('word').join(' ') + '.').some(x => /1 sentences and 61 words/.test(x)));
+test('a Why over two sentences or 60 words is a note, not a refusal; a long title is a note', () => {
+  const run = why => parseItem(mutate(ITEM_A, 'Notes are lost between runs\nand cannot be searched.', why));
+  assert.deepEqual(checkItem(run('One. Two. Three.'), itemCtx()), []);
+  assert.deepEqual(itemNotes(run('Notes are lost. They cannot be searched.'), 'item-a'), []);
+  assert.ok(itemNotes(run('One. Two. Three.'), 'item-a').some(x => /the Why has 3 sentences and 3 words/.test(x)));
+  assert.ok(itemNotes(run(Array(61).fill('word').join(' ') + '.'), 'item-a').some(x => /1 sentences and 61 words/.test(x)));
   const long = mutate(ITEM_A, '# Notes are kept and searched', '# ' + Array(13).fill('word').join(' '));
   assert.deepEqual(checkItem(parseItem(long), itemCtx()), []);
   assert.deepEqual(itemNotes(parseItem(long), 'item-a'), ['item "item-a": the title has 13 words; a plain outcome fits in 12 or fewer']);

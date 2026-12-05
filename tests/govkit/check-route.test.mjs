@@ -3,12 +3,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
-import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose, openChange} from './fixtures.mjs';
+import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
@@ -19,7 +19,7 @@ function walk(dir, out = {}) {
   for (const f of readdirSync(dir).sort()) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p, out);
-    else if (f === '.start.json') { const j = JSON.parse(readFileSync(p, 'utf8')); delete j.check; out[p] = JSON.stringify(j); }
+    else if (f === '.start.json') { const j = JSON.parse(readFileSync(p, 'utf8')); delete j.check; delete j.receipts; out[p] = JSON.stringify(j); }
     else out[p] = readFileSync(p, 'utf8');
   }
   return out;
@@ -40,7 +40,7 @@ test('intent approved --check: refuses as the route would, passes without --owne
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'nowhere'}));
   fill(join(dir, 'governance-ledger.approval.md'));
   const [a, b] = both(ctx(repo), args);
-  assert.ok(a && a === b && a.startsWith('items-invalid (retry-safe)'), `${a} / ${b}`);
+  assert.ok(a && a === b && a.startsWith('record-incomplete (retry-safe)'), `${a} / ${b}`);
   writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'tags', add: 'Notes have tags'}));
   const before = snap(repo, repo);
   const out = route(ctx(repo), {...args, check: true}).output;
@@ -264,7 +264,7 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   fill(approval); fill(join(d, 'governance-ledger.approval.md'));
   // the agent writes nothing of it; the command's sections hold the template's guidance and `approved` is wrong
   const shown = planShown(parsePlan(PLAN()));
-  const guided = read(approval).replace(/approved: .*/, 'approved: revised meaning').replace('## Approved\nFilled in.', '## Approved\nThe Meaning part of the plan at this commit, for the items it names. The\ntext is not repeated here. The command fills it.').replace('## What changed\nFilled in.', '## What changed\n').replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n');
+  const guided = read(approval).replace(/approved: .*/, 'approved: revised meaning').replace('## Approved\nFilled in.', '## Approved\n> (written by the command)\n> The Meaning part of the plan at this commit, for the items it names. The\n> text is not repeated here. The command fills it.').replace('## What changed\nFilled in.', '## What changed\n').replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n');
   writeFileSync(approval, guided);
   const out = route(ctx(wt), {...args, check: true}).output;
   assert.ok(out.includes(`\nPut this to the owner:\n\n`) && out.includes(shown), out);

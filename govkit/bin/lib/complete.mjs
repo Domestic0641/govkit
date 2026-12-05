@@ -8,7 +8,6 @@ import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join, sep} from 'node:path';
 import {git, readAt, branchTip} from './git-store.mjs';
-import {readRecord} from './store.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, applyRequirements} from './plan.mjs';
@@ -84,17 +83,15 @@ const confirmRows = (items, plan) => scenariosOf(Object.fromEntries(Object.entri
 // The check's lines: the rows by who confirms them, and how the completion entry's Scenarios should read.
 const confirmLines = rows => {
   const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${r.text}`), L = [];
-  if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line says what the owner observed, in their words, or "accepted without observing: <their words>"):', ...list(by('owner')));
+  if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line holds "observed: <what the owner observed, in their words>" or "observed: accepted without observing: <their words>"):', ...list(by('owner')));
   if (by('proof').length) L.push('Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):', ...list(by('proof')));
   if (rows.some(r => !['owner', 'proof'].includes(r.by))) L.push('Rows the plan does not mark:', ...list(rows.filter(r => !['owner', 'proof'].includes(r.by))));
   return L.length ? L : ['no scenarios'];
 };
-// The `owner` rows whose line in a completion entry's Scenarios section reads "agent reported", and how many `owner` rows there are.
-export function unobserved(rows, entryBody) {
-  const section = /^## Scenarios\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(entryBody ?? '')?.[1] ?? '', norm = s => String(s).replace(/\s+/g, ' ').trim().toLowerCase();
-  const lines = section.split('\n').filter(l => /^- /.test(l)).map(l => norm(l.slice(2)));
-  const owner = rows.filter(r => r.by === 'owner');
-  return {owner: owner.length, agent: owner.filter(r => lines.some(l => (l.startsWith(`${norm(r.key)}:`) || l.startsWith(`${norm(r.also)}:`)) && /agent reported/.test(l)))};
+// The plan's scenario rows with who confirms each ({key, also, by, text}), for the plan at HEAD.
+export function scenarioRows(ctx, t) {
+  const {repo} = ctx, plan = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
+  return confirmRows(planItems(repo, plan.items, defaultOrHead(repo)).items, plan);
 }
 
 // ---- what start completion shows (docs/completion.md)
@@ -196,9 +193,6 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   const merged = !!trailersWhere(repo, defRef, '^Govkit-Action: completion$', x => x.action === 'completion' && x.route === 'accepted' && x.target === t.label);
   const got = planItems(repo, plan.items, defRef);
   if (!merged) {
-    const rows = confirmRows(got.items, plan), done = mine.find(x => x.d.entry === 'completion'), seen = done ? unobserved(rows, parseLedger(done.raw).entries[0].body) : {owner: 0, agent: []};
-    if (seen.owner && seen.agent.length === seen.owner)
-      throw refuse('owner-rows-unobserved', 'retry-safe', `every scenario the plan marks "owner" reads "agent reported" in the completion entry's Scenarios section; the owner is to look at them. Write what the owner observed (their words), or "accepted without observing: <their words>", for each: ${seen.agent.map(r => r.key).join('; ')}.`, 'Nothing was changed.');
     const reviewed = reviewedPlan(repo, t), moved = reviewed ? itemsMoved(repo, reviewed, plan.items, got.blobs) : 'no review of this plan has passed on its branch';
     const dropped = reviewed ? itemsDropped(repo, reviewed, plan.items, got.blobs) : [];
     if (dropped.length) throw droppedRefusal(dropped, 'Take the route blocked: planning settles it with the owner.', 'Nothing was changed.');

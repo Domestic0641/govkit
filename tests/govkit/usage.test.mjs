@@ -7,9 +7,9 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {usageLine, parseUsage, costOf, costLine, usageOfTarget, loadPrices} from '../../govkit/bin/lib/usage.mjs';
-import {start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {start, open} from '../../govkit/bin/lib/action.mjs';
 import {hand, handWait} from '../../govkit/bin/lib/hand.mjs';
-import {intentDir, fill, seed, itemBody, writeItem, checked, answered} from './fixtures.mjs';
+import {intentDir, fill, seed, itemBody, writeItem, checked, answered, route} from './fixtures.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {SEP, newEntry} from '../../govkit/bin/lib/records.mjs';
 

@@ -6,14 +6,15 @@ import {mkdtempSync, rmSync, writeFileSync, existsSync, realpathSync, mkdirSync}
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {start, route, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
+import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
+import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody, route} from './fixtures.mjs';
 import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
 
 const made = [];
@@ -98,7 +99,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   const plan = planFor('p1', ['alpha', 'beta'], [['alpha', 'Notes survive a restart'], ['beta', 'Notes have tags'], ['beta', 'Tags are listed']]);
   const wt = toCompletion(repo, {items: ['alpha', 'beta'], plan});
   const shown = readyCompletion(wt);
-  assert.match(shown, /\n- `plan-ledger` › completion — `record-answer` · draft: [^\n]*plan-ledger\.completion\.md\n- `capability` › requirements — `apply-delivered` · when: on accepted\n\n/);
+  assert.match(shown, /\n- `plan-ledger` › completion — `record-answer` · draft: [^\n]*plan-ledger\.completion\.md[^\n]*\n- `capability` › requirements — `apply-delivered` · when: on accepted\n\n/);
   assert.ok(shown.includes('`govkit rule findings`') && shown.includes('## Scenarios') && !shown.includes('## Template'));
   assert.match(shown, /## Requirement changes\n\n### notes\n\n- added R3 · Notes have tags\n- changed R1 · Notes survive a restart\n- removed R2 · Notes can be listed\n\n### tags\n\n- added R1 · Tags are listed\n\nItems delivered by a yes: alpha, beta\n/);
   assert.match(shown, /## Scenarios\n\n- alpha · Notes survive a restart · 1 \(It is tried again\): WHEN notes survive a restart is tried again; THEN it still works\n {2}- What the owner will see: a test shows it\n {2}- Confirmed by: proof\n- beta · Notes have tags · 1 \(It is tried\): /);
@@ -200,7 +201,7 @@ test('an item no longer wanted (dropped on the records branch) is refused; nothi
   assert.deepEqual(state(repo, wt), s);
 }));
 
-test('a plan row confirmed by the owner: the entry may not read "agent reported" for every owner row; written as observed, it is taken', () => inRepo(repo => {
+test('a plan row confirmed by the owner needs an `observed:` field: a row without it is incomplete, not judged by its words; with it, the entry is taken', () => inRepo(repo => {
   const wt = reviewed(repo, {plan: planFor('p1', ['alpha'], [['alpha', 'Notes can be searched']]).replace('| proof |', '| owner |')}), draftFile = join(draftsIn(wt), 'plan-ledger.completion.md');
   const out = readyCompletion(wt);
   assert.match(out, /\n {2}- Confirmed by: owner\n/);
@@ -208,8 +209,10 @@ test('a plan row confirmed by the owner: the entry may not read "agent reported"
   const was = read(draftFile), sc = (line) => was.replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, `## Scenarios\n- alpha · Notes can be searched · 1 (A word finds a note): ${line}\n`);
   assert.ok(sc('x') !== was, 'the draft has a Scenarios section');
   writeFileSync(draftFile, sc('agent reported'));
-  refused('owner-rows-unobserved', () => finish(wt), 'retry-safe');
-  writeFileSync(draftFile, sc('the owner saw the note come back after a restart'));
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /incomplete/);
+  refused('record-incomplete', () => finish(wt), 'retry-safe');
+  writeFileSync(draftFile, sc('observed: the owner saw the note come back after a restart'));
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
   assert.match(finish(wt).output, /^merged: /);
 }));
 

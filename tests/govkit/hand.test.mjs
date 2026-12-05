@@ -6,14 +6,14 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, answered} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, answered, route} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];

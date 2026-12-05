@@ -27,6 +27,17 @@ stage, and the Meaning drafted in the drafts folder): its calls run in the
 primary checkout. After it, they run in the change's worktree.
 The command's name (`kit` here) is provisional.
 
+## One mechanism for every record
+
+A record is made, answered and received the same way, whatever its kind.
+
+- `govkit record new <name> <kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>,…]` makes the draft and prints it: the header fields the writer fills, the fields the command fills (marked, never asked), each section with its instruction, and the submit command. The kinds are `item`, `purpose`, `plan`, `approval`, `plan-review`, `recheck`, `evidence`, `delivery-review`, `completion`, `intent-approval`, `intent-review`, `question`, `report` and `note`. A follow-up is one command, `follow-up add`. `govkit draft` is the same call under its old name, and `start <action>` makes its drafts through the same code and names them and their submit commands.
+- `govkit record show <name> <kind>` prints the draft with the instructions of the sections not yet answered.
+- `govkit record submit <name> <kind> [--section "<heading>"] [--file <path>|-]` takes the answer, strips the instructions of the answered sections, checks the structure only and prints a receipt: `received: <kind> for <name>`, a line for each section (`ok`, `missing`, `still the template's text`) or structural problem, and `complete` or `incomplete: <n> sections`. The receipt (kind, time, hash of the text) is kept in the start record.
+- The words of an answer are never judged: no word counts, no required phrases. Where the kit wants something said, the section's instruction says so.
+- A route refuses with `record-incomplete` (retry-safe) when a record it commits was not submitted, was changed since its receipt, or is incomplete. `route … --check` reports the same. The guards on the owner's words, the fingerprints of what the owner was shown, open findings and independence are kept.
+- A review record has the same form when handed: the worker's packet holds it with its instructions, and `hand wait` takes the submitted result and gives it its receipt.
+
 ## What is next: read from the route commits
 
 Every route commit carries three trailers: the action, the route and the
@@ -77,7 +88,7 @@ Each thing is printed once, and only when it is needed.
    settles findings and the steps from developing the meaning on; the
    routes and records shown are those of the printed steps); one line per
    record (the entry, when it is written, and the path of its draft file or
-   the `govkit draft …` command that makes it: the draft file holds the
+   the `govkit record new …` command that makes it: the draft file holds the
    template, so no template is printed); the notes; one line per rule the
    printed steps cite (its name, its first sentence, `govkit rule <name>`);
    one line per standard the plan calls for (`govkit standard <name>`).

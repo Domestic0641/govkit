@@ -17,6 +17,7 @@ import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
 import {shownPath} from './target.mjs';
+import {receive, kindOfFile, submitLine} from './record-cmd.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -415,10 +416,13 @@ export function handWait(ctx, {id, timeout = 540}) {
     return {output: `${id}: failed: ${moved}\n`, state: 'failed'};
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
-  let written;
+  let written, receipt = null;
+  // The result is a submitted record: it gets its receipt as `govkit record submit` gives one.
+  const takeIn = body => { const k = kindOfFile(draftFile); receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: body, kind: k.kind}); return receipt.text; };
   if (REVIEWS.includes(h.unit)) {
     written = setHeader(entries[0].raw, 'reviewer', `independent · ${h.model}`).replace(/\n*$/, '\n');
     writeFileSync(draftPath, written);
+    written = takeIn(written);
     const independent = {unit: h.unit, hand: id, head: h.head, sha1: sha1(written)};
     updateStart(dir, cur => ({...(cur ?? started), independent}));
   } else {
@@ -432,10 +436,12 @@ export function handWait(ctx, {id, timeout = 540}) {
     // Taken before (a wait cut short after the draft was written): not appended again.
     if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
+    written = takeIn(written);
   }
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
+    ...(receipt ? [`receipt: ${receipt.complete ? 'complete' : `incomplete: ${receipt.count} section${receipt.count === 1 ? '' : 's'}; run ${submitLine(h.plan, draftFile)}`}`] : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
 
