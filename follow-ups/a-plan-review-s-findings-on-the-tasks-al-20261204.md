@@ -10,8 +10,8 @@ base: b80a089d0
 summary: A plan review's findings on the tasks alone cannot go back to review without a new owner approval: the only route is plan written, an owner route that requires a plan-ledger approval entry.
 for: owner-approvals
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 The findings rule says the planner corrects tasks and has them reviewed again; the kit turns that into an extra owner stop, or invites recording an approval the owner did not give.
