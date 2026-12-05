@@ -28,5 +28,5 @@ none
 - summary: After govkit open, the planning inputs show a drafted item as 'not on the records branch' with no scenarios, though open wrote its scenario rows into the plan.
 - for: owner-approvals
 - seen-in: intent-ask-from-items
-- status: offered
-- note:
+- status: open
+- note: open: Yes

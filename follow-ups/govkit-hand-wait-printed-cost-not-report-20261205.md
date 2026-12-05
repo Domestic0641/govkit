@@ -28,5 +28,5 @@ none
 - summary: govkit hand --wait printed 'cost: not reported by the launcher' for a task worker.
 - for: new capability
 - seen-in: intent-ask-from-items
-- status: offered
-- note:
+- status: open
+- note: open: Yes
