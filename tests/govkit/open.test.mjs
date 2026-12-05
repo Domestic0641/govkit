@@ -11,7 +11,7 @@ import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
-import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route} from './fixtures.mjs';
+import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft} from './fixtures.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
@@ -57,6 +57,7 @@ const install = (wt, body) => {
 test('open one wanted item: the branch, the worktree, the plan with its Items line, the drafts moved, the items recorded', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
   const dir = begin(repo);
+  for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   edit(join(dir, 'research.question.md'), 'summary:', 'summary: touched');
   const r = doOpen(repo), wt = wtOf(repo);
   assert.equal(r.worktree, wt);
@@ -174,7 +175,7 @@ test('before the owner\'s yes only the drafts folder holds the plan: no branch, 
   // a plan whose Meaning is whole: checked in scratch (the tasks come after the yes)
   const meaningOnly = PLAN('p1').slice(0, PLAN('p1').indexOf('## Tasks')) + p.slice(p.indexOf('## Tasks'));
   writeFileSync(join(dir, 'plan.md'), meaningOnly);
-  assert.throws(() => route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*on their yes open the change \(govkit open p1 --items alpha --approved "<their words>"\), write the tasks in the worktree/s.test(e.message));
+  assert.match(route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, /^check passed for the Meaning: meaning checked; tasks not yet written: .*on their yes open the change \(govkit open p1 --items alpha --approved "<their words>"\), write the tasks in the worktree/s);
   writeFileSync(join(dir, 'plan.md'), PLAN('p1'));
   const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
   assert.match(out, /^check passed: planning for plan p1: plan written can be taken\.\n/);
@@ -228,7 +229,7 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
   assert.match(again, /- Stage: meaning, drafted and not approved \(no change is open yet; only the drafts folder exists\)/);
   assert.match(again, /Open stage: steps .*develop-meaning/s);
   assert.match(again, /## The plan as it stands\n\nPath: .*plan-p1\/plan\.md/);
-  assert.ok(again.includes('- plan.md') && again.includes('- plan-ledger.approval.md'));
+  assert.ok(again.includes('record: intent-approval for p1') && again.includes('record: approval for p1'), 'the drafts of the action are printed');
   assert.ok(existsSync(join(dir, 'plan.md')), 'a restart keeps the plan draft');
   assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).items, ['alpha']);
   const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'no, not this'}).output;

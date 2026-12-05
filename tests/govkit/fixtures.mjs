@@ -9,7 +9,7 @@ import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {scenarioRows} from '../../govkit/bin/lib/complete.mjs';
-import {recordSubmit, kindOfFile} from '../../govkit/bin/lib/record-cmd.mjs';
+import {recordNew, recordSubmit, kindOfFile} from '../../govkit/bin/lib/record-cmd.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 
 export const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = join(kitRoot, 'bin', 'govkit.mjs');
@@ -29,6 +29,8 @@ export function inRepo(fn, prefix = 'kit-test-') {
 export const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, env, kitRoot});
 export const refused = (code, fn, cls) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (${cls ?? ''}`) && e.exit === 1, `expected ${code}${cls ? ` (${cls})` : ''}`);
 export const intentDir = (repo, name = 'p1') => join(repo, '.govkit', 'drafts', `plan-${name}`);
+// A research draft (`govkit record new <name> question|report|note`): the start makes none, it waits on the planner's choice. Returns its path.
+export const researchDraft = (repo, kind = 'question', name = 'p1') => { recordNew(ctx(repo), {name, kind}); return join(intentDir(repo, name), `research.${kind}.md`); };
 export const read = f => readFileSync(f, 'utf8');
 // Submits a draft file as an agent would (`govkit record submit`); a file that is not a draft is left alone. Returns the receipt, or null.
 export function submitDraft(file) {
@@ -52,8 +54,8 @@ export function fill(file, {extra = {}, open = false} = {}) {
   for (const line of read(file).split('\n')) {
     if (header) {
       if (line === '') header = false;
-      const m = /^([a-z-]+):$/.exec(line);
-      out.push(m && (m[1] !== 'authority' || extra.authority) ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
+      const m = /^([a-z-]+):(.*)$/.exec(line), open = m && (m[2] === '' || /<[^<>]+>/.test(m[2]) || (extra[m[1]] !== undefined && m[1] !== 'authority'));   // empty, a placeholder, or given
+      out.push(open && (m[1] !== 'authority' || extra.authority) ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
     } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); if (open && first) out.push('- [open] a finding'); first = false; }
     else if (line === '' || line.startsWith('<')) { /* guidance dropped */ }
   }

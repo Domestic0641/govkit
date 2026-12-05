@@ -14,7 +14,7 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
+import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, body, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 
@@ -40,7 +40,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
   seed(repo, {items: {alpha: {}}});
   const r = plan(repo, {request: 'I want search'}), dir = intentDir(repo);
   assert.equal(r.dir, dir);
-  assert.deepEqual(r.drafts.map(p => p.slice(dir.length + 1)).sort(), ['governance-ledger.approval.md', 'research.note.md', 'research.question.md', 'research.report.md']);
+  assert.deepEqual(r.drafts.map(p => p.slice(dir.length + 1)).sort(), ['governance-ledger.approval.md']);
   const s = JSON.parse(read(join(dir, '.start.json')));
   assert.equal(s.target, 'plan p1'); assert.equal(s.stage, 'intent'); assert.equal(s.action, 'planning');
   assert.match(read(join(repo, '.git', 'info', 'exclude')), /^\.govkit\/$/m);
@@ -54,10 +54,12 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
   assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\n/);
-  assert.ok(!o.includes('The drafts folder:') && o.includes('# Drafts\n\nIn .govkit/drafts/plan-p1:\n\n- research.question.md\n'), 'the drafts folder is printed once, short, with the files under it');
+  assert.ok(!o.includes('The drafts folder:') && o.includes('The drafts are in .govkit/drafts/plan-p1.\n\n# Drafts\n\nrecord: intent-approval for p1\n') && !/^\d+\. /m.test(o.slice(o.indexOf('# Drafts'))), 'the drafts folder is printed once, short, then each draft with its sections');
+  assert.ok(!o.includes('research.question.md') && o.includes('- research question: govkit record new p1 question'), 'a research question waits on the planner: its line is named, no draft is made');
+  assert.ok(o.includes('The command made no draft') === false && o.includes('Answer them, then submit them all: govkit record submit p1'), 'it ends with the one submit command');
   assert.ok(!/## Project rules for this action/.test(o), 'no rules block without govkit.yaml');
   assert.ok(!/## The plan as it stands/.test(o), 'no re-entry blocks at the intent stage');
-  assert.match(o, /Before you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
+  assert.match(o, /Before you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p1 "intent approved" --check\n$/);
 }));
 
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
@@ -68,9 +70,9 @@ test('start planning at the intent stage prints the steps up to write-intent and
   for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
   for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
   assert.ok(o.includes('- **intent approved** → intent recorded') && o.includes('- **withdrawn**') && !o.includes('- **plan written**'));
-  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]* · draft: [^\n]*research\.question\.md[^\n]*\n/);
+  assert.match(o, /- `research` › question — `plan-research` · when: [^\n]*\n/);
   assert.match(o, /- `items` › item — [^\n]* · draft: govkit record new p1 item --id <id>\n/);
-  assert.ok(o.includes('The draft file holds the template: its fields are the judgments to make.'));
+  assert.ok(o.includes('Each draft is printed with its fields and sections under Drafts below'));
   assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
   assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
   assert.ok(!o.includes('Two rounds, then the owner'), 'a rule is printed by its command, not on the card');
@@ -82,8 +84,8 @@ test('start twice in one session with nothing committed between: the second prin
   assert.ok(card(plan(repo).output));
   const again = plan(repo).output;
   assert.ok(!card(again) && !/^# Records$/m.test(again) && !/^# Routes$/m.test(again));
-  assert.ok(again.startsWith('This output is') && again.includes('# Start again: planning for plan p1') && again.includes('--full') && again.includes('Findings open or noted: none') && again.includes('# Drafts\n\nIn .govkit/drafts/plan-p1:\n\n- ') && again.includes('--check\n'));
-  assert.ok(!again.includes('## Capabilities'), 'the inputs are not printed again');
+  assert.ok(again.startsWith('This output is') && again.includes('# Start again: planning for plan p1') && again.includes('--full') && again.includes('Findings open or noted: none') && again.includes('# Drafts\n\nrecord: intent-approval for p1') && again.includes('--check\n'));
+  assert.ok(!again.includes('## Capabilities\n'), 'the inputs are not printed again');
   assert.match(again, /^This output is (\d+) lines\. Read it whole\.\n/);
   assert.equal(Number(/^This output is (\d+) lines/.exec(again)[1]), again.split('\n').length - 1);
   const fullOut = plan(repo, {full: true}).output;
@@ -124,7 +126,7 @@ test('rule and standard print one text whole every time and note it for the sess
 test('start: a restart keeps the drafts and the item drafts; --fresh replaces them', () => inRepo(repo => {
   seed(repo);
   plan(repo);
-  const dir = intentDir(repo), q = join(dir, 'research.question.md');
+  const dir = intentDir(repo), q = researchDraft(repo);
   edit(q, 'summary:', 'summary: kept');
   draftItem(repo, 'alpha');
   plan(repo);
@@ -132,7 +134,7 @@ test('start: a restart keeps the drafts and the item drafts; --fresh replaces th
   assert.ok(existsSync(join(dir, 'item.alpha.md')));
   assert.ok(JSON.parse(read(join(dir, '.start.json'))).drafts['item.alpha.md']);
   plan(repo, {fresh: true});
-  assert.match(read(q), /^summary:$/m);
+  assert.ok(!existsSync(q), 'a fresh start makes no research draft');
   assert.ok(!existsSync(join(dir, 'item.alpha.md')));
 }));
 
@@ -157,12 +159,12 @@ test('draft: a new item and a new purpose come from the templates; an existing o
   const dir = intentDir(repo);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
-  assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority:$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
+  assert.match(beta, /^# <[^\n]*>\n\n## Why\n[\s\S]*\n## Record\n- entry: \?\n- kind: item\n- record: items\n- action: planning\n- route: pending\n[\s\S]*^- authority: \(written by the command\)$\n^- base: [0-9a-f]+$\n^- summary:$\n^- status: wanted\n^- note:\n$/m);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}).output, /from the template: a new capability purpose\n$/);
   assert.match(read(join(dir, 'purpose.tags.md')), /^# tags\n\n## Purpose\n[\s\S]*- \*\*What it is:\*\* <one or two sentences>[\s\S]*\n## Record\n- entry: \?\n- kind: purpose\n/);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output, /from the record on records: items\/alpha\.md\n$/);
   const alpha = read(join(dir, 'item.alpha.md'));
-  assert.match(alpha, /^- route: pending$/m); assert.match(alpha, /^- authority:$/m); assert.match(alpha, new RegExp(`^- base: ${base}$`, 'm'));
+  assert.match(alpha, /^- route: pending$/m); assert.match(alpha, /^- authority: \(written by the command\)$/m); assert.match(alpha, new RegExp(`^- base: ${base}$`, 'm'));
   assert.equal(alpha.slice(0, alpha.indexOf('\n## Record')), itemRecord('alpha').slice(0, itemRecord('alpha').indexOf('\n## Record')), 'the text above the foot is the record\'s');
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'notes'});
   assert.equal(read(join(dir, 'purpose.notes.md')).split('\n## Record')[0], PURPOSE('notes').split('\n## Record')[0]);
@@ -191,7 +193,7 @@ test('intent approved: purposes, items, the approval and research in one records
   draftItem(repo, 'alpha');
   draftItem(repo, 'beta', itemBody({cap: 'tags', add: 'Notes have tags', deps: ['alpha']}));
   fill(join(dir, 'governance-ledger.approval.md'));
-  fill(join(dir, 'research.question.md'), {extra: {status: 'answered'}});
+  fill(researchDraft(repo), {extra: {status: 'answered'}});
   const before = records(repo).length;
   const out = take(repo, 'intent approved', {owner: 'yes, both, as shown'}).output;
   assert.equal(records(repo).length, before + 1, 'one commit');
@@ -210,6 +212,7 @@ test('intent approved: purposes, items, the approval and research in one records
   assert.match(itemShow(ctx(repo), {id: 'alpha'}).output, new RegExp(`^- base: ${base}$`, 'm'));
   assert.match(alpha, new RegExp(`^- date: ${new Date().toISOString().slice(0, 10)}$`, 'm'));
   assert.match(readRecord(repo, 'ledger.md'), /^entry: 1\nkind: approval\nrecord: governance-ledger\n[\s\S]*^authority: yes, both, as shown$/m);
+  assert.match(readRecord(repo, 'ledger.md'), /## Approved\n- purpose tags\n- item alpha\n- item beta\n/, 'the Approved list is written from the drafts');
   assert.match(readRecord(repo, 'research.md'), /^entry: 1\nkind: question\n[\s\S]*^authority: none needed$/m);
   assert.match(out, /^commit: [0-9a-f]+ on records: /);
   assert.match(out, /\n## What can be planned now\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n\nRun: govkit start planning <a name>\nThen: govkit draft <a name> plan --items <id>\n$/);
@@ -237,9 +240,9 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   edit(join(dir, 'item.alpha.md'), /^- status: wanted$/m, '- status: dropped');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\): item\.alpha\.md: its status is "dropped"/.test(e.message));
   edit(join(dir, 'item.alpha.md'), /^- status: dropped$/m, '- status: wanted');
-  edit(join(dir, 'item.alpha.md'), /^- authority:$/m, '- authority: me');
-  refused('authority-set', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
-  edit(join(dir, 'item.alpha.md'), /^- authority: me$/m, '- authority:');
+  edit(join(dir, 'item.alpha.md'), /^- authority: .*$/m, '- authority: me');   // the command writes authority: a filled one is no refusal, and the route overwrites it
+  assert.match(route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes', check: true}).output, /^check passed/);
+  edit(join(dir, 'item.alpha.md'), /^- authority: me$/m, '- authority: (written by the command)');
   const saved = read(appr); writeFileSync(appr, saved.replace(/^summary: .*$/m, 'summary:'));   // touched, but a key is empty
   refused('record-incomplete', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
   assert.equal(records(repo).length, 1, 'nothing was committed');
@@ -290,14 +293,14 @@ test('intent routes: plan written needs a plan draft; withdrawn, blocked and fin
   draftItem(repo, 'alpha');
   assert.throws(() => take(repo, 'blocked'), e => e instanceof Refusal && /^needs-owner-route \(retry-safe\): item\.alpha\.md records what the owner wants/.test(e.message));
   refused('needs-owner', () => take(repo, 'withdrawn'), 'owner-action');
-  fill(join(dir, 'research.question.md'), {extra: {status: 'open'}});
+  fill(researchDraft(repo), {extra: {status: 'open'}});
   const out = take(repo, 'withdrawn', {owner: 'stop this'}).output;
   assert.deepEqual(git(repo, 'show', '--name-only', '--format=', 'records').trim().split('\n'), ['research.md']);
   assert.match(out, /^commit: [0-9a-f]+ on records: research\.md\nnext: withdrawn for plan p1\n$/);
   assert.equal(readRecord(repo, 'items/alpha.md'), null);
   // findings: research with an open finding line, at the intent stage.
   plan(repo);
-  fill(join(dir, 'research.question.md'), {extra: {status: 'open'}, open: true});
+  fill(researchDraft(repo), {extra: {status: 'open'}, open: true});
   assert.match(take(repo, 'findings').output, /^commit: [0-9a-f]+ on records: research\.md\nnext: planning for plan p1\nRun: govkit start planning p1\n$/);
 }));
 

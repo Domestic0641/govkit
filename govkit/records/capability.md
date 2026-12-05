@@ -31,8 +31,8 @@ header at the foot, under `## Record`.
 - **Success:** <how the owner will know the capability is succeeding>
 
 ## Record
-- <header, as `header.md`; leave `authority` and `summary` empty: the command
-  writes the owner's words, and the "What it is" text>
+- <header, as `header.md`; leave `summary` empty; the command writes it
+  (the "What it is" text) and `authority` (from the route)>
 ```
 
 ## Entry kind: requirements

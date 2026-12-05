@@ -10,9 +10,9 @@ status in square brackets on a finding line.
 ## Entry kind: approval
 
 ```
-<header, as `header.md`; leave `authority` empty: the command
-writes the owner's words there from the route. For a first approval write
-nothing else: the command fills the entry from the plan>
+<header, as `header.md`; `authority` is written by the command from the
+route. For a first approval write nothing else: the command fills the entry
+from the plan>
 summary: <the first bullet of the Executive summary> (written by the command)
 approved: <meaning | revised meaning> (written by the command)
 re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">
@@ -48,13 +48,14 @@ recorded: <time the route recorded the entry> (written by the command)
 ```
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command>
-reviewer: <same context | independent> · <model>
+reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command
 level: <check | review | challenge>
 meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
 
 ## Read
 > What was read, in one or two lines: the commit, and the purposes, items,
-> research, Meaning and Tasks the review relied on. On a re-check after a
+> research, Meaning and Tasks the review relied on. The command wrote the
+> commit and the inputs it printed; add what else you read. On a re-check after a
 > correction, read the earlier review's findings in the plan ledger and
 > `git diff <the commit the earlier review saw>..HEAD`; review the changed
 > parts and what depends on them.
@@ -143,7 +144,7 @@ command. One entry for each task. Several entries in one draft are separated by 
 blank line on each side>
 task: <the task's number in the plan>
 outcome: <done | partly done | blocked>
-worker: <the hand that did the tasks, with its model; `here` when the planning session did them>
+worker: <the hand that did the tasks, with its model; the command wrote "this session": change it when a worker did them>
 
 ## Done
 > What was changed, and where. For a document, its file, its reader and the
@@ -177,7 +178,7 @@ worker: <the hand that did the tasks, with its model; `here` when the planning s
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command. The start prints every changed file with the task that names it,
 or "no task">
-reviewer: <same context | independent> · <model>
+reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command
 
 ## Proofs run
 > (written by the command)
@@ -236,29 +237,33 @@ reviewer: <same context | independent> · <model>
 ## Entry kind: completion
 
 ```
-<header, as `header.md`; leave `authority` empty: the command
-writes the owner's words there from the route>
-outcome: <accepted | not accepted>
+<header, as `header.md`; `authority` is written by the command from the
+route>
+summary: <accepted or not accepted, and the Executive summary's first bullet> (written by the command)
+outcome: <accepted | not accepted> (written by the command)
 
 ## Scenarios
 > The command wrote one line for each scenario of each requirement the items
 > add or change, with who confirms it. After `observed:` on an `owner` row,
 > write what the owner observed, in their words, or `accepted without
-> observing: <their words>`. On a `proof` row, add which test or check, after
-> `accepted on the proof`. The check lists the rows.
+> observing: <their words>`. A `proof` row already names the proof the plan
+> gives for it (`accepted on the proof: <the proof>`); change it if another
+> test or check showed it. The check lists the rows.
 > Any section may be answered "not applicable: <why>".
 
 ## Waived
-> Each requirement the owner waived, in their words. Or "none".
+> Each requirement the owner waived, in their words. The command wrote
+> "none"; replace it when there is one.
 
 ## Follow-ups raised
-> Each follow-up this change raised, with its target and its status. Or
-> "none".
+> Each follow-up this change raised, with its target and its status. The
+> command wrote "none"; replace it when there is one.
 
 ## Not accepted
 > The owner's reasons, one line each: `- [open] <the claim> · evidence:
 > <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`.
-> When accepted: "none".
+> The command wrote "none" for an acceptance; replace it with the reasons
+> when the owner does not accept.
 
 ## Integrated
 > (written by the command)

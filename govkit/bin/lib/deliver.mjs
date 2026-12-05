@@ -91,7 +91,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
 }
 
 // A draft delivery-review entry with the check written into its Proofs run and Mechanical check sections.
-export const fillDelivery = (raw, dc) => raw
+export const fillDelivery = (raw, dc) => !dc ? raw : raw
   .replace(/(^## Proofs run\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.proofs}\n`)
   .replace(/(^## Mechanical check\n)[\s\S]*?(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${dc.mech}\n`);
 

@@ -485,7 +485,7 @@ test('record new for a completion fills one Scenarios row for each scenario of t
   const wt = reviewed(repo);
   start(ctx(wt), {action: 'completion', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.completion.md'));
-  assert.match(text, /^- alpha · Notes can be searched · [^\n]*: confirmed by proof · accepted on the proof$/m);
+  assert.match(text, /^- alpha · Notes can be searched · [^\n]*: confirmed by proof · accepted on the proof: [^\n]+$/m);
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: ok\n/);
 }));
 

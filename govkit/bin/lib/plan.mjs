@@ -749,7 +749,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     named.add(key);
     if (!realized.has(s.requirement)) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
   }
-  const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD (put "new:" before it if the task makes it)`;
+  const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (\`new: ${p}\` if the task makes it)`;
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const s of t.steps) if (s.file && !s.isNew && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
@@ -757,8 +757,8 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
       for (const line of String(text ?? '').split('\n'))
         for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !has(p.path)) out.push(missing(who, label, p.path));
     }
-    if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task`);
-    else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD`);
+    if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
+    else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);
     const text = [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n'), cited = new Set();
     for (const m of text.matchAll(/(?<!records |research |governance )\bentry (\d+)/gi)) cited.add(Number(m[1]));
     for (const m of text.matchAll(/(?<!records |research |governance )\bentries (\d+(?:(?:,| and| to|-)\s*\d+)*)/gi)) for (const n of m[1].match(/\d+/g)) cited.add(Number(n));

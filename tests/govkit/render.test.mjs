@@ -18,7 +18,7 @@ test('the planning card holds its steps, the record lines, the rule lines, defau
   const card = renderCard(doc, 'planning', kit), planning = doc.actions.find(a => a.id === 'planning');
   assert.equal(planning.steps.length, 15);
   for (const s of planning.steps) assert.ok(card.includes('`' + s.label + '`'), s.label);
-  assert.ok(card.includes('- `items` › item — `shape-items`') && card.includes('The draft file holds the template: its fields are the judgments to make.'));
+  assert.ok(card.includes('- `items` › item — `shape-items`') && card.includes('Each draft is printed with its fields and sections under Drafts below'));
   assert.ok(!card.includes('## Template') && !card.includes('### Tests') && !card.includes('Two rounds, then the owner'));
   assert.ok(card.includes('- `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`'));
   assert.ok(card.includes('- **blocked** → planning') && card.includes('See: `blocked-route`'));

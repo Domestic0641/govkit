@@ -48,7 +48,7 @@ test('appendEntry numbers 1 then 2 and leaves earlier bytes alone', () => {
 test('a new entry reports what is unfilled; a filled one reports nothing', () => {
   const draft = parsed(newEntry(kit, 'research', 'question', {action: 'planning'}));
   const msgs = validateEntry(kit, draft);
-  for (const k of ['route', 'date', 'session', 'authority', 'base', 'summary']) assert.ok(msgs.some(m => m.includes(`"${k}"`)), k);
+  for (const k of ['route', 'date', 'session', 'base', 'summary']) assert.ok(msgs.some(m => m.includes(`"${k}"`)), k);
   assert.ok(!msgs.some(m => m.includes('"entry"')), 'a draft number is allowed');
   for (const h of entryDef(kit, 'research', 'question').sections) assert.ok(msgs.some(m => m.includes(h)), h);
   assert.deepEqual(validateEntry(kit, parsed(filled('research', 'question', {status: 'open', concerns: 'notes'}))), []);

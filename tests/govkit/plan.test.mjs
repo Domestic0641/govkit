@@ -717,8 +717,8 @@ test('checkPlanRefs: a requirement no task names, a path not at HEAD, an entry n
   assert.match(run({proof: 'run `tests/govkit/nope.test.mjs`'})[0], /^task 1: Proof names tests\/govkit\/nope\.test\.mjs, which is not in the repository at HEAD/);
   assert.deepEqual(run({proof: 'make `new: tests/x/y.mjs` as entry 2 says'}), []);
   assert.deepEqual(run({proof: 'as entry 7 and entry 9 say'}), ['task 1: cites entry 7, and the plan\'s ledger holds no such entry', 'task 1: cites entry 9, and the plan\'s ledger holds no such entry']);
-  assert.deepEqual(run({read: null}), ['task 1: Read is empty; name the code, tests and texts read to write the task']);
-  assert.deepEqual(run({read: '`gone.md`'}).map(m => m.replace(/^task 1: /, '')), ['Read names gone.md, which is not in the repository at HEAD (put "new:" before it if the task makes it)', 'Read names no file that exists at HEAD']);
+  assert.deepEqual(run({read: null}), ['task 1: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder']);
+  assert.deepEqual(run({read: '`gone.md`'}).map(m => m.replace(/^task 1: /, '')), ['Read names gone.md, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (`new: gone.md` if the task makes it)', 'Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as `dir/file.ext` (or `new: dir/file.ext` for a file the task makes)']);
   assert.equal(checkPlanRefs(parsePlan(REF_PLAN({realizes: 'x', proof: 'entry 8 `a/b.c`', read: null})), {items: REF_ITEMS, has: HAS, entries: []}).length, 4, 'all problems at once');
 });
 

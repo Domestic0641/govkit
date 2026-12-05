@@ -114,12 +114,11 @@ test('record submit with no kind submits every draft of the action, one receipt 
 test('a review is one record with a section per question of its level; a short re-check is its own kind', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt);
-  start(c, {action: 'plan-review', name: 'p1'});
-  const out = recordNew(c, {name: 'p1', kind: 'plan-review', level: 'check'}).output;
+  const out = start(c, {action: 'plan-review', name: 'p1'}).output;   // the start makes the plan-review draft and prints it with its instructions
   assert.match(out, /## Do the tasks carry the whole meaning and nothing more\?\ninstruction: Level check\./);
   assert.doesNotMatch(out, /Is the research enough/);
   assert.doesNotMatch(out, /## Answers/);
-  assert.match(out, /filled by the command \(leave them\): meaning-unchanged/);
+  assert.match(out, /filled by the command \(leave them\): authority, meaning-unchanged/);
   const re = recordNew(c, {name: 'p1', kind: 'recheck'}).output;
   assert.match(re, /## What was corrected/);
   assert.match(re, /govkit record submit p1 (recheck|plan-review)/);
@@ -150,9 +149,10 @@ test('record new with no kind makes every record of the action; record show list
   seed(repo);
   const c = ctx(repo);
   const s = start(c, {action: 'planning', name: 'p1'}).output;
-  assert.match(s, /govkit record new p1\. Submit them all: govkit record submit p1\./);
+  assert.match(s, /Answer them, then submit them all: govkit record submit p1 /);
+  for (const k of ['question', 'report', 'note']) recordNew(c, {name: 'p1', kind: k});   // the planner's choice: the start made none
   const made = recordNew(c, {name: 'p1'}).output;
-  assert.match(made, /^records of planning for plan p1: question, report, note, intent-approval\n/);
+  assert.match(made, /^records of planning for plan p1: intent-approval, question, report, note\n/);
   for (const k of ['question', 'report', 'note', 'intent-approval']) assert.ok(made.includes(`record: ${k} for p1`), k);
   assert.match(made, /submit them all: govkit record submit p1 /);
   const shown = recordShow(c, {name: 'p1'}).output;
@@ -160,4 +160,29 @@ test('record new with no kind makes every record of the action; record show list
   const all = recordSubmit(c, {name: 'p1'});
   assert.equal(all.complete, false);
   assert.match(all.output, /received: question for p1[^]*received: note for p1[^]*records incomplete\n$/);
+}));
+
+test('a part submitted gets a receipt of that part and a one-line count of the rest; --omit removes a section; the command writes authority', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const shown = recordNew(ctx(repo), {name: 'p1', kind: 'intent-approval'}).output;
+  assert.match(shown, /filled by the command \(leave them\): authority, /);
+  assert.doesNotMatch(shown, /fields to fill:[^]*- authority/);
+  assert.match(read(join(intentDir(repo), 'governance-ledger.approval.md')), /^authority: \(written by the command\)$/m);
+  const one = recordSubmit(ctx(repo), {name: 'p1', kind: 'intent-approval', field: 'summary', file: '-', input: 'a summary\n'}).output;
+  assert.match(one, /^received: intent-approval for p1\nsummary: ok\nleft: \d+ sections?, 1 field; all with their instructions: govkit record show p1 intent-approval --instructions\n$/);
+  assert.doesNotMatch(one, /instruction: /, 'the list with instructions comes on record show');
+  const omitted = recordSubmit(ctx(repo), {name: 'p1', kind: 'intent-approval', section: 'Follow-ups read', omit: true}).output;
+  assert.match(omitted, /\nomitted: Follow-ups read\n/);
+  assert.doesNotMatch(read(join(intentDir(repo), 'governance-ledger.approval.md')), /## Follow-ups read/);
+  refused('bad-omit', () => recordSubmit(ctx(repo), {name: 'p1', kind: 'intent-approval', omit: true}), 'retry-safe');
+}));
+
+test('a plan review is made with its Read line and reviewer filled', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt);
+  start(c, {action: 'plan-review', name: 'p1'});
+  const text = read(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
+  assert.match(text, /^reviewer: same context · <your model>$/m);
+  assert.match(text, /## Read\n(?:> [^\n]*\n)*Commit [0-9a-f]+: plans\/p1\/plan\.md; items alpha; purposes notes;/);
 }));

@@ -83,7 +83,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   out.push(...idx.flatMap(i => stepLines(a.steps[i], i)), '', '# Records', '');
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
   else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(options.level ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
-  out.push('', 'The draft file holds the template: its fields are the judgments to make.', '', '# Routes', '',
+  out.push('', 'Each draft is printed with its fields and sections under Drafts below; its fields are the judgments to make.', '', '# Routes', '',
     ...a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label))).flatMap(routeLines));
   if (!returning) {
     if (!a.routes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');

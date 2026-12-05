@@ -83,8 +83,8 @@ Because <the reason>.
 > Each follow-up this item answers, by id. Or "none".
 
 ## Record
-- <header, as `header.md`; `summary` is the outcome in one line; leave
-  `authority` empty: the command writes the owner's words there from the route>
+- <header, as `header.md`; `summary` is the outcome in one line;
+  `authority` is written by the command from the route>
 - status: <wanted | dropped>
 - note: <dropped: the owner's words>
 ```

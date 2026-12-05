@@ -60,7 +60,7 @@ planner
 9. judge `order` · Say what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
    next.
-10. act `write-intent` · Write the purposes, the items and the approval entry (`govkit record new <plan name>`). Then check the drafts: `govkit route planning <name>
+10. act `write-intent` · Write the purposes and the items (`govkit record new <plan name> purpose --id <capability>`, `... item --id <id>`) and answer the approval draft the start printed. Then check the drafts: `govkit route planning <name>
    "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
@@ -83,8 +83,9 @@ planner
    - Produces: `plan` › meaning
 13. act `write-meaning` · Write the plan-ledger approval entry, if the
    meaning was revised. Then run `govkit route
-   planning <plan name> "plan written" --check`, which stores the fingerprint of
-   what the owner will be shown.
+   planning <plan name> "plan written" --check`. It exits 0, prints the text
+   to put to the owner, and stores the fingerprint of what they will be shown;
+   it does so before the tasks are written, and says so.
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
 14. judge `approve-meaning` · Approve the meaning?
@@ -152,7 +153,8 @@ removes everything: the route removes the branch, worktree, drafts and
 workspaces, and records their words on the records branch. A branch that
 holds commits is kept, and the route says how to remove it on their release. Corrected tasks go back to the review by `plan written` with no
 owner words and no new approval entry, when the command says the Meaning is
-unchanged since its approval. A report that stopped at its budget or was blocked does not
+unchanged since its approval: the first line of its `--check` says so, and
+then no ask is made. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.

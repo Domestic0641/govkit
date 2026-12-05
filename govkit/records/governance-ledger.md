@@ -9,16 +9,17 @@ An entry is added and never edited.
 ## Entry kind: approval
 
 ```
-<header, as `header.md`; leave `authority` empty: the command writes the
-owner's words there from the route>
+<header, as `header.md`; `authority` is written by the command from the
+route>
 concerns: <the capabilities and items this approval covers, by name and id>
 checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 
 ## Approved
-> Each purpose and each item approved, by name or id, new or changed. The text
+> (written by the command)
+> Each purpose and each item drafted, by name or id, new or changed. The text
 > approved is the text of those files at this commit; it is not repeated here.
-> Any section may be answered "not applicable: <why>".
+> The command fills it from the drafts.
 
 ## Shown to the owner
 > (written by the command)

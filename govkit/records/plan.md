@@ -31,9 +31,11 @@ Why: <one or two plain lines naming the factors that decided the level>
 - <what the owner reviews and approves, one plain sentence>
 
 ## What changes where
-> Optional; delete the section when there is none. The concrete thing the
-> owner is most likely to correct later: a table or an outline of what changes
-> where, an interface, a schema. Not a description of it.
+> Optional. The concrete thing the owner is most likely to correct later: a
+> table or an outline of what changes where, an interface, a schema. Not a
+> description of it. With none, answer "not applicable: <why>", or remove the
+> section: `govkit record submit <plan name> plan --section "What changes
+> where" --omit`.
 
 | Part | Where | What changes |
 |---|---|---|
@@ -62,10 +64,11 @@ Why: <one or two plain lines naming the factors that decided the level>
 - Risk: <what could go wrong> → <what limits the damage>
 
 ## How each scenario is shown
-> One row for each scenario the items add or change, written by the command;
-> fill the last two cells. What the owner will see is in the owner's terms and
-> names no test, file or command. Confirmed by is `owner` (the owner looks at
-> or runs something) or `proof` (a test or check shows it); the scenarios the
+> One row for each scenario the items add or change. The command wrote the
+> first three cells (Item, Requirement, Scenario); leave them. Fill the other
+> two in every row: "What the owner will see" in the owner's terms, naming no
+> test, file or command, and "Confirmed by": `owner` (the owner looks at or
+> runs something) or `proof` (a test or check shows it). The scenarios the
 > owner would notice in practice are `owner`.
 
 | Item | Requirement | Scenario | What the owner will see | Confirmed by |

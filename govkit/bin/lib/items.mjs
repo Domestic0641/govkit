@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {templateOf} from './render.mjs';
-import {newEntry, validateEntry} from './records.mjs';
+import {newEntry, validateEntry, COMMAND_MARK} from './records.mjs';
 import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {branchTip, readAt, ConflictError} from './git-store.mjs';
@@ -50,7 +50,7 @@ export function draftText(ctx, kind, id, current) {
     const it = kind === 'item' ? readItem(current) : footEntry(current) && {status: 'wanted'};
     if (!it || it.status !== 'wanted') throw refuse('item-not-open', 'stop', `the ${kind} ${id} is ${it ? it.status || 'without a status' : 'not readable (it needs a title first and a "## Record" foot: run bin/migrate-records.mjs)'}; only a wanted ${kind} is drafted again.`, NOTHING_WRITTEN);
     let raw = current;
-    for (const [k, v] of [['action', 'planning'], ['route', 'pending'], ['date', today()], ['session', sessionOf(env)], ['authority', '']]) raw = setFoot(raw, k, v);
+    for (const [k, v] of [['action', 'planning'], ['route', 'pending'], ['date', today()], ['session', sessionOf(env)], ['authority', COMMAND_MARK]]) raw = setFoot(raw, k, v);
     return raw;
   }
   const text = newEntry(kitRoot, ...record, {action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: fullRef(repo, defaultOrHead(repo)), ...(kind === 'item' ? {status: 'wanted'} : {})});
@@ -94,7 +94,6 @@ export function checkIntentDrafts(ctx, o) {
     const e = footEntry(x.text), at = k => (e?.header.find(h => h.key === k)?.value ?? '').trim();
     if (!e) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
     if (at('kind') !== kind || at('record') !== record) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its kind and record are "${at('kind')}" and "${at('record')}"; ${kind === 'item' ? 'an item is kind item, record items' : 'a purpose is kind purpose, record capability'}.`, tail);
-    if (at('authority') !== '') throw refuse('authority-set', 'retry-safe', `${x.file}: the "authority" line is filled in; leave authority empty: the command writes it.`, tail);
     if (at('route') !== 'pending' && at('route') !== route) throw refuse('entry-elsewhere', 'retry-safe', `${x.file}: its "route" is "${at('route')}" but this call takes "${route}".`, tail);
     return {at, bad: validateEntry(kitRoot, footEntry(commitText(x.text, {route, owner: 'checked', base: 'checked', session: 'checked'})))};
   };

@@ -13,7 +13,7 @@ import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];
@@ -60,8 +60,8 @@ function fillText(text, extra = {}) {
     for (const line of piece.split('\n')) {
       if (header) {
         if (line === '') header = false;
-        const m = /^([a-z-]+):$/.exec(line);
-        out.push(m && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
+        const m = /^([a-z-]+):(.*)$/.exec(line), open = m && (m[2] === '' || /<[^<>]+>/.test(m[2]) || extra[m[1]] !== undefined);
+        out.push(open && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
       } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); }
     }
     return out.join('\n');
@@ -209,6 +209,7 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   const {l, calls} = fake();
   refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
+  for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand research/);
   refused('no-launcher', () => hand(ctx(repo), {name: 'p1', unit: 'research'}));
   refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /not filled in/);
@@ -250,6 +251,7 @@ test('B launch-failed leaves no hand folder; worker-out blocks a second hand, a 
 
 test('wait: running at the timeout changes nothing; failed with no result and with a wrong entry, with the last words', () => inRepo(repo => {
   const dir = begin(repo);
+  for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const {l, set} = fake({inspect: {out: {Status: 'running'}}});
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');

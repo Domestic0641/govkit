@@ -23,7 +23,7 @@ import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
-import {gate, gateRefusal, kindOfFile, submitLine, prefill} from './record-cmd.mjs';
+import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords} from './record-cmd.mjs';
 import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
@@ -199,7 +199,7 @@ function needOf(d, name) {
 // Where each record of the card is written, for its line on the card: the draft file the command made (in the folder `start` prints once), or the command that makes it.
 const whereOf = (ctx, a, t, stage, drafts) => Object.fromEntries(a.records.map(r => {
   const file = `${r.id}.${r.entry}.md`, made = drafts[file], k = kindOfFile(file);
-  if (made) return [`${r.id} › ${r.entry}`, `${file} (read it with govkit record show ${t.name} ${k?.kind ?? r.entry}; ${submitLine(t.name, file)})`];
+  if (made) return [`${r.id} › ${r.entry}`, `${file}, printed under Drafts below`];
   return [`${r.id} › ${r.entry}`, r.entry === 'purpose' ? `govkit record new ${t.name} purpose --id <capability>` : r.entry === 'item' ? `govkit record new ${t.name} item --id <id>`
     : r.id === 'plan' ? (drafts['plan.md'] ? `plan.md (${submitLine(t.name, 'plan.md')})` : stage === 'open' ? shownPath(ctx, join(ctx.repo, planFile(t.name))) : `govkit record new ${t.name} plan --items <id>`) : null];
 }).filter(([, w]) => w));
@@ -266,7 +266,7 @@ export function start(ctx, opts) {
   const record = {action, target: t.label, stage, date: today(), head: git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: tip,
     ...(stage === 'open' || planDrafted ? {items} : {}), ...(dc ? {deliverCheck: dc} : {}), drafts: {}};
   const toWrite = [];
-  for (const d of drafts) {
+  for (const d of drafts.filter(x => x.id !== 'research')) {   // a research question waits on the planner's choice: `record new <name> question`
     const path = join(dir, d.file);
     const old = prior?.drafts?.[d.file], keepIt = keep && existsSync(path) && !(ran && d.entry === 'delivery-review' && old && sha1(readFileSync(path, 'utf8')) === old.sha1);   // an untouched delivery draft is made again from a new check
     if (keepIt) record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
@@ -281,6 +281,7 @@ export function start(ctx, opts) {
   // The item and purpose drafts a restart keeps. One untouched since it was made, whose record has moved since, is made anew.
   if (keep) for (const [file, old] of Object.entries(prior.drafts ?? {})) {
     const m = DRAFT_FILE.exec(file), path = join(dir, file);
+    if (!m && file.startsWith('research.') && existsSync(path)) { record.drafts[file] = {...old, path}; continue; }   // a research draft the planner made stays
     if (!m || !existsSync(path)) continue;
     const text = readFileSync(path, 'utf8'), rel = m[1] === 'item' ? itemFile(m[2]) : purposeFile(m[2]);
     if (sha1(text) === old.sha1 && (old.tip ?? null) !== (tip ?? null) && (old.tip ? readAt(repo, old.tip, rel) : null) !== readRecord(repo, rel)) {
@@ -312,15 +313,15 @@ export function start(ctx, opts) {
   const again = !opts.fresh && before?.head != null && before.head === record.head;
   const parts = splitInputs(inputs), hashes = Object.fromEntries(parts.sections.map(x => [x.title, sha1(x.text)]));
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto ? before?.sections : hashes});   // an auto start prints nothing, so it adds nothing to what the session was given
-  if (opts.auto) return {output: '', drafts: paths, dir};
+  if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
   const lvl = action === 'plan-review' ? planLevel(planText(repo, t.name) ?? '') : undefined, cardStage = planDrafted ? 'open' : stage, key = `${action}:${cardStage}${lvl ? ':' + lvl : ''}`, hash = sha1(renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
   const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
   const free = action === 'planning' && stage === 'open' ? approvedMeaning(repo, t) : null;
   let hint = '';
   if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
-  else if (owned) hint = `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
-  const drafted = '\n# Drafts\n\n' + (paths.length ? `In ${shownPath(ctx, dir)}:\n\n${paths.map(p => `- ${p.slice(dir.length + 1)}`).join('\n')}\n\n` : 'none\n\n') + `All of them with their instructions: govkit record new ${t.name}. Submit them all: govkit record submit ${t.name}. Nothing is committed until the route.\n`;
+  else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record)}`;
   let full;
   if (holds && again) {
     // A start of an action this session has started for this target before: what has moved, not the card or the inputs again.
@@ -457,8 +458,8 @@ export function autoStart(ctx, t, actions) {
   let next; try { next = nextOf(ctx, doc, t).action; } catch { return null; }
   const action = actions.find(a => a === next && held[`${t.name}:${a}`]);
   if (!action) return null;
-  start(ctx, {action, name: t.name, auto: true});
-  return [readStart(draftDir(ctx.repo, t)), `started ${action} for ${t.label} again: this session started it before and it is the next action. Its card is as printed earlier (govkit start ${action} ${t.name} --full prints it).`];
+  const r = start(ctx, {action, name: t.name, auto: true});
+  return [readStart(draftDir(ctx.repo, t)), `started ${action} for ${t.label} again: this session started it before and it is the next action. Its card is as printed earlier (govkit start ${action} ${t.name} --full prints it).`, r.records];
 }
 export function route(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
@@ -582,7 +583,6 @@ export function route(ctx, opts) {
       for (const [k, v] of Object.entries(want)) if (hv(e, k) !== v) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "${k}" is "${hv(e, k)}" but this call is for "${v}"; an entry written for other work is not committed here.`);
       const route = hv(e, 'route');
       if (route !== 'pending' && route !== name) throw refuse('entry-elsewhere', 'retry-safe', `${d.file}: its "route" is "${route}" but this call takes "${name}".`);
-      if (hv(e, 'authority') !== '') throw refuse('authority-set', 'retry-safe', `${d.file}: the "authority" line is filled in; leave authority empty: the command writes it.`);
     }
     parsed.push({d, ledger});
   }
@@ -594,11 +594,22 @@ export function route(ctx, opts) {
     raw = setHeader(raw, 'authority', stopped && ['approval', 'completion'].includes(d.entry) ? owner || '(the owner, asked after this check)' : 'none needed');
     raw = setHeader(raw, 'date', today());
     if (hv(e, 'route') === 'pending') raw = setHeader(raw, 'route', name);
-    if (d.entry === 'completion') raw = completionEntry(raw, name);
+    if (d.entry === 'completion') {
+      // The outcome follows the route, and the summary is the plan's first Executive summary bullet, unless the draft says otherwise.
+      const blank = k => { const v = hv(parseLedger(raw).entries[0], k); return v === '' || /<[^<>]+>/.test(v); }, first = collapse(firstLine(parsePlan(planNow()).meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, ''));
+      if (blank('outcome') && ['accepted', 'not accepted'].includes(name)) raw = setHeader(raw, 'outcome', name);
+      if (blank('summary')) raw = setHeader(raw, 'summary', `${name === 'accepted' ? 'accepted' : 'not accepted'}: ${first || t.name}`.slice(0, 160));
+      raw = completionEntry(raw, name);
+    }
+    if (d.entry === 'evidence' && hv(e, 'summary') === '' && Number.isInteger(Number(hv(e, 'task'))) && hv(e, 'task') !== '') { const k = parsePlan(planNow()).tasks.find(x => x.n === Number(hv(e, 'task'))); if (k) raw = setHeader(raw, 'summary', `task ${k.n}: ${k.title}`); }
     if (/^checked:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'checked', checkedAt);
     if (/^recorded:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'recorded', new Date().toISOString());
     if (d.id === 'plan-ledger' && d.entry === 'approval') raw = fillApproval(ctx, raw, {t, d, text: planNow()});
     // An intent approval's "Shown to the owner" is composed from the items, whatever the draft held there.
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) {
+      const listed = [...intent.purposes.map(p => `- purpose ${p.capability}`), ...intent.items.map(x => `- item ${x.id}`)].join('\n');
+      raw = raw.replace(/(^## Approved\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${listed}\n`);   // written by the command, whatever the draft held
+    }
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
@@ -663,7 +674,9 @@ export function route(ctx, opts) {
   }
   if (wrote?.pending.length) {
     storeCheck();
-    throw refuse('plan-invalid', 'retry-safe', `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged; ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there with --owner.` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'write-tasks')}`);
+    const said = `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged; ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there with --owner.` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'write-tasks')}`;
+    if (opts.check) return {output: `check passed for the Meaning: ${said}\n`, check: true};   // the owner's ask comes from this command, which succeeds
+    throw refuse('plan-invalid', 'retry-safe', said);
   }
   // ---- Commit.
   // A review that passes records the version of each of the plan's items it saw.
@@ -675,7 +688,7 @@ export function route(ctx, opts) {
   const expect = Object.fromEntries(artifacts.map(x => [x.path, x.draft.was]));
   // --check: everything above has run; report what the route would do and change nothing.
   const report = (mid = [], more = []) => {
-    const out = [`check passed: ${action} for ${t.label}: ${name} can be taken.`];
+    const out = [...(free ? ["Meaning unchanged since the owner's yes: no ask; take the route"] : []), `check passed: ${action} for ${t.label}: ${name} can be taken.`];
     const recPaths = earlier ? [] : [...new Set([...onRecords.map(x => pathOf(x.d, t)), ...artifacts.map(x => x.path)])];
     if (recPaths.length) out.push(`would commit on ${RECORDS_BRANCH}: ${recPaths.join(', ')}`);
     if (bare) out.push(`would remove: the branch ${branch}, its worktree, its drafts and its workspaces; nothing is committed on the branch`);
@@ -775,7 +788,7 @@ export function route(ctx, opts) {
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit draft <a name> plan --items <id>`);
   if (carryOn) out.push(...meaningSteps(doc, kitRoot), '', `Then: govkit draft ${t.name} plan --items ${intent.items.map(x => x.id).join(',') || '<id>'}`);
-  return {output: (auto ? auto[1] + '\n' : '') + out.join('\n') + '\n', commits: lines, to: r.to};
+  return {output: (auto ? `${auto[1]}\n${auto[2] ? `\n${auto[2]}\n` : ''}` : '') + out.join('\n') + '\n', commits: lines, to: r.to};
 }
 
 // The requirement changes of a plan's items, applied together to the requirements at the default ref, as completion will.

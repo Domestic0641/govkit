@@ -53,4 +53,4 @@ by independent-review
     - `criteria-shown`
 
 **Notes:**
-The command runs the mechanical check when this action starts. Run `govkit record new <plan> delivery-review` (or `recheck` after a correction, after `govkit deliver-check <plan> --tasks <n,…>`); it makes one section for each question, each with its criteria. Answer each, then `govkit record submit <plan>`. Who reviews: rule `independent-review`. Notes alone allow `passed`.
+The command runs the mechanical check when this action starts. Run `govkit record new <plan> delivery-review` (or `recheck` after a correction, after `govkit deliver-check <plan> --tasks <n,…>`); it makes one section for each question, each with its criteria, and writes Proofs run and Mechanical check itself (when it cannot run the check it names the command to run). Answer each, then `govkit record submit <plan>`. Who reviews: rule `independent-review`. Notes alone allow `passed`.

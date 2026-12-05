@@ -71,7 +71,7 @@ export function entryDef(kitRoot, record, kind) {
     keys.push(m[1]);
     const f = /^(.*?) \(written by the command\)$/.exec(m[2].trim());
     if (f && !f[1].startsWith('<')) fixed[m[1]] = f[1];   // a command-filled field with a plain value: the command writes that value when it makes the draft
-    const e = /^<([^<>]*)>$/.exec(m[2].trim());
+    const e = /^<([^<>]*)>$/.exec((f ? f[1] : m[2]).trim());
     if (e && e[1].includes('|')) enums[m[1]] = e[1].split('|').map(s => s.trim());
   }
   const sections = [], guidance = {}, commandFilled = new Set();
@@ -118,6 +118,7 @@ export function newEntry(kitRoot, record, kind, header = {}) {
   const lines = [], has = k => given[k] !== undefined && given[k] !== null && given[k] !== '';
   for (const k of headerKeys(kitRoot)) {
     if (k === 'entry') lines.push('entry: ?');
+    else if (k === 'authority' && !has(k)) lines.push(`authority: ${COMMAND_MARK}`);
     else if (has(k) || REQUIRED.includes(k)) lines.push(line(k, has(k) ? given[k] : ''));
   }
   for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? ''));

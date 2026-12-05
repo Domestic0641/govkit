@@ -8,7 +8,7 @@ import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
-import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
+import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
@@ -84,9 +84,9 @@ test('plan written and a review route pass --check and change nothing; the real 
 test('start: the hint for the owner route at each stage, and the number of the next research entry', () => inRepo(repo => {
   seed(repo);
   let out = start(ctx(repo), {action: 'planning', name: 'p1'}).output;
-  assert.match(out, /\nBefore you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
+  assert.match(out, /\nBefore you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p1 "intent approved" --check\n$/);
   assert.match(out, /## Research entries\n\nnone\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);
-  const dir = intentDir(repo), qf = join(dir, 'research.question.md');
+  const dir = intentDir(repo), qf = researchDraft(repo);
   fill(qf, {extra: {status: 'answered'}});
   const one = read(qf); writeFileSync(qf, one.replace(/\n+$/, '') + SEP + one);
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
@@ -97,7 +97,7 @@ test('start: the hint for the owner route at each stage, and the number of the n
   assert.match(out, /\nThe next research entry will be number 3\. Entries drafted/);
   const wt = openChange(ctx(repo), {name: 'p2', items: 'alpha'}).worktree;
   out = start(ctx(wt), {action: 'planning', name: 'p2'}).output;
-  assert.match(out, /\nBefore you ask the owner, check the drafts: govkit route planning p2 "plan written" --check\n$/);
+  assert.match(out, /\nBefore you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p2 "plan written" --check\n$/);
 }));
 
 // A plan whose Meaning is written and whose tasks are not.
@@ -171,7 +171,8 @@ test('the early plan check does not refuse on the template\'s untouched Tasks pa
   const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), opened = readFileSync(plan, 'utf8');
   writeFileSync(plan, MEANING_ONLY().replace(/## Tasks\n$/, opened.slice(opened.indexOf('## Tasks'))));
   fill(join(d, 'governance-ledger.approval.md'));
-  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => /meaning checked; tasks not yet written/.test(e.message) && e.message.includes('the plan has no task') && !/Task \d|task <n>|<task>/.test(e.message.split('Put this to the owner')[0]));
+  const o = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;   // it succeeds: the owner's ask comes from it
+  assert.ok(/meaning checked; tasks not yet written/.test(o) && o.includes('the plan has no task') && !/Task \d|task <n>|<task>/.test(o.split('Put this to the owner')[0]));
 }));
 
 test('an owner route records unchanged drafts; tasks and withdraw are not compared', () => inRepo(repo => {
@@ -180,9 +181,11 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   // the real order: the Meaning and the approval entry are written, and checked with no task; the check refuses an approval entry not written
   writeFileSync(plan, MEANING_ONLY());
   fill(join(d, 'governance-ledger.approval.md'));   // the plan's approval entry needs no writing: the command fills it from the plan
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./.test(e.message) && e.message.includes('`write-tasks`'));
+  const early = route(ctx(wt), {...args, check: true}).output;   // exit 0: it prints the text to put to the owner
+  assert.ok(/^check passed for the Meaning: meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./s.test(early) && early.includes('`write-tasks`'));
   // the early check prints the summary the owner is asked about, as the full check does
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.includes('\n\nPut this to the owner:\n\n') && e.message.includes('### How it will be built') && e.message.indexOf('Put this to the owner') < e.message.indexOf('`write-tasks`'));
+  assert.ok(early.includes('\n\nPut this to the owner:\n\n') && early.includes('### How it will be built') && early.indexOf('Put this to the owner') < early.indexOf('`write-tasks`'));
+  refused('plan-invalid', () => route(ctx(wt), {...args, owner: 'yes'}), 'retry-safe');   // without --check the tasks are still required
   assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, PLAN());

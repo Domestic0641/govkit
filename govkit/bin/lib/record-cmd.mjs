@@ -7,16 +7,18 @@ import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry, setFoot} from './foot.mjs';
-import {planFile, planLedger} from './paths.mjs';
-import {readAt} from './git-store.mjs';
-import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps} from './plan.mjs';
+import {planFile, planLedger, itemFile} from './paths.mjs';
+import {readRecord} from './store.mjs';
+import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
+import {git, readAt} from './git-store.mjs';
+import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
 import {checkItem, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan} from './action.mjs';
+import {draftPlan, reviewedPlan} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
@@ -65,7 +67,7 @@ function merge(rows, problems) {
   }
   return rows;
 }
-const unquoted = t => t.replace(/^<(.*)>$/s, '$1').replace(/ \(written by the command\)$/, '');
+const unquoted = t => t.replace(/ \(written by the command\)$/, '').replace(/^<(.*)>$/s, '$1');
 // The instruction of each field of a ledger entry: the template's line `key: <what>`, else the header's.
 function fieldTexts(kitRoot, record, entry) {
   const out = {};
@@ -127,7 +129,8 @@ function putField(text, kind, key, value) {
 }
 
 // ---- what a draft shows: its fields and its sections with their instructions
-const commandKeys = (kitRoot, record, entry) => [...templateOf(kitRoot, record, entry).matchAll(/^([a-z][a-z-]*):.*\(written by the command\)/gm)].map(m => m[1]);
+// The header keys the command writes (header.md) and the template's own.
+const commandKeys = (kitRoot, record, entry) => [...`${readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8')}\n${templateOf(kitRoot, record, entry)}`.matchAll(/^([a-z][a-z-]*):.*\(written by the command\)/gm)].map(m => m[1]);
 // `instr`: print each section's instruction (the first time a kind is made in a session, or when asked); else the headings only.
 function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}) {
   const {kitRoot} = ctx, text = readFileSync(path, 'utf8'), out = [`record: ${kind}${id ? ` ${id}` : ''} for ${name}`, `draft: ${path}`], show = only === 'show';
@@ -144,7 +147,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
       const s = secs.find(x => x.heading === h), answered = s && answerOf(s.lines) !== '', say = short ? shortInstructions(kitRoot)[h] : def.guidance[h];
       out.push('', h);
       if (def.commandFilled.has(h)) out.push('(the command fills it)');
-      else if (show && answered) out.push(...s.lines.filter(l => !isInstruction(l)).join('\n').trim().split('\n'));
+      else if (answered && (show || !instr)) out.push(...s.lines.filter(l => !isInstruction(l)).join('\n').trim().split('\n'));
       else if (instr) out.push(`instruction: ${say}`.split('\n').join('\n  '));
       else out.push('(not answered)');
     }
@@ -174,6 +177,17 @@ function shortInstructions(kitRoot) {
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join('\n')]));
 }
 
+// The mechanical check of a delivery review, run now when the start holds none for this commit; null when it cannot run.
+function mechanical(ctx, t, started, dir) {
+  const {repo} = ctx, head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim();
+  if (started.deliverCheck?.head === head) return started.deliverCheck;
+  try {
+    let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+    const dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(es)});
+    updateStart(dir, cur => ({...cur, deliverCheck: dc}));
+    return dc;
+  } catch { return null; }
+}
 // ---- record new
 export function recordNew(ctx, o) {
   const {repo, kitRoot, env} = ctx, {name, kind} = o;
@@ -212,13 +226,36 @@ export function recordNew(ctx, o) {
   } else {
     const rawLevel = level === 'recheck' ? 'check' : level;
     let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})});
-    if (level === 'recheck') text = recheckText(kitRoot, text); else text = prefill(ctx, t, entry, text, {task: o.task});
+    if (level === 'recheck') text = recheckText(kitRoot, text, env); else text = prefill(ctx, t, entry, text, {task: o.task});
+    if (entry === 'delivery-review') text = fillDelivery(text, mechanical(ctx, t, started, dir));
     if (tracked && existsSync(path) && text !== readFileSync(path, 'utf8') && !tracked) throw bad('draft-exists', `the draft ${path} exists.`);
     writeFileSync(path, text);
     updateStart(dir, cur => ({...cur, drafts: {...(cur.drafts ?? {}), [file]: {path, sha1: sha1(text)}}, ...(cur.receipts?.[file] ? {receipts: Object.fromEntries(Object.entries(cur.receipts).filter(([f]) => f !== file))} : {})}));
   }
   const e = parseLedger(readFileSync(path, 'utf8')).entries[0];
   return {output: describe(ctx, {name, kind, path, instr: firstTime(ctx, kind, level === 'recheck' ? undefined : hv(e, 'level') || undefined)}), path};
+}
+// ---- what `start` prints of the records: each draft the command made, with its fields and sections (the instructions once for each kind in a
+// session), the records that wait on a choice with the exact line that makes them, and the one submit command.
+export function startRecords(ctx, t, dir, started) {
+  const {kitRoot} = ctx, name = t.name, a = load(kitRoot).actions.find(x => x.id === started.action);
+  const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && f !== 'plan.md' && existsSync(join(dir, f))), out = ['# Drafts', ''];
+  if (!files.length) out.push('The command made no draft for this action.', '');
+  for (const f of files) {
+    const k = kindOf(dir, f), e = k.kind in LEDGER ? parseLedger(readFileSync(join(dir, f), 'utf8')).entries[0] : null;
+    out.push(describe(ctx, {name, kind: k.kind, id: k.id, path: join(dir, f), instr: firstTime(ctx, k.kind, k.kind === 'recheck' ? undefined : e && hv(e, 'level') || undefined), submit: false}).replace(/\n+$/, ''), '');
+  }
+  const made = new Set(Object.keys(started.drafts ?? {})), kindOfRecord = r => Object.entries(LEDGER).find(([, v]) => v[0] === r.id && v[1] === r.entry)?.[0] ?? r.entry;
+  const later = (a?.records ?? []).filter(r => !made.has(`${r.id}.${r.entry}.md`) && !(r.id === 'plan-ledger' && started.stage !== 'open') && !(r.id === 'plan' && started.stage === 'open')).map(r => {
+    const k = kindOfRecord(r);
+    return r.entry === 'purpose' ? `- a purpose: govkit record new ${name} purpose --id <capability>` : r.entry === 'item' ? `- an item: govkit record new ${name} item --id <id>`
+      : r.id === 'plan' ? (r.entry === 'meaning' ? `- the plan: govkit record new ${name} plan --items <id>[,<id>]` : null) : r.id === 'research' ? `- research ${r.entry}: govkit record new ${name} ${r.entry}`
+      : k in LEDGER ? `- ${k}: govkit record new ${name} ${k}` : null;
+  }).filter(Boolean);
+  if ([...made].some(f => f === 'plan-ledger.plan-review.md')) later.push(`- another level of the plan review: govkit record new ${name} plan-review --level <check|review|challenge|recheck>`);
+  if (later.length) out.push('Made when you choose (each prints its sections and instructions):', ...later, '');
+  out.push(`Answer them, then submit them all: govkit record submit ${name}   (one section: govkit record submit ${name} <kind> --section "<heading>" -; one field: ... --field <name> -). Nothing is committed until the route.`);
+  return out.join('\n') + '\n';
 }
 // ---- every record of the started action at once: `record new <name>` and `record show <name>` with no kind
 const kindsOfStart = (ctx, name) => {
@@ -251,9 +288,9 @@ function showAll(ctx, {name}) {
 }
 
 // A short re-check entry: the plan review's header with reviewer "same context", and the short sections.
-function recheckText(kitRoot, text) {
+function recheckText(kitRoot, text, env) {
   const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(kitRoot);
-  return `${setHeader(head, 'reviewer', 'same context · <model>')}\n\n${block.slice(block.indexOf('## '))}\n`;
+  return `${setHeader(head, 'reviewer', reviewerLine(env))}\n\n${block.slice(block.indexOf('## '))}\n`;
 }
 
 // A plan-review draft that holds the short sections of a re-check in the planner's context.
@@ -334,6 +371,13 @@ function putSection(text, heading, answer) {
   const level = /^#+/.exec(lines[i])[0].length, stop = new RegExp(`^#{1,${level}} `), j = lines.findIndex((l, k) => k > i && stop.test(l)), end = j < 0 ? lines.length : j;
   return [...lines.slice(0, i + 1), ...answer.replace(/\n+$/, '').split('\n'), ...(j < 0 ? [] : ['', ...lines.slice(end)])].join('\n').replace(/\n*$/, '\n');
 }
+// The draft without a section (its heading and its text); null when it has none of that name.
+function omitSection(text, heading) {
+  const bare = String(heading).replace(/^#+ /, '').toLowerCase(), lines = text.split('\n'), i = lines.findIndex(l => /^#{2,3} /.test(l) && l.replace(/^#+ /, '').toLowerCase() === bare);
+  if (i < 0) return null;
+  const stop = new RegExp(`^#{1,${/^#+/.exec(lines[i])[0].length}} `), j = lines.findIndex((l, k) => k > i && stop.test(l));
+  return [...lines.slice(0, i), ...(j < 0 ? [] : lines.slice(j))].join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n*$/, '\n');
+}
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
 const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
@@ -354,7 +398,7 @@ function analyseLedger(ctx, {t, kind, text, stage}) {
     }
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
-      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed' && !revised) ? 'ok' : a === '' ? 'missing' : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
+      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed' && !revised) ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
@@ -393,16 +437,39 @@ const addToSection = (text, heading, lines, asInstruction = false) => {
 };
 // What the command knows when it makes a draft: a completion's Scenarios rows (who confirms each, the owner's `observed:` to fill), an evidence's title and proof from the plan.
 export function prefill(ctx, t, entry, text, {task} = {}) {
+  const {repo, env} = ctx;
+  if (entry === 'plan-review' || entry === 'delivery-review') text = setHeader(text, 'reviewer', reviewerLine(env));
   if (entry === 'completion') {
+    const tasks = parsePlan(planText(repo, t.name) ?? '').tasks, proofOf = key => collapse(tasks.find(x => realizesOf(x.realizes).includes(key.split(' · ')[1]))?.proof ?? '');
     const rows = scenarioRowsSafe(ctx, t);
-    return addToSection(text, '## Scenarios', rows.map(r => `- ${r.key}: ${r.by === 'owner' ? `${WHO.owner} · observed:` : r.by === 'proof' ? `${WHO.proof} · accepted on the proof` : ''}`.trimEnd()));
+    text = addToSection(text, '## Scenarios', rows.map(r => `- ${r.key}: ${r.by === 'owner' ? `${WHO.owner} · observed:` : r.by === 'proof' ? `${WHO.proof} · accepted on the proof${proofOf(r.key) ? `: ${proofOf(r.key)}` : ''}` : ''}`.trimEnd()));
+    for (const h of ['## Waived', '## Follow-ups raised', '## Not accepted']) text = fillSection(text, h, 'none');
+    return text;
   }
-  if (entry === 'evidence' && task !== undefined) {
-    const found = parsePlan(planText(ctx.repo, t.name) ?? '').tasks.find(x => x.n === Number(task));
+  if (entry === 'evidence') {
+    text = setHeader(text, 'worker', 'this session');
+    const numbered = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), found = task === undefined ? (numbered.length === 1 ? numbered[0] : null) : numbered.find(x => x.n === Number(task));
     if (!found) return text;
+    text = setHeader(text, 'task', String(found.n));
     return addToSection(text.replace(/^summary:.*$/m, `summary: task ${found.n}: ${found.title}`), '## Proof observed', found.proof.split('\n').filter(Boolean).map((l, i) => i ? l : `The plan's proof for task ${found.n}: ${l}`), true);
   }
+  if (entry === 'plan-review') {
+    const plan = parsePlan(planText(repo, t.name) ?? ''), caps = [...new Set(plan.items.flatMap(id => (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name)))];
+    return fillSection(text, '## Read', `Commit ${shortRef(repo, 'HEAD')}: ${planFile(t.name)}${plan.items.length ? `; items ${plan.items.join(', ')}` : ''}${caps.length ? `; purposes ${caps.join(', ')}` : ''}; the inputs printed by the start.`);
+  }
   return text;
+}
+// The reviewer line of a review made in the calling context: the model from the session when it is known, else a place to name it.
+export const reviewerLine = env => `same context · ${env?.GOVKIT_MODEL || env?.ANTHROPIC_MODEL || '<your model>'}`;
+// Writes `words` into a section that holds only its instructions.
+function fillSection(text, heading, words) {
+  const all = text.split('\n'), i = all.indexOf(heading);
+  if (i < 0) return text;
+  let at = i + 1;
+  while (at < all.length && isInstruction(all[at])) at++;
+  if (at < all.length && !/^## /.test(all[at]) && all[at].trim() !== '') return text;
+  all.splice(at, 0, words);
+  return all.join('\n');
 }
 const itemLabels = ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Follow-ups taken up'];
 // The row a problem of checkItem belongs to, by the name its message starts with.
@@ -494,14 +561,22 @@ export function recordSubmit(ctx, o) {
   if (kind === 'plan' && stage === 'open') planPath = join(repo, planFile(t.name));
   if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}.`);
   let text = readFileSync(planPath, 'utf8');
-  if (o.file !== undefined && o.section === undefined && o.field === undefined) {
+  if (o.omit) {
+    if (o.section === undefined) throw bad('bad-omit', '--omit goes with --section "<heading>": it removes that section of the draft.');
+    text = omitSection(text, o.section);
+    if (text === null) throw bad('no-section', `the draft has no section "${o.section}"; its sections are ${sectionsOf(readFileSync(planPath, 'utf8')).map(s => s.heading.replace(/^## /, '')).join(', ')}.`);
+  } else if (o.file !== undefined && o.section === undefined && o.field === undefined) {
     const given = o.file === '-' ? o.input : readFileSync(o.file, 'utf8');
     if (given === undefined) throw bad('no-input', 'nothing was given to submit.');
     text = given.replace(/\n*$/, '\n');
   } else if (o.section !== undefined || o.field !== undefined) text = putAnswer(text, kind, o);
   const r = receive(ctx, {t, stage, dir, file, path: planPath, text, kind, id: o.id});
-  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...rowLines(ctx, {name, kind: r.label, id: o.id, rows: r.rows}), ...r.notes.map(n => `note: ${n}`),
-    r.complete ? 'complete' : `incomplete: ${countOf(r.rows)}`];
+  // One section or field: the receipt shows that part and counts what remains; the list with instructions is `record show` or a whole-record submit.
+  const part = o.omit ? [] : o.section !== undefined ? r.rows.filter(x => !x.field && String(x.section ?? x.name).toLowerCase() === String(o.section).replace(/^#+ /, '').toLowerCase()) : o.field !== undefined ? r.rows.filter(x => x.field && x.key === o.field) : null;
+  const rest = part ? r.rows.filter(x => x.status !== 'ok' && !part.includes(x)) : null;
+  const shown = part ? rowLines(ctx, {name, kind: r.label, id: o.id, rows: part}) : rowLines(ctx, {name, kind: r.label, id: o.id, rows: r.rows});
+  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...(o.omit ? [`omitted: ${o.section}`] : []), ...shown, ...r.notes.map(n => `note: ${n}`),
+    r.complete ? 'complete' : part ? `left: ${countOf(rest) || 'nothing else'}; all with their instructions: govkit record show ${name} ${kind}${o.id ? ` --id ${o.id}` : ''} --instructions` : `incomplete: ${countOf(r.rows)}`];
   return {output: out.join('\n') + '\n', complete: r.complete};
 }
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,

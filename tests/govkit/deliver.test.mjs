@@ -2,11 +2,12 @@
 // On scratch repositories; no test starts a session.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync} from 'node:fs';
+import {writeFileSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
+import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {deliverCheck, deliverCheckCommand, needsFresh, changedAgain, commandsOf} from '../../govkit/bin/lib/deliver.mjs';
 import {validateEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {git, inRepo, ctx, refused, fill, read, seed, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route} from './fixtures.mjs';
@@ -87,6 +88,18 @@ test('start delivery-review runs the check, prints it, fills the draft and store
   writeFileSync(draftOf(wt), draft.replace('(no output)', '(no output) — edited'));
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   assert.ok(read(draftOf(wt)).includes('— edited'), 'a kept draft is not made again');
+}));
+
+test('record new delivery-review writes Proofs run and Mechanical check itself, from the stored check or one it runs; the reviewer line is one plain line', () => inRepo(repo => {
+  const wt = delivered(repo);
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  rmSync(draftOf(wt));
+  recordNew(ctx(wt), {name: 'p1', kind: 'delivery-review'});
+  const draft = read(draftOf(wt));
+  assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0/);
+  assert.match(draft, /## Mechanical check\n- Size: 1 file changed/);
+  assert.match(draft, /^reviewer: same context · <your model>$/m);
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'delivery-review'}).output, /^((?!Proofs run: missing)[\s\S])*$/);
 }));
 
 test('who reviews: a flag needs a fresh reviewer; the owner may say the planner reviews in context, and the entry records the words', () => inRepo(repo => {
