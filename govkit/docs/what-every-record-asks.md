@@ -388,7 +388,7 @@ For a revised meaning, you write it: what changed since the last approval, and t
 - `meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)`
 **Read**
 
-What was read, in one or two lines: the commit, and the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. On a re-check after a correction, read the earlier review's findings in the plan ledger and `git diff <the commit the earlier review saw>..HEAD`; review the changed parts and what depends on them. Any section may be answered "not applicable: <why>".
+What was read, in one or two lines: the commit, and the capabilities the change touches with their requirements, the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. On a re-check after a correction, read the earlier review's findings in the plan ledger and `git diff <the commit the earlier review saw>..HEAD`; review the changed parts and what depends on them. Any section may be answered "not applicable: <why>".
 
 **Do the tasks carry the whole meaning and nothing more?**
 
@@ -404,7 +404,7 @@ Level review. Test each risk and assumption the plan states: is the assumption t
 
 **Can the tasks deliver the meaning and serve the purposes?**
 
-Level review. The tasks can deliver the meaning. The meaning delivers its items and serves their purposes. Say what you read and what it showed.
+Level review. The tasks can deliver the meaning. The meaning delivers its items and serves their purposes. Every requirement of the capabilities the change touches stays true, or the items change it. Say what you read and what it showed.
 
 **Is the research enough to judge the approach?**
 

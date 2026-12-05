@@ -16,10 +16,10 @@ clauses. No agent loads it; it is for checking the kit.
 | 8 A wanted item is one outcome | `cards/planning.md`, `shape-items` and `develop-meaning`; `records/items.md`, "Why", "What changes" and "Not included" |
 | 9a The intent says what can be done next | `cards/planning.md`, `order`; "Depends on" in `records/items.md` |
 | 9 The owner approves a plain summary of what is recorded | `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval`; `records/plan.md`, Meaning; the check fingerprint on owner routes in `bin/lib/action.mjs` |
-| 10 Everything written is reviewed | `cards/plan-review.md`; `cards/delivery-review.md`; their re-entry lines |
-| 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger.md, plan-review`; `rules/independent-review.md` |
-| 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger.md, delivery-review`; `rules/independent-review.md` |
-| 13 Start simple | `rules/independent-review.md`; the Review line in `records/plan.md`; `cards/plan-review.md`, `level-right`; `config/model-roles.yaml` |
+| 10 Everything written is checked, and the ledger attests to it | `cards/plan-review.md`; `cards/delivery-review.md`; `records/plan-ledger.md`, plan-review, recheck and delivery-review; the re-check rule in `rules/independent-review.md`; the route gate in `bin/lib/record-cmd.mjs` |
+| 11 The plan is reviewed as hard as the change deserves | `cards/plan-review.md`; the sections per level in `records/plan-ledger.md, plan-review`; the Review and Why lines in `records/plan.md`; `rules/independent-review.md`; `bin/lib/level.mjs` |
+| 12 The delivery is checked mechanically, then reviewed | `bin/lib/deliver.mjs` (`govkit deliver-check`); `cards/delivery-review.md`; Proofs run and Mechanical check in `records/plan-ledger.md, delivery-review`; `rules/independent-review.md` |
+| 13 Review in proportion | `rules/independent-review.md` (the factors, who may raise or lower); `govkit level` in `bin/lib/level.mjs`; `cards/plan-review.md`, `level-right`; `config/model-roles.yaml` |
 | 14 Separate contexts where they save | `cards/execute.md`; `cards/worker.md`; "Where" in `records/plan.md`; `cards/planning.md`, Notes |
 | 15 Decisions, approvals and evidence are committed | `rules/always.md` 2; the one commit per route; `records/README.md` |
 | 16 A complete record is the proof | every card's Records section; the templates |

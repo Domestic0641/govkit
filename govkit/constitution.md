@@ -60,10 +60,11 @@ Every clause serves at least one of three objectives:
   the owner has approved it and the approval is recorded. From then on only
   the owner changes it. A capability's purpose and requirements, and the
   wanted items, are protected meaning too.
-- **Review:** a reading of written work against what it must match, by
-  someone other than the step that wrote it. An **independent** review is
-  one made in a separate context that receives the work and its evidence,
-  and no summary from whoever produced them.
+- **Review:** a check of written work against what it must match, recorded
+  in the ledger. It is made at one of three levels. A **check** is made by
+  the planner in its own context. A **review** and a **challenge** are made
+  by a fresh reviewer: a separate context that receives the work and its
+  evidence, and no summary from whoever produced them.
 - **Record:** what an action commits. Its template names the judgments the
   action must make and the proof it must give. A complete record is what
   lets the action take a route. An **artifact** holds meaning as it stands
@@ -78,8 +79,8 @@ Every clause serves at least one of three objectives:
 - **Small, bounded, low-risk edit:** work small enough to do and check
   in one pass, confined to named lines or files, whose mistake would be
   easy to see and undo and would reach no data, money, security or
-  outside people. Only such work, and a re-review of corrections, is done or
-  reviewed in the planner's own context. See clauses 11 to 14.
+  outside people. Such work may be done in the planner's own context. See
+  clause 14.
 
 ## Clauses
 
@@ -141,32 +142,48 @@ Every clause serves at least one of three objectives:
 
 ### Review
 
-10. **Everything written is reviewed at least once (outcome).** This covers
-    every part of a plan and every part of a delivery, including parts added
-    or changed later.
-11. **The plan is reviewed as a whole (outcome).** The review reads the
-    wanted items, the research and the repository surfaces it lists, the
+10. **Everything written is checked at least once, and the ledger attests
+    to it (outcome).** This covers every part of a plan and every part of a
+    delivery, including parts added or changed later. A correction is
+    checked again by the planner, who records what it checked. A fresh
+    reviewer reads it again only when the work is substantially new.
+11. **The plan is reviewed as hard as the change deserves (outcome).** The
+    review reads the capabilities the change touches and their requirements,
+    the wanted items, the research and the repository surfaces it lists, the
     approved meaning and the tasks together, and its record shows that it
-    did. It judges whether the research is enough to support the meaning. Its
-    first review is made by a fresh worker, unless the change is a small,
-    bounded, low-risk edit; a re-review of corrections is made in the
-    planner's context.
-12. **The delivery is reviewed against the plan (outcome).** The review
+    did. At the level check, it judges whether the tasks carry the whole
+    meaning and nothing more. At the level review, it also tests the plan's
+    risks and assumptions and whether the tasks can deliver the meaning and
+    keep the capabilities' requirements true. At the level challenge, it
+    also judges whether the research is enough and whether a better way
+    exists. The planner proposes the level with the plan and gives its
+    reason; the owner sees it.
+12. **The delivery is checked mechanically, then reviewed against the plan
+    (outcome).** A command runs each task's proof, compares what changed
+    with what was planned, and runs the project's check. The review then
     compares what was delivered with the plan and the evidence, task by
-    task. Its first review is made by a fresh worker, unless the change is a
-    small, bounded, low-risk edit; a re-review of corrections is made in the
-    planner's context.
+    task. A fresh reviewer makes it when the mechanical check raises a doubt
+    or when a fresh reviewer reviewed the plan; otherwise the planner makes
+    it.
 
 ### Proportion and cost
 
-13. **Start simple, add only with a reason (cost).** The default is:
-    first reviews by a fresh worker, the minimum evidence each
-    record requires, research in the repository only, and for each role a
-    default model, set once for the project. Each step beyond the default
-    needs a reason drawn from the change's risk, scope, complexity or
-    nuance. The planner proposes, with the meaning, whether the change is
-    a small, bounded, low-risk edit whose reviews may be made in its own
-    context; the owner sees it and may change it.
+13. **Review in proportion (cost).** The level is chosen by weighing:
+    - what could break;
+    - how hard a mistake would be to notice and to undo;
+    - how new the work is;
+    - whether the author is judging its own design;
+    - how many files it touches;
+    - how much judgment it needs;
+    - what already checks it;
+    - what a second opinion is worth against its cost and time.
+
+    Cost is one factor and never the only one. The owner may raise or lower
+    the level with a word. The agent may raise it and never lowers it.
+    Beyond review, the default stays: the minimum evidence each record
+    requires, research in the repository only, and for each role a default
+    model set once for the project. Each step beyond the default needs a
+    reason.
 14. **Separate contexts where they save (cost).** Execution runs in a
     separate context, on the cheapest capable worker. It runs in the
     planner's context only for a small, bounded, low-risk edit, such as a
