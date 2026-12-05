@@ -10,8 +10,8 @@ base: b80a089d0
 summary: A research worker's report took 'answers: 1' instead of the question it answered, and the question stays [open] after its report is committed.
 for: new capability
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 Research entries list a question as unanswered and the report as answering the wrong question unless the planner fixes the header by hand.
