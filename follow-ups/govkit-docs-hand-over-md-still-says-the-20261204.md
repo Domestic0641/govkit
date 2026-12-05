@@ -10,8 +10,8 @@ base: b80a089d0
 summary: govkit/docs/hand-over.md still says the delivery review runs on the planner role; since b80a089d0 both reviews run on the plan-reviewer role.
 for: work-contexts
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 It is the one document that says which model made a review the owner relies on.
