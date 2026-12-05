@@ -59,7 +59,7 @@ export function draftText(ctx, kind, id, current) {
 
 // The fields a capability's Purpose holds (records/capability.md), each "- **<field>:** <text>".
 const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
-const purposeField = (text, f) => {
+export const purposeField = (text, f) => {
   const m = new RegExp(`^- \\*\\*${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\*\\*(.*(?:\\n(?!- \\*\\*|#|\\n).*)*)`, 'm').exec(text);
   return m ? m[1].trim() : '';
 };

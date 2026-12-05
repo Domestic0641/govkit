@@ -125,11 +125,18 @@ what to fix, and nothing is committed.
    any offered follow-up instead of refusing. The check prints the approval's
    "Shown to the owner" section as the text to put to the owner, and the
    route writes the time of the check in the entry's `checked:` line and the
-   time of its own call in `recorded:`. A plan's approval entry is written by
+   time of its own call in `recorded:`. Both approvals' summaries are
+   composed by the command, whatever the draft held in "Shown to the owner",
+   under `--check` and on the real route alike. An intent approval's is built
+   from the drafted items and purposes, the existing capability names and its
+   "What comes next" (an "Item n of m" block for each item, a new capability
+   explained once before them, "If you say yes" last). A combined ask, one
+   small item put with its plan, is one text: the item, how it will be built,
+   and one "If you say yes"; it carries no file labels. A plan's approval entry is written by
    the command from the plan: `summary` (the first Executive summary bullet),
-   `approved:` (`meaning` or `revised meaning`), "Shown to the owner" (the plan's
-   Executive summary, its What changes where when it has one, and its
-   Independent review line), "Approved", "Follow-ups read" and, for a first
+   `approved:` (`meaning` or `revised meaning`), "Shown to the owner" (how it
+   will be built: the summary bullets, its What changes where when it has one,
+   how it is reviewed in plain words, and "If you say yes"), "Approved", "Follow-ups read" and, for a first
    approval, "What changed". The fingerprint covers that text. For a revised
    meaning the agent writes "What changed" and the `re-check:` line. A
    revised meaning with no `re-check:` line, or one that is neither `in context: <why>`

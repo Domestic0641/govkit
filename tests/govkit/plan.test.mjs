@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, meaningOf, planPart, meaningDraft} from '../../govkit/bin/lib/plan.mjs';
+import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -629,10 +629,18 @@ test('protectedChanges: the Items line and the parts a wording change may not to
   assert.deepEqual(protectedChanges(a, a.replace('run it', 'run it twice')), []);
   assert.deepEqual(protectedChanges(a, a.replace('## Not included', '## Decisions\n\n### D\n- **Choice:** c\n\n## Not included')), []);
 });
+test('intentShown numbers the items and names what each depends on; a new capability is explained once, before them', () => {
+  const item = (id, extra = {}) => ({id, title: `Title ${id}`, capabilities: ['tags'], dependsOn: [], why: `why ${id}`, whatChanges: `changes ${id}`, notIncluded: `not ${id}`, ...extra});
+  const shown = intentShown({items: [item('a'), item('b', {dependsOn: ['a', 'z']})], newCapabilities: [{name: 'tags', whatItIs: 'tags notes.'}, {name: 'notes', whatItIs: 'old'}], existing: ['notes'], next: 'Build a first.'});
+  assert.ok(shown.startsWith('### New capability: tags\n\ntags notes.\n\n### Item 1 of 2: Title a\n\n- Capability: tags (new)\n- Depends on: nothing\n'), shown);
+  assert.ok(shown.includes('### Item 2 of 2: Title b\n\n- Capability: tags (new)\n- Depends on: item 1, z\n') && shown.split('### New capability').length === 2, 'notes exists: not explained');
+  assert.ok(shown.endsWith('### If you say yes\n\n- The wanted items are recorded, in this order: item 1, Title a (a); item 2, Title b (b).\n- New capability recorded: tags.\n\nRecommended next step: Build a first.'), shown);
+});
 test('planShown and meaningOf: what the owner is put, and the span the approval covers', () => {
   const p = parsePlan(PLAN), shown = planShown(p);
-  assert.ok(shown.startsWith('### Executive summary\n\n- Notes can be searched'));
-  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.endsWith("Independent review: no: a sample plan, reviewed in the test's own context"));
+  assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Independent review'));
+  assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: in the planner's own context, because a sample plan, reviewed in the test's own context\n"));
+  assert.ok(shown.endsWith("### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built."));
   assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
   const m = meaningOf(PLAN);
   assert.ok(m.startsWith('Items: item-a, item-b\nIndependent review:') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));

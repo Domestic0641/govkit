@@ -538,10 +538,41 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   }
   return out;
 }
-// What the owner is shown of a plan, to approve: its Executive summary, What changes where when it has one, and the Independent review line.
-export function planShown(plan) {
-  const part = label => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '', where = part('What changes where');
-  return ['### Executive summary', '', part('Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `Independent review: ${part('Independent review')}`].join('\n');
+// What the owner is shown of a plan, to approve: how it will be built (the summary bullets, What changes where when it has one, and how it is reviewed),
+// then what a yes sets going. The plan file keeps its own section names; the owner is not shown them.
+const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
+export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
+export function planHow(plan) {
+  const where = planPartOf(plan, 'What changes where'), r = plan.independentReview ?? {value: '', reason: ''}, raw = planPartOf(plan, 'Independent review');
+  const review = r.value === 'yes' ? 'by a fresh reviewer who did not write the plan' : r.value === 'no' ? `in the planner's own context${r.reason ? `, because ${r.reason}` : ''}` : raw;
+  return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...(where ? ['', '### What changes where', '', where] : []), '', `How it is reviewed: ${review}`].join('\n');
+}
+const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : [])].join('\n');
+export function planShown(plan) { return [planHow(plan), '', yesBlock([PLAN_YES])].join('\n'); }
+
+// The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
+// `items`: [{id, title, capabilities: [names], dependsOn, why, whatChanges, notIncluded}] in the order they are recorded; `newCapabilities`:
+// [{name, whatItIs}] explained once, before the items; `existing`: the capability names that already exist; `next`: the recommendation.
+// Returns {blocks, yes, next}: the blocks (to be followed by "If you say yes") and the lines a yes sets going.
+export function intentParts({items = [], newCapabilities = [], existing = [], next = ''} = {}) {
+  const number = new Map(items.map((it, i) => [it.id, i + 1])), fresh = new Set(newCapabilities.map(c => c.name)), old = new Set(existing), blocks = [];
+  const mark = n => `${n} (${old.has(n) || !fresh.has(n) ? 'existing' : 'new'})`, text = s => String(s ?? '').trim();
+  for (const c of newCapabilities.filter(c => !old.has(c.name))) blocks.push(['### New capability: ' + c.name, '', text(c.whatItIs)].join('\n'));
+  items.forEach((it, i) => {
+    const deps = (it.dependsOn ?? []).map(d => number.has(d) ? `item ${number.get(d)}` : d);
+    blocks.push([`### Item ${i + 1} of ${items.length}: ${text(it.title)}`, '', `- Capability: ${(it.capabilities ?? []).map(mark).join(', ')}`, `- Depends on: ${deps.length ? deps.join(', ') : 'nothing'}`,
+      '', '**Why**', '', text(it.why), '', '**What changes**', '', text(it.whatChanges), '', '**Not included**', '', text(it.notIncluded)].join('\n'));
+  });
+  const created = newCapabilities.filter(c => !old.has(c.name)).map(c => c.name);
+  const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded${items.length > 1 ? ', in this order' : ''}: ${items.map((it, i) => `item ${i + 1}, ${text(it.title)} (${it.id})`).join('; ')}.`,
+    ...(created.length ? [`New ${created.length === 1 ? 'capability' : 'capabilities'} recorded: ${created.join(', ')}.`] : [])];
+  return {blocks, yes, next: text(next)};
+}
+export const intentShown = spec => { const p = intentParts(spec); return [...p.blocks, yesBlock(p.yes, p.next)].join('\n\n'); };
+// One small item asked together with its plan: the item blocks, how it will be built, then one "If you say yes" holding both parts' lines.
+export function askShown(spec, plan) {
+  const p = intentParts(spec);
+  return [...p.blocks, planHow(plan), yesBlock([...p.yes, PLAN_YES], p.next)].join('\n\n');
 }
 // Notes about a plan that do not refuse it: a task of more than eight steps.
 export const planNotes = plan => (plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`);

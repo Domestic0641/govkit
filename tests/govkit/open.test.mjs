@@ -380,7 +380,7 @@ test('plan written: a task of more than eight steps is a note in the output, not
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}).output, /^commit: /);
   const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
   assert.equal(e.header.find(x => x.key === 'summary').value, 'A sample.');
-  assert.ok(e.body.includes('## Shown to the owner\n### Executive summary\n\n- A sample.\n') && e.body.includes('Independent review: no: a fixture plan'));
+  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: in the planner\'s own context, because a fixture plan') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
 }));
 
 test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {

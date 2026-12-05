@@ -10,10 +10,10 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, meaningOf, meaningDraft, scenariosOf, tasksPartProblem} from './plan.mjs';
+import {parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, meaningOf, orderOf, meaningDraft, scenariosOf, tasksPartProblem} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf} from './finding.mjs';
 import {set as setFollowUp, followUpsOf} from './follow-up.mjs';
-import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
@@ -22,7 +22,7 @@ import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
-import {DRAFT_FILE, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
+import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
 
@@ -43,6 +43,13 @@ const AFTER_SHOWN = ['What changed', 'Follow-ups read', 'How it was worked out',
 const shownOf = raw => new RegExp(`^## Shown to the owner\\n([\\s\\S]*?)(?=\\n## (?:${AFTER_SHOWN.join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 // What the owner is shown of an approval entry: the summary, and a plan's re-check line under it.
 const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check'); return shownOf(raw) + (rc ? `\n\nre-check: ${rc}` : ''); };
+// The text the owner is shown of an intent approval, composed by the command from the drafted items and purposes and the entry's "What comes next".
+const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
+function intentSpec(repo, intent, raw) {
+  const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed])), titles = id => parsed[id];
+  return {items: orderOf(parsed).map(id => ({id, title: titles(id).title, capabilities: titles(id).capabilities.map(c => c.name), dependsOn: titles(id).dependsOn, why: titles(id).why, whatChanges: titles(id).whatChanges, notIncluded: titles(id).notIncluded})),
+    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: comesNextOf(raw)};
+}
 const checkGroup = name => name.startsWith('intent approved') ? 'intent approved' : name;
 
 // The project's govkit.yaml at the default ref; a malformed file refuses the call.
@@ -521,6 +528,8 @@ export function route(ctx, opts) {
     if (/^checked:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'checked', checkedAt);
     if (/^recorded:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'recorded', new Date().toISOString());
     if (d.id === 'plan-ledger' && d.entry === 'approval') raw = fillApproval(ctx, raw, {t, d});
+    // An intent approval's "Shown to the owner" is composed from the items, whatever the draft held there.
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
@@ -546,8 +555,13 @@ export function route(ctx, opts) {
   }
   const wrote = action === 'planning' && name === 'plan written' ? checkPlanWritten(ctx, {t, started, intent, entries, partly: !!opts.check && stopped}) : null;
   const putToOwner = list => {
-    const shown = list.filter(x => x.d.entry === 'approval').map(x => ({file: x.d.file, text: shownBlock(x.raw)}));
-    return ['Put this to the owner:', '', ...shown.flatMap((x, i) => [...(shown.length > 1 ? [`(${x.file})`] : []), x.text, ...(i < shown.length - 1 ? [''] : [])])].join('\n');
+    const approvals = list.filter(x => x.d.entry === 'approval'), gov = approvals.find(x => x.d.id === 'governance-ledger'), pl = approvals.find(x => x.d.id === 'plan-ledger');
+    // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
+    if (gov && pl && wants) {
+      const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
+      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw), parsePlan(planText(repo, t.name) ?? '')) + (rc ? `\n\nre-check: ${rc}` : '')].join('\n');
+    }
+    return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };
   // The fingerprints of what the owner is shown (docs/action-command.md, "What `route` checks", item 5).
   const fingerprints = () => {

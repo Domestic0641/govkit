@@ -7,7 +7,7 @@ import {start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
-import {parsePlan, planShown} from '../../govkit/bin/lib/plan.mjs';
+import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
 import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -28,6 +28,10 @@ const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
 const snap = (repo, ...dirs) => ({refs: git(repo, 'for-each-ref'), status: git(repo, 'status', '--porcelain'), wts: git(repo, 'worktree', 'list'), files: dirs.map(d => walk(join(d, '.govkit', 'drafts')))});
 const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); } catch (e) { a = e.message; } try { route(c, {...args, check: true}); } catch (e) { b = e.message; } return [a, b]; };
 
+// The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
+const ITEM_BLOCK = (cap, id, mark) => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**Not included**\n\nSync.`;
+const NEW_TAGS = '### New capability: tags\n\nkeeps notes.\n\n' + ITEM_BLOCK('tags', 'alpha', 'new') + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n- New capability recorded: tags.\n\nRecommended next step: Filled in.';
+
 test('intent approved --check: refuses as the route would, passes without --owner, changes nothing; the real route then commits', () => inRepo(repo => {
   seed(repo);
   start(ctx(repo), {action: 'planning', name: 'p1'});
@@ -40,11 +44,13 @@ test('intent approved --check: refuses as the route would, passes without --owne
   writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'tags', add: 'Notes have tags'}));
   const before = snap(repo, repo);
   const out = route(ctx(repo), {...args, check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n\nPut this to the owner:\n\nFilled in.\n');
+  assert.equal(out, 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n\nPut this to the owner:\n\n' + NEW_TAGS + '\n');
+  assert.ok(!out.includes('Executive summary') && !out.includes('.md)') && out.trimEnd().split('\n').filter(l => l === '### If you say yes').length === 1 && out.trimEnd().endsWith('Recommended next step: Filled in.'));
   assert.deepEqual(snap(repo, repo), before);
   assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['governance-ledger.approval.md', 'item.alpha.md', 'purpose.tags.md']);
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
   assert.match(readRecord(repo, 'items/alpha.md'), /^- authority: yes$/m);
+  assert.ok(parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1).body.includes(`## Shown to the owner\n${NEW_TAGS}\n`), 'the route records the text the check printed');
 }));
 
 test('plan written and a review route pass --check and change nothing; the real routes then succeed', () => inRepo(repo => {
@@ -62,7 +68,8 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n(governance-ledger.approval.md)\nFilled in.\n\n(plan-ledger.approval.md)\n' + planShown(parsePlan(PLAN())) + '\n');
+  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n' + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n');
+  assert.ok(!out.includes('.approval.md') && out.split('### If you say yes').length === 2, 'one text, no file labels, one "If you say yes"');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
   assert.match(readRecord(repo, 'items/beta.md'), /^- route: plan written$/m);
@@ -129,7 +136,8 @@ test('an approval changed after the check is refused and the check prints its su
   const shown = 'Alpha adds search; nothing else.\n\n- search by title\n- search by tag';
   writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`));
   const out = route(ctx(repo), {...args, check: true}).output;
-  assert.ok(out.endsWith(`\nPut this to the owner:\n\n${shown}\n`), out);
+  // the summary written by hand is replaced: the check prints the text composed from the item
+  assert.ok(out.endsWith(`\nPut this to the owner:\n\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n\nRecommended next step: Filled in.\n`) && !out.includes('Alpha adds search'), out);
   const at = startOf(dir).check.at;
   assert.match(at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   // an edit of the summary after the check is refused; the route's own header lines are not compared
@@ -142,7 +150,7 @@ test('an approval changed after the check is refused and the check prints its su
   const entry = parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1), h = k => entry.header.find(x => x.key === k)?.value;
   assert.equal(h('checked'), at2);
   assert.equal(h('authority'), 'yes, as shown');
-  assert.ok(entry.body.includes('Alpha adds search; nothing else.'));
+  assert.ok(entry.body.includes(`## Shown to the owner\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes`) && !entry.body.includes('Alpha adds search; nothing else.'), 'the record holds the composed text, not the hand-written one');
 }));
 
 test('an owner route refuses without a check', () => inRepo(repo => {
@@ -166,7 +174,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   fill(join(d, 'governance-ledger.approval.md'));   // the plan's approval entry needs no writing: the command fills it from the plan
   assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*The command wrote the approval entry from the plan.*after their answer write the tasks, then take the route with --owner\./.test(e.message) && e.message.includes('`write-tasks`'));
   // the early check prints the summary the owner is asked about, as the full check does
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.includes('\n\nPut this to the owner:\n\n') && e.message.includes('### Executive summary') && e.message.indexOf('Put this to the owner') < e.message.indexOf('`write-tasks`'));
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => e.message.includes('\n\nPut this to the owner:\n\n') && e.message.includes('### How it will be built') && e.message.indexOf('Put this to the owner') < e.message.indexOf('`write-tasks`'));
   assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
   // the real route needs the tasks, which come after the check
   writeFileSync(plan, PLAN());
@@ -267,5 +275,5 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
-  assert.match(route(ctx(wt), {...args, check: true}).output, /\nIndependent review: no: [^\n]*\n\nre-check: in context: one word of a decision\n/);
+  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### If you say yes\n\n- [^\n]*\n\nre-check: in context: one word of a decision\n/);
 }));

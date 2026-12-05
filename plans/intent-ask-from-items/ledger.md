@@ -75,3 +75,119 @@ Commit 4f48d5853: the owner-approvals purpose and requirements, the item `intent
 - Tests: existing in-process route and unit tests changed in their expected text; no new harness.
 - Documentation: three policy texts, each with its file, reader and point.
 - Independence: "no" is right: composition of printed text inside one route, guarded by unchanged fingerprints and by the route tests.
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: intent-ask-from-items
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: c0fd71c3d
+summary: plan.mjs composes the intent text, how the plan will be built, and the joined text
+task: 1
+outcome: done
+worker: tasks-20261205113423 · claude-bridge/claude-sonnet-5-5
+
+## Done
+In `govkit/bin/lib/plan.mjs`: `intentParts`/`intentShown` (a block per new capability, then "Item n of m: <title>" blocks with capabilities marked new or existing, depends on by item number, else id, else nothing, then Why, What changes, Not included; then "If you say yes" with the items in order, new capabilities and the recommendation last), `planHow` and `planShown` (level-three "How it will be built" with the bullets, the What changes where table when there is one, "How it is reviewed:" in plain words, then "If you say yes": the tasks are written, reviewed and built next), and `askShown` (item blocks, how it will be built, one "If you say yes" holding both parts' lines). In `govkit/bin/lib/items.mjs`: `purposeField` is exported; nothing the drafts check refuses changed.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs` passed, in the three-file run: 139 pass, 0 fail. `passed`
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: intent-ask-from-items
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: c0fd71c3d
+summary: the route composes the intent approval's shown text and puts one joined text to the owner
+task: 2
+outcome: done
+worker: tasks-20261205113423 · claude-bridge/claude-sonnet-5-5
+
+## Done
+In `govkit/bin/lib/action.mjs`: when an intent approval entry is built and items or purposes are drafted, its "Shown to the owner" is replaced by `intentShown` of the drafted items (dependency order, `orderOf`), the new purposes ("What it is" by `purposeField`), `capabilityNames` and the entry's "What comes next", under --check and on the real route. `putToOwner` prints no file labels; with an intent approval and a plan approval together it prints `askShown` plus the re-check line when there is one, otherwise each approval's text. Fingerprints are unchanged.
+
+## Proof observed
+`node --test tests/govkit/check-route.test.mjs` passed, in the same three-file run: 139 pass, 0 fail. `passed`
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: intent-ask-from-items
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: c0fd71c3d
+summary: template, card and command document say the command writes the summary
+task: 3
+outcome: done
+worker: tasks-20261205113423 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/records/governance-ledger.md`: "Shown to the owner" is written by the command from the items and "What comes next"; "What comes next" is the recommendation printed last. `govkit/records/plan-ledger.md`: "Shown to the owner" says what the command writes now. `govkit/cards/planning.md`: write-intent no longer asks for the summary (approve-intent unchanged). `govkit/docs/action-command.md`: both approvals' summaries are composed by the command, and a combined ask is one text with no file labels. `govkit/docs/placement.md` and `govkit/trace.md` needed no change.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems". `node govkit/bin/render.mjs planning` shows write-intent without the instruction to write the summary. The records, render and framework tests also passed (28). `passed`
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: intent-ask-from-items
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: c0fd71c3d
+summary: tests expect the composed text
+task: 4
+outcome: done
+worker: tasks-20261205113423 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`tests/govkit/check-route.test.mjs`: the intent check prints the composed text (new capability block, item block, "If you say yes" last) and the recorded entry holds the same; a hand-written summary is replaced; plan written with both approvals prints one text with no file labels and one "If you say yes"; the early-check and re-check tests expect the new headings. `tests/govkit/plan.test.mjs`: planShown starts with "How it will be built", has no "Executive summary", keeps the table and the review line; a new `intentShown` test (numbering, dependencies by item number or id, a new capability once). `tests/govkit/open.test.mjs`: the recorded plan approval is checked against the new shape.
+
+## Proof observed
+`node --test tests/govkit/check-route.test.mjs tests/govkit/plan.test.mjs tests/govkit/open.test.mjs`: 139 pass, 0 fail. `passed`
+
+## Differs from the task
+no
+
+## Findings
+none

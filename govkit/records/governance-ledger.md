@@ -20,7 +20,11 @@ Each purpose and each item approved, by name or id, new or changed. The text
 approved is the text of those files at this commit; it is not repeated here.
 
 ## Shown to the owner
-The summary the owner was shown, word for word, including what was left out.
+Written by the command from the items and purposes and the "What comes
+next" section: each item as a block, a new capability explained once, and
+"If you say yes" last. Leave it as the template gives it; whatever is
+written here is replaced. The owner is shown this text, and the check
+fingerprints its inputs.
 
 ## How it was worked out
 The request in the owner's words, and the points the conversation settled:
@@ -40,8 +44,10 @@ sent on as a follow-up. Or "none found".
 Why each item is needed, and why no two can be one.
 
 ## What comes next
-What each item depends on, or that nothing depends on anything. What the
-owner said matters most. The item or items to work on next, and why.
+The recommendation, which is printed last in the text the owner is shown:
+the item or items to work on next, and why. Also what each item depends
+on, or that nothing depends on anything, and what the owner said matters
+most.
 
 ## Follow-ups read
 Each open follow-up read: taken up (by which item), left or not applicable.
