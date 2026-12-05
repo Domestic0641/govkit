@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: The kit should tell an implementation correction from a correction of protected meaning: they have different governance paths, and a test detail went to the owner as a change of meaning.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: taken
+note: taken: owner-side-of-planning
 
 ## Why it matters
 The owner was stopped to approve the correction of one test assertion.
