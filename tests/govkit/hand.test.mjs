@@ -194,10 +194,14 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   assert.equal(handJson(wt, d.id).role, 'plan-reviewer');
   assert.ok(q.includes('# Standards'));
   assert.match(q, /### Changed files\n\n- alpha\.txt · no task\n/);
+  // The packet carries the mechanical check, the steps of the card, and a skeleton with the check already written in.
+  assert.match(q, /### Mechanical check\n\n`{4}text\nTasks: all\.[\s\S]*unplanned file \(1\)/);
+  assert.ok(q.includes('### Steps to do') && q.includes('This is the delivery review. Do these steps'));
+  assert.match(skeleton(q), /## Proofs run\n- task 1 · `test -f search\.txt` · exit 1[\s\S]*observation: not run by the command[\s\S]*## Mechanical check\n- Size: 1 file changed/);
   // A task whose text names the file, by its base name or its path, is listed with its number.
   const text = readFileSync(join(wt, 'plans', 'p1', 'plan.md'), 'utf8');
-  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('the tests pass', 'the tests pass for alpha.txt')), ['- alpha.txt · task 1']);
-  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('the tests pass', 'see xalpha.txt')), ['- alpha.txt · no task']);
+  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'shows the file for alpha.txt')), ['- alpha.txt · task 1']);
+  assert.deepEqual(changedFilesLines(wt, 'p1', text.replace('shows the file', 'see xalpha.txt')), ['- alpha.txt · no task']);
 }));
 
 const noHand = repo => !existsSync(join(repo, '.govkit', 'hand')) || readdirSync(join(repo, '.govkit', 'hand')).length === 0;
@@ -564,7 +568,7 @@ test('hand starts the action itself when this session started it before; the wai
 }));
 
 // ---- a re-review is bounded to what changed; a packet is read once
-const findings = (wt, action) => { start(ctx(wt), {action, ...P}); fillFile(join(drafts(wt), `plan-ledger.${action}.md`), {open: true}); route(ctx(wt), {action, ...P, route: 'findings'}); };
+const findings = (wt, action) => { start(ctx(wt), {action, ...P}); fillFile(join(drafts(wt), `plan-ledger.${action}.md`), {open: true}); route(ctx(wt), {action, ...P, route: 'findings', owner: 'test: the planner reviews it'}); };
 // Every open finding in the plan's ledger settled as the planner does, before a route that refuses an open one.
 const settleOpen = (wt, touches) => { for (const f of findingsOf(readLedger(wt, 'p1')).filter(x => x.status === 'open')) settle(ctx(wt), {name: 'p1', ref: `${f.entry}.${f.n}`, status: 'corrected', touches, why: 'done in the test'}); };
 // planning again after findings: the plan edited, `plan written` taken (tasks edits need no owner; a Meaning edit does).

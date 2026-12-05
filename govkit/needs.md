@@ -92,9 +92,10 @@ command starts another context).
 | D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
 | D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
 | D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger.md, delivery-review` |
-| D4 | dispatch | When the plan's Review line says review or challenge: a worker in a fresh context that gets D1 and D2, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
-| D5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
+| D4 | dispatch | When the mechanical check (D7) has a flag or the plan's level is review or challenge, and the review is the first or substantially new: a worker in a fresh context that gets D1, D2 and D7, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
+| D5 | check | When D4 holds, the entry's reviewer is `independent`, unless the owner's words are given with `--owner` and the entry records them | `rules/independent-review.md` |
 | D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
+| D7 | check | `govkit deliver-check`: each task's Proof command run in the worktree, the changed files against the files the tasks name, the evidence that differs, the size, the project check, and a `flags:` line; written into the draft | `read-delivery` |
 
 ## completion
 

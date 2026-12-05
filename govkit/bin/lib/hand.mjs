@@ -15,6 +15,7 @@ import {workerFromLog} from './measure.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
+import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
 
@@ -162,7 +163,7 @@ function approvedMeaning(repo, t) {
 }
 // A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
 // Meaning changed since then, the Meaning's diff is added, and when over half of it changed it is a first review again.
-function reviewInputs(repo, t, unit, doc) {
+function reviewInputs(repo, t, unit, doc, started) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
@@ -175,7 +176,7 @@ function reviewInputs(repo, t, unit, doc) {
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
   const told = levelText(doc, plan, unit);
-  if (told) inputs.push({heading: 'Review level', body: told});
+  if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told});
   const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
   for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
   // By name only in a bounded re-review; the text otherwise.
@@ -195,6 +196,14 @@ function reviewInputs(repo, t, unit, doc) {
   const short = c => git(repo, ['rev-parse', '--short', c]).trim();
   const reasons = unit === 'plan-review' ? unchangedReasons(repo, t) : [];
   if (reasons.length && !again) inputs.push({heading: 'Written with --unchanged', body: `Written with --unchanged since the last plan review: ${reasons.join('; ')}`});
+  // The mechanical check made at the start of the delivery review (or now, when the commit moved since): the reviewer does not run the proofs again.
+  let dc = null;
+  if (unit === 'delivery-review') {
+    const head = git(repo, ['rev-parse', 'HEAD']).trim();
+    dc = started?.deliverCheck?.head === head ? started.deliverCheck : deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(ledger)});
+    if (started && dc !== started.deliverCheck) updateStart(draftDir(repo, t), cur => ({...cur, deliverCheck: dc}));
+    inputs.push({heading: 'Mechanical check', body: fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')});
+  }
   if (unit === 'delivery-review') {
     const from2 = reviewedPlan(repo, t)?.commit, range = from2 ? `${short(from2)}..${short('HEAD')}` : null;
     const files = changedFilesLines(repo, t.name, text);
@@ -204,9 +213,9 @@ function reviewInputs(repo, t, unit, doc) {
       inputs.push({heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
     }
   }
-  if (!known) return {numbers: null, inputs};
+  if (!known) return {numbers: null, inputs, dc};
   const at = short(from);
-  if (replaced) return {numbers: null, inputs, intro: `This is a first review again: more than half of the Meaning changed since the earlier review, which read everything at ${at}. Review everything.`};
+  if (replaced) return {numbers: null, inputs, dc, intro: `This is a first review again: more than half of the Meaning changed since the earlier review, which read everything at ${at}. Review everything.`};
   const sinceDiff = git(repo, unit === 'plan-review' ? ['diff', from, 'HEAD', '--', rel] : ['diff', from, 'HEAD', '--', '.', `:(exclude)plans/${t.name}`]).trimEnd();
   const after = [{heading: `Diff since the earlier review (${at}..${short('HEAD')})`, body: sinceDiff ? fence(sinceDiff, 'diff').join('\n') : 'no changes'}];
   const settled = [`Entry ${last.number} (${hv(last, 'route')}):`, ...(findingLines(last).length ? findingLines(last) : ['no finding lines'])];
@@ -226,7 +235,7 @@ function reviewInputs(repo, t, unit, doc) {
     lead.push(...(added.length ? added.map(e => ({heading: `Evidence entry ${e.number} (added since)`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence added since', body: 'none'}]));
   }
   const check = `Check the corrections made since, and what depends on them; do not review again what is unchanged. A correction you prescribe is checked against the command and the standards as the plan is.`;
-  return {numbers: null, inputs: [...lead, ...inputs], bounded: last.number,
+  return {numbers: null, inputs: [...lead, ...inputs], dc, bounded: last.number,
     intro: meaningMoved ? `This is a re-review, and the Meaning changed since the earlier review, which read everything at ${at}. Review the Meaning where it changed and where the tasks depend on it. ${check}`
       : `This is a re-review. An earlier review read everything at ${at}. ${check}`};
 }
@@ -262,7 +271,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc);
+    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started);
   const role = resolveRole(kitRoot, WORKFLOW[unit]);
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
   // Nothing has been written so far.
@@ -276,7 +285,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   const level = unit === 'plan-review' ? planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? '') : '';
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), ...(level ? {level} : {}), ...(unit === 'research' && got.numbers?.length ? {answers: got.numbers.join(', ')} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
-    .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
+    .map(e => (got.dc ? fillDelivery(e, got.dc) : e).replace(/\n+$/, '')).join(SEP) + '\n';
   const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '- The entry to fill is the last section of this packet, "Result to fill".', '',
     'The result is the entry (or entries) in that section, filled in. Keep every header line as given; fill `summary` and the lines after `base`. Leave `authority` empty.', '',
     '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');

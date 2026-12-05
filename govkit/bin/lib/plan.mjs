@@ -481,7 +481,7 @@ function parseRisks(text) {
 }
 const parseDecisions = text => splitSections(text, '###').map(d => { const b = bullets(d.lines); return {title: d.heading.trim(), choice: byLabel(b, 'Choice'), why: byLabel(b, 'Why'), rejected: byLabel(b, 'Rejected')}; });
 // A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
-const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
+export const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
 // A step: `- <n>.<m> <file>: <what becomes true>`; the file may stand in backticks, be marked `new:`, or be `(no file)`. `file` is null when none is named.
 const STEP = /^- (\d+)\.(\d+)[ \t]+(.*)$/, FILE_PART = /^(new:[ \t]*)?`?(new:[ \t]*)?([^\s`:()]+)`?(?:[ \t]*\([^)]*\))?[ \t]*:[ \t]*(.*)$/s;
 function parseStep(line) {
@@ -708,7 +708,7 @@ export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.len
 
 // ---- what `plan written` checks of a plan against the repository and its ledger (the checks that need no judgment)
 // [{path, isNew}] for the paths a line names in backticks. A path is new when `new:` stands before it, inside the backticks or just outside.
-function pathsIn(line, slash) {
+export function pathsIn(line, slash) {
   const out = [];
   for (const m of String(line).matchAll(/`([^`]+)`/g)) {
     const fresh = /^\s*new:/i.test(m[1]) || /\bnew:\s*$/i.test(line.slice(0, m.index));

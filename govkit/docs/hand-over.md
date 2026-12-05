@@ -125,15 +125,25 @@ in its own action.
 
 ## Independent review
 
-When the plan's Review line says `review` or `challenge`, `plan-review` and
-`delivery-review` take the route `passed` or `findings` only with a
-returned review for the commit under review, and the entry must be as the
-reviewer wrote it. The command writes the entry's `reviewer` line.
+When the plan's Review line says `review` or `challenge`, `plan-review` takes
+the route `passed` or `findings` only with a returned review for the commit
+under review, and the entry must be as the reviewer wrote it. The command
+writes the entry's `reviewer` line.
 
-This holds for the first review of each kind on the branch. Once an
-independent review of an action is committed there, a later review of that
-action, a re-review of corrections, may be made in the planner's context,
-with `reviewer: same context`.
+This holds for the first plan review on the branch. Once an independent
+review of it is committed there, a later review, a re-review of corrections,
+may be made in the planner's context, with `reviewer: same context`.
+
+`delivery-review` follows the rule `independent-review`: the command reads
+the mechanical check stored with the start (`govkit deliver-check`), the plan's
+level and the ledger. When a fresh reviewer is needed, the route is refused
+(`needs-independent`) without a returned review, unless the owner's words
+are given with `--owner`; the entry's reviewer line then ends `· the owner
+said: <words>`. The delivery review packet carries the check. A fresh
+reviewer may be handed at any time. A delivery is substantially new when over
+half of the lines the last delivery review saw (added between the plan
+review's commit and that review's `base`) are removed or changed in the
+diff from that `base` to HEAD, read from `git diff -U0`.
 
 A review belongs to the commit it was handed at: if the branch has moved,
 the review is handed again. A review taken from a worker is committed as

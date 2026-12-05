@@ -218,6 +218,7 @@ ${items.map(id => `| ${id} | Notes can be searched | A word finds a note | a tes
 Realizes: Notes can be searched
 Read: \`README.md\`
 - 1.1 \`README.md\`: the find command is described
-Proof: the tests pass
+- 1.2 new: \`search.txt\`: the search file is made
+Proof: \`test -f search.txt\` shows the file
 Where: here
 `;

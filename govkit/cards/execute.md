@@ -37,7 +37,9 @@ executor
 3. judge `assess-returns` · For each returned entry: the evidence records
    what the worker ran, as its account; was the proof observed, and does
    the result match the task? Correct inside the task; return
-   everything else as a finding or a follow-up.
+   everything else as a finding or a follow-up. After the last task has
+   returned and is assessed, the next step is the delivery review: take
+   `delivered`.
    - Ref: rules `findings`, `follow-ups`
    - Produces: `plan-ledger` › evidence
 

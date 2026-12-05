@@ -102,13 +102,17 @@ or "no task">
 reviewer: <same context | independent> · <model>
 
 ## Proofs run
-For each task: the proof's command, run once under `timeout 120`, its exit
-code and its last lines. A proof that is not a command: what the reviewer
-observed, and where. A failing proof, or one stopped at the limit (too
-slow), is a finding. A re-check in the planner's context (`reviewer: same
-context`) is a short entry instead, with only the sections "What was
-corrected", "Checked against" and "Findings"; it reruns only the corrected
-tasks' proofs and says so under "Checked against".
+Written by the command from `govkit deliver-check`: for each task, the
+proof's command, its exit code, seconds and last lines. A Proof that is not a
+command is listed as "observation: not run by the command". A failing proof
+is a finding; so is one stopped at the limit (too slow). You do not run these
+proofs again. If you probe where a proof is thin, add a line saying what you
+ran.
+
+## Mechanical check
+Written by the command: the size, the files no step names, the evidence that
+differs from the task, the project check, and the `flags:` line. Judge each
+flag.
 
 ## Findings
 Lines in the form the findings rule gives, or "none". A line that does not
@@ -119,7 +123,9 @@ line each, as notes, or as open lines when the delivery should change.
 ## Sound
 One line for each thing judged sound that a reader would want to know:
 the tasks delivered, nothing unplanned, the tests and documents, the
-scenarios shown. A line each, not a section each.
+scenarios shown. For each scenario the plan has the owner confirm, a line
+`To check: <what to look at or run, and what they should see>`. A line each,
+not a section each.
 ```
 
 ## Entry kind: completion

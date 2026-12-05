@@ -18,6 +18,7 @@ import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine} from './usage.mjs';
+import {deliverCheck, fillDelivery, correctedTasks, needsFresh} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
@@ -244,20 +245,26 @@ export function start(ctx, opts) {
   if (told) inputs = inputs.replace(/\n+$/, '\n\n') + `${told}\n`;
   if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
+  // The mechanical delivery check (deliver.mjs): made at each start of a delivery review, for the corrected tasks only after an earlier review; a restart with nothing committed since keeps it.
+  const dHead = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, mech = action === 'delivery-review' && stage === 'open';
+  let dc = mech && prior?.deliverCheck?.head === dHead && !opts.fresh ? prior.deliverCheck : null;
+  const ran = mech && !dc;
+  if (ran) { let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(es)}); }
+  if (dc) inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}`;
   const drafts = draftsOf(doc, action, stage);
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const header = {action, route: 'pending', date: today(), session: sessionOf(env), base};
   // Nothing has been written so far. Build the drafts to write.
   const record = {action, target: t.label, stage, date: today(), head: git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: tip,
-    ...(stage === 'open' ? {items} : {}), drafts: {}};
+    ...(stage === 'open' ? {items} : {}), ...(dc ? {deliverCheck: dc} : {}), drafts: {}};
   const toWrite = [];
   for (const d of drafts) {
     const path = join(dir, d.file);
-    if (keep && existsSync(path)) {
-      const old = prior.drafts?.[d.file];
-      record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
-    } else {
-      const text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})});
+    const old = prior?.drafts?.[d.file], keepIt = keep && existsSync(path) && !(ran && d.entry === 'delivery-review' && old && sha1(readFileSync(path, 'utf8')) === old.sha1);   // an untouched delivery draft is made again from a new check
+    if (keepIt) record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
+    else {
+      let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})});
+      if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc);
       toWrite.push({path, text});
       record.drafts[d.file] = {path, sha1: sha1(text)};
     }
@@ -362,12 +369,14 @@ function approvedPlan(repo, t) {
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
 
 const isReviewEntry = x => x === 'plan-review' || x === 'delivery-review';
-// On every route of a review action (hand-over.md, "Independent review").
-function checkIndependent(repo, t, action, dir, started, name) {
+// On every route of a review action (hand-over.md, "Independent review"). Returns the owner's words when they let the planner review in context what needed a fresh reviewer.
+function checkIndependent(repo, t, action, dir, started, name, owner) {
   const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
   const held = ind && ind.unit === action, taken = held && ind.head === head, file = `plan-ledger.${action}.md`;
-  // A fresh reviewer is for a first review at the level review or challenge. (The delivery review reads the plan's level too, until its own rule is built.)
-  const level = planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), yes = level !== 'check';
+  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  // A plan review: a fresh reviewer for a first review at the level review or challenge. A delivery review: see needsFresh (deliver.mjs).
+  const level = planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), delivery = action === 'delivery-review';
+  const need = delivery ? needsFresh(repo, {name: t.name, es, dc: started.deliverCheck, base: reviewedPlan(repo, t).commit}) : null, yes = delivery ? !!need.fresh : level !== 'check';
   const again = `Run govkit hand ${t.name} --unit ${action} again for a new one.`;
   let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* absent */ }
   let reviewer = '';
@@ -376,18 +385,25 @@ function checkIndependent(repo, t, action, dir, started, name) {
   if (held && (text === null || sha1(text) !== ind.sha1) && (reviewer || yes || text === null))
     throw refuse('review-edited', 'stop', `the draft ${file} is not as the independent reviewer returned it; an independent review is committed as it was written. ${again}`);
   if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; write "reviewer: same context · <model>", or hand the review: govkit hand ${t.name} --unit ${action}.`);
+  if (taken || !['passed', 'findings'].includes(name)) return null;
+  if (delivery) {
+    if (need.missing) throw refuse('no-mechanical-check', 'retry-safe', `no mechanical check was made for this commit; run: govkit deliver-check ${t.name}.`);
+    if (!need.fresh) return null;
+    if (owner) return owner;
+    throw refuse('needs-independent', 'stop', `${need.why}; this review is independent: run govkit hand ${t.name} --unit ${action}, or, if the owner says the planner may review it, route again with --owner "<their words>".`);
+  }
   // Once an independent review of this action is committed on the branch, a later one, a re-review of corrections, may be made in context.
   // After a revised Meaning (a plan review only) that holds only when the newest approval entry says `re-check: in context: …`.
-  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const last = f => es.findLastIndex(f), indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer'))), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
-  const fresh = action === 'plan-review' && prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
+  const fresh = prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
   // A plan with over half of its Meaning replaced since the last review is new: its review is a first review (at the level review or challenge).
-  const was = action === 'plan-review' && yes && prior >= 0 ? approvedOf(readAt(repo, hv(es[prior], 'base'), planFile(t.name)) ?? '') : null, now = was === null ? null : approvedOf(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
+  const was = yes && prior >= 0 ? approvedOf(readAt(repo, hv(es[prior], 'base'), planFile(t.name)) ?? '') : null, now = was === null ? null : approvedOf(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
   const replaced = was !== null && now !== null && (d => d.changed * 2 > d.length)(lineDiff(was, now));
-  if (!taken && ['passed', 'findings'].includes(name) && (fresh || replaced || (yes && indAt < 0)))
+  if (fresh || replaced || (yes && indAt < 0))
     throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
       : replaced ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
         : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
+  return null;
 }
 
 // The usage trailers of a route (docs/completion.md, "Cost"): the calling session's use since the start, and each worker taken.
@@ -568,7 +584,11 @@ export function route(ctx, opts) {
   const withdrawing = action === 'planning' && stage === 'open' && name === 'withdrawn', bare = withdrawing && ownCommits(repo) === 0;
   if (withdrawing) { const raw = withdrawnEntry(ctx, t, started, owner, bare); entries.push({d: {id: 'governance-ledger', entry: 'withdrawn', file: '(written by the command)', text: raw}, raw, body: ''}); }
   // An independent review (hand-over.md, "Independent review").
-  if (['plan-review', 'delivery-review'].includes(action)) checkIndependent(repo, t, action, dir, started, name);
+  if (['plan-review', 'delivery-review'].includes(action)) {
+    const by = checkIndependent(repo, t, action, dir, started, name, owner);
+    // The owner let the planner review in context what needed a fresh reviewer: their words go on the reviewer line.
+    if (by) for (const x of entries.filter(x => x.d.entry === 'delivery-review')) x.raw = setHeader(x.raw, 'reviewer', `${hv(parseLedger(x.raw).entries[0], 'reviewer')} · the owner said: ${by}`);
+  }
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {
     const open = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].find(f => f.status === 'open');

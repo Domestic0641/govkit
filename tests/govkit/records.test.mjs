@@ -154,9 +154,9 @@ test('a re-check in the planner\'s context may be the short entry; an independen
   assert.deepEqual(validateEntry(kit, parsed(approval)), [], 'a first approval has no re-check line to fill');
 });
 
-test('the two independent reviews hold short sections: Read, Findings, Sound; Proofs run, Findings, Sound', () => {
+test('the two independent reviews hold short sections: Read, Findings, Sound; Proofs run, Mechanical check, Findings, Sound', () => {
   assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', '## Findings', '## Sound']);
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Findings', '## Sound']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', '## Findings', '## Sound']);
   const old = filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'independent · test', 'meaning-unchanged': 'yes'}).replace('## Sound', '## Research covers');
   const msg = validateEntry(kit, parsed(old))[0];
   assert.ok(msg.endsWith('"## Research covers" is not one of the template\'s headings. The template\'s headings, each once and in this order: ## Read | ## Findings | ## Sound (a re-check with "reviewer: same context" holds only: ## What was corrected | ## Checked against | ## Findings)'), msg);

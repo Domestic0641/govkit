@@ -14,8 +14,9 @@ import {parsePlan, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequir
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The lines that tell a plan review its level, and with `steps` the steps of that level (those of the plan-review card up to it), as a worker is given them.
-// '' for any other action.
+// A delivery review has no level: a worker is given all the steps of its card. '' for any other action.
 export function levelText(doc, plan, action, steps = true) {
+  if (action === 'delivery-review') return steps ? `This is the delivery review. Do these steps and write what you find in the entry:\n\n${(doc.actions.find(a => a.id === action)?.steps ?? []).map(s => `- ${collapse(s.text)}`).join('\n')}` : '';
   if (action !== 'plan-review') return '';
   const level = levelOf(plan) || 'review', card = doc.actions.find(a => a.id === 'plan-review');
   const todo = steps ? (card?.steps ?? []).filter(s => s.label !== 'read-plan' && inLevel(s.label, level)).map(s => `- ${collapse(s.text)}`) : [];

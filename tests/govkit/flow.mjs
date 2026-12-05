@@ -1,6 +1,6 @@
 // Shared by the completion, hand-over and follow-up tests: a plan carried from its items to the point where completion is next.
 // Builds on fixtures.mjs; every call runs without a launcher unless a test passes one.
-import {writeFileSync} from 'node:fs';
+import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, route, open} from '../../govkit/bin/lib/action.mjs';
 import {git, ctx, intentDir, fill, checked, PLAN} from './fixtures.mjs';
@@ -69,16 +69,18 @@ export function passPlanReview(wt, name = 'p1') {
   fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});
   return route(ctx(wt), {action: 'plan-review', name, route: 'passed'});
 }
-export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}) {
+export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no') {
   start(ctx(wt), {action: 'execute', name});
   for (const [p, t] of Object.entries(files)) writeFileSync(join(wt, p), t);
-  fill(join(draftsIn(wt, name), 'plan-ledger.evidence.md'), {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'}});
+  const file = join(draftsIn(wt, name), 'plan-ledger.evidence.md');
+  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'}});
+  writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', `## Differs from the task\n${differs}`));
   return route(ctx(wt), {action: 'execute', name, route: 'delivered'});
 }
 export function passDeliveryReview(wt, name = 'p1') {
   start(ctx(wt), {action: 'delivery-review', name});
   fill(join(draftsIn(wt, name), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
-  return route(ctx(wt), {action: 'delivery-review', name, route: 'passed'});
+  return route(ctx(wt), {action: 'delivery-review', name, route: 'passed', owner: 'test: the planner reviews it'});
 }
 // From open to completion next. `beforeReview(wt)` runs on the branch before the delivery review (to add work to it).
 export function toCompletion(repo, o = {}) {

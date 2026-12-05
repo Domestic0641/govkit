@@ -1,7 +1,7 @@
 # Review level
 
 Applies: pasted
-Summary: Weigh the stakes, the difficulty and the value of a second opinion to pick how the plan is reviewed: a check, a review or a challenge. From review up, a fresh reviewer makes the first plan review. Cost is one factor, never the only one.
+Summary: Weigh the stakes, the difficulty and the value of a second opinion to pick how the plan is reviewed: a check, a review or a challenge. From review up, a fresh reviewer makes the first plan review; a delivery review needs one when its mechanical check has a flag or the level asks, and it is new. Cost is one factor, never the only one.
 
 Shared by `planning`, which sets the level, and the two reviews and
 `execute`, which act on it.
@@ -60,6 +60,16 @@ card has the steps; the reviewer is given those of its level.
   `re-check` line either `in context:` and why the revision is a small,
   bounded, low-risk edit, or `fresh reviewer`. Only the first lets the
   re-review be made in context.
+
+A **delivery review** has no level of its own. A fresh reviewer makes it
+when the mechanical check of the delivery (`govkit deliver-check`) has any
+flag or the plan's level is review or challenge, and this is the change's
+first delivery review or the delivery is substantially new: over half of the
+lines the last delivery review saw were changed again. Otherwise the planner
+makes it in its own context, in the same entry. A correction after a delivery
+review is re-checked by the planner. The owner may raise it at any time, and
+may say in a word that the planner reviews in context what needed a fresh
+reviewer; the entry records the words.
 
 A **small, bounded, low-risk edit** is work small enough to do and check in
 one pass, confined to named lines or files, whose mistake would be easy to
