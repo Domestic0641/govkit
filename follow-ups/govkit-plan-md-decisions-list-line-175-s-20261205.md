@@ -10,8 +10,8 @@ base: b80a089d0
 summary: govkit/PLAN.md decisions list (line 175) still says a review is independent when the stakes are high or the plan depends on judgment; records/plan.md Meaning lead-in repeats 'Approved by the owner'.
 for: new capability
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 This change made a fresh review the default; the build plan contradicts it.
