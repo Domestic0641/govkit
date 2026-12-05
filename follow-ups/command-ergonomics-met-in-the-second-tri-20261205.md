@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-05
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: Yes
-base: 94a189017
-summary: Command ergonomics met in the second trial: settling a finding, waiting on a hand, Measured-by lines, finding the worktree, a placeholder false alarm, and what follow-up add says.
-for: new capability
-seen-in: owner-facing-approvals
-status: open
-note:
+# Command ergonomics met in the second trial: settling a finding, waiting on a hand, Measured-by lines, finding the worktree, a placeholder false alarm, and what follow-up add says.
 
 ## Why it matters
 Each cost calls, a read of the kit's source or a script, on every change.
@@ -27,3 +14,19 @@ govkit finding settle; hand --wait printing summary, findings and cost; open pre
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-05
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: Yes
+- base: 94a189017
+- summary: Command ergonomics met in the second trial: settling a finding, waiting on a hand, Measured-by lines, finding the worktree, a placeholder false alarm, and what follow-up add says.
+- for: new capability
+- seen-in: owner-facing-approvals
+- status: open
+- note:

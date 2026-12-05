@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-05
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: Yes
-base: 94a189017
-summary: A re-review resumes the first reviewer's session instead of starting a fresh one.
-for: work-contexts
-seen-in: owner-facing-approvals
-status: open
-note:
+# A re-review resumes the first reviewer's session instead of starting a fresh one.
 
 ## Why it matters
 The reviewer already holds the code and owns the correction it prescribed; a fresh reviewer re-reads everything and disputes the last one's wording.
@@ -27,3 +14,19 @@ hand --unit plan-review on re-entry continues the earlier reviewer's session wit
 
 ## Not checked
 Whether a resumed reviewer is still independent enough; what Paseo allows.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-05
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: Yes
+- base: 94a189017
+- summary: A re-review resumes the first reviewer's session instead of starting a fresh one.
+- for: work-contexts
+- seen-in: owner-facing-approvals
+- status: open
+- note:

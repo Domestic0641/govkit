@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: Reviews made by the plan's author in its own context found nothing and recorded a check that was not made.
-for: new capability
-seen-in: direct work
-status: taken
-note: taken: fresh-workers-do-the-work
+# Reviews made by the plan's author in its own context found nothing and recorded a check that was not made.
 
 ## Why it matters
 A review that cannot fail gives the owner no oversight and still costs tokens.
@@ -27,3 +14,19 @@ Hand plan review and delivery review to a fresh cheap worker by default (0.08 to
 
 ## Not checked
 How much a worker review costs on a large plan.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: Reviews made by the plan's author in its own context found nothing and recorded a check that was not made.
+- for: new capability
+- seen-in: direct work
+- status: taken
+- note: taken: fresh-workers-do-the-work

@@ -1,4 +1,4 @@
-# Capability: wanted-items
+# wanted-items
 
 ## Purpose
 
@@ -24,3 +24,15 @@ the owner.
   how its capabilities will be added and developed over time, in what
   sequence of changes, and what requirements or functionality each change
   will deliver.
+
+## Record
+- entry: 1
+- kind: purpose
+- record: capability
+- action: migration
+- route: none
+- date: 2026-12-04
+- session: migration
+- authority: none needed
+- base: none
+- summary: The project's forward plan: the new and changed capabilities and requirements the owner wants, divided into items that can each be delivered in one change, with the dependencies between them and the order they give.

@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
-authority: none needed
-base: b80a089d0
-summary: govkit/docs/hand-over.md still says the delivery review runs on the planner role; since b80a089d0 both reviews run on the plan-reviewer role.
-for: work-contexts
-seen-in: owner-facing-approvals
-status: open
-note: open: Keep all.
+# govkit/docs/hand-over.md still says the delivery review runs on the planner role; since b80a089d0 both reviews run on the plan-reviewer role.
 
 ## Why it matters
 It is the one document that says which model made a review the owner relies on.
@@ -27,3 +14,19 @@ Correct the two sentences in a direct edit, as a completion of the owner's step-
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+- authority: none needed
+- base: b80a089d0
+- summary: govkit/docs/hand-over.md still says the delivery review runs on the planner role; since b80a089d0 both reviews run on the plan-reviewer role.
+- for: work-contexts
+- seen-in: owner-facing-approvals
+- status: open
+- note: open: Keep all.

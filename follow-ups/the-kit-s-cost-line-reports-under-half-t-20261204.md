@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: The kit's cost line reports under half the real cost.
-for: new capability
-seen-in: direct work
-status: open
-note: open: Yes to both
+# The kit's cost line reports under half the real cost.
 
 ## Why it matters
 The budget and the efficiency objective are judged on a wrong number.
@@ -27,3 +14,19 @@ Record cache-write tokens; take a worker's usage on a failed hand too; check the
 
 ## Not checked
 What Paseo's LastUsage counts between two readings.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: The kit's cost line reports under half the real cost.
+- for: new capability
+- seen-in: direct work
+- status: open
+- note: open: Yes to both

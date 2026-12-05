@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: Small robustness defects found by reading and reproducing the code.
-for: new capability
-seen-in: direct work
-status: open
-note: open: Yes to both
+# Small robustness defects found by reading and reproducing the code.
 
 ## Why it matters
 Each fails rarely, with a raw message or silently.
@@ -27,3 +14,19 @@ Fix each with a test.
 
 ## Not checked
 The open stage end to end was read, not run.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: Small robustness defects found by reading and reproducing the code.
+- for: new capability
+- seen-in: direct work
+- status: open
+- note: open: Yes to both

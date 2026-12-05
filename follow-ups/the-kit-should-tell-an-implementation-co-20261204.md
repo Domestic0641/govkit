@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
-authority: that something that to me feels like a small implementation detail that doesn't belong to the protected meaning? That's an implementation correction. Is the kit differentiating between implementation corrections and protected meaning corrections? Because those have a different governance path.
-base: 7e630ff63
-summary: The kit should tell an implementation correction from a correction of protected meaning: they have different governance paths, and a test detail went to the owner as a change of meaning.
-for: new capability
-seen-in: stale-item-in-lists
-status: taken
-note: taken: owner-side-of-planning
+# The kit should tell an implementation correction from a correction of protected meaning: they have different governance paths, and a test detail went to the owner as a change of meaning.
 
 ## Why it matters
 The owner was stopped to approve the correction of one test assertion.
@@ -27,3 +14,19 @@ Keep Measured by to what the owner will observe for each scenario, and put which
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+- authority: that something that to me feels like a small implementation detail that doesn't belong to the protected meaning? That's an implementation correction. Is the kit differentiating between implementation corrections and protected meaning corrections? Because those have a different governance path.
+- base: 7e630ff63
+- summary: The kit should tell an implementation correction from a correction of protected meaning: they have different governance paths, and a test detail went to the owner as a change of meaning.
+- for: new capability
+- seen-in: stale-item-in-lists
+- status: taken
+- note: taken: owner-side-of-planning

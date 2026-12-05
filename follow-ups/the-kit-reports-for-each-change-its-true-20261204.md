@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: The kit reports for each change its true cost, active time, owner stops and corrections.
-for: new capability
-seen-in: direct work
-status: open
-note: open: Yes to both
+# The kit reports for each change its true cost, active time, owner stops and corrections.
 
 ## Why it matters
 The three objectives cannot be tracked without it; the old kit had a measure command.
@@ -27,3 +14,19 @@ Bring back a small measure report from the route commits and the session log.
 
 ## Not checked
 How much of the old measure code can be reused.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: The kit reports for each change its true cost, active time, owner stops and corrections.
+- for: new capability
+- seen-in: direct work
+- status: open
+- note: open: Yes to both

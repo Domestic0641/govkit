@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
-authority: none needed
-base: 7e630ff63
-summary: A handed worker commits nothing and a route makes one commit, so a plan cannot have tests committed before the code they prove, as the testing standard asks.
-for: new capability
-seen-in: stale-item-in-lists
-status: open
-note: open: I approved the follow-ups.
+# A handed worker commits nothing and a route makes one commit, so a plan cannot have tests committed before the code they prove, as the testing standard asks.
 
 ## Why it matters
 The standard says each planned test 'is committed before the code it proves'; the kit's own flow makes that impossible when both tasks are in one hand-over.
@@ -27,3 +14,19 @@ Either drop the sentence from the standard (the worker's evidence that the tests
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+- authority: none needed
+- base: 7e630ff63
+- summary: A handed worker commits nothing and a route makes one commit, so a plan cannot have tests committed before the code they prove, as the testing standard asks.
+- for: new capability
+- seen-in: stale-item-in-lists
+- status: open
+- note: open: I approved the follow-ups.

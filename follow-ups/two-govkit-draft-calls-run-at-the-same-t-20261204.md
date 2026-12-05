@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
-authority: none needed
-base: 7e630ff63
-summary: Two govkit draft calls run at the same time lose one draft's registration: the file exists but no route collects it.
-for: new capability
-seen-in: stale-item-in-lists
-status: dropped
-note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit 0c455bffb)
+# Two govkit draft calls run at the same time lose one draft's registration: the file exists but no route collects it.
 
 ## Why it matters
 The item or purpose is silently left out of the route's check and commit; the first sign is an unrelated refusal (here: no such capability).
@@ -27,3 +14,19 @@ Lock or re-read .start.json when writing it; or have a route collect every item 
 
 ## Not checked
 Whether start and route can race in the same way.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a24200-b40b-7422-b3bf-0c3e97e3f45c
+- authority: none needed
+- base: 7e630ff63
+- summary: Two govkit draft calls run at the same time lose one draft's registration: the file exists but no route collects it.
+- for: new capability
+- seen-in: stale-item-in-lists
+- status: dropped
+- note: dropped: Yes (asked: mark as dropped, because it was fixed directly on 2026-12-04 in commit 0c455bffb)

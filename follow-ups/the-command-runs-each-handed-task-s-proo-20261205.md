@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-05
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: Yes
-base: 94a189017
-summary: The command runs each handed task's proof and writes the command, exit code and last lines into the evidence.
-for: new capability
-seen-in: owner-facing-approvals
-status: open
-note:
+# The command runs each handed task's proof and writes the command, exit code and last lines into the evidence.
 
 ## Why it matters
 Evidence is then observed, not typed; reviewers and workers need not run the suite again.
@@ -27,3 +14,19 @@ govkit hand wait runs the Proof line's commands; the worker writes only what it 
 
 ## Not checked
 Proofs that are not a command.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-05
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: Yes
+- base: 94a189017
+- summary: The command runs each handed task's proof and writes the command, exit code and last lines into the evidence.
+- for: new capability
+- seen-in: owner-facing-approvals
+- status: open
+- note:

@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: Hand-over and cost recording work only under Paseo or pi.
-for: new capability
-seen-in: direct work
-status: open
-note: open: Yes to both
+# Hand-over and cost recording work only under Paseo or pi.
 
 ## Why it matters
 The kit is not portable to other harnesses for anything but planning in one context.
@@ -27,3 +14,19 @@ A launcher setting for another command line, and usage read from the session whe
 
 ## Not checked
 What Antigravity and Codex offer for starting a worker.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: Hand-over and cost recording work only under Paseo or pi.
+- for: new capability
+- seen-in: direct work
+- status: open
+- note: open: Yes to both

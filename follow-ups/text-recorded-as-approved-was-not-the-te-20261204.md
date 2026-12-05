@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: Text recorded as approved was not the text the owner was shown.
-for: new capability
-seen-in: direct work
-status: taken
-note: taken: approved-is-shown
+# Text recorded as approved was not the text the owner was shown.
 
 ## Why it matters
 The owner's approval then covers words they never read (clause 9).
@@ -27,3 +14,19 @@ The owner route refuses when a draft changed after the last check run before ask
 
 ## Not checked
 Whether a hash of the shown text is enough, or the check must print the text.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: Text recorded as approved was not the text the owner was shown.
+- for: new capability
+- seen-in: direct work
+- status: taken
+- note: taken: approved-is-shown

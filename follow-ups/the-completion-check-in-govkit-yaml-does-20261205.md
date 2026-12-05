@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-05
-session: 01a243df-1df1-7115-9cc8-a6b356c63854
-authority: none needed
-base: e08630fcc
-summary: The completion check in govkit.yaml does not run action, open, hand or complete tests, so a regression there is not caught before a merge.
-for: new capability
-seen-in: observed-proofs-and-cheap-corrections
-status: open
-note: open: Yes
+# The completion check in govkit.yaml does not run action, open, hand or complete tests, so a regression there is not caught before a merge.
 
 ## Why it matters
 Task 2 of this change puts its tests in action.test.mjs; only the delivery review's proof runs would catch a break there.
@@ -27,3 +14,19 @@ none
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-05
+- session: 01a243df-1df1-7115-9cc8-a6b356c63854
+- authority: none needed
+- base: e08630fcc
+- summary: The completion check in govkit.yaml does not run action, open, hand or complete tests, so a regression there is not caught before a merge.
+- for: new capability
+- seen-in: observed-proofs-and-cheap-corrections
+- status: open
+- note: open: Yes

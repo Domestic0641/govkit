@@ -1,4 +1,4 @@
-# Capability: owner-approvals
+# owner-approvals
 
 ## Purpose
 
@@ -18,3 +18,15 @@ the owner.
 - **Success:** The owner is stopped only where a decision is needed,
   understands each ask without reading records, and never finds recorded as
   approved something they did not see.
+
+## Record
+- entry: 1
+- kind: purpose
+- record: capability
+- action: migration
+- route: none
+- date: 2026-12-04
+- session: migration
+- authority: none needed
+- base: none
+- summary: How the kit asks the owner to decide, and what it records as the owner's decision.

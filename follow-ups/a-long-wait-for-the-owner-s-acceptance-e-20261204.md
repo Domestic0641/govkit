@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-04
-session: 01a242a3-a700-74e7-a63f-316b45176722
-authority: none needed
-base: f94391a84
-summary: A long wait for the owner's acceptance expires the cache and re-bills the whole planning context.
-for: new capability
-seen-in: direct work
-status: open
-note: open: Yes to both
+# A long wait for the owner's acceptance expires the cache and re-bills the whole planning context.
 
 ## Why it matters
 About a quarter of the trial's cost was one request after an 87-minute wait.
@@ -27,3 +14,19 @@ Completion in a fresh short session that reads the records, or a note in the car
 
 ## Not checked
 Whether a one-hour cache setting changes this.
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-04
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: f94391a84
+- summary: A long wait for the owner's acceptance expires the cache and re-bills the whole planning context.
+- for: new capability
+- seen-in: direct work
+- status: open
+- note: open: Yes to both

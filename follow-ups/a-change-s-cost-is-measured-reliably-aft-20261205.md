@@ -1,17 +1,4 @@
-entry: 1
-kind: follow-up
-record: follow-ups
-action: follow-up
-route: none
-date: 2026-12-05
-session: 01a243df-1df1-7115-9cc8-a6b356c63854
-authority: What we need is just a way to measure how expensive things are afterwards, reliably. Like we had in the other kit, so you could look at that as a follow-up.
-base: 6783853a3
-summary: A change's cost is measured reliably afterwards, as the old kit's measure command did, with every token kind counted, in place of a budget set beforehand.
-for: new capability
-seen-in: observed-proofs-and-cheap-corrections
-status: open
-note:
+# A change's cost is measured reliably afterwards, as the old kit's measure command did, with every token kind counted, in place of a budget set beforehand.
 
 ## Why it matters
 The printed cost leaves out cache-write tokens (true cost about 1.7 times) and hand wait prints cost: 0, so no figure can be trusted; the owner wants to see what work cost, not approve a budget.
@@ -27,3 +14,19 @@ none
 
 ## Not checked
 none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-05
+- session: 01a243df-1df1-7115-9cc8-a6b356c63854
+- authority: What we need is just a way to measure how expensive things are afterwards, reliably. Like we had in the other kit, so you could look at that as a follow-up.
+- base: 6783853a3
+- summary: A change's cost is measured reliably afterwards, as the old kit's measure command did, with every token kind counted, in place of a budget set beforehand.
+- for: new capability
+- seen-in: observed-proofs-and-cheap-corrections
+- status: open
+- note:
