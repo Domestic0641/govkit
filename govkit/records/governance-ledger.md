@@ -17,6 +17,9 @@ concerns: <the capabilities and items this approval covers, by name and id>
 Each purpose and each item approved, by name or id, new or changed. The text
 approved is the text of those files at this commit; it is not repeated here.
 
+## Shown to the owner
+The summary the owner was shown, word for word, including what was left out.
+
 ## How it was worked out
 The request in the owner's words, and the points the conversation settled:
 what was proposed and changed, and what the owner ruled out.

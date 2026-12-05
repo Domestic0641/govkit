@@ -18,6 +18,9 @@ approved: <meaning | revised meaning>
 The Meaning part of the plan at this commit, for the items it names. The
 text is not repeated here.
 
+## Shown to the owner
+The summary the owner was shown, word for word, including what was left out.
+
 ## What changed
 For a revised meaning: what changed since the last approval, and the finding
 that caused it. Otherwise "first approval".
@@ -80,8 +83,8 @@ full rewrite, or "no edit needed". When the plan says "none": is something
 missing that a reader will need?
 
 ## Independence right
-Is the plan's Independent review line right: for what a mistake would cost,
-and for how much the plan depends on judgment?
+Is a "no" on the plan's Independent review line right: is the change a
+small, bounded, low-risk edit?
 
 ## Findings
 Lines in the form the findings rule gives, or "none".
@@ -95,6 +98,7 @@ command. One entry for each task. Several entries in one draft are separated by 
 blank line on each side>
 task: <the task's number in the plan>
 outcome: <done | partly done | blocked>
+worker: <the hand that did the tasks, with its model; `here` when the planning session did them>
 
 ## Done
 What was changed, and where.

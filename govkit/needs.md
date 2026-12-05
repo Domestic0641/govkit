@@ -55,10 +55,10 @@ command starts another context).
 | L5 | input | On re-entry: the plan as it stands and the `open` findings in its ledger | `read-context` |
 | L6 | input | Which wanted items have every dependency delivered | `develop-meaning` |
 | L7 | check | Every `Depends on` names a wanted item that exists; no cycle | `records/capability.md`, Wanted |
-| L8 | git | Create the change's branch and worktree | `write-meaning` |
+| L8 | git | Create the change's branch and worktree | `develop-meaning` |
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every done criterion of the wanted item has a Measured by line | `records/plan.md`, Meaning |
-| L11 | check | The Independent review line starts with `no` or `yes`, and `yes` has a reason | `rules/independent-review.md` |
+| L11 | check | The Independent review line starts with `yes` or `no`, and `no` has a reason: why the change is a small, bounded, low-risk edit | `rules/independent-review.md` |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
 | L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |

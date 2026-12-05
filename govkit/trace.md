@@ -12,18 +12,18 @@ clauses. No agent loads it; it is for checking the kit.
 | 4 Waivers are recorded as waivers | `records/plan-ledger.md, completion`, "Waived" |
 | 5 The owner is asked as little as possible | the `Ask` lines of the cards; `rules/follow-ups.md`, "The owner decides, once" |
 | 6 Every recommendation rests on research | `rules/research.md`; `records/research.md`; `cards/planning.md`, `plan-research` and `conduct-research`; "Research relied on" in `records/plan.md`; `cards/plan-review.md`, `research-sufficient` and `research-covers` |
-| 7 Minimum sufficiency | `cards/planning.md`, `shape-items`; `cards/plan-review.md`, `meaning-sound`; `records/plan-ledger.md, plan-review`, "Meaning sound" |
+| 7 Minimum sufficiency | `cards/planning.md`, `shape-items`, and the "left out" part of `approve-intent` and `approve-meaning`; `cards/plan-review.md`, `meaning-sound`; `records/plan-ledger.md, plan-review`, "Meaning sound" |
 | 8 A wanted item is one outcome | `cards/planning.md`, `shape-items` and `develop-meaning`; `records/items.md`, "Outcome" and "Leaves out" |
 | 9a The intent says what can be done next | `cards/planning.md`, `order`; "Depends on" in `records/items.md` |
-| 9 The owner approves what is recorded | `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; `records/plan.md`, Meaning |
+| 9 The owner approves a plain summary of what is recorded | `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval`; `records/plan.md`, Meaning; the check fingerprint on owner routes in `bin/lib/action.mjs` |
 | 10 Everything written is reviewed | `cards/plan-review.md`; `cards/delivery-review.md`; their re-entry lines |
-| 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger.md, plan-review` |
-| 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger.md, delivery-review` |
+| 11 The plan is reviewed as a whole | `cards/plan-review.md`; `records/plan-ledger.md, plan-review`; `rules/independent-review.md` |
+| 12 The delivery is reviewed against the plan | `cards/delivery-review.md`; `records/plan-ledger.md, delivery-review`; `rules/independent-review.md` |
 | 13 Start simple | `rules/independent-review.md`; "Independent review" in `records/plan.md`; `cards/plan-review.md`, `independence-right`; `config/model-roles.yaml` |
-| 14 Separate contexts where they save | `cards/execute.md`; `cards/worker.md`; `cards/planning.md`, Notes |
+| 14 Separate contexts where they save | `cards/execute.md`; `cards/worker.md`; "Where" in `records/plan.md`; `cards/planning.md`, Notes |
 | 15 Decisions, approvals and evidence are committed | `rules/always.md` 2; the one commit per route; `records/README.md` |
 | 16 A complete record is the proof | every card's Records section; the templates |
-| 17 Work happens on its own branch | `cards/planning.md`, `write-meaning`; `cards/completion.md`, route `accepted` |
+| 17 Work happens on its own branch | `cards/planning.md`, `develop-meaning`; `cards/completion.md`, route `accepted` |
 | 18 Completion is observable | `cards/completion.md`; `records/plan-ledger.md, completion`, "Scenarios" and "Integrated" |
 | 19 Records are safe to keep | nothing yet (owner: no check for now) |
 | 20 Document what governs | `records/capability.md`, Requirements; `standards/documentation.md`; "Documentation" in `records/plan.md` |

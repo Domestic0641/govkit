@@ -12,7 +12,7 @@ import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, PLAN, kitRoot} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];
@@ -68,8 +68,8 @@ function fillText(text, extra = {}) {
 }
 const fill = (file, extra) => writeFileSync(file, fillText(readFileSync(file, 'utf8'), extra));
 // The plan for alpha, with two tasks and marks to find in the packets.
-const HPLAN = (review = 'no') => `${PLAN('p1')
-  .replace('- **Independent review:** no', `- **Independent review:** ${review}`)
+const HPLAN = (review = 'no: a hand-test plan, reviewed in its own context') => `${PLAN('p1')
+  .replace(/- \*\*Independent review:\*\* .*/, `- **Independent review:** ${review}`)
   .replace('cheapest at unit level · task 1', 'cheapest at unit level · task 1 TESTS-MARK')
   .replace('- **Do:** add the find command', '- **Do:** TASK-ONE-MARK')}
 ### 2. Do more
@@ -88,7 +88,7 @@ function begin(repo) {
 }
 const question = (n, mark) => fillText(newEntry(kitRoot, 'research', 'question', {plan: 'p1', action: 'planning', route: 'pending', date: 'd', session: 's1', base: 'b'}), {summary: mark});
 // Opened for alpha, the plan written and routed: plan-review is next. Returns the worktree.
-function planned(repo, review = 'no', begun = false, text = HPLAN(review)) {
+function planned(repo, review = undefined, begun = false, text = HPLAN(review)) {
   if (!begun) begin(repo);
   return openAndPlan(repo, {plan: text});
 }
@@ -209,7 +209,7 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   refused('no-such-model', () => hand(ctx(repo, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {name: 'p1', unit: 'research'}));
   hand(ctx(repo, {launcher: fake({'provider models pi': {err: 'cannot say', code: 1}}).l}), {name: 'p1', unit: 'research'});   // null: accepted
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
-  const wt = planned(repo, 'no', true);
+  const wt = planned(repo, undefined, true);
   refused('wrong-checkout', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'plan-review'}));
   start(ctx(wt), {action: 'plan-review', ...P});
   writeFileSync(join(wt, 'README.md'), 'changed\n');
@@ -288,7 +288,7 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   assert.equal(handWait(ctx(repo, {launcher: l}), {id: r.id}).state, 'returned');
   assert.equal(readFileSync(join(dir, 'research.report.md'), 'utf8'), report);
   // tasks: the evidence draft already holds an entry, so the returned ones are appended
-  const wt = planned(repo, 'no', true); passReview(wt);
+  const wt = planned(repo, undefined, true); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   const ev = join(drafts(wt), 'plan-ledger.evidence.md');
   fill(ev, {summary: 'MINE', outcome: 'done', task: '1'});
@@ -301,9 +301,21 @@ test('wait: returned and taken for research and tasks (appended to a touched dra
   assert.equal((git(wt, 'show', 'HEAD:plans/p1/ledger.md').match(/kind: evidence/g) ?? []).length, 3);
 }));
 
+test('a taken evidence entry names its worker', () => inRepo(repo => {
+  const {l} = fake(), wt = planned(repo, undefined, false); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1,2'});
+  assert.match(skeleton(packetOf(wt, t.id)), /^outcome:.*\nworker:\n/m);
+  writeResult(wt, t.id, {outcome: 'done', worker: 'made up'});
+  assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
+  const entries = readFileSync(join(drafts(wt), 'plan-ledger.evidence.md'), 'utf8').split(SEP);
+  assert.equal(entries.length, 2);
+  for (const e of entries) assert.ok(e.includes(`\nworker: ${t.id} · claude-bridge/claude-sonnet-5-5\n`), e.slice(0, 400));
+}));
+
 const reviewDraft = wt => join(drafts(wt), 'plan-ledger.plan-review.md');
 test('D independent review: needs-independent; the returned review committed as written; review-edited', () => inRepo(repo => {
-  const wt = planned(repo, 'yes: the plan is large'), {l} = fake();
+  const wt = planned(repo, 'yes'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   fill(reviewDraft(wt));
   refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /run: govkit hand p1 --unit plan-review/);
@@ -361,7 +373,7 @@ test('C open with a launcher names the plan workspace on the worktree; status li
   const wt = o.worktree;
   writeFileSync(join(wt, 'plans/p1/plan.md'), HPLAN());
   fillFile(join(drafts(wt), 'plan-ledger.approval.md'));
-  route(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'yes'});
+  checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'yes'});
   start(ctx(wt), {action: 'plan-review', ...P});
   const {l: l2} = fake({inspect: {out: {Status: 'running'}}}), r = hand(ctx(wt, {launcher: l2}), {...P, unit: 'plan-review'});
   const out = status(ctx(repo, {launcher: l2})).output;
@@ -394,7 +406,7 @@ const commitFile = (wt, name) => { writeFileSync(join(wt, name), 'x\n'); git(wt,
 const takeReview = (wt, l) => { const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}); writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id}); return r; };
 
 test('fix 1: a review whose branch moved since it was handed is failed and not taken; the record keeps the hand head', () => inRepo(repo => {
-  const wt = planned(repo, 'yes: large'), {l} = fake();
+  const wt = planned(repo, 'yes'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   const before = readFileSync(reviewDraft(wt), 'utf8');
   const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
@@ -486,14 +498,14 @@ test('fix 7: a result taken twice (a wait cut short) is not appended twice', () 
 }));
 
 test('fix 8: a task the plan text has no "### <n>." block for refuses no-such-task', () => inRepo(repo => {
-  const wt = planned(repo, 'no', false, HPLAN('no').replace('### 1. Add search', '### 01. Add search')), {l} = fake();
+  const wt = planned(repo, undefined, false, HPLAN().replace('### 1. Add search', '### 01. Add search')), {l} = fake();
   passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   refused('no-such-task', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /no block "### 1\."/);
 }));
 
 test('fix 9: starting the same review again keeps the independent record while the draft is as taken', () => inRepo(repo => {
-  const wt = planned(repo, 'yes: large'), {l} = fake();
+  const wt = planned(repo, 'yes'), {l} = fake();
   start(ctx(wt), {action: 'plan-review', ...P});
   takeReview(wt, l);
   const ind = startJson(wt).independent;

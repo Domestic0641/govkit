@@ -24,10 +24,10 @@ planner
    findings rule says. A finding that touches a purpose, a wanted item or
    the meaning sends the work back through the stop that approved it.
    - Ref: rules `findings`
-3. judge `understand` · When there is a request: say back, in two or three
-   sentences, what the owner is asking for and why, and ask what is
-   unclear. Go on when the owner agrees with the restatement. With no
-   request, the work starts at `develop-meaning` for items that exist.
+3. judge `understand` · Runs only when the request is unclear: ask only
+   what is unclear, and go on when the owner has answered. A clear request
+   goes straight on to `plan-research`. With no request, the work starts at
+   `develop-meaning` for items that exist.
 4. judge `plan-research` · Write the questions that the intent and the
    meaning depend on. The first is always: which repository surfaces
    relate to this work? A question a report already answers for the
@@ -41,12 +41,12 @@ planner
    - Expects: `research` › report
    - Then: `scope`
    - Produces: `research` › report
-6. judge `scope` · Propose which capabilities the request touches: existing
-   ones, a new one, or a different division, with one line each on what it
-   covers and leaves out. For a project with no capabilities yet, propose
-   the whole division first. Talk it through until the owner agrees. Draft
-   the purpose of each new capability; the template's fields are the
-   judgments.
+6. judge `scope` · Propose only the capabilities the request needs: an
+   existing one when its purpose fits, and a new one only when none fits,
+   with one line each on what it covers and leaves out. The ask says which
+   is existing and which is new, and why. Talk it through
+   until the owner agrees. Draft the purpose of each new capability; the
+   template's fields are the judgments.
    - Ref: rules `research`
    - Produces: `capability` › purpose
 7. judge `shape-items` · Propose the pieces of work: the fewest that
@@ -70,33 +70,46 @@ planner
 10. judge `approve-intent` · Approve the intent?
    - Options: approve and plan now / approve and stop / revise / withdraw
    - Stop: when a purpose or an item is new or changed
-   - Ask: show each purpose and each item exactly as it will be recorded,
-     the order, and any follow-ups to confirm. When the intent is one small
-     item and no independent review is needed, ask this together with
-     `approve-meaning`, as one question.
-11. act `write-intent` · Write the purposes and the items exactly as
-   approved, and the approval entry with the owner's choice of what comes
+   - Ask: give a plain summary, not the record text: each item's overview
+     with its capability highlighted, whether the capability is new or
+     existing and why; what it does in practice; what was left out; what a
+     yes sets going; the order, and any follow-ups to confirm. Say why
+     each part that remains is needed. Record the summary word for word in
+     the approval entry; show the full text only when the owner asks. When
+     the intent is one small item, the change is opened and the Meaning
+     written and checked before the single ask, which is made together
+     with `approve-meaning`, as one question.
+11. act `write-intent` · Write the purposes and the items as summarised to
+   and approved by the owner, and the approval entry with the owner's choice of what comes
    next.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
 12. judge `develop-meaning` · For the item or items to build now, each with
-   its dependencies delivered, fill the Meaning part of the plan. The
-   template's fields are the judgments, the need for an independent review
-   among them. One item is the default; several only when the owner says
-   so or they cannot be delivered apart.
+   its dependencies delivered, open the change (`govkit open`): it creates
+   the change's branch and worktree and the plan from its template, and
+   moves this action's drafts there. Go on in that worktree and write the
+   Meaning part of the plan. The template's fields are the judgments, the
+   Independent review line among them: it is "yes" unless the change is a
+   small, bounded, low-risk edit. One item is the default; several only
+   when the owner says so or they cannot be delivered apart. Then run
+   `govkit route planning <plan name> "plan written" --check`, which
+   stores the fingerprint of what the owner will be shown.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
 13. judge `approve-meaning` · Approve the meaning?
    - Options: approve / revise / withdraw
    - Stop: always
-   - Ask: approve the Meaning part exactly as it will be recorded, with the
-     requirements the items add, change or remove beside it.
-14. act `write-meaning` · Open the change with the command (`govkit open`):
-   it creates the change's branch and worktree and the plan from its
-   template, and moves this action's drafts there. Go on in that worktree.
-   Write the Meaning part exactly as approved, with the approval entry.
-   - Mutates: the plan's Meaning part
-   - Produces: `plan` › meaning; `plan-ledger` › approval
+   - Ask: give a plain summary of the Meaning already written and checked:
+     what will be built and what each item adds, with its capability
+     highlighted; what it does in practice; what was left out; what a yes
+     sets going. Say why each part that remains is needed. Record the
+     summary word for word in the approval entry; show the full text only
+     when the owner asks.
+14. act `write-meaning` · Write only the approval entry, with the summary
+   the owner was shown. The Meaning is already written, as summarised to
+   and approved by the owner.
+   - Mutates: the plan-ledger approval entry
+   - Produces: `plan-ledger` › approval
 15. act `write-tasks` · Write the plan's Tests and Documentation sections,
    then the tasks that deliver the meaning, as the template asks. First look
    once more at the exact files and tests the tasks will touch, at the
@@ -111,7 +124,7 @@ planner
 - `capability` › purpose — `scope`, `write-intent` · when: a capability is new or its purpose changes
 - `items` › item — `shape-items`, `shape-requirements`, `write-intent` · when: an item is new or changed
 - `governance-ledger` › approval — `write-intent` · when: a purpose or an item is new or changed
-- `plan` › meaning — `develop-meaning`, `write-meaning` · when: on plan written
+- `plan` › meaning — `develop-meaning` · when: on plan written
 - `plan-ledger` › approval — `write-meaning` · when: on plan written
 - `plan` › tasks — `write-tasks` · when: on plan written
 
@@ -125,6 +138,10 @@ planner
   - Kind: end
   - Decided by:
     - `approve-intent` → approve and stop
+- **intent approved and planning** → planning
+  - Kind: next
+  - Decided by:
+    - `approve-intent` → approve and plan now
 - **withdrawn** → withdrawn
   - Kind: end
   - Decided by:

@@ -123,6 +123,8 @@ note: ${note}
 
 ${itemBody(o)}`;
 }
+// An owner route as the card asks: the check first (it stores the fingerprints), then the route with the owner's words.
+export const checked = (c, args) => { route(c, {...args, check: true}); return route(c, args); };
 // planning at the intent stage, with drafted items (id → itemBody options) and purposes, then intent approved.
 export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes = [], owner = 'yes, as shown', env} = {}) {
   const c = env ? ctx(repo, env) : ctx(repo);
@@ -131,7 +133,7 @@ export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes 
   for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writeFileSync(join(dir, `purpose.${p}.md`), PURPOSE(p)); }
   for (const [id, o] of Object.entries(items)) { draft(c, {name, kind: 'item', id}); writeItem(join(dir, `item.${id}.md`), itemBody(o)); }
   fill(join(dir, 'governance-ledger.approval.md'));
-  return route(c, {action: 'planning', name, route: 'intent approved', owner});
+  return checked(c, {action: 'planning', name, route: 'intent approved', owner});
 }
 // The plan for one item `alpha` that adds "Notes can be searched": passes checkPlan.
 export const PLAN = (name = 'p1', items = ['alpha']) => `# Plan: ${name}
@@ -144,7 +146,7 @@ Items: ${items.join(', ')}
 - **Decisions:** plain grep.
 - **Measured by:**
 ${items.map(id => `  - ${id} · Notes can be searched · 1: a test finds milk`).join('\n')}
-- **Independent review:** no
+- **Independent review:** no: a fixture plan, reviewed in the test's own context
 - **Budget:** one hour
 - **Leaves out:** sync.
 - **Research relied on:** none needed, because nothing is unknown.

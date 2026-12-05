@@ -396,7 +396,7 @@ export function parsePlan(text) {
       items: itemsLine.split(',').map(s => unquote(s.trim())).filter(Boolean),
       meaning,
       measuredBy: parseMeasured(M('Measured by')),
-      independentReview: {value: reviewValue, reason: reviewValue === 'yes' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
+      independentReview: {value: reviewValue, reason: reviewValue === 'no' && review.includes(':') ? review.slice(review.indexOf(':') + 1).trim() : ''},
       research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
       tests: parseNoneSection(tests ? body(tests) : ''),
       documentation: parseNoneSection(docs ? body(docs) : ''),
@@ -407,6 +407,9 @@ export function parsePlan(text) {
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
+
+// A problem checkPlan reports about the Tests, the Documentation or the tasks: the part written after the Meaning is approved.
+export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?:|task \S+ still|the plan has no task)/.test(s);
 
 export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = []} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [];
@@ -443,7 +446,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   if (present.has('Independent review')) {
     const r = p.independentReview ?? {};
     if (r.value !== 'no' && r.value !== 'yes') out.push('Independent review: the value is neither "no" nor "yes"');
-    else if (r.value === 'yes' && !r.reason) out.push('Independent review: "yes" has no reason');
+    else if (r.value === 'no' && !r.reason) out.push('Independent review: "no" needs the reason the change is a small, bounded, low-risk edit');
   }
   if (present.has('Research relied on')) {
     const r = p.research ?? {none: false, cited: []};

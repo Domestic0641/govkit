@@ -7,8 +7,7 @@ are in the plan ledger beside it; earlier versions are in the history.
 
 ## Meaning
 
-Approved by the owner before the tasks are written. Shown to the owner in
-these words and recorded unchanged. What the change makes true is in its
+Approved by the owner before the tasks are written. Approved by the owner from the summary recorded in the approval entry. What the change makes true is in its
 items: the requirements they add, change or remove. The meaning says how.
 
 - **Shown to the owner:** <the concrete thing the owner is most likely to
@@ -18,11 +17,11 @@ items: the requirements they add, change or remove. The meaning says how.
 - **Decisions:** <each decision that shapes how it is built, with the
   alternative rejected and why>
 - **Measured by:** <one line for each scenario of each requirement the
-  items add or change:
-  - `<item id> · <requirement name> · <scenario number>: <the evidence that
-    will show it>`>
-- **Independent review:** <no | yes: high stakes | yes: depends on judgment
-  | yes: both> — <the reason, when yes>
+  items add or change, in what the owner will observe, naming no test,
+  file or command:
+  - `<item id> · <requirement name> · <scenario number>: <what the owner
+    will see>`>
+- **Independent review:** <yes | no: why the change is a small, bounded, low-risk edit>
 - **Budget:** <the cost this change is expected to take. Work stops for the
   owner at 1.5 times it>
 - **Leaves out:** <what this change will not do; each boundary with
@@ -62,4 +61,4 @@ code.
 - **Realizes:** <the line of the meaning>
 - **Do:** <what to change, where>
 - **Proof:** <the check or observation, and its expected result>
-- **Where:** <here, or a separate context, and why>
+- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>

@@ -12,7 +12,7 @@ import {parseLedger, validateEntry} from '../../govkit/bin/lib/records.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {today} from '../../govkit/bin/lib/inputs.mjs';
 import {seed, PURPOSE, approveIntent, read} from './fixtures.mjs';
-import {draftsIn, toCompletion, readyCompletion, accept, tipOf} from './flow.mjs';
+import {draftsIn, toCompletion, readyCompletion, accept, finish, tipOf} from './flow.mjs';
 
 const kitRoot = join(import.meta.dirname, '..', '..', 'govkit');
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe']});
@@ -291,6 +291,6 @@ test('the finishing call (the merge already made) does not ask for the offered f
   const wt = reviewed(repo); ready(wt);
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
   add(ctx(repo), {for: 'notes', summary: 'Raised after the merge', why: 'W', seen: 'S', seenIn: 'p1'});
-  const again = accept(repo).output;
+  const again = finish(repo).output;
   assert.match(again, /by an earlier call/);
 }));

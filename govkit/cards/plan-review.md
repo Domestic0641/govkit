@@ -44,8 +44,9 @@ by independent-review
    - Against: `capability` › purpose; `items` › item; `plan` › meaning
    - Produces: `plan-ledger` › plan-review
 5. review `tasks-faithful` · The tasks carry the whole meaning and nothing
-   else, each proof would show what it claims, and a cheap executor can
-   follow each task from the repository alone.
+   else, each proof would show what it claims, a cheap executor can
+   follow each task from the repository alone, and each Where line that
+   keeps a task here is right: the task is a small, bounded, low-risk edit.
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
@@ -55,9 +56,9 @@ by independent-review
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
-7. review `independence-right` · The plan's Independent review line is
-   right, for what a mistake would cost and for how much the plan depends
-   on judgment.
+7. review `independence-right` · A "no" on the plan's Independent review
+   line, and its reason, are right: the change is a small, bounded,
+   low-risk edit. A "yes" needs no judging.
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Ref: rules `independent-review`

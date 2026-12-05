@@ -11,10 +11,10 @@ import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PURPOSE} from './fixtures.mjs';
+import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, PURPOSE} from './fixtures.mjs';
 
 const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
-const take = (repo, name, o = {}) => route(ctx(repo), {action: 'planning', name: 'p1', route: name, ...o});
+const take = (repo, name, o = {}) => (o.owner && name === 'intent approved' ? checked : route)(ctx(repo), {action: 'planning', name: 'p1', route: name, ...o});
 const draftItem = (repo, id, body = itemBody(), name = 'p1') => { draft(ctx(repo), {name, kind: 'item', id}); writeItem(join(intentDir(repo, name), `item.${id}.md`), body); };
 const records = repo => git(repo, 'log', '--format=%s', 'records').trim().split('\n');
 const config = (repo, text) => { writeFileSync(join(repo, 'govkit.yaml'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'config'); };
@@ -391,7 +391,7 @@ test('a concurrent change to an item or a purpose between the check and the comm
   let n = 0;
   const theirs = readRecord(repo, 'items/alpha.md').replace('It works.', 'It works, THEIRS.');
   const other = () => { if (n++) return; commitRecords({repo, files: [{path: 'items/alpha.md', content: theirs}], message: 'other session'}); };
-  assert.throws(() => route({...ctx(repo), afterCheck: other}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}),
+  assert.throws(() => checked({...ctx(repo), afterCheck: other}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}),
     e => e instanceof Refusal && /^changed \(retry-safe\): items\/alpha\.md changed on the records branch since item\.alpha\.md was drafted; .*Nothing was committed\.$/.test(e.message));
   assert.equal(records(repo)[0], 'other session');
   assert.equal(readRecord(repo, 'items/alpha.md'), theirs);
@@ -402,7 +402,7 @@ test('a concurrent change to an item or a purpose between the check and the comm
   n = 0;
   const purpose = readRecord(repo, 'capabilities/notes/purpose.md').replace('keeps notes.', 'keeps notes, THEIRS.');
   const other2 = () => { if (n++) return; commitRecords({repo, files: [{path: 'capabilities/notes/purpose.md', content: purpose}], message: 'other session 2'}); };
-  refused('changed', () => route({...ctx(repo), afterCheck: other2}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  refused('changed', () => checked({...ctx(repo), afterCheck: other2}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}), 'retry-safe');
   assert.equal(readRecord(repo, 'capabilities/notes/purpose.md'), purpose);
   // A ledger another session appended to meanwhile is read again and the route goes through.
   rmSync(join(dir, 'purpose.notes.md'));
@@ -411,7 +411,7 @@ test('a concurrent change to an item or a purpose between the check and the comm
   n = 0;
   const entry = 'entry: 1\nkind: approval\nrecord: governance-ledger\naction: planning\nroute: intent approved\ndate: 2026-01-01\nsession: s9\nauthority: theirs\nbase: none\nsummary: theirs\n\n## Approved\nx\n';
   const ledger = () => { if (n++) return; commitRecords({repo, files: [{path: 'ledger.md', content: appendEntry('', entry)}], message: 'other ledger'}); };
-  const out = route({...ctx(repo), afterCheck: ledger}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}).output;
+  const out = checked({...ctx(repo), afterCheck: ledger}, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'}).output;
   assert.match(out, /^commit: [0-9a-f]+ on records: capabilities\/notes\/purpose\.md, ledger\.md\n/);
   assert.equal(records(repo)[1], 'other ledger');
   assert.match(readRecord(repo, 'ledger.md'), /^authority: theirs$[\s\S]*^authority: yes$/m);
@@ -436,7 +436,7 @@ test('a stale item drafted again and left as it is is collected by intent approv
   refused('item-stale', () => open(c, {name: 'q', items: 'old'}), 'owner-action');
   draft(c, {name: 'q', kind: 'item', id: 'old'}); draft(c, {name: 'q', kind: 'item', id: 'fresh'});
   fill(join(intentDir(repo, 'q'), 'governance-ledger.approval.md'));
-  const out = route(c, {action: 'planning', name: 'q', route: 'intent approved', owner: 'yes, still as written'}).output;
+  const out = checked(c, {action: 'planning', name: 'q', route: 'intent approved', owner: 'yes, still as written'}).output;
   assert.match(out, /items\/old\.md/); assert.doesNotMatch(out, /items\/fresh\.md/);
   const planned = out.split('## What can be planned now')[1];
   assert.match(planned, /\n- old: /); assert.match(planned, /\n- fresh: /); assert.doesNotMatch(planned, /\n- still: /);

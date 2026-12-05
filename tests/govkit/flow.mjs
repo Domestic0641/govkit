@@ -3,7 +3,7 @@
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start, route, open} from '../../govkit/bin/lib/action.mjs';
-import {git, ctx, intentDir, fill, PLAN} from './fixtures.mjs';
+import {git, ctx, intentDir, fill, checked, PLAN} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -30,10 +30,10 @@ export const change = (n, name, scenario = `When ${name.toLowerCase()} is tried 
 export const remove = (n, name) => `### remove R${n} · ${name}\nBecause it is no longer wanted.`;
 
 // A plan for `items` with one Measured-by line for each scenario ([id, requirement name, scenario number]).
-export function planFor(name, items, measured, {independent = 'no', research = 'none needed, because nothing is unknown.'} = {}) {
+export function planFor(name, items, measured, {independent = 'no: a fixture plan, reviewed in the test\'s own context', research = 'none needed, because nothing is unknown.'} = {}) {
   return PLAN(name, items)
     .replace(/- \*\*Measured by:\*\*\n(  - .*\n)+/, `- **Measured by:**\n${measured.map(([id, req, n = 1]) => `  - ${id} · ${req} · ${n}: a test shows it`).join('\n')}\n`)
-    .replace('- **Independent review:** no', `- **Independent review:** ${independent}`)
+    .replace(/- \*\*Independent review:\*\* .*/, `- **Independent review:** ${independent}`)
     .replace('- **Research relied on:** none needed, because nothing is unknown.', `- **Research relied on:** ${research}`)
     .replace('- **Realizes:** Notes can be searched', '- **Realizes:** Shown to the owner');
 }
@@ -44,7 +44,7 @@ export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(n
   const wt = open(ctx(repo), {name, items: items.join(',')}).worktree;
   writeFileSync(join(wt, 'plans', name, 'plan.md'), plan);
   fill(join(draftsIn(wt, name), 'plan-ledger.approval.md'));
-  route(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
+  checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;
 }
 export function passPlanReview(wt, name = 'p1') {
@@ -79,6 +79,9 @@ export function readyCompletion(wt, name = 'p1', c = ctx(wt)) {
   return out;
 }
 export const OWNER = 'Yes, I accept it as it is';
-export const accept = (dir, name = 'p1', extra = {}) => route({...ctx(dir), ...extra}, {action: 'completion', name, route: 'accepted', owner: OWNER});
+// The owner's yes after the check (the check runs without the test's seams: they belong to the call that decides).
+export const accept = (dir, name = 'p1', extra = {}) => { route(ctx(dir), {action: 'completion', name, route: 'accepted', check: true}); return finish(dir, name, extra); };
+// The call that finishes a completion an earlier call cut: it needs no check.
+export const finish = (dir, name = 'p1', extra = {}) => route({...ctx(dir), ...extra}, {action: 'completion', name, route: 'accepted', owner: OWNER});
 export const tipOf = (repo, b) => git(repo, 'rev-parse', '--verify', '-q', b).trim();
 export {intentDir};
