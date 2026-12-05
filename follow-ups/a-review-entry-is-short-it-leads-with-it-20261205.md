@@ -28,5 +28,5 @@ Whether a short entry still shows the review read everything (clause 11).
 - summary: A review entry is short: it leads with its findings and does not write up what is sound.
 - for: work-contexts
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commits 69c66ec55 and a3d519afe: the new record style)

@@ -28,5 +28,5 @@ none
 - summary: Tasks are decomposed into short sub-steps, and the meaning-bearing records (capability, item, plan, follow-up) are written in a friendlier, structured style, as OpenSpec's artifacts were.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commits 69c66ec55 and a3d519afe: the new record style)
