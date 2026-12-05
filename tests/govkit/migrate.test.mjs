@@ -158,3 +158,31 @@ function execRequirements(repo) {
   writeFileSync(join(repo, 'capabilities/notes.md'), OLD_REQS);
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'requirements');
 }
+const ctxOf = names => ({names, seen: new Set(), errors: [], named: 0, fallback: []});
+test('names: a given name is used, the rest fall back to the first words; bad names and strays are errors', () => {
+  const c = ctxOf({'Notes can be searched': ['A word that matches']});
+  const it = parseItem(footEntry(convertItem(OLD_ITEM, c).text).body);
+  assert.deepEqual(it.capabilities[0].ops[0].scenarios.map(s => s.name), ['A word that matches', 'A note holds milk and nothing']);
+  assert.deepEqual([c.named, c.fallback.length, c.errors.length], [1, 2, 1], 'one name for two scenarios is reported');
+  const r = ctxOf({'Notes survive a restart': ['A restart']});
+  assert.equal(parseRequirements(convertRequirements(OLD_REQS, r).text).requirements[0].scenarios[0].name, 'A restart');
+  assert.deepEqual(r.errors, []);
+  assert.equal(ctxOf({}).errors.length, 0);
+  const bad = ctxOf({'Notes survive a restart': ['A: restart'], 'Nothing': []});
+  convertRequirements(OLD_REQS, bad);
+  assert.equal(bad.errors.length, 1);
+  assert.ok(!bad.seen.has('Nothing'));
+  const dup = ctxOf({'Notes can be searched': ['Same', 'same']});
+  convertItem(OLD_ITEM, dup);
+  assert.match(dup.errors[0], /used twice/);
+});
+test('migrate --names: a map entry that matches nothing is an error and nothing is committed', () => inRepo(repo => {
+  seedOld(repo);
+  const tip = git(repo, 'rev-parse', 'records').trim();
+  assert.throws(() => migrate({repo, names: {'items/alpha.md': {'No such requirement': ['x']}, 'items/none.md': {}}, log: () => {}}), /items\/alpha\.md: No such requirement: no requirement[\s\S]*items\/none\.md: no such record/);
+  assert.equal(git(repo, 'rev-parse', 'records').trim(), tip);
+  const log = [];
+  migrate({repo, names: {'items/alpha.md': {'Notes can be searched': ['One', 'Two']}}, log: l => log.push(l)});
+  assert.ok(log.some(l => /2 scenarios named from the map, 1 by their first words/.test(l)), log.join('|'));
+  assert.match(readAt(repo, git(repo, 'rev-parse', 'records').trim(), 'items/alpha.md'), /Scenario: Two/);
+}));
