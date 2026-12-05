@@ -28,5 +28,5 @@ none
 - summary: Small unclear points met in planning's meaning part: the Budget line names no unit, and the inputs cut a capability's purpose mid-sentence.
 - for: new capability
 - seen-in: stale-item-in-lists
-- status: open
-- note: open: I approved the follow-ups.
+- status: dropped
+- note: dropped: 3yes (closed as done or overtaken: the constitution was folded into the capabilities by direct work; the objectives are in AGENTS.md; the others describe text that no longer exists)

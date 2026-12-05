@@ -28,5 +28,5 @@ none
 - summary: Fold the constitution into the capabilities and delivered items, so the same guarantee is not kept in two places.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: 3yes (closed as done or overtaken: the constitution was folded into the capabilities by direct work; the objectives are in AGENTS.md; the others describe text that no longer exists)
