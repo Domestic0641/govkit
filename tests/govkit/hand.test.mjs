@@ -2,7 +2,7 @@
 // repositories with a fake `paseo` in the OS temp folder. The real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, chmodSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSync, chmodSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -814,4 +814,19 @@ test('wait: a cost of 0 prints no cost figure, only that the launcher reported n
   writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
   const out = handWait(ctx(repo, {launcher: l}), {id: r.id}).output;
   assert.ok(out.includes('cost: not reported by the launcher\n') && !/cost: 0/.test(out));
+}));
+
+test('wait: when the launcher reports no cost, the worker\'s session log gives it, and says so; with no log, not reported', () => inRepo(repo => {
+  const dir = begin(repo), {l} = fake({inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0}}}});
+  writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
+  const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
+  writeResult(repo, r.id, {summary: 'REPORT-MARK', outcome: 'answered'});
+  const home = mkdtempSync(join(tmpdir(), 'kit-home-')); made.push(home);
+  const logs = join(home, '.pi', 'agent', 'sessions', `--${repo.replace(/^\//, '').replace(/\//g, '-')}--`);
+  mkdirSync(logs, {recursive: true});
+  const line = o => JSON.stringify(o) + '\n';
+  writeFileSync(join(logs, 'w.jsonl'), line({type: 'session', id: 'w1'}) + line({message: {role: 'user', content: `Read the file ${repo}/.govkit/hand/${r.id}/packet.md in full`}}) + line({message: {role: 'assistant', model: 'none-priced', usage: {input: 11, output: 7}}}));
+  const out = handWait(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', HOME: home}}), {id: r.id}).output;
+  assert.match(out, /cost: [^\n]*\(from the session log: 11 in, 0 cache-write, 0 cache-read, 7 out\)/);
+  assert.ok(!out.includes('not reported'));
 }));

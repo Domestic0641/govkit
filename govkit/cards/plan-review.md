@@ -31,14 +31,14 @@ by independent-review
    every decision and claim in it rests on a report, and no question that
    mattered was left unasked.
    - Of: `read-plan`
-   - Against: `research` › question; `research` › report; `plan` › meaning
+   - Against: `research` › question; `research` › report; `research` › note; `plan` › meaning
    - Ref: rules `research`
    - Produces: `plan-ledger` › plan-review
 3. review `research-covers` · The research covers every repository surface
    the meaning touches, checked against the repository itself and not only
    against the report.
    - Of: `read-plan`
-   - Against: `research` › report; `plan` › meaning
+   - Against: `research` › report; `research` › note; `plan` › meaning
    - Ref: rules `research`
    - Produces: `plan-ledger` › plan-review
 4. review `meaning-sound` · The meaning delivers its items, serves the

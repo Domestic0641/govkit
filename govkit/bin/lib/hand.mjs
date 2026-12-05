@@ -11,6 +11,7 @@ import {git, readAt} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan, depthOf, meaningOf} from './plan.mjs';
 import {depthText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {workerFromLog} from './measure.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
@@ -360,6 +361,14 @@ function resultSummary(text) {
   const m = /^## (?:Done|Read|Answer)\n+([\s\S]*?)(?=\n## |$)/m.exec(text), did = (m?.[1] ?? '').split('\n').filter(x => x.trim()).slice(0, 3);
   return [...(found.length ? ['findings:', ...found] : ['findings: none']), ...(did.length ? ['did:', ...did.map(x => `  ${x.length > 160 ? x.slice(0, 159) + '…' : x}`)] : [])];
 }
+// The worker's cost line: the launcher's figure, else the worker's session log (priced as `measure` prices it), else "not reported".
+function costText(cost, fromLog) {
+  if (cost) return `cost: ${cost}`;
+  let w = null; try { w = fromLog(); } catch { /* unreadable log: not reported */ }
+  if (!w) return 'cost: not reported by the launcher';
+  const t = w.tokens;
+  return `cost: ${w.cost === null ? `unpriced, no price for ${w.model || 'the model'}` : `$${w.cost.toFixed(2)}`} (from the session log: ${t.input} in, ${t.cacheWrite} cache-write, ${t.cacheRead} cache-read, ${t.output} out)`;
+}
 export function handWait(ctx, {id, timeout = 540}) {
   const l = ctx.launcher;
   if (typeof id !== 'string' || !ID.test(id)) throw refuse('no-such-hand', 'retry-safe', `"${id}" is not a hand id (like tasks-20261204120000).`, NOTHING_WRITTEN);
@@ -430,7 +439,7 @@ export function handWait(ctx, {id, timeout = 540}) {
   }
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
-  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), s.cost ? `cost: ${s.cost}` : 'cost: not reported by the launcher',
+  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
 

@@ -118,7 +118,11 @@ export function validateEntry(kitRoot, entry) {
   }
   const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
   const want = short ? SHORT_SECTIONS : def.sections;
-  if (JSON.stringify(heads) !== JSON.stringify(want)) out.push(`${L}: the body's sections are [${heads.join(' | ')}]; they must be exactly [${def.sections.join(' | ')}], in that order${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" may hold only [${SHORT_SECTIONS.join(' | ')}])` : ''}`);
+  if (JSON.stringify(heads) !== JSON.stringify(want)) {
+    const extra = heads.filter(h => !want.includes(h)), missing = want.filter(h => !heads.includes(h));
+    const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';
+    out.push(`${L}: ${why}. The template's headings, each once and in this order: ${def.sections.join(' | ')}${def.kind.endsWith('-review') ? ` (a re-check with "reviewer: same context" holds only: ${SHORT_SECTIONS.join(' | ')})` : ''}`);
+  }
   else for (const h of heads) {
     const t = text[h].join('\n').trim();
     if (t === '') out.push(`${L}: section "${h}" is empty`);

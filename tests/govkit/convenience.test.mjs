@@ -62,11 +62,12 @@ test('measure: one line per session from pi logs, cache writes priced, a share b
   mkdirSync(dir, {recursive: true});
   const log = [{type: 'session', id: 'aaaaaaaa-1111-2222-3333-444444444444', timestamp: '2026-01-01T00:00:00Z'},
     {type: 'message', timestamp: '2026-01-01T00:00:01Z', message: {role: 'user', content: 'hi'}},
+    {type: 'message', timestamp: '2026-01-01T00:00:05Z', message: {role: 'user', content: 'yes, that one'}},
     {type: 'message', timestamp: '2026-01-01T00:10:00Z', message: {role: 'assistant', model: 'claude-sonnet-5-5', usage: {input: 1e6, cacheWrite: 1e6, cacheRead: 1e6, output: 1e6}}}];
   writeFileSync(join(dir, '2026-01-01T00-00-00-000Z_aaaaaaaa-1111-2222-3333-444444444444.jsonl'), log.map(x => JSON.stringify(x)).join('\n') + '\n');
   const r = measure({repo, cwd: repo, env: {HOME: home}, kitRoot}, {name: 'pl'}).output;
   // sonnet: 2 in + 2.5 cache-write + 0.1 cache-read + 10 out = 14.60 per million of each
   assert.ok(r.includes('planning') && r.includes('1 turns') && r.includes('$14.60') && r.includes('total: $14.60 in 1 session'), r);
-  assert.ok(r.includes('planning 100% ($14.60)') && r.includes('owner messages in the planning session: 1 · review entries: 1') && r.includes('elapsed: 10m'), r);
+  assert.ok(r.includes('planning 100% ($14.60)') && r.includes('owner messages after the request: 1 · review entries: 1') && r.includes('elapsed: 10m'), r);
   assert.ok(r.includes('NOT FOUND') && r.includes('bbbbbbbb-1111-2222-3333-444444444444'), 'the session with no log is named, not left out of the total silently');
 }));

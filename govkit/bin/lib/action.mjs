@@ -10,13 +10,13 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {DEPTHS, depthOf, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, meaningOf, orderOf, meaningDraft, scenariosOf, tasksPartProblem} from './plan.mjs';
+import {DEPTHS, depthOf, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, meaningOf, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf} from './finding.mjs';
 import {set as setFollowUp, followUpsOf} from './follow-up.mjs';
-import {depthText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {splitInputs, changedInputs, depthText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine} from './usage.mjs';
 import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
@@ -290,7 +290,8 @@ export function start(ctx, opts) {
   const paths = Object.values(record.drafts).map(d => d.path);
   // Started before in this session with nothing committed since: the start prints only what has moved.
   const again = !opts.fresh && before?.head != null && before.head === record.head;
-  remember(ctx, 'starts', startKey, {head: record.head, date: today()});
+  const parts = splitInputs(inputs), hashes = Object.fromEntries(parts.sections.map(x => [x.title, sha1(x.text)]));
+  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto ? before?.sections : hashes});   // an auto start prints nothing, so it adds nothing to what the session was given
   if (opts.auto) return {output: '', drafts: paths, dir};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
   const key = `${action}:${stage}`, hash = sha1(renderCard(doc, action, kitRoot, {stage})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
@@ -313,7 +314,9 @@ export function start(ctx, opts) {
       : renderCard(doc, action, kitRoot, {stage, standards, where: whereOf(ctx, a0, t, stage, record.drafts)});
     if (!holds) remember(ctx, 'procedures', key, hash);
     // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
-    full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + drafted + hint;
+    // A restart after commits: the inputs that changed since this session's last start, the others in a line each.
+    const shown = before?.sections && !opts.full && !opts.fresh ? changedInputs(parts, before.sections, sha1, {action, name: t.name}) : inputs;
+    full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
   }
   full = `This output is ${full.split('\n').length + 1} lines. Read it whole.\n\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
   return {output: full, drafts: paths, dir};
@@ -399,6 +402,19 @@ export function usageTrailers(ctx, started) {
 const pathOf = (d, t) => d.id === 'governance-ledger' ? GOVERNANCE_LEDGER : d.id === 'research' ? RESEARCH_FILE : planLedger(t.name);
 // What can be planned now: the ready items.
 const readyLines = repo => { const l = itemLines(projectItems(repo, defaultOrHead(repo)), {ready: true}); return l.length ? l : ['none']; };
+
+// The commits on the change's branch beyond its base (the default branch); null when that cannot be read.
+const ownCommits = repo => { const n = git(repo, ['rev-list', '--count', `${defaultOrHead(repo)}..HEAD`], {soft: true}); return n === null ? null : Number(n.trim()); };
+// The governance-ledger entry of a withdrawn change: the command writes all of it (the owner's words are its authority).
+function withdrawnEntry(ctx, t, started, owner, bare) {
+  const {repo, kitRoot, env} = ctx, items = (started.items ?? []).join(', ') || 'none', branch = `${CHANGE_PREFIX}${t.name}`;
+  let raw = newEntry(kitRoot, 'governance-ledger', 'withdrawn', {action: 'planning', route: 'withdrawn', date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), authority: owner || '(the owner, asked after this check)',
+    summary: `the plan ${t.name} was withdrawn${bare ? `; nothing was committed on ${branch}, so it was removed` : `; ${branch} holds commits and was kept`}`, concerns: items});
+  raw = raw.replace(/(^## What was withdrawn\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}The plan ${t.name}, for the items ${items}. ${bare ? `Nothing was committed on ${branch}, so the command removed the branch, its worktree, its drafts and its workspaces.` : `${branch} holds commits, so the command kept it and its worktree.`}`);
+  const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
+  if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the withdrawn entry: ${bad[0]}.`);
+  return raw;
+}
 
 // A session that started `action` for this target before, when it is the next action, starts it again without printing: [the start record, the line saying so], or null.
 export function autoStart(ctx, t, actions) {
@@ -540,6 +556,10 @@ export function route(ctx, opts) {
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});
   }
+  // The owner's no to an open change: their words go on the records branch, not on the branch the change may lose. A change nothing
+  // was committed on (nothing approved yet) is removed with it; one that holds commits is kept.
+  const withdrawing = action === 'planning' && stage === 'open' && name === 'withdrawn', bare = withdrawing && ownCommits(repo) === 0;
+  if (withdrawing) { const raw = withdrawnEntry(ctx, t, started, owner, bare); entries.push({d: {id: 'governance-ledger', entry: 'withdrawn', file: '(written by the command)', text: raw}, raw, body: ''}); }
   // An independent review (hand-over.md, "Independent review").
   if (['plan-review', 'delivery-review'].includes(action)) checkIndependent(repo, t, action, dir, started, name);
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
@@ -602,7 +622,8 @@ export function route(ctx, opts) {
     const out = [`check passed: ${action} for ${t.label}: ${name} can be taken.`];
     const recPaths = earlier ? [] : [...new Set([...onRecords.map(x => pathOf(x.d, t)), ...artifacts.map(x => x.path)])];
     if (recPaths.length) out.push(`would commit on ${RECORDS_BRANCH}: ${recPaths.join(', ')}`);
-    if (stage === 'open' && !(action === 'completion' && name === 'accepted')) {
+    if (bare) out.push(`would remove: the branch ${branch}, its worktree, its drafts and its workspaces; nothing is committed on the branch`);
+    else if (stage === 'open' && !(action === 'completion' && name === 'accepted')) {
       const rel = planLedger(t.name), mineHere = entries.some(x => x.d.id === 'plan-ledger');
       const dirty = isReview(a) ? [] : (git(repo, ['status', '--porcelain', '-uall']) ?? '').split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
       const files = [...new Set([...dirty, ...(mineHere ? [rel] : [])])];
@@ -648,7 +669,7 @@ export function route(ctx, opts) {
     lines.push(done.unchanged ? 'commit: none on records: the records branch already holds this text' : `commit: ${shortOf(repo, done.commit)} on ${RECORDS_BRANCH}: ${pathsOf(repo, done.commit)}`);
     if (name.startsWith('intent approved')) lines.push(...takeFollowUps(ctx, intent.items, owner));
   }
-  if (stage === 'open') {
+  if (stage === 'open' && !bare) {
     const rel = planLedger(t.name), abs = join(repo, rel), mine = entries.filter(x => x.d.id === 'plan-ledger');
     let original = null; try { original = readFileSync(abs, 'utf8'); } catch { /* new */ }
     if (mine.length) {
@@ -673,14 +694,22 @@ export function route(ctx, opts) {
     }
   }
   if (!lines.length) lines.push('commit: none');
-  const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' ? [branch] : [])];
+  const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' && !bare ? [branch] : [])];
   lines.push(...publishAlways(repo, committed));
   // Approve and plan now: the drafts committed are removed and the start record stays, so that `open` and `plan written` follow in this session.
   const carryOn = action === 'planning' && name === 'intent approved and planning';
   if (carryOn) carryStart(ctx, {dir, started, gone: [...collected.map(d => d.file), ...artifacts.map(x => x.file)], name});
   else rmSync(dir, {recursive: true, force: true});
   const spaces = [];
-  if (name === 'withdrawn' && ctx.launcher) {
+  if (bare) {
+    const gone = removeChange(ctx, t, {force: true});
+    spaces.push(`removed: ${dir} (the drafts)`, ...gone.removed.map(x => `removed: ${x}`), ...gone.kept.map(x => `kept: ${x}`));
+    if (gone.removed.some(p => within(ctx.cwd ?? repo, p) || within(repo, p))) spaces.push(`This folder was removed; go to ${gone.primary}.`);
+  } else if (name === 'withdrawn' && stage === 'open') {
+    const wt = worktreeOf(repo, branch) ?? join(primaryTop(repo), worktreeDir(t.name));
+    spaces.push(`kept: ${branch} and its worktree: they hold commits. To remove them later: git worktree remove ${wt} && git branch -D ${branch}`);
+  }
+  if (!bare && name === 'withdrawn' && ctx.launcher) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
@@ -737,7 +766,9 @@ function fillApproval(ctx, raw, {t, d}) {
 function checkPlanWritten(ctx, {t, started, intent, entries, partly = false}) {
   const {repo, kitRoot} = ctx, ref = defaultOrHead(repo), text = planText(repo, t.name);
   if (text === null) throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
-  const plan = parsePlan(text);
+  const plan = parsePlan(text), placeholders = templatePlaceholders(kitRoot, 'plan');
+  // Under --check, the template's own task (its title still a placeholder) is "tasks not yet written", not a task to check.
+  if (partly) plan.tasks = plan.tasks.filter(x => !(x.n === null && placeholderIn(x.title, placeholders)));
   if (plan.name !== t.name) throw refuse('plan-invalid', 'retry-safe', `the plan's title names "${plan.name}", not ${t.name}.`);
   const atHead = parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items, expected = atHead.length ? atHead : started.items ?? [];
   const key = l => [...l].sort().join(', ');
@@ -745,7 +776,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, partly = false}) {
   const view = intent.view ?? projectItems(repo, ref, {except: t.name});
   const items = Object.fromEntries(plan.items.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
   const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
-  const bad = checkPlan(plan, {items, researchCount, placeholders: templatePlaceholders(kitRoot, 'plan')});
+  const bad = checkPlan(plan, {items, researchCount, placeholders});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);

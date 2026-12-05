@@ -16,8 +16,8 @@ Two kinds of record, kept apart.
 | `capability`: purpose | artifact, one file per capability | the records branch | purpose | `capability.md` |
 | `capability`: requirements | artifact, one file per capability | the default branch | requirements | `capability.md` |
 | `items` | one file per wanted item | the records branch | item | `items.md` |
-| `governance-ledger` | ledger, one for the project | the records branch | approval, review | `governance-ledger.md` |
-| `research` | ledger, one for the project | the records branch | question, report | `research.md` |
+| `governance-ledger` | ledger, one for the project | the records branch | approval, review, withdrawn | `governance-ledger.md` |
+| `research` | ledger, one for the project | the records branch | question, report, note | `research.md` |
 | `follow-ups` | one file per follow-up | the records branch | follow-up | `follow-ups.md` |
 | `plan` | artifact | the change's branch | meaning, tasks | `plan.md` |
 | `plan-ledger` | ledger, one per plan | the change's branch | approval, plan-review, evidence, delivery-review, completion | `plan-ledger.md` |

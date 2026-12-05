@@ -1,7 +1,7 @@
 # Research
 
-One ledger for the project, on the records branch (`research.md`). Questions and reports
-are entries of the same ledger, in the order they were written. Every entry begins with the header in `header.md`, which the command writes.
+One ledger for the project, on the records branch (`research.md`). Questions, reports
+and notes are entries of the same ledger, in the order they were written. Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited.
 The one exception is a question's `status` line, which is updated when a
 report answers it.
@@ -60,4 +60,25 @@ What was left unread or untested, and why.
 
 ## Supersedes
 An earlier report this one overturns, and the finding overturned. Or "none".
+```
+
+## Entry kind: note
+
+For a question the planner answers itself, having read the code: a fact about
+the repository. One entry, with no question entry and no report. A question
+that needs a worker is a question and a report.
+
+```
+<header, as `header.md`; `summary` is the answer in one line>
+concerns: <the capabilities, items or plan the answer serves>
+
+## Question
+The question, and the decision it serves. One or two lines.
+
+## What was read
+The code, tests and records read: each path from the repository's top folder
+in backticks. One or two lines.
+
+## Answer
+What the repository shows, and how sure that is. One or two lines.
 ```

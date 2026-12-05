@@ -4,6 +4,7 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
@@ -240,7 +241,7 @@ function treeOf(cache, repo, ref) {
 const inTree = (tree, p) => tree.files.has(p) || tree.dirs.has(p);
 // Whether a path a report names has changed on the default ref since the report's base. A path counts when it exists at the
 // base or at the default ref (a path deleted since the base is a change); `:12` or `:12-20` after a path is a line, not part of it.
-const SURFACES = /^## Repository surfaces\s*$/;
+const SURFACES = /^## (?:Repository surfaces|What was read)\s*$/;   // a report's section, and a note's
 function sourcesChanged(repo, ref, entry, cache) {
   const base = revParse(repo, hv(entry, 'base') || 'none');
   if (!base) return false;
@@ -281,9 +282,9 @@ function researchBlock(repo, ref, L, cache) {
   L.push('## Research entries', '');
   const entries = researchEntries(repo);
   if (entries === null) L.push('(the research file could not be read)');
-  else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
+  else for (const e of entries) L.push(`- ${e.number}  ${hv(e, 'kind')}  ${hv(e, 'date')}  ${hv(e, 'summary')}${hv(e, 'status') ? ` [${hv(e, 'status')}]` : ''}${['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}`);
   if (entries !== null && !entries.length) L.push('none');
-  if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports.`);
+  if (entries !== null) L.push(`The next research entry will be number ${entries.length + 1}. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes.`);
   L.push('');
 }
 // `## Project rules for this action`: the action's rules from govkit.yaml, then the paths to read (each must exist at the ref).
@@ -297,15 +298,24 @@ export function rulesBlock(repo, ref, config, action) {
   }
   return [...L, ''];
 }
-// The item files of a plan, as they are on the records branch.
-function itemsOfPlanBlock(repo, ids, L) {
+// The item files of a plan: as they are on the records branch, or, when the item was drafted and changed since the draft was made
+// (an item not yet approved, or one revised), the draft in the drafts folder, as the route's check reads it.
+function draftedItem(repo, name, id) {
+  const file = `item.${id}.md`, dir = join(repo, draftsDir(name));
+  try {
+    const text = readFileSync(join(dir, file), 'utf8'), made = JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')).drafts?.[file]?.sha1;
+    return createHash('sha1').update(text).digest('hex') === made ? null : text;
+  } catch { return null; }
+}
+function itemsOfPlanBlock(repo, name, ids, L) {
   L.push('## Items of this plan', '');
+  const texts = Object.fromEntries(ids.map(id => [id, NAME.test(id) ? draftedItem(repo, name, id) : null]));
   for (const id of ids) {
-    const text = NAME.test(id) ? readRecord(repo, itemFile(id)) : null;
-    L.push(`### ${id}`, '', ...(text === null ? ['not on the records branch'] : fence(text)), '');
+    const text = texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null);
+    L.push(`### ${id}`, '', ...(text === null ? ['not on the records branch'] : [...(texts[id] ? ['drafted, not yet approved (the draft in the drafts folder):', ''] : []), ...fence(text)]), '');
   }
   if (!ids.length) L.push('none', '');
-  const parsed = Object.fromEntries(ids.map(id => [id, readItem(NAME.test(id) ? readRecord(repo, itemFile(id)) : null)?.parsed]).filter(([, p]) => p));
+  const parsed = Object.fromEntries(ids.map(id => [id, readItem(texts[id] ?? (NAME.test(id) ? readRecord(repo, itemFile(id)) : null))?.parsed]).filter(([, p]) => p));
   L.push('### Scenarios to show', '', 'A row of How each scenario is shown names a scenario by its name.', '', ...(scenarioLines(parsed, ids).length ? scenarioLines(parsed, ids) : ['none']), '');
 }
 function findingsBlock(repo, t, L) {
@@ -341,6 +351,30 @@ export function changedFilesLines(repo, name, text) {
   return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
 }
 
+// The inputs as {head, sections: [{title, text}]}: the lines before the first `## ` heading, then each `## ` section (a heading inside a fenced block is text).
+export function splitInputs(inputs) {
+  const head = [], sections = [];
+  let fence = null;
+  for (const line of String(inputs).replace(/\n+$/, '').split('\n')) {
+    if (fence) { if (line.trim() === fence) fence = null; }
+    else { const f = /^(`{3,})/.exec(line); if (f) fence = f[1]; }
+    if (!fence && /^## /.test(line) && !/^`{3,}/.test(line)) sections.push({title: line.slice(3).trim(), lines: [line]});
+    else (sections.length ? sections.at(-1).lines : head).push(line);
+  }
+  return {head: head.join('\n'), sections: sections.map(x => ({title: x.title, text: x.lines.join('\n').replace(/\n+$/, '')}))};
+}
+// What a restart prints of the inputs: the head, the sections that differ from those the session was given at its last start (`was`: title → hash), and one line for each other.
+export function changedInputs(parts, was, hash, {action, name}) {
+  const out = [parts.head, ''];
+  out.push(`Only what changed since your last start of ${action} is printed; the other inputs are named in one line each. To print all: govkit start ${action} ${name} --full`, '');
+  for (const x of parts.sections) {
+    if (was[x.title] !== hash(x.text)) { out.push(x.text, ''); continue; }
+    const path = /^Path: (.+)$/m.exec(x.text)?.[1];
+    out.push(`- ${x.title}${path ? ` (${path})` : ''}: unchanged`);
+  }
+  return out.join('\n').replace(/\n+$/, '') + '\n';
+}
+
 // The inputs of `start`. `o`: {stage: 'intent' | 'open', items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
   const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
@@ -373,7 +407,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
       `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '');
     if (o.stage === 'open') {
       planBlock(repo, t.name, planText(repo, t.name), action, L);
-      itemsOfPlanBlock(repo, ids, L);
+      itemsOfPlanBlock(repo, t.name, ids, L);
       findingsBlock(repo, t, L);
     }
     return L.join('\n');
@@ -381,7 +415,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   findingsBlock(repo, t, L);
   const text = planText(repo, t.name);
   planBlock(repo, t.name, text, action, L);
-  itemsOfPlanBlock(repo, ids, L);
+  itemsOfPlanBlock(repo, t.name, ids, L);
   if (action === 'delivery-review') { const l = changedFilesLines(repo, t.name, text); L.push('## Changed files', '', ...(l.length ? l : ['none']), ''); }
   L.push('## Requirements now', '');
   const caps = [...new Set(ids.flatMap(id => touches(NAME.test(id) ? readItem(readRecord(repo, itemFile(id))) : null)))];
@@ -395,7 +429,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     const cited = text === null ? [] : parsePlan(text).research.cited, entries = researchEntries(repo) ?? [], start = L.length;
     for (const c of cited) {
       const e = entries.find(x => x.number === c);
-      L.push(e ? `- #${c} ${hv(e, 'kind')} · outcome: ${hv(e, 'outcome') || '—'} · ${hv(e, 'summary')}${hv(e, 'kind') === 'report' && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}` : `- #${c} missing`);
+      L.push(e ? `- #${c} ${hv(e, 'kind')} · outcome: ${hv(e, 'outcome') || '—'} · ${hv(e, 'summary')}${['report', 'note'].includes(hv(e, 'kind')) && sourcesChanged(repo, ref, e, cache) ? FLAG : ''}` : `- #${c} missing`);
     }
     if (L.length === start) L.push('none');
     L.push('');

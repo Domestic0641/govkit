@@ -159,7 +159,7 @@ export function publish({repo, policy, branches = [], deleteRemote = []}) {
 }
 
 // ---- remove the change's worktree and local branch
-export function cleanup({repo, plan}) {
+export function cleanup({repo, plan, force = false}) {
   const r = {removed: [], kept: []}, branch = `${CHANGE_PREFIX}${plan}`;
   try {
     const wt = worktrees(repo).find(w => w.branch === `refs/heads/${branch}`);
@@ -172,12 +172,12 @@ export function cleanup({repo, plan}) {
         if (l.startsWith('!! ')) return !path.startsWith('.govkit/');
         return true;
       });
-      if (dirty.length) r.kept.push({what: wt.path, why: `uncommitted or untracked: ${dirty.slice(0, 5).map(l => l.slice(3)).join(', ')}${dirty.length > 5 ? ', …' : ''}`});
+      if (dirty.length && !force) r.kept.push({what: wt.path, why: `uncommitted or untracked: ${dirty.slice(0, 5).map(l => l.slice(3)).join(', ')}${dirty.length > 5 ? ', …' : ''}`});
       else if (git(repo, ['worktree', 'remove', '--force', wt.path], {soft: true}) === null) r.kept.push({what: wt.path, why: 'git worktree remove failed'});
       else { r.removed.push(wt.path); git(repo, ['worktree', 'prune'], {soft: true}); }
     }
     if (sha(repo, `refs/heads/${branch}`)) {
-      try { git(repo, ['branch', '-d', branch]); r.removed.push(branch); } catch (e) { r.kept.push({what: branch, why: firstLine(e)}); }
+      try { git(repo, ['branch', force ? '-D' : '-d', branch]); r.removed.push(branch); } catch (e) { r.kept.push({what: branch, why: firstLine(e)}); }
     }
   } catch (e) { r.kept.push({what: branch, why: firstLine(e)}); }
   return r;

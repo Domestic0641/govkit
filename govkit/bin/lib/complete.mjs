@@ -22,7 +22,7 @@ import {followUpsOf, countsLine} from './follow-up.mjs';
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
-const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
+export const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or take the route blocked.';
 
 // The default branch's local name (as integrate.mjs takes it).
@@ -289,6 +289,25 @@ export function publishAlways(repo, branches) {
   return pushLines(repo, publish({repo, policy: 'always', branches}));
 }
 
+// The change's worktree, branch, drafts and workspaces removed, from the primary checkout (the caller may stand in the worktree being removed).
+// With `force` a worktree holding uncommitted files goes too, and the branch is deleted though unmerged: the withdrawal of a change nothing was committed on.
+export function removeChange(ctx, t, {force = false} = {}) {
+  const {repo} = ctx, primary = primaryTop(repo), branch = `${CHANGE_PREFIX}${t.name}`, removed = [], kept = [];
+  const wt = worktreeOf(repo, branch), wtPath = wt ?? join(primary, worktreeDir(t.name));
+  try {
+    if (wt && within(process.cwd(), wt)) process.chdir(primary);
+    const cl = cleanup({repo: primary, plan: t.name, force});
+    removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
+    if (ctx.launcher) {
+      const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name}), t.name);
+      removed.push(...w.removed); kept.push(...w.kept);
+    }
+    const drafts = join(wtPath, '.govkit', 'drafts', `plan-${t.name}`);
+    if (existsSync(drafts)) { rmSync(drafts, {recursive: true, force: true}); removed.push(drafts); }
+  } catch (e) { kept.push(`${branch} (${firstLine(e)})`); }
+  return {removed, kept, primary};
+}
+
 // Publication and cleanup: none refuses; each says what it did or left. The finishing call does what an earlier call left.
 function finish(ctx, t, info) {
   const {repo} = ctx, primary = primaryTop(repo), def = defaultName(repo), defTip = sha(repo, `refs/heads/${def}`) ?? defaultOrHead(repo), branch = `${CHANGE_PREFIX}${t.name}`;
@@ -303,19 +322,7 @@ function finish(ctx, t, info) {
     if (pub.deleted.length) changed = true;
     L.push(...pushLines(repo, pub, {def, change: branch}));
   } catch (e) { L.push(`not pushed: ${firstLine(e)}`); }
-  // cleanup, from the primary checkout (the caller may stand in the worktree being removed)
-  const wt = worktreeOf(repo, branch), wtPath = wt ?? join(primary, worktreeDir(t.name)), removed = [], kept = [];
-  try {
-    if (wt && within(process.cwd(), wt)) process.chdir(primary);
-    const cl = cleanup({repo: primary, plan: t.name});
-    removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
-    if (ctx.launcher) {
-      const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name}), t.name);
-      removed.push(...w.removed); kept.push(...w.kept);
-    }
-    const drafts = join(wtPath, '.govkit', 'drafts', `plan-${t.name}`);
-    if (existsSync(drafts)) { rmSync(drafts, {recursive: true, force: true}); removed.push(drafts); }
-  } catch (e) { kept.push(`${branch} (${firstLine(e)})`); }
+  const {removed, kept} = removeChange(ctx, t);
   if (removed.length) changed = true;
   L.push(`removed: ${removed.length ? removed.join(', ') : 'nothing'}`, ...kept.map(k => `kept: ${k}`));
   if (removed.some(p => within(ctx.cwd ?? repo, p) || within(repo, p))) L.push(`This folder was removed; go to ${primary}.`);

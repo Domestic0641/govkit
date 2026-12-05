@@ -39,7 +39,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
   seed(repo, {items: {alpha: {}}});
   const r = plan(repo, {request: 'I want search'}), dir = intentDir(repo);
   assert.equal(r.dir, dir);
-  assert.deepEqual(r.drafts.map(p => p.slice(dir.length + 1)).sort(), ['governance-ledger.approval.md', 'research.question.md', 'research.report.md']);
+  assert.deepEqual(r.drafts.map(p => p.slice(dir.length + 1)).sort(), ['governance-ledger.approval.md', 'research.note.md', 'research.question.md', 'research.report.md']);
   const s = JSON.parse(read(join(dir, '.start.json')));
   assert.equal(s.target, 'plan p1'); assert.equal(s.stage, 'intent'); assert.equal(s.action, 'planning');
   assert.match(read(join(repo, '.git', 'info', 'exclude')), /^\.govkit\/$/m);

@@ -36,13 +36,15 @@ planner
    present commit is cited, not asked again.
    - Ref: rules `research`
    - Produces: `research` › question
-5. delegate `conduct-research` · Have each question answered: here, or by a
-   worker (`govkit hand --unit research --wait`).
+5. delegate `conduct-research` · Have each question answered. When you have
+   already read the code and the answer is a fact about the repository,
+   answer it here in one short note, and write no question entry for it.
+   Otherwise ask a worker (`govkit hand --unit research --wait`).
    - Invokes: worker
    - Passes: the questions, each with its decision, budget and stop condition
    - Expects: `research` › report
    - Then: `scope`
-   - Produces: `research` › report
+   - Produces: `research` › report; `research` › note
 6. judge `scope` · Propose only the capabilities the request needs: an
    existing one when its purpose fits, and a new one only when none fits,
    with one line each on what it covers and leaves out. The ask says which
@@ -133,8 +135,9 @@ planner
    - Produces: `plan` › tasks
 
 **Records:**
-- `research` › question — `plan-research` · when: something the work depends on is not yet known
-- `research` › report — `conduct-research` · when: a question was asked
+- `research` › question — `plan-research` · when: a question is asked of a worker
+- `research` › report — `conduct-research` · when: a question was asked of a worker
+- `research` › note — `conduct-research` · when: the planner answers a question itself
 - `capability` › purpose — `scope`, `write-intent` · when: a capability is new or its purpose changes
 - `items` › item — `shape-items`, `shape-requirements`, `write-intent` · when: an item is new or changed
 - `governance-ledger` › approval — `write-intent` · when: a purpose or an item is new or changed
@@ -176,9 +179,11 @@ right?" Stop when another round would not change what is recorded.
 "revise" returns to the step that developed the text; it is not a route.
 The purposes, the items, their approval and the research are committed on
 the records branch; the plan and its ledger on the change's branch. The
-owner may withdraw a plan at any stop: the route records their words in the
-plan ledger, the items stay wanted, and the branch is removed only on their
-release. Corrected tasks go back to the review by `plan written` with no
+owner may withdraw a plan at any stop; the items stay wanted. Before the
+owner's first yes nothing is committed on the change's branch, and a no
+removes everything: the route removes the branch, worktree, drafts and
+workspaces, and records their words on the records branch. A branch that
+holds commits is kept, and the route says how to remove it on their release. Corrected tasks go back to the review by `plan written` with no
 owner words and no new approval entry, when the command says the Meaning is
 unchanged since its approval. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When

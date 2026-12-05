@@ -68,7 +68,7 @@ test('an unknown kind, a wrong heading order, a bad enum value and a placeholder
   const ok = filled('research', 'question', {status: 'open'});
   assert.ok(validateEntry(kit, parsed(ok.replace('kind: question', 'kind: nonsense'))).some(m => /nonsense/.test(m)));
   const swapped = ok.replace('## Question', '## TMP').replace('## Where to look', '## Question').replace('## TMP', '## Where to look');
-  assert.ok(validateEntry(kit, parsed(swapped)).some(m => /sections/.test(m)));
+  assert.ok(validateEntry(kit, parsed(swapped)).some(m => /out of the template's order/.test(m)));
   const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered', note: 'n'});
   assert.deepEqual(validateEntry(kit, parsed(f)), []);
   assert.ok(validateEntry(kit, parsed(f.replace('- status: offered', '- status: maybe'))).some(m => /"status"/.test(m) && /offered/.test(m)));
@@ -147,7 +147,7 @@ test('a re-check in the planner\'s context may be the short entry; an independen
   };
   for (const kind of ['plan-review', 'delivery-review']) {
     assert.deepEqual(validateEntry(kit, parsed(short('same context · test', kind))), [], kind);
-    assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /the body's sections are/.test(m)), kind);
+    assert.ok(validateEntry(kit, parsed(short('independent · test', kind))).some(m => /is not one of the template's headings/.test(m)), kind);
   }
   assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'same context · test', 'meaning-unchanged': 'yes'}))), [], 'the full form is still accepted');
   const approval = filled('plan-ledger', 'approval', {plan: 'p', approved: 'meaning', checked: 'c', recorded: 'r'});
@@ -158,5 +158,7 @@ test('the two independent reviews hold short sections: Read, Findings, Sound; Pr
   assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', '## Findings', '## Sound']);
   assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Findings', '## Sound']);
   const old = filled('plan-ledger', 'plan-review', {plan: 'p', reviewer: 'independent · test', 'meaning-unchanged': 'yes'}).replace('## Sound', '## Research covers');
-  assert.match(validateEntry(kit, parsed(old))[0], /the body's sections are \[## Read \| ## Findings \| ## Research covers\]; they must be exactly \[## Read \| ## Findings \| ## Sound\]/);
+  const msg = validateEntry(kit, parsed(old))[0];
+  assert.ok(msg.endsWith('"## Research covers" is not one of the template\'s headings. The template\'s headings, each once and in this order: ## Read | ## Findings | ## Sound (a re-check with "reviewer: same context" holds only: ## What was corrected | ## Checked against | ## Findings)'), msg);
+  assert.ok(!/the body's sections/.test(msg) && msg.split('## Findings').length === 3, 'each heading of the template is listed once');
 });

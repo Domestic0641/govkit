@@ -71,7 +71,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   assert.match(p, /\n## Tasks\n/);
   assert.ok(!existsSync(dir), 'the intent drafts folder is gone');
   const nd = draftsIn(wt), s = JSON.parse(read(join(nd, '.start.json')));
-  assert.deepEqual(readdirSync(nd).sort(), ['.start.json', 'governance-ledger.approval.md', 'plan-ledger.approval.md', 'research.question.md', 'research.report.md']);
+  assert.deepEqual(readdirSync(nd).sort(), ['.start.json', 'governance-ledger.approval.md', 'plan-ledger.approval.md', 'research.note.md', 'research.question.md', 'research.report.md']);
   assert.deepEqual(s.items, ['alpha']); assert.equal(s.stage, 'open'); assert.equal(s.target, 'plan p1');
   assert.notEqual(s.drafts['research.question.md'].sha1, sha1(read(join(nd, 'research.question.md'))), 'touched stays touched');
   assert.equal(s.drafts['research.report.md'].sha1, sha1(read(join(nd, 'research.report.md'))), 'untouched stays untouched');

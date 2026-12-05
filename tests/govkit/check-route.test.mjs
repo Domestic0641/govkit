@@ -85,7 +85,7 @@ test('start: the hint for the owner route at each stage, and the number of the n
   seed(repo);
   let out = start(ctx(repo), {action: 'planning', name: 'p1'}).output;
   assert.match(out, /\nBefore you ask the owner, check the drafts: govkit route planning p1 "intent approved" --check\n$/);
-  assert.match(out, /## Research entries\n\nnone\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports\.\n/);
+  assert.match(out, /## Research entries\n\nnone\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);
   const dir = intentDir(repo), qf = join(dir, 'research.question.md');
   fill(qf, {extra: {status: 'answered'}});
   const one = read(qf); writeFileSync(qf, one.replace(/\n+$/, '') + SEP + one);
@@ -164,6 +164,14 @@ test('an owner route refuses without a check', () => inRepo(repo => {
   // with the check taken, the same call goes through
   route(ctx(repo), {...args, check: true});
   assert.match(route(ctx(repo), args).output, /^commit: /);
+}));
+
+test('the early plan check does not refuse on the template\'s untouched Tasks part', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), opened = readFileSync(plan, 'utf8');
+  writeFileSync(plan, MEANING_ONLY().replace(/## Tasks\n$/, opened.slice(opened.indexOf('## Tasks'))));
+  fill(join(d, 'governance-ledger.approval.md'));
+  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => /meaning checked; tasks not yet written/.test(e.message) && e.message.includes('the plan has no task') && !/Task \d|task <n>|<task>/.test(e.message.split('Put this to the owner')[0]));
 }));
 
 test('an owner route records unchanged drafts; tasks and withdraw are not compared', () => inRepo(repo => {

@@ -17,9 +17,9 @@ const roleOfHand = id => /^research-/.test(id) ? 'research' : /^tasks-/.test(id)
 const TOKENS = {input: 0, cacheWrite: 0, cacheRead: 0, output: 0};
 const textOf = c => typeof c === 'string' ? c : (Array.isArray(c) ? c.filter(x => x?.type === 'text').map(x => x.text).join('\n') : '');
 
-// One session file of either host: {id, host, model, turns, tokens, owner (user messages), first, last, opening (the first user text)}, or null.
+// One session file of either host: {id, host, model, turns, tokens, owner (user messages after the first, which is the request), first, last, opening (the first user text)}, or null.
 function readSession(file, host) {
-  let id = null, model = '', turns = 0, owner = 0, first = null, last = null, opening = '';
+  let id = null, model = '', turns = 0, owner = 0, first = null, last = null, opening = '', asked = false;
   const tokens = {...TOKENS}, seen = new Set();
   let text; try { text = readFileSync(file, 'utf8'); } catch { return null; }
   for (const line of text.split('\n')) {
@@ -27,7 +27,7 @@ function readSession(file, host) {
     if (x.type === 'session' && x.id) id = x.id;
     const m = x.message ?? {}, at = x.timestamp ?? m.timestamp, time = typeof at === 'number' ? new Date(at).toISOString() : at;
     if (time) { first ??= time; last = time; }
-    if (m.role === 'user' && (host === 'pi' || x.type === 'user') && !(Array.isArray(m.content) && m.content.some(c => c?.type === 'tool_result'))) { owner++; opening ||= textOf(m.content); }
+    if (m.role === 'user' && (host === 'pi' || x.type === 'user') && !(Array.isArray(m.content) && m.content.some(c => c?.type === 'tool_result'))) { if (asked) owner++; else { asked = true; opening = textOf(m.content); } }
     const u = m.role === 'assistant' && m.usage;
     if (!u || (m.id && seen.has(m.id))) continue;
     if (m.id) seen.add(m.id);
@@ -46,6 +46,16 @@ export function priceOf(model, t, prices) {
   const p = prices.models[String(model ?? '').split('/').at(-1)];
   if (!p || ['input', 'output', 'cache-read', 'cache-write'].some(k => typeof p[k] !== 'number')) return null;
   return (t.input * p.input + t.cacheRead * p['cache-read'] + t.cacheWrite * p['cache-write'] + t.output * p.output) / 1e6;
+}
+// What a worker used, from its session log, read as `measure` reads it: the session, in the folder the worker ran in, whose first message names the hand.
+// {model, tokens, cost (dollars, or null when the model has no price)}, or null when no log is found.
+export function workerFromLog(ctx, {id, dir}) {
+  const home = ctx.env?.HOME ?? homedir();
+  for (const [dirOf, host] of [[piDir, 'pi'], [claudeDir, 'claude']]) for (const f of files(dirOf(home, dir))) {
+    const s = readSession(f, host);
+    if (s?.opening.includes(`/hand/${id}/`)) return {model: s.model, tokens: s.tokens, cost: priceOf(s.model, s.tokens, loadPrices(ctx.kitRoot))};
+  }
+  return null;
 }
 const n = x => x.toLocaleString('en-US'), usd = x => x === null ? 'unpriced' : `$${x.toFixed(2)}`;
 const span = ms => { const m = Math.round(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}m` : `${m}m`; };
@@ -90,7 +100,7 @@ export function measure(ctx, {name, json = false}) {
   for (const s of rows) out.push(`${s.role.padEnd(9)} ${String(s.id).slice(0, 8)} ${String(s.model).replace(/^claude-/, '').padEnd(14)} ${String(s.turns).padStart(4)} turns · in ${n(s.tokens.input)} · cache-write ${n(s.tokens.cacheWrite)} · cache-read ${n(s.tokens.cacheRead)} · out ${n(s.tokens.output)} · ${usd(s.cost)}`);
   out.push('', `total: ${usd(total)} in ${rows.length} session${rows.length === 1 ? '' : 's'}${rows.some(s => s.cost === null) ? ' (some models have no price; the total is not complete)' : ''}`,
     `share: ${byRole.map(([r, c]) => `${r} ${c === null || !total ? 'unpriced' : `${Math.round(100 * c / total)}% (${usd(c)})`}`).join(' · ')}`,
-    `elapsed: ${span(elapsed)} · owner messages in the planning session: ${ownerMsgs} · review entries: ${reviews}`);
+    `elapsed: ${span(elapsed)} · owner messages after the request: ${ownerMsgs} · review entries: ${reviews}`);
   if (missing.length) out.push('', `NOT FOUND in the hosts' logs (the total is missing these): ${missing.join('; ')}`);
   return {output: out.join('\n') + '\n'};
 }

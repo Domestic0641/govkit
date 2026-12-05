@@ -74,3 +74,17 @@ requirement in the right capability, and are its scenarios complete?
 ## Findings
 Lines in the form the findings rule gives, or "none".
 ```
+
+## Entry kind: withdrawn
+
+```
+<header, as `header.md`; the command writes the whole entry when the owner
+withdraws an open plan: `authority` holds the owner's words, `summary` the
+plan and whether its branch was removed>
+concerns: <the items the plan was for>
+
+## What was withdrawn
+The plan and its items. With nothing committed on the change's branch, the
+command removes the branch, its worktree, its drafts and its workspaces; a
+branch that holds commits is kept. Written by the command.
+```
