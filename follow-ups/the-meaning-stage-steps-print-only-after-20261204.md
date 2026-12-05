@@ -10,8 +10,8 @@ base: b80a089d0
 summary: The meaning-stage steps print only after govkit open, yet the meaning is developed and approved before it, and plan written --check cannot check the meaning until the tasks exist.
 for: new capability
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 The planner works the meaning stage from memory of the card source, and has no kit check of the meaning before asking the owner.
