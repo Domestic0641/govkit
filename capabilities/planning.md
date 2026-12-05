@@ -52,8 +52,8 @@ Each wanted item is one outcome that can be delivered, shown and accepted on its
 When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first.
 
 #### Scenario: Items that depend on others
-- WHEN an item cannot be delivered before another
-- THEN it names the item it depends on and why, or says that it depends on none
+- WHEN an item is written
+- THEN it names each item it depends on and why, or says that it depends on none
 
 #### Scenario: The recommendation
 - WHEN the items are put to the owner
@@ -68,14 +68,22 @@ Each requirement an item adds goes to the one capability that covers its area.
 - WHEN an item adds or changes requirements in more than one capability
 - THEN it lists them under each capability, and no requirement appears under two
 
+#### Scenario: A new rule for the project
+- WHEN a change adds or alters something the project must do
+- THEN it is written as a requirement of one capability, and nowhere else
+
 (plan `direct-20261205`)
 
 ### Requirement: Every opportunity to improve is offered as a follow-up (R5)
-Whatever the agent notices during work that could improve the project or the way it works is offered to the owner as a follow-up, and never joins the work in hand by itself.
+The agent looks for what could improve the project or the way it works, and offers each thing it finds to the owner as a follow-up; none joins the work in hand by itself.
 
 #### Scenario: Something is noticed
 - WHEN the agent notices a bug, or a way the project or its way of working could be better, that belongs to other work
 - THEN it offers a follow-up for the capability it belongs to, saying what was seen and why it matters, and carries on with what it was doing
+
+#### Scenario: The agent is asked
+- WHEN a task's evidence or a review is recorded
+- THEN the record asks what could be improved, and each answer is offered as a follow-up
 
 #### Scenario: The owner decides
 - WHEN a follow-up is offered
@@ -85,10 +93,14 @@ Whatever the agent notices during work that could improve the project or the way
 - WHEN planning works out what is wanted
 - THEN it always reads the open follow-ups, takes up those that fit, and names them in the item
 
+#### Scenario: A follow-up is taken up
+- WHEN the owner approves an item that takes up a follow-up
+- THEN the follow-up is marked taken and names the item
+
 (plan `direct-20261205`)
 
 ### Requirement: The wanted items are one set, planned as a whole (R6)
-The project has one set of wanted items, and their dependencies make it a single picture of what is wanted and in what order.
+The project has one list of wanted items, and it shows what each depends on.
 
 #### Scenario: The owner looks at what is wanted
 - WHEN the owner asks what is wanted
@@ -107,9 +119,13 @@ A capability is proposed as new only when the items' requirements fit no existin
 - WHEN they fit none
 - THEN a new capability is proposed, and the ask says what it is and why the item belongs there
 
-(plan `direct-20261205`)
+#### Scenario: Capabilities proposed
+- WHEN capabilities are proposed, for a project with none or with some
+- THEN only those the request needs are proposed
 
-### Requirement: Nothing exists before the owner's yes (R8)
+(plan `owner-facing-approvals`)
+
+### Requirement: A plan is only a draft until the owner approves it (R8)
 A plan is drafted without committing anything, so a no costs nothing to undo.
 
 #### Scenario: A plan is being drafted
@@ -133,7 +149,7 @@ The meaning says, for each scenario, what the owner will see or be able to do, n
 - WHEN a test or other implementation detail has to change during the work
 - THEN it is corrected as implementation and is not put to the owner as a change of meaning
 
-(plan `direct-20261205`)
+(plan `owner-facing-approvals`)
 
 ### Requirement: Tasks are written from the code they change (R10)
 The planner writes a task only after reading the code it changes.
@@ -146,18 +162,18 @@ The planner writes a task only after reading the code it changes.
 - WHEN the planner cannot tell whether a task can be done as written
 - THEN it hands that question to a research worker before the plan goes to review
 
-(plan `direct-20261205`)
+(plan `observed-proofs-and-cheap-corrections`)
 
 ### Requirement: Each task says what it serves and how it will be shown (R11)
 Every task of a plan names the requirement it makes true and a small proof that will show it.
 
 #### Scenario: A task is planned
 - WHEN a task is written in a plan
-- THEN it names the requirement it realizes, the files it reads and changes, and the proof that will show it
+- THEN it names the requirement it realizes and the proof that will show it
 
-#### Scenario: A heavy proof
-- WHEN a task's proof is not one named test or one short check, such as a whole suite or a long job
-- THEN the plan's review raises it as a finding
+#### Scenario: A task's proof
+- WHEN a task's proof is written
+- THEN it is one named test or one short check, not a whole suite or a long job
 
 (plan `direct-20261205`)
 
@@ -170,10 +186,15 @@ The meaning the owner approves names the simpler alternatives that were consider
 
 #### Scenario: Risks and assumptions
 - WHEN a plan's meaning is written
-- THEN it states each assumption with whether it was checked, and each risk with what limits its damage
+- THEN it says what it assumes and what could go wrong
 
-#### Scenario: The owner sees them
-- WHEN the owner is asked to approve the meaning
-- THEN the alternatives and the risks are part of what is shown
+(plan `direct-20261205`)
+
+### Requirement: Documents say what governs, not what the code shows (R13)
+A plan adds a document only for what a reader cannot get from the code.
+
+#### Scenario: A document that repeats the code
+- WHEN a planned document would only say what the code already shows
+- THEN it is not written
 
 (plan `direct-20261205`)

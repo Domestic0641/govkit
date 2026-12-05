@@ -28,15 +28,15 @@ The owner accepts a change against the scenarios of the requirements its items a
 
 #### Scenario: A scenario the owner checks
 - WHEN a scenario is for the owner to confirm
-- THEN its line records what the owner said they saw, or their words accepting it without looking
+- THEN its line records what the owner said they saw, or, when the owner accepts without looking, says "not observed" with their words
 
 #### Scenario: Ticked tasks
 - WHEN every task is marked done
-- THEN that alone shows nothing; a change is accepted only on its scenarios
+- THEN the change is still put to the owner on its scenarios
 
 #### Scenario: Part of a change is not accepted
 - WHEN the owner does not accept part of a change
-- THEN the record says what was not accepted, and the change is not merged as accepted
+- THEN the change is not merged, and what the owner did not accept is recorded as findings
 
 (plan `direct-20261205`)
 
@@ -51,8 +51,26 @@ When a change is accepted, the capabilities' requirements are changed as its ite
 - WHEN a requirement an item changes has been changed by other work since the item was approved
 - THEN the change is not completed until the owner has approved the item again
 
-#### Scenario: Follow-ups the change answered
-- WHEN an accepted change's items took up follow-ups
-- THEN those follow-ups are recorded as taken
+(plan `direct-20261205`)
+
+### Requirement: A completed plan is never reopened (R4)
+Once a change is accepted, its plan and its ledger stay as they are.
+
+#### Scenario: Something is wrong after acceptance
+- WHEN a fault is found in a change that was accepted
+- THEN the fix is a new wanted item, and the completed plan is not changed
+
+(plan `direct-20261205`)
+
+### Requirement: No change is stopped for a budget, and its cost is measured afterwards (R5)
+A change has no cost limit that stops it; what it cost can be seen once it is done.
+
+#### Scenario: A change costs more than expected
+- WHEN a change takes more money, time or messages than expected
+- THEN it is not stopped for that reason
+
+#### Scenario: A change is done
+- WHEN a change is completed
+- THEN the kit can report what it cost in money and time, and how many messages the owner sent
 
 (plan `direct-20261205`)

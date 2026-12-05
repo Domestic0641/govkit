@@ -17,9 +17,13 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - WHEN a plan or a delivery is corrected after a review
 - THEN the planner checks the correction in its own context and records what was corrected and what it was checked against
 
-#### Scenario: A correction that makes the work substantially new
-- WHEN a correction replaces more than half of the approved meaning, or changes again more than half of the delivered lines
-- THEN the work is reviewed as if for the first time, by whoever its level calls for
+#### Scenario: A correction that replaces most of the plan
+- WHEN a correction replaces more than half of the approved meaning
+- THEN the plan is new: planning starts again in a fresh context, and its review is a first review
+
+#### Scenario: A correction that changes most of the delivery
+- WHEN a correction changes again more than half of the delivered lines
+- THEN the delivery is reviewed as if for the first time
 
 (plan `direct-20261205`)
 
@@ -42,10 +46,6 @@ A plan is reviewed at one of three levels, check, review or challenge, and each 
 - WHEN the plan's level is challenge
 - THEN a fresh reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
 
-#### Scenario: The level is put to the owner
-- WHEN the owner is asked to approve a plan's meaning
-- THEN the ask says at which level the plan will be reviewed and why
-
 (plan `direct-20261205`)
 
 ### Requirement: Review is in proportion (R3)
@@ -57,7 +57,7 @@ The level of review is chosen by weighing what the change risks against what a h
 
 #### Scenario: Cost alone
 - WHEN the only reason for a lower level is that it is cheaper
-- THEN that is not reason enough
+- THEN the level stays as it was
 
 #### Scenario: The owner changes the level
 - WHEN the owner says to raise or lower the level
@@ -109,10 +109,6 @@ A fresh reviewer works in a separate context from whoever wrote the work.
 - WHEN a review is handed to a fresh reviewer
 - THEN the reviewer receives the work, its evidence and the record to fill, and no summary or opinion from the author
 
-#### Scenario: The reviewer returns
-- WHEN the reviewer has finished
-- THEN it returns its record to the planning session and commits nothing itself
-
 (plan `direct-20261205`)
 
 ### Requirement: Findings are settled where they are raised (R6)
@@ -160,3 +156,16 @@ The planning session settles what each review finding touches, and each correcti
 - THEN the planning session stops and asks the owner
 
 (plan `observed-proofs-and-cheap-corrections`)
+
+### Requirement: After two rounds of findings the owner is asked (R8)
+A plan or a delivery is not sent back for correction a third time without the owner.
+
+#### Scenario: A third round
+- WHEN a plan, or a delivery, has been sent back with findings twice since the owner last answered on the change, and findings remain
+- THEN the planning session stops, shows the owner what keeps failing and why, and asks how to go on
+
+#### Scenario: The owner answers
+- WHEN the owner answers on the change
+- THEN the count starts again
+
+(plan `direct-20261205`)

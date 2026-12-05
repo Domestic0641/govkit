@@ -1,14 +1,14 @@
 # How govkit is built
 
 This document explains govkit: the words it uses, its parts and what each
-is for, and where each kind of text goes. It binds nothing. What govkit must
-guarantee is stated as the requirements of its capabilities, in
+is for, and where each kind of text goes. What govkit must guarantee is stated as the requirements of its capabilities, in
 `capabilities/`, each with scenarios that show it holds. Every card, rule,
 command, fact and template in the kit must serve one of those requirements;
 anything that serves none is removed.
 
-The definitions fix the meaning of words the requirements use, so only the
-owner changes them. The rest changes with the kit.
+The definitions bind: they fix the meaning of words the requirements use,
+so only the owner changes them. The rest explains, and changes with the
+kit.
 
 ## Definitions
 
@@ -45,8 +45,7 @@ owner changes them. The rest changes with the kit.
 - **Protected meaning:** meaning the owner has approved. It covers the
   requirements, behaviour, architecture, policies and workflow rules that
   govern what the project does. A proposed meaning becomes protected when
-  the owner has approved it and the approval is recorded. From then on only
-  the owner changes it. A capability's purpose and requirements, and the
+  the owner has approved it and the approval is recorded. A capability's purpose and requirements, and the
   wanted items, are protected meaning too.
 - **Review:** a check of written work against what it must match, recorded
   in the ledger. It is made at one of three levels. A **check** is made by
@@ -67,20 +66,20 @@ owner changes them. The rest changes with the kit.
 - **Small, bounded, low-risk edit:** work small enough to do and check
   in one pass, confined to named lines or files, whose mistake would be
   easy to see and undo and would reach no data, money, security or
-  outside people. Such work may be done in the planner's own context. See
-  the capability `work-contexts`.
+  outside people.
 
 ## Capabilities
 
-| Capability | What it guarantees |
+| Capability | What it is |
 |---|---|
-| `owner-approvals` | Only the owner's words are authority; when the owner is stopped; how an ask is put; what is recorded as approved; waivers; when the kit applies. |
-| `planning` | What a wanted item is, the fewest items and their order; where a requirement lives; follow-ups; what a plan and its tasks must say; nothing committed before the owner's yes. |
-| `research` | Every recommendation rests on research, kept in one record and in proportion to the task. |
-| `review` | Everything written is checked; the three levels of plan review; proportion; the mechanical check and review of a delivery; findings and how far back a correction goes. |
-| `work-contexts` | Where each task is carried out, what a worker returns, and the change's own branch. |
-| `records` | What is committed; how a record is created, filled and checked; what may not be recorded. |
-| `completion` | The owner's acceptance on what they can observe; the merge; the requirements changed as the items say. |
+| `authority` | What only the owner decides, what the agent may do without asking, and when the kit applies. |
+| `owner-approvals` | When the owner is stopped, how they are asked, and what is recorded as their answer. |
+| `planning` | How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item. |
+| `research` | What the planner finds out before it recommends anything, and where that is kept. |
+| `review` | How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it. |
+| `execution` | How the tasks of a change are carried out: by whom, in which context, and where the work is kept. |
+| `records` | What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on. |
+| `completion` | How a change ends: the owner's acceptance, the merge, and the update of the requirements. |
 
 ## The parts and what each is for
 
@@ -92,9 +91,9 @@ owner changes them. The rest changes with the kit.
   create the records and check them when they are submitted.
 - **Routes** end an action. A route validates and commits the records and
   the work, takes the mechanical actions that follow, opens the next card,
-  creates its records and gives its instructions and observations. Only a
-  route commits, and a route that records the owner's decision carries the
-  owner's words.
+  creates its records and gives its instructions and observations. A route
+  commits the records and the work of an action, and a route that records
+  the owner's decision carries the owner's words.
 - **Rules** state once what several actions judge by.
 - **Settings** hold what a project chooses for itself.
 
@@ -105,14 +104,13 @@ that they are true.
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Intent | approves what is wanted | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next |
-| Planning | approves the proposed meaning (in one stop with the intent, for one small item) | the research; the approved meaning; tasks that deliver it |
-| Plan review | none | that the purposes, wanted items, research, meaning and tasks were read together; the judgments made; the findings |
+| Planning | approves what is wanted, then the plan's meaning (in one stop for one small item) | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next; the approved meaning; tasks that deliver it |
+| Plan review | none | that the capabilities and their requirements, the wanted items, the research, the meaning and the tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
-| Delivery review | none | each task's delivery compared with the plan and the evidence; the findings |
+| Delivery review | none | the mechanical check; each task's delivery compared with the plan and the evidence; the findings |
 | Completion | accepts the change | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
 
-A seventh card, the worker, does a unit that one of the six hands over and
+A sixth card, the worker, does a unit that one of the five hands over and
 returns it. It has no owner stop and no route of its own.
 
 ## How guidance is delivered
@@ -120,9 +118,8 @@ returns it. It has no owner stop and no route of its own.
 A policy has no place of its own. A guarantee, which the owner would want
 to approve before it changes, is a requirement of a capability. A value
 that another project might choose differently is a setting. Advice on how
-to make a judgment is guidance: it goes in the instruction of the record
-section where the judgment is written, or in a rule when several actions
-judge by it.
+to make a judgment is guidance. `govkit/docs/placement.md` says where each
+kind of guidance goes.
 
 A guarantee is enforced in this order of preference: a command that does or
 checks it, a fact the command supplies, and prose only where judgment is
@@ -136,7 +133,8 @@ rule. A rule exists only in two cases:
 - it stands above every action and governs the kit as a whole. These rules
   are always loaded, and they are the fewest that these requirements need:
   only the owner's words are authority and the kit governs changes to what
-  the project must do (`owner-approvals`), decisions are committed
+  the project must do (`authority`), the owner is spoken to in plain words
+  (`owner-approvals`), decisions are committed
   (`records`), and noticed work becomes a follow-up (`planning`).
 
 ## What the kit does not guarantee
@@ -147,4 +145,5 @@ rule. A rule exists only in two cases:
   ships and actions load on demand; they are not requirements.
 - Rules for maintaining the kit itself. Those belong to the kit's own
   repository.
-- The mechanics of sessions, branches and cleanup. Commands own them.
+- The mechanics of sessions, worktrees and the cleanup of drafts. Commands
+  own them.

@@ -42,6 +42,10 @@ Every action has records to fill, and it takes a route only when they are comple
 - WHEN the agent cannot complete a record truthfully
 - THEN the action is blocked, the blocker is written as a finding, and nothing is reconstructed or guessed
 
+#### Scenario: What the command already knows
+- WHEN a record needs something the command can take from the repository or from the route, such as the owner's words, a task's number, its proof, or a row for each scenario
+- THEN the command writes it, and the agent writes only its own judgments
+
 (plan `direct-20261205`)
 
 ### Requirement: A command checks a record's form, and a reader judges its content (R3)
@@ -61,37 +65,11 @@ A command decides whether a record is complete by its structure, never by the wo
 
 (plan `direct-20261205`)
 
-### Requirement: The command writes what it already knows (R4)
-The agent writes only its own judgments; whatever the command can take from the repository or from the route, it writes itself.
-
-#### Scenario: The owner's words
-- WHEN a route records an owner's decision
-- THEN the command writes the owner's words into the record from the route
-
-#### Scenario: Fixed forms
-- WHEN a record needs something with a fixed form that other records already give, such as a task's number, its proof, or a row for each scenario
-- THEN the command fills it in when it creates the record
-
-(plan `direct-20261205`)
-
-### Requirement: Records are safe to keep (R5)
+### Requirement: Records are safe to keep (R4)
 No record holds credentials, personal data or raw transcripts.
 
 #### Scenario: Something unsafe would be recorded
 - WHEN an answer, a proof's output or the owner's words would put a credential, personal data or a raw transcript into a record
 - THEN it is left out or described instead
-
-(plan `direct-20261205`)
-
-### Requirement: What governs is written once (R6)
-The requirements and policies that govern the project are written once, in the capability they belong to; what the code itself shows is not documented again.
-
-#### Scenario: A new rule for the project
-- WHEN a change adds or alters something the project must do
-- THEN it is written as a requirement of one capability, and nowhere else
-
-#### Scenario: A document that repeats the code
-- WHEN a planned document would only say what the code already shows
-- THEN it is not written
 
 (plan `direct-20261205`)

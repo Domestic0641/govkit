@@ -13,6 +13,10 @@ A purpose, a wanted item and a plan's meaning are each recommended only after re
 - WHEN research is reported
 - THEN the report lists every part of the repository it found that relates to the question
 
+#### Scenario: Nothing to research
+- WHEN the records already settle the question
+- THEN the recommendation says that no research was needed, and why
+
 (plan `direct-20261205`)
 
 ### Requirement: Research is kept in one growing record (R2)
