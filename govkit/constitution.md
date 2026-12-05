@@ -78,8 +78,8 @@ Every clause serves at least one of three objectives:
 - **Small, bounded, low-risk edit:** work small enough to do and check
   in one pass, confined to named lines or files, whose mistake would be
   easy to see and undo and would reach no data, money, security or
-  outside people. Only such work is done or reviewed in the planner's own
-  context. See clauses 13 and 14.
+  outside people. Only such work, and a re-review of corrections, is done or
+  reviewed in the planner's own context. See clauses 11 to 14.
 
 ## Clauses
 
@@ -147,18 +147,20 @@ Every clause serves at least one of three objectives:
 11. **The plan is reviewed as a whole (outcome).** The review reads the
     wanted items, the research and the repository surfaces it lists, the
     approved meaning and the tasks together, and its record shows that it
-    did. It judges whether the research is enough to support the meaning. It
-    is made by a fresh worker, unless the change is a small, bounded,
-    low-risk edit.
+    did. It judges whether the research is enough to support the meaning. Its
+    first review is made by a fresh worker, unless the change is a small,
+    bounded, low-risk edit; a re-review of corrections is made in the
+    planner's context.
 12. **The delivery is reviewed against the plan (outcome).** The review
     compares what was delivered with the plan and the evidence, task by
-    task. It is made by a fresh worker, unless the change is a small,
-    bounded, low-risk edit.
+    task. Its first review is made by a fresh worker, unless the change is a
+    small, bounded, low-risk edit; a re-review of corrections is made in the
+    planner's context.
 
 ### Proportion and cost
 
 13. **Start simple, add only with a reason (cost).** The default is:
-    reviews by a fresh worker, the minimum evidence each
+    first reviews by a fresh worker, the minimum evidence each
     record requires, research in the repository only, and for each role a
     default model, set once for the project. Each step beyond the default
     needs a reason drawn from the change's risk, scope, complexity or

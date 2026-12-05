@@ -21,8 +21,9 @@ planner
    - Options: accepted / not accepted
    - Stop: always
    - Ask: show each scenario with its evidence, what only the owner
-     can observe, the requirements as they will read, and any follow-ups
-     to confirm. Ask once.
+     can observe, the requirements as they will read, and every offered
+     follow-up the check (`accepted --check`) listed. Ask once; one yes
+     accepts, merges and keeps them all.
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
    the acceptance, or the reasons as findings.

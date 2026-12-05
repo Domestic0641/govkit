@@ -67,23 +67,26 @@ planner
    on anything, and so what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
    next.
-10. judge `approve-intent` · Approve the intent?
-   - Options: approve and plan now / approve and stop / revise / withdraw
-   - Stop: when a purpose or an item is new or changed
-   - Ask: give a plain summary, not the record text: each item's overview
-     with its capability highlighted, whether the capability is new or
-     existing and why; what it does in practice; what was left out; what a
-     yes sets going; the order, and any follow-ups to confirm. Say why
-     each part that remains is needed. Record the summary word for word in
-     the approval entry; show the full text only when the owner asks. When
-     the intent is one small item, the change is opened and the Meaning
-     written and checked before the single ask, which is made together
-     with `approve-meaning`, as one question.
-11. act `write-intent` · Write the purposes and the items as summarised to
-   and approved by the owner, and the approval entry with the owner's choice of what comes
-   next.
+10. act `write-intent` · Write the purposes and the items, and the approval
+   entry, whose "Shown to the owner" section holds in full the plain
+   summary the next step gives: each item's overview with its capability
+   highlighted, whether the capability is new or existing and why; what it
+   does in practice; what was left out; what a yes sets going; the order,
+   and any follow-ups to confirm. Say why each part that remains is needed.
+   "What comes next" holds your recommendation; the route taken records
+   the owner's choice. Then check the drafts: `govkit route planning <name>
+   "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
+11. judge `approve-intent` · Approve the intent?
+   - Options: approve and plan now / approve and stop / revise / withdraw
+   - Stop: when a purpose or an item is new or changed
+   - Ask: show the text the check printed under "Put this to the owner",
+     unchanged, and ask; show the full text only when the owner asks. "What
+     comes next" holds the recommendation, and the route taken records the
+     owner's choice. When the intent is one small item, the change is opened and the Meaning
+     written and checked before this stop, which then holds two asks, the
+     intent and the meaning, each answered with its own yes.
 12. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, open the change (`govkit open`): it creates
    the change's branch and worktree and the plan from its template, and
@@ -91,30 +94,29 @@ planner
    Meaning part of the plan. The template's fields are the judgments, the
    Independent review line among them: it is "yes" unless the change is a
    small, bounded, low-risk edit. One item is the default; several only
-   when the owner says so or they cannot be delivered apart. Then run
-   `govkit route planning <plan name> "plan written" --check`, which
-   stores the fingerprint of what the owner will be shown.
+   when the owner says so or they cannot be delivered apart.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
-13. judge `approve-meaning` · Approve the meaning?
-   - Options: approve / revise / withdraw
-   - Stop: always
-   - Ask: give a plain summary of the Meaning already written and checked:
-     what will be built and what each item adds, with its capability
-     highlighted; what it does in practice; what was left out; what a yes
-     sets going. Say why each part that remains is needed. Record the
-     summary word for word in the approval entry; show the full text only
-     when the owner asks.
-14. act `write-meaning` · Write only the approval entry, with the summary
-   the owner was shown. The Meaning is already written, as summarised to
-   and approved by the owner.
+13. act `write-meaning` · Write the approval entry, whose "Shown to the
+   owner" section holds in full the plain summary of the Meaning the next
+   step gives: what will be built and what each item adds, with its
+   capability highlighted; what it does in practice; what was left out;
+   what a yes sets going. Say why each part that remains is needed. Then
+   run `govkit route planning <plan name> "plan written" --check`, which
+   stores the fingerprint of what the owner will be shown.
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
+14. judge `approve-meaning` · Approve the meaning?
+   - Options: approve / revise / withdraw
+   - Stop: always
+   - Ask: show the text the check printed under "Put this to the owner",
+     unchanged, and ask; show the full text only when the owner asks.
 15. act `write-tasks` · Write the plan's Tests and Documentation sections,
-   then the tasks that deliver the meaning, as the template asks. First look
-   once more at the exact files and tests the tasks will touch, at the
-   current commit. Draft each document's wording in full. Add no decision
-   about the meaning and omit none.
+   then the tasks that deliver the meaning, as the template asks. Read the
+   code each task changes, at the current commit, before writing it; hand
+   to a research worker (`govkit hand --unit research`) any task whose
+   feasibility is unclear. Draft each document's wording in full. Add no
+   decision about the meaning and omit none.
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
 
@@ -134,6 +136,10 @@ planner
   - Decided by:
     - `approve-meaning` → approve
     - `write-tasks`
+- **delivery corrected** → execute
+  - Kind: next
+  - Decided by:
+    - `settle-findings`
 - **intent approved** → intent recorded
   - Kind: end
   - Decided by:
@@ -165,4 +171,4 @@ owner words and no new approval entry, when the command says the Meaning is
 unchanged since its approval. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
-context.
+context; the plan is new, and its review is a first review, by a fresh worker.

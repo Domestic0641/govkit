@@ -13,6 +13,7 @@ status in square brackets on a finding line.
 <header, as `header.md`; leave `authority` empty: the command
 writes the owner's words there from the route>
 approved: <meaning | revised meaning>
+checked: <time of the check> (written by the command)
 
 ## Approved
 The Meaning part of the plan at this commit, for the items it names. The
@@ -36,7 +37,7 @@ applicable. Or "none open".
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command>
 reviewer: <same context | independent> · <model>
-meaning-unchanged: <yes | no> (written by the command)
+meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
 
 ## Read together
 Purposes, wanted items, research, Meaning, Tasks: for each, one thing in it
@@ -126,8 +127,14 @@ or "no task">
 reviewer: <same context | independent> · <model>
 
 ## Tasks delivered
-For each task: does the delivery match the task? Was the proof observed,
-and does it show what the task claims?
+For each task: does the delivery match the task, and does its proof, as run
+in "Proofs run", show what the task claims?
+
+## Proofs run
+For each task: the proof's command, run once under `timeout 120`, its exit
+code and its last lines. A proof that is not a command: what the reviewer
+observed, and where. A re-review: only the corrected tasks' proofs. A
+failing proof, or one stopped at the limit (too slow), is a finding.
 
 ## Nothing unplanned
 Each changed file that no task names, explained. Or "none".

@@ -70,6 +70,8 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return', split = options.stage ? splitOf(a) : null, f = a.fields;
   const all = a.steps.map((s, i) => i), idx = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
   const steps = idx.map(i => a.steps[i]), labels = new Set(steps.map(s => s.label)), where = options.where ?? {};
+  // On the intent stage a step that only settles findings does not decide a route: a route decided by such steps alone prints on the open stage.
+  const deciding = split && options.stage === 'intent' ? new Set(steps.filter((s, k) => !split.settle.includes(idx[k])).map(s => s.label)) : labels;
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
@@ -78,7 +80,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
   else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
   out.push('', 'The draft file holds the template: its fields are the judgments to make.', '', '# Routes', '',
-    ...a.routes.filter(r => !r.decided.length || r.decided.some(d => labels.has(d.label))).flatMap(routeLines));
+    ...a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label))).flatMap(routeLines));
   if (!returning) {
     if (!a.routes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');
     if (!a.routes.some(r => r.name === 'findings')) out.push(`- **findings** → ${FINDINGS_TARGET}`, '  - Kind: re-route', '  - See: `findings-route`');

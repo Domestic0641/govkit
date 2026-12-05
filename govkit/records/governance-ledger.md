@@ -12,6 +12,7 @@ An entry is added and never edited.
 <header, as `header.md`; leave `authority` empty: the command writes the
 owner's words there from the route>
 concerns: <the capabilities and items this approval covers, by name and id>
+checked: <time of the check> (written by the command)
 
 ## Approved
 Each purpose and each item approved, by name or id, new or changed. The text

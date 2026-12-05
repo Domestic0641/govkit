@@ -1,16 +1,18 @@
 # Independent review
 
 Applies: pasted
-Summary: A review is made by a fresh worker, and so is the work, unless the change is a small, bounded, low-risk edit.
+Summary: A first review is made by a fresh worker, and so is the work, unless the change is a small, bounded, low-risk edit; a re-review of corrections is made in the planner's context.
 
 Shared by `planning`, which decides whether a change is a small, bounded,
 low-risk edit, and the two reviews and `execute`, which act on it.
 
 ## The default
 
-The plan review and the delivery review are each made by a fresh worker,
-and each task is done by one. Only a small, bounded, low-risk edit is done
-or reviewed in the planner's own context.
+The first plan review and the first delivery review are each made by a
+fresh worker, and each task is done by one. Only a small, bounded,
+low-risk edit, and a re-review of corrections, is done or reviewed in the
+planner's own context. A plan with over half its meaning replaced is new:
+its review is a first review.
 
 A **small, bounded, low-risk edit** is work small enough to do and check in
 one pass, confined to named lines or files, whose mistake would be easy to

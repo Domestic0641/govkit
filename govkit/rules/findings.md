@@ -23,13 +23,20 @@ second record is written.
 
 - **A worker** corrects only what is inside its own unit and marks it
   `corrected`. It returns everything else as `open`.
-- **The planner** settles every other finding, by what it touches:
+- **The planner** settles every other finding. It decides what each one
+  touches (the meaning, the tasks or the delivery) and writes why on the
+  line, saying so where it differs from the reviewer:
   - **purpose, wanted items or meaning:** protected meaning. Revise it as a
-    whole in `planning`, ask the owner once, then update the
-    tasks.
+    whole in `planning`; a meaning change stops for the owner, who is asked
+    once. Then update the tasks.
   - **tasks:** correct the plan in `planning`, then review the changed
-    tasks.
-  - **delivery:** send the correction to `execute`, then review it.
+    tasks. A correction of the planning record that leaves the meaning
+    unchanged needs no owner stop; a Meaning changed only in wording goes
+    with `plan written --unchanged "<why>"`.
+  - **delivery:** a finding that needs only the delivery corrected takes the
+    route `delivery corrected` to `execute`, then the correction is reviewed.
+- A re-review is made in the planner's context. A plan with over half its
+  meaning replaced starts again, with a first review.
 - Something that belongs to other work is not a finding. It is a follow-up
   (rule `follow-ups`).
 

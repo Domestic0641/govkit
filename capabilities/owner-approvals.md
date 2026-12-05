@@ -44,10 +44,21 @@ The meaning says, for each scenario, what the owner will see or be able to do, n
 (plan `owner-facing-approvals`)
 
 ### R6 · What is recorded as approved is what was shown
-An owner's approval is recorded only for drafts unchanged since the last check run before the owner was asked.
+An owner's approval is recorded only when the drafts and the approval, with the summary put to the owner, are unchanged since the check run before the owner was asked, and the approval says when that check ran.
 
-- When a draft changed after the last check, then the owner route refuses, names the draft, and says to check again and show the owner the changed text.
+- When the check passes, then it prints the approval's summary as the text to put to the owner.
+- When a draft or the approval changed after the last check, then the owner route refuses, names what changed, and says to check again and show the owner the changed text.
 - When no check was run before the owner route, then the owner route refuses and says to check first.
-- When every draft is unchanged since the last check, then the approval is recorded as before.
+- When everything is unchanged since the last check, then the approval is recorded with the owner's words and the time the check ran, and nothing else is written after the answer.
+- When the owner chooses a next step other than the one the approval recommends, then the route taken records the owner's choice and the approval is not rewritten.
 
-(plan `owner-facing-approvals`)
+(plan `observed-proofs-and-cheap-corrections`)
+
+### R7 · Every ask can be answered with one word
+Every ask to the owner lays out the options, recommends one, and says what a one-word yes will do, with one decision per yes.
+
+- When the owner is asked to decide, then the ask lays out the options, recommends one, and ends by saying what a yes will do.
+- When two decisions are needed, then each is asked with its own recommendation, and a yes is taken only for the decision it answers.
+- When the owner is asked to accept a change, then one yes accepts it, merges it and keeps every follow-up offered to the owner during the change.
+
+(plan `observed-proofs-and-cheap-corrections`)

@@ -12,7 +12,10 @@ worker
 
 **Procedure:**
 1. observe `read-packet` · Read the packet and the repository. Use nothing
-   else: no summary from whoever handed the work over.
+   else: no summary from whoever handed the work over. A task handed after
+   a delivery review with findings reads the finding lines of the newest
+   delivery-review entry in the plan's ledger, and corrects only what they
+   name for the task.
 2. act `do-unit` · Do the unit and draft the entry its template asks for.
    Correct only what is inside the unit. Draft anything else as a finding
    line or a follow-up line inside that entry.
