@@ -350,3 +350,55 @@ unchanged since entry 4
 ## Findings
 - [corrected] 1. A worker handed a correction is not told what to correct. Task 3's execute bullet says "the worker reads the finding lines in the delivery review's entry in the plan ledger, which the card names", but that card is the execute card, read by the planner. A worker reads only its packet and the repository, with "no summary from whoever handed the work over" (worker card, step 1); the packet `hand --unit tasks` builds holds the task block, its Meaning lines, Tests and Documentation (`hand.mjs:93-110`) and the worker card, none of which names the plan ledger or a finding. So the worker gets a task that is already delivered, with nothing saying what is wrong, and the scenario's "otherwise by a worker" fails. Put the pointer where the worker reads it, in one of two ways: (a) in task 3, add to `govkit/cards/worker.md` step 1 one sentence (a task handed after a delivery review with findings: read the finding lines of the newest delivery-review entry in the plan's ledger, and correct only what they name for the task); or (b) in task 2, have `tasksInputs` add an input holding the finding lines of the newest delivery-review entry when its route is `findings` (`findingLines` is already in `hand.mjs`), with one assertion in a hand test. (a) is the smaller; then the execute bullet says "which the worker card names" · evidence: task 3, execute bullet; `hand.mjs:93-110`; `govkit/cards/worker.md` step 1; item corrections-cost-their-worth, "A correction goes only as far back as it must", scenario 4 · touches: tasks · touches tasks: task 3 adds the sentence to the worker card's step 1 (the reviewer's option a), and the execute bullet now says the worker card names it
 - [corrected] 2. Task 2 gives a wrong reason for the template change, and misses the refusal that does exist. `meaning-unchanged` is not read as an enum today: `records.mjs:55` takes an enum only from a value that is `<…>` and nothing else, and the template line ends "(written by the command)" (`entryDef` returns `enums: {}` for plan-review; entry 4's finding 1 was mistaken on this). The template change is still fine as a description. What `validateEntry` refuses is any header value holding `<…>` (`records.mjs:105`): a reason such as `reworded the "<why>" cell` would be accepted by `plan written --unchanged`, and then every plan-review route would be refused `draft-invalid` on a line the command itself writes, until the plan is written again. Reasons that quote kit text are likely in this repository. Strike "which is no longer read as an enum (`records.mjs:55`)" from task 2, and have `plan written --unchanged` refuse a reason that is empty, holds a line break, or holds `<` or `>`, with one assertion in the test "plan written with --unchanged records the reason and needs no owner". Low severity: the refusal is loud and another `plan written` clears it · evidence: `records.mjs:55`, 105; `action.mjs:437-439`; task 2 · touches: tasks · touches tasks: task 2 drops the wrong enum reason and refuses a reason that is empty, holds a line break, or holds `<` or `>`, asserted in its named test
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: plan-review
+route: passed
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 57085fab5
+summary: Re-review of the corrections to entry 5's two findings: both hold against the command and the cards. The worker card now tells a handed worker where to read the finding it corrects, and task 2 drops the wrong enum reason and refuses a reason the entry validator would later reject. No findings; the plan is ready to pass.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+Only what the two corrections touch was read again: the diff 2fdaa59b9..57085fab5 (the Tests line for `plan written --unchanged`, task 2's Do, task 3's worker and execute bullets), the plan at HEAD, `govkit/cards/worker.md`, `govkit/cards/execute.md`, `govkit/bin/lib/records.mjs` (`entryDef`, `validateEntry`), `govkit/bin/lib/target.mjs` (`setHeader`), `govkit/bin/lib/action.mjs` 284-299 and 425-445, and `govkit/bin/lib/hand.mjs` (`tasksInputs` and the packet header). Purposes, wanted items, research and Meaning: unchanged since entry 5; the packet says the Meaning is unchanged since its approval.
+
+## Research sufficient
+unchanged since entry 5
+
+## Research covers
+unchanged since entry 5
+
+## Meaning sound
+unchanged since entry 5
+
+## Tasks faithful
+The two corrections, each checked against the repository:
+
+- Entry 5, finding 1 (a handed worker is not told what to correct): corrected. Task 3 now adds one sentence to `govkit/cards/worker.md` step 1, and the execute bullet says "which the worker card names". The worker card is carried in every task packet, the packet's "Target: plan <name>" line and its "Work in" folder let the worker find `plans/<name>/ledger.md`, and the delivery review's entry with its settled lines is committed there by the findings route before `delivery corrected` is taken, so the worker can read it from the repository alone, as step 1's "Use nothing else" allows. The sentence is conditional ("a task handed after a delivery review with findings"), so it does not reach research or review units, or a first delivery, where the ledger holds no delivery-review entry. It adds prose to an existing step, so the card's schema is untouched and task 3's proof (`check-cards`) still covers it.
+  One case was weighed and not raised: a plan rewritten and reviewed again after a delivery review also hands tasks "after a delivery review with findings". There the lines for that task are settled as touching the tasks or the meaning and say so, and the rewritten task states what to do, so the worker is not misled. The worker writing task 3 may, if it wishes, add "and no plan review since"; nothing depends on it.
+- Entry 5, finding 2 (the wrong enum reason, and the placeholder refusal): corrected. The clause "which is no longer read as an enum" is gone. The refusal of a reason that is empty, holds a line break, or holds `<` or `>` matches what the command needs: `validateEntry` refuses a header value matching `<[^<>]+>`, `setHeader` writes the value on one line as plain text (no pattern replacement), and the commit trailer is one line. With those three refused, `meaning-unchanged: wording: <why>` validates for any accepted reason. Small note, no finding: the plan cites `records.mjs:105` for the placeholder check; it is at line 103 in the file as it stands, and the task's wording ("a header value holding `<…>` is refused by `validateEntry`") finds it without the number.
+
+Everything else in the tasks: unchanged since entry 5.
+
+## Requirement changes right
+unchanged since entry 5
+
+## Tests reviewed
+The one changed line: the test "plan written with --unchanged records the reason and needs no owner" now also asserts the refusal of a reason that is empty, holds a line break, or holds `<` or `>`. It protects the plan-review route against a line the command itself writes being refused, at the cost of assertions in a test already planned, and task 2's proof pattern ("plan written with --unchanged") already runs it. The worker card sentence is card text, covered by `check-cards` and read by the delivery review on the rendered card, as the Tests note says for the card parts. The other tests: unchanged since entry 5.
+
+## Documentation reviewed
+unchanged since entry 5. The refusal of an unusable reason is read from the code and its message and needs no line in `govkit/docs/action-command.md`: no edit needed.
+
+## Independence right
+unchanged since entry 5
+
+## Findings
+none
