@@ -292,7 +292,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   // The result section ends the packet, and the last part, so that it is read last.
   const result = ['## Result to fill', '',
     'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '',
-    ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Write findings as the findings rule gives.`, ''] : []), ...fence(skeleton), ''].join('\n');
+    ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Write findings as the findings rule gives. Answer every line under Answers.`, ''] : []), ...fence(skeleton), ''].join('\n');
   // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
   const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});

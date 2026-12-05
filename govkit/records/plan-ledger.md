@@ -60,10 +60,13 @@ Notes alone allow the route `passed`. At level challenge, give the
 alternatives you found here, one line each, as notes, or as open lines when
 the plan should change; or say that none is better.
 
-## Sound
-One line for each thing judged sound that a reader would want to know: the
-meaning, the risks, the research, the tasks, the tests, the level. A line each,
-not a section each.
+## Answers
+The command writes one line for each step of your level, in the card's order:
+`- <step> · <question>: <answer>`. Answer each in one line: what you checked
+and what it showed, or a pointer to a finding ("see finding 2"). "Sound" or
+"ok" alone is refused. `review-risks` names a risk the plan left out after
+"left out:". `challenge-research` begins "enough" or "not enough". `challenge-alternatives`
+names one the plan did not list after "not listed:".
 ```
 
 ## Entry kind: evidence
@@ -120,12 +123,12 @@ touch the meaning and is harmless if left to the executor is a note: `- [note] �
 Notes alone allow the route `passed`. Give any better way you found here, one
 line each, as notes, or as open lines when the delivery should change.
 
-## Sound
-One line for each thing judged sound that a reader would want to know:
-the tasks delivered, nothing unplanned, the tests and documents, the
-scenarios shown. For each scenario the plan has the owner confirm, a line
-`To check: <what to look at or run, and what they should see>`. A line each,
-not a section each.
+## Answers
+The command writes one line for each step of the delivery review, in the
+card's order: `- <step> · <question>: <answer>`. Answer each in one line: what
+you checked and what it showed, or a pointer to a finding ("see finding 2").
+"Sound" or "ok" alone is refused. For each scenario the plan has the owner
+confirm, add a line `To check: <what to look at or run, and what they should see>`.
 ```
 
 ## Entry kind: completion

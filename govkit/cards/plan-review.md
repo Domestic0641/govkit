@@ -33,11 +33,13 @@ by independent-review
    would show what it claims and is one named test or one short check (a suite
    or a long job is a finding). Each Where line that keeps a task here is
    right: the task is a small, bounded, low-risk edit.
+   - Ask: do the tasks carry the whole meaning and nothing more
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
 3. review `check-documents` · Check: the plan's Tests and Documentation
    sections are sound, and each document names its file, reader and point.
+   - Ask: are the Tests and Documentation sections sound
    - Of: `read-plan`
    - Against: `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
@@ -46,13 +48,14 @@ by independent-review
    claims? Name one the plan leaves out. The research covers every repository
    surface the meaning touches, checked against the repository itself and not
    only against the report.
+   - Ask: are the stated risks true, and what was left out
    - Of: `read-plan`
    - Against: `research` › report; `research` › note; `plan` › meaning
    - Ref: rules `research`
    - Produces: `plan-ledger` › plan-review
 5. review `review-meaning` · Review: the tasks can deliver the meaning. The
-   meaning delivers its items, serves the purposes and is the least that is
-   sufficient; no fewer items would do.
+   meaning delivers its items and serves the purposes.
+   - Ask: can the tasks deliver the meaning and serve the purposes
    - Of: `read-plan`
    - Against: `capability` › purpose; `items` › item; `plan` › meaning; `plan` › tasks
    - Produces: `plan-ledger` › plan-review
@@ -61,6 +64,7 @@ by independent-review
    finding is the question that must be answered first, not an opinion. Every
    decision and claim in the meaning rests on a report, and no question that
    mattered was left unasked.
+   - Ask: is the research enough to judge the approach
    - Of: `read-plan`
    - Against: `research` › question; `research` › report; `research` › note; `plan` › meaning
    - Ref: rules `research`
@@ -70,12 +74,14 @@ by independent-review
    listed, and say what would make the approach fail. You may read the code
    and look things up; say what you read. Write each alternative under
    Findings: as a note, or as an open line when it should change the work.
+   - Ask: is there a better way the plan did not list
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Produces: `plan-ledger` › plan-review
 8. review `level-right` · The level on the plan's Review line, and the reason
    under Why, are right for this change: weigh the factors of the rule
    yourself. A level that is too light is a finding that touches the meaning.
+   - Ask: is the plan's level right
    - Of: `read-plan`
    - Against: `plan` › meaning
    - Ref: rules `independent-review`
@@ -95,8 +101,8 @@ by independent-review
     - `level-right`
 
 **Notes:**
-A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: what was read in a line or two, the findings, and one line for each thing judged sound. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
-The template holds the questions each review step answers. The plan's level
+A re-check in the planner's context is written as the short entry the template shows. The full entry is short too: what was read in a line or two, the findings, and one line under Answers for each step of its level, which says what was checked and what it showed, or points to a finding. Notes (`[note]` lines) alone allow `passed`; no review round follows them.
+The plan's level
 sets the procedure: the card prints the steps up to that level, each level
 adding to the one below (rule `independent-review`). A review or challenge is
 made by a worker that gets the inputs of `read-plan` and nothing from the

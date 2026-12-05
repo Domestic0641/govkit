@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {FOOT} from './foot.mjs';
+import {inLevel, LEVELS} from './plan.mjs';
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
@@ -77,6 +78,34 @@ const OPTIONAL = ['note', 're-check', 'level'], LEGACY = ['depth'];
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];
 
+// ---- the Answers section of a review entry: one line for each step of the reviewer's level
+const ANSWERS = '## Answers', PLACEHOLDER = /<[^<>]+>/;
+const isReview = (record, kind) => record === 'plan-ledger' && ['plan-review', 'delivery-review'].includes(kind);
+const levelOfEntry = (kind, level) => kind === 'delivery-review' ? 'challenge' : LEVELS.includes(level) ? level : 'review';
+// What a step's answer must hold, shown in its placeholder and checked by answerProblems.
+const HINT = {'review-risks': '<what you checked; left out: a risk or assumption the plan missed, or why there is none>', 'challenge-research': '<enough, and what it rests on | not enough, and see the finding>',
+  'challenge-alternatives': '<what you read; not listed: an alternative the plan did not list, or why none exists>'};
+// The steps of a card that carry a line: those of the level; a plan review's read step has its own section, Read.
+const answerSteps = (kitRoot, kind, level) => (load(kitRoot).actions.find(a => a.id === kind)?.steps ?? []).filter(s => inLevel(s.label, levelOfEntry(kind, level)) && (kind === 'delivery-review' || s.type !== 'observe'));
+export const answerLines = (kitRoot, kind, level) => answerSteps(kitRoot, kind, level).map(s => `- ${s.label} · ${String(s.ask ?? '').replace(/\s+/g, ' ').trim() || s.label.replace(/-/g, ' ')}: ${HINT[s.label] ?? '<what you checked and what it showed>'}`);
+const POINTER = /\bfinding \d+/i;
+// Why the Answers of a full review entry are not complete: one message for each step whose line is missing or too thin.
+function answerProblems(kitRoot, kind, level, body, hasFinding, L) {
+  const found = {}, out = [];
+  for (const l of body.split('\n')) { const m = /^- ([a-z][a-z0-9-]*) · [^:]*:\s*(.*)$/.exec(l); if (m) found[m[1]] ??= m[2].trim(); }
+  for (const s of answerSteps(kitRoot, kind, level)) {
+    const a = found[s.label], id = s.label, words = (a ?? '').split(/\s+/).filter(Boolean).length;
+    if (a === undefined) out.push(`${L}: Answers has no line for step ${id}`);
+    else if (a === '' || PLACEHOLDER.test(a)) out.push(`${L}: Answers, step ${id}: the answer is empty or still a placeholder`);
+    else if (words < 4 && !POINTER.test(a)) out.push(`${L}: Answers, step ${id}: "${a}" is too short; say what you checked and what it showed, or point to a finding ("see finding 2")`);
+    else if (id === 'review-risks' && !/left out:\s*\S/.test(a)) out.push(`${L}: Answers, step ${id}: name one risk or assumption the plan left out, or say why there is none, after "left out:"`);
+    else if (id === 'challenge-research' && !/^(not enough|enough)\b/i.test(a)) out.push(`${L}: Answers, step ${id}: begin with "enough" or "not enough"`);
+    else if (id === 'challenge-research' && /^not enough/i.test(a) && !hasFinding) out.push(`${L}: Answers, step ${id}: "not enough" needs a finding line in Findings that says what must be answered first`);
+    else if (id === 'challenge-alternatives' && !/not listed:\s*\S/.test(a)) out.push(`${L}: Answers, step ${id}: name an alternative the plan did not list, or say why none exists, after "not listed:"`);
+  }
+  return out;
+}
+
 const line = (key, value) => value === '' || value == null ? `${key}:` : `${key}: ${value}`;
 
 // The text of a draft entry: the header, a blank line, and the template's sections.
@@ -89,6 +118,10 @@ export function newEntry(kitRoot, record, kind, header = {}) {
   }
   for (const k of def.keys) lines.push(line(k, given[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
+  if (isReview(record, kind)) {   // a review entry opens with one line for each step of its level
+    const at = t.findIndex(l => l === ANSWERS);
+    if (at >= 0) { const end = t.findIndex((l, i) => i > at && HEADING.test(l)); t.splice(at + 1, (end < 0 ? t.length : end) - at - 1, ...answerLines(kitRoot, kind, given.level), ''); }
+  }
   if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
   return lines.join('\n') + '\n\n' + (first < 0 ? '' : t.slice(first).join('\n')) + '\n';
 }
@@ -129,6 +162,7 @@ export function validateEntry(kitRoot, entry) {
     if (t === '') out.push(`${L}: section "${h}" is empty`);
     else if (t === def.guidance[h]) out.push(`${L}: section "${h}" still holds the template's guidance`);
   }
+  if (!short && isReview(def.record, def.kind) && heads.includes(ANSWERS)) out.push(...answerProblems(kitRoot, def.kind, value('level'), text[ANSWERS].join('\n'), /^- \[[a-z]+\] /m.test((text['## Findings'] ?? []).join('\n')), L));
   return out;
 }
 

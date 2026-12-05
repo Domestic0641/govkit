@@ -13,7 +13,7 @@ import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, answered} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];
@@ -56,13 +56,14 @@ const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal &&
 function fillText(text, extra = {}) {
   const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
-    const out = []; let header = true;
+    const out = []; let header = true, answers = false;
     for (const line of piece.split('\n')) {
       if (header) {
         if (line === '') header = false;
         const m = /^([a-z-]+):$/.exec(line);
         out.push(m && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
-      } else if (/^## /.test(line)) out.push(line, 'Filled in.');
+      } else if (/^## /.test(line)) { answers = line === '## Answers'; out.push(line, ...(answers ? [] : ['Filled in.'])); }
+      else if (answers && line.startsWith('- ')) out.push(answered(line));
     }
     return out.join('\n');
   }).join(SEP) + '\n';
@@ -628,13 +629,13 @@ test('re-review: a second plan review gets the earlier findings, the plan diff a
   assert.ok(!p.includes('# Testing standard') && p.includes('`govkit standard testing`'), 'standards by name');
   assert.ok(!p.includes('The repository first, and completely') && /## Not included here\n\n- \*\*Research\*\* \(`research`\)[^\n]*`govkit rule research` prints it\./.test(p));
   assert.ok(p.includes('## Rule `findings` · Findings'));
-  assert.match(p, /## Result to fill\n\nThe result file is plain text[^\n]*\n\nFor a section the corrections do not touch, write `unchanged since entry 2`\. Write findings as the findings rule gives\.\n\n`{4}markdown\nentry: \?\nkind: plan-review\n/);
+  assert.match(p, /## Result to fill\n\nThe result file is plain text[^\n]*\n\nFor a section the corrections do not touch, write `unchanged since entry 2`\. Write findings as the findings rule gives\. Answer every line under Answers\.\n\n`{4}markdown\nentry: \?\nkind: plan-review\n/);
   assert.equal(count(p, /^kind: plan-review$/gm), 1);
   // `unchanged since entry <n>` fills a section: the route takes the entry
   const f = reviewDraft(wt);
-  fillFile(f); writeFileSync(f, readFileSync(f, 'utf8').replace(/^(## Sound\n)Filled in\./m, '$1unchanged since entry 2'));
+  fillFile(f); writeFileSync(f, readFileSync(f, 'utf8').replace(/^(## Read\n)Filled in\./m, '$1unchanged since entry 2'));
   assert.match(route(ctx(wt), {...P, action: 'plan-review', route: 'passed'}).output, /^commit: /m);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /## Sound\nunchanged since entry 2\n/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /## Read\nunchanged since entry 2\n/);
 }));
 
 const replaceMeaning = t => t.replace(/^Items:[\s\S]*?\n## Tasks/m, `Items: alpha
