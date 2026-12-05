@@ -570,3 +570,26 @@ moving the draft unchanged.
 
 ## Supersedes
 none
+
+---
+
+entry: 9
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: none needed
+base: 2213544e5
+summary: The plan ledger alone gives the count: review entries with route findings after the last entry whose authority holds the owner's words; the correction routes (plan written without the owner, --unchanged, delivery corrected) are where a stop can bite, and none writes a ledger entry today.
+concerns: review R8 (After two rounds of findings the owner is asked); plan correction-rounds-stop
+
+## Question
+Can a command count the rounds of findings since the owner's last answer from the plan's ledger alone, and at which route can it stop a third correction? It decides where the check sits and how the owner's answer restarts the count.
+
+## What was read
+`govkit/bin/lib/action.mjs` (nextOf, route: the free and `--unchanged` paths of `plan written`, `needs-owner`, the open-findings guard), `govkit/bin/lib/finding.mjs`, `govkit/records/plan-ledger.md`, `govkit/rules/findings.md`, `plans/observed-proofs-and-cheap-corrections/ledger.md`.
+
+## Answer
+Sure from the code: every plan-review and delivery-review entry, in-context re-checks included, carries `route: findings` or `passed`, and only owner-decided entries (the plan approval) carry an `authority` other than "none needed", so the count is the review entries with route findings after the last such entry. A correction goes back only by `plan written` with no owner (free or `--unchanged`) or `delivery corrected`; neither writes a ledger entry, so an owner's "go on" given there leaves no trace today and needs one written by the command. In the sample ledger the stop would have come at the third findings review after the approval (entry 10), counting plan and delivery reviews together, or at entry 11 counting the plan's alone.

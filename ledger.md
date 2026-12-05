@@ -423,3 +423,83 @@ Nothing depends on anything. Recommended: approve and plan now; it is one small 
 ## Follow-ups read
 - for-one-small-item-the-intent-and-the-me-20261205: left; a route change, wider than this item.
 - the other open and offered follow-ups: not applicable.
+
+---
+
+entry: 6
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a24859-fce6-718c-96d3-f2890ea5f2f9
+authority: Yes
+base: 2213544e5
+summary: The kit itself stops a third correction round since the owner's last answer and asks the owner.
+concerns: review (R8, After two rounds of findings the owner is asked); item third-round-stopped-by-command
+checked: 2026-12-05T22:43:48.812Z
+recorded: 2026-12-05T22:43:53.253Z
+
+## Approved
+- item third-round-stopped-by-command
+
+## Shown to the owner
+### Item 1 of 1: The kit stops a third correction round and asks the owner
+
+- Capability: review (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- review: the limit on correction rounds is held by the kit's command, so a review loop cannot run on without the owner.
+- Objective: Owner's time and Cost: the owner does not have to watch the agent to stop a loop of corrections, and a change that keeps failing comes back to the owner before it costs more rounds.
+
+**Why**
+
+After two rounds of review findings since your last answer, the agent should stop and come back to you, but only a written rule says so. In an unattended run nothing stops the agent from correcting and re-reviewing a third, fourth or fifth time.
+
+**What changes**
+
+- After a third review with findings since your last recorded answer, the kit refuses to send the work back for another correction until you have answered.
+- The count is read from the change's own record of reviews and of your answers; no separate counter is kept that could drift.
+- Plan reviews and delivery reviews count together: two rounds on the plan and one on the delivery make three.
+- Your answer at that stop is recorded with the change, and the count starts again from it.
+
+**You will see**
+
+- When it happens, the agent stops and shows you what keeps failing and why, and asks how to go on, instead of starting another round.
+- The change's record shows your answer at that stop, in your words.
+
+**Not included**
+
+- A finding raised by a worker while doing the tasks, or a blocker, is not a round; only reviews that send the work back count.
+- No change to how findings are raised, settled or reviewed.
+- No limit on how often you may let the work go on after you have answered.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The kit stops a third correction round and asks the owner (third-round-stopped-by-command).
+
+Recommended next step: Plan and build third-round-stopped-by-command now; it depends on nothing. The plan's meaning is drafted with it, so the intent and the plan are put to you as one decision.
+## How it was worked out
+The request: "After two rounds of findings since my last answer, the kit itself must stop a third round and send the change back to me. Today that rests only on the agent following a rule. A command should count the rounds from the plan's ledger, with no separate counter." It takes up the open follow-up on counting correction rounds. The request was clear, so no question was asked first. The planner proposed one item changing the existing requirement, and assumed, for the owner to correct: plan and delivery reviews count together; only reviews that send work back count, not a worker's finding or a blocker; the owner's answer at the stop is recorded with the change so the count restarts. The owner ruled out a separate counter in the request.
+
+## Research relied on
+- #9: the plan ledger alone gives the count (review entries with route findings after the last entry holding the owner's words), and no correction route records an owner's answer today, so the item asks for the answer to be recorded with the change.
+
+## Capabilities and overlaps
+- review (existing): its purpose covers how written work is checked before it is relied on, and the requirement "After two rounds of findings the owner is asked" (R8) already lives there; the item changes it in place, filed by its THEN (the owner is asked when review rounds run on). It leaves out how findings are raised or settled.
+- owner-approvals is not touched: the stop is not a new kind of approval but the existing ask of R8.
+- Overlaps: the wanted item wanted-items-compatible touches planning only; none found with it. No open plans.
+
+## Why these items
+One item: the owner wants one outcome, the limit held by the kit rather than by the agent, and the count, the stop and the recorded answer cannot be accepted apart.
+
+## What comes next
+Plan and build third-round-stopped-by-command now; it depends on nothing. The plan's meaning is drafted with it, so the intent and the plan are put to you as one decision.
+
+## Follow-ups read
+- a-command-counts-correction-rounds-since-20261205: taken up by third-round-stopped-by-command.
+- the-execute-card-and-the-testing-standar-20261205, tasks-that-write-cards-rules-the-constit-20261205, once-work-starts-on-a-change-the-plannin-20261205, govkit-docs-hand-over-md-still-says-the-20261204, a-later-item-on-model-selection-and-cont-20261204: left (execution, not this request).
+- show-the-wanted-items-as-one-dependency-20261205: left (planning, not this request).
+- one-call-that-answers-several-sections-o-20261205, govkit-plan-md-decisions-list-line-175-s-20261205, fold-the-constitution-into-the-capabilit-20261205, command-ergonomics-met-in-the-second-tri-20261205, a-change-to-the-constitution-that-the-re-20261205, two-things-the-old-kit-showed-the-owner-20261204, the-readme-docs-github-workflow-and-agen-20261204, the-project-has-overall-objectives-that-20261204, the-meaning-stage-steps-print-only-after-20261204, small-unclear-points-met-in-planning-s-m-20261204, small-unclear-points-met-in-planning-s-i-20261204, small-robustness-defects-found-by-readin-20261204, one-change-made-two-paseo-workspaces-of-20261204, hand-over-and-cost-recording-work-only-u-20261204, execution-is-slow-because-the-tests-a-ta-20261204, completion-lists-what-is-left-behind-20261204, a-long-wait-for-the-owner-s-acceptance-e-20261204, a-handed-worker-commits-nothing-and-a-ro-20261204: left (other work, not this request).
