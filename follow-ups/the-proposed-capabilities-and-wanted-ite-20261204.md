@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: The proposed capabilities and wanted items are presented to the owner in plain language first: we are adding this capability, and these items, and what each adds.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: taken
+note: taken: owner-side-of-planning
 
 ## Why it matters
 The owner could not easily see what was being added from the record's text alone.
