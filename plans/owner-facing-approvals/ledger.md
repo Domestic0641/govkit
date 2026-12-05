@@ -917,3 +917,66 @@ no
 
 ## Findings
 none
+
+---
+
+entry: 19
+kind: delivery-review
+record: plan-ledger
+plan: owner-facing-approvals
+action: delivery-review
+route: passed
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 0f10f76d7
+summary: Second delivery review, of the whole delivery at 0f10f76d7: all seven tasks are delivered as written, the four corrections of task 7 are exactly the four edits and one assertion planned, the suite passes (282 of 282, run by the reviewer) and a scratch run of the real order behaves as the items say; no finding, two follow-ups offered.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Tasks delivered
+Read: the packet; the diff `main...0f10f76d7` of every changed file under `govkit/` and `tests/govkit/check-route.test.mjs`; the diff `02d2a6395..0f10f76d7` (task 7); the ledger's entries 13 to 18; the planning card as rendered at each stage. Run by the reviewer at 0f10f76d7: `node govkit/bin/check-cards.mjs` ("6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems"); `node --test tests/govkit/*.test.mjs` once (282 passed, 0 failed, 96 s); a comparison by script of each new constitution passage with the meaning's text; one scratch run of the one-stop path on a plan as `govkit open` writes it (below). The worktree was clean before and after.
+
+- Task 1 (constitution and trace table): matches. The definition, the Plan definition's phrase, clauses 9, 11, 12, 13 and the second and third sentences of clause 14 are each found in `govkit/constitution.md` word for word as the meaning's "Shown to the owner" line gives them (compared with whitespace collapsed; the sentence of clauses 11 and 12 is found twice, the others once). Nothing else in the file changed. Trace rows 9, 11, 12, 14, 7 and 17 are the Documentation section's rows. The proof (the diff, compared by copy) was observed and shows what it claims. Two replaced lines are left unwrapped: cosmetic.
+- Task 2 (cards, rule, templates): matches. `understand` runs only for an unclear request; `scope` proposes only what the request needs and says which capability is existing or new and why; both Ask lines ask for a plain summary with what was left out, why each remaining part is needed and what a yes sets going, recorded word for word; `develop-meaning` opens the change, writes the Meaning and runs the check; `write-meaning` writes only the approval entry; the one-stop sentence stands without the review condition; the execute and plan-review cards, the rule and the three templates are as the task says. The two differences the evidence names (the Mutates line of `write-meaning`, the records line of `plan › meaning`) follow from the task. `check-cards` passes and the rendered card shows the steps (intent stage 1 to 11, open stage 2 and 12 to 15; the second `next` route does not move the split). The plan template's lead-in says "Approved by the owner" twice in a row: it is the task's wording applied, and reads clumsily, no more.
+- Task 3 (the check's fingerprint): matches. `--check` on an owner route stores `check: {group, drafts}` in the start record; the owner route refuses `no-check` and `changed-since-check` (both stop, the second naming each draft); the approval and completion entries are left out; the plan is compared by its Meaning part; `withdrawn` is not refused; one check serves both intent routes; `open` drops a stored check. Proof observed: the named tests pass in my run. A retry after an earlier records commit is not compared again, which is beyond the task's words and sound.
+- Task 4 (approve and plan now): matches. The route is on the card (kind next, decided by `approve-intent` → approve and plan now); the code commits what `intent approved` commits, removes the committed drafts, keeps the start record with `carriedOn`, no hands, no check and a new usage reading, and prints the meaning-stage steps and "Then: govkit open <name> --items <ids>". Proof observed: the named test passes.
+- Task 5 (the Independent review line): matches. `yes` needs no reason, `no` needs one, with the refusal text asked for; `needs-independent` is untouched; the fixture, `flow.mjs`, `hand.test.mjs`, the Where-placeholder case, `needs.md` rows L8 and L11 and the `action-command.md` line are as planned. The pattern replaces and the plain `yes` values in the tests follow from the new rule. Proof observed.
+- Task 6 (a taken evidence entry names its worker): matches. The evidence template has `worker:`; `hand wait` sets `worker: <hand id> · <model>` on each entry of a tasks result. Proof observed: the named test passes, and the suite passed whole.
+- Task 7 (the four corrections): matches exactly. The diff `02d2a6395..0f10f76d7` outside the ledger is: (a) the sentence "For a project with no capabilities yet, propose the whole division first." gone from `scope`, the step reading whole without it; (b) the meaning-only check's message still begins "meaning checked; tasks not yet written:" and now ends "ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner.", with the one test assertion changed to require that ending; (c) the execute card's sentence replaced by the planned wording, copied without a difference (the wording the owner chose, ledger entry 16); it reads as an instruction to the planning session and the step reads whole; (d) the comment says "item 5". Nothing else changed. Proof observed: the "owner route" tests and `check-cards` pass in my run; the diff shows the four edits and the one assertion.
+
+## Nothing unplanned
+- `tests/govkit/action.test.mjs`, `complete.test.mjs`, `follow-up.test.mjs`, `open.test.mjs`, `usage.test.mjs`: callers of an owner route now run the check first, through the shared helpers the Tests section's last entry names (`checked`, `accept`, the new `finish`). Planned there as a consequence of task 3, though the file list shows "no task". None got a bypass.
+- `tests/govkit/render.test.mjs`: one expectation, the new route on the intent-stage card (task 4).
+- `plans/owner-facing-approvals/ledger.md` and `plan.md`: this change's own records.
+
+## Tests and documents delivered
+Tests: each planned test exists under its planned name in the planned file and passed in the reviewer's run of the whole suite: "an owner route refuses a draft changed since the check, and names it", "an owner route refuses without a check", "an owner route records unchanged drafts; tasks and withdraw are not compared", the `accepted` test, "approve and plan now records the intent and goes on to the meaning", the Independent review cases of `plan.test.mjs`, "a taken evidence entry names its worker". Each asserts the behaviour through `route`, `open` or `hand wait` and would fail if it broke. They were committed in the same commit as their code, since a worker commits nothing; the plan leaves "tests before code when tasks are handed" out. Task 7 changed one assertion of a planned test, as its Do line says; the assertion became stricter.
+
+The test's Meaning-only plan cuts everything after "## Tasks", which is not what `govkit open` writes (the template's Tests, Documentation and task placeholders stay). I ran that case myself on the plan as `open` writes it: the check reports the five placeholder problems as "meaning checked; tasks not yet written", stores the fingerprints of the item draft and of the Meaning, and ends with the new message. The code holds where the test does not reach.
+
+Documents: `constitution.md` reads as the reviewed wording. `trace.md`, `needs.md` (L8, L11) and the three edits of `docs/action-command.md` are applied with the planned words and are true of the code, the last with the limit it states itself ("it cannot prove what the owner read"). The first `action-command.md` edit sits as a continuation of item 5, where the plan said "after item 5", and the code comment now points there. Nothing documented repeats what the code shows; nothing is named for removal.
+
+## Scenarios shown
+What can be shown before the merge is the kit's text, its code and its tests; what the owner will observe for most lines of `owner-side-of-planning` comes at the first change planned with the merged kit, as the plan reviews said.
+
+owner-side-of-planning
+- An approval is a plain summary · 1, 2: the Ask lines of `approve-intent` and `approve-meaning`. · 3: "Record the summary word for word in the approval entry" in both Ask lines, and the `## Shown to the owner` section in both approval templates.
+- A new capability needs a reason · 1, 2: `scope` ("an existing one when its purpose fits, and a new one only when none fits … The ask says which is existing and which is new, and why") and the `approve-intent` Ask line.
+- The minimum is shown before the approval · 1: "what was left out" and "Say why each part that remains is needed" in both Ask lines.
+- Planning stops only where a decision is needed · 1, 2: `understand`. · 3: `scope`, now without the whole-division sentence (task 7 a); the gap of the first delivery review is closed. · 4: the route `intent approved and planning` and its test, which goes on through `open` and `plan written` with no `start`. · 5: the one-stop sentence of `approve-intent`, and my scratch run: item drafted, `open`, Meaning written, `plan written --check` with both approval entries unfilled, then one `plan written --owner` commits the item, the intent approval and the plan.
+- The meaning is measured by what the owner will observe · 1: the Measured by placeholder of `records/plan.md`. · 2: the execute card's sentence (task 7 c): the worker returns a planned test, the planning session decides and records the correction in the evidence, and it is not put to the owner. The testing standard's "changed afterwards only by a plan correction" is left as it is and is read as that correction; the plan review weighed this (entry 17) and the owner chose the wording (entry 16).
+
+approved-is-shown
+- What is recorded as approved is what was shown · 1: the test, and my scratch run (the item draft rewritten after the check: refused `changed-since-check`, naming `item.alpha.md` and saying to check again and show the owner the changed text). · 2: the test (`no-check`, "run … --check"). · 3: the test, and my scratch run (the draft put back: the route commits). The check's message now tells the agent to ask the owner at that point (task 7 b), so the last check is the one before the ask.
+
+fresh-workers-do-the-work
+- Fresh workers by default · 1: the execute card ("Hand every task on … unless its Where line says why"), the Where placeholder, and the `worker:` line with its test. This change's own evidence entries carry no `worker:` line, because the kit that governed it is the one on `main`; the line appears from the next change on. · 2: the Where placeholder and `tasks-faithful`. · 3: the rule, `yes` as the default with `needs-independent` unchanged, and the `reviewer` line the command writes. · 4: `no` refused without its reason, and `independence-right`.
+
+The requirements, once added as the items say, are true of what was built.
+
+## Findings
+none
+
+Follow-ups noticed, for the planning session to add (not findings: neither makes a requirement untrue):
+- Target `owner-approvals`: the last line `govkit open` prints is still "Then: govkit route planning <name> "plan written" --owner "<their words>"", with no mention of the check. After "approve and plan now" or on the one-stop path no `start` runs at the open stage, so the hint to check first is not printed there; an agent that follows the line is refused `no-check` and told what to run, so nothing wrong is recorded. Seen in my scratch run and at the end of `open` in `govkit/bin/lib/action.mjs`. A possible approach: have the line name `--check` first.
+- Target the kit's direct-work plan: `govkit/PLAN.md`, in its list of decisions (line 175), still says "A review is independent when the stakes are high or the plan depends on judgment", which this change replaces with the fresh-worker default. The same list could note the new default. `records/plan.md`'s lead-in "Approved by the owner … Approved by the owner …" could be joined into one sentence at the same time.
