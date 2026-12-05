@@ -20,6 +20,8 @@ foot, under `## Record`.
 
 - Name one target. If no capability covers it, the target is
   `new` (`--for new`).
+- Each evidence entry and each review entry asks "What could be improved":
+  every answer is offered as a follow-up and named there by its id, or "none".
 - A worker does not run the command. It returns the follow-up's text to the
   action that handed it the work, which adds it.
 
@@ -39,7 +41,7 @@ blocked work then goes on with the corrected kit.
 ## The owner decides, once
 
 At the next owner stop, show every `offered` follow-up this work raised and ask
-one question about them all. When the work has no stop of its own, ask at
+about them in that stop, with a recommendation for them. When the work has no stop of its own, ask at
 its end. Then set its status:
 
 - `open`: the owner said yes. `planning` will

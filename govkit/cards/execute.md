@@ -18,8 +18,8 @@ executor
    the change's tasks to one worker in one hand (`govkit hand <name> --unit
    tasks --tasks 1,2,3`, listing every task number, then `govkit hand
    wait`). Split them only for a different model, for tasks that can run at
-   the same time, or for a gain in time, cost or quality; the evidence states it. A task whose Where line says why it is a small, bounded,
-   low-risk edit is done here. A worker never changes a planned test or proof itself: it returns it.
+   the same time, or for a gain in time, cost or quality; the evidence states it. A task whose Where line says why it is small enough to do
+   here is done here. A worker never changes a planned test or proof itself: it returns it.
    The planning session decides the correction. On re-entry by
    `delivery corrected`, the planner makes a fix itself when it is a small,
    bounded, low-risk edit; otherwise it hands it, and the worker is given

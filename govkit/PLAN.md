@@ -27,7 +27,7 @@ Steps 3 and 4 can run while step 2 is being finished.
 Drafted, none of it approved as final: the constitution (draft 10, wording
 changes approved by the owner), seven
 cards in the old kit's action schema, the record templates (artifacts and
-ledgers), five rules, `needs.md`, `trace.md` and the interim model roles.
+ledgers), six rules, `needs.md`, `trace.md` and the interim model roles.
 
 Still to do:
 

@@ -74,7 +74,7 @@ test('start planning at the intent stage prints the steps up to write-intent and
   assert.match(o, /- `items` › item — [^\n]* · draft: govkit record new p1 item --id <id>\n/);
   assert.ok(o.includes('Each draft is printed with its fields and sections under Drafts below'));
   assert.ok(!/^## Template:/m.test(o) && !o.includes('## Proof observed'));
-  assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
+  assert.match(o, /# Rules\n\n- `findings` · [^\n]+ · `govkit rule findings`\n- `research` · [^\n]+ · `govkit rule research`\n- `capabilities` · [^\n]+ · `govkit rule capabilities`\n- `follow-ups` · [^\n]+ · `govkit rule follow-ups`\n/);
   assert.ok(!o.includes('Two rounds, then the owner'), 'a rule is printed by its command, not on the card');
 }));
 
@@ -112,7 +112,7 @@ test('rule and standard print one text whole every time and note it for the sess
   const held = JSON.parse(read(join(repo, '.govkit', 'sessions', 's1.json')));
   assert.deepEqual([Object.keys(held.rules), Object.keys(held.standards)], [['findings'], ['testing']]);
   refused('no-such-rule', () => rule(ctx(repo), {name: 'nope'}), 'retry-safe');
-  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are findings, follow-ups, independent-review, research\./);
+  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are capabilities, findings, follow-ups, independent-review, research\./);
   assert.throws(() => standard(ctx(repo), {name: 'nope'}), /no-such-standard.*the standards are documentation, live-check, testing, testing-guide\./);
   assert.throws(() => rule(ctx(repo), {name: 'always'}), /no-such-rule/);
   const cli = (...args) => spawnSync('node', [KIT, ...args], {cwd: repo, env: {...NOLAUNCH, GOVKIT_SESSION: 's3'}, encoding: 'utf8'});

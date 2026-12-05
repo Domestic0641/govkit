@@ -131,11 +131,15 @@ Why: <one or two plain lines naming the factors that decided the level>
 > Proof: one named test or one short check, and its expected result. A proof
 > is small: the delivery review can run it once within two minutes. A suite or
 > a long job is not a proof, and a plan that gives one has a finding.
-> Where: a worker, or here: why it is a small, bounded, low-risk edit.
+> Where: `a worker` is the default. Say `here` only for a small, bounded,
+> low-risk edit that is cheaper to do in the planning session, and say why it
+> is small enough. The test is what it costs in money and in the planning
+> session's context: will the tasks crowd that context, or is starting a
+> worker for one small correction wasteful.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
 - <n>.1 <file>: <what becomes true there>
 - <n>.2 (no file): <what becomes true>
 Proof: <one named test or one short check, and its expected result>
-Where: <a worker, or here: why it is a small, bounded, low-risk edit>
+Where: <a worker, or here: why it is small enough to do in the planning session>
 ```

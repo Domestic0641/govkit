@@ -22,16 +22,20 @@ status: open (written by the command)
 > Any section may be answered "not applicable: <why>".
 
 ## Where to look
-> The repository first. External sources only when one of these can change the
-> decision, and name which: current tools, interfaces or standards the work
-> depends on; security; a domain the repository gives no footing in; practice
-> that is disputed or that the owner asked to compare. Prefer current primary
-> sources, and record each with its locator and date.
+> The repository is always covered. A small task whose answer the repository
+> gives needs only a short note of what was looked at and found. A task that
+> is new to the project, or has several workable approaches, or will be
+> reviewed at the level challenge, also goes to outside sources, for
+> established practice and the alternatives. Prefer current primary sources,
+> and record each with its locator and date.
 
 ## Budget and stop
 > How much effort the answer is worth, and when to stop: when the answer is
 > firm enough for the decision, when the budget is spent, or when more looking
-> is unlikely to change the decision.
+> is unlikely to change the decision. A small task needs little; a task with
+> real choices (see "Where to look") needs enough outside reading to name the
+> options. Research that is short still covers every part of the repository
+> the recommendation touches.
 
 ## Handed to
 > Answered here, or handed to a worker: which, and why.
@@ -58,8 +62,9 @@ outcome: <answered | stopped at the budget | blocked>
 > not used`, or `missing`. "None found" is an answer, with where was searched.
 
 ## External sources
-> Each source with its locator, its date or version, and what it showed. Or
-> "none needed".
+> Each source with its locator, its date or version, and what it showed. For
+> a task with real choices, also the options found. Or "none needed", when the
+> repository answers the question.
 
 ## What this changes
 > What the answer rules in or out for the purpose, the wanted items or the

@@ -530,7 +530,7 @@ const PLAN_CASES = [
   ['a placeholder over a line break', ['- syncing.', '- <what this change\n  will not do>'], /"Not included" still holds/],
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
   ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
-  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
+  ['a placeholder in a task', ['Where: here\n\n### 2.', 'Where: <a worker, or here: why it is small enough to do in the planning session>\n\n### 2.'], /task 1 still holds the placeholder/],
   ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
   ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
   ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x | proof |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],

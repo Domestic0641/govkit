@@ -157,18 +157,23 @@ test('a re-check in the planner\'s context may be the short entry; an independen
 });
 
 const Q = {'check-tasks': '## Do the tasks carry the whole meaning and nothing more?', 'check-documents': '## Are the Tests and Documentation sections sound?', 'review-risks': '## Are the stated risks true, and what was left out?', 'review-meaning': '## Can the tasks deliver the meaning and serve the purposes?', 'challenge-research': '## Is the research enough to judge the approach?', 'challenge-alternatives': '## Is there a better way the plan did not list?', 'level-right': "## Is the plan's level right?"};
+const IMP = '## What could be improved';
 const DQ = ['## What was read and what the check flagged?', '## Is each task delivered as planned?', '## Did anything unplanned change?', '## Were the planned tests and documents made?', '## Is each scenario shown by evidence?'];
 
 test('the two independent reviews hold one section for each question of their level', () => {
   const heads = text => text.split('\n').filter(l => l.startsWith('## '));
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', ...Object.values(Q), '## Findings']);
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', ...DQ, '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'check')), ['## Read', Q['check-tasks'], Q['check-documents'], Q['level-right'], '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'review')), ['## Read', ...['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'level-right'].map(k => Q[k]), '## Findings']);
-  assert.deepEqual(heads(review('plan-review', 'challenge')), ['## Read', ...Object.values(Q), '## Findings']);
-  assert.deepEqual(heads(review('delivery-review')), ['## Proofs run', '## Mechanical check', ...DQ, '## Findings']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'plan-review').sections, ['## Read', ...Object.values(Q), IMP, '## Findings']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'delivery-review').sections, ['## Proofs run', '## Mechanical check', ...DQ, IMP, '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'check')), ['## Read', Q['check-tasks'], Q['check-documents'], Q['level-right'], IMP, '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'review')), ['## Read', ...['check-tasks', 'check-documents', 'review-risks', 'review-meaning', 'level-right'].map(k => Q[k]), IMP, '## Findings']);
+  assert.deepEqual(heads(review('plan-review', 'challenge')), ['## Read', ...Object.values(Q), IMP, '## Findings']);
+  assert.deepEqual(heads(review('delivery-review')), ['## Proofs run', '## Mechanical check', ...DQ, IMP, '## Findings']);
   const msg = validateEntry(kit, parsed(review('plan-review', 'check').replace(Q['check-documents'], '## Research covers')))[0];
   assert.ok(msg.includes('"## Research covers" is not one of the template\'s headings'), msg);
+});
+
+test('the evidence entry holds the section that asks what could be improved', () => {
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'evidence').sections, ['## Done', '## Proof observed', '## Differs from the task', IMP, '## Findings']);
 });
 
 // A review draft as the command makes it, with every section filled.

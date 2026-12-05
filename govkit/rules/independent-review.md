@@ -61,8 +61,11 @@ reviewer; the entry records the words.
 A **small, bounded, low-risk edit** is work small enough to do and check in
 one pass, confined to named lines or files, whose mistake would be easy to
 see and undo and would reach no data, money, security or outside people.
-Each task is done by a fresh worker unless it is such an edit; a task kept
-here says so on its Where line.
+A task is done by a fresh worker by default. It is done in the planning
+session only when it is such an edit and cheaper to do in place. The test is
+what it costs in money and in the planning session's context: will the tasks
+crowd that context, or is starting a worker for one small correction
+wasteful. A task kept here says why it is small enough on its Where line.
 
 ## The decision
 

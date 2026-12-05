@@ -1,8 +1,9 @@
 ## plan-review · Review the plan
 
 **Purpose:**
-Check the whole plan before anything is built: the purposes, the wanted
-items, the research, the meaning and the tasks, read together.
+Check the whole plan before anything is built: the capabilities the change
+touches and their requirements, the purposes, the wanted items, the research,
+the meaning and the tasks, read together.
 
 **Context:**
 same
@@ -38,6 +39,7 @@ by independent-review
    - Ask: can the tasks deliver the meaning and serve the purposes
    - Of: `read-plan`
    - Against: `capability` › purpose; `items` › item; `plan` › meaning; `plan` › tasks
+   - Ref: rules `capabilities`
    - Produces: `plan-ledger` › plan-review
 6. review `challenge-research` · Challenge the research.
    - Ask: is the research enough to judge the approach

@@ -24,10 +24,12 @@ its draft of 2026-12-03.
 
 ## The test
 
-Ask in this order and stop at the first yes.
+Ask row 0 first. For guidance, ask the rows below in order and stop at the
+first yes.
 
 | # | Question | Then it lives in |
 |---|---|---|
+| 0 | Is it a guarantee the owner would approve before it changes, a value a project chooses, or advice on how to judge? | a guarantee: a requirement of a capability (`capabilities/`); a value: a setting (`govkit.yaml`); advice: guidance, which rows 1 to 8 place |
 | 1 | Does a built command do this or refuse it, and say what to do? | the command; no text |
 | 2 | Is it the shape of something written, or a judgment the writer must record? | the record's template, as a field or a question |
 | 3 | Is it what happens when the action ends? | the card's Routes |
@@ -45,7 +47,7 @@ sentence stays as text and is listed in `needs.md`.
 | Place | Holds | Does not hold |
 |---|---|---|
 | Command | reads, checks, refusals that name the repair, fields it writes | judgment |
-| Template | headings, fields, the questions a judgment must answer | how to judge; policy |
+| Template | headings, fields, each section's instruction and the criteria for judging its answer | policy that two or more actions share (a rule) |
 | Card | purpose, typed steps in order, stops, records, routes | method inside a step; anything a second card needs |
 | Standard | criteria for one kind of work | steps; what every change needs |
 | Rule | criteria two or more actions share | mechanics, step order, record shapes |

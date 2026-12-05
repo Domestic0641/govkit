@@ -107,6 +107,13 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > this change: weigh the factors of the rule `independent-review` yourself. A
 > level that is too light is a finding that touches the meaning.
 
+## What could be improved
+> Anything you noticed that could improve the project or the way it works.
+> Offer each one as a follow-up with `govkit follow-up add` (or the draft
+> form, `govkit record new <plan> follow-up`) and name it here by its id.
+> Or "none". A worker returns the follow-up's text instead of running the
+> command.
+
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 > <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
@@ -165,6 +172,13 @@ worker: <the hand that did the tasks, with its model; the command wrote "this se
 > it. Neither is a change of meaning, and neither is put to the owner. A
 > split of the tasks among workers is explained here. On a corrected delivery
 > each corrected task gets a new entry, which says which proofs to run again.
+
+## What could be improved
+> Anything you noticed that could improve the project or the way it works.
+> Offer each one as a follow-up with `govkit follow-up add` (or the draft
+> form, `govkit record new <plan> follow-up`) and name it here by its id.
+> Or "none". A worker returns the follow-up's text instead of running the
+> command.
 
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
@@ -227,6 +241,13 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 > built. For each scenario the plan has the owner confirm, add a line
 > `To check: <what to look at or run, and what they should see>`.
 
+## What could be improved
+> Anything you noticed that could improve the project or the way it works.
+> Offer each one as a follow-up with `govkit follow-up add` (or the draft
+> form, `govkit record new <plan> follow-up`) and name it here by its id.
+> Or "none". A worker returns the follow-up's text instead of running the
+> command.
+
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 > <purpose | wanted items | meaning | tasks | delivery>`. A line that does not
@@ -254,8 +275,10 @@ outcome: <accepted | not accepted> (written by the command)
 > Any section may be answered "not applicable: <why>".
 
 ## Waived
-> Each requirement the owner waived, in their words. The command wrote
-> "none"; replace it when there is one.
+> Each requirement the owner set aside for this change, with their words.
+> The command wrote "none"; replace it when there is one. A scenario the
+> owner accepted without looking is not a waiver: write it as `not observed:
+> <their words>` on its row under Scenarios.
 
 ## Follow-ups raised
 > Each follow-up this change raised, with its target and its status. The

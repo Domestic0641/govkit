@@ -131,11 +131,11 @@ The question, and the decision it serves: what will be decided differently depen
 
 **Where to look**
 
-The repository first. External sources only when one of these can change the decision, and name which: current tools, interfaces or standards the work depends on; security; a domain the repository gives no footing in; practice that is disputed or that the owner asked to compare. Prefer current primary sources, and record each with its locator and date.
+The repository is always covered. A small task whose answer the repository gives needs only a short note of what was looked at and found. A task that is new to the project, or has several workable approaches, or will be reviewed at the level challenge, also goes to outside sources, for established practice and the alternatives. Prefer current primary sources, and record each with its locator and date.
 
 **Budget and stop**
 
-How much effort the answer is worth, and when to stop: when the answer is firm enough for the decision, when the budget is spent, or when more looking is unlikely to change the decision.
+How much effort the answer is worth, and when to stop: when the answer is firm enough for the decision, when the budget is spent, or when more looking is unlikely to change the decision. A small task needs little; a task with real choices (see "Where to look") needs enough outside reading to name the options. Research that is short still covers every part of the repository the recommendation touches.
 
 **Handed to**
 
@@ -157,7 +157,7 @@ Every related surface found: code, tests, configuration, documents, records, oth
 
 **External sources**
 
-Each source with its locator, its date or version, and what it showed. Or "none needed".
+Each source with its locator, its date or version, and what it showed. For a task with real choices, also the options found. Or "none needed", when the repository answers the question.
 
 **What this changes**
 
@@ -216,7 +216,7 @@ Each research entry the intent rests on, by number, with the one thing in it tha
 
 **Capabilities and overlaps**
 
-Why each requirement belongs to the capability it is in. Only the capabilities the request needs: an existing one when its purpose fits, a new one only when none fits, with one line each on what it covers and leaves out, and which is existing and which is new. Each overlap with another item or an open plan: taken in, kept apart (name the boundary), or sent on as a follow-up. Or "none found".
+Why each requirement belongs to the capability it is in. Only the capabilities the request needs: an existing one when its purpose fits, a new one only when none fits, with one line each on what it covers and leaves out, and which is existing and which is new. Each overlap with another item or an open plan: taken in, kept apart (name the boundary), or sent on as a follow-up. Or "none found". Judge it by the rule `capabilities` (`govkit rule capabilities`).
 
 **Why these items**
 
@@ -341,14 +341,14 @@ Always filled, so that the plan shows documentation was considered. Only two thi
 - `- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>`
 **<n>. <task>**
 
-Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: a worker, or here: why it is a small, bounded, low-risk edit.
+Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: `a worker` is the default. Say `here` only for a small, bounded, low-risk edit that is cheaper to do in the planning session, and say why it is small enough. The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful.
 
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>`
 - `- <n>.1 <file>: <what becomes true there>`
 - `- <n>.2 (no file): <what becomes true>`
 - `Proof: <one named test or one short check, and its expected result>`
-- `Where: <a worker, or here: why it is a small, bounded, low-risk edit>`
+- `Where: <a worker, or here: why it is small enough to do in the planning session>`
 ## Plan ledger (approval, reviews, evidence, completion)
 
 Template: `govkit/records/plan-ledger.md`
@@ -418,6 +418,10 @@ Level challenge. Test the plan's "Simpler alternatives considered". Look for a s
 
 The level on the plan's Review line, and the reason under Why, are right for this change: weigh the factors of the rule `independent-review` yourself. A level that is too light is a finding that touches the meaning.
 
+**What could be improved**
+
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+
 **Findings**
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Notes alone allow the route `passed`. Work that belongs to other work is a follow-up, not a finding. A correction that changed the meaning is a finding that touches the meaning.
@@ -457,6 +461,10 @@ The check that was run and its actual result, ending in one word: `passed`; `not
 
 How and why, or "no". A planner's correction of a planned test or proof, and any other detail that had to change, goes here: the delivery review judges it. Neither is a change of meaning, and neither is put to the owner. A split of the tasks among workers is explained here. On a corrected delivery each corrected task gets a new entry, which says which proofs to run again.
 
+**What could be improved**
+
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+
 **Findings**
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Work that belongs elsewhere is a follow-up, not a finding.
@@ -495,6 +503,10 @@ Each planned test was written and run. Each document makes its planned point to 
 
 Each scenario of the requirements the items add or change is shown by evidence, and the Delivered text the plan proposes is true of what was built. For each scenario the plan has the owner confirm, add a line `To check: <what to look at or run, and what they should see>`.
 
+**What could be improved**
+
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+
 **Findings**
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Notes alone allow the route `passed`. Work that belongs to other work is a follow-up, not a finding. A correction that changed the meaning is a finding that touches the meaning.
@@ -511,7 +523,7 @@ The command wrote one line for each scenario of each requirement the items add o
 
 **Waived**
 
-Each requirement the owner waived, in their words. The command wrote "none"; replace it when there is one.
+Each requirement the owner set aside for this change, with their words. The command wrote "none"; replace it when there is one. A scenario the owner accepted without looking is not a waiver: write it as `not observed: <their words>` on its row under Scenarios.
 
 **Follow-ups raised**
 
@@ -559,7 +571,7 @@ What was not looked at, or "nothing".
 - `- for: <the capability that is the target, or "new" when no capability covers it>`
 - `- seen-in: <plan, or "direct work">`
 - `- status: <offered | open | dropped | taken>`
-- `- note: <dropped: the owner's words. taken: the wanted item that took it.>`
+- `- note: <dropped: the owner said no; their words. taken: the wanted item that took it.>`
 ## Header (fields every entry carries)
 
 Template: `govkit/records/header.md`

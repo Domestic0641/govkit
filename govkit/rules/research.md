@@ -1,7 +1,7 @@
 # Research
 
 Applies: pasted
-Summary: Research starts from the decision it serves, covers the repository completely first, looks outside only when called for, and stops when the decision is settled.
+Summary: Research starts from the decision it serves, covers the repository completely first, goes to outside sources for a task that is new, has real choices or is reviewed at challenge, and stops when the decision is settled.
 
 Shared by `planning`, the plan review and any worker that answers
 a question.
@@ -20,6 +20,15 @@ every surface related to the work: code, tests, configuration, documents,
 earlier records, history. List each in the report with what it shows and how
 it relates. How deeply each is read is proportional to the decision; that
 none is missed is not negotiable.
+
+## Outside sources, in proportion
+
+- A small task whose answer the repository gives needs only a short note of
+  what was looked at and found.
+- A task that is new to the project, or has several workable approaches, or
+  will be reviewed at the level challenge, goes to outside sources for
+  established practice and the alternatives. The report lists the options
+  found.
 
 ## The record grows
 

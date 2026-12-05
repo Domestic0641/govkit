@@ -44,7 +44,8 @@ recorded: <time the route recorded the entry> (written by the command)
 > one only when none fits, with one line each on what it covers and leaves
 > out, and which is existing and which is new. Each overlap with another item
 > or an open plan: taken in, kept apart (name the boundary), or sent on as a
-> follow-up. Or "none found".
+> follow-up. Or "none found". Judge it by the rule `capabilities`
+> (`govkit rule capabilities`).
 
 ## Why these items
 > Why each item is needed, and why no two can be one. The fewest items that

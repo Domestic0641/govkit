@@ -38,5 +38,5 @@ foot, under `## Record`.
 - for: <the capability that is the target, or "new" when no capability covers it>
 - seen-in: <plan, or "direct work">
 - status: <offered | open | dropped | taken>
-- note: <dropped: the owner's words. taken: the wanted item that took it.>
+- note: <dropped: the owner said no; their words. taken: the wanted item that took it.>
 ```

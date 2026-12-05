@@ -139,6 +139,8 @@ Loaded in every session, inside an action or not.
   committed. Commit it before you rely on it, hand over or stop.
 - Where the conversation and the repository differ, the repository stands.
   Tell the owner about the difference; do not settle it yourself.
+- No record holds credentials, personal data or raw transcripts. Leave them
+  out or describe them.
 
 ## 3. Noticed work is a follow-up
 
@@ -180,8 +182,11 @@ Loaded in every session, inside an action or not.
 - Text for the owner is short paragraphs or bullets, the practical point
   first, so that it can be read quickly.
 - Every ask gives the options, recommends one and ends "Say yes to <the
-  recommended option>". One decision per yes. One stop holds one ask. At
-  completion one yes accepts, merges and keeps every offered follow-up.
+  recommended option>". One stop holds every ask the action needs: work them
+  all out first, then ask them together. Each has its own options,
+  recommendation and "Say yes to…", and a yes is taken only for the decision
+  it answers. At completion one yes accepts, merges and keeps every offered
+  follow-up.
 - When the owner answers with a choice among the options just offered ("A",
   "I choose A") and no question, act on it. Do not ask for a yes again.
 - When the owner asks a question and gives a direction in the same turn,
@@ -212,7 +217,8 @@ own for an action.
 ## What is where
 
 - `capabilities/`: what the kit must guarantee, as requirements with
-  scenarios. `govkit/design.md`: its definitions and parts.
+  scenarios; it lists eight capabilities. `govkit/design.md`: its
+  definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
   action schema.
@@ -236,10 +242,15 @@ own for an action.
   `status`, `help`.
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
+  Read `govkit/rules/capabilities.md` before editing `capabilities/`
+  directly. That rule is the same for every project. For the kit's own
+  capabilities, the stages are `planning`, `execution`, `review` and
+  `completion`, and the concerns that hold at every stage are `authority`,
+  `owner-approvals`, `records` and `research`.
 - `govkit/audit/`: the inventories of the old kit and the
   recommendations made from them.
-- `govkit/needs.md`, `trace.md`: what the cards ask of commands, and
-  which clause each part serves.
+- `govkit/needs.md`: what the cards ask of commands. `govkit/trace.md`:
+  which requirement each part serves.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and
   `legacy/bin/` its commands.
 - `bin/govkit`: runs the kit as committed on `main` (see above).

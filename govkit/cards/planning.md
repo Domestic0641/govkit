@@ -45,7 +45,7 @@ planner
 6. judge `scope` · Propose the capabilities the request needs. Talk
    it through until the owner agrees. Draft the purpose of each new
    capability.
-   - Ref: rules `research`
+   - Ref: rules `research`, `capabilities`
    - Produces: `capability` › purpose
 7. judge `shape-items` · Propose the pieces of work, with the items each
    depends on. Talk it through. Settle each
@@ -56,6 +56,7 @@ planner
 8. judge `shape-requirements` · Take one item at a time. For each
    capability it touches, propose the requirements it adds, changes or
    removes, with their scenarios.
+   - Ref: rules `capabilities`
    - Produces: `items` › item
 9. judge `order` · Say what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
