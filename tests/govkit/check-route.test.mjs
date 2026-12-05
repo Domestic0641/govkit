@@ -125,9 +125,10 @@ test('an approval changed after the check is refused and the check prints its su
   // an approval entry not written is refused under --check, as the real route would
   refused('record-missing', () => route(ctx(repo), {...args, check: true}), 'retry-safe');
   fill(approval);
-  writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, '## Shown to the owner\nAlpha adds search; nothing else.'));
+  const shown = 'Alpha adds search; nothing else.\n\n- search by title\n- search by tag';
+  writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`));
   const out = route(ctx(repo), {...args, check: true}).output;
-  assert.ok(out.endsWith('\nPut this to the owner:\n\nAlpha adds search; nothing else.\n'), out);
+  assert.ok(out.endsWith(`\nPut this to the owner:\n\n${shown}\n`), out);
   const at = startOf(dir).check.at;
   assert.match(at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   // an edit of the summary after the check is refused; the route's own header lines are not compared

@@ -27,9 +27,10 @@ by independent-review
    proof, run by this review, shows what the task claims. The first review
    runs each task's proof once under `timeout 120` and records the command,
    the exit code and the last lines; a re-review reruns only the corrected
-   tasks' proofs. The worker's evidence is its account, not the proof. A
-   failing proof is a finding; a run stopped at the limit is a finding that
-   the proof is too slow.
+   tasks' proofs. A proof that is not a command is recorded as what the
+   reviewer observed and where. The worker's evidence is its account, not
+   the proof. A failing proof is a finding; a run stopped at the limit is a
+   finding that the proof is too slow.
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review

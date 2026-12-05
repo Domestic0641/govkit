@@ -711,3 +711,41 @@ unchanged since entry 11
 
 ## Findings
 none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 1b5a70a51
+summary: Task 4 corrections made: shownOf reads the whole section, non-command proofs are recorded as observed, --unchanged reasons reach the plan review and the ledger, delivery corrected prints on the open stage only.
+task: 4
+outcome: done
+worker: tasks-20261205033433 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs`: `shownOf` now ends the section at the next `## ` line or the end of the body (`(?=\n## |(?![\s\S]))`). New exported `unchangedReasons(repo, t)` returns the `Govkit-Meaning-Unchanged` reasons of every `plan written` commit since the last plan-review route, oldest first. The plan-review entry's `meaning-unchanged` line is `wording: <reasons joined with "; ">` when the Meaning at HEAD is the one last written and reasons exist (`yes` with none, `no` when the Meaning moved). `govkit start plan-review` prints `Written with --unchanged since the last plan review: <reasons>` in its inputs.
+- `govkit/bin/lib/hand.mjs`: `reviewInputs` adds the input "Written with --unchanged" (same sentence) to every plan-review packet, first, full and bounded.
+- `govkit/bin/lib/render.mjs`: on the intent stage a step in `split.settle` does not decide a route, so `delivery corrected` prints on the open stage alone. The planning card is unchanged.
+- `govkit/cards/delivery-review.md` step 2 and the "Proofs run" section in `govkit/records/plan-ledger.md`: a proof that is not a command is recorded as what the reviewer observed and where.
+- Tests: `check-route.test.mjs` (approval's shown section has a blank line and a bullet list, and the check prints all of it); `action.test.mjs` (a second free `plan written` after `--unchanged`, then the start output prints the reason and the committed line still quotes it); `render.test.mjs` (intent-stage routes without `delivery corrected`); `hand.test.mjs` (new test, and `sendBack` takes an optional `unchanged` reason).
+
+## Proof observed
+- `node --test --test-name-pattern "an approval changed after the check is refused" tests/govkit/check-route.test.mjs`: 1 pass, 0 fail.
+- `node --test --test-name-pattern "plan written with --unchanged" tests/govkit/action.test.mjs`: 1 pass, 0 fail.
+- `node --test tests/govkit/render.test.mjs`: 10 pass, 0 fail.
+- `node --test --test-name-pattern "plan written with --unchanged gives" tests/govkit/hand.test.mjs`: 1 pass, 0 fail.
+- `node govkit/bin/check-cards.mjs`: exit 0.
+passed
+
+## Differs from the task
+Slightly: the hand test is a new test ("re-review: a plan written with --unchanged gives the full plan-review packet…") instead of an assertion added to the changed-Meaning test, because that test's fixture takes the owner route. I added an optional `unchanged` argument to `sendBack` to reach the `--unchanged` route. Nothing else differs.
+
+## Findings
+none

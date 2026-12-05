@@ -132,7 +132,8 @@ in "Proofs run", show what the task claims?
 
 ## Proofs run
 For each task: the proof's command, run once under `timeout 120`, its exit
-code and its last lines. A re-review: only the corrected tasks' proofs. A
+code and its last lines. A proof that is not a command: what the reviewer
+observed, and where. A re-review: only the corrected tasks' proofs. A
 failing proof, or one stopped at the limit (too slow), is a finding.
 
 ## Nothing unplanned

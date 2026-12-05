@@ -537,9 +537,10 @@ test('research handed at the intent stage is taken in the primary checkout; once
 // ---- a re-review is bounded to what changed; a packet is read once
 const findings = (wt, action) => { start(ctx(wt), {action, ...P}); fillFile(join(drafts(wt), `plan-ledger.${action}.md`), {open: true}); route(ctx(wt), {action, ...P, route: 'findings'}); };
 // planning again after findings: the plan edited, `plan written` taken (tasks edits need no owner; a Meaning edit does).
-function sendBack(wt, edit, meaning = false) {
+function sendBack(wt, edit, meaning = false, unchanged) {
   start(ctx(wt), {action: 'planning', ...P});
   const f = join(wt, 'plans', 'p1', 'plan.md'); writeFileSync(f, edit(readFileSync(f, 'utf8')));
+  if (unchanged) return route(ctx(wt), {action: 'planning', ...P, route: 'plan written', unchanged});
   if (!meaning) return route(ctx(wt), {action: 'planning', ...P, route: 'plan written'});
   fillFile(join(drafts(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   return checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the revision, yes'});
@@ -609,6 +610,16 @@ test('re-review: a changed Meaning gives the full plan-review packet, the diff a
   assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('# Testing standard') && p.includes('The repository first, and completely'));
   assert.match(p, /### Diff since the earlier review[^\n]*\n\n`{4}diff\n[\s\S]*\+- \*\*Decisions:\*\* plain grep and an index/);
   assert.ok(!p.includes('unchanged since entry') && !p.includes('Earlier findings') && !p.includes('Not included here'));
+}));
+
+test('re-review: a plan written with --unchanged gives the full plan-review packet, with the reason as an input', () => inRepo(repo => {
+  const wt = planned(repo);
+  findings(wt, 'plan-review');
+  sendBack(wt, fixMeaning, false, 'the index is an implementation detail');
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = handed(wt, 'plan-review');
+  assert.match(p, /^# Inputs\n\nThis is a re-review, and the Meaning changed since the earlier review/);
+  assert.ok(p.includes('Written with --unchanged since the last plan review: the index is an implementation detail\n') && p.includes('keeps notes.'));
 }));
 
 test('re-review: a second delivery review gets the earlier findings, the diff since without the plan, the new evidence and the changed files', () => inRepo(repo => {

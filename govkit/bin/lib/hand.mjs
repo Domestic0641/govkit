@@ -13,7 +13,7 @@ import {parsePlan, planPart} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, meaningUnchanged} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, meaningUnchanged, unchangedReasons} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -140,6 +140,8 @@ function reviewInputs(repo, t, unit) {
     if (!evidence.length) inputs.push({heading: 'Evidence', body: 'none'});
   }
   const short = c => git(repo, ['rev-parse', '--short', c]).trim();
+  const reasons = unit === 'plan-review' ? unchangedReasons(repo, t) : [];
+  if (reasons.length) inputs.push({heading: 'Written with --unchanged', body: `Written with --unchanged since the last plan review: ${reasons.join('; ')}`});
   if (unit === 'delivery-review') {
     const from2 = reviewedPlan(repo, t)?.commit, range = from2 ? `${short(from2)}..${short('HEAD')}` : null;
     const files = changedFilesLines(repo, t.name, text);

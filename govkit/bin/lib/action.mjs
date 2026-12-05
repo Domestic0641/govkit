@@ -35,7 +35,7 @@ export const withoutRouteLines = text => String(text).split(SEP).map(piece => {
   return (end < 0 ? lines : [...lines.slice(0, end).filter(l => !ROUTE_LINES.test(l)), ...lines.slice(end)]).join('\n');
 }).join(SEP);
 // The "Shown to the owner" section of an entry, as written.
-const shownOf = raw => /^## Shown to the owner\n([\s\S]*?)(?=\n## |$)/m.exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
+const shownOf = raw => /^## Shown to the owner\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 const checkGroup = name => name.startsWith('intent approved') ? 'intent approved' : name;
 
 // The project's govkit.yaml at the default ref; a malformed file refuses the call.
@@ -224,6 +224,7 @@ export function start(ctx, opts) {
   const items = stage === 'open' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items.length ? parsePlan(readAt(repo, 'HEAD', planFile(t.name))).items : (same ? prior.items ?? [] : [])) : [];
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   let inputs = inputsBlock(ctx, t, action, n, request, {stage, dir, items, config});
+  if (action === 'plan-review' && unchangedReasons(repo, t).length) inputs = inputs.replace(/\n+$/, '\n\n') + `Written with --unchanged since the last plan review: ${unchangedReasons(repo, t).join('; ')}\n`;
   if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
   const drafts = draftsOf(doc, action, stage);
@@ -295,6 +296,16 @@ export function meaningUnchanged(repo, t) {
   const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : planPart(o, 'Meaning'); };
   const now = at('HEAD'), then = at(written.commit);
   return now !== null && now === then;
+}
+// The reasons given with `--unchanged` by the `plan written` commits on the branch since the last plan-review route, oldest first.
+export function unchangedReasons(repo, t) {
+  const branch = `refs/heads/${CHANGE_PREFIX}${t.name}`, last = trailersWhere(repo, branch, '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.target === t.label);
+  const out = git(repo, ['log', '--reverse', '--format=%B%x1e', '--grep=^Govkit-Meaning-Unchanged: ', ...(last ? [`${last.commit}..${branch}`] : [branch])], {soft: true}) ?? '';
+  return out.split('\x1e').flatMap(piece => {
+    const lines = piece.split('\n'), m = {};
+    for (const l of lines) { const x = TRAILER.exec(l); if (x) m[x[1].toLowerCase()] = x[2]; }
+    return m.action === 'planning' && m.route === 'plan written' && m.target === t.label && m['meaning-unchanged'] ? [m['meaning-unchanged']] : [];
+  });
 }
 // The newest `plan written` commit when the plan's ledger holds an approval and the Meaning in the worktree is the Meaning that commit holds
 // (each `plan written` since the approval kept it so), else null.
@@ -460,7 +471,7 @@ export function route(ctx, opts) {
     if (d.entry === 'completion') raw = completionEntry(raw, name);
     if (/^checked:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'checked', checkedAt);
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
-      raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (writtenPlan(repo, t)?.['meaning-unchanged'] ? `wording: ${writtenPlan(repo, t)['meaning-unchanged']}` : 'yes') : 'no');
+      raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});

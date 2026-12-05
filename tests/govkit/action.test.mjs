@@ -567,6 +567,11 @@ test('plan written with --unchanged records the reason and needs no owner; the n
   assert.match(route(ctx(wt), {...args, unchanged: 'the budget is stated in hours, not minutes'}).output, /\nthe Meaning was changed in wording only, as you say: the budget is stated in hours, not minutes;/);
   assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: plan written\n[\s\S]*Govkit-Meaning-Unchanged: the budget is stated in hours, not minutes\n/);
   assert.equal([...ledger().matchAll(/^kind: approval$/gm)].length, 1, 'nothing was recorded as approved');
+  // a second, free `plan written` before the review keeps the reason; the start output prints it
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  writeFileSync(p, read(p) + '\n');
+  assert.match(route(ctx(wt), args).output, /^commit: /);
+  assert.match(start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}).output, /Written with --unchanged since the last plan review: the budget is stated in hours, not minutes\n/);
   // the next plan review quotes the reason, and the entry validates
   start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
