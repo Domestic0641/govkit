@@ -28,5 +28,5 @@ none
 - summary: A re-send of corrected tasks is recorded as a re-send, and a change of the budget stop has its own record with the owner's words.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly: no approval is written on a re-send (e858f17f6) and the Budget line is gone (892231f65))
