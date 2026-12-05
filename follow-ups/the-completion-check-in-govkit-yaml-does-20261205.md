@@ -10,8 +10,8 @@ base: e08630fcc
 summary: The completion check in govkit.yaml does not run action, open, hand or complete tests, so a regression there is not caught before a merge.
 for: new capability
 seen-in: observed-proofs-and-cheap-corrections
-status: offered
-note:
+status: open
+note: open: Yes
 
 ## Why it matters
 Task 2 of this change puts its tests in action.test.mjs; only the delivery review's proof runs would catch a break there.
