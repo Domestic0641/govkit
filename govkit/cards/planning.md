@@ -70,13 +70,10 @@ planner
    known, ask what matters most to the owner. Recommend what to work on
    next.
 10. act `write-intent` · Write the purposes and the items, and the approval
-   entry, whose "Shown to the owner" section holds in full the plain
-   summary the next step gives: each item's overview with its capability
-   highlighted, whether the capability is new or existing and why; what it
-   does in practice; what was left out; what a yes sets going; the order,
-   and any follow-ups to confirm. Say why each part that remains is needed.
-   "What comes next" holds your recommendation; the route taken records
-   the owner's choice. Then check the drafts: `govkit route planning <name>
+   entry's other sections. The command writes "Shown to the owner" from
+   the items and purposes, so write nothing there; say why each part that
+   remains is needed. "What comes next" holds your recommendation, which
+   is printed last; the route taken records the owner's choice. Then check the drafts: `govkit route planning <name>
    "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval

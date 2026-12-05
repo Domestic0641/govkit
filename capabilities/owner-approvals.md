@@ -3,21 +3,37 @@
 ## Requirements
 
 ### Requirement: An approval is a plain summary (R1)
-Every approval planning asks of the owner is a plain summary, and the summary is what is recorded as approved.
+Every approval planning asks of the owner is a plain summary under plain headings, composed by the command from the records, and the summary is what is recorded as approved.
 
 #### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
-- THEN the ask gives each item's overview with its capability highlighted: for a new capability, what it is and why the item belongs there; for an existing one, how the item adds to it; and it says what a yes sets going
+- THEN the command composes the ask from the items: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
+
+#### Scenario: A new capability
+- WHEN the intent proposes a new capability
+- THEN it is explained once, before the items, with what it is
 
 #### Scenario: A meaning to approve
 - WHEN the owner is asked to approve a meaning
-- THEN the ask says in plain words what will be built, what it does in practice and what a yes sets going
+- THEN the ask gives the plan's summary bullets, what changes where and how it will be reviewed, and ends with what a yes does
+
+#### Scenario: One small item with its plan
+- WHEN one small item is asked together with its plan
+- THEN the item comes first, then how it will be built, then what a yes does, once, at the end
+
+#### Scenario: No record names in the ask
+- WHEN the ask is printed
+- THEN it holds no record file names and no section names such as "Executive summary"
+
+#### Scenario: A summary written by hand
+- WHEN the agent has written its own text where the summary goes
+- THEN the command replaces it with the composed text, and that is what the check prints and the approval records as shown
 
 #### Scenario: The full text is not shown
 - WHEN the owner is not shown the full record text
-- THEN the records are written to match the summary, and the summary is recorded with the approval; the owner may ask to see the full text
+- THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-(plan `owner-facing-approvals`)
+(plan `intent-ask-from-items`)
 
 ### Requirement: A new capability needs a reason (R2)
 A capability is proposed as new only when the items' requirements fit no existing capability's purpose.

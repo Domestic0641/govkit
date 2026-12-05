@@ -23,9 +23,10 @@ The Meaning part of the plan at this commit, for the items it names. The
 text is not repeated here. The command fills it.
 
 ## Shown to the owner
-Written by the command from the plan: its Executive summary, its What
-changes where when it has one, and its Independent review line. The owner
-is shown this text, and the check fingerprints it.
+Written by the command from the plan: how it will be built (the summary
+bullets), the What changes where table when it has one, how it is reviewed
+in plain words, and "If you say yes" (the tasks are written, reviewed and
+built next). The owner is shown this text, and the check fingerprints it.
 
 ## What changed
 For a revised meaning, you write it: what changed since the last approval,
