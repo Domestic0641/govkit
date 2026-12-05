@@ -295,3 +295,58 @@ The plan's Independent review line says "yes"; nothing to judge.
 - [corrected] 3. No task says what `execute` does when it is entered for a correction. The item's scenario has the fix "made in the planner's context if it is a small, bounded, low-risk edit, otherwise by a worker"; the execute card says "Hand every task on … unless its Where line says why", which speaks of the plan's tasks and their Where lines, not of a delivery finding. A task handed again gets a packet with the task, its Meaning lines, Tests and Documentation and no finding (`hand.mjs:93-110`), so a worker is not told what to correct. Task 3's execute bullet holds only the sentence on the worker's account. Add the re-entry text to the execute card: correct only what the settled delivery findings name; which fixes the planner makes itself and how it says why; where a handed worker reads the finding (the delivery review's entry in the plan ledger, named in the card, or the packet); and that each corrected task gets a new evidence entry, which is what tells the re-review which proofs to run again · evidence: execute card steps 1-2; hand.mjs:93-110; item corrections-cost-their-worth, "A correction goes only as far back as it must", scenario 4 · touches: tasks · touches tasks: task 3 adds the execute card's re-entry text
 - [corrected] 4. Measured by "Fresh workers by default · 6" says "the planning card says a plan with over half its meaning replaced starts again, with a first review". Task 3 writes that sentence in `govkit/rules/findings.md` only; the planning card's note still ends "hand planning to a fresh context" and says nothing of a first review, and no task touches that note. Since the command will allow a same-context review once an independent one is on the branch, the card text is the only thing that sends such a plan to a fresh reviewer. Add the planning card's note to task 1 or task 2, which already edit that card · evidence: planning card, Notes, last sentence; Measured by line; task 3, first bullet · touches: tasks · touches tasks: task 2 rewrites the planning card's last note
 - [corrected] 5. "Tasks are written from the code they change · 1: checking an early Meaning prints the step that says to read the code before writing tasks" is a behaviour of the command, and nothing shows it. The Tests note says the scenarios of asks-and-task-writing are shown by the rendered cards, which cannot show what the check prints; the changed test at check-route.test.mjs:128-138 is described as asserting only that "the early-Meaning message says to write it before checking". Add to that test's new assertion that the message holds the `write-tasks` step (its label is enough), and correct the note · evidence: Tests section, third bullet and the closing note; task 1 · touches: tasks · touches tasks: the changed test asserts the write-tasks step's label, and the Tests note names the scenario
+
+---
+
+entry: 5
+kind: plan-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: plan-review
+route: findings
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 2fdaa59b9
+summary: Re-review of the corrections to entry 4's five findings: four hold against the command; the execute re-entry text leaves a handed worker with no way to learn the finding it is to correct, and task 2 states a validator fact that is not so (2 findings, both touch tasks).
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+unchanged since entry 4, except the Tasks: relied on the diff e7eecaf84..2fdaa59b9 (Tests bullets 3, 6 and the new 7, the closing Tests note, the first documentation text, and the Do lines of tasks 1, 2 and 3), read against `action.mjs` 386-409, 437-439, 457-500, `complete.mjs` 159-166 and 224-226, `records.mjs` 50-56 and 97-106, `hand.mjs` 93-110, the execute, completion and planning cards, and `check-route.test.mjs` 150-166.
+
+## Research sufficient
+unchanged since entry 4
+
+## Research covers
+unchanged since entry 4. One surface the corrections now depend on is in no report and no task: the task packet a worker is given (`hand.mjs` `tasksInputs`, 93-110) and the worker card (finding 1).
+
+## Meaning sound
+unchanged since entry 4
+
+## Tasks faithful
+The corrections, each checked against the command:
+
+- Entry 4 finding 1 (`meaning-unchanged`): the correction works. `action.mjs:437` still finds the new template line (it matches `meaning-unchanged:.*\(written by the command\)`), the value `wording: <why>` passes `validateEntry`, and the test now goes on to one plan-review route and asserts the committed line. But the reason given in task 2 is not so: `entryDef` on the plan-review template returns no enum today (run here: `enums` is `{}`), because `records.mjs:55` reads an enum only when the whole value is `<…>`, and the line ends "(written by the command)". Entry 4's finding rested on that misreading; the old value would have validated too. What the validator does refuse is a value holding `<…>` (`records.mjs:105`), which the plan does not mention (finding 2). `records.test.mjs` 128-129 passes with either template line, since it asserts only the placeholder message; changing it to the new line is harmless.
+- Entry 4 finding 2 (`accepted --check`): sound. `accepted()` already receives `report` only under `--check` (`action.mjs:501`), so the refusal at `complete.mjs:166` can be kept for the route and turned into a printed line for the check; the fingerprints of `accepted` hold no follow-up state (`action.mjs:457-464`), so setting the follow-ups between the check and the route does not trip `changed-since-check`; `follow-up.test.mjs:275-282` already shows the route's refusal and the set-then-accept order. Task 3's order (check, one ask, set, route) agrees with the completion card's note. Task 1's "(not the completion entry)" keeps `check-route.test.mjs:150-159` true.
+- Entry 4 finding 3 (execute re-entry): the card text is there, but one part cannot work as written (finding 1): the worker is said to read the finding lines "in the delivery review's entry in the plan ledger, which the card names", and the card that names it is the execute card, which a worker never sees.
+- Entry 4 finding 4 (planning card's last note): task 2 gives the sentence in full; it matches the Measured by line.
+- Entry 4 finding 5 (the printed step): the changed test asserts the `write-tasks` label in the early-Meaning message, and the Tests note names the scenario.
+
+Task 2 says "the four new tests" and four are named (three in `action.test.mjs`, one in `check-route.test.mjs`). A cheap executor can follow tasks 1 and 2 from the repository; task 3's execute bullet needs finding 1 settled first.
+
+## Requirement changes right
+unchanged since entry 4
+
+## Tests reviewed
+The changed and added tests each protect a named behaviour at the lowest cost: the plan-review route after `--unchanged` (the committed `meaning-unchanged` line), `accepted --check` listing offered follow-ups while the route refuses, and the `write-tasks` label in the early-Meaning message. The rest is unchanged since entry 4. Missing: nothing shows what the route does with an `--unchanged` reason that the validator will refuse later (finding 2); one more assertion in the same test is enough.
+
+## Documentation reviewed
+The one changed text (`action-command.md`, item 5) is policy for whoever changes the command, and true once tasks 1 and 2 are both delivered: the completion entry is written after the answer and not compared, and the check lists offered follow-ups. No edit needed. The other texts are unchanged since entry 4.
+
+## Independence right
+unchanged since entry 4
+
+## Findings
+- [open] 1. A worker handed a correction is not told what to correct. Task 3's execute bullet says "the worker reads the finding lines in the delivery review's entry in the plan ledger, which the card names", but that card is the execute card, read by the planner. A worker reads only its packet and the repository, with "no summary from whoever handed the work over" (worker card, step 1); the packet `hand --unit tasks` builds holds the task block, its Meaning lines, Tests and Documentation (`hand.mjs:93-110`) and the worker card, none of which names the plan ledger or a finding. So the worker gets a task that is already delivered, with nothing saying what is wrong, and the scenario's "otherwise by a worker" fails. Put the pointer where the worker reads it, in one of two ways: (a) in task 3, add to `govkit/cards/worker.md` step 1 one sentence (a task handed after a delivery review with findings: read the finding lines of the newest delivery-review entry in the plan's ledger, and correct only what they name for the task); or (b) in task 2, have `tasksInputs` add an input holding the finding lines of the newest delivery-review entry when its route is `findings` (`findingLines` is already in `hand.mjs`), with one assertion in a hand test. (a) is the smaller; then the execute bullet says "which the worker card names" · evidence: task 3, execute bullet; `hand.mjs:93-110`; `govkit/cards/worker.md` step 1; item corrections-cost-their-worth, "A correction goes only as far back as it must", scenario 4 · touches: tasks
+- [open] 2. Task 2 gives a wrong reason for the template change, and misses the refusal that does exist. `meaning-unchanged` is not read as an enum today: `records.mjs:55` takes an enum only from a value that is `<…>` and nothing else, and the template line ends "(written by the command)" (`entryDef` returns `enums: {}` for plan-review; entry 4's finding 1 was mistaken on this). The template change is still fine as a description. What `validateEntry` refuses is any header value holding `<…>` (`records.mjs:105`): a reason such as `reworded the "<why>" cell` would be accepted by `plan written --unchanged`, and then every plan-review route would be refused `draft-invalid` on a line the command itself writes, until the plan is written again. Reasons that quote kit text are likely in this repository. Strike "which is no longer read as an enum (`records.mjs:55`)" from task 2, and have `plan written --unchanged` refuse a reason that is empty, holds a line break, or holds `<` or `>`, with one assertion in the test "plan written with --unchanged records the reason and needs no owner". Low severity: the refusal is loud and another `plan written` clears it · evidence: `records.mjs:55`, 105; `action.mjs:437-439`; task 2 · touches: tasks
