@@ -2,16 +2,8 @@
 
 ## Requirements
 
-### Requirement: A change is built on its own branch (R1)
-The work of a change is kept apart from the default branch until the owner accepts it.
-
-#### Scenario: Before the owner's yes
-- WHEN a plan is being drafted and the owner has not yet approved it
-- THEN nothing is committed and no branch exists; a no leaves only drafts to delete
-
-#### Scenario: The owner approves the plan
-- WHEN the owner approves a plan's meaning
-- THEN the change gets its own branch, and all its work and records are committed there
+### Requirement: A change reaches the default branch only when the owner accepts it (R1)
+Nothing of a change is merged into the default branch before the owner's acceptance.
 
 #### Scenario: The owner accepts
 - WHEN the owner accepts the change

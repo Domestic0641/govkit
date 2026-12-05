@@ -35,18 +35,10 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 (plan `intent-ask-from-items`)
 
-### Requirement: A new capability needs a reason (R2)
-A capability is proposed as new only when the items' requirements fit no existing capability's purpose.
+### Requirement: A new capability needs a reason (R2) (removed)
+Because it belongs with planning; see `planning`, "A new capability needs a reason".
 
-#### Scenario: Requirements that fit a capability
-- WHEN an item's requirements fit an existing capability's purpose
-- THEN they go there, and the ask says how the item adds to it
-
-#### Scenario: Requirements that fit none
-- WHEN they fit none
-- THEN a new capability is proposed, and the ask says what it is and why the item belongs there
-
-(plan `owner-facing-approvals`)
+(plan `direct-20261205`)
 
 ### Requirement: The minimum is shown before the approval (R3)
 Before an intent or a meaning is approved, the owner is shown why it is the least that does what was asked.
@@ -82,18 +74,10 @@ Planning stops for the owner only to settle something unclear or to approve, and
 
 (plan `owner-facing-approvals`)
 
-### Requirement: The meaning is measured by what the owner will observe (R5)
-The meaning says, for each scenario, what the owner will see or be able to do, not which test runs.
+### Requirement: The meaning is measured by what the owner will observe (R5) (removed)
+Because it belongs with planning; see `planning`, "The meaning is measured by what the owner will observe".
 
-#### Scenario: How a scenario is shown
-- WHEN the meaning says how a scenario will be shown
-- THEN it names what the owner will observe, and no test, file or command
-
-#### Scenario: A test detail changes
-- WHEN a test or other implementation detail has to change during the work
-- THEN it is corrected as implementation and is not put to the owner as a change of meaning
-
-(plan `owner-facing-approvals`)
+(plan `direct-20261205`)
 
 ### Requirement: What is recorded as approved is what was shown (R6)
 An owner's approval is recorded only when the drafts and the approval, with the summary put to the owner, are unchanged since the check run before the owner was asked, and the approval says when that check ran.

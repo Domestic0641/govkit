@@ -1,4 +1,4 @@
-# wanted-items
+# planning
 
 ## Requirements
 
@@ -93,5 +93,87 @@ The project has one set of wanted items, and their dependencies make it a single
 #### Scenario: The owner looks at what is wanted
 - WHEN the owner asks what is wanted
 - THEN they see every item, its state, and what it depends on, with the items that can be started now marked as ready
+
+(plan `direct-20261205`)
+
+### Requirement: A new capability needs a reason (R7)
+A capability is proposed as new only when the items' requirements fit no existing capability's purpose.
+
+#### Scenario: Requirements that fit a capability
+- WHEN an item's requirements fit an existing capability's purpose
+- THEN they go there, and the ask says how the item adds to it
+
+#### Scenario: Requirements that fit none
+- WHEN they fit none
+- THEN a new capability is proposed, and the ask says what it is and why the item belongs there
+
+(plan `direct-20261205`)
+
+### Requirement: Nothing exists before the owner's yes (R8)
+A plan is drafted without committing anything, so a no costs nothing to undo.
+
+#### Scenario: A plan is being drafted
+- WHEN a plan is being drafted and the owner has not yet approved it
+- THEN nothing is committed and no branch exists
+
+#### Scenario: The owner says no
+- WHEN the owner does not approve the plan
+- THEN only drafts are deleted
+
+(plan `direct-20261205`)
+
+### Requirement: The meaning is measured by what the owner will observe (R9)
+The meaning says, for each scenario, what the owner will see or be able to do, not which test runs.
+
+#### Scenario: How a scenario is shown
+- WHEN the meaning says how a scenario will be shown
+- THEN it names what the owner will observe, and no test, file or command
+
+#### Scenario: A test detail changes
+- WHEN a test or other implementation detail has to change during the work
+- THEN it is corrected as implementation and is not put to the owner as a change of meaning
+
+(plan `direct-20261205`)
+
+### Requirement: Tasks are written from the code they change (R10)
+The planner writes a task only after reading the code it changes.
+
+#### Scenario: The tasks are about to be written
+- WHEN the planner comes to write the tasks
+- THEN the step that says to read the code first is printed at that moment
+
+#### Scenario: A task that may not be doable
+- WHEN the planner cannot tell whether a task can be done as written
+- THEN it hands that question to a research worker before the plan goes to review
+
+(plan `direct-20261205`)
+
+### Requirement: Each task says what it serves and how it will be shown (R11)
+Every task of a plan names the requirement it makes true and a small proof that will show it.
+
+#### Scenario: A task is planned
+- WHEN a task is written in a plan
+- THEN it names the requirement it realizes, the files it reads and changes, and the proof that will show it
+
+#### Scenario: A heavy proof
+- WHEN a task's proof is not one named test or one short check, such as a whole suite or a long job
+- THEN the plan's review raises it as a finding
+
+(plan `direct-20261205`)
+
+### Requirement: A plan says what else was considered and what it assumes (R12)
+The meaning the owner approves names the simpler alternatives that were considered, and the risks and assumptions the plan rests on.
+
+#### Scenario: Simpler alternatives
+- WHEN a plan's meaning is written
+- THEN it says which simpler ways were considered and why each was not chosen, or that none is simpler
+
+#### Scenario: Risks and assumptions
+- WHEN a plan's meaning is written
+- THEN it states each assumption with whether it was checked, and each risk with what limits its damage
+
+#### Scenario: The owner sees them
+- WHEN the owner is asked to approve the meaning
+- THEN the alternatives and the risks are part of what is shown
 
 (plan `direct-20261205`)

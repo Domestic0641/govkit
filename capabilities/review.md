@@ -42,10 +42,6 @@ A plan is reviewed at one of three levels, check, review or challenge, and each 
 - WHEN the plan's level is challenge
 - THEN a fresh reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
 
-#### Scenario: A plan with a heavy proof
-- WHEN a plan is reviewed
-- THEN a task whose proof is not one named test or one short check, such as a whole suite or a long job, is a finding
-
 #### Scenario: The level is put to the owner
 - WHEN the owner is asked to approve a plan's meaning
 - THEN the ask says at which level the plan will be reviewed and why
@@ -139,3 +135,28 @@ The planner decides each finding once, on the finding's own line, and the work d
 - THEN it corrects nothing there and returns the finding to the planner
 
 (plan `direct-20261205`)
+
+### Requirement: A correction goes only as far back as it must (R7)
+The planning session settles what each review finding touches, and each correction goes back only to the step that must redo it.
+
+#### Scenario: A finding is written
+- WHEN a review writes a finding
+- THEN the planning session settles whether it touches the meaning, the tasks or only the delivery, and writes why on the finding's line, saying so when it differs from the reviewer's reading
+
+#### Scenario: A correction within the meaning
+- WHEN a finding needs a planning record corrected and the correction leaves the protected meaning unchanged, being an implementation or wording detail
+- THEN the planner corrects it, writes why the meaning is unchanged, and the plan goes back to review with no stop for the owner
+
+#### Scenario: A correction that changed the meaning
+- WHEN a re-review finds that such a correction did change the protected meaning
+- THEN it is a finding, and the owner is asked
+
+#### Scenario: A delivery-only finding
+- WHEN a delivery review's finding needs only the delivery corrected
+- THEN it goes to the execute step, with no plan review and no stop for the owner, and the fix is made in the planner's context if it is a small, bounded, low-risk edit, otherwise by a worker
+
+#### Scenario: A finding that changes the meaning
+- WHEN a finding needs the approved meaning changed
+- THEN the planning session stops and asks the owner
+
+(plan `observed-proofs-and-cheap-corrections`)

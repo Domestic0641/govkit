@@ -74,20 +74,7 @@ The agent writes only its own judgments; whatever the command can take from the 
 
 (plan `direct-20261205`)
 
-### Requirement: Each delivered task traces to what it serves (R5)
-A delivered task can be followed through its records to the requirement it makes true and the scenario that shows it.
-
-#### Scenario: A task is planned
-- WHEN a task is written in a plan
-- THEN it names the requirement it realizes and the proof that will show it
-
-#### Scenario: A scenario is accepted
-- WHEN a change is completed
-- THEN each scenario of the items' requirements has a line saying how it was shown and who confirmed it
-
-(plan `direct-20261205`)
-
-### Requirement: Records are safe to keep (R6)
+### Requirement: Records are safe to keep (R5)
 No record holds credentials, personal data or raw transcripts.
 
 #### Scenario: Something unsafe would be recorded
@@ -96,7 +83,7 @@ No record holds credentials, personal data or raw transcripts.
 
 (plan `direct-20261205`)
 
-### Requirement: What governs is written once (R7)
+### Requirement: What governs is written once (R6)
 The requirements and policies that govern the project are written once, in the capability they belong to; what the code itself shows is not documented again.
 
 #### Scenario: A new rule for the project

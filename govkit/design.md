@@ -75,12 +75,12 @@ owner changes them. The rest changes with the kit.
 | Capability | What it guarantees |
 |---|---|
 | `owner-approvals` | Only the owner's words are authority; when the owner is stopped; how an ask is put; what is recorded as approved; waivers; when the kit applies. |
-| `wanted-items` | What a wanted item is; the fewest items; their order; where a requirement lives; follow-ups. |
-| `research` | Every recommendation rests on research, kept in one record. |
-| `review` | Everything written is checked; the three levels of plan review; proportion; the mechanical check and review of a delivery; findings. |
-| `work-contexts` | Who carries out the tasks, and how far back a correction goes. |
+| `planning` | What a wanted item is, the fewest items and their order; where a requirement lives; follow-ups; what a plan and its tasks must say; nothing committed before the owner's yes. |
+| `research` | Every recommendation rests on research, kept in one record and in proportion to the task. |
+| `review` | Everything written is checked; the three levels of plan review; proportion; the mechanical check and review of a delivery; findings and how far back a correction goes. |
+| `work-contexts` | Where each task is carried out, what a worker returns, and the change's own branch. |
 | `records` | What is committed; how a record is created, filled and checked; what may not be recorded. |
-| `completion` | A change's own branch; the owner's acceptance on what they can observe; the requirements changed as the items say. |
+| `completion` | The owner's acceptance on what they can observe; the merge; the requirements changed as the items say. |
 
 ## The parts and what each is for
 
@@ -137,7 +137,7 @@ rule. A rule exists only in two cases:
   are always loaded, and they are the fewest that these requirements need:
   only the owner's words are authority and the kit governs changes to what
   the project must do (`owner-approvals`), decisions are committed
-  (`records`), and noticed work becomes a follow-up (`wanted-items`).
+  (`records`), and noticed work becomes a follow-up (`planning`).
 
 ## What the kit does not guarantee
 
