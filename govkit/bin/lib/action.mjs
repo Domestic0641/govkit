@@ -11,7 +11,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {requirementNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
-import {findingsOf, readLedger, openLine, draftFindings, idOf} from './finding.mjs';
+import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince} from './finding.mjs';
 import {set as setFollowUp, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, levelText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
@@ -139,6 +139,8 @@ function checkAction(doc, action, t, stage, tail) {
   if (action !== 'planning' && stage === 'intent')
     throw refuse('not-open', 'stop', `${action} runs on an open change, and there is no branch ${CHANGE_PREFIX}${t.name}; plan it first: govkit start planning ${t.name}, draft its plan (govkit draft ${t.name} plan --items <id>), and open the change on the owner's yes (govkit open ${t.name} --items <id> --approved "<their words>").`, tail);
 }
+// The third review round with findings since the owner's last words stops the corrections that need no new approval.
+export const STOP_AT = 3;
 const runLine = (to, t) => `Run: govkit start ${to} ${t.name}`;
 // The routes the owner decides: those decided by a step that stops for the owner.
 const ownerRoutes = a => a.routes.filter(r => r.decided.some(d => String(a.steps.find(s => s.label === d.label)?.stop ?? '').trim())).map(r => r.name);
@@ -319,7 +321,9 @@ export function start(ctx, opts) {
   const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
   const free = action === 'planning' && stage === 'open' ? approvedMeaning(repo, t) : null;
   let hint = '';
-  if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
+  if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} review rounds with findings (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "${owned}" --owner "<their words>"\n`;
+  else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record)}`;
   let full;
@@ -452,6 +456,17 @@ function withdrawnEntry(ctx, t, started, owner, bare) {
   return raw;
 }
 
+// The plan-ledger entry that records the owner's answer at the third round: the command writes all of it (the owner's words are its authority).
+function ownerAnswerEntry(ctx, t, owner, rs, route) {
+  const {repo, kitRoot, env} = ctx, n = rs.count;
+  let raw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {action: 'planning', route, date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), plan: t.name, authority: owner,
+    summary: `the owner answered ${n} ${n === 1 ? 'round' : 'rounds'} of findings`});
+  raw = raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${rs.entries.map(e => `- entry ${e}`).join('\n')}\n`);
+  const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
+  if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the owner-answer entry: ${bad[0]}.`);
+  return raw;
+}
+
 // A session that started `action` for this target before, when it is the next action, starts it again without printing: [the start record, the line saying so], or null.
 export function autoStart(ctx, t, actions) {
   const held = heldBy(ctx).starts ?? {}, doc = load(ctx.kitRoot);
@@ -509,7 +524,10 @@ export function route(ctx, opts) {
   const reason = opts.unchanged, onWritten = action === 'planning' && stage === 'open' && name === 'plan written';
   if (reason !== undefined) {
     if (!onWritten) throw refuse('unchanged-refused', 'retry-safe', '--unchanged belongs to the route plan written.');
-    if (opts.owner !== undefined) throw refuse('unchanged-refused', 'retry-safe', 'give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.');
+    if (opts.owner !== undefined) {
+      let n = 0; try { n = roundsSince(readLedger(repo, t.name)).count; } catch { /* not counted here */ }
+      throw refuse('unchanged-refused', 'retry-safe', `give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.${n >= STOP_AT ? ' After three rounds of findings a change of wording goes as a revised Meaning, put to the owner: take plan written with --owner and no --unchanged.' : ''}`);
+    }
     if (typeof reason !== 'string' || reason.trim() === '' || /[\r\n<>]/.test(reason))
       throw refuse('bad-reason', 'retry-safe', '--unchanged needs a reason in one line, with no "<" or ">": say what in the Meaning changed and why it is not a change of meaning.');
   }
@@ -527,6 +545,15 @@ export function route(ctx, opts) {
   if (stopped && !owner && !opts.check) {
     const was = action === 'planning' && name === 'plan written' ? writtenPlan(repo, t) : null;
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was.commit)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
+  }
+  // The third round: a correction that needs no new approval (the Meaning unchanged, a wording change, a corrected delivery) needs the owner's words first.
+  let answered = null;
+  if (stage === 'open' && action === 'planning' && ((onWritten && ownerless) || name === 'delivery corrected')) {
+    let rs; try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { throw refuse('ledger-unreadable', 'stop', firstLine(e), NOTHING_WRITTEN); }
+    if (rs.count >= STOP_AT) {
+      if (!owner) throw refuse('owner-action', 'owner-action', `${name} is refused: ${rs.count} review rounds with findings (plan-review and delivery-review entries ${rs.entries.join(', ')}) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again.`, NOTHING_WRITTEN);
+      answered = rs;
+    }
   }
   // planning commits what the owner wants (purposes, items, their approval) only on intent approved and plan written.
   const intentRoute = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name);
@@ -623,6 +650,7 @@ export function route(ctx, opts) {
   // was committed on (nothing approved yet) is removed with it; one that holds commits is kept.
   const withdrawing = action === 'planning' && stage === 'open' && name === 'withdrawn', bare = withdrawing && ownCommits(repo) === 0;
   if (withdrawing) { const raw = withdrawnEntry(ctx, t, started, owner, bare); entries.push({d: {id: 'governance-ledger', entry: 'withdrawn', file: '(written by the command)', text: raw}, raw, body: ''}); }
+  if (answered && !opts.check) { const raw = ownerAnswerEntry(ctx, t, owner, answered, name); entries.push({d: {id: 'plan-ledger', entry: 'owner-answer', file: '(written by the command)', text: raw}, raw, body: parseLedger(raw).entries[0].body}); }
   // An independent review (hand-over.md, "Independent review").
   if (['plan-review', 'delivery-review'].includes(action)) {
     const by = checkIndependent(repo, t, action, dir, started, name, owner);

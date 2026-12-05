@@ -158,14 +158,27 @@ The planning session settles what each review finding touches, and each correcti
 (plan `observed-proofs-and-cheap-corrections`)
 
 ### Requirement: After two rounds of findings the owner is asked (R8)
-A plan or a delivery is not sent back for correction a third time without the owner.
+A plan or a delivery is not sent back for correction a third time without the owner, and the kit refuses it whether or not the agent remembers the rule.
 
 #### Scenario: A third round
-- WHEN a plan, or a delivery, has been sent back with findings twice since the owner last answered on the change, and findings remain
-- THEN the planning session stops, shows the owner what keeps failing and why, and asks how to go on
+- WHEN the change has been sent back with findings by two reviews since the owner last answered on it, and a third review finds findings again
+- THEN the kit refuses to send the work back for correction until the owner answers
+- THEN the planning session shows the owner what keeps failing and why, and asks how to go on
+
+#### Scenario: Plan and delivery count together
+- WHEN one review of the plan and one review of the delivery have sent the change back since the owner last answered, and the next review has findings
+- THEN that is the third round, and the owner is asked
+
+#### Scenario: Only reviews count
+- WHEN a worker returns a finding during the work, or an action is blocked
+- THEN that is not a round of findings
 
 #### Scenario: The owner answers
-- WHEN the owner answers on the change
-- THEN the count starts again
+- WHEN the owner answers on the change, and the answer is recorded with the change
+- THEN the count starts again from that answer
 
-(plan `direct-20261205`)
+#### Scenario: No separate counter
+- WHEN the kit needs the count
+- THEN it reads it from the change's record of its reviews and of the owner's answers, and keeps no count of its own
+
+(plan `correction-rounds-stop`)

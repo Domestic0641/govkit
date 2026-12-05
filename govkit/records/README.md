@@ -20,7 +20,7 @@ Two kinds of record, kept apart.
 | `research` | ledger, one for the project | the records branch | question, report, note | `research.md` |
 | `follow-ups` | one file per follow-up | the records branch | follow-up | `follow-ups.md` |
 | `plan` | artifact | the change's branch | meaning, tasks | `plan.md` |
-| `plan-ledger` | ledger, one per plan | the change's branch | approval, plan-review, evidence, delivery-review, completion | `plan-ledger.md` |
+| `plan-ledger` | ledger, one per plan | the change's branch | approval, plan-review, evidence, delivery-review, owner-answer, completion | `plan-ledger.md` |
 
 Where each thing lives:
 

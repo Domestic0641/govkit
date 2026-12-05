@@ -185,6 +185,18 @@ what to fix, and nothing is committed.
    relied on (and the level of the review, which is changed with `govkit level`), and the refusal says so. `accepted --check` prints every
    `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
+   Both exceptions, and `delivery corrected`, hold only below three review
+   rounds with findings since the owner last answered (rules/findings.md,
+   "Two rounds, then the owner"). The count is read from the plan's ledger
+   alone: plan-review and delivery-review entries with route `findings`
+   after the last entry whose `authority` holds the owner's words. At three
+   these routes are refused (`owner-action`) unless `--owner "<their words>"`
+   is given; the route then appends an `owner-answer` entry with those words,
+   and the count starts again. `start planning` prints the count and, at
+   three, names `--owner` instead of the route without it. `--unchanged`
+   stays refused with `--owner`: at three a wording change goes to the owner
+   as a revised Meaning.
+
    `delivery corrected`, a planning route to execute, is taken after a
    delivery review's findings that need only the delivery corrected. It needs
    no owner words and is refused (`plan-moved`) when the plan changed, or was
@@ -354,5 +366,5 @@ session layer).
 | The plan has not moved since its review; the delivery has not moved since its review | 7e and 7g |
 
 **Not carried:** everything tied to ideas, sequences, research units,
-OpenSpec, task ticks, the disposer and its rounds (the round limit is in the
-findings rule; counting rounds by command is not built).
+OpenSpec, task ticks, the disposer and its rounds (the round limit is now
+counted by the route command from the plan's ledger, as above).

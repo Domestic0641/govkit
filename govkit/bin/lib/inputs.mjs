@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
+import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
 import {parsePlan, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
@@ -323,6 +324,14 @@ function findingsBlock(repo, t, L) {
   L.push(...(found.length ? found : ['none']), '');
 }
 
+// One line under the open findings: the review rounds with findings since the owner's last answer (the stop is in `route`).
+function roundsLine(repo, t, L) {
+  let rs;
+  try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { L.pop(); L.push(`Rounds since the owner's last answer: cannot be counted (${e.message}).`, ''); return; }
+  L.pop();
+  L.push(`Rounds since the owner's last answer: ${rs.count}${rs.count ? ` (entries ${rs.entries.join(', ')})` : ''}.${rs.count >= 3 ? " The corrections need the owner's answer first: show them what keeps failing and why, then pass their words with --owner." : ''}`, '');
+}
+
 // The plan is read from its file in the worktree: the inputs give its path, and the part an action starts from (planning: the path only).
 // The two reviews judge the whole plan, so they are given it whole.
 const PLAN_PART = {completion: 'Meaning', execute: 'Tasks'}, PLAN_WHOLE = ['plan-review', 'delivery-review'];
@@ -404,6 +413,7 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
       planBlock(repo, t.name, o.plan ? o.plan.text : planText(repo, t.name), action, L, o.plan?.path);
       itemsOfPlanBlock(repo, t.name, ids, L);
       findingsBlock(repo, t, L);
+      if (o.stage === 'open') roundsLine(repo, t, L);
     }
     return L.join('\n');
   }

@@ -24,7 +24,7 @@ test('the kit loads whole and passes the schema checks', () => {
   assert.equal(planning.routes.find(r => r.name === 'intent approved').kind, 'end');
   assert.ok(doc.rules.find(r => r.id === 'findings').fields.Statement.includes('Two rounds, then the owner'));
   assert.equal(doc.rules.find(r => r.id === 'always').fields.Applies, 'always');
-  assert.deepEqual(doc.information.find(r => r.id === 'plan-ledger').entries.map(e => e.name), ['approval', 'plan-review', 'evidence', 'delivery-review', 'completion']);
+  assert.deepEqual(doc.information.find(r => r.id === 'plan-ledger').entries.map(e => e.name), ['approval', 'plan-review', 'evidence', 'delivery-review', 'owner-answer', 'completion']);
   assert.deepEqual(check(doc), []);
 });
 
