@@ -28,5 +28,5 @@ How to tell 'effectively new' by command (for example, the share of the Meaning 
 - summary: A re-review is bounded to what changed: one full fresh review of a plan and of a delivery, and a second full fresh review only when the plan is effectively new.
 - for: work-contexts
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: taken
+- note: taken: corrections-cost-their-worth (the owner said: Yes)

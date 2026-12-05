@@ -28,5 +28,5 @@ none
 - summary: Delivery-review findings that need only a small correction must go through planning, a new owner approval of plan written, and another plan review before execute can fix them.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: taken
+- note: taken: corrections-cost-their-worth (the owner said: Yes)

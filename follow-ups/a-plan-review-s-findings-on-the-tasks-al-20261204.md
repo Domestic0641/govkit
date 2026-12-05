@@ -28,5 +28,5 @@ none
 - summary: A plan review's findings on the tasks alone cannot go back to review without a new owner approval: the only route is plan written, an owner route that requires a plan-ledger approval entry.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: taken
+- note: taken: corrections-cost-their-worth (the owner said: Yes)
