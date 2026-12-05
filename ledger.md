@@ -232,3 +232,138 @@ text-recorded-as-approved-was-not-the-te-20261204. Taken up by
 `fresh-workers-do-the-work`: the-execute-card-and-the-plan-s-where-li-20261204,
 reviews-made-by-the-plan-s-author-in-its-20261204. Left, as not asked for:
 the other 13 open follow-ups.
+
+---
+
+entry: 4
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: Appprve (to both decisions as shown: the constitution wording for clauses 11, 12 and 13, and the four items, approve and plan now); confirmed: Yes
+base: e858f17f6
+summary: Four items in owner-approvals and work-contexts, to be delivered together: the shown summary is checked, corrections cost what they are worth, the delivery review observes each proof, and two card rules (one-word asks; tasks written from the code); with clauses 11, 12 and 13 of the constitution reworded so re-reviews are made in the planner's context.
+concerns: owner-approvals, work-contexts, constitution; items shown-summary-checked, corrections-cost-their-worth, proofs-observed-by-review, asks-and-task-writing
+
+## Approved
+- Item `shown-summary-checked` (new): changes owner-approvals R6.
+- Item `corrections-cost-their-worth` (new): changes work-contexts R1; adds "A correction goes only as far back as it must" to work-contexts.
+- Item `proofs-observed-by-review` (new): adds "The delivery review observes each proof" to work-contexts.
+- Item `asks-and-task-writing` (new): adds "Every ask can be answered with one word" to owner-approvals and "Tasks are written from the code they change" to work-contexts.
+- Constitution, clauses 11 and 12: their last sentence "It is made by a fresh worker, unless the change is a small, bounded, low-risk edit." becomes "Its first review is made by a fresh worker, unless the change is a small, bounded, low-risk edit; a re-review of corrections is made in the planner's context." Clause 13: "reviews by a fresh worker" becomes "first reviews by a fresh worker".
+No purpose is new or changed.
+
+## Shown to the owner
+**Four items, one change.** All in the existing capabilities owner-approvals and work-contexts.
+
+**1. The summary you approve is the one checked**
+- I write the whole approval, this summary included, before asking you.
+- The check prints the summary as the text I must show you.
+- If I change a word afterwards, the kit refuses to record your yes.
+- After you answer, only your words are added, with the time the check ran.
+
+**2. Corrections cost what they are worth**
+- First reviews: a fresh worker, except for the smallest changes (as now).
+- The planner decides what each finding touches and writes why.
+- A planning record correction that leaves the meaning alone (an implementation or wording detail): the planner makes it, no stop for you.
+- A small delivery defect: the planner fixes it; a bigger one goes to a worker. No plan review, no stop.
+- Re-reviews: in the planner's own context, on the earlier findings and what changed.
+- A fresh review again only if more than half the approved meaning is replaced.
+- Anything that changes the meaning still comes to you.
+
+**3. The delivery review observes each proof**
+- The first delivery review runs each task's proof once and records the command, exit code and last lines.
+- A failing proof is a finding.
+- Guardrail: each proof is one named test or one short check. The plan review rejects a whole suite or long job, and any run is stopped at two minutes.
+- The kit itself runs nothing new.
+
+**4. Two card rules**
+- Every ask: the options, one recommended, and "Say yes to …". One decision per yes; at completion one yes accepts, merges and keeps the offered follow-ups.
+- The planner reads the code a task changes before writing it. That step is printed where tasks are written.
+
+**Left out** (their follow-ups stay open)
+- A guard on the acceptance at completion
+- Resuming the earlier reviewer; the kit running proofs itself
+- A separate re-send record (none is needed now)
+- Counting review rounds by command
+- Filing your proposals without offering them back
+- Faster tests
+
+**Decision 1: the constitution.** Clauses 11 and 12 say every review is by a fresh worker. Proposed:
+- 11 and 12: "Its first review is made by a fresh worker, unless the change is a small, bounded, low-risk edit; a re-review of corrections is made in the planner's context."
+- 13: "first reviews by a fresh worker".
+
+Options: accept (recommended) / reword / keep fresh re-reviews. Say yes to make this wording a task of this change.
+
+**Decision 2: the items.** Options: approve and plan now (recommended) / approve and stop / revise / withdraw. Say yes to record the four items and go on to the plan's meaning, which I will bring back with a budget.
+
+## How it was worked out
+The request, in the owner's words: "(1) The summary the owner is shown is what the guard protects: the check fingerprints the 'Shown to the owner' summary and prints it as the text to put to the owner, before the owner is asked; the route compares it; only the owner's words are written afterwards; the record says when the check ran. (2) Corrections cost what they are worth: a small correction after a delivery review goes to the executor and is checked without a new full plan review; a re-review continues the earlier reviewer where the host allows it; a re-send of corrected tasks is recorded as a re-send, never as an approval of the meaning. (3) The command runs each handed task's proof and writes the command, its exit code and its last lines into the evidence, so a proof is observed and not typed; a delivery review is told the proofs were run and does not run them again. (4) Two card rules: every ask to the owner lays out the options, recommends one, and says what a one-word yes will do, one decision per yes, and at completion the yes covers the merge and all offered follow-ups; and the planner reads the code its tasks change before it writes them, with the step that says so printed where the tasks are written."
+A first proposal followed the request as written. The owner then directed a simpler form, in their words: "Small delivery corrections should be done in context by planner ... the planner should be able to do a quick plan review or deliver review in context to resolve simple findings"; "initial review (plan and delivery) should be isolated; plan corrections that don't change protected meaning should be done by planner directly w no stop; simple implementation corrections can be done in context by planner; same rule as execution generally; re-review should be in context unless the finding results in a substantial change to protected meaning (effectively new)"; "Should change review be responsible to gathering and verifying evidence that tasks were successfully delivered?"; "Principle of proportionality must apply"; "First reviews not isolated for the smallest changes either"; "which agent determines whether it changes the plan or just implementation defect? Takes judgment". The planner proposed the simpler form (re-reviews in context; the delivery review runs each proof; resume, the re-send record and command-run proofs dropped; the planning session settles each finding's scope) and the owner answered "Yes". The owner then added: "plan correction in general to any of the planning records may not require approval if it doesn't impact the protected meaning. Ie it is a implementation detail or a wording detail" and "there needs to be guardrail so the commands are small and fast. Can't spend hours running long commands/ tests." Both were folded into items corrections-cost-their-worth and proofs-observed-by-review; the two-minute limit is the planner's proposal. The owner's point that text shown to them should be brief paragraphs or bullets was filed as follow-up text-shown-to-the-owner-is-structured-in-20261205 and applied to this summary. No Fable design worker was used: the owner's points settle the design and the first plan review checks it.
+
+## Research relied on
+- #6 (answering #5): the approval's summary is fingerprinted nowhere (shown-summary-checked); a delivery correction cannot reach execute without a change to the delivery-review card, to how the next action is read after findings, and to the check that the plan was not written after its review (corrections-cost-their-worth); write-tasks is printed after approve-and-plan-now and in the open-stage card, and the check of an early Meaning ends in a refusal message where it could be printed (asks-and-task-writing). Its findings on Paseo resume and on reading a command from the Proof line are no longer relied on: the simpler form drops both.
+- #4 is partly out of date (the check now stores fingerprints); nothing here rests on it.
+
+## Capabilities and overlaps
+- owner-approvals holds what is asked of the owner and recorded as approved: the checked summary and the one-word ask.
+- work-contexts holds who does the work and how it is checked: corrections and re-reviews, the delivery review's proof runs, and reading the code before writing tasks.
+- The constitution's review clauses (11, 12, 13) say every review is by a fresh worker; item corrections-cost-their-worth needs re-reviews in the planner's context, so the wording change is put to the owner as its own decision.
+- Overlap with the kit since 2026-12-05 (bounded re-review packets, the free re-send of tasks, packet length): taken in as existing behaviour; not planned again.
+- Overlap with the follow-up "a change to the constitution that the request did not name": this change follows it, putting the constitution change as its own line.
+- No open plan.
+
+## Why these items
+- shown-summary-checked: without it the guard protects text the owner is not shown (finding 1).
+- corrections-cost-their-worth: without it a two-line fix costs a plan review, owner stops and a full fresh re-review (finding 7).
+- proofs-observed-by-review: without it evidence can record a check that never ran (finding 2), and reviewers re-run the suite without recording it as the proof (finding 9).
+- asks-and-task-writing: without it asks carry two decisions under one yes (findings 3, 12) and tasks reach review unread (finding 7).
+No two can be one: each changes a different guarantee and can be accepted on its own; the owner chose to deliver them together.
+
+## What comes next
+No item depends on another. The owner asked for the four as one change. Recommended: approve and plan now, opening one change for all four items, because they share the files they change (action.mjs, the planning, execute and delivery-review cards) and the owner wants them together.
+
+## Follow-ups read
+- the-summary-the-owner-is-shown-is-finger-20261205: taken up (shown-summary-checked)
+- the-intent-approval-entry-s-what-comes-n-20261204: taken up (shown-summary-checked)
+- the-last-line-govkit-open-prints-names-t-20261205: taken up (shown-summary-checked)
+- delivery-review-findings-that-need-only-20261205: taken up (corrections-cost-their-worth)
+- a-re-review-is-bounded-to-what-changed-o-20261205: taken up (corrections-cost-their-worth)
+- a-re-review-resumes-the-first-reviewer-s-20261205: taken up (corrections-cost-their-worth: re-reviews are made in the planner's context instead)
+- a-plan-review-s-findings-on-the-tasks-al-20261204: taken up (corrections-cost-their-worth)
+- a-re-send-of-corrected-tasks-is-recorded-20261205: taken up (corrections-cost-their-worth: a re-send already records no approval); its budget-stop part is left
+- the-command-runs-each-handed-task-s-proo-20261205: taken up (proofs-observed-by-review: the delivery review runs each proof, not the command)
+- every-ask-to-the-owner-lays-out-the-opti-20261205: taken up (asks-and-task-writing)
+- before-a-plan-goes-to-its-review-the-pla-20261205: taken up (asks-and-task-writing)
+- when-an-item-is-approved-the-route-marks-20261205: left
+- the-execute-card-and-the-testing-standar-20261205: left
+- tasks-that-write-cards-rules-the-constit-20261205: left
+- once-work-starts-on-a-change-the-plannin-20261205: left
+- hand-and-route-need-no-start-taken-only-20261205: left
+- govkit-status-prints-cost-by-session-wit-20261205: left
+- govkit-plan-md-decisions-list-line-175-s-20261205: left
+- command-ergonomics-met-in-the-second-tri-20261205: left
+- a-worker-s-packet-is-read-once-split-or-20261205: left
+- a-review-entry-is-short-it-leads-with-it-20261205: left
+- a-change-to-the-constitution-that-the-re-20261205: left
+- two-things-the-old-kit-showed-the-owner-20261204: left
+- the-readme-docs-github-workflow-and-agen-20261204: left
+- the-project-has-overall-objectives-that-20261204: left
+- the-meaning-stage-steps-print-only-after-20261204: left
+- the-kit-s-cost-line-reports-under-half-t-20261204: left
+- the-kit-reports-for-each-change-its-true-20261204: left
+- small-unclear-points-met-in-planning-s-m-20261204: left
+- small-unclear-points-met-in-planning-s-i-20261204: left
+- small-robustness-defects-found-by-readin-20261204: left
+- one-change-made-two-paseo-workspaces-of-20261204: left
+- hand-over-and-cost-recording-work-only-u-20261204: left
+- govkit-hand-wait-printed-cost-0-for-a-re-20261204: left
+- govkit-docs-hand-over-md-still-says-the-20261204: left
+- execution-is-slow-because-the-tests-a-ta-20261204: left
+- completion-lists-what-is-left-behind-20261204: left
+- a-research-worker-s-report-took-answers-20261204: left
+- a-long-wait-for-the-owner-s-acceptance-e-20261204: left
+- a-later-item-on-model-selection-and-cont-20261204: left
+- a-handed-worker-commits-nothing-and-a-ro-20261204: left
