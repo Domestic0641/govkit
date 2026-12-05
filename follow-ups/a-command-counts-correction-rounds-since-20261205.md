@@ -28,5 +28,5 @@ Whether the ledger alone gives the count in every case, such as a re-check in th
 - summary: A command counts correction rounds since the owner's last answer and stops the third
 - for: review
 - seen-in: direct work
-- status: open
-- note:
+- status: taken
+- note: taken: third-round-stopped-by-command (the owner said: 3yes)
