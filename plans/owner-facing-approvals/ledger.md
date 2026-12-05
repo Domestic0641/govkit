@@ -800,3 +800,92 @@ The meaning: nothing. The tasks: task 7 (c) reworded.
 
 ## Follow-ups read
 As in entry 1.
+
+---
+
+entry: 17
+kind: plan-review
+record: plan-ledger
+plan: owner-facing-approvals
+action: plan-review
+route: passed
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 4a5e2324d
+summary: Fifth review, of task 7 with its part (c) reworded: the meaning is unchanged and sound, the one change since the last review is the execute-card sentence, which is now true of the kit and keeps to the meaning word for word; the four corrections can each be followed from the repository; no finding, three points for the delivery review to check.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+- Purposes: `owner-approvals` Success, "The owner is stopped only where a decision is needed … and never finds recorded as approved something they did not see"; `work-contexts` Success, "tasks and reviews are made by fresh workers".
+- Wanted items: `owner-side-of-planning`, "The meaning is measured by what the owner will observe", scenario 2 ("it is corrected as implementation and is not put to the owner as a change of meaning"), and "Planning stops only where a decision is needed", scenario 3 ("for a project with none or with some"); `approved-is-shown`, "unchanged since the last check run before the owner was asked".
+- Research: report #4, point (c) (the `scope` sentence on the whole division) and point (h) (owner routes; `--check` stored nothing at the report's base).
+- Meaning: the decision "Measured by" ("the execute card says a changed test or detail is an implementation correction, not a change of meaning") and its second Measured by line ("you are not stopped for it; the change appears in the evidence"). `git diff 515fd0f9c HEAD` on the plan has its first difference in the Tests section: the Meaning part is the text of the first `plan written`.
+- Tasks: task 7. `git diff 8f51c59e2 HEAD` on the plan shows one changed line, the Do line of task 7, and in it only part (c). Tasks 1 to 6 are delivered (ledger entries 7 to 12) and were not reviewed again.
+- Ledger: entry 13 (the delivery review's four findings), entry 15 (the fourth review's one finding and the wording it offered) and entry 16 (the owner's "X" for that wording).
+- Repository, at 4a5e2324d: `govkit/cards/execute.md` and `govkit/cards/worker.md` whole; `govkit/cards/planning.md` 20-135; `govkit/cards/delivery-review.md` 28-45; `govkit/bin/lib/action.mjs` 425-500 and the lines that set `pending`; `tests/govkit/check-route.test.mjs` 95-150; `govkit/docs/action-command.md` 105-122; `govkit/standards/testing.md`, "The plan's tests and the executor's"; `govkit/records/plan-ledger.md` 128-140. `node govkit/bin/check-cards.mjs` was run once (no problems). No test was run.
+
+## Research sufficient
+The meaning is unchanged and rests on report #4, whose outcome is `answered`. The packet flags no report as older than its sources, and `main` still stands at the report's base (b80a089d0). Each decision's support is as the earlier reviews recorded it; nothing in this round bears on it.
+
+Task 7 rests on the delivery review (entry 13) and, for part (c), on the fourth plan review (entry 15), not on a report. Each statement it makes about the repository was checked again at this commit and is true:
+- (a) the sentence is in step `scope`, `govkit/cards/planning.md:47-48`, once.
+- (b) the ending "write Tests, Documentation and the tasks, then check again" is at `govkit/bin/lib/action.mjs:461`, once; the test that asserts the message is "an owner route records unchanged drafts; tasks and withdraw are not compared" (`tests/govkit/check-route.test.mjs:133`).
+- (c) the sentence to replace is at `govkit/cards/execute.md:19-20`, once.
+- (d) the comment is at `action.mjs:441`; the text it cites is the continuation of item 5 in `govkit/docs/action-command.md:112-119`, and item 6 is the action's own checks.
+
+The question the fourth review found unasked (can a correction of the tasks go through planning without the owner?) is no longer in play: the new wording keeps the correction in `execute`, whose two routes, `delivered` and `findings`, are not owner routes. No other question is missing.
+
+## Research covers
+Checked by reading the files above and by one search of `govkit/`, `tests/`, `docs/`, `AGENTS.md` and `README.md` for the texts task 7 changes ("whole division", "then check again", "tasks not yet written", "item 6") and of the cards, rules, standards, records and docs for what bears on (c) ("plan correction", "planned test", "proof itself", "never changed to pass"). Each text to change occurs only where the task says, besides `govkit/docs/front-half-proposal.md:149`, a proposal's history, rightly left. What bears on (c) and is not changed: the testing standard's "changed afterwards only by a plan correction", the execute card's note "the proof itself is never changed to pass", and the delivery review's "Each planned test exists, was committed as planned". They are weighed under "Tasks faithful". No surface is missed.
+
+## Meaning sound
+Unchanged since the owner approved it (entry 1) and sound, as the third review found; it delivers the three items and serves both purposes. It is still the least that is sufficient: nothing could go, nothing is missing. Each scenario can be accepted against, most of those of `owner-side-of-planning` only at the first change planned after the merge.
+
+The Budget line still reads $5 with a stop at $7.50. The owner's words set the stop at $14 (entry 14), the $16 was not confirmed (entry 16), and `govkit status` reports about $12.19 so far. The planner holds that; the meaning is not changed for it.
+
+## Tasks faithful
+Tasks 1 to 6: delivered, unchanged in the plan, as reviewed in entry 6.
+
+Task 7 realizes the three decisions it names and no other line; no part of it realizes nothing.
+- (a) → decision "Capabilities", and scenario 3 of "Planning stops only where a decision is needed". The step reads whole without the sentence ("… and why. Talk it through until the owner agrees."). Right.
+- (b) → decision "Approved means shown". The new ending is true of the code: the real route recomputes the fingerprints, leaves the approval entry and the tasks out, and the test at lines 128-137 already takes `plan written` after the tasks are written with no second check. The task's parenthesis "the route compares only the Meaning" is narrow (item, purpose and research drafts the check saw are compared too); it is an aside to the executor, not text to be written, and changes nothing done.
+- (c) → decision "Measured by". The new sentence is the one the fourth review offered and the owner chose (entry 16), copied without a difference. It now holds on each count the earlier wording failed:
+  - True of the command: the correction is decided in `execute` and recorded in the evidence; neither route of `execute` asks for the owner, and `assess-returns` already says "Correct inside the task".
+  - True to the meaning: the item's scenario says "corrected as implementation and is not put to the owner as a change of meaning", the decision says "an implementation correction, not a change of meaning", and the Measured by line says "you are not stopped for it; the change appears in the evidence". The sentence says each of these.
+  - Consistent with what stands beside it. The worker card has a worker "Correct only what is inside the unit" and return a unit it cannot complete, which is "it returns it". The testing standard's "changed afterwards only by a plan correction" is carried over from the old kit, and its header says to read the minimal kit's actions where it names an old one; read as the planning session's decided and recorded correction, it is kept in its purpose (the promise does not bend to the code, because the one who wrote the code does not change the test and the delivery review judges the change). The note "the proof itself is never changed to pass" still stands: a proof corrected for a stated reason, on record and judged, is not a proof changed to pass.
+- (d) → decision "Approved means shown" (the comment that points to its documentation). Right.
+
+The proof (`--test-name-pattern="owner route"`, which runs the test of line 128 with its changed assertion; `check-cards`; the diff) would show (a), (b) and (d), and that (c) was applied as worded. A cheap executor can follow each part from the repository alone: every text to replace is quoted and found once. The sentences of (a) and (c) are each wrapped over two lines in their card, which a worker will manage.
+
+The Where line, "a worker: four small edits in three files, handed under the default", is right.
+
+For the delivery review to check, none of them a fault in the plan:
+1. The sentence of (c) is in the execute card, which a tasks worker is not given. That is the right place for it (it tells the planning session what to do with a return), and the worker is held by its own card and the testing standard; the delivery review should see that the applied sentence reads as an instruction to the planning session and that the step still reads whole.
+2. After (b), the check's message must still begin "meaning checked; tasks not yet written:", which the plan (task 3) and the test both rely on; only the ending changes.
+3. The diff of task 7 should hold exactly: one deleted sentence in `planning.md`, one sentence replaced in `execute.md`, one message ending and one comment in `action.mjs`, one assertion in `check-route.test.mjs`.
+
+## Requirement changes right
+Every requirement in the three items is an `add`; there is no `change` and no `remove`. Both capabilities have no requirements yet on the default branch. The one other wanted item (`wanted-items-compatible`, ready) touches only `wanted-items`, and `govkit status` shows no other open plan. Nothing else relies on these requirements.
+
+## Tests reviewed
+- The planned tests of tasks 3 to 6: delivered and unchanged in the plan, as reviewed in entry 6.
+- Task 7 (b) makes the existing test "an owner route records unchanged drafts; tasks and withdraw are not compared" assert the message's new ending. The behaviour protected is named (the agent is told to ask the owner at the one moment the order of steps decides whether "approved is shown" holds), the risk is credible (the delivery review found the old ending led the other way), and one more pattern in an in-process test that already exists is the lowest cost. The message is text an agent acts on, not prose judged for quality, so an exact-text assertion on its ending is within the standard. The Tests section does not list the changed assertion; the task names it, which is enough for a one-line change.
+- No test for (a), (c) and (d): sound. They are card prose and a comment; the standard says prose presence is no proof, and the delivery review reads them.
+- Nothing is missing.
+
+## Documentation reviewed
+- The Documentation section is unchanged since entry 6 and its texts are applied (entries 7 to 12). No edit needed.
+- Task 7 adds no document; it words two kit texts in the task itself:
+  - (a) a deletion. No edit needed.
+  - (b) "ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner": for the agent that reads the refusal, and true of the code. No edit needed.
+  - (c) "A worker never changes a planned test or proof itself: it returns it. The planning session decides the correction and records what changed and why in the evidence, where the delivery review judges it; any other detail that has to change is recorded in the evidence too. Neither is a change of meaning, and neither is put to the owner.": policy the code cannot show, written for the planning session that runs `execute`, and true (see "Tasks faithful"). No edit needed.
+  - (d) a pointer in a comment, true once changed. No edit needed.
+- `govkit/docs/action-command.md` does not quote the check's message and needs no edit for (b). Nothing a reader will need is missing.
+
+## Independence right
+"yes: both" is right. The owner asked for both reviews to be handed to a worker, and the change rewrites the kit's own rules of approval: a mistake would be recorded approvals the owner did not give, and most of the change is card wording that only judgment can check. The last two rounds bear it out: each fault found lay in a sentence about when the owner is stopped.
+
+## Findings
+none
