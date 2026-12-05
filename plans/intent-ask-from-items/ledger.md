@@ -191,3 +191,36 @@ no
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: intent-ask-from-items
+action: delivery-review
+route: passed
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: bca7eae34
+summary: Passed with two notes: every proof passed when run here, and the combined ask reads as the owner asked.
+reviewer: same context · claude-opus-5-5
+
+## Proofs run
+- Task 1: `timeout 120 node --test tests/govkit/plan.test.mjs`: exit 0 in 0 s; "# cancelled 0 / # skipped 0 / # todo 0".
+- Task 2: `timeout 120 node --test tests/govkit/check-route.test.mjs`: exit 0 in 20 s; "# cancelled 0 / # skipped 0 / # todo 0".
+- Task 3: `timeout 120 node govkit/bin/check-cards.mjs`: exit 0; "6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems". `node govkit/bin/render.mjs planning` shows `write-intent` saying the command writes "Shown to the owner" and the agent writes nothing there.
+- Task 4: `timeout 120 node --test tests/govkit/check-route.test.mjs tests/govkit/plan.test.mjs tests/govkit/open.test.mjs`: exit 0 in 27 s; "# cancelled 0 / # skipped 0 / # todo 0".
+- Observed: `askShown` run on this change's own item and plan prints the item block, "How it will be built", the table, "How it is reviewed" and one "If you say yes" last, with no file labels and no "Executive summary" heading.
+
+## Findings
+- [note] `govkit/cards/planning.md` step `write-intent`: one line runs past the card's wrap width; cosmetic.
+- [note] The combined ask keeps the plan's "What changes where" heading above its table; the owner's objection named "Executive summary", and the approved Meaning describes "the table of what changes where", so this is kept.
+
+## Sound
+- Tasks delivered: each matches its task; the intent fill is in the route's entry building, so --check and the real route record the same text.
+- Nothing unplanned: the ten changed files are each named by a task, with the plan and its ledger.
+- Fingerprints unchanged: the plan approval's fingerprint uses planShown's new output, and the intent text is built only from fingerprinted drafts and existing capability names.
+- Tests and documents: the planned tests were changed and run; the two templates and the command's document say who writes the summary, and are true of the code.
+- Scenarios shown: intent blocks, a new capability once (plan.test.mjs), the meaning's ask, the combined ask, no record names, a hand-written summary replaced (check-route.test.mjs), and the full text recorded beside the summary.
