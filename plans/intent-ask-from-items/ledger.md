@@ -44,3 +44,34 @@ Independent review: no: two functions that compose text (the intent's new, the p
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: intent-ask-from-items
+action: plan-review
+route: passed
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: 4f48d5853
+summary: Passed with two notes for the executor: the combined ask is wider than report 8 looked at, and proofs that run whole test files should name the changed tests.
+reviewer: same context · claude-opus-5-5
+meaning-unchanged: yes
+
+## Read
+Commit 4f48d5853: the owner-approvals purpose and requirements, the item `intent-ask-composed`, research #7 and #8, the Meaning and Tasks; the code the tasks name (`govkit/bin/lib/action.mjs` putToOwner, shownBlock, fillApproval, fingerprints; `govkit/bin/lib/plan.mjs` planShown, parseItem) and the tests they change.
+
+## Findings
+- [note] Report #8 covers the intent fill and the fingerprints; the combined ask (task 2.2) and the reshaped planShown were read here for this review, not in the report: the executor keeps the fingerprint of a plan approval on planShown's new output, so a changed plan still refuses after its check.
+- [note] Task 4's proof runs three whole test files; the executor and the delivery review run them once, and name the changed tests in the entry so the review can run those alone if the files are slow.
+
+## Sound
+- Meaning: one item, every scenario of the changed requirement has a row and a task; nothing beyond the owner's widened request.
+- Research: enough for a text-composition change; every input of the composed text is already a fingerprinted draft.
+- Tasks: each step names one file and an outcome; Read lines name the code and tests they reverse (the hand-written "Shown" expectations in `tests/govkit/check-route.test.mjs`).
+- Tests: existing in-process route and unit tests changed in their expected text; no new harness.
+- Documentation: three policy texts, each with its file, reader and point.
+- Independence: "no" is right: composition of printed text inside one route, guarded by unchanged fingerprints and by the route tests.
