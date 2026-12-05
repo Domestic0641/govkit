@@ -694,3 +694,79 @@ The meaning: nothing. The tasks: task 7 added.
 
 ## Follow-ups read
 As in entry 1.
+
+---
+
+entry: 15
+kind: plan-review
+record: plan-ledger
+plan: owner-facing-approvals
+action: plan-review
+route: findings
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: b4f334100
+summary: Fourth review, of task 7 added after the delivery review: the meaning is unchanged and sound and three of the four corrections are right, but the new execute-card sentence says a planned test is corrected through planning "without a stop for the owner", which the command does not allow and which departs from the meaning; one finding, on the tasks. The plan has already been sent back twice by its review.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+- Purposes: `owner-approvals` Success, "The owner is stopped only where a decision is needed … and never finds recorded as approved something they did not see".
+- Wanted items: `owner-side-of-planning`, the requirement "The meaning is measured by what the owner will observe", scenario 2 ("it is corrected as implementation and is not put to the owner as a change of meaning"), and "Planning stops only where a decision is needed", scenario 3 ("for a project with none or with some"); `approved-is-shown`, "unchanged since the last check run before the owner was asked".
+- Research: report #4, point (h) (`ownerRoutes`: `plan written` is refused `needs-owner` without the owner's words) and point (c) (the `scope` sentence on the whole division).
+- Meaning: the decision "Measured by" ("the execute card says a changed test or detail is an implementation correction, not a change of meaning") and its Measured by line ("when a test has to change during the work, you are not stopped for it; the change appears in the evidence"). The Meaning part at b4f334100 is the same text as at 515fd0f9c, the first `plan written` (compared by diff: no difference).
+- Tasks: task 7, the only change to the plan since the review that passed (entry 6, at 7ebf8a2e9; `git diff 5b81395b5 HEAD` on the plan shows seven added lines and nothing else). Tasks 1 to 6 are delivered (entries 7 to 12) and were not reviewed again.
+- Ledger: entry 13 (the delivery review's four findings, each marked corrected by task 7) and entries 3, 5 and 14 (each re-send of corrected tasks, with the owner's words).
+- Repository, read at b4f334100: `govkit/cards/planning.md` and `govkit/cards/execute.md` whole; `govkit/bin/lib/action.mjs` 20-34, 80-96, 355-475, 570-600; `govkit/docs/action-command.md` 99-121; `tests/govkit/check-route.test.mjs` 98-150; `govkit/rules/findings.md`; `govkit/standards/testing.md`, "The plan's tests and the executor's"; the follow-ups on the records branch. `node govkit/bin/check-cards.mjs` was run once (no problems). No test was run.
+
+## Research sufficient
+The meaning is unchanged and rests on report #4, outcome `answered`; the packet flags no report as older than its sources, and `main` still stands at the report's base (b80a089d0). What entry 6 said of each decision's support still holds.
+
+Task 7 rests on the delivery review (entry 13), not on a report. Each of its four statements about the repository was checked and is true: the `scope` sentence is at `govkit/cards/planning.md:47-48`; the message's ending is at `govkit/bin/lib/action.mjs:461` and the test that asserts its first words at `tests/govkit/check-route.test.mjs:133`; the execute card's sentence is at `govkit/cards/execute.md:19-20`; the comment is at `action.mjs:441`, and the text it cites is item 5 of "What `route` checks" (`action-command.md:112-121`).
+
+One question was not asked before task 7 (c) was written: can a correction of the plan's tasks go through planning without the owner? It cannot; see the finding.
+
+## Research covers
+Checked by reading the files above and by one search of `govkit/`, `tests/`, `docs/`, `AGENTS.md` and `README.md` for the four texts task 7 changes ("whole division", "then check again", "tasks not yet written", "other detail that has to change", "item 6"). Each occurs only where the task says, besides `govkit/docs/front-half-proposal.md:149`, which is the history of a proposal and is rightly left. No test asserts the `scope` sentence or the execute sentence; one test asserts the message. No surface is missed.
+
+## Meaning sound
+Unchanged since the owner approved it (entry 1), and sound, as entry 6 found; nothing new bears on it. It is still the least that is sufficient. Entry 6's note stands: most lines of `owner-side-of-planning` can be observed only in the first change planned after the merge.
+
+The Budget line still reads $5 with a stop at $7.50; the owner's words in entry 14 set the stop at $14, and `govkit status` reports $11.22 so far. The planner holds that; the meaning is not changed for it.
+
+## Tasks faithful
+Tasks 1 to 6: as reviewed in entry 6; unchanged.
+
+Task 7, part by part:
+- (a) deleting "For a project with no capabilities yet, propose the whole division first." realizes the decision "Capabilities" and scenario 3 of "Planning stops only where a decision is needed". The step reads whole without it. Right.
+- (b) the new ending of the meaning-only check realizes "Approved means shown". It is true of the code: the real route recomputes the fingerprints and leaves out the approval entry, and the test at lines 128-137 already takes `plan written` after the tasks are written with no second check. The parenthesis "the route compares only the Meaning" is a little narrow (item, purpose and research drafts the check saw are compared too), which changes nothing the executor does. Right.
+- (c) does not realize the decision it names. See the finding.
+- (d) "item 6" becomes "item 5": true to `action-command.md`. Right.
+
+The proof (`--test-name-pattern="owner route"`, which takes in the test of line 128; `check-cards`; the diff) would show (a), (b) and (d). A cheap executor can follow each part from the repository alone: every text to replace is quoted and found once. The sentence of (c) is wrapped over two lines in the card, which a worker will manage.
+
+The Where line, "a worker: four small edits in three files, handed under the default", is right.
+
+## Requirement changes right
+Every requirement in the three items is an `add`; there is no `change` and no `remove`. The one other ready item (`wanted-items-compatible`) touches only `wanted-items`, and no other plan is open on these capabilities (`govkit status`). Nothing else relies on these requirements.
+
+## Tests reviewed
+- The planned tests of tasks 3 to 6: as reviewed in entry 6, unchanged.
+- Task 7 (b) makes the test "an owner route records unchanged drafts; tasks and withdraw are not compared" assert the message's new ending. The message is what an agent acts on at the one moment the order of steps matters, and the delivery review found that the old ending led the wrong way; one more pattern in an existing in-process test is the cheapest guard. Acceptable. The Tests section does not mention the changed assertion; the task names it, which is enough.
+- No test for (a), (c), (d): sound; they are card prose and a comment.
+- Nothing is missing.
+
+## Documentation reviewed
+- The Documentation section is unchanged, and its texts are applied (entries 7 to 12). No edit needed.
+- Task 7 adds no document. Its two card sentences are worded in the task itself:
+  - (a) a deletion: no edit needed.
+  - (b) the message "ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner": written for the agent that reads it, and true. No edit needed.
+  - (c) not true as drafted; see the finding. A wording that keeps to the meaning and to the command as it is: replace the drafted sentence with "A worker never changes a planned test or proof itself: it returns it. The planning session decides the correction and records what changed and why in the evidence, where the delivery review judges it; any other detail that has to change is recorded in the evidence too. Neither is a change of meaning, and neither is put to the owner." Whether that satisfies the testing standard's "changed afterwards only by a plan correction" is the planner's call to make; the other way is in the finding.
+- `govkit/docs/action-command.md` needs no edit for (b): it does not describe the message.
+
+## Independence right
+"yes: both" is right, for the reasons entry 6 gave, and this round bears it out: the fault below lies in a sentence about when the owner is stopped, in a change whose subject is that.
+
+## Findings
+- [open] Task 7 (c) has the execute card say that a planned test or proof that has to change "is corrected in the plan's tasks, through planning, without a stop for the owner". The command does not allow that: the only route from planning back to the review is `plan written`, which is refused `needs-owner` without the owner's words whatever changed, requires a filled approval entry and, since task 3, a check; `checkReviewedPlan` then requires the plan to be reviewed again. This change's own three corrections of tasks each stopped the owner (entries 3, 5 and 14), and the offered follow-up "A plan review's findings on the tasks alone cannot go back to review without a new owner approval" records the same. The sentence also departs from the meaning it is said to realize: the decision says a changed test "is an implementation correction", and its Measured by line says "you are not stopped for it; the change appears in the evidence", where the task puts the change in the plan's tasks and, in practice, before the owner. A card that promises "without a stop for the owner" on an owner route invites recording an approval that was not given. Reword (c) so that it is true of the kit as it is: either the correction stays in execute, decided by the planning session and not the worker, recorded in the evidence and judged by the delivery review (wording under "Documentation reviewed"; it keeps the meaning word for word, and the testing standard's "plan correction" must then be read as the planner's correction), or it says "through planning" and drops "without a stop for the owner", in which case that Measured by line cannot be shown for a planned test until the follow-up is delivered, which touches the meaning and is the owner's to decide · evidence: plan task 7 (c); `govkit/bin/lib/action.mjs:363-367` and `88-93`; `govkit/cards/planning.md` Routes; ledger entries 3, 5, 14; `records:follow-ups/a-plan-review-s-findings-on-the-tasks-al-20261204.md`; the plan's Meaning, decision "Measured by" and its second Measured by line · touches: tasks
