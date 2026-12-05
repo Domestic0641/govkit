@@ -21,7 +21,7 @@ delivered. It does not stop direct work from making an item stale.
 ## Depends on
 none
 
-## Capability: wanted-items
+## Capability: planning
 
 ### Added requirements
 

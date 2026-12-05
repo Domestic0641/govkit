@@ -28,5 +28,5 @@ What form the owner wants: text tree, a diagram file, or both
 - summary: Show the wanted items as one dependency graph
 - for: wanted-items
 - seen-in: direct work
-- status: offered
-- note:
+- status: dropped
+- note: dropped: filed again for the capability planning, which replaced wanted-items; not a decision of the owner

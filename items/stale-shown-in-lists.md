@@ -21,7 +21,7 @@ reads stale once it would otherwise read ready.
 ## Depends on
 none
 
-## Capability: wanted-items
+## Capability: planning
 
 ### Added requirements
 
