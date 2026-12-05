@@ -72,9 +72,12 @@ planner
    known, ask what matters most to the owner. Recommend what to work on
    next.
 10. act `write-intent` · Write the purposes and the items, and the approval
-   entry's other sections. The command writes "Shown to the owner" from
-   the items and purposes, so write nothing there; say why each part that
-   remains is needed. "What comes next" holds your recommendation, which
+   entry's other sections. In an item, Why is two sentences. Say what the
+   item does for each capability it touches (each has its own Capability
+   section and Contributes-to bullet) and which objective it serves. "You
+   will see" is what the owner can observe. The command writes "Shown to
+   the owner" from the items and purposes, so write nothing there; say why
+   each part that remains is needed. "What comes next" holds your recommendation, which
    is printed last; the route taken records the owner's choice. Then check the drafts: `govkit route planning <name>
    "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named

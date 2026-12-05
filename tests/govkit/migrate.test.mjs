@@ -89,7 +89,8 @@ test('convertItem: Why keeps the old Outcome, the foot keeps the header, every b
   assert.equal(sc[0].name, 'A note holds milk and find');
   assert.notEqual(sc[0].name, sc[1].name);
   assert.deepEqual(sc[0].then, ['the note is printed']);
-  assert.deepEqual(checkItem(it, {id: 'alpha', capabilities: ['notes'], requirementsOf: () => [{n: 1, name: 'Notes survive a restart'}, {n: 3, name: 'Old thing'}]}), []);
+  // a converted record is an older one: it has no Contributes to or You will see, and is not re-checked until drafted again
+  assert.deepEqual(checkItem(it, {id: 'alpha', capabilities: ['notes'], requirementsOf: () => [{n: 1, name: 'Notes survive a restart'}, {n: 3, name: 'Old thing'}]}).filter(m => !/Contributes to|You will see/.test(m)), []);
   assert.throws(() => convertItem(text), /not in the old layout/, 'a converted item is not converted again');
 });
 test('convertPurpose, convertFollowUp and convertRequirements', () => {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -45,9 +45,17 @@ const ITEM_A = `# Notes are kept and searched
 Notes are lost between runs
 and cannot be searched.
 
+## Contributes to
+- notes: notes are kept and can be searched.
+- shell: the shell exits cleanly.
+- Objective: owner experience, because notes are not lost.
+
 ## What changes
 - Notes are kept between runs.
 - Notes can be searched.
+
+## You will see
+- A note added yesterday is still listed today.
 
 ## Not included
 Syncing between machines.
@@ -104,8 +112,15 @@ const ITEM_B = `# Tidy output
 ## Why
 Output is untidy.
 
+## Contributes to
+- notes: output is tidy.
+- Objective: owner experience.
+
 ## What changes
 - Output is tidy.
+
+## You will see
+- Each note on one line.
 
 ## Not included
 Colour.
@@ -335,7 +350,7 @@ test('parseItem on a sound example: two capability sections', () => {
   assert.equal(it.dependsNone, true);
   assert.deepEqual(it.dependsOn, []);
   assert.equal(it.followUps, 'none');
-  assert.deepEqual(it.sections, ['Why', 'What changes', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections, ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
   assert.deepEqual(it.capabilities.map(c => [c.name, c.ops.map(o => [o.op, o.n, o.name]), c.bad]), [
     ['notes', [['add', undefined, 'Notes can be searched'], ['change', 1, 'Notes survive a restart'], ['remove', 3, 'Notes print in order']], []],
     ['shell', [['add', undefined, 'Shell exits cleanly']], []]]);
@@ -593,6 +608,36 @@ test('inLevel: a step belongs to its level and the ones above it; a step with no
   assert.deepEqual(at('review'), ['read-plan', 'check-tasks', 'review-risks', 'level-right']);
   assert.equal(at('challenge').length, 5);
 });
+test('parseItem reads Contributes to and You will see; an older item has neither and still parses and shows', () => {
+  const it = itemA();
+  assert.deepEqual(it.contributes.map(b => b.label), ['notes', 'shell', 'Objective']);
+  assert.equal(it.contributes[0].text, 'notes are kept and can be searched.');
+  assert.equal(it.see, '- A note added yesterday is still listed today.');
+  const old = parseItem(ITEM_A.replace(/## Contributes to[\s\S]*?## What changes/, '## What changes').replace(/## You will see[\s\S]*?## Not included/, '## Not included'));
+  assert.deepEqual([old.contributes, old.see, old.capabilities.length], [[], '', 2]);
+});
+test('checkItem: Contributes to and You will see are required, one bullet for each capability, one Objective', () => {
+  const run = (from, to) => checkItem(parseItem(mutate(ITEM_A, from, to)), itemCtx());
+  const has = (out, re) => assert.ok(out.some(x => re.test(x)), out.join('|'));
+  has(run('- shell: the shell exits cleanly.\n', ''), /no bullet for capability "shell"/);
+  has(run('- shell: the shell', '- other: the shell'), /names "other", which has no capability section/);
+  has(run('- Objective: owner experience, because notes are not lost.', ''), /exactly one "- Objective:/);
+  has(run('- Objective: owner experience, because notes are not lost.', '- Objective: \n'), /"Objective" says nothing|exactly one/);
+  has(run('## You will see\n- A note added yesterday is still listed today.', '## You will see\n'), /"## You will see" is missing/);
+  const bare = ITEM_A.replace(/## Contributes to[\s\S]*?## What changes/, '## What changes');
+  has(checkItem(parseItem(bare), itemCtx()), /"## Contributes to" is missing/);
+});
+test('checkItem: Why over two sentences or 60 words is refused with the count; a long title is a note', () => {
+  const run = why => checkItem(parseItem(mutate(ITEM_A, 'Notes are lost between runs\nand cannot be searched.', why)), itemCtx());
+  assert.deepEqual(run('Notes are lost. They cannot be searched.'), []);
+  assert.ok(run('One. Two. Three.').some(x => /Why has 3 sentences and 3 words/.test(x)));
+  assert.ok(run(Array(61).fill('word').join(' ') + '.').some(x => /1 sentences and 61 words/.test(x)));
+  const long = mutate(ITEM_A, '# Notes are kept and searched', '# ' + Array(13).fill('word').join(' '));
+  assert.deepEqual(checkItem(parseItem(long), itemCtx()), []);
+  assert.deepEqual(itemNotes(parseItem(long), 'item-a'), ['item "item-a": the title has 13 words; a plain outcome fits in 12 or fewer']);
+  assert.deepEqual(itemNotes(itemA()), []);
+});
+
 test('planNotes: more than eight steps is a note, not a problem', () => {
   const steps = Array.from({length: 9}, (_, k) => `- 1.${k + 1} (no file): step ${k + 1}`).join('\n');
   const big = mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand', steps);
@@ -606,7 +651,7 @@ test('the raw item template parses without throwing and reports placeholders', (
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
   const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
-  assert.deepEqual(it.sections.slice(0, 4), ['Why', 'What changes', 'Not included', 'Depends on']);
+  assert.deepEqual(it.sections.slice(0, 6), ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -685,9 +730,11 @@ test('protectedChanges: the Items line and the parts a wording change may not to
   assert.deepEqual(protectedChanges(a, a.replace('## Not included', '## Decisions\n\n### D\n- **Choice:** c\n\n## Not included')), []);
 });
 test('intentShown numbers the items and names what each depends on; a new capability is explained once, before them', () => {
-  const item = (id, extra = {}) => ({id, title: `Title ${id}`, capabilities: ['tags'], dependsOn: [], why: `why ${id}`, whatChanges: `changes ${id}`, notIncluded: `not ${id}`, ...extra});
+  const item = (id, extra = {}) => ({id, title: `Title ${id}`, capabilities: ['tags'], dependsOn: [], why: `why ${id}`, contributesText: `- tags: helps ${id}`, whatChanges: `changes ${id}`, see: `- see ${id}`, notIncluded: `not ${id}`, ...extra});
   const shown = intentShown({items: [item('a'), item('b', {dependsOn: ['a', 'z']})], newCapabilities: [{name: 'tags', whatItIs: 'tags notes.'}, {name: 'notes', whatItIs: 'old'}], existing: ['notes'], next: 'Build a first.'});
   assert.ok(shown.startsWith('### New capability: tags\n\ntags notes.\n\n### Item 1 of 2: Title a\n\n- Capability: tags (new)\n- Depends on: nothing\n'), shown);
+  assert.ok(shown.includes('- Depends on: nothing\n\n**Contributes to**\n\n- tags: helps a\n\n**Why**\n\nwhy a\n\n**What changes**\n\nchanges a\n\n**You will see**\n\n- see a\n\n**Not included**\n\nnot a'), shown);
+  assert.ok(!intentShown({items: [item('o', {contributesText: '', see: ''})]}).includes('Contributes to'), 'an older item shows without the new parts');
   assert.ok(shown.includes('### Item 2 of 2: Title b\n\n- Capability: tags (new)\n- Depends on: item 1, z\n') && shown.split('### New capability').length === 2, 'notes exists: not explained');
   assert.ok(shown.endsWith('### If you say yes\n\n- The wanted items are recorded, in this order: item 1, Title a (a); item 2, Title b (b).\n- New capability recorded: tags.\n\nRecommended next step: Build a first.'), shown);
 });

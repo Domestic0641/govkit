@@ -29,7 +29,7 @@ const snap = (repo, ...dirs) => ({refs: git(repo, 'for-each-ref'), status: git(r
 const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); } catch (e) { a = e.message; } try { route(c, {...args, check: true}); } catch (e) { b = e.message; } return [a, b]; };
 
 // The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
-const ITEM_BLOCK = (cap, id, mark) => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**Not included**\n\nSync.`;
+const ITEM_BLOCK = (cap, id, mark) => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Contributes to**\n\n- ${cap}: it works.\n- Objective: owner experience.\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.`;
 const NEW_TAGS = '### New capability: tags\n\nkeeps notes.\n\n' + ITEM_BLOCK('tags', 'alpha', 'new') + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n- New capability recorded: tags.\n\nRecommended next step: Filled in.';
 
 test('intent approved --check: refuses as the route would, passes without --owner, changes nothing; the real route then commits', () => inRepo(repo => {

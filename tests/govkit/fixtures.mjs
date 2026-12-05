@@ -89,7 +89,14 @@ export function itemBody({cap = 'notes', deps = [], add = 'Notes can be searched
 ## Why
 Notes are lost. The owner wants them kept.
 
+## Contributes to
+- ${cap}: it works.
+- Objective: owner experience.
+
 ## What changes
+- It works.
+
+## You will see
 - It works.
 
 ## Not included

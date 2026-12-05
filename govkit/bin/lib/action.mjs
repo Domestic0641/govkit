@@ -47,7 +47,7 @@ const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 function intentSpec(repo, intent, raw) {
   const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed])), titles = id => parsed[id];
-  return {items: orderOf(parsed).map(id => ({id, title: titles(id).title, capabilities: titles(id).capabilities.map(c => c.name), dependsOn: titles(id).dependsOn, why: titles(id).why, whatChanges: titles(id).whatChanges, notIncluded: titles(id).notIncluded})),
+  return {items: orderOf(parsed).map(id => ({id, title: titles(id).title, capabilities: titles(id).capabilities.map(c => c.name), dependsOn: titles(id).dependsOn, contributesText: titles(id).contributesText, why: titles(id).why, whatChanges: titles(id).whatChanges, see: titles(id).see, notIncluded: titles(id).notIncluded})),
     newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: comesNextOf(raw)};
 }
 const checkGroup = name => name.startsWith('intent approved') ? 'intent approved' : name;
@@ -636,7 +636,7 @@ export function route(ctx, opts) {
       const files = [...new Set([...dirty, ...(mineHere ? [rel] : [])])];
       out.push(`would commit on ${branch}: ${files.length ? files.join(', ') : 'no file changes'}`);
     }
-    out.push(...more, ...mid, ...(wrote?.notes ?? []).map(n => `note: ${n}`));
+    out.push(...more, ...mid, ...[...(intent.notes ?? []), ...(wrote?.notes ?? [])].map(n => `note: ${n}`));
     if (unfilled.length) out.push(`still to write after the owner answers: ${[...new Set(unfilled)].join(', ')}`);
     storeCheck();
     if (stopped) out.push(`Ask the owner, then: govkit route ${action} ${t.name} "${name}" --owner "<their words>"`);

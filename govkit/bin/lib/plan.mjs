@@ -263,6 +263,16 @@ function parseOps(sec) {
   }
   return {ops, bad};
 }
+// The `- <label>: <text>` bullets of a section, a bullet running on over its continuation lines.
+function labelled(text) {
+  const out = [];
+  for (const l of String(text ?? '').split('\n')) {
+    const m = /^- ([^:]+?):[ \t]*(.*)$/.exec(l);
+    if (m) out.push({label: m[1].trim(), text: m[2].trim()});
+    else if (out.length && l.trim() && !/^- /.test(l)) out.at(-1).text = collapse(`${out.at(-1).text} ${l}`);
+  }
+  return out;
+}
 // An item: `# <title>`, then the sections; the foot (`## Record`) is not part of what is given here.
 export function parseItem(body) {
   try {
@@ -271,12 +281,18 @@ export function parseItem(body) {
     const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
     return {
       title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), notIncluded: textOf(find(/^Not included$/i)),
+      contributes: labelled(textOf(find(/^Contributes to$/i))), contributesText: textOf(find(/^Contributes to$/i)), see: textOf(find(/^You will see$/i)),
       dependsOn: dependsTokens(depends), dependsNone: startsNone(depends), dependsText: depends,
       capabilities, followUps: textOf(find(/^Follow-ups taken up$/i)), sections,
     };
-  } catch { return {title: '', why: '', whatChanges: '', notIncluded: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
+  } catch { return {title: '', why: '', whatChanges: '', notIncluded: '', contributes: [], contributesText: '', see: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
 }
 
+const WHY_SENTENCES = 2, WHY_WORDS = 60, TITLE_WORDS = 12;
+const sentencesOf = s => collapse(s).split(/(?<=[.!?])\s+(?=\S)/).filter(Boolean);
+const wordsOf = s => collapse(s).split(' ').filter(Boolean).length;
+// Notes about a drafted item that do not refuse it: a title of more than twelve words.
+export const itemNotes = (item, id = '?') => wordsOf(item?.title) > TITLE_WORDS ? [`item "${id}": the title has ${wordsOf(item.title)} words; a plain outcome fits in ${TITLE_WORDS} or fewer`] : [];
 const dupes = list => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 export function checkItem(item, {id = '?', requirementsOf = () => [], capabilities = [], placeholders = []} = {}) {
   const out = [], it = item ?? {}, who = `item "${id}"`, caps = it.capabilities ?? [];
@@ -284,10 +300,22 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
   for (const [k, v] of [['Why', it.why], ['What changes', it.whatChanges], ['Not included', it.notIncluded]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
   if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
   if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
+  const sentences = sentencesOf(it.why).length, words = wordsOf(it.why);
+  if (sentences > WHY_SENTENCES || words > WHY_WORDS) out.push(`${who}: Why has ${sentences} sentences and ${words} words; keep it to ${WHY_SENTENCES} short sentences (about ${WHY_WORDS} words): what is wrong today, in the owner's terms`);
+  if (!String(it.see ?? '').trim()) out.push(`${who}: "## You will see" is missing or empty; say what the owner can look at or do to know it works`);
+  const bl = it.contributes ?? [], objective = bl.filter(b => /^objective$/i.test(b.label)), forCap = bl.filter(b => !/^objective$/i.test(b.label));
+  if (!bl.length) out.push(`${who}: "## Contributes to" is missing or empty; give one "- <capability>: <what the item does for it>" bullet for each capability section and one "- Objective: <objective it serves and how>"`);
+  else {
+    for (const c of caps) if (!forCap.some(b => b.label === c.name)) out.push(`${who}: Contributes to has no bullet for capability "${c.name}"`);
+    for (const b of forCap) if (!caps.some(c => c.name === b.label)) out.push(`${who}: Contributes to names "${b.label}", which has no capability section`);
+    for (const n of dupes(forCap.map(b => b.label))) out.push(`${who}: Contributes to has two bullets for "${n}"`);
+    if (objective.length !== 1) out.push(`${who}: Contributes to needs exactly one "- Objective: <which objective it serves and how>" bullet`);
+    for (const b of bl) if (!b.text) out.push(`${who}: Contributes to: the bullet "${b.label}" says nothing`);
+  }
   if (!caps.length) out.push(`${who} has no "## Capability:" section`);
   for (const n of dupes(caps.map(c => c.name))) out.push(`${who}: capability "${n}" has two sections`);
   const where = (k, v) => hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
-  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Not included', it.notIncluded); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
+  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Not included', it.notIncluded); where('Contributes to', it.contributesText); where('You will see', it.see); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
   for (const c of caps) {
     const w = `${who}, capability "${c.name}"`;
     where(`capability "${c.name}"`, c.name);
@@ -650,7 +678,7 @@ const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `
 export function planShown(plan) { return [planHow(plan), '', yesBlock([PLAN_YES])].join('\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
-// `items`: [{id, title, capabilities: [names], dependsOn, why, whatChanges, notIncluded}] in the order they are recorded; `newCapabilities`:
+// `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
 // [{name, whatItIs}] explained once, before the items; `existing`: the capability names that already exist; `next`: the recommendation.
 // Returns {blocks, yes, next}: the blocks (to be followed by "If you say yes") and the lines a yes sets going.
 export function intentParts({items = [], newCapabilities = [], existing = [], next = ''} = {}) {
@@ -659,8 +687,9 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
   for (const c of newCapabilities.filter(c => !old.has(c.name))) blocks.push(['### New capability: ' + c.name, '', text(c.whatItIs)].join('\n'));
   items.forEach((it, i) => {
     const deps = (it.dependsOn ?? []).map(d => number.has(d) ? `item ${number.get(d)}` : d);
+    const part = (head, body) => text(body) ? ['', `**${head}**`, '', text(body)] : [];
     blocks.push([`### Item ${i + 1} of ${items.length}: ${text(it.title)}`, '', `- Capability: ${(it.capabilities ?? []).map(mark).join(', ')}`, `- Depends on: ${deps.length ? deps.join(', ') : 'nothing'}`,
-      '', '**Why**', '', text(it.why), '', '**What changes**', '', text(it.whatChanges), '', '**Not included**', '', text(it.notIncluded)].join('\n'));
+      ...part('Contributes to', it.contributesText), ...part('Why', it.why), ...part('What changes', it.whatChanges), ...part('You will see', it.see), ...part('Not included', it.notIncluded)].join('\n'));
   });
   const created = newCapabilities.filter(c => !old.has(c.name)).map(c => c.name);
   const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded${items.length > 1 ? ', in this order' : ''}: ${items.map((it, i) => `item ${i + 1}, ${text(it.title)} (${it.id})`).join('; ')}.`,
