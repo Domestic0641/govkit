@@ -88,16 +88,17 @@ planner
    - Ask: show the text the check printed under "Put this to the owner",
      unchanged, and ask; show the full text only when the owner asks. "What
      comes next" holds the recommendation, and the route taken records the
-     owner's choice. When the intent is one small item, the change is opened and the Meaning
-     written and checked before this stop. The intent and the meaning are
+     owner's choice. When the intent is one small item, the plan is drafted
+     and its Meaning written and checked before this stop. The intent and the meaning are
      then put as one decision in one ask, and the owner's one answer is
      passed to both routes.
 12. judge `develop-meaning` · For the item or items to build now, each with
-   its dependencies delivered, open the change (`govkit open`): it creates
-   the change's branch and worktree and the plan from its template, and
-   moves this action's drafts there. The plan has its Items line and a row
-   in "How each scenario is shown" for each scenario of the items. Go on in
-   that worktree and write the Meaning part of the plan. The template's
+   its dependencies delivered, draft the plan (`govkit draft <plan name> plan
+   --items <id>[,<id>]`): it writes `plan.md` from its template into this
+   action's drafts folder. No branch or worktree exists until the owner says
+   yes. The plan has its Items line and a row in "How each scenario is
+   shown" for each scenario of the items. Write the Meaning part of that
+   draft. The template's
    fields are the judgments, the Review and Why lines among them: weigh the
    factors the rule gives and set the level of the plan review
    (check, review or challenge). The owner may change it with one word:
@@ -123,8 +124,12 @@ planner
    - Options: approve / revise / withdraw
    - Stop: always
    - Ask: show the text the check printed under "Put this to the owner",
-     unchanged, and ask; show the full text only when the owner asks.
-15. act `write-tasks` · Write the plan's Tests and Documentation sections,
+     unchanged, and ask; show the full text only when the owner asks. On
+     yes, open the change with the owner's words: `govkit open <plan name>
+     --items <id>[,<id>] --approved "<their words>"`. It makes the branch
+     and worktree and moves the plan draft and the drafts there. On no,
+     the drafts are deleted and nothing else exists.
+15. act `write-tasks` · In the worktree, write the plan's Tests and Documentation sections,
    then the tasks that deliver the meaning, as the template asks. Read the
    code each task changes, at the current commit, before writing it; search
    the tests, cards and rules for what the task reverses, and name what you

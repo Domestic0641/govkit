@@ -6,7 +6,7 @@ import {mkdtempSync, rmSync, writeFileSync, existsSync, realpathSync, mkdirSync}
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {start, route, next, open as openPlan} from '../../govkit/bin/lib/action.mjs';
+import {start, route, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
 import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
@@ -434,7 +434,7 @@ test('in a clone whose local and remote default diverged: delivered items come f
   assert.deepEqual({main: tipOf(repo, 'main'), change: tipOf(repo, 'change/p2')}, before);
   git(repo, 'pull', '-q', '--no-rebase', '--no-edit', 'origin', 'main');
   assert.match(accept(wt2, 'p2').output, /^merged: [0-9a-f]+ into main/);
-  assert.match(openPlan(ctx(repo), {name: 'p3', items: 'beta'}).output, /^opened: change\/p3\n/);
+  assert.match(openPlan(ctx(repo), {name: 'p3', items: 'beta'}).output, /^draft: .*plan\.md\n/);
 });
 
 // ---- the publication policy is read once, at the merge's base (r5 finding 6)

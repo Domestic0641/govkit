@@ -3,13 +3,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {start, route} from '../../govkit/bin/lib/action.mjs';
 import {validateEntry, parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo, ctx, seed, approveIntent, kitRoot as KIT} from './fixtures.mjs';
+import {git, inRepo, ctx, seed, approveIntent, kitRoot as KIT, openChange} from './fixtures.mjs';
 import {draftsIn} from './flow.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 
-const begin = repo => { seed(repo); approveIntent(repo, {name: 'p0'}); start(ctx(repo), {action: 'planning', name: 'p1'}); return open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree; };
+const begin = repo => { seed(repo); approveIntent(repo, {name: 'p0'}); start(ctx(repo), {action: 'planning', name: 'p1'}); return openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree; };
 
 test('withdrawn on a change with no commits removes the branch, worktree and drafts, and the words go on the records branch', () => inRepo(repo => {
   const wt = begin(repo), args = {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'No, drop it'};
@@ -41,7 +41,7 @@ test('a research note is a valid entry kind with its three sections', () => {
 test('a restart after commits prints the inputs that changed, a line for the rest; --full prints all', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
   start(ctx(repo), {action: 'planning', name: 'p1'});
-  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
   start(ctx(wt), {action: 'planning', name: 'p1'});
   writeFileSync(join(wt, 'y.txt'), 'y\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'work');
   const again = start(ctx(wt), {action: 'planning', name: 'p1'}).output;
@@ -53,7 +53,7 @@ test('a restart after commits prints the inputs that changed, a line for the res
 test('after open, the planning inputs show the drafted item from the drafts folder once it differs from the one first drafted', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'}); start(ctx(repo), {action: 'planning', name: 'p1'});
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
-  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, file = join(draftsIn(wt), 'item.alpha.md');
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, file = join(draftsIn(wt), 'item.alpha.md');
   assert.ok(existsSync(file));
   writeFileSync(file, readFileSync(file, 'utf8').replace(/\n$/, '\n') + '\nDRAFT-EDIT-MARK\n');
   const out = start(ctx(wt), {action: 'planning', name: 'p1', full: true}).output;
