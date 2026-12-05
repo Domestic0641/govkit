@@ -8,7 +8,7 @@ import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
 import {branchTip, readAt, ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
-import {checkItem, checkItems, placeholderIn, scenarioLines} from './plan.mjs';
+import {checkItem, checkItems, itemNotes, placeholderIn, scenarioLines} from './plan.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf, whatItIs} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, sha1, collapse, shortOf, firstLine} from './target.mjs';
@@ -85,7 +85,7 @@ export function checkIntentDrafts(ctx, o) {
   }
   if (touched.length && !o.ownerRoute)
     throw refuse('needs-owner-route', 'retry-safe', `${touched.map(x => x.file).join(', ')} ${touched.length > 1 ? 'record' : 'records'} what the owner wants, and the route ${route} is not one the owner decides; take the owner's route, or put the draft back.`, tail);
-  const out = {purposes: [], items: [], overlay: {}, view: null};
+  const out = {purposes: [], items: [], overlay: {}, view: null, notes: []};
   if (!o.collect) return out;
   const purposes = touched.filter(x => x.kind === 'purpose'), items = touched.filter(x => x.kind === 'item');
   const capHolders = templatePlaceholders(kitRoot, 'capability'), itemHolders = templatePlaceholders(kitRoot, 'items');
@@ -117,6 +117,7 @@ export function checkIntentDrafts(ctx, o) {
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${x.file}: ${bad[0]}.`, tail);
     const problems = checkItem(it.parsed, {id: x.id, requirementsOf: c => requirementsAt(repo, ref, c), capabilities, placeholders: itemHolders});
     if (problems.length) throw refuse('items-invalid', 'retry-safe', `${problems.slice(0, 8).join('; ')}${problems.length > 8 ? ` (+${problems.length - 8} more)` : ''}; fix ${x.file}.`, tail);
+    out.notes.push(...itemNotes(it, x.id));
     out.items.push({...x, item: it});
     out.overlay[x.id] = it;
   }

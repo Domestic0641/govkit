@@ -19,7 +19,14 @@ export function body(blocks, deps = []) {
 ## Why
 Notes are lost. The owner wants them kept.
 
+## Contributes to
+${Object.keys(blocks).map(c => `- ${c}: it works.`).join('\n')}
+- Objective: owner experience.
+
 ## What changes
+- It works.
+
+## You will see
 - It works.
 
 ## Not included

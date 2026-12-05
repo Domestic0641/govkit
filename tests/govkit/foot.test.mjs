@@ -85,7 +85,7 @@ test('parseItem: group order does not matter, absent groups are fine, WHEN and T
   assert.deepEqual(ops.map(o => [o.op, o.n, o.name]), [['remove', 4, 'Old'], ['add', undefined, 'New']]);
   assert.equal(ops[0].reason, 'it is gone');
   assert.deepEqual(ops[1].scenarios.map(s => [s.name, s.when, s.then]), [['First', ['a'], ['b', 'c']], ['Second one', ['d goes on'], ['e']]]);
-  assert.deepEqual(checkItem(it, {id: 'x', capabilities: ['notes'], requirementsOf: () => [{n: 4, name: 'Old', removed: false}]}), []);
+  assert.deepEqual(checkItem(it, {id: 'x', capabilities: ['notes'], requirementsOf: () => [{n: 4, name: 'Old', removed: false}]}).filter(m => !/Contributes to|You will see/.test(m)), []);
 });
 test('parseItem: the old layout gives an item that checkItem refuses', () => {
   const it = parseItem('## Outcome\nx\n\n## Leaves out\ny\n\n## Capability: notes\n\n### add · A\nS.\n\n- When a, then b.\n');

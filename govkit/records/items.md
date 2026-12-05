@@ -9,20 +9,32 @@ in progress while an open plan names it, and delivered when a completion
 entry names it. Only `dropped` is written, with the owner's words. A
 delivered item's file stays, as the record of what was wanted.
 
-The file reads from the top: a title, why, what changes, then the
-requirements. Its header is at the foot, under `## Record`.
+The file reads from the top: a title, why, what it contributes to, what changes, what the
+owner will see, then the requirements. Its header is at the foot, under `## Record`.
 
 ## Entry kind: item
 
 ```
-# <title: the outcome in a few words>
+# <title: a plain outcome in under twelve words>
 
 ## Why
-<Two or three plain sentences: what is wrong or missing now, and what the
-owner wants instead.>
+<At most two short sentences, about 60 words: what is wrong today, in the
+owner's terms. What the owner wants instead belongs under What changes.>
+
+## Contributes to
+<One bullet for each capability the item touches, named as in its
+Capability section, then one Objective bullet.>
+- <capability>: <what this item does for that capability's purpose, one sentence>
+- Objective: <an objective the owner has stated for the project (its rules
+  file or the owner's words), and how this item serves it>
 
 ## What changes
+<Three to five bullets in plain words, with no file or function names.>
 - <What will be true when it is delivered, in the owner's terms.>
+
+## You will see
+<One to three bullets.>
+- <What the owner can look at or do to know it works.>
 
 ## Not included
 - <What a reader might expect that this item does not do.>
@@ -72,3 +84,9 @@ The owner accepts a change against the scenarios of the requirements its
 items add or change. A scenario has a short name, one `- WHEN` line and one
 or more `- THEN` lines. Its name is unique within its requirement. A plan
 may refer to a scenario by its number or its name.
+
+The Objective bullet names an objective the owner has stated for the project.
+The project has no approved objectives record yet; the command only checks
+that the bullet is there. Items written before `Contributes to` and `You will
+see` existed still read and show; they are checked again only when drafted
+again.
