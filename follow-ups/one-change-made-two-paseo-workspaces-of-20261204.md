@@ -10,8 +10,8 @@ base: b80a089d0
 summary: One change made two Paseo workspaces of the same name: one for its research hand-over before open, another at open.
 for: new capability
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 Workspaces pile up; condition 6 was meant to leave one per change.
