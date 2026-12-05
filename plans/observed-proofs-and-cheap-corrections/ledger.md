@@ -749,3 +749,52 @@ Slightly: the hand test is a new test ("re-review: a plan written with --unchang
 
 ## Findings
 none
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: delivery-review
+route: passed
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 505408002
+summary: Task 4 corrects all four findings of entry 10 as the task says; its five proofs passed when this review ran them, and nothing is open.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Tasks delivered
+Tasks 1 to 3: unchanged since entry 10, except where task 4 corrects them (below).
+
+- **Task 4 (corrections after the delivery review):** the delivery matches the task, bullet by bullet, read in the diff `5b2751915..505408002` and in the files at 505408002.
+  - `shownOf` (`govkit/bin/lib/action.mjs:38`) now ends the section at the next `## ` line or at the end of the body (`(?=\n## |(?![\s\S]))`). The check-route test gives the approval a summary of a sentence, a blank line and two bullets, followed in the entry by the template's "## What changed" section, and asserts the check's output ends with exactly that text. First finding of entry 10: corrected.
+  - `govkit/cards/delivery-review.md` step 2 and the "Proofs run" section of `govkit/records/plan-ledger.md` each say a proof that is not a command is recorded as what the reviewer observed and where. Second finding: corrected.
+  - `unchangedReasons` (`action.mjs:300-309`) returns the `Govkit-Meaning-Unchanged` reasons of this plan's `plan written` commits since the last plan-review route, oldest first. The `meaning-unchanged` line is `wording: <reasons joined with "; ">` only when `meaningUnchanged` holds, `yes` with no reasons, `no` otherwise (`action.mjs:474`). `start plan-review` prints `Written with --unchanged since the last plan review: …` in its inputs (`action.mjs:227`), and `reviewInputs` (`hand.mjs:143-144`) adds the same sentence to `inputs`, which every plan-review packet carries, full or bounded. Third finding: corrected. The plan-review card's step 1 still says to judge the reason when the entry's `meaning-unchanged` line says so, while the reviewer now reads it in the inputs; the task did not ask for the card to change, the reason is in front of the reviewer either way, and I do not raise it.
+  - `renderCard` (`govkit/bin/lib/render.mjs:73-74, 83`): on the intent stage a `settle` step does not decide a route. Observed with `node govkit/bin/render.mjs planning --stage intent`: routes `intent approved`, `intent approved and planning`, `withdrawn`, `blocked`, `findings`; with `--stage open`: `plan written`, `delivery corrected`, `withdrawn`, `blocked`, `findings`. `govkit/cards/planning.md` is not in the diff. Fourth finding: corrected.
+  - Differs from the task, as evidence entry 13 says: the hand assertion is a new test, "re-review: a plan written with --unchanged gives the full plan-review packet, with the reason as an input", with an optional `unchanged` argument added to the helper `sendBack`, rather than an assertion in the changed-Meaning test or in the action test, the two forms the task names. It shows what the task asked (the input in a handed packet after an `--unchanged` write, and that the packet is the full one), in the test file that owns packets, at about two seconds. Accepted as delivered.
+- Proofs, each run once by this review in the worktree at 505408002 under `timeout 120` (this entry's template has no "Proofs run" section yet, so the runs are recorded here):
+  - `node --test --test-name-pattern "an approval changed after the check is refused" tests/govkit/check-route.test.mjs` · exit 0 · `# tests 1`, `# pass 1`, `# fail 0`, `# duration_ms 634`.
+  - `node --test --test-name-pattern "plan written with --unchanged" tests/govkit/action.test.mjs` · exit 0 · `# tests 1`, `# pass 1`, `# fail 0`, `# duration_ms 2273`.
+  - `node --test tests/govkit/render.test.mjs` · exit 0 · `# tests 10`, `# pass 10`, `# fail 0`, `# duration_ms 125`.
+  - `node --test --test-name-pattern "plan written with --unchanged gives" tests/govkit/hand.test.mjs` · exit 0 · `# tests 1`, `# pass 1`, `# fail 0`, `# duration_ms 2115`.
+  - `node govkit/bin/check-cards.mjs` · exit 0 · `6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems`.
+  No run reached the limit. The proofs of tasks 1 to 3 were not run again. The proofs show the first, third and fourth corrections; the second (card and template wording) was judged by reading, and `check-cards` shows only that the files still load.
+
+## Nothing unplanned
+none. Every file in the diff since 5b2751915 is named by task 4 (`action.mjs`, `hand.mjs`, `render.mjs`, the delivery-review card, the plan-ledger template, the four test files); the plan and its ledger are the planning and route commits. The files entry 10 explained (`govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/rules/always.md`) are unchanged since entry 10.
+
+## Tests and documents delivered
+- Tests: the four that task 4 names were changed or added as said above and each was run with exit 0. They are small, in-process, and each asserts through the command's output or the committed entry. The new hand test is the one departure from the plan's wording, explained under task 4. All other tests: unchanged since entry 10.
+- Documents: no document changed since entry 10. Entry 10's one exception is gone: `action-command.md`'s "The check prints the approval's 'Shown to the owner' section" is now true of a section of any length. Its sentence "the next plan review's `meaning-unchanged` line quotes it" stays true (the line now quotes every reason since the last plan review, not only the newest commit's). `hand-over.md`'s list of what a review packet holds does not name the new "Written with --unchanged" input; the plan did not ask for it, the input comes from the repository and not from the calling context, so the paragraph's claim holds, and it can be read from `reviewInputs`. Nothing is named for removal.
+
+## Scenarios shown
+- **shown-summary-checked · What is recorded as approved is what was shown · 1** (the check prints the summary): now shown for a summary of several lines with a blank line, by the changed check-route test, run above. Scenarios 2 to 5: unchanged since entry 10.
+- **proofs-observed-by-review · The delivery review observes each proof · 1** (the command, exit code and last lines, or what was observed when the proof is not a command): now shown whole by the delivery-review card's step 2 and the "Proofs run" template section, read at 505408002. Scenarios 2 to 6: unchanged since entry 10.
+- **corrections-cost-their-worth · A correction goes only as far back as it must · 2** (a wording-only Meaning correction is written without the owner, with its reason in the plan ledger): now shown also when a second, free `plan written` follows the `--unchanged` one, by the action test (the committed line reads `meaning-unchanged: wording: the budget is stated in hours, not minutes`), and the reason reaches the reviewer before the review is written, by the same test (start output) and the new hand test (packet). The other scenarios of this requirement, and of "Fresh workers by default": unchanged since entry 10.
+- **asks-and-task-writing** (both requirements): unchanged since entry 10.
+- The requirements, once changed as the items say, are true of what was built, with entry 10's exceptions now corrected.
+
+## Findings
+none
