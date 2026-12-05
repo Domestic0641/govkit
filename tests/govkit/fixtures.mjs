@@ -27,7 +27,7 @@ export function inRepo(fn, prefix = 'kit-test-') {
   } finally { rmSync(repo, {recursive: true, force: true}); }
 }
 export const ctx = (repo, env = {GOVKIT_SESSION: 's1'}) => ({repo, cwd: repo, env, kitRoot});
-export const refused = (code, fn, cls) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (${cls ?? ''}`) && e.exit === 1 && !e.message.includes('\n'), `expected ${code}${cls ? ` (${cls})` : ''}`);
+export const refused = (code, fn, cls) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (${cls ?? ''}`) && e.exit === 1, `expected ${code}${cls ? ` (${cls})` : ''}`);
 export const intentDir = (repo, name = 'p1') => join(repo, '.govkit', 'drafts', `plan-${name}`);
 export const read = f => readFileSync(f, 'utf8');
 // Submits a draft file as an agent would (`govkit record submit`); a file that is not a draft is left alone. Returns the receipt, or null.

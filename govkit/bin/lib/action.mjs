@@ -10,7 +10,7 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
+import {requirementNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf} from './finding.mjs';
 import {set as setFollowUp, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, levelText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
@@ -23,7 +23,7 @@ import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
-import {gate, gateRefusal, kindOfFile, submitLine} from './record-cmd.mjs';
+import {gate, gateRefusal, kindOfFile, submitLine, prefill} from './record-cmd.mjs';
 import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
@@ -273,6 +273,7 @@ export function start(ctx, opts) {
     else {
       let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})});
       if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc);
+      text = prefill(ctx, t, d.entry, text);
       toWrite.push({path, text});
       record.drafts[d.file] = {path, sha1: sha1(text)};
     }
@@ -319,7 +320,7 @@ export function start(ctx, opts) {
   let hint = '';
   if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
-  const drafted = '\n# Drafts\n\n' + (paths.length ? `In ${shownPath(ctx, dir)}:\n\n${paths.map(p => `- ${p.slice(dir.length + 1)}`).join('\n')}\n\n` : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
+  const drafted = '\n# Drafts\n\n' + (paths.length ? `In ${shownPath(ctx, dir)}:\n\n${paths.map(p => `- ${p.slice(dir.length + 1)}`).join('\n')}\n\n` : 'none\n\n') + `All of them with their instructions: govkit record new ${t.name}. Submit them all: govkit record submit ${t.name}. Nothing is committed until the route.\n`;
   let full;
   if (holds && again) {
     // A start of an action this session has started for this target before: what has moved, not the card or the inputs again.
@@ -922,7 +923,7 @@ export function draftPlan(ctx, opts) {
   const {ref, dir, started, intent, view} = readyToPlan(ctx, t, wanted), path = join(dir, 'plan.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
   if (existsSync(path)) throw refuse('draft-exists', 'retry-safe', `the draft ${path} already exists; edit it, or delete it to draft it again.`, NOTHING_WRITTEN);
   const parsed = Object.fromEntries(wanted.map(id => [id, (intent.overlay[id] ?? view.all[id])?.parsed]).filter(([, p]) => p));
-  const text = `# Plan: ${t.name}\n\n${meaningDraft(templateOf(kitRoot, 'plan', 'meaning'), wanted, scenariosOf(parsed, wanted))}\n\n${templateOf(kitRoot, 'plan', 'tasks')}\n`;
+  const text = `# Plan: ${t.name}\n\n${meaningDraft(templateOf(kitRoot, 'plan', 'meaning'), wanted, scenariosOf(parsed, wanted))}\n\n${templateOf(kitRoot, 'plan', 'tasks').replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items: ${requirementNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);
   writeFileSync(approvalPath, approval);

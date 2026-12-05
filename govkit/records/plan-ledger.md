@@ -13,6 +13,7 @@ status in square brackets on a finding line.
 <header, as `header.md`; leave `authority` empty: the command
 writes the owner's words there from the route. For a first approval write
 nothing else: the command fills the entry from the plan>
+summary: <the first bullet of the Executive summary> (written by the command)
 approved: <meaning | revised meaning> (written by the command)
 re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">
 checked: <time of the check> (written by the command)
@@ -156,7 +157,11 @@ worker: <the hand that did the tasks, with its model; `here` when the planning s
 > could not run is `not verified`, never `passed`.
 
 ## Differs from the task
-> How and why, or "no".
+> How and why, or "no". A planner's correction of a planned test or proof, and
+> any other detail that had to change, goes here: the delivery review judges
+> it. Neither is a change of meaning, and neither is put to the owner. A
+> split of the tasks among workers is explained here. On a corrected delivery
+> each corrected task gets a new entry, which says which proofs to run again.
 
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
@@ -236,11 +241,11 @@ writes the owner's words there from the route>
 outcome: <accepted | not accepted>
 
 ## Scenarios
-> One line for each scenario of each requirement the items add or change, as
-> `- <item> · <requirement> · <scenario>: <result>`. For a row the plan marks
-> `owner`, the result is `observed: <what the owner observed, in their words>`,
-> or `observed: accepted without observing: <their words>`. For a row marked
-> `proof`, it is `accepted on the proof: <which>`. The check lists the rows.
+> The command wrote one line for each scenario of each requirement the items
+> add or change, with who confirms it. After `observed:` on an `owner` row,
+> write what the owner observed, in their words, or `accepted without
+> observing: <their words>`. On a `proof` row, add which test or check, after
+> `accepted on the proof`. The check lists the rows.
 > Any section may be answered "not applicable: <why>".
 
 ## Waived

@@ -31,10 +31,8 @@ planner
      one yes accepts, merges and keeps them all.
    - Ref: rules `follow-ups`
 3. act `record-answer` · Write the completion entry with the owner's words:
-   the acceptance, or the reasons as findings. Under Scenarios write one
-   line for each row: for an `owner` row what the owner observed, in their
-   words, or "accepted without observing: <their words>"; for a `proof` row
-   "accepted on the proof: <which>".
+   the acceptance, or the reasons as findings. Finish the Scenarios lines
+   the command wrote.
    - Ref: rules `findings`
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion

@@ -11,19 +11,27 @@ report answers it.
 ```
 <header, as `header.md`; `summary` is the question in one line>
 concerns: <the capabilities, items or plan the answer serves>
-status: <open | answered by report <n> | deferred until <condition>>
+status: open (written by the command)
 
 ## Question
 > The question, and the decision it serves: what will be decided differently
-> depending on the answer.
+> depending on the answer. Written after the owner has said what is wanted.
+> The first question is always: which repository surfaces relate to this work?
+> A question a report already answers for the present commit is cited, not
+> asked again.
 > Any section may be answered "not applicable: <why>".
 
 ## Where to look
-> The repository first. External sources only when the research rule's
-> conditions hold; name which one does.
+> The repository first. External sources only when one of these can change the
+> decision, and name which: current tools, interfaces or standards the work
+> depends on; security; a domain the repository gives no footing in; practice
+> that is disputed or that the owner asked to compare. Prefer current primary
+> sources, and record each with its locator and date.
 
 ## Budget and stop
-> How much effort the answer is worth, and when to stop.
+> How much effort the answer is worth, and when to stop: when the answer is
+> firm enough for the decision, when the budget is spent, or when more looking
+> is unlikely to change the decision.
 
 ## Handed to
 > Answered here, or handed to a worker: which, and why.

@@ -227,10 +227,10 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   refused('nothing-drafted', () => take(repo, 'intent approved', {owner: 'yes'}), 'retry-safe');
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
   edit(join(dir, 'purpose.tags.md'), '<one or two sentences>', 'tags notes.');
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*a placeholder is still in the text: <the owner's objective it serves>/.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: \d+ sections?\n\s+Purpose: (missing|still the template's text)/.test(e.message));
   writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha', itemBody({cap: 'nowhere'}));
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): item\.alpha\.md: incomplete, .*capability "nowhere": no such capability/.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\nitem\.alpha\.md: incomplete: 1 section\n\s+Capability: nowhere: wrong: no such capability; the capabilities are [^\n]*\n[\s\S]*answer: govkit record submit p1 item --id alpha --section "Capability: nowhere" -/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody({deps: ['ghost']}));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha" depends on "ghost", which is neither wanted nor delivered/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody());
@@ -488,10 +488,10 @@ test('intent approved: a purpose draft that is empty, headed for another capabil
   fill(join(dir, 'governance-ledger.approval.md'));
   const p = join(dir, 'purpose.tags.md'), orig = read(p);
   for (const [text, re] of [
-    ['', /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*it must begin "# tags"/],
-    [PURPOSE('other'), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*it must begin "# tags"/],
-    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*missing .*Why it exists/],
-    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^record-incomplete \(retry-safe\): purpose\.tags\.md: incomplete, .*missing .*Success/]]) {
+    ['', /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: [\s\S]*it must begin "# tags"/],
+    [PURPOSE('other'), /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: [\s\S]*it must begin "# tags"/],
+    [PURPOSE('tags').replace('- **Why it exists:** the owner forgets things.', '- **Why it exists:**'), /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: [\s\S]*Purpose: missing: Why it exists/],
+    [PURPOSE('tags').replace('- **Success:** the owner remembers.\n', ''), /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: [\s\S]*Purpose: missing: Success/]]) {
     writeFileSync(p, text);
     assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && re.test(e.message), JSON.stringify(text.slice(0, 30)));
   }

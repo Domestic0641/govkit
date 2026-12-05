@@ -38,12 +38,17 @@ recorded: <time the route recorded the entry> (written by the command)
 > the reason.
 
 ## Capabilities and overlaps
-> Why each requirement belongs to the capability it is in. Each overlap with
-> another item or an open plan: taken in, kept apart (name the boundary), or
-> sent on as a follow-up. Or "none found".
+> Why each requirement belongs to the capability it is in. Only the
+> capabilities the request needs: an existing one when its purpose fits, a new
+> one only when none fits, with one line each on what it covers and leaves
+> out, and which is existing and which is new. Each overlap with another item
+> or an open plan: taken in, kept apart (name the boundary), or sent on as a
+> follow-up. Or "none found".
 
 ## Why these items
-> Why each item is needed, and why no two can be one.
+> Why each item is needed, and why no two can be one. The fewest items that
+> deliver what the owner wants, each one outcome the owner would accept on
+> its own.
 
 ## What comes next
 > The recommendation, which is printed last in the text the owner is shown:
@@ -91,6 +96,7 @@ concerns: <the items the plan was for>
 
 ## What was withdrawn
 > (written by the command)
+> Any section may be answered "not applicable: <why>".
 > The plan and its items. With nothing committed on the change's branch, the
 > command removes the branch, its worktree, its drafts and its workspaces; a
 > branch that holds commits is kept. Written by the command.

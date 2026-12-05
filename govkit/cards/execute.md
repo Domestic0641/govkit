@@ -18,17 +18,12 @@ executor
    the change's tasks to one worker in one hand (`govkit hand <name> --unit
    tasks --tasks 1,2,3`, listing every task number, then `govkit hand
    wait`). Split them only for a different model, for tasks that can run at
-   the same time, or for a gain in time, cost or quality that you state in
-   the evidence. A task whose Where line says why it is a small, bounded,
+   the same time, or for a gain in time, cost or quality; the evidence states it. A task whose Where line says why it is a small, bounded,
    low-risk edit is done here. A worker never changes a planned test or proof itself: it returns it.
-   The planning session decides the correction and records what changed and
-   why in the evidence, where the delivery review judges it; any other
-   detail that has to change is recorded in the evidence too. Neither is a
-   change of meaning, and neither is put to the owner. On re-entry by
+   The planning session decides the correction. On re-entry by
    `delivery corrected`, the planner makes a fix itself when it is a small,
-   bounded, low-risk edit and says why in the evidence; otherwise it hands
-   it, and the worker is given the lines to fix in its packet. Each corrected task gets a
-   new evidence entry, which tells the re-review which proofs to run again.
+   bounded, low-risk edit; otherwise it hands it, and the worker is given
+   the lines to fix in its packet.
    - Invokes: worker
    - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
    - Expects: `plan-ledger` › evidence

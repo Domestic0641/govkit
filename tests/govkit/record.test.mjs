@@ -33,8 +33,10 @@ test('record submit: a receipt per section, instructions stripped, answered by s
   const file = join(intentDir(repo), 'research.question.md');
   let r = recordSubmit(ctx(repo), {name: 'p1', kind: 'question'});
   assert.match(r.output, /^received: question for p1\n/);
-  assert.match(r.output, /Question: missing/);
-  assert.match(r.output, /incomplete: \d+ sections?\n/);
+  assert.match(r.output, /\nQuestion: missing\n  instruction: The question, and the decision[^]*\n  answer: govkit record submit p1 question --section "Question" -/);
+  assert.match(r.output, /\nsummary: missing\n[^\n]*\n  answer: govkit record submit p1 question --field summary -/);
+  assert.doesNotMatch(r.output, /\nstatus: /, 'a field the command fills is never asked');
+  assert.match(r.output, /incomplete: 4 sections, 2 fields\n$/);
   assert.equal(r.complete, false);
   for (const h of ['Question', 'Where to look', 'Budget and stop', 'Handed to']) r = recordSubmit(ctx(repo), {name: 'p1', kind: 'question', section: h, file: '-', input: `answer for ${h}\n`});
   assert.match(r.output, /Handed to: ok/);
@@ -70,7 +72,7 @@ test('the route validates a record never submitted, and refuses only for what is
   recordNew(ctx(repo), {name: 'p1', kind: 'intent-approval'});
   // made but never submitted and not answered: the route and its --check refuse alike, with the receipt's list
   for (const o of [{...args, owner: 'yes'}, {...args, check: true}])
-    assert.throws(() => realRoute(ctx(repo), o), e => e instanceof Refusal && /^record-incomplete \(retry-safe\)/.test(e.message) && /incomplete, /.test(e.message) && /govkit record submit p1 /.test(e.message) && !/submit it again/.test(e.message));
+    assert.throws(() => realRoute(ctx(repo), o), e => e instanceof Refusal && /^record-incomplete \(retry-safe\)/.test(e.message) && /incomplete: \d+ sections?/.test(e.message) && /govkit record submit p1 /.test(e.message) && !/submit it again/.test(e.message));
 }));
 
 test('a record never submitted, or changed since its receipt, is validated by the route there and then', () => inRepo(repo => {
@@ -85,7 +87,7 @@ test('a record never submitted, or changed since its receipt, is validated by th
   // changed so that a section is empty: refused with the list, and the retry after the repair needs no submit
   const whole = read(f);
   writeFileSync(f, whole.replace(/(## Is the plan's level right\?\n)[^\n]*\n/, '$1'));
-  assert.throws(() => realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}), e => /^record-incomplete \(retry-safe\).*missing.*level right/.test(e.message));
+  assert.throws(() => realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}), e => /^record-incomplete \(retry-safe\)[^]*Is the plan's level right\?: missing/.test(e.message));
   writeFileSync(f, whole);
   assert.match(realRoute(c, {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
 }));
@@ -132,7 +134,7 @@ test('a follow-up goes through the same mechanism: record new makes the draft, r
   const path = /^draft: (.+)$/m.exec(made)[1];
   let r = recordSubmit(c, {name: '-', kind: 'follow-up'});
   assert.equal(r.complete, false);
-  assert.match(r.output, /Title: missing\nWhy it matters: missing/);
+  assert.match(r.output, /title: still the template's text\n[^\n]*answer: govkit record submit - follow-up --field title -[^]*\nWhy it matters: missing/);
   writeFileSync(path, read(path).replace('# <the follow-up in one line>', '# Search ignores tags'));
   for (const [h, a] of [['Why it matters', 'Tags are in notes'], ['What was seen', 'commit abc, search.mjs'], ['Possible approach', 'none'], ['Not checked', 'nothing']]) r = recordSubmit(c, {name: '-', kind: 'follow-up', section: h, file: '-', input: `${a}\n`});
   assert.equal(r.complete, true);
@@ -142,4 +144,20 @@ test('a follow-up goes through the same mechanism: record new makes the draft, r
   const text = readRecord(repo, `follow-ups/${followUpsOf(repo)[0].id}.md`);
   assert.ok(!/^> /m.test(text), 'the instructions are not recorded');
   assert.match(add(c, {for: 'notes', summary: 'one line', why: 'w', seen: 's'}).output, /short form/);
+}));
+
+test('record new with no kind makes every record of the action; record show lists them; record submit takes them all', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo);
+  const s = start(c, {action: 'planning', name: 'p1'}).output;
+  assert.match(s, /govkit record new p1\. Submit them all: govkit record submit p1\./);
+  const made = recordNew(c, {name: 'p1'}).output;
+  assert.match(made, /^records of planning for plan p1: question, report, note, intent-approval\n/);
+  for (const k of ['question', 'report', 'note', 'intent-approval']) assert.ok(made.includes(`record: ${k} for p1`), k);
+  assert.match(made, /submit them all: govkit record submit p1 /);
+  const shown = recordShow(c, {name: 'p1'}).output;
+  assert.match(shown, /- question: incomplete: summary, concerns, Question/);
+  const all = recordSubmit(c, {name: 'p1'});
+  assert.equal(all.complete, false);
+  assert.match(all.output, /received: question for p1[^]*received: note for p1[^]*records incomplete\n$/);
 }));

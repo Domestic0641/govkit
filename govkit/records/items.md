@@ -51,7 +51,9 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 > the requirements an item adds or changes. A scenario has a short name, one
 > `- WHEN` line and one or more `- THEN` lines; its name is unique within its
 > requirement and has no colon. A requirement is one plain sentence: what will
-> be true. A changed requirement is written whole, as it will read, with
+> be true; it holds no design choice. Offer concrete scenarios, the edge cases
+> the research found among them, and ask the owner which are right, wrong or
+> missing. A changed requirement is written whole, as it will read, with
 > every scenario.
 
 ### Added requirements

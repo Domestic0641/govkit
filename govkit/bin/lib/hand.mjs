@@ -17,7 +17,7 @@ import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
 import {shownPath} from './target.mjs';
-import {receive, kindOfFile, submitLine} from './record-cmd.mjs';
+import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -442,7 +442,7 @@ export function handWait(ctx, {id, timeout = 540}) {
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
-    ...(receipt ? [`receipt: ${receipt.complete ? 'complete' : `INCOMPLETE: ${receipt.count} section${receipt.count === 1 ? '' : 's'} (${[...receipt.rows.filter(x => x.status !== 'ok').map(x => x.name.replace(/^## /, '')), ...receipt.problems].join('; ')}); answer them in the draft, then run ${submitLine(h.plan, draftFile)}`}`] : []),
+    ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }
 

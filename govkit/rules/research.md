@@ -21,24 +21,6 @@ earlier records, history. List each in the report with what it shows and how
 it relates. How deeply each is read is proportional to the decision; that
 none is missed is not negotiable.
 
-## Outside the repository, only when called for
-
-Look outside only when one of these can change the decision, and name which:
-
-- current tools, interfaces or standards the work depends on;
-- security;
-- a domain the repository gives no footing in;
-- practice that is disputed or that the owner asked to compare.
-
-Prefer current primary sources, and record each with its locator and date.
-
-## Stop
-
-Give each question a budget. Stop when the answer is firm enough for the
-decision, when the budget is spent, or when more looking is unlikely to
-change the decision. Report what was found, how sure it is and what remains
-open.
-
 ## The record grows
 
 Research happens in phases. New questions are added to the capability's

@@ -433,9 +433,13 @@ function parseNoneSection(text) {
 // The scenarios of items as lines "- <item> · <requirement> · <number> (<name>)": what a row of the plan's scenario table may name, by name or by number.
 export const scenarioLines = (items, ids) => scenariosOf(items, ids).map(c => `- ${c.item} · ${c.requirement} · ${c.scenario} (${c.name})`);
 // A row names its scenario by its name (or number). `s` is a scenario of scenariosOf.
-const sameText = (a, b) => collapse(a).toLowerCase() === collapse(b).toLowerCase();
-export const refersTo = (m, s) => m.item === s.item && sameText(m.requirement, s.requirement) && (typeof m.scenario === 'number' ? m.scenario === s.scenario : sameText(m.scenario, s.name));
-export const shownFor = (rows, s) => (rows ?? []).find(m => refersTo(m, s));
+// A row of the scenario table names its scenario exactly: the item, the requirement and the scenario by its name or number, as the command wrote them.
+const exactRef = (m, s) => m.item === s.item && m.requirement === s.requirement && (typeof m.scenario === 'number' ? m.scenario === s.scenario : m.scenario === s.name);
+export const shownFor = (rows, s) => (rows ?? []).find(m => exactRef(m, s));
+// The names of the requirements the plan's items add, change or remove, in order, each once: what a task's Realizes line copies.
+export const requirementNames = (items, ids) => [...new Set([...new Set(ids ?? [])].flatMap(id => (items?.[id]?.capabilities ?? []).flatMap(c => c.ops.map(o => o.name))))];
+// What a Realizes line holds: names separated by semicolons.
+export const realizesOf = text => String(text ?? '').split(';').map(x => x.trim()).filter(Boolean);
 // The Meaning, the part the owner approves: from the Items line to where the Tasks begin (the end of Research relied on); null with no Items line.
 export function meaningOf(text) {
   const lines = dropInstructionLines(text).split('\n'), i = lines.findIndex(l => /^Items:/.test(l));
@@ -566,6 +570,19 @@ export function parsePlan(text) {
   }
 }
 
+// The steps of each task numbered in order, `<task>.1`, `<task>.2`…: {text, notes}, a note for each task whose steps were out of order.
+export function renumberSteps(text) {
+  const notes = [], out = []; let task = null, m = 0, was = [], now = [], tasks = false;
+  const flush = () => { if (task !== null && was.join() !== now.join()) notes.push(`task ${task}: steps ${was.join(', ')} renumbered ${now.join(', ')}`); was = []; now = []; m = 0; };
+  for (const l of String(text ?? '').split('\n')) {
+    if (/^## /.test(l)) { flush(); task = null; tasks = /^## Tasks\s*$/.test(l); }
+    const h = tasks && /^### (\d+)\./.exec(l), st = task !== null && /^- (\d+\.\d+)([ \t].*)$/.exec(l);
+    if (tasks && /^### /.test(l)) { flush(); task = h ? Number(h[1]) : null; }
+    if (st) { was.push(st[1]); now.push(`${task}.${++m}`); out.push(`- ${task}.${m}${st[2]}`); } else out.push(l);
+  }
+  flush();
+  return {text: out.join('\n'), notes};
+}
 // A problem checkPlan reports about the Tests, the Documentation or the tasks: the part written after the Meaning is approved.
 export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?:|task \S+ still|the plan has no task)/.test(s);
 
@@ -576,7 +593,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   hasPlaceholder("the plan's name", p.name, out, placeholders);
   ids.forEach(id => hasPlaceholder('the plan\'s Items line', id, out, placeholders));
   for (const id of dupes(ids)) out.push(`the plan names item "${id}" twice`);
-  for (const id of new Set(ids)) if (!items?.[id]) out.push(`the item "${id}" is not found`);
+  for (const id of new Set(ids)) if (!items?.[id]) out.push(`the item "${id}" is not found; the items are ${Object.keys(items ?? {}).join(', ') || 'none'}`);
 
   const meaning = p.meaning ?? {}, M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
   const present = new Set();
@@ -597,13 +614,13 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       if (!m.text) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} says nothing in "What the owner will see"`);
       if (!['owner', 'proof'].includes(m.confirmedBy)) out.push(`How each scenario is shown: the row for ${m.item} · ${m.requirement} · ${m.scenario} needs "owner" or "proof" in Confirmed by${m.confirmedBy ? ` (it says "${m.confirmedBy}")` : ''}`);
     }
+    const list = scenarioLines(items, [...new Set(ids)]).join('; ');
     for (const s of scen) {
-      if (!rows.some(m => refersTo(m, s))) out.push(`How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
+      if (!rows.some(m => exactRef(m, s))) out.push(`How each scenario is shown: ${s.item} · ${s.requirement} · scenario ${s.scenario} "${s.name}" has no row`);
     }
     for (const m of rows) {
-      if (scen.some(s => refersTo(m, s))) continue;
-      const valid = scen.filter(s => m.item === s.item && sameText(m.requirement, s.requirement));
-      out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items${valid.length ? `; the scenarios of that requirement are ${valid.map(s => `${s.scenario} "${s.name}"`).join(', ')}` : ''}`);
+      if (scen.some(s => exactRef(m, s))) continue;
+      out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items; the scenarios are: ${list || 'none'}`);
     }
   }
   if (present.has('Review')) {
@@ -643,16 +660,14 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   const nums = tasks.map(t => t.n);
   for (const n of new Set(nums.filter((x, i) => x !== null && nums.indexOf(x) !== i))) out.push(`Tasks: number ${n} is used twice`);
   if (tasks.length && nums.some((n, i) => n !== i + 1)) out.push(`Tasks: numbers must run 1, 2, 3… (found ${nums.map(n => n ?? '?').join(', ')})`);
-  const reqNames = [...new Set(ids)].flatMap(id => (items?.[id]?.capabilities ?? []).flatMap(c => c.ops.map(o => o.name.toLowerCase())));
+  const reqNames = requirementNames(items, ids);
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const [k, v] of [['Realizes', t.realizes], ['Proof', t.proof], ['Where', t.where]]) {
       if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
     }
-    const r = String(t.realizes ?? '').toLowerCase();
-    if (r && !REALIZABLE.some(l => r.includes(l.toLowerCase())) && !reqNames.some(n => r.includes(n))) {
-      out.push(`${who}: Realizes names none of the requirements of the items (nor Executive summary, What changes where or Decisions)`);
-    }
+    const known = [...reqNames, ...REALIZABLE], miss = realizesOf(t.realizes).filter(n => !known.includes(n));
+    if (miss.length) out.push(`${who}: Realizes names ${miss.map(n => `"${quote(n)}"`).join(', ')}, which ${miss.length === 1 ? 'is' : 'are'} not a requirement of the items; copy exactly, separated by semicolons: ${known.join('; ')}`);
     if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
     (t.steps ?? []).forEach((s, i) => {
       const at = `${who}: step ${s.n}.${s.m}`;
@@ -727,12 +742,12 @@ export function pathsIn(line, slash) {
 export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []} = {}) {
   const out = [], tasks = plan?.tasks ?? [];
   if (!tasks.length) return out;
-  const named = new Set(), realized = tasks.map(t => String(t.realizes ?? '').toLowerCase());
+  const named = new Set(), realized = new Set(tasks.flatMap(t => realizesOf(t.realizes)));
   for (const s of scenariosOf(items, [...new Set(plan.items ?? [])])) {
-    const key = `${s.item} · ${s.requirement}`.toLowerCase();
+    const key = `${s.item} · ${s.requirement}`;
     if (named.has(key)) continue;
     named.add(key);
-    if (!realized.some(r => r.includes(s.requirement.toLowerCase()))) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
+    if (!realized.has(s.requirement)) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
   }
   const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD (put "new:" before it if the task makes it)`;
   for (const t of tasks) {

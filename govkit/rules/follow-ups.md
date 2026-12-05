@@ -15,15 +15,11 @@ follow-up.
 
 A follow-up is one small file, written from the follow-up template through
 the `follow-up` command. It starts with the follow-up in one line. Its body
-says why it matters, what was seen, what the owner said and, where it
-helps, a possible approach. Its header, which names one target, is at the
+is shaped by the template's sections. Its header, which names one target, is at the
 foot, under `## Record`.
 
 - Name one target. If no capability covers it, the target is
   `new` (`--for new`).
-- Point to the evidence; do not copy it.
-- Write what the reader at the target will need and no more. A section
-  that does not apply says "none".
 - A worker does not run the command. It returns the follow-up's text to the
   action that handed it the work, which adds it.
 

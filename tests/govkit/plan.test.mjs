@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -534,7 +534,7 @@ const PLAN_CASES = [
   ['a decision with no Why', ['- **Why:** it is enough.', '- **Why:**'], /Decisions: "How to search" has no Why/],
   ['a scenario with no row', [ROW_A1, ''], /item-a · Notes can be searched · scenario 1 "A word finds a note" has no row/],
   ['a row matching no scenario', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | 7 | x | proof |\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
-  ['a row with a name that is no scenario, naming the valid ones', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | Nothing like it | x | proof |\n'], /Nothing like it" matches no scenario of the items; the scenarios of that requirement are 1 "A word finds a note", 2 "No note matches"/],
+  ['a row with a name that is no scenario, naming the valid ones', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | Nothing like it | x | proof |\n'], /Nothing like it" matches no scenario of the items; the scenarios are:[^]*item-a · Notes can be searched · 2 \(No note matches\)/],
   ['a row for the wrong requirement', ['| item-b | Notes print tidily |', '| item-b | Notes print neatly |'], /matches no scenario/],
   ['a row with three cells', [ROW_A1, ROW_A1 + '| item-a | Notes can be searched | x |\n'], /has not five cells/],
   ['a row with nothing to see', ['| a test finds milk | owner |', '|  | owner |'], /says nothing in "What the owner will see"/],
@@ -566,7 +566,7 @@ const PLAN_CASES = [
   ['a step with no file', ['- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 the find command exists'], /step 1\.1 names no file/],
   ['a step numbered wrong', ['- 1.2 (no file)', '- 1.3 (no file)'], /step 1\.3 should be numbered 1\.2/],
   ['a step that says nothing', ['- 1.2 (no file): the command is tried by hand', '- 1.2 (no file):'], /step 1\.2 does not say what becomes true/],
-  ['a Realizes that names nothing', ['Realizes: Notes can be searched', 'Realizes: something unrelated'], /Realizes names none/],
+  ['a Realizes that names nothing', ['Realizes: Notes can be searched', 'Realizes: something unrelated'], /Realizes names "something unrelated", which is not a requirement of the items; copy exactly, separated by semicolons: Notes can be searched; /],
 ];
 for (const [name, [from, to], re] of PLAN_CASES) {
   test(`checkPlan reports ${name}`, () => {
@@ -574,15 +574,16 @@ for (const [name, [from, to], re] of PLAN_CASES) {
     assert.ok(out.some(x => re.test(x)), out.join('|'));
   });
 }
-test('checkPlan: a row may name its scenario by name or number, in any case', () => {
-  const named = mutate(PLAN, '| item-a | Notes can be searched | 2 | a test finds nothing |', '| item-a | Notes can be searched | no NOTE matches | a test finds nothing |');
+test('checkPlan: a row may name its scenario by its name or its number, exactly', () => {
+  const named = mutate(PLAN, '| item-a | Notes can be searched | 2 | a test finds nothing |', '| item-a | Notes can be searched | No note matches | a test finds nothing |');
   assert.deepEqual(checkPlan(parsePlan(named), planCtx()), []);
   const p = parsePlan(named), sc = scenariosOf({'item-a': itemA()}, ['item-a']);
   assert.equal(shownFor(p.shown.rows, sc[1]).text, 'a test finds nothing');
   assert.equal(shownFor(p.shown.rows, sc[0]).text, 'a test finds milk');
 });
-test('checkPlan: a Realizes may name a requirement of the items, in any case, or the Executive summary', () => {
-  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: NOTES PRINT TIDILY')), planCtx()), []);
+test('checkPlan: a Realizes may name a requirement of the items exactly, or the Executive summary; another case is a miss', () => {
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: Notes print tidily')), planCtx()), []);
+  assert.match(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: NOTES PRINT TIDILY')), planCtx()).join('\n'), /Realizes names "NOTES PRINT TIDILY"/);
   assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'Realizes: Decisions', 'Realizes: Executive summary')), planCtx()), []);
 });
 test('checkPlan: a step may name a file in backticks, bare, with new:, or with a line', () => {
@@ -750,4 +751,11 @@ test('planShown and meaningOf: what the owner is put, and the span the approval 
   assert.ok(m.startsWith('Items: item-a, item-b\nReview: review') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));
   assert.equal(meaningOf('no items here'), null);
   assert.ok(planPart(PLAN, 'Tasks').startsWith('## Tasks') && planPart(PLAN, 'Nope') === null);
+});
+test('renumberSteps puts the steps of each task in order and says which', () => {
+  const text = '## Tasks\n\n### 1. One\n- 1.1 a\n- 1.3 b\n\n### 2. Two\n- 2.1 c\n';
+  const r = renumberSteps(text);
+  assert.match(r.text, /- 1\.1 a\n- 1\.2 b/);
+  assert.deepEqual(r.notes, ['task 1: steps 1.1, 1.3 renumbered 1.1, 1.2']);
+  assert.deepEqual(renumberSteps(r.text).notes, []);
 });

@@ -12,10 +12,12 @@ after the approval.
 ## Entry kind: meaning
 
 ```
-> Items: the ids of the items this plan delivers, written by the command.
+> Items: the ids of the items this plan delivers, written by the command. One
+> item is the default; several only when the owner says so or they cannot be
+> delivered apart.
 > Review: `check`, `review` or `challenge` (rule `independent-review`): how the
 > plan is reviewed. The level sets the review steps. The owner sees it and may
-> change it with one word (`govkit level`).
+> change it with one word (`govkit level`). Weigh the factors the rule gives.
 > Why: one or two plain lines naming the factors that decided the level.
 Items: <item id>[, <item id>]
 Review: <check | review | challenge>
@@ -86,6 +88,9 @@ Why: <one or two plain lines naming the factors that decided the level>
 ```
 ## Tasks
 > Written after the approval: the tests, the documentation, then the tasks.
+> Read the code each task changes, at the current commit, before writing it.
+> Hand a task whose feasibility is unclear to a research worker (`govkit hand
+> --unit research`). Add no decision about the meaning and omit none.
 > A task states outcomes. Each step names one file and says what becomes true
 > there; a step with no file says `(no file)`. Do not prescribe wording: the
 > task writes it. A task of more than about eight steps is two tasks. Each task
@@ -95,8 +100,11 @@ Why: <one or two plain lines naming the factors that decided the level>
 > Always filled, so that the plan shows tests were considered: "none", with
 > the reason (what proves the change instead); or, for each test added or
 > changed, the behaviour it protects, the risk that could break it, why this is
-> the cheapest test that shows it, and the task that writes it. A proof is
-> small; a test earns its cost (rule: `govkit standard testing`).
+> the cheapest test that shows it, and the task that writes it. A test earns its cost: keep it only while it protects a named accepted
+> behaviour against a credible regression risk, by the cheapest faithful
+> method; prior cost, apparent rigor or test count never justify keeping one.
+> A materially expensive group also states its distinct value, when it runs,
+> and the condition for narrowing or retiring it (`govkit standard testing`).
 
 - <"none", with the reason: what proves the change instead>
 - or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>
@@ -110,11 +118,13 @@ Why: <one or two plain lines naming the factors that decided the level>
 - or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>
 
 ### <n>. <task>
-> Realizes: the names of the requirements it realizes, separated by semicolons.
+> Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements.
 > Read: the files read to write the task: the code, the tests and the texts it
 > changes, and any test, card or rule that today says the opposite.
 > Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order.
-> Proof: one named test or one short check, and its expected result.
+> Proof: one named test or one short check, and its expected result. A proof
+> is small: the delivery review can run it once within two minutes. A suite or
+> a long job is not a proof, and a plan that gives one has a finding.
 > Where: a worker, or here: why it is a small, bounded, low-risk edit.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>

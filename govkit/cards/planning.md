@@ -30,10 +30,7 @@ planner
    goes straight on to `plan-research`. With no request, the work starts at
    `develop-meaning` for items that exist.
 4. judge `plan-research` · Write the questions that the intent and the
-   meaning depend on, and hand them after the owner has said what is wanted
-   (the request, or their answer to the first ask), not before. The first is always: which repository surfaces
-   relate to this work? A question a report already answers for the
-   present commit is cited, not asked again.
+   meaning depend on, after the owner has said what is wanted.
    - Ref: rules `research`
    - Produces: `research` › question
 5. delegate `conduct-research` · Have each question answered. When you have
@@ -45,33 +42,25 @@ planner
    - Expects: `research` › report
    - Then: `scope`
    - Produces: `research` › report; `research` › note
-6. judge `scope` · Propose only the capabilities the request needs: an
-   existing one when its purpose fits, and a new one only when none fits,
-   with one line each on what it covers and leaves out. The ask says which
-   is existing and which is new, and why. Talk it through
-   until the owner agrees. Draft the purpose of each new capability; the
-   template's fields are the judgments.
+6. judge `scope` · Propose the capabilities the request needs. Talk
+   it through until the owner agrees. Draft the purpose of each new
+   capability.
    - Ref: rules `research`
    - Produces: `capability` › purpose
-7. judge `shape-items` · Propose the pieces of work: the fewest that
-   deliver what the owner wants, each one outcome the owner would accept on
-   its own, with the items it depends on. Talk it through. Settle each
+7. judge `shape-items` · Propose the pieces of work, with the items each
+   depends on. Talk it through. Settle each
    overlap with another item or an open plan: take it in, keep it apart
    with the boundary written down, or send it on as a follow-up.
    - Ref: rules `research`, `follow-ups`
    - Produces: `items` › item
 8. judge `shape-requirements` · Take one item at a time. For each
    capability it touches, propose the requirements it adds, changes or
-   removes: a name, one plain sentence, and its scenarios (each a short
-   name, a WHEN and a THEN). Offer concrete scenarios, the edge cases the research found among them, and ask which
-   are right, wrong or missing. A requirement says what is true and holds
-   no design choice.
+   removes, with their scenarios.
    - Produces: `items` › item
-9. judge `order` · Say what each item depends on, or that nothing depends
-   on anything, and so what can be done first. Where it is not already
+9. judge `order` · Say what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
    next.
-10. act `write-intent` · Write the purposes and the items with `govkit record new <plan name> item <id>` and `purpose <capability>`, and the approval entry's other sections: why each part that remains is needed, and "What comes next", your recommendation. The command writes "Shown to the owner". Then check the drafts: `govkit route planning <name>
+10. act `write-intent` · Write the purposes, the items and the approval entry (`govkit record new <plan name>`). Then check the drafts: `govkit route planning <name>
    "intent approved" --check`.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
@@ -89,15 +78,11 @@ planner
    its dependencies delivered, draft the plan: `govkit record new <plan name> plan
    --items <id>[,<id>]`; write its Meaning part and check it with `govkit record
    submit <plan name> plan`. No branch or worktree exists until the owner says
-   yes. Weigh the factors the rule gives and set the level of the plan review.
-   One item is the default; several only when the owner says so or they cannot
-   be delivered apart.
+   yes. Set the level of the plan review.
    - Ref: rules `research`, `independent-review`
    - Produces: `plan` › meaning
-13. act `write-meaning` · Write the plan-ledger approval entry: for a first
-   approval nothing, the command fills it from the plan; for a revised meaning,
-   "What changed" and the `re-check` line (`in context: <why the revision is a
-   small, bounded, low-risk edit>` or `fresh reviewer`). Then run `govkit route
+13. act `write-meaning` · Write the plan-ledger approval entry, if the
+   meaning was revised. Then run `govkit route
    planning <plan name> "plan written" --check`, which stores the fingerprint of
    what the owner will be shown.
    - Mutates: the plan-ledger approval entry
@@ -112,10 +97,7 @@ planner
      and worktree and moves the plan draft and the drafts there. On no,
      the drafts are deleted and nothing else exists.
 15. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
-   sections, then the tasks, as the template asks. Read the code each task
-   changes, at the current commit, before writing it. Hand a task whose
-   feasibility is unclear to a research worker (`govkit hand --unit research`).
-   Add no decision about the meaning and omit none.
+   sections, then the tasks, as the template asks.
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
 

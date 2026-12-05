@@ -6,7 +6,7 @@ import {mkdtempSync, rmSync, writeFileSync, existsSync, realpathSync, mkdirSync}
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
+import {recordSubmit, recordNew} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
 import {defaultOrHead} from '../../govkit/bin/lib/inputs.mjs';
 import {accepted as acceptedRoute} from '../../govkit/bin/lib/complete.mjs';
@@ -15,7 +15,7 @@ import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody, route} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
+import {openAndPlan, passPlanReview, draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
 
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
@@ -209,7 +209,7 @@ test('a plan row confirmed by the owner needs an `observed:` field: a row withou
   const was = read(draftFile), sc = (line) => was.replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, `## Scenarios\n- alpha · Notes can be searched · 1 (A word finds a note): ${line}\n`);
   assert.ok(sc('x') !== was, 'the draft has a Scenarios section');
   writeFileSync(draftFile, sc('agent reported'));
-  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /incomplete/);
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: wrong: .*owner's row needs "observed:[^\n]*\n[^\n]*instruction:[\s\S]*answer: govkit record submit p1 completion --section "Scenarios" -[\s\S]*incomplete: 1 section\n$/);
   refused('record-incomplete', () => finish(wt), 'retry-safe');
   writeFileSync(draftFile, sc('observed: the owner saw the note come back after a restart'));
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
@@ -479,4 +479,22 @@ test('an item delivered by another plan since this one was reviewed: item-not-wa
   const s = state(repo, wt);
   throwsWith(() => accept(wt), /^item-not-wanted \(stop\): the item alpha was delivered by another plan; a plan delivers only wanted items\./);
   assert.deepEqual(state(repo, wt), s);
+}));
+
+test('record new for a completion fills one Scenarios row for each scenario of the plan, with who confirms it', () => inRepo(repo => {
+  const wt = reviewed(repo);
+  start(ctx(wt), {action: 'completion', name: 'p1'});
+  const text = read(join(draftsIn(wt), 'plan-ledger.completion.md'));
+  assert.match(text, /^- alpha · Notes can be searched · [^\n]*: confirmed by proof · accepted on the proof$/m);
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: ok\n/);
+}));
+
+test('record new for an evidence entry writes the task title and its Proof lines from the plan', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: ITEMS});
+  const wt = openAndPlan(repo); passPlanReview(wt);
+  start(ctx(wt), {action: 'execute', name: 'p1'});
+  recordNew(ctx(wt), {name: 'p1', kind: 'evidence', task: '1'});
+  const text = read(join(draftsIn(wt), 'plan-ledger.evidence.md'));
+  assert.match(text, /^summary: task 1: .+$/m);
+  assert.match(text, /^> The plan's proof for task 1: .+$/m);
 }));

@@ -33,21 +33,8 @@ Toward a lighter one:
 
 ## The three levels
 
-Each level does what the one below it does, and adds to it. The plan-review
-card has the steps; the reviewer is given those of its level.
-
-- **Check.** The planner, in its own context, confirms the plan is complete
-  and consistent: every scenario has a task, the files it names exist, and
-  the tasks can be done as written.
-- **Review.** A fresh reviewer makes the Check, then tests each stated risk
-  and assumption: is it true, is the damage limited as claimed, and can the
-  tasks deliver the meaning.
-- **Challenge.** A fresh reviewer makes the Review, then says whether the
-  research is enough to judge the approach and its alternatives; if not,
-  the finding is the question that must be answered first, not an opinion.
-  It tests the plan's "Simpler alternatives considered", looks for a simpler
-  or better way that was not listed, and says what would make the approach
-  fail. It may read the code and look things up, and says what it read.
+Check, review and challenge: each does what the one below it does and adds
+to it. The sections of the plan-review entry say what each level asks.
 
 ## Who reviews
 

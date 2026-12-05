@@ -64,11 +64,13 @@ export function entryDef(kitRoot, record, kind) {
   if (!(info.entries ?? []).some(e => e.name === kind)) throw new Error(`record "${record}" has no entry kind "${kind}"`);
   const lines = templateOf(kitRoot, record, kind).split('\n'), foot = lines.indexOf(FOOT), first = lines.findIndex(l => HEADING.test(l));
   // A template with a foot (an item, a purpose, a follow-up) has its header lines "- key: value" under `## Record`, at the end.
-  const end = foot >= 0 ? foot : first < 0 ? lines.length : first, keys = [], enums = {}, keyLine = foot >= 0 ? /^- ([a-z][a-z-]*): (.*)$/ : /^([a-z][a-z-]*): (.*)$/;
+  const end = foot >= 0 ? foot : first < 0 ? lines.length : first, keys = [], enums = {}, fixed = {}, keyLine = foot >= 0 ? /^- ([a-z][a-z-]*): (.*)$/ : /^([a-z][a-z-]*): (.*)$/;
   for (const l of foot >= 0 ? lines.slice(foot + 1) : lines.slice(1, end)) {
     const m = keyLine.exec(l);
     if (!m) continue;
     keys.push(m[1]);
+    const f = /^(.*?) \(written by the command\)$/.exec(m[2].trim());
+    if (f && !f[1].startsWith('<')) fixed[m[1]] = f[1];   // a command-filled field with a plain value: the command writes that value when it makes the draft
     const e = /^<([^<>]*)>$/.exec(m[2].trim());
     if (e && e[1].includes('|')) enums[m[1]] = e[1].split('|').map(s => s.trim());
   }
@@ -80,7 +82,7 @@ export function entryDef(kitRoot, record, kind) {
     }
     for (const h of sections) { if (guidance[h][0] === COMMAND_MARK) { commandFilled.add(h); guidance[h].shift(); } guidance[h] = guidance[h].join('\n').trim(); }
   }
-  return {record, kind, keys, enums, sections, guidance, commandFilled};
+  return {record, kind, keys, enums, fixed, sections, guidance, commandFilled};
 }
 
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
@@ -88,7 +90,8 @@ const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
 // Keys a template names that an entry may leave empty: a note, the re-check line of a first approval, and the level of a review written before reviews had one.
 // An entry written before the three levels may still hold `depth:` (any review entry).
-const OPTIONAL = ['note', 're-check', 'level'], LEGACY = ['depth'];
+export const OPTIONAL = ['note', 're-check', 'level'];
+const LEGACY = ['depth'];
 // The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];
 export const REQUIRED = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary'];
@@ -117,7 +120,7 @@ export function newEntry(kitRoot, record, kind, header = {}) {
     if (k === 'entry') lines.push('entry: ?');
     else if (has(k) || REQUIRED.includes(k)) lines.push(line(k, has(k) ? given[k] : ''));
   }
-  for (const k of def.keys) lines.push(line(k, given[k] ?? ''));
+  for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
   if (foot < 0 && first >= 0) {   // a review entry holds the question sections of its level
     const keep = new Set(sectionsFor(kitRoot, def, given.level)), out = []; let on = true;
