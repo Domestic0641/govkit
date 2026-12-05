@@ -44,8 +44,7 @@ planner
 6. judge `scope` · Propose only the capabilities the request needs: an
    existing one when its purpose fits, and a new one only when none fits,
    with one line each on what it covers and leaves out. The ask says which
-   is existing and which is new, and why. For a project with no
-   capabilities yet, propose the whole division first. Talk it through
+   is existing and which is new, and why. Talk it through
    until the owner agrees. Draft the purpose of each new capability; the
    template's fields are the judgments.
    - Ref: rules `research`

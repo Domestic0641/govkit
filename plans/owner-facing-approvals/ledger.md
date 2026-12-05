@@ -889,3 +889,31 @@ Every requirement in the three items is an `add`; there is no `change` and no `r
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 02d2a6395
+summary: Task 7: four corrections from the delivery review applied
+task: 7
+outcome: done
+
+## Done
+(a) Deleted the "no capabilities yet" sentence in `govkit/cards/planning.md` (scope step). (b) In `govkit/bin/lib/action.mjs` the meaning-only check message now ends "ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner."; the assertion in `tests/govkit/check-route.test.mjs` checks that ending. (c) Replaced the execute card sentence in `govkit/cards/execute.md` with the worker-returns-test wording. (d) Comment "item 6" became "item 5" in `action.mjs`.
+
+## Proof observed
+`node --test --test-name-pattern="owner route" tests/govkit/check-route.test.mjs`: 4 tests, all pass (after dropping a `$` anchor I had put in the new assertion regex). `node govkit/bin/check-cards.mjs`: no problems. `git diff --stat` shows four files: action.mjs, execute.md, planning.md, check-route.test.mjs. passed
+
+## Differs from the task
+no
+
+## Findings
+none

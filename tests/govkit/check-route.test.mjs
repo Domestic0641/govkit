@@ -130,7 +130,7 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   const wt = planAt(repo), d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'}, plan = join(wt, 'plans/p1/plan.md');
   // the real order: the Meaning is written and checked with no task and the approval entry unfilled
   writeFileSync(plan, MEANING_ONLY());
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: /.test(e.message));
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner\./.test(e.message));
   assert.deepEqual(Object.keys(startOf(d).check.drafts), ['plans/p1/plan.md (Meaning)']);
   // the real route needs the entry and the tasks, which come after the check
   writeFileSync(plan, PLAN());

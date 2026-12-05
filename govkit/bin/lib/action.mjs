@@ -438,7 +438,7 @@ export function route(ctx, opts) {
     if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review changes nothing it reviews, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`);
   }
   const wrote = action === 'planning' && name === 'plan written' ? checkPlanWritten(ctx, {t, started, intent, entries, partly: !!opts.check && stopped}) : null;
-  // The fingerprints of what the owner is shown (docs/action-command.md, "What `route` checks", item 6).
+  // The fingerprints of what the owner is shown (docs/action-command.md, "What `route` checks", item 5).
   const fingerprints = () => {
     if (!CHECKED_ROUTES.includes(name) || !stopped) return null;
     const drafts = {};
@@ -458,7 +458,7 @@ export function route(ctx, opts) {
   }
   if (wrote?.pending.length) {
     storeCheck();
-    throw refuse('plan-invalid', 'retry-safe', `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored; write Tests, Documentation and the tasks, then check again.`);
+    throw refuse('plan-invalid', 'retry-safe', `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored; ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner.`);
   }
   // ---- Commit.
   // A review that passes records the version of each of the plan's items it saw.
