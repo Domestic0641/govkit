@@ -10,8 +10,8 @@ base: 7e630ff63
 summary: Minimum sufficiency is always considered, and the record must prove it was before an intent or a plan can pass.
 for: new capability
 seen-in: stale-item-in-lists
-status: open
-note:
+status: taken
+note: taken: owner-side-of-planning
 
 ## Why it matters
 The trial's first item and meaning were over-engineered: a scenario, tests, a timing measure and a document the request did not need, cut only when the owner asked.
