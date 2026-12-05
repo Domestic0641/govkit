@@ -10,8 +10,8 @@ base: b80a089d0
 summary: Delivery-review findings that need only a small correction must go through planning, a new owner approval of plan written, and another plan review before execute can fix them.
 for: owner-approvals
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 Four one-to-three-line fixes cost two owner stops and about $3; the findings rule says a delivery finding is sent to execute and reviewed, which no route allows.
