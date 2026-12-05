@@ -569,7 +569,7 @@ test('re-review: the first plan review is the full packet, with the research rul
   const p = handed(wt, 'plan-review');
   assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard'));
   assert.ok(p.includes('## Rule `research` · Research') && p.includes('The repository first, and completely'));
-  assert.ok(!p.includes('Not included here') && !p.includes('already holds') && !p.includes('re-review'));
+  assert.ok(!p.includes('Not included here') && !p.includes('already holds') && !p.includes('This is a re-review'));
   assert.equal(count(p, /^kind: plan-review$/gm), 1, 'the template is printed once, as the skeleton');
   assert.ok(!p.includes('## Template:'));
 }));
@@ -613,7 +613,7 @@ test('re-review: a changed Meaning gives the full plan-review packet, the diff a
 
 test('re-review: a second delivery review gets the earlier findings, the diff since without the plan, the new evidence and the changed files', () => inRepo(repo => {
   const wt = planned(repo), first = redelivered(wt, fixTask);
-  assert.ok(first.includes('### Evidence entry') && first.includes('### Range') && first.includes('### Diff stat') && first.includes('keeps notes.') && !first.includes('re-review'));
+  assert.ok(first.includes('### Evidence entry') && first.includes('### Range') && first.includes('### Diff stat') && first.includes('keeps notes.') && !first.includes('This is a re-review'));
   assert.ok(first.includes('## Rule `research` · Research') === false && first.includes('## Not included here'), 'a delivery review does not carry the research rule');
   const p = handed(wt, 'delivery-review');
   assert.match(p, /^# Inputs\n\nThis is a re-review\. An earlier review read everything at /);

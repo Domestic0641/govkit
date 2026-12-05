@@ -48,7 +48,7 @@ test('a new entry reports what is unfilled; a filled one reports nothing', () =>
   assert.ok(!msgs.some(m => m.includes('"entry"')), 'a draft number is allowed');
   for (const h of entryDef(kit, 'research', 'question').sections) assert.ok(msgs.some(m => m.includes(h)), h);
   assert.deepEqual(validateEntry(kit, parsed(filled('research', 'question', {status: 'open', concerns: 'notes'}))), []);
-  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p'}))), []);
+  assert.deepEqual(validateEntry(kit, parsed(filled('plan-ledger', 'approval', {approved: 'meaning', plan: 'p', checked: '2026-12-05T00:00:00.000Z'}))), []);
   assert.deepEqual(REQUIRED.filter(k => !HEADER_KEYS.includes(k)), []);
   assert.ok(!HEADER_KEYS.includes('capability') && !REQUIRED.includes('capability'), 'the header has no capability line');
 });
@@ -125,7 +125,7 @@ test('appendOnly reports a changed title block and a change of trailing spaces',
 test('validateEntry reports empty template keys and placeholders inside values, but not an empty note', () => {
   const ev = filled('plan-ledger', 'evidence', {plan: 'p'}).replace(/^outcome:.*$/m, 'outcome:');
   assert.ok(validateEntry(kit, parsed(ev)).some(m => /"outcome"/.test(m)));
-  const pr = filled('plan-ledger', 'plan-review', {plan: 'p'}).replace(/^meaning-unchanged:.*$/m, 'meaning-unchanged: <yes | no> (written by the command)');
+  const pr = filled('plan-ledger', 'plan-review', {plan: 'p'}).replace(/^meaning-unchanged:.*$/m, 'meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)');
   assert.ok(validateEntry(kit, parsed(pr)).some(m => /meaning-unchanged/.test(m)));
   const f = filled('follow-ups', 'follow-up', {for: 'capability', 'seen-in': 'direct work', status: 'offered'}).replace(/^note:.*$/m, 'note:');
   assert.deepEqual(validateEntry(kit, parsed(f)), []);

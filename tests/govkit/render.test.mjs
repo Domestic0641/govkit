@@ -33,17 +33,17 @@ test('the records lines say where each draft is; a notice stands in for the card
   assert.equal(renderCard(doc, 'execute', kit, {notice: 'held'}), '<!-- slot: inputs -->\n\nheld\n');
 });
 
-test('planning has two stages: the intent stage ends at write-intent; the open stage has the steps that settle findings and those from develop-meaning; each shows its own routes and records', () => {
+test('planning has two stages: the intent stage ends at approve-intent; the open stage has the steps that settle findings and those from develop-meaning; each shows its own routes and records', () => {
   const planning = doc.actions.find(a => a.id === 'planning'), split = splitOf(planning);
   assert.deepEqual(split, {cut: 11, settle: [1]});
   for (const id of ['plan-review', 'execute', 'delivery-review', 'completion', 'worker']) assert.equal(splitOf(doc.actions.find(a => a.id === id)), null, id);
   const labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]);
   const intent = renderCard(doc, 'planning', kit, {stage: 'intent'}), open = renderCard(doc, 'planning', kit, {stage: 'open'});
   assert.deepEqual(labels(intent), planning.steps.slice(0, 11).map(s => s.label));
-  assert.deepEqual(labels(open), ['settle-findings', 'develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']);
+  assert.deepEqual(labels(open), ['settle-findings', 'develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks']);
   const routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
-  assert.deepEqual(routes(intent), ['intent approved', 'intent approved and planning', 'withdrawn', 'blocked', 'findings']);
-  assert.deepEqual(routes(open), ['plan written', 'withdrawn', 'blocked', 'findings']);
+  assert.deepEqual(routes(intent), ['delivery corrected', 'intent approved', 'intent approved and planning', 'withdrawn', 'blocked', 'findings']);
+  assert.deepEqual(routes(open), ['plan written', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
   assert.ok(intent.includes('`governance-ledger` › approval') && !intent.includes('`plan` › meaning'));
   assert.ok(open.includes('`plan` › meaning') && open.includes('`plan` › tasks') && !open.includes('`governance-ledger` › approval'));
   assert.ok(!/`independent-review`/.test(intent.slice(intent.indexOf('# Rules'))) && /`independent-review`/.test(open.slice(open.indexOf('# Rules'))));

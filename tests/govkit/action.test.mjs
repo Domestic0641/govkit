@@ -12,6 +12,8 @@ import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
 import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, PURPOSE} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
+import {PLAN} from './fixtures.mjs';
 
 const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
 const take = (repo, name, o = {}) => (o.owner && name === 'intent approved' ? checked : route)(ctx(repo), {action: 'planning', name: 'p1', route: name, ...o});
@@ -504,3 +506,74 @@ test('draft: several draft processes at once each leave their registration in .s
     assert.deepEqual(readdirSync(intentDir(repo)).filter(f => f.startsWith('.start.')), ['.start.json']);
   } finally { rmSync(repo, {recursive: true, force: true}); }
 });
+
+// ---- corrections go only as far back as they must
+const findingsOnDelivery = wt => {
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'), {open: true});
+  route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'findings'});
+};
+
+test('delivery corrected goes to execute only with the reviewed plan', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  // a plan changed since its review is refused, and nothing is committed
+  const was = read(p), head = git(wt, 'rev-parse', 'HEAD');
+  writeFileSync(p, was.replace('one hour', 'two hours'));
+  refused('plan-moved', () => route(ctx(wt), args), 'stop');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head);
+  // the reviewed plan: no owner, no check, no approval entry; execute can then be started
+  writeFileSync(p, was);
+  const out = route(ctx(wt), args).output;
+  assert.match(out, /\nnext: execute for plan p1\nRun: govkit start execute p1\n/);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
+  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /# Action: execute|You hold the execute card/);
+}));
+
+test('a re-review may be made in context after an independent review', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: PLAN().replace(/- \*\*Independent review:\*\* .*/, '- **Independent review:** yes')});
+  const review = () => { start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md')); return join(draftsIn(wt), 'plan-ledger.plan-review.md'); };
+  // the first review in context is refused
+  const file = review();
+  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
+  // an independent review of that action is committed on the branch
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review, as committed by an earlier route');
+  // the second, in the planner's context, is taken; the other action still needs its own independent review
+  review();
+  assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
+  execute(wt);
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
+  refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');
+}));
+
+test('plan written with --unchanged records the reason and needs no owner; the next plan review quotes it', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
+  const wt = openAndPlan(repo), p = join(wt, 'plans/p1/plan.md'), args = {action: 'planning', name: 'p1', route: 'plan written'}, ledger = () => read(join(wt, 'plans/p1/ledger.md'));
+  const findings = () => { start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'), {open: true}); route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'}); };
+  findings(); start(ctx(wt), {action: 'planning', name: 'p1'});
+  writeFileSync(p, read(p).replace('one hour', 'two hours'));
+  refused('needs-owner', () => route(ctx(wt), args), 'owner-action');
+  // a reason that is empty, holds a line break, or holds < or >, and both flags, are refused
+  for (const bad of ['', '  ', 'two\nlines', 'the <hours> changed']) refused('bad-reason', () => route(ctx(wt), {...args, unchanged: bad}), 'retry-safe');
+  refused('unchanged-refused', () => route(ctx(wt), {...args, unchanged: 'wording', owner: 'yes'}), 'retry-safe');
+  // taken: no owner, no approval entry, the reason in the commit's trailer
+  assert.match(route(ctx(wt), {...args, unchanged: 'the budget is stated in hours, not minutes'}).output, /\nthe Meaning was changed in wording only, as you say: the budget is stated in hours, not minutes;/);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: plan written\n[\s\S]*Govkit-Meaning-Unchanged: the budget is stated in hours, not minutes\n/);
+  assert.equal([...ledger().matchAll(/^kind: approval$/gm)].length, 1, 'nothing was recorded as approved');
+  // the next plan review quotes the reason, and the entry validates
+  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
+  route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
+  assert.match(ledger(), /^meaning-unchanged: wording: the budget is stated in hours, not minutes$/m);
+  // a plan whose ledger holds no approval needs the owner
+  start(ctx(repo), {action: 'planning', name: 'p2'});
+  const wt2 = open(ctx(repo), {name: 'p2', items: 'beta'}).worktree;
+  writeFileSync(join(wt2, 'plans/p2/plan.md'), PLAN('p2', ['beta']).replaceAll('Notes can be searched', 'Notes have tags'));
+  refused('unchanged-refused', () => route(ctx(wt2), {action: 'planning', name: 'p2', route: 'plan written', unchanged: 'wording'}), 'retry-safe');
+}));

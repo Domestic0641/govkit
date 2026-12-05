@@ -163,7 +163,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     throw refuse('not-next', 'stop', `completion follows delivery-review: passed, and the last route on ${branch} is ${last ? `${last.action}: ${last.route}` : 'none'}.`);
   // The owner decides the follow-ups this change raised before the merge (rules/follow-ups.md, "The owner decides, once").
   const offered = followUpsOf(repo).filter(f => f.seenIn === t.name && f.status === 'offered');
-  if (offered.length) throw refuse('follow-ups-offered', 'owner-action', `follow-ups this change raised are still offered: ${offered.map(f => f.id).join(', ')}. Ask the owner about them once; for each, run govkit follow-up set <id> open --owner "<their words>" to take it up, or govkit follow-up set <id> dropped --owner "<their words>" to drop it; then take the route again.`, 'Nothing was changed.');
+  if (offered.length && !report) throw refuse('follow-ups-offered', 'owner-action', `follow-ups this change raised are still offered: ${offered.map(f => f.id).join(', ')}. Ask the owner about them once; for each, run govkit follow-up set <id> open --owner "<their words>" to take it up, or govkit follow-up set <id> dropped --owner "<their words>" to drop it; then take the route again.`, 'Nothing was changed.');
   const dirty = (git(repo, ['status', '--porcelain', '--untracked-files=no']) ?? '').split('\n').filter(Boolean).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `the worktree has uncommitted changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; commit them through a route or put them back.`);
   const tip = sha(repo, `refs/heads/${branch}`), plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
@@ -222,8 +222,9 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     throw refuse(m.code, 'stop', detail, 'Nothing was changed.');
   }
   if (report) {
-    if (m.already) return report([`merge: already on ${def}`]);
-    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered)], [`would commit on ${def}: the merge of ${branch}`]);
+    const note = offered.length ? [`offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [];
+    if (m.already) return report([`merge: already on ${def}`, ...note]);
+    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');

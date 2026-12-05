@@ -15,13 +15,21 @@ by independent-review
 **Procedure:**
 1. observe `read-delivery` · Read the plan, the diff from the branch's
    start, the evidence entries, and the command's list of every changed file
-   with the task that names it. On re-entry after a correction, review the
-   corrected parts and what depends on them.
+   with the task that names it. On re-entry after a correction, the review
+   is made in the planner's context: read the earlier review's findings in
+   the plan ledger and `git diff <the commit the earlier review saw>..HEAD`,
+   and review the corrected parts and what depends on them. A correction
+   that changed the meaning is a finding that touches the meaning.
    - Ref: rules `findings`, `independent-review`
    - Produces: `plan-ledger` › delivery-review
    - Blocked if: an evidence entry is missing or its commit is not on the branch
 2. review `tasks-delivered` · Each task's delivery matches the task, and its
-   proof was observed and shows what the task claims.
+   proof, run by this review, shows what the task claims. The first review
+   runs each task's proof once under `timeout 120` and records the command,
+   the exit code and the last lines; a re-review reruns only the corrected
+   tasks' proofs. The worker's evidence is its account, not the proof. A
+   failing proof is a finding; a run stopped at the limit is a finding that
+   the proof is too slow.
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review

@@ -18,11 +18,14 @@ by independent-review
    purposes of the capabilities touched, the wanted items, the research
    entries the plan cites, and the
    plan's Meaning and Tasks. The command says whether the Meaning is
-   unchanged since its approval. On re-entry after a correction, review the
-   changed parts and what depends on them.
+   unchanged since its approval. On re-entry after a correction, the review
+   is made in the planner's context: read the earlier review's findings in
+   the plan ledger and `git diff <the commit the earlier review saw>..HEAD`,
+   and review the changed parts and what depends on them. A correction that
+   changed the meaning is a finding that touches the meaning.
    - Ref: rules `findings`
    - Produces: `plan-ledger` › plan-review
-   - Blocked if: an input is missing, or the Meaning has changed since its approval
+   - Blocked if: an input is missing, or the Meaning has changed since its approval, unless its `meaning-unchanged` line says it was written with `--unchanged`; then judge the reason
 2. review `research-sufficient` · There is enough research and evidence,
    inside the repository and outside it, to support the approved meaning:
    every decision and claim in it rests on a report, and no question that
@@ -44,7 +47,8 @@ by independent-review
    - Against: `capability` › purpose; `items` › item; `plan` › meaning
    - Produces: `plan-ledger` › plan-review
 5. review `tasks-faithful` · The tasks carry the whole meaning and nothing
-   else, each proof would show what it claims, a cheap executor can
+   else, each proof would show what it claims and is one named test or one short
+   check (a suite or a long job is a finding), a cheap executor can
    follow each task from the repository alone, and each Where line that
    keeps a task here is right: the task is a small, bounded, low-risk edit.
    - Of: `read-plan`

@@ -109,6 +109,11 @@ When the plan's Independent review line says yes, `plan-review` and
 returned review for the commit under review, and the entry must be as the
 reviewer wrote it. The command writes the entry's `reviewer` line.
 
+This holds for the first review of each kind on the branch. Once an
+independent review of an action is committed there, a later review of that
+action, a re-review of corrections, may be made in the planner's context,
+with `reviewer: same context`.
+
 A review belongs to the commit it was handed at: if the branch has moved,
 the review is handed again. A review taken from a worker is committed as
 written on every route, whatever the plan says. A reviewer line that says

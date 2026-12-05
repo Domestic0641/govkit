@@ -11,7 +11,8 @@ executor
 
 **Procedure:**
 1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
-   lines of the Meaning it realizes.
+   lines of the Meaning it realizes. On re-entry by `delivery corrected`,
+   correct only what the settled delivery findings name.
    - Blocked if: a task cannot be done as written
 2. delegate `hand-tasks` · Hand every task on, singly or in groups (`govkit hand
    --unit tasks --tasks <n,…>`, then `govkit hand wait`), unless its Where
@@ -20,14 +21,20 @@ executor
    The planning session decides the correction and records what changed and
    why in the evidence, where the delivery review judges it; any other
    detail that has to change is recorded in the evidence too. Neither is a
-   change of meaning, and neither is put to the owner.
+   change of meaning, and neither is put to the owner. On re-entry by
+   `delivery corrected`, the planner makes a fix itself when it is a small,
+   bounded, low-risk edit and says why in the evidence; otherwise it hands
+   it, and the worker reads the finding lines in the delivery review's entry
+   in the plan ledger, as the worker card says. Each corrected task gets a
+   new evidence entry, which tells the re-review which proofs to run again.
    - Invokes: worker
    - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
    - Expects: `plan-ledger` › evidence
    - Then: `assess-returns`
    - Produces: `plan-ledger` › evidence
-3. judge `assess-returns` · For each returned entry: was the proof observed,
-   and does the result match the task? Correct inside the task; return
+3. judge `assess-returns` · For each returned entry: the evidence records
+   what the worker ran, as its account; was the proof observed, and does
+   the result match the task? Correct inside the task; return
    everything else as a finding or a follow-up.
    - Ref: rules `findings`, `follow-ups`
    - Produces: `plan-ledger` › evidence

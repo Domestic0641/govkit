@@ -49,6 +49,11 @@ its end. Then set its status:
   read it.
 - `dropped`: the owner said no. Add their words.
 
+At completion the order is: the check (`accepted --check`, which lists the
+offered follow-ups), one ask that lists every offered follow-up, then each
+set `open` with the owner's words, then the route. One yes accepts, merges
+and keeps them all.
+
 When the owner raised the item themselves, write it as `open` with their
 words and do not ask again.
 

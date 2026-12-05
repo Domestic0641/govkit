@@ -59,7 +59,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   const r = doOpen(repo), wt = wtOf(repo);
   assert.equal(r.worktree, wt);
   assert.match(r.output, /^opened: change\/p1\nitems: alpha\nworktree: .*\.govkit\/worktrees\/p1\nplan file: .*plans\/p1\/plan\.md\ndrafts:\n/);
-  assert.match(r.output, /Then: govkit route planning p1 "plan written" --owner "<their words>"\n$/);
+  assert.match(r.output, /Then: govkit route planning p1 "plan written" --check, then ask the owner\n$/);
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
@@ -256,9 +256,9 @@ test('plan written after findings on the tasks needs no owner, no check and no a
   refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(p, read(p).replace('one hour', 'two hours'));
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   assert.doesNotMatch(route(ctx(wt), {...args, check: true}).output, /unchanged since its approval/);
   refused('needs-owner', () => route(ctx(wt), args), 'owner-action');
-  fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   takePlan(wt, 'the revision, yes');
   assert.equal(count(ledger(), /^kind: approval$/gm), 2);
 }));

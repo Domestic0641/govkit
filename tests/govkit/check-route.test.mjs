@@ -9,6 +9,7 @@ import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, PURPOSE} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
+import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
 // ---- a snapshot: refs, status, worktrees, every drafts folder's files
 // A check stores its fingerprints in the start record, so a snapshot leaves that key out (and the lock folder).
@@ -38,9 +39,9 @@ test('intent approved --check: refuses as the route would, passes without --owne
   writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'tags', add: 'Notes have tags'}));
   const before = snap(repo, repo);
   const out = route(ctx(repo), {...args, check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n');
+  assert.equal(out, 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n\nPut this to the owner:\n\nFilled in.\n');
   assert.deepEqual(snap(repo, repo), before);
-  assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['item.alpha.md', 'purpose.tags.md']);
+  assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['governance-ledger.approval.md', 'item.alpha.md', 'purpose.tags.md']);
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
   assert.match(readRecord(repo, 'items/alpha.md'), /^authority: yes$/m);
 }));
@@ -60,7 +61,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n');
+  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n(governance-ledger.approval.md)\nFilled in.\n\n(plan-ledger.approval.md)\nFilled in.\n');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
   assert.match(readRecord(repo, 'items/beta.md'), /^route: plan written$/m);
@@ -106,10 +107,40 @@ test('an owner route refuses a draft changed since the check, and names it', () 
   writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes have colours'}));
   assert.throws(() => route(ctx(repo), {...args, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('item.beta.md') && !e.message.includes('item.alpha.md') && /--check/.test(e.message));
   assert.equal(readRecord(repo, 'items/beta.md'), null);
-  // the approval entry is written after the answer: editing it is not a change of what was shown
+  // the approval entry is written before the check: editing it after is a change of what was shown
   route(ctx(repo), {...args, check: true});
-  writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('Filled in.', 'Filled in, with the owner\'s choice.'));
+  const approval = join(dir, 'governance-ledger.approval.md'), shown = read(approval);
+  writeFileSync(approval, shown.replace('Filled in.', 'Filled in, with the owner\'s choice.'));
+  assert.throws(() => route(ctx(repo), {...args, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('governance-ledger.approval.md'));
+  // the header lines the route writes are not compared
+  writeFileSync(approval, shown.replace(/^date:.*$/m, 'date: 2000-01-01'));
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: /);
+}));
+
+test('an approval changed after the check is refused and the check prints its summary; the route writes only `checked:` beside the owner\'s words', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'}, approval = join(dir, 'governance-ledger.approval.md');
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  // an approval entry not written is refused under --check, as the real route would
+  refused('record-missing', () => route(ctx(repo), {...args, check: true}), 'retry-safe');
+  fill(approval);
+  writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, '## Shown to the owner\nAlpha adds search; nothing else.'));
+  const out = route(ctx(repo), {...args, check: true}).output;
+  assert.ok(out.endsWith('\nPut this to the owner:\n\nAlpha adds search; nothing else.\n'), out);
+  const at = startOf(dir).check.at;
+  assert.match(at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
+  // an edit of the summary after the check is refused; the route's own header lines are not compared
+  writeFileSync(approval, read(approval).replace('Alpha adds search', 'Alpha adds more'));
+  assert.throws(() => route(ctx(repo), {...args, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('governance-ledger.approval.md'));
+  writeFileSync(approval, read(approval).replace('Alpha adds more', 'Alpha adds search'));
+  route(ctx(repo), {...args, check: true});
+  const at2 = startOf(dir).check.at;
+  assert.match(route(ctx(repo), {...args, owner: 'yes, as shown'}).output, /^commit: /);
+  const entry = parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1), h = k => entry.header.find(x => x.key === k)?.value;
+  assert.equal(h('checked'), at2);
+  assert.equal(h('authority'), 'yes, as shown');
+  assert.ok(entry.body.includes('Alpha adds search; nothing else.'));
 }));
 
 test('an owner route refuses without a check', () => inRepo(repo => {
@@ -128,13 +159,14 @@ test('an owner route refuses without a check', () => inRepo(repo => {
 test('an owner route records unchanged drafts; tasks and withdraw are not compared', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   const wt = planAt(repo), d = draftsIn(wt), args = {action: 'planning', name: 'p1', route: 'plan written'}, plan = join(wt, 'plans/p1/plan.md');
-  // the real order: the Meaning is written and checked with no task and the approval entry unfilled
+  // the real order: the Meaning and the approval entry are written, and checked with no task; the check refuses an approval entry not written
   writeFileSync(plan, MEANING_ONLY());
-  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*ask the owner now; after their answer write the approval entry and the tasks, then take the route with --owner\./.test(e.message));
-  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['plans/p1/plan.md (Meaning)']);
-  // the real route needs the entry and the tasks, which come after the check
-  writeFileSync(plan, PLAN());
+  refused('record-missing', () => route(ctx(wt), {...args, check: true}), 'retry-safe');
   fill(join(d, 'plan-ledger.approval.md')); fill(join(d, 'governance-ledger.approval.md'));
+  assert.throws(() => route(ctx(wt), {...args, check: true}), e => /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*[Tt]he approval entry is written before the check and the owner asked after it.*after their answer write the tasks, then take the route with --owner\./.test(e.message) && e.message.includes('`write-tasks`'));
+  assert.deepEqual(Object.keys(startOf(d).check.drafts), ['governance-ledger.approval.md', 'plan-ledger.approval.md', 'plans/p1/plan.md (Meaning)']);
+  // the real route needs the tasks, which come after the check
+  writeFileSync(plan, PLAN());
   assert.match(route(ctx(wt), {...args, owner: 'the meaning, yes'}).output, /^commit: /);
   // a Meaning edited after the check is refused, naming the Meaning; withdrawing is never refused
   const wt2 = planAt(repo, 'p2', 'beta'), d2 = draftsIn(wt2, 'p2'), plan2 = join(wt2, 'plans/p2/plan.md');
@@ -145,6 +177,16 @@ test('an owner route records unchanged drafts; tasks and withdraw are not compar
   writeFileSync(plan2, read(plan2).replace('plain grep', 'a regular expression'));
   assert.throws(() => route(ctx(wt2), {...args2, owner: 'yes'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('plans/p2/plan.md (Meaning)'));
   assert.match(route(ctx(wt2), {...args2, route: 'withdrawn', owner: 'drop it'}).output, /^commit: /);
+}));
+
+test('accepted --check lists offered follow-ups; the route still refuses them', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = toCompletion(repo), args = {action: 'completion', name: 'p1', route: 'accepted'};
+  readyCompletion(wt);
+  const id = addFollowUp(ctx(wt), {for: 'notes', summary: 'Look at alpha', why: 'W', seen: 'S', seenIn: 'p1'}).id;
+  const out = route(ctx(wt), {...args, check: true}).output;
+  assert.match(out, new RegExp(`\\noffered follow-ups, to be set open or dropped with the owner's words before the route: ${id}\\n`));
+  refused('follow-ups-offered', () => route(ctx(wt), {...args, owner: 'Yes'}), 'owner-action');
 }));
 
 test('accepted compares nothing written after the answer, and needs a check', () => inRepo(repo => {

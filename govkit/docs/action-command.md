@@ -115,9 +115,15 @@ what to fix, and nothing is committed.
    entry's `authority` line.
    For the owner's routes `intent approved`, `intent approved and planning`,
    `plan written` and `accepted`, a check (`--check`) must have been run
-   before, and every draft it saw must be unchanged since; otherwise the
-   route is refused (`no-check`, `changed-since-check`) and the changed text
-   is shown to the owner again. This ties what is recorded as approved to
+   before, and every draft it saw, the approval entry included (all but the
+   header lines the route writes), must be unchanged since. The approval
+   entry is written before the check; for `accepted` the completion entry is
+   still written after the answer and is not compared, and the check lists
+   any offered follow-up instead of refusing. The check prints the approval's
+   "Shown to the owner" section as the text to put to the owner, and the
+   route writes the time of the check in the entry's `checked:` line.
+   Otherwise the route is refused (`no-check`, `changed-since-check`) and
+   the changed text is shown to the owner again. This ties what is recorded as approved to
    what was checked before the owner was asked; it cannot prove what the
    owner read.
    One exception: `plan written` on a plan whose ledger holds an approval and
@@ -127,8 +133,20 @@ what to fix, and nothing is committed.
    approved, commits the corrected plan, and says so in one line: `the Meaning
    is unchanged since its approval (<commit>): no approval is needed to send
    the corrected tasks back`. `start planning` on such a plan names the route
-   without `--owner`. A changed Meaning, or one never approved, is refused
+   without `--owner`. A changed Meaning passed without `--unchanged`, or one never approved, is refused
    `needs-owner` as before.
+
+   A second exception: `plan written --unchanged "<why>"` takes a Meaning
+   changed only in wording or an implementation detail without the owner's
+   words, on a plan whose ledger holds an approval. The reason is written in
+   the commit's `Govkit-Meaning-Unchanged` trailer, and the next plan
+   review's `meaning-unchanged` line quotes it; that review judges it, and a
+   correction that did change the meaning is a finding for the owner.
+
+   `delivery corrected`, a planning route to execute, is taken after a
+   delivery review's findings that need only the delivery corrected. It needs
+   no owner words and is refused (`plan-moved`) when the plan changed, or was
+   written again, since its review passed.
 6. The action's own checks (7e for planning, 7g for completion) pass.
 
 Then it fills the `route` and `date` lines (`session` and `base` are
