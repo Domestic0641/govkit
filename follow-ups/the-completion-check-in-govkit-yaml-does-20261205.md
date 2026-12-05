@@ -28,5 +28,5 @@ none
 - summary: The completion check in govkit.yaml does not run action, open, hand or complete tests, so a regression there is not caught before a merge.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note: open: Yes
+- status: dropped
+- note: dropped: Yes (delivered directly in commits 892231f65 and 0fb24c318: the check runs every test file)
