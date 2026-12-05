@@ -7,7 +7,7 @@ Nothing of a change is merged into the default branch before the owner's accepta
 
 #### Scenario: The owner accepts
 - WHEN the owner accepts the change
-- THEN the project's check is run, and only if it passes is the change merged into the default branch
+- THEN the change is merged into the default branch only if the project's check has passed on the code being merged
 
 #### Scenario: A change is withdrawn
 - WHEN the owner withdraws a change

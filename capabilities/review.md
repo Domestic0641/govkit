@@ -88,9 +88,13 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN a corrected delivery is checked again
 - THEN only the proofs of the corrected tasks are run again
 
+#### Scenario: The project's check runs once
+- WHEN the project's check has passed on the code as it stands
+- THEN it is not run again at acceptance or at the merge, unless the code or the default branch has changed since
+
 #### Scenario: Who reviews the delivery
-- WHEN the mechanical check raises a doubt, or the plan was reviewed by a fresh reviewer
-- THEN a fresh reviewer reviews the delivery; otherwise the planner does, in its own context
+- WHEN a delivery is to be reviewed
+- THEN the planning session reviews it in its own context; a fresh session on the same model reviews it instead when the planning session carried out the tasks itself, when the mechanical check raises a doubt, or when the change is too large to read without crowding the planning session's context
 
 #### Scenario: What the review judges
 - WHEN the delivery is reviewed
