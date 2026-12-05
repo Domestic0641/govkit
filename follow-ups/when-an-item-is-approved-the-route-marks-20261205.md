@@ -28,5 +28,5 @@ none
 - summary: When an item is approved, the route marks the follow-ups it takes up as taken.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

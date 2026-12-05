@@ -28,5 +28,5 @@ none
 - summary: govkit hand wait printed 'cost: 0' for a research worker that ran for several minutes.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

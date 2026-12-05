@@ -28,5 +28,5 @@ none
 - summary: govkit hand wait prints cost: 0 for a returned worker while the change's real cost keeps growing.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note: open: Yes
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

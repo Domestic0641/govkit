@@ -28,5 +28,5 @@ none
 - summary: Text shown to the owner is structured in brief paragraphs or bullets, easy to read quickly, never a wall of text.
 - for: owner-approvals
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

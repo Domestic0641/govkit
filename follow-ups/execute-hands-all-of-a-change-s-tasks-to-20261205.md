@@ -28,5 +28,5 @@ none
 - summary: Execute hands all of a change's tasks to one worker by default, and splits them only when different models, concurrency, or a time, cost or quality gain justifies it.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

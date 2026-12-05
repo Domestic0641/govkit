@@ -28,5 +28,5 @@ none
 - summary: The two-rounds rule counts rounds since the owner last answered: after an owner turn the planner may send work back twice more, and stops on the third.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)

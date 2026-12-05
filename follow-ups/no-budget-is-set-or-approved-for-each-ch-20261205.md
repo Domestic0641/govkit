@@ -28,5 +28,5 @@ none
 - summary: No budget is set or approved for each change; the plan's Budget line and its 1.5-times stop for the owner are dropped.
 - for: new capability
 - seen-in: observed-proofs-and-cheap-corrections
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 892231f65)
