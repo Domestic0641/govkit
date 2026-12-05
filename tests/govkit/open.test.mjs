@@ -234,6 +234,35 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   assert.equal(count(read(join(wt, 'plans/p1/ledger.md')), /^kind: approval$/gm), 2);
 }));
 
+test('plan written after findings on the tasks needs no owner, no check and no approval entry while the Meaning is as approved; a Meaning edit still needs the owner', () => inRepo(repo => {
+  const wt = planned(repo), p = join(wt, 'plans/p1/plan.md'), ledger = () => read(join(wt, 'plans/p1/ledger.md')), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  const findings = () => {
+    start(ctx(wt), {action: 'plan-review', name: 'p1'});
+    fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'), {open: true});
+    route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'});
+  };
+  findings();
+  assert.match(start(ctx(wt), {action: 'planning', name: 'p1'}).output, /\nThe Meaning is unchanged since its approval \([0-9a-f]+\)\. To send corrected tasks back, no owner is needed: govkit route planning p1 "plan written"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route planning p1 "plan written" --check\n$/);
+  writeFileSync(p, read(p).replace('add the find command', 'add the find command, with a flag'));
+  const r = route(ctx(wt), args);
+  assert.match(r.output, /\nthe Meaning is unchanged since its approval \([0-9a-f]+\): no approval is needed to send the corrected tasks back\nnext: plan-review for plan p1\n/);
+  assert.equal(count(ledger(), /^kind: approval$/gm), 1, 'nothing was recorded as approved');
+  assert.match(git(wt, 'log', '--format=%B', '-1'), /Govkit-Route: plan written\n/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/plan.md'), /with a flag/);
+  // the Meaning edit of a second round needs the owner as before; a stale approval draft is not taken as one
+  findings();
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
+  refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
+  start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+  writeFileSync(p, read(p).replace('one hour', 'two hours'));
+  assert.doesNotMatch(route(ctx(wt), {...args, check: true}).output, /unchanged since its approval/);
+  refused('needs-owner', () => route(ctx(wt), args), 'owner-action');
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
+  takePlan(wt, 'the revision, yes');
+  assert.equal(count(ledger(), /^kind: approval$/gm), 2);
+}));
+
 test('the other actions: their inputs name the plan\'s items and the requirements now; plan-moved as today', () => inRepo(repo => {
   const wt = planned(repo);
   const o = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;

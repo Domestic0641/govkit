@@ -271,7 +271,9 @@ export function start(ctx, opts) {
   // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
   let full = card.replace(SLOT, () => inputs.replace(/\n+$/, '\n')) + '\n# Drafts\n\n' + (paths.length ? paths.map(p => `- ${p}`).join('\n') + '\n\n' : 'none\n\n') + 'Fill each draft. Nothing is committed until the route.\n';
   const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (stage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
-  if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  const free = action === 'planning' && stage === 'open' ? approvedMeaning(repo, t) : null;
+  if (owned && free) full += `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
+  else if (owned) full += `\nBefore you ask the owner, check the drafts: govkit route ${action} ${t.name} "${owned}" --check\n`;
   full = `This output is ${full.split('\n').length + 1} lines. Read it whole.\n\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
   return {output: full, drafts: paths, dir};
 }
@@ -279,12 +281,21 @@ export function start(ctx, opts) {
 // ---- route
 const ledgerCount = text => { try { return listEntries(text ?? '').length; } catch { return 0; } };
 // yes when the Meaning at HEAD equals the Meaning at the newest `plan written` commit of this plan on its branch.
-function meaningUnchanged(repo, t) {
+export function meaningUnchanged(repo, t) {
   const written = writtenPlan(repo, t);
   if (!written) return false;
   const at = ref => { const o = git(repo, ['show', `${ref}:${planFile(t.name)}`], {soft: true}); return o === null ? null : planPart(o, 'Meaning'); };
   const now = at('HEAD'), then = at(written.commit);
   return now !== null && now === then;
+}
+// The newest `plan written` commit when the plan's ledger holds an approval and the Meaning in the worktree is the Meaning that commit holds
+// (each `plan written` since the approval kept it so), else null.
+function approvedMeaning(repo, t) {
+  const written = writtenPlan(repo, t), text = planText(repo, t.name);
+  if (!written || text === null) return null;
+  let approved = false; try { approved = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(e => hv(e, 'kind') === 'approval'); } catch { /* none */ }
+  const then = planPart(readAt(repo, written.commit, planFile(t.name)) ?? '', 'Meaning');
+  return approved && then !== null && planPart(text, 'Meaning') === then ? written.commit : null;
 }
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
 
@@ -360,11 +371,15 @@ export function route(ctx, opts) {
   }
   const decidedIdx = r.decided.map(d => a.steps.findIndex(s => s.label === d.label)), firstAct = a.steps.findIndex(s => s.type === 'act');
   const lenient = name === 'blocked' || name === 'findings' || ((r.kind === 're-route' || r.kind === 'end') && decidedIdx.every(i => i < (firstAct < 0 ? Infinity : firstAct)));
-  const stopped = ownerRoutes(a).includes(name);
+  // `plan written` with the Meaning as the owner approved it (and no item or purpose drafted) sends corrected tasks back: no owner, nothing approved.
+  const free = action === 'planning' && stage === 'open' && name === 'plan written' && !Object.keys(started.drafts ?? {}).some(f => DRAFT_FILE.test(f)) ? approvedMeaning(repo, t) : null;
+  const stopped = ownerRoutes(a).includes(name) && !free, kept = free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : null;
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
   const owner = collapse(opts.owner);
-  if (stopped && !owner && !opts.check)
-    throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner; ask them, then pass their words: --owner "<their words>".`);
+  if (stopped && !owner && !opts.check) {
+    const was = action === 'planning' && name === 'plan written' ? writtenPlan(repo, t) : null;
+    throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner${was ? ` (the Meaning is not as it was when it was approved, ${shortOf(repo, was.commit)})` : ''}; ask them, then pass their words: --owner "<their words>".`);
+  }
   // planning commits what the owner wants (purposes, items, their approval) only on intent approved and plan written.
   const intentRoute = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name);
   // Collect the drafts.
@@ -374,8 +389,8 @@ export function route(ctx, opts) {
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
     const untouched = text === null || sha1(text) === started.drafts?.[d.file]?.sha1;
     if (!untouched && !stopped && ['approval', 'completion'].includes(d.entry))
-      throw refuse('needs-owner-route', 'retry-safe', `${d.file} records an owner decision, and the route ${name} is not one the owner decides; take the owner's route, or put the draft back.`);
-    if (need === 'skip' || (action === 'planning' && !intentRoute && d.id !== 'research')) continue;
+      throw refuse('needs-owner-route', 'retry-safe', free ? `${d.file} records an owner decision, and the Meaning is unchanged, so nothing is approved on this route; put the draft back.` : `${d.file} records an owner decision, and the route ${name} is not one the owner decides; take the owner's route, or put the draft back.`);
+    if (need === 'skip' || (action === 'planning' && !intentRoute && d.id !== 'research') || (free && d.entry === 'approval')) continue;
     if (untouched) {
       // Under --check the entry the owner's answer comes before is not yet written: it is reported, not refused.
       if (opts.check && stopped && ['approval', 'completion'].includes(d.entry) && (need === 'on' || (need === 'plain' && !lenient))) { unfilled.push(d.file); continue; }
@@ -486,7 +501,7 @@ export function route(ctx, opts) {
     return {output: out.join('\n') + '\n', check: true};
   };
   if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
-  if (opts.check) return report();
+  if (opts.check) return report([], kept ? [kept] : []);
   const lines = [];
   if (earlier) lines.push(`commit: ${shortOf(repo, earlier)} on ${RECORDS_BRANCH}: ${pathsOf(repo, earlier)} (made by an earlier try)`);
   else if (onRecords.length || artifacts.length) {
@@ -551,7 +566,7 @@ export function route(ctx, opts) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
-  const out = [...lines, ...spaces, `next: ${r.to} for ${t.label}`];
+  const out = [...lines, ...spaces, ...(kept ? [kept] : []), `next: ${r.to} for ${t.label}`];
   if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t));
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit open <a name> --items <id>`);

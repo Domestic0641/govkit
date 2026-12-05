@@ -91,8 +91,8 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }
 
-// The whole form: every template, every rule and standard in full. options: given (ids of rules the session already holds), standards
-// (ids of standards to append), only ([{id, entry}]: of the templates the card shows, show only these).
+// The whole form: every template, every rule and standard in full. options: given (ids of rules left out and named with their command),
+// standards (ids of standards to append), only ([{id, entry}]: of the templates the card shows, show only these; none shows no template).
 function wholeCard(doc, actionId, kitRoot, options = {}) {
   const a = doc.actions.find(x => x.id === actionId);
   if (!a) throw new Error(`no action ${actionId}`);
@@ -107,11 +107,10 @@ function wholeCard(doc, actionId, kitRoot, options = {}) {
     `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, ''];
   out.push('# Procedure', '', ...a.steps.flatMap((s, i) => stepLines(s, i)), '');
 
-  out.push('# Records and templates', '');
-  let shown;
-  if (returning) shown = returnedOf(a);
-  else { out.push(...a.records.map(recordLine), ''); shown = a.records; }
+  let shown = returning ? returnedOf(a) : a.records;
   if (options.only) shown = shown.filter(r => options.only.some(o => o.id === r.id && o.entry === r.entry));
+  if (!returning || shown.length) out.push('# Records and templates', '');
+  if (!returning) out.push(...a.records.map(recordLine), '');
   for (const r of shown) out.push(`## Template: \`${r.id}\` › ${r.entry}`, '', ...fence(templateOf(kitRoot, r.id, r.entry)), '');
 
   out.push('# Routes', '', ...a.routes.flatMap(routeLines));
@@ -124,9 +123,9 @@ function wholeCard(doc, actionId, kitRoot, options = {}) {
 
   const full = [], held = [];
   for (const id of rulesOf(a)) { const r = doc.rules.find(x => x.id === id); if (!r || appliesOf(r) === 'always') continue;
-    if (given.has(id)) held.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary}`); else full.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }
+    if (given.has(id)) held.push(`- **${r.title}** (\`${id}\`): ${r.fields.Summary} \`govkit rule ${id}\` prints it.`); else full.push(`## Rule \`${id}\` · ${r.title}`, '', r.fields.Statement, ''); }
   if (full.length || held.length) out.push('# Rules', '', ...full);
-  if (held.length) out.push('## Rules this session already holds', '', ...held, '');
+  if (held.length) out.push('## Not included here', '', ...held, '');
   if (standards.length) out.push('# Standards', '', ...standards.map(id => readFileSync(stdFile(id), 'utf8').trim() + '\n'));
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 }

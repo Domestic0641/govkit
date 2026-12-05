@@ -58,14 +58,28 @@ It is called inside a started action, and the unit must suit the action:
 research in `planning`, at either stage, tasks in `execute`, each review
 in its own action.
 
-- **The packet** is the worker card with only the unit's template, the
-  rules the unit needs, and the unit's inputs: the questions as drafted; or
+- **The packet** is the worker card, the result skeleton (the unit's
+  template, filled with its header, printed once), the rules the unit needs, and the unit's inputs: the questions as drafted; or
   the tasks with the Meaning lines they realize and the plan's Tests and
   Documentation sections; or, for a review, the purpose of each capability
   the plan's items touch, each item's file, those capabilities'
   requirements at the default branch, the research the plan cites, the
   plan, and for a delivery review the evidence, the range of commits and
   its diff stat. Nothing else from the calling context.
+- **A re-review** is a review of a kind the plan's ledger already holds
+  (a committed review with route `findings` or `passed`). Its packet says so
+  first, and gives the earlier finding lines with their settlements, the
+  diff since the commit the latest such review read (for a delivery review,
+  without `plans/<name>/`, with the evidence added since and the changed
+  files), whether the Meaning is unchanged since its approval, and the other
+  inputs and the standards by path or name only. The research rule is named,
+  not carried. The result skeleton lets a section the corrections do not touch
+  read `unchanged since entry <n>`. When the diff touches the Meaning, the
+  packet is the full first-review packet with the diff added.
+- **The launch prompt** gives the packet's line count and, for a packet over
+  700 lines or 40,000 characters, the parts of at most 600 lines to read in
+  order. The research rule is carried whole for research and for a first plan
+  review; every other packet names it with `govkit rule research`.
 - **The worker** runs in the plan's workspace, named
   `worker · <unit> · <plan>`, on the
   model its role has in `config/model-roles.yaml`. A model the host does

@@ -89,9 +89,10 @@ again: govkit start <action> <name> --full`. A card the kit has changed
 since is printed again. With no session id nothing is remembered. A rule or
 standard is printed whole each time it is asked for.
 
-A worker's packet (`hand-over.md`) is the other form: the worker card with
-its template and the full text of the rules and standards its unit uses,
-because a worker cannot run a command to read them.
+A worker's packet (`hand-over.md`) is the other form: the worker card and
+the full text of the rules and standards its unit uses, because a worker
+cannot run a command to read them. Its result template is printed once, as
+the skeleton under "Result to fill".
 `node govkit/bin/render.mjs <action> [--stage intent|open]` prints the
 agent's card; `--whole` prints the form with every template, rule and
 standard in full.
@@ -119,6 +120,15 @@ what to fix, and nothing is committed.
    is shown to the owner again. This ties what is recorded as approved to
    what was checked before the owner was asked; it cannot prove what the
    owner read.
+   One exception: `plan written` on a plan whose ledger holds an approval and
+   whose Meaning is, byte for byte, the Meaning of its newest `plan written`
+   commit (and with no item or purpose drafted) is not an owner route. It
+   needs no `--owner`, no check and no approval entry, records nothing as
+   approved, commits the corrected plan, and says so in one line: `the Meaning
+   is unchanged since its approval (<commit>): no approval is needed to send
+   the corrected tasks back`. `start planning` on such a plan names the route
+   without `--owner`. A changed Meaning, or one never approved, is refused
+   `needs-owner` as before.
 6. The action's own checks (7e for planning, 7g for completion) pass.
 
 Then it fills the `route` and `date` lines (`session` and `base` are

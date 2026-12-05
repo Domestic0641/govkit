@@ -160,7 +160,9 @@ The purposes, the items, their approval and the research are committed on
 the records branch; the plan and its ledger on the change's branch. The
 owner may withdraw a plan at any stop: the route records their words in the
 plan ledger, the items stay wanted, and the branch is removed only on their
-release. A report that stopped at its budget or was blocked does not
+release. Corrected tasks go back to the review by `plan written` with no
+owner words and no new approval entry, when the command says the Meaning is
+unchanged since its approval. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context.

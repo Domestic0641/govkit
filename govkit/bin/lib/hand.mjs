@@ -8,12 +8,12 @@ import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, readAt} from './git-store.mjs';
-import {HAND, NAME, CHANGE_PREFIX, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan} from './plan.mjs';
+import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
+import {parsePlan, planPart} from './plan.mjs';
 import {today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
-import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded} from './action.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, meaningUnchanged} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
@@ -25,7 +25,7 @@ const DRAFT = {research: 'research.report.md', tasks: 'plan-ledger.evidence.md',
 const ID = /^(research|tasks|plan-review|delivery-review)-\d{14}(-\d+)?$/;
 const REVIEWS = ['plan-review', 'delivery-review'];
 
-const fence = body => { const n = Math.max(4, ...[...String(body).matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', String(body).replace(/\n+$/, ''), f]; };
+const fence = (body, lang = 'markdown') => { const n = Math.max(4, ...[...String(body).matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + lang, String(body).replace(/\n+$/, ''), f]; };
 // A worker's file as text to parse: no BOM, LF line ends, no blank lines at either end, and one enclosing code fence removed.
 export function normalResult(text) {
   if (text === null) return null;
@@ -40,6 +40,13 @@ const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')); } catc
 const writeJson = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, Math.max(0, ms));
 const stamp = () => new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+// What the launch prompt says of the packet's size: its lines, and for a long one the parts to read in order.
+export function sizeOf(packet) {
+  const n = packet.replace(/\n$/, '').split('\n').length, say = k => k.toLocaleString('en-US');
+  if (n <= 700 && packet.length <= 40000) return `It is ${say(n)} lines.`;
+  const parts = Array.from({length: Math.ceil(n / 600)}, (_, i) => `${i * 600 + 1}-${Math.min(n, i * 600 + 600)}`);
+  return `It is ${say(n)} lines: read lines ${parts.join(', then ')}.`;
+}
 const headOf = repo => git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null;
 
 // "1,2" → [1, 2], or null when it is not a list of positive numbers.
@@ -101,33 +108,60 @@ function tasksInputs(repo, t, tasks) {
   for (const name of ['Tests', 'Documentation']) { const b = blocks.find(x => x.title.toLowerCase() === name.toLowerCase()); inputs.push({heading: name, body: b ? fence(b.text).join('\n') : 'none'}); }
   return {numbers: tasks, inputs};
 }
+// The finding lines (with their settlements) of an entry, as the ledger holds them.
+const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
+// A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
+// Meaning changed since then, it is the full packet with the diff added.
 function reviewInputs(repo, t, unit) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
   // capability's requirements at the default ref, the research the plan cites, and the plan.
   const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [], ref = defaultOrHead(repo), caps = [];
+  let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
+  const known = last && git(repo, ['rev-parse', '--verify', '-q', `${from}^{commit}`], {soft: true}) !== null;
+  const meaningAt = c => planPart(readAt(repo, c, planFile(t.name)) ?? '', 'Meaning'), meaningMoved = known && meaningAt(from) !== meaningAt('HEAD');
+  const again = known && !meaningMoved, rel = planFile(t.name);
   const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
   for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
-  for (const c of caps) { const p = readRecord(repo, purposeFile(c)); inputs.push({heading: `Purpose: ${c}`, body: p ? fence(p).join('\n') : `none (${purposeFile(c)} is not on the records branch)`}); }
-  for (const it of items) inputs.push({heading: `Item: ${it.id}`, body: it.raw ? fence(it.raw).join('\n') : 'not found on the records branch'});
+  // By name only in a bounded re-review; the text otherwise.
+  const give = (heading, body, name) => inputs.push({heading, body: again ? name : body});
+  for (const c of caps) { const p = readRecord(repo, purposeFile(c)); give(`Purpose: ${c}`, p ? fence(p).join('\n') : `none (${purposeFile(c)} is not on the records branch)`, `${purposeFile(c)} on the ${RECORDS_BRANCH} branch`); }
+  for (const it of items) give(`Item: ${it.id}`, it.raw ? fence(it.raw).join('\n') : 'not found on the records branch', `${itemFile(it.id)} on the ${RECORDS_BRANCH} branch`);
   if (!items.length) inputs.push({heading: 'Items', body: 'none'});
-  for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); inputs.push({heading: `Requirements now: ${c}`, body: r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`}); }
+  for (const c of caps) { const r = readAt(repo, ref, requirementsFile(c)); give(`Requirements now: ${c}`, r ? fence(r).join('\n') : `none yet (${requirementsFile(c)} is not on the default branch)`, `${requirementsFile(c)} on ${ref}`); }
   let research = []; try { research = parseLedger(readRecord(repo, RESEARCH_FILE) ?? '').entries; } catch { /* listed as missing */ }
-  for (const n of plan.research.cited) { const e = research.find(x => x.number === n); inputs.push({heading: `Research #${n}`, body: e ? fence(e.raw).join('\n') : 'missing'}); }
-  inputs.push({heading: 'The plan', body: fence(text).join('\n')});
-  if (unit === 'delivery-review') {
-    let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-    const evidence = ledger.filter(e => hv(e, 'kind') === 'evidence');
+  for (const n of plan.research.cited) { const e = research.find(x => x.number === n); give(`Research #${n}`, e ? fence(e.raw).join('\n') : 'missing', `entry ${n} of ${RESEARCH_FILE} on the ${RECORDS_BRANCH} branch`); }
+  give('The plan', fence(text).join('\n'), `${join(repo, rel)} (read it at HEAD)`);
+  const evidence = ledger.filter(e => hv(e, 'kind') === 'evidence');
+  if (unit === 'delivery-review' && !again) {
     for (const e of evidence) inputs.push({heading: `Evidence entry ${e.number}`, body: fence(e.raw).join('\n')});
     if (!evidence.length) inputs.push({heading: 'Evidence', body: 'none'});
-    const from = reviewedPlan(repo, t)?.commit, range = from ? `${git(repo, ['rev-parse', '--short', from]).trim()}..${git(repo, ['rev-parse', '--short', 'HEAD']).trim()}` : null;
+  }
+  const short = c => git(repo, ['rev-parse', '--short', c]).trim();
+  if (unit === 'delivery-review') {
+    const from2 = reviewedPlan(repo, t)?.commit, range = from2 ? `${short(from2)}..${short('HEAD')}` : null;
     const files = changedFilesLines(repo, t.name, text);
     inputs.push({heading: 'Changed files', body: files.length ? files.join('\n') : 'none'});
-    inputs.push({heading: 'Range', body: range ?? 'none (no review of this plan has passed)'});
-    inputs.push({heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
+    if (!again) {
+      inputs.push({heading: 'Range', body: range ?? 'none (no review of this plan has passed)'});
+      inputs.push({heading: 'Diff stat', body: range ? fence(git(repo, ['diff', '--stat', range]).trimEnd() || 'no changes').join('\n') : 'none'});
+    }
   }
-  return {numbers: null, inputs};
+  if (!known) return {numbers: null, inputs};
+  const at = short(from), sinceDiff = git(repo, unit === 'plan-review' ? ['diff', from, 'HEAD', '--', rel] : ['diff', from, 'HEAD', '--', '.', `:(exclude)plans/${t.name}`]).trimEnd();
+  const after = [{heading: `Diff since the earlier review (${at}..${short('HEAD')})`, body: sinceDiff ? fence(sinceDiff, 'diff').join('\n') : 'no changes'}];
+  if (!again) return {numbers: null, inputs: [...inputs, ...after], intro: `This is a re-review, and the Meaning changed since the earlier review, which read everything at ${at}. Review everything as for a first review; the diff since is added.`};
+  const settled = earlier.flatMap(e => [`Entry ${e.number} (${hv(e, 'route')}):`, ...(findingLines(e).length ? findingLines(e) : ['no finding lines']), '']);
+  const lead = [{heading: 'Earlier findings, with their settlements', body: settled.join('\n').trimEnd()},
+    {heading: 'Meaning', body: `Unchanged since its approval: ${meaningUnchanged(repo, t) ? 'yes' : 'no'}.`}, ...after];
+  if (unit === 'delivery-review') {
+    const added = evidence.filter(e => e.number > last.number);
+    lead.push(...(added.length ? added.map(e => ({heading: `Evidence entry ${e.number} (added since)`, body: fence(e.raw).join('\n')})) : [{heading: 'Evidence added since', body: 'none'}]));
+  }
+  return {numbers: null, inputs: [...lead, ...inputs], bounded: last.number,
+    intro: `This is a re-review. An earlier review read everything at ${at}. Check the corrections made since, and what depends on them; do not review again what is unchanged. A correction you prescribe is checked against the command and the standards as the plan is.`};
 }
 
 // ---- hand
@@ -164,7 +198,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`});
-  const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
+  const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
+  if (got.bounded && named.length) got.inputs.push({heading: 'Standards (not included)', body: named.map(n => `- \`govkit standard ${n}\``).join('\n')});
   let id = `${unit}-${stamp()}`, folder = join(repo, HAND, id);
   for (let k = 2; existsSync(folder); k++) { id = `${unit}-${stamp()}-${k}`; folder = join(repo, HAND, id); }
   const packetPath = join(folder, 'packet.md'), resultPath = join(folder, 'result.md'), head = headOf(repo);
@@ -172,11 +207,13 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   const header = {...(TEMPLATE[unit].id === 'plan-ledger' ? {plan: t.name} : {}), action, route: 'pending', date: today(), session: sessionOf(env), base};
   const tpl = TEMPLATE[unit], skeleton = (unit === 'tasks' ? got.numbers.map(n => newEntry(kitRoot, tpl.id, tpl.entry, {...header, task: n})) : [newEntry(kitRoot, tpl.id, tpl.entry, header)])
     .map(e => e.replace(/\n+$/, '')).join(SEP) + '\n';
-  const inputs = ['# Inputs', '', `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
+  const inputs = ['# Inputs', '', ...(got.intro ? [got.intro, ''] : []), `- Target: ${t.label}`, `- Unit: ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''}`, `- Work in: ${repo}`, '- Commit nothing.', `- Write your result to: ${resultPath}`, '',
     'The result is the entry (or entries) below, filled in. Keep every header line as given; fill `summary` and the lines after `base`. Leave `authority` empty.', '',
-    '## Result to fill', '', 'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '', ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
-  // A worker gets the full text of the rules its unit uses (it cannot run a command to read one); the research rule is long and only research needs it whole.
-  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [tpl], standards, given: unit === 'research' ? [] : ['research']});
+    '## Result to fill', '', 'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '',
+    ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Write findings as the findings rule gives.`, ''] : []), ...fence(skeleton), '', '## The unit', '', ...got.inputs.flatMap(x => [`### ${x.heading}`, '', x.body, '']), ''].join('\n');
+  // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
+  // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
+  const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const packet = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n'));
   const wsTitle = t.name;
   const title = `worker · ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''} · ${t.name}`;
@@ -189,7 +226,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
     ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
     ref = startWorker(l, {workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
-      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. When you are done, write the result file it names and reply with one line.`, logFile}).ref;
+      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet)} When you are done, write the result file it names and reply with one line.`, logFile}).ref;
   } catch (e) {
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
