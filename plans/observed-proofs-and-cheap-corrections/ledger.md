@@ -200,3 +200,98 @@ Finding 6 of the plan review (entry 2): the constitution's definition of a small
 ## Follow-ups read
 - text-shown-to-the-owner-is-structured-in-20261205: applied to this summary; left open
 - fold-the-constitution-into-the-capabilit-20261205: left; this finding is one more case of it
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: plan-review
+route: findings
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: e7eecaf84
+summary: Not ready to pass: the eight earlier findings are corrected as their settlements say and the revised Meaning is sound, but five gaps remain in the tasks: the `meaning-unchanged` value task 2 writes is refused by the entry validator, the one-yes acceptance cannot be checked before the ask while a follow-up is offered, the execute card says nothing about a correction, one Measured by line names the planning card and no task writes it there, and the printed `write-tasks` step has no assertion. Five open findings, all on the tasks; none needs the owner.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+- Purposes: owner-approvals, Success: the owner "never finds recorded as approved something they did not see"; work-contexts, Why: "to have the work checked by someone who did not write it".
+- Wanted items: the four items in the packet. Relied on most: corrections-cost-their-worth, scenario "When a delivery review's finding needs only the delivery corrected, then it goes to the execute step … and the fix is made in the planner's context if it is a small, bounded, low-risk edit, otherwise by a worker"; asks-and-task-writing, scenario "one yes accepts it, merges it and keeps every follow-up offered"; shown-summary-checked, "nothing else is written after the answer".
+- Research: report #6 (outcome `answered`, base e858f17f6), question 1 (a), (b), (e) and question 3 item 4, and its "Not checked" list (`complete.mjs` not traced).
+- Meaning: the table as revised (the constitution row now holds the definition's sentence), the fifth decision as extended (the `Govkit-Meaning-Unchanged` trailer, the baseline, the refusal without an approval), and the 27 Measured by lines.
+- Tasks: the Tests section with its new note on how scenarios are shown, the two documentation entries, the three tasks.
+- Also read at e7eecaf84: the plan ledger (entries 1 to 3, with the settlements of the eight earlier findings); `govkit/bin/lib/action.mjs` 25-140 and 280-520; `complete.mjs` 158-175; `hand.mjs` 93-165 and 250-310; `records.mjs` 45-65 and 89-119; the planning, execute, delivery-review and completion cards; the rule `independent-review`; `govkit/records/plan-ledger.md`; `govkit/constitution.md` definitions and clauses 2, 5, 11 to 14; `govkit/docs/action-command.md` 108-134 and 196-206, `hand-over.md` 100-112; `tests/govkit/check-route.test.mjs` 26-140, `open.test.mjs` 25-64, `render.test.mjs` 44-47, `fixtures.mjs` 25-45 and 110-130; `govkit.yaml`; the governance ledger's entry 4 on the records branch.
+
+## Research sufficient
+By decision and claim:
+- The guard covers the whole approval entry: #6, question 1 (a). Supported.
+- `delivery corrected` as a planning route to execute, with `nextOf` and the default findings route unchanged: #6, question 3 item 4. Supported; checked again here (`nextOf`, action.mjs:135-136, follows `last.to` for a route that is not `findings` or `blocked`; `checkReviewedPlan` 88-104 passes while plan.md is as reviewed and no `plan written` commit follows the review).
+- A same-context re-review allowed by `checkIndependent`: no report; the earlier review read the code (action.mjs:303-317) and found it feasible, and this review agrees: the committed entry of a handed review reads `reviewer: independent · <model>`.
+- The delivery reviewer runs the proofs, two minutes each: #6, question 3 items 1 to 3. Supported.
+- `--unchanged` with the reason in a commit trailer, the commit as the baseline, quoted in the next review's `meaning-unchanged` line: no report. The decision now says where the reason goes, and the owner saw it (plan ledger entry 3). Nobody read how the entry validator treats that line (finding 1).
+- "At completion one yes covers acceptance, merge and offered follow-ups": no report; #6 lists `complete.mjs` under "Not checked". The correction of earlier finding 2 keeps `complete.mjs` as it is without reading what it does under `--check` (finding 2).
+- Task writing, the step printed with the early-Meaning message: #6, question 1 (e). Supported.
+- Constitution wording: the owner's approvals (governance ledger entry 4 for clauses 11, 12 and 13; plan ledger entry 3 for the definition's sentence). Both quoted sentences read in the constitution as the plan quotes them (lines 78-82, 147-158, 161).
+Questions that should have been asked and were not: what the route `accepted` refuses under `--check`, and in which order; which values the validator accepts on a line the command writes; what the execute card tells a planner who enters it for a correction rather than for the plan's tasks.
+No report relied on has an outcome other than `answered`. The command flagged none as older than its sources; e7eecaf84 adds only the plan and its ledger to #6's base.
+
+## Research covers
+Checked by reading the files listed under Read together, by searching `govkit/` and `tests/govkit` for the texts the tasks change ("after the owner answers", `meaning-unchanged`, `offered`, `--check`, "fresh worker", "re-entry"), and by running `node govkit/bin/check-cards.mjs` ("no problems") and `node --test tests/govkit/render.test.mjs` (10 pass, 0.2 s) on the unchanged tree. The surfaces the earlier review named are now in the tasks. Surfaces still missed by the report and the plan:
+- `govkit/bin/lib/records.mjs:55` and `:102`: a template line `key: <a | b>` is read as an enum, and `validateEntry` refuses any other value; `govkit/records/plan-ledger.md:39` is `meaning-unchanged: <yes | no> (written by the command)`; `tests/govkit/records.test.mjs:128-129` reads that line.
+- `govkit/bin/lib/complete.mjs:165-166`: the `follow-ups-offered` refusal runs before the `--check` report, so it refuses the check too; the completion card's note "Every check runs before the owner is asked"; `tests/govkit/check-route.test.mjs:150-166` (accepted needs a check).
+- `govkit/cards/execute.md` steps 1 and 2 ("Hand every task on … unless its Where line says why") and `hand.mjs:93-110` (a task packet holds the task, its Meaning lines, Tests and Documentation, and no finding).
+- `govkit/cards/planning.md` Notes, last sentence ("When more than half of an approved meaning is replaced, hand planning to a fresh context").
+
+## Meaning sound
+The revised Meaning delivers the four items and serves both purposes. The two additions since the earlier review are right: the definition's sentence removes the contradiction with clauses 11 and 12 and now points to clauses 11 to 14, and the fifth decision says where the reason of a wording-only correction is kept and what later routes compare with. Nothing could go.
+As the earlier review noted and the owner has since approved again: a Meaning written with `--unchanged` is judged by a re-review in the planner's own context; the trailer and the quoted line are the trace.
+Two things the Meaning promises need more than the tasks give, without changing the Meaning itself: the quoted `meaning-unchanged` line (finding 1) and the one yes at completion (finding 2). Both can be settled in the tasks.
+Scenarios: each can be accepted against, and the Tests section now says which are shown by tests and which by the rendered cards and rule texts. One of those is shown by neither (finding 5).
+
+## Tasks faithful
+Meaning line → task:
+- Summary checked (route, planning card, `open`): task 1. Complete, including the unwritten approval refused under `--check` and the one-small-item case as one stop with two asks. Note for the executor, not a finding: adding `checked:` to the two approval templates makes it a required key (`records.mjs:100`), so the entry is validated with it under `--check` as well; the command must give it a value there as it does for `authority` (action.mjs:433).
+- Corrections, `delivery corrected`: task 2. Corrections, `--unchanged`: task 2, but the value it writes is refused (finding 1). Corrections, `checkIndependent`: task 2. Corrections, findings rule and the two review cards: task 3.
+- Corrections, what execute does with a correction: no task (finding 3).
+- Proofs (delivery-review card and template; plan-review card and testing standard; execute card): task 3.
+- Asks (always-on rule, follow-ups rule, completion card): task 3; the order it gives cannot be followed with the command as it is (finding 2).
+- Task writing: task 1; no assertion on the printed step (finding 5).
+- Constitution: task 3, in the wording both approvals record.
+- Measured by "Fresh workers by default · 6" names the planning card; task 3 writes the sentence in the findings rule only (finding 4).
+No task realizes nothing; each Realizes line now names every requirement its task builds and the labels "Shown to the owner" and "Decisions", which `hand.mjs:104-105` will put in the packet.
+Proofs: each is named tests or one short check (task 2's whole `render.test.mjs` is 10 tests in 0.2 s). Task 1's and task 2's proofs would show the behaviours their tests assert. Task 2's would not show finding 1, because no named test takes a plan review after an `--unchanged` write. Task 3's proof shows the schema holds; the texts are read by the delivery review, which is acceptable.
+Can a cheap executor follow each task from the repository alone? Task 1: yes. Task 2: yes except for finding 1. Task 3: yes for what it lists; findings 2, 3 and 4 are what it does not list. The order 1, 2, 3 is stated on the Where lines.
+
+## Requirement changes right
+Unchanged since the earlier review, which found them right: `change R6` (owner-approvals) and `change R1` (work-contexts) are aimed at the right requirements and keep their present scenarios in substance; no `remove`; the four `add`s use names neither capability holds. Owner-approvals R4 ("approved in one stop") and constitution clause 2 are met by task 1's one stop with two asks. No other wanted item or open plan relies on R6 or R1.
+
+## Tests reviewed
+- "an approval changed after the check is refused and the check prints its summary", with the `checked:` assertion (task 1): protects R6 against the guard leaving the approval out again; the cheapest faithful method. Sound.
+- The existing tests changed in place (task 1: `check-route.test.mjs` 98-110 and 128-138, `open.test.mjs` 62; task 2: `render.test.mjs` 46): rightly named. Checked here that the shared helpers already fill the approval before the check (`fixtures.mjs:127` `checked`, `open.test.mjs:31` `takePlan`, `approveIntent`), so the reversal should not spread to other files. The changed test at 128-138 should also assert that the early-Meaning message holds the `write-tasks` step (finding 5).
+- "delivery corrected goes to execute only with the reviewed plan", now also asserting that execute can be started (task 2): sound.
+- "a re-review may be made in context after an independent review" (task 2): sound.
+- "plan written with --unchanged records the reason and needs no owner", now with the refusal on a plan with no approval (task 2): sound for the route; it should go on to one plan-review route and assert the committed `meaning-unchanged` line, which is where finding 1 would show.
+- `node govkit/bin/check-cards.mjs` (task 3): sound.
+- Missing: a test for whatever `accepted --check` is made to do with offered follow-ups, if finding 2 is settled in code.
+- The earlier review's follow-up stands and is not repeated as a finding: `govkit.yaml`'s completion check does not run `action.test.mjs` or `open.test.mjs`.
+
+## Documentation reviewed
+- `govkit/docs/action-command.md`, item 5, first text: policy the code cannot show, for whoever changes the command. True for the three planning routes; not for `accepted`, which the same sentence covers and whose completion entry stays written after the answer (the item's Leaves out). Edit: replace "The approval entry is written before the check." with "The approval entry is written before the check; for `accepted` the completion entry is still written after the answer and is not compared."
+- Same file, "One exception" replacement sentence: true once task 2 is built. No edit needed.
+- Same file, "A second exception": policy; true of task 2 as written, subject to finding 1 (if the reason goes on another line than `meaning-unchanged`, name that line here). Otherwise no edit needed.
+- Same file, the `delivery corrected` paragraph: true of task 2. No edit needed.
+- `govkit/docs/hand-over.md`, "Independent review": policy; true of task 2. No edit needed.
+- Missing: `action-command.md:204-206` says the command writes `meaning-unchanged` as "whether the Meaning still reads as the owner approved it"; the second-exception text covers the new value, so nothing more is needed there.
+
+## Independence right
+The plan's Independent review line says "yes"; nothing to judge.
+
+## Findings
+- [open] 1. The value task 2 writes on a review entry is refused by the validator. `govkit/records/plan-ledger.md:39` is `meaning-unchanged: <yes | no> (written by the command)`; `records.mjs:55` reads `<yes | no>` as an enum and `validateEntry` (`records.mjs:102`, called at action.mjs:439 right after the command sets the line at 437-438) refuses any other value. So `no: written with --unchanged: <why>` makes every plan review after an `--unchanged` write fail `draft-invalid`. Task 2 names neither the template line nor `tests/govkit/records.test.mjs:128-129`, and its named test stops at the `plan written` route, so the proof would pass with the defect in. Say how the line is written so that it validates (for example the template line no longer an enum, or the reason on a line of its own that the command writes), name the template in the task, and have the test take one plan-review route and assert the committed line · evidence: records.mjs:55, 102; action.mjs:437-439; plan-ledger.md:39; task 2 · touches: tasks
+- [open] 2. The one-yes acceptance cannot be checked before the ask while a follow-up is offered. `accepted` needs a check before the owner's words (`no-check`, check-route.test.mjs:150-166), and `complete.mjs:165-166` refuses `follow-ups-offered` before it reaches the `--check` report, so the check itself is refused until every follow-up is `open` or `dropped`. Task 3's order (ask once, then "before the route the planner sets each `open` with the owner's words") therefore puts the check, with the merge and the project's check it runs, after the owner's yes, against the completion card's note "Every check runs before the owner is asked"; and the reworded follow-ups rule would still sit beside a command that refuses the check. Decide it and put it in a task: for example `accepted --check` lists the offered follow-ups in what it prints and does not refuse, while the real route keeps the refusal, with one test; and the completion card says the order (check, one ask, set each follow-up, route) · evidence: complete.mjs:158-166; completion card, Notes; task 3, follow-ups bullet · touches: tasks
+- [open] 3. No task says what `execute` does when it is entered for a correction. The item's scenario has the fix "made in the planner's context if it is a small, bounded, low-risk edit, otherwise by a worker"; the execute card says "Hand every task on … unless its Where line says why", which speaks of the plan's tasks and their Where lines, not of a delivery finding. A task handed again gets a packet with the task, its Meaning lines, Tests and Documentation and no finding (`hand.mjs:93-110`), so a worker is not told what to correct. Task 3's execute bullet holds only the sentence on the worker's account. Add the re-entry text to the execute card: correct only what the settled delivery findings name; which fixes the planner makes itself and how it says why; where a handed worker reads the finding (the delivery review's entry in the plan ledger, named in the card, or the packet); and that each corrected task gets a new evidence entry, which is what tells the re-review which proofs to run again · evidence: execute card steps 1-2; hand.mjs:93-110; item corrections-cost-their-worth, "A correction goes only as far back as it must", scenario 4 · touches: tasks
+- [open] 4. Measured by "Fresh workers by default · 6" says "the planning card says a plan with over half its meaning replaced starts again, with a first review". Task 3 writes that sentence in `govkit/rules/findings.md` only; the planning card's note still ends "hand planning to a fresh context" and says nothing of a first review, and no task touches that note. Since the command will allow a same-context review once an independent one is on the branch, the card text is the only thing that sends such a plan to a fresh reviewer. Add the planning card's note to task 1 or task 2, which already edit that card · evidence: planning card, Notes, last sentence; Measured by line; task 3, first bullet · touches: tasks
+- [open] 5. "Tasks are written from the code they change · 1: checking an early Meaning prints the step that says to read the code before writing tasks" is a behaviour of the command, and nothing shows it. The Tests note says the scenarios of asks-and-task-writing are shown by the rendered cards, which cannot show what the check prints; the changed test at check-route.test.mjs:128-138 is described as asserting only that "the early-Meaning message says to write it before checking". Add to that test's new assertion that the message holds the `write-tasks` step (its label is enough), and correct the note · evidence: Tests section, third bullet and the closing note; task 1 · touches: tasks
