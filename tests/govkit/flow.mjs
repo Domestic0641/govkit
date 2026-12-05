@@ -2,8 +2,8 @@
 // Builds on fixtures.mjs; every call runs without a launcher unless a test passes one.
 import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route, open} from '../../govkit/bin/lib/action.mjs';
-import {git, ctx, intentDir, fill, checked, PLAN} from './fixtures.mjs';
+import {start, route} from '../../govkit/bin/lib/action.mjs';
+import {git, ctx, intentDir, fill, checked, PLAN, openChange} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -59,8 +59,7 @@ export function planFor(name, items, shown, {review = 'check', research = 'none 
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
 export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
   start(ctx(repo), {action: 'planning', name});
-  const wt = open(ctx(repo), {name, items: items.join(',')}).worktree;
-  writeFileSync(join(wt, 'plans', name, 'plan.md'), plan);
+  const wt = openChange(ctx(repo), {name, items: items.join(','), plan}).worktree;
   checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;
 }

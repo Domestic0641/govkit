@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import {writeFileSync, existsSync, mkdirSync, rmSync, readdirSync, chmodSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, next, start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {sha1} from '../../govkit/bin/lib/target.mjs';
 import {draft, items, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody} from './fixtures.mjs';
+import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody} from './fixtures.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
@@ -24,7 +24,7 @@ function begin(repo, drafted = {}) {
   for (const [id, o] of Object.entries(drafted)) { draft(ctx(repo), {name: 'p1', kind: 'item', id}); writeItem(join(intentDir(repo), `item.${id}.md`), itemBody(o)); }
   return intentDir(repo);
 }
-const doOpen = (repo, items = 'alpha', extra = {}) => open({...ctx(repo), ...extra}, {name: 'p1', items});
+const doOpen = (repo, items = 'alpha', extra = {}) => openChange({...ctx(repo), ...extra}, {name: 'p1', items});
 const untouched = (repo, dir, before) => {
   assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
   assert.ok(!existsSync(wtOf(repo)));
@@ -61,7 +61,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   const r = doOpen(repo), wt = wtOf(repo);
   assert.equal(r.worktree, wt);
   assert.match(r.output, /^opened: change\/p1\nitems: alpha\nworktree: .*\.govkit\/worktrees\/p1\nplan file: .*plans\/p1\/plan\.md\ndrafts:\n/);
-  assert.match(r.output, /Then: govkit route planning p1 "plan written" --check, then ask the owner\n$/);
+  assert.match(r.output, /Then: write the tasks \(the step write-tasks\), then govkit route planning p1 "plan written" --owner "<their words>"\n$/);
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
@@ -146,16 +146,96 @@ test('open checks the item drafts as a route would, without the approval; a draf
   assert.match(r.output, /^items: old$/m);
 }));
 
-test('a failure after the worktree is made removes the branch and the worktree and leaves the drafts', () => inRepo(repo => {
+test('a failure after the worktree is made removes the branch and the worktree and leaves the drafts, the plan draft among them', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
-  const dir = begin(repo), before = read(join(dir, '.start.json')), files = readdirSync(dir).sort();
+  begin(repo);
+  const dir = draftChecked(ctx(repo)), before = read(join(dir, '.start.json')), files = readdirSync(dir).sort();
+  assert.ok(files.includes('plan.md'));
   for (const seam of ['afterWorktree', 'afterDrafts']) {
-    assert.throws(() => doOpen(repo, 'alpha', {[seam]() { throw new Error('boom'); }}), e => e instanceof Refusal && /^open-failed \(stop\): boom; the branch and the worktree were removed/.test(e.message));
+    assert.throws(() => open({...ctx(repo), [seam]() { throw new Error('boom'); }}, {name: 'p1', items: 'alpha', approved: 'yes'}), e => e instanceof Refusal && /^open-failed \(stop\): boom; the branch and the worktree were removed/.test(e.message));
     untouched(repo, dir, before);
     assert.deepEqual(readdirSync(dir).sort(), files);
   }
-  doOpen(repo);
+  open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes'});
   assert.match(git(repo, 'branch', '--list', 'change/*'), /change\/p1/);
+}));
+
+// ---- the plan is drafted in scratch; the owner's yes opens the change
+test('before the owner\'s yes only the drafts folder holds the plan: no branch, no worktree, no plan file, no commit; the yes carries the checked draft in', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const dir = begin(repo), tip = git(repo, 'rev-parse', 'records'), head = git(repo, 'rev-parse', 'HEAD');
+  const made = draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
+  assert.equal(made.path, join(dir, 'plan.md'));
+  const p = read(join(dir, 'plan.md'));
+  assert.match(p, /^# Plan: p1\n\nItems: alpha\nReview: <[^\n]*\nWhy: <[^\n]*\n\n## Executive summary\n/);
+  assert.ok(p.includes('|---|---|---|---|---|\n| alpha | Notes can be searched | A word finds a note | <what the owner will see> |  |\n\n## Not included'));
+  assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).items, ['alpha']);
+  refused('draft-exists', () => draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}), 'retry-safe');
+  // a plan whose Meaning is whole: checked in scratch (the tasks come after the yes)
+  const meaningOnly = PLAN('p1').slice(0, PLAN('p1').indexOf('## Tasks')) + p.slice(p.indexOf('## Tasks'));
+  writeFileSync(join(dir, 'plan.md'), meaningOnly);
+  assert.throws(() => route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): meaning checked; tasks not yet written: .*on their yes open the change \(govkit open p1 --items alpha --approved "<their words>"\), write the tasks in the worktree/s.test(e.message));
+  writeFileSync(join(dir, 'plan.md'), PLAN('p1'));
+  const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
+  assert.match(out, /^check passed: planning for plan p1: plan written can be taken\.\n/);
+  assert.match(out, /would create, on the owner's yes \(govkit open\): the branch change\/p1 and its worktree/);
+  assert.match(out, /Ask the owner, then: govkit open p1 --items alpha --approved "<their words>"/);
+  assert.match(out, /Put this to the owner:\n\n### How it will be built/);
+  const nothing = () => {
+    assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
+    assert.ok(!existsSync(wtOf(repo)) && !existsSync(join(repo, 'plans', 'p1')));
+    assert.equal(git(repo, 'rev-parse', 'records'), tip); assert.equal(git(repo, 'rev-parse', 'HEAD'), head);
+    assert.equal(git(repo, 'status', '--porcelain'), '');
+  };
+  nothing();
+  // the owner route is not taken before the yes has opened the change; open needs the yes, the check, and the checked text
+  refused('not-open', () => route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}), 'retry-safe');
+  refused('needs-owner', () => open(ctx(repo), {name: 'p1', items: 'alpha'}), 'owner-action');
+  writeFileSync(join(dir, 'plan.md'), PLAN('p1').replace('- A sample.', '- A changed sample.'));
+  refused('changed-since-check', () => open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes'}), 'stop');
+  nothing();
+  route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  const r = open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}), wt = r.worktree;
+  assert.equal(read(join(wt, 'plans/p1/plan.md')), PLAN('p1').replace('- A sample.', '- A changed sample.'));
+  assert.ok(!existsSync(dir) && !existsSync(join(draftsIn(wt), 'plan.md')), 'the plan draft moved into plans/p1/plan.md');
+  assert.ok(existsSync(join(draftsIn(wt), 'plan-ledger.approval.md')));
+  // the tasks are written in the worktree after the yes; the route there needs no second check
+  const before = records(repo).length, out2 = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, as shown'}).output;
+  assert.match(out2, /on change\/p1: plans\/p1\/ledger\.md, plans\/p1\/plan\.md/);
+  assert.equal(records(repo).length, before);
+}));
+
+test('the plan is checked in scratch for one small item with the intent: the combined ask; the yes opens the change and plan written commits both', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const dir = begin(repo, {beta: {add: 'Notes have tags'}});
+  draftPlan(ctx(repo), {name: 'p1', items: 'beta'});
+  writeFileSync(join(dir, 'plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
+  assert.match(out, /Put this to the owner:\n\n### Item 1 of 1: /);
+  assert.match(out, /### How it will be built[\s\S]*### If you say yes\n\n- The wanted item is recorded[\s\S]*- The plan's tasks are written next/);
+  assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
+  const wt = open(ctx(repo), {name: 'p1', items: 'beta', approved: 'both, as shown'}).worktree;
+  const done = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'both, as shown'}).output;
+  assert.match(done, /^commit: [0-9a-f]+ on records: items\/beta\.md, ledger\.md\ncommit: [0-9a-f]+ on change\/p1: plans\/p1\/ledger\.md, plans\/p1\/plan\.md\n/);
+}));
+
+test('a no before the yes deletes the drafts and nothing else; start planning finds a plan draft and says it is drafted, not approved', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const dir = begin(repo), tip = git(repo, 'rev-parse', 'records');
+  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
+  const again = start(ctx(repo, {GOVKIT_SESSION: 's2'}), {action: 'planning', name: 'p1'}).output;
+  assert.match(again, /- Stage: meaning, drafted and not approved \(no change is open yet; only the drafts folder exists\)/);
+  assert.match(again, /Open stage: steps .*develop-meaning/s);
+  assert.match(again, /## The plan as it stands\n\nPath: .*plan-p1\/plan\.md/);
+  assert.ok(again.includes('- plan.md') && again.includes('- plan-ledger.approval.md'));
+  assert.ok(existsSync(join(dir, 'plan.md')), 'a restart keeps the plan draft');
+  assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).items, ['alpha']);
+  const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'no, not this'}).output;
+  assert.match(out, /^commit: none\nnext: withdrawn for plan p1\n/);
+  assert.ok(!existsSync(dir) && !existsSync(wtOf(repo)));
+  assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
+  assert.equal(git(repo, 'rev-parse', 'records'), tip, 'nothing was committed');
 }));
 
 // ---- plan written
@@ -176,7 +256,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   refused('no-plan-file', () => takePlan(wt), 'retry-safe');
   // alpha is in progress in p1 (from its start record, before the plan is committed): another plan cannot open it
   start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => open(ctx(repo), {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
+  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'alpha'}), e => e instanceof Refusal && /^item-not-ready \(stop\): the item alpha is not ready: in progress: plan p1\./.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1'));
   takePlan(wt);
   assert.match(next(ctx(wt), {name: 'p1'}).output, /^next: plan-review for plan p1\n/);
@@ -318,7 +398,7 @@ test('a withdrawn plan holds no item: the item is ready again, can be dropped or
   assert.ok(existsSync(wt), 'the worktree is kept'); assert.match(git(repo, 'branch', '--list', 'change/p1'), /change\/p1/);
   // Another plan may open it; and it can be dropped.
   start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.match(open(ctx(repo), {name: 'p2', items: 'alpha'}).output, /^opened: change\/p2\n/);
+  assert.match(openChange(ctx(repo), {name: 'p2', items: 'alpha'}).output, /^opened: change\/p2\n/);
   git(repo, 'worktree', 'remove', '--force', wtOf(repo, 'p2')); git(repo, 'branch', '-D', 'change/p2');
   assert.match(itemDrop(ctx(repo), {id: 'alpha', owner: 'not now'}).output, /^item: alpha · dropped\n/);
 }));
@@ -348,7 +428,7 @@ test('open and plan written refuse items whose requirement changes cannot all be
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')) + '\n### Requirement: Notes are tidy (R2)\nThey are tidy.\n\n#### Scenario: A\n- WHEN a\n- THEN b\n\n(plan `other`)\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'another plan delivered');
   start(ctx(repo), {action: 'planning', name: 'p2'});
-  assert.throws(() => open(ctx(repo), {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
+  assert.throws(() => openChange(ctx(repo), {name: 'p2', items: 'c'}), e => e instanceof Refusal && /^item-stale \(owner-action\): the item c is stale: notes already has a requirement "Notes are tidy" \(R2\); /.test(e.message));
 }));
 
 // ---- one item, one plan (r5 finding 8)

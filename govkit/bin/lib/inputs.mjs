@@ -326,10 +326,10 @@ function findingsBlock(repo, t, L) {
 // The plan is read from its file in the worktree: the inputs give its path, and the part an action starts from (planning: the path only).
 // The two reviews judge the whole plan, so they are given it whole.
 const PLAN_PART = {completion: 'Meaning', execute: 'Tasks'}, PLAN_WHOLE = ['plan-review', 'delivery-review'];
-function planBlock(repo, name, text, action, L) {
+function planBlock(repo, name, text, action, L, path = join(repo, planFile(name))) {
   L.push('## The plan as it stands', '');
   if (text === null) { L.push('not written yet', ''); return; }
-  L.push(`Path: ${join(repo, planFile(name))}`, '');
+  L.push(`Path: ${path}`, '');
   if (PLAN_WHOLE.includes(action)) { L.push('The whole plan as it stands.', '', ...fence(text.replace(/\n+$/, '')), ''); return; }
   const part = PLAN_PART[action];
   if (part) { const body = part === 'Meaning' ? meaningOf(text) : planPart(text, part); L.push(`The ${part} part as it stands; read the rest of the plan in that file.`, '', ...(body === null ? [`(the plan has no ${part === 'Meaning' ? 'Items line' : `"## ${part}" part`})`] : fence(body)), ''); }
@@ -372,7 +372,7 @@ export function changedInputs(parts, was, hash, {action, name}) {
 
 // The inputs of `start`. `o`: {stage: 'intent' | 'open', items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
-  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
+  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.plan ? 'meaning, drafted and not approved (no change is open yet; only the drafts folder exists)' : o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
     `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
@@ -400,8 +400,8 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push('## Standards', '', 'Before writing a Tests section that is not "none", read `govkit standard testing`. Before a Documentation section that is not "none", read `govkit standard documentation`.', '');
     L.push('## Drafting', '', 'A purpose or an item is drafted on request, from the record as it stands or from the template:', '',
       `- govkit draft ${t.name} item <id>`, `- govkit draft ${t.name} purpose <capability>`, '');
-    if (o.stage === 'open') {
-      planBlock(repo, t.name, planText(repo, t.name), action, L);
+    if (o.stage === 'open' || o.plan) {
+      planBlock(repo, t.name, o.plan ? o.plan.text : planText(repo, t.name), action, L, o.plan?.path);
       itemsOfPlanBlock(repo, t.name, ids, L);
       findingsBlock(repo, t, L);
     }

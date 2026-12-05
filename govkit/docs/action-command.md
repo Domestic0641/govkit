@@ -23,8 +23,8 @@ comes from its card, so adding or changing a card needs no code.
 
 Every call names one plan (`<name>`); there is no capability target. A call runs from the repository's top folder or from the plan's worktree: the command finds the worktree from the name. A file it names is given as a path that works from where the call was typed. Before
 `govkit open` the plan is a planning session with no branch (the intent
-stage): its calls run in the primary checkout. After it, they run in the
-change's worktree.
+stage, and the Meaning drafted in the drafts folder): its calls run in the
+primary checkout. After it, they run in the change's worktree.
 The command's name (`kit` here) is provisional.
 
 ## What is next: read from the route commits
@@ -211,12 +211,21 @@ record, is refused. The route `findings` needs at least one open finding.
 
 ## Opening a change
 
-`planning` starts on a plan name and ends on a plan. In between, `govkit open
-<name> --items <id>[,<id>]` creates the branch `change/<name>` from the
-default branch, a worktree under `.govkit/worktrees/`, and the plan from its
-template, and moves the action's drafts into the worktree. The same action
-goes on there. If any step fails, the branch and
-worktree are removed and the drafts stay where they were.
+`planning` starts on a plan name and ends on a plan. Before the owner's yes to
+the Meaning only the drafts folder exists. `govkit draft <name> plan --items
+<id>[,<id>]` writes `plan.md` there from the template, with the Items line and
+a row for each scenario; it works for drafted, unapproved items too. `govkit
+route planning <name> "plan written" --check` checks that draft as it checks a
+plan in a worktree, and prints the text to put to the owner.
+
+On the yes, `govkit open <name> --items <id>[,<id>] --approved "<their
+words>"` creates the branch `change/<name>` from the default branch and a
+worktree under `.govkit/worktrees/`, moves the plan draft in as
+`plans/<name>/plan.md`, and moves the action's drafts there. It is refused
+without the words, without a check, or when the Meaning changed since the
+check. The tasks are written in the worktree after it, and `plan written
+--owner` is taken there. If any step fails, the branch and worktree are
+removed and the drafts stay where they were. A no deletes the drafts only.
 
 An item is opened only when it is ready: it is wanted, every item it
 depends on is delivered, no open plan names it, and it is not stale (its
@@ -233,8 +242,8 @@ are mechanical; whether the plan is right is the review's judgment.
 - Every field of the Meaning is filled, and no placeholder of the template
   is left. Only the template's own placeholders count, so a plan may hold
   angle brackets of its own.
-- Its items are the ones stored at `open`.
-- Every scenario of the items' requirement blocks has a row in "How each scenario is shown". A row names its scenario by name or by number; a name that matches none is refused, and the valid names are given. `govkit open` writes the rows.
+- Its items are the ones stored at `draft … plan`.
+- Every scenario of the items' requirement blocks has a row in "How each scenario is shown". A row names its scenario by name or by number; a name that matches none is refused, and the valid names are given. `govkit draft … plan` writes the rows.
 - The Executive summary, Simpler alternatives considered (one to three bullets), Decisions, Risks and assumptions, Not included and Research relied on are filled; each decision has its choice, why and rejected. Each bullet of Risks and assumptions is `Assumes: … (checked: <how> | not checked)` or `Risk: … → <what limits the damage>`, or the section says "none" with the reason. An unchecked assumption on a plan at the level `check` gets a note ("consider review").
 - The Review line says `check`, `review` or `challenge`, and a Why line says which factors decided it. A plan finished before the three levels is read by its old line (`Independent review: yes | no`, or `Review: plan <depth> · delivery <depth>`).
 - The research it cites exists. The Tests and Documentation sections are

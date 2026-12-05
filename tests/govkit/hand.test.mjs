@@ -6,14 +6,14 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {Refusal, start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 const made = [];
@@ -367,14 +367,14 @@ test('C workspaces: start makes none; open prints the workspace line on the work
   const s = start(ctx(repo, {launcher: l}), {action: 'planning', name: 'p1'});
   assert.ok(!s.output.includes('workspace:'));
   assert.equal(calls().length, 0);
-  const o = open(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {name: 'p1', items: 'alpha'});
+  const o = openChange(ctx(repo, {launcher: fake({'workspace create': {err: 'no daemon', code: 1}}).l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: not made \(no daemon\)$/m);
   assert.ok(existsSync(o.worktree));
 }));
 
 test('C a worker handed at the intent stage gets the workspace on the primary checkout; withdrawn archives the plan\'s workspaces on the primary and the worktree, and keeps what fails', () => inRepo(repo => {
   begin(repo);
-  const o = open(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
+  const o = openChange(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
   const list = [{workspaceId: 'wA', name: 'p1', cwd: repo}, {workspaceId: 'wB', name: 'p1', cwd: wt}, {workspaceId: 'wC', name: 'other', cwd: repo}, {workspaceId: 'wD', name: 'p1', cwd: '/elsewhere'}];
   const {l, calls} = fake({'project ls': {out: [{projectId: 'p1', path: repo}]}, 'workspace ls': {out: list}, 'workspace archive': {out: ''}, 'workspace archive wB': {err: 'busy', code: 1}});
   start(ctx(wt), {action: 'planning', name: 'p1'});
@@ -386,7 +386,7 @@ test('C a worker handed at the intent stage gets the workspace on the primary ch
 
 test('C open with a launcher names the plan workspace on the worktree; status lists capabilities, wanted items, open plans and workers', () => inRepo(repo => {
   begin(repo);
-  const {l, calls} = fake(), o = open(ctx(repo, {launcher: l}), {name: 'p1', items: 'alpha'});
+  const {l, calls} = fake(), o = openChange(ctx(repo, {launcher: l}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: p1 \(w1\)$/m);
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(o.worktree) && c.includes('p1')));
   const wt = o.worktree;
@@ -544,7 +544,7 @@ test('research handed at the intent stage is taken in the primary checkout; once
   // A second question handed at the intent stage; the change is opened before the worker returns.
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q2'));
   const r2 = hand(ctx(repo, {launcher: l}), {...P, unit: 'research'});
-  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
   writeResult(repo, r2.id, {summary: 'AFTER-OPEN', outcome: 'answered'});
   const w = handWait(ctx(repo, {launcher: l}), {id: r2.id});
   assert.equal(w.state, 'returned', w.output);

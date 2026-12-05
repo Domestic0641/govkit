@@ -3,12 +3,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, writeFileSync, existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
-import {start, route, open} from '../../govkit/bin/lib/action.mjs';
+import {start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
-import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose} from './fixtures.mjs';
+import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, PLAN, writePurpose, openChange} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
@@ -57,7 +57,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   seed(repo); approveIntent(repo, {name: 'p0'});
   start(ctx(repo), {action: 'planning', name: 'p1'});
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes have tags'}));
-  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, d = join(wt, '.govkit', 'drafts', 'plan-p1');
+  const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, d = join(wt, '.govkit', 'drafts', 'plan-p1');
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN());
   fill(join(d, 'plan-ledger.approval.md')); fill(join(d, 'governance-ledger.approval.md'));
   // a draft error is refused the same under --check
@@ -95,14 +95,14 @@ test('start: the hint for the owner route at each stage, and the number of the n
   assert.equal(parseLedger(git(repo, 'show', 'records:research.md')).entries.length, 2);
   out = start(ctx(repo), {action: 'planning', name: 'p2'}).output;
   assert.match(out, /\nThe next research entry will be number 3\. Entries drafted/);
-  const wt = open(ctx(repo), {name: 'p2', items: 'alpha'}).worktree;
+  const wt = openChange(ctx(repo), {name: 'p2', items: 'alpha'}).worktree;
   out = start(ctx(wt), {action: 'planning', name: 'p2'}).output;
   assert.match(out, /\nBefore you ask the owner, check the drafts: govkit route planning p2 "plan written" --check\n$/);
 }));
 
 // A plan whose Meaning is written and whose tasks are not.
 const MEANING_ONLY = () => PLAN().replace(/## Tasks[\s\S]*/, '## Tasks\n');
-const planAt = (repo, name = 'p1', item = 'alpha') => { start(ctx(repo), {action: 'planning', name}); return open(ctx(repo), {name, items: item}).worktree; };
+const planAt = (repo, name = 'p1', item = 'alpha') => { start(ctx(repo), {action: 'planning', name}); return openChange(ctx(repo), {name, items: item}).worktree; };
 
 test('an owner route refuses a draft changed since the check, and names it', () => inRepo(repo => {
   seed(repo);
@@ -240,17 +240,17 @@ test('approve and plan now records the intent and goes on to the meaning', () =>
   for (const label of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(out.includes(`\`${label}\``), label);
   for (const label of ['approve-intent', 'write-intent', 'settle-findings']) assert.ok(!out.includes(`\`${label}\``), label);
   assert.ok(!out.includes('Run: govkit start planning'));
-  assert.match(out, /\nThen: govkit open p1 --items alpha\n$/);
+  assert.match(out, /\nThen: govkit draft p1 plan --items alpha\n$/);
   // the drafts committed are gone; the start record stays, carried on, with nothing stored from the check, no hand
   assert.ok(!existsSync(join(dir, 'item.alpha.md')) && !existsSync(join(dir, 'governance-ledger.approval.md')));
   const st = startOf(dir);
   assert.equal(st.carriedOn, 'intent approved and planning'); assert.equal(st.check, undefined); assert.deepEqual(st.hands, []);
-  // open and plan written follow with no start
-  const wt = open(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, d = draftsIn(wt);
-  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN());
-  fill(join(d, 'plan-ledger.approval.md'));
-  refused('no-check', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}), 'stop');
-  checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'});
+  // the plan is drafted and checked in scratch with no start; the yes opens the change; plan written there needs no second check
+  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
+  writeFileSync(join(dir, 'plan.md'), PLAN());
+  route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true});
+  const wt = open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'the meaning, yes'}).worktree;
+  route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'});
   assert.equal(parseLedger(readRecord(repo, 'ledger.md')).entries.filter(e => e.header.some(h => h.key === 'kind' && h.value.trim() === 'approval')).length, 1);
   assert.match(readRecord(repo, 'items/alpha.md'), /^- route: intent approved and planning$/m);
   assert.match(git(wt, 'log', '--format=%B', '-1'), /Govkit-Route: plan written/);

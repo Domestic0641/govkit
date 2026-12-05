@@ -4,7 +4,9 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {Refusal, start, route} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, start, route, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
+import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
+import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 
@@ -222,3 +224,22 @@ Read: \`README.md\`
 Proof: \`test -f search.txt\` shows the file
 Where: here
 `;
+
+// The plan drafted in the drafts folder and checked, as the card has it. `plan` is the plan draft's text (the template's when none is given: its
+// check cannot pass; then the check is recorded by hand, for the Meaning as it stands). Returns the drafts folder.
+export function draftChecked(c, {name = 'p1', items = 'alpha', plan} = {}) {
+  draftPlan(c, {name, items});
+  const dir = join(c.repo, '.govkit', 'drafts', `plan-${name}`), file = join(dir, 'plan.md');
+  if (plan !== undefined) writeFileSync(file, plan);
+  try { route({...c, afterWorktree: undefined, afterDrafts: undefined}, {action: 'planning', name, route: 'plan written', check: true}); }
+  catch (e) { if (!(e instanceof Refusal)) throw e; }   // a refused check stores nothing
+  if (!JSON.parse(read(join(dir, '.start.json'))).check)
+    updateStart(dir, cur => ({...cur, check: {group: 'plan written', at: new Date().toISOString(), drafts: {[`plans/${name}/plan.md (Meaning)`]: sha1(approvedOf(read(file)) ?? '')}}}));
+  return dir;
+}
+// The owner's yes to the Meaning: the plan drafted and checked, then the change opened on the owner's words. Returns what `open` returns;
+// a test's own seams go in `c`.
+export function openChange(c, {name = 'p1', items = 'alpha', plan, approved = 'yes, as shown'} = {}) {
+  draftChecked(c, {name, items, plan});
+  return open(c, {name, items, approved});
+}
