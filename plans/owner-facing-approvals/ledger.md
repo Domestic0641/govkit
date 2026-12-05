@@ -659,7 +659,38 @@ fresh-workers-do-the-work
 Once finding 1 is corrected, the requirements as the items change them are true of what was built; findings 2 and 3 are needed for them to hold in practice.
 
 ## Findings
-- [open] The `scope` step keeps "For a project with no capabilities yet, propose the whole division first", which contradicts its new first sentence and the scenario "When capabilities are proposed, for a project with none or with some, then only those the request needs are proposed" (owner-side-of-planning · Planning stops only where a decision is needed · 3); task 2 did not say to remove it · evidence: govkit/cards/planning.md, step 6 `scope`, lines 47-48 · touches: tasks
-- [open] The meaning-only check ends "The Meaning's fingerprint was stored; write Tests, Documentation and the tasks, then check again", is a `plan-invalid` refusal ending "Nothing was committed", and prints no "Ask the owner" line. In the real order the tasks are written after the owner answers, so an agent that follows it runs the last check after the answer, and a Meaning edited between the ask and that check is then recorded as approved; the message should say to ask the owner now, then write the entry and the tasks and take the route (the test asserts only the message's first words) · evidence: govkit/bin/lib/action.mjs lines 459-462; my scratch run of `plan written --check` on a Meaning-only plan · touches: delivery
-- [open] The execute card's new sentence "A test or other detail that has to change is an implementation correction, recorded in the evidence, not a change of meaning" conflicts with the testing standard given to the same worker ("each [planned test] is … changed afterwards only by a plan correction, so that the promise does not bend to the code") and sits beside the card's own note "the proof itself is never changed to pass": the card should say that a planned test or proof changes through a correction of the tasks, without an owner stop, and only other detail in the evidence · evidence: govkit/cards/execute.md step 2 and Notes; govkit/standards/testing.md, "The plan's tests and the executor's" · touches: tasks
-- [open] The comment above `fingerprints` cites "docs/action-command.md, 'What `route` checks', item 6"; the text is in item 5, and item 6 is the action's own checks · evidence: govkit/bin/lib/action.mjs line 441 · touches: delivery
+- [corrected] The `scope` step keeps "For a project with no capabilities yet, propose the whole division first", which contradicts its new first sentence and the scenario "When capabilities are proposed, for a project with none or with some, then only those the request needs are proposed" (owner-side-of-planning · Planning stops only where a decision is needed · 3); task 2 did not say to remove it · evidence: govkit/cards/planning.md, step 6 `scope`, lines 47-48 · touches: tasks · corrected: task 7 (a) deletes the sentence
+- [corrected] The meaning-only check ends "The Meaning's fingerprint was stored; write Tests, Documentation and the tasks, then check again", is a `plan-invalid` refusal ending "Nothing was committed", and prints no "Ask the owner" line. In the real order the tasks are written after the owner answers, so an agent that follows it runs the last check after the answer, and a Meaning edited between the ask and that check is then recorded as approved; the message should say to ask the owner now, then write the entry and the tasks and take the route (the test asserts only the message's first words) · evidence: govkit/bin/lib/action.mjs lines 459-462; my scratch run of `plan written --check` on a Meaning-only plan · touches: delivery · corrected: task 7 (b) changes the message to ask the owner now, and its test assertion
+- [corrected] The execute card's new sentence "A test or other detail that has to change is an implementation correction, recorded in the evidence, not a change of meaning" conflicts with the testing standard given to the same worker ("each [planned test] is … changed afterwards only by a plan correction, so that the promise does not bend to the code") and sits beside the card's own note "the proof itself is never changed to pass": the card should say that a planned test or proof changes through a correction of the tasks, without an owner stop, and only other detail in the evidence · evidence: govkit/cards/execute.md step 2 and Notes; govkit/standards/testing.md, "The plan's tests and the executor's" · touches: tasks · corrected: task 7 (c) rewrites the sentence: a planned test or proof changes through a tasks correction without an owner stop; other detail in the evidence
+- [corrected] The comment above `fingerprints` cites "docs/action-command.md, 'What `route` checks', item 6"; the text is in item 5, and item 6 is the action's own checks · evidence: govkit/bin/lib/action.mjs line 441 · touches: delivery · corrected: task 7 (d)
+
+---
+
+entry: 14
+kind: approval
+record: plan-ledger
+plan: owner-facing-approvals
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: Ok
+base: 9049093c5
+summary: Task 7, the delivery review's four corrections, sent through review and execution, the meaning unchanged, with the owner's "Ok"; the stop raised to $14.
+approved: meaning
+
+## Approved
+The Meaning part as approved in entry 1, unchanged, with task 7 added
+for the delivery review's four findings. The owner was offered: option 1,
+"Through the kit (I recommend this)": their yes as the re-send approval, a
+worker for the four fixes, a fresh delivery review, then acceptance, at
+about $3 more, with the stop raised to $14; or option 2, pause. Asked
+"Which one? If it's 1, please confirm the stop at $14", they answered
+"Ok". Read as option 1 with the stop at $14, and told so. Shown to the owner: the four findings in plain words, the two options above, and the cost of
+$9.83 so far as the kit reports it.
+
+## What changed
+The meaning: nothing. The tasks: task 7 added.
+
+## Follow-ups read
+As in entry 1.
