@@ -28,5 +28,5 @@ none
 - summary: hand and route need no start taken only as a ticket, and a re-entry start prints only what is new.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318)

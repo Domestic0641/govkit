@@ -28,5 +28,5 @@ none
 - summary: A research worker's report took 'answers: 1' instead of the question it answered, and the question stays [open] after its report is committed.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: dropped
+- note: dropped: Yes (delivered directly in commit 0fb24c318)
