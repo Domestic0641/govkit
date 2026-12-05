@@ -1,0 +1,141 @@
+# review
+
+## Requirements
+
+### Requirement: Everything written is checked at least once, and the ledger attests to it (R1)
+Every part of a plan and every part of a delivery is checked before it is relied on, and the plan's ledger holds an entry that says so.
+
+#### Scenario: A plan is written
+- WHEN a plan's meaning is approved and its tasks are written
+- THEN the plan is reviewed, and the review is recorded in the ledger, before any task is carried out
+
+#### Scenario: A delivery is made
+- WHEN the tasks are delivered
+- THEN the delivery is reviewed, and the review is recorded in the ledger, before the owner is asked to accept
+
+#### Scenario: A correction after a review
+- WHEN a plan or a delivery is corrected after a review
+- THEN the planner checks the correction in its own context and records what was corrected and what it was checked against
+
+#### Scenario: A correction that makes the work substantially new
+- WHEN a correction replaces more than half of the approved meaning, or changes again more than half of the delivered lines
+- THEN the work is reviewed as if for the first time, by whoever its level calls for
+
+(plan `direct-20261205`)
+
+### Requirement: The plan is reviewed as hard as the change deserves (R2)
+A plan is reviewed at one of three levels, check, review or challenge, and each level asks more than the one before.
+
+#### Scenario: What every plan review reads
+- WHEN a plan is reviewed, at any level
+- THEN the reviewer reads together the capabilities the change touches and their requirements, the wanted items, the research and the repository surfaces it lists, the approved meaning and the tasks, and the review's record says what was read
+
+#### Scenario: The level check
+- WHEN the plan's level is check
+- THEN the planner reviews it in its own context and judges whether the tasks carry the whole meaning and nothing more, whether the planned tests and documents are sound, and whether the level is right
+
+#### Scenario: The level review
+- WHEN the plan's level is review
+- THEN a fresh reviewer also tests the plan's stated risks and assumptions, says what they leave out, and judges whether the tasks can deliver the meaning and keep the capabilities' requirements true
+
+#### Scenario: The level challenge
+- WHEN the plan's level is challenge
+- THEN a fresh reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
+
+#### Scenario: A plan with a heavy proof
+- WHEN a plan is reviewed
+- THEN a task whose proof is not one named test or one short check, such as a whole suite or a long job, is a finding
+
+#### Scenario: The level is put to the owner
+- WHEN the owner is asked to approve a plan's meaning
+- THEN the ask says at which level the plan will be reviewed and why
+
+(plan `direct-20261205`)
+
+### Requirement: Review is in proportion (R3)
+The level of review is chosen by weighing what the change risks against what a harder review costs, and the owner can change it with a word.
+
+#### Scenario: The planner proposes a level
+- WHEN the planner proposes a plan's level
+- THEN it weighs what the change risks against what a harder review would cost and add, and writes its reason in the plan
+
+#### Scenario: Cost alone
+- WHEN the only reason for a lower level is that it is cheaper
+- THEN that is not reason enough
+
+#### Scenario: The owner changes the level
+- WHEN the owner says to raise or lower the level
+- THEN it is changed at once, the owner's words are recorded with it, and the meaning is not approved again
+
+#### Scenario: The agent changes the level
+- WHEN the agent finds the level too low
+- THEN it may raise it and record why; it never lowers a level without the owner's words
+
+(plan `direct-20261205`)
+
+### Requirement: The delivery is checked mechanically, then reviewed against the plan (R4)
+Before anyone judges a delivery, a command runs its proofs and compares what changed with what was planned; the review then judges the delivery task by task.
+
+#### Scenario: The mechanical check
+- WHEN a delivery review begins
+- THEN a command runs each task's proof once, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
+
+#### Scenario: A proof that fails or runs too long
+- WHEN a proof fails, or runs past the time limit set for a proof and is stopped
+- THEN the check says so against that task, and the review writes a finding
+
+#### Scenario: A worker's account of a proof
+- WHEN a worker's evidence says a proof passed
+- THEN it is read as the worker's account, and the command's own run is the proof of record
+
+#### Scenario: A correction is checked again
+- WHEN a corrected delivery is checked again
+- THEN only the proofs of the corrected tasks are run again
+
+#### Scenario: Who reviews the delivery
+- WHEN the mechanical check raises a doubt, or the plan was reviewed by a fresh reviewer
+- THEN a fresh reviewer reviews the delivery; otherwise the planner does, in its own context
+
+#### Scenario: What the review judges
+- WHEN the delivery is reviewed
+- THEN the reviewer judges whether each task is delivered as planned, whether anything unplanned changed, whether the planned tests and documents were made, and whether each scenario is shown by evidence
+
+#### Scenario: The owner overrides who reviews
+- WHEN the owner says who is to review a delivery
+- THEN that is done, and the owner's words are recorded with the review
+
+(plan `direct-20261205`)
+
+### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
+A fresh reviewer works in a separate context from whoever wrote the work.
+
+#### Scenario: A review is handed over
+- WHEN a review is handed to a fresh reviewer
+- THEN the reviewer receives the work, its evidence and the record to fill, and no summary or opinion from the author
+
+#### Scenario: The reviewer returns
+- WHEN the reviewer has finished
+- THEN it returns its record to the planning session and commits nothing itself
+
+(plan `direct-20261205`)
+
+### Requirement: Findings are settled where they are raised (R6)
+The planner decides each finding once, on the finding's own line, and the work does not go on while a finding is open.
+
+#### Scenario: A finding is raised
+- WHEN a review, a worker or the owner raises a finding
+- THEN the planner accepts, narrows or rejects it, and writes the reason on the finding's line
+
+#### Scenario: An open finding
+- WHEN a finding is still open
+- THEN no approval and no write goes ahead on that plan until it is settled
+
+#### Scenario: A note
+- WHEN a finding does not touch the meaning and is harmless if left to the executor
+- THEN it is recorded as a note, and the review may still pass
+
+#### Scenario: A finding outside a worker's task
+- WHEN a worker finds something wrong outside its own task
+- THEN it corrects nothing there and returns the finding to the planner
+
+(plan `direct-20261205`)

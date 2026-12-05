@@ -2,34 +2,30 @@
 
 ## Requirements
 
-### Requirement: Fresh workers by default (R1)
-Tasks and first reviews are done by a fresh worker, unless the work is a small, bounded, low-risk edit; a re-review of corrections is done in the planning session's context.
+### Requirement: Tasks are carried out where it costs least (R1)
+A task goes to a fresh worker when doing it in the planning session would crowd that session's context and cost more; it is done in the planning session when starting a separate worker would cost more than the work.
 
-#### Scenario: A task that is not small
-- WHEN a task is not a small, bounded, low-risk edit
-- THEN it is handed to a worker, and its Where line says so
+#### Scenario: The tasks of a change
+- WHEN a change has tasks whose reading and output would fill the planning session's context
+- THEN they are handed to a fresh worker, on the cheapest model capable of them, and each task's Where line says so
 
-#### Scenario: A small task
-- WHEN a task is a small, bounded, low-risk edit
-- THEN the planning session may do it in its own context, and its Where line says why it qualifies
+#### Scenario: One small piece of work
+- WHEN a task is a small, bounded, low-risk edit, such as a single correction after a review
+- THEN the planning session may do it in its own context, and its Where line says why that is cheaper
 
-#### Scenario: A first review
-- WHEN a plan, or a change's delivery, is reviewed for the first time
-- THEN a fresh worker makes the review, given the work and its evidence and no summary from its author
+#### Scenario: What a worker returns
+- WHEN a worker has finished
+- THEN it returns its result and its evidence, not its working detail, and commits nothing itself
 
-#### Scenario: A small change
-- WHEN the whole change is a small, bounded, low-risk edit
-- THEN its reviews may be made in the planning session's context, and the plan says why it qualifies
-
-#### Scenario: A re-review of corrections
-- WHEN corrections go back to a review
-- THEN the planning session re-reviews them in its own context, reading the earlier findings and what changed since
+#### Scenario: Which model does the work
+- WHEN work is handed to a worker
+- THEN it runs on the model the project has set for that role, and a different one needs a reason
 
 #### Scenario: A correction that replaces most of the meaning
 - WHEN a correction replaces more than half of the approved meaning
-- THEN the plan is new and its review is a first review
+- THEN the plan is new, and planning starts again in a fresh context
 
-(plan `observed-proofs-and-cheap-corrections`)
+(plan `direct-20261205`)
 
 ### Requirement: A correction goes only as far back as it must (R2)
 The planning session settles what each review finding touches, and each correction goes back only to the step that must redo it.
@@ -69,31 +65,7 @@ The planner writes a task only after reading the code it changes.
 
 (plan `observed-proofs-and-cheap-corrections`)
 
-### Requirement: The delivery review observes each proof (R4)
-The first delivery review runs each task's proof once and records what it observed.
+### Requirement: The delivery review observes each proof (R4) (removed)
+Because a command now runs each proof before the delivery review; see `review`, "The delivery is checked mechanically, then reviewed against the plan".
 
-#### Scenario: A first delivery review
-- WHEN a delivery is reviewed for the first time
-- THEN the reviewer runs each task's proof once and records, for each, the command, its exit code and its last lines, or what it observed when the proof is not a command
-
-#### Scenario: A proof fails
-- WHEN a proof fails
-- THEN the reviewer writes a finding for that task
-
-#### Scenario: A plan with a heavy proof
-- WHEN a plan is reviewed
-- THEN a proof that is not one named test or one short check, such as a whole suite or a long job, is a finding
-
-#### Scenario: A proof that runs too long
-- WHEN a proof runs for two minutes
-- THEN the reviewer stops it, records that it was stopped, and writes a finding that the proof is too slow
-
-#### Scenario: A worker records a proof
-- WHEN a worker's evidence records a proof
-- THEN it is read as the worker's account, and the review's run is the proof of record
-
-#### Scenario: A re-review of corrections
-- WHEN corrections are re-reviewed
-- THEN only the proofs of the corrected tasks are run again
-
-(plan `observed-proofs-and-cheap-corrections`)
+(plan `direct-20261205`)

@@ -18,8 +18,10 @@ There are two ways to work here:
 
 ## In both
 
-- **The spec is `govkit/constitution.md`.** Every card, rule, command
-  and template must serve one of its clauses. Only the owner changes it.
+- **The spec is the requirements in `capabilities/`.** Every card, rule,
+  command and template must serve one of them. `govkit/constitution.md`
+  says what the kit is for, the words it uses and what each part is for.
+  Only the owner changes either.
 - **The plan is `govkit/PLAN.md`.** Read it at the start of a session,
   work on the step it marks as next, and update its status when a step
   finishes.
@@ -196,7 +198,8 @@ own for an action.
 
 ## What is where
 
-- `govkit/constitution.md`: what the kit must guarantee.
+- `capabilities/`: what the kit must guarantee, as requirements with
+  scenarios. `govkit/constitution.md`: its objectives, definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
   action schema.
