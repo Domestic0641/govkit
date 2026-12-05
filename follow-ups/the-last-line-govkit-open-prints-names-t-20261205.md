@@ -28,5 +28,5 @@ none
 - summary: The last line govkit open prints names the plan written route with --owner and not the --check that must come first.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: taken
+- note: taken: shown-summary-checked (the owner said: Yes)

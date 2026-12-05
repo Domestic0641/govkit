@@ -28,5 +28,5 @@ none
 - summary: The intent approval entry's 'What comes next' must be filled before the check that precedes the ask, so the agent writes the owner's choice before the owner makes it.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: taken
+- note: taken: shown-summary-checked (the owner said: Yes)

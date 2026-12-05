@@ -28,5 +28,5 @@ How to tie the check to the ask without reading one harness's session log.
 - summary: The summary the owner is shown is fingerprinted before the ask, and the record says when the check ran.
 - for: owner-approvals
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: taken
+- note: taken: shown-summary-checked (the owner said: Yes)
