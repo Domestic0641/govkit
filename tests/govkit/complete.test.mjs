@@ -13,8 +13,8 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, REQS, PURPOSE} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, OWNER, tipOf} from './flow.mjs';
+import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE} from './fixtures.mjs';
+import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
 
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
@@ -71,7 +71,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.match(next(ctx(repo)).output, /^- beta: outcome of beta — ready/);
   // A second call, from the primary checkout, changes nothing and says so.
   const before = [tipOf(repo, 'main'), tipOf(repo, 'records')];
-  const again = accept(repo).output;
+  const again = finish(repo).output;
   assert.deepEqual([tipOf(repo, 'main'), tipOf(repo, 'records')], before);
   assert.match(again, /by an earlier call/);
   assert.match(again, /Nothing was changed: the completion was already finished\./);
@@ -91,7 +91,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   draft(c, {name: 'p0', kind: 'item', id: 'gamma'});
   writeItem(join(intentDir(repo, 'p0'), 'item.gamma.md'), body({notes: [remove(2, 'Notes can be listed'), add('Notes have tags')]}));
   fill(join(intentDir(repo, 'p0'), 'governance-ledger.approval.md'));
-  route(c, {action: 'planning', name: 'p0', route: 'intent approved', owner: 'all three'});
+  checked(c, {action: 'planning', name: 'p0', route: 'intent approved', owner: 'all three'});
   // The clash is found when the items are put in one plan, not at completion (r5 finding 5).
   start(c, {action: 'planning', name: 'p1'});
   throwsWith(() => openPlan(c, {name: 'p1', items: 'alpha,beta,gamma'}), /^items-invalid \(retry-safe\): the items alpha, beta, gamma cannot all be applied: notes: R2 is changed or removed twice; add "Notes have tags": a requirement of that name already exists in notes; .*Nothing was written\.$/);
@@ -236,7 +236,7 @@ test('a call cut after the default branch moved is finished by a second call fro
   assert.equal(git(repo, 'rev-list', '--parents', '-n', '1', 'main').trim().split(' ').length, 3);
   assert.ok(existsSync(wt));
   assert.match(itemsView(ctx(repo), {all: true}).output, /- alpha: outcome of alpha — delivered/, 'delivered as soon as the merge is on main');
-  const out = accept(repo).output;
+  const out = finish(repo).output;
   assert.match(out, /^merged: [0-9a-f]+ into main \(by an earlier call\)\nnot pushed: the policy is manual\nremoved: .*p1, change\/p1\n/);
   assert.equal(existsSync(wt), false);
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
@@ -330,7 +330,7 @@ test('a cut call in a clone (default through origin/HEAD, policy manual) is fini
   assert.equal(git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD').trim(), 'refs/remotes/origin/main');
   const wt = reviewed(repo); readyCompletion(wt);
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
-  const out = accept(repo).output;
+  const out = finish(repo).output;
   assert.match(out, /by an earlier call/);
   assert.match(out, /\nnot pushed: the policy is manual\n {2}to publish: git push origin main records && git push origin --delete change\/p1\n/);
   assert.equal(existsSync(wt), false);
@@ -368,7 +368,7 @@ test('plan-review passed records each item\'s blob; a later plan written, or an 
   draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
   writeFileSync(join(d, 'item.alpha.md'), read(join(d, 'item.alpha.md')).replace('Searching finds notes by a word.', 'Searching finds notes by a word, and deletes old notes.'));
   fill(join(d, 'governance-ledger.approval.md')); fill(join(d, 'plan-ledger.approval.md'));
-  route(c, {action: 'planning', name: 'p1', route: 'plan written', owner: 'ok'});
+  checked(c, {action: 'planning', name: 'p1', route: 'plan written', owner: 'ok'});
   throwsWith(() => start(c, {action: 'delivery-review', name: 'p1'}), /^plan-moved \(stop\): the plan was written again \([0-9a-f]+\) after its review passed \([0-9a-f]+\); review it again: govkit start plan-review p1\. Nothing was written\.$/);
   throwsWith(() => start(c, {action: 'completion', name: 'p1'}), /^(plan-moved|not-next) /);
   // Reviewed again: execute is admitted.
@@ -437,7 +437,7 @@ test('a change that edits the publication policy: what the owner is shown is wha
     if (cut) {
       assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
       assert.match(read(join(repo, 'govkit.yaml')), /always/, 'the merged default now says always');
-      out = accept(repo).output;
+      out = finish(repo).output;
     } else out = accept(wt).output;
     assert.match(out, /\nnot pushed: the policy is manual\n/);
     assert.equal(git(bare, 'rev-parse', 'main').trim(), originMain, 'origin main untouched');

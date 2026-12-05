@@ -49,7 +49,7 @@ Every clause serves at least one of three objectives:
 - **Plan:** the one record of a change. It has two parts. The **meaning**
   says how the items' requirements will be made true: the decisions that
   shape how it is built, how each scenario will be measured and whether it
-  needs independent review. The **tasks** deliver the meaning, each with the
+  is a small, bounded, low-risk edit. The **tasks** deliver the meaning, each with the
   proof it needs, in enough detail for a cheap executor. The evidence, the
   reviews and the acceptance are recorded in the plan's ledger.
 - **Proposed meaning:** the meaning part of a plan, as the agent puts it to
@@ -75,10 +75,11 @@ Every clause serves at least one of three objectives:
 - **Finding:** anything a review, a worker or the owner raises against the
   work. A blocker is a finding that stops the action that raised it.
 - **Follow-up:** something noticed that belongs to other work.
-- **Independent review needed:** a change needs one when its stakes are
-  high (a mistake would be hard to undo, or reach data, money, security or
-  outside people) or when it depends on judgment (highly ambiguous or
-  complex, so a second opinion is valuable). See clause 13.
+- **Small, bounded, low-risk edit:** work small enough to do and check
+  in one pass, confined to named lines or files, whose mistake would be
+  easy to see and undo and would reach no data, money, security or
+  outside people. Only such work is done or reviewed in the planner's own
+  context. See clauses 13 and 14.
 
 ## Clauses
 
@@ -123,9 +124,13 @@ Every clause serves at least one of three objectives:
    timing, and the items together leave no part of what the owner wants
    undelivered. A change delivers one item unless the owner chooses to
    deliver several together.
-9. **The owner approves what is recorded (outcome, owner's time).** The
-   owner approves the wanted items and the meaning as the exact text that
-   will be recorded. The rest of the plan adds detail under the meaning,
+9. **The owner approves a plain summary of what is recorded (outcome,
+   owner's time).** The owner approves the wanted items and the
+   meaning from a plain summary: what each item adds and to which
+   capability, what it does in practice, what was left out, and what a
+   yes sets going. The records are written to match the summary, the
+   summary is recorded with the approval, and the owner may ask to see
+   the full text. The rest of the plan adds detail under the meaning,
    makes no new decision about it and omits none. The plan delivers its
    items.
 9a. **The intent says what can be done next (outcome, owner's time).** It
@@ -143,28 +148,27 @@ Every clause serves at least one of three objectives:
     wanted items, the research and the repository surfaces it lists, the
     approved meaning and the tasks together, and its record shows that it
     did. It judges whether the research is enough to support the meaning. It
-    is independent when the stakes are high or the plan depends on
-    judgment.
+    is made by a fresh worker, unless the change is a small, bounded,
+    low-risk edit.
 12. **The delivery is reviewed against the plan (outcome).** The review
     compares what was delivered with the plan and the evidence, task by
-    task. It is independent when the stakes are high or the plan depends on
-    judgment.
+    task. It is made by a fresh worker, unless the change is a small,
+    bounded, low-risk edit.
 
 ### Proportion and cost
 
-13. **Start simple, add only with a reason (cost).** The default is: review
-    in the same context, the minimum evidence each record requires, research
-    in the repository only, and for each role a default model, set once for
-    the project. Each step beyond
-    the default needs a reason drawn from the change's risk, scope,
-    complexity or nuance. The planner proposes, with the meaning, whether
-    independent review is needed, where the owner sees it and may change
-    it.
+13. **Start simple, add only with a reason (cost).** The default is:
+    reviews by a fresh worker, the minimum evidence each
+    record requires, research in the repository only, and for each role a
+    default model, set once for the project. Each step beyond the default
+    needs a reason drawn from the change's risk, scope, complexity or
+    nuance. The planner proposes, with the meaning, whether the change is
+    a small, bounded, low-risk edit whose reviews may be made in its own
+    context; the owner sees it and may change it.
 14. **Separate contexts where they save (cost).** Execution runs in a
-    separate context, on the cheapest capable worker, whenever that saves
-    tokens or keeps the planner's context clear. It runs in the planner's
-    context only for a very small change, or for one or two small edits
-    after a review. A worker returns its result and evidence, not its
+    separate context, on the cheapest capable worker. It runs in the
+    planner's context only for a small, bounded, low-risk edit, such as a
+    single correction after a review. A worker returns its result and evidence, not its
     working detail. When more than half of an approved meaning is replaced,
     planning starts again in a fresh context.
 

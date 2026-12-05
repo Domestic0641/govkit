@@ -28,7 +28,7 @@ const untouched = (repo, dir, before) => {
   assert.ok(!existsSync(wtOf(repo)));
   assert.equal(read(join(dir, '.start.json')), before);
 };
-const takePlan = (wt, owner = 'the meaning, yes', extra = {}) => route({...ctx(wt), ...extra}, {action: 'planning', name: 'p1', route: 'plan written', owner});
+const takePlan = (wt, owner = 'the meaning, yes', extra = {}) => { route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}); return route({...ctx(wt), ...extra}, {action: 'planning', name: 'p1', route: 'plan written', owner}); };
 // Writes the plan and fills the plan-ledger approval in the worktree; takes plan written.
 function writePlan(wt, items = ['alpha'], owner) {
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', items));
@@ -159,7 +159,7 @@ test('plan written: the plan keeps the items it was opened for; its check; an it
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   begin(repo); const wt = doOpen(repo).worktree, nd = draftsIn(wt);
   refused('needs-owner', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
-  refused('record-missing', () => takePlan(wt), 'retry-safe');
+  refused('record-missing', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'}), 'retry-safe');
   fill(join(nd, 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Meaning: /.test(e.message));
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1', ['beta']));

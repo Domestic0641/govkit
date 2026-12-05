@@ -13,9 +13,11 @@ executor
 1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
    lines of the Meaning it realizes.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Hand the tasks on, singly or in groups (`govkit hand
-   --unit tasks --tasks <n,…>`, then `govkit hand wait`), or do
-   them here when they are very small.
+2. delegate `hand-tasks` · Hand every task on, singly or in groups (`govkit hand
+   --unit tasks --tasks <n,…>`, then `govkit hand wait`), unless its Where
+   line says why it is a small, bounded, low-risk edit, which is done
+   here. A test or other detail that has to change is an implementation
+   correction, recorded in the evidence, not a change of meaning.
    - Invokes: worker
    - Passes: the task or tasks, each with the Meaning lines it realizes, and nothing else from this context
    - Expects: `plan-ledger` › evidence

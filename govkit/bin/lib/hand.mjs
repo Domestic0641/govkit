@@ -285,11 +285,13 @@ export function handWait(ctx, {id, timeout = 540}) {
   } else {
     writeJson(file, {...h, taking: true});
     let cur = null; try { cur = readFileSync(draftPath, 'utf8'); } catch { /* absent */ }
-    const added = entries.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
+    // A taken evidence entry names the hand that did the task, with its model; the worker leaves the line empty.
+    const taken = h.unit === 'tasks' ? entries.map(e => ({...e, raw: setHeader(e.raw, 'worker', `${id} · ${h.model}`)})) : entries;
+    const added = taken.map(e => e.raw.replace(/\n+$/, '')).join(SEP);
     const untouched = cur === null || (started.drafts?.[draftFile] && sha1(cur) === started.drafts[draftFile].sha1);
     let have = []; try { have = cur === null ? [] : parseLedger(cur).entries.map(e => e.raw.trim()); } catch { /* not a ledger: append */ }
     // Taken before (a wait cut short after the draft was written): not appended again.
-    if (!untouched && entries.every(e => have.includes(e.raw.trim()))) written = cur;
+    if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
   }
   noteHand();

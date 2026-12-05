@@ -438,3 +438,171 @@ Every requirement in the three items is an `add`, in two capabilities (`owner-ap
 none
 
 Follow-up, for the kit (target: `work-contexts`, hand-over), not part of this change: `govkit/docs/hand-over.md:73-76` says a delivery review "runs on the planner role: it has no reviewer profile of its own", while `govkit/config/model-roles.yaml` gives both reviews to the plan-reviewer role since commit b80a089d0, which changed the file and the tests and not this document. Why it matters: the document is the one place that says which model made a review the owner relies on. Evidence: `govkit/config/model-roles.yaml` (role `plan-reviewer`, its comment and workflows); `git show --stat b80a089d0`. Possible approach: correct the two sentences in a direct edit.
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: constitution and trace rows updated to the "Shown to the owner" wording
+task: 1
+outcome: done
+
+## Done
+`govkit/constitution.md`: the "Independent review needed" definition replaced by "Small, bounded, low-risk edit" (text as in the meaning); the Plan definition's phrase changed; clauses 9, 11, 12, 13 and the second and third sentences of 14 (with the first kept) replaced with the meaning's text. Line wrapping of replaced passages is mine; the words are the meaning's. `govkit/trace.md`: rows 9, 11, 12, 14 replaced with the Documentation section's rows; row 17 now names `develop-meaning`; row 7 now adds the "left out" part of `approve-intent` and `approve-meaning`.
+
+## Proof observed
+Compared each new passage with the meaning's text by copy while writing it (applied by script with exact-match assertions on every old text, each matching once). `git diff --stat`: constitution.md 28+/24-, trace.md 6+/6-; only the named sentences and rows changed. Quoted new text, e.g. clause 9: "The owner approves a plain summary of what is recorded (outcome, owner's time)." Not diffed against `main` by name (worktree base 5b81395b5 is the comparison). passed
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: cards, rule and templates changed for plain-summary approvals and fresh workers
+task: 2
+outcome: done
+
+## Done
+`cards/planning.md`: `understand` only when unclear; `scope` proposes only needed capabilities (existing if fits, new only if none), ask says which and why; both Ask lines ask for a plain summary recorded word for word, with the reason each remaining part is needed; `develop-meaning` now opens the change, writes the Meaning, says Independent review is "yes" unless a small, bounded, low-risk edit, and runs `govkit route planning <plan name> "plan written" --check`; `approve-meaning` asks about the written Meaning; `write-meaning` writes only the approval entry; "as summarised to and approved by the owner" wording; one-stop sentence keeps no review condition and says the change is opened and Meaning written and checked before the single ask; records line for `plan › meaning` now lists only `develop-meaning`. Routes untouched. `cards/execute.md`: every task handed unless its Where line gives the reason; changed test/detail is an implementation correction. `cards/plan-review.md`: `independence-right` judges a "no" and its reason; `tasks-faithful` judges each Where line keeping a task here. `rules/independent-review.md` rewritten. `records/plan.md`: Measured by, Independent review, Where and Meaning lead-in as specified. `records/plan-ledger.md`: Independence right question; "Shown to the owner" section after Approved. `records/governance-ledger.md`: same section. `trace.md` rows applied in task 1.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems". `node govkit/bin/render.mjs planning` shows the new `understand`, `scope` and both Ask lines. `git status`: only the named files (cards execute/plan-review/planning, constitution, three records, rule, trace) modified. passed
+
+## Differs from the task
+Slightly: `write-meaning` Mutates line changed to "the plan-ledger approval entry" and the plan-meaning records line dropped `write-meaning`, to match "writes only the approval entry". `plan-review` Notes still mention the old rule wording only generally; not changed.
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: Owner routes now refuse without a check or after a draft changed since it; --check stores the fingerprints
+task: 3
+outcome: done
+
+## Done
+In `govkit/bin/lib/action.mjs`: `route --check` on `intent approved`, `intent approved and planning`, `plan written` and `accepted` stores `check: {group, drafts}` (SHA-1 per draft it would commit; for `plan written` also the Meaning part of the plan file) in the start record; an unfilled approval or completion entry is reported ("still to write after the owner answers: ...") and not refused under `--check`. For `plan written`, a Meaning that passes its own checks is fingerprinted even when Tests, Documentation or tasks are not written: the check stores it, then refuses `plan-invalid` with "meaning checked; tasks not yet written: ...". The owner route refuses `no-check` and `changed-since-check` (both stop, the latter naming each draft); `accepted` needs only a check; `withdrawn` is never refused; a retry after an earlier records commit is not compared. `intent approved` and `intent approved and planning` share one check. `govkit/bin/lib/plan.mjs`: new `tasksPartProblem` to tell tasks-part problems from Meaning problems. `open` drops a stored check from the record it carries. Tests first in `tests/govkit/check-route.test.mjs` (four named tests plus one for `accepted` without a check); helpers `checked` (fixtures.mjs), `openAndPlan`, `accept`, new `finish` (flow.mjs) and the callers in action, complete, follow-up, hand, open and usage tests now run the check first; the check-route snapshot helper leaves out the start record's `check` key. `govkit/docs/action-command.md` edits applied.
+
+## Proof observed
+`node --test --test-name-pattern="owner route|accepted compares" tests/govkit/check-route.test.mjs`: 6 passed, 0 failed (the 4 named tests, the no-check `accepted` test, and the older owner-route test). The whole suite later passed once (task 6). passed
+
+## Differs from the task
+Small: (a) under `--check` the `plan written` call refuses with `plan-invalid` after storing the fingerprint, as the task's wording "the check then refuses" says; it does not return a passing report. (b) `accept` in flow.mjs runs the check without the test's seams (`beforeMerge` etc.), and the new `finish` helper takes a completion that an earlier call cut, which needs no check; callers that used `accept(repo)` from the primary checkout use `finish(repo)`. (c) The docs addition sits as a continuation of item 5 of "What `route` checks".
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: Route intent approved and planning commits the intent, keeps the start record and goes on to open and plan written
+task: 4
+outcome: done
+
+## Done
+`govkit/cards/planning.md`: new route `intent approved and planning` → planning, kind next, decided by `approve-intent` → approve and plan now. `govkit/bin/lib/action.mjs`: the route commits what `intent approved` commits (the name tests now use `startsWith('intent approved')` or the list of intent routes), then `carryStart` removes the committed drafts and keeps the start record marked `carriedOn`, with `hands: []`, no stored check, no records-commit marks and a new usage reading; the output prints the meaning-stage steps (12 to 15, taken from the open stage of the card) and `Then: govkit open <name> --items <ids>`, with no "Run: govkit start planning". Test `approve and plan now records the intent and goes on to the meaning` in `tests/govkit/check-route.test.mjs`; `tests/govkit/render.test.mjs` now expects the new route on the intent card.
+
+## Proof observed
+`node --test --test-name-pattern="approve and plan now" tests/govkit/check-route.test.mjs`: 1 passed (it goes through `open` and `plan written` with no `start` and finds one approval entry on records); `node govkit/bin/check-cards.mjs`: "6 actions, 5 rules, 7 records, 2 topics, 8 profiles: no problems". passed
+
+## Differs from the task
+no
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: Independent review line: yes by default, no needs a small-edit reason
+task: 5
+outcome: done
+
+## Done
+`govkit/bin/lib/plan.mjs`: the parse keeps the reason of `no`; the check requires a reason for `no` ("no needs the reason the change is a small, bounded, low-risk edit") and none for `yes`. Tests in `tests/govkit/plan.test.mjs`: the sample plan, the parse and check cases (added `no: <reason>` passes, `yes` alone passes, `no` alone is refused) and the Where placeholder case at the old line 395 now use task 2's placeholder. The shared fixture plan line in `tests/govkit/fixtures.mjs` is `no: a fixture plan, reviewed in the test's own context`; `tests/govkit/flow.mjs` (`planFor`) and `tests/govkit/hand.test.mjs` (`HPLAN`, `planned` callers, `yes: ...` values) replace the line by pattern. `govkit/needs.md` rows L8 and L11 and the `govkit/docs/action-command.md` independent-review line edited as the Documentation section says.
+
+## Proof observed
+`node --test --test-name-pattern="Independent review" tests/govkit/plan.test.mjs`: 2 passed, 0 failed. passed
+
+## Differs from the task
+The `.replace` calls became regular-expression replaces (`/- \*\*Independent review:\*\* .*/`) so one call serves any value; the `yes: ...` strings in hand.test.mjs became `yes`, since `yes` no longer carries a reason.
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: owner-facing-approvals
+action: execute
+route: delivered
+date: 2026-12-05
+session: 01a2433f-da2f-7358-8d30-7c53cd9b82f4
+authority: none needed
+base: 5b81395b5
+summary: A taken evidence entry names its worker
+task: 6
+outcome: done
+
+## Done
+`govkit/records/plan-ledger.md`, evidence entry: header key `worker:` after `outcome:` ("the hand that did the tasks, with its model; `here` when the planning session did them"). `govkit/bin/lib/hand.mjs`: when `hand wait` takes a tasks result it sets `worker: <hand id> · <model>` on each entry (the idempotent-take comparison uses the entries as set). Test `a taken evidence entry names its worker` in `tests/govkit/hand.test.mjs`, written first.
+
+## Proof observed
+`node --test --test-name-pattern="names its worker" tests/govkit/hand.test.mjs`: 1 passed. Then `node --test tests/govkit/*.test.mjs` once: 282 passed, 0 failed (about 87 seconds). passed
+
+## Differs from the task
+no
+
+## Findings
+none

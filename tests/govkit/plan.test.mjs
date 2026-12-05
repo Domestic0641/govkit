@@ -103,7 +103,7 @@ Items: item-a, item-b
   - item-a · Notes survive a restart · 1: a restart test
   - item-a · Shell exits cleanly · 1: exit code check
   - item-b · Notes print tidily · 1: a print test
-- **Independent review:** no
+- **Independent review:** no: a sample plan, reviewed in the test's own context
 - **Budget:** one hour
 - **Leaves out:** syncing.
 - **Research relied on:** #1 the file format.
@@ -363,7 +363,7 @@ test('parsePlan on a sound example: two items', () => {
   assert.equal(p.meaning['Budget'], 'one hour');
   assert.equal(p.measuredBy.length, 5);
   assert.deepEqual(p.measuredBy[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 1, text: 'a test finds milk'});
-  assert.deepEqual(p.independentReview, {value: 'no', reason: ''});
+  assert.deepEqual(p.independentReview, {value: 'no', reason: "a sample plan, reviewed in the test's own context"});
   assert.deepEqual(p.research, {none: false, cited: [1]});
   assert.equal(p.tests.filled, true);
   assert.deepEqual([p.documentation.none, p.documentation.reason], [true, 'no user-facing text changes.']);
@@ -372,8 +372,9 @@ test('parsePlan on a sound example: two items', () => {
   assert.deepEqual(parsePlan('').items, []);
 });
 test('parsePlan: review and research values', () => {
-  const q = parsePlan(mutate(mutate(PLAN, '**Independent review:** no', '**Independent review:** yes: high stakes — money'), '#1 the file format.', 'none needed, nothing to look up'));
-  assert.deepEqual(q.independentReview, {value: 'yes', reason: 'high stakes — money'});
+  const q = parsePlan(mutate(mutate(PLAN, '**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** no: a one-line edit'), '#1 the file format.', 'none needed, nothing to look up'));
+  assert.deepEqual(q.independentReview, {value: 'no', reason: 'a one-line edit'});
+  assert.deepEqual(parsePlan(mutate(PLAN, '**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** yes')).independentReview, {value: 'yes', reason: ''});
   assert.deepEqual(q.research, {none: true, cited: []});
 });
 test('checkPlan returns [] for the sound example', () => {
@@ -392,12 +393,12 @@ const PLAN_CASES = [
   ['a placeholder over a line break', ['one hour', '<the cost this change is expected\n  to take. Work stops for the owner at 1.5 times it>'], /"Budget" still holds/],
   ['a placeholder in Tests', ['Search · a missing file', '<the behaviour it protects>'], /Tests still holds/],
   ['a placeholder in Documentation', ['none, because no user-facing text changes.', 'none, because <the file>'], /Documentation still holds/],
-  ['a placeholder in a task', ['- **Where:** here\n\n### 2.', '- **Where:** <here, or a separate context, and why>\n\n### 2.'], /task 1 still holds the placeholder/],
+  ['a placeholder in a task', ['- **Where:** here\n\n### 2.', '- **Where:** <a worker, or here: why it is a small, bounded, low-risk edit>\n\n### 2.'], /task 1 still holds the placeholder/],
   ['a scenario with no Measured-by line', [MB_A1, ''], /item-a · Notes can be searched · scenario 1 has no line/],
   ['a Measured-by line matching no scenario', [MB_A1, MB_A1 + '  - item-a · Notes can be searched · 7: x\n'], /"item-a · Notes can be searched · 7" matches no scenario/],
   ['a Measured-by line for the wrong requirement', ['item-b · Notes print tidily · 1', 'item-b · Notes print neatly · 1'], /matches no scenario/],
-  ['an Independent review that is neither', ['**Independent review:** no', '**Independent review:** maybe'], /neither "no" nor "yes"/],
-  ['Independent review yes without a reason', ['**Independent review:** no', '**Independent review:** yes'], /"yes" has no reason/],
+  ['an Independent review that is neither', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** maybe'], /neither "no" nor "yes"/],
+  ['Independent review no without a reason', ['**Independent review:** no: a sample plan, reviewed in the test\'s own context', '**Independent review:** no'], /"no" needs the reason the change is a small, bounded, low-risk edit/],
   ['Research that is neither', ['#1 the file format.', 'a lot'], /neither "none" nor any/],
   ['Research out of range', ['#1 the file', '#5 the file'], /#5 is not an entry/],
   ['Tests missing', ['### Tests\n\n- Search · a missing file · cheapest at unit level · task 1\n\n', ''], /Tests: not filled/],

@@ -4,12 +4,12 @@
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
-import {renderCard, templateOf} from './render.mjs';
+import {renderCard, templateOf, splitOf} from './render.mjs';
 import {newEntry, validateEntry, parseLedger, appendEntry, listEntries} from './records.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {parsePlan, checkPlan, planPart} from './plan.mjs';
+import {parsePlan, checkPlan, planPart, tasksPartProblem} from './plan.mjs';
 import {today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
@@ -25,6 +25,10 @@ export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader
 
 const LEDGERS = ['governance-ledger', 'research', 'follow-ups', 'plan-ledger'];
 const OPEN = /^- \[open\]/, SLOT = '<!-- slot: inputs -->';
+// The owner's routes whose drafts are fingerprinted by `--check` and compared by the real route (docs/action-command.md).
+// `intent approved` and `intent approved and planning` share one check.
+const CHECKED_ROUTES = ['intent approved', 'intent approved and planning', 'plan written', 'accepted'];
+const checkGroup = name => name.startsWith('intent approved') ? 'intent approved' : name;
 
 // The project's govkit.yaml at the default ref; a malformed file refuses the call.
 // In a clone, the local and the remote default branch must not have each moved on: a change opened or merged then would
@@ -337,7 +341,7 @@ export function route(ctx, opts) {
   if (!r) throw refuse('no-such-route', 'retry-safe', `"${name}" is not a route of ${action}; the routes are: ${names.join(', ')}${didYouMean(name, names)}.`);
   if (action === 'planning' && stage === 'intent' && name === 'plan written')
     throw refuse('not-open', 'retry-safe', `open the change first: govkit open ${t.name} --items <id>.`);
-  if (action === 'planning' && stage === 'open' && name === 'intent approved')
+  if (action === 'planning' && stage === 'open' && name.startsWith('intent approved'))
     throw refuse('not-at-intent', 'retry-safe', `the change ${CHANGE_PREFIX}${t.name} is open, so the intent is committed with the plan: take plan written; the routes here are plan written, withdrawn, findings, blocked.`);
   // The start record.
   const dir = draftDir(repo, t, stage), started = readStart(dir);
@@ -362,9 +366,9 @@ export function route(ctx, opts) {
   if (stopped && !owner && !opts.check)
     throw refuse('needs-owner', 'owner-action', `${name} is decided by the owner; ask them, then pass their words: --owner "<their words>".`);
   // planning commits what the owner wants (purposes, items, their approval) only on intent approved and plan written.
-  const intentRoute = action === 'planning' && ['intent approved', 'plan written'].includes(name);
+  const intentRoute = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name);
   // Collect the drafts.
-  const collected = [];
+  const collected = [], unfilled = [];
   for (const d of draftsOf(doc, action, stage)) {
     const need = needOf(d, name), path = join(dir, d.file);
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
@@ -373,6 +377,8 @@ export function route(ctx, opts) {
       throw refuse('needs-owner-route', 'retry-safe', `${d.file} records an owner decision, and the route ${name} is not one the owner decides; take the owner's route, or put the draft back.`);
     if (need === 'skip' || (action === 'planning' && !intentRoute && d.id !== 'research')) continue;
     if (untouched) {
+      // Under --check the entry the owner's answer comes before is not yet written: it is reported, not refused.
+      if (opts.check && stopped && ['approval', 'completion'].includes(d.entry) && (need === 'on' || (need === 'plain' && !lenient))) { unfilled.push(d.file); continue; }
       if (need === 'on' || (need === 'plain' && !lenient)) throw refuse('record-missing', 'retry-safe', `the draft ${d.file} (${path}) was not filled in; fill it, or take a route that does not need it.`);
       continue;
     }
@@ -383,9 +389,11 @@ export function route(ctx, opts) {
     ? checkIntentDrafts(ctx, {t, dir, started, route: name, ownerRoute: stopped, collect: intentRoute, earlier})
     : {purposes: [], items: [], overlay: {}, view: null};
   const wants = intent.purposes.length + intent.items.length;
-  if (wants && !collected.some(d => d.id === 'governance-ledger' && d.entry === 'approval'))
-    throw refuse('record-missing', 'retry-safe', `a purpose or an item is drafted, so the approval is required: fill governance-ledger.approval.md (${join(dir, 'governance-ledger.approval.md')}).`);
-  if (action === 'planning' && name === 'intent approved' && !wants)
+  if (wants && !collected.some(d => d.id === 'governance-ledger' && d.entry === 'approval')) {
+    if (opts.check && stopped) unfilled.push('governance-ledger.approval.md');
+    else throw refuse('record-missing', 'retry-safe', `a purpose or an item is drafted, so the approval is required: fill governance-ledger.approval.md (${join(dir, 'governance-ledger.approval.md')}).`);
+  }
+  if (action === 'planning' && name.startsWith('intent approved') && !wants)
     throw refuse('nothing-drafted', 'retry-safe', `intent approved records purposes and items, and no item or purpose draft was changed; draft them first: govkit draft ${t.name} item <id> or govkit draft ${t.name} purpose <capability>.`);
   // Check each collected ledger draft.
   const parsed = [];
@@ -429,7 +437,29 @@ export function route(ctx, opts) {
     const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
     if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review changes nothing it reviews, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`);
   }
-  if (action === 'planning' && name === 'plan written') checkPlanWritten(ctx, {t, started, intent, entries});
+  const wrote = action === 'planning' && name === 'plan written' ? checkPlanWritten(ctx, {t, started, intent, entries, partly: !!opts.check && stopped}) : null;
+  // The fingerprints of what the owner is shown (docs/action-command.md, "What `route` checks", item 6).
+  const fingerprints = () => {
+    if (!CHECKED_ROUTES.includes(name) || !stopped) return null;
+    const drafts = {};
+    for (const x of [...intent.purposes, ...intent.items]) drafts[x.file] = sha1(x.text);
+    for (const c of collected) if (!['approval', 'completion'].includes(c.entry)) drafts[c.file] = sha1(c.text);
+    if (name === 'plan written') drafts[`${planFile(t.name)} (Meaning)`] = sha1(planPart(planText(repo, t.name) ?? '', 'Meaning') ?? '');
+    return drafts;
+  };
+  const storeCheck = () => { const drafts = fingerprints(); if (drafts) updateStart(dir, cur => ({...(cur ?? started), check: {group: checkGroup(name), drafts}})); };
+  if (!opts.check && !earlier && CHECKED_ROUTES.includes(name) && stopped) {
+    const drafts = fingerprints(), was = started.check;
+    if (!was || was.group !== checkGroup(name))
+      throw refuse('no-check', 'stop', `no check was run for ${name}; run govkit route ${action} ${t.name} "${name}" --check, show the owner what it checked, and ask again.`);
+    const changed = [...new Set([...Object.keys(drafts), ...Object.keys(was.drafts ?? {})])].filter(k => drafts[k] !== was.drafts?.[k]);
+    if (changed.length)
+      throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route ${action} ${t.name} "${name}" --check, and show the owner the changed text.`);
+  }
+  if (wrote?.pending.length) {
+    storeCheck();
+    throw refuse('plan-invalid', 'retry-safe', `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored; write Tests, Documentation and the tasks, then check again.`);
+  }
   // ---- Commit.
   // A review that passes records the version of each of the plan's items it saw.
   const reviewedItems = action === 'plan-review' && name === 'passed' ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n` : '';
@@ -450,6 +480,8 @@ export function route(ctx, opts) {
       out.push(`would commit on ${branch}: ${files.length ? files.join(', ') : 'no file changes'}`);
     }
     out.push(...more, ...mid);
+    if (unfilled.length) out.push(`still to write after the owner answers: ${[...new Set(unfilled)].join(', ')}`);
+    storeCheck();
     if (stopped) out.push(`Ask the owner, then: govkit route ${action} ${t.name} "${name}" --owner "<their words>"`);
     return {output: out.join('\n') + '\n', check: true};
   };
@@ -510,16 +542,20 @@ export function route(ctx, opts) {
   if (!lines.length) lines.push('commit: none');
   const committed = [...(lines.some(l => l.includes(` on ${RECORDS_BRANCH}: `)) ? [RECORDS_BRANCH] : []), ...(stage === 'open' ? [branch] : [])];
   lines.push(...publishAlways(repo, committed));
-  rmSync(dir, {recursive: true, force: true});
+  // Approve and plan now: the drafts committed are removed and the start record stays, so that `open` and `plan written` follow in this session.
+  const carryOn = action === 'planning' && name === 'intent approved and planning';
+  if (carryOn) carryStart(ctx, {dir, started, gone: [...collected.map(d => d.file), ...artifacts.map(x => x.file)], name});
+  else rmSync(dir, {recursive: true, force: true});
   const spaces = [];
   if (name === 'withdrawn' && ctx.launcher) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
   const out = [...lines, ...spaces, `next: ${r.to} for ${t.label}`];
-  if (ACTIONS.includes(r.to)) out.push(runLine(r.to, t));
+  if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t));
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit open <a name> --items <id>`);
+  if (carryOn) out.push(...meaningSteps(doc, kitRoot), '', `Then: govkit open ${t.name} --items ${intent.items.map(x => x.id).join(',') || '<id>'}`);
   return {output: out.join('\n') + '\n', commits: lines, to: r.to};
 }
 
@@ -530,7 +566,7 @@ function checkApplicable(repo, ids, itemOf, ref, tail = NOTHING_COMMITTED) {
   if (bad.length) throw refuse('items-invalid', 'retry-safe', `the item${ids.length > 1 ? 's' : ''} ${ids.join(', ')} cannot ${ids.length > 1 ? 'all ' : ''}be applied: ${bad.map(r => `${r.capability}: ${r.problems.join('; ')}`).join('; ')}; draft them so that they agree, or plan them apart.`, tail);
 }
 // plan written: the plan file, its items, its check, and the items' freshness.
-function checkPlanWritten(ctx, {t, started, intent, entries}) {
+function checkPlanWritten(ctx, {t, started, intent, entries, partly = false}) {
   const {repo, kitRoot} = ctx, ref = defaultOrHead(repo), text = planText(repo, t.name);
   if (text === null) throw refuse('no-plan-file', 'retry-safe', `${planFile(t.name)} is not in the worktree; write the plan there.`);
   const plan = parsePlan(text);
@@ -542,7 +578,9 @@ function checkPlanWritten(ctx, {t, started, intent, entries}) {
   const items = Object.fromEntries(plan.items.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
   const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
   const bad = checkPlan(plan, {items, researchCount, placeholders: templatePlaceholders(kitRoot, 'plan')});
-  if (bad.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);
+  // Under --check, a Meaning that passes its own checks is fingerprinted though Tests, Documentation or the tasks are not yet written.
+  const pending = partly && bad.length && bad.every(tasksPartProblem) ? bad : [];
+  if (bad.length && !pending.length) throw refuse('plan-invalid', 'retry-safe', `${bad.slice(0, 8).join('; ')}${bad.length > 8 ? ` (+${bad.length - 8} more)` : ''}.`);
   const taken = plan.items.filter(id => view.inProgress[id]);
   if (taken.length) throw refuse('item-taken', 'stop', `${taken.map(id => `the item ${id} is already planned by the open plan ${view.inProgress[id]}`).join('; ')}; one item has one plan.`);
   for (const id of plan.items) {
@@ -551,6 +589,25 @@ function checkPlanWritten(ctx, {t, started, intent, entries}) {
     if (why.length) throw refuse('item-stale', 'owner-action', `the item ${id} is stale: ${why.join('; ')}; draft it again (govkit draft ${t.name} item ${id}) and have the owner approve it against the requirements as they are now.`);
   }
   checkApplicable(repo, plan.items, id => intent.overlay[id] ?? view.all[id], ref);
+  return {pending};
+}
+
+// The start record after approve and plan now: the committed drafts are gone, nothing is marked checked, no hand or usage is counted twice.
+function carryStart(ctx, {dir, started, gone, name}) {
+  for (const f of gone) rmSync(join(dir, f), {force: true});
+  const agent = ctx.env?.PASEO_AGENT_ID, reading = ctx.launcher?.kind === 'paseo' && agent ? usageOf(ctx.launcher, agent) : null;
+  updateStart(dir, cur => {
+    const o = {...(cur ?? started), carriedOn: name, hands: [], drafts: Object.fromEntries(Object.entries((cur ?? started).drafts ?? {}).filter(([f]) => !gone.includes(f)))};
+    for (const k of ['check', 'recordsCommit', 'recordsRoute', 'recordsDrafts', 'independent', 'usage0']) delete o[k];
+    if (reading) o.usage0 = {ref: agent, ...reading};
+    return o;
+  });
+}
+// The steps of the meaning stage (steps 12 to 15 of the planning card), as the open stage of the card prints them.
+function meaningSteps(doc, kitRoot) {
+  const card = renderCard(doc, 'planning', kitRoot, {stage: 'open'}), from = card.indexOf('# Procedure'), to = card.indexOf('# Records');
+  const steps = card.slice(from, to).split(/\n(?=\d+\. )/).filter(b => /^\d+\. /.test(b) && Number(/^(\d+)\./.exec(b)[1]) > splitOf(doc.actions.find(a => a.id === 'planning')).cut).map(b => b.trimEnd());
+  return ['', '## The meaning stage, now', '', ...steps];
 }
 
 // ---- open <name> --items <id>[,<id>]: the change's branch and worktree, in the middle of `planning` at the intent stage
@@ -608,7 +665,7 @@ export function open(ctx, opts) {
     const base = git(wt, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
     const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base});
     mkdirSync(newDir, {recursive: true});
-    const record = {...started, stage: 'open', head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, items: wanted, drafts: {}};
+    const record = {...started, check: undefined, stage: 'open', head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, items: wanted, drafts: {}};
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
       record.drafts[f] = {...(started.drafts?.[f] ?? {sha1: null}), path: join(newDir, f)};   // same text, same sha1: touched stays touched

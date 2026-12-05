@@ -112,6 +112,13 @@ what to fix, and nothing is committed.
 5. When the route is decided by a step that stops for the owner, the
    owner's words are passed (`--owner "<words>"`) and are written into the
    entry's `authority` line.
+   For the owner's routes `intent approved`, `intent approved and planning`,
+   `plan written` and `accepted`, a check (`--check`) must have been run
+   before, and every draft it saw must be unchanged since; otherwise the
+   route is refused (`no-check`, `changed-since-check`) and the changed text
+   is shown to the owner again. This ties what is recorded as approved to
+   what was checked before the owner was asked; it cannot prove what the
+   owner read.
 6. The action's own checks (7e for planning, 7g for completion) pass.
 
 Then it fills the `route` and `date` lines (`session` and `base` are
@@ -171,7 +178,7 @@ are mechanical; whether the plan is right is the review's judgment.
   angle brackets of its own.
 - Its items are the ones stored at `open`.
 - Every scenario of the items' requirement blocks has a Measured-by line.
-- The independent-review line says `no`, or `yes` with a reason.
+- The independent-review line says `yes`, or `no` with the reason the change is a small, bounded, low-risk edit.
 - The research it cites exists. The Tests and Documentation sections are
   filled. Every task has its four fields and names a line of the Meaning.
 
@@ -195,7 +202,7 @@ plan's items in the merge it builds, writes the completion entry's
 `## Integrated` section there, merges, publishes and cleans up; it writes
 nothing on the records branch. It refuses `item-not-wanted`, `item-stale`
 and `change-failed` (among them a branch that edits `capabilities/*.md`)
-before anything is written. `--check` shows what the route would do. A call
+before anything is written. `--check` shows what the route would do and records what it checked. A call
 cut short after the merge is finished by taking the route again, from any
 checkout. `completion.md` has the details.
 
