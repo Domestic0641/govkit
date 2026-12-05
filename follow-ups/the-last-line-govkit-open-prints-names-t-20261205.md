@@ -10,8 +10,8 @@ base: b80a089d0
 summary: The last line govkit open prints names the plan written route with --owner and not the --check that must come first.
 for: owner-approvals
 seen-in: owner-facing-approvals
-status: offered
-note:
+status: open
+note: open: Keep all.
 
 ## Why it matters
 After approve-and-plan-now or on the one-stop path no start runs at the open stage, so the hint to check first is not printed; the agent is refused no-check and told what to run.
