@@ -28,4 +28,5 @@ What form the owner wants: text tree, a diagram file, or both
 - summary: Show the wanted items as one dependency graph
 - for: planning
 - seen-in: direct work
-- status: offered
+- status: open
+- note: open: All are approved
