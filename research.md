@@ -486,3 +486,87 @@ The installed `paseo` command, version 0.11.2 (`paseo --version`), read on 2026-
 ## Supersedes
 
 none. Report 4 (research ledger entry 4) says `--check` "records nothing and nothing compares a draft with its last check"; that was true when it was written and the plan `owner-facing-approvals` has since delivered the stored fingerprint, so that sentence now reads differently, but this report does not overturn a finding of it.
+
+---
+
+entry: 7
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: 0fb24c318
+summary: Which repository surfaces relate to composing the intent ask from the items?
+concerns: owner-approvals
+status: answered by report 8
+
+## Question
+Which repository surfaces relate to composing the intent ask from the items:
+where the intent approval's summary is written, printed and fingerprinted?
+It decides which files the change touches and whether the check's
+fingerprints need changing.
+
+## Where to look
+The repository only: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/items.mjs`,
+`govkit/bin/lib/plan.mjs`, `govkit/records/governance-ledger.md`,
+`govkit/cards/planning.md`, the route tests.
+
+## Budget and stop
+A few minutes of reading; stop when each surface is named.
+
+## Handed to
+Answered here: the surfaces are few and were read while shaping the item.
+
+---
+
+entry: 8
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: none needed
+base: 0fb24c318
+summary: The intent summary is written by hand in the governance approval draft; the plan approval is already filled by fillApproval from planShown; the fingerprints already cover every text the composed summary would be built from.
+concerns: owner-approvals
+answers: 7
+outcome: answered
+
+## Answer
+Observed: the intent approval's "Shown to the owner" is written by the agent
+in `governance-ledger.approval.md` and printed as is by `putToOwner` through
+`shownBlock`. A plan's approval is filled by `fillApproval` from `planShown`,
+which replaces whatever was written there. `checkIntentDrafts` already
+parses each drafted item (`parseItem`: title, why, whatChanges, notIncluded,
+capabilities) and each drafted purpose before the entries are built. The
+check fingerprints each item and purpose draft and the approval draft, so a
+summary composed from them changes only when one of them changes.
+Inferred: a fill for the governance approval, beside `fillApproval`, needs
+no change to the fingerprints. Confidence high.
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs`: the entries loop, `fillApproval`, `putToOwner`, `shownBlock`, `fingerprints`: exists
+- `govkit/bin/lib/items.mjs`: `checkIntentDrafts`, the drafted items and purposes: exists
+- `govkit/bin/lib/plan.mjs`: `parseItem`, `planShown`: exists
+- `govkit/records/governance-ledger.md`: the approval template, "Shown to the owner" written by the agent: exists
+- `govkit/cards/planning.md`: `write-intent` tells the agent to write the summary: exists
+- `govkit/docs/action-command.md`: what route checks and fills: exists
+- `tests/govkit/check-route.test.mjs`: the intent check's printed text: exists
+- An intent summary composed from the items: missing
+
+## External sources
+none needed
+
+## What this changes
+Rules in one fill function beside `fillApproval`, a template line, a card
+sentence and the tests; rules out any fingerprint change.
+
+## Not checked
+How `govkit open` carries a governance approval into the worktree beyond
+moving the draft unchanged.
+
+## Supersedes
+none

@@ -367,3 +367,59 @@ No item depends on another. The owner asked for the four as one change. Recommen
 - a-long-wait-for-the-owner-s-acceptance-e-20261204: left
 - a-later-item-on-model-selection-and-cont-20261204: left
 - a-handed-worker-commits-nothing-and-a-ro-20261204: left
+
+---
+
+entry: 5
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-05
+session: 01a245eb-2fba-7515-8603-14d895af5314
+authority: Yes.
+base: 0fb24c318
+summary: The approval ask is composed by the command, in plain headings, from the items and the plan (owner-approvals R1 changed)
+concerns: owner-approvals; item intent-ask-composed
+checked: 2026-12-05T11:33:41.699Z
+recorded: 2026-12-05T11:33:46.126Z
+
+## Approved
+- item `intent-ask-composed` (new), changing owner-approvals R1.
+
+## Shown to the owner
+### Item 1 of 1: The approval ask is composed by the command, in plain headings, from the items and the plan
+Capability: owner-approvals (existing)
+Depends on: nothing
+
+Why: When the owner is asked to approve the intent, the agent today writes the summary by hand, a second text beside the items that can drift from them. The text put to the owner is also hard to read: it carries record file names and section names, and the recommendation of what comes next sits before the plan it refers to. The owner wants the command to compose the ask from the items and the plan, under plain headings, with what a yes does at the end.
+
+What changes:
+- At the intent, the command composes the text put to the owner: for each item, a block headed with its number and title, giving its capability (new or existing), what it depends on, its Why, What changes and Not included. A new capability is explained once, before the items.
+- The text ends with what a yes does: the items recorded, their order, and the recommendation of what comes next, in the agent's words.
+- When one small item is asked together with its plan, the item comes first, then how it will be built (the plan's summary bullets, what changes where and how it is reviewed), then what a yes does, once.
+- No record file names or section names such as "Executive summary" are printed; the agent writes no summary of its own, and what is recorded as shown is what the command printed.
+
+Not included:
+- Asking the intent and the meaning in one route for one small item: that stays the follow-up `for-one-small-item-the-intent-and-the-me-20261205`.
+- Showing an item's requirements and scenarios in the ask; the owner may ask for the full text, as now.
+- What the plan's summary says: the plan file keeps its sections; only the way the ask prints them changes.
+
+## How it was worked out
+The request, in the owner's words: "When the owner is asked to approve the intent (the wanted items), the command composes the text to put to the owner from the items themselves: each item's title, its Why, What changes and Not included, and the recommendation of what comes next. The agent no longer writes a second summary by hand, and what is recorded as shown is what the command printed." The request was clear, so no question was asked. Proposed: one item changing owner-approvals R1, with the capability marked new or existing so that R1's "capability highlighted" still holds. Shown the first ask, the owner said: "You don't need to print executive summmary in the text shown the user . That should be on the artifact. The way this was presented was a bit confusing. Is there a way we can use clearer language and geaigns." Asked about several items, the layout was given for them too; the owner chose to widen the item to the layout of the whole ask ("A").
+
+## Research relied on
+- #8: the plan's approval is already filled by the command from the plan, and the check's fingerprints already cover the item, purpose and approval drafts a composed summary is built from, so only a fill beside it is needed.
+
+## Capabilities and overlaps
+R1 of owner-approvals already says what the intent ask holds; this changes how it is produced, so it belongs there. Overlaps: the wanted item `wanted-items-compatible` touches wanted-items only, none here. The follow-up on one route for one small item is kept apart: it changes routes, not the text.
+
+## Why these items
+One item: the composed ask is one outcome the owner would accept on its own.
+
+## What comes next
+Nothing depends on anything. Recommended: approve and plan now; it is one small item, so the meaning is put in the same ask.
+
+## Follow-ups read
+- for-one-small-item-the-intent-and-the-me-20261205: left; a route change, wider than this item.
+- the other open and offered follow-ups: not applicable.
