@@ -28,5 +28,5 @@ Proofs that are not a command.
 - summary: The command runs each handed task's proof and writes the command, exit code and last lines into the evidence.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: dropped
+- note: dropped: Yes (answered another way: the first delivery review runs each proof and records it, plan observed-proofs-and-cheap-corrections)
