@@ -1,22 +1,14 @@
-# govkit constitution
+# How govkit is built
 
-This document states what govkit is for, the words it uses and how it is
-built. What govkit must guarantee is stated as the requirements of its
-capabilities, in `capabilities/`, each with scenarios that show it holds.
-Every card, rule, command, fact and template in the kit must serve one of
-those requirements; anything that serves none is removed. Only the owner
-changes this document and those requirements.
+This document explains govkit: the words it uses, its parts and what each
+is for, and where each kind of text goes. It binds nothing. What govkit must
+guarantee is stated as the requirements of its capabilities, in
+`capabilities/`, each with scenarios that show it holds. Every card, rule,
+command, fact and template in the kit must serve one of those requirements;
+anything that serves none is removed.
 
-## Objectives
-
-Every requirement serves at least one of three objectives:
-
-- **Outcome:** the agent builds what the owner wants, only that, and in a
-  way that achieves the owner's objective.
-- **Cost:** results are delivered as cheaply and as quickly as the risk
-  allows.
-- **Owner's time:** the owner is asked as little as possible and does not
-  have to watch the agent to keep it on course.
+The definitions fix the meaning of words the requirements use, so only the
+owner changes them. The rest changes with the kit.
 
 ## Definitions
 
@@ -134,7 +126,7 @@ judge by it.
 
 A guarantee is enforced in this order of preference: a command that does or
 checks it, a fact the command supplies, and prose only where judgment is
-needed (cost).
+needed.
 
 An action's judgments and proofs are stated in its record template, not in a
 rule. A rule exists only in two cases:

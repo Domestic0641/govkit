@@ -1,6 +1,6 @@
 # Plan: build the minimal kit
 
-Goal: a working minimal kit that follows `constitution.md`, reusing as much
+Goal: a working minimal kit that meets the requirements in `capabilities/` (formerly `constitution.md`, now `design.md`), reusing as much
 of the old kit's commands (`legacy/bin/`, about 26,700 lines) as fits.
 
 ## Status

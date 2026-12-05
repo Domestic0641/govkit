@@ -16,12 +16,25 @@ There are two ways to work here:
   may ask for direct work on anything, a capability included; it holds for
   the scope they name. The section "Direct work" says how.
 
+## Objectives
+
+Every requirement of the kit, and every piece of work here, serves at least
+one of three objectives. They are the owner's, and only the owner changes
+them.
+
+- **Outcome:** the agent builds what the owner wants, only that, and in a
+  way that achieves the owner's objective.
+- **Cost:** results are delivered as cheaply and as quickly as the risk
+  allows.
+- **Owner's time:** the owner is asked as little as possible and does not
+  have to watch the agent to keep it on course.
+
 ## In both
 
 - **The spec is the requirements in `capabilities/`.** Every card, rule,
-  command and template must serve one of them. `govkit/constitution.md`
-  says what the kit is for, the words it uses and what each part is for.
-  Only the owner changes either.
+  command and template must serve one of them. `govkit/design.md`
+  explains the words the kit uses and what each part is for; it binds
+  nothing. Only the owner changes a requirement or a definition.
 - **The plan is `govkit/PLAN.md`.** Read it at the start of a session,
   work on the step it marks as next, and update its status when a step
   finishes.
@@ -199,7 +212,7 @@ own for an action.
 ## What is where
 
 - `capabilities/`: what the kit must guarantee, as requirements with
-  scenarios. `govkit/constitution.md`: its objectives, definitions and parts.
+  scenarios. `govkit/design.md`: its definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
   action schema.
