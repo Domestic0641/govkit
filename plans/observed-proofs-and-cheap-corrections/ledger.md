@@ -657,3 +657,57 @@ unchanged since entry 6
 - [corrected] 1. Task 4 says "Correct what the delivery review's findings (ledger entry 9) name". Entry 9 is the evidence entry for task 3, whose Findings section is "none"; the delivery review is entry 10. The worker for this task runs with the worker card as on main, which does not yet hold the sentence that points to the newest delivery-review entry, so the number in the task is its only pointer. Replace "ledger entry 9" with "ledger entry 10" · evidence: `plans/observed-proofs-and-cheap-corrections/ledger.md`, entries 9 (`kind: evidence`, `task: 3`) and 10 (`kind: delivery-review`); plan task 4, Do, first line · touches: tasks · touches tasks: corrected to entry 10
 - [corrected] 2. The fourth bullet names `govkit/cards/planning.md` as the file to change, but nothing in the card can make `delivery corrected` an open-stage route. `renderCard` (`render.mjs:81`) prints a route on a stage when one of its deciding steps is printed there; the route's only deciding step, `settle-findings`, is step 2, printed on both stages (`splitOf` returns `settle: [1]`). The other open-stage routes are open-only because their steps come after the cut, and no such step decides this route. A worker told to correct "nothing else" must either invent a step (which breaks the labels asserted at `render.test.mjs:42-43`) or change `render.mjs`, which the task names only as a reference. Say the means: in `govkit/bin/lib/render.mjs`, `renderCard`, on the intent stage a step that `splitOf` lists in `settle` does not count as a deciding step, so a route decided only by such steps is printed on the open stage alone; the card is not changed; `render.test.mjs` line 45 as the task says. (`withdrawn`, `intent approved` and the default routes are unaffected: each has another deciding step or none.) · evidence: `govkit/bin/lib/render.mjs:51-58, 71, 81`; `govkit/cards/planning.md` Routes, "delivery corrected … Decided by: `settle-findings`"; `tests/govkit/render.test.mjs:38-46` · touches: tasks · touches tasks: the bullet now names render.mjs renderCard as the means, checked at render.mjs:51-58 and 81
 - [corrected] 3. The packet part of the third bullet is written into a section that an `--unchanged` write never reaches, so a handed plan reviewer is still not shown the reason (the delivery review's third finding, for the handed case). `reviewInputs` builds the bounded packet with its "Meaning" section (`hand.mjs:157-158`) only when the Meaning at HEAD equals the Meaning at the earlier review's base (`again`, line 126). `--unchanged` is accepted only when the Meaning differs from the newest `plan written`, which is that base, so after it `meaningMoved` is true and the packet is the full one (line 155, "the Meaning changed since the earlier review"; `hand.test.mjs:602`), which has no "Meaning" section; a first review after an `--unchanged` write gets the first-review packet, which has none either. The delivery review's remark that the bounded packet prints "yes" after such a commit was mistaken on this. Change the bullet: `reviewInputs` adds one input, `Written with --unchanged since the last plan review: <reasons>`, to every plan-review packet when the function returns any (first, full and bounded alike), and the test "re-review: a changed Meaning gives the full plan-review packet…" in `tests/govkit/hand.test.mjs` asserts it, or, if its fixture cannot cheaply take an `--unchanged` route, the `--unchanged` test in `action.test.mjs` hands one plan review and asserts the packet. Add to the proof the one test changed. In the same bullet say that the `meaning-unchanged` line stays `no` when the Meaning at HEAD is not the one last written, whatever the function returns · evidence: `govkit/bin/lib/hand.mjs:124-126, 155-158`; `govkit/bin/lib/action.mjs:386-399, 463`; `tests/govkit/hand.test.mjs:602-612`; ledger entry 10, third finding · touches: tasks · touches tasks: the input goes into every plan-review packet, the line stays no when the Meaning moved, and the hand test is named; checked at hand.mjs:120-126
+
+---
+
+entry: 12
+kind: plan-review
+record: plan-ledger
+plan: observed-proofs-and-cheap-corrections
+action: plan-review
+route: passed
+date: 2026-12-05
+session: 01a243df-1df1-7115-9cc8-a6b356c63854
+authority: none needed
+base: 7b45d3f03
+summary: The three corrections to task 4 are right against the code at HEAD: the delivery review is ledger entry 10, the route filter in `renderCard` is the place that makes `delivery corrected` open-stage only, and the `--unchanged` reasons now go into every plan-review packet. No finding.
+reviewer: independent · claude-bridge/claude-fable-5-2
+meaning-unchanged: yes
+
+## Read together
+Only task 4's Do and Proof lines changed since entry 11 (`git diff 2584174db 7b45d3f03`: the plan's task 4, and the ledger's entry 11).
+- Purposes, wanted items: unchanged since entry 11.
+- Research: unchanged since entry 11.
+- Meaning: unchanged since entry 11; the packet says it is unchanged since its approval.
+- Tasks: task 4 at HEAD, read against the settled findings of entry 11 and the delivery review's four findings (ledger entry 10), and against `govkit/bin/lib/render.mjs` (`splitOf` 51-58, the route filter at line 81), `govkit/bin/lib/hand.mjs` (`reviewInputs`, 120-162), `govkit/bin/lib/action.mjs` (`shownOf` 38, `writtenPlan` 78, `meaningUnchanged` 292-298, the `meaning-unchanged` line 462-463), `govkit/cards/planning.md` (Routes), `tests/govkit/render.test.mjs:45`, `tests/govkit/action.test.mjs:556-579`, `tests/govkit/hand.test.mjs:540-546, 602-612`.
+
+## Research sufficient
+unchanged since entry 11
+
+## Research covers
+The corrections name `render.mjs` `renderCard`, `hand.mjs` `reviewInputs` and one more test file (`hand.test.mjs`); each was read at HEAD. No surface the corrected bullets touch is left unnamed: `hand.mjs` already imports from `action.mjs` (`meaningUnchanged`), so the new function reaches the packet by an export.
+
+## Meaning sound
+unchanged since entry 11
+
+## Tasks faithful
+The Realizes line is unchanged. The three corrections:
+- Entry 10: the ledger's entry 10 is `kind: delivery-review`, `route: findings`, and holds the four findings the four bullets answer. Right.
+- `delivery corrected` on the open stage only: the route filter at `render.mjs:81` prints a route when one of its deciding steps is among the stage's labels; on the intent stage `settle-findings` (index 1, the only member of `split.settle`) is among them, and it is the only deciding step of `delivery corrected` (planning card, Routes). Leaving `settle` steps out of the count on the intent stage drops that route there and no other: `intent approved` and `intent approved and planning` are decided by `approve-intent`, `withdrawn` by `approve-intent` too, and `blocked` and `findings` are added outside the filter. The open stage's steps and routes are untouched, so the labels asserted at `render.test.mjs:42-43` and the open routes at line 46 stand; line 45 is the one assertion to change, as the bullet says. Followable from the repository alone.
+- The `--unchanged` reasons in the packet: `reviewInputs` has three returns (first review, full re-review, bounded re-review), and the bullet now asks for the input on all three, which is what reaches a handed reviewer after an `--unchanged` write (the Meaning then differs from the earlier review's base, `hand.mjs:124-125`, so the packet is the full one). The line staying `no` when the Meaning at HEAD is not the one last written matches the guard already at `action.mjs:463` (`meaningUnchanged`). The hand fixture's `sendBack(…, true)` takes the owner's route (`hand.test.mjs:544-545`), so the named hand test needs one `--unchanged` route written in place; the bullet's fallback (hand one plan review inside the `--unchanged` test of `action.test.mjs`) covers the case where that is not cheap. Followable.
+The proof names each changed test and stays short: two or three named tests, the render file and the schema check. If the worker takes the fallback, no hand test changes and the proof's fourth part is covered by the `action.test.mjs` command already named; the wording "the one hand test changed" allows for this, and the worker's evidence should say which way it went. Not a finding.
+
+## Requirement changes right
+unchanged since entry 11
+
+## Tests reviewed
+One assertion is added since entry 11: the packet holds `Written with --unchanged since the last plan review: <reasons>`, in the hand test "re-review: a changed Meaning gives the full plan-review packet…" or, failing that, in the `--unchanged` test of `action.test.mjs`. It protects the one behaviour entry 11 found unasserted (the reason reaching a handed reviewer) in an existing fixture, at the lowest cost. The rest is unchanged since entry 11.
+
+## Documentation reviewed
+unchanged since entry 11
+
+## Independence right
+unchanged since entry 11
+
+## Findings
+none
