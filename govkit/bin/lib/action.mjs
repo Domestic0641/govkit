@@ -199,7 +199,7 @@ function needOf(d, name) {
 // Where each record of the card is written, for its line on the card: the draft file the command made (in the folder `start` prints once), or the command that makes it.
 const whereOf = (ctx, a, t, stage, drafts) => Object.fromEntries(a.records.map(r => {
   const file = `${r.id}.${r.entry}.md`, made = drafts[file], k = kindOfFile(file);
-  if (made) return [`${r.id} › ${r.entry}`, `${file}, printed under Drafts below`];
+  if (made) return [`${r.id} › ${r.entry}`, `${file}, printed under Drafts below (record kind \`${k?.kind ?? r.entry}\`)`];
   return [`${r.id} › ${r.entry}`, r.entry === 'purpose' ? `govkit record new ${t.name} purpose --id <capability>` : r.entry === 'item' ? `govkit record new ${t.name} item --id <id>`
     : r.id === 'plan' ? (drafts['plan.md'] ? `plan.md (${submitLine(t.name, 'plan.md')})` : stage === 'open' ? shownPath(ctx, join(ctx.repo, planFile(t.name))) : `govkit record new ${t.name} plan --items <id>`) : null];
 }).filter(([, w]) => w));
@@ -654,6 +654,8 @@ export function route(ctx, opts) {
     }
     return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };
+  // The text to put to the owner, written under the drafts folder so that it can be shown as it is.
+  const askFile = list => { const ask = join(dir, 'owner-text.md'); mkdirSync(dir, {recursive: true}); writeFileSync(ask, putToOwner(list) + '\n'); return `the text to show: ${shownPath(ctx, ask)}`; };
   // The fingerprints of what the owner is shown (docs/action-command.md, "What `route` checks", item 5).
   const fingerprints = () => {
     if (!CHECKED_ROUTES.includes(name) || !stopped) return null;
@@ -674,7 +676,7 @@ export function route(ctx, opts) {
   }
   if (wrote?.pending.length) {
     storeCheck();
-    const said = `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged; ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there with --owner.` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'write-tasks')}`;
+    const said = `meaning checked; tasks not yet written: ${wrote.pending.slice(0, 8).join('; ')}${wrote.pending.length > 8 ? ` (+${wrote.pending.length - 8} more)` : ''}. The Meaning's fingerprint was stored. The command wrote the approval entry from the plan; show the owner the text below unchanged (${askFile(entries)}); ${meaning ? `on their yes open the change (govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"), write the tasks in the worktree, then take the route there with --owner.` : 'after their answer write the tasks, then take the route with --owner.'}\n\n${putToOwner(entries)}\n\n${stepText(doc, kitRoot, 'write-tasks')}`;
     if (opts.check) return {output: `check passed for the Meaning: ${said}\n`, check: true};   // the owner's ask comes from this command, which succeeds
     throw refuse('plan-invalid', 'retry-safe', said);
   }
@@ -702,10 +704,13 @@ export function route(ctx, opts) {
     out.push(...more, ...mid, ...[...(intent.notes ?? []), ...(wrote?.notes ?? [])].map(n => `note: ${n}`));
     if (unfilled.length) out.push(`still to write after the owner answers: ${[...new Set(unfilled)].join(', ')}`);
     storeCheck();
-    if (stopped) out.push(meaning ? `Ask the owner, then: govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"` : `Ask the owner, then: govkit route ${action} ${t.name} "${name}" --owner "<their words>"`);
-    if (stopped && entries.some(x => x.d.entry === 'approval')) out.push('', putToOwner(entries));
-    const wording = name === 'accepted' ? unchangedReasons(repo, t, true) : [];
-    if (stopped && wording.length) out.push('', `The Meaning was changed in wording only, without your approval, by plan written --unchanged: ${wording.join('; ')}`);
+    if (stopped && entries.some(x => x.d.entry === 'approval')) out.push(askFile(entries), '', putToOwner(entries), '');
+    const softened = name === 'accepted' ? unchangedReasons(repo, t, true) : [];
+    if (stopped && softened.length) out.push(`The Meaning was changed in wording only, without your approval, by plan written --unchanged: ${softened.join('; ')}`, '');
+    const cmd = `govkit route ${action} ${t.name} "${name}"`;
+    if (stopped && onWritten && !Object.keys(started.drafts ?? {}).some(f => DRAFT_FILE.test(f)) && hasApproval(repo, t)) out.push(`If the Meaning changed only in wording (Decisions, Research relied on), no owner is needed: ${cmd} --unchanged "<what changed and why it is not a change of meaning>"`);
+    out.push(stopped ? (meaning ? `Ask the owner, then: govkit open ${t.name} --items ${(started.items ?? []).join(',')} --approved "<their words>"` : `Ask the owner, then: ${cmd} --owner "<their words>"`)
+      : `Next: ${cmd}${wording !== null ? ` --unchanged ${JSON.stringify(wording)}` : ''}`);
     return {output: out.join('\n') + '\n', check: true};
   };
   if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});

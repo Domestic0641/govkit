@@ -42,6 +42,8 @@ One section for each capability the item touches; each of the three groups below
 
 **Added requirements**
 
+An added requirement takes no number: write `#### Requirement: <name>`, not `(R<n>)`. The number is given when the change is accepted.
+
 **Requirement: <name>**
 
 - `<One plain sentence: what will be true.>`
@@ -339,7 +341,7 @@ Always filled, so that the plan shows documentation was considered. Only two thi
 - `- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>`
 **<n>. <task>**
 
-Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: a worker, or here: why it is a small, bounded, low-risk edit.
+Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: a worker, or here: why it is a small, bounded, low-risk edit.
 
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>`
@@ -505,7 +507,7 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 - `outcome: <accepted | not accepted> (written by the command)`
 **Scenarios**
 
-The command wrote one line for each scenario of each requirement the items add or change, with who confirms it. After `observed:` on an `owner` row, write what the owner observed, in their words, or `accepted without observing: <their words>`. A `proof` row already names the proof the plan gives for it (`accepted on the proof: <the proof>`); change it if another test or check showed it. The check lists the rows. Any section may be answered "not applicable: <why>".
+The command wrote one line for each scenario of each requirement the items add or change, with who confirms it. After `observed:` on an `owner` row, write what the owner said they saw, in their words; or, if they accepted without looking, `not observed: <the owner's words accepting>`. A `proof` row already names the proof the plan gives for it (`accepted on the proof: <the proof>`); change it if another test or check showed it. The check lists the rows. Any section may be answered "not applicable: <why>".
 
 **Waived**
 

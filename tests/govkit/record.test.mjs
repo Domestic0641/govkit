@@ -186,3 +186,17 @@ test('a plan review is made with its Read line and reviewer filled', () => inRep
   assert.match(text, /^reviewer: same context · <your model>$/m);
   assert.match(text, /## Read\n(?:> [^\n]*\n)*Commit [0-9a-f]+: plans\/p1\/plan\.md; items alpha; purposes notes;/);
 }));
+
+test('a section of the wrong form says "wrong" and names the line; a bad or missing kind lists the kinds that have a draft', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
+  const file = join(intentDir(repo), 'item.alpha.md');
+  writeItem(file, itemBody().replace('#### Requirement: Notes can be searched', '#### Requirement: Notes can be searched (R2)'));
+  const out = recordSubmit(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output;
+  assert.match(out, /\nCapability: notes: wrong: add "Notes can be searched": the line "#### Requirement: Notes can be searched \(R2\)" has a number; an added requirement takes no number/);
+  assert.doesNotMatch(out, /Capability: notes: missing/);
+  const msg = fn => { try { fn(); } catch (e) { return e.message; } };
+  assert.match(msg(() => recordShow(ctx(repo), {name: 'p1', kind: 'approval'})), /no-draft[^]*the kinds with a draft now: [^\n]*intent-approval[^\n]*item --id alpha/);
+  assert.match(msg(() => recordShow(ctx(repo), {name: 'p1', kind: 'governance-ledger'})), /bad-kind[^]*the kinds with a draft now: [^\n]*intent-approval/);
+}));

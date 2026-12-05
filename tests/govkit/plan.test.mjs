@@ -401,7 +401,7 @@ const ITEM_CASES = [
   ['a change of a removed number', ['Notes survive a restart (R1)', 'Notes survive a restart (R2)'], /change R2: it was removed/],
   ['a remove of an absent number', ['Notes print in order (R3)', 'Notes print in order (R7)'], /remove R7: no such requirement/],
   ['a change with no number', ['Notes survive a restart (R1)', 'Notes survive a restart'], /has no number/],
-  ['an add with a number', ['Requirement: Shell exits cleanly', 'Requirement: Shell exits cleanly (R4)'], /has a number/],
+  ['an add with a number', ['Requirement: Shell exits cleanly', 'Requirement: Shell exits cleanly (R4)'], /takes no number/],
   ['two blocks on one number', ['Notes print in order (R3)', 'Notes print in order (R1)'], /R1 is changed or removed twice/],
   ['an add of a live name', ['Requirement: Notes can be searched', 'Requirement: notes survive a restart'], /already exists/],
   ['two adds of one name', ['#### Requirement: Shell exits cleanly', '#### Requirement: Notes can be searched\nA.\n\n##### Scenario: S\n- WHEN a\n- THEN b\n\n#### Requirement: NOTES can be searched\nB.\n\n##### Scenario: S\n- WHEN a\n- THEN b\n\n#### Requirement: Shell exits cleanly'], /appears twice|already exists/],

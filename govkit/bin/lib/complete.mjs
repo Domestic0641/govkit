@@ -83,7 +83,7 @@ const confirmRows = (items, plan) => scenariosOf(Object.fromEntries(Object.entri
 // The check's lines: the rows by who confirms them, and how the completion entry's Scenarios should read.
 const confirmLines = rows => {
   const by = who => rows.filter(r => r.by === who), list = rs => rs.map(r => `- ${r.key}: ${r.text}`), L = [];
-  if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line holds "observed: <what the owner observed, in their words>" or "observed: accepted without observing: <their words>"):', ...list(by('owner')));
+  if (by('owner').length) L.push('Rows the owner confirms (the Scenarios line holds "observed: <what the owner said they saw, in their words>" or "observed: not observed: <their words accepting without looking>"):', ...list(by('owner')));
   if (by('proof').length) L.push('Rows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):', ...list(by('proof')));
   if (rows.some(r => !['owner', 'proof'].includes(r.by))) L.push('Rows the plan does not mark:', ...list(rows.filter(r => !['owner', 'proof'].includes(r.by))));
   return L.length ? L : ['no scenarios'];

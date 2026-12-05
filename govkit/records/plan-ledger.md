@@ -245,8 +245,8 @@ outcome: <accepted | not accepted> (written by the command)
 ## Scenarios
 > The command wrote one line for each scenario of each requirement the items
 > add or change, with who confirms it. After `observed:` on an `owner` row,
-> write what the owner observed, in their words, or `accepted without
-> observing: <their words>`. A `proof` row already names the proof the plan
+> write what the owner said they saw, in their words; or, if they accepted
+> without looking, `not observed: <the owner's words accepting>`. A `proof` row already names the proof the plan
 > gives for it (`accepted on the proof: <the proof>`); change it if another
 > test or check showed it. The check lists the rows.
 > Any section may be answered "not applicable: <why>".

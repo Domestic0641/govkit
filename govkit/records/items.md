@@ -57,6 +57,8 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 > every scenario.
 
 ### Added requirements
+> An added requirement takes no number: write `#### Requirement: <name>`, not
+> `(R<n>)`. The number is given when the change is accepted.
 
 #### Requirement: <name>
 <One plain sentence: what will be true.>

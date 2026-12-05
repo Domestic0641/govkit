@@ -247,7 +247,7 @@ function parseOps(sec) {
       const body = b.lines.join('\n').trim(), h = b.heading, m = /^Requirement:[ \t]*(.*?)(?:[ \t]+\(R(\d+)\))?$/.exec(h.trim()), opName = GROUPS[kind];
       if (!m || !m[1]) { bad.push(`"${quote(h)}" is not "Requirement: <name>"`); continue; }
       const op = {op: opName, name: m[1].trim()};
-      if (opName === 'add' && m[2]) { bad.push(`add "${op.name}" has a number (R${m[2]}); a new requirement is numbered when the change is accepted`); continue; }
+      if (opName === 'add' && m[2]) { bad.push(`add "${op.name}": the line "#### ${quote(h.trim())}" has a number; an added requirement takes no number, so write "#### Requirement: ${op.name}"`); continue; }
       if (opName !== 'add') {
         if (!m[2]) { bad.push(`${opName} "${op.name}" has no number: write "(R<n>)" after its name`); continue; }
         op.n = Number(m[2]);

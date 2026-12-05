@@ -123,8 +123,11 @@ Why: <one or two plain lines naming the factors that decided the level>
 ### <n>. <task>
 > Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements.
 > Read: the files read to write the task: the code, the tests and the texts it
-> changes, and any test, card or rule that today says the opposite.
-> Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order.
+> changes, and any test, card or rule that today says the opposite. Write each
+> path in backticks, relative to the top folder: `dir/file.ext`. For a file the
+> task creates, write `new: dir/file.ext`.
+> Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the
+> file is written the same way as in Read.
 > Proof: one named test or one short check, and its expected result. A proof
 > is small: the delivery review can run it once within two minutes. A suite or
 > a long job is not a proof, and a plan that gives one has a finding.

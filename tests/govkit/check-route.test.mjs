@@ -19,11 +19,13 @@ function walk(dir, out = {}) {
   for (const f of readdirSync(dir).sort()) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p, out);
+    else if (f === 'owner-text.md') continue;   // the text a check writes to show the owner
     else if (f === '.start.json') { const j = JSON.parse(readFileSync(p, 'utf8')); delete j.check; delete j.receipts; out[p] = JSON.stringify(j); }
     else out[p] = readFileSync(p, 'utf8');
   }
   return out;
 }
+const pathless = out => out.replace(/the text to show: .*\n/, 'the text to show: PATH\n');
 const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
 const snap = (repo, ...dirs) => ({refs: git(repo, 'for-each-ref'), status: git(repo, 'status', '--porcelain'), wts: git(repo, 'worktree', 'list'), files: dirs.map(d => walk(join(d, '.govkit', 'drafts')))});
 const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); } catch (e) { a = e.message; } try { route(c, {...args, check: true}); } catch (e) { b = e.message; } return [a, b]; };
@@ -44,8 +46,9 @@ test('intent approved --check: refuses as the route would, passes without --owne
   writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'tags', add: 'Notes have tags'}));
   const before = snap(repo, repo);
   const out = route(ctx(repo), {...args, check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n\nPut this to the owner:\n\n' + NEW_TAGS + '\n');
-  assert.ok(!out.includes('Executive summary') && !out.includes('.md)') && out.trimEnd().split('\n').filter(l => l === '### If you say yes').length === 1 && out.trimEnd().endsWith('Recommended next step: Filled in.'));
+  assert.equal(pathless(out), 'check passed: planning for plan p1: intent approved can be taken.\nwould commit on records: ledger.md, capabilities/tags/purpose.md, items/alpha.md\nthe text to show: PATH\n\nPut this to the owner:\n\n' + NEW_TAGS + '\n\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n');
+  assert.equal(read(join(dir, 'owner-text.md')), 'Put this to the owner:\n\n' + NEW_TAGS + '\n');
+  assert.ok(!out.includes('Executive summary') && !out.includes('.md)') && out.trimEnd().split('\n').filter(l => l === '### If you say yes').length === 1 && out.includes('Recommended next step: Filled in.'));
   assert.deepEqual(snap(repo, repo), before);
   assert.deepEqual(Object.keys(startOf(dir).check.drafts).sort(), ['governance-ledger.approval.md', 'item.alpha.md', 'purpose.tags.md']);
   assert.match(route(ctx(repo), {...args, owner: 'yes'}).output, /^commit: [0-9a-f]+ on records: /);
@@ -68,7 +71,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(out, 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n\nPut this to the owner:\n\n' + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n');
+  assert.equal(pathless(out), 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nthe text to show: PATH\n\nPut this to the owner:\n\n' + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n');
   assert.ok(!out.includes('.approval.md') && out.split('### If you say yes').length === 2, 'one text, no file labels, one "If you say yes"');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
@@ -76,7 +79,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(d, 'plan-ledger.plan-review.md'));
   before = snap(repo, repo, wt);
   out = route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed', check: true}).output;
-  assert.equal(out, 'check passed: plan-review for plan p1: passed can be taken.\nwould commit on change/p1: plans/p1/ledger.md\n');
+  assert.equal(out, 'check passed: plan-review for plan p1: passed can be taken.\nwould commit on change/p1: plans/p1/ledger.md\nNext: govkit route plan-review p1 "passed"\n');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'});
 }));
@@ -137,7 +140,7 @@ test('an approval changed after the check is refused and the check prints its su
   writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`));
   const out = route(ctx(repo), {...args, check: true}).output;
   // the summary written by hand is replaced: the check prints the text composed from the item
-  assert.ok(out.endsWith(`\nPut this to the owner:\n\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n\nRecommended next step: Filled in.\n`) && !out.includes('Alpha adds search'), out);
+  assert.ok(out.includes(`\nPut this to the owner:\n\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n`) && !out.includes('Alpha adds search'), out);
   const at = startOf(dir).check.at;
   assert.match(at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   // an edit of the summary after the check is refused; the route's own header lines are not compared

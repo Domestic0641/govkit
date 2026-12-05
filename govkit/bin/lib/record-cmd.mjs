@@ -49,7 +49,14 @@ function where(ctx, name) {
   const dir = draftDir(repo, t, stage);
   return {t, stage, dir, started: readStart(dir)};
 }
-const checkKind = kind => { if (!KINDS.includes(kind)) throw bad('bad-kind', `"${kind}" is not a record kind; the kinds are ${KINDS.join(', ')}.`); };
+// The kinds that have a draft now, for a message; what `start` made and `record new` made since.
+function draftKinds(ctx, name) {
+  try {
+    const {stage, dir, started} = where(ctx, name), kinds = (started ? draftFiles(started, dir, stage) : []).map(kindOfFile).filter(Boolean).map(k => k.kind + (k.id ? ` --id ${k.id}` : ''));
+    return kinds.length ? `; the kinds with a draft now: ${kinds.join(', ')}` : '; no kind has a draft now';
+  } catch { return ''; }
+}
+const checkKind = (kind, ctx, name) => { if (!KINDS.includes(kind)) throw bad('bad-kind', `"${kind}" is not a record kind; the kinds are ${KINDS.join(', ')}${draftKinds(ctx, name)}.`); };
 
 // ---- what is wrong, with its fix. A row is one section or one header field: {name, status, field?, key?, section?, label?, unnamed?}.
 // status: `ok`, `missing`, `still the template's text`, or `wrong: <why>`. Every row that is not ok prints its status, the instruction
@@ -192,7 +199,7 @@ function mechanical(ctx, t, started, dir) {
 export function recordNew(ctx, o) {
   const {repo, kitRoot, env} = ctx, {name, kind} = o;
   if (kind === undefined) return newAll(ctx, o);
-  checkKind(kind);
+  checkKind(kind, ctx, name);
   if (kind === 'follow-up') return followNew(ctx, o);
   const w = where(ctx, name), {t, stage, dir} = w;
   if (kind === 'item' || kind === 'purpose') {
@@ -356,10 +363,10 @@ function putAnswer(text, kind, o) {
 // ---- record show
 export function recordShow(ctx, {name, kind, id, instructions}) {
   if (kind === undefined) return showAll(ctx, {name});
-  checkKind(kind);
+  checkKind(kind, ctx, name);
   if (kind === 'follow-up') { const path = followPath(ctx, name); if (!existsSync(path)) throw bad('no-draft', `there is no follow-up draft for ${name}; make it: govkit record new ${name} follow-up.`); return {output: describe(ctx, {name, kind, path, only: 'show', instr: instructions === true})}; }
   const {dir} = where(ctx, name), path = join(dir, fileOf(kind, id));
-  if (!existsSync(path)) throw bad('no-draft', `there is no draft of ${kind}${id ? ` ${id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${id ? ` --id ${id}` : ''}.`);
+  if (!existsSync(path)) throw bad('no-draft', `there is no draft of ${kind}${id ? ` ${id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${id ? ` --id ${id}` : ''}${draftKinds(ctx, name)}.`);
   return {output: describe(ctx, {name, kind: kind === 'plan-review' && isShort(readFileSync(path, 'utf8')) ? 'recheck' : kind, id, path, only: 'show', instr: instructions === true})};
 }
 
@@ -417,7 +424,7 @@ function analyseLedger(ctx, {t, kind, text, stage}) {
       for (const r of plan) {
         const l = line(r), result = l ? collapse(l.slice(2).slice(l.slice(2).indexOf(':') + 1)).replace(/^confirmed by \w+ · /, '') : '';
         if (!l) bad.push(`no line for ${r.key}`);
-        else if (r.by === 'owner' && !/^observed:\s*\S/i.test(result)) bad.push(`${r.key}: the owner's row needs "observed: <their words>" or "observed: accepted without observing: <their words>"`);
+        else if (r.by === 'owner' && !/^observed:\s*\S/i.test(result)) bad.push(`${r.key}: the owner's row needs "observed: <what they said they saw, in their words>" or "observed: not observed: <their words accepting without looking>"`);
         else if (r.by !== 'owner' && result === '') bad.push(`${r.key}: the line says nothing`);
       }
       for (const l of lines) if (plan.length && !plan.some(r => line(r) === l)) bad.push(`"${keyOf(l)}" is no scenario of the plan; the scenarios are: ${plan.map(r => r.key).join('; ')}`);
@@ -500,7 +507,7 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     const v = { 'Why': it.parsed.why, 'Contributes to': it.parsed.contributesText, 'What changes': it.parsed.whatChanges, 'You will see': it.parsed.see, 'Not included': it.parsed.notIncluded, 'Depends on': it.parsed.dependsText }[h];
     rows.push({name: h, section: h, status: heads.includes(h) && String(v ?? '').trim() ? 'ok' : 'missing'});
   }
-  for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length ? 'ok' : 'missing'});
+  for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length ? 'ok' : c.bad.length ? `wrong: ${c.bad.join('; ')}` : 'missing'});
   rows.push({name: 'summary', status: it.summary ? 'ok' : 'missing', field: true, key: 'summary'});
   // The capabilities the project has, and those this intent drafts a purpose for.
   const drafted = dir && existsSync(dir) ? readdirSync(dir).map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean) : [];
@@ -552,14 +559,14 @@ function draftFiles(started, dir, stage) {
 export function recordSubmit(ctx, o) {
   const {repo} = ctx, {name, kind} = o;
   if (kind === undefined) return submitAll(ctx, o);
-  checkKind(kind);
+  checkKind(kind, ctx, name);
   if (kind === 'follow-up') return followSubmit(ctx, o);
   const w = where(ctx, name), {t, stage, dir} = w, started = w.started, file = fileOf(kind, o.id), path = join(dir, file);
   if (!started || started.target !== t.label) throw bad('not-started', `no action was started for ${t.label}; run govkit start <action> ${t.name}.`);
   if ((kind === 'item' || kind === 'purpose') && o.id === undefined) throw bad('bad-name', `a ${kind} is submitted with --id <${kind === 'item' ? 'item id' : 'capability'}>.`);
   let planPath = path;
   if (kind === 'plan' && stage === 'open') planPath = join(repo, planFile(t.name));
-  if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}.`);
+  if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}${draftKinds(ctx, name)}.`);
   let text = readFileSync(planPath, 'utf8');
   if (o.omit) {
     if (o.section === undefined) throw bad('bad-omit', '--omit goes with --section "<heading>": it removes that section of the draft.');
