@@ -350,3 +350,33 @@ Revised after the plan review's finding 1 (plan ledger entry 4): `.osgk/` is the
 - release-does-not-refuse-a-second-tag-on-20261206 · `release` does not refuse a second tag on a commit that already holds one (open when the Meaning was checked)
 - an-update-leaves-the-project-s-launcher-20261206 · An update leaves the project's launcher `bin/govkit` as it was, so a later release's launcher never reaches a project (open when the Meaning was checked)
 - a-project-cannot-choose-its-own-models-w-20261206 · A project cannot choose its own models without editing a kit file (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: move-from-old-kit
+action: plan-review
+route: passed
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: f024ec231
+summary: The .osgk revision and the two task corrections hold together; no open finding, one note.
+reviewer: same context · claude-opus-5-5
+level: review
+meaning-unchanged: yes
+
+
+## What was corrected
+- Plan review entry 4, finding 1 (meaning, approved by the owner, "2A"): `.osgk/` is kept under `history/` instead of removed, and what still applies is proposed for `govkit.yaml` in the ask; the summary bullet, the Apply row, the decision "Where history goes", the first assumption and tasks 1.1, 2.1, 2.2 and 3.1 and the Tests bullets for survey and apply follow.
+- Finding 2 (tasks): task 3.1 numbers requirements R1 onwards; the apply test reads each file with `parseRequirements`.
+- Finding 3 (tasks): the check refuses a `change/` branch held by a worktree before anything is written; finish no longer refuses on it.
+- The three notes: the decision "Where the move is made" and task 4.2 say what undoing a finished move takes; the ask of task 2.2 shows tracked files under the listed paths that the install record does not hold; task 4.1 commits purposes before follow-ups and names the follow-up's target.
+
+## Checked against
+Plan review entry 4 and its findings; the plan at commit a4b9f6543, read whole: the summary, What changes where, Decisions, Risks and assumptions, Tests, and tasks 1 to 4, for every mention of `.osgk/`, the extras, the numbering, the worktree refusal and the undo.
+
+## Findings
+- [note] The decision "Unfinished wants" still says a follow-up points to the want's "old file", while task 2.1 points to its place under `history/`; the task is the exact form, and the executor follows it · evidence: plan.md "Unfinished wants" and task 2.1
