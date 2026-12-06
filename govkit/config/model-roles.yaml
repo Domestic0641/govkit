@@ -12,13 +12,17 @@ roles:
       model: claude-bridge/claude-opus-5-5
       thinking: medium
   plan-reviewer:
-    # Both reviews when handed to a worker: plan review and delivery review.
     workflows:
       - stage-1-plan-review
-      - stage-1-change-review
     default:
       model: claude-bridge/claude-fable-5-2
       thinking: medium
+  delivery-reviewer:
+    # A fresh delivery reviewer runs on the planner's model, not the plan reviewer's.
+    workflows:
+      - stage-1-change-review
+    default:
+      role: planner
   worker:
     workflows:
       - worker

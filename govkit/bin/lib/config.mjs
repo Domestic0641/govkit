@@ -1,13 +1,14 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
 //   publication: manual | balanced | always      (default manual)
 //   check: {command: [<strings>], timeout: <seconds, default 600>}
+//   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 import {git} from './git-store.mjs';
 import {parseReadableYaml} from './yaml.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
-const TOP = ['publication', 'check', 'actions'], ACTION_KEYS = ['rules', 'read'];
+const TOP = ['publication', 'check', 'review', 'actions'], ACTION_KEYS = ['rules', 'read'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -17,7 +18,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, actions: {}};
+  const out = {publication: 'manual', check: null, review: {fresh_delivery_over_lines: 400}, actions: {}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) { throw bad(e.message); }
@@ -34,6 +35,15 @@ export function parseConfig(text, where = CONFIG_FILE) {
     const timeout = c.timeout === undefined ? 600 : c.timeout;
     if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
     out.check = {command: c.command, timeout};
+  }
+  if ('review' in doc) {
+    const r = doc.review;
+    if (!isMap(r)) throw bad('review is not a mapping');
+    for (const k of Object.keys(r)) if (k !== 'fresh_delivery_over_lines') throw bad(`review.${k} is not a setting; review has fresh_delivery_over_lines`);
+    if ('fresh_delivery_over_lines' in r) {
+      if (!Number.isInteger(r.fresh_delivery_over_lines) || r.fresh_delivery_over_lines < 0) throw bad('review.fresh_delivery_over_lines is not a whole number of lines');
+      out.review.fresh_delivery_over_lines = r.fresh_delivery_over_lines;
+    }
   }
   if ('actions' in doc) {
     if (!isMap(doc.actions)) throw bad('actions is not a mapping');

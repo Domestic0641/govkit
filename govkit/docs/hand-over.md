@@ -101,9 +101,9 @@ in its own action.
   model its role has in `config/model-roles.yaml`. A model the host does
   not offer is refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan
-  review runs on the plan-reviewer role. A delivery review, independent or
-  not, runs on the planner role: it has no reviewer profile of its own
-  (owner, 2026-12-04).
+  review runs on the plan-reviewer role. A fresh delivery review runs on the
+  delivery-reviewer role, which defaults to the planner's model (owner,
+  2026-12-05).
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
 - `govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the
@@ -135,15 +135,17 @@ review of it is committed there, a later review, a re-review of corrections,
 may be made in the planner's context, with `reviewer: same context`.
 
 `delivery-review` follows the rule `independent-review`: the command reads
-the mechanical check stored with the start (`govkit deliver-check`), the plan's
-level and the ledger. When a fresh reviewer is needed, the route is refused
+the mechanical check stored with the start (`govkit deliver-check`), the
+evidence in the ledger and the size of the change. A fresh reviewer is needed
+when the planning session carried out a task itself (the evidence says "this
+session"), the check has a flag, or the change is over
+`review.fresh_delivery_over_lines` changed lines (`govkit.yaml`, default 400);
+how the plan was reviewed does not decide. When a fresh reviewer is needed, the route is refused
 (`needs-independent`) without a returned review, unless the owner's words
 are given with `--owner`; the entry's reviewer line then ends `· the owner
 said: <words>`. The delivery review packet carries the check. A fresh
-reviewer may be handed at any time. A delivery is substantially new when over
-half of the lines the last delivery review saw (added between the plan
-review's commit and that review's `base`) are removed or changed in the
-diff from that `base` to HEAD, read from `git diff -U0`.
+reviewer may be handed at any time. The start output says in one line which
+case holds and what to do.
 
 A review belongs to the commit it was handed at: if the branch has moved,
 the review is handed again. A review taken from a worker is committed as

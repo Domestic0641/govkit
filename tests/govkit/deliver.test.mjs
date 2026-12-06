@@ -8,20 +8,20 @@ import {execFileSync} from 'node:child_process';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {deliverCheck, deliverCheckCommand, needsFresh, changedAgain, commandsOf} from '../../govkit/bin/lib/deliver.mjs';
+import {deliverCheck, deliverCheckCommand, needsFresh, commandsOf} from '../../govkit/bin/lib/deliver.mjs';
 import {validateEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {git, inRepo, ctx, refused, fill, read, seed, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn} from './flow.mjs';
 
 const T = {name: 'p1', label: 'plan p1'};
 // A change delivered up to the delivery review, with `proof` as its Proof line; `level` is the plan's Review line.
-function delivered(repo, {proof, level = 'check', files, differs} = {}) {
+function delivered(repo, {proof, level = 'check', files, differs, worker = 'w1 · test'} = {}) {
   seed(repo); approveIntent(repo);
   const plan = PLAN().replace(/^Proof: .*/m, `Proof: ${proof ?? '`test -f search.txt` shows the file'}`);
   const wt = openAndPlan(repo, {plan});
   passPlanReview(wt);
   if (level !== 'check') setLevel(ctx(wt), {name: 'p1', level, owner: 'ask for a fresh reviewer'});   // the owner's word, after the plan review
-  execute(wt, 'p1', files, differs);
+  execute(wt, 'p1', files, differs, worker);
   return wt;
 }
 const check = (wt, o = {}) => deliverCheck(wt, {name: 'p1', base: reviewedPlan(wt, T).commit, ...o});
@@ -107,22 +107,16 @@ test('who reviews: a flag needs a fresh reviewer; the owner may say the planner 
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   fill(draftOf(wt));
   refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');
-  assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the mechanical check flagged: unplanned file \(1\), and this is the first delivery review of the change; this review is independent: run govkit hand p1 --unit delivery-review, or, if the owner says the planner may review it, route again with --owner/);
+  assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the mechanical check flagged: unplanned file \(1\); this review is independent: run govkit hand p1 --unit delivery-review, or, if the owner says the planner may review it, route again with --owner/);
   route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'I read the flag; extra.txt is fine'});
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /\nreviewer: same context · test · the owner said: I read the flag; extra\.txt is fine\n/);
 }));
 
-test('who reviews: level check and no flag is made in context; level review needs a fresh reviewer, also with no flag', () => inRepo(repo => {
-  const wt = delivered(repo);
-  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
-  fill(draftOf(wt));
-  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-}));
-test('who reviews: the plan level review asks for a fresh reviewer', () => inRepo(repo => {
+test('who reviews: no flag, small, nothing done in the planning session: the planning session reviews in context, whatever the plan review level', () => inRepo(repo => {
   const wt = delivered(repo, {level: 'review'});
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   fill(draftOf(wt));
-  assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the plan's level is review, and this is the first delivery review/);
+  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
 }));
 
 test('a route with no mechanical check for this commit is refused', () => inRepo(repo => {
@@ -134,36 +128,49 @@ test('a route with no mechanical check for this commit is refused', () => inRepo
   refused('no-mechanical-check', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'retry-safe');
 }));
 
-test('substantially new: lines the last delivery review saw that were changed again, from git; a later review in context when under half', () => inRepo(repo => {
-  const at = () => git(repo, 'rev-parse', 'HEAD').trim(), ten = n => Array.from({length: 10}, (_, i) => `line ${i + 1}${n[i] ?? ''}\n`).join('');
-  const start0 = at();
-  writeFileSync(join(repo, 'f.txt'), ten({})); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'delivered');
-  const seen = at();
-  writeFileSync(join(repo, 'f.txt'), ten({0: '!', 1: '!', 2: '!'})); git(repo, 'commit', '-q', '-am', 'three lines again');
-  const few = at();
-  writeFileSync(join(repo, 'f.txt'), ten({0: '!', 1: '!', 2: '!', 3: '?', 4: '?', 5: '?'})); git(repo, 'commit', '-q', '-am', 'six lines again');
-  const many = at();
-  assert.deepEqual(changedAgain(repo, 'p1', start0, seen, few), {total: 10, again: 3});
-  assert.deepEqual(changedAgain(repo, 'p1', start0, seen, many), {total: 10, again: 6});
-  assert.equal(changedAgain(repo, 'p1', start0, 'nothere', many), null);
-  // the same measure decides who reviews: a flagged check, an earlier delivery review at `seen`
-  const es = [{header: [{key: 'kind', value: 'delivery-review'}, {key: 'base', value: seen}]}];
-  const dc = head => ({head, flags: ['unplanned file (1)']});
-  git(repo, 'checkout', '-q', '--detach', few);
-  assert.equal(needsFresh(repo, {name: 'p1', es, dc: dc(few), base: start0}).fresh, false);
-  git(repo, 'checkout', '-q', '--detach', many);
-  const n = needsFresh(repo, {name: 'p1', es, dc: dc(many), base: start0});
-  assert.equal(n.fresh, true);
-  assert.match(n.why, /substantially new: 6 of the 10 lines/);
-  assert.deepEqual(needsFresh(repo, {name: 'p1', es, dc: dc(few), base: start0}), {missing: true}, 'a check of another commit is no check');
-  assert.equal(needsFresh(repo, {name: 'p1', es, dc: {head: many, flags: []}, base: start0}).fresh, true, 'a plan with no Review line reads as review, which asks');
+test('who reviews: size over review.fresh_delivery_over_lines, a "this session" evidence and a flag ask for a fresh reviewer; a plan review level does not', () => inRepo(repo => {
+  const at = () => git(repo, 'rev-parse', 'HEAD').trim(), start0 = at();
+  writeFileSync(join(repo, 'f.txt'), Array.from({length: 30}, (_, i) => `l${i}\n`).join('')); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'thirty lines');
+  const dc = flags => ({head: at(), flags}), ev = who => [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: who}]}];
+  assert.deepEqual(needsFresh(repo, {name: 'p1', es: ev('w1 · model'), dc: dc([]), base: start0}), {fresh: false});
+  assert.match(needsFresh(repo, {name: 'p1', es: ev('this session'), dc: dc([]), base: start0}).why, /carried out task 1 itself/);
+  assert.match(needsFresh(repo, {name: 'p1', es: ev('w1'), dc: dc(['unplanned file (1)']), base: start0}).why, /flagged: unplanned file \(1\)/);
+  writeFileSync(join(repo, 'govkit.yaml'), 'review:\n  fresh_delivery_over_lines: 10\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'small limit');
+  assert.match(needsFresh(repo, {name: 'p1', es: [], dc: dc([]), base: start0}).why, /32 changed lines, over the 10/);
+  assert.deepEqual(needsFresh(repo, {name: 'p1', es: [], dc: {head: start0, flags: []}, base: start0}), {missing: true}, 'a check of another commit is no check');
+}));
+
+test('the check is not run again on the same code: reused from the start, from the ledger, and not with --fresh; changed code runs again', () => inRepo(repo => {
+  const wt = delivered(repo, {proof: '`echo one` shows it'});
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo x >> ../../ran-count"]\n  timeout: 20\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  const said = [], c = {...ctx(wt), say: l => said.push(l)};
+  const out = start(c, {action: 'delivery-review', name: 'p1'}).output;
+  assert.match(said[0], /^running 1 proof and the project's check: up to 140 s$/);
+  assert.match(out, /Mechanical check\n\nTasks: all\./);
+  assert.match(out, /\nWho reviews: /);
+  const first = JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck;
+  assert.equal(first.state, 'passed');
+  assert.match(first.mech, new RegExp(`- Checked on: code ${first.code} · default branch [0-9a-f]{40} · project check passed`));
+  // the plan's own records change, the code does not: the id stays
+  git(wt, 'commit', '-q', '--allow-empty', '-m', 'nothing');
+  said.length = 0;
+  start(c, {action: 'delivery-review', name: 'p1'});
+  assert.deepEqual(said, [], 'nothing ran');
+  assert.match(deliverCheckCommand(c, {name: 'p1'}).output, /Reused: the code is unchanged since the check at/);
+  assert.deepEqual(said, []);
+  deliverCheckCommand(c, {name: 'p1', fresh: true});
+  assert.match(said[0], /^running 1 proof and the project's check/);
+  said.length = 0;
+  writeFileSync(join(wt, 'search.txt'), 'changed\n'); git(wt, 'commit', '-q', '-am', 'change the code');
+  deliverCheckCommand(c, {name: 'p1'});
+  assert.match(said[0], /^running 1 proof and the project's check/);
 }));
 
 test('govkit deliver-check on the command line prints the check; it is stored only with a started delivery review', () => inRepo(repo => {
   const wt = delivered(repo);
   const run = (...a) => execFileSync('node', [KIT, 'deliver-check', 'p1', ...a], {cwd: wt, env: NOLAUNCH, encoding: 'utf8'});
   const out = run('--no-project-check', '--tasks', '1');
-  assert.match(out, /^# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
+  assert.match(out, /^running 1 proof: up to 120 s\n# Mechanical delivery check: plan p1\n\nTasks: 1\. /);
   assert.match(out, /flags: none\n\n\(Not stored: no delivery review is started for this plan\.\)\n$/);
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   assert.ok(!run('--timeout', '5').includes('Not stored'));

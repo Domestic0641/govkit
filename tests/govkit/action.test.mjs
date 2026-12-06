@@ -233,7 +233,7 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\npurpose\.tags\.md: incomplete: \d+ sections?\n\s+Purpose: (missing|still the template's text)/.test(e.message));
   writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha', itemBody({cap: 'nowhere'}));
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\nitem\.alpha\.md: incomplete: 1 section\n\s+Capability: nowhere: wrong: no such capability; the capabilities are [^\n]*\n[\s\S]*answer: govkit record submit p1 item --id alpha --section "Capability: nowhere" -/.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\nitem\.alpha\.md: incomplete: 1 section\n\s+Capability: nowhere: wrong: no such capability; the capabilities are [^\n]*\n[\s\S]*answer: edit the draft, then govkit record submit p1 item --id alpha/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody({deps: ['ghost']}));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha" depends on "ghost", which is neither wanted nor delivered/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody());
@@ -560,7 +560,7 @@ test('a re-review may be made in context after an independent review', () => inR
   review();
   assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
-  execute(wt);
+  execute(wt, 'p1', undefined, 'no', 'this session');
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
   refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');

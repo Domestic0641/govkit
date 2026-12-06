@@ -15,7 +15,8 @@ export function resolveRole(kitRoot, workflow) {
   const doc = parseReadableYaml(readFileSync(join(kitRoot, 'config', 'model-roles.yaml'), 'utf8'));
   for (const [role, spec] of Object.entries(doc?.roles ?? {})) {
     if (!Array.isArray(spec?.workflows) || !spec.workflows.includes(workflow)) continue;
-    const tier = spec.default ?? {};
+    let tier = spec.default ?? {};
+    if (tier.role) tier = doc.roles[tier.role]?.default ?? {};   // `default: {role: planner}`: the default of that role
     return {role, provider: tier.provider ?? 'pi', model: tier.model, thinking: tier.thinking};
   }
   throw new Error(`no model role covers the workflow '${workflow}'`);

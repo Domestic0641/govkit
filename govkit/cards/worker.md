@@ -20,6 +20,8 @@ worker
    Correct only what is inside the unit. Draft anything else as a finding
    line or a follow-up line inside that entry.
    - Ref: rules `findings`, `follow-ups`, `research`
+   - A task: run its Proof, and run it again only after you change something it covers; run no other test file and not the suite. A proof that fails for a reason outside your change is not yours to fix: return the unit and say why.
+   - A review: run no test. Judge a proof's size by reading it; the mechanical check is the proof of record.
    - Mutates: worktree files the unit names; the drafted entry
 3. judge `result-complete` · Is the drafted entry complete and true, with
    its proof observed?

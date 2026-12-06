@@ -63,7 +63,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
   assert.match(next(ctx(repo), {name: 'p1'}).output, /^nothing: the plan ended with accepted/);
   assert.match(out, /\nnot pushed: the policy is manual\n/);
-  assert.match(out, /\ncheck: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
+  assert.match(out, /\nproject check: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
   assert.match(out, /## Now ready\n\n- beta: outcome of beta — ready · touches notes · depends on alpha\n/);
   assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n$/);
   // Delivery is derived: alpha is delivered, beta is ready.
@@ -209,7 +209,7 @@ test('a plan row confirmed by the owner needs an `observed:` field: a row withou
   const was = read(draftFile), sc = (line) => was.replace(/## Scenarios\n[\s\S]*?(?=\n## |$)/, `## Scenarios\n- alpha · Notes can be searched · 1 (A word finds a note): ${line}\n`);
   assert.ok(sc('x') !== was, 'the draft has a Scenarios section');
   writeFileSync(draftFile, sc('agent reported'));
-  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: wrong: .*owner's row needs "observed:[^\n]*\n[^\n]*instruction:[\s\S]*answer: govkit record submit p1 completion --section "Scenarios" -[\s\S]*incomplete: 1 section\n$/);
+  assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /\nScenarios: wrong: .*owner's row needs "observed:[^\n]*\n[^\n]*instruction:[\s\S]*answer: edit the draft, then govkit record submit p1 completion[\s\S]*incomplete: 1 section\n$/);
   refused('record-incomplete', () => finish(wt), 'retry-safe');
   writeFileSync(draftFile, sc('observed: the owner saw the note come back after a restart'));
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
@@ -220,7 +220,7 @@ test('--check: what the route would do, and nothing changes; after a cut call it
   const wt = reviewed(repo); readyCompletion(wt);
   const s = state(repo, wt);
   const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
-  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\ncheck: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
+  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\nproject check: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
   assert.deepEqual(state(repo, wt), s);
   refused('needs-owner', () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}), 'owner-action');
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
@@ -497,4 +497,44 @@ test('record new for an evidence entry writes the task title and its Proof lines
   const text = read(join(draftsIn(wt), 'plan-ledger.evidence.md'));
   assert.match(text, /^summary: task 1: .+$/m);
   assert.match(text, /^> The plan's proof for task 1: .+$/m);
+}));
+
+// The project's check runs once for the code as it stands: the delivery review runs it and records the pass; the completion route reuses it.
+const counted = () => { const f = join(tmp('kit-count-'), 'runs'); return {f, runs: () => existsSync(f) ? read(f).trim().split('\n').length : 0, config: `check:\n  command: ["sh", "-c", "echo x >> ${f}"]\n  timeout: 20\n`}; };
+const checkOut = wt => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+
+test('project check once: the delivery review runs it, --check and the merge reuse that pass', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo, {config: n.config});
+  assert.equal(n.runs(), 1, 'the delivery review ran it');
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /\n- Checked on: code [0-9a-f]{40} · default branch [0-9a-f]{40} · project check passed\n/);
+  readyCompletion(wt);
+  assert.match(checkOut(wt), /\nproject check: passed at the delivery review on this code; not run again\n/);
+  assert.match(accept(wt).output, /\nproject check: passed at the delivery review on this code; not run again\n/);
+  assert.equal(n.runs(), 1, 'never again');
+}));
+
+test('project check: code changed since the pass, the check runs once and --check records it for the merge', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo, {config: n.config});
+  writeFileSync(join(wt, 'search.txt'), 'changed after the review\n'); git(wt, 'commit', '-q', '-am', 'change the code');
+  readyCompletion(wt);
+  assert.match(checkOut(wt), /\nproject check: passed\n/);
+  assert.equal(n.runs(), 2);
+  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
+  assert.equal(n.runs(), 2);
+}));
+
+test('project check: the default branch moved since the pass, the check runs again', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo, {config: n.config});
+  commitOnMain(repo, {'other.txt': 'main moved\n'});
+  readyCompletion(wt);
+  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
+  assert.equal(n.runs(), 2);
+}));
+
+test('project check: no recorded pass, the check runs once at the merge', () => inRepo(repo => {
+  const n = counted(), wt = reviewed(repo);
+  commitOnMain(repo, {'govkit.yaml': n.config}, 'config');
+  readyCompletion(wt);
+  assert.match(accept(wt).output, /\nproject check: passed at an earlier check of this route on this code; not run again\n/);
+  assert.equal(n.runs(), 1);
 }));

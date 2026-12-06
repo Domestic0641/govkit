@@ -279,7 +279,7 @@ Short bullets, one plain sentence each: what will be built, what each item adds,
 - `- <what the owner reviews and approves, one plain sentence>`
 **What changes where**
 
-Optional. The concrete thing the owner is most likely to correct later: a table or an outline of what changes where, an interface, a schema. Not a description of it. With none, answer "not applicable: <why>", or remove the section: `govkit record submit <plan name> plan --section "What changes where" --omit`.
+Optional. The concrete thing the owner is most likely to correct later: a table or an outline of what changes where, an interface, a schema. Not a description of it. With none, answer "not applicable: <why>".
 
 | Part | Where | What changes |
 |---|---|---|

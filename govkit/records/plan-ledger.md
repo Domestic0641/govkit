@@ -67,6 +67,7 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > files and entries the tasks name exist. A cheap executor can do each task as
 > written from the repository alone. Each proof would show what it claims and
 > is one named test or one short check (a suite or a long job is a finding).
+> Run no test: judge a proof's size by reading it.
 > Each Where line that keeps a task here is right: the task is a small,
 > bounded, low-risk edit. Say what you checked and what it showed, or point to
 > a finding ("see finding 2").
@@ -201,15 +202,15 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 > Written by the command from `govkit deliver-check`: for each task, the
 > proof's command, its exit code, seconds and last lines. A Proof that is not a
 > command is listed as "observation: not run by the command". A failing proof
-> is a finding; so is one stopped at the limit (too slow). You do not run these
-> proofs again. If you probe where a proof is thin, add a line saying what you
-> ran.
+> is a finding; so is one stopped at the limit (too slow). You run no test: this
+> is the proof of record.
 
 ## Mechanical check
 > (written by the command)
 > Written by the command: the size, the files no step names, the evidence that
-> differs from the task, the project check, and the `flags:` line. Judge each
-> flag.
+> differs from the task, the project check, the `Checked on` line (the code and
+> default branch the check passed on; leave it as written) and the `flags:` line.
+> Judge each flag.
 
 ## What was read and what the check flagged?
 > The mechanical check above, the plan, the evidence entries, and the list of
@@ -221,8 +222,7 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 
 ## Is each task delivered as planned?
 > Read the diff task by task. The proof's result in the mechanical check shows
-> what the task claims. Do not run again a proof the command ran; you may
-> probe where a proof is thin, and say what you ran. The worker's evidence is
+> what the task claims. Run no test. The worker's evidence is
 > its account, not the proof. A failing proof is a finding; a run stopped at
 > the limit is a finding that the proof is too slow; a proof that is an
 > observation is judged from what it names.

@@ -17,6 +17,8 @@ import {archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
+import {passOfEntries} from './deliver.mjs';
+import {updateStart} from './target.mjs';
 
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
 const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
@@ -172,7 +174,7 @@ function upToDate(repo, def, policy) {
 }
 
 // ---- the route accepted, first call
-export function accepted(ctx, {t, entries, message, report = null}) {
+export function accepted(ctx, {t, entries, dir, started, message, report = null}) {
   const {repo} = ctx, branch = `${CHANGE_PREFIX}${t.name}`;
   const last = trailersOf(repo, `refs/heads/${branch}`, t.label);
   if (!last || last.action !== 'delivery-review' || last.route !== 'passed')
@@ -230,7 +232,13 @@ export function accepted(ctx, {t, entries, message, report = null}) {
     return {delivered: {changes, items: plan.items}};
   };
   ctx.beforeMerge?.();   // a seam for tests: the default branch may move here
-  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true});
+  // The project's check is not run again on code a pass covers: the delivery review's (its ledger entry) or an earlier check of this route's (the start record).
+  let ledger = []; try { ledger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  const passes = [started?.projectPass, passOfEntries(ledger)].filter(Boolean);
+  let hit = null;
+  const m = buildMerge({repo, plan: t.name, message, change, runCheck: true, say: ctx.say, covered: (code, base) => (hit = passes.find(p => p.code === code && p.onto === base) ?? null)});
+  if (m.ok && m.check === 'passed' && dir) updateStart(dir, cur => ({...cur, projectPass: {code: m.code, onto: m.base, at: "an earlier check of this route"}}));
+  if (m.ok && m.check === 'covered') m.check = `passed at ${hit.at} on this code; not run again`;
   if (!m.ok) {
     if (m.code === 'item-stale') throw refuse('item-stale', 'owner-action', `${m.detail}; take the route blocked: planning drafts the item again (govkit draft ${t.name} item <id>) for the owner to approve against the requirements as they are now.`, 'Nothing was changed.');
     const detail = Array.isArray(m.detail) ? `the merge conflicts in ${m.detail.join(', ') || '(unknown paths)'}.` : `${String(m.detail ?? '').replace(/\s+$/, '')}`;
@@ -240,7 +248,7 @@ export function accepted(ctx, {t, entries, message, report = null}) {
   if (report) {
     const note = offered.length ? [`offered follow-ups, to be set open or dropped with the owner's words before the route: ${offered.map(f => f.id).join(', ')}`] : [];
     if (m.already) return report([`merge: already on ${def}`, ...note]);
-    return report([`merge: clean`, `check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
+    return report([`merge: clean`, `project check: ${m.check}`, ...deliveredLines(m.delivered), ...confirmLines(confirmRows(got.items, plan)), ...note], [`would commit on ${def}: the merge of ${branch}`]);
   }
   if (m.already) return finish(ctx, t, {merge: m.merge, already: true});
   if (policyOf(repo, m.base) !== policy) throw refuse('default-moved', 'retry-safe', `${def} moved and its publication policy with it; take the route again: the merge is built anew on the new tip.`, 'Nothing was changed.');
@@ -307,7 +315,7 @@ function finish(ctx, t, info) {
   const {repo} = ctx, primary = primaryTop(repo), def = defaultName(repo), defTip = sha(repo, `refs/heads/${def}`) ?? defaultOrHead(repo), branch = `${CHANGE_PREFIX}${t.name}`;
   const L = [info.already ? `merged: ${short(repo, info.merge)} into ${def} (by an earlier call)` : `merged: ${short(repo, info.merge)} into ${def} (${info.how})`];
   let changed = false;
-  if (!info.already) L.push(`check: ${info.check}`, ...deliveredLines(info.delivered));
+  if (!info.already) L.push(`project check: ${info.check}`, ...deliveredLines(info.delivered));
   // publication
   try {
     // The policy at the merge's base: given by the call that merged, else read at the merge's first parent.

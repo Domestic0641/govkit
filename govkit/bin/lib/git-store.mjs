@@ -19,6 +19,15 @@ export function git(repo, args, {input, env = {}, soft = false, raw = false} = {
     throw new GitError(`git ${args.slice(0, 2).join(' ')} failed: ${stderr.split('\n')[0] || e.message}`, {args, status: e.status, stderr});
   }
 }
+// An id of the code at a tree-ish: its tree without the plan's own folder (`plans/<name>`), so that it does not change when only the plan's records do.
+export function codeId(repo, name, ref) {
+  const rows = tree => (git(repo, ['ls-tree', '-z', tree]) ?? '').split('\0').filter(Boolean), file = r => r.slice(r.indexOf('\t') + 1);
+  const make = rs => git(repo, ['mktree', '-z'], {input: rs.map(r => `${r}\0`).join('')}).trim();
+  const root = rows(ref), plans = root.find(r => file(r) === 'plans' && r.split(/\s/)[1] === 'tree');
+  if (!plans) return git(repo, ['rev-parse', `${ref}^{tree}`]).trim();
+  const kept = rows(plans.split(/\s/)[2]).filter(r => file(r) !== name);
+  return make([...root.filter(r => r !== plans), ...(kept.length ? [`040000 tree ${make(kept)}\tplans`] : [])]);
+}
 export const ZERO = '0000000000000000000000000000000000000000';
 
 // Resolves a ref to a commit id, or null.

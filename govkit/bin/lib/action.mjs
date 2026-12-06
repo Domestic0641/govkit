@@ -18,7 +18,7 @@ import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine} from './usage.mjs';
-import {deliverCheck, fillDelivery, correctedTasks, needsFresh} from './deliver.mjs';
+import {checkFor, fillDelivery, needsFresh, whoReviews} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
@@ -255,12 +255,15 @@ export function start(ctx, opts) {
   if (told) inputs = inputs.replace(/\n+$/, '\n\n') + `${told}\n`;
   if (action === 'completion') inputs = inputs.replace(/\n+$/, '\n\n') + completionBlocks(ctx, t);
   else if (action === 'execute') inputs = inputs.replace(/\n+$/, '\n\n') + costBlock(ctx, t);
-  // The mechanical delivery check (deliver.mjs): made at each start of a delivery review, for the corrected tasks only after an earlier review; a restart with nothing committed since keeps it.
-  const dHead = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, mech = action === 'delivery-review' && stage === 'open';
-  let dc = mech && prior?.deliverCheck?.head === dHead && !opts.fresh ? prior.deliverCheck : null;
-  const ran = mech && !dc;
-  if (ran) { let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(es)}); }
-  if (dc) inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}`;
+  // The mechanical delivery check (deliver.mjs): made at each start of a delivery review, for the corrected tasks only after an earlier review. On code an earlier check
+  // covered, its proofs and the project's check are reused and the start says so; --fresh runs them again.
+  const mech = action === 'delivery-review' && stage === 'open';
+  let dc = null, es = [];
+  if (mech) {
+    try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+    dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, say: ctx.say});
+    inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit}))}\n`;
+  }
   const drafts = draftsOf(doc, action, stage === 'open' || planDrafted);
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const header = {action, route: 'pending', date: today(), session: sessionOf(env), base};
@@ -270,7 +273,7 @@ export function start(ctx, opts) {
   const toWrite = [];
   for (const d of drafts.filter(x => x.id !== 'research')) {   // a research question waits on the planner's choice: `record new <name> question`
     const path = join(dir, d.file);
-    const old = prior?.drafts?.[d.file], keepIt = keep && existsSync(path) && !(ran && d.entry === 'delivery-review' && old && sha1(readFileSync(path, 'utf8')) === old.sha1);   // an untouched delivery draft is made again from a new check
+    const old = prior?.drafts?.[d.file], keepIt = keep && existsSync(path) && !(mech && d.entry === 'delivery-review' && old && sha1(readFileSync(path, 'utf8')) === old.sha1);   // an untouched delivery draft is made again from a new check
     if (keepIt) record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
     else {
       let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})});

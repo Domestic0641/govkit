@@ -8,18 +8,18 @@
 //   govkit open <name> --items <id>[,<id>] --approved "<their words>"
 //   govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>"
 //   govkit hand <name> --unit <unit> [--questions <n,…>] [--tasks <n,…>] [--wait [--timeout <seconds>]] | govkit hand wait <id> [--timeout <seconds>]
-//   govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check]
+//   govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh]
 //   govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"]
 //   govkit measure <plan> [--json]
 //   govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]
 //   govkit follow-up set <id>… | --plan <name> open|dropped|taken [--owner "<their words>"] [--item <id>]
 //   govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>] | govkit follow-up show <id>
 //   govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"
-//   govkit record new <name> [<kind> [--level <l>] [--task <n>] [--id <id>] [--items <ids>]] | govkit record show <name> [<kind>] | govkit record submit <name> [<kind> [--section "<heading>" [--omit] or --field <name>] [--file <path>|-]]
+//   govkit record new <name> [<kind> [--level <l>] [--task <n>] [--id <id>] [--items <ids>]] | govkit record show <name> [<kind>] | govkit record submit <name> [<kind> [--file <path>|-]]
 //   govkit status
 //   govkit help [<verb>]
 import {join} from 'node:path';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeSync} from 'node:fs';
 import {planCheckout} from './lib/target.mjs';
 import {measure} from './lib/measure.mjs';
 import {level} from './lib/level.mjs';
@@ -36,8 +36,8 @@ import {list as listFindings, settle as settleFinding} from './lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp, list as listFollowUps, show as showFollowUp} from './lib/follow-up.mjs';
 
 const kitRoot = join(import.meta.dirname, '..');
-const USAGE = 'usage: govkit next [<name>] | govkit start <action> <name> [--request "<words>" | --request-file <file>] [--fresh] [--full] | govkit rule <name> | govkit standard <name> | govkit route <action> <name> <route name> [--owner "<words>" | --unchanged "<why>"] [--check] | govkit draft <name> item <id> | govkit draft <name> purpose <capability> | govkit draft <name> plan --items <id>[,<id>] | govkit open <name> --items <id>[,<id>] --approved "<their words>" | govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>" | govkit hand <name> --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] [--wait [--timeout <seconds>]] | govkit hand wait <id> [--timeout <seconds>] | govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] | govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"] | govkit measure <plan> [--json] | govkit follow-up add|set|list|show … | govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>" | govkit record new <name> [<kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>[,<id>]]] | govkit record show <name> [<kind> [--id <id>] [--instructions]] | govkit record submit <name> [<kind> [--id <id>] [--section "<heading>" [--omit] or --field <name>] [--file <path>|-]] | govkit status | govkit help [<verb>]';
-const VALUE = ['--plan', '--request', '--request-file', '--owner', '--unchanged', '--item', '--items', '--approved', '--capability', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status', '--touches', '--level', '--task', '--id', '--section', '--field', '--file'], SWITCH = ['--fresh', '--full', '--check', '--ready', '--all', '--wait', '--json', '--no-project-check', '--instructions', '--omit'];
+const USAGE = 'usage: govkit next [<name>] | govkit start <action> <name> [--request "<words>" | --request-file <file>] [--fresh] [--full] | govkit rule <name> | govkit standard <name> | govkit route <action> <name> <route name> [--owner "<words>" | --unchanged "<why>"] [--check] | govkit draft <name> item <id> | govkit draft <name> purpose <capability> | govkit draft <name> plan --items <id>[,<id>] | govkit open <name> --items <id>[,<id>] --approved "<their words>" | govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>" | govkit hand <name> --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] [--wait [--timeout <seconds>]] | govkit hand wait <id> [--timeout <seconds>] | govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh] | govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"] | govkit measure <plan> [--json] | govkit follow-up add|set|list|show … | govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>" | govkit record new <name> [<kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>[,<id>]]] | govkit record show <name> [<kind> [--id <id>] [--instructions]] | govkit record submit <name> [<kind> [--id <id>] [--file <path>|-]] | govkit status | govkit help [<verb>]';
+const VALUE = ['--plan', '--request', '--request-file', '--owner', '--unchanged', '--item', '--items', '--approved', '--capability', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status', '--touches', '--level', '--task', '--id', '--file'], SWITCH = ['--fresh', '--full', '--check', '--ready', '--all', '--wait', '--json', '--no-project-check', '--instructions'];
 // The options of each `govkit follow-up` subcommand, and its positional words after `follow-up` (sub-command first).
 const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item', 'plan'], pos: 2}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
 const FOLLOW_USAGE = {add: 'govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]',
@@ -51,6 +51,8 @@ const EXAMPLE = {next: 'govkit next my-plan', start: 'govkit start planning my-p
   'deliver-check': 'govkit deliver-check my-plan --tasks 2,3',
   level: 'govkit level my-plan challenge --owner "look at it harder"', measure: 'govkit measure my-plan', record: 'govkit record new my-plan plan-review --level check', finding: 'govkit finding settle my-plan 3.1 corrected --touches tasks --why "fixed in task 2"', status: 'govkit status'};
 EXAMPLE['follow-up'] = 'govkit follow-up set --plan my-plan open --owner "yes, take them up"';
+// What a verb's help adds: a line the agent needs before it calls the verb.
+const NOTE = {'deliver-check': "runs each task's proof (up to 120 s each) and the project's check (up to its own limit), and says before it starts how long that may take; on code an earlier check covered it reuses their results, and --fresh runs them again"};
 // A refusal of the line prints that verb's usage alone; with no verb that is known, all of it.
 const usage = (extra, v = verb) => { const lines = VERBS.includes(v) ? usageOf(v) : []; process.stderr.write((extra ? `${extra}. ` : '') + (lines.length ? `usage: ${lines.map(l => l.replace(/^usage: /, '')).join(' | ')}` : USAGE) + '\n'); process.exit(2); };
 
@@ -60,7 +62,7 @@ const VERBS = ['next', 'start', 'rule', 'standard', 'route', 'draft', 'open', 'i
 if (verb === 'help' || verb === '--help' || verb === '-h') {
   const v = rest[0];
   if (v !== undefined && !VERBS.includes(v)) usage(`unknown command "${v}"${didYouMean(v, VERBS)}`, 'help');
-  process.stdout.write(v ? `usage: ${usageOf(v).join('\n       ')}\nexample: ${EXAMPLE[v]}\n` : `usage:\n${COMMANDS.map(l => `  ${l}`).join('\n')}\n`); process.exit(0);
+  process.stdout.write(v ? `usage: ${usageOf(v).join('\n       ')}\nexample: ${EXAMPLE[v]}\n${NOTE[v] ? `note: ${NOTE[v]}\n` : ''}` : `usage:\n${COMMANDS.map(l => `  ${l}`).join('\n')}\n`); process.exit(0);
 }
 if (!VERBS.includes(verb)) usage(verb ? `unknown command "${verb}"${didYouMean(verb, [...VERBS, 'help'])}` : '');
 
@@ -77,10 +79,10 @@ if (verb === 'item' && !['show', 'drop'].includes(pos[0])) usage(`item takes sho
 if (verb === 'follow-up' && !FOLLOW[pos[0]]) usage(`follow-up takes add, set, list or show${pos[0] ? `, not ${pos[0]}` : ''}`);
 if (verb === 'record' && !['new', 'show', 'submit'].includes(pos[0])) usage(`record takes new, show or submit${pos[0] ? `, not ${pos[0]}` : ''}`);
 if (verb === 'finding' && !['list', 'settle'].includes(pos[0])) usage(`finding takes list or settle${pos[0] ? `, not ${pos[0]}` : ''}`);
-const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: [], start: ['request', 'request-file', 'fresh', 'full'], rule: [], standard: [], route: ['owner', 'unchanged', 'check'], level: ['owner', 'why'], 'deliver-check': ['tasks', 'timeout', 'no-project-check'], draft: ['items'], open: ['items', 'approved'], items: ['capability', 'ready', 'all'], item: pos[0] === 'drop' ? ['owner'] : [], finding: pos[0] === 'settle' ? ['touches', 'why'] : [], record: {new: ['level', 'task', 'id', 'items', 'for'], show: ['id', 'instructions'], submit: ['id', 'section', 'field', 'file', 'owner', 'omit']}[pos[0]] ?? [], hand: waiting ? ['timeout'] : ['unit', 'questions', 'tasks', 'wait', 'timeout'], measure: ['json'], status: []}[verb];
+const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: [], start: ['request', 'request-file', 'fresh', 'full'], rule: [], standard: [], route: ['owner', 'unchanged', 'check'], level: ['owner', 'why'], 'deliver-check': ['tasks', 'timeout', 'no-project-check', 'fresh'], draft: ['items'], open: ['items', 'approved'], items: ['capability', 'ready', 'all'], item: pos[0] === 'drop' ? ['owner'] : [], finding: pos[0] === 'settle' ? ['touches', 'why'] : [], record: {new: ['level', 'task', 'id', 'items', 'for'], show: ['id', 'instructions'], submit: ['id', 'file', 'owner']}[pos[0]] ?? [], hand: waiting ? ['timeout'] : ['unit', 'questions', 'tasks', 'wait', 'timeout'], measure: ['json'], status: []}[verb];
 for (const k of Object.keys(flags)) if (!allowed.includes(k)) usage(`--${k} is not an option of ${verb}`);
 if (flags.request !== undefined && flags['request-file'] !== undefined) usage('give --request or --request-file, not both');
-const need = verb === 'follow-up' ? (pos[0] === 'set' ? [flags.plan === undefined ? 3 : 2, flags.plan === undefined ? Infinity : 2] : [FOLLOW[pos[0]].pos, FOLLOW[pos[0]].pos]) : {next: [0, 1], start: [2, 2], rule: [1, 1], standard: [1, 1], route: [3, Infinity], draft: [2, 3], open: [1, 1], items: [0, 0], item: [2, 2], finding: pos[0] === 'settle' ? [4, 4] : [2, 2], record: pos[0] === 'submit' ? [2, 4] : [2, 3], hand: [waiting ? 2 : 1, waiting ? 2 : 1], level: [2, 2], 'deliver-check': [1, 1], measure: [1, 1], status: [0, 0]}[verb];
+const need = verb === 'follow-up' ? (pos[0] === 'set' ? [flags.plan === undefined ? 3 : 2, flags.plan === undefined ? Infinity : 2] : [FOLLOW[pos[0]].pos, FOLLOW[pos[0]].pos]) : {next: [0, 1], start: [2, 2], rule: [1, 1], standard: [1, 1], route: [3, Infinity], draft: [2, 3], open: [1, 1], items: [0, 0], item: [2, 2], finding: pos[0] === 'settle' ? [4, 4] : [2, 2], record: [2, 3], hand: [waiting ? 2 : 1, waiting ? 2 : 1], level: [2, 2], 'deliver-check': [1, 1], measure: [1, 1], status: [0, 0]}[verb];
 if (verb === 'hand' && !waiting && flags.unit === undefined) usage('hand needs --unit <unit>');
 if (verb === 'hand' && !waiting && flags.timeout !== undefined && flags.wait !== true) usage('--timeout goes with --wait');
 if (waiting && flags.timeout !== undefined && !/^\d+$/.test(flags.timeout)) usage('--timeout takes a number of seconds');
@@ -95,7 +97,7 @@ try {
   if (!top && !reads) throw new Refusal('not-a-checkout (stop): this folder is not inside a git checkout. Nothing was written or committed.');
   // A call that names a plan runs in that plan's checkout, whichever one it was typed in (the worktree once the change is open).
   const named = {next: pos[0], start: pos[1], route: pos[1], draft: pos[0], open: pos[0], hand: waiting ? undefined : pos[0], finding: pos[1], record: pos[1], level: pos[0], 'deliver-check': pos[0], measure: pos[0]}[verb];
-  const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env)};
+  const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, `${line}\n`)};
   let r;
   if (verb === 'next') r = next(ctx, {name: pos[0]});
   else if (reads) r = (verb === 'rule' ? rule : standard)(ctx, {name: pos[0]});
@@ -109,7 +111,7 @@ try {
     const tasks = flags.tasks === undefined ? null : flags.tasks.split(',').map(x => x.trim()), limit = flags.timeout === undefined ? 120 : Number(flags.timeout);
     if (tasks && tasks.some(x => !/^[1-9]\d*$/.test(x))) usage('--tasks takes task numbers like 1,2');
     if (!(limit > 0)) usage('--timeout takes a number of seconds');
-    r = deliverCheckCommand(ctx, {name: pos[0], tasks: tasks && [...new Set(tasks.map(Number))], limit, project: flags['no-project-check'] !== true});
+    r = deliverCheckCommand(ctx, {name: pos[0], tasks: tasks && [...new Set(tasks.map(Number))], limit, project: flags['no-project-check'] !== true, fresh: flags.fresh === true});
   }
   else if (verb === 'level') r = level(ctx, {name: pos[0], level: pos[1], owner: flags.owner, why: flags.why});
   else if (verb === 'measure') r = measure(ctx, {name: pos[0], json: flags.json === true});
@@ -123,8 +125,8 @@ try {
   else if (verb === 'record' && pos[0] === 'new') r = recordNew(ctx, {name: pos[1], kind: pos[2], level: flags.level, task: flags.task, id: flags.id, items: flags.items, for: flags.for});
   else if (verb === 'record' && pos[0] === 'show') r = recordShow(ctx, {name: pos[1], kind: pos[2], id: flags.id, instructions: flags.instructions});
   else if (verb === 'record') {
-    const dash = pos[3] === '-' || flags.file === '-', input = dash ? readFileSync(0, 'utf8') : undefined;
-    r = recordSubmit(ctx, {name: pos[1], kind: pos[2], id: flags.id, section: flags.section, field: flags.field, file: dash ? '-' : flags.file, input, owner: flags.owner, omit: flags.omit === true});
+    const dash = flags.file === '-', input = dash ? readFileSync(0, 'utf8') : undefined;
+    r = recordSubmit(ctx, {name: pos[1], kind: pos[2], id: flags.id, file: dash ? '-' : flags.file, input, owner: flags.owner});
   }
   else if (verb === 'finding' && pos[0] === 'list') r = listFindings(ctx, {name: pos[1]});
   else if (verb === 'finding') r = settleFinding(ctx, {name: pos[1], ref: pos[2], status: pos[3], touches: flags.touches, why: flags.why});

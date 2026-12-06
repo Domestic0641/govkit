@@ -191,7 +191,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   assert.deepEqual(templates(q), []);
   assert.ok(q.includes('### Item: alpha') && q.includes('### Requirements now: notes'));
   assert.ok(q.includes('### Evidence entry') && q.includes('EVIDENCE-MARK') && q.includes('### Range') && /[0-9a-f]+\.\.[0-9a-f]+/.test(q) && q.includes('alpha.txt'));
-  assert.equal(handJson(wt, d.id).role, 'plan-reviewer');
+  assert.equal(handJson(wt, d.id).role, 'delivery-reviewer');
   assert.ok(q.includes('# Standards'));
   assert.match(q, /### Changed files\n\n- alpha\.txt · no task\n/);
   // The packet carries the mechanical check, the steps of the card, and a skeleton with the check already written in.

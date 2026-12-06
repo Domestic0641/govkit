@@ -15,7 +15,7 @@ import {workerFromLog} from './measure.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
-import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
+import {checkFor, fillDelivery} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
@@ -164,7 +164,7 @@ function approvedMeaning(repo, t) {
 }
 // A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
 // Meaning changed since then, the Meaning's diff is added, and when over half of it changed it is a first review again.
-function reviewInputs(repo, t, unit, doc, started) {
+function reviewInputs(repo, t, unit, doc, started, say) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
@@ -200,8 +200,7 @@ function reviewInputs(repo, t, unit, doc, started) {
   // The mechanical check made at the start of the delivery review (or now, when the commit moved since): the reviewer does not run the proofs again.
   let dc = null;
   if (unit === 'delivery-review') {
-    const head = git(repo, ['rev-parse', 'HEAD']).trim();
-    dc = started?.deliverCheck?.head === head ? started.deliverCheck : deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(ledger)});
+    dc = checkFor(repo, t, {held: started?.deliverCheck, es: ledger, say});
     if (started && dc !== started.deliverCheck) updateStart(draftDir(repo, t), cur => ({...cur, deliverCheck: dc}));
     inputs.push({heading: 'Mechanical check', body: fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')});
   }
@@ -272,7 +271,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started);
+    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx.say);
   const role = resolveRole(kitRoot, WORKFLOW[unit]);
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
   // Nothing has been written so far.

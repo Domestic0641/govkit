@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {git, GitError, defaultResolution} from './git-store.mjs';
+import {git, GitError, defaultResolution, codeId} from './git-store.mjs';
 import {readConfig, POLICIES} from './config.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 
@@ -62,7 +62,10 @@ const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slic
 
 // ---- build the merge in a scratch worktree; the default branch does not move
 // `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
-export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) {
+// `covered(code, base)`: the id of the code the merge produces (`codeId`, without the plan's folder, before `change`) and the default branch's commit it is built on -> the pass that covers both, or null.
+// A covered merge does not run the project's check again. `say(line)` is told before the check starts.
+// `check` is 'none', 'passed' or 'covered'; `code` and `base` name what the check passed on.
+export function buildMerge({repo, plan, message, change, runCheck = true, covered, say, tmp}) {
   const def = defaultBranch(repo);
   if (def.error) return {ok: false, code: 'no-default', detail: def.error};
   const base = sha(repo, `refs/heads/${def.name}`);
@@ -81,6 +84,7 @@ export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) 
       git(dir, ['merge', '--abort'], {soft: true});
       return fail('merge-conflict', paths);
     }
+    const code = codeId(repo, plan, git(dir, ['write-tree']).trim());
     let delivered;
     try { delivered = change?.({dir, plan, base, tip})?.delivered ?? null; } catch (e) { return fail(e?.govkitCode ?? 'change-failed', e?.message ?? String(e)); }
     git(dir, ['add', '-A']);
@@ -89,8 +93,10 @@ export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) 
       const tree = git(dir, ['write-tree']).trim();
       let c;
       try { c = projectCheck(repo, tree); } catch (e) { return fail('check-failed', e.message); }
-      if (c) {
+      if (c && covered?.(code, base)) check = 'covered';
+      else if (c) {
         const [cmd, ...args] = c.command;
+        say?.(`running the project's check: up to ${c.timeout} s`);
         const r = spawnSync(cmd, args, {cwd: dir, timeout: c.timeout * 1000, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']});
         const out = tail(`${r.stdout ?? ''}${r.stderr ?? ''}`);
         if (r.error || r.status !== 0) {
@@ -103,7 +109,7 @@ export function buildMerge({repo, plan, message, change, runCheck = true, tmp}) 
     git(dir, ['commit', '--no-verify', '-F', '-'], {input: message});
     const merge = git(dir, ['rev-parse', 'HEAD']).trim(), tree = git(dir, ['rev-parse', 'HEAD^{tree}']).trim();
     const cleanup = removeWorktree(repo, dir, parent);
-    return {ok: true, merge, base, tip, tree, delivered, check, cleanup};
+    return {ok: true, merge, base, tip, tree, delivered, check, code, cleanup};
   } catch (e) {
     return fail('git-failed', firstLine(e));
   }

@@ -68,17 +68,20 @@ export function passPlanReview(wt, name = 'p1') {
   fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});
   return route(ctx(wt), {action: 'plan-review', name, route: 'passed'});
 }
-export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no') {
+export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no', worker = 'w1 · test') {
   start(ctx(wt), {action: 'execute', name});
   for (const [p, t] of Object.entries(files)) writeFileSync(join(wt, p), t);
   const file = join(draftsIn(wt, name), 'plan-ledger.evidence.md');
-  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1'}});
+  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker}});
   writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', `## Differs from the task\n${differs}`));
   return route(ctx(wt), {action: 'execute', name, route: 'delivered'});
 }
 export function passDeliveryReview(wt, name = 'p1') {
   start(ctx(wt), {action: 'delivery-review', name});
-  fill(join(draftsIn(wt, name), 'plan-ledger.delivery-review.md'), {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
+  const file = join(draftsIn(wt, name), 'plan-ledger.delivery-review.md'), written = readFileSync(file, 'utf8'), part = h => new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm');
+  fill(file, {extra: {summary: 'DELIVERY-REVIEW-MARK'}});
+  // the command's own sections stay as it wrote them, as a reviewer leaves them
+  writeFileSync(file, ['Proofs run', 'Mechanical check'].reduce((t, h) => t.replace(part(h), (_, head) => `${head}${part(h).exec(written)[2]}`), readFileSync(file, 'utf8')));
   return route(ctx(wt), {action: 'delivery-review', name, route: 'passed', owner: 'test: the planner reviews it'});
 }
 // From open to completion next. `beforeReview(wt)` runs on the branch before the delivery review (to add work to it).

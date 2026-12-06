@@ -23,7 +23,11 @@ and each step can be taken again safely if a later one fails.
    requirement added, changed or removed per capability, and the items
    delivered. So the requirements change only in the merge commit.
 3. **Runs the project's check** in that tree, when the project declares
-   one. A failure stops here: nothing was changed.
+   one and no pass covers it: a pass recorded at the delivery review (or by
+   an earlier `--check`) covers the merge when the code is the same (the
+   tree without `plans/<name>`) and the default branch has not moved since.
+   The route says "not run again" then, and never merges on a pass for
+   different code. A failure stops here: nothing was changed.
 4. **Commits the merge** and moves the default branch to it, only if the
    branch is still where step 1 found it.
 5. **Publishes**, as the policy says.
@@ -78,8 +82,11 @@ that fails does not undo the merge: the output says what was left unpushed.
       timeout: 600
 
 No file means no check, and the output says so. It should be the project's
-everyday tests only: the old kit's check ran long tests and stalled
-completions.
+everyday tests only, and short: the old kit's check ran long tests and stalled
+completions. It runs once for each state of the code: at the delivery
+review, and again only when the code or the default branch has changed
+since. `review.fresh_delivery_over_lines` (default 400) in the same file
+sets the size of change over which a fresh session reviews the delivery.
 
 ## Cost
 

@@ -6,10 +6,10 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
-import {footEntry, setFoot} from './foot.mjs';
+import {footEntry} from './foot.mjs';
 import {planFile, planLedger, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
-import {deliverCheck, fillDelivery, correctedTasks} from './deliver.mjs';
+import {checkFor, fillDelivery} from './deliver.mjs';
 import {git, readAt} from './git-store.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
@@ -18,7 +18,7 @@ import {purposeField, draft, DRAFT_FILE} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan, reviewedPlan} from './action.mjs';
+import {draftPlan} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
@@ -112,27 +112,18 @@ function instructionOf(ctx, kind, r) {
   return r.field ? fieldTexts(kitRoot, 'items', 'item')[r.key] ?? '' : '';
 }
 const idArg = id => id ? ` --id ${id}` : '';
-export const answerCommand = (name, kind, id, r) => r.unnamed ? `fix it in the draft, then govkit record submit ${name} ${kind}${idArg(id)}`
-  : `govkit record submit ${name} ${kind}${idArg(id)} ${r.field ? `--field ${r.key}` : `--section "${r.section ?? r.name}"`} -`;
+const answerCommand = cmd => `edit the draft, then govkit record submit ${cmd}`;
 // The lines for the rows: every row, or only those not ok; each one not ok followed by its instruction and the command that answers it.
-export function rowLines(ctx, {name, kind, id, rows, all = true}) {
+export function rowLines(ctx, {name, kind, rows, all = true, cmd = name}) {
   const out = [];
   for (const r of rows) {
     if (r.status === 'ok') { if (all) out.push(`${r.name}: ok`); continue; }
     out.push(`${r.name}: ${r.status}`);
     const say = instructionOf(ctx, kind, r);
     if (say) out.push(`  instruction: ${say.split('\n').join('\n    ')}`);
-    out.push(`  answer: ${answerCommand(name, kind, id, r)}${r.field ? '   (the value on standard input)' : '   (the answer on standard input)'}`);
+    out.push(`  answer: ${answerCommand(cmd)}`);
   }
   return out;
-}
-// A header field's new value, or a section's; null when the draft has no such place.
-function putField(text, kind, key, value) {
-  const v = collapse(value);
-  if (key === 'title' && kind !== 'plan' && !(kind in LEDGER)) return /^# .*/m.test(text) ? text.replace(/^# .*/m, `# ${v}`) : null;
-  if (kind in LEDGER) { const head = text.slice(0, text.indexOf('\n\n')); return new RegExp(`^${key}:`, 'm').test(head) ? text.replace(new RegExp(`^${key}:.*$`, 'm'), `${key}: ${v}`) : null; }
-  if (kind === 'plan') { const at = text.indexOf('\n## '), head = at < 0 ? text : text.slice(0, at); return new RegExp(`^${key}:`, 'm').test(head) ? text.replace(new RegExp(`^${key}:.*$`, 'm'), `${key}: ${v}`) : null; }
-  return footEntry(text)?.header.some(h => h.key === key) ? setFoot(text, key, v) : null;
 }
 
 // ---- what a draft shows: its fields and its sections with their instructions
@@ -163,7 +154,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
     out.push(instr || show ? body : text.split('\n').filter(l => !isInstruction(l)).join('\n'));
   }
   if (!instr && !show) out.push('', `instructions as before: govkit record show ${name} ${kind}${id ? ` --id ${id}` : ''} --instructions`);
-  if (!show && submit) out.push('', `submit: ${kind === 'follow-up' ? `govkit record submit ${name} follow-up` : submitLine(name, fileOf(kind, id))}  (one section: ... --section "<heading>" -; one field: ... --field <name> -)`);
+  if (!show && submit) out.push('', `submit: ${kind === 'follow-up' ? `govkit record submit ${name} follow-up` : submitLine(name, fileOf(kind, id))}`);
   return out.join('\n') + '\n';
 }
 // Once for each kind (and level) in a session: the full instructions the first time; later the headings and a pointer.
@@ -186,12 +177,9 @@ function shortInstructions(kitRoot) {
 
 // The mechanical check of a delivery review, run now when the start holds none for this commit; null when it cannot run.
 function mechanical(ctx, t, started, dir) {
-  const {repo} = ctx, head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim();
-  if (started.deliverCheck?.head === head) return started.deliverCheck;
   try {
-    let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-    const dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: correctedTasks(es)});
-    updateStart(dir, cur => ({...cur, deliverCheck: dc}));
+    const dc = checkFor(ctx.repo, t, {held: started.deliverCheck, say: ctx.say});
+    if (dc !== started.deliverCheck) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
     return dc;
   } catch { return null; }
 }
@@ -261,7 +249,7 @@ export function startRecords(ctx, t, dir, started) {
   }).filter(Boolean);
   if ([...made].some(f => f === 'plan-ledger.plan-review.md')) later.push(`- another level of the plan review: govkit record new ${name} plan-review --level <check|review|challenge|recheck>`);
   if (later.length) out.push('Made when you choose (each prints its sections and instructions):', ...later, '');
-  out.push(`Answer them, then submit them all: govkit record submit ${name}   (one section: govkit record submit ${name} <kind> --section "<heading>" -; one field: ... --field <name> -). Nothing is committed until the route.`);
+  out.push(`Answer them, then submit them all: govkit record submit ${name}   Nothing is committed until the route.`);
   return out.join('\n') + '\n';
 }
 // ---- every record of the started action at once: `record new <name>` and `record show <name>` with no kind
@@ -278,7 +266,7 @@ function newAll(ctx, o) {
   for (const f of ledger) { const k = kindOf(dir, f), r = recordNew(ctx, {name, kind: k.kind}); out.push(r.output.replace(/\nsubmit: .*\n$/s, '\n')); }
   const own = files.filter(f => !ledger.includes(f)).map(f => submitLine(name, f).replace(/^govkit record submit \S+ /, ''));
   out.push(`${own.length ? `Already begun, and submitted with the rest: ${own.join(', ')}.\n` : ''}Items, purposes and the plan are made one at a time: govkit record new ${name} item --id <id> | purpose --id <capability> | plan --items <id>.`,
-    `Answer them, then submit them all: govkit record submit ${name}   (one section: govkit record submit ${name} <kind> --section "<heading>" -)`);
+    `Answer them, then submit them all: govkit record submit ${name}`);
   return {output: out.join('\n') + '\n'};
 }
 function showAll(ctx, {name}) {
@@ -338,26 +326,17 @@ function followSubmit(ctx, o) {
   const path = followPath(ctx, name);
   if (!existsSync(path)) throw bad('no-draft', `there is no follow-up draft for ${name}; make it: govkit record new ${name} follow-up.`);
   let text = readFileSync(path, 'utf8');
-  if (o.section !== undefined || o.field !== undefined) text = putAnswer(text, 'follow-up', o);
-  else if (o.file !== undefined) text = (o.file === '-' ? o.input : readFileSync(o.file, 'utf8')).replace(/\n*$/, '\n');
+  if (o.file !== undefined) text = (o.file === '-' ? o.input : readFileSync(o.file, 'utf8')).replace(/\n*$/, '\n');
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const a = analyseFollow(ctx, text), complete = a.rows.every(r => r.status === 'ok');
-  const out = [`received: follow-up for ${name}`, ...rowLines(ctx, {name, kind: 'follow-up', rows: a.rows})];
+  const out = [`received: follow-up for ${name}`, ...rowLines(ctx, {name, kind: 'follow-up', rows: a.rows, cmd: `${name} follow-up`})];
   if (!complete) return {output: [...out, `incomplete: ${countOf(a.rows)}`].join('\n') + '\n', complete: false};
   const bodies = Object.fromEntries([['why', 'Why it matters'], ['seen', 'What was seen'], ['approach', 'Possible approach'], ['notChecked', 'Not checked']].map(([k, h]) => [k, answerOf(a.secs.find(x => x.heading === `## ${h}`).lines)]));
   const owner = o.owner === undefined ? '' : collapse(o.owner), target = hv(a.e, 'for');
   const r = commitFollowUp(ctx, {target: checkTarget(ctx.repo, target), summary: a.title, seenIn: seenInOf(ctx.repo, hv(a.e, 'seen-in')), owner, bodies});
   unlinkSync(path);
   return {output: [...out, 'complete', r.output.trimEnd()].join('\n') + '\n', complete: true, id: r.id};
-}
-// The text with one section (--section) or one header field (--field) answered from standard input.
-function putAnswer(text, kind, o) {
-  const answer = o.file !== undefined && o.file !== '-' ? readFileSync(o.file, 'utf8') : o.input;
-  if (answer === undefined || answer.trim() === '') throw bad('no-input', `give the answer to "${o.section ?? o.field}" on standard input: ... ${o.section !== undefined ? `--section "${o.section}"` : `--field ${o.field}`} -`);
-  const next = o.section !== undefined ? putSection(text, o.section, answer) : putField(text, kind, o.field, answer);
-  if (next === null) throw bad(o.section !== undefined ? 'no-section' : 'no-field', o.section !== undefined ? `the draft has no section "${o.section}"; its sections are ${sectionsOf(text).map(s => s.heading.replace(/^## /, '')).join(', ')}.` : `the draft has no field "${o.field}" to set.`);
-  return next;
 }
 
 // ---- record show
@@ -371,20 +350,6 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
 }
 
 // ---- record submit
-// The section's text replaced by an answer; the instruction lines of that section go with it. A heading of level two or three, by its words.
-function putSection(text, heading, answer) {
-  const bare = String(heading).replace(/^#+ /, '').toLowerCase(), lines = text.split('\n'), i = lines.findIndex(l => /^#{2,3} /.test(l) && l.replace(/^#+ /, '').toLowerCase() === bare);
-  if (i < 0) return null;
-  const level = /^#+/.exec(lines[i])[0].length, stop = new RegExp(`^#{1,${level}} `), j = lines.findIndex((l, k) => k > i && stop.test(l)), end = j < 0 ? lines.length : j;
-  return [...lines.slice(0, i + 1), ...answer.replace(/\n+$/, '').split('\n'), ...(j < 0 ? [] : ['', ...lines.slice(end)])].join('\n').replace(/\n*$/, '\n');
-}
-// The draft without a section (its heading and its text); null when it has none of that name.
-function omitSection(text, heading) {
-  const bare = String(heading).replace(/^#+ /, '').toLowerCase(), lines = text.split('\n'), i = lines.findIndex(l => /^#{2,3} /.test(l) && l.replace(/^#+ /, '').toLowerCase() === bare);
-  if (i < 0) return null;
-  const stop = new RegExp(`^#{1,${/^#+/.exec(lines[i])[0].length}} `), j = lines.findIndex((l, k) => k > i && stop.test(l));
-  return [...lines.slice(0, i), ...(j < 0 ? [] : lines.slice(j))].join('\n').replace(/\n{3,}/g, '\n\n').replace(/\n*$/, '\n');
-}
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
 const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
@@ -541,7 +506,7 @@ function analysePlan(ctx, {t, stage, text}) {
 }
 // `record submit <name>` with no kind: every draft the started action has, one receipt each.
 function submitAll(ctx, o) {
-  if (o.section !== undefined || o.field !== undefined || o.file !== undefined) throw bad('needs-kind', 'give the kind to submit one section, one field or a file: govkit record submit <name> <kind> --section "<heading>" -');
+  if (o.file !== undefined) throw bad('needs-kind', 'give the kind to submit a file: govkit record submit <name> <kind> --file <path>');
   const {t, stage, dir, started} = where(ctx, o.name);
   if (!started || started.target !== t.label) throw bad('not-started', `no action was started for ${t.label}; run govkit start <action> ${t.name}.`);
   const files = draftFiles(started, dir, stage);
@@ -568,22 +533,13 @@ export function recordSubmit(ctx, o) {
   if (kind === 'plan' && stage === 'open') planPath = join(repo, planFile(t.name));
   if (!existsSync(planPath)) throw bad('no-draft', `there is no draft of ${kind}${o.id ? ` ${o.id}` : ''} for ${name}; make it: govkit record new ${name} ${kind}${o.id ? ` --id ${o.id}` : ''}${draftKinds(ctx, name)}.`);
   let text = readFileSync(planPath, 'utf8');
-  if (o.omit) {
-    if (o.section === undefined) throw bad('bad-omit', '--omit goes with --section "<heading>": it removes that section of the draft.');
-    text = omitSection(text, o.section);
-    if (text === null) throw bad('no-section', `the draft has no section "${o.section}"; its sections are ${sectionsOf(readFileSync(planPath, 'utf8')).map(s => s.heading.replace(/^## /, '')).join(', ')}.`);
-  } else if (o.file !== undefined && o.section === undefined && o.field === undefined) {
+  if (o.file !== undefined) {
     const given = o.file === '-' ? o.input : readFileSync(o.file, 'utf8');
     if (given === undefined) throw bad('no-input', 'nothing was given to submit.');
     text = given.replace(/\n*$/, '\n');
-  } else if (o.section !== undefined || o.field !== undefined) text = putAnswer(text, kind, o);
+  }
   const r = receive(ctx, {t, stage, dir, file, path: planPath, text, kind, id: o.id});
-  // One section or field: the receipt shows that part and counts what remains; the list with instructions is `record show` or a whole-record submit.
-  const part = o.omit ? [] : o.section !== undefined ? r.rows.filter(x => !x.field && String(x.section ?? x.name).toLowerCase() === String(o.section).replace(/^#+ /, '').toLowerCase()) : o.field !== undefined ? r.rows.filter(x => x.field && x.key === o.field) : null;
-  const rest = part ? r.rows.filter(x => x.status !== 'ok' && !part.includes(x)) : null;
-  const shown = part ? rowLines(ctx, {name, kind: r.label, id: o.id, rows: part}) : rowLines(ctx, {name, kind: r.label, id: o.id, rows: r.rows});
-  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...(o.omit ? [`omitted: ${o.section}`] : []), ...shown, ...r.notes.map(n => `note: ${n}`),
-    r.complete ? 'complete' : part ? `left: ${countOf(rest) || 'nothing else'}; all with their instructions: govkit record show ${name} ${kind}${o.id ? ` --id ${o.id}` : ''} --instructions` : `incomplete: ${countOf(r.rows)}`];
+  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...rowLines(ctx, {name, rows: r.rows, kind: r.label, cmd: `${name} ${kind}${idArg(o.id)}`}), ...r.notes.map(n => `note: ${n}`), r.complete ? 'complete' : `incomplete: ${countOf(r.rows)}`];
   return {output: out.join('\n') + '\n', complete: r.complete};
 }
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,
@@ -613,7 +569,7 @@ export function gate(ctx, {t, stage, dir, started, name, files}) {
       const got = receive(ctx, {t, stage, dir, file, path, text, kind: k.kind, id: k.id});
       texts[file] = got.text; r = {label: got.label, id: k.id, complete: got.complete, left: got.rows.filter(x => x.status !== 'ok')};
     }
-    if (!r.complete && k) problems.push([`${file}: incomplete: ${countOf(r.left)}`, ...rowLines(ctx, {name, kind: r.label ?? k.kind, id: k.id, rows: r.left, all: false}).map(l => `  ${l}`)].join('\n'));
+    if (!r.complete && k) problems.push([`${file}: incomplete: ${countOf(r.left)}`, ...rowLines(ctx, {name, kind: r.label ?? k.kind, rows: r.left, all: false, cmd: `${name} ${k.kind}${idArg(k.id)}`}).map(l => `  ${l}`)].join('\n'));
   }
   return {problems, texts};
 }
