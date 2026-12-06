@@ -593,3 +593,262 @@ Can a command count the rounds of findings since the owner's last answer from th
 
 ## Answer
 Sure from the code: every plan-review and delivery-review entry, in-context re-checks included, carries `route: findings` or `passed`, and only owner-decided entries (the plan approval) carry an `authority` other than "none needed", so the count is the review entries with route findings after the last such entry. A correction goes back only by `plan written` with no owner (free or `--unchanged`) or `delivery corrected`; neither writes a ledger entry, so an owner's "go on" given there leaves no trace today and needs one written by the command. In the sample ledger the stop would have come at the third findings review after the approval (entry 10), counting plan and delivery reviews together, or at entry 11 counting the plan's alone.
+
+---
+
+entry: 10
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: What does govkit consist of in a project that uses it, and how did the old kit release, install and update itself?
+concerns: install-and-upgrade
+status: open
+
+## Question
+Which files and settings make up govkit in this repository, which of them are the kit's and which are the project's own, and how did the old kit (OSGK v1) cut a release, install it into a project and update it later? Name every repository surface that relates: `govkit/`, `bin/govkit`, `govkit.yaml`, the generated block in `AGENTS.md`, `capabilities/`, the `records` branch, `.govkit/`, the tests; in `legacy/` and `~/Dev/openspec-governance-kit`: `install.mjs`, `agents-block.mjs`, the release steps, the manifest of installed files, the doc map and any other overlay a project could add to the kit, and how an update treated files the project had edited.
+The decision it serves: what the install and update command copies, generates or leaves alone; whether a release is a tag, a package or a folder; whether the doc map or any overlay is still needed; and what of the old mechanism is reused.
+
+## Where to look
+This repository and `~/Dev/openspec-governance-kit` (its `bin/`, `docs/`, release notes, GitHub workflow, tags). Outside sources, briefly, for how comparable tools ship files into a host repository and update them without losing local edits (for example OpenSpec's own `init` and `update`, project-template updaters such as copier or cruft, vendoring by git subtree): name the options and what each costs.
+
+## Budget and stop
+Worth a thorough read of both repositories; outside reading only enough to name three or four options with their trade-offs. Stop when the list of kit-owned and project-owned files is complete and each option is described.
+
+## Handed to
+A research worker: each answer needs a wide read of repositories the planning session should not load into its own context.
+
+---
+
+entry: 11
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: Which projects on this host use the old kit, at which version, and what do they hold that must be carried over?
+concerns: install-and-upgrade
+status: open
+
+## Question
+For every project checked out under `~/Dev` that has the old kit installed: its kit version, whether it has local changes to kit files, and what it holds in the old kit's and OpenSpec's structures: specs, open and archived changes, roadmaps, improvement proposals, memory, ledgers, project rules in `AGENTS.md`, skills, GitHub workflows. Count each kind and say which changes are open (in progress) and at what stage. Say which projects are alike and which differ, and how.
+The decision it serves: whether one migration process fits all projects; what is migrated (to capabilities, wanted items, follow-ups, plans or history) and what is archived as it is; and in which order the projects are upgraded.
+
+## Where to look
+Every directory under `~/Dev` (and its worktree folders) that contains `.openspec-kit/`, `openspec/` or an OSGK block in `AGENTS.md`. Read-only: change nothing in those projects. No outside sources.
+
+## Budget and stop
+A table per project is enough; do not read every spec, only count and sample. Stop when every project is listed and the differences between them are named.
+
+## Handed to
+A research worker: each answer needs a wide read of repositories the planning session should not load into its own context.
+
+---
+
+entry: 12
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: What in dagster-etl is built on the old kit beyond its standard use, and what is the domain pack idea?
+concerns: install-and-upgrade
+status: open
+
+## Question
+In `~/Dev/dagster-etl`: what is the ETL change process (its skills, rules, commands, cards or schemas), how does it depend on the old kit's structure and commands, and which other agent skills or frameworks does the project carry (in `.agents/`, `.claude/`, `.pi/`, `docs/`, `roadmaps/`) that refer to the old kit? Also: where is the "domain pack" idea written down (search this repository, `~/Dev/openspec-governance-kit`, `~/Dev/dagster-etl` and its roadmaps, and the follow-ups on this repository's `records` branch), and what does it propose?
+The decision it serves: whether dagster-etl can be upgraded with the same process as the other projects, what must be adapted first, and whether a project's own repeatable governed process (such as an ETL change) can be expressed with govkit's cards, records and routes, and what the kit would have to offer for that.
+
+## Where to look
+`~/Dev/dagster-etl` (read-only), `~/Dev/openspec-governance-kit`, this repository including `legacy/`, `govkit/audit/` and `git show records:follow-ups/…`. No outside sources.
+
+## Budget and stop
+Thorough for the ETL change process and the domain pack idea; a list with one line each for the other skills. Stop when the dependencies on the old kit are listed and the domain pack idea is found or shown not to be written anywhere.
+
+## Handed to
+A research worker: each answer needs a wide read of repositories the planning session should not load into its own context.
+
+---
+
+entry: 13
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: govkit has no install or update command yet; five hosted projects hold the old kit at v2.5.8 with no local edits and three changes in flight; dagster-etl's ETL process sits beside the old kit and calls it in two places; the domain pack idea is written in the kit repository, not in dagster-etl.
+concerns: install-and-upgrade
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+Naming used below. **v1 kit**: the first kit, tags `v1.0.0` to `v2.5.8` in `~/Dev/openspec-governance-kit` (its last tag is `v2.5.8`; the repository's `v1-final` tag is the last commit before the cutover to the second kit). It is what the hosted projects hold. **v2 kit**: the second kit, `.openspec-kit/` in the kit repository and `legacy/` here; no release was ever cut from it. **govkit**: this repository's `govkit/`.
+
+### Question 1: what govkit consists of, and how the old kit shipped and updated
+
+**Observed: what govkit is in this repository.**
+- Kit-owned (written by the kit, changed only through its own changes): `govkit/` whole (`bin/` with `bin/lib/` 28 modules, `cards/` 6, `records/` 9 templates, `rules/` 6, `standards/` 4, `preamble/` 2, `config/` with `model-roles.yaml` and `prices.yaml`, plus `design.md`, `needs.md`, `trace.md`, `docs/`, `audit/`, `PLAN.md`). Of these, `audit/`, `PLAN.md`, `docs/` and `trace.md` are this repository's build history, not what a project needs; a project needs `bin/`, `cards/`, `records/`, `rules/`, `standards/`, `preamble/`, `config/`.
+- Kit-owned, in the repository root: `bin/govkit` (a sh launcher). It runs `govkit/` as committed on the default branch, unpacked into `~/.cache/govkit/self/<tree id>` (`bin/govkit` lines 7-25), never the checkout. It is written for the repository that develops the kit; in a hosted project it would have nothing to run (`PLAN.md` step 9 and the follow-up `govkit-can-be-installed-in-and-updated-i-20261205` on the `records` branch say so).
+- Generated: the block between `BEGIN GOVKIT STATIC RULES` and `END GOVKIT STATIC RULES` in `AGENTS.md`, from `node govkit/bin/render.mjs --static`. Nothing writes it into another project yet (the old writer `legacy/bin/agents-block.mjs` does the same job for the v2 kit).
+- Project-owned: `govkit.yaml` (settings read at the default branch by `govkit/bin/lib/config.mjs`: `publication`, `check`, `review`, `actions`; any other key is refused); the text of `AGENTS.md` outside the block; `capabilities/<name>.md` (requirements, default branch); `plans/<name>/plan.md` and `ledger.md` (on each change's branch, then merged); the `records` branch (never checked out: `capabilities/<name>/purpose.md`, `items/`, `ledger.md`, `research.md`, `follow-ups/`; 100 files now); the project's own tests.
+- Local only: `.govkit/` (`drafts`, `hand`, `sessions`, `worktrees`). It is excluded through `.git/info/exclude`, not through a tracked `.gitignore`, so a fresh clone or a hosted project would not ignore it. (Observed: `.gitignore` has no `.govkit` line; `git check-ignore` confirms the exclude file does it.)
+- Tests: `tests/govkit/` (22 files). `govkit.yaml`'s check lists 21 of them, so the project's check is the kit's own tests; a hosted project would declare its own check and would not carry these.
+- Carried over, not govkit: `legacy/` (material), `scripts/release.mjs`, `scripts/osgk-release-bundle.mjs`, `osgk-release`, `osgk-test`, `docs/`, `.osgk/integration-check.yaml`, `.agents/skills/openspec-*`, `tests/*.test.mjs`. The repository's `AGENTS.md` says these are not yet sorted.
+- Observed gap: standards are read from the kit's folder, outside the project (`PLAN.md`, "Raised by the toy run"); that is fine while the kit is one folder and says nothing about where a project's copy lives.
+
+**Observed: how the v1 kit released.** `scripts/release.mjs` (still here; its comment says the v2 kit has no updater) takes a patch, minor or major suggestion from the highest `vX.Y.Z` tag on the GitHub remote, fetches the default branch, builds a deterministic ustar `osgk-release.tar.gz` through `scripts/osgk-release-bundle.mjs` (fixed owner and timestamps, file list from the manifest, plus `release-manifest.json` with the sha256 and mode of every file), asks the owner to type `yes`, creates a draft GitHub release from the exact source commit, publishes it as latest and immutable, then runs `gh release verify` and `gh release verify-asset` (attestations, with 6 retries for a race). So a release was: a tag, a GitHub immutable release, one bundle asset with a manifest. Not a package registry entry. 93 tags exist.
+
+**Observed: how the v1 kit installed and updated.** `.openspec-kit/bin/osgk-updater.mjs` (869 lines at `v1-final`; `osgk upgrade`) read the bundle's release manifest (`osgk-release-manifest/v1`: `managedFiles` with path, sha256, executable bit; `agentsBlock` with sha256; `compatibilityContract`), and wrote an install record `.openspec-kit/install-state.json` (`osgk-install-state/v3`: tag, bundle and manifest hashes, managed file list with hashes, AGENTS block hash). An upgrade:
+1. checked the installed state against the files on disk (`checkInstalled`, lines 190-208): any managed file missing, changed (sha256, line endings ignored on Windows) or with a changed executable bit, or a changed managed block, is `managed-drift` and the updater stops. It does not merge or overwrite a locally edited managed file.
+2. prepared an isolated branch and worktree, applied the plan (`planTransformation`: install the manifest's files, remove files the new release dropped), replaced only the managed block of `AGENTS.md` (`prefix + block + suffix`), ran an integration step, validated the target's accepted specs under the incoming OpenSpec version when that version changed, wrote the new install state;
+3. integrated directly on the default branch after one disclosed approval, or stopped at `--prepare`.
+So the v1 rule for edited files was refusal, not merge; the project's own text sits outside the managed paths and the block and is never touched. Project-owned places: `AGENTS.md` outside the markers, `.osgk/` (`model-roles.yaml`, `integration-check.yaml`), everything under `openspec/`, `roadmaps/`, `improvements/`, `docs/` and the project's own `.agents/skills/` (dagster-etl has 7). The 153 managed files of a v1 install: `.agents/skills` 10 (`osgk-*`), `.openspec-kit/{bin 18, config 28, docs 27, lib 40, pi 3, standards 18, templates 4}`, `README.md`, `distribution.txt`, `.pi/extensions/osgk.ts`, `osgk`, `osgk.cmd`. The `docs/documentation-map.md` sits outside the managed set: v1's documentation standard (`standards/documentation-map.md`) says "a project may maintain `docs/documentation-map.md`", so the map was a project-owned optional file that names where a project's documents go. dagster-etl has one and `AGENTS.md` links it.
+
+**Observed: how the v2 kit installed (unreleased).** `legacy/bin/install.mjs` (69 lines): refuse a v1 install (`.openspec-kit/distribution.txt` or any `.agents/skills/osgk-*`), refuse a non-root folder, refuse when the project's kit folder is the kit itself; then `rm -rf` the project's `.openspec-kit/`, copy every path of `legacy/install-manifest.txt` (44 lines; `bin/lib/` and so on, not the front end or `vendor/`), write the `osgk` wrapper, `.pi/extensions/osgk-session.js` and the static block (`agents-block.mjs write` replaces text between markers, or adds the block at the top; text outside is never changed; it refuses two blocks or a missing marker), and add `/ideas/` and `/follow-ups/` to `.gitignore`. It commits nothing. `legacy/README.md`: "There is no separate upgrade command"; running the installer again replaces the folder. There is no install record, so drift cannot be seen. An in-flight kit change, `change/kit-upgrade-and-release-bundle` (worktree in `~/Dev/openspec-governance-kit/.osgk-worktrees/`), is the unfinished port of the v1 updater (its idea, `ideas/release-and-upgrade/idea.md`, items 1-3, requirements R1-R19 in that idea's `research.md`); I did not read that change's files.
+
+**Observed: the doc map and other overlays.** The "documentation map" is two things: (a) the kit repository's own `docs/documentation-map.md`, which places the kit's documents (not shipped); (b) the optional project-owned file above. The v2 kit's `docs/placement-model.md` and this repository's `govkit/docs/placement.md` are about where a sentence of kit text lives, not a project file. govkit's documentation standard (`govkit/standards/documentation.md`) is given by command when a plan's Documentation section is not "none". Neither a doc map nor any installer step for one exists in govkit. The only overlay mechanism built in govkit is `govkit.yaml` `actions.<action>.rules` (one-line rules) and `actions.<action>.read` (paths to read); the v1 kit's overlay was `.osgk/` plus project text in `AGENTS.md`; the v2 kit's planned overlay for a project is `.osgk/pack.yaml` (see question 3).
+
+**Inferred options for the install and update command** (what it copies, generates or leaves alone):
+- *Copy and replace the kit folder, with an install record (the v1 updater's model).* Copy the kit-owned folders; generate the `AGENTS.md` block and the launcher; leave `govkit.yaml`, `capabilities/`, the `records` branch and project text alone. Record tag, file hashes and block hash; refuse on drift; replace the managed block only. Cost: needs a bundle manifest and a record file; drift means the owner or an agent must undo local edits first. Already proven for 5 projects.
+- *Run the kit from one shared place, not copied into each project.* `bin/govkit` already runs from a cache folder keyed by tree id; hosted projects would hold only the launcher, `govkit.yaml` and the block, and pin a kit version. Cost: no copy to drift, no hashes needed, one upgrade = change the pin; but the project cannot read or edit kit files by itself, offline use needs the cache, and a pin to a git commit or tag needs a source (a tag or a folder) the launcher can reach. Fits "standards are read from the kit's own folder".
+- *Template updaters (copier, cruft).* copier (docs, `copier.readthedocs.io/en/stable/updating/`): `.copier-answers.yml`, regenerates the old and the new template output, merges them with the project's edits, conflicts inline or as `.rej` files; requires a clean tree and a tagged template. cruft (`cruft.github.io/cruft/`): `.cruft.json` holds the template commit and a `skip` list; `cruft update` shows the diff and applies it; its page does not say how conflicts are resolved. Cost: merge conflicts in kit files the project edited are the project's to resolve; a kit file edited by a project is exactly what the kit does not want.
+- *Vendoring by `git subtree`.* The kit folder is committed into the project; `git subtree pull --squash` merges a newer version like any merge and keeps local edits (git docs, `git-subtree.adoc`); no metadata file, history is the record. Cost: conflicts as for copier; the project's history carries kit commits or squashes; no way to refuse on edit.
+- *OpenSpec's own model (`openspec init`/`update`).* The README says `openspec update` refreshes the agent instruction files that were generated into the project; it says nothing on edited files. That is the v1 "generate and overwrite managed files" model without a drift check; I did not find its detail.
+
+### Question 2: projects under `~/Dev` that hold the old kit
+
+**Observed.** Nine directories under `~/Dev` carry an OSGK trace; five hold the v1 kit, one holds the v2 kit as the kit's own source, two are v2 test checkouts, and this repository is govkit. All are clean (`git status` empty). The five v1 projects are all at tag `v2.5.8` with the same bundle hash `8d92e767…` and 153 managed files each; I recomputed every managed file's sha256 against `install-state.json`: **0 drifted in each**. So no project has local changes to kit files.
+
+| Project | Kit | Specs | Archived changes | In-flight changes | Roadmaps (active/archived) | Improvements | Project skills | Own AGENTS.md lines outside block | Other |
+|---|---|---|---|---|---|---|---|---|---|
+| `adr-delivery` | v1 v2.5.8 | 9 | 16 | 2 (below) | 1 / 0 | 0 | 0 (10 `osgk-*`, 10 `openspec-*`) | 41 | `.osgk/model-roles.yaml`; 12 old `change/*` branches (10 merged); no workflow |
+| `adr-production` | v1 v2.5.8 | 5 | 9 | 0 (one branch is the upgrade merge only) | 1 / 0 | 0 | 0 | 7 | 6 old change branches |
+| `paseo-remote-exec` | v1 v2.5.8 | 2 | 15 | 0 | 1 / 1 | 5 | 0 | 6 | 4 old change branches |
+| `test-offload` | v1 v2.5.8 | 1 | 1 | 1 | 0 / 0 | 0 | 0 | 0 | the block is the whole file; this is the smallest |
+| `dagster-etl` | v1 v2.5.8 (+ `install-public-plan.json`) | 72 | 260 | 1 change, plus project and trial branches | 8 / 3 (10 entries in `roadmaps/`, one is `reviews`) | 51 | 7 own (+ 10 + 10) | 169 | `.pi/mcp.json`, `settings.json`; `.github/workflows/tests.yml`; `.osgk/integration-check.yaml`; 30+ branches |
+| `osgk-decision-tests` | v2 kit (manifest, no install record) | 2 | 12 | 0 | 1 / 1 | 5 | 0 (10 `openspec-*`) | static-block file | v2 test checkout |
+| `alpha-notes` | v2 kit (`.openspec-kit2/`, `osgk`) | 1 | 1 | 0 | 0 / 0 | 0 | 0 | static-block file | v2 test checkout; one idea on the `ideas` branch; `.osgk/model-roles.yaml` |
+| `openspec-governance-kit` | v2 kit source | 7 | 240 | 3 change worktrees (`decision-point-tests`, `kit-upgrade-and-release-bundle`, `placement-guide`) | 2 | 103 | 1 | n/a | 9 ideas, 115 follow-ups on branches and folders; GitHub `tests.yml` |
+| `osgk-minimal` | govkit | none (no `openspec/`) | none | the plans folder, 5 plans | none | none | none | n/a | the `records` branch |
+
+Memory folders (`memory`, `.memory`): none in any project. Ledgers: the v1 kit kept them inside each change folder (`evidence.md`, `plan-review.md`) and in the roadmap's `review.md`; I counted none separately. Only `dagster-etl` carries a project GitHub workflow.
+
+**In-flight changes (observed from branch tips and `tasks.md`; "open" = a `change/*` branch ahead of the default branch with a change folder):**
+- `adr-delivery` `change/fix-sharepoint-401-reauth`: 12 commits ahead, last 2026-11-28; tasks 20 done, 2 open; the stage is execution (task 6.4, a release rebuild waiting for the owner's approval on `work-laptop`); plan review had 5 rounds.
+- `adr-delivery` `change/phase3-retry-bounced`: 4 ahead, last 2026-11-27; tasks 9 done, 0 open; the last commit is "Change Review round 1", so it is at delivery review (a completion is not recorded).
+- `dagster-etl` `change/pbir-report-source-adoption`: 47 ahead, last 2026-12-06 (today); tasks 54 done, 3 open; in execution (task 11.7, a budget overrun measured); it runs in a Paseo worktree.
+- `test-offload` `change/home-laptop-admin-setup`: 10 ahead, last 2026-11-29; tasks 13 done, 10 open; in execution, stopped on an escalation (VPN route).
+- `dagster-etl` project branches that are not v1-kit changes: `project/naming-valuation-dashboard` (100 ahead, last 2026-11-27, a catalogue project with owner approvals), `project/arbor-dax-extraction` (4 ahead), `trial/improve-etl-change-projects` (17 ahead), `scratch/catalogue-kept-current-8-4` (4 ahead), `change/report-only-ci` (1 ahead, already archived on its branch). These are ETL-process work, not kit changes.
+- `adr-production` `change/glossary-file-name-matching` is 1 commit ahead: it is the v2.5.8 upgrade merge only; not open.
+All other `change/*` branches (about 40) are merged or archived leftovers.
+
+**Alike and different.**
+- `adr-delivery`, `adr-production`, `paseo-remote-exec`, `test-offload`: the same shape: pure v1 install, no project skills, a small own `AGENTS.md`, specs and archived changes under `openspec/`, at most one roadmap, no project workflow. Differences are size (1 to 16 specs) and in-flight work (two of them have it).
+- `dagster-etl`: the same install, but 10 times larger and with its own process on top (question 3).
+- The two v2 test checkouts and the kit repository are not to be upgraded in the same way: they hold no hosted work; they were built to test the v2 kit and can be re-created or dropped.
+- Not found: `paseo-remote-exec-v1`, `paseo-remote-exec-v1b` and `remote-exec-baseline` that the kit's idea of 2026-11-30 lists as hosted projects; they are not under `~/Dev` now.
+
+**Inferred.** One migration process fits the four small v1 projects; it has two variable steps (an in-flight change must be finished or parked first; roadmaps, improvements and archived changes are kept as history). dagster-etl needs the same process plus adaptation. Suggested order: test-offload (smallest; the kit repository's own idea picks one simple project to prove), then paseo-remote-exec and adr-production (no in-flight work), then adr-delivery (after its two changes finish), then dagster-etl. This is a recommendation, not a finding.
+
+**What each kind would become (inferred; the owner decides):** `openspec/specs/<cap>/spec.md` to `capabilities/<name>.md` requirements (the kit's `migrate-records.mjs` and `tests/govkit/migrate.test.mjs` show a record-layout migration exists for govkit's own records, not for OpenSpec specs); archived changes, improvements and roadmaps kept as history in place (counts: 301 archived, 51+10 improvements, 13 roadmaps across the five); open changes finished under the old kit first; roadmap items and improvement proposals not yet done become wanted items or follow-ups; project text in `AGENTS.md` kept.
+
+### Question 3: what dagster-etl builds on the old kit, and the domain pack idea
+
+**Observed: the ETL change process.** It is a separate toolkit that uses the old kit for session handling and nothing else. Parts:
+- `uv run etl-change` (Python, `src/dagster_etl/change/`, about 30 modules including `launch.py`, `card.py`, `batch.py`, `job.py`, `git.py`, `plan.py`, `ledger.py`) with 14 commands (`start`, `prepare`, `verify`, `graph`, `next`, `status`, `log`, `launch`, `sessions`, `report`, `capture`, `reads`, `compare`, `prune`), described in the 596-line skill `.agents/skills/change-etl/SKILL.md`, which also has `references/` (`method.md`, `review.md`, `process-template.md`, `dax/`, `m.md`, `polars.md`).
+- Files per project: `migration/projects/<P>/{plan.md, process.md, lessons.md, project.yaml, batches/<B>/report.md}`; per job: `migration/jobs/<J>/` (`brief.md`, `card.md`, frozen inputs under `data/change/frozen/`); `migration/table-improvements.md` (the improvement list), `migration/AGENTS.md`.
+- Roles: a planner session talks to the owner, writes the plan and batch checklist, and starts workers (cheap models) per batch; the worker follows a generated `card.md`, runs `verify`, logs fixes, commits its own paths and returns a note. The project routes edits by kind in a table in `AGENTS.md` ("ETL table changes: every change to an ETL table or column runs as an `etl-change` job… running the job is OPERATE").
+- Specs: `openspec/specs/etl-change-controller/spec.md` (requirements such as one exact comparator and a declared scope).
+- Related project skills (one line each): `catalogue-capture` (capture business meaning of a column as a catalogue entry); `catalogue-document-intake` (turn owner business documents into triaged quote notes, with scripts); `change-table` (a stub: only a `scripts/__pycache__`, no `SKILL.md`; leftover); `query-published-data` (read-only questions over published data with `etl-query`); `query-tabular-models` (DAX over the Arbor models); `use-dagster-etl` (choose the route to get, refresh or publish data).
+- Project rules `.agents/rules/` (9 files: governance, code, testing, documentation, architecture, infrastructure, windows-hosts, runtime-retention, strategy), linked from `AGENTS.md`.
+
+**Observed: how it depends on the old kit.**
+- Code: `src/dagster_etl/change/launch.py:40`, `card.py:29` and the skill call `.openspec-kit/bin/session-handoff.mjs` (`start --work --work-id`, `mark-planner`, `profile --entry osgk-change-execute`, `return --work-id`); `git.py:158` calls `.openspec-kit/bin/paseo-workspace.mjs`; `tests/change/test_launch.py` asserts the exact `session-handoff.mjs return …` text. These are v1 helpers; the v2 kit replaced them with `osgk session` (found in `ideas/release-and-upgrade/ledger.md` line 1: "the overlay is mostly a session-launcher migration"); govkit has `hand` and `launch.mjs` instead and no such helper.
+- Names and files: `OSGK_LOCK_WAIT_FILE` and `OSGK_HOST_TEST_LOCK` (`src/dagster_etl/release/`, tests), `.osgk/integration-check.yaml` (a test: `tests/release_evidence/test_change_lane_budget.py`), `tests/test_selection.yaml` (lists `.openspec-kit/**`, `osgk`, `osgk.cmd`, `.osgk/**` as paths that select tests), `tests/install/test_source_line_endings.py` and `test_package_effective_identity.py` (read `.openspec-kit/install-state.json`, `osgk`, `osgk.cmd`, `.pi/extensions/osgk.ts`), `.agents/rules/testing.md` (refers to `.openspec-kit/standards/testing-and-evidence.md`), `docs/development-workflow.md` and `docs/spec-document-map.md` (links into `.openspec-kit/docs/getting-started.md` and the spec `change-lifecycle-governance`). `AGENTS.md` itself uses the v1 block (`BEGIN OPENSPEC GOVERNANCE KIT`, line 170 to the end) and refers to `osgk-roadmap-develop`.
+- Skills: ten `osgk-*` and ten `openspec-*` skills are managed (v1) and not project-owned; `.agents/rules/documentation.md` says so.
+- Roadmaps: 10 folders in `roadmaps/` (for example `etl-change-process`, `data-governance-migration-and-reporting`, `streamline-release-process`, `managed-runtime`) run through `osgk-roadmap-develop`; `docs/work-map.md` and `.agents/rules/strategy.md` ("interim rule for owner priorities, … roadmap upkeep") depend on it. The kit repository's idea treats the fate of these roadmaps and this strategy rule as an owner decision (ledger line 1).
+- Other frameworks: `.pi/mcp.json` and `.pi/settings.json` (Pi model default), `.pi/extensions/osgk.ts` (managed), no `.claude/` or `.codex/` in the project; the `~/Dev/dagster-etl` tree holds `.tmp/vpn-session-analysis-*` (session logs, not a framework).
+
+**Inferred: can dagster-etl take the same upgrade process?** The install and update parts yes: the managed file set has no drift. Four things must be adapted first: (1) the launch and return helpers (`launch.py`, `card.py`, `git.py`, their tests and the skill's planner procedure) call v1 helpers that govkit does not have; govkit's `hand` covers a worker handed one unit and its return, but not a long-lived `--work-id` planner with `mark-planner` and batches of jobs; (2) `AGENTS.md`'s v1 block must be replaced (the project's 169 own lines stay); (3) the 10 roadmaps and the strategy rule need an owner decision (wanted items, history, or both); (4) tests that read `install-state.json`, `osgk`, `osgk.cmd` and `.pi/extensions/osgk.ts` need updating. One change is in flight there (`pbir-report-source-adoption`, active today), so the upgrade cannot start before it ends.
+
+**Inferred: can the ETL change process be expressed in govkit's cards, records and routes?** Partly. It is a repeatable governed process with a planner, workers, per-job proof (`verify` pass or fail), batches, a plan with an approval line, an owner merge and a return note; these map onto govkit's plan, tasks, worker, evidence and acceptance. What it has that govkit's fixed five actions do not: job and batch as units below a task; machine proofs frozen before the work; project-specific actions (`prepare`, `verify`, `report`) with their own refusals; project record layouts (`migration/projects/<P>/…`); a project-specific routing table of edit kinds. For govkit to express it the kit would have to offer (this is inference, not a design): a project-declared card or action set with its own routes and records; a way for a project to name its own record templates and where they live; worker hand-off for a planner session that stays alive across many workers; a project check that can vary per task. govkit has `govkit.yaml` `actions.<action>.rules` and `read` only, which add text to the five cards and cannot add an action.
+
+**Observed: the domain pack idea.** It is written down, and only in the kit repository and its audit; not in `dagster-etl`, `dagster-etl-roadmaps`, `dagster-etl-runs` or this repository's `records` branch (I searched all follow-up and item files on `records` for "pack", "domain" and "dagster": nothing). Places:
+- `~/Dev/openspec-governance-kit/.openspec-kit/docs/domain-packs.md` (also `legacy/docs/domain-packs.md` here; recorded 2026-10-27, "not accepted design"): a core plus packs; a pack "adds and binds, never edits"; what transfers (action schema, pathway, ledgers, most rules) and what does not (the verification rules, worker profiles, the artifact set); an "authority by surface" extension (stakeholders with authority over parts); OpenSpec custom schema as a first choice for a pack; three levels (core and software pack; the pack as a hosted project; a report project that installs both); pack pins a core version; build the pack contract before the first pack; two repositories or two folders; open questions on standards as specs, surface scope, repository shape.
+- `ideas/domain-packs/idea.md` (intent approved 2026-11-30, "left for now"): four done items (core factored into generic and software; a pack contract as one kit change including authority by surface; a checker that a pack redeclares no core id; one pilot pack for dagster-etl's data processing and reporting, "its next governed work runs on v2 through it"); owner words quoted: dagster-etl is "applying that to an ETL domain, data reporting and data manipulation"; "A pack may also adapt the framework's parts for its domain: its own cards, tooling, and session and routing rules."
+- `ideas/release-and-upgrade/idea.md` and its `research.md` entry 4 (pack-shape) and the follow-up `follow-ups/2026-11-30-interim-dagster-overlay-to-generalize.md`: the interim dagster-etl overlay is a `.osgk/pack.yaml` manifest with a bindings table of every kit name it uses, parts only in project-owned places, five rules (outside `.openspec-kit/`, names only through the table, no copied kit text, only stable surfaces, pinned kit version); no kit seam needed; plus a names check inside the upgrade change; the skills-and-routing part is the one a pack contract would most likely re-form.
+- `improvements/archive/2026-11-30-domain-packs/improvement.md` in the kit repository: the archived packet.
+- This repository: `govkit/audit/underway.md` and `govkit/audit/machinery.md` mention the idea and the old "overlay" only in passing (the placement guide overlay, and the old templates "overlay for OpenSpec's artifacts"); govkit has not taken the domain pack idea up. The word "overlay" has three senses in these papers: v1/v2's `.osgk` project files; the dagster-etl compatibility overlay; the placement-guide "overlay" for kit-writing. They must not be conflated.
+
+## Repository surfaces
+
+- `govkit/` (all folders) · the kit proper: cards, records, rules, standards, preamble, config, bin · exists
+- `govkit/bin/lib/config.mjs`, `govkit.yaml` · project settings; only publication, check, review and per-action rules/read · exists
+- `govkit/bin/lib/paths.mjs` · names the records branch, `change/` prefix, `.govkit/` folders · exists
+- `bin/govkit` · launcher for this repository only, runs main from a cache folder · exists but not used outside this repository
+- `AGENTS.md` (block between `BEGIN/END GOVKIT STATIC RULES`) · generated by `render.mjs --static`; nothing installs it elsewhere · exists
+- `capabilities/*.md` (8) and the `records` branch (100 files) · the project's meaning and records · exists
+- `.govkit/` · local state, excluded in `.git/info/exclude` only · exists
+- `tests/govkit/` (22 files) · the kit's tests; `govkit.yaml` check lists 21 · exists
+- `govkit/bin/migrate-records.mjs`, `tests/govkit/migrate.test.mjs` · migrates govkit's own records from an older layout; not a migration of OpenSpec projects · exists
+- `govkit/PLAN.md` step 9, "Raised by the toy run" · cutover and migration not started; the install step must settle where standards live · exists
+- `records:follow-ups/govkit-can-be-installed-in-and-updated-i-20261205.md` · the follow-up that asks for install and update; status offered · exists
+- `legacy/bin/install.mjs`, `agents-block.mjs`, `install-manifest.txt`, `README.md` · v2 kit installer, block writer, 44-line payload list; replace-whole, no record · exists
+- `scripts/release.mjs`, `scripts/osgk-release-bundle.mjs`, `osgk-release`, `tests/osgk-release-bundle.test.mjs` · v1/v2 release tooling, still in this repository, point at `Domestic0641/openspec-governance-kit` · exists but not used by govkit
+- `~/Dev/openspec-governance-kit` (tags `v1.0.0`…`v2.5.8`, 93; `v1-final`) · the old kit's repository; `.github/workflows/tests.yml` is report-only, there is no release workflow · exists
+- `~/Dev/openspec-governance-kit`, `v1-final:.openspec-kit/bin/osgk-updater.mjs`, `docs/install-or-upgrade.md`, `distribution.txt`, `standards/documentation-map.md` · v1 updater, procedure, managed set, doc map · exists
+- `~/Dev/openspec-governance-kit/docs/documentation-map.md` · placement of the kit repository's own documents · exists, not shipped
+- `~/Dev/openspec-governance-kit/.openspec-kit/docs/domain-packs.md`, `ideas/domain-packs/idea.md`, `ideas/release-and-upgrade/{idea.md,ledger.md,research.md}`, `follow-ups/2026-11-30-interim-dagster-overlay-to-generalize.md`, `improvements/archive/2026-11-30-domain-packs/` · the domain pack and overlay papers · exists
+- `~/Dev/openspec-governance-kit` branch `change/kit-upgrade-and-release-bundle` (worktree) · in-flight port of the v1 updater for the v2 kit · exists, not read
+- `~/Dev/{adr-delivery,adr-production,paseo-remote-exec,test-offload,dagster-etl}` · v1 installs at v2.5.8, install-state, clean, no drift · exists
+- `~/Dev/{osgk-decision-tests,alpha-notes}` · v2 test checkouts · exists
+- `~/Dev/dagster-etl/src/dagster_etl/change/`, `.agents/skills/change-etl/`, `migration/`, `openspec/specs/etl-change-controller/` · the ETL change process · exists
+- `~/Dev/dagster-etl/.agents/rules/`, `docs/documentation-map.md`, `docs/work-map.md`, `roadmaps/`, `improvements/`, `.osgk/integration-check.yaml`, `.pi/`, `.github/workflows/tests.yml`, `tests/` (the files named above) · other points that refer to the old kit · exists
+- `~/Dev/dagster-etl/.agents/skills/change-table/` · only `scripts/__pycache__`, no `SKILL.md` · exists but not used
+- `~/Dev/{dagster-etl-roadmaps,dagster-etl-runs,ADR-worktrees,adr-*-worktrees}` · empty folders · missing content
+- `~/Dev/paseo-remote-exec-v1`, `-v1b`, `remote-exec-baseline` · listed in an old idea as hosted projects · missing
+
+## External sources
+
+- copier, "Updating a project", https://copier.readthedocs.io/en/stable/updating/ (read 2026-12-06, current stable docs): `.copier-answers.yml`; regenerates old and new template output, merges with project edits; conflict `inline` or `rej`; needs a clean tree and a tagged template.
+- cruft, https://cruft.github.io/cruft/ (read 2026-12-06): `.cruft.json` with template commit and a `skip` list; `cruft update` shows a diff and applies it; `cruft check` and `cruft diff`; conflict handling not on the page.
+- git-subtree, https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc (read 2026-12-06): `git subtree pull --squash` merges like a normal merge; no metadata file.
+- OpenSpec README, https://raw.githubusercontent.com/Fission-AI/OpenSpec/main/README.md (read 2026-12-06): `openspec update` refreshes the generated agent instructions; nothing on edited files.
+- Options for the install and update command are listed under question 1; the v1 updater's record-and-refuse model is the one tried here.
+
+## What this changes
+
+- The command's job is settled in shape by the v1 evidence: copy the kit-owned folders, generate the `AGENTS.md` block and the launcher, record what was installed with hashes, refuse on drift, and leave `govkit.yaml`, `capabilities/`, the `records` branch and project text alone. Whether to copy or to run the kit from a shared pinned place (the launcher already does so for this repository) is the real choice; the cost of each is in question 1.
+- A release was a tag, a GitHub immutable release and one manifest-checked bundle; the release script and bundler exist here and need only be repointed.
+- The doc map is a project-owned optional file; nothing in govkit needs it, so the install need not write one. The only overlay govkit has is `govkit.yaml` `actions`; the v2 `.osgk/pack.yaml` shape was never built.
+- Migration: one process for four small projects, a larger one for dagster-etl; two in-flight changes in `adr-delivery`, one in `test-offload`, one in `dagster-etl` must finish or be parked first; there is nothing to carry from memory folders; nothing in any project has local kit edits.
+- The domain pack idea concerns whether the kit can host a project's own governed process; govkit currently cannot add an action, only extra rules and reads. If the owner wants dagster-etl's ETL change inside govkit, that is a kit capability to decide before dagster-etl moves, or dagster-etl keeps its toolkit beside govkit and only its launch helpers are replaced.
+- A defect found while reading: `.govkit/` is ignored only in the local exclude file; a project install must add it to a tracked ignore file (the v2 installer did that for `/ideas/` and `/follow-ups/`).
+
+## Not checked
+
+- The in-flight kit change `change/kit-upgrade-and-release-bundle` and its files; I did not read it, so its state and design are unknown.
+- The bodies of `osgk-updater.mjs` beyond the drift check, the plan and the apply steps; the refusal list and the leftover and worktree handling are not described here.
+- `~/.paseo/worktrees/*` content of the in-flight changes beyond branch tips (task counts are from `tasks.md` at the branch tip).
+- Specs, roadmaps and improvements were counted, not read; counts of "active" roadmaps come from folder names, not statuses.
+- Whether `openspec update` preserves edits (its page says nothing); copier's and cruft's behavior is from their docs, not tried.
+- dagster-etl's Python code beyond the lines named; the unread parts of the 596-line skill; `docs/` beyond greps; whether `etl-change` could call govkit's `hand` (no trial).
+- Tests were not run (none were asked for).
+
+## Supersedes
+
+none

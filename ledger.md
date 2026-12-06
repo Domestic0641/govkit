@@ -503,3 +503,170 @@ Plan and build third-round-stopped-by-command now; it depends on nothing. The pl
 - the-execute-card-and-the-testing-standar-20261205, tasks-that-write-cards-rules-the-constit-20261205, once-work-starts-on-a-change-the-plannin-20261205, govkit-docs-hand-over-md-still-says-the-20261204, a-later-item-on-model-selection-and-cont-20261204: left (execution, not this request).
 - show-the-wanted-items-as-one-dependency-20261205: left (planning, not this request).
 - one-call-that-answers-several-sections-o-20261205, govkit-plan-md-decisions-list-line-175-s-20261205, fold-the-constitution-into-the-capabilit-20261205, command-ergonomics-met-in-the-second-tri-20261205, a-change-to-the-constitution-that-the-re-20261205, two-things-the-old-kit-showed-the-owner-20261204, the-readme-docs-github-workflow-and-agen-20261204, the-project-has-overall-objectives-that-20261204, the-meaning-stage-steps-print-only-after-20261204, small-unclear-points-met-in-planning-s-m-20261204, small-unclear-points-met-in-planning-s-i-20261204, small-robustness-defects-found-by-readin-20261204, one-change-made-two-paseo-workspaces-of-20261204, hand-over-and-cost-recording-work-only-u-20261204, execution-is-slow-because-the-tests-a-ta-20261204, completion-lists-what-is-left-behind-20261204, a-long-wait-for-the-owner-s-acceptance-e-20261204, a-handed-worker-commits-nothing-and-a-ro-20261204: left (other work, not this request).
+
+---
+
+entry: 7
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: Yes
+base: 1d5d5fef0
+summary: Two new capabilities, distribution and project-processes, and three wanted items: release, install and update; the move from the old kit; a project's own governed process.
+concerns: release-install-update (distribution); move-from-old-kit (distribution); project-defined-processes (project-processes); purpose distribution; purpose project-processes
+checked: 2026-12-06T02:42:39.665Z
+recorded: 2026-12-06T02:45:29.719Z
+
+## Approved
+- purpose distribution
+- purpose project-processes
+- item release-install-update
+- item move-from-old-kit
+- item project-defined-processes
+
+## Shown to the owner
+### New capability: distribution
+
+How govkit gets into a project and is kept current there: cutting a release, installing it, updating it, and the one-time move of a project from the old kit.
+
+### New capability: project-processes
+
+How a project adds its own repeatable, governed process on top of the kit, such as a data change that follows fixed steps.
+
+### Item 1 of 3: The kit can be released, installed in a project and updated
+
+- Capability: distribution (new)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: gives the capability its first three parts: a release, an install and an update.
+- Objective: Cost and Owner's time: one command brings a project onto the kit or up to date, with no hand work.
+
+**Why**
+
+govkit runs only in the repository that builds it. No other project can use it, and nothing would carry its improvements to a project that did.
+
+**What changes**
+
+- A release of the kit is a version tag, cut with one command after the kit's own check has passed.
+- One command installs a release into a project: the kit's files, a command to run it, and the kit's rules in the project's agent instructions.
+- One command updates a project to a later release.
+- The kit's files and the project's files are kept apart: an install or an update never changes the project's own settings, requirements, records or instructions.
+- A kit file edited inside a project stops the update, which says which file.
+
+**You will see**
+
+- A test project with no kit: after one command it runs `govkit status`, and a small change can be taken through it.
+- After a new release, one command in that project brings it to the new version, and the project's own files are unchanged.
+- Edit a kit file in the project and run the update: it refuses and names the file.
+
+**Not included**
+
+- Moving a project from the old kit (the item move-from-old-kit).
+- A project's own processes on top of the kit (the item project-defined-processes).
+- A signed bundle or a release page: a release is a tag.
+- A documentation map: a project that wants one keeps its own.
+- Rewriting the README and the old documents of this repository beyond what explains install and update.
+
+### Item 2 of 3: A project on the old kit is moved to govkit
+
+- Capability: distribution (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- distribution: adds the one-time move from the old kit.
+- Objective: Outcome and Owner's time: every project runs on one kit, and nothing the owner decided in the old one is lost.
+
+**Why**
+
+Five projects run on the old kit. Their specs, roadmaps and improvement proposals are in its layout, which govkit does not read.
+
+**What changes**
+
+- One guided process moves a project from the old kit to govkit, proven first on the smallest project.
+- The project's specs become capabilities with requirements; where they are better grouped differently, the regrouping is proposed and the owner approves it.
+- Specs that look out of date are pointed out for the owner to keep, correct or drop.
+- Finished work stays as history; unfinished roadmap items and open proposals are offered as wanted items or follow-ups.
+- The project's own instructions are kept.
+
+**You will see**
+
+- test-offload moved first: `govkit status` lists its capabilities, and its history is still there.
+- For each project, one ask listing the proposed capabilities, the specs flagged as out of date, and what is offered as wanted.
+
+**Not included**
+
+- Adapting dagster-etl's own ETL process: that is dagster-etl's own work once it is on govkit.
+- Converting archived changes, finished roadmaps or closed proposals: they are kept as they are.
+- Finishing changes that are in flight under the old kit: they finish there first.
+
+### Item 3 of 3: A project can define its own governed process on the kit
+
+- Capability: project-processes (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- project-processes: is the capability's first item.
+- Objective: Outcome: a project's own repeatable work runs with the same control as a change to the project.
+
+**Why**
+
+A project such as dagster-etl has repeatable work of its own, like a data change with fixed steps. Today it needs a separate toolkit, because a project can add rules to the kit's cards but not a process of its own.
+
+**What changes**
+
+- A project can declare a process of its own: its steps, what each must record, and where it stops for the owner.
+- The kit runs that process with the same guarantees as its own actions.
+- A project's process adds to the kit and never changes the kit's own parts.
+- An update of the kit says whether a project's process still fits.
+
+**You will see**
+
+- A sample project that declares one small process, started and finished through the kit's commands, with its records complete.
+
+**Not included**
+
+- Moving dagster-etl's ETL change onto it: that is dagster-etl's own work.
+- The design: how a process is declared is decided when this item is planned.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The kit can be released, installed in a project and updated (release-install-update); item 2, A project on the old kit is moved to govkit (move-from-old-kit); item 3, A project can define its own governed process on the kit (project-defined-processes).
+- New capabilities recorded: distribution, project-processes.
+
+Recommended next step: Work on release-install-update next: the other two depend on it, and nothing depends on anything else. Then move-from-old-kit, starting with test-offload. The owner said dagster-etl matters most; it moves last because it is the largest and has a change in flight.
+## How it was worked out
+The owner asked for a reusable command to push a release and install or upgrade it in a hosted project, confirmed boundaries between kit and project files (asking whether the doc map is still needed), a one-time upgrade of the projects on the old kit, and in the end for hosted projects to build their own governed processes, with dagster-etl the most important and the hardest.
+Proposed and settled, in the owner's words: "1A" the kit is copied into each project with a record, and an update refuses on a locally edited kit file; "2A" a release is a version tag, not a signed bundle; "3yes" the split between kit files and project files, with no doc map from the kit; on moving old material, "there may need to be a consolidation /reorganization in some cases. Also in dagster some may be out of date", so the move proposes regrouping and points out stale specs for the owner; "5A" dagster-etl moves like the others with its ETL toolkit beside the kit, and its own processes come later.
+Ruled out: one shared copy of the kit on the machine; the old kit's release bundle; building project-defined processes before dagster-etl moves.
+
+## Research relied on
+- 11 (report on questions 1 to 3): the old kit's record-and-refuse update never drifted in five projects, which shaped item 1; all five projects are at one version with no local kit edits and four changes in flight, which shaped item 2; the doc map was a project-owned optional file; dagster-etl's ETL toolkit calls the old kit in two places only, and govkit cannot add an action, which made a project's own process a separate item.
+
+## Capabilities and overlaps
+- distribution (new): how the kit gets into a project and stays current. No existing capability covers it: the eight are about what the kit does once it runs. It is a concern that holds across stages, and answers one question. It leaves out what the kit does once installed.
+- project-processes (new): how a project adds its own governed process. It is not distribution (a different question, and it changes for different reasons) and not one of the five stages. It leaves out the kit's own actions.
+- The move from the old kit sits in distribution: it is the one-time way a project gets the kit.
+- Overlaps: the open follow-up on the README and old documents is kept apart (item 1 writes only what explains install and update). The follow-up on hand-over working only under Paseo or pi is kept apart: it is about hosts, not installing. No open plan.
+
+## Why these items
+- release-install-update: nothing else can happen without it; the owner can accept it alone on a test project.
+- move-from-old-kit: a different outcome (existing projects carried over), accepted project by project; it needs item 1 and cannot be part of it, since item 1 is useful for a new project without it.
+- project-defined-processes: a different capability and the largest open design; it must not hold back the move.
+Adapting dagster-etl's own process is not an item here: it is that project's work.
+
+## What comes next
+Work on release-install-update next: the other two depend on it, and nothing depends on anything else. Then move-from-old-kit, starting with test-offload. The owner said dagster-etl matters most; it moves last because it is the largest and has a change in flight.
+
+## Follow-ups read
+- govkit-can-be-installed-in-and-updated-i-20261205 (offered): taken up by release-install-update.
+- the-readme-docs-github-workflow-and-agen-20261204: left; only the install and update text is written by item 1.
+- hand-over-and-cost-recording-work-only-u-20261204: left; about hosts.
+- the others open: not applicable to these two capabilities.
+
