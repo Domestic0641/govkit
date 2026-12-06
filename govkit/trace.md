@@ -28,9 +28,10 @@ has a row. No agent loads it; it is for checking the kit.
 
 | Requirement | Served by |
 |---|---|
-| A release is a version tag cut by one command | `govkit release` in `bin/lib/release.mjs`; the list of what a release holds in `install-manifest.txt` |
+| A release is a version tag cut by one command | `govkit release` in `bin/lib/release.mjs` (it refuses a commit that already holds a release: `already-released`); the list of what a release holds in `install-manifest.txt`; `docs/install-and-update.md` |
 | One command installs the kit in a project | `govkit install` and `install` in `bin/lib/install.mjs`; `docs/install-and-update.md` |
-| One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `versionOf` in `bin/lib/install.mjs`); `docs/install-and-update.md` |
+| One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `bringAlong`, `versionOf` in `bin/lib/install.mjs`: the commit on the default branch, the launcher hash, the merge into open changes); `runningFolders` in `bin/lib/launch.mjs`; `codeTree` in `bin/lib/git-store.mjs`, used by `bin/lib/deliver.mjs` and `bin/lib/inputs.mjs`; `docs/install-and-update.md` |
+| One command updates every project on this host | `govkit update --all` and `sweep` in `bin/lib/sweep.mjs`; `paseoProjectFolders` in `bin/lib/launch.mjs`; `tests/govkit/sweep.test.mjs`; `docs/install-and-update.md` |
 | The kit's files and the project's files are kept apart | `install-manifest.txt`; the record `govkit/install.json` and the rules block (`locateBlock`, `withBlock`) in `bin/lib/install.mjs` |
 
 ## execution
@@ -62,6 +63,7 @@ has a row. No agent loads it; it is for checking the kit.
 | The owner is told what can be done next | `cards/planning.md`, `order`; "Depends on" in `records/items.md`; "What comes next" in `records/governance-ledger.md, approval` |
 | A requirement lives in one capability | `cards/planning.md`, `scope` and `shape-requirements`; `rules/capabilities.md`; the "Capability" sections of `records/items.md` |
 | Every opportunity to improve is offered as a follow-up | `rules/always.md` 3; `rules/follow-ups.md`; `records/follow-ups.md`; "What could be improved" in `records/plan-ledger.md` (evidence, plan-review, delivery-review); "Follow-ups taken up" in `records/items.md` |
+| A project files follow-ups for the kit in the kit | `govkit follow-up add --kit` and `--project` (`addInKit` in `bin/lib/follow-up.mjs`); the `project` line of `records/follow-ups.md`; "Offered follow-ups to put to the owner" in `bin/lib/inputs.mjs` and `approve-intent` in `cards/planning.md`; `rules/follow-ups.md` |
 | The wanted items are one set, planned as a whole | `cards/planning.md`, `read-context`; `govkit items` and `govkit item show`; `records/items.md` |
 | A new capability needs a reason | `cards/planning.md`, `scope`; `rules/capabilities.md`; `records/capability.md`, Purpose; "Capabilities and overlaps" in `records/governance-ledger.md, approval` |
 | A plan is only a draft until the owner approves it | `govkit record new <name> plan` (drafts in `.govkit/drafts/`) and `govkit open` in `bin/lib/action.mjs`; `cards/planning.md`, `develop-meaning` and `approve-meaning` |

@@ -255,3 +255,259 @@ The findings 2.1 to 2.8 and notes of the plan review at challenge in plans/proje
 ## Findings
 
 - [note] Tasks 5.2 and 6.3 read Paseo without saying from where; they should take its CLI from `GOVKIT_PASEO_CLI`, as task 3.3 does, so the tests' stub reaches them · evidence: plan tasks 3.3, 5.2, 6.3; govkit/bin/lib/launch.mjs:38
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: release refuses a commit that already holds a govkit-v tag (already-released)
+task: 1
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/release.mjs`: before the check runs, a commit already holding a `govkit-v*` tag is refused with `already-released`, naming the tag; no tag is made. `tests/govkit/release.test.mjs`: the existing multi-release cases make an empty commit between releases; one new case cuts a second release on the same commit. `govkit/bin/govkit.mjs`: the release help notes the refusal. `releaseBranch` moved to `install.mjs` (release imports it).
+
+## Proof observed
+`node --test tests/govkit/release.test.mjs`: 7 pass, 0 fail. passed
+
+## Differs from the task
+The shared `releaseBranch` helper now lives in install.mjs (task 2 needs it there); otherwise no.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: an update commits on the default branch, replaces the launcher and ignores leftover branches
+task: 2
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/install.mjs`: `applyUpdate` refuses unless in the main checkout, on the default branch, with nothing uncommitted outside `.govkit/` and with unedited kit files, launcher and rules block; it commits `govkit: update the kit from X to Y` on the default branch, replaces `bin/govkit`, pushes by publication policy (default branch under balanced or always), and ends with a `Report:` line. The install record gains a `launcher` hash; an old record without it is accepted when the launcher matches a launcher a release wrote; `versionOf` names a differing launcher. "Already current" is no longer a refusal. Only open changes (commits, a govkit plan, plan not ended) count. Also `inputs.mjs`/`config.mjs`/`launch.mjs` helpers (`runningFolders`, `paseoFor`, `paseoProjectFolders`, `~` expansion). Tests in `tests/govkit/install.test.mjs` replace the old open-change refusal and "commits nothing" assertions with: commit on main, refusals changing nothing, launcher cases, merged/plan-less/ended branches ignored, main off the default branch or dirty refused, push per publication policy, unreadable source.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs`: 16 pass, 0 fail (with the task 3 cases). passed
+
+## Differs from the task
+The install test's scratch Paseo is a stub script chosen through `GOVKIT_PASEO_CLI`. The old test's assertions about an open change and a commit-free update were replaced as the plan review noted.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: an update merges the default branch into open changes and skips the busy ones
+task: 3
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/install.mjs`: `bringAlong` merges the default branch into each open change: in its worktree when it has one, else with `git merge-tree --write-tree` and a commit that moves the branch (no scratch worktree). A change is skipped, with its reason, when the merge conflicts, its worktree has uncommitted changes outside `.govkit/`, or a running Paseo agent's folder (`~` expanded) is inside its worktree; unreadable Paseo skips nothing and is said once. Under `always` each merged change branch is pushed. A project already current still merges and reports. Test: one scratch project with five changes (clean, no worktree, conflict, edited, busy) and a second run that catches the freed ones up, in `tests/govkit/install.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs`: 16 pass, 0 fail. passed
+
+## Differs from the task
+No. The report lists merged changes in alphabetical order of branch name.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: delivered work stays delivered: kit files are left out of changed lines and files
+task: 4
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/git-store.mjs`: new `codeTree(repo, ref)` removes, from a tree, the install record's files, `govkit/install.json`, `bin/govkit` and the rules block of `AGENTS.md`; `codeId` uses it. `govkit/bin/lib/deliver.mjs` (changed lines, changed files, since-diff) and `govkit/bin/lib/inputs.mjs` (changed files) now diff the code trees of both sides. In the kit's own repository (no install record) the code id is as before. New test at the end of `tests/govkit/deliver.test.mjs`: after the default branch with a kit update is merged into a change, its delivered tasks stay delivered, its changed lines leave out the kit's files and its next action is unchanged.
+
+## Proof observed
+`node --test tests/govkit/deliver.test.mjs`: 18 pass, 0 fail. passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: update --all updates every project on this host
+task: 5
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+New `govkit/bin/lib/sweep.mjs` and `update --all [--in <folder>]` in `govkit/bin/govkit.mjs` (help, `--in` as a value option, refused outside the kit's repository with `not-the-kit`, `--in` only with `--all`). It finds projects under the folder (default `~/Dev`, two levels, skipping hidden and dependency folders) and Paseo's project folders, counts each project once in its main checkout, runs each project's own `bin/govkit update`, prints one line per project (report, already current, or refused), says when the kit here holds a later release than the source, and says Paseo's projects were not searched when Paseo cannot be read. New `tests/govkit/sweep.test.mjs` (3 cases, scratch folders removed) added to the check in `govkit.yaml`.
+
+## Proof observed
+`node --test tests/govkit/sweep.test.mjs`: 3 pass, 0 fail. passed
+
+## Differs from the task
+No. Paseo is reached through `GOVKIT_PASEO_CLI`, as the plan review asked.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: a project files follow-ups for the kit in the kit with follow-up add --kit
+task: 6
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/follow-up.mjs`: `add --kit` in a project finds the kit's repository (under `~/Dev`, two levels, or among Paseo's projects; the one whose origin is the install record's source first) and runs that checkout's own follow-up add with the same words and `--project <project name>`; it refuses (`no-kit`), saying where it looked, when none is found. In the kit, a follow-up given a project is written with it and seen in direct work whatever the branch. `govkit/bin/govkit.mjs`: `--kit` and `--project` for `follow-up add`, in the help. `govkit/records/follow-ups.md`: a `project` line in the header. `govkit/rules/follow-ups.md`: says it. Tests added to `tests/govkit/follow-up.test.mjs` (the filed follow-up, the kit side, no kit found); the header list in the existing test gained `project`.
+
+## Proof observed
+`node --test tests/govkit/follow-up.test.mjs`: 24 pass, 0 fail. passed
+
+## Differs from the task
+The header line is `project`, written as `none` for a follow-up that came from no project.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: planning puts offered follow-ups no open plan will ask about to the owner
+task: 7
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/inputs.mjs`: the planning inputs have a heading "Offered follow-ups to put to the owner" listing every offered follow-up seen in direct work or in a plan that is not open (with its project when it has one). `govkit/cards/planning.md`: the `approve-intent` stop puts them to the owner, each kept (open) or dropped with the owner's words. New case in `tests/govkit/action.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/action.test.mjs`: 53 pass, 0 fail. passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: projects-stay-current
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d8371b185
+summary: the guide and the trace say what was built
+task: 8
+outcome: done
+worker: tasks-20261206142339 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/docs/install-and-update.md` (for the owner and an agent keeping projects on the kit): no longer says an update commits nothing or refuses while a change is open; now covers what an update commits, merges and pushes under each publication setting, when it skips a change and how a later run catches it up, the launcher rule, `update --all` and where it looks, `follow-up add --kit`, and the new refusals. `govkit/trace.md`: rows for the two new requirements (updates every project on this host; a project files follow-ups for the kit in the kit) and the changed rows of distribution.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` exited 0. I also ran, once each, the release, deliver, sweep, install, follow-up, action, framework, render, usage, launch, git-store, complete and integrate tests: all pass. passed
+
+## Differs from the task
+The trace rows name the two new requirements by the plan's wording; `capabilities/distribution.md` and `capabilities/planning.md` do not hold them yet, so check-cards does not test the rows against a requirement. The docs claims were checked against the code and the install test, not run by a separate proof.
+
+## What could be improved
+none
+
+## Findings
+- [note] The two new requirements are not yet in `capabilities/`; the trace rows for them point at nothing there until completion adds them · evidence: grep of `capabilities/` for their names

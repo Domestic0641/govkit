@@ -2,6 +2,7 @@
 // command is present, and the plain command line (`pi -p`, detached, output to a file). Every external call runs through
 // spawnSync with an argument array and a 60 second limit; nothing here prints. Node built-ins only.
 import {resolve} from 'node:path';
+import {homedir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {readFileSync, openSync, closeSync, existsSync, statSync} from 'node:fs';
 import {join, delimiter} from 'node:path';
@@ -37,6 +38,32 @@ export function launcherFor(env = process.env) {
   if (env.GOVKIT_LAUNCHER === 'cli') return cliForm;
   const paseo = env.GOVKIT_PASEO_CLI || onPath('paseo', env);
   return paseo ? {kind: 'paseo', cli: paseo} : cliForm;
+}
+
+// Paseo's command for reading what is running: `GOVKIT_PASEO_CLI`, else `paseo` on PATH, whatever GOVKIT_LAUNCHER says; null when there is none.
+export function paseoFor(env = process.env) {
+  const cli = env.GOVKIT_PASEO_CLI || onPath('paseo', env);
+  return cli ? {kind: 'paseo', cli} : null;
+}
+const homeOf = env => env.HOME || homedir();
+const expand = (p, env) => (p === '~' ? homeOf(env) : String(p).startsWith('~/') ? join(homeOf(env), String(p).slice(2)) : String(p));
+// The folders of the agents Paseo shows as running (`ls --global --json`), `~` expanded: {ok: true, folders} or {ok: false, why}.
+export function runningFolders(env = process.env) {
+  const l = paseoFor(env);
+  if (!l) return {ok: false, why: 'there is no paseo command (GOVKIT_PASEO_CLI, or paseo on PATH)'};
+  const r = runJson(l, ['ls', '--global', '--json']);
+  if (!r.ok) return {ok: false, why: r.why};
+  if (!Array.isArray(r.json)) return {ok: false, why: 'paseo ls --global --json gave no list'};
+  return {ok: true, folders: r.json.filter(a => String(a?.status ?? a?.Status ?? '').toLowerCase() === 'running').map(a => a?.cwd ?? a?.Cwd).filter(c => typeof c === 'string' && c).map(c => expand(c, env))};
+}
+// The folders of Paseo's projects (`project ls --json`), `~` expanded: {ok: true, folders} or {ok: false, why}.
+export function paseoProjectFolders(env = process.env) {
+  const l = paseoFor(env);
+  if (!l) return {ok: false, why: 'there is no paseo command (GOVKIT_PASEO_CLI, or paseo on PATH)'};
+  const r = runJson(l, ['project', 'ls', '--json']);
+  if (!r.ok) return {ok: false, why: r.why};
+  if (!Array.isArray(r.json)) return {ok: false, why: 'paseo project ls --json gave no list'};
+  return {ok: true, folders: r.json.map(p => p?.path).filter(c => typeof c === 'string' && c && c !== '/').map(c => expand(c, env))};
 }
 
 // Runs the launcher's command. {ok, out, why}: never throws, so each caller decides whether a failure is fatal.

@@ -4,8 +4,9 @@
 //   applyUpdate({project, release})        the release's code: every check and read first, then the writes
 //   versionOf({project})                   the installed version, its source and the kit files that differ
 // A release is a tag `govkit-v<major>.<minor>.<patch>` of the kit's repository; it holds the paths of govkit/install-manifest.txt.
-// Nothing here commits anything. The project's govkit.yaml, capabilities/, records branch and the text of AGENTS.md outside the
-// kit's two markers are never changed once they exist.
+// An install commits nothing. An update commits what it wrote on the default branch (and pushes it only as the publication policy says), then
+// merges the default branch into each open change, skipping the busy ones. The project's govkit.yaml, capabilities/, records branch and the text
+// of AGENTS.md outside the kit's two markers are never changed once they exist.
 import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, statSync, readdirSync, lstatSync, realpathSync, chmodSync, rmdirSync} from 'node:fs';
 import {join, dirname, resolve, relative} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -13,6 +14,11 @@ import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {git} from './git-store.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
+import {defaultBranch, publish} from './integrate.mjs';
+import {readConfig} from './config.mjs';
+import {endedOn, worktreeOf, primaryTop} from './inputs.mjs';
+import {planFile, draftsDir, CHANGE_PREFIX} from './paths.mjs';
+import {runningFolders} from './launch.mjs';
 
 export const MANIFEST = 'install-manifest.txt', RECORD = 'govkit/install.json', LAUNCHER = 'bin/govkit', SETTINGS = 'govkit.yaml', IGNORE = '/.govkit/';
 export const TAG_RE = /^govkit-v(\d+)\.(\d+)\.(\d+)$/;
@@ -33,6 +39,8 @@ const HEAD = [
   'The files under `govkit/` are the kit\'s: do not edit them. They change only through `bin/govkit update`, which refuses when one was edited.',
 ].join('\n');
 
+// Every launcher a release has written, whole: a launcher with no recorded hash is the kit's when it is one of these.
+export const KNOWN_LAUNCHERS = [LAUNCHER_TEXT];
 export const sha256 = data => createHash('sha256').update(data).digest('hex');
 const firstLine = e => String(e?.stderr || e?.message || e || '').trim().split('\n')[0];
 const tagKey = t => { const m = TAG_RE.exec(t); return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null; };
@@ -66,9 +74,9 @@ export function withBlock(text, block, where = 'AGENTS.md') {
 export const blockOf = text => { const at = locateBlock(text); return at.start === undefined ? null : text.slice(at.start, at.end); };
 
 // ---- a release, unpacked
-const isKitSource = top => existsSync(join(top, 'govkit', MANIFEST)) && !existsSync(join(top, RECORD));
-const topOf = folder => git(folder, ['rev-parse', '--show-toplevel'], {soft: true})?.trim() || null;
-const real = p => { try { return realpathSync(p); } catch { return resolve(p); } };
+export const isKitSource = top => existsSync(join(top, 'govkit', MANIFEST)) && !existsSync(join(top, RECORD));
+export const topOf = folder => git(folder, ['rev-parse', '--show-toplevel'], {soft: true})?.trim() || null;
+export const real = p => { try { return realpathSync(p); } catch { return resolve(p); } };
 
 // The files of a release as {path (from the project's top), buf, mode}, read in full from an unpacked govkit/ folder.
 export function readRelease(dir, tag) {
@@ -116,8 +124,8 @@ export function fetchRelease(source, version, tmp) {
 }
 
 // The record of an install, from the release and the block written.
-const recordOf = ({tag, commit, source, files, block}) => JSON.stringify({version: tag, source, commit, files: Object.fromEntries(files.map(f => [f.path, sha256(f.buf)]).sort(([a], [b]) => (a < b ? -1 : 1))), block: sha256(block)}, null, 2) + '\n';
-const readRecord = project => {
+const recordOf = ({tag, commit, source, files, block}) => JSON.stringify({version: tag, source, commit, launcher: sha256(LAUNCHER_TEXT), files: Object.fromEntries(files.map(f => [f.path, sha256(f.buf)]).sort(([a], [b]) => (a < b ? -1 : 1))), block: sha256(block)}, null, 2) + '\n';
+export const readRecord = project => {
   const f = join(project, RECORD);
   if (!existsSync(f)) return null;
   try {
@@ -126,6 +134,8 @@ const readRecord = project => {
     return r;
   } catch (e) { throw stop('record-unreadable', `${RECORD} cannot be read (${firstLine(e)}). It is written by the install; restore it from git (\`git checkout -- ${RECORD}\`) and run this again.`, 'Nothing was changed.'); }
 };
+// The launcher is the kit's when its text is the recorded one (by hash), or, with no hash recorded, one a release has written.
+const launcherOk = (text, rec) => (rec.launcher ? sha256(text) === rec.launcher : KNOWN_LAUNCHERS.includes(text));
 const writeAll = (project, files) => {
   for (const f of files) {
     const to = join(project, f.path);
@@ -175,8 +185,59 @@ export function install({project, version, cwd}) {
 }
 
 // ---- update
-const openChanges = project => (git(project, ['for-each-ref', '--format=%(refname:short)', 'refs/heads/change/'], {soft: true}) ?? '').split('\n').filter(Boolean);
 const projectTop = folder => { const top = topOf(folder); if (!top) throw stop('not-a-checkout', 'this folder is not inside a git checkout. Run the command in the project.', 'Nothing was changed.'); return top; };
+
+// The default branch's name: what origin's HEAD names when it is set, else `main` or `master` when the repository has one, else the branch the
+// primary checkout is on. (The primary checkout's own branch cannot tell a checkout that is off the default branch.)
+export function releaseBranch(repo) {
+  const head = git(repo, ['symbolic-ref', '--short', '-q', 'refs/remotes/origin/HEAD'], {soft: true})?.trim();
+  if (head) return defaultBranch(repo);
+  for (const n of ['main', 'master']) if (git(repo, ['show-ref', '--verify', '--quiet', `refs/heads/${n}`], {soft: true}) !== null) return {name: n};
+  return defaultBranch(repo);
+}
+const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
+const isAncestor = (repo, a, b) => git(repo, ['merge-base', '--is-ancestor', a, b], {soft: true}) !== null;
+const outside = (lines) => lines.filter(l => l && !/^\?\? "?\.govkit\//.test(l));
+const dirtyOf = folder => outside((git(folder, ['status', '--porcelain'], {soft: true}) ?? '').split('\n'));
+// The open changes: a change branch with commits not on the default branch that holds a govkit plan (committed, or in its worktree) whose plan has not
+// ended. Every other change branch (merged, with no plan, ended) is left alone. [{plan, branch, tip, worktree}]
+function openChanges(top, def) {
+  const out = [], base = sha(top, `refs/heads/${def}`);
+  for (const ref of (git(top, ['for-each-ref', '--format=%(refname)', `refs/heads/${CHANGE_PREFIX}`], {soft: true}) ?? '').split('\n').filter(Boolean)) {
+    const branch = ref.slice('refs/heads/'.length), plan = branch.slice(CHANGE_PREFIX.length), tip = sha(top, ref);
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(plan) || !tip || (base && isAncestor(top, tip, base))) continue;
+    const wt = worktreeOf(top, branch);
+    const holdsPlan = git(top, ['cat-file', '-e', `${tip}:${planFile(plan)}`], {soft: true}) !== null || (wt && (existsSync(join(wt, planFile(plan))) || existsSync(join(wt, draftsDir(plan)))));
+    if (!holdsPlan || endedOn(top, ref, plan)) continue;
+    out.push({plan, branch, tip, worktree: wt});
+  }
+  return out;
+}
+// Merges the default branch into one open change: {merged: true} / {already: true} / {skip: <reason>}. A conflict, uncommitted changes and a running
+// agent leave the branch and worktree as they were.
+function bringAlong(top, def, c, running, message) {
+  const ref = `refs/heads/${c.branch}`, tip = sha(top, ref), defTip = sha(top, `refs/heads/${def}`);
+  if (isAncestor(top, defTip, tip)) return {already: true};
+  if (c.worktree) {
+    const dirty = dirtyOf(c.worktree);
+    if (dirty.length) return {skip: `uncommitted changes in its worktree (${dirty.slice(0, 3).map(l => l.slice(3)).join(', ')}${dirty.length > 3 ? ', …' : ''})`};
+    if (running.ok) {
+      const inside = running.folders.find(f => { const a = real(f), w = real(c.worktree); return a === w || a.startsWith(w + '/'); });
+      if (inside) return {skip: `an agent is running in its worktree (${inside})`};
+    }
+  }
+  const mt = spawnSync('git', ['-C', top, 'merge-tree', '--write-tree', '--no-messages', tip, defTip], {encoding: 'utf8'});
+  if (mt.status !== 0) return {skip: mt.status === 1 ? 'the merge conflicts' : `the merge could not be tried (${firstLine(mt.stderr)})`};
+  if (c.worktree) {
+    const m = spawnSync('git', ['-C', c.worktree, 'merge', '--no-edit', '-m', message, defTip], {encoding: 'utf8', env: {...process.env, GIT_TERMINAL_PROMPT: '0'}});
+    if (m.status !== 0) { git(c.worktree, ['merge', '--abort'], {soft: true}); return {skip: `the merge in its worktree failed (${firstLine(m.stderr || m.stdout)})`}; }
+    return {merged: true};
+  }
+  const tree = mt.stdout.trim().split('\n')[0];
+  const made = git(top, ['commit-tree', tree, '-p', tip, '-p', defTip, '-m', message], {soft: true})?.trim();
+  if (!made || git(top, ['update-ref', ref, made, tip], {soft: true}) === null) return {skip: 'the branch could not be moved'};
+  return {merged: true};
+}
 
 // The installed command: finds the release and unpacks it whole outside the project, then runs that release's own update code on the project.
 export function update({project, version, from}) {
@@ -185,7 +246,6 @@ export function update({project, version, from}) {
   const source = from ?? rec.source, tmp = mkdtempSync(join(tmpdir(), 'govkit-update-'));
   try {
     const rel = fetchRelease(source, version, tmp);
-    if (rel.tag === rec.version) throw stop('already-current', `this project is already at ${rec.version}${version ? '' : ', the latest release of ' + source}. Nothing to update.`, 'Nothing was changed.');
     const r = spawnSync(process.execPath, [join(rel.dir, 'bin', 'govkit.mjs'), 'update', '--apply', rel.dir, '--release', rel.tag, '--commit', rel.commit, '--from', source], {cwd: top, encoding: 'utf8', maxBuffer: 1 << 26});
     if (r.error) throw stop('update-failed', `the release's update code could not run (${r.error.message}).`, 'Nothing was changed.');
     if (r.status !== 0) throw new Refusal(String(r.stderr).trim() || `failed (stop): the release's update code stopped with exit ${r.status}. Nothing was changed.`, r.status);
@@ -194,15 +254,26 @@ export function update({project, version, from}) {
 }
 
 // The release's own code. Every check and read happens before the first write.
-export function applyUpdate({project, dir, tag, commit, source}) {
+export function applyUpdate({project, dir, tag, commit, source, env = process.env}) {
   const top = projectTop(project), rec = readRecord(top), none = 'Nothing was changed.';
   if (!rec) throw stop('not-installed', `govkit is not installed here (no ${RECORD}).`, none);
   if (!TAG_RE.test(rec.version) || !TAG_RE.test(tag)) throw stop('bad-version', `cannot compare ${rec.version} with ${tag}.`, none);
-  if (tag === rec.version) throw stop('already-current', `this project is already at ${tag}. Nothing to update.`, none);
   if (compareTags(tag, rec.version) < 0) throw stop('not-later', `${tag} is earlier than ${rec.version}, which is installed. An update goes to a later release; give a later one with --version.`, none);
+  const current = tag === rec.version;
   const problems = [];
+  if (real(primaryTop(top)) !== real(top)) problems.push(`this is a linked worktree, not the project's main checkout (${primaryTop(top)}). Run the update there.`);
+  const def = releaseBranch(top);
+  if (def.error) problems.push(`the default branch cannot be found (${def.error}).`);
+  else {
+    const now = git(top, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim();
+    if (now !== def.name) problems.push(`the main checkout is on ${now ?? 'no branch (a detached HEAD)'}, and an update is committed on the default branch ${def.name}. Check out ${def.name} there first.`);
+  }
+  const dirty = dirtyOf(top);
+  if (dirty.length) problems.push(`the main checkout has uncommitted changes (${dirty.slice(0, 5).map(l => l.slice(3)).join(', ')}${dirty.length > 5 ? ', …' : ''}). Commit or remove them first: an update is committed.`);
   const bad = Object.entries(rec.files).filter(([p, h]) => { const f = join(top, p); return !existsSync(f) || sha256(readFileSync(f)) !== h; }).map(([p]) => p + (existsSync(join(top, p)) ? ' (edited)' : ' (missing)'));
   if (bad.length) problems.push(`these kit files differ from the installed release ${rec.version}: ${bad.join(', ')}. Restore them (\`git checkout -- <file>\`), or move your change out of the kit's files, then run the update again.`);
+  const launcher = join(top, LAUNCHER);
+  if (existsSync(launcher) && !launcherOk(readFileSync(launcher, 'utf8'), rec)) problems.push(`the launcher ${LAUNCHER} was edited. Restore it (\`git checkout -- ${LAUNCHER}\`), then run the update again; an update replaces it.`);
   const agents = join(top, 'AGENTS.md'), agentsText = existsSync(agents) ? readFileSync(agents, 'utf8') : null;
   if (agentsText === null) problems.push('AGENTS.md is missing, so the kit\'s rules block cannot be checked. Restore it from git.');
   else {
@@ -211,22 +282,53 @@ export function applyUpdate({project, dir, tag, commit, source}) {
     else if (at.none) problems.push('AGENTS.md has no kit rules block. Restore it from git (the block between the kit\'s two markers).');
     else if (sha256(blockOf(agentsText)) !== rec.block) problems.push('the kit\'s rules block in AGENTS.md was edited. Restore it from git, or move your text outside the two markers, then run the update again.');
   }
-  const open = openChanges(top);
-  if (open.length) problems.push(`a change is open (${open.join(', ')}). Finish it or drop it first: an update would change the kit under it.`);
+  let config;
+  try { config = readConfig(top, `refs/heads/${def.name}`); } catch (e) { problems.push(`${firstLine(e)}. Fix it, then run the update again.`); }
   if (problems.length) throw new Refusal(`update-refused (stop): ${problems.join(' ')} ${none}`);
 
-  const files = readRelease(dir, tag), block = blockText(renderRules(dir, tag));
-  const next = new Set(files.map(f => f.path)), dropped = Object.keys(rec.files).filter(p => !next.has(p));
-  const text = withBlock(agentsText, block);
-  const record = recordOf({tag, commit, source, files, block});
-  for (const p of dropped) rmSync(join(top, p), {force: true});
-  for (const p of dropped) for (let d = dirname(join(top, p)); d !== join(top, 'govkit') && d.startsWith(top); d = dirname(d)) { try { rmdirSync(d); } catch { break; } }
-  writeAll(top, files);
-  writeFileSync(agents, text);
-  const written = [...files.map(f => f.path), 'AGENTS.md'];
-  if (!existsSync(join(top, LAUNCHER))) { writeAll(top, [{path: LAUNCHER, buf: Buffer.from(LAUNCHER_TEXT), mode: 0o755}]); written.push(LAUNCHER); }
-  writeFileSync(join(top, RECORD), record); written.push(RECORD);
-  return {output: `Updated ${rec.version} to ${tag}. Written (${written.length}), removed (${dropped.length}):\n${written.map(w => `  ${w}`).join('\n')}${dropped.length ? `\n${dropped.map(w => `  removed ${w}`).join('\n')}` : ''}\n${COMMIT_NOTE}\n`};
+  const out = [], written = [], dropped = [];
+  let committed = false;
+  if (!current) {
+    const files = readRelease(dir, tag), block = blockText(renderRules(dir, tag));
+    const next = new Set(files.map(f => f.path));
+    dropped.push(...Object.keys(rec.files).filter(p => !next.has(p)));
+    const text = withBlock(agentsText, block);
+    const record = recordOf({tag, commit, source, files, block});
+    for (const p of dropped) rmSync(join(top, p), {force: true});
+    for (const p of dropped) for (let d = dirname(join(top, p)); d !== join(top, 'govkit') && d.startsWith(top); d = dirname(d)) { try { rmdirSync(d); } catch { break; } }
+    writeAll(top, files);
+    writeFileSync(agents, text);
+    written.push(...files.map(f => f.path), 'AGENTS.md');
+    writeAll(top, [{path: LAUNCHER, buf: Buffer.from(LAUNCHER_TEXT), mode: 0o755}]); written.push(LAUNCHER);
+    writeFileSync(join(top, RECORD), record); written.push(RECORD);
+    git(top, ['add', '-A', '--', ...written, ...dropped]);
+    git(top, ['commit', '--no-verify', '-q', '-m', `govkit: update the kit from ${rec.version} to ${tag}`]);
+    committed = true;
+    out.push(`Updated ${rec.version} to ${tag} and committed it on ${def.name}. Written (${written.length}), removed (${dropped.length}):\n${written.map(w => `  ${w}`).join('\n')}${dropped.length ? `\n${dropped.map(w => `  removed ${w}`).join('\n')}` : ''}`);
+  } else out.push(`This project is already current at ${tag}; nothing to write.`);
+
+  // Each open change takes the default branch in, unless it is busy.
+  const changes = openChanges(top, def.name), merged = [], skipped = [];
+  let running = {ok: false, folders: []};
+  if (changes.some(c => c.worktree)) {
+    running = runningFolders(env);
+    if (!running.ok) { out.push(`Paseo could not be read (${running.why}), so no change was skipped for a running agent.`); }
+  }
+  const message = `govkit: merge ${def.name} into ${current ? 'this change' : `this change after the update to ${tag}`}`;
+  for (const c of changes) {
+    const r = bringAlong(top, def.name, c, running, message);
+    if (r.merged) merged.push(c.branch); else if (r.skip) skipped.push(`${c.branch} (${r.skip})`);
+  }
+  // Publication: the default branch only when this run committed on it, and each merged change branch under always.
+  const policy = config.publication, pushed = [], failed = [];
+  if (policy !== 'manual') {
+    const branches = [...(committed && (policy === 'balanced' || policy === 'always') ? [def.name] : []), ...(policy === 'always' ? merged : [])];
+    if (branches.length) { const p = publish({repo: top, policy, branches}); pushed.push(...p.pushed); failed.push(...p.failed.map(f => `${f.branch} (${f.why})`)); if (p.skipped) out.push(`Nothing was pushed: ${p.skipped}.`); }
+  }
+  if (merged.length) out.push(`Merged ${def.name} into: ${merged.join(', ')}.`);
+  if (skipped.length) out.push(`Skipped (a later update catches them up): ${skipped.join('; ')}.`);
+  out.push(`Report: ${rec.version} -> ${tag} · merged: ${merged.join(', ') || 'none'} · skipped: ${skipped.join('; ') || 'none'} · pushed: ${pushed.join(', ') || 'none'}${failed.length ? ` · push failed: ${failed.join('; ')}` : ''}`);
+  return {output: out.join('\n') + '\n'};
 }
 
 // ---- version
@@ -242,5 +344,7 @@ export function versionOf({project}) {
   const differ = Object.entries(rec.files).filter(([p, h]) => !existsSync(join(top, p)) || sha256(readFileSync(join(top, p))) !== h).map(([p]) => p);
   const agents = join(top, 'AGENTS.md'), b = existsSync(agents) ? blockOf(readFileSync(agents, 'utf8')) : null;
   if (b === null || sha256(b) !== rec.block) differ.push('AGENTS.md (the kit\'s rules block)');
+  const lf = join(top, LAUNCHER);
+  if (!existsSync(lf) || !launcherOk(readFileSync(lf, 'utf8'), rec)) differ.push(`${LAUNCHER} (the launcher)`);
   return {output: `${rec.version} (commit ${rec.commit.slice(0, 9)}), installed from ${rec.source}\n${differ.length ? `These differ from the release: ${differ.join(', ')}. Restore them from git before an update.` : 'Every kit file and the rules block match the release.'}\n`};
 }

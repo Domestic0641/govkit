@@ -11,9 +11,14 @@ import {locateBlock, withBlock, blockText, BEGIN, END, parseManifest, sha256} fr
 const here = join(import.meta.dirname, '..', '..');
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});
 const GIT_ENV = {...process.env, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.com'};
-const run = (cwd, script, ...args) => spawnSync(process.execPath, [script, ...args], {cwd, encoding: 'utf8', env: GIT_ENV});
 const scratch = [];
 const mk = prefix => { const d = mkdtempSync(join(tmpdir(), prefix)); scratch.push(d); return d; };
+// A stub Paseo: `ls --global --json` prints the agents in its `.json` file (none by default); `project ls --json` prints none.
+const stubDir = mkdtempSync(join(tmpdir(), 'govkit-paseo-')); scratch.push(stubDir);
+const PASEO = join(stubDir, 'paseo');
+writeFileSync(PASEO, '#!/bin/sh\nif [ "$1" = ls ]; then cat "$0.json" 2>/dev/null || echo "[]"; else echo "[]"; fi\n', {mode: 0o755});
+const agents = list => writeFileSync(`${PASEO}.json`, JSON.stringify(list));
+const run = (cwd, script, ...args) => spawnSync(process.execPath, [script, ...args], {cwd, encoding: 'utf8', env: {...GIT_ENV, GOVKIT_PASEO_CLI: PASEO}});
 const repo = prefix => { const d = mk(prefix); git(d, 'init', '-q', '-b', 'main'); git(d, 'config', 'user.name', 'T'); git(d, 'config', 'user.email', 't@example.com'); return d; };
 const files = dir => { const out = []; const walk = (d, rel) => { for (const n of readdirSync(d)) { if (n === '.git') continue; const f = join(d, n), r = rel ? `${rel}/${n}` : n; if (statSync(f).isDirectory()) walk(f, r); else out.push(r); } }; walk(dir, ''); return out.sort(); };
 const snapshot = (dir, names) => Object.fromEntries(names.map(n => [n, existsSync(join(dir, n)) ? readFileSync(join(dir, n), 'utf8') : null]));
@@ -90,6 +95,7 @@ describe('install', () => {
     assert.equal(rec.version, 'govkit-v0.2.0'); assert.equal(rec.source, kit); assert.equal(rec.commit, git(kit, 'rev-parse', 'govkit-v0.2.0^{commit}').trim());
     assert.equal(rec.files['govkit/design.md'], sha256(readFileSync(join(p, 'govkit', 'design.md'))));
     assert.ok(!('govkit/install.json' in rec.files) && rec.block.length === 64);
+    assert.equal(rec.launcher, sha256(readFileSync(join(p, 'bin', 'govkit'))), 'the record holds the launcher\'s hash');
     assert.equal(parseManifest(readFileSync(join(p, 'govkit', 'install-manifest.txt'), 'utf8')).includes('install-manifest.txt'), true);
   });
 
@@ -133,9 +139,26 @@ describe('install', () => {
   });
 });
 
+// A change branch with a govkit plan and one commit on it: in a worktree of its own, or (worktree false) with no worktree left. Returns {branch, wt}.
+function change(p, name, {worktree = true, plan = true, files = {}, message} = {}) {
+  const wt = join(mk('govkit-wt-'), 'tree');
+  git(p, 'worktree', 'add', '-q', '-b', `change/${name}`, wt);
+  if (plan) { mkdirSync(join(wt, 'plans', name), {recursive: true}); writeFileSync(join(wt, 'plans', name, 'plan.md'), `# plan ${name}\n`); }
+  for (const [f, t] of Object.entries(files)) writeFileSync(join(wt, f), t);
+  writeFileSync(join(wt, `${name}.txt`), 'work\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', message ?? `work on ${name}`);
+  if (!worktree) git(p, 'worktree', 'remove', '--force', wt);
+  return {branch: `change/${name}`, wt};
+}
+const tip = (p, ref) => git(p, 'rev-parse', ref).trim();
+const holds = (p, branch, ref = 'main') => { try { git(p, 'merge-base', '--is-ancestor', ref, branch); return true; } catch { return false; } };
+const installed = (version = 'govkit-v0.1.0') => { const p = project(); assert.equal(install(p, '--version', version).status, 0); commitAll(p); return p; };
+const bare = () => { const d = mk('govkit-origin-'); git(d, 'init', '-q', '--bare'); return d; };
+const reportOf = r => r.stdout.trim().split('\n').at(-1);
+
 describe('update and version', () => {
-  test('version names the release, then a kit file once it differs; an update refuses on it, on an open change, and otherwise replaces the kit', () => {
-    const p = project(); assert.equal(install(p, '--version', 'govkit-v0.1.0').status, 0); commitAll(p);
+  test('version names the release, then a kit file once it differs; an update refuses on edits and replaces the kit, committing it on main', () => {
+    const p = installed();
     const before = snapshot(p, OWN.slice(1));
     let v = cli(p, 'version'); assert.equal(v.status, 0, v.stderr);
     assert.match(v.stdout, new RegExp(`^govkit-v0\\.1\\.0 \\(commit ${git(kit, 'rev-parse', 'govkit-v0.1.0^{commit}').trim().slice(0, 9)}\\), installed from ${kit}\\n`));
@@ -151,30 +174,120 @@ describe('update and version', () => {
     rmSync(join(p, 'govkit', 'rules', 'always.md'));
     u = cli(p, 'update'); assert.match(u.stderr, /govkit\/rules\/always\.md \(missing\)/); git(p, 'checkout', '--', 'govkit/rules/always.md');
     // an edited rules block
-    const agents = join(p, 'AGENTS.md'), at = readFileSync(agents, 'utf8');
-    writeFileSync(agents, at.replace('do not edit them', 'do edit them')); u = cli(p, 'update'); assert.match(u.stderr, /rules block in AGENTS\.md was edited/);
-    writeFileSync(agents, at);
-    // an open change
-    git(p, 'branch', 'change/some-work'); u = cli(p, 'update'); assert.notEqual(u.status, 0); assert.match(u.stderr, /a change is open \(change\/some-work\)/);
-    git(p, 'branch', '-q', '-D', 'change/some-work');
+    const agentsFile = join(p, 'AGENTS.md'), at = readFileSync(agentsFile, 'utf8');
+    writeFileSync(agentsFile, at.replace('do not edit them', 'do edit them')); u = cli(p, 'update'); assert.match(u.stderr, /rules block in AGENTS\.md was edited/);
+    writeFileSync(agentsFile, at);
     assert.deepEqual(git(p, 'status', '--porcelain').trim(), '', 'every refusal left the project as it was');
     // the update
-    const tagsBefore = git(p, 'tag', '-l'), refsBefore = git(p, 'for-each-ref', '--format=%(refname)');
+    const tagsBefore = git(p, 'tag', '-l'), commits = Number(git(p, 'rev-list', '--count', 'main'));
     u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
-    assert.match(u.stdout, /Updated govkit-v0\.1\.0 to govkit-v0\.2\.0/);
+    assert.match(u.stdout, /Updated govkit-v0\.1\.0 to govkit-v0\.2\.0 and committed it on main/);
+    assert.equal(reportOf(u), 'Report: govkit-v0.1.0 -> govkit-v0.2.0 · merged: none · skipped: none · pushed: none');
+    assert.equal(Number(git(p, 'rev-list', '--count', 'main')), commits + 1, 'one commit on main');
+    assert.match(git(p, 'log', '-1', '--format=%s'), /govkit-v0\.1\.0.*govkit-v0\.2\.0/); assert.equal(git(p, 'status', '--porcelain').trim(), '', 'everything written is committed');
     assert.ok(!existsSync(join(p, 'govkit', 'bin', 'lib', 'old-helper.mjs')), 'a dropped file is removed'); assert.ok(existsSync(join(p, 'govkit', 'bin', 'lib', 'new-helper.mjs')));
     assert.match(readFileSync(f, 'utf8'), /A line the second release adds\./);
     assert.deepEqual(snapshot(p, OWN.slice(1)), before, 'the project\'s own files are as they were');
-    assert.ok(readFileSync(agents, 'utf8').endsWith(PROJECT_AGENTS));
-    assert.equal(git(p, 'tag', '-l'), tagsBefore); assert.equal(git(p, 'for-each-ref', '--format=%(refname)'), refsBefore, 'no tag or history of the kit entered the project');
+    assert.ok(readFileSync(agentsFile, 'utf8').endsWith(PROJECT_AGENTS));
+    assert.equal(git(p, 'tag', '-l'), tagsBefore, 'no tag of the kit entered the project');
     v = cli(p, 'version'); assert.match(v.stdout, /^govkit-v0\.2\.0 /); assert.match(v.stdout, /match the release/);
-    // already there
-    u = cli(p, 'update'); assert.notEqual(u.status, 0); assert.match(u.stderr, /already at govkit-v0\.2\.0/);
-    u = cli(p, 'update', '--version', 'govkit-v0.1.0'); assert.match(u.stderr, /earlier than govkit-v0\.2\.0|already/);
+    // already there: not a refusal; an earlier release is
+    u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr); assert.match(u.stdout, /already current at govkit-v0\.2\.0/);
+    assert.equal(reportOf(u), 'Report: govkit-v0.2.0 -> govkit-v0.2.0 · merged: none · skipped: none · pushed: none');
+    assert.equal(Number(git(p, 'rev-list', '--count', 'main')), commits + 1, 'a current project gets no commit');
+    u = cli(p, 'update', '--version', 'govkit-v0.1.0'); assert.notEqual(u.status, 0); assert.match(u.stderr, /earlier than govkit-v0\.2\.0/);
+  });
+
+  test('the launcher is replaced, refused when edited, and replaced without a recorded hash when it matches a launcher a release wrote; version names a differing one', () => {
+    const p = installed(), launcher = join(p, 'bin', 'govkit');
+    const rec = () => JSON.parse(readFileSync(join(p, 'govkit', 'install.json'), 'utf8'));
+    assert.equal(rec().launcher, sha256(readFileSync(launcher)), 'the record holds the launcher\'s hash');
+    writeFileSync(launcher, readFileSync(launcher, 'utf8') + '# mine\n'); commitAll(p, 'edit the launcher');
+    assert.match(cli(p, 'version').stdout, /differ from the release: bin\/govkit \(the launcher\)/);
+    const head = tip(p, 'HEAD'), u = cli(p, 'update');
+    assert.notEqual(u.status, 0); assert.match(u.stderr, /launcher bin\/govkit was edited/); assert.equal(tip(p, 'HEAD'), head); assert.match(rec().version, /v0\.1\.0/);
+    git(p, 'checkout', 'HEAD~1', '--', 'bin/govkit'); commitAll(p, 'restore it');
+    // an old record: no launcher hash, and a launcher that is the kit's
+    const r = rec(); delete r.launcher; writeFileSync(join(p, 'govkit', 'install.json'), JSON.stringify(r, null, 2) + '\n'); commitAll(p, 'an old record');
+    assert.doesNotMatch(cli(p, 'version').stdout, /launcher/);
+    let ok = cli(p, 'update'); assert.equal(ok.status, 0, ok.stderr); assert.equal(rec().launcher, sha256(readFileSync(launcher)));
+    // an old record and a launcher that is not the kit's is refused
+    const q = installed(); const rq = JSON.parse(readFileSync(join(q, 'govkit', 'install.json'), 'utf8')); delete rq.launcher;
+    writeFileSync(join(q, 'govkit', 'install.json'), JSON.stringify(rq, null, 2) + '\n'); writeFileSync(join(q, 'bin', 'govkit'), '#!/bin/sh\necho mine\n'); commitAll(q, 'x');
+    ok = cli(q, 'update'); assert.notEqual(ok.status, 0); assert.match(ok.stderr, /launcher bin\/govkit was edited/);
+  });
+
+  test('a merged change branch, one with no govkit plan and one whose plan ended do not block an update; a main checkout off main or dirty is refused with nothing changed', () => {
+    const p = installed();
+    change(p, 'merged'); git(p, 'merge', '-q', '--no-edit', 'change/merged');
+    change(p, 'noplan', {plan: false});
+    const ended = change(p, 'ended', {files: {}, message: 'withdrawn: ended (plan ended)\n\nGovkit-Action: planning\nGovkit-Route: withdrawn\nGovkit-Target: plan ended\nGovkit-To: withdrawn\nGovkit-Session: s1'});
+    void ended;
+    const heads = ['change/merged', 'change/noplan', 'change/ended'].map(b => tip(p, b));
+    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr); assert.match(reportOf(u), /merged: none · skipped: none/);
+    assert.deepEqual(['change/merged', 'change/noplan', 'change/ended'].map(b => tip(p, b)), heads, 'leftover branches are left alone');
+    // off main, then dirty: each refused, nothing changed
+    const q = installed(), head = tip(q, 'HEAD');
+    git(q, 'checkout', '-q', '-b', 'side');
+    let r = cli(q, 'update'); assert.notEqual(r.status, 0); assert.match(r.stderr, /on side.*default branch main/); assert.equal(tip(q, 'HEAD'), head);
+    git(q, 'checkout', '-q', 'main'); writeFileSync(join(q, 'notes.txt'), 'mine\n');
+    r = cli(q, 'update'); assert.notEqual(r.status, 0); assert.match(r.stderr, /uncommitted changes \(notes\.txt\)/); assert.equal(tip(q, 'HEAD'), head);
+    assert.ok(existsSync(join(q, 'govkit', 'bin', 'lib', 'old-helper.mjs')), 'nothing was written');
+    rmSync(join(q, 'notes.txt'));
+    assert.equal(cli(q, 'update').status, 0);
+  });
+
+  test('main is pushed to origin under balanced, not under manual; under always the merged change branches go too', () => {
+    const settle = (publication, withChange) => {
+      const p = installed(), o = bare(); git(p, 'remote', 'add', 'origin', o); writeFileSync(join(p, 'govkit.yaml'), `publication: ${publication}\n`); git(p, 'add', '-A'); git(p, 'commit', '-q', '--allow-empty', '-m', 'policy'); git(p, 'push', '-q', 'origin', 'main');
+      const c = withChange ? change(p, 'work') : null; if (c) git(p, 'push', '-q', 'origin', c.branch);
+      const r = cli(p, 'update'); assert.equal(r.status, 0, r.stderr);
+      return {p, o, r, c};
+    };
+    let x = settle('manual', true);
+    assert.notEqual(tip(x.o, 'refs/heads/main'), tip(x.p, 'main'), 'manual pushes nothing'); assert.match(reportOf(x.r), /pushed: none$/);
+    x = settle('balanced', true);
+    assert.equal(tip(x.o, 'refs/heads/main'), tip(x.p, 'main')); assert.match(reportOf(x.r), /merged: change\/work · skipped: none · pushed: main$/);
+    assert.notEqual(tip(x.o, 'refs/heads/change/work'), tip(x.p, 'change/work'), 'balanced leaves a change branch alone');
+    x = settle('always', true);
+    assert.equal(tip(x.o, 'refs/heads/change/work'), tip(x.p, 'change/work')); assert.match(reportOf(x.r), /pushed: main, change\/work$/);
+  });
+
+  test('an update brings open changes along: a clean one with a worktree, one with no worktree, and names the conflicting, edited and busy ones; a later run catches a freed one up', () => {
+    const p = installed();
+    writeFileSync(join(p, 'shared.txt'), 'base\n'); commitAll(p, 'shared');
+    const a = change(p, 'clean'), b = change(p, 'bare', {worktree: false});
+    const c = change(p, 'clash', {files: {'shared.txt': 'theirs\n'}}), d = change(p, 'edited'), e = change(p, 'busy');
+    writeFileSync(join(p, 'shared.txt'), 'ours\n'); commitAll(p, 'main moves on');
+    writeFileSync(join(d.wt, 'unsaved.txt'), 'draft\n');
+    agents([{id: 'a1', status: 'running', cwd: join(e.wt, 'src')}, {id: 'a2', status: 'idle', cwd: a.wt}]);
+    const tips = [c, d, e].map(x => tip(p, x.branch)), worktrees = git(p, 'worktree', 'list').split('\n').filter(Boolean).length;
+    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+    assert.ok(holds(p, a.branch) && holds(a.wt, 'HEAD'), 'the branch and the worktree hold the update');
+    assert.ok(existsSync(join(a.wt, 'govkit', 'bin', 'lib', 'new-helper.mjs')), 'the worktree holds the new kit file');
+    assert.ok(holds(p, b.branch), 'a change with no worktree is merged'); assert.equal(git(p, 'worktree', 'list').split('\n').filter(Boolean).length, worktrees, 'no scratch worktree is left');
+    assert.ok(readFileSync(join(p, 'shared.txt'), 'utf8') === 'ours\n');
+    assert.deepEqual([c, d, e].map(x => tip(p, x.branch)), tips, 'a skipped change is left as it was'); assert.ok(![c, d, e].some(x => holds(p, x.branch)));
+    assert.equal(readFileSync(join(d.wt, 'unsaved.txt'), 'utf8'), 'draft\n');
+    assert.match(u.stdout, /change\/clash \(the merge conflicts\)/); assert.match(u.stdout, /change\/edited \(uncommitted changes in its worktree \(unsaved\.txt\)\)/); assert.match(u.stdout, /change\/busy \(an agent is running in its worktree/);
+    assert.equal(reportOf(u).includes('merged: change/bare, change/clean'), true);
+    // the edit is committed, the agent is gone: a second run on the current project catches both up; the conflict stays
+    git(d.wt, 'add', '-A'); git(d.wt, 'commit', '-q', '-m', 'save'); agents([]);
+    const u2 = cli(p, 'update'); assert.equal(u2.status, 0, u2.stderr); assert.match(u2.stdout, /already current at govkit-v0\.2\.0/);
+    assert.ok(holds(p, d.branch) && holds(p, e.branch), 'both were merged once they were free'); assert.ok(!holds(p, c.branch));
+    assert.match(reportOf(u2), /merged: change\/busy, change\/edited · skipped: change\/clash \(the merge conflicts\)/);
+    agents([]);
+  });
+
+  test('Paseo that cannot be read skips nothing and is said once', () => {
+    const p = installed(), a = change(p, 'one'), b = change(p, 'two');
+    const r = spawnSync(process.execPath, [join(p, 'govkit', 'bin', 'govkit.mjs'), 'update'], {cwd: p, encoding: 'utf8', env: {...GIT_ENV, GOVKIT_PASEO_CLI: join(stubDir, 'no-such-paseo')}});
+    assert.equal(r.status, 0, r.stderr); assert.equal(r.stdout.split('Paseo could not be read').length - 1, 1);
+    assert.ok(holds(p, a.branch) && holds(p, b.branch));
   });
 
   test('an update from an unreadable source changes nothing and says how to name another', () => {
-    const p = project(); assert.equal(install(p, '--version', 'govkit-v0.1.0').status, 0); commitAll(p);
+    const p = installed();
     const u = cli(p, 'update', '--from', join(tmpdir(), 'govkit-no-such-repository'));
     assert.notEqual(u.status, 0); assert.match(u.stderr, /could not be read.*--from <repository>/);
     assert.equal(git(p, 'status', '--porcelain').trim(), '');

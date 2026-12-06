@@ -10,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
-import {git, readAt, codeId} from './git-store.mjs';
+import {git, readAt, codeId, codeTree} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, PATH} from './plan.mjs';
 import {parseLedger} from './records.mjs';
@@ -102,7 +102,7 @@ export function worktreeTree(repo) {
 }
 // How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder.
 export function changedLines(repo, name, base, head = 'HEAD') {
-  const stat = git(repo, ['diff', '--numstat', '--no-renames', base, head, '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
+  const stat = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, base), codeTree(repo, head), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
   return {add: stat.reduce((n, x) => n + (Number(x[0]) || 0), 0), del: stat.reduce((n, x) => n + (Number(x[1]) || 0), 0), files: stat.length};
 }
 
@@ -134,7 +134,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   }
   if (oldP) from ??= oldP;
   // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
-  const changed = git(repo, ['diff', '--name-only', '--no-renames', base, head]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
+  const changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
   const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
   const full = new Set(named), bare = new Set(named.filter(p => !p.includes('/')));
   const unplanned = changed.filter(f => !full.has(f) && !bare.has(basename(f)));
@@ -215,7 +215,7 @@ export function needsFresh(repo, {name, es, dc, base}) {
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {
-  const rows = git(repo, ['diff', '--numstat', '--no-renames', since, 'HEAD', '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
+  const rows = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, since), codeTree(repo, 'HEAD'), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
   return rows.map(([a, d, f]) => `- ${f}: +${a} -${d}`);
 }
 // The one line the start of a delivery review gives: who reviews, and what to do.

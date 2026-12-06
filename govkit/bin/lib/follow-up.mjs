@@ -11,6 +11,13 @@ import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {branchOf} from './target.mjs';
 import {today, sessionOf, capabilityNames} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
+import {RECORD, isKitSource, topOf, real, readRecord as readInstallRecord} from './install.mjs';
+import {paseoProjectFolders} from './launch.mjs';
+import {candidatesUnder} from './sweep.mjs';
+import {spawnSync} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {join, basename} from 'node:path';
+import {homedir} from 'node:os';
 
 export const TARGET_NEW = 'new capability';
 const STATUSES = ['offered', 'open', 'taken', 'dropped', 'done'];
@@ -39,7 +46,7 @@ export function followUpsOf(repo) {
     let e;
     e = footEntry(readRecord(repo, path) ?? '');
     if (!e) continue;
-    out.push({id, status: hv(e, 'status'), for: hv(e, 'for'), seenIn: hv(e, 'seen-in'), date: hv(e, 'date'), summary: hv(e, 'summary'), note: hv(e, 'note')});
+    out.push({id, status: hv(e, 'status'), for: hv(e, 'for'), seenIn: hv(e, 'seen-in'), project: hv(e, 'project') || 'none', date: hv(e, 'date'), summary: hv(e, 'summary'), note: hv(e, 'note')});
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
@@ -76,24 +83,55 @@ export function seenInOf(repo, value) {
   return seenIn;
 }
 // `follow-up add` with flags is the short form, for a follow-up of one line or two; a longer one goes through a draft: govkit record new <plan|-> follow-up.
+// ---- a follow-up for the kit, filed from a project
+// The kit's repositories this host holds: folders under ~/Dev (two levels) and Paseo's projects, in the main checkout. {found: [folders], looked: [text]}.
+function kitCheckouts(env) {
+  const dev = join(env.HOME || homedir(), 'Dev'), looked = [`${dev} (two levels)`], found = new Map();
+  const consider = f => {
+    const top = topOf(f); if (!top || real(top) !== real(f)) return;
+    const list = git(top, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '', main = /^worktree (.+)$/m.exec(list)?.[1] ?? top;
+    if (isKitSource(main)) found.set(real(main), main);
+  };
+  if (existsSync(dev)) for (const f of candidatesUnder(dev)) consider(f);
+  const paseo = paseoProjectFolders(env);
+  if (paseo.ok) { looked.push("Paseo's projects"); for (const f of paseo.folders) if (existsSync(f)) consider(f); } else looked.push(`Paseo's projects (not readable: ${paseo.why})`);
+  return {found: [...found.values()], looked};
+}
+// The kit's checkout whose origin is the install record's source, else the only one, else the first.
+const kitFor = (found, source) => found.find(f => { const o = git(f, ['remote', 'get-url', 'origin'], {soft: true})?.trim(); return o && source && (o === source || real(o) === real(source)); }) ?? found[0];
+function addInKit(ctx, opts) {
+  const top = topOf(ctx.repo) ?? ctx.repo, env = ctx.env ?? process.env;
+  if (isKitSource(top)) throw refuse('bad-option', 'retry-safe', '--kit is for a project that has the kit installed; this is the kit itself, so file it here without --kit.', NOTHING_WRITTEN);
+  let source = ''; try { source = readInstallRecord(top)?.source ?? ''; } catch { /* no record: the kit is found by place alone */ }
+  const {found, looked} = kitCheckouts(env);
+  if (!found.length) throw refuse('no-kit', 'retry-safe', `the kit's repository was not found; looked in ${looked.join(' and ')}. Put it under ~/Dev, or add its folder to Paseo's projects, or file the follow-up there with: bin/govkit follow-up add --project ${basename(top)} …`, NOTHING_WRITTEN);
+  const kit = kitFor(found, source), launcher = join(kit, 'bin', 'govkit');
+  const flag = (k, v) => v === undefined || v === '' ? [] : [`--${k}`, String(v)];
+  const args = ['follow-up', 'add', '--for', String(opts.for ?? ''), '--summary', String(opts.summary ?? ''), '--why', String(opts.why ?? ''), '--seen', String(opts.seen ?? ''), ...flag('approach', opts.approach), ...flag('not-checked', opts.notChecked), ...flag('owner', opts.owner), '--project', basename(top)];
+  const r = existsSync(launcher) ? spawnSync(launcher, args, {cwd: kit, encoding: 'utf8', env}) : spawnSync(process.execPath, [join(kit, 'govkit', 'bin', 'govkit.mjs'), ...args], {cwd: kit, encoding: 'utf8', env});
+  if (r.error || r.status !== 0) throw refuse('kit-refused', 'retry-safe', `the kit at ${kit} refused it: ${String(r.stderr || r.stdout || r.error?.message).trim().split('\n')[0]}`, NOTHING_WRITTEN);
+  return {output: `Filed in the kit at ${kit}:\n${r.stdout}`};
+}
 export function add(ctx, opts = {}) {
+  if (opts.kit) return addInKit(ctx, opts);
   const {repo} = ctx, target = checkTarget(repo, opts.for), summary = text(opts.summary);
   if (summary === '' || /\n/.test(summary)) throw refuse('bad-summary', 'retry-safe', '--summary is required, and it is one line.', NOTHING_WRITTEN);
   const why = text(opts.why), seen = text(opts.seen);
   if (why === '') throw refuse('missing', 'retry-safe', '--why is required: how this bears on the target.', NOTHING_WRITTEN);
   if (seen === '') throw refuse('missing', 'retry-safe', '--seen is required: what happened, with the commit, file or entry that shows it.', NOTHING_WRITTEN);
-  const r = commitFollowUp(ctx, {target, summary, seenIn: seenInOf(repo, opts.seenIn), owner: collapse(opts.owner), bodies: {why, seen, approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'}});
+  const project = collapse(opts.project) || 'none';
+  const r = commitFollowUp(ctx, {target, summary, project, seenIn: project === 'none' ? seenInOf(repo, opts.seenIn) : 'direct work', owner: collapse(opts.owner), bodies: {why, seen, approach: text(opts.approach) || 'none', notChecked: text(opts.notChecked) || 'none'}});
   return {...r, output: r.output + 'This is the short form, for a follow-up of a line or two; for more text: govkit record new <plan|-> follow-up.\n'};
 }
 // The checked follow-up written to the records branch in its own commit: `bodies` {why, seen, approach, notChecked} (and quote), the owner's words (status open) or none (offered).
-export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies}) {
+export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies, project = 'none'}) {
   const {repo, kitRoot, env} = ctx, status = owner ? 'open' : 'offered';
   const slug = summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
   if (slug === '') throw refuse('bad-summary', 'retry-safe', 'the follow-up needs a letter or a digit in its first line, to name it by.', NOTHING_WRITTEN);
   const stem = `${slug}-${today().replace(/-/g, '')}`, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   bodies = {quote: owner ? `"${owner}"` : 'none yet', ...bodies};
   const header = {action: 'follow-up', route: 'none', date: today(), session: sessionOf(env),
-    authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, status, note: ''};
+    authority: owner || 'none needed', base, summary, for: target, 'seen-in': seenIn, project, status, note: ''};
   const problems = validateEntry(kitRoot, footEntry(entryText(kitRoot, header, bodies)));
   if (problems.length) throw refuse('draft-invalid', 'retry-safe', `${problems[0]}.`, NOTHING_WRITTEN);
   for (let attempt = 1; attempt <= 3; attempt++) {

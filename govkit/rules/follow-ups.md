@@ -36,6 +36,15 @@ A defect in the kit itself, found during other work, is a follow-up like
 any other, for the kit. Do not fix it inside the work in hand, and do not
 work round it silently: the follow-up says what you did instead.
 
+In a project that has the kit installed, file it in the kit, not in the
+project: `bin/govkit follow-up add --kit …` finds the kit's repository on
+this host (under `~/Dev` or among Paseo's projects), files the follow-up on
+the kit's records branch as `offered`, seen in direct work and naming the
+project, and writes nothing in the project. If it finds no kit it refuses
+and says where it looked. In the kit, `--project <name>` does the same
+directly. The kit's planning puts every offered follow-up that no open plan
+will ask about to the owner at its intent stop.
+
 If it blocks the work, take the route `blocked` and name the follow-up. The
 defect is corrected in a small change of its own, which is merged first; the
 blocked work then goes on with the corrected kit.
