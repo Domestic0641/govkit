@@ -28,5 +28,5 @@ none
 - summary: govkit can be installed in, and updated in, another project.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes
+- status: taken
+- note: taken: release-install-update (the owner said: Yes)
