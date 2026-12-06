@@ -165,7 +165,7 @@ function approvedMeaning(repo, t) {
 }
 // A re-review (the plan's ledger holds a committed review of this kind) is bounded to what changed since the latest one read; when the
 // Meaning changed since then, the Meaning's diff is added, and when over half of it changed it is a first review again.
-function reviewInputs(repo, t, unit, doc, started, say) {
+function reviewInputs(repo, t, unit, doc, started, ctx) {
   const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review reads the commit, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`, NOTHING_WRITTEN);
   // The packet (hand-over.md, "What a worker is given"): the purpose of each capability the items touch, each item's file, each
@@ -201,7 +201,7 @@ function reviewInputs(repo, t, unit, doc, started, say) {
   // The mechanical check made at the start of the delivery review (or now, when the commit moved since): the reviewer does not run the proofs again.
   let dc = null;
   if (unit === 'delivery-review') {
-    dc = checkFor(repo, t, {held: started?.deliverCheck, es: ledger, say});
+    dc = checkFor(repo, t, {held: started?.deliverCheck, es: ledger, ctx});
     if (started && dc !== started.deliverCheck) updateStart(draftDir(repo, t), cur => ({...cur, deliverCheck: dc}));
     inputs.push({heading: 'Mechanical check', body: fence(dc.text.replace(/^# .*\n\n/, ''), 'text').join('\n')});
   }
@@ -272,7 +272,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
-    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx.say);
+    : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx);
   const role = resolveRole(kitRoot, WORKFLOW[unit]);
   if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
   // Nothing has been written so far.

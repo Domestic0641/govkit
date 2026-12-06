@@ -4,6 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {git} from './git-store.mjs';
 import {Refusal, refuse} from './refusal.mjs';
 import {defaultBranch, projectCheck} from './integrate.mjs';
+import {runProjectCheck} from './check-lock.mjs';
 import {MANIFEST, TAG_RE, sortTags, parseManifest} from './install.mjs';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -42,13 +43,11 @@ export function release({repo, kind, say = () => {}}) {
   let c;
   try { c = projectCheck(repo, commit); } catch (e) { throw stop('check-failed', e.message); }
   if (c) {
-    say(`running the project's check before the release: up to ${c.timeout} s`);
-    const [cmd, ...args] = c.command;
-    const r = spawnSync(cmd, args, {cwd: repo, timeout: c.timeout * 1000, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']});
-    if (r.error || r.status !== 0) {
-      const why = r.error?.code === 'ETIMEDOUT' ? `timed out after ${c.timeout} s` : r.error ? r.error.message : r.signal ? `killed by ${r.signal}` : `exit ${r.status}`;
-      const out = tail(`${r.stdout ?? ''}${r.stderr ?? ''}`);
-      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${why}), so no release is cut. Fix it and run the release again.${out ? `\n${out}\n` : ''}`);
+    say(`running the project's check before the release: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
+    const r = runProjectCheck(repo, c, repo, say);
+    if (!r.ok) {
+      const out = tail(r.out);
+      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${r.why}), so no release is cut. Fix it and run the release again.${out ? `\n${out}\n` : ''}`);
     }
   } else say('the project has no check in govkit.yaml; none was run');
 

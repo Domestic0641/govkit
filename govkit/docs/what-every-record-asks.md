@@ -360,7 +360,7 @@ Template: `govkit/records/plan-ledger.md`
 - `from the plan>`
 - `summary: <the first bullet of the Executive summary> (written by the command)`
 - `approved: <meaning | revised meaning> (written by the command)`
-- `re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">`
+- `re-check: <for a revised meaning only: "in context: " and the findings the revision answers (the default); or "fresh reviewer: " and why (over half the meaning replaced, or the revision goes beyond what the findings asked). The owner is shown it and may change it>`
 - `checked: <time of the check> (written by the command)`
 - `recorded: <time the route recorded the entry> (written by the command)`
 **Approved**
@@ -426,7 +426,7 @@ Anything you noticed that could improve the project or the way it works. Offer e
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Notes alone allow the route `passed`. Work that belongs to other work is a follow-up, not a finding. A correction that changed the meaning is a finding that touches the meaning.
 
-### `govkit record new <name> recheck` (made by `govkit start delivery-review` for a re-check)
+### made by `govkit start delivery-review`
 
 - `<header, as the entry above, with `reviewer: same context · <model>`>`
 **What was corrected**
@@ -477,7 +477,7 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 - `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 **Proofs run**
 
-(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is one stopped at the limit (too slow). You run no test: this is the proof of record.
+(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is a hang (stopped at the ceiling). A run that took longer than expected but passed is noted, not a finding. You run no test: this is the proof of record.
 
 **Mechanical check**
 

@@ -46,7 +46,15 @@ A plan is reviewed at one of three levels, check, review or challenge, and each 
 - WHEN the plan's level is challenge
 - THEN a fresh reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
 
-(plan `direct-20261205`)
+#### Scenario: A revised meaning
+- WHEN the approved meaning is revised after a plan review, and the owner approves the revision
+- THEN the planner checks the revision in its own context against the findings that caused it; a fresh reviewer reviews it again only when more than half of the meaning is replaced, when the revision goes beyond what the findings asked for, or when the owner says so
+
+#### Scenario: The ask for a revised meaning
+- WHEN the owner is asked to approve a revised meaning
+- THEN the ask says whether a new fresh review will follow, with the planner's recommendation and its reason, and the owner may change that with a word
+
+(plan `direct-20261206`)
 
 ### Requirement: Review is in proportion (R3)
 The level of review is chosen by weighing what the change risks against what a harder review costs, and the owner can change it with a word.
@@ -76,9 +84,17 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN a delivery review begins
 - THEN a command runs each task's proof once, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
 
-#### Scenario: A proof that fails or runs too long
-- WHEN a proof fails, or runs past the time limit set for a proof and is stopped
+#### Scenario: A proof that fails
+- WHEN a proof fails
 - THEN the check says so against that task, and the review writes a finding
+
+#### Scenario: A proof or a check that runs long
+- WHEN a proof or the project's check runs past its expected time
+- THEN it is left to finish, the record says how long it took against what was expected, and a follow-up is offered; it is stopped only at a ceiling several times longer, which is recorded as a hang and is a finding
+
+#### Scenario: One check at a time
+- WHEN the project's check is to run while another run of it is under way
+- THEN it waits its turn and says so, and the wait counts against no time; a project may share its turn with every project on the machine
 
 #### Scenario: A worker's account of a proof
 - WHEN a worker's evidence says a proof passed

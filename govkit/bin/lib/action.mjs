@@ -46,7 +46,12 @@ export const printOf = (file, text, shown) => sha1(/\.approval\.md$/.test(file) 
 const AFTER_SHOWN = ['What changed', 'Follow-ups read', 'How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'What comes next'];
 const shownOf = raw => new RegExp(`^## Shown to the owner\\n([\\s\\S]*?)(?=\\n## (?:${AFTER_SHOWN.join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 // What the owner is shown of an approval entry: the summary, and a plan's re-check line under it.
-const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check'); return shownOf(raw) + (rc ? `\n\nre-check: ${rc}` : ''); };
+// How a revised Meaning is checked after the owner's yes, said to the owner in plain words with the planner's reason and the word that changes it.
+const recheckSaid = rc => { const m = /^(in context|fresh reviewer)(?:: (\S.*))?$/.exec(rc ?? ''); if (!m) return rc ? `re-check: ${rc}` : '';
+  const why = m[2] ? ` Why: ${m[2]}` : '';
+  return m[1] === 'in context' ? `After your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review.${why} Say "fresh review" to have one.`
+    : `After your yes: a new fresh reviewer reviews the revised plan (recommended).${why} Say "no fresh review" to have the planner check it instead.`; };
+const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check'); return shownOf(raw) + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
 // The text the owner is shown of an intent approval, composed by the command from the drafted items and purposes and the entry's "What comes next".
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 function intentSpec(repo, intent, raw) {
@@ -299,7 +304,7 @@ export function start(ctx, opts) {
   let dc = null, es = [], need = null;
   if (mech) {
     try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-    dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, say: ctx.say});
+    dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, ctx});
     need = needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit});
     inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.
@@ -761,7 +766,7 @@ export function route(ctx, opts) {
     // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
     if (gov && pl && wants) {
       const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
-      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw), parsePlan(planNow())) + (rc ? `\n\nre-check: ${rc}` : '')].join('\n');
+      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
     }
     return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };
@@ -953,7 +958,7 @@ function fillApproval(ctx, raw, {t, d, text}) {
   const {repo, kitRoot} = ctx, revised = hasApproval(repo, t), e = parseLedger(raw).entries[0], rc = hv(e, 're-check');
   raw = setHeader(raw, 'approved', revised ? 'revised meaning' : 'meaning');
   if (!revised) { const l = raw.split('\n'), end = l.indexOf(''); raw = [...l.slice(0, end).filter(x => !x.startsWith('re-check:')), ...l.slice(end)].join('\n'); }
-  else if (!/^(in context: \S.*|fresh reviewer)$/.test(rc)) throw refuse('draft-invalid', 'retry-safe', `${d.file}: a revised meaning needs its "re-check:" line: "in context: <why the revision is a small, bounded, low-risk edit>" or "fresh reviewer".`);
+  else if (!/^(in context: \S.*|fresh reviewer(: \S.*)?)$/.test(rc)) throw refuse('draft-invalid', 'retry-safe', `${d.file}: a revised meaning needs its "re-check:" line: "in context: <which findings the revision answers>" (the default), or "fresh reviewer: <why: over half the meaning is replaced, or the revision goes beyond what the findings asked>". The owner is shown it and may change it with a word.`);
   const plan = parsePlan(text);
   const caps = new Set(plan.items.flatMap(id => NAME.test(id) ? (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name) : []));
   const open = openFor(repo, caps);

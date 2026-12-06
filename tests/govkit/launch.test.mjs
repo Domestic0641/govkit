@@ -36,7 +36,7 @@ function fakePaseo(answers) {
 test('resolveRole maps workflows to roles and their default tier', () => {
   assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium'});
   assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium'});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'low'});   // the planner's model
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium'});   // the planner's model, at medium effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
 });
 

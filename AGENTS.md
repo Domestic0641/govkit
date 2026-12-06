@@ -266,6 +266,7 @@ own for an action.
   `govkit.yaml`: the publication policy and the check that completion runs
   before it merges (the framework, plan, records, render, git-store, launch,
   usage, integrate and check-route tests).
-- `docs/`, `tests/`, `scripts/`, `.agents/skills/`, `.github/`: carried over
-  from the old repository and not yet sorted. Many refer to paths that no
-  longer exist here.
+- `README.md`: a short introduction. `tests/govkit/`: the kit's tests.
+  `.github/workflows/check.yml`: runs the check from `govkit.yaml` on each
+  push to `main`. The old kit's docs, scripts, other tests and skills were removed;
+  `legacy/` keeps the old kit.

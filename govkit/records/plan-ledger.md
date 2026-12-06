@@ -15,7 +15,7 @@ route. For a first approval write nothing else: the command fills the entry
 from the plan>
 summary: <the first bullet of the Executive summary> (written by the command)
 approved: <meaning | revised meaning> (written by the command)
-re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">
+re-check: <for a revised meaning only: "in context: " and the findings the revision answers (the default); or "fresh reviewer: " and why (over half the meaning replaced, or the revision goes beyond what the findings asked). The owner is shown it and may change it>
 checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 
@@ -201,7 +201,7 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Written by the command from `govkit deliver-check`: for each task, the
 > proof's command, its exit code, seconds and last lines. A Proof that is not a
 > command is listed as "observation: not run by the command". A failing proof
-> is a finding; so is one stopped at the limit (too slow). You run no test: this
+> is a finding; so is a hang (stopped at the ceiling). A run that took longer than expected but passed is noted, not a finding. You run no test: this
 > is the proof of record.
 
 ## Mechanical check
