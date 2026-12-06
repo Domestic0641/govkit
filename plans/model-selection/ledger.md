@@ -506,3 +506,163 @@ summary: the owner answered 3 rounds of findings
 - entry 2
 - entry 8
 - entry 9
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 1f8702c05
+summary: Task 1 re-checked on the corrected delivery; no edit needed.
+task: 1
+outcome: done
+worker: tasks-20261206155222 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Checked, not changed: `govkit/bin/lib/models.mjs`, `config.mjs`, `launch.mjs`, `tests/govkit/models.test.mjs`, `launch.test.mjs`, `fixtures.mjs` and `govkit.yaml` are in the repository as planned.
+
+## Proof observed
+Run again on this code: `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` (20 of 20 pass, 0 fail). passed
+
+## Differs from the task
+no. Corrected delivery: the only line to fix (the project check timing out) is settled on main by the owner's decision (ledger entry 10) and touches none of this task's files; nothing was edited.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 1f8702c05
+summary: Task 2 re-checked on the corrected delivery; no edit needed.
+task: 2
+outcome: done
+worker: tasks-20261206155222 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Checked, not changed: `govkit hand --model/--thinking` in `govkit/bin/govkit.mjs` and `hand.mjs`, with the model test in `tests/govkit/hand.test.mjs`.
+
+## Proof observed
+`node --test --test-name-pattern "model" tests/govkit/hand.test.mjs`: 2 tests, 2 pass, 0 fail, 11 s. passed
+
+## Differs from the task
+no. Corrected delivery: the only line to fix (the project check timing out) is settled on main by the owner's decision (ledger entry 10) and touches none of this task's files; nothing was edited.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 1f8702c05
+summary: Task 3 re-checked on the corrected delivery; no edit needed.
+task: 3
+outcome: done
+worker: tasks-20261206155222 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Checked, not changed: `govkit models [<plan>]` and `models set` in `models.mjs` and the verb in `govkit.mjs`, with their tests in `models.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs` was run together with launch.test.mjs (20 of 20 pass, 0 fail); it is the same run as task 1's proof. passed
+
+## Differs from the task
+no. Corrected delivery: the only line to fix (the project check timing out) is settled on main by the owner's decision (ledger entry 10) and touches none of this task's files; nothing was edited.
+
+## What could be improved
+none
+
+## Findings
+- [note] `models set` does not check that the plan exists; a mistyped plan name records a choice nothing reads (already noted in delivery review entry 8) · evidence: `govkit/bin/lib/models.mjs` `modelsSet`
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 1f8702c05
+summary: Task 4 re-checked on the corrected delivery; no edit needed.
+task: 4
+outcome: done
+worker: tasks-20261206155222 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Checked, not changed: the model sections of `govkit/docs/hand-over.md`, `rules/independent-review.md`, `docs/install-and-update.md`, the header of `config/model-roles.yaml` and `AGENTS.md` are present.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` exits 0 (6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems). passed
+
+## Differs from the task
+no. Corrected delivery: the only line to fix (the project check timing out) is settled on main by the owner's decision (ledger entry 10) and touches none of this task's files; nothing was edited.
+
+## What could be improved
+none
+
+## Findings
+- [note] AGENTS.md says ten capabilities while `capabilities/` holds nine files until the merge adds `model-selection.md` (already noted in delivery review entry 8) · evidence: AGENTS.md
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 1f8702c05
+summary: Task 5 re-checked on the corrected delivery; no edit needed.
+task: 5
+outcome: done
+worker: tasks-20261206155222 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Checked, not changed: `action-command.md`, `records/README.md`, `trace.md` and `needs.md` carry the models command, options and choice levels as planned.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` exits 0 (same run as task 4). passed
+
+## Differs from the task
+no. Corrected delivery: the only line to fix (the project check timing out) is settled on main by the owner's decision (ledger entry 10) and touches none of this task's files; nothing was edited.
+
+## What could be improved
+none
+
+## Findings
+none
