@@ -299,3 +299,153 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: model-selection
+action: delivery-review
+route: findings
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 322bfdd27
+summary: All five tasks delivered as planned and every proof passed; the project check timed out at 300 s, so the change has no complete pass of the whole suite yet.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` · exit 0 · 2.4 s
+    # Subtest: models set without words, without a choice, or for an unknown role commits nothing
+    ok 20 - models set without words, without a choice, or for an unknown role commits nothing
+      ---
+      duration_ms: 53.796308
+      type: 'test'
+      ...
+    1..20
+    # tests 20
+    # suites 0
+    # pass 20
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2314.687558
+- task 2 · `node --test --test-name-pattern "model" tests/govkit/hand.test.mjs` · exit 0 · 7.6 s
+    # Subtest: model: --model runs one hand-over on that model, a change's choice reaches its hand-overs, a refused model names its level and writes nothing
+    ok 2 - model: --model runs one hand-over on that model, a change's choice reaches its hand-overs, a refused model names its level and writes nothing
+      ---
+      duration_ms: 3830.789624
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7535.418209
+- task 3 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1 s
+    # Subtest: models set without words, without a choice, or for an unknown role commits nothing
+    ok 5 - models set without words, without a choice, or for an unknown role commits nothing
+      ---
+      duration_ms: 34.210676
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 973.922608
+- task 4 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 5 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+
+## Mechanical check
+- Size: 21 files changed, +495 -49 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 3): no. Detail: `resolveRole`'s result gains `modelLevel` and `thinkingLevel`, which 1.3 asks for ("where each was chosen"); `hand.test.mjs`'s one CLI call that used `process.env` now also sets `XDG_CONFIG_HOME` to `NO_HOST_CONFIG` (part of 1.6's aim)., task 2 (entry 4): no. The new test also covers the unreadable-choice refusal of 2.2 and the plan-review note about the change's choice reaching a real hand-over., task 3 (entry 5): no. Detail: setting a role again replaces that role's entry whole (the task did not say; this keeps the owner's words true to the choice), and the output of `models` was checked by hand against the real kit (`node govkit/bin/govkit.mjs models`)., task 4 (entry 6): no. Detail: the capability file `capabilities/model-selection.md` does not exist in this worktree yet, so the references to "the capability model-selection" and the count of ten capabilities rely on its arriving with the merge, as the plan has it.
+- Open or note findings in the evidence: 5.1 [note] `govkit models` and `models set` run from any checkout, not in the plan's worktree, because the records branch and the default branch's `govkit.yaml` are shared; `models set` does not check that the plan exists · evidence: `govkit/bin/govkit.mjs` (`named` has no `models` entry), `govkit/bin/lib/models.mjs` `modelsSet`, 6.1 [note] AGENTS.md says "ten capabilities" and names `model-selection`, but `capabilities/` holds nine files until the change's merge adds `model-selection.md` · evidence: `ls capabilities` (authority, completion, distribution, execution, owner-approvals, planning, records, research, review)
+- Project check: `node --test tests/govkit/action.test.mjs tests/govkit/check-route.test.mjs tests/govkit/foot.test.mjs tests/govkit/migrate.test.mjs tests/govkit/convenience.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/complete.test.mjs tests/govkit/deliver.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/framework.test.mjs tests/govkit/git-store.test.mjs tests/govkit/hand.test.mjs tests/govkit/install.test.mjs tests/govkit/integrate.test.mjs tests/govkit/launch.test.mjs tests/govkit/models.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/records.test.mjs tests/govkit/release.test.mjs tests/govkit/render.test.mjs tests/govkit/usage.test.mjs` failed (timed out after 300 s) · 300.1 s
+      duration_ms: 52.81182
+      type: 'test'
+      ...
+    # Subtest: commitRecords refuses a stale text that would overwrite another writer, also when the tip moves after the first check
+    ok 164 - commitRecords refuses a stale text that would overwrite another writer, also when the tip moves after the first check
+      ---
+      duration_ms: 163.385969
+      type: 'test'
+      ...
+    # Subtest: commitRecords refuses a new ledger that does not parse
+    ok 165 - commitRecords refuses a new ledger that does not parse
+      ---
+      duration_ms: 59.784981
+      type: 'test'
+      ...
+- Proof lines: task 1 03ae5b7f20ea; task 2 83691e466642; task 3 d9af808d98c5; task 4 55bee28a6553; task 5 55bee28a6553
+- Checked on: code 1acfc7942e7d92b7eda9682719d791deeba1818e · default branch d052768de7b424f787790726e6b1240ea0e23488 · project check timed out
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; project check timed out
+
+## What was read and what the check flagged?
+Read the mechanical check, the plan (tasks 1 to 5, Tests and Documentation sections, the scenario table), evidence entries 3 to 7, the changed-file list and the diff e0483cc36..322bfdd27 file by file. Also read `govkit/bin/lib/models.mjs` whole, and earlier project-check timings in the plans' ledgers on this branch (passed at 194.9 s, 209.7 s and 251.2 s, against a 300 s limit).
+
+The check flagged: "differs from the task" for tasks 1 to 4, each answered "no" with a detail that stays within its task (judged below); two notes from the evidence (`models` runs from any checkout and does not check that the plan exists; AGENTS.md says ten capabilities before `capabilities/model-selection.md` exists); and the project check timed out at 300 s. Every task's proof exited 0.
+
+## Is each task delivered as planned?
+- Task 1 (resolve each role's model from four levels): delivered. `config.mjs` accepts `models` with only `model`/`thinking`, non-empty strings, block form, and names the key when it refuses. The new `models.mjs` `resolveModels` layers host, project (from `govkit.yaml` at `defaultOrHead`), change (`models/<plan>.yaml` on the records branch) and one hand-over over the kit, for the model and the effort separately. `hostFile` follows 1.2 exactly (absolute `XDG_CONFIG_HOME`, else `HOME` from the given env, else none). The host file allows only `default` with `model`/`thinking`. Unknown roles and unreadable text throw, naming the place. `launch.mjs` `resolveRole` takes optional options and returns `modelLevel`/`thinkingLevel`. `fixtures.mjs` `NOLAUNCH` sets `XDG_CONFIG_HOME` to a scratch path that is never created, and `govkit.yaml` adds `models.test.mjs` to the check. The proof passed: 20 tests.
+- Task 2 (a single hand-over takes a model): delivered. `govkit.mjs` accepts `--model`/`--thinking` for `hand` and shows them in the usage. `hand.mjs` resolves the role with the plan's change choice and the hand-over choice, refuses `bad-model-choice` before anything is written, names the level in `no-such-model`, and writes `modelLevel`/`thinkingLevel` into `hand.json` on both paths. Moving the unit-to-workflow map into `models.mjs` as `UNIT_WORKFLOW` keeps the same values. The proof passed: 2 tests, including the new one.
+- Task 3 (show the models and set a change's choice): delivered. `modelsList` prints each role's model, effort, levels and units covered, and says "no hand-over the kit starts runs on it" for `planner` and `live-check`. `modelsSet` makes one commit on the records branch with `Owner: <words>` in the message and the words in the file. It refuses with nothing committed when the words, the choice or a known role is missing, and checks for a stale file through `expect`. Replacing the role's entry whole is undocumented by the task, but it is inside the task and is documented in `hand-over.md`. The verb, usage, example, options, arity and dispatch are all in `govkit.mjs`. The proof passed: 5 tests.
+- Task 4 (say where models are chosen): delivered. All five files changed as their steps say. The proof is `check-cards` exit 0, which shows only that the cards still load; the wording was judged by reading (see the documents section).
+- Task 5 (name the new command where the kit is described): delivered. `action-command.md`, `records/README.md`, `trace.md` and `needs.md` (E6, A11) changed as their steps say. The proof is `check-cards` exit 0.
+
+## Did anything unplanned change?
+No. Every changed file is named by a step or a Read line (the mechanical check says none unnamed). `yaml.mjs` (`inlineMapAt`) and `paths.mjs` (`modelsFile`) are on task 1's Read line and serve 1.1/1.2. The diff stat's `plans/model-selection/ledger.md` is the plan's own record. The `hand.test.mjs` change to the CLI test's env (`XDG_CONFIG_HOME: NO_HOST_CONFIG`) serves 1.6's aim. The `WORKFLOW` to `UNIT_WORKFLOW` move in `hand.mjs` is inside tasks 2 and 3 and does not change behaviour.
+
+## Were the planned tests and documents made?
+Tests: all planned tests were written and their proofs ran.
+- The order of levels and separate model/effort: `models.test.mjs`, "the narrowest level wins…".
+- The host file's location: "the host file: XDG_CONFIG_HOME…".
+- Each unreadable place (host file, `models` setting, change file, unknown role): "…cannot be read is refused…".
+- `models set` and the listing: two tests.
+- One hand-over's `--model`, the change choice reaching a hand-over, and refusals that name the level and write nothing: `hand.test.mjs`, the "model: …" test.
+- The `launch.test.mjs` `resolveRole` change goes only as far as the new interface.
+- The update keeping `govkit.yaml` relies on `install.test.mjs`, as the plan says.
+
+Cleanup: the scratch host folder is removed in `finally`, and `inRepo` removes the repository. `NO_HOST_CONFIG` is never created.
+
+Documents: each makes its planned point to its reader and is true of the code read.
+- `hand-over.md` "Models": the levels table, block form, the host file's shape, both commands, the options, both refusals, and the plain-command-line limit on `no-such-model`. All of these match `models.mjs`/`hand.mjs`.
+- `independent-review.md`: owner choice at four levels above the kit; choice by difficulty is still open.
+- `install-and-update.md`: `models` in `govkit.yaml`, the host's own file, and not the kit's file.
+- `config/model-roles.yaml` header: these are defaults, overridden by the other levels; only this file maps work to roles.
+- `AGENTS.md`: ten capabilities, `model-selection` as a concern at every stage, and `models` among the commands. This is true once the merge adds the capability file, as the evidence's note says.
+- `action-command.md`, `records/README.md`, `trace.md` and `needs.md` E6/A11: as planned.
+
+## Is each scenario shown by evidence?
+- Nothing chosen: shown. In `models.test.mjs` the first assertion gives the kit defaults, and `launch.test.mjs` gives the kit levels. In `hand.test.mjs` the next hand-over is back on sonnet/medium at level kit.
+- Chosen for the host: shown in-process, where the host file gives the model and effort at level host. A hand-over reads `ctx.env`, which the CLI sets to `process.env` (`govkit.mjs:110`), so every project on the host reads the same file.
+- Chosen for a project: shown. The project level overrides the host's model and leaves the host's effort. The update keeping it relies on the existing install tests, where the update never writes `govkit.yaml`.
+- Chosen for one change: shown. `modelsSet` then a hand-over of that plan gives model fable at level change (`hand.test.mjs`). Another plan does not see it, and the commit message and the file hold the owner's words (`models.test.mjs`).
+- Chosen for one hand-over: shown. `--model`/`--thinking` give opus/high at level hand-over, and the next hand-over is back on the kit's choice. A hand-over choice touches only its own role.
+- Which model applies: the listing is shown by test (each role, model, effort, level, units covered); the owner confirms.
+To check: run `bin/govkit models` and then `bin/govkit models model-selection` after the merge. You should see one line per role (planner, worker, plan-reviewer, delivery-reviewer, live-check) with its model and effort, each followed by where it was set: kit, host, project or change.
+- A model the host does not offer: shown with the fake Paseo. The refusal names the model and "chosen at the change level" or "…hand-over level", and no hand folder is written. On the plain command line it is not refused before the start, as the plan's assumption says and `hand-over.md` states.
+- A choice that cannot be read: shown for the host file (inline value, other tier, `role:`, extra key, unknown role, empty or non-string value), the project setting (inline value, unknown key, empty value, unknown role, not a mapping) and the change file (unknown key, unknown role, inline value). A hand-over refuses `bad-model-choice` and writes nothing.
+- Execution: "The tasks of a change" and "One small piece of work" are unchanged in behaviour. The removed scenario "Which model does the work" is superseded by the new requirement, and its trace row moved accordingly.
+
+## What could be improved
+- The project check ran 195 to 251 s on earlier changes and now hits its 300 s limit, so each change risks a timed-out check that proves nothing · why: a check that times out gives no pass for completion to reuse, and raising the limit or splitting the lanes is the owner's decision · seen: the mechanical check of this review; earlier "Project check: passed · 194.9 s / 209.7 s / 251.2 s" in the plans' ledgers · for: review
+
+## Findings
+- [open] The project check timed out at 300 s, so no complete run of the whole suite exists on this code. This change touches what every test shares: `fixtures.mjs` `NOLAUNCH` now sets `XDG_CONFIG_HOME`, `config.mjs` parses every `govkit.yaml`, and `hand.mjs` resolves every hand-over. A pass of the project check (or an owner decision on the limit) is needed before acceptance · evidence: mechanical check, "Project check … failed (timed out after 300 s)", last output at test 165 with no failure shown · touches: delivery
+- [note] `govkit models` and `models set` run from any checkout, and `models set` does not check that the plan exists; a mistyped plan name records a choice that nothing reads · evidence: `govkit/bin/lib/models.mjs` `modelsSet` (evidence entry 5)
+- [note] AGENTS.md says "ten capabilities" and names `model-selection`, while `capabilities/` holds nine files until the merge adds `model-selection.md` · evidence: evidence entry 6
