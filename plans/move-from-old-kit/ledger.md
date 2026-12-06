@@ -872,3 +872,30 @@ How it is reviewed: by a fresh reviewer, who tests each risk and assumption it s
 ## Follow-ups read
 - every-project-names-its-check-before-a-m-20261206 · Every project names its check before a merge, or says plainly it has none and why (open when the Meaning was checked)
 - a-project-cannot-choose-its-own-models-w-20261206 · A project cannot choose its own models without editing a kit file (open when the Meaning was checked)
+
+---
+
+entry: 17
+kind: plan-review
+record: plan-ledger
+plan: move-from-old-kit
+action: plan-review
+route: passed
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d052768de
+summary: The branch revision holds together: merged branches deleted, others renamed, in the ask, finish, report, undo, tests and guide; no finding.
+reviewer: same context · claude-opus-5-5
+level: review
+meaning-unchanged: yes
+
+
+## What was corrected
+The completion entry's finding (the owner's "A"): the decision "The old kit's `change/` branches" now deletes a branch already merged into the default branch and renames any other to `old-kit/<name>`; the Finish row, the decision "Where the move is made" (undo remakes a deleted branch at its last commit), tasks 2.2, 4.1, 4.2 and 5.1, the Tests bullets for check and finish and the Documentation line follow.
+
+## Checked against
+The completion entry and the owner's approval "Approve"; the plan at a255b81fb, read whole, for every mention of renaming, `old-kit/`, deleting and undo. "Merged" in task 4.1 (tip in the default branch's history) is the complement of a change in flight in task 1.1 (commits not on the default branch), so a parked change is never deleted, and the check refuses a branch held by a worktree before either happens.
+
+## Findings
+none
