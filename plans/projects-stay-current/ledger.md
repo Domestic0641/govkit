@@ -767,3 +767,30 @@ none
 - [corrected] `project` was a required template key, failing two records tests · evidence: records.mjs OPTIONAL; records.test.mjs passes · touches: delivery
 - [corrected] `kitFor` fell back to the first kit found · evidence: follow-up.mjs kitFor now strict; guide and rule say so · touches: delivery
 - [note] The update's `git commit --no-verify` (install.mjs applyUpdate) is outside task 6 and left as is
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: projects-stay-current
+action: delivery-review
+route: passed
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: 7cee38352
+summary: the corrections for findings 13.1 and 13.3 and the merge of main hold; the project check passes; no open finding
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+- Finding 13.1: `govkit/bin/lib/records.mjs` makes the follow-up key `project` optional; the project check now passes (241.5 s).
+- Note 13.3: `follow-up add --kit` files only in a kit checkout whose origin is the install record's source and refuses `no-kit` otherwise, as the plan's decision says; the guide and the follow-ups rule say the same. Proof of task 6 passed (24 of 24).
+- Main merged in at the owner's word (7cee38352): `govkit.yaml` takes main's check (the pattern, `exclusive: host`), which also covers the new sweep test; `release.mjs` keeps this change's `releaseBranch` import beside main's `runProjectCheck`; `deliver.test.mjs` keeps both sides' new tests.
+
+## Checked against
+The fresh review's entry 13 and its findings; the evidence of task 6's correction; the diff from db8b3708b to 7cee38352; `git diff main HEAD` on the files the check calls unplanned (identical to main but for the planned guide, so they came with the merge); the mechanical check at 7cee38352 (proof and project check passed).
+
+## Findings
+- [note] The update's `git commit --no-verify` skips a project's own commit hooks, which the plan does not say; offered to the owner at completion · evidence: `govkit/bin/lib/install.mjs` applyUpdate
