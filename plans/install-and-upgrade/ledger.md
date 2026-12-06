@@ -423,3 +423,35 @@ The plan at 852bc3230 against finding 7.1 of the delivery review; the diff of th
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: install-and-upgrade
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: task 1: Install, update and version
+task: 1
+outcome: done
+worker: this session
+
+## Done
+No code changed. The plan's Proof lines for tasks 1 and 2 were corrected (finding 7.1), and the two proofs were run as now written. The code is as entry 6 and its neighbours describe.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs`: 11 tests, 11 pass, 0 fail, 7.3 s. `node --test tests/govkit/release.test.mjs` (task 2's proof): 6 tests, 6 pass, 0 fail. passed
+
+## Differs from the task
+This entry stands for the correction of both Proof lines, tasks 1 and 2; one entry because no task's code changed. The proofs to run again are those two; task 3's is unaffected.
+
+## What could be improved
+- a-task-s-proof-cannot-plainly-name-a-tes-20261206
+
+## Findings
+none
