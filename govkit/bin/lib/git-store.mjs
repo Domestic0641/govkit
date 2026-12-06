@@ -2,20 +2,63 @@
 // commit and the publish with retry. Nothing here reads or changes a working tree, the index or HEAD. Git runs through
 // execFileSync with an argument array, never a shell string, and GIT_TERMINAL_PROMPT=0. Node built-ins only.
 import {execFileSync, spawnSync} from 'node:child_process';
-import {readdirSync, statSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
-import {join, isAbsolute} from 'node:path';
+import {readdirSync, statSync, readFileSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
+import {join, dirname, basename, isAbsolute, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {locateBlock} from './install.mjs';
 
 export class GitError extends Error {
   constructor(message, {args, status, stderr} = {}) { super(message); this.name = 'GitError'; this.args = args; this.status = status; this.stderr = stderr; }
 }
+// One command's reads. A command (`inCommand`) holds a memo of the read-only questions it asks Git, so the same question costs one
+// process. The memo belongs to that one call: it is made when the outermost command starts and dropped when it returns (a nested
+// command shares it). Any call through `git()` that is not on the read-only list below empties it, so a commit, a ref update, a
+// worktree, a merge, a checkout or a config write is seen by the next read. A place that changes the repository by another route
+// (a child process, a hook, a wait for another process) calls `readsChanged()`. Outside a command nothing is kept.
+// THE RULE: anything that changes the repository outside `git()` calls `readsChanged()`. Today that is: the push, the fetch and the
+// project check (here, complete.mjs, check-lock.mjs, deliver.mjs), the launcher (launch.mjs), a child kit (follow-up.mjs), the lock
+// wait (check-lock.mjs) and the test seams. Not yet wrapped in a command, so not yet calling it, and the next person to wrap them must:
+// install.mjs `git merge` (:232) and the child kit (:249), sweep.mjs's child kit (:47-48), release.mjs's push (:58), and the waits in
+// hand.mjs (:48) and target.mjs (:61).
+// Questions asked by a ref name (`log`, `rev-list`, `merge-base`, `rev-parse` of a name) are kept too, although the ref may move; a
+// caller that must see one commit throughout resolves the name to an id once and asks Git by that id (complete.mjs, acceptedRun).
+let memo = null;
+export function inCommand(fn) {
+  if (memo) return fn();
+  memo = new Map();
+  try { return fn(); } finally { memo = null; }
+}
+export const readsChanged = () => memo?.clear();
+// Only questions about commits, refs and the worktree list are kept: never the index or the files of a working tree.
+const askOnly = a => {
+  switch (a[0]) {
+    case 'rev-parse': case 'cat-file': case 'ls-tree': case 'for-each-ref': case 'show-ref': case 'merge-base': case 'log': case 'rev-list': case 'show': case 'diff-tree': return true;
+    case 'symbolic-ref': return a.slice(1).filter(x => !x.startsWith('-')).length === 1 && !a.some(x => x === '-d' || x === '--delete' || x === '-m');
+    case 'remote': return a.length === 1;
+    case 'worktree': return a[1] === 'list';
+    default: return false;
+  }
+};
+// Read the working tree or the index and change no ref, no HEAD, no worktree and no config: they leave the memo as it is.
+const looksOnly = a => ['diff', 'status', 'ls-files', 'ls-remote', 'check-ignore'].includes(a[0]);
+// Only add objects (a new object changes no ref and no answer about an existing one); they drop the answers "not found".
+const addsObjects = (a, env) => ['hash-object', 'mktree', 'write-tree', 'commit-tree'].includes(a[0]) || (['read-tree', 'update-index'].includes(a[0]) && !!env.GIT_INDEX_FILE);
+const afterCall = (a, env) => {
+  if (!memo || looksOnly(a)) return;
+  if (addsObjects(a, env)) { for (const [k, v] of memo) if (v === null) memo.delete(k); } else memo.clear();
+};
 // Runs `git -C repo …args`. Returns stdout (a string, or a Buffer with {raw: true}). On failure: null with {soft: true}, else a GitError.
 export function git(repo, args, {input, env = {}, soft = false, raw = false} = {}) {
+  const asks = askOnly(args), keep = memo && asks && input === undefined;
+  if (!asks) afterCall(args, env);
+  const key = keep ? `${repo}\0${raw}\0${soft}\0${JSON.stringify(env)}\0${args.join('\0')}` : null;
+  if (keep && memo.has(key)) { const v = memo.get(key); return raw && v !== null ? Buffer.from(v) : v; }
   try {
-    return execFileSync('git', ['-C', repo, ...args], {input, env: {...process.env, GIT_TERMINAL_PROMPT: '0', ...env}, encoding: raw ? 'buffer' : 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 1 << 28});
+    const out = execFileSync('git', ['-C', repo, ...args], {input, env: {...process.env, GIT_TERMINAL_PROMPT: '0', ...env}, encoding: raw ? 'buffer' : 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 1 << 28});
+    if (keep) memo.set(key, out);
+    return raw ? Buffer.from(out) : out;
   } catch (e) {
-    if (soft) return null;
+    if (soft) { if (keep) memo.set(key, null); return null; }
     const stderr = String(e.stderr ?? '').trim();
     throw new GitError(`git ${args.slice(0, 2).join(' ')} failed: ${stderr.split('\n')[0] || e.message}`, {args, status: e.status, stderr});
   }
@@ -59,10 +102,118 @@ export function codeId(repo, name, ref) {
 }
 export const ZERO = '0000000000000000000000000000000000000000';
 
-// Resolves a ref to a commit id, or null.
-export function revParse(repo, ref) {
-  return cachedRefRead(repo, `revParse\0${ref}`, () => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null, v => v, OBJ.test(ref) ? 'none' : 'refs');
+// ---- answers read from Git's own files, with no process and nothing kept: each call looks at the files as they are now.
+// They answer only the plain cases (a checkout or a linked worktree with files-format refs); any other case gives `undefined`
+// and the caller asks Git.
+const text = path => { try { return readFileSync(path, 'utf8'); } catch (e) { return e.code === 'ENOENT' || e.code === 'ENOTDIR' ? null : undefined; } };
+// {dir, common}: the repository's own folder and the folder it shares with its worktrees; undefined when `repo` is not the top of a checkout.
+function gitDirs(repo) {
+  if (process.env.GIT_DIR || process.env.GIT_COMMON_DIR || process.env.GIT_WORK_TREE) return undefined;   // Git would answer for another repository than the path
+  const dot = join(repo, '.git');
+  let st; try { st = statSync(dot); } catch { return undefined; }
+  let dir = dot;
+  if (st.isFile()) {
+    const m = /^gitdir: (.+)$/m.exec(text(dot) ?? '');
+    if (!m) return undefined;
+    dir = resolve(repo, m[1].trim());
+  } else if (!st.isDirectory()) return undefined;
+  const c = text(join(dir, 'commondir'));
+  if (c === undefined) return undefined;
+  const common = c === null ? dir : resolve(dir, c.trim());
+  try { if (statSync(join(common, 'reftable')).isDirectory()) return undefined; } catch { /* files format */ }
+  const config = text(join(common, 'config'));
+  if (config === undefined || /^\s*refstorage\s*=/mi.test(config ?? '')) return undefined;   // another ref storage than files
+  return {dir, common, bare: /^\s*bare\s*=\s*true\s*$/mi.test(config ?? '')};
 }
+// `git rev-parse --git-common-dir`, as an absolute path; undefined when it cannot be read from files.
+export function commonDir(repo) {
+  const d = gitDirs(repo);
+  try { return d && realpathSync(d.common); } catch { return undefined; }
+}
+// The branch HEAD names (`git symbolic-ref --short -q HEAD`): null when HEAD is detached; undefined when unknown.
+export function headBranch(repo) {
+  const d = gitDirs(repo), head = d && text(join(d.dir, 'HEAD'));
+  if (!head) return undefined;
+  const m = /^ref: refs\/heads\/(\S.*)\n?$/.exec(head);
+  if (m) return m[1] === '.invalid' ? undefined : m[1];
+  return /^[0-9a-f]{40,64}\n?$/.test(head) ? null : undefined;
+}
+const SHA = /^[0-9a-f]{40,64}$/;
+// The id a full ref name holds: a loose file, else packed-refs; null when neither has it; undefined when it cannot say (a symbolic ref, an odd file).
+function refValue(common, ref) {
+  const loose = text(join(common, ref));
+  if (loose === undefined) return undefined;
+  if (loose !== null) return SHA.test(loose.trim()) ? loose.trim() : undefined;
+  const packed = text(join(common, 'packed-refs'));
+  if (packed === undefined) return undefined;
+  for (const l of (packed ?? '').split('\n')) { const i = l.indexOf(' '); if (i === 40 || i === 64) if (l.slice(i + 1) === ref) return l.slice(0, i); }
+  return null;
+}
+// `git rev-parse --verify --quiet <name>^{commit}` for a branch: HEAD, refs/heads/…, refs/remotes/…, or a short name that is only a
+// branch or a remote-tracking branch. The commit id, null (no such ref), or undefined (not a case this answers).
+function commitFromFiles(repo, name) {
+  const d = gitDirs(repo);
+  if (!d || typeof name !== 'string') return undefined;
+  if (name === 'HEAD') {
+    const head = text(join(d.dir, 'HEAD'));
+    if (!head) return undefined;
+    const m = /^ref: (refs\/\S+)\n?$/.exec(head);
+    if (m) return m[1].startsWith('refs/heads/') ? refValue(d.common, m[1]) : undefined;
+    return SHA.test(head.trim()) ? head.trim() : undefined;
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9._\/-]*$/.test(name) || /\.\.|\.lock$|\/\/|\/$|\.$/.test(name)) return undefined;
+  if (name.startsWith('refs/')) return /^refs\/(heads|remotes)\//.test(name) ? refValue(d.common, name) : undefined;
+  if (/^[0-9a-f]{4,64}$/.test(name) || /^[A-Z_]+$/.test(name) || /^(heads|tags|remotes)\//.test(name)) return undefined;
+  const tag = refValue(d.common, `refs/tags/${name}`);
+  if (tag !== null) return undefined;
+  for (const prefix of ['refs/heads/', 'refs/remotes/']) {
+    const v = refValue(d.common, prefix + name);
+    if (v !== null) return v;
+  }
+  return undefined;   // a name nothing above matched may still be one Git resolves (refs/<name>, a per-worktree ref, capitals): Git decides
+}
+// The commit a ref name or HEAD points to, or null.
+export function commitOf(repo, ref) {
+  const fast = commitFromFiles(repo, ref);
+  return fast !== undefined ? fast : git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
+}
+// The worktrees [{path, branch}]: the main checkout first. Undefined when they cannot be read from files.
+export function worktreeEntries(repo) {
+  const d = gitDirs(repo);
+  if (!d || d.bare || basename(d.common) !== '.git') return undefined;
+  const branchOf = file => { const t = text(file); const m = t && /^ref: refs\/heads\/(.+)\n?$/.exec(t); return t === undefined ? undefined : m ? m[1] : null; };
+  const main = branchOf(join(d.common, 'HEAD'));
+  if (main === undefined) return undefined;
+  const out = [{path: dirname(realpathSync(d.common)), branch: main}];
+  let names; try { names = readdirSync(join(d.common, 'worktrees')); } catch { names = []; }
+  for (const n of names) {
+    const where = text(join(d.common, 'worktrees', n, 'gitdir')), branch = branchOf(join(d.common, 'worktrees', n, 'HEAD'));
+    if (!where || branch === undefined) return undefined;
+    out.push({path: dirname(resolve(join(d.common, 'worktrees', n), where.trim())), branch});
+  }
+  return out;
+}
+// Resolves a ref to a commit id, or null.
+export const revParse = commitOf;
+// The branch the remote's HEAD names, as `origin/main` (`git symbolic-ref --short refs/remotes/<remote>/HEAD`), or null.
+export function remoteHead(repo, remote) {
+  const d = gitDirs(repo), t = d ? text(join(d.common, 'refs', 'remotes', remote, 'HEAD')) : undefined;
+  if (t === null) return null;
+  return (t && /^ref: refs\/remotes\/(\S+)\n?$/.exec(t)?.[1]) || git(repo, ['symbolic-ref', '--short', `refs/remotes/${remote}/HEAD`], {soft: true})?.trim() || null;
+}
+// The worktrees [{path, branch}], the main checkout first ([] when Git cannot list them with `soft`).
+export function worktreesOf(repo, {soft = true} = {}) {
+  const fast = worktreeEntries(repo);
+  if (fast) return fast;
+  const out = git(repo, ['worktree', 'list', '--porcelain'], {soft}) ?? '';
+  return out.split('\n\n').filter(Boolean).map(b => ({path: /^worktree (.+)$/m.exec(b)?.[1], branch: /^branch refs\/heads\/(.+)$/m.exec(b)?.[1] ?? null})).filter(w => w.path);
+}
+// The branch HEAD names in a checkout (`git symbolic-ref --short -q HEAD`), or null when detached.
+export function branchNow(repo) {
+  const fast = headBranch(repo);
+  return fast !== undefined ? fast : git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
+}
+
 // ---- batched reads: one Git process per call site instead of one per ref or object
 // The refs matching a set of patterns, in one `for-each-ref`: [{ref, sha}]. `soft` gives an empty table where a soft read
 // would give null.
@@ -86,13 +237,11 @@ function byId(repo, ref, path, read) {
 // A Git write moves a loose ref (through its folder), rewrites packed-refs, changes HEAD, or changes the worktree list. The
 // stamp below covers every one of those files and folders, so a read is reused only while nothing can have moved;
 // after any write the next read runs again. The stamp is taken before the read, so a write racing the read only costs a miss.
-const repoMeta = new Map();
 function commonOf(repo) {
-  if (!repoMeta.has(repo)) {
-    const out = git(repo, ['rev-parse', '--git-common-dir'], {soft: true})?.trim();
-    repoMeta.set(repo, out ? realpathSync(isAbsolute(out) ? out : join(repo, out)) : null);
-  }
-  return repoMeta.get(repo);
+  const fast = commonDir(repo);
+  if (fast !== undefined) return fast;
+  const out = git(repo, ['rev-parse', '--git-common-dir'], {soft: true})?.trim();
+  return out ? realpathSync(isAbsolute(out) ? out : join(repo, out)) : null;
 }
 const statOf = path => { try { const s = statSync(path, {bigint: true}); return `${s.ino}:${s.size}:${s.mtimeNs}:${s.ctimeNs}`; } catch { return '-'; } };
 // The refs: every folder and file under refs/, and packed-refs. A loose ref is written through its folder, so the folder's
@@ -117,11 +266,6 @@ function worktreeStamp(common) {
   for (const e of list) if (e.isDirectory()) parts.push(`${e.name}=${statOf(join(common, 'worktrees', e.name, 'HEAD'))}`);
   return parts.join('\n');
 }
-// `git worktree list --porcelain`, read once per worktree state: one call answers defaultResolution and
-// commitFiles.
-function worktreeList(repo) {
-  return cachedRefRead(repo, 'worktreeList', () => git(repo, ['worktree', 'list', '--porcelain']), v => v, 'worktree');
-}
 const derivedReads = new Map();
 const derived = (repo, key, read) => {   // an answer that only fixed commit ids decide
   const k = `${repo}\0${key}`;
@@ -138,6 +282,7 @@ function cachedRefRead(repo, key, read, copy = v => v, cache = 'refs') {
   if (stamp === null) return read();
   const k = `${repo}\0${key}`, hit = refReads.get(k);
   if (hit && hit.stamp === stamp) return copy(hit.value);
+  if (hit) readsChanged();   // the stamp differs: the refs moved, so no kept answer of this command can be trusted
   const value = read();
   refReads.set(k, {stamp, value});
   return copy(value);
@@ -146,20 +291,22 @@ const optsKey = opts => `${opts?.remote ?? 'origin'}\0${opts?.defaultRef ?? ''}\
 
 // The file at ref:path, or null when the ref or the path does not exist.
 export function readAt(repo, ref, path) {
+  if (!OBJ.test(ref)) { const id = commitFromFiles(repo, ref); if (id === null) return null; if (id) return readAt(repo, id, path); }
   const read = () => {
     const out = git(repo, ['cat-file', 'blob', `${ref}:${path}`], {soft: true, raw: true});
     return out === null ? null : out.toString('utf8');
   };
-  return byId(repo, ref, path, () => (OBJ.test(ref) ? read() : cachedRefRead(repo, `readAt\0${ref}\0${path}`, read)));
+  return byId(repo, ref, `file\0${path}`, () => (OBJ.test(ref) ? read() : cachedRefRead(repo, `readAt\0${ref}\0${path}`, read)));
 }
 
 // Every file under dir at ref (paths from the repository root), or [].
 export function listAt(repo, ref, dir) {
+  if (!OBJ.test(ref)) { const id = commitFromFiles(repo, ref); if (id === null) return []; if (id) return listAt(repo, id, dir); }
   const read = () => {
     const out = git(repo, ['ls-tree', '-r', '-z', '--name-only', ref, '--', dir], {soft: true});
     return out ? out.split('\0').filter(Boolean) : [];
   };
-  return byId(repo, ref, dir, () => (OBJ.test(ref) ? read() : cachedRefRead(repo, `listAt\0${ref}\0${dir}`, read, v => v.slice())));
+  return byId(repo, ref, `list\0${dir}`, () => (OBJ.test(ref) ? read() : cachedRefRead(repo, `listAt\0${ref}\0${dir}`, read, v => v.slice())));
 }
 
 // The default branch (R2b D2.9): the caller's ref; else refs/remotes/<remote>/HEAD; else the branch the primary checkout has
@@ -172,11 +319,11 @@ export function defaultResolution(repo, opts = {}) {
 }
 function resolveDefault(repo, {defaultRef: given, remote = 'origin'} = {}) {
   if (given) { const commit = revParse(repo, given); if (!commit) throw new GitError(`default branch "${given}" does not resolve to a commit`); return {ref: given, from: '--default', commit}; }
-  const head = git(repo, ['symbolic-ref', '--short', `refs/remotes/${remote}/HEAD`], {soft: true})?.trim();
-  const headCommit = head ? revParse(repo, head) : null;
+  const head = remoteHead(repo, remote);
+  const headCommit = head ? (revParse(repo, `refs/remotes/${head}`) || revParse(repo, head)) : null;   // the full name first: a local branch may be spelled like the remote one
   if (head && headCommit) return {ref: head, from: `refs/remotes/${remote}/HEAD`, commit: headCommit};
-  const primary = /^worktree (.+)$/m.exec(worktreeList(repo) ?? '')?.[1];
-  const b = primary ? git(primary, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() : null;
+  const primary = worktreesOf(repo, {soft: false})[0]?.path;
+  const b = primary ? branchNow(primary) : null;
   const commit = b ? revParse(repo, `refs/heads/${b}`) : null;
   if (b && !b.startsWith('change/') && commit) return {ref: b, from: `the primary checkout ${primary}`, commit};
   const why = !primary ? 'no primary checkout was found' : !b ? `the primary checkout ${primary} has a detached HEAD` : b.startsWith('change/') ? `the primary checkout ${primary} is on the change branch ${b}` : `the primary checkout's branch ${b} has no commit`;
@@ -212,14 +359,7 @@ function branchTipRead(repo, branch, {remote = 'origin'}) {
 export class ConflictError extends GitError {
   constructor(message, paths) { super(message); this.name = 'ConflictError'; this.paths = paths; }
 }
-const worktreeOf = (repo, branch) => {   // the worktree that has `branch` checked out, or null
-  let path = null;
-  for (const block of worktreeList(repo).split('\n\n')) {
-    const lines = block.split('\n');
-    if (lines.includes(`branch refs/heads/${branch}`)) path = lines.find(l => l.startsWith('worktree '))?.slice(9) ?? '?';
-  }
-  return path;
-};
+const worktreeOf = (repo, branch) => worktreesOf(repo, {soft: false}).findLast(w => w.branch === branch)?.path ?? null;   // the worktree that has `branch` checked out, or null
 // The given paths that any commit in `from..to` touched (`from` null: every commit reachable from `to`). This is P's adopted rule
 //: rebuild only when the new commits touch none of the paths. A file changed and then changed back still counts.
 const touchedSince = (repo, from, to, paths) => derived(repo, `touched\0${from ?? ''}\0${to}\0${paths.join('\0')}`, () => {
@@ -248,7 +388,7 @@ export function commitFiles({repo, branch, files, message, remote = 'origin', tr
       const tree = git(repo, ['write-tree'], {env}).trim();
       if (old && tree === git(repo, ['rev-parse', `${old}^{tree}`]).trim()) return {commit: old, parent: old, attempts: attempt, unchanged: true};
       const commit = git(repo, ['commit-tree', tree, ...(old ? ['-p', old] : []), '-F', '-'], {input: message}).trim();
-      beforeUpdate?.({attempt, old, repo});
+      beforeUpdate?.({attempt, old, repo}); readsChanged();
       if (git(repo, ['update-ref', `refs/heads/${branch}`, commit, expected], {soft: true}) !== null) return {commit, parent: old, attempts: attempt, unchanged: false};
       const clash = touchedSince(repo, old, branchTip(repo, branch, {remote}).tip, rels);
       if (clash.length) throw new ConflictError(`another session changed ${clash.join(', ')} on "${branch}" since it was read; nothing was committed`, clash);
@@ -284,8 +424,9 @@ export function publishBranch({repo, branch, remote, tries = 3, beforePush}) {
   let rebuilt = 0;
   try {
     for (let attempt = 1; attempt <= tries; attempt++) {
-      beforePush?.({repo, remote, branch});
+      beforePush?.({repo, remote, branch}); readsChanged();
       const r = spawnSync('git', ['-C', repo, 'push', '--porcelain', remote, `refs/heads/${branch}:refs/heads/${branch}`], {encoding: 'utf8', env: {...process.env, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C'}});
+      readsChanged();
       const line = pushLine(r.stdout ?? '');
       if (r.status === 0 && line && ' *='.includes(line.flag)) return {pushed: true, attempts: attempt, rebuilt};
       const fetchFirst = line?.flag === '!' && /^\[rejected\] \((fetch first|non-fast-forward)\)/.test(line.summary);

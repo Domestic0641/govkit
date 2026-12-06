@@ -4,7 +4,7 @@
 import {readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync, rmSync, rmdirSync, statSync} from 'node:fs';
 import {join, resolve, isAbsolute, relative} from 'node:path';
 import {createHash} from 'node:crypto';
-import {git, branchTip} from './git-store.mjs';
+import {git, branchTip, branchNow, commitOf, commonDir} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir} from './paths.mjs';
 import {primaryTop, worktreeOf} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
@@ -26,8 +26,8 @@ export function targetOf(name, tail = NOTHING_WRITTEN) {
   if (typeof name !== 'string' || !NAME.test(name)) throw refuse('bad-name', 'retry-safe', `"${name}" is not a valid name (lower-case letters, digits and hyphens).`, tail);
   return {kind: 'plan', name, label: `plan ${name}`};
 }
-export const branchOf = repo => git(repo, ['symbolic-ref', '--short', '-q', 'HEAD'], {soft: true})?.trim() || null;
-export const hasBranch = (repo, name) => git(repo, ['rev-parse', '--verify', '-q', `refs/heads/${CHANGE_PREFIX}${name}`], {soft: true}) !== null;
+export const branchOf = branchNow;
+export const hasBranch = (repo, name) => commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`) !== null;
 export const stageOf = (repo, t) => hasBranch(repo, t.name) ? 'open' : 'intent';
 // The folder where a call for plan `name` runs, whichever checkout it was typed in: the plan's worktree once its change is open,
 // else the primary checkout (an intent-stage call typed in another plan's worktree still belongs there).
@@ -82,7 +82,7 @@ export function pendingCommit(repo, started) {
   return tipNow && git(repo, ['merge-base', '--is-ancestor', started.recordsCommit, tipNow], {soft: true}) !== null ? started.recordsCommit : null;
 }
 export function ensureExcluded(repo) {
-  const common = git(repo, ['rev-parse', '--git-common-dir']).trim(), file = join(isAbsolute(common) ? common : resolve(repo, common), 'info', 'exclude');
+  const common = commonDir(repo) ?? git(repo, ['rev-parse', '--git-common-dir']).trim(), file = join(isAbsolute(common) ? common : resolve(repo, common), 'info', 'exclude');
   let text = ''; try { text = readFileSync(file, 'utf8'); } catch { /* none yet */ }
   if (text.split('\n').some(l => l.trim() === '.govkit/')) return;
   mkdirSync(join(file, '..'), {recursive: true});

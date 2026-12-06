@@ -4,15 +4,15 @@ import {openSync, writeSync, closeSync, readFileSync, rmSync, mkdirSync, statSyn
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {git} from './git-store.mjs';
+import {git, readsChanged, commonDir} from './git-store.mjs';
 
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
-const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const sleep = ms => { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); readsChanged(); };
 const read = file => { try { return readFileSync(file, 'utf8'); } catch { return null; } };
 
 // Runs `fn` holding the lock; waits (and says so once) while another live process holds it.
 export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
-  const dir = scope === 'host' ? join(homedir(), '.cache', 'govkit') : git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim();
+  const dir = scope === 'host' ? join(homedir(), '.cache', 'govkit') : (commonDir(repo) ?? git(repo, ['rev-parse', '--path-format=absolute', '--git-common-dir']).trim());
   mkdirSync(dir, {recursive: true});
   const file = join(dir, 'govkit-check.lock'), mine = `${process.pid} ${new Date().toISOString()}\n`;
   let told = false;
@@ -33,7 +33,9 @@ export function withCheckLock(repo, scope, say, fn, pollMs = 2000) {
 export function runProjectCheck(repo, c, cwd, say) {
   const [cmd, ...args] = c.command;
   const {r, seconds} = withCheckLock(repo, c.exclusive, say, () => {
+    readsChanged();
     const t0 = Date.now(), r = spawnSync(cmd, args, {cwd, timeout: c.ceiling * 1000, killSignal: 'SIGKILL', encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']});
+    readsChanged();
     return {r, seconds: Math.round((Date.now() - t0) / 100) / 10};
   });
   const ok = !r.error && r.status === 0;

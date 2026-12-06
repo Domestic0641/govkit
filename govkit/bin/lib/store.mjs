@@ -1,5 +1,5 @@
 // Reading and committing records on the records branch. Nothing here touches a working tree.
-import {branchTip, readAt, listAt, commitFiles, ConflictError} from './git-store.mjs';
+import {readsChanged, branchTip, readAt, listAt, commitFiles, ConflictError} from './git-store.mjs';
 import {RECORDS_BRANCH, recordOf} from './paths.mjs';
 import {appendOnly, parseLedger} from './records.mjs';
 import {footEntry, footChanges} from './foot.mjs';
@@ -33,7 +33,7 @@ export function commitRecords({repo, files, message, afterCheck, expect = {}}) {
     }
   }
   if (problems.length) throw new Error(`a ledger may only be appended to:\n${problems.join('\n')}`);
-  afterCheck?.();   // a seam for tests: another writer may commit here
+  afterCheck?.(); readsChanged();   // a seam for tests: another writer may commit here
   // The tip may move between the check above and the commit: check again against the tip the commit is built on.
   return commitFiles({repo, branch: RECORDS_BRANCH, files, message, beforeUpdate: ctx => {
     const late = [], latePaths = [];

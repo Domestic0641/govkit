@@ -1,0 +1,18 @@
+// Helpers shared by the action tests, which are split into action-intent.test.mjs and action-corrections.test.mjs.
+import {writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {start} from '../../govkit/bin/lib/action.mjs';
+import {draft} from '../../govkit/bin/lib/items.mjs';
+import {git, ctx, intentDir, itemBody, writeItem, checked, fill, route} from './fixtures.mjs';
+import {body, add, draftsIn} from './flow.mjs';
+
+export const plan = (repo, o = {}) => start(ctx(repo), {action: 'planning', name: 'p1', ...o});
+export const take = (repo, name, o = {}) => (o.owner && name === 'intent approved' ? checked : route)(ctx(repo), {action: 'planning', name: 'p1', route: name, ...o});
+export const draftItem = (repo, id, body = itemBody(), name = 'p1') => { draft(ctx(repo), {name, kind: 'item', id}); writeItem(join(intentDir(repo, name), `item.${id}.md`), body); };
+export const records = repo => git(repo, 'log', '--format=%s', 'records').trim().split('\n');
+export const config = (repo, text) => { writeFileSync(join(repo, 'govkit.yaml'), text); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'config'); };
+export const findingsOnDelivery = wt => {
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'), {open: true});
+  route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'findings'});
+};

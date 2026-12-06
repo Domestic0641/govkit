@@ -4,7 +4,7 @@
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
-import {git} from './git-store.mjs';
+import {readAt} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
@@ -77,6 +77,6 @@ export function parseConfig(text, where = CONFIG_FILE) {
 }
 // The settings at a ref (a commit, branch or tree id). No file: the defaults.
 export function readConfig(repo, ref) {
-  const text = git(repo, ['cat-file', 'blob', `${ref}:${CONFIG_FILE}`], {soft: true});
+  const text = readAt(repo, ref, CONFIG_FILE);
   return parseConfig(text, `${CONFIG_FILE} (at ${String(ref).replace(/^refs\/heads\//, '')})`);
 }

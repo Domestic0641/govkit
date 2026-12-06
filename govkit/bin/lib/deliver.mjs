@@ -10,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
-import {git, readAt, codeId, codeTree} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
 import {parsePlan, pathsIn, PATH} from './plan.mjs';
 import {parseLedger} from './records.mjs';
@@ -47,7 +47,9 @@ const seconds = ms => Math.round(ms / 100) / 10;
 function run(cmd, args, cwd, expected, ceiling) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = Date.now();
   try {
+    readsChanged();
     const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd]});
+    readsChanged();
     closeSync(fd);
     const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
     const took = seconds(Date.now() - t0);
@@ -83,7 +85,7 @@ function proofsByTask(text, keys) {
   return by;
 }
 const flagsOf = mech => /^flags: (.*)$/m.exec(mech)?.[1].split('; ').filter(f => f && f !== 'none') ?? [];
-const defaultTip = repo => git(repo, ['rev-parse', '--verify', '-q', `${defaultOrHead(repo)}^{commit}`], {soft: true})?.trim() || 'none';
+const defaultTip = repo => commitOf(repo, defaultOrHead(repo)) ?? 'none';
 // The check a delivery review's ledger entry records, or null when it holds none.
 export function recordedCheck(e) {
   const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
@@ -143,7 +145,7 @@ export function changedLines(repo, name, base, head = 'HEAD') {
 export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null}) {
   const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
-  const head = git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
+  const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
   let c = null, bad = null;
   if (project) try { c = readConfig(repo, 'HEAD').check; } catch (e) { bad = firstLine(e); }
   // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
@@ -211,7 +213,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
 export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, again = false} = {}) {
-  if (!again && !fresh && held?.head === git(repo, ['rev-parse', 'HEAD']).trim()) return held;
+  if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
   const dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
@@ -250,7 +252,7 @@ export function correctedTasks(es) {
 // (the newest such entry), the planning session reviews what changed since, whatever else holds ({fresh: false, recheck: {since, entry}}), unless that is more
 // than half of the delivered lines: then it is a first review again.
 export function needsFresh(repo, {name, es, dc, base}) {
-  const head = git(repo, ['rev-parse', 'HEAD']).trim();
+  const head = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
   if (!dc || dc.head !== head) return {missing: true};
   const {add, del} = changedLines(repo, name, base), lines = add + del, was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer'))), since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
   if (since) {
@@ -278,7 +280,8 @@ export function whoReviews(repo, name, need) {
 
 // `govkit deliver-check <plan> [--tasks n,…] [--timeout <s>] [--no-project-check] [--fresh]`. Prints the check; when this plan's delivery review is started, stores it with the start.
 // A check on code that an earlier check covered reuses its proofs and project check and says so; `fresh` runs them again.
-export function deliverCheckCommand(ctx, {name, tasks, limit, project = true, fresh = false}) {
+export const deliverCheckCommand = (...a) => inCommand(() => deliverCheckCommandRun(...a));
+function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh = false}) {
   const {repo} = ctx, t = targetOf(name, NOTHING_WRITTEN);
   if (stageOf(repo, t) !== 'open') throw refuse('not-open', 'stop', `the check is of an open change's delivery, and there is no branch for ${t.label}.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');

@@ -5,7 +5,7 @@ import {readdirSync, statSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {homedir} from 'node:os';
 import {spawnSync} from 'node:child_process';
-import {git} from './git-store.mjs';
+import {git, worktreesOf, commonDir as commonOf} from './git-store.mjs';
 import {refuse} from './refusal.mjs';
 import {RECORD, LAUNCHER, TAG_RE, sortTags, isKitSource, topOf, real, readRecord} from './install.mjs';
 import {paseoProjectFolders} from './launch.mjs';
@@ -20,10 +20,9 @@ export const candidatesUnder = folder => { const one = dirs(folder); return [...
 function mainCheckout(folder) {
   const top = topOf(folder);
   if (!top || real(top) !== real(folder)) return null;
-  const list = git(top, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '';
-  return /^worktree (.+)$/m.exec(list)?.[1] ?? top;
+  return worktreesOf(top)[0]?.path ?? top;
 }
-const commonDir = f => git(f, ['rev-parse', '--path-format=absolute', '--git-common-dir'], {soft: true})?.trim() || null;
+const commonDir = f => commonOf(f) ?? (git(f, ['rev-parse', '--path-format=absolute', '--git-common-dir'], {soft: true})?.trim() || null);
 
 export function sweep({kitTop, folder, env = process.env}) {
   const out = [], searched = resolve(folder ?? join(env.HOME || homedir(), 'Dev'));

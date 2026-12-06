@@ -5,7 +5,7 @@
 import {newEntry, entryDef, validateEntry} from './records.mjs';
 import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
-import {git, ConflictError} from './git-store.mjs';
+import {git, readsChanged, worktreesOf, ConflictError} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, purposeFile, itemFile, followUpFile} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {branchOf} from './target.mjs';
@@ -89,7 +89,7 @@ function kitCheckouts(env) {
   const dev = join(env.HOME || homedir(), 'Dev'), looked = [`${dev} (two levels)`], found = new Map();
   const consider = f => {
     const top = topOf(f); if (!top || real(top) !== real(f)) return;
-    const list = git(top, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '', main = /^worktree (.+)$/m.exec(list)?.[1] ?? top;
+    const main = worktreesOf(top)[0]?.path ?? top;
     if (isKitSource(main)) found.set(real(main), main);
   };
   if (existsSync(dev)) for (const f of candidatesUnder(dev)) consider(f);
@@ -108,6 +108,7 @@ function addInKit(ctx, opts) {
   if (!kit) throw refuse('no-kit', 'retry-safe', `the kit's repository${source ? ` (${source})` : ''} was not found; looked in ${looked.join(' and ')}${found.length ? `, and the kit checkouts found there have a different origin` : ''}. Put it under ~/Dev, or add its folder to Paseo's projects, or file the follow-up there with: bin/govkit follow-up add --project ${basename(top)} …`, NOTHING_WRITTEN);
   const flag = (k, v) => v === undefined || v === '' ? [] : [`--${k}`, String(v)];
   const args = ['follow-up', 'add', '--for', String(opts.for ?? ''), '--summary', String(opts.summary ?? ''), '--why', String(opts.why ?? ''), '--seen', String(opts.seen ?? ''), ...flag('approach', opts.approach), ...flag('not-checked', opts.notChecked), ...flag('owner', opts.owner), '--project', basename(top)];
+  readsChanged();
   const r = existsSync(launcher) ? spawnSync(launcher, args, {cwd: kit, encoding: 'utf8', env}) : spawnSync(process.execPath, [join(kit, 'govkit', 'bin', 'govkit.mjs'), ...args], {cwd: kit, encoding: 'utf8', env});
   if (r.error || r.status !== 0) throw refuse('kit-refused', 'retry-safe', `the kit at ${kit} refused it: ${String(r.stderr || r.stdout || r.error?.message).trim().split('\n')[0]}`, NOTHING_WRITTEN);
   return {output: `Filed in the kit at ${kit}:\n${r.stdout}`};

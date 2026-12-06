@@ -7,7 +7,7 @@
 import {execFileSync} from 'node:child_process';
 import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
 import {join, sep} from 'node:path';
-import {git, readAt, branchTip} from './git-store.mjs';
+import {git, inCommand, readsChanged, readAt, branchTip, commitOf} from './git-store.mjs';
 import {parseLedger, appendEntry} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, applyRequirements} from './plan.mjs';
@@ -21,7 +21,7 @@ import {passOfEntries} from './deliver.mjs';
 import {updateStart} from './target.mjs';
 
 const firstLine = e => String(e?.message ?? e).split('\n')[0];
-const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
+const sha = commitOf;
 const short = (repo, c) => git(repo, ['rev-parse', '--short', c], {soft: true})?.trim() || String(c).slice(0, 7);
 export const within = (path, dir) => !!path && !!dir && (path === dir || path.startsWith(dir.endsWith(sep) ? dir : dir + sep));
 const BACK = 'Nothing was changed. Merge the default branch into the change and correct it, or take the route blocked.';
@@ -164,6 +164,7 @@ export function completionEntry(raw, name) {
 function upToDate(repo, def, policy) {
   if (!['balanced', 'always'].includes(policy) || git(repo, ['remote', 'get-url', 'origin'], {soft: true}) === null) return;
   try {
+    readsChanged();
     execFileSync('git', ['-C', repo, 'fetch', '-q', 'origin', def], {timeout: 60000, env: {...process.env, GIT_TERMINAL_PROMPT: '0'}, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   } catch {
     throw refuse('remote-unreachable', 'owner-action', 'the policy publishes at completion and origin cannot be reached;', 'nothing was changed.');
@@ -174,9 +175,11 @@ function upToDate(repo, def, policy) {
 }
 
 // ---- the route accepted, first call
-export function accepted(ctx, {t, entries, dir, started, message, report = null}) {
+export const accepted = (...a) => inCommand(() => acceptedRun(...a));
+function acceptedRun(ctx, {t, entries, dir, started, message, report = null}) {
   const {repo} = ctx, branch = `${CHANGE_PREFIX}${t.name}`;
-  const last = trailersOf(repo, `refs/heads/${branch}`, t.label);
+  const tip = sha(repo, `refs/heads/${branch}`);   // one commit for the last-route test and for the merge: the log is asked by this id
+  const last = tip ? trailersOf(repo, tip, t.label) : null;
   if (!last || last.action !== 'delivery-review' || last.route !== 'passed')
     throw refuse('not-next', 'stop', `completion follows delivery-review: passed, and the last route on ${branch} is ${last ? `${last.action}: ${last.route}` : 'none'}.`);
   // The owner decides the follow-ups this change raised before the merge (rules/follow-ups.md, "The owner decides, once").
@@ -184,7 +187,7 @@ export function accepted(ctx, {t, entries, dir, started, message, report = null}
   if (offered.length && !report) throw refuse('follow-ups-offered', 'owner-action', `follow-ups this change raised are still offered: ${offered.map(f => f.id).join(', ')}. Ask the owner about them once; for each, run govkit follow-up set <id> open --owner "<their words>" to take it up, or govkit follow-up set <id> dropped --owner "<their words>" to drop it; then take the route again.`, 'Nothing was changed.');
   const dirty = (git(repo, ['status', '--porcelain', '--untracked-files=no']) ?? '').split('\n').filter(Boolean).map(l => l.slice(3));
   if (dirty.length) throw refuse('dirty-worktree', 'stop', `the worktree has uncommitted changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; commit them through a route or put them back.`);
-  const tip = sha(repo, `refs/heads/${branch}`), plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
+  const plan = parsePlan(readAt(repo, tip, planFile(t.name)) ?? ''), def = defaultName(repo);
   const mine = entries.filter(x => x.d.id === 'plan-ledger');
   checkDiverged(repo, 'Nothing was changed.');
   const defRef = sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : defaultOrHead(repo);
@@ -231,7 +234,7 @@ export function accepted(ctx, {t, entries, dir, started, message, report = null}
     writeFileSync(lpath, ledger);
     return {delivered: {changes, items: plan.items}};
   };
-  ctx.beforeMerge?.();   // a seam for tests: the default branch may move here
+  ctx.beforeMerge?.(); readsChanged();   // a seam for tests: the default branch may move here
   // The project's check is not run again on code a pass covers: the delivery review's (its ledger entry) or an earlier check of this route's (the start record).
   let ledger = []; try { ledger = parseLedger(readAt(repo, tip, planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const passes = [started?.projectPass, passOfEntries(ledger)].filter(Boolean);
@@ -258,7 +261,7 @@ export function accepted(ctx, {t, entries, dir, started, message, report = null}
     if (a.code === 'primary-dirty') throw refuse('primary-dirty', 'owner-action', `the default branch's checkout ${primaryTop(repo)} has uncommitted changes, so it cannot be moved: ${a.detail}; commit or put them back there, then take the route again.`, 'Nothing was changed.');
     throw refuse(a.code, 'stop', a.detail, 'Nothing was changed.');
   }
-  ctx.afterAdvance?.();   // a seam for tests: a call cut here is finished by the next one
+  ctx.afterAdvance?.(); readsChanged();   // a seam for tests: a call cut here is finished by the next one
   return finish(ctx, t, {merge: m.merge, how: a.how, check: m.check, delivered: m.delivered, policy});
 }
 

@@ -7,7 +7,7 @@ import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
 import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
-import {git, readAt} from './git-store.mjs';
+import {git, inCommand, readAt, worktreesOf, commitOf} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
 import {parsePlan, planLevel, approvedOf, lineDiff} from './plan.mjs';
 import {levelText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
@@ -71,7 +71,7 @@ export function sizeOf(packet, files = []) {
   if (files.length > 1) return `It is in ${files.length} parts: read ${files.join(', ')} in order, each whole.`;
   return `It is ${packet.replace(/\n$/, '').split('\n').length.toLocaleString('en-US')} lines.`;
 }
-const headOf = repo => git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null;
+const headOf = repo => commitOf(repo, 'HEAD');
 
 // "1,2" → [1, 2], or null when it is not a list of positive numbers.
 function numbersOf(s) {
@@ -98,7 +98,7 @@ function blocksOf(text, name) {
   return out.map(b => ({title: b.title, text: b.lines.join('\n').trimEnd()}));
 }
 const handDirs = top => { const d = join(top, HAND); try { return readdirSync(d).map(x => join(d, x)).filter(x => existsSync(join(x, 'hand.json'))); } catch { return []; } };
-const worktrees = repo => (git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '').split('\n').map(l => /^worktree (.+)$/.exec(l)?.[1]).filter(Boolean);
+const worktrees = repo => worktreesOf(repo).map(w => w.path);
 
 // ---- the inputs of each unit: [{heading, body}]
 function researchInputs(dir, started, questions) {
@@ -174,7 +174,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const text = readAt(repo, 'HEAD', planFile(t.name)) ?? '', plan = parsePlan(text), inputs = [], ref = defaultOrHead(repo), caps = [];
   let ledger = []; try { ledger = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   const earlier = ledger.filter(e => hv(e, 'kind') === unit && ['findings', 'passed'].includes(hv(e, 'route'))), last = earlier.at(-1), from = last ? hv(last, 'base') : '';
-  const known = last && git(repo, ['rev-parse', '--verify', '-q', `${from}^{commit}`], {soft: true}) !== null;
+  const known = last && commitOf(repo, from) !== null;
   const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
@@ -245,7 +245,8 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
 // ---- hand
 // A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
 // the others from inside the open change's worktree.
-export function hand(ctx, {name, unit, questions, tasks, model, thinking}) {
+export const hand = (...a) => inCommand(() => handRun(...a));
+function handRun(ctx, {name, unit, questions, tasks, model, thinking}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);

@@ -8,7 +8,7 @@ import {renderCard, templateOf, splitOf} from './render.mjs';
 import {newEntry, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
-import {git, ConflictError, branchTip, readAt, listAt, defaultRef} from './git-store.mjs';
+import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {requirementNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
@@ -182,7 +182,8 @@ export function nextOf(ctx, doc, t) {
   if (ids.includes(last.to)) return {action: last.to, last, why: via};
   return {action: null, last, ended: last.route, why: via};
 }
-export function next(ctx, {name} = {}) {
+export const next = (...a) => inCommand(() => nextRun(...a));
+function nextRun(ctx, {name} = {}) {
   const doc = load(ctx.kitRoot);
   if (name === undefined || name === null) {
     const view = projectItems(ctx.repo, defaultOrHead(ctx.repo)), lines = itemLines(view);
@@ -268,7 +269,8 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
 const routesOf = a0 => [...a0.routes.map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])].map(([name, to]) => `${name} → ${to}`).join(' · ');
 
 // ---- start
-export function start(ctx, opts) {
+export const start = (...a) => inCommand(() => startRun(...a));
+function startRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action} = opts, doc = load(kitRoot);
   const t = targetOf(opts.name), stage = stageOf(repo, t);
   checkAction(doc, action, t, stage, NOTHING_WRITTEN);
@@ -325,7 +327,7 @@ export function start(ctx, opts) {
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const header = {action, route: 'pending', date: today(), session: sessionOf(env), base};
   // Nothing has been written so far. Build the drafts to write.
-  const record = {action, target: t.label, stage, date: today(), head: git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, recordsTip: tip,
+  const record = {action, target: t.label, stage, date: today(), head: commitOf(repo, 'HEAD'), recordsTip: tip,
     ...(stage === 'open' || planDrafted ? {items} : {}), ...(dc ? {deliverCheck: dc} : {}), drafts: {}};
   const toWrite = [];
   for (const d of drafts.filter(x => x.id !== 'research')) {   // a research question waits on the planner's choice: `record new <name> question`
@@ -473,7 +475,7 @@ function planNeedsFresh(repo, t, action, es, yes) {
 }
 // On every route of a review action (hand-over.md, "Independent review"). Returns the owner's words when they let the planner review in context what needed a fresh reviewer.
 function checkIndependent(repo, t, action, dir, started, name, owner) {
-  const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
+  const head = commitOf(repo, 'HEAD'), ind = started.independent;
   const held = ind && ind.unit === action, taken = held && ind.head === head, file = `plan-ledger.${action}.md`;
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   // A plan review: a fresh reviewer for a first review at the level review or challenge. A delivery review: see needsFresh (deliver.mjs).
@@ -556,7 +558,8 @@ export function autoStart(ctx, t, actions) {
   const r = start(ctx, {action, name: t.name, auto: true});
   return [readStart(draftDir(ctx.repo, t)), `started ${action} for ${t.label} again: this session started it before and it is the next action. Its card is as printed earlier (govkit start ${action} ${t.name} --full prints it).`, r.records];
 }
-export function route(ctx, opts) {
+export const route = (...a) => inCommand(() => routeRun(...a));
+function routeRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
   const t = targetOf(opts.name, NOTHING_COMMITTED), stage = stageOf(repo, t);
   // A completion whose merge is already on the default branch: finish what an earlier call left, from any checkout,
@@ -886,10 +889,10 @@ export function route(ctx, opts) {
     const saved = git(repo, ['write-tree'], {soft: true})?.trim() || null;   // the index as the user left it
     try {
       if (review) { if (mine.length) git(repo, ['add', '--', rel]); } else git(repo, ['add', '-A']);
-      ctx.beforeBranchCommit?.();   // a seam for tests: the commit on the change's branch fails here
+      ctx.beforeBranchCommit?.(); readsChanged();   // a seam for tests: the commit on the change's branch fails here
       // A route always leaves its trailers on the branch, even when it changes no file: that is how `next` is read.
       git(repo, ['commit', '-q', '--allow-empty', '-F', '-', ...spec], {input: message});
-      const id = git(repo, ['rev-parse', 'HEAD']).trim();
+      const id = commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim();
       lines.push(`commit: ${shortOf(repo, id)} on ${branch}: ${pathsOf(repo, id) || 'no file changes'}`);
     } catch (e) {
       if (mine.length) { if (original === null) rmSync(abs, {force: true}); else writeFileSync(abs, original); }
@@ -1082,7 +1085,8 @@ function readyToPlan(ctx, t, wanted) {
   return {ref, branch, wt, dir, started, intent, view};
 }
 
-export function draftPlan(ctx, opts) {
+export const draftPlan = (...a) => inCommand(() => draftPlanRun(...a));
+function draftPlanRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, t = targetOf(opts.name, NOTHING_WRITTEN), wanted = itemsOf(opts);
   const {ref, dir, started, intent, view} = readyToPlan(ctx, t, wanted), path = join(dir, 'plan.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
   if (existsSync(path)) throw refuse('draft-exists', 'retry-safe', `the draft ${path} already exists; edit it, or delete it to draft it again.`, NOTHING_WRITTEN);
@@ -1095,7 +1099,8 @@ export function draftPlan(ctx, opts) {
   return {output: `draft: ${path}\nitems: ${wanted.join(', ')}\nThe plan's Meaning is written here; no branch or worktree exists until the owner says yes. Check it: govkit route planning ${t.name} "plan written" --check\n`, path};
 }
 
-export function open(ctx, opts) {
+export const open = (...a) => inCommand(() => openRun(...a));
+function openRun(ctx, opts) {
   const {repo, kitRoot} = ctx;
   load(kitRoot);
   const t = targetOf(opts.name, NOTHING_WRITTEN), wanted = itemsOf(opts), words = collapse(opts.approved);
@@ -1125,18 +1130,18 @@ export function open(ctx, opts) {
   try {
     git(repo, ['worktree', 'add', '-q', '--no-track', '-b', branch, wt, defaultOrHead(repo)]);
     created = true;
-    ctx.afterWorktree?.(wt);
+    ctx.afterWorktree?.(wt); readsChanged();
     const planPath = join(wt, planFile(t.name));
     mkdirSync(join(planPath, '..'), {recursive: true});
     writeFileSync(planPath, plan);
     mkdirSync(newDir, {recursive: true});
-    const record = {...started, check: was, approved: words, yesFor: was.drafts?.[`${planFile(t.name)} (Meaning)`], stage: 'open', head: git(wt, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, items: wanted, drafts: {}};
+    const record = {...started, check: was, approved: words, yesFor: was.drafts?.[`${planFile(t.name)} (Meaning)`], stage: 'open', head: commitOf(wt, 'HEAD'), items: wanted, drafts: {}};
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
       record.drafts[f] = {...(started.drafts?.[f] ?? {sha1: null}), path: join(newDir, f)};   // same text, same sha1: touched stays touched
     }
     updateStart(newDir, () => record);
-    ctx.afterDrafts?.(wt);
+    ctx.afterDrafts?.(wt); readsChanged();
     ok = true;
     rmSync(dir, {recursive: true, force: true});
     const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: t.name}), named = renameLine(ctx, t);

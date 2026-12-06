@@ -7,6 +7,7 @@ import {spawnSync, spawn} from 'node:child_process';
 import {readFileSync, openSync, closeSync, existsSync, statSync} from 'node:fs';
 import {join, delimiter} from 'node:path';
 import {resolveModels} from './models.mjs';
+import {readsChanged} from './git-store.mjs';
 
 const LIMIT_MS = 60_000;
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
@@ -68,6 +69,7 @@ export function paseoProjectFolders(env = process.env) {
 // Runs the launcher's command. {ok, out, why}: never throws, so each caller decides whether a failure is fatal.
 function run(l, args) {
   const r = spawnSync(l.cli, args, {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26});
+  readsChanged();
   if (r.error) return {ok: false, timedOut: r.error.code === 'ETIMEDOUT', why: firstLine(r.error.code === 'ETIMEDOUT' ? `${l.cli} ${args[0]} timed out` : r.error.message)};
   if (r.status !== 0) return {ok: false, out: r.stdout, why: firstLine(r.stderr) || firstLine(r.stdout) || `${l.cli} ${args[0]} exited ${r.status}`};
   return {ok: true, out: r.stdout};
@@ -158,7 +160,7 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
     const child = spawn(l.cli, ['-p', '--no-session', '--model', `${model}:${thinking}`, prompt], {cwd, detached: true, stdio: ['ignore', fd, fd]});
     child.on('error', () => {}); // a missing command shows as no pid below, not as a crash later
     if (!child.pid) throw new Error(`could not start ${l.cli}`);
-    child.unref();
+    child.unref(); readsChanged();
     return {ref: `pid:${child.pid}`, kind: 'cli'};
   } finally {
     closeSync(fd);

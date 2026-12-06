@@ -2,7 +2,7 @@
 // "Cost"). Nothing here writes. Node built-ins only.
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {git} from './git-store.mjs';
+import {git, commitOf} from './git-store.mjs';
 import {parseReadableYaml} from './yaml.mjs';
 
 const KEYS = ['input', 'output', 'cache-read', 'cache-write'];
@@ -41,7 +41,7 @@ export function costOf(usages, prices) {
 // Every usage in the Govkit-Usage and Govkit-Worker-Usage trailers of the commits on `refs` whose Govkit-Target is `target`; a commit
 // reachable from several refs counts once (one `git log` over all of them lists it once).
 export function usageOfTarget(repo, refs, target) {
-  const have = (refs ?? []).filter(r => r && git(repo, ['rev-parse', '--verify', '-q', `${r}^{commit}`], {soft: true}) !== null);
+  const have = (refs ?? []).filter(r => r && commitOf(repo, r) !== null);
   if (!have.length) return [];
   const out = git(repo, ['log', '--format=%H%x1f%B%x1e', '-F', `--grep=Govkit-Target: ${target}`, ...have, '--'], {soft: true}) ?? '', usages = [], seen = new Set();
   for (const piece of out.split('\x1e')) {

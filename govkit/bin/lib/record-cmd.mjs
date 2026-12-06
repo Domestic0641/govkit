@@ -9,6 +9,7 @@ import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, wi
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
+import {inCommand} from './git-store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
@@ -185,7 +186,8 @@ function mechanical(ctx, t, started, dir) {
   } catch { return null; }
 }
 // ---- record new
-export function recordNew(ctx, o) {
+export const recordNew = (...a) => inCommand(() => recordNewRun(...a));
+function recordNewRun(ctx, o) {
   const {repo, kitRoot, env} = ctx, {name, kind} = o;
   if (kind === undefined) return newAll(ctx, o);
   checkKind(kind, ctx, name);
@@ -547,7 +549,8 @@ function draftFiles(started, dir, stage) {
   return files;
 }
 
-export function recordSubmit(ctx, o) {
+export const recordSubmit = (...a) => inCommand(() => recordSubmitRun(...a));
+function recordSubmitRun(ctx, o) {
   const {repo} = ctx, {name, kind} = o;
   if (kind === undefined) return submitAll(ctx, o);
   checkKind(kind, ctx, name);

@@ -6,7 +6,7 @@ import {templateOf} from './render.mjs';
 import {newEntry, validateEntry, COMMAND_MARK} from './records.mjs';
 import {footEntry, setFoot} from './foot.mjs';
 import {readRecord, listRecords, commitRecords} from './store.mjs';
-import {branchTip, readAt, ConflictError} from './git-store.mjs';
+import {branchTip, inCommand, readAt, ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, itemFile, purposeFile} from './paths.mjs';
 import {checkItem, checkItems, itemNotes, placeholderIn, scenarioLines, dropInstructionLines} from './plan.mjs';
 import {today, sessionOf, defaultOrHead, shortRef, fullRef, capabilityNames, requirementsAt, readItem, projectItems, itemLines, templatePlaceholders, staleOf, whatItIs} from './inputs.mjs';
@@ -150,7 +150,8 @@ export function commitText(text, {route, owner, base, session}) {
 
 // ---- govkit items, item show, item drop
 const ids = repo => listRecords(repo, 'items').map(p => /^items\/([^/]+)\.md$/.exec(p)?.[1]).filter(i => i && NAME.test(i)).sort();
-export function items(ctx, opts = {}) {
+export const items = (...a) => inCommand(() => itemsRun(...a));
+function itemsRun(ctx, opts = {}) {
   const {repo} = ctx, capability = opts.capability === undefined ? null : collapse(opts.capability);
   if (capability !== null && !NAME.test(capability)) throw refuse('bad-name', 'retry-safe', `"${capability}" is not a valid capability name.`, NOTHING_WRITTEN);
   const view = projectItems(repo, defaultOrHead(repo)), lines = itemLines(view, {capability, ready: !!opts.ready, all: !!opts.all});

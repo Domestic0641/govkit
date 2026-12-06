@@ -4,12 +4,12 @@ import {runProjectCheck} from './check-lock.mjs';
 import {mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {git, GitError, defaultResolution, codeId} from './git-store.mjs';
+import {git, GitError, defaultResolution, codeId, commitOf} from './git-store.mjs';
 import {readConfig, POLICIES} from './config.mjs';
 import {CHANGE_PREFIX} from './paths.mjs';
 
 const firstLine = e => String(e?.stderr || e?.message || e || '').trim().split('\n')[0];
-const sha = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || null;
+const sha = commitOf;
 const isAncestor = (repo, a, b) => git(repo, ['merge-base', '--is-ancestor', a, b], {soft: true}) !== null;
 
 // ---- the publication policy and the project's check: govkit.yaml at a ref (config.mjs). Both throw ConfigError when it is
@@ -25,10 +25,10 @@ export function defaultBranch(repo) {
   const remotes = (git(repo, ['remote'], {soft: true}) ?? '').split('\n').filter(Boolean);
   for (const r of remotes) {
     for (const p of [`refs/remotes/${r}/`, `${r}/`]) {
-      if (name.startsWith(p) && git(repo, ['show-ref', '--verify', '--quiet', `refs/remotes/${r}/${name.slice(p.length)}`], {soft: true}) !== null) name = name.slice(p.length);
+      if (name.startsWith(p) && commitOf(repo, `refs/remotes/${r}/${name.slice(p.length)}`) !== null) name = name.slice(p.length);
     }
   }
-  if (git(repo, ['show-ref', '--verify', '--quiet', `refs/heads/${name}`], {soft: true}) === null) return {error: `the default branch ${ref} has no local branch ${name}`};
+  if (commitOf(repo, `refs/heads/${name}`) === null) return {error: `the default branch ${ref} has no local branch ${name}`};
   return {name};
 }
 

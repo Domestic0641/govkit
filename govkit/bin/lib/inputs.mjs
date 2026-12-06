@@ -5,7 +5,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {git, defaultRef, readAt, listAt, revParse, branchTip, codeTree} from './git-store.mjs';
+import {git, defaultRef, readAt, listAt, revParse, commitOf, branchTip, codeTree, worktreesOf} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
@@ -33,18 +33,18 @@ const hv = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
 export const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body.replace(/\n+$/, ''), f]; };
 
 // ---- git facts
-export const primaryTop = repo => /^worktree (.+)$/m.exec(git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '')?.[1] ?? repo;
+export const primaryTop = repo => worktreesOf(repo)[0]?.path ?? repo;
 // The default ref; when it cannot be resolved, the HEAD of the primary checkout.
 // The default ref a reader uses. In a clone the resolution names the remote's branch; when the local branch of that name
 // holds everything the remote one does (a merge made here and not yet published, as the manual policy leaves it), the local
 // branch is the one to read, so what was delivered here shows as delivered and the next change starts from it.
 export function defaultOrHead(repo) {
   let ref;
-  try { ref = defaultRef(repo); } catch { return git(primaryTop(repo), ['rev-parse', 'HEAD'], {soft: true})?.trim() || 'HEAD'; }
+  try { ref = defaultRef(repo); } catch { return commitOf(primaryTop(repo), 'HEAD') ?? 'HEAD'; }
   const m = /^(?:refs\/remotes\/)?([^/]+)\/(.+)$/.exec(ref);
-  if (!m || git(repo, ['show-ref', '--verify', '--quiet', `refs/remotes/${m[1]}/${m[2]}`], {soft: true}) === null) return ref;
+  if (!m || commitOf(repo, `refs/remotes/${m[1]}/${m[2]}`) === null) return ref;
   const local = `refs/heads/${m[2]}`;
-  if (git(repo, ['show-ref', '--verify', '--quiet', local], {soft: true}) === null) return ref;
+  if (commitOf(repo, local) === null) return ref;
   return git(repo, ['merge-base', '--is-ancestor', ref, local], {soft: true}) !== null ? m[2] : ref;
 }
 // In a clone: the local and the remote default branch, when both exist ({local, remote, name}), else null.
@@ -65,14 +65,11 @@ export function defaultDiverged(repo) {
   return anc(p.local, p.remote) || anc(p.remote, p.local) ? null : p;
 }
 // The full commit id of a ref, or 'none': what an item's and an entry's base holds (a short id may grow ambiguous).
-export const fullRef = (repo, ref) => git(repo, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], {soft: true})?.trim() || 'none';
+export const fullRef = (repo, ref) => commitOf(repo, ref) ?? 'none';
 export const shortRef = (repo, ref) => git(repo, ['rev-parse', '--short', ref], {soft: true})?.trim() || 'none';
 // The worktree where a branch is checked out, or null.
 export function worktreeOf(repo, branch) {
-  for (const block of (git(repo, ['worktree', 'list', '--porcelain'], {soft: true}) ?? '').split('\n\n')) {
-    if (/^branch (.+)$/m.exec(block)?.[1] === `refs/heads/${branch}`) return /^worktree (.+)$/m.exec(block)?.[1] ?? null;
-  }
-  return null;
+  return worktreesOf(repo).find(w => w.branch === branch)?.path ?? null;
 }
 const readJson = path => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
 
