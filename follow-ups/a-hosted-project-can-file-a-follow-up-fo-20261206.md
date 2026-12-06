@@ -28,5 +28,5 @@ How a follow-up would reach the kit's repository from another machine; whether a
 - summary: A hosted project can file a follow-up for govkit itself, not only for the project
 - for: distribution
 - seen-in: direct work
-- status: open
-- note:
+- status: taken
+- note: taken: kit-follow-ups-from-projects (the owner said: Yes)
