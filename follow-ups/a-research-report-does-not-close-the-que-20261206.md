@@ -28,5 +28,5 @@ none
 - summary: A research report does not close the questions it answers, and a packet can carry the question without its report
 - for: research
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: open
+- note: open: 3 yes

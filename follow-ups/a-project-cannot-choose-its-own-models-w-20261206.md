@@ -28,5 +28,5 @@ none
 - summary: A project cannot choose its own models without editing a kit file
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: open
+- note: open: 3 yes

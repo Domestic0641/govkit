@@ -28,5 +28,5 @@ none
 - summary: This repository has no `origin` remote, so nothing the kit publishes leaves the host
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: open
+- note: open: 3 yes

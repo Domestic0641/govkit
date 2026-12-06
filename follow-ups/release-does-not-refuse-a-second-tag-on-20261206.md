@@ -28,5 +28,5 @@ none
 - summary: `release` does not refuse a second tag on a commit that already holds one
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: open
+- note: open: 3 yes
