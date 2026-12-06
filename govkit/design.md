@@ -80,6 +80,8 @@ kit.
 | `execution` | How the tasks of a change are carried out: by whom, in which context, and where the work is kept. |
 | `records` | What the kit writes down as a change goes through its actions, and how it makes sure each record is complete before the work goes on. |
 | `completion` | How a change ends: the owner's acceptance, the merge, and the update of the requirements. |
+| `distribution` | How govkit gets into a project and is kept current there: cutting a release, installing it, updating it, and the one-time move of a project from the old kit. |
+| `project-processes` | How a project adds its own repeatable, governed process on top of the kit, such as a data change that follows fixed steps. It has no requirements yet; its wanted item is `project-defined-processes`. |
 
 ## The parts and what each is for
 

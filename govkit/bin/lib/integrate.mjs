@@ -18,7 +18,7 @@ export const policyOf = (repo, ref) => readConfig(repo, ref).publication;
 export const projectCheck = (repo, ref) => readConfig(repo, ref).check;
 
 // ---- the default branch's local name
-function defaultBranch(repo) {
+export function defaultBranch(repo) {
   let ref;
   try { ref = defaultResolution(repo).ref; } catch (e) { return {error: firstLine(e)}; }
   let name = ref.replace(/^refs\/heads\//, '');

@@ -217,7 +217,7 @@ own for an action.
 ## What is where
 
 - `capabilities/`: what the kit must guarantee, as requirements with
-  scenarios; it lists eight capabilities. `govkit/design.md`: its
+  scenarios; it lists nine capabilities. `govkit/design.md`: its
   definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
@@ -239,7 +239,10 @@ own for an action.
   `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
   `rule` and `standard` (each prints one text whole), `route`, `draft`, `open`,
   `items`, `item show` and `item drop`, `hand` and `hand wait`, `follow-up`,
-  `status`, `help`.
+  `install`, `update`, `version`, `release`, `status`, `help`.
+- `govkit/docs/install-and-update.md`: how to cut a release, install it in
+  a project, update it and read the version; which files are the kit's and
+  which the project's; what each refusal means.
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
   Read `govkit/rules/capabilities.md` before editing `capabilities/`
