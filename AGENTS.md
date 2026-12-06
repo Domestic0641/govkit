@@ -213,7 +213,7 @@ Loaded in every session, inside an action or not.
 ## Project settings
 
 `govkit.yaml` holds what this project sets for the kit: the publication
-policy (`manual` here), the check run before a merge, and any rules of its
+policy, the check run before a merge, and any rules of its
 own for an action.
 
 ## What is where
