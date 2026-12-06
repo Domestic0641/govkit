@@ -28,5 +28,5 @@ none
 - summary: `hand.test.mjs` (127-181 s), `complete.test.mjs` (192-225 s) and `action.test.mjs` (93-129 s) dominate the suite; two "re-review: a changed Meaning..." tests take 10-15 s each
 - for: records
 - seen-in: model-selection
-- status: offered
-- note:
+- status: done
+- note: done: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up (duplicate of execution-is-slow-because-the-tests-a-ta-20261204)
