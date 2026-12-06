@@ -28,5 +28,5 @@ Today govkit update refuses while a change is open in the project, and it commit
 - summary: One command finds every project hosted on govkit, updates them all, and merges the updated main into their active change branches
 - for: distribution
 - seen-in: direct work
-- status: open
-- note:
+- status: taken
+- note: taken: projects-stay-current (the owner said: Yes)
