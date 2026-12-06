@@ -46,9 +46,15 @@ test('projectCheck: none, good, malformed', () => {
   const s = setup();
   assert.equal(projectCheck(s.repo, 'main'), null);
   commit(s.repo, {'govkit.yaml': 'check:\n  command: ["node", "-e", "1"]\n'}, 'kit');
-  assert.deepEqual(projectCheck(s.repo, 'main'), {command: ['node', '-e', '1'], timeout: 600});
+  assert.deepEqual(projectCheck(s.repo, 'main'), {command: ['node', '-e', '1'], timeout: 600, ceiling: 2400, exclusive: 'project'});
   commit(s.repo, {'govkit.yaml': 'check:\n  command:\n    - npm\n    - test\n  timeout: 30\n'}, 'kit');
-  assert.deepEqual(projectCheck(s.repo, 'main'), {command: ['npm', 'test'], timeout: 30});
+  assert.deepEqual(projectCheck(s.repo, 'main'), {command: ['npm', 'test'], timeout: 30, ceiling: 120, exclusive: 'project'});
+  commit(s.repo, {'govkit.yaml': 'check:\n  command: ["a"]\n  timeout: 30\n  ceiling: 50\n  exclusive: host\n'}, 'kit');
+  assert.deepEqual(projectCheck(s.repo, 'main'), {command: ['a'], timeout: 30, ceiling: 50, exclusive: 'host'});
+  commit(s.repo, {'govkit.yaml': 'check:\n  command: ["a"]\n  timeout: 30\n  ceiling: 30\n'}, 'kit');
+  assert.throws(() => projectCheck(s.repo, 'main'), /check\.ceiling is not a whole number of seconds over check\.timeout/);
+  commit(s.repo, {'govkit.yaml': 'check:\n  command: ["a"]\n  exclusive: all\n'}, 'kit');
+  assert.throws(() => projectCheck(s.repo, 'main'), /check\.exclusive is "all"; it is project or host/);
   commit(s.repo, {'govkit.yaml': 'check:\n  command: npm test\n'}, 'kit');
   assert.throws(() => projectCheck(s.repo, 'main'), /kit\.yaml/);
   commit(s.repo, {'govkit.yaml': 'check: [\n'}, 'kit');
@@ -98,6 +104,12 @@ test('buildMerge: the project check fails, passes, or is skipped', () => {
   const p = build(passing);
   assert.equal(p.ok, true, JSON.stringify(p)); assert.equal(p.check, 'passed');
   assert.equal(scratchCount(passing.repo), 0);
+  // a run past the expected time passes and says so; one at the ceiling is a hang and fails
+  const said = [], slow = setup({kit: 'check:\n  command: ["node", "-e", "setTimeout(() => {}, 1500)"]\n  timeout: 1\n  ceiling: 4\n'});
+  assert.equal(build(slow, {say: l => said.push(l)}).check, 'passed');
+  assert.match(said.join('\n'), /up to 1 s expected, stopped at 4 s[\s\S]*passed · 1\.[5-9] s \(expected 1 s\)/);
+  const hang = build(setup({kit: 'check:\n  command: ["node", "-e", "setTimeout(() => {}, 5000)"]\n  timeout: 1\n  ceiling: 2\n'}));
+  assert.equal(hang.code, 'check-failed'); assert.match(hang.detail, /hang: stopped at 2 s/);
 });
 
 test('buildMerge: already merged with a completion commit', () => {
