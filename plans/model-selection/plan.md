@@ -172,3 +172,11 @@ Read: `govkit/docs/action-command.md`, `govkit/records/README.md`, `govkit/trace
 - 5.4 `govkit/needs.md`: E6 and A11 say the model for a role comes from the kit, host, project, change and hand-over choices.
 Proof: `node govkit/bin/check-cards.mjs` exits 0.
 Where: a worker.
+
+### 6. The project's check completes on this change
+Realizes: The owner chooses which model each role uses
+Read: `govkit.yaml`, `tests/govkit/fixtures.mjs`, `tests/govkit/hand.test.mjs`, `tests/govkit/git-store.test.mjs`, `tests/govkit/models.test.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/launch.mjs`
+- 6.1 (no file): the test file that stops the project's check (twice its output ended at test 165, "commitRecords refuses a new ledger that does not parse", and then nothing until the 300 s limit) is found by running the check's files one at a time, each under its own short limit, and the same file is run once at the default branch's code to show whether this change causes the stop; the evidence names the file, the test and the cause.
+- 6.2 `tests/govkit/hand.test.mjs` (or the file 6.1 names, where the cause is): when this change causes the stop, it no longer does: no test waits on a process, a prompt or a lock that this change's code or fixtures left behind. When the default branch stops the same way, nothing is changed and the evidence says so, as a blocker.
+Proof: `node --test --test-timeout=110000 tests/govkit/hand.test.mjs` exits 0 (the check reports files in its list's order, and `hand.test.mjs`, which this change edits, comes right after `git-store.test.mjs`, whose test 165 was the last output; if 6.1 names another file, the evidence says so and gives its run).
+Where: a worker.
