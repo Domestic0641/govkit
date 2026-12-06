@@ -28,5 +28,5 @@ none
 - summary: `bin/govkit` in a project is written once and never refreshed by an update
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: dropped
+- note: dropped: 3 yes

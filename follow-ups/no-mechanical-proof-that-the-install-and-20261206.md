@@ -28,5 +28,5 @@ none
 - summary: No mechanical proof that the install and release tests leave no temporary folder behind
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: dropped
+- note: dropped: 3 yes

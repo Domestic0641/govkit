@@ -28,5 +28,5 @@ none
 - summary: A test run that proves no temporary folder is left behind (a runner guard) for the install and release tests
 - for: distribution
 - seen-in: install-and-upgrade
-- status: offered
-- note:
+- status: dropped
+- note: dropped: 3 yes
