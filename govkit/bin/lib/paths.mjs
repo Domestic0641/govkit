@@ -18,6 +18,8 @@ export const itemFile = id => named(id, n => `items/${n}.md`);
 export const GOVERNANCE_LEDGER = 'ledger.md';
 export const RESEARCH_FILE = 'research.md';
 export const followUpFile = id => named(id, n => `follow-ups/${n}.md`);
+// A change's model choices (not a ledger: rewritten whole by `govkit models set`).
+export const modelsFile = plan => named(plan, n => `models/${n}.yaml`);
 // On the default branch and the change's branch.
 export const requirementsFile = name => named(name, n => `capabilities/${n}.md`);
 export const planFile = plan => named(plan, n => `plans/${n}/plan.md`);

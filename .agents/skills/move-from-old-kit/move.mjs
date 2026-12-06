@@ -1,0 +1,491 @@
+#!/usr/bin/env node
+// Moves a project from the old kit (OSGK) to govkit. Run from the govkit repository, never from a release:
+//   node .agents/skills/move-from-old-kit/move.mjs survey <project>                    lists what the project holds; writes nothing
+//   node .agents/skills/move-from-old-kit/move.mjs check  <project>                    checks <project>/.govkit/move/proposal.md; prints the owner's one ask
+//   node .agents/skills/move-from-old-kit/move.mjs apply  <project> [--kit <repo>]     makes branch move-to-govkit in a worktree of its own; commits nothing
+//   node .agents/skills/move-from-old-kit/move.mjs finish <project> --owner "<words>"  commits the branch and the records, deletes merged change/ branches, renames the others, prints the report
+// SKILL.md beside this file says how to use each step. The skill is in no release and goes once the fifth project has moved.
+import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync, rmdirSync, renameSync} from 'node:fs';
+import {join, resolve, dirname} from 'node:path';
+import {realpathSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {git} from '../../../govkit/bin/lib/git-store.mjs';
+import {Refusal, refuse, NOTHING_WRITTEN} from '../../../govkit/bin/lib/refusal.mjs';
+import {install} from '../../../govkit/bin/lib/install.mjs';
+import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, WORKTREES, purposeFile, requirementsFile} from '../../../govkit/bin/lib/paths.mjs';
+import {commitRecords} from '../../../govkit/bin/lib/store.mjs';
+import {footText} from '../../../govkit/bin/lib/foot.mjs';
+import {commitFollowUp, checkTarget} from '../../../govkit/bin/lib/follow-up.mjs';
+
+const KIT_REPO = resolve(import.meta.dirname, '..', '..', '..'), KIT_ROOT = join(KIT_REPO, 'govkit');
+export const BRANCH = 'move-to-govkit', OLD_PREFIX = 'old-kit/';
+export const OLD_BEGIN = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->', OLD_END = '<!-- END OPENSPEC GOVERNANCE KIT -->';
+export const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
+const stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, tail);
+const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const real = p => { try { return realpathSync(p); } catch { return resolve(p); } };
+const sha = data => createHash('sha256').update(data).digest('hex');
+const tryGit = (repo, args) => git(repo, args, {soft: true});
+const moveDir = top => join(top, '.govkit', 'move'), proposalFile = top => join(moveDir(top), 'proposal.md'), stateFile = top => join(moveDir(top), 'state.json');
+const worktreePath = top => join(top, WORKTREES, BRANCH);
+
+// ---------------------------------------------------------------- reading a spec
+// A spec is `## Purpose`, then `### Requirement: <title>` blocks with `#### Scenario: <name>` parts whose lines are bold WHEN, THEN, AND or GIVEN.
+// GIVEN is carried into the WHEN of its scenario, AND into the WHEN or THEN it follows; so that the kit, which reads WHEN and THEN only, loses no condition.
+export function readSpec(name, text) {
+  const lines = String(text).replace(/\r\n/g, '\n').split('\n'), problems = [], requirements = [], purpose = [];
+  let mode = null, req = null, sc = null, part = null;
+  const bad = (no, why) => problems.push(`line ${no}: ${why}`);
+  const closeScenario = () => {
+    if (!sc) return;
+    let last = null;
+    for (const p of sc.parts) {
+      if (p.kind === 'GIVEN') { sc.when.push(`given ${p.text}`); last = 'WHEN'; }
+      else if (p.kind === 'WHEN') { sc.when.push(p.text); last = 'WHEN'; }
+      else if (p.kind === 'THEN') { sc.then.push(p.text); last = 'THEN'; }
+      else if (!last) problems.push(`scenario "${sc.name}" of "${req.title}": an AND line comes before any WHEN, THEN or GIVEN`);
+      else (last === 'WHEN' ? sc.when : sc.then).push(`and ${p.text}`);
+    }
+    if (!sc.when.length) problems.push(`scenario "${sc.name}" of "${req.title}" has no WHEN`);
+    if (!sc.then.length) problems.push(`scenario "${sc.name}" of "${req.title}" has no THEN`);
+    delete sc.parts; sc = null; part = null;
+  };
+  lines.forEach((l, i) => {
+    const no = i + 1;
+    if (/^##\s+Purpose\s*$/.test(l)) { closeScenario(); mode = 'purpose'; req = null; return; }
+    if (/^##(?!#)\s/.test(l)) { closeScenario(); mode = null; req = null; return; }
+    if (/^#\s/.test(l)) return;
+    const rm = /^###\s+Requirement:\s*(.+?)\s*$/.exec(l);
+    if (rm) {
+      closeScenario();
+      if (requirements.some(r => r.title === rm[1])) bad(no, `the requirement "${rm[1]}" appears twice`);
+      req = {key: `${name}/${rm[1]}`, spec: name, title: rm[1], prose: [], scenarios: []}; requirements.push(req); mode = 'req'; return;
+    }
+    const sm = /^####\s+Scenario:\s*(.+?)\s*$/.exec(l);
+    if (sm) {
+      closeScenario();
+      if (!req) { bad(no, `a scenario "${sm[1]}" outside any requirement`); return; }
+      sc = {name: sm[1], when: [], then: [], parts: []}; req.scenarios.push(sc); mode = 'scen'; return;
+    }
+    if (/^#{1,6}\s/.test(l)) { bad(no, `the heading "${l.trim()}" is not one the move reads`); return; }
+    if (mode === 'purpose') { purpose.push(l); return; }
+    if (mode === 'req' && req) { req.prose.push(l); return; }
+    if (mode === 'scen' && sc) {
+      if (!l.trim()) { part = null; return; }
+      const bm = /^\s*[-*]\s+\*\*(WHEN|THEN|AND|GIVEN)\*\*:?\s*(.*)$/.exec(l);
+      if (bm) { part = {kind: bm[1], text: bm[2].trim()}; sc.parts.push(part); }
+      else if (/^\s*[-*]\s/.test(l)) bad(no, `a scenario line that is not a bold WHEN, THEN, AND or GIVEN: "${collapse(l).slice(0, 80)}"`);
+      else if (part) part.text = collapse(`${part.text} ${l}`);
+      else bad(no, `text in a scenario that is not a bold WHEN, THEN, AND or GIVEN line: "${collapse(l).slice(0, 80)}"`);
+    }
+  });
+  closeScenario();
+  for (const r of requirements) { r.sentence = r.prose.join('\n').replace(/^\n+|\n+$/g, '').trim(); delete r.prose; }
+  return {purpose: collapse(purpose.join(' ')), requirements, problems};
+}
+
+// ---------------------------------------------------------------- the survey
+const globRe = p => {
+  const body = p.replace(/\/+$/, '').replace(/[.+^${}()|\\[\]]/g, '\\$&').replace(/\*\*/g, '\0').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\0/g, '.*');
+  return new RegExp(`^${body}(?:/.*)?$`);
+};
+const lsFiles = top => (tryGit(top, ['ls-files', '-z']) ?? '').split('\0').filter(Boolean).sort();
+const readText = f => { try { if (statSync(f).size > 1 << 20) return null; const b = readFileSync(f); return b.includes(0) ? null : b.toString('utf8'); } catch { return null; } };
+
+export function defaultBranch(top) {
+  const head = tryGit(top, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])?.trim();
+  const has = b => tryGit(top, ['show-ref', '--verify', '--quiet', `refs/heads/${b}`]) !== null;
+  if (head && has(head.replace(/^origin\//, ''))) return head.replace(/^origin\//, '');
+  for (const b of ['main', 'master']) if (has(b)) return b;
+  return tryGit(top, ['symbolic-ref', '--short', 'HEAD'])?.trim() || 'main';
+}
+const worktrees = top => {
+  const out = [];
+  for (const block of (tryGit(top, ['worktree', 'list', '--porcelain']) ?? '').split('\n\n')) {
+    const p = /^worktree (.+)$/m.exec(block)?.[1], b = /^branch refs\/heads\/(.+)$/m.exec(block)?.[1];
+    if (p) out.push({path: p, branch: b ?? null});
+  }
+  return out;
+};
+// Units of a want: a folder holding `roadmap.md` or `improvement.md`, else a loose .md file. Archive folders are history, not wants.
+function unitsOf(files, root, marker) {
+  const live = files.filter(f => f.startsWith(`${root}/`) && f.split('/')[1] !== 'archive'), units = new Map();
+  for (const f of live) if (f.endsWith(`/${marker}`)) units.set(dirname(f), {key: dirname(f), file: f});
+  for (const f of live) {
+    if (!f.endsWith('.md') || /(^|\/)README\.md$/.test(f) || [...units.keys()].some(k => f.startsWith(`${k}/`))) continue;
+    units.set(f, {key: f, file: f});
+  }
+  return [...units.values()].sort((a, b) => (a.key < b.key ? -1 : 1));
+}
+const checkOf = text => {
+  const c = /^command:\s*\[(.*)\]\s*$/m.exec(text), t = /^timeout:\s*(\d+)/m.exec(text);
+  return c ? {command: c[1].split(',').map(x => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean), timeout: t ? Number(t[1]) : null} : null;
+};
+export function oldBlock(text) {
+  const lines = String(text).split('\n'), b = [], e = [];
+  let at = 0;
+  const starts = lines.map(l => { const s = at; at += l.length + 1; return s; });
+  lines.forEach((l, i) => { if (l.trim() === OLD_BEGIN) b.push(i); else if (l.trim() === OLD_END) e.push(i); });
+  if (!b.length && !e.length) return null;
+  if (b.length !== 1 || e.length !== 1 || e[0] < b[0]) return {problem: 'its old-kit block markers are not one BEGIN followed by one END'};
+  return {start: starts[b[0]], end: Math.min(String(text).length, starts[e[0]] + lines[e[0]].length + 1), lines: [b[0] + 1, e[0] + 1]};
+}
+
+export function survey(folder) {
+  const given = resolve(folder ?? '');
+  if (!folder || !existsSync(given) || !statSync(given).isDirectory()) throw stop('no-folder', `${folder ?? '(none)'} is not a folder. Give the project's top folder.`);
+  const top = tryGit(given, ['rev-parse', '--show-toplevel'])?.trim();
+  if (!top || real(top) !== real(given)) throw stop('not-a-checkout-top', `${given} is not the top folder of a git checkout. Give the project's top folder.`);
+  if (!existsSync(join(top, '.openspec-kit'))) throw stop('no-old-kit', `${top} holds no .openspec-kit/, so it is not on the old kit; there is nothing to move.`);
+  const files = lsFiles(top), S = {top, default: defaultBranch(top)};
+  let state = null;
+  try { state = JSON.parse(readFileSync(join(top, '.openspec-kit', 'install-state.json'), 'utf8')); } catch { /* version unknown */ }
+  S.version = state?.release?.tag ?? 'unknown';
+  const managed = new Set((state?.managedFiles ?? []).map(f => f.path));
+  let patterns = [];
+  try { patterns = readFileSync(join(top, '.openspec-kit', 'distribution.txt'), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')); } catch { /* none */ }
+  const res = patterns.map(globRe), listed = files.filter(f => res.some(r => r.test(f)));
+  S.listed = {patterns, files: listed, unrecorded: listed.filter(f => !managed.has(f) && f !== '.openspec-kit/install-state.json')};
+  S.extras = files.filter(f => !listed.includes(f) && (/^\.agents\/skills\/openspec-[^/]+\//.test(f) || f === '.agents/skills/.openspec-target'));
+  S.osgk = files.filter(f => f.startsWith('.osgk/')).map(f => {
+    const text = readText(join(top, f)) ?? '';
+    const sets = [...text.matchAll(/^([A-Za-z][\w-]*):[ \t]*(.*)$/gm)].map(m => (m[2].trim() && !/^[|>]/.test(m[2].trim()) ? `${m[1]} = ${m[2].trim().slice(0, 80)}` : m[1]));
+    return {file: f, sets, check: /(^|\/)integration-check\.yaml$/.test(f) ? checkOf(text) : null};
+  });
+  const agentsText = existsSync(join(top, 'AGENTS.md')) ? readFileSync(join(top, 'AGENTS.md'), 'utf8') : '';
+  S.block = oldBlock(agentsText);
+  S.specs = [];
+  for (const f of files.filter(x => /^openspec\/specs\/[^/]+\/spec\.md$/.test(x))) {
+    const name = f.split('/')[2], r = readSpec(name, readFileSync(join(top, f), 'utf8'));
+    S.specs.push({name, file: f, purpose: r.purpose, requirements: r.requirements, problems: r.problems});
+  }
+  const arch = dir => [...new Set(files.filter(f => f.startsWith(`${dir}/archive/`)).map(f => f.split('/')[dir.split('/').length + 1]))].sort();
+  S.history = {changes: arch('openspec/changes'), roadmaps: arch('roadmaps'), improvements: arch('improvements')};
+  const wts = worktrees(top);
+  S.branches = (tryGit(top, ['for-each-ref', '--format=%(refname:short)', `refs/heads/${CHANGE_PREFIX}`]) ?? '').split('\n').filter(Boolean).sort().map(b => ({
+    name: b, ahead: Number(tryGit(top, ['rev-list', '--count', `${S.default}..${b}`])?.trim() || 0), worktree: wts.find(w => w.branch === b)?.path ?? null}));
+  const folders = existsSync(join(top, 'openspec', 'changes')) ? readdirSync(join(top, 'openspec', 'changes')).filter(n => n !== 'archive' && statSync(join(top, 'openspec', 'changes', n)).isDirectory()) : [];
+  const inFlight = new Map(folders.map(n => [n, {name: n, folder: `openspec/changes/${n}`, branch: null}]));
+  for (const b of S.branches.filter(x => x.ahead > 0)) { const n = b.name.slice(CHANGE_PREFIX.length); inFlight.set(n, {name: n, folder: inFlight.get(n)?.folder ?? null, branch: b.name}); }
+  S.inFlight = [...inFlight.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
+  S.roadmaps = unitsOf(files, 'roadmaps', 'roadmap.md');
+  S.proposals = unitsOf(files, 'improvements', 'improvement.md');
+  const skip = new Set([...listed, ...S.extras]);
+  S.names = [];
+  for (const f of files) {
+    if (skip.has(f) || /^(openspec|\.osgk|roadmaps|improvements)\//.test(f)) continue;
+    const text = readText(join(top, f));
+    if (text === null) continue;
+    const blk = f === 'AGENTS.md' && S.block?.lines ? S.block.lines : null, hits = [];
+    text.split('\n').forEach((l, i) => { if (/osgk|openspec-kit/i.test(l) && !(blk && i + 1 >= blk[0] && i + 1 <= blk[1])) hits.push({n: i + 1, text: collapse(l).slice(0, 160)}); });
+    if (hits.length) S.names.push({file: f, lines: hits});
+  }
+  S.unreadable = S.specs.filter(s => s.problems.length).map(s => ({name: s.name, file: s.file, problems: s.problems}));
+  if (S.block?.problem) S.unreadable.push({name: 'AGENTS.md', file: 'AGENTS.md', problems: [S.block.problem]});
+  return S;
+}
+export const surveyFingerprint = S => sha(JSON.stringify(S));
+
+export function surveyText(S) {
+  const L = [`Survey of ${S.top} (nothing was written)`, '', `Old kit: version ${S.version}; the project's default branch is ${S.default}.`, ''];
+  L.push(`Files the old kit's own list names (${S.listed.files.length}), from ${S.listed.patterns.map(p => `\`${p}\``).join(', ') || 'no list'}:`, ...S.listed.files.map(f => `  ${f}`));
+  L.push(S.listed.unrecorded.length ? `Of these, tracked files its install record does not hold (${S.listed.unrecorded.length}), which the move would remove with the rest:\n${S.listed.unrecorded.map(f => `  ${f}`).join('\n')}` : 'Of these, none is missing from its install record.', '');
+  L.push(`Extras its install added that the list leaves out (${S.extras.length}):`, ...(S.extras.length ? S.extras.map(f => `  ${f}`) : ['  none']), '');
+  L.push(`The project's own old-kit settings under .osgk/ (${S.osgk.length} file${S.osgk.length === 1 ? '' : 's'}):`, ...(S.osgk.length ? S.osgk.map(o => `  ${o.file}: sets ${o.sets.join('; ') || 'nothing readable'}`) : ['  none']), '');
+  L.push(`AGENTS.md holds the old block: ${S.block ? (S.block.problem ? `a problem: ${S.block.problem}` : `yes, lines ${S.block.lines[0]} to ${S.block.lines[1]}`) : 'no'}`, '');
+  L.push(`Specs (${S.specs.length}), each requirement by its key and its count of scenarios:`);
+  for (const s of S.specs) {
+    L.push(`  ${s.name} (${s.requirements.length} requirement${s.requirements.length === 1 ? '' : 's'}): ${s.purpose.slice(0, 160)}`);
+    for (const r of s.requirements) L.push(`    ${r.key} · ${r.scenarios.length} scenario${r.scenarios.length === 1 ? '' : 's'}`);
+  }
+  if (!S.specs.length) L.push('  none');
+  if (S.unreadable.length) L.push('', 'THE MOVE CANNOT REWRITE these, and every later step refuses this project until they are dealt with:', ...S.unreadable.flatMap(u => [`  ${u.file}`, ...u.problems.map(p => `    ${p}`)]));
+  L.push('', `History kept whole: ${S.history.changes.length} archived change(s) under openspec/changes/archive, ${S.history.roadmaps.length} under roadmaps/archive, ${S.history.improvements.length} under improvements/archive.`, '');
+  L.push(`Changes in flight (${S.inFlight.length}):`, ...(S.inFlight.length ? S.inFlight.map(c => `  ${c.name}${c.folder ? ` · folder ${c.folder}` : ''}${c.branch ? ` · branch ${c.branch}` : ''}`) : ['  none']), '');
+  L.push(`Every ${CHANGE_PREFIX} branch (${S.branches.length}), merged or not:`, ...(S.branches.length ? S.branches.map(b => `  ${b.name} · ${b.ahead ? `${b.ahead} commit(s) not on ${S.default}` : `merged into ${S.default}`}${b.worktree ? ` · held by the worktree ${b.worktree}` : ''}`) : ['  none']), '');
+  L.push(`Live roadmaps (${S.roadmaps.length}):`, ...(S.roadmaps.length ? S.roadmaps.map(u => `  ${u.key}`) : ['  none']));
+  L.push(`Open proposals (${S.proposals.length}):`, ...(S.proposals.length ? S.proposals.map(u => `  ${u.key}`) : ['  none']), '');
+  L.push(`Places outside the old kit's own files and openspec/ that name it (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`);
+  for (const n of S.names) L.push(`  ${n.file}`, ...n.lines.slice(0, 12).map(x => `    ${x.n}: ${x.text}`), ...(n.lines.length > 12 ? [`    (${n.lines.length - 12} more lines)`] : []));
+  if (!S.names.length) L.push('  none');
+  return L.join('\n') + '\n';
+}
+
+// ---------------------------------------------------------------- the proposal
+// One file the agent writes at <project>/.govkit/move/proposal.md; SKILL.md shows its form.
+export function parseProposal(text) {
+  const P = {capabilities: new Map(), placements: [], outdated: [], wants: [], changes: [], settings: undefined, problems: []};
+  let section = null, cap = null, field = null;
+  const bad = (n, why) => P.problems.push(`proposal line ${n}: ${why}`);
+  String(text).replace(/\r\n/g, '\n').split('\n').forEach((l, i) => {
+    const n = i + 1, h2 = /^##(?!#)\s+(.+?)\s*$/.exec(l), h3 = /^###(?!#)\s+(.+?)\s*$/.exec(l);
+    if (h2) { section = h2[1].toLowerCase(); cap = field = null; if (!['capabilities', 'requirements', 'out of date', 'wants', 'changes in flight', 'settings'].includes(section)) bad(n, `"## ${h2[1]}" is not a section of the proposal`); return; }
+    if (section === 'capabilities') {
+      if (h3) {
+        if (P.capabilities.has(h3[1])) bad(n, `the capability "${h3[1]}" is written twice`);
+        cap = {name: h3[1], fields: {}}; P.capabilities.set(h3[1], cap); field = null; return;
+      }
+      const fm = /^- \*\*(.+?):\*\*\s*(.*)$/.exec(l);
+      if (fm && cap) { field = fm[1]; cap.fields[field] = fm[2].trim(); return; }
+      if (cap && field && l.trim() && !/^#|^- /.test(l)) cap.fields[field] = collapse(`${cap.fields[field]} ${l}`);
+      return;
+    }
+    if (!/^- /.test(l)) return;
+    if (section === 'requirements') {
+      const m = /^- `([^`]+)`\s*(?:→|->)\s*(.+?)\s*$/.exec(l);
+      if (!m) return bad(n, `not "- \`<spec>/<requirement>\` → <capability | dropped: reason>": ${collapse(l).slice(0, 80)}`);
+      const d = /^dropped\b\s*:?\s*(.*)$/.exec(m[2]);
+      P.placements.push(d ? {key: m[1], dropped: true, reason: d[1].trim()} : {key: m[1], dropped: false, target: m[2].trim()});
+    } else if (section === 'out of date') {
+      const m = /^- `([^`]+)`\s*·\s*(keep|correct|drop)\b\s*:?\s*(.*)$/.exec(l);
+      if (!m) return bad(n, `not "- \`<key>\` · keep | correct: <corrected text> | drop: <reason>": ${collapse(l).slice(0, 80)}`);
+      P.outdated.push({key: m[1], rec: m[2], text: m[3].trim()});
+    } else if (section === 'wants') {
+      const m = /^- `([^`]+)`\s*·\s*(keep|drop|closed)\b(.*)$/.exec(l);
+      if (!m) return bad(n, `not "- \`<roadmap or proposal>\` · keep | drop | closed · …": ${collapse(l).slice(0, 80)}`);
+      const parts = m[3].split(' · ').map(x => x.trim()).filter(Boolean), tag = k => parts.find(x => x.toLowerCase().startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
+      const plain = parts.filter(x => !/^(for|why):/i.test(x));
+      P.wants.push({key: m[1], kind: m[2], target: tag('for'), why: tag('why'), summary: m[2] === 'closed' ? '' : plain[0] ?? '', reason: m[2] === 'closed' ? plain.join(' · ') : tag('why')});
+    } else if (section === 'changes in flight') {
+      const m = /^- `?([^`·]+?)`?\s*·\s*(finished|parked)\b(.*)$/.exec(l);
+      if (!m) return bad(n, `not "- <change> · finished" or "- <change> · parked · for: <capability | new> · owner: \\"<their words>\\"": ${collapse(l).slice(0, 80)}`);
+      const parts = m[3].split(' · ').map(x => x.trim()).filter(Boolean), tag = k => parts.find(x => x.toLowerCase().startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
+      P.changes.push({name: m[1].trim(), state: m[2], target: tag('for'), owner: tag('owner').replace(/^"(.*)"$/, '$1').trim()});
+    } else if (section === 'settings') {
+      if (/^- none\s*$/i.test(l)) { P.settings = null; return; }
+      const m = /^- check:\s*(\[.*\])\s*·\s*timeout\s+(\d+)\s*$/.exec(l);
+      if (!m) return bad(n, 'not "- check: [\\"cmd\\", \\"arg\\"] · timeout <seconds>" or "- none"');
+      try { P.settings = {command: JSON.parse(m[1]), timeout: Number(m[2])}; } catch { bad(n, 'the check command is not a JSON list of words'); }
+    }
+  });
+  return P;
+}
+
+// ---------------------------------------------------------------- the check
+const refuseUnreadable = S => { if (S.unreadable.length) throw stop('unreadable-spec', `the move cannot rewrite ${S.unreadable.map(u => `${u.file} (${u.problems[0]})`).join('; ')}. Deal with it (the survey lists every problem), then run this again.`); };
+function loadMove(folder) {
+  const S = survey(folder);
+  refuseUnreadable(S);
+  const pf = proposalFile(S.top);
+  if (!existsSync(pf)) throw stop('no-proposal', `there is no proposal at ${pf}. Write it by hand, in the form SKILL.md shows, then run this again.`);
+  const text = readFileSync(pf, 'utf8');
+  return {S, text, P: parseProposal(text)};
+}
+export function problemsOf(S, P) {
+  const out = [...P.problems], reqs = new Map(S.specs.flatMap(s => s.requirements).map(r => [r.key, r]));
+  const files = lsFiles(S.top);
+  for (const [name, c] of P.capabilities) {
+    if (!NAME.test(name)) out.push(`the capability name "${name}" is not accepted: use lower-case letters, digits and hyphens, starting with a letter or digit`);
+    const missing = PURPOSE_FIELDS.filter(f => !c.fields[f]);
+    if (missing.length) out.push(`the capability ${name} has no purpose text for: ${missing.join(', ')}`);
+    if (files.includes(`capabilities/${name}.md`)) out.push(`the capability ${name} would overwrite the project's own capabilities/${name}.md`);
+    if (!P.placements.some(p => !p.dropped && p.target === name)) out.push(`the capability ${name} has no requirement placed in it`);
+  }
+  if (files.some(f => f.startsWith('history/'))) out.push('the project already has a history/ folder, where the old folders would go');
+  const seen = new Map();
+  for (const p of P.placements) {
+    if (!reqs.has(p.key)) { out.push(`the proposal places "${p.key}", which the survey does not list as a requirement`); continue; }
+    seen.set(p.key, (seen.get(p.key) ?? 0) + 1);
+    if (p.dropped && !p.reason) out.push(`the requirement ${p.key} is dropped with no reason`);
+    if (!p.dropped && !P.capabilities.has(p.target)) out.push(`the requirement ${p.key} goes to "${p.target}", which the proposal does not define as a capability`);
+  }
+  for (const [k, n] of seen) if (n > 1) out.push(`the requirement ${k} is placed ${n} times`);
+  for (const k of reqs.keys()) if (!seen.has(k)) out.push(`the requirement ${k} is placed nowhere and not dropped`);
+  for (const o of P.outdated) {
+    const p = P.placements.find(x => x.key === o.key);
+    if (!reqs.has(o.key)) out.push(`"${o.key}" is flagged out of date but is not a requirement the survey lists`);
+    else if (o.rec === 'drop' && p && !p.dropped) out.push(`the requirement ${o.key} is recommended "drop" but is placed in ${p.target}`);
+    else if (o.rec !== 'drop' && p?.dropped) out.push(`the requirement ${o.key} is recommended "${o.rec}" but is dropped`);
+    else if (o.rec === 'correct' && !o.text) out.push(`the requirement ${o.key} is recommended "correct" with no corrected text`);
+  }
+  const units = new Map([...S.roadmaps, ...S.proposals].map(u => [u.key, u]));
+  for (const w of P.wants) {
+    if (!units.has(w.key)) out.push(`"${w.key}" is not a live roadmap or an open proposal the survey lists`);
+    if (w.kind === 'keep' && (!w.target || (w.target !== 'new' && !P.capabilities.has(w.target)))) out.push(`the want ${w.key} is kept but names no capability of the proposal (or new) after "for:"`);
+    if (w.kind !== 'closed' && !w.summary) out.push(`the want ${w.key} has no summary`);
+    if (w.kind === 'drop' && !w.reason) out.push(`the want ${w.key} is dropped with no reason ("why: …")`);
+    if (w.kind === 'closed' && !w.reason) out.push(`the want ${w.key} is closed with no reason`);
+  }
+  for (const k of units.keys()) if (!P.wants.some(w => w.key === k)) out.push(`the ${S.roadmaps.some(u => u.key === k) ? 'live roadmap' : 'open proposal'} ${k} is not accounted for (offered, dropped or closed with a reason)`);
+  for (const c of S.inFlight) {
+    const x = P.changes.find(y => y.name === c.name);
+    if (!x) out.push(`the change in flight ${c.name} is neither finished nor parked in the proposal`);
+    else if (x.state === 'finished') out.push(`the change ${c.name} is still in flight (${c.branch ?? c.folder}); it is not finished: park it with the owner's words, or finish it under the old kit first`);
+    else {
+      if (!x.owner) out.push(`the change ${c.name} is parked with no owner words ("owner: \\"…\\"")`);
+      if (!x.target || (x.target !== 'new' && !P.capabilities.has(x.target))) out.push(`the parked change ${c.name} names no capability of the proposal (or new) after "for:"`);
+    }
+  }
+  for (const x of P.changes) if (!S.inFlight.some(c => c.name === x.name)) out.push(`the proposal names a change "${x.name}" that the survey does not show in flight`);
+  for (const b of S.branches) {
+    if (b.worktree) out.push(`the branch ${b.name} is checked out in the worktree ${b.worktree}: remove that worktree first (git worktree remove <path>), keeping the branch`);
+    if (b.ahead > 0 && tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
+  }
+  if (P.settings === undefined) out.push('the proposal has no "## Settings" section: write "- none" when nothing of .osgk/ is carried');
+  else if (P.settings) {
+    const have = S.osgk.map(o => o.check).find(c => c && c.command?.length);
+    if (!have || JSON.stringify(have.command) !== JSON.stringify(P.settings.command) || have.timeout !== P.settings.timeout) out.push('the check proposed for govkit.yaml is not the one .osgk/integration-check.yaml sets');
+    if (/^check:/m.test(readText(join(S.top, 'govkit.yaml')) ?? '')) out.push('the project\'s govkit.yaml already sets a check');
+  }
+  return out;
+}
+const refused = (problems, tail = NOTHING_WRITTEN) => stop('check-refused', `the proposal has ${problems.length} problem${problems.length === 1 ? '' : 's'}:\n${problems.map(p => `- ${p}`).join('\n')}\n`, tail);
+
+export function askText(S, P) {
+  const reqs = new Map(S.specs.flatMap(s => s.requirements).map(r => [r.key, r])), L = [];
+  L.push(`Moving ${S.top} from the old kit (${S.version}) to govkit. Nothing has been changed yet. The move is made on a branch, ${BRANCH}, and reaches the default branch (${S.default}) only on your own later yes.`, '');
+  L.push(`Capabilities proposed (${P.capabilities.size}), each with its whole purpose and its requirements:`);
+  for (const [name, c] of P.capabilities) {
+    L.push('', `${name}`, ...PURPOSE_FIELDS.map(f => `  ${f}: ${c.fields[f]}`), '  Requirements:');
+    for (const p of P.placements.filter(x => !x.dropped && x.target === name)) {
+      const o = P.outdated.find(x => x.key === p.key);
+      L.push(`    - ${reqs.get(p.key)?.title ?? p.key} (from ${reqs.get(p.key)?.spec ?? p.key}, ${reqs.get(p.key)?.scenarios.length ?? 0} scenarios)${o?.rec === 'correct' ? `, corrected to: ${o.text}` : ''}`);
+    }
+  }
+  const dropped = P.placements.filter(p => p.dropped);
+  L.push('', `Old specs merged or split: ${S.specs.map(s => `${s.name} → ${[...new Set(P.placements.filter(p => p.key.startsWith(`${s.name}/`)).map(p => (p.dropped ? '(dropped)' : p.target)))].join(' + ') || 'nowhere'}`).join('; ') || 'none'}.`);
+  L.push('', `Requirements dropped (${dropped.length}):`, ...(dropped.length ? dropped.map(p => `  - ${p.key}: ${p.reason}`) : ['  none']));
+  L.push('', `Requirements that look out of date (${P.outdated.length}), with my recommendation for each:`, ...(P.outdated.length ? P.outdated.map(o => `  - ${o.key}: ${o.rec}${o.text ? ` (${o.text})` : ''}`) : ['  none']));
+  const wants = P.wants.filter(w => w.kind !== 'closed'), closed = P.wants.filter(w => w.kind === 'closed');
+  L.push('', `Unfinished wants (${wants.length}), each filed as a follow-up if kept, with a pointer to its place under history/:`, ...(wants.length ? wants.map(w => `  - ${w.key} → ${w.kind === 'keep' ? `keep, for ${w.target}` : `drop (${w.reason})`}: ${w.summary} [history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key)?.file ?? w.key}]`) : ['  none']));
+  if (closed.length) L.push('', `Closed with a reason (${closed.length}):`, ...closed.map(w => `  - ${w.key}: ${w.reason}`));
+  const parked = P.changes.filter(c => c.state === 'parked');
+  L.push('', `Changes parked (${parked.length}), each kept on a branch ${OLD_PREFIX}<name> and filed as a follow-up, on your words:`, ...(parked.length ? parked.map(c => `  - ${c.name} (for ${c.target}): "${c.owner}"`) : ['  none']));
+  L.push('', `The old kit's extras to be removed (${S.extras.length}):`, ...(S.extras.length ? S.extras.map(f => `  ${f}`) : ['  none']));
+  L.push(`The old kit's own listed files to be removed: ${S.listed.files.length}, among them ${S.listed.unrecorded.length} tracked file(s) its install record does not hold:`, ...(S.listed.unrecorded.length ? S.listed.unrecorded.map(f => `  ${f}`) : ['  none']));
+  L.push(`The old block in AGENTS.md is removed${S.block ? '' : ' (there is none)'}, the rest of the file kept exactly.`);
+  L.push('', P.settings ? `Settings of .osgk/ proposed for govkit.yaml: a check before a merge, ${JSON.stringify(P.settings.command)}, timeout ${P.settings.timeout}.` : 'Settings of .osgk/ proposed for govkit.yaml: none.');
+  L.push(S.osgk.length ? `.osgk/ is kept whole under history/ (${S.osgk.map(o => o.file).join(', ')}).` : 'The project has no .osgk/.');
+  const gone = S.branches.filter(b => b.ahead === 0).map(b => `${b.name} (last commit ${lastCommit(S.top, b.name)})`), branches = S.branches.filter(b => b.ahead > 0).map(b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`);
+  L.push('', `Branches to be deleted (${gone.length}), already merged into ${S.default}, so they hold nothing it does not (the report gives each last commit, so it can be made again):`, ...(gone.length ? gone.map(b => `  ${b}`) : ['  none']));
+  L.push('', `Branches to be renamed (${branches.length}), not merged into ${S.default}, kept unchanged so that govkit does not mistake them for its own changes:`, ...(branches.length ? branches.map(b => `  ${b}`) : ['  none']));
+  L.push('', `Places that name the old kit (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`, ...(S.names.length ? S.names.map(n => `  ${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`) : ['  none']));
+  L.push('', 'openspec/, roadmaps/, improvements/ and .osgk/ move unchanged under history/.', '');
+  L.push('Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, the merges, the drops, the requirements kept, corrected or dropped as recommended, the wants kept or dropped as recommended, the changes parked, the files removed, the settings carried, the merged branches deleted and the others renamed.');
+  return L.join('\n') + '\n';
+}
+export function check(folder) {
+  const {S, P} = loadMove(folder), problems = problemsOf(S, P);
+  if (problems.length) throw refused(problems);
+  return {S, P, output: askText(S, P)};
+}
+
+// ---------------------------------------------------------------- apply
+const readSet = (S, P) => {
+  const reqs = new Map(S.specs.flatMap(s => s.requirements).map(r => [r.key, r])), caps = [];
+  for (const [name] of P.capabilities) {
+    const placed = [];
+    for (const r of S.specs.flatMap(s => s.requirements)) {
+      const p = P.placements.find(x => x.key === r.key);
+      if (p && !p.dropped && p.target === name) { const o = P.outdated.find(x => x.key === r.key && x.rec === 'correct'); placed.push({...reqs.get(r.key), sentence: o ? o.text : r.sentence}); }
+    }
+    caps.push({name, requirements: placed});
+  }
+  return caps;
+};
+export const capabilityText = cap => [`# ${cap.name}`, '', '## Requirements', ...cap.requirements.flatMap((r, i) => ['', `### Requirement: ${r.title} (R${i + 1})`, r.sentence, ...r.scenarios.flatMap(s => ['', `#### Scenario: ${s.name}`, ...s.when.map(w => `- WHEN ${w}`), ...s.then.map(t => `- THEN ${t}`)])])].join('\n') + '\n';
+const prune = (dir, stopAt) => { for (let d = dir; d !== stopAt && d.startsWith(stopAt); d = dirname(d)) { try { rmdirSync(d); } catch { break; } } };
+const dirty = top => (tryGit(top, ['status', '--porcelain']) ?? '').split('\n').filter(l => l && !/^.. "?\.govkit\//.test(l));
+
+export function apply(folder, {kit = KIT_REPO} = {}) {
+  const {S, P, text} = loadMove(folder), problems = problemsOf(S, P);
+  if (problems.length) throw refused(problems);
+  const top = S.top, W = worktreePath(top);
+  const cur = tryGit(top, ['symbolic-ref', '--short', 'HEAD'])?.trim();
+  if (cur !== S.default) throw stop('not-on-default', `the project's checkout is on ${cur ?? 'no branch'}, not on its default branch ${S.default}. The move is made from the default branch: check it out first.`);
+  const d = dirty(top);
+  if (d.length) throw stop('dirty-tree', `the project's tree has changes other than .govkit/ (${d.slice(0, 4).map(l => l.trim()).join(', ')}${d.length > 4 ? ', …' : ''}). Commit or put them away first.`);
+  if (tryGit(top, ['show-ref', '--verify', '--quiet', `refs/heads/${BRANCH}`]) !== null || existsSync(W)) throw stop('branch-exists', `${BRANCH} already exists (or ${W}). To start again, remove the worktree and delete the branch: git -C ${top} worktree remove --force ${W}; git -C ${top} branch -D ${BRANCH}.`);
+  const done = [], wrote = [], removed = [], moved = [];
+  try {
+    git(top, ['worktree', 'add', '-b', BRANCH, W, S.default]); done.push(`made the worktree ${W} on the new branch ${BRANCH}`);
+    for (const f of [...S.listed.files, ...S.extras]) { rmSync(join(W, f), {force: true}); prune(dirname(join(W, f)), W); removed.push(f); }
+    done.push(`removed ${removed.length} old-kit files`);
+    const agents = join(W, 'AGENTS.md');
+    if (S.block && existsSync(agents)) {
+      const t = readFileSync(agents, 'utf8'), b = oldBlock(t);
+      let rest = t.slice(0, b.start) + t.slice(b.end);
+      if (b.start === 0 && rest.startsWith('\n')) rest = rest.slice(1);
+      writeFileSync(agents, rest); removed.push('AGENTS.md (the old block only)'); done.push('removed the old block from AGENTS.md');
+    }
+    install({project: W, cwd: kit}); done.push('installed govkit from the kit repository\'s latest release');
+    if (P.settings) {
+      const f = join(W, 'govkit.yaml'), t = readFileSync(f, 'utf8');
+      writeFileSync(f, `${t}${t.endsWith('\n') ? '' : '\n'}check:\n  command: ${JSON.stringify(P.settings.command)}\n  timeout: ${P.settings.timeout}\n`); wrote.push('govkit.yaml (the check carried from .osgk/)');
+    }
+    const caps = readSet(S, P);
+    mkdirSync(join(W, 'capabilities'), {recursive: true});
+    for (const c of caps) { writeFileSync(join(W, requirementsFile(c.name)), capabilityText(c)); wrote.push(`${requirementsFile(c.name)} (${c.requirements.length} requirements)`); }
+    done.push(`wrote ${caps.length} capability file(s)`);
+    for (const n of ['openspec', 'roadmaps', 'improvements', '.osgk']) {
+      if (!existsSync(join(W, n))) continue;
+      mkdirSync(join(W, 'history'), {recursive: true}); renameSync(join(W, n), join(W, 'history', n)); moved.push(`${n} → history/${n}`);
+    }
+    done.push('moved the old folders under history/');
+    mkdirSync(moveDir(top), {recursive: true});
+    writeFileSync(stateFile(top), JSON.stringify({proposal: sha(text), survey: surveyFingerprint(S), version: S.version, wrote, removed, moved, capabilities: caps.map(c => ({name: c.name, requirements: c.requirements.length}))}, null, 2) + '\n');
+  } catch (e) {
+    const why = String(e?.message ?? e).trim().split('\n')[0];
+    throw new Refusal(`apply-failed (stop): ${why}\nDone before it failed: ${done.join('; ') || 'nothing'}.\nTo undo it, run these two commands (the project's own checkout and ${S.default} were never touched):\n  git -C ${top} worktree remove --force ${W}\n  git -C ${top} branch -D ${BRANCH}\n`);
+  }
+  return {output: `Applied on the branch ${BRANCH}, in the worktree ${W}. Nothing is committed.\nWritten (${wrote.length}):\n${wrote.map(x => `  ${x}`).join('\n')}\nRemoved (${removed.length}):\n${removed.map(x => `  ${x}`).join('\n')}\nMoved (${moved.length}):\n${moved.map(x => `  ${x}`).join('\n')}\nGovkit was installed (see govkit/install.json).\nNext: ask the owner, and on their yes run finish with their words.\n`};
+}
+
+// ---------------------------------------------------------------- finish
+const today = () => new Date().toISOString().slice(0, 10);
+const lastCommit = (top, ref) => tryGit(top, ['log', '-1', '--format=%H %s', ref])?.trim() || 'unknown';
+const purposeText = (S, P, name, owner, base, env) => {
+  const c = P.capabilities.get(name);
+  return footText(`# ${name}\n\n## Purpose\n${PURPOSE_FIELDS.map(f => `- **${f}:** ${c.fields[f]}`).join('\n')}`, [['entry', '1'], ['kind', 'purpose'], ['record', 'capability'], ['action', 'move-from-old-kit'], ['route', 'none'], ['date', today()], ['session', env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? 'unknown'], ['authority', collapse(owner)], ['base', base], ['summary', collapse(c.fields['What it is'])]]);
+};
+export function finish(folder, {owner, env = process.env} = {}) {
+  if (!collapse(owner)) throw stop('needs-owner', 'finish takes the owner\'s own words, given to the ask that check printed: --owner "<their words>". Ask them, then run it again.');
+  const first = survey(folder), W = worktreePath(first.top);
+  refuseUnreadable(first);
+  if (!existsSync(W) || !worktrees(first.top).some(w => w.branch === BRANCH)) throw stop('no-worktree', `there is no worktree for ${BRANCH} (expected ${W}). Run apply first.`);
+  const {S, P, text} = loadMove(folder), problems = problemsOf(S, P), top = S.top;
+  if (problems.length) throw refused(problems);
+  let state;
+  try { state = JSON.parse(readFileSync(stateFile(top), 'utf8')); } catch { throw stop('no-state', `${stateFile(top)} is missing: apply leaves it. Run apply again (remove the worktree and branch first).`); }
+  if (state.proposal !== sha(text)) throw stop('proposal-changed', 'the proposal has changed since apply. The owner approved the text the check printed: run check, ask again, and apply again (remove the worktree and branch first).');
+  if (state.survey !== surveyFingerprint(S)) throw stop('survey-changed', 'the project has changed since apply (the survey differs). Run check, ask again, and apply again (remove the worktree and branch first).');
+  const words = collapse(owner), base = tryGit(top, ['rev-parse', '--short', S.default])?.trim() || 'none', kept = P.wants.filter(w => w.kind === 'keep'), parked = P.changes.filter(c => c.state === 'parked');
+  git(W, ['add', '-A']);
+  git(W, ['commit', '-q', '-m', `Move this project from the old kit to govkit\n\nThe owner approved the move: "${words}"`]);
+  const sha1 = tryGit(W, ['rev-parse', '--short', 'HEAD'])?.trim();
+  const ctx = {repo: top, kitRoot: KIT_ROOT, env};
+  commitRecords({repo: top, files: [...P.capabilities.keys()].map(n => ({path: purposeFile(n), content: purposeText(S, P, n, words, base, env)})), message: `purposes: ${[...P.capabilities.keys()].join(', ')} (moved from the old kit)`});
+  const filed = [];
+  const file = (target, summary, why, seen) => filed.push(commitFollowUp(ctx, {target: checkTarget(top, target), summary: collapse(summary).slice(0, 200), seenIn: 'direct work', owner: words, bodies: {why, seen, approach: 'none', notChecked: 'nothing'}}).id);
+  for (const w of kept) file(w.target, w.summary, 'The owner kept this unfinished want of the old kit when the project moved to govkit; it needs requirements written and approved before it is planned.', `In the old kit's ${w.key}; its place after the move is history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key).file}.`);
+  for (const c of parked) { const kept = S.branches.some(x => x.ahead > 0 && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
+  const renamed = [], deleted = [];
+  for (const b of S.branches) {
+    if (b.ahead === 0) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); }
+    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); }
+  }
+  git(top, ['worktree', 'remove', '--force', W]);
+  const dropped = P.placements.filter(p => p.dropped), droppedWants = P.wants.filter(w => w.kind === 'drop');
+  const L = [`The move of ${top} is committed on the branch ${BRANCH} (${sha1}). ${S.default} is where it was.`, ''];
+  L.push('Moved:', ...S.specs.map(s => `  ${s.name} (${s.requirements.length} requirements) → ${[...new Set(P.placements.filter(p => p.key.startsWith(`${s.name}/`) && !p.dropped).map(p => `${p.target}`))].join(' + ') || 'nothing'}`), ...state.capabilities.map(c => `  capability ${c.name}: ${c.requirements} requirements, with its purpose on the records branch`));
+  L.push('', 'Kept as history, unchanged:', ...state.moved.map(m => `  ${m}`), ...(state.moved.length ? [] : ['  none']));
+  L.push('', `Removed: ${state.removed.length} item(s) of the old kit:`, ...state.removed.map(x => `  ${x}`));
+  L.push('', `Dropped: ${dropped.length} requirement(s) and ${droppedWants.length} want(s):`, ...dropped.map(p => `  requirement ${p.key}: ${p.reason}`), ...droppedWants.map(w => `  want ${w.key}: ${w.reason}`));
+  L.push('', `Branches deleted, already merged into ${S.default} (${deleted.length}):`, ...deleted.map(d => `  ${d.name} · last commit ${d.last}`), ...(deleted.length ? [] : ['  none']));
+  L.push('', `Branches renamed (${renamed.length}):`, ...renamed.map(r => `  ${r}`), ...(renamed.length ? [] : ['  none']));
+  L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
+  L.push('', `To undo the move before the merge: delete the branch (git branch -D ${BRANCH}); rename the ${OLD_PREFIX} branches back${renamed.length ? ` (${renamed.map(r => `git branch -m ${r.split(' → ')[1]} ${r.split(' → ')[0]}`).join('; ')})` : ''}${deleted.length ? `; make each deleted branch again at its last commit (${deleted.map(d => `git branch ${d.name} ${d.last.split(' ')[0]}`).join('; ')})` : ''}; and drop the purposes and follow-ups the move recorded on the ${RECORDS_BRANCH} branch (${[...P.capabilities.keys()].map(purposeFile).join(', ')}${filed.length ? `, ${filed.map(i => `follow-ups/${i}.md`).join(', ')}` : ''}).`);
+  return {output: L.join('\n') + '\n', filed, renamed, deleted};
+}
+
+// ---------------------------------------------------------------- the command line
+export function main(argv) {
+  const [step, folder, ...rest] = argv, opt = k => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : undefined; };
+  const run = {survey: () => ({output: surveyText(survey(folder))}), check: () => check(folder), apply: () => apply(folder, {kit: opt('kit') ? resolve(opt('kit')) : KIT_REPO}), finish: () => finish(folder, {owner: opt('owner')})}[step];
+  if (!run) throw stop('unknown-step', `"${step ?? ''}" is not a step. The steps are survey, check, apply and finish: node .agents/skills/move-from-old-kit/move.mjs <step> <project folder>.`);
+  return run().output;
+}
+if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))) {
+  try { process.stdout.write(main(process.argv.slice(2))); } catch (e) { process.stderr.write(`${e instanceof Refusal ? e.message : e?.stack ?? e}\n`); process.exit(e?.exit ?? 1); }
+}

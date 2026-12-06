@@ -28,18 +28,26 @@ has a row. No agent loads it; it is for checking the kit.
 
 | Requirement | Served by |
 |---|---|
-| A release is a version tag cut by one command | `govkit release` in `bin/lib/release.mjs`; the list of what a release holds in `install-manifest.txt` |
+| A release is a version tag cut by one command | `govkit release` in `bin/lib/release.mjs` (it refuses a commit that already holds a release: `already-released`); the list of what a release holds in `install-manifest.txt`; `docs/install-and-update.md` |
 | One command installs the kit in a project | `govkit install` and `install` in `bin/lib/install.mjs`; `docs/install-and-update.md` |
-| One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `versionOf` in `bin/lib/install.mjs`); `docs/install-and-update.md` |
+| One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `bringAlong`, `versionOf` in `bin/lib/install.mjs`: the commit on the default branch, the launcher hash, the merge into open changes); `runningFolders` in `bin/lib/launch.mjs`; `codeTree` in `bin/lib/git-store.mjs`, used by `bin/lib/deliver.mjs` and `bin/lib/inputs.mjs`; `docs/install-and-update.md` |
+| One command updates every project on this host | `govkit update --all` and `sweep` in `bin/lib/sweep.mjs`; `paseoProjectFolders` in `bin/lib/launch.mjs`; `tests/govkit/sweep.test.mjs`; `docs/install-and-update.md` |
 | The kit's files and the project's files are kept apart | `install-manifest.txt`; the record `govkit/install.json` and the rules block (`locateBlock`, `withBlock`) in `bin/lib/install.mjs` |
+| A project on the old kit can be moved to govkit | `.agents/skills/move-from-old-kit/` (`SKILL.md` and its helper `move.mjs`); it is outside the release, so no project receives it, and it goes once the fifth project has moved |
 
 ## execution
 
 | Requirement | Served by |
 |---|---|
-| Tasks go to a fresh worker unless the work is small | "Where" in `records/plan.md`; `rules/independent-review.md`, "Who reviews"; `cards/execute.md`, `hand-tasks`; `config/model-roles.yaml` and `bin/lib/launch.mjs` (the model of a role) |
+| Tasks go to a fresh worker unless the work is small | "Where" in `records/plan.md`; `rules/independent-review.md`, "Who reviews"; `cards/execute.md`, `hand-tasks` |
 | A change's work is kept on its own branch | `cards/planning.md`, `approve-meaning`; `govkit open` in `bin/lib/action.mjs` |
 | A worker returns its result and commits nothing | `cards/worker.md`; `rules/always.md` 6; `cards/execute.md`, `assess-returns`; `bin/lib/hand.mjs` |
+
+## model-selection
+
+| Requirement | Served by |
+|---|---|
+| The owner chooses which model each role uses | `bin/lib/models.mjs` (the levels, `govkit models`, `govkit models set`); `bin/lib/launch.mjs` (`resolveRole`); `bin/lib/hand.mjs` (`--model`, `--thinking` and the refusals); `bin/lib/config.mjs` (`models`); `config/model-roles.yaml` (the kit's defaults); `docs/hand-over.md`, "Models" |
 
 ## owner-approvals
 
@@ -62,6 +70,7 @@ has a row. No agent loads it; it is for checking the kit.
 | The owner is told what can be done next | `cards/planning.md`, `order`; "Depends on" in `records/items.md`; "What comes next" in `records/governance-ledger.md, approval` |
 | A requirement lives in one capability | `cards/planning.md`, `scope` and `shape-requirements`; `rules/capabilities.md`; the "Capability" sections of `records/items.md` |
 | Every opportunity to improve is offered as a follow-up | `rules/always.md` 3; `rules/follow-ups.md`; `records/follow-ups.md`; "What could be improved" in `records/plan-ledger.md` (evidence, plan-review, delivery-review); "Follow-ups taken up" in `records/items.md` |
+| A project files follow-ups for the kit in the kit | `govkit follow-up add --kit` and `--project` (`addInKit` in `bin/lib/follow-up.mjs`); the `project` line of `records/follow-ups.md`; "Offered follow-ups to put to the owner" in `bin/lib/inputs.mjs` and `approve-intent` in `cards/planning.md`; `rules/follow-ups.md` |
 | The wanted items are one set, planned as a whole | `cards/planning.md`, `read-context`; `govkit items` and `govkit item show`; `records/items.md` |
 | A new capability needs a reason | `cards/planning.md`, `scope`; `rules/capabilities.md`; `records/capability.md`, Purpose; "Capabilities and overlaps" in `records/governance-ledger.md, approval` |
 | A plan is only a draft until the owner approves it | `govkit record new <name> plan` (drafts in `.govkit/drafts/`) and `govkit open` in `bin/lib/action.mjs`; `cards/planning.md`, `develop-meaning` and `approve-meaning` |
@@ -96,6 +105,8 @@ has a row. No agent loads it; it is for checking the kit.
 | The plan is reviewed as hard as the change deserves | `cards/plan-review.md`; the sections per level in `records/plan-ledger.md, plan-review`; the Review and Why lines in `records/plan.md`; `rules/independent-review.md`; `bin/lib/level.mjs` |
 | Review is in proportion | `rules/independent-review.md` ("What to weigh", "The decision"); `govkit level` in `bin/lib/level.mjs`; `cards/plan-review.md`, `level-right` |
 | The delivery is checked mechanically, then reviewed against the plan | `bin/lib/deliver.mjs` (`govkit deliver-check`, `needsFresh`); `bin/lib/complete.mjs` (a covered pass is not run again); `standards/testing.md`, "Who runs what, and when"; `cards/delivery-review.md`; "Proofs run" and "Mechanical check" in `records/plan-ledger.md, delivery-review` |
+| A proof or the check that runs long passes and is noted; a hang is a finding | `bin/lib/deliver.mjs` (`run`, `offerRanLong`); `bin/lib/integrate.mjs` and `bin/lib/release.mjs` via `bin/lib/check-lock.mjs` (`runProjectCheck`); `check.timeout` and `check.ceiling` in `bin/lib/config.mjs`; `records/plan-ledger.md, delivery-review`, "Proofs run" |
+| One project check runs at a time | `bin/lib/check-lock.mjs` (`withCheckLock`); `check.exclusive` in `bin/lib/config.mjs` |
 | A fresh reviewer sees the work, not the author's account of it | `rules/independent-review.md`, "What independent means" and "Who reviews"; `config/model-roles.yaml` (`delivery-reviewer`); `bin/lib/hand.mjs` (`govkit hand --unit plan-review`); `needsFresh` and `whoReviews` in `bin/lib/deliver.mjs` (who reviews after a fresh review) |
 | Findings are settled where they are raised | `rules/findings.md`; `bin/lib/finding.mjs` (`govkit finding settle`); the default findings route in `preamble/findings-route.md` |
 | A correction goes only as far back as it must | `rules/findings.md`, "Who settles it"; `cards/planning.md`, `settle-findings` and the route `corrected`; `cards/execute.md`, `hand-tasks`; the route `corrected` in `bin/lib/action.mjs` (`route`) |

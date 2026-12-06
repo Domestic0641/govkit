@@ -81,9 +81,14 @@ that fails does not undo the merge: the output says what was left unpushed.
       command: ["npm", "test"]
       timeout: 600
 
-No file means no check, and the output says so. It should be the project's
-everyday tests only, and short: the old kit's check ran long tests and stalled
-completions. It runs once for each state of the code: at the delivery
+No file means no check, and the output says so. `timeout` is the time the
+check is expected to take. A run that takes longer passes and is noted; a
+follow-up is offered. `ceiling` (default 4 × `timeout`) is where a run is
+stopped as a hang, which fails. `exclusive` is `project` (default) or `host`:
+one check runs at a time in the repository, or on the machine; another waits
+its turn. A proof's time limit works the same way. The check should be the
+project's everyday tests only, and short: the old kit's check ran long tests
+and stalled completions. It runs once for each state of the code: at the delivery
 review, and again only when the code or the default branch has changed
 since. `review.fresh_delivery_over_lines` (default 400) in the same file
 sets the size of change over which a fresh session reviews the delivery.

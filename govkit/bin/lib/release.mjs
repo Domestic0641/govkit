@@ -3,8 +3,9 @@
 import {spawnSync} from 'node:child_process';
 import {git} from './git-store.mjs';
 import {Refusal, refuse} from './refusal.mjs';
-import {defaultBranch, projectCheck} from './integrate.mjs';
-import {MANIFEST, TAG_RE, sortTags, parseManifest} from './install.mjs';
+import {projectCheck} from './integrate.mjs';
+import {runProjectCheck} from './check-lock.mjs';
+import {MANIFEST, TAG_RE, sortTags, parseManifest, releaseBranch} from './install.mjs';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -20,14 +21,6 @@ export function nextTag(tags, kind) {
   return kind === 'major' ? `govkit-v${a + 1}.0.0` : kind === 'minor' ? `govkit-v${a}.${b + 1}.0` : `govkit-v${a}.${b}.${c + 1}`;
 }
 
-// The default branch a release is cut on: what origin's HEAD names when it is set, else `main` or `master` when the repository has one,
-// else the branch of the primary checkout. (The primary checkout's own branch cannot tell a checkout off the default branch.)
-function releaseBranch(repo) {
-  const head = git(repo, ['symbolic-ref', '--short', '-q', 'refs/remotes/origin/HEAD'], {soft: true})?.trim();
-  if (head) return defaultBranch(repo);
-  for (const n of ['main', 'master']) if (git(repo, ['show-ref', '--verify', '--quiet', `refs/heads/${n}`], {soft: true}) !== null) return {name: n};
-  return defaultBranch(repo);
-}
 export function release({repo, kind, say = () => {}}) {
   if (!KINDS.includes(kind)) throw stop('bad-kind', `a release is cut as patch, minor or major (govkit release minor); "${kind}" is none of them.`);
   if (!repo || !existsSync(join(repo, 'govkit', MANIFEST)) || existsSync(join(repo, 'govkit', 'install.json'))) throw stop('not-the-kit', 'release is run in the kit\'s own repository, where govkit/install-manifest.txt is; this folder is not it. A project updates with `bin/govkit update`.');
@@ -38,17 +31,17 @@ export function release({repo, kind, say = () => {}}) {
   const dirty = (git(repo, ['status', '--porcelain'], {soft: true}) ?? '').split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l));
   if (dirty.length) throw stop('uncommitted', `the checkout has uncommitted changes (${dirty.slice(0, 5).map(l => l.slice(3)).join(', ')}${dirty.length > 5 ? ', …' : ''}). Commit or remove them first: a release is what is committed.`);
   const commit = git(repo, ['rev-parse', 'HEAD']).trim();
+  const held = (git(repo, ['tag', '--points-at', commit, '-l', 'govkit-v*'], {soft: true}) ?? '').split('\n').filter(Boolean);
+  if (held.length) throw stop('already-released', `this commit already holds the release ${sortTags(held).at(-1)}. Commit what the next release should hold, then run the release again.`);
 
   let c;
   try { c = projectCheck(repo, commit); } catch (e) { throw stop('check-failed', e.message); }
   if (c) {
-    say(`running the project's check before the release: up to ${c.timeout} s`);
-    const [cmd, ...args] = c.command;
-    const r = spawnSync(cmd, args, {cwd: repo, timeout: c.timeout * 1000, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']});
-    if (r.error || r.status !== 0) {
-      const why = r.error?.code === 'ETIMEDOUT' ? `timed out after ${c.timeout} s` : r.error ? r.error.message : r.signal ? `killed by ${r.signal}` : `exit ${r.status}`;
-      const out = tail(`${r.stdout ?? ''}${r.stderr ?? ''}`);
-      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${why}), so no release is cut. Fix it and run the release again.${out ? `\n${out}\n` : ''}`);
+    say(`running the project's check before the release: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
+    const r = runProjectCheck(repo, c, repo, say);
+    if (!r.ok) {
+      const out = tail(r.out);
+      throw stop('check-failed', `the project's check failed (${c.command.join(' ')}: ${r.why}), so no release is cut. Fix it and run the release again.${out ? `\n${out}\n` : ''}`);
     }
   } else say('the project has no check in govkit.yaml; none was run');
 

@@ -6,8 +6,9 @@ part of a release. A project gets the same from `bin/govkit help install`,
 `help update` and `help version`, and from the message of each refusal, which
 says what happened and what to do.
 
-Nothing here commits anything. An install or an update writes files and lists
-them; you commit them yourself.
+An install writes files and lists them; you commit them yourself. An update
+commits what it wrote, on the project's default branch (see "What an update
+does").
 
 ## What a host needs
 
@@ -16,24 +17,27 @@ them; you commit them yourself.
 
 ## The four commands
 
-Run `release` and `install` in the kit's repository, `update` and `version` in
-the project. In the kit's repository the command is `bin/govkit`; in a project
+Run `release`, `install` and `update --all` in the kit's repository, `update` and
+`version` in the project. In the kit's repository the command is `bin/govkit`; in a project
 it is the project's own `bin/govkit`, which the install writes.
 
 | Command | What it does | Example |
 |---|---|---|
 | `release patch\|minor\|major` | Runs the kit's check, then tags the default branch with the next version and pushes that tag to the remote `origin` (to no other remote). With no `origin` the tag stays local and it says so. The first release is `govkit-v0.1.0`. | `bin/govkit release minor` |
 | `install <project folder> [--version <tag>]` | Copies a release (the latest, or the tag named) into the project. | `bin/govkit install ../my-project` |
-| `update [--version <tag>] [--from <repository>]` | Brings the project to a later release, the latest or the one named, taken from the source recorded at install or from `--from`. | `bin/govkit update` |
+| `update [--version <tag>] [--from <repository>]` | Brings the project to a later release, the latest or the one named, taken from the source recorded at install or from `--from`; commits it on the default branch and brings open changes along. | `bin/govkit update` |
+| `update --all [--in <folder>]` | In the kit's repository: runs every project's own update (below). | `bin/govkit update --all --in ~/Dev` |
 | `version` | Says which release the project holds, where it came from and which kit files no longer match it. In the kit's own repository it says that this is the source and names the latest tag. | `bin/govkit version` |
 
-A release is a tag named `govkit-v<major>.<minor>.<patch>`. Before cutting it,
+A release is a tag named `govkit-v<major>.<minor>.<patch>`. A commit holds at
+most one: `release` on a commit that already holds a `govkit-v` tag refuses
+(`already-released`), names the tag and makes none. Before cutting it,
 `release` announces the project's check and the longest it may take, and it
 stops when a path listed in `govkit/install-manifest.txt` is not in the
 commit.
 
 After an install, commit the files on the project's default branch before a
-change is opened. A change's worktree is made from that branch, so a change
+change is opened (an update commits its own files). A change's worktree is made from that branch, so a change
 opened first would not have the kit.
 
 ## Which files are the kit's and which are the project's
@@ -59,11 +63,78 @@ markers. No documentation map is made. The install also adds `/.govkit/` to
 not show up as changes, and writes the launcher `bin/govkit`, which runs the
 project's own `govkit/bin/govkit.mjs`.
 
+The launcher `bin/govkit` is the kit's too: its hash is in the install record.
+An update replaces it; it refuses when the launcher was edited. A record
+written before the hash was kept is accepted when the launcher matches one a
+release wrote. `version` names a launcher that differs.
+
+## What an update does
+
 An update unpacks the release into a temporary folder outside the project
 (through a temporary clone of the source), runs that release's own update code,
 and makes every check before it writes. The kit's tags and history never enter
-the project's repository. The release replaces the kit's files and the block,
-removes the kit files it no longer holds and rewrites `govkit/install.json`.
+the project's repository.
+
+- It runs in the project's main checkout, on the default branch, with nothing
+  uncommitted outside `.govkit/`; otherwise it refuses and changes nothing.
+- It replaces the kit's files, the launcher and the block, removes the kit
+  files the release no longer holds, rewrites `govkit/install.json` and
+  commits all of it on the default branch with a message naming both versions.
+  A project already at the release gets no commit and is not refused: it says
+  so, and still carries out the next two points.
+- It merges the default branch into each open change: a change branch with
+  commits, a govkit plan, and a plan that has not ended. Branches already
+  merged, branches with no plan and branches whose plan ended are ignored. A
+  change with a worktree is merged in it; one without is merged without a
+  scratch worktree.
+- It skips a change, names it with its reason and leaves it as it was when the
+  merge conflicts, when its worktree has uncommitted changes outside
+  `.govkit/`, or when Paseo (`GOVKIT_PASEO_CLI`, else `paseo` on the path)
+  shows a running agent in its folder. If Paseo cannot be read nothing is
+  skipped for it, and that is said once. A later `update`, even of a project
+  already current, merges the default branch into a skipped change once it is
+  free.
+- It pushes by the project's publication setting (`govkit.yaml`): under
+  `manual` nothing is pushed; under `balanced` the default branch is pushed
+  to `origin`; under `always` each change branch it merged is pushed too.
+- It ends with one line: `Report: <from> -> <to> · merged: … · skipped: … ·
+  pushed: …`.
+
+Delivered work stays delivered after an update: the kit's files are left out
+of a change's code id, changed lines and changed files.
+
+## Updating every project: `update --all`
+
+Run `bin/govkit update --all [--in <folder>]` in the kit's repository. It looks
+for projects with the kit installed in the folders under `--in` (default
+`~/Dev`, two levels, skipping hidden folders and dependency folders such as
+`node_modules`) and in the folders of Paseo's projects (`paseo project ls
+--json`), counts each project once, in its main checkout, and runs that
+project's own `bin/govkit update`. It prints one line per project: its report,
+`already current`, or `refused:` with the reason; one refusal never stops the
+others. When Paseo cannot be read it says so and searches the folder alone.
+When a project updates from a source that lacks a release the kit here holds
+(the tag was never pushed), it says so and gives the command to push it.
+
+## Follow-ups for the kit
+
+A defect or improvement in the kit noticed in a project is filed in the kit:
+`bin/govkit follow-up add --kit …` in the project finds the kit's repository
+(under `~/Dev` or among Paseo's projects; only the one whose origin is the
+install record's source) and files it there, `offered`, seen in direct work and
+naming the project; nothing is written in the project. With no such kit found it
+refuses and says where it looked. In the kit, `--project <name>` does the
+same. The kit's planning puts such follow-ups to the owner at its intent stop.
+
+## Choosing models
+
+A project chooses its models in its own `govkit.yaml`, under `models` (block
+form, `<role>: model/thinking`), and the host in its own file,
+`$XDG_CONFIG_HOME/govkit/model-roles.yaml` or `$HOME/.config/govkit/model-roles.yaml`.
+Never edit the kit's `config/model-roles.yaml` for this: it is a kit file, so
+an update refuses while it is edited. An update leaves `govkit.yaml` and the
+host file alone. The levels, the options and the refusals are in
+`govkit/docs/hand-over.md`, "Models".
 
 ## When a command refuses
 
@@ -80,8 +151,10 @@ A refusal changes nothing. The message names what to do; this is the list.
 | `govkit-not-the-kits` | `govkit/` exists and was not installed by the kit. | Move it away or remove it. |
 | `launcher-not-the-kits` | `bin/govkit` exists and is not the kit's launcher. | Move it away or remove it. |
 | `markers-broken` | `AGENTS.md` has one marker, or one twice. | Fix it by hand so that both markers appear once, or neither. |
-| `update-refused` | A kit file or the rules block was edited or is missing, or a change is open. The message names each file and branch. | Restore the files (`git checkout -- <file>`); finish or drop the open change; then run it again. |
-| `already-current` | The project is at that release. | Nothing to do. |
+| `update-refused` | A kit file, the launcher or the rules block was edited or is missing; or the checkout is not the main checkout on the default branch, or has uncommitted changes. The message names each one. | Restore the files (`git checkout -- <file>`), switch to the default branch or commit or stash the changes; then run it again. |
+| `already-released` (release) | The commit already holds a release tag. | Commit what the next release should hold, then run it again. |
+| `no-folder` (`update --all`) | The folder searched does not exist. | Name one with `--in <folder>`. |
+| `no-kit` (`follow-up add --kit`) | No kit repository was found where it looked. | Put the kit under `~/Dev` or in Paseo's projects, or file it in the kit with `--project`. |
 | `not-later` | The release named is earlier than the installed one. | Name a later one. |
 | `not-installed` | The project has no `govkit/install.json`. | Install from the kit's repository. |
 | `record-unreadable` | `govkit/install.json` is damaged. | Restore it from git. |

@@ -40,15 +40,24 @@ describe('release', () => {
     const {d, bare} = kitRepo();
     let r = release(d, 'minor');
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /running the project's check before the release: up to 30 s/);
+    assert.match(r.stdout, /running the project's check before the release: up to 30 s expected, stopped at 120 s/);
     assert.match(r.stdout, /Cut govkit-v0\.1\.0/); assert.match(r.stdout, /Pushed govkit-v0\.1\.0 to origin/); assert.match(r.stdout, /bin\/govkit install <project folder> --version govkit-v0\.1\.0/);
     assert.equal(git(d, 'cat-file', '-t', 'govkit-v0.1.0').trim(), 'tag', 'annotated');
     assert.equal(git(bare.origin, 'tag', '-l').trim(), 'govkit-v0.1.0'); assert.equal(git(bare.other, 'tag', '-l').trim(), '', 'no other remote got it');
     for (const [kind, want] of [['patch', 'govkit-v0.1.1'], ['minor', 'govkit-v0.2.0'], ['major', 'govkit-v1.0.0']]) {
+      git(d, 'commit', '-q', '--allow-empty', '-m', `work before ${kind}`);
       r = release(d, kind); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, new RegExp(`Cut ${want.replace(/\./g, '\\.')}`));
     }
     assert.deepEqual(tags(d).sort(), ['govkit-v0.1.0', 'govkit-v0.1.1', 'govkit-v0.2.0', 'govkit-v1.0.0']);
     assert.deepEqual(git(bare.origin, 'tag', '-l').split('\n').filter(Boolean).sort(), tags(d).sort());
+  });
+
+  test('a second release on a commit that already holds one is refused, names the tag, and runs no check', () => {
+    const {d} = kitRepo();
+    let r = release(d, 'patch'); assert.equal(r.status, 0, r.stderr);
+    r = release(d, 'patch');
+    assert.notEqual(r.status, 0); assert.match(r.stderr, /already-released.*govkit-v0\.1\.0/); assert.doesNotMatch(r.stdout, /running the project's check/);
+    assert.deepEqual(tags(d), ['govkit-v0.1.0']);
   });
 
   test('with no origin the tag stays local and the release says so', () => {

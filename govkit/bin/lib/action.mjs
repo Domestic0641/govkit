@@ -314,7 +314,7 @@ export function start(ctx, opts) {
   let dc = null, es = [], need = null;
   if (mech) {
     try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
-    dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, say: ctx.say});
+    dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, ctx});
     need = needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit});
     inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.

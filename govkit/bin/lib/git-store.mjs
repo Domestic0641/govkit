@@ -5,6 +5,7 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import {readdirSync, statSync, mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join, isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
+import {locateBlock} from './install.mjs';
 
 export class GitError extends Error {
   constructor(message, {args, status, stderr} = {}) { super(message); this.name = 'GitError'; this.args = args; this.status = status; this.stderr = stderr; }
@@ -19,12 +20,40 @@ export function git(repo, args, {input, env = {}, soft = false, raw = false} = {
     throw new GitError(`git ${args.slice(0, 2).join(' ')} failed: ${stderr.split('\n')[0] || e.message}`, {args, status: e.status, stderr});
   }
 }
-// An id of the code at a tree-ish: its tree without the plan's own folder (`plans/<name>`), so that it does not change when only the plan's records do.
+// The tree at a tree-ish as the change's own code: in a project with an install record (govkit/install.json), without the kit's files the record
+// names, the record, the launcher (bin/govkit) and the kit's rules block in AGENTS.md, so that an update of the kit changes none of it. Without a
+// record it is the tree itself, whole.
+export function codeTree(repo, ref) {
+  const whole = () => git(repo, ['rev-parse', `${ref}^{tree}`]).trim();
+  let rec;
+  try { rec = JSON.parse(git(repo, ['cat-file', 'blob', `${ref}:govkit/install.json`], {soft: true}) ?? ''); } catch { return whole(); }
+  if (!rec || typeof rec.files !== 'object' || !rec.files) return whole();
+  const dir = mkdtempSync(join(tmpdir(), 'code-tree-')), env = {GIT_INDEX_FILE: join(dir, 'index')};
+  try {
+    git(repo, ['read-tree', ref], {env});
+    const gone = [...Object.keys(rec.files), 'govkit/install.json', 'bin/govkit'];
+    git(repo, ['update-index', '--force-remove', '-z', '--stdin'], {env, input: gone.map(p => `${p}\0`).join('')});
+    const agents = git(repo, ['cat-file', 'blob', `${ref}:AGENTS.md`], {soft: true});
+    if (agents !== null) {
+      const at = locateBlock(agents);
+      if (at.start !== undefined) {
+        let after = agents.slice(at.end);
+        if (at.start === 0 && after.startsWith('\n')) after = after.slice(1);   // the blank line the install put under the block
+        const text = agents.slice(0, at.start) + after;
+        if (!text.trim()) git(repo, ['update-index', '--force-remove', '--', 'AGENTS.md'], {env});
+        else git(repo, ['update-index', '--add', '--cacheinfo', `100644,${git(repo, ['hash-object', '-w', '--no-filters', '--stdin'], {input: text}).trim()},AGENTS.md`], {env});
+      }
+    }
+    return git(repo, ['write-tree'], {env}).trim();
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+}
+// An id of the code at a tree-ish: its code tree (codeTree) without the plan's own folder (`plans/<name>`), so that it does not change when only the plan's records do.
 export function codeId(repo, name, ref) {
+  const tree0 = codeTree(repo, ref);
   const rows = tree => (git(repo, ['ls-tree', '-z', tree]) ?? '').split('\0').filter(Boolean), file = r => r.slice(r.indexOf('\t') + 1);
   const make = rs => git(repo, ['mktree', '-z'], {input: rs.map(r => `${r}\0`).join('')}).trim();
-  const root = rows(ref), plans = root.find(r => file(r) === 'plans' && r.split(/\s/)[1] === 'tree');
-  if (!plans) return git(repo, ['rev-parse', `${ref}^{tree}`]).trim();
+  const root = rows(tree0), plans = root.find(r => file(r) === 'plans' && r.split(/\s/)[1] === 'tree');
+  if (!plans) return tree0;
   const kept = rows(plans.split(/\s/)[2]).filter(r => file(r) !== name);
   return make([...root.filter(r => r !== plans), ...(kept.length ? [`040000 tree ${make(kept)}\tplans`] : [])]);
 }

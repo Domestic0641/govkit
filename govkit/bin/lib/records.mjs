@@ -88,9 +88,9 @@ export function entryDef(kitRoot, record, kind) {
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
 const OWN_KIT = join(import.meta.dirname, '..', '..');
 export const HEADER_KEYS = headerKeys(OWN_KIT);
-// Keys a template names that an entry may leave empty: a note, the re-check line of a first approval, and the level of a review written before reviews had one.
+// Keys a template names that an entry may leave empty: a note, the project a follow-up came from, the re-check line of a first approval, and the level of a review written before reviews had one.
 // An entry written before the three levels may still hold `depth:` (any review entry).
-export const OPTIONAL = ['note', 're-check', 'level'];
+export const OPTIONAL = ['note', 're-check', 'level', 'project'];
 const LEGACY = ['depth'];
 // The short entry of a re-check made in the planner's context (plan-review, delivery-review): the full template is for an independent review.
 export const SHORT_SECTIONS = ['## What was corrected', '## Checked against', '## Findings'];

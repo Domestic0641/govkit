@@ -1,14 +1,15 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
 //   publication: manual | balanced | always      (default manual)
-//   check: {command: [<strings>], timeout: <seconds, default 600>}
+//   check: {command: [<strings>], timeout: <expected seconds, default 600>, ceiling: <seconds a run is stopped at, over timeout, default 4 × timeout>, exclusive: project|host (default project)}
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
+//   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
 import {git} from './git-store.mjs';
-import {parseReadableYaml} from './yaml.mjs';
+import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
-const TOP = ['publication', 'check', 'review', 'actions'], ACTION_KEYS = ['rules', 'read'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -18,12 +19,27 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, review: {fresh_delivery_over_lines: 400}, actions: {}};
+  const out = {publication: 'manual', check: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}};
   if (text === null || text === undefined) return out;
   let doc;
-  try { doc = parseReadableYaml(String(text)); } catch (e) { throw bad(e.message); }
+  try { doc = parseReadableYaml(String(text)); } catch (e) {
+    const at = e instanceof SyntaxError ? inlineMapAt(text) : null;
+    throw bad(at === null ? e.message : `line ${at} has an inline {…} value; write it in block form, one key to a line`);
+  }
   if (!isMap(doc)) throw bad('it is not a mapping');
   for (const k of Object.keys(doc)) if (!TOP.includes(k)) throw bad(`"${k}" is not a setting; the settings are ${TOP.join(', ')}`);
+  if ('models' in doc) {
+    const at = inlineMapAt(text);
+    if (at !== null) throw bad(`line ${at} has an inline {…} value; write models in block form, one key to a line`);
+    if (!isMap(doc.models)) throw bad('models is not a mapping');
+    for (const [role, m] of Object.entries(doc.models)) {
+      if (!isMap(m)) throw bad(`models.${role} is not a mapping`);
+      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`models.${role}.${k} is not a setting; a role has ${MODEL_KEYS.join(' and ')}`);
+      for (const k of MODEL_KEYS) if (k in m && !(typeof m[k] === 'string' && m[k].trim() !== '')) throw bad(`models.${role}.${k} is not a non-empty string`);
+      if (!MODEL_KEYS.some(k => k in m)) throw bad(`models.${role} names neither model nor thinking`);
+      out.models[role] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
+    }
+  }
   if ('publication' in doc) {
     if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);
     out.publication = doc.publication;
@@ -34,7 +50,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
     const timeout = c.timeout === undefined ? 600 : c.timeout;
     if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
-    out.check = {command: c.command, timeout};
+    const ceiling = c.ceiling === undefined ? timeout * 4 : c.ceiling, exclusive = c.exclusive === undefined ? 'project' : c.exclusive;
+    if (!Number.isInteger(ceiling) || ceiling <= timeout) throw bad('check.ceiling is not a whole number of seconds over check.timeout');
+    if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
+    out.check = {command: c.command, timeout, ceiling, exclusive};
   }
   if ('review' in doc) {
     const r = doc.review;

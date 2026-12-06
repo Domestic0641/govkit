@@ -5,7 +5,7 @@ import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {git, defaultRef, readAt, listAt, revParse, branchTip} from './git-store.mjs';
+import {git, defaultRef, readAt, listAt, revParse, branchTip, codeTree} from './git-store.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
@@ -349,7 +349,7 @@ function planBlock(repo, name, text, action, L, path = join(repo, planFile(name)
 export function changedFilesLines(repo, name, text) {
   const base = git(repo, ['merge-base', defaultOrHead(repo), 'HEAD'], {soft: true})?.trim();
   if (!base) return ['unknown (HEAD has no merge base with the default branch)'];
-  const files = (git(repo, ['diff', '--name-only', base, 'HEAD'], {soft: true}) ?? '').split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
+  const files = (git(repo, ['diff', '--name-only', codeTree(repo, base), codeTree(repo, 'HEAD')], {soft: true}) ?? '').split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
   const tasks = parsePlan(text ?? '').tasks.filter(t => t.n !== null).map(t => ({n: t.n, text: [t.title, t.realizes, t.stepsText, t.proof, t.read, t.where].join('\n')}));
   const names = (path, t) => [path, path.split('/').at(-1)].some(x => new RegExp(`(?<![\\w./-])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`).test(t));
   return files.map(f => { const n = tasks.filter(t => names(f, t.text)).map(t => t.n); return `- ${f} · ${n.length ? `task ${n.join(', ')}` : 'no task'}`; });
@@ -396,6 +396,13 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
     L.push(`Follow-ups: ${countsLine(all)}`, '');
     for (const f of open) L.push(`- ${f.id} · for ${f.for} · ${f.summary}`, `  note: ${f.note || 'none'}`);
     if (!open.length) L.push('none');
+    L.push('');
+    // Offered follow-ups no open plan will ask about: seen in direct work, or in a plan that is not open (this plan counts as open).
+    const openPlans = new Set([t.name, ...view.plans.filter(p => !p.ended).map(p => p.plan)]);
+    const unasked = all.filter(f => f.status === 'offered' && !openPlans.has(f.seenIn));
+    L.push('## Offered follow-ups to put to the owner', '');
+    for (const f of unasked) L.push(`- ${f.id} · for ${f.for} · seen in ${f.seenIn}${f.project !== 'none' ? ` · from project ${f.project}` : ''} · ${f.summary}`);
+    if (!unasked.length) L.push('none');
     L.push('');
     researchBlock(repo, ref, L, cache);
     L.push('## Open plans', '');

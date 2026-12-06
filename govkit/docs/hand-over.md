@@ -109,13 +109,15 @@ in its own action.
   research and for a first plan review; every other packet names it with
   `govkit rule research`.
 - **The worker** runs in the plan's workspace (before `open`, the
-  planning session's), titled by its role (see Workspaces), on the
-  model its role has in `config/model-roles.yaml`. A model the host does
-  not offer is refused.
+  planning session's), titled by its role (see Workspaces), on the model
+  and effort chosen for its role at the narrowest level (see "Models"
+  below). A model the host does not offer is refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan
   review runs on the plan-reviewer role. A fresh delivery review runs on the
   delivery-reviewer role, which defaults to the planner's model (owner,
-  2026-12-05).
+  2026-12-05). No hand-over the kit starts runs on the `planner` or the
+  `live-check` role; they can be chosen like the others, and the choice is
+  shown, but it changes nothing the kit starts.
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
 - `govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the
@@ -138,6 +140,64 @@ in its own action.
   until it is settled; the session can be found in Paseo by its
   `govkit-hand` label. A finished worker's result that has not been taken
   also blocks another hand, so that paid work is not thrown away.
+
+## Models
+
+For agents handing work, and for the owner choosing models. Each role has a
+model and an effort (`thinking`), chosen at five levels. The narrowest level
+that names one wins, for the model and for the effort separately, so a choice
+that names only a model leaves the effort to the next level out.
+
+| Level | Where it is written | Written by |
+|---|---|---|
+| kit | `config/model-roles.yaml`: the defaults, and the only file that says which work a role covers | the kit; never edited in a project |
+| host | `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that variable is an absolute path, else `$HOME/.config/govkit/model-roles.yaml`; no variable, no host choice; no file, no choice | the owner, by hand |
+| project | `models` in the project's `govkit.yaml`, read at the default branch; an update leaves it alone | the owner, by hand |
+| change | `models/<plan>.yaml` on the records branch | `govkit models set` |
+| hand-over | `--model` and/or `--thinking` on one `govkit hand` | the caller; the next hand-over is back on the usual choice |
+
+A setting is written in block form, one key to a line; an inline `{…}` value
+is not the kit's YAML and is refused. In the project:
+
+```yaml
+models:
+  worker:
+    model: claude-bridge/claude-opus-5-5
+    thinking: high
+```
+
+The host file has the kit file's shape without the workflow lists, and names
+only `default` for a role, as `model` and/or `thinking`; any other tier, a
+`role:` reference or an unknown role is refused:
+
+```yaml
+version: 1
+roles:
+  worker:
+    default:
+      model: claude-bridge/claude-opus-5-5
+```
+
+- `govkit models [<plan>]` lists each role with its model, its effort, the
+  level each came from and the work it covers (with a plan, that change's
+  choices are included).
+- `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner
+  "<their words>"` writes the change's choice for a role in one commit on the
+  records branch, with the owner's words in the commit message and beside the
+  choice in the file; the role's entry is replaced whole. It refuses, committing
+  nothing, without the words, without `--model` or `--thinking`, or for a role
+  the kit lacks.
+- `govkit hand <name> --unit <unit> --model <id> --thinking <effort>` (either or
+  both) applies to that one hand-over, for the role of its unit. The hand
+  record keeps the level beside the model.
+- **Refusals**, each before anything is written: a file or setting that cannot
+  be read is refused, naming the place and the fault (`bad-model-choice`); a
+  model the host does not offer is refused with the model's name and the level
+  that chose it (`no-such-model`). Nothing else runs in place of it. On the
+  plain command line the host cannot say which models it offers, so there only
+  Paseo gives the second refusal.
+
+Choosing a model by the difficulty of the work is still open (`rules/independent-review.md`).
 
 ## Independent review
 

@@ -1,0 +1,134 @@
+// Model choices (models.mjs): the order of the levels, the refusals, `govkit models` and `govkit models set`.
+// In-process calls on a scratch repository and a scratch host folder, both removed even on failure. No launcher is started.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {join} from 'node:path';
+import {resolveModels, hostFile, modelsList, modelsSet} from '../../govkit/bin/lib/models.mjs';
+import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
+import {parseConfig} from '../../govkit/bin/lib/config.mjs';
+import {readRecord} from '../../govkit/bin/lib/store.mjs';
+import {git, inRepo, ctx, refused, kitRoot} from './fixtures.mjs';
+
+// Runs fn({repo, host, env}): a scratch repository on main and a scratch host folder, `env` pointing at it. `host(text)` writes the host file.
+function scratch(fn) {
+  return inRepo(repo => {
+    const dir = mkdtempSync(join(tmpdir(), 'govkit-host-'));
+    try {
+      const env = {XDG_CONFIG_HOME: dir};
+      const host = text => { mkdirSync(join(dir, 'govkit'), {recursive: true}); writeFileSync(join(dir, 'govkit', 'model-roles.yaml'), text); };
+      return fn({repo, host, env});
+    } finally { rmSync(dir, {recursive: true, force: true}); }
+  }, 'govkit-models-test-');
+}
+const project = (repo, yaml) => { writeFileSync(join(repo, 'govkit.yaml'), yaml); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'project models'); };
+const worker = o => { const r = resolveModels({kitRoot, ...o}).worker; return [r.model, r.modelLevel, r.thinking, r.thinkingLevel]; };
+const KIT_WORKER = ['claude-bridge/claude-sonnet-5-5', 'kit', 'medium', 'kit'];
+
+test('the narrowest level wins, for the model and the effort each', () => scratch(({repo, host, env}) => {
+  assert.deepEqual(worker({repo, env}), KIT_WORKER, 'nothing chosen: the kit defaults');
+  host('version: 1\nroles:\n  worker:\n    default:\n      model: host-model\n      thinking: high\n');
+  assert.deepEqual(worker({repo, env}), ['host-model', 'host', 'high', 'host']);
+  project(repo, 'models:\n  worker:\n    model: project-model\n');
+  assert.deepEqual(worker({repo, env}), ['project-model', 'project', 'high', 'host'], 'the project names the model only: the effort stays the host\'s');
+  modelsSet(ctx(repo), {plan: 'p1', role: 'worker', thinking: 'low', owner: 'cheaper for p1'});
+  assert.deepEqual(worker({repo, env, plan: 'p1'}), ['project-model', 'project', 'low', 'change']);
+  assert.deepEqual(worker({repo, env, plan: 'p2'}), ['project-model', 'project', 'high', 'host'], 'another plan does not see the choice');
+  assert.deepEqual(worker({repo, env, plan: 'p1', handOver: {workflow: 'worker', model: 'one-off'}}), ['one-off', 'hand-over', 'low', 'change']);
+  assert.deepEqual(worker({repo, env, plan: 'p1', handOver: {workflow: 'stage-1-plan-review', model: 'one-off'}}), ['project-model', 'project', 'low', 'change'], 'a hand-over choice is for its own role only');
+  assert.equal(resolveRole(kitRoot, 'worker', {repo, env, plan: 'p1', choice: {thinking: 'xhigh'}}).thinkingLevel, 'hand-over');
+  assert.equal(resolveModels({kitRoot, repo, env}).planner.model, 'claude-bridge/claude-opus-5-5', 'other roles are untouched');
+}));
+
+test('the host file: XDG_CONFIG_HOME when absolute, else HOME; neither means no host choice; an absent file is no choice', () => scratch(({repo, env}) => {
+  assert.equal(hostFile({XDG_CONFIG_HOME: '/x', HOME: '/h'}), '/x/govkit/model-roles.yaml');
+  assert.equal(hostFile({XDG_CONFIG_HOME: 'relative', HOME: '/h'}), '/h/.config/govkit/model-roles.yaml');
+  assert.equal(hostFile({HOME: '/h'}), '/h/.config/govkit/model-roles.yaml');
+  assert.equal(hostFile({}), null);
+  assert.deepEqual(worker({repo, env}), KIT_WORKER, 'no file');
+  assert.deepEqual(worker({repo, env: {}}), KIT_WORKER, 'no variable');
+}));
+
+test('a host file, setting or change file that cannot be read is refused, naming the place and the fault', () => scratch(({repo, host, env}) => {
+  const bad = (re, o = {}) => assert.throws(() => resolveModels({kitRoot, repo, env, ...o}), re);
+  host('roles:\n  worker:\n    default: {model: x}\n');
+  bad(/model-roles\.yaml.*inline \{…\} value.*block form/);
+  host('roles:\n  worker:\n    first-line:\n      model: x\n');
+  bad(/model-roles\.yaml.*roles\.worker\.first-line is not allowed/);
+  host('roles:\n  worker:\n    default:\n      role: planner\n');
+  bad(/model-roles\.yaml.*default\.role is not allowed/);
+  host('roles:\n  worker:\n    default:\n      model: x\n      provider: y\n');
+  bad(/model-roles\.yaml.*provider is not a setting/);
+  host('roles:\n  nobody:\n    default:\n      model: x\n');
+  bad(/model-roles\.yaml.*role "nobody", which the kit lacks/);
+  host('roles:\n  worker:\n    default:\n');
+  bad(/roles\.worker\.default is not a mapping|names neither model nor thinking/);
+  host('roles:\n  worker:\n    default:\n      thinking: 3\n');
+  bad(/thinking is not a non-empty string/);
+  host('');
+  project(repo, 'models:\n  worker: {model: x}\n');
+  bad(/govkit\.yaml.*malformed.*inline \{…\} value/);
+  project(repo, 'models:\n  worker:\n    colour: red\n');
+  bad(/govkit\.yaml.*models\.worker\.colour is not a setting/);
+  project(repo, 'models:\n  worker:\n    model: ""\n');
+  bad(/models\.worker\.model is not a non-empty string/);
+  project(repo, 'models:\n  nobody:\n    model: x\n');
+  bad(/govkit\.yaml.*role "nobody", which the kit lacks/);
+  project(repo, 'publication: manual\n');
+  assert.throws(() => parseConfig('models:\n  worker: 3\n'), /models\.worker is not a mapping/);
+  assert.throws(() => resolveModels({kitRoot, repo, env, handOver: {workflow: 'worker', model: ''}}), /--model is not a non-empty string/);
+  assert.throws(() => resolveModels({kitRoot, repo, env, handOver: {workflow: 'no-such-flow', model: 'x'}}), /no-such-flow/);
+  // the change's file, written by hand on the records branch
+  modelsSet(ctx(repo), {plan: 'p1', role: 'worker', model: 'm', owner: 'ok'});
+  const tip = git(repo, 'rev-parse', 'records').trim(), file = readRecord(repo, 'models/p1.yaml');
+  for (const [text, re] of [[file.replace('model:', 'colour:'), /models\/p1\.yaml.*worker\.colour is not a setting/], [file.replace('worker:', 'nobody:'), /models\/p1\.yaml.*role "nobody", which the kit lacks/], ['worker: {model: x}\n', /models\/p1\.yaml.*inline/]]) {
+    git(repo, 'update-ref', 'refs/heads/records', tip);
+    writeRaw(repo, text);
+    bad(re, {plan: 'p1'});
+  }
+}));
+// Replaces models/p1.yaml at the tip of the records branch with `text`, as a hand edit would.
+function writeRaw(repo, text) {
+  const idx = join(repo, '.git', 'raw-index'), env = {GIT_INDEX_FILE: idx}, run = (args, input) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8', env: {...process.env, ...env}, input});
+  run(['read-tree', 'records']);
+  const blob = run(['hash-object', '-w', '--stdin'], text).trim();
+  run(['update-index', '--add', '--cacheinfo', `100644,${blob},models/p1.yaml`]);
+  const tree = run(['write-tree']).trim(), commit = run(['commit-tree', tree, '-p', 'records', '-m', 'hand edit']).trim();
+  run(['update-ref', 'refs/heads/records', commit]);
+  rmSync(idx, {force: true});
+}
+
+test('models set commits the choice with the owner\'s words; the listing shows it as the change\'s', () => scratch(({repo, env}) => {
+  const c = {...ctx(repo), env}, r = modelsSet(c, {plan: 'p1', role: 'plan-reviewer', model: 'claude-bridge/claude-opus-5-5', thinking: 'high', owner: 'yes: "use opus" # for p1'});
+  assert.match(r.output, /plan-reviewer.*model claude-bridge\/claude-opus-5-5, thinking high/);
+  const log = git(repo, 'log', '-1', '--format=%B', 'records');
+  assert.match(log, /Owner: yes: "use opus" # for p1/);
+  assert.equal(git(repo, 'rev-list', '--count', 'records').trim(), '1', 'one commit');
+  const file = readRecord(repo, 'models/p1.yaml');
+  assert.match(file, /plan-reviewer:/); assert.match(file, /owner: "yes: \\"use opus\\" # for p1"/);
+  const listed = modelsList(c, {plan: 'p1'}).output;
+  assert.match(listed, /- plan-reviewer: claude-bridge\/claude-opus-5-5 \(change\) · high \(change\) · covers plan-review/);
+  assert.match(listed, /- worker: claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · covers research, tasks/);
+  assert.match(listed, /- planner: .*no hand-over the kit starts runs on it/);
+  assert.match(listed, /- live-check: .*no hand-over the kit starts runs on it/);
+  assert.match(modelsList(c).output, /- plan-reviewer: claude-bridge\/claude-fable-5-2 \(kit\)/, 'without the plan, the change\'s choice is not shown');
+  // a second role is added, the first kept; the same role again is replaced whole, with its new words
+  modelsSet(c, {plan: 'p1', role: 'worker', model: 'm1', owner: 'second'});
+  modelsSet(c, {plan: 'p1', role: 'plan-reviewer', thinking: 'low', owner: 'third'});
+  const now = resolveModels({kitRoot, repo, env, plan: 'p1'});
+  assert.deepEqual([now.worker.model, now.worker.modelLevel, now['plan-reviewer'].model, now['plan-reviewer'].thinking, now['plan-reviewer'].thinkingLevel], ['m1', 'change', 'claude-bridge/claude-fable-5-2', 'low', 'change']);
+  assert.match(readRecord(repo, 'models/p1.yaml'), /owner: "second"/);
+}));
+
+test('models set without words, without a choice, or for an unknown role commits nothing', () => scratch(({repo, env}) => {
+  const c = {...ctx(repo), env}, noCommit = () => assert.equal(hasRecords(repo), false);
+  const set = o => () => modelsSet(c, {plan: 'p1', role: 'worker', model: 'm', owner: 'ok', ...o});
+  refused('no-owner-words', set({owner: undefined})); refused('no-owner-words', set({owner: '  '}));
+  refused('no-choice', set({model: undefined})); refused('no-choice', set({model: ''}));
+  refused('no-such-role', set({role: 'wroker'}), 'retry-safe'); refused('bad-name', set({plan: 'Bad Name'}));
+  assert.throws(set({role: 'wroker'}), /did you mean worker/);
+  noCommit();
+}));
+function hasRecords(repo) { try { execFileSync('git', ['-C', repo, 'rev-parse', '--verify', '-q', 'refs/heads/records'], {stdio: 'ignore'}); return true; } catch { return false; } }

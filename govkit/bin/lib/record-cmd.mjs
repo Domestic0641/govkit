@@ -179,7 +179,7 @@ function shortInstructions(kitRoot) {
 // The mechanical check of a delivery review, run now when the start holds none for this commit; null when it cannot run.
 function mechanical(ctx, t, started, dir) {
   try {
-    const dc = checkFor(ctx.repo, t, {held: started.deliverCheck, say: ctx.say});
+    const dc = checkFor(ctx.repo, t, {held: started.deliverCheck, ctx});
     if (dc !== started.deliverCheck) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
     return dc;
   } catch { return null; }

@@ -14,8 +14,9 @@ import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, inRepo as inScratch, ctx as baseCtx, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route} from './fixtures.mjs';
+import {git, inRepo as inScratch, ctx as baseCtx, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route, NO_HOST_CONFIG} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
+import {modelsSet} from '../../govkit/bin/lib/models.mjs';
 
 const made = [];
 after(() => { for (const d of made) rmSync(d, {recursive: true, force: true}); });
@@ -237,6 +238,29 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   assert.ok(!calls().some(c => c[0] === 'run'));
 }));
 
+test('model: --model runs one hand-over on that model, a change\'s choice reaches its hand-overs, a refused model names its level and writes nothing', () => inRepo(repo => {
+  const wt = planned(repo); passReview(wt); start(ctx(wt), {action: 'execute', ...P});
+  const used = f => { const run = f.calls().find(c => c[0] === 'run'); return [run[run.indexOf('--model') + 1], run[run.indexOf('--thinking') + 1]]; };
+  const handOnce = (extra, over) => { const f = fake(over); const r = hand(ctx(wt, {launcher: f.l}), {...P, unit: 'tasks', tasks: '1', ...extra}); return {f, r}; };
+  const one = handOnce({model: 'claude-bridge/claude-opus-5-5', thinking: 'high'});
+  assert.deepEqual(used(one.f), ['claude-bridge/claude-opus-5-5', 'high']);
+  assert.equal(handJson(wt, one.r.id).modelLevel, 'hand-over'); assert.equal(handJson(wt, one.r.id).thinkingLevel, 'hand-over');
+  const next = handOnce({});
+  assert.deepEqual(used(next.f), ['claude-bridge/claude-sonnet-5-5', 'medium'], 'the next hand-over is back on the role\'s choice');
+  assert.equal(handJson(wt, next.r.id).modelLevel, 'kit');
+  modelsSet(ctx(repo), {plan: 'p1', role: 'worker', model: 'claude-bridge/claude-fable-5-2', owner: 'fable for p1'});
+  const changed = handOnce({});
+  assert.deepEqual(used(changed.f), ['claude-bridge/claude-fable-5-2', 'medium']);
+  assert.equal(handJson(wt, changed.r.id).modelLevel, 'change');
+  const count = () => readdirSync(join(wt, '.govkit', 'hand')).length, before = count();
+  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1'}), /claude-fable-5-2.*chosen at the change level/);
+  refused('no-such-model', () => hand(ctx(wt, {launcher: fake({'provider models pi': {out: ['other']}}).l}), {...P, unit: 'tasks', tasks: '1', model: 'gone'}), /gone.*chosen at the hand-over level/);
+  assert.equal(count(), before, 'nothing was written');
+  writeFileSync(join(repo, 'govkit.yaml'), 'models:\n  worker: {model: x}\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'bad models');
+  refused('bad-model-choice', () => hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}), /govkit\.yaml.*inline/);
+  assert.equal(count(), before);
+}));
+
 test('B launch-failed leaves no hand folder; worker-out blocks a second hand, a stale one is marked failed', () => inRepo(repo => {
   const dir = begin(repo);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -411,7 +435,7 @@ test('status with nothing says none under each heading', () => inRepo(repo => {
 }));
 
 test('govkit.mjs: hand and status verbs, with GOVKIT_LAUNCHER=none', () => inRepo(repo => {
-  const KIT = join(kitRoot, 'bin', 'govkit.mjs'), run = (...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none'}});
+  const KIT = join(kitRoot, 'bin', 'govkit.mjs'), run = (...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG}});
   const s = run('status'); assert.equal(s.status, 0); assert.match(s.stdout, /^## Capabilities\n\nnone\n/);
   assert.match(run('hand', 'p1').stderr, /hand needs --unit/);
   assert.match(run('hand', 'wait', 'research-20260101000000', '--unit', 'x').stderr, /--unit is not an option of hand/);
