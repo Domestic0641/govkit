@@ -215,3 +215,65 @@ Revised after the plan review's findings 2, 7 and 8 (plan ledger entry 2):
 - release-does-not-refuse-a-second-tag-on-20261206 · `release` does not refuse a second tag on a commit that already holds one (open when the Meaning was checked)
 - an-update-leaves-the-project-s-launcher-20261206 · An update leaves the project's launcher `bin/govkit` as it was, so a later release's launcher never reaches a project (open when the Meaning was checked)
 - a-project-cannot-choose-its-own-models-w-20261206 · A project cannot choose its own models without editing a kit file (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: move-from-old-kit
+action: plan-review
+route: findings
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: 284f56125
+summary: The eight corrections hold, but three things are still wrong: the plan calls `.osgk/` something the old kit's install added when it is the project's own settings, the capability files lost their requirement numbers so the kit would read none, and finish refuses on a worktree-held branch only after apply has run.
+reviewer: independent · claude-bridge/claude-fable-5-2
+level: review
+meaning-unchanged: yes
+
+## Read
+Commit 284f56125. The packet whole (both parts): the earlier findings with their settlements, the Meaning diff, the diff of the plan since 411649507, the purpose of distribution, the item, requirements R1 to R4, research #13 (its lines on project-owned places and the per-project table). Also: the plan at HEAD, the plan's ledger (entries 1 to 3), `govkit/bin/lib/install.mjs` whole, `store.mjs`, `paths.mjs`, `follow-up.mjs` (`commitFollowUp`, `checkTarget`), `plan.mjs` (`REQ_HEAD`, `blockParts`), `git-store.mjs` (`commitFiles`), `inputs.mjs` (`openPlans`), `govkit/records/capability.md`, `govkit/install-manifest.txt`, the two standards. Read-only in `~/Dev`, for the five projects: `distribution.txt`, branches, worktrees, hooks, tracked skills and `.osgk/` with its history and the places that read it. One scratch check in `/tmp` (removed): `git branch -m` on a branch checked out in another worktree.
+
+## Do the tasks carry the whole meaning and nothing more?
+Checked each correction against the task text and the code it rests on.
+- Correction 1 (test-offload at acceptance): the Tasks part says so, says it waits on `home-laptop-admin-setup` and that the change stops and tells the owner. Holds.
+- Correction 2 (extras): survey lists them (1.1), the ask names them (2.2), apply removes them (3.1), the report lists them (4.2). The tasks carry the Meaning as written; the Meaning is wrong about `.osgk/` (finding 1).
+- Correction 3 (AND and GIVEN): 1.2 defines the carrying and the refusal, 3.1 refers to it, the survey and apply tests hold one of each. `blockParts` accepts several WHEN or THEN lines, so either way of carrying is readable. Holds.
+- Correction 4 (apply in a worktree): `install` works in a worktree (its top is its own top folder, its common git folder differs from the kit's), passes its old-kit check once `.openspec-kit` and `osgk` are removed, and both are in the old kit's list in all five projects. `--kit` covers the earlier note on the scratch kit. 3.2's undo (remove the worktree, delete the branch) is true while nothing is committed. Holds. No project has git hooks or a hooks path, so finish's commit is not stopped.
+- Correction 5 (follow-ups): `commitFollowUp` writes `open` with the owner's words, as 4.1 now says. Holds. It needs a target that has a purpose on the records branch, or `new`, so the purposes are committed first; left to the executor (note).
+- Correction 6 (purposes whole): 2.1, 2.2 and the check test say whole. Holds.
+- Correction 7 (history): Meaning, 2.1 (pointer to the place under `history/`) and 3.1 agree. Holds.
+- Correction 8 (rename): survey lists every `change/*` branch and worktrees holding one, the ask names them, finish renames, the finish test reads the branches. The kit reads only local `refs/heads/change/` (`openChanges`, `openPlans`), so the rename is enough. One fault: the refusal for a branch held in a worktree comes at finish, after apply (finding 3).
+- New fault from the corrections: task 3.1 no longer says the requirements are numbered (finding 2).
+- Proofs of tasks 1 to 4 are still the one test file, of seconds; task 5's proof now says the delivery review confirms the documents. Every task is a worker's; no Where line keeps one here.
+
+## Are the Tests and Documentation sections sound?
+Tests: the four bullets now hold what the corrections added: the scratch project has an `openspec-*` skill, `.openspec-target`, `.osgk/`, an AND and a GIVEN line, a merged and an unmerged `change/` branch; the check test covers the ask showing purposes whole, extras and renames; the apply test covers the project's own checkout left unchanged and every scenario line kept; the finish test covers the renames and the worktree's removal. Still one file, in-process on scratch repositories, removed at the end. Two gaps: no test reads a written capability file with the kit's own reader (`parseRequirements`), so finding 2 would pass the tests; and finish's refusals are in no planned test, which the standard leaves to the executor (error paths) and is acceptable. Finding 1, if corrected, changes what the scratch `.osgk/` asserts.
+Documentation: unchanged since entry 2, apart from `SKILL.md`'s point, which now has apply and finish at once on the one yes, the owner looking at the committed branch, and how to undo; file, reader and point are right.
+
+## Are the stated risks true, and what was left out?
+- "What the old kit installed is its own list plus what its install added … `.osgk/` in two (checked: the plan review …)": true for the ten `openspec-*` skills and `.openspec-target` (present in all five, in no project's own history of skills). False for `.osgk/`. The earlier review called it old-kit material outside the list, not something the install added. Research #13, which the plan relies on, lists `.osgk/` (`model-roles.yaml`, `integration-check.yaml`) among the project-owned places. In adr-delivery it is the project's model roles, written by the project's own commits; in dagster-etl it is the project's declared check before a merge (`command: [uv, run, release, --completion-check]`), which its `AGENTS.md`, `docs/testing.md`, `docs/development-workflow.md` and a test name. So the risk line "the move removes a file that was the project's own → only the list and the extras" does not hold: one extra is the project's own file (finding 1). The damage is limited (named in the ask, on a branch, kept in git) and test-offload has none, so the proof is not affected.
+- "Every spec follows the layout … apart from AND and GIVEN": true as counted in entry 2; tasks 1.2 and 3.1 carry it and refuse the rest.
+- "Nothing in test-offload's own code needs the old kit": unchanged since entry 2.
+- The three risk lines: the first and third unchanged since entry 2 and now backed by the scenario-line test; the second, see above.
+- The new decision on `change/` branches: its reason is true (`openChanges` refuses on any local `change/` branch). `git branch -m` renames a branch that another worktree has checked out and that worktree follows (tried in a scratch repository), so nothing is lost by a rename.
+- Left out: the rename and the records are made at finish, before the owner has looked and before the merge. If the owner then rejects the move, undoing it is more than "deleting a branch" (the decision "Where the move is made"): the branches must be renamed back, or the old kit, still live on the default branch, no longer finds a parked change, and the purposes and follow-ups stay on the records branch (note). test-offload's `change/home-laptop-admin-setup` sits in a Paseo worktree today; if the old kit leaves that worktree when the change is archived, finish refuses on the proof run (finding 3).
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes, once the three findings are corrected. The changed Meaning still delivers the item: "The old kit is replaced" is now met in full for the skills, "History is kept" covers roadmaps and proposals, "Unfinished wants" has the owner keep or drop each in the one ask, and the rename makes the purpose's "brought to the latest release with one command" true for a moved project. R1 to R4 of distribution stay true: nothing of `.agents/` is in the release, `install` still refuses over the old kit and is called only after its removal, R3's refusal on an open change is unchanged and no longer met by leftovers. Against the item's "nothing the owner decided in the old one is lost", removing `.osgk/` unseen as a kit file is the one place the Meaning falls short (finding 1); and capability files without numbers would leave `govkit status` showing capabilities with no requirements, against the item's "You will see" (finding 2).
+
+## Is the plan's level right?
+unchanged since entry 2: review is right. The corrections add a rename of branches and a wider removal in other projects, which weigh toward depth, and a worktree that leaves the project's checkout alone, which weighs toward lightness. The route is findings.
+
+## What could be improved
+none
+
+## Findings
+- [open] 1. The Meaning says `.osgk/` is something the old kit's install added (the Apply row, the first assumption, marked checked by the plan review, and the risk line), and the move removes it as an extra. It is the project's own settings for the old kit: adr-delivery's model roles and dagster-etl's declared check before a merge, both written by the projects' own commits, and research #13 lists `.osgk/` among the project-owned places. The earlier review said old-kit material outside the list, not install-added. The Meaning should say what it is, and the owner should choose what becomes of it knowing that (removed as now, or kept under `history/` like the other old material, with the proposal carrying what still applies, such as dagster-etl's check, into `govkit.yaml`); tasks 1.1, 2.2 and 3.1 and the scratch project then follow. test-offload has no `.osgk/` · evidence: plan.md Apply row and "Risks and assumptions"; research #13 ("Project-owned places"); `git log -- .osgk` and `.osgk/*.yaml` in adr-delivery and dagster-etl; dagster-etl `AGENTS.md` line 156 · touches: meaning
+- [open] 2. Task 3.1 lost "numbered R1 onwards" in the correction: it now writes each requirement "in the kit's form … with no plan mark" and says nothing of the number. The kit reads a requirement only from a heading that ends `(R<n>)` (`REQ_HEAD`), so a file written without numbers reads as holding no requirement, with no error, and no planned test would fail. Restore the numbering in 3.1 and have the apply test read each written file with the kit's own reader (`parseRequirements`) and compare the requirements and scenario lines · evidence: the diff of task 3.1; `govkit/bin/lib/plan.mjs` line 115; the Tests bullet for apply · touches: tasks
+- [open] 3. Task 4.1 refuses at finish when a `change/` branch is checked out in a worktree. Finish runs right after apply on the one yes, so the refusal leaves the move applied and uncommitted; and since the survey lists worktrees holding such a branch, removing that worktree changes the survey, finish refuses again on the fingerprint, and the move must be undone and applied afresh. adr-delivery has two such worktrees, dagster-etl one, test-offload one today. Either `check` refuses on it, before anything is written, or the rename is made regardless (`git branch -m` renames a branch held by another worktree, and that worktree follows) with the worktree named in the ask · evidence: tasks 1.1, 3.1 and 4.1; `git worktree list` in the five projects; a scratch run of `git branch -m` · touches: tasks
+- [note] After finish, undoing a move the owner rejects needs the worktree and branch removed, the `old-kit/` branches renamed back and the purposes and follow-ups on the records branch dealt with; task 4.2 says only "how to undo the move", and the decision "Where the move is made" still says throwing it away is deleting a branch · evidence: tasks 4.1 and 4.2; plan.md "Where the move is made"
+- [note] The survey names apart the tracked files under the old kit's listed paths that its install record does not hold (dagster-etl has five), and apply removes them, but the ask of task 2.2 does not show them · evidence: tasks 1.1, 2.2 and 3.1
+- [note] `commitFollowUp` refuses a target with no purpose on the records branch, so finish commits the purposes before the follow-ups, or files a want for `new`; task 4.1 does not give the order or the target · evidence: `checkTarget` in `govkit/bin/lib/follow-up.mjs`
