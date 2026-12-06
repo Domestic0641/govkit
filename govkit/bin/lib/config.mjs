@@ -1,6 +1,6 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
 //   publication: manual | balanced | always      (default manual)
-//   check: {command: [<strings>], timeout: <seconds, default 600>}
+//   check: {command: [<strings>], timeout: <expected seconds, default 600>, ceiling: <seconds a run is stopped at, over timeout, default 4 × timeout>, exclusive: project|host (default project)}
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
@@ -50,7 +50,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
     const timeout = c.timeout === undefined ? 600 : c.timeout;
     if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
-    out.check = {command: c.command, timeout};
+    const ceiling = c.ceiling === undefined ? timeout * 4 : c.ceiling, exclusive = c.exclusive === undefined ? 'project' : c.exclusive;
+    if (!Number.isInteger(ceiling) || ceiling <= timeout) throw bad('check.ceiling is not a whole number of seconds over check.timeout');
+    if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
+    out.check = {command: c.command, timeout, ceiling, exclusive};
   }
   if ('review' in doc) {
     const r = doc.review;

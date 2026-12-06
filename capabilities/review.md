@@ -84,9 +84,17 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN a delivery review begins
 - THEN a command runs each task's proof once, compares the files that changed with the files the plan named, runs the project's check, and writes what it observed into the review's record
 
-#### Scenario: A proof that fails or runs too long
-- WHEN a proof fails, or runs past the time limit set for a proof and is stopped
+#### Scenario: A proof that fails
+- WHEN a proof fails
 - THEN the check says so against that task, and the review writes a finding
+
+#### Scenario: A proof or a check that runs long
+- WHEN a proof or the project's check runs past its expected time
+- THEN it is left to finish, the record says how long it took against what was expected, and a follow-up is offered; it is stopped only at a ceiling several times longer, which is recorded as a hang and is a finding
+
+#### Scenario: One check at a time
+- WHEN the project's check is to run while another run of it is under way
+- THEN it waits its turn and says so, and the wait counts against no time; a project may share its turn with every project on the machine
 
 #### Scenario: A worker's account of a proof
 - WHEN a worker's evidence says a proof passed
