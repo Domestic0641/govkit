@@ -28,5 +28,5 @@ Whether other receipts (purpose) have the same gap
 - summary: Submitting a drafted plan reports its drafted item as not found, while the route check reads the drafts and passes
 - for: records
 - seen-in: correction-rounds-stop
-- status: open
-- note: open: A
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

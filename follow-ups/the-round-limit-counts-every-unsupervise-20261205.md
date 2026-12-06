@@ -28,5 +28,5 @@ none
 - summary: The round limit counts every unsupervised retry, not only reviews that send the work back
 - for: review
 - seen-in: correction-rounds-stop
-- status: open
-- note:
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

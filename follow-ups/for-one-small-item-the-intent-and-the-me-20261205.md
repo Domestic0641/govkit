@@ -28,5 +28,5 @@ none
 - summary: For one small item, the intent and the meaning are one decision in the command, not two routes.
 - for: new capability
 - seen-in: direct work
-- status: offered
-- note:
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

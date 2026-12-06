@@ -28,5 +28,5 @@ Whether any caller relies on passing it
 - summary: --owner given on a route that needs no owner is dropped without a word
 - for: authority
 - seen-in: correction-rounds-stop
-- status: open
-- note:
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

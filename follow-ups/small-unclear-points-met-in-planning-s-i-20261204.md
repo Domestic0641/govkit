@@ -28,5 +28,5 @@ none
 - summary: Small unclear points met in planning's intent part: the research drafts, the follow-up command's usage, and where the ready list is printed.
 - for: new capability
 - seen-in: stale-item-in-lists
-- status: open
-- note: open: The follow-ups are good
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

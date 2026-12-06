@@ -28,5 +28,5 @@ none
 - summary: Command ergonomics met in the second trial: settling a finding, waiting on a hand, Measured-by lines, finding the worktree, a placeholder false alarm, and what follow-up add says.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)

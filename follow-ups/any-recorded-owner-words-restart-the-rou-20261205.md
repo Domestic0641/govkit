@@ -28,5 +28,5 @@ Whether every owner answer in planning passes through a route that could record 
 - summary: Any recorded owner words restart the round count, not only approvals and the answer at the stop
 - for: review
 - seen-in: correction-rounds-stop
-- status: open
-- note:
+- status: done
+- note: done: Yea go ahead (done by the direct batch, commit on main of 2026-12-06)
