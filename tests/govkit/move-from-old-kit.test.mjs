@@ -208,7 +208,7 @@ describe('check', () => {
       /Old specs merged or split: reporting → remote-runner \+ \(dropped\); runner → remote-runner \+ exit-codes\./, /- reporting\/Old thing: the retired laptop no longer exists/, /- reporting\/Old thing: drop \(the retired laptop no longer exists\)/,
       /runner\/Exit codes: correct \(The runner SHALL exit/, /roadmaps\/plan-a → keep, for remote-runner: Add the retry step \[history\/roadmaps\/plan-a\/roadmap\.md\]/, /improvements\/features\/idea-b → drop \(overtaken by the first\)/,
       /live-one \(for remote-runner\): "park it, I will come back"/, /\.openspec-kit\/local-note\.txt/, /\.agents\/skills\/openspec-explore\/SKILL\.md/, /\.osgk\/ is kept whole under history/, /check before a merge, \["uv","run","release"\]/,
-      /change\/open-one → old-kit\/open-one/, /README\.md \(1 line\)/, /\nSay yes to the move exactly as proposed above/]) assert.match(r.output, re);
+      /Branches to be deleted \(1\)[\s\S]*change\/merged-one \(last commit [0-9a-f]{40} /, /Branches to be renamed \(1\)[\s\S]*change\/open-one → old-kit\/open-one/, /README\.md \(1 line\)/, /\nSay yes to the move exactly as proposed above/]) assert.match(r.output, re);
     assert.ok(!existsSync(join(p, 'capabilities')), 'check writes nothing');
   });
 
@@ -293,9 +293,10 @@ describe('apply', () => {
 });
 
 describe('finish', () => {
-  test('commits the branch and the records with the owner\'s words, renames the change/ branches, removes the worktree and prints the report', () => {
+  test('commits the branch and the records with the owner\'s words, deletes the merged change/ branch, renames the other, removes the worktree and prints the report', () => {
     const p = withProposal(oldProject()), tip = git(p, 'rev-parse', 'main'), W = join(p, '.govkit', 'worktrees', BRANCH), env = {...process.env, GOVKIT_SESSION: 'test'};
     refuses(() => finish(p, {owner: 'yes', env}), /no-worktree/);
+    const mergedTip = git(p, 'rev-parse', 'change/merged-one').trim(), openTip = git(p, 'rev-parse', 'change/open-one').trim();
     apply(p, {kit});
     refuses(() => finish(p, {owner: '  ', env}), /needs-owner/);
     const edited = GOOD + '\n';   // the proposal changed after apply: the owner approved other text
@@ -309,7 +310,10 @@ describe('finish', () => {
     assert.ok(!existsSync(W) && !git(p, 'worktree', 'list').includes(BRANCH), 'the worktree is removed'); assert.ok(git(p, 'branch', '--list', BRANCH).includes(BRANCH), 'the branch is kept');
     // the change/ branches
     const names = git(p, 'branch', '--format=%(refname:short)').split('\n').filter(Boolean);
-    assert.ok(!names.some(n => n.startsWith('change/')) && names.includes('old-kit/open-one') && names.includes('old-kit/merged-one'), names.join(','));
+    const mergedLast = mergedTip;
+    assert.ok(!names.some(n => n.startsWith('change/')) && names.includes('old-kit/open-one') && !names.includes('old-kit/merged-one'), names.join(','));
+    assert.equal(git(p, 'branch', '--list', 'change/merged-one').trim(), '', 'the merged branch is deleted');
+    assert.equal(git(p, 'rev-parse', 'old-kit/open-one').trim(), openTip, 'the unmerged branch keeps its commits');
     assert.equal(git(p, 'rev-list', '--count', 'main..old-kit/open-one').trim(), '1', 'nothing in a renamed branch changed');
     // the records
     assert.deepEqual(listRecords(p, 'capabilities').sort(), ['capabilities/exit-codes/purpose.md', 'capabilities/remote-runner/purpose.md']);
@@ -318,7 +322,7 @@ describe('finish', () => {
     assert.match(purpose, new RegExp(`- authority: ${words}\\n`)); assert.match(purpose, /- kind: purpose\n/);
     const ups = followUpsOf(p).sort((a, b) => a.summary.localeCompare(b.summary));
     assert.deepEqual(ups.map(f => [f.summary, f.for, f.status]), [
-      ['Add the retry step', 'remote-runner', 'open'], ['Finish the parked change live-one (branch old-kit/live-one)', 'remote-runner', 'open'],
+      ['Add the retry step', 'remote-runner', 'open'], ['Finish the parked change live-one', 'remote-runner', 'open'],
       ['Finish the parked change open-one (branch old-kit/open-one)', 'new capability', 'open'], ['Idea of faster sync', 'new capability', 'open']], 'one for each kept want and parked change, none for the dropped want');
     assert.match(readRecord(p, `follow-ups/${ups[0].id}.md`), new RegExp(`"${words}"`));
     // the moved branch runs govkit
@@ -328,8 +332,8 @@ describe('finish', () => {
     // the report
     for (const re of [/^The move of .* is committed on the branch move-to-govkit/, /Moved:\n\s+reporting \(2 requirements\) → remote-runner/, /capability exit-codes: 1 requirements/, /Kept as history, unchanged:\n\s+openspec → history\/openspec/, /\.osgk → history\/\.osgk/,
       /Removed: \d+ item\(s\) of the old kit/, /AGENTS\.md \(the old block only\)/, /Dropped: 1 requirement\(s\) and 1 want\(s\)[\s\S]*requirement reporting\/Old thing: the retired laptop[\s\S]*want improvements\/features\/idea-b: overtaken/,
-      /change\/open-one → old-kit\/open-one/, /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
-      /To undo the move before the merge: delete the branch \(git branch -D move-to-govkit\); rename the old-kit\/ branches back[\s\S]*git branch -m old-kit\/open-one change\/open-one[\s\S]*drop the purposes and follow-ups/]) assert.match(r.output, re);
+      new RegExp(`Branches deleted, already merged into main \\(1\\):\\n\\s+change/merged-one · last commit ${mergedLast} `), /Branches renamed \(1\):\n\s+change\/open-one → old-kit\/open-one/, /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
+      /To undo the move before the merge: delete the branch \(git branch -D move-to-govkit\); rename the old-kit\/ branches back[\s\S]*git branch -m old-kit\/open-one change\/open-one[\s\S]*make each deleted branch again at its last commit \(git branch change\/merged-one [0-9a-f]{40}\)[\s\S]*drop the purposes and follow-ups/]) assert.match(r.output, re);
     refuses(() => finish(p, {owner: words, env}), /no-worktree/);
   });
 

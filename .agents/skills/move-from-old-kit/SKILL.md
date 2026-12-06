@@ -47,8 +47,9 @@ changed.
    `move-to-govkit` in its own worktree at
    `<project>/.govkit/worktrees/move-to-govkit` and commits nothing.
    Then `finish <project> --owner "<their words>"` commits that branch with
-   their words, records the purposes and follow-ups, renames the `change/`
-   branches to `old-kit/<name>`, removes the worktree (keeping the branch) and
+   their words, records the purposes and follow-ups, deletes each `change/`
+   branch already merged into the default branch (the report gives its last
+   commit), renames every other one to `old-kit/<name>`, removes the worktree (keeping the branch) and
    prints the report. `apply` installs govkit from the kit repository's latest
    release (a tag `govkit-v<major>.<minor>.<patch>`; the kit repository
    defaults to this one; cut a release with `bin/govkit release minor` first
@@ -143,8 +144,10 @@ removed and moved.
 `finish`: commits everything in the worktree on `move-to-govkit` with the
 owner's words in the message; on the project's records branch commits one
 purpose file for each capability, then one follow-up (status `open`, with
-the owner's words) for each want kept and each parked change; renames every
-`change/<name>` to `old-kit/<name>`; removes the worktree and keeps the
+the owner's words) for each want kept and each parked change; deletes each
+`change/<name>` branch whose tip is already in the default branch's history
+(the report gives its last commit) and renames every other one to
+`old-kit/<name>`, unchanged; removes the worktree and keeps the
 branch; and prints the report. Places that name the old kit are listed,
 never edited.
 
@@ -169,7 +172,9 @@ never edited.
 
 Before the merge, the move is undone by: deleting the branch
 (`git branch -D move-to-govkit`); renaming the `old-kit/` branches back
-(`git branch -m old-kit/<name> change/<name>`); and dropping the purposes and
+(`git branch -m old-kit/<name> change/<name>`); making each deleted branch
+again at the last commit the report gave (`git branch change/<name> <commit>`);
+and dropping the purposes and
 follow-ups the move recorded on the project's records branch (the report lists
 them). After `apply` and before `finish`, only the worktree and the branch
 exist: `git worktree remove --force <worktree>` and `git branch -D

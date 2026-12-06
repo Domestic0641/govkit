@@ -899,3 +899,163 @@ The completion entry and the owner's approval "Approve"; the plan at a255b81fb, 
 
 ## Findings
 none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: a81c42f7e
+summary: The survey already built and unchanged; the existing test covers it.
+task: 1
+outcome: done
+worker: tasks-20261206145910 · claude-bridge/claude-sonnet-5-5
+
+## Done
+No edit. `.agents/skills/move-from-old-kit/move.mjs` (survey, `readSpec`) and the survey test in `tests/govkit/move-from-old-kit.test.mjs`, and the entry in `govkit.yaml`'s check, were already in the tree from the earlier delivery and match 1.1 to 1.4 as read. `govkit/install-manifest.txt` checked: it holds no `.agents/` path (1.5), unedited.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests, 9 passed, 0 failed (run once after the last edit). passed
+
+## Differs from the task
+No edit was needed for this task: the change after the last completion (merged `change/` branches deleted) touches check, finish, the report and the documents, not the survey.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: a81c42f7e
+summary: The check's ask now names the merged `change/` branches to be deleted and the others to be renamed.
+task: 2
+outcome: done
+worker: tasks-20261206145910 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`move.mjs`: the ask lists "Branches to be deleted" (each `change/` branch with no commit outside the default branch, with its last commit) and "Branches to be renamed" (the others, to `old-kit/<name>`); its closing "Say yes to…" line says merged branches deleted and the others renamed; the refusal that an `old-kit/<name>` already exists now applies only to a branch that will be renamed. `tests/govkit/move-from-old-kit.test.mjs`: the check test expects both lists.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests, 9 passed, 0 failed (run once after the last edit). passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: a81c42f7e
+summary: Apply needed no change; its test still passes.
+task: 3
+outcome: done
+worker: tasks-20261206145910 · claude-bridge/claude-sonnet-5-5
+
+## Done
+No edit to `apply`. It already refuses on the checks, a dirty tree and an existing `move-to-govkit`, and writes the worktree as 3.1 and 3.2 say. Branch handling is only in `finish`.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests, 9 passed, 0 failed (run once after the last edit). passed
+
+## Differs from the task
+No edit was needed for this task.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: a81c42f7e
+summary: Finish deletes each merged `change/` branch and renames the others; the report and undo say so.
+task: 4
+outcome: done
+worker: tasks-20261206145910 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`move.mjs` `finish`: a `change/<name>` branch whose tip is in the default branch's history (`ahead` 0) is deleted with `git branch -D` after its last commit (hash and subject) is read; every other one is renamed to `old-kit/<name>`, unchanged. The report prints "Branches deleted, already merged into <default> (n)" with each last commit, then the renamed ones, and the undo line adds `git branch change/<name> <commit>` for each deleted branch. A parked change's follow-up names `old-kit/<name>` only when its branch was kept; otherwise it says it has no unmerged branch (with its folder under `history/`). `finish` returns `deleted` as well as `renamed`. Test updated: the merged branch is gone, its last commit is in the report and the undo, the unmerged one keeps its tip and is renamed, and the parked-change follow-up text for a change with no branch is checked.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests, 9 passed, 0 failed (run once after the last edit). passed
+
+## Differs from the task
+Beyond 4.1: a parked change that has only a folder (no unmerged branch) no longer says its work is on an `old-kit/` branch, since none is made. This follows from the new rule and was not in the task text.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: a81c42f7e
+summary: The guide now says what finish does with merged and unmerged branches; the two other documents were already right.
+task: 5
+outcome: done
+worker: tasks-20261206145910 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`.agents/skills/move-from-old-kit/SKILL.md` (reader: the agent that moves a project and the owner; point: the steps and what each does): step 5 and the description of `finish` say a merged `change/` branch is deleted (report gives its last commit) and any other renamed to `old-kit/<name>`; "Undoing a move" adds making a deleted branch again with `git branch change/<name> <commit>`. Every command and refusal name in it was checked against `move.mjs` (the refusal codes `no-folder`, `not-a-checkout-top`, `no-old-kit`, `unreadable-spec`, `no-proposal`, `check-refused`, `not-on-default`, `dirty-tree`, `branch-exists`, `apply-failed`, `needs-owner`, `no-worktree`, `no-state`, `proposal-changed`, `survey-changed` appear in the helper). `govkit/trace.md` row and `AGENTS.md` "What is where" lines were read and still say what the Documentation section names; no edit.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems". passed. The three documents are for the delivery review to read.
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none

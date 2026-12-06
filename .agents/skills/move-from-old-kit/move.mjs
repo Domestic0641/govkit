@@ -3,7 +3,7 @@
 //   node .agents/skills/move-from-old-kit/move.mjs survey <project>                    lists what the project holds; writes nothing
 //   node .agents/skills/move-from-old-kit/move.mjs check  <project>                    checks <project>/.govkit/move/proposal.md; prints the owner's one ask
 //   node .agents/skills/move-from-old-kit/move.mjs apply  <project> [--kit <repo>]     makes branch move-to-govkit in a worktree of its own; commits nothing
-//   node .agents/skills/move-from-old-kit/move.mjs finish <project> --owner "<words>"  commits the branch and the records, renames change/ branches, prints the report
+//   node .agents/skills/move-from-old-kit/move.mjs finish <project> --owner "<words>"  commits the branch and the records, deletes merged change/ branches, renames the others, prints the report
 // SKILL.md beside this file says how to use each step. The skill is in no release and goes once the fifth project has moved.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync, rmdirSync, renameSync} from 'node:fs';
 import {join, resolve, dirname} from 'node:path';
@@ -320,7 +320,7 @@ export function problemsOf(S, P) {
   for (const x of P.changes) if (!S.inFlight.some(c => c.name === x.name)) out.push(`the proposal names a change "${x.name}" that the survey does not show in flight`);
   for (const b of S.branches) {
     if (b.worktree) out.push(`the branch ${b.name} is checked out in the worktree ${b.worktree}: remove that worktree first (git worktree remove <path>), keeping the branch`);
-    if (tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
+    if (b.ahead > 0 && tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
   }
   if (P.settings === undefined) out.push('the proposal has no "## Settings" section: write "- none" when nothing of .osgk/ is carried');
   else if (P.settings) {
@@ -357,11 +357,12 @@ export function askText(S, P) {
   L.push(`The old block in AGENTS.md is removed${S.block ? '' : ' (there is none)'}, the rest of the file kept exactly.`);
   L.push('', P.settings ? `Settings of .osgk/ proposed for govkit.yaml: a check before a merge, ${JSON.stringify(P.settings.command)}, timeout ${P.settings.timeout}.` : 'Settings of .osgk/ proposed for govkit.yaml: none.');
   L.push(S.osgk.length ? `.osgk/ is kept whole under history/ (${S.osgk.map(o => o.file).join(', ')}).` : 'The project has no .osgk/.');
-  const branches = S.branches.map(b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`);
-  L.push('', `Branches to be renamed (${branches.length}), so that govkit does not mistake them for its own changes:`, ...(branches.length ? branches.map(b => `  ${b}`) : ['  none']));
+  const gone = S.branches.filter(b => b.ahead === 0).map(b => `${b.name} (last commit ${lastCommit(S.top, b.name)})`), branches = S.branches.filter(b => b.ahead > 0).map(b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`);
+  L.push('', `Branches to be deleted (${gone.length}), already merged into ${S.default}, so they hold nothing it does not (the report gives each last commit, so it can be made again):`, ...(gone.length ? gone.map(b => `  ${b}`) : ['  none']));
+  L.push('', `Branches to be renamed (${branches.length}), not merged into ${S.default}, kept unchanged so that govkit does not mistake them for its own changes:`, ...(branches.length ? branches.map(b => `  ${b}`) : ['  none']));
   L.push('', `Places that name the old kit (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`, ...(S.names.length ? S.names.map(n => `  ${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`) : ['  none']));
   L.push('', 'openspec/, roadmaps/, improvements/ and .osgk/ move unchanged under history/.', '');
-  L.push('Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, the merges, the drops, the requirements kept, corrected or dropped as recommended, the wants kept or dropped as recommended, the changes parked, the files removed, the settings carried, and the branches renamed.');
+  L.push('Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, the merges, the drops, the requirements kept, corrected or dropped as recommended, the wants kept or dropped as recommended, the changes parked, the files removed, the settings carried, the merged branches deleted and the others renamed.');
   return L.join('\n') + '\n';
 }
 export function check(folder) {
@@ -433,6 +434,7 @@ export function apply(folder, {kit = KIT_REPO} = {}) {
 
 // ---------------------------------------------------------------- finish
 const today = () => new Date().toISOString().slice(0, 10);
+const lastCommit = (top, ref) => tryGit(top, ['log', '-1', '--format=%H %s', ref])?.trim() || 'unknown';
 const purposeText = (S, P, name, owner, base, env) => {
   const c = P.capabilities.get(name);
   return footText(`# ${name}\n\n## Purpose\n${PURPOSE_FIELDS.map(f => `- **${f}:** ${c.fields[f]}`).join('\n')}`, [['entry', '1'], ['kind', 'purpose'], ['record', 'capability'], ['action', 'move-from-old-kit'], ['route', 'none'], ['date', today()], ['session', env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? 'unknown'], ['authority', collapse(owner)], ['base', base], ['summary', collapse(c.fields['What it is'])]]);
@@ -457,9 +459,12 @@ export function finish(folder, {owner, env = process.env} = {}) {
   const filed = [];
   const file = (target, summary, why, seen) => filed.push(commitFollowUp(ctx, {target: checkTarget(top, target), summary: collapse(summary).slice(0, 200), seenIn: 'direct work', owner: words, bodies: {why, seen, approach: 'none', notChecked: 'nothing'}}).id);
   for (const w of kept) file(w.target, w.summary, 'The owner kept this unfinished want of the old kit when the project moved to govkit; it needs requirements written and approved before it is planned.', `In the old kit's ${w.key}; its place after the move is history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key).file}.`);
-  for (const c of parked) file(c.target, `Finish the parked change ${c.name} (branch ${OLD_PREFIX}${c.name})`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`);
-  const renamed = [];
-  for (const b of S.branches) { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); }
+  for (const c of parked) { const kept = S.branches.some(x => x.ahead > 0 && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
+  const renamed = [], deleted = [];
+  for (const b of S.branches) {
+    if (b.ahead === 0) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); }
+    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); }
+  }
   git(top, ['worktree', 'remove', '--force', W]);
   const dropped = P.placements.filter(p => p.dropped), droppedWants = P.wants.filter(w => w.kind === 'drop');
   const L = [`The move of ${top} is committed on the branch ${BRANCH} (${sha1}). ${S.default} is where it was.`, ''];
@@ -467,10 +472,11 @@ export function finish(folder, {owner, env = process.env} = {}) {
   L.push('', 'Kept as history, unchanged:', ...state.moved.map(m => `  ${m}`), ...(state.moved.length ? [] : ['  none']));
   L.push('', `Removed: ${state.removed.length} item(s) of the old kit:`, ...state.removed.map(x => `  ${x}`));
   L.push('', `Dropped: ${dropped.length} requirement(s) and ${droppedWants.length} want(s):`, ...dropped.map(p => `  requirement ${p.key}: ${p.reason}`), ...droppedWants.map(w => `  want ${w.key}: ${w.reason}`));
+  L.push('', `Branches deleted, already merged into ${S.default} (${deleted.length}):`, ...deleted.map(d => `  ${d.name} · last commit ${d.last}`), ...(deleted.length ? [] : ['  none']));
   L.push('', `Branches renamed (${renamed.length}):`, ...renamed.map(r => `  ${r}`), ...(renamed.length ? [] : ['  none']));
   L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
-  L.push('', `To undo the move before the merge: delete the branch (git branch -D ${BRANCH}); rename the ${OLD_PREFIX} branches back${renamed.length ? ` (${renamed.map(r => `git branch -m ${r.split(' → ')[1]} ${r.split(' → ')[0]}`).join('; ')})` : ''}; and drop the purposes and follow-ups the move recorded on the ${RECORDS_BRANCH} branch (${[...P.capabilities.keys()].map(purposeFile).join(', ')}${filed.length ? `, ${filed.map(i => `follow-ups/${i}.md`).join(', ')}` : ''}).`);
-  return {output: L.join('\n') + '\n', filed, renamed};
+  L.push('', `To undo the move before the merge: delete the branch (git branch -D ${BRANCH}); rename the ${OLD_PREFIX} branches back${renamed.length ? ` (${renamed.map(r => `git branch -m ${r.split(' → ')[1]} ${r.split(' → ')[0]}`).join('; ')})` : ''}${deleted.length ? `; make each deleted branch again at its last commit (${deleted.map(d => `git branch ${d.name} ${d.last.split(' ')[0]}`).join('; ')})` : ''}; and drop the purposes and follow-ups the move recorded on the ${RECORDS_BRANCH} branch (${[...P.capabilities.keys()].map(purposeFile).join(', ')}${filed.length ? `, ${filed.map(i => `follow-ups/${i}.md`).join(', ')}` : ''}).`);
+  return {output: L.join('\n') + '\n', filed, renamed, deleted};
 }
 
 // ---------------------------------------------------------------- the command line
