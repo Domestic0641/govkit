@@ -1,4 +1,4 @@
-publication: manual
+publication: balanced
 check:
   command: ["node", "--test", "tests/govkit/*.test.mjs"]
   timeout: 300
