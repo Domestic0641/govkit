@@ -396,3 +396,30 @@ No. Every changed file is named by a task. `plans/install-and-upgrade/ledger.md`
 - [corrected] The proofs of tasks 1 and 2 did not run what the plan names. Their Proof lines ("`node --test` on `new: tests/govkit/install.test.mjs`", and the same for `release.test.mjs`) were run as bare `node --test` over the whole repository and stopped at the 120 s limit, so neither task has a passing proof of record. The project check, which includes both files, passed. The fix is to correct the two Proof lines to `node --test tests/govkit/install.test.mjs` and `node --test tests/govkit/release.test.mjs`; the code does not change · evidence: mechanical check, "Proofs run", tasks 1 and 2; plan tasks 1 and 2, Proof · touches: tasks · why: the two Proof lines now name their test file in the command; the code is unchanged
 - [note] The install's `no-folder` refusal is not in the refusal table of `govkit/docs/install-and-update.md`; its own message says what to do · evidence: `install` in `govkit/bin/lib/install.mjs`
 - [note] "Nine" in `AGENTS.md` and the trace's `distribution` table hold only once completion adds `capabilities/distribution.md`, as entry 6 notes · evidence: `ls capabilities`
+
+---
+
+entry: 8
+kind: plan-review
+record: plan-ledger
+plan: install-and-upgrade
+action: plan-review
+route: passed
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: The two Proof lines now run their own test file; nothing else changed; no finding.
+reviewer: same context · claude-fable-5-2
+level: review
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 7.1: the Proof lines of tasks 1 and 2 are `node --test tests/govkit/install.test.mjs` and `node --test tests/govkit/release.test.mjs`.
+
+## Checked against
+The plan at 852bc3230 against finding 7.1 of the delivery review; the diff of the plan since 315b74beb is those two lines.
+
+## Findings
+none
