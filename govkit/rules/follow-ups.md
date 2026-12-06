@@ -22,8 +22,10 @@ foot, under `## Record`.
   `new` (`--for new`).
 - Each evidence entry and each review entry asks "What could be improved":
   every answer is offered as a follow-up and named there by its id, or "none".
-- A worker does not run the command. It returns the follow-up's text to the
-  action that handed it the work, which adds it.
+- A worker does not run the command. It writes one bullet for each under
+  "What could be improved": `- <summary> · why: … · seen: … · for: <capability>`. When the
+  result is taken, the command files each one as an `offered` follow-up (for
+  the capability the text names, else `new`) and lists them.
 
 Writing the file changes nothing else: no scope is added and no other
 action starts.
@@ -47,6 +49,8 @@ its end. Then set its status:
 - `open`: the owner said yes. `planning` will
   read it.
 - `dropped`: the owner said no. Add their words.
+- `done`: the work is done, or was overtaken. Add how, with the owner's
+  words: `govkit follow-up set <id> done --owner "<words>"`. It is not a no.
 
 At completion the order is: the check (`accepted --check`, which lists the
 offered follow-ups), one ask that lists every offered follow-up, then each

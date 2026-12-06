@@ -324,7 +324,7 @@ function findingsBlock(repo, t, L) {
   L.push(...(found.length ? found : ['none']), '');
 }
 
-// One line under the open findings: the review rounds with findings since the owner's last answer (the stop is in `route`).
+// One line under the open findings: the rounds of findings or blocks since the owner's last answer (the stop is in `route`).
 function roundsLine(repo, t, L) {
   let rs;
   try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { L.pop(); L.push(`Rounds since the owner's last answer: cannot be counted (${e.message}).`, ''); return; }

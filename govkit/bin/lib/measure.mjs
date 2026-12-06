@@ -57,6 +57,17 @@ export function workerFromLog(ctx, {id, dir}) {
   }
   return null;
 }
+// The model of the calling session: GOVKIT_MODEL or ANTHROPIC_MODEL, else the last model in the host's log of the session (GOVKIT_SESSION or
+// PI_SESSION_ID), else null.
+export function sessionModel(ctx) {
+  const env = ctx.env ?? process.env, set = env.GOVKIT_MODEL || env.ANTHROPIC_MODEL;
+  if (set) return set;
+  const id = env.GOVKIT_SESSION ?? env.PI_SESSION_ID, home = env.HOME ?? homedir();
+  if (!id) return null;
+  for (const dir of [...new Set([ctx.repo, primaryTop(ctx.repo)])]) for (const [dirOf, host] of [[piDir, 'pi'], [claudeDir, 'claude']])
+    for (const f of files(dirOf(home, dir)).filter(f => f.includes(id))) { const m = readSession(f, host)?.model; if (m) return m.split('/').at(-1); }
+  return null;
+}
 const n = x => x.toLocaleString('en-US'), usd = x => x === null ? 'unpriced' : `$${x.toFixed(2)}`;
 const span = ms => { const m = Math.round(ms / 60000); return m >= 60 ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}m` : `${m}m`; };
 

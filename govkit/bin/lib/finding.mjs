@@ -20,18 +20,22 @@ export function findingsOf(text, label = null) {
   });
   return out;
 }
-// The review rounds since the owner last answered, from a plan ledger's text alone: {count, entries} for the plan-review and delivery-review
-// entries with route `findings` after the last entry whose authority is not "none needed" (an approval, an owner-answer, a completion).
+// The rounds since the owner last answered, from a plan ledger's text alone: {count, entries}. A round is an entry whose route is `findings`
+// or `blocked` (a review with findings, an execute that returned findings or was blocked); the evidence entries of one execute route, next to
+// each other, are one round. The count restarts at an approval, an owner-answer or a completion entry holding the owner's words.
 // A ledger that cannot be parsed throws, so that a count never falls to zero by mistake.
+const RESTARTS = ['approval', 'owner-answer', 'completion'];
 export function roundsSince(text) {
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { throw new Error(`the plan ledger cannot be read, so its rounds cannot be counted: ${e.message}`); }
   const get = (e, k) => (e.header.find(h => h.key === k)?.value ?? '').trim();
-  let entries = [];
+  let entries = [], last = null;
   ledger.entries.forEach((e, k) => {
-    const authority = get(e, 'authority');
-    if (authority !== '' && authority !== 'none needed') entries = [];
-    else if (['plan-review', 'delivery-review'].includes(get(e, 'kind')) && get(e, 'route') === 'findings') entries.push(e.number ?? k + 1);
+    const authority = get(e, 'authority'), kind = get(e, 'kind');
+    // An owner-answer entry that answers no round (the owner's words on a route that needed none) does not restart the count.
+    if (RESTARTS.includes(kind) && authority !== '' && authority !== 'none needed' && (kind !== 'owner-answer' || /^- entry \d/m.test(e.body))) { entries = []; last = null; }
+    else if (['findings', 'blocked'].includes(get(e, 'route'))) { if (kind !== 'evidence' || last !== 'evidence') entries.push(e.number ?? k + 1); last = kind; }
+    else last = null;
   });
   return {count: entries.length, entries};
 }

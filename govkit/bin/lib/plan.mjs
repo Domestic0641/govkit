@@ -531,7 +531,7 @@ function parseReview(head) {
 }
 export function parsePlan(text) {
   try {
-    text = dropInstructionLines(text);
+    text = dropInstructionLines(String(text ?? '').replace(/\r\n/g, '\n'));
     const top = [], sections = [], blocks = [];
     let mode = 'top', cur = null;
     for (const l of text.split('\n')) {

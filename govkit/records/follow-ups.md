@@ -37,6 +37,6 @@ foot, under `## Record`.
 - <header, as `header.md`; `summary` is the follow-up in one line>
 - for: <the capability that is the target, or "new" when no capability covers it>
 - seen-in: <plan, or "direct work">
-- status: <offered | open | dropped | taken>
-- note: <dropped: the owner said no; their words. taken: the wanted item that took it.>
+- status: <offered | open | dropped | taken | done>
+- note: <dropped: the owner said no; their words. done: how it was done or overtaken. taken: the wanted item that took it.>
 ```

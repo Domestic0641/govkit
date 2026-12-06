@@ -48,7 +48,7 @@ recorded: <time the route recorded the entry> (written by the command)
 ```
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command>
-reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command
+reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)
 level: <check | review | challenge>
 meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)
 
@@ -112,8 +112,9 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > Anything you noticed that could improve the project or the way it works.
 > Offer each one as a follow-up with `govkit follow-up add` (or the draft
 > form, `govkit record new <plan> follow-up`) and name it here by its id.
-> Or "none". A worker returns the follow-up's text instead of running the
-> command.
+> Or "none". A worker does not run the command: it writes one bullet for
+> each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an
+> offered follow-up when the result is taken.
 
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
@@ -178,8 +179,9 @@ worker: <the hand that did the tasks, with its model; the command wrote "this se
 > Anything you noticed that could improve the project or the way it works.
 > Offer each one as a follow-up with `govkit follow-up add` (or the draft
 > form, `govkit record new <plan> follow-up`) and name it here by its id.
-> Or "none". A worker returns the follow-up's text instead of running the
-> command.
+> Or "none". A worker does not run the command: it writes one bullet for
+> each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an
+> offered follow-up when the result is taken.
 
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
@@ -195,7 +197,7 @@ worker: <the hand that did the tasks, with its model; the command wrote "this se
 <header, as `header.md`; `base` is the commit reviewed, written by the
 command. The start prints every changed file with the task that names it,
 or "no task">
-reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command
+reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)
 
 ## Proofs run
 > (written by the command)
@@ -245,8 +247,9 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 > Anything you noticed that could improve the project or the way it works.
 > Offer each one as a follow-up with `govkit follow-up add` (or the draft
 > form, `govkit record new <plan> follow-up`) and name it here by its id.
-> Or "none". A worker returns the follow-up's text instead of running the
-> command.
+> Or "none". A worker does not run the command: it writes one bullet for
+> each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an
+> offered follow-up when the result is taken.
 
 ## Findings
 > One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
@@ -261,16 +264,17 @@ reviewer: the command wrote "same context · <your model>"; replace "<your model
 
 ```
 <header, as `header.md`; the command writes the whole entry when the owner
-answers at the third round of findings: `authority` holds the owner's words,
-`summary` says how many rounds they answer, and `route` is the route the
-owner's words let through>
+answers at the third round of findings, or gives words on a route that
+needs no owner: `authority` holds the owner's words, `summary` says how many
+rounds they answer, and `route` is the route they were given on>
 
 ## Rounds answered
 > (written by the command)
 > Any section may be answered "not applicable: <why>".
-> The plan-review and delivery-review entries with findings since the
-> owner's last words, which these words answer. The count of rounds starts
-> again from this entry. Written by the command.
+> The entries with the route findings or blocked since the owner's last
+> words, which these words answer. The count of rounds starts
+> again from this entry. For words on a route that needs none, "none", and
+> the count does not restart. Written by the command.
 ```
 
 ## Entry kind: completion

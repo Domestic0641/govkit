@@ -7,7 +7,7 @@ const keyLine = (key, value) => (value === '' || value == null ? `- ${key}:` : `
 
 // The entry of a text with a foot, or null when it has none or a line under it is not "- key: value".
 export function footEntry(text) {
-  text = String(text ?? '');
+  text = String(text ?? '').replace(/\r\n/g, '\n');
   const lines = text.split('\n'), at = lines.lastIndexOf(FOOT);
   if (at < 0) return null;
   const header = [];

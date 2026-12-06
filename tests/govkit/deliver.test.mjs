@@ -98,7 +98,7 @@ test('record new delivery-review writes Proofs run and Mechanical check itself, 
   const draft = read(draftOf(wt));
   assert.match(draft, /## Proofs run\n- task 1 · `test -f search\.txt` · exit 0/);
   assert.match(draft, /## Mechanical check\n- Size: 1 file changed/);
-  assert.match(draft, /^reviewer: same context · <your model>$/m);
+  assert.match(draft, /^reviewer: same context · model unknown$/m);
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'delivery-review'}).output, /^((?!Proofs run: missing)[\s\S])*$/);
 }));
 
@@ -109,7 +109,7 @@ test('who reviews: a flag needs a fresh reviewer; the owner may say the planner 
   refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop');
   assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the mechanical check flagged: unplanned file \(1\); this review is independent: run govkit hand p1 --unit delivery-review, or, if the owner says the planner may review it, route again with --owner/);
   route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'I read the flag; extra.txt is fine'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /\nreviewer: same context · test · the owner said: I read the flag; extra\.txt is fine\n/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /\nreviewer: same context · model unknown · the owner said: I read the flag; extra\.txt is fine\n/);
 }));
 
 test('who reviews: no flag, small, nothing done in the planning session: the planning session reviews in context, whatever the plan review level', () => inRepo(repo => {
@@ -144,7 +144,7 @@ test('the check is not run again on the same code: reused from the start, from t
   const wt = delivered(repo, {proof: '`echo one` shows it'});
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo x >> ../../ran-count"]\n  timeout: 20\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
   const said = [], c = {...ctx(wt), say: l => said.push(l)};
-  const out = start(c, {action: 'delivery-review', name: 'p1'}).output;
+  const out = start(c, {action: 'delivery-review', name: 'p1', full: true}).output;
   assert.match(said[0], /^running 1 proof and the project's check: up to 140 s$/);
   assert.match(out, /Mechanical check\n\nTasks: all\./);
   assert.match(out, /\nWho reviews: /);

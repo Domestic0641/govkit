@@ -193,7 +193,7 @@ test('a plan review is made with its Read line and reviewer filled', () => inRep
   const wt = openAndPlan(repo), c = ctx(wt);
   start(c, {action: 'plan-review', name: 'p1'});
   const text = read(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
-  assert.match(text, /^reviewer: same context · <your model>$/m);
+  assert.match(text, /^reviewer: same context · model unknown$/m);
   assert.match(text, /## Read\n(?:> [^\n]*\n)*Commit [0-9a-f]+: plans\/p1\/plan\.md; items alpha; purposes notes;/);
 }));
 
@@ -210,3 +210,10 @@ test('a section of the wrong form says "wrong" and names the line; a bad or miss
   assert.match(msg(() => recordShow(ctx(repo), {name: 'p1', kind: 'approval'})), /no-draft[^]*the kinds with a draft now: [^\n]*intent-approval[^\n]*item --id alpha/);
   assert.match(msg(() => recordShow(ctx(repo), {name: 'p1', kind: 'governance-ledger'})), /bad-kind[^]*the kinds with a draft now: [^\n]*intent-approval/);
 }));
+
+test('the reviewer line is written by the command: the model of the session, or "model unknown"; a typed line is overwritten', async () => {
+  const {sessionModel} = await import('../../govkit/bin/lib/measure.mjs'), {reviewerLine} = await import('../../govkit/bin/lib/record-cmd.mjs');
+  assert.equal(reviewerLine({env: {GOVKIT_MODEL: 'claude-test-1'}}), 'same context · claude-test-1');
+  assert.equal(reviewerLine({env: {}}), 'same context · model unknown');
+  assert.equal(sessionModel({env: {ANTHROPIC_MODEL: 'm2'}}), 'm2');
+});

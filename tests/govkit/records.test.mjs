@@ -205,3 +205,8 @@ test('the short re-check form is not asked for Answers', () => {
   const short = full.slice(0, full.indexOf('\n\n')) + '\n\n## What was corrected\nThe tasks.\n\n## Checked against\nThe earlier findings.\n\n## Findings\nnone\n';
   assert.deepEqual(problems(short), []);
 });
+
+test('a ledger saved with Windows line endings parses as the same ledger', () => {
+  const text = '# Title\n\n---\n\nentry: 1\nkind: x\n\n## Body\nline\n';
+  assert.deepEqual(parseLedger(text.replace(/\n/g, '\r\n')).entries.map(e => e.number), parseLedger(text).entries.map(e => e.number));
+});

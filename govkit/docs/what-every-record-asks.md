@@ -383,7 +383,7 @@ For a revised meaning, you write it: what changed since the last approval, and t
 
 - `<header, as `header.md`; `base` is the commit reviewed, written by the`
 - `command>`
-- `reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command`
+- `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 - `level: <check | review | challenge>`
 - `meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)`
 **Read**
@@ -420,7 +420,7 @@ The level on the plan's Review line, and the reason under Why, are right for thi
 
 **What could be improved**
 
-Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker does not run the command: it writes one bullet for each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an offered follow-up when the result is taken.
 
 **Findings**
 
@@ -463,7 +463,7 @@ How and why, or "no". A planner's correction of a planned test or proof, and any
 
 **What could be improved**
 
-Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker does not run the command: it writes one bullet for each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an offered follow-up when the result is taken.
 
 **Findings**
 
@@ -474,7 +474,7 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 - `<header, as `header.md`; `base` is the commit reviewed, written by the`
 - `command. The start prints every changed file with the task that names it,`
 - `or "no task">`
-- `reviewer: the command wrote "same context · <your model>"; replace "<your model>" with the model you are. A worker's review is written by the command`
+- `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 **Proofs run**
 
 (written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is one stopped at the limit (too slow). You do not run these proofs again. If you probe where a proof is thin, add a line saying what you ran.
@@ -505,7 +505,7 @@ Each scenario of the requirements the items add or change is shown by evidence, 
 
 **What could be improved**
 
-Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker returns the follow-up's text instead of running the command.
+Anything you noticed that could improve the project or the way it works. Offer each one as a follow-up with `govkit follow-up add` (or the draft form, `govkit record new <plan> follow-up`) and name it here by its id. Or "none". A worker does not run the command: it writes one bullet for each, `- <summary> · why: … · seen: … · for: <capability>`, and the command files each as an offered follow-up when the result is taken.
 
 **Findings**
 
@@ -570,8 +570,8 @@ What was not looked at, or "nothing".
 - `- <header, as `header.md`; `summary` is the follow-up in one line>`
 - `- for: <the capability that is the target, or "new" when no capability covers it>`
 - `- seen-in: <plan, or "direct work">`
-- `- status: <offered | open | dropped | taken>`
-- `- note: <dropped: the owner said no; their words. taken: the wanted item that took it.>`
+- `- status: <offered | open | dropped | taken | done>`
+- `- note: <dropped: the owner said no; their words. done: how it was done or overtaken. taken: the wanted item that took it.>`
 ## Header (fields every entry carries)
 
 Template: `govkit/records/header.md`

@@ -9,12 +9,14 @@ import {git, ConflictError} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, purposeFile, itemFile, followUpFile} from './paths.mjs';
 import {refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {branchOf} from './target.mjs';
-import {today, sessionOf} from './inputs.mjs';
+import {today, sessionOf, capabilityNames} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 
 export const TARGET_NEW = 'new capability';
-const STATUSES = ['offered', 'open', 'taken', 'dropped'];
-const MOVES = {offered: ['open', 'dropped'], open: ['taken', 'dropped']};
+const STATUSES = ['offered', 'open', 'taken', 'dropped', 'done'];
+// `done`: the work is done or overtaken (the note says how); `dropped` is the owner's no. A `dropped` follow-up may be re-marked `done`, for one closed as dropped
+// that was in fact done.
+const MOVES = {offered: ['open', 'dropped', 'done'], open: ['taken', 'dropped', 'done'], dropped: ['done']};
 const SECTIONS = {why: '## Why it matters', seen: '## What was seen', quote: "## Owner's words", approach: '## Possible approach', notChecked: '## Not checked'};
 // validateEntry reads the template's `for: <capability | new capability>` as an enum, which refuses every named capability.
 // The target is checked here instead, so that one message is set aside.
@@ -41,7 +43,7 @@ export function followUpsOf(repo) {
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
-// One line of counts by status, computed from the follow-ups given: `2 offered, 5 open, 1 taken, 0 dropped`.
+// One line of counts by status, computed from the follow-ups given: `2 offered, 5 open, 1 taken, 0 dropped, 0 done`.
 export const countsLine = list => STATUSES.map(s => `${list.filter(f => f.status === s).length} ${s}`).join(', ');
 
 // Whether the item has a file on the records branch (a delivered or dropped item's file stays).
@@ -105,6 +107,39 @@ export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies}) {
   }
 }
 
+// ---- the improvements a worker's result names
+// The bullets under "What could be improved" in an entry's body, each `<summary> · why: … · seen: … · for: <capability>` (a missing part is tolerated): [{summary, why, seen, target, line}].
+// "none" and a bullet that names a follow-up that exists (by its id) are not improvements to file.
+export function improvementsOf(body, known = []) {
+  const m = /^## What could be improved\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(body ?? '');
+  if (!m) return [];
+  const out = [];
+  for (const raw of m[1].split('\n')) {
+    const line = /^\s*[-*] (.*\S)\s*$/.exec(raw)?.[1];
+    if (!line || /^none\b/i.test(line) || known.some(id => line.includes(id))) continue;
+    const parts = line.split(' · ').map(x => x.trim()), part = k => parts.find(x => x.toLowerCase().startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
+    const summary = collapse(parts.filter(x => !/^(why|seen|for):/i.test(x))[0] ?? ''), why = part('why'), seen = part('seen'), target = part('for');
+    if (summary) out.push({summary, why, seen, target, line});
+  }
+  return out;
+}
+// Files each improvement of the returned entries as an offered follow-up of the plan; returns the output lines. A failure to file one is reported, not thrown:
+// the result is already taken.
+export function fileImprovements(ctx, {entries, plan}) {
+  const {repo} = ctx, lines = [], names = capabilityNames(repo);
+  const have = followUpsOf(repo), seenIn = plan && NAME.test(plan) ? plan : 'direct work';
+  for (const e of entries) for (const x of improvementsOf(e.body, have.map(f => f.id))) {
+    if (have.some(f => f.seenIn === seenIn && f.summary === x.summary)) continue;
+    const target = names.includes(x.target) ? x.target : TARGET_NEW;   // the capability the bullet names in its `for:` part, exactly; else new
+    try {
+      const r = commitFollowUp(ctx, {target: checkTarget(repo, target), summary: x.summary, seenIn, owner: '', bodies: {why: x.why || 'the worker gave no reason', seen: x.seen || 'the worker gave no evidence', approach: 'none', notChecked: 'none'}});
+      have.push({id: r.id, seenIn, summary: x.summary});
+      lines.push(`filed follow-up: ${r.id} · offered · for ${target === TARGET_NEW ? 'new' : target}: ${x.summary}`);
+    } catch (err) { lines.push(`could not file "${x.summary}": ${String(err.message).split('\n')[0]}`); }
+  }
+  return lines;
+}
+
 // ---- set
 // One or several follow-ups to one status in one commit: `ids`, or `plan` (every follow-up that plan raised that can make the move).
 export function set(ctx, opts = {}) {
@@ -129,7 +164,7 @@ export function set(ctx, opts = {}) {
     const raw = NAME.test(id) ? readRecord(repo, followUpFile(id)) : null;
     if (raw === null) throw refuse('no-such-follow-up', 'retry-safe', `there is no follow-up "${id}"${didYouMean(id, known)}; the follow-ups are ${known.join(', ') || 'none'}.`, NOTHING_WRITTEN);
     const e = footEntry(raw) ?? {header: []}, cur = hv(e, 'status'), allowed = MOVES[cur] ?? [];
-    if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${allowed.join(' or ') || 'nothing'}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
+    if (!allowed.includes(status)) throw refuse('bad-move', 'stop', `follow-up ${id} is ${cur}; it can move to ${allowed.length > 1 ? `${allowed.slice(0, -1).join(', ')} or ${allowed.at(-1)}` : allowed[0] ?? 'nothing'}, not to ${status || 'no status'}.`, NOTHING_WRITTEN);
     files.push({path: followUpFile(id), content: setFoot(setFoot(raw, 'status', status), 'note', note)});
     lines.push(`follow-up: ${id} · ${status} · for ${hv(e, 'for')}`);
   }

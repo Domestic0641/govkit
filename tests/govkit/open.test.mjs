@@ -13,6 +13,7 @@ import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
 import {git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft} from './fixtures.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
+import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 
 const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -477,3 +478,13 @@ test('plan written checks the tasks against the repository and the ledger, and l
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1').replace('- 1.1 `README.md`: the find command is described\n- 1.2 new: `search.txt`: the search file is made', '- 1.1 `README.md`: it changes as entry 1 says\n- 1.2 `new: govkit/fresh.mjs`: it exists'));
   assert.match(takePlan(wt, 'yes').output, /^commit: /);
 }));
+
+test('record submit of a drafted plan finds the drafted item, as the route check does', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const dir = begin(repo, {beta: {add: 'Notes have tags'}});
+  draftPlan(ctx(repo), {name: 'p1', items: 'beta'});
+  writeFileSync(join(dir, 'plan.md'), PLAN('p1', ['beta']).replace('| beta | Notes can be searched | A word finds a note |', '| beta | Notes have tags | 1 |').replace('Realizes: Notes can be searched', 'Realizes: Notes have tags'));
+  const out = recordSubmit(ctx(repo), {name: 'p1', kind: 'plan'}).output;
+  assert.doesNotMatch(out, /no item|not (a )?wanted|unknown item|not found/i);
+}));
+

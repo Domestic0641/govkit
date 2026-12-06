@@ -10,12 +10,12 @@ comes from its card, so adding or changing a card needs no code.
 | Call | What it does |
 |---|---|
 | `govkit next [<name>]` | Says which action is next for the plan, and why; with no name, the project view. Reads only. |
-| `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. |
+| `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. When the work will be handed (a first plan review at the level `review` or `challenge`, an `execute` whose tasks all name a worker in Where, a delivery review that needs a fresh session), the start is short: the target and its state, the open findings, what will be handed and the exact `govkit hand … --wait` line, what the planner does on the return (judge it by its entry, submit, route) and the routes; it leaves out the plan, the items, the requirements, the standards and the records' instructions, and `--full` prints everything. The drafts are still made. `hand` with no earlier `start` stays allowed: it starts the action itself. |
 | `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
 | `govkit route <action> <name> <route>` | Checks the drafts and the route; `completion … accepted` runs the project's check only when no pass covers the code it will merge on the default branch's present commit: a pass recorded at the delivery review, or by an earlier `--check`, is reused (`project check: passed at the delivery review on this code; not run again`); makes the route's one commit on each branch it touches; says what is next. When this session has started the action for the plan before and it is the next action, the route starts it again first and says so in one line. |
 | `govkit hand <name> --unit <unit> [--wait [--timeout <s>]]` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). `--wait` hands and waits in one call. A `hand` for a plan whose action this session started before starts it again, in one line. |
 | `govkit measure <plan> [--json]` | After the fact, from the hosts' session logs: one line per session (role, model, turns, tokens, cost), the total, the share by role, the elapsed time, the owner's messages in the planning session and the number of review entries. Names the sessions it could not find. Reads only. |
-| `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open` and `dropped` need `--owner`. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
+| `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open`, `dropped` and `done` need `--owner`; `done` (the work is done or overtaken; the note reads `done: <how>`, the owner's words) moves an offered, open or dropped follow-up and is not a no. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
 | `govkit finding list <plan>` and `govkit finding settle <plan> <entry>.<n> <corrected\|accepted\|dropped> --touches <meaning\|tasks\|delivery> --why "<one line>"` | `list` prints the open and note lines of the plan's ledger and its drafts, numbered `<entry>.<n>`. `settle` rewrites that one `open` line in the ledger in the worktree, in the form the findings rule gives, and prints it; the next route commits it. It refuses an unknown or an already settled line. |
 | `govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh]` | The mechanical delivery check: runs each task's Proof command in the worktree (limit 120 s each), lists the files changed since the plan review passed that no step or Read line names, the step files that did not change, the evidence that differs from the task or holds an open or note finding, the size, and the project's declared check; ends with a line `- Checked on: code <id> · default branch <commit> · project check <state>` and `flags: none` or the flags. The code id is the git tree of HEAD without `plans/<plan>`, so it does not change when only the plan's records do. Before it runs anything it prints, flushed, one line with what and the longest it may take (`running 1 proof and the project's check: up to 140 s`). On code an earlier check covered, it reuses that check's proofs and project check and says so; `--fresh` runs them again. `start delivery-review` runs it, writes it into the draft's `## Proofs run` and `## Mechanical check` (the line `Checked on` is how the completion route knows the pass), and stores it for `route` and `hand`. |
 | `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` | Sets the level of the plan review: rewrites the plan's Review line in the worktree and adds ` · set by the owner: <words>` (or ` · raised: <reason>`) to its Why line. The owner may change it up or down at any stop, with no new approval of the Meaning: the Review and Why lines are not part of what is compared with the approval. An agent may only raise it, with `--why`; a lowering without `--owner` is refused (`lower-needs-owner`). It commits the plan file alone, with a `Govkit-Level` trailer naming the level and the words, so a review can follow; it is refused (`plan-changed`) when the plan holds other uncommitted changes. Before the change is open the planner writes the Review line itself. |
@@ -74,6 +74,8 @@ file in the same moment.
 ## What `start` prints
 
 Each thing is printed once, and only when it is needed.
+
+When the work will be handed, `start` prints the short form described under the `start` verb, and what follows is for `--full`.
 
 1. The inputs, in the card's slot: the target and its state; the owner's
    request when one is passed in; the lists the card's first step names
@@ -185,17 +187,19 @@ what to fix, and nothing is committed.
    relied on (and the level of the review, which is changed with `govkit level`), and the refusal says so. `accepted --check` prints every
    `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
-   Both exceptions, and `delivery corrected`, hold only below three review
-   rounds with findings since the owner last answered (rules/findings.md,
-   "Two rounds, then the owner"). The count is read from the plan's ledger
-   alone: plan-review and delivery-review entries with route `findings`
-   after the last entry whose `authority` holds the owner's words. At three
-   these routes are refused (`owner-action`) unless `--owner "<their words>"`
-   is given; the route then appends an `owner-answer` entry with those words,
-   and the count starts again. `start planning` prints the count and, at
-   three, names `--owner` instead of the route without it. `--unchanged`
-   stays refused with `--owner`: at three a wording change goes to the owner
-   as a revised Meaning.
+   Both exceptions, and `delivery corrected`, hold only below three rounds
+   of findings since the owner last answered (rules/findings.md, "Two
+   rounds, then the owner"). The count is read from the plan's ledger alone:
+   the entries with route `findings` or `blocked` (a review with findings, an
+   execute that returned findings or was blocked; the evidence entries of one
+   execute route are one round) after the last approval, completion or
+   owner-answer entry that holds the owner's words. Other words of the owner
+   do not restart it. At three these routes are refused (`owner-action`)
+   unless `--owner "<their words>"` is given; the route then appends an
+   `owner-answer` entry with those words, and the count starts again. `start
+   planning` prints the count and, at three, names `--owner` instead of the
+   route without it. `--unchanged` stays refused with `--owner`: at three a
+   wording change goes to the owner as a revised Meaning.
 
    `delivery corrected`, a planning route to execute, is taken after a
    delivery review's findings that need only the delivery corrected. It needs
@@ -230,7 +234,7 @@ a new entry in a later action, never an edit of what was committed.
 A route is the owner's when a step that decides it has a stop. Such a route
 needs the owner's words, whatever was drafted. The command, not the agent,
 writes the `authority` line: the owner's words into the approval or
-completion entry, "none needed" into every other. A record made by `record new` holds "(written by the command)" there; filling it is no error, and the route overwrites it. On a route that is not
+completion entry, "none needed" into every other. A record made by `record new` holds "(written by the command)" there; filling it is no error, and the route overwrites it. Owner words passed on an open change's route that needs none (a review route excepted, which reads them as the reviewer's leave) are not dropped: the route appends an `owner-answer` entry that holds them and answers no round, so the count is not restarted, and the output says so. On a route that is not
 the owner's, a filled approval or completion entry, or a changed capability
 record, is refused. The route `findings` needs at least one open finding.
 

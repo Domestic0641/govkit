@@ -41,7 +41,7 @@ function parseEntry(piece, at) {
   return {number: /^\d+$/.test(n) ? Number(n) : null, header, body: lines.slice(j + 1).join('\n'), raw: piece};
 }
 export function parseLedger(text) {
-  text = String(text ?? '');
+  text = String(text ?? '').replace(/\r\n/g, '\n');   // a file saved with Windows line endings reads the same
   if (text === '') return {title: '', entries: []};
   const pieces = text.split(SEP);
   let title = '';

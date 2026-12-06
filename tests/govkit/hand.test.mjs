@@ -13,6 +13,7 @@ import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {git, inRepo as inScratch, ctx as baseCtx, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, PLAN, kitRoot, openChange, route} from './fixtures.mjs';
 import {draftsIn, openAndPlan} from './flow.mjs';
 
@@ -54,7 +55,7 @@ const ctx = (repo, extra = {}) => ({...baseCtx(repo), pollMs: 5, ...extra});
 const refused = (code, fn, re) => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith(`${code} (`) && (!re || re.test(e.message)), `expected ${code}`);
 // Fills each entry of a ledger text: empty header lines (not authority), and each section.
 function fillText(text, extra = {}) {
-  const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · test', concerns: 'none'};
+  const defaults = {approved: 'meaning', 'meaning-unchanged': 'yes', summary: 'a summary', reviewer: 'same context · model unknown', concerns: 'none'};
   return text.replace(/\n+$/, '').split(SEP).map(piece => {
     const out = []; let header = true;
     for (const line of piece.split('\n')) {
@@ -184,7 +185,7 @@ test('B packet plan-review and delivery-review: purpose, items, requirements now
   writeResult(wt, r.id); handWait(ctx(wt, {launcher: l}), {id: r.id});
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
   delivered(wt);
-  const sd = start(ctx(wt), {action: 'delivery-review', ...P}).output;
+  const sd = start(ctx(wt), {action: 'delivery-review', ...P, full: true}).output;
   assert.match(sd, /## Changed files\n\n- alpha\.txt · no task\n\n/);
   assert.ok(!/plans\/p1/.test(sd.slice(sd.indexOf('## Changed files'), sd.indexOf('## Requirements now'))));
   const d = hand(ctx(wt, {launcher: l}), {...P, unit: 'delivery-review'}), q = packetOf(wt, d.id);
@@ -360,7 +361,7 @@ test('D a plan at the level check needs no independent review, and refuses a dra
   start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
   fill(reviewDraft(wt));
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · model unknown/);
 }));
 
 test('C workspaces: start makes none; open prints the workspace line on the worktree with a launcher; no line and no call without one', () => inRepo(repo => {
@@ -450,9 +451,9 @@ test('fix 2: a taken review is committed as written even when the plan says no; 
   writeFileSync(reviewDraft(wt), taken.replace('Filled in.', 'Edited.'));
   refused('review-edited', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}));
   refused('review-edited', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'blocked'}));
-  writeFileSync(reviewDraft(wt), taken.replace('Filled in.', 'Edited.').replace(/^reviewer: .*$/m, 'reviewer: same context · me'));
+  writeFileSync(reviewDraft(wt), taken.replace('Filled in.', 'Edited.').replace(/^reviewer: .*$/m, 'reviewer: same context · model unknown'));
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · me/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · model unknown/);
 }));
 
 test('fix 3: a draft claiming an independent review needs one taken at this HEAD, on every route (blocked included)', () => inRepo(repo => {
@@ -854,4 +855,36 @@ test('wait: when the launcher reports no cost, the worker\'s session log gives i
   const out = handWait(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', HOME: home}}), {id: r.id}).output;
   assert.match(out, /cost: [^\n]*\(from the session log: 11 in, 0 cache-write, 0 cache-read, 7 out\)/);
   assert.ok(!out.includes('not reported'));
+}));
+
+test('start: an execute whose tasks all name a worker is short, with the exact hand line; --full prints all; a task done here keeps the full start', () => inRepo(repo => {
+  const wt = planned(repo, 'check', false, HPLAN().replace(/^Where: here$/gm, 'Where: a worker'));
+  passReview(wt);
+  const short = start(ctx(wt), {action: 'execute', ...P}).output;
+  assert.match(short, /## What will be handed\n\n- tasks 1, 2, each with a worker in its Where line\n- Hand it and wait for it: govkit hand p1 --unit tasks --tasks 1,2 --wait\n/);
+  assert.match(short, /## When it returns[\s\S]*Take a route: /);
+  assert.ok(!short.includes('## The plan as it stands') && !short.includes('## Requirements now'));
+  assert.ok(start(ctx(wt), {action: 'execute', ...P, full: true}).output.includes('## The plan as it stands'));
+  // hand without a start stays allowed
+  const {l} = fake();
+  assert.ok(hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: [1, 2]}).id);
+}));
+
+test('start: an execute with a task done here prints as before', () => inRepo(repo => {
+  const wt = planned(repo); passReview(wt);
+  assert.ok(start(ctx(wt), {action: 'execute', ...P}).output.includes('## The plan as it stands'));
+}));
+
+test('a taken worker result files its improvements as offered follow-ups, once, and reports them', () => inRepo(repo => {
+  const wt = planned(repo); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const {l} = fake(), t = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), rf = join(wt, '.govkit', 'hand', t.id, 'result.md');
+  writeResult(wt, t.id, {outcome: 'done'});
+  writeFileSync(rf, readFileSync(rf, 'utf8').replace(/(## What could be improved\n)[\s\S]*?(\n## |$)/, '$1- The notes list is slow · why: it reads every file · seen: task 1 · for: notes\n- none of the others\n$2'));
+  const out = handWait(ctx(wt, {launcher: l}), {id: t.id}).output;
+  assert.match(out, /filed follow-up: \S+ · offered · for notes: The notes list is slow/);
+  const found = followUpsOf(repo);
+  assert.equal(found.length, 1); assert.equal(found[0].status, 'offered'); assert.equal(found[0].seenIn, 'p1');
+  assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
+  assert.equal(followUpsOf(repo).length, 1, 'taking the result again files nothing more');
 }));

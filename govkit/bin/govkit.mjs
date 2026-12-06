@@ -12,7 +12,7 @@
 //   govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"]
 //   govkit measure <plan> [--json]
 //   govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]
-//   govkit follow-up set <id>… | --plan <name> open|dropped|taken [--owner "<their words>"] [--item <id>]
+//   govkit follow-up set <id>… | --plan <name> open|dropped|done|taken [--owner "<their words>"] [--item <id>]
 //   govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>] | govkit follow-up show <id>
 //   govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"
 //   govkit record new <name> [<kind> [--level <l>] [--task <n>] [--id <id>] [--items <ids>]] | govkit record show <name> [<kind>] | govkit record submit <name> [<kind> [--file <path>|-]]
@@ -41,7 +41,7 @@ const VALUE = ['--plan', '--request', '--request-file', '--owner', '--unchanged'
 // The options of each `govkit follow-up` subcommand, and its positional words after `follow-up` (sub-command first).
 const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item', 'plan'], pos: 2}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
 const FOLLOW_USAGE = {add: 'govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]',
-  set: 'govkit follow-up set <id>… | --plan <name> open|dropped|taken [--owner "<their words>"] [--item <id>]', list: 'govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>]', show: 'govkit follow-up show <id>'};
+  set: 'govkit follow-up set <id>… | --plan <name> open|dropped|done|taken [--owner "<their words>"] [--item <id>]', list: 'govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>]', show: 'govkit follow-up show <id>'};
 // The command lines of USAGE, one each (a command starts with `govkit `; a ` | ` inside brackets is an alternative).
 const COMMANDS = USAGE.replace(/^usage: /, '').split(/ \| (?=govkit )/);
 // The usage lines of one verb: the pieces of USAGE that start `govkit <verb>`; `follow-up` lists its four.

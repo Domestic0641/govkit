@@ -72,9 +72,11 @@ planner
      unchanged, and ask; show the full text only when the owner asks. "What
      comes next" holds the recommendation, and the route taken records the
      owner's choice. When the intent is one small item, the plan is drafted
-     and its Meaning written and checked before this stop. The intent and the meaning are
-     then put as one decision in one ask, and the owner's one answer is
-     passed to both routes.
+     and its Meaning written before this stop, and one check, `plan written
+     --check`, is run in place of this one. The intent and the meaning are
+     then put as one decision in one ask. The owner's one answer is passed to
+     `govkit open`, and the route `plan written` that follows records both
+     approvals.
 12. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, draft the plan: `govkit record new <plan name> plan
    --items <id>[,<id>]`; write its Meaning part and check it with `govkit record

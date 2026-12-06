@@ -15,6 +15,7 @@ import {workerFromLog} from './measure.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
+import {fileImprovements} from './follow-up.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
@@ -366,6 +367,8 @@ function costText(cost, fromLog) {
   const t = w.tokens;
   return `cost: ${w.cost === null ? `unpriced, no price for ${w.model || 'the model'}` : `$${w.cost.toFixed(2)}`} (from the session log: ${t.input} in, ${t.cacheWrite} cache-write, ${t.cacheRead} cache-read, ${t.output} out)`;
 }
+// What to do after a hand failed: hand the unit again, or do it here; blocked when it keeps failing.
+const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''} --wait; or do the work in this session; if it fails again, take the route blocked.`;
 export function handWait(ctx, {id, timeout = 540}) {
   const l = ctx.launcher;
   if (typeof id !== 'string' || !ID.test(id)) throw refuse('no-such-hand', 'retry-safe', `"${id}" is not a hand id (like tasks-20261204120000).`, NOTHING_WRITTEN);
@@ -375,9 +378,9 @@ export function handWait(ctx, {id, timeout = 540}) {
   if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
     writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', ended: new Date().toISOString()}); dropParts(folder);
-    return {output: `${id}: failed: the start was uncertain and no result came back\n`, state: 'failed'};
+    return {output: `${id}: failed: the start was uncertain and no result came back\n${retryLine(h)}\n`, state: 'failed'};
   }
-  if (h.state !== 'running' && h.state !== 'unknown') return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n`, state: h.state};
+  if (h.state !== 'running' && h.state !== 'unknown') return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${h.state === 'failed' ? retryLine(h) + '\n' : ''}`, state: h.state};
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so the worker cannot be read.', NOTHING_WRITTEN);
   const until = Date.now() + Number(timeout) * 1000, pollMs = ctx.pollMs ?? 5000;
   let s = {state: 'unknown', cost: null, detail: 'the start was uncertain'};
@@ -404,7 +407,7 @@ export function handWait(ctx, {id, timeout = 540}) {
     const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
     writeJson(file, {...h, state: 'failed', why, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (live && usage) noteHand();
-    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)'].join('\n') + '\n', state: 'failed'};
+    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)', retryLine(h)].join('\n') + '\n', state: 'failed'};
   }
   // Take the result into the calling action's drafts.
   if (!live)
@@ -413,7 +416,7 @@ export function handWait(ctx, {id, timeout = 540}) {
     const moved = "the plan's branch moved since the review was handed; hand it again";
     writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (usage) noteHand();
-    return {output: `${id}: failed: ${moved}\n`, state: 'failed'};
+    return {output: `${id}: failed: ${moved}\n${retryLine(h)}\n`, state: 'failed'};
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
   let written, receipt = null;
@@ -440,7 +443,8 @@ export function handWait(ctx, {id, timeout = 540}) {
   }
   noteHand();
   writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
-  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
+  const filed = fileImprovements(ctx, {entries, plan: h.plan});
+  return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), ...filed, costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
     `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
 }

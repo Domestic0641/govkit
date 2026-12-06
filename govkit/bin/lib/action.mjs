@@ -216,6 +216,28 @@ export function workspaceLine(ctx, {path, title}) {
   } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
+// The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
+// or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
+function handedWork(repo, t, action, stage, dc) {
+  if (stage !== 'open') return null;
+  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+  if (action === 'plan-review') {
+    const level = planLevel(planText(repo, t.name) ?? ''), n = planNeedsFresh(repo, t, action, es, level !== 'check');
+    return n.fresh || n.replaced || n.first ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review --wait`} : null;
+  }
+  if (action === 'delivery-review') {
+    const need = dc ? needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit}) : {};
+    return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review --wait`} : null;
+  }
+  if (action === 'execute') {
+    const tasks = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null);
+    return tasks.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${tasks.length === 1 ? 'task' : 'tasks'} ${tasks.map(x => x.n).join(', ')}, each with a worker in its Where line`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${tasks.map(x => x.n).join(',')} --wait`} : null;
+  }
+  return null;
+}
+// The routes of an action as `name → target`, with findings and blocked.
+const routesOf = a0 => [...a0.routes.map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])].map(([name, to]) => `${name} → ${to}`).join(' · ');
+
 // ---- start
 export function start(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action} = opts, doc = load(kitRoot);
@@ -317,7 +339,9 @@ export function start(ctx, opts) {
   // Started before in this session with nothing committed since: the start prints only what has moved.
   const again = !opts.fresh && before?.head != null && before.head === record.head;
   const parts = splitInputs(inputs), hashes = Object.fromEntries(parts.sections.map(x => [x.title, sha1(x.text)]));
-  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto ? before?.sections : hashes});   // an auto start prints nothing, so it adds nothing to what the session was given
+  // Work that will be handed gets a short start: the target, the findings, what is handed and how, what to do on its return, the routes. `--full` prints everything.
+  const handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc);
+  remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
   const lvl = action === 'plan-review' ? planLevel(planText(repo, t.name) ?? '') : undefined, cardStage = planDrafted ? 'open' : stage, key = `${action}:${cardStage}${lvl ? ':' + lvl : ''}`, hash = sha1(renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
@@ -325,17 +349,21 @@ export function start(ctx, opts) {
   const free = action === 'planning' && stage === 'open' ? approvedMeaning(repo, t) : null;
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
-  if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} review rounds with findings (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "${owned}" --owner "<their words>"\n`;
+  if (owned && free && rounds?.count >= STOP_AT) hint = `\nThe owner's answer is needed first: ${rounds.count} rounds of findings or blocks (entries ${rounds.entries.join(', ')}) have passed since the owner last answered. Show them what keeps failing and why, then pass their words: govkit route ${action} ${t.name} "${owned}" --owner "<their words>"\n`;
   else if (owned && free) hint = `\nThe Meaning is unchanged since its approval (${shortOf(repo, free)}). To send corrected tasks back, no owner is needed: govkit route ${action} ${t.name} "${owned}"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   else if (owned) hint = `\nBefore you ask the owner, check the drafts. The check exits 0 and prints the text to put to the owner: govkit route ${action} ${t.name} "${owned}" --check\n`;
   const drafted = `\nThe drafts are in ${shownPath(ctx, dir)}.\n\n${startRecords(ctx, t, dir, record)}`;
   let full;
-  if (holds && again) {
+  if (handed) {
+    const found = parts.sections.find(x => x.title === 'Open findings')?.text ?? '## Open findings\n\nnone';
+    full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '', '## What will be handed', '', `- ${handed.what}`, `- Hand it and wait for it: ${handed.cmd}`, '',
+      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0)}`, '',
+      `To print the plan, the items, the requirements, the standards and the card: govkit start ${action} ${t.name} --full`].join('\n') + '\n' + `\nThe drafts are in ${shownPath(ctx, dir)}.\n` + hint;
+  } else if (holds && again) {
     // A start of an action this session has started for this target before: what has moved, not the card or the inputs again.
     const found = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(dir)].filter(f => f.status === 'open' || f.status === 'note');
-    const routes = [...a0.routes.map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])];
     full = [`# Start again: ${action} for ${t.label}`, '', `You hold the ${action} card, so it is not printed again. To print it and the inputs: govkit start ${action} ${t.name} --full`, '',
-      `Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, `Routes: ${routes.map(([name, to]) => `${name} → ${to}`).join(' · ')}`, '',
+      `Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, `Routes: ${routesOf(a0)}`, '',
       ...(found.length ? ['Findings open or noted:', ...found.map(f => `- ${idOf(f)} ${f.line}`)] : ['Findings open or noted: none'])].join('\n') + '\n' + drafted + hint;
   } else {
     const card = holds ? renderCard(doc, action, kitRoot, {notice: `You hold the ${action} card (printed earlier in this session). To print it again: govkit start ${action} ${t.name} --full`})
@@ -389,6 +417,16 @@ function approvedPlan(repo, t) {
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
 
 const isReviewEntry = x => x === 'plan-review' || x === 'delivery-review';
+// Whether a plan review (`action`, with the plan's ledger entries `es`) needs a fresh reviewer, and why: once an independent review of this action is committed
+// on the branch, a later one, a re-review of corrections, may be made in context. After a revised Meaning that holds only when the newest approval entry says
+// `re-check: in context: …`. A plan with over half of its Meaning replaced since the last review is new: its review is a first review. `yes`: the level needs one.
+function planNeedsFresh(repo, t, action, es, yes) {
+  const last = f => es.findLastIndex(f), indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer'))), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
+  const fresh = prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
+  const was = yes && prior >= 0 ? approvedOf(readAt(repo, hv(es[prior], 'base'), planFile(t.name)) ?? '') : null, now = was === null ? null : approvedOf(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
+  const replaced = was !== null && now !== null && (d => d.changed * 2 > d.length)(lineDiff(was, now));
+  return {fresh, replaced, first: yes && indAt < 0};
+}
 // On every route of a review action (hand-over.md, "Independent review"). Returns the owner's words when they let the planner review in context what needed a fresh reviewer.
 function checkIndependent(repo, t, action, dir, started, name, owner) {
   const head = git(repo, ['rev-parse', 'HEAD'], {soft: true})?.trim() || null, ind = started.independent;
@@ -404,7 +442,7 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
   // A review taken from a worker is committed as written; the caller may instead review in its own name when the plan allows it.
   if (held && (text === null || sha1(text) !== ind.sha1) && (reviewer || yes || text === null))
     throw refuse('review-edited', 'stop', `the draft ${file} is not as the independent reviewer returned it; an independent review is committed as it was written. ${again}`);
-  if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; write "reviewer: same context · <model>", or hand the review: govkit hand ${t.name} --unit ${action}.`);
+  if (reviewer && !taken) throw refuse('not-independent', 'retry-safe', `the draft ${file} says "reviewer: ${reviewer}", but no independent review was returned for this commit; take the review in this context (the command writes the reviewer line), or hand the review: govkit hand ${t.name} --unit ${action}.`);
   if (taken || !['passed', 'findings'].includes(name)) return null;
   if (delivery) {
     if (need.missing) throw refuse('no-mechanical-check', 'retry-safe', `no mechanical check was made for this commit; run: govkit deliver-check ${t.name}.`);
@@ -412,14 +450,8 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
     if (owner) return owner;
     throw refuse('needs-independent', 'stop', `${need.why}; this review is independent: run govkit hand ${t.name} --unit ${action}, or, if the owner says the planner may review it, route again with --owner "<their words>".`);
   }
-  // Once an independent review of this action is committed on the branch, a later one, a re-review of corrections, may be made in context.
-  // After a revised Meaning (a plan review only) that holds only when the newest approval entry says `re-check: in context: …`.
-  const last = f => es.findLastIndex(f), indAt = last(e => hv(e, 'kind') === action && /^independent/.test(hv(e, 'reviewer'))), prior = last(e => hv(e, 'kind') === action), ap = last(e => hv(e, 'kind') === 'approval');
-  const fresh = prior >= 0 && ap > prior && hv(es[ap], 'approved') === 'revised meaning' && !/^in context: \S/.test(hv(es[ap], 're-check'));
-  // A plan with over half of its Meaning replaced since the last review is new: its review is a first review (at the level review or challenge).
-  const was = yes && prior >= 0 ? approvedOf(readAt(repo, hv(es[prior], 'base'), planFile(t.name)) ?? '') : null, now = was === null ? null : approvedOf(readAt(repo, 'HEAD', planFile(t.name)) ?? '');
-  const replaced = was !== null && now !== null && (d => d.changed * 2 > d.length)(lineDiff(was, now));
-  if (fresh || replaced || (yes && indAt < 0))
+  const {fresh, replaced, first} = planNeedsFresh(repo, t, action, es, yes);
+  if (fresh || replaced || first)
     throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
       : replaced ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
         : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
@@ -460,11 +492,12 @@ function withdrawnEntry(ctx, t, started, owner, bare) {
 }
 
 // The plan-ledger entry that records the owner's answer at the third round: the command writes all of it (the owner's words are its authority).
+// With no rounds (rs null) it records the owner's words given on a route that needed none; the count is not restarted.
 function ownerAnswerEntry(ctx, t, owner, rs, route) {
-  const {repo, kitRoot, env} = ctx, n = rs.count;
+  const {repo, kitRoot, env} = ctx, n = rs?.count ?? 0;
   let raw = newEntry(kitRoot, 'plan-ledger', 'owner-answer', {action: 'planning', route, date: today(), session: sessionOf(env), base: shortRef(repo, 'HEAD'), plan: t.name, authority: owner,
-    summary: `the owner answered ${n} ${n === 1 ? 'round' : 'rounds'} of findings`});
-  raw = raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${rs.entries.map(e => `- entry ${e}`).join('\n')}\n`);
+    summary: rs ? `the owner answered ${n} ${n === 1 ? 'round' : 'rounds'} of findings` : `the owner's words on the route ${route}, which needed none`});
+  raw = raw.replace(/(^## Rounds answered\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head) => `${head}${rs ? rs.entries.map(e => `- entry ${e}`).join('\n') : '- none: the route needed no owner, so no round is answered'}\n`);
   const bad = validateEntry(kitRoot, parseLedger(raw).entries[0]);
   if (bad.length) throw refuse('draft-invalid', 'retry-safe', `the owner-answer entry: ${bad[0]}.`);
   return raw;
@@ -529,7 +562,7 @@ export function route(ctx, opts) {
     if (!onWritten) throw refuse('unchanged-refused', 'retry-safe', '--unchanged belongs to the route plan written.');
     if (opts.owner !== undefined) {
       let n = 0; try { n = roundsSince(readLedger(repo, t.name)).count; } catch { /* not counted here */ }
-      throw refuse('unchanged-refused', 'retry-safe', `give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.${n >= STOP_AT ? ' After three rounds of findings a change of wording goes as a revised Meaning, put to the owner: take plan written with --owner and no --unchanged.' : ''}`);
+      throw refuse('unchanged-refused', 'retry-safe', `give --owner or --unchanged, not both: --unchanged is for a Meaning that needs no owner.${n >= STOP_AT ? ' After three rounds a change of wording goes as a revised Meaning, put to the owner: take plan written with --owner and no --unchanged.' : ''}`);
     }
     if (typeof reason !== 'string' || reason.trim() === '' || /[\r\n<>]/.test(reason))
       throw refuse('bad-reason', 'retry-safe', '--unchanged needs a reason in one line, with no "<" or ">": say what in the Meaning changed and why it is not a change of meaning.');
@@ -554,7 +587,7 @@ export function route(ctx, opts) {
   if (stage === 'open' && action === 'planning' && ((onWritten && ownerless) || name === 'delivery corrected')) {
     let rs; try { rs = roundsSince(readLedger(repo, t.name)); } catch (e) { throw refuse('ledger-unreadable', 'stop', firstLine(e), NOTHING_WRITTEN); }
     if (rs.count >= STOP_AT) {
-      if (!owner) throw refuse('owner-action', 'owner-action', `${name} is refused: ${rs.count} review rounds with findings (plan-review and delivery-review entries ${rs.entries.join(', ')}) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again.`, NOTHING_WRITTEN);
+      if (!owner) throw refuse('owner-action', 'owner-action', `${name} is refused: ${rs.count} rounds of findings or blocks (ledger entries ${rs.entries.join(', ')}) have passed since the owner last answered. Show the owner what keeps failing and why, and ask how to go on; then take the route again with --owner "<their words>", which records their answer and starts the count again.`, NOTHING_WRITTEN);
       answered = rs;
     }
   }
@@ -653,7 +686,9 @@ export function route(ctx, opts) {
   // was committed on (nothing approved yet) is removed with it; one that holds commits is kept.
   const withdrawing = action === 'planning' && stage === 'open' && name === 'withdrawn', bare = withdrawing && ownCommits(repo) === 0;
   if (withdrawing) { const raw = withdrawnEntry(ctx, t, started, owner, bare); entries.push({d: {id: 'governance-ledger', entry: 'withdrawn', file: '(written by the command)', text: raw}, raw, body: ''}); }
-  if (answered && !opts.check) { const raw = ownerAnswerEntry(ctx, t, owner, answered, name); entries.push({d: {id: 'plan-ledger', entry: 'owner-answer', file: '(written by the command)', text: raw}, raw, body: parseLedger(raw).entries[0].body}); }
+  // Words given on a route that needs none are recorded, not dropped (an answer at a stop is the other case; a review reads them as a reviewer's leave).
+  const spare = !!owner && !stopped && !answered && !withdrawing && stage === 'open' && !isReview(a);
+  if ((answered || spare) && !opts.check) { const raw = ownerAnswerEntry(ctx, t, owner, answered, name); entries.push({d: {id: 'plan-ledger', entry: 'owner-answer', file: '(written by the command)', text: raw}, raw, body: parseLedger(raw).entries[0].body}); }
   // An independent review (hand-over.md, "Independent review").
   if (['plan-review', 'delivery-review'].includes(action)) {
     const by = checkIndependent(repo, t, action, dir, started, name, owner);
@@ -819,7 +854,7 @@ export function route(ctx, opts) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
-  const out = [...lines, ...spaces, ...(kept ? [kept] : []), `next: ${r.to} for ${t.label}`];
+  const out = [...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), `next: ${r.to} for ${t.label}`];
   if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t));
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit draft <a name> plan --items <id>`);

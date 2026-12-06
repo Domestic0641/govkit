@@ -51,13 +51,16 @@ settled (`govkit finding settle`).
 
 ## Two rounds, then the owner
 
-A plan, or a delivery, that has been sent back with findings twice since
-the owner last answered on this change is not sent back a third time. Plan
-reviews and delivery reviews count together; a worker's finding or a
-blocker is not a round. The command holds this: it counts, in the plan's
-ledger, the reviews that took the route `findings` since the last entry
-holding the owner's words, and at three it refuses `plan written` without a
-new approval and `delivery corrected`. `start planning` prints the count.
+Work that has been sent back twice since the owner last answered on this
+change is not sent back a third time. Every retry that no one supervised
+counts, and all count together: a plan review or a delivery review that took
+the route `findings`, and an execute that returned findings or was blocked.
+The command holds this: it counts, in the plan's ledger, the entries with the
+route `findings` or `blocked` since the last approval, completion or
+owner-answer entry holding the owner's words, and at three it refuses `plan
+written` without a new approval and `delivery corrected`. `start planning`
+prints the count. Other words from the owner mid-change do not restart it;
+only their answer at a stop does.
 
 Then stop, show the owner what keeps failing and why, and ask how to go on.
 Pass their answer with `--owner "<their words>"` on the route; the command

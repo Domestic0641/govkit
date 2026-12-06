@@ -115,7 +115,11 @@ in its own action.
   not be read by hand. It puts the entry
   into the calling action's drafts, once: in the worktree once the change
   is open (also for research handed at the intent stage), otherwise in the
-  primary checkout.
+  primary checkout. Each bullet of the entry's "What could be improved" that is
+  not "none" and names no existing follow-up id is filed as an `offered`
+  follow-up of the plan, for the capability the text names or else `new`, and
+  listed in the output (`filed follow-up: <id> · offered · for <target>: <summary>`).
+  A bullet is `- <summary> · why: … · seen: … · for: <capability>`; a missing part is tolerated.
 - One worker at a time for a target.
 - A start that may have happened is never denied. When Paseo does not
   answer, the hand is kept in the state `unknown` and blocks another hand
@@ -128,7 +132,7 @@ in its own action.
 When the plan's Review line says `review` or `challenge`, `plan-review` takes
 the route `passed` or `findings` only with a returned review for the commit
 under review, and the entry must be as the reviewer wrote it. The command
-writes the entry's `reviewer` line.
+writes the entry's `reviewer` line: for a review in the planner's context, `same context` and the model of the session (read from the host's log of the session when the environment does not say, else `model unknown`), written again when the draft is submitted, so that it is never typed; for a handed review, `independent` and the model of the role.
 
 This holds for the first plan review on the branch. Once an independent
 review of it is committed there, a later review, a re-review of corrections,

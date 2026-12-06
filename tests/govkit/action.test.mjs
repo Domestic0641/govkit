@@ -50,7 +50,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
   assert.match(o, /## The owner's request\n\nI want search\n/);
   assert.match(o, /## Capabilities\n\n- notes: keeps notes\.\n  - R1 · Notes survive a restart\n/);
   assert.match(o, /## Wanted items\n\n- alpha: outcome of alpha — ready · touches notes · depends on nothing\n/);
-  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped\n\nnone\n/);
+  assert.match(o, /## Open follow-ups\n\nFollow-ups: 0 offered, 0 open, 0 taken, 0 dropped, 0 done\n\nnone\n/);
   assert.match(o, /## Research entries\n\nnone\nThe next research entry will be number 1\./);
   assert.match(o, /## Open plans\n\nnone\n/);
   assert.match(o, /## Drafting\n\n[^\n]+\n\n- govkit draft p1 item <id>\n- govkit draft p1 purpose <capability>\n\n/);
@@ -559,7 +559,7 @@ test('a re-review may be made in context after an independent review', () => inR
   // the second, in the planner's context, is taken; the other action still needs its own independent review
   review();
   assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · test/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /reviewer: same context · model unknown/);
   execute(wt, 'p1', undefined, 'no', 'this session');
   start(ctx(wt), {action: 'delivery-review', name: 'p1'});
   fill(join(draftsIn(wt), 'plan-ledger.delivery-review.md'));
@@ -569,12 +569,24 @@ test('a re-review may be made in context after an independent review', () => inR
 test('review level: a check is taken in context, a review or a challenge needs an independent reviewer; the draft and the card carry the level', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*/m, 'Review: challenge')}), file = join(draftsIn(wt), 'plan-ledger.plan-review.md');
-  const r = start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  const r = start(ctx(wt), {action: 'plan-review', name: 'p1', full: true});
   assert.match(read(file), /^level: challenge$/m);
   assert.match(r.output, /challenge/i);
   assert.match(r.output, /\d\. review `challenge-alternatives`/);
+  // without --full the start is short: what is handed and the exact line, what to do on the return, the routes; no plan, items, requirements or card
+  const short = start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}).output;
+  assert.match(short, /## What will be handed\n\n- the plan review, at the level challenge, by a fresh reviewer\n- Hand it and wait for it: govkit hand p1 --unit plan-review --wait\n/);
+  assert.match(short, /## When it returns[\s\S]*Judge the return by its entry[\s\S]*Take a route: passed → /);
+  assert.ok(short.includes('## Open findings') && short.includes('--full') && !/^## (The plan as it stands|Items of this plan|Requirements now|Standards)/m.test(short) && !/^# Procedure$/m.test(short), 'the short start leaves out the plan, items, requirements, standards and card');
+  assert.ok(r.output.includes('## The plan as it stands') && r.output.length > short.length * 2, '--full prints everything');
   fill(file);
   refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
+}));
+
+test('a plan review at the level check is done by the planner, so its start is not short', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), out = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;
+  assert.ok(!out.includes('## What will be handed') && out.includes('## The plan as it stands'));
 }));
 
 test('the plan-review card of a check prints only the check steps', () => inRepo(repo => {
@@ -779,12 +791,18 @@ test('rounds since the owner: counted from the ledger text alone', () => {
   same([], 0, []);
   // plan and delivery reviews with findings count together, after the approval
   same([['approval', 'plan written', 'the meaning, yes'], ['plan-review', 'findings'], ['plan-review', 'passed'], ['evidence', 'delivered'], ['delivery-review', 'findings'], ['plan-review', 'findings']], 3, [2, 5, 6]);
-  // an execute entry with route findings, a blocked entry and owner words on a reviewer line do not count
-  same([['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings']], 1, [4]);
+  // every retry counts: an execute entry with route findings, a blocked entry; the evidence entries of one route are one round
+  same([['approval', 'plan written', 'yes'], ['evidence', 'findings'], ['evidence', 'findings'], ['plan-review', 'blocked'], ['delivery-review', 'findings']], 3, [2, 4, 5]);
+  same([['approval', 'plan written', 'yes'], ['evidence', 'blocked'], ['plan-review', 'passed'], ['evidence', 'blocked']], 2, [2, 4]);
+  // owner words that are not an answer at a stop (a reviewer line, an entry of another kind) do not restart the count
+  same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['question', 'plan written', 'carry on'], ['plan-review', 'findings']], 2, [2, 4]);
   assert.equal(roundsSince(ledgerOf(['approval', 'plan written', 'yes'], ['plan-review', 'findings'])).count, 1);
   assert.equal(roundsSince(ledgerOf(['approval', 'plan written', 'yes']).replace('summary: s\n\n## Findings', 'reviewer: independent · the owner said: ok\nsummary: s\n\n## Findings')).count, 0);
   // an entry that holds the owner's words restarts the count: an approval, an owner-answer
-  same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['delivery-review', 'findings'], ['owner-answer', 'plan written', 'carry on'], ['plan-review', 'findings']], 1, [5]);
+  const answered = ledgerOf(['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['delivery-review', 'findings'], ['owner-answer', 'plan written', 'carry on'], ['plan-review', 'findings']);
+  assert.deepEqual(roundsSince(answered.replace(/(kind: owner-answer[\s\S]*?\n## )Findings\n/, '$1Rounds answered\n\n- entry 2\n- entry 3\n\n## Findings\n')), {count: 1, entries: [5]});
+  // an owner-answer that answers no round (the owner's words on a route that needed none) does not restart it
+  same([['approval', 'plan written', 'yes'], ['plan-review', 'findings'], ['owner-answer', 'plan written', 'carry on'], ['plan-review', 'findings']], 2, [2, 4]);
   same([['plan-review', 'findings'], ['approval', 'plan written', 'a revised meaning, yes']], 0, []);
   // a ledger that cannot be read is refused, not counted as none
   assert.throws(() => roundsSince('# title\n\n---\n\nentry: 1\nnot a header line\n'), /cannot be counted/);
@@ -803,13 +821,13 @@ test('rounds since the owner: a third round\'s correction needs the owner, whose
   settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
   const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
   for (const o of [written, back, {...written, check: true}, {...written, unchanged: 'wording only'}]) {
-    assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 review rounds') && e.message.includes('--owner "<their words>"'));
+    assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 rounds of findings or blocks') && e.message.includes('--owner "<their words>"'));
     assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
   }
   refused('unchanged-refused', () => route(c, {...written, unchanged: 'wording', owner: 'yes'}), 'retry-safe');
   const out = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
   assert.match(out, /Rounds since the owner's last answer: 3 \(entries 2, 3, 6\)\. The corrections need the owner's answer first/);
-  assert.match(out, /The owner's answer is needed first: 3 review rounds/);
+  assert.match(out, /The owner's answer is needed first: 3 rounds of findings or blocks/);
   assert.doesNotMatch(out, /no owner is needed/);
   // with the owner's words the route is taken and the answer is recorded; the count starts again
   route(c, {...back, owner: 'Carry on, I have seen the failures'});
@@ -819,3 +837,21 @@ test('rounds since the owner: a third round\'s correction needs the owner, whose
   assert.equal(roundsSince(read(ledger)).count, 0);
   assert.equal(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), read(ledger));
 }));
+
+test('owner words on a route that needs none are recorded as an owner-answer entry and do not restart the count', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  passPlanReview(wt);
+  start(c, {action: 'execute', name: 'p1'});
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+  const file = join(draftsIn(wt), 'plan-ledger.evidence.md');
+  fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker: 'w1 · test'}});
+  writeFileSync(file, read(file).replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  const out = route(c, {action: 'execute', name: 'p1', route: 'delivered', owner: 'Fine, go on'}).output;
+  assert.match(out, /the owner's words are recorded as an owner-answer entry/);
+  const es = parseLedger(read(ledger)).entries, last = es.at(-1), has = k => last.header.find(h => h.key === k).value;
+  assert.deepEqual([has('kind'), has('authority'), has('route')], ['owner-answer', 'Fine, go on', 'delivered']);
+  assert.match(last.body, /- none: the route needed no owner/);
+  assert.equal(roundsSince(read(ledger)).count, 0);
+}));
+

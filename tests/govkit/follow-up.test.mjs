@@ -149,19 +149,31 @@ test('set: offered to open with an owner, and open to taken with a wanted item',
   assert.equal(git(repo, 'log', '-1', '--format=%s', 'records').trim(), `follow-up: ${id} taken`);
 }));
 
-test('set: offered to dropped with an owner; dropped stays dropped', () => inRepo(repo => {
+test('set: offered to dropped with an owner; dropped can only be re-marked done', () => inRepo(repo => {
   const id = offered(repo, 'Drop this one');
   set(ctx(repo), {id, status: 'dropped', owner: 'no, not now'});
   assert.equal(val(checkEntry(repo, id), 'note'), 'dropped: no, not now');
-  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'changed my mind'}), /is dropped; it can move to nothing, not to open/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'changed my mind'}), /is dropped; it can move to done, not to open/);
+  set(ctx(repo), {id, status: 'done', owner: 'yes, it was done by direct work'});
+  assert.equal(val(checkEntry(repo, id), 'note'), 'done: yes, it was done by direct work');
+  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'again'}), /is done; it can move to nothing, not to open/);
+}));
+
+test('set: done from offered and from open takes the owner\'s words as the how, and is not a no', () => inRepo(repo => {
+  const a = offered(repo, 'Done at once'), b = offered(repo, 'Done later');
+  refused('needs-owner', () => set(ctx(repo), {id: a, status: 'done'}));
+  set(ctx(repo), {id: b, status: 'open', owner: 'yes'});
+  const r = set(ctx(repo), {ids: [a, b], status: 'done', owner: 'done by the change that raised it'});
+  assert.deepEqual([val(checkEntry(repo, a), 'status'), val(checkEntry(repo, b), 'note')], ['done', 'done: done by the change that raised it']);
+  assert.match(r.output, /· done · for/);
 }));
 
 test('set refuses each move that is not allowed, and says the status it has', () => inRepo(repo => {
   const id = offered(repo, 'Refuse moves');
-  refused('bad-move', () => set(ctx(repo), {id, status: 'taken', item: 'alpha'}), /is offered; it can move to open or dropped, not to taken/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'taken', item: 'alpha'}), /is offered; it can move to open, dropped or done, not to taken/);
   refused('bad-move', () => set(ctx(repo), {id, status: 'offered', owner: 'x'}), /not to offered/);
   set(ctx(repo), {id, status: 'open', owner: 'yes'});
-  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'yes again'}), /is open; it can move to taken or dropped, not to open/);
+  refused('bad-move', () => set(ctx(repo), {id, status: 'open', owner: 'yes again'}), /is open; it can move to taken, dropped or done, not to open/);
   set(ctx(repo), {id, status: 'taken', item: 'beta'});
   refused('bad-move', () => set(ctx(repo), {id, status: 'dropped', owner: 'late'}), /is taken; it can move to nothing/);
 }));
@@ -249,7 +261,7 @@ test('start planning lists every open follow-up, whatever its target, and not th
   assert.match(block, new RegExp(`- ${other} · for other · Open for other`));
   assert.match(block, new RegExp(`- ${forNew} · for new capability · Make a capability`));
   assert.doesNotMatch(block, new RegExp(offeredMine));
-  assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped\n/);
+  assert.match(block, /\nFollow-ups: 1 offered, 3 open, 0 taken, 0 dropped, 0 done\n/);
 }));
 
 // ---- completion: the follow-ups a change raised
@@ -267,7 +279,7 @@ test('start completion lists the follow-ups this plan raised, not another plan\'
   const block = out.slice(out.indexOf('## Follow-ups this change raised'), out.indexOf('## What a yes sets going'));
   assert.match(block, new RegExp(`- ${mine} · offered · for notes · Raised by p1`));
   assert.doesNotMatch(block, new RegExp(other));
-  assert.match(block, /\nFollow-ups this change raised: 1 offered, 0 open, 0 taken, 0 dropped\n/);
+  assert.match(block, /\nFollow-ups this change raised: 1 offered, 0 open, 0 taken, 0 dropped, 0 done\n/);
 }));
 
 test('accepted refuses while a follow-up this change raised is offered, and nothing moves', () => inRepo(repo => {

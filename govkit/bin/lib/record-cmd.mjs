@@ -21,6 +21,7 @@ import {heldBy, remember} from './session.mjs';
 import {draftPlan} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
+import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
 
 const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
@@ -221,7 +222,7 @@ export function recordNew(ctx, o) {
   } else {
     const rawLevel = level === 'recheck' ? 'check' : level;
     let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})});
-    if (level === 'recheck') text = recheckText(kitRoot, text, env); else text = prefill(ctx, t, entry, text, {task: o.task});
+    if (level === 'recheck') text = recheckText(ctx, text); else text = prefill(ctx, t, entry, text, {task: o.task});
     if (entry === 'delivery-review') text = fillDelivery(text, mechanical(ctx, t, started, dir));
     if (tracked && existsSync(path) && text !== readFileSync(path, 'utf8') && !tracked) throw bad('draft-exists', `the draft ${path} exists.`);
     writeFileSync(path, text);
@@ -275,7 +276,7 @@ function showAll(ctx, {name}) {
     const k = kindOf(dir, f), path = k.kind === 'plan' && stage === 'open' ? join(ctx.repo, planFile(t.name)) : join(dir, f);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, 'utf8'), kind = k.kind;
-    const rows = (kind in LEDGER ? analyseLedger(ctx, {t, kind, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text}) : analyseItem(ctx, {t, kind, id: k.id, text, dir})).rows, left = rows.filter(r => r.status !== 'ok');
+    const rows = (kind in LEDGER ? analyseLedger(ctx, {t, kind, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id: k.id, text, dir})).rows, left = rows.filter(r => r.status !== 'ok');
     out.push(`- ${kind}${k.id ? ` ${k.id}` : ''}: ${left.length ? `incomplete: ${left.map(r => r.name).join(', ')}` : 'complete'}`);
   }
   out.push(`Details of one: govkit record show ${name} <kind>   Submit them all: govkit record submit ${name}`);
@@ -283,9 +284,9 @@ function showAll(ctx, {name}) {
 }
 
 // A short re-check entry: the plan review's header with reviewer "same context", and the short sections.
-function recheckText(kitRoot, text, env) {
-  const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(kitRoot);
-  return `${setHeader(head, 'reviewer', reviewerLine(env))}\n\n${block.slice(block.indexOf('## '))}\n`;
+function recheckText(ctx, text) {
+  const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(ctx.kitRoot);
+  return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${block.slice(block.indexOf('## '))}\n`;
 }
 
 // A plan-review draft that holds the short sections of a re-check in the planner's context.
@@ -410,7 +411,7 @@ const addToSection = (text, heading, lines, asInstruction = false) => {
 // What the command knows when it makes a draft: a completion's Scenarios rows (who confirms each, the owner's `observed:` to fill), an evidence's title and proof from the plan.
 export function prefill(ctx, t, entry, text, {task} = {}) {
   const {repo, env} = ctx;
-  if (entry === 'plan-review' || entry === 'delivery-review') text = setHeader(text, 'reviewer', reviewerLine(env));
+  if (entry === 'plan-review' || entry === 'delivery-review') text = setHeader(text, 'reviewer', reviewerLine(ctx));
   if (entry === 'completion') {
     const tasks = parsePlan(planText(repo, t.name) ?? '').tasks, proofOf = key => collapse(tasks.find(x => realizesOf(x.realizes).includes(key.split(' · ')[1]))?.proof ?? '');
     const rows = scenarioRowsSafe(ctx, t);
@@ -431,8 +432,9 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
   }
   return text;
 }
-// The reviewer line of a review made in the calling context: the model from the session when it is known, else a place to name it.
-export const reviewerLine = env => `same context · ${env?.GOVKIT_MODEL || env?.ANTHROPIC_MODEL || '<your model>'}`;
+// The reviewer line of a review made in the calling context: the model of the session, or "model unknown". The command writes it, on the draft and
+// again when the draft is taken in; a worker's review has its own line from the hand-over's model.
+export const reviewerLine = ctx => `same context · ${sessionModel(ctx) ?? 'model unknown'}`;
 // Writes `words` into a section that holds only its instructions.
 function fillSection(text, heading, words) {
   const all = text.split('\n'), i = all.indexOf(heading);
@@ -494,8 +496,16 @@ function planGap(msg, plan) {
   if (/Items line|names no item|names item|the item "/.test(msg)) return {name: 'Items', field: true, key: 'Items'};
   return {name: '(the draft)', unnamed: true};
 }
-function analysePlan(ctx, {t, stage, text}) {
-  const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
+// The items drafted in this action (`item.<id>.md`) at the intent stage, as the route check reads them: {id: item}.
+function draftedItems(dir, stage) {
+  const out = {};
+  if (stage !== 'intent' || !dir) return out;
+  let files = []; try { files = readdirSync(dir); } catch { /* none */ }
+  for (const f of files) { const id = /^item\.(.+)\.md$/.exec(f)?.[1], it = id && readItem(readFileSync(join(dir, f), 'utf8')); if (it) out[id] = it; }
+  return out;
+}
+function analysePlan(ctx, {t, stage, text, dir}) {
+  const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
   const bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan')}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, {name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'},
     ...['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'].map(name => ({name, section: name, status: 'ok'}))];
@@ -545,9 +555,11 @@ export function recordSubmit(ctx, o) {
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,
 // what is not ok) put in the start record. A plan's steps are renumbered in order, and the receipt says so.
 export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
+  // The command writes the reviewer line of a review made in this context; only a worker's `independent · <model>` is left as it was returned.
+  if (['plan-review', 'delivery-review'].includes(kind) && !/^reviewer: independent\b/m.test(text)) text = setHeader(text, 'reviewer', reviewerLine(ctx));
   const label = kind === 'plan-review' && isShort(text) ? 'recheck' : kind, notes = [];
   if (kind === 'plan') { const r = renumberSteps(text); text = r.text; notes.push(...r.notes.map(n => `renumbered, ${n}`)); }
-  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text}) : analyseItem(ctx, {t, kind, id, text, dir});
+  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;

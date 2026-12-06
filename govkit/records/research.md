@@ -10,7 +10,7 @@ report answers it.
 
 ```
 <header, as `header.md`; `summary` is the question in one line>
-concerns: <the capabilities, items or plan the answer serves>
+concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
 status: open (written by the command)
 
 ## Question
@@ -19,6 +19,8 @@ status: open (written by the command)
 > The first question is always: which repository surfaces relate to this work?
 > A question a report already answers for the present commit is cited, not
 > asked again.
+> One question is one entry; several questions are several entries in the
+> draft file, one after another.
 > Any section may be answered "not applicable: <why>".
 
 ## Where to look
@@ -45,7 +47,7 @@ status: open (written by the command)
 
 ```
 <header, as `header.md`; `summary` is the answer in one line>
-concerns: <the capabilities, items or plan the answer serves>
+concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
 answers: <question entry numbers> (written by the command for a handed report)
 outcome: <answered | stopped at the budget | blocked>
 
@@ -85,7 +87,7 @@ that needs a worker is a question and a report.
 
 ```
 <header, as `header.md`; `summary` is the answer in one line>
-concerns: <the capabilities, items or plan the answer serves>
+concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>
 
 ## Question
 > The question, and the decision it serves. One or two lines.
