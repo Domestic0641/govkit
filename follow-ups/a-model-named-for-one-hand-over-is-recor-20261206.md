@@ -28,5 +28,5 @@ none
 - summary: A model named for one hand-over is recorded without the owner's words
 - for: model-selection
 - seen-in: model-selection
-- status: offered
-- note:
+- status: open
+- note: open: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up

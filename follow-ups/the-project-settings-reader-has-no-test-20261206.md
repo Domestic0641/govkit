@@ -28,5 +28,5 @@ none
 - summary: The project settings reader has no test of its own
 - for: distribution
 - seen-in: model-selection
-- status: offered
-- note:
+- status: open
+- note: open: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up

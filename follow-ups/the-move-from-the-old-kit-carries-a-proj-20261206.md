@@ -28,5 +28,5 @@ none
 - summary: The move from the old kit carries a project's old model choices into its govkit settings
 - for: distribution
 - seen-in: model-selection
-- status: offered
-- note:
+- status: open
+- note: open: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up
