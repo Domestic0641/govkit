@@ -142,3 +142,36 @@ Yes: review. Toward a deeper review: new code that writes into other projects, a
 - [note] An update should read the release without bringing the kit's tags or history into the project's own repository (an archive or a temporary clone, not a fetch into the project) · evidence: plan task 1.3
 - [note] The install's closing message and the document should say that the install must be committed before a change is opened, since a change's worktree is made from the default branch · evidence: `govkit/bin/lib/action.mjs` line 1000
 - [note] If the test of task 1.6 shows a records branch is needed, creating it in the install would break "Nothing is committed"; return it as a finding instead. By reading, it is not needed · evidence: `govkit/bin/lib/store.mjs` `readRecord`; `tests/govkit/fixtures.mjs` `inRepo`
+
+---
+
+entry: 3
+kind: plan-review
+record: plan-ledger
+plan: install-and-upgrade
+action: plan-review
+route: passed
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1d5d5fef0
+summary: The six corrections are in the tasks as the findings asked; the Meaning is unchanged; no new finding.
+reviewer: same context · claude-fable-5-2
+level: review
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 2.1: task 2.1 pushes the tag to `origin` only and leaves it local otherwise; task 1.2 records `origin`'s address or the folder.
+- Finding 2.2: task 1.2 names the lines the block holds before the rendered rules (how to run the kit, run it plainly, kit files change only by update).
+- Finding 2.3: the document stays in the kit's repository; task 1.5 makes `help` and each refusal carry in the project what a reader there needs. The Documentation line says so.
+- Finding 2.4: task 1.3 has the new release, unpacked outside the project, do the update, with every check and read before any write.
+- Finding 2.5: task 3.4 says nine; task 3.2 marks `project-processes` as having no requirements yet.
+- Finding 2.6: the Tests section and task 1.6 name the version and the ignore tests.
+- Notes 2.8, 2.9, 2.11, 2.12, 2.13 were taken into tasks 3.1, 2.1, 1.3, 1.2 and 1.6. Note 2.7 (the research number) is left: it is in the Meaning and misleads nobody who opens the record.
+
+## Checked against
+The plan at 315b74beb, tasks 1 to 3 and the Tests and Documentation sections, each against the line of entry 2 that caused it; the Meaning's decisions on the launcher and on where an update gets the release, which the corrections must not contradict, and they do not; `git remote -v` (only `legacy`).
+
+## Findings
+none
