@@ -38,7 +38,7 @@ work round it silently: the follow-up says what you did instead.
 
 In a project that has the kit installed, file it in the kit, not in the
 project: `bin/govkit follow-up add --kit …` finds the kit's repository on
-this host (under `~/Dev` or among Paseo's projects), files the follow-up on
+this host (under `~/Dev` or among Paseo's projects; only the one whose origin is the install record's source), files the follow-up on
 the kit's records branch as `offered`, seen in direct work and naming the
 project, and writes nothing in the project. If it finds no kit it refuses
 and says where it looked. In the kit, `--project <name>` does the same

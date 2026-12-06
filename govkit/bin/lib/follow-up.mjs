@@ -97,15 +97,15 @@ function kitCheckouts(env) {
   if (paseo.ok) { looked.push("Paseo's projects"); for (const f of paseo.folders) if (existsSync(f)) consider(f); } else looked.push(`Paseo's projects (not readable: ${paseo.why})`);
   return {found: [...found.values()], looked};
 }
-// The kit's checkout whose origin is the install record's source, else the only one, else the first.
-const kitFor = (found, source) => found.find(f => { const o = git(f, ['remote', 'get-url', 'origin'], {soft: true})?.trim(); return o && source && (o === source || real(o) === real(source)); }) ?? found[0];
+// The kit's checkout the install record's source names: its origin is the source, or (a kit with no origin, installed from its folder) its folder is.
+const kitFor = (found, source) => source ? found.find(f => { const o = git(f, ['remote', 'get-url', 'origin'], {soft: true})?.trim() || f; return o === source || real(o) === real(source); }) : undefined;
 function addInKit(ctx, opts) {
   const top = topOf(ctx.repo) ?? ctx.repo, env = ctx.env ?? process.env;
   if (isKitSource(top)) throw refuse('bad-option', 'retry-safe', '--kit is for a project that has the kit installed; this is the kit itself, so file it here without --kit.', NOTHING_WRITTEN);
   let source = ''; try { source = readInstallRecord(top)?.source ?? ''; } catch { /* no record: the kit is found by place alone */ }
   const {found, looked} = kitCheckouts(env);
-  if (!found.length) throw refuse('no-kit', 'retry-safe', `the kit's repository was not found; looked in ${looked.join(' and ')}. Put it under ~/Dev, or add its folder to Paseo's projects, or file the follow-up there with: bin/govkit follow-up add --project ${basename(top)} …`, NOTHING_WRITTEN);
-  const kit = kitFor(found, source), launcher = join(kit, 'bin', 'govkit');
+  const kit = kitFor(found, source), launcher = kit && join(kit, 'bin', 'govkit');
+  if (!kit) throw refuse('no-kit', 'retry-safe', `the kit's repository${source ? ` (${source})` : ''} was not found; looked in ${looked.join(' and ')}${found.length ? `, and the kit checkouts found there have a different origin` : ''}. Put it under ~/Dev, or add its folder to Paseo's projects, or file the follow-up there with: bin/govkit follow-up add --project ${basename(top)} …`, NOTHING_WRITTEN);
   const flag = (k, v) => v === undefined || v === '' ? [] : [`--${k}`, String(v)];
   const args = ['follow-up', 'add', '--for', String(opts.for ?? ''), '--summary', String(opts.summary ?? ''), '--why', String(opts.why ?? ''), '--seen', String(opts.seen ?? ''), ...flag('approach', opts.approach), ...flag('not-checked', opts.notChecked), ...flag('owner', opts.owner), '--project', basename(top)];
   const r = existsSync(launcher) ? spawnSync(launcher, args, {cwd: kit, encoding: 'utf8', env}) : spawnSync(process.execPath, [join(kit, 'govkit', 'bin', 'govkit.mjs'), ...args], {cwd: kit, encoding: 'utf8', env});

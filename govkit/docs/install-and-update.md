@@ -120,9 +120,9 @@ When a project updates from a source that lacks a release the kit here holds
 
 A defect or improvement in the kit noticed in a project is filed in the kit:
 `bin/govkit follow-up add --kit …` in the project finds the kit's repository
-(under `~/Dev` or among Paseo's projects; the one whose origin is the install
-record's source first) and files it there, `offered`, seen in direct work and
-naming the project; nothing is written in the project. With no kit found it
+(under `~/Dev` or among Paseo's projects; only the one whose origin is the
+install record's source) and files it there, `offered`, seen in direct work and
+naming the project; nothing is written in the project. With no such kit found it
 refuses and says where it looked. In the kit, `--project <name>` does the
 same. The kit's planning puts such follow-ups to the owner at its intent stop.
 
