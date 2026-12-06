@@ -753,3 +753,48 @@ The diff of `govkit/trace.md` since 73d50266f (+1 -6): the row now ends the dist
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: completion
+record: plan-ledger
+plan: move-from-old-kit
+action: completion
+route: not accepted
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: A
+base: 9f046432a
+summary: Not accepted yet: the owner wants merged old-kit branches deleted at the move, not renamed.
+outcome: not accepted
+
+## Scenarios
+- move-from-old-kit · A project on the old kit can be moved to govkit · Changes in flight: confirmed by owner · observed: not yet; the change went back to planning before the owner was asked to accept
+- move-from-old-kit · A project on the old kit can be moved to govkit · Specs become capabilities: confirmed by owner · observed: not yet; the change went back to planning before the owner was asked to accept
+- move-from-old-kit · A project on the old kit can be moved to govkit · Specs that are better regrouped: confirmed by proof · accepted on the proof: not yet; the proof runs again after the correction
+- move-from-old-kit · A project on the old kit can be moved to govkit · A spec that looks out of date: confirmed by proof · accepted on the proof: not yet; the proof runs again after the correction
+- move-from-old-kit · A project on the old kit can be moved to govkit · History is kept: confirmed by proof · accepted on the proof: not yet; the proof runs again after the correction
+- move-from-old-kit · A project on the old kit can be moved to govkit · Unfinished wants: confirmed by proof · accepted on the proof: not yet; the proof runs again after the correction
+- move-from-old-kit · A project on the old kit can be moved to govkit · The old kit is replaced: confirmed by owner · observed: not yet; the change went back to planning before the owner was asked to accept
+- move-from-old-kit · A project on the old kit can be moved to govkit · Places that call the old kit: confirmed by owner · observed: not yet; the change went back to planning before the owner was asked to accept
+- move-from-old-kit · A project on the old kit can be moved to govkit · The report: confirmed by owner · observed: not yet; the change went back to planning before the owner was asked to accept
+
+## Waived
+none
+
+## Follow-ups raised
+- when-the-fifth-project-has-moved-from-th-20261206 · distribution · offered
+- the-move-s-survey-could-list-every-place-20261206 · distribution · offered
+- finish-gives-no-account-of-what-it-alrea-20261206 · distribution · offered
+- execute-says-nothing-is-left-to-hand-whe-20261206 · execution · offered
+- a-task-worker-writes-an-outcome-word-the-20261206 · execution · offered
+- every-project-names-its-check-before-a-m-20261206 · distribution · open
+- model-selection-at-host-project-and-chan-20261206 · execution · open
+- govkit-update-refuses-on-any-local-chang-20261206 · distribution · taken
+
+## Not accepted
+- [accepted] The move should delete the old kit's `change/` branches that are already merged into the default branch, and rename to `old-kit/<name>` only those that are not; the owner, asked "Should a merge check be mandatory for all projects? old branches that have been merged just be removed", then "2 ok", and chose "A" (update the plan so merged branches are deleted and unmerged ones renamed) · evidence: plan.md decision "The old kit's `change/` branches" and the Finish row; test-offload's survey shows both its branches merged into main · touches: meaning · why: the owner chose it; the plan's meaning is revised in planning and goes back to the owner for approval.
+
+## Integrated
+none: not integrated.
