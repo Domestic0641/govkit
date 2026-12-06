@@ -28,5 +28,5 @@ none
 - summary: The delivery review's time limit on a proof does not depend on GNU timeout.
 - for: new capability
 - seen-in: direct work
-- status: offered
-- note:
+- status: done
+- note: done: Yes to all (and mark the timeout one done)
