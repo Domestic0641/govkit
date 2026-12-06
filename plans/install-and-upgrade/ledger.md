@@ -455,3 +455,85 @@ This entry stands for the correction of both Proof lines, tasks 1 and 2; one ent
 
 ## Findings
 none
+
+---
+
+entry: 10
+kind: delivery-review
+record: plan-ledger
+plan: install-and-upgrade
+action: delivery-review
+route: passed
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fa7361e85
+summary: re-review of the corrected Proof lines of tasks 1 and 2; both now run and pass
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/install.test.mjs` · exit 0 · 7.2 s
+        1..3
+    ok 3 - update and version
+      ---
+      duration_ms: 3676.425741
+      type: 'suite'
+      ...
+    1..3
+    # tests 11
+    # suites 3
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7183.783471
+- task 2 · `node --test tests/govkit/release.test.mjs` · exit 0 · 3.3 s
+        1..6
+    ok 1 - release
+      ---
+      duration_ms: 2996.231392
+      type: 'suite'
+      ...
+    1..1
+    # tests 6
+    # suites 1
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3213.306708
+- task 3 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+
+## Mechanical check
+- Size: 0 files changed, +0 -0 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/install-manifest.txt, govkit/bin/lib/install.mjs, govkit/bin/govkit.mjs, tests/govkit/install.test.mjs, govkit.yaml, govkit/bin/lib/release.mjs, tests/govkit/release.test.mjs, govkit/docs/install-and-update.md, govkit/design.md, govkit/trace.md, AGENTS.md
+- Evidence that differs from the task: task 1 (entry 9): This entry stands for the correction of both Proof lines, tasks 1 and 2; one entry because no task's code changed. The proofs to run again are those two; task 3's is unaffected., task 2 (entry 5): - The default branch is `origin`'s HEAD when it is set, else `main` or `master` if the repository has one, else the primary checkout's branch (`releaseBranch` in `release.mjs`). `defaultBranch` of `integrate.mjs` alone cannot tell a primary checkout that is on a side branch from the default, so a release cut there would not have been refused. - A failed push of the tag leaves the tag made locally and says how to push it; the task does not say what happens then., task 3 (entry 6): - `govkit/trace.md`: its opening sentence said "eight capabilities"; I changed it to "the kit's capabilities (`capabilities/`)" so that it stays true. - `AGENTS.md`: besides the two edits asked for, the command list in "What is where" names `install`, `update`, `version` and `release`.
+- Open or note findings in the evidence: 5.1 [note] `release` cuts a tag even when the commit already holds a tag; a second release on the same commit is not refused · evidence: `govkit/bin/lib/release.mjs`, 6.1 [note] `capabilities/` holds eight files today; "nine" in `AGENTS.md` and the `distribution` table of the trace are true only once completion adds `capabilities/distribution.md` · evidence: `ls capabilities`; plan task 3.4
+- Project check: `node --test tests/govkit/action.test.mjs tests/govkit/check-route.test.mjs tests/govkit/foot.test.mjs tests/govkit/migrate.test.mjs tests/govkit/convenience.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/complete.test.mjs tests/govkit/deliver.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/framework.test.mjs tests/govkit/git-store.test.mjs tests/govkit/hand.test.mjs tests/govkit/install.test.mjs tests/govkit/integrate.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/records.test.mjs tests/govkit/release.test.mjs tests/govkit/render.test.mjs tests/govkit/usage.test.mjs` passed · 209.7 s
+- Checked on: code b2015aedaf44a3c3996c3a20370049156836a849 · default branch 1d5d5fef06a359fe5e1c45c45e141a7e21b24ae1 · project check passed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3
+
+## What was read and what the check flagged?
+Read the earlier findings (entry 7), evidence entry 9, the plan at HEAD (Proof lines at lines 126, 136, 146), the mechanical check and `git log 03e1df643..HEAD`. The only correction is to the plan: tasks 1 and 2 Proof lines now name `node --test tests/govkit/install.test.mjs` and `node --test tests/govkit/release.test.mjs`. No code changed (0 files, +0 -0). The check flags "differs from the task" for tasks 1-3; for task 1 this is entry 9 standing for both Proof-line corrections, which is accurate; tasks 2 and 3 flags are unchanged since entry 7.
+
+## Is each task delivered as planned?
+Tasks 1 and 2: the corrected proofs ran as written and passed (11/11 in 7.2 s; 6/6 in 3.3 s), which settles finding 7.1. Task 3: unchanged since entry 7; its proof passed. Project check passed at 209.7 s.
+
+## Did anything unplanned change?
+No: the code diff since the earlier review is empty; only the plan Proof lines changed, as finding 7.1 prescribed.
+
+## Were the planned tests and documents made?
+unchanged since entry 7; the two planned test files now have passing proofs of record.
+
+## Is each scenario shown by evidence?
+unchanged since entry 7
+
+## What could be improved
+none
+
+## Findings
+- [note] The install's `no-folder` refusal is still not in the refusal table of `govkit/docs/install-and-update.md` (carried from entry 7) · evidence: `govkit/bin/lib/install.mjs`
