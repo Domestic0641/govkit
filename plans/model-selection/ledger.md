@@ -449,3 +449,41 @@ To check: run `bin/govkit models` and then `bin/govkit models model-selection` a
 - [corrected] The project check timed out at 300 s, so no complete run of the whole suite exists on this code. This change touches what every test shares: `fixtures.mjs` `NOLAUNCH` now sets `XDG_CONFIG_HOME`, `config.mjs` parses every `govkit.yaml`, and `hand.mjs` resolves every hand-over. A pass of the project check (or an owner decision on the limit) is needed before acceptance · evidence: mechanical check, "Project check … failed (timed out after 300 s)", last output at test 165 with no failure shown · touches: delivery · why: task 6 finds the test file that stops the project's check (it stopped at test 165 twice, on a quiet host too) and fixes it if this change causes it
 - [note] `govkit models` and `models set` run from any checkout, and `models set` does not check that the plan exists; a mistyped plan name records a choice that nothing reads · evidence: `govkit/bin/lib/models.mjs` `modelsSet` (evidence entry 5)
 - [note] AGENTS.md says "ten capabilities" and names `model-selection`, while `capabilities/` holds nine files until the merge adds `model-selection.md` · evidence: evidence entry 6
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: findings
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 239799b78
+summary: No test hangs; the check stops at 300 s because the suite is longer than the limit, on the default branch too; nothing changed.
+task: 6
+outcome: blocked
+worker: tasks-20261206144028 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed in the repository (6.2: the default branch stops the same way, so no edit). 6.1 evidence: no file, no test and no left-behind process, prompt or lock causes a stop.
+- Run one at a time with `--test-timeout=110000` on this change: foot, migrate, convenience, batch3b, framework, git-store pass in 1-7 s; check-route 52 s, deliver 52 s, follow-up 27 s pass. `git-store.test.mjs` (whose test 165 "commitRecords refuses a new ledger that does not parse" was the last output) passes: 10 of 10 in 1 s.
+- `action`, `complete` and `hand` were cancelled by the 110 s per-file limit, not failed. Rerun without that limit on this change: action passes 52/52 in 129 s, complete 32/32 in 192 s, hand 46/46 in 181 s. Single hand tests each pass alone (slowest 10-15 s: two "re-review: a changed Meaning..." tests); no test waited on anything.
+- Same files at the default branch's code (`main`, d052768de, exported with `git archive` to a scratch folder): action 52/52 in 93 s, complete 32/32 in 225 s, hand 45/45 in 127 s.
+- The whole suite at the default branch (`node --test tests/govkit/*.test.mjs`): 475 of 475 pass in 447 s. That exceeds the check's 300 s `timeout` in `govkit.yaml` by itself. The "stop after test 165" is the file-by-file report of a node run cut at 300 s: files are reported in order and the three slow files (action, complete, hand) were still running.
+- Cause: the suite's length against the 300 s limit, not a hang. This change adds time (hand 181 s vs 127 s, action 129 s vs 93 s on this host, which is noisy; complete was faster here), but the default branch is already over the limit.
+
+## Proof observed
+`node --test --test-timeout=110000 tests/govkit/hand.test.mjs` does NOT exit 0 here: it is cancelled at 110 s, because the file takes 181 s on this host (127 s at the default branch). Without the per-test limit the file exits 0 (46 pass, 0 fail, 181 s). Because the default branch also exceeds the limit, 6.2 calls for no edit, and the proof as written cannot pass. not verified
+
+## Differs from the task
+Yes. The task's proof (hand.test.mjs under a 110 s limit) cannot pass at either branch; nothing was edited as 6.2 directs when the default branch stops the same way. The owner's decision on the limit is needed (delivery review entry 8 says so): raise the check's `timeout` above about 450 s plus margin, or split the check into lanes (the testing standard says moving tests between lanes or raising a limit is the owner's decision, on a measurement; the figures above are that measurement).
+
+## What could be improved
+- The project check's 300 s limit is below the default branch's suite time (447 s) · why: every change's check times out regardless of its code · seen: full run of `tests/govkit/*.test.mjs` at main, 447 s · for: records
+- `hand.test.mjs` (127-181 s), `complete.test.mjs` (192-225 s) and `action.test.mjs` (93-129 s) dominate the suite; two "re-review: a changed Meaning..." tests take 10-15 s each · why: shorter files would let the check fit its limit · seen: per-test timing loop · for: records
+
+## Findings
+- [open] The project check cannot complete in 300 s at the default branch either (475 tests, 447 s), so this change did not cause the stop and no code or fixture edit fixes it; only the owner can raise the limit or move tests between lanes · evidence: full run at main, `govkit.yaml` check timeout 300 · touches: delivery
