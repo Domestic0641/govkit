@@ -13,11 +13,7 @@ A task goes to a fresh worker, unless it is a small, bounded, low-risk edit that
 - WHEN a task is a small, bounded, low-risk edit, such as a single correction after a review, and starting a separate worker would cost more than the work
 - THEN the planning session may do it in its own context, and its Where line says why it is small enough
 
-#### Scenario: Which model does the work
-- WHEN work is handed to a worker
-- THEN it runs on the model the project has set for that role
-
-(plan `direct-20261205`)
+(plan `model-selection`)
 
 ### Requirement: A correction goes only as far back as it must (R2) (removed)
 Moved to `review`, "A correction goes only as far back as it must".

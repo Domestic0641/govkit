@@ -65,6 +65,16 @@ and makes every check before it writes. The kit's tags and history never enter
 the project's repository. The release replaces the kit's files and the block,
 removes the kit files it no longer holds and rewrites `govkit/install.json`.
 
+## Choosing models
+
+A project chooses its models in its own `govkit.yaml`, under `models` (block
+form, `<role>: model/thinking`), and the host in its own file,
+`$XDG_CONFIG_HOME/govkit/model-roles.yaml` or `$HOME/.config/govkit/model-roles.yaml`.
+Never edit the kit's `config/model-roles.yaml` for this: it is a kit file, so
+an update refuses while it is edited. An update leaves `govkit.yaml` and the
+host file alone. The levels, the options and the refusals are in
+`govkit/docs/hand-over.md`, "Models".
+
 ## When a command refuses
 
 A refusal changes nothing. The message names what to do; this is the list.

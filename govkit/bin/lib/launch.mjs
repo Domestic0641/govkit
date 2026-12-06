@@ -1,23 +1,22 @@
 // How a session is started (hand-over.md, "The launcher"). Two forms with the same operations: Paseo, used when its
 // command is present, and the plain command line (`pi -p`, detached, output to a file). Every external call runs through
-// spawnSync with an argument array and a 60 second limit; nothing here prints. Node built-ins only.
+// spawnSync with an argument array and a 60 second limit; nothing here prints. The model of a role comes from models.mjs.
 import {resolve} from 'node:path';
 import {spawnSync, spawn} from 'node:child_process';
 import {readFileSync, openSync, closeSync, existsSync, statSync} from 'node:fs';
 import {join, delimiter} from 'node:path';
-import {parseReadableYaml} from './yaml.mjs';
+import {resolveModels} from './models.mjs';
 
 const LIMIT_MS = 60_000;
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
 
-// The role covering a workflow, with its default tier. The provider defaults to 'pi': the model string names the backend.
-export function resolveRole(kitRoot, workflow) {
-  const doc = parseReadableYaml(readFileSync(join(kitRoot, 'config', 'model-roles.yaml'), 'utf8'));
-  for (const [role, spec] of Object.entries(doc?.roles ?? {})) {
-    if (!Array.isArray(spec?.workflows) || !spec.workflows.includes(workflow)) continue;
-    let tier = spec.default ?? {};
-    if (tier.role) tier = doc.roles[tier.role]?.default ?? {};   // `default: {role: planner}`: the default of that role
-    return {role, provider: tier.provider ?? 'pi', model: tier.model, thinking: tier.thinking};
+// The role covering a workflow, with its model and effort and the level each was chosen at (models.mjs). The provider defaults to 'pi': the
+// model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}}; without it the kit's defaults apply.
+export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null} = {}) {
+  const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null});
+  for (const r of Object.values(roles)) {
+    if (!r.workflows.includes(workflow)) continue;
+    return {role: r.role, provider: r.provider, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel};
   }
   throw new Error(`no model role covers the workflow '${workflow}'`);
 }

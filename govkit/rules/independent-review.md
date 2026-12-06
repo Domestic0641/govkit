@@ -97,5 +97,8 @@ it. The reviewer is told its level.
 
 Models. Each role (planner, plan reviewer, delivery reviewer, executor, worker) has a default
 model and reasoning level in `config/model-roles.yaml`, so no task names a
-model. How stakes and difficulty should change the model is an open
-research question.
+model. The owner chooses them per role, at four levels above the kit's
+defaults: the host, the project, one change and one hand-over, the narrowest
+winning (`docs/hand-over.md`, "Models"; the capability `model-selection`).
+How stakes and difficulty should change the model, so that the choice is made
+by the work and not by the owner, is still an open research question.

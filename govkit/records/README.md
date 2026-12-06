@@ -32,6 +32,7 @@ Where each thing lives:
 | Approvals of what is wanted | `ledger.md` | records |
 | Research | `research.md` | records |
 | A follow-up | `follow-ups/<id>.md` | records |
+| A change's model choice, with the owner's words | `models/<plan>.yaml` (rewritten whole by `govkit models set`, not a ledger) | records |
 | A plan, and all that happened to it | `plans/<plan>/plan.md`, `plans/<plan>/ledger.md` | the change's, then default |
 
 Three branches:

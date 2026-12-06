@@ -23,7 +23,7 @@ command starts another context).
 | A7 | check | The cards parse: step types, labels, `Produces`, `Decided by`, `Options` | the schema §9 |
 | A8 | check | A ledger entry already committed is not edited, except a bracketed status or a tick | `records/README.md` |
 | A10 | input | What is next for a capability or a plan, derived from its entries; a start that is out of order is refused, with the action that is next | `records/README.md`; reuse of the old admission code |
-| A11 | check | A started session's model and reasoning level are the roles file's or the owner's words; anything else is refused | `rules/independent-review.md`; `audit/underway.md`, addition 11 |
+| A11 | check | A started session's model and reasoning level are the choice at the narrowest of the kit, host, project, change and hand-over levels (the owner's words); anything else is refused | `rules/independent-review.md`; `docs/hand-over.md`, "Models"; `audit/underway.md`, addition 11 |
 | A12 | write | The session's label (target, action), written by the action command and never by the agent | `audit/underway.md` |
 | A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
 
@@ -83,7 +83,7 @@ command starts another context).
 | E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else | `hand-tasks` |
 | E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger.md, evidence` |
 | E5 | check | Every task has an evidence entry with a proof observed | card Records |
-| E6 | input | The model and reasoning level for each role | `config/model-roles.yaml` |
+| E6 | input | The model and reasoning level for each role: the kit's, the host's, the project's, the change's and the one hand-over's choices, the narrowest winning | `config/model-roles.yaml`; `bin/lib/models.mjs` |
 
 ## delivery-review
 

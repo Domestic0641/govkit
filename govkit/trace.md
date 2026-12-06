@@ -38,9 +38,15 @@ has a row. No agent loads it; it is for checking the kit.
 
 | Requirement | Served by |
 |---|---|
-| Tasks go to a fresh worker unless the work is small | "Where" in `records/plan.md`; `rules/independent-review.md`, "Who reviews"; `cards/execute.md`, `hand-tasks`; `config/model-roles.yaml` and `bin/lib/launch.mjs` (the model of a role) |
+| Tasks go to a fresh worker unless the work is small | "Where" in `records/plan.md`; `rules/independent-review.md`, "Who reviews"; `cards/execute.md`, `hand-tasks` |
 | A change's work is kept on its own branch | `cards/planning.md`, `approve-meaning`; `govkit open` in `bin/lib/action.mjs` |
 | A worker returns its result and commits nothing | `cards/worker.md`; `rules/always.md` 6; `cards/execute.md`, `assess-returns`; `bin/lib/hand.mjs` |
+
+## model-selection
+
+| Requirement | Served by |
+|---|---|
+| The owner chooses which model each role uses | `bin/lib/models.mjs` (the levels, `govkit models`, `govkit models set`); `bin/lib/launch.mjs` (`resolveRole`); `bin/lib/hand.mjs` (`--model`, `--thinking` and the refusals); `bin/lib/config.mjs` (`models`); `config/model-roles.yaml` (the kit's defaults); `docs/hand-over.md`, "Models" |
 
 ## owner-approvals
 
