@@ -666,3 +666,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 16
+kind: delivery-review
+record: plan-ledger
+plan: model-selection
+action: delivery-review
+route: passed
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: 7448162d5
+summary: Re-check after the merge of main: the delivery is unchanged against main, the conflicts were resolved as the owner said, and the project check passed (250 s).
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+Finding 8.1 (the project check timed out at 300 s) and its follow-on 9.1 (the default branch's suite takes 447 s, so no edit here could fix it). The owner settled it on main (39f097ed4: a long run passes and is noted, one check at a time, the check names `tests/govkit/*.test.mjs` with `exclusive: host`) and said to merge main into this change, taking main's `govkit.yaml`. Merge commit c14ebac0a: `govkit.yaml` is main's; in `govkit/bin/lib/hand.mjs` this change's model resolution is kept and main's `reviewInputs(…, ctx)` call is taken. Task 6, added for the timeout, was removed as moot (1f8702c05). A worker re-ran tasks 1–5's proofs on the merged code with no edits (entries 11–15).
+
+## Checked against
+The findings 8.1 and 9.1; the owner's words in entry 10; `git diff 322bfdd27 HEAD` for this change's files (`hand.mjs`, `config.mjs`, `govkit.yaml`, `trace.md`, `action-command.md`): every hunk is main's, and the `hand.mjs` resolution keeps lines 276–281 of the reviewed delivery; `git diff main HEAD --stat`: only the files the tasks name, plus the plan and its ledger, so the 13 unplanned files the check flags all came from main. Step 1.7 still holds: main's pattern `tests/govkit/*.test.mjs` includes `models.test.mjs`. The mechanical check at 7448162d5: all five proofs exit 0, and the project check `node --test tests/govkit/*.test.mjs` passed in 250.3 s.
+
+## Findings
+none
