@@ -18,7 +18,7 @@ What is wrong today, in the owner's terms, in at most two short sentences (about
 
 **Contributes to**
 
-One bullet for each capability the item touches, named as in its Capability section: `- <capability>: <what this item does for that capability's purpose, one sentence>`. Then one Objective bullet: `- Objective: <an objective the owner has stated for the project (its rules file or the owner's words), and how this item serves it>`. The project has no approved objectives record yet; the command only checks that the bullet is there.
+One bullet for each capability the item touches, named as in its Capability section: `- <capability>: <what this item does for that capability's purpose, one sentence>`. Then one Objective bullet: `- Objective: <an objective the owner has stated for the project (its rules file or the owner's words), and how this item serves it>`. The project's objectives are in its own `AGENTS.md`.
 
 **What changes**
 
@@ -34,7 +34,7 @@ What a reader might expect that this item does not do, one bullet each.
 
 **Depends on**
 
-"none", or one line for each item that must be delivered first: `- <id>: <the reason>`.
+"none", or one line for each item that must be delivered first: `- <id>: <the reason>` (backticks round the id are fine).
 
 **Capability: <name>**
 
@@ -127,7 +127,7 @@ Template: `govkit/records/research.md`
 - `status: open (written by the command)`
 **Question**
 
-The question, and the decision it serves: what will be decided differently depending on the answer. Written after the owner has said what is wanted. The first question is always: which repository surfaces relate to this work? A question a report already answers for the present commit is cited, not asked again. One question is one entry; several questions are several entries in the draft file, one after another. Any section may be answered "not applicable: <why>".
+The question, and the decision it serves: what will be decided differently depending on the answer. Written after the owner has said what is wanted. The first question is always: which repository surfaces relate to this work? A question a report already answers for the present commit is cited, not asked again. One question is one entry. Several questions are several entries in the draft file: a blank line, a line `---`, a blank line, then the next question with its own header. Any section may be answered "not applicable: <why>".
 
 **Where to look**
 
@@ -388,7 +388,7 @@ The command writes it: "first approval", or for a revised meaning the parts of t
 - `meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)`
 **Read**
 
-What was read, in one or two lines: the commit, and the capabilities the change touches with their requirements, the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. On a re-check after a correction, read the earlier review's findings in the plan ledger and `git diff <the commit the earlier review saw>..HEAD`; review the changed parts and what depends on them. Any section may be answered "not applicable: <why>".
+What was read, in one or two lines: the commit, and the capabilities the change touches with their requirements, the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. Any section may be answered "not applicable: <why>".
 
 **Do the tasks carry the whole meaning and nothing more?**
 
@@ -426,7 +426,7 @@ Anything you noticed that could improve the project or the way it works. Offer e
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Notes alone allow the route `passed`. Work that belongs to other work is a follow-up, not a finding. A correction that changed the meaning is a finding that touches the meaning.
 
-### `govkit record new <name> recheck`
+### `govkit record new <name> recheck` (made by `govkit start delivery-review` for a re-check)
 
 - `<header, as the entry above, with `reviewer: same context · <model>`>`
 **What was corrected**
@@ -485,7 +485,7 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 
 **What was read and what the check flagged?**
 
-The mechanical check above, the plan, the evidence entries, and the list of every changed file with the task that names it. On a re-check after a correction, read the earlier review's findings and `git diff <the commit the earlier review saw>..HEAD`, and review the corrected parts and what depends on them. Say what you read and what the check flagged. Any section may be answered "not applicable: <why>".
+The mechanical check above, the plan, the evidence entries, and the list of every changed file with the task that names it. Say what you read and what the check flagged. Any section may be answered "not applicable: <why>".
 
 **Is each task delivered as planned?**
 

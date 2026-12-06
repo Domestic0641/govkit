@@ -15,7 +15,7 @@ planner
 by independent-review
 
 **Procedure:**
-1. observe `read-plan` · Read the inputs the command printed. The command says whether the Meaning is unchanged since its approval; on re-entry, review in the planner's context what the correction changed.
+1. observe `read-plan` · Read the inputs the command printed. The command says whether the Meaning is unchanged since its approval.
    - Ref: rules `findings`
    - Produces: `plan-ledger` › plan-review
    - Blocked if: an input is missing, or the Meaning has changed since its approval, unless the packet gives the reason it was written with `--unchanged`; then judge that reason
@@ -73,4 +73,4 @@ by independent-review
     - `level-right`
 
 **Notes:**
-Run `govkit record new <plan> plan-review --level <the plan's level>` (or `recheck` after a correction in the planner's context). It makes one section for each question of the level, each with its criteria; answer each, then `govkit record submit <plan>`. A review or challenge is made by a worker handed the inputs of `read-plan` and its level (`hand --unit plan-review`); it gets the same record. Notes alone allow `passed`. When the owner asks for an independent review of a purpose or of wanted items, before any plan exists, the `challenge-research`, `review-risks` and `review-meaning` questions are answered on that text and the entry is written to the capability ledger.
+Run `govkit record new <plan> plan-review --level <the plan's level>`. It makes one section for each question of the level, each with its criteria; answer each, then `govkit record submit <plan>`. A review or challenge is made by a worker handed the inputs of `read-plan` and its level (`hand --unit plan-review`); it gets the same record. Notes alone allow `passed`. When the owner asks for an independent review of a purpose or of wanted items, before any plan exists, the `challenge-research`, `review-risks` and `review-meaning` questions are answered on that text and the entry is written to the capability ledger.

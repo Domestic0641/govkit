@@ -164,14 +164,15 @@ what to fix, and nothing is committed.
    the changed text is shown to the owner again. This ties what is recorded as approved to
    what was checked before the owner was asked; it cannot prove what the
    owner read.
-   One exception: `plan written` on a plan whose ledger holds an approval and
-   whose Meaning is, byte for byte, the Meaning of its newest `plan written`
-   commit (and with no item or purpose drafted) is not an owner route. It
-   needs no `--owner`, no check and no approval entry, records nothing as
-   approved, commits the corrected plan, and says so in one line: `the Meaning
-   is unchanged since its approval (<commit>): no approval is needed to send
-   the corrected tasks back`. `start planning` on such a plan names the route
-   without `--owner`. A changed Meaning passed without `--unchanged`, or one never approved, is refused
+   One exception: the route `corrected` out of `planning` takes a plan whose
+   ledger holds an approval, whose Meaning is as approved, and that a plan
+   review has judged since it was written. It is not an owner route. It needs
+   no `--owner`, no check and no approval entry, records nothing as approved,
+   and commits the corrected plan. It goes to `execute`, or to
+   `delivery-review` when every task is delivered. `plan written` on such a
+   plan is refused (`use-corrected`). `start planning` on such a plan names
+   `corrected`. A Meaning that is not as approved is refused (`meaning-changed`).
+   A changed Meaning passed without `--unchanged`, or one never approved, is refused
    `needs-owner` as before.
 
    A second exception: `plan written --unchanged "<why>"` takes a Meaning

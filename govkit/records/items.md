@@ -27,8 +27,8 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 > section: `- <capability>: <what this item does for that capability's
 > purpose, one sentence>`. Then one Objective bullet: `- Objective: <an
 > objective the owner has stated for the project (its rules file or the
-> owner's words), and how this item serves it>`. The project has no approved
-> objectives record yet; the command only checks that the bullet is there.
+> owner's words), and how this item serves it>`. The project's objectives are
+> in its own `AGENTS.md`.
 
 ## What changes
 > Three to five bullets in plain words, with no file or function names: what
@@ -43,7 +43,7 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 
 ## Depends on
 > "none", or one line for each item that must be delivered first:
-> `- <id>: <the reason>`.
+> `- <id>: <the reason>` (backticks round the id are fine).
 
 ## Capability: <name>
 > One section for each capability the item touches; each of the three groups

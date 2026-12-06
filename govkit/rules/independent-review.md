@@ -41,8 +41,8 @@ to it. The sections of the plan-review entry say what each level asks.
 - A **check** is done in the planner's own context.
 - A **review** or a **challenge** is done by a fresh reviewer at the first
   plan review.
-- A re-review of corrections is made in the planner's context. A plan with
-  over half its meaning replaced is new: its review is a first review.
+- A plan with over half its meaning replaced is new: its review is a first
+  review.
 - After a revised meaning, the planner writes on the approval entry's
   `re-check` line either `in context:` and why the revision is a small,
   bounded, low-risk edit, or `fresh reviewer`. Only the first lets the
@@ -54,8 +54,10 @@ session makes it when the planning session carried out the tasks itself (the
 evidence says "this session"), when the mechanical check of the delivery
 (`govkit deliver-check`) has any flag, or when the change is over
 `review.fresh_delivery_over_lines` changed lines (`govkit.yaml`, default 400).
-A fresh reviewer runs on the planner's model. A correction after a delivery
-review is re-checked by the planner. The owner may raise it at any time, and
+Once a fresh session has reviewed the delivery, the planning session reviews
+what changed since, whatever else applies, unless that is more than half of
+the delivered lines: then it is fresh again. A fresh reviewer runs on the
+planner's model. The owner may raise it at any time, and
 may say in a word that the planner reviews in context what needed a fresh
 reviewer; the entry records the words.
 

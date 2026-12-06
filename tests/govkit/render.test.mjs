@@ -43,7 +43,7 @@ test('planning has two stages: the intent stage ends at approve-intent; the open
   assert.deepEqual(labels(open), ['settle-findings', 'develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks']);
   const routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
   assert.deepEqual(routes(intent), ['intent approved', 'intent approved and planning', 'withdrawn', 'blocked', 'findings']);
-  assert.deepEqual(routes(open), ['plan written', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
+  assert.deepEqual(routes(open), ['plan written', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
   assert.ok(intent.includes('`governance-ledger` › approval') && !intent.includes('`plan` › meaning'));
   assert.ok(open.includes('`plan` › meaning') && open.includes('`plan` › tasks') && !open.includes('`governance-ledger` › approval'));
   assert.ok(!/`independent-review`/.test(intent.slice(intent.indexOf('# Rules'))) && /`independent-review`/.test(open.slice(open.indexOf('# Rules'))));

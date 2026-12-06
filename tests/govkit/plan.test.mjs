@@ -727,6 +727,23 @@ test('checkPlanRefs: a requirement no task names, a path not at HEAD, an entry n
   assert.equal(checkPlanRefs(parsePlan(REF_PLAN({realizes: 'x', proof: 'entry 8 `a/b.c`', read: null})), {items: REF_ITEMS, has: HAS, entries: []}).length, 4, 'all problems at once');
 });
 
+test('checkPlanRefs: a path a step marks new: is known to the whole task and to later tasks, so a Proof may name it plainly', () => {
+  const run = task => checkPlanRefs(parsePlan(REF_PLAN(task)), {items: REF_ITEMS, has: HAS, entries: []});
+  assert.deepEqual(run({step: '`new: tests/govkit/other.test.mjs`', proof: '`node --test tests/govkit/other.test.mjs` passes'}), []);
+  assert.deepEqual(run({step: '`new: tests/govkit/other.test.mjs`', read: '`README.md` and `tests/govkit/other.test.mjs`'}), []);
+  assert.match(run({step: '`tests/govkit/other.test.mjs`', proof: '`node --test tests/govkit/other.test.mjs` passes'})[0], /^task 1: step 1\.1 names tests\/govkit\/other\.test\.mjs, which is not in the repository/);
+  const two = REF_PLAN({step: '`new: tests/govkit/other.test.mjs`'}) + '\n### 2. U\n\nRealizes: Notes can be searched\nRead: `README.md`\n- 2.1 `README.md`: it changes\nProof: `node --test tests/govkit/other.test.mjs` passes\nWhere: here\n';
+  assert.deepEqual(checkPlanRefs(parsePlan(two), {items: REF_ITEMS, has: HAS, entries: []}), [], 'a later task names it plainly');
+});
+test('a trailing full stop after an Assumes line is accepted; an Item\'s Depends on takes the id with or without backticks', () => {
+  assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, '(checked: read the sample)', '(checked: read the sample).')), planCtx()), []);
+  const deps = text => parseItem(ITEM_A.replace('## Depends on\nnone', `## Depends on\n${text}`)).dependsOn;
+  assert.deepEqual(deps('- item-b: it builds on it\n- `item-c`: and on this'), ['item-b', 'item-c']);
+  assert.deepEqual(deps('- Not an id: but a sentence'), []);
+  assert.deepEqual(deps('item-b: it builds on it'), ['item-b']);
+  assert.deepEqual(deps('none'), []);
+});
+
 test('protectedChanges: the Items line and the parts a wording change may not touch', () => {
   const a = REF_PLAN();
   assert.deepEqual(protectedChanges(a, a.replace('- s\n', '- a wording\n')), ['Executive summary']);

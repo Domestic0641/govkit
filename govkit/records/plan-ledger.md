@@ -56,10 +56,7 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > What was read, in one or two lines: the commit, and the capabilities the
 > change touches with their requirements, the purposes, items, research,
 > Meaning and Tasks the review relied on. The command wrote the
-> commit and the inputs it printed; add what else you read. On a re-check after a
-> correction, read the earlier review's findings in the plan ledger and
-> `git diff <the commit the earlier review saw>..HEAD`; review the changed
-> parts and what depends on them.
+> commit and the inputs it printed; add what else you read.
 > Any section may be answered "not applicable: <why>".
 
 ## Do the tasks carry the whole meaning and nothing more?
@@ -125,8 +122,8 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > A correction that changed the meaning is a finding that touches the meaning.
 ```
 
-A re-check made in the planner's context is a short entry, made with
-`govkit record new <name> recheck`:
+A re-check of a correction after a fresh delivery review is a short entry,
+made by `govkit start delivery-review`:
 
 ```
 <header, as the entry above, with `reviewer: same context · <model>`>
@@ -216,10 +213,8 @@ reviewer: written by the command: "same context" or "independent", and the model
 
 ## What was read and what the check flagged?
 > The mechanical check above, the plan, the evidence entries, and the list of
-> every changed file with the task that names it. On a re-check after a
-> correction, read the earlier review's findings and `git diff <the commit the
-> earlier review saw>..HEAD`, and review the corrected parts and what depends
-> on them. Say what you read and what the check flagged.
+> every changed file with the task that names it. Say what you read and what
+> the check flagged.
 > Any section may be answered "not applicable: <why>".
 
 ## Is each task delivered as planned?

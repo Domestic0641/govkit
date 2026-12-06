@@ -390,7 +390,7 @@ test('plan-review passed records each item\'s blob; a later plan written, or an 
   start(c, {action: 'plan-review', name: 'p1'});
   fill(join(d, 'plan-ledger.plan-review.md'));
   route(c, {action: 'plan-review', name: 'p1', route: 'passed'});
-  assert.match(start(c, {action: 'execute', name: 'p1'}).output, /# Inputs/);
+  assert.match(start(c, {action: 'execute', name: 'p1', full: true}).output, /# Inputs/);
 }));
 
 test('an item changed on the records branch after the review (no new plan written) is plan-moved at start, at a route and at accepted', () => inRepo(repo => {

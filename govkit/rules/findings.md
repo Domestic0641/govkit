@@ -29,14 +29,14 @@ line: `accepted`, `narrowed` (say to what), `rejected`, `dropped` or `corrected`
   - **purpose, wanted items or meaning:** protected meaning. Revise it as a
     whole in `planning`; a meaning change stops for the owner, who is asked
     once. Then update the tasks.
-  - **tasks:** correct the plan in `planning`, then review the changed
-    tasks. A correction of the planning record that leaves the meaning
-    unchanged needs no owner stop; a Meaning changed only in wording goes
-    with `plan written --unchanged "<why>"`.
+  - **tasks:** correct the plan in `planning` and take the route
+    `corrected`: no owner stop, no new plan review. A Meaning changed only
+    in wording goes with `plan written --unchanged "<why>"`.
   - **delivery:** a finding that needs only the delivery corrected takes the
-    route `delivery corrected` to `execute`, then the correction is reviewed.
-- A re-review is made in the planner's context. A plan with over half its
-  meaning replaced starts again, with a first review.
+    route `delivery corrected` to `execute`; the planner then re-checks the
+    correction.
+- A plan with over half its meaning replaced starts again, with a first
+  review.
 - Something that belongs to other work is not a finding. It is a follow-up
   (rule `follow-ups`).
 
@@ -45,7 +45,7 @@ executor is a note: `- [note] <the claim> · evidence: <where>`. A review
 with notes and no `open` line takes the route `passed`; no review round
 follows notes. The `findings` route is for `open` lines.
 
-No route but `findings` is taken while a line is `open`. `plan written`,
+No route but `findings` is taken while a line is `open`. `corrected`,
 `delivery corrected`, `delivered` and `accepted` are refused until each is
 settled (`govkit finding settle`).
 
@@ -58,7 +58,7 @@ the route `findings`, and an execute that returned findings or was blocked.
 The command holds this: it counts, in the plan's ledger, the entries with the
 route `findings` or `blocked` since the last approval, completion or
 owner-answer entry holding the owner's words, and at three it refuses `plan
-written` without a new approval and `delivery corrected`. `start planning`
+written` without a new approval, `corrected` and `delivery corrected`. `start planning`
 prints the count. Other words from the owner mid-change do not restart it;
 only their answer at a stop does.
 

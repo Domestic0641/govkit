@@ -19,8 +19,9 @@ status: open (written by the command)
 > The first question is always: which repository surfaces relate to this work?
 > A question a report already answers for the present commit is cited, not
 > asked again.
-> One question is one entry; several questions are several entries in the
-> draft file, one after another.
+> One question is one entry. Several questions are several entries in the
+> draft file: a blank line, a line `---`, a blank line, then the next
+> question with its own header.
 > Any section may be answered "not applicable: <why>".
 
 ## Where to look

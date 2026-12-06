@@ -367,14 +367,16 @@ export function splitInputs(inputs) {
   }
   return {head: head.join('\n'), sections: sections.map(x => ({title: x.title, text: x.lines.join('\n').replace(/\n+$/, '')}))};
 }
-// What a restart prints of the inputs: the head, the sections that differ from those the session was given at its last start (`was`: title → hash), and one line for each other.
-export function changedInputs(parts, was, hash, {action, name}) {
+// The inputs a later start does not print again when this session was given them and they have not changed: one line each names them.
+export const NAMED_INPUTS = ['The plan as it stands', 'Items of this plan', 'Requirements now', 'Capabilities', 'Open follow-ups'];
+// What a later start prints of the inputs: the head, the sections `known(title, hash)` says the session was given unchanged (one line each), and the others whole.
+export function changedInputs(parts, known, hash, {action, name}) {
   const out = [parts.head, ''];
-  out.push(`Only what changed since your last start of ${action} is printed; the other inputs are named in one line each. To print all: govkit start ${action} ${name} --full`, '');
+  out.push(`The inputs you were given and that have not changed are named in one line each, not printed again. To print all: govkit start ${action} ${name} --full`, '');
   for (const x of parts.sections) {
-    if (was[x.title] !== hash(x.text)) { out.push(x.text, ''); continue; }
+    if (!known(x.title, hash(x.text))) { out.push(x.text, ''); continue; }
     const path = /^Path: (.+)$/m.exec(x.text)?.[1];
-    out.push(`- ${x.title}${path ? ` (${path})` : ''}: unchanged`);
+    out.push(`- ${x.title}${path ? ` (${path})` : ''}: unchanged since you were given it`);
   }
   return out.join('\n').replace(/\n+$/, '') + '\n';
 }

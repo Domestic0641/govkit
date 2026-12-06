@@ -12,7 +12,7 @@ import {readRecord} from './store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
-import {checkItem, itemNotes, dropInstructionLines} from './plan.mjs';
+import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
@@ -104,7 +104,7 @@ function instructionOf(ctx, kind, r) {
   if (kind in LEDGER) {
     const [record, entry] = LEDGER[kind];
     if (r.field) return fieldTexts(kitRoot, record, entry)[r.key] ?? '';
-    return (kind === 'recheck' ? shortInstructions(kitRoot)[`## ${r.name}`] : entryDef(kitRoot, record, entry).guidance[`## ${r.name}`]) ?? '';
+    return (kind === 'recheck' ? shortInstructions(kitRoot)[`## ${r.name}`] : entryDef(kitRoot, record, entry).guidance[`## ${r.name}`] ?? shortInstructions(kitRoot)[`## ${r.name}`]) ?? '';
   }
   const at = kind === 'item' ? [['items', 'item']] : kind === 'purpose' ? [['capability', 'purpose']] : kind === 'plan' ? [['plan', 'meaning'], ['plan', 'tasks']] : [['follow-ups', 'follow-up']];
   const key = r.label ?? r.key ?? r.name;
@@ -134,7 +134,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
   const {kitRoot} = ctx, text = readFileSync(path, 'utf8'), out = [`record: ${kind}${id ? ` ${id}` : ''} for ${name}`, `draft: ${path}`], show = only === 'show';
   if (kind in LEDGER) {
     const [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), e = parseLedger(text).entries[0];
-    const short = kind === 'recheck', secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
+    const short = kind === 'recheck' || isShort(text), secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
     const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'));
     const empty = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k) && e && (hv(e, k) === '' || /<[^<>]+>/.test(hv(e, k))));
     if (cmd.length) out.push(`filled by the command (leave them): ${cmd.join(', ')}`);
@@ -150,8 +150,9 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
       else out.push('(not answered)');
     }
   } else {
-    const body = show && !instr ? withoutInstructions(text) : text;
-    out.push(instr || show ? body : text.split('\n').filter(l => !isInstruction(l)).join('\n'));
+    // `record show` prints the draft; otherwise its section names, with their instructions when `instr` (the path above is where the text is).
+    if (show) out.push(instr ? text : withoutInstructions(text));
+    else out.push('sections:', ...text.split('\n').filter(l => /^#{1,6} /.test(l) || (instr && isInstruction(l))));
   }
   if (!instr && !show) out.push('', `instructions as before: govkit record show ${name} ${kind}${id ? ` --id ${id}` : ''} --instructions`);
   if (!show && submit) out.push('', `submit: ${kind === 'follow-up' ? `govkit record submit ${name} follow-up` : submitLine(name, fileOf(kind, id))}`);
@@ -241,7 +242,7 @@ export function startRecords(ctx, t, dir, started) {
     out.push(describe(ctx, {name, kind: k.kind, id: k.id, path: join(dir, f), instr: firstTime(ctx, k.kind, k.kind === 'recheck' ? undefined : e && hv(e, 'level') || undefined), submit: false}).replace(/\n+$/, ''), '');
   }
   const made = new Set(Object.keys(started.drafts ?? {})), kindOfRecord = r => Object.entries(LEDGER).find(([, v]) => v[0] === r.id && v[1] === r.entry)?.[0] ?? r.entry;
-  const later = (a?.records ?? []).filter(r => !made.has(`${r.id}.${r.entry}.md`) && !(r.id === 'plan-ledger' && started.stage !== 'open') && !(r.id === 'plan' && started.stage === 'open')).map(r => {
+  const later = (a?.records ?? []).filter(r => !made.has(`${r.id}.${r.entry}.md`) && !(r.id === 'plan-ledger' && started.stage !== 'open') && !(r.id === 'plan' && started.stage === 'open') && !(r.id === 'governance-ledger' && started.stage === 'open')).map(r => {
     const k = kindOfRecord(r);
     return r.entry === 'purpose' ? `- a purpose: govkit record new ${name} purpose --id <capability>` : r.entry === 'item' ? `- an item: govkit record new ${name} item --id <id>`
       : r.id === 'plan' ? (r.entry === 'meaning' ? `- the plan: govkit record new ${name} plan --items <id>[,<id>]` : null) : r.id === 'research' ? `- research ${r.entry}: govkit record new ${name} ${r.entry}`
@@ -283,7 +284,7 @@ function showAll(ctx, {name}) {
 }
 
 // A short re-check entry: the plan review's header with reviewer "same context", and the short sections.
-function recheckText(ctx, text) {
+export function recheckText(ctx, text) {
   const head = text.slice(0, text.indexOf('\n## ')), block = shortBlock(ctx.kitRoot);
   return `${setHeader(head, 'reviewer', reviewerLine(ctx))}\n\n${block.slice(block.indexOf('## '))}\n`;
 }
@@ -353,14 +354,14 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
 const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
-function analyseLedger(ctx, {t, kind, text, stage, dir}) {
+function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'recheck'}) {
   const {repo, kitRoot} = ctx, [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), problems = [], rows = [];
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { return {rows: [{name: '(the draft)', status: `wrong: ${String(e.message).split('\n')[0]}`, unnamed: true}]}; }
   if (ledger.title !== '' || !ledger.entries.length) return {rows: [{name: '(the draft)', status: 'wrong: it must hold entries and nothing else (each starting with an "entry:" line)', unnamed: true}]};
   const cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
   ledger.entries.forEach((e, n) => {
-    const pre = many ? `entry ${n + 1}: ` : '', short = kind === 'recheck', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level')), secs = sectionsOf(e.body), at = {unnamed: many};
+    const pre = many ? `entry ${n + 1}: ` : '', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level')), secs = sectionsOf(e.body), at = {unnamed: many};
     for (const k of fields) {
       const v = hv(e, k);
       const status = v === '' ? 'missing' : /<[^<>]+>/.test(v) ? STILL : def.enums[k] && !def.enums[k].includes(v) ? `wrong: it must be one of ${def.enums[k].join(' | ')}` : 'ok';
@@ -449,7 +450,7 @@ function itemGap(msg, first) {
   if (L) return {name: L, section: L};
   if (c) return {name: `Capability: ${c[1]}`, section: `Capability: ${c[1]}`, label: 'Capability'};
   if (/^(has no title|Title\b)/.test(msg)) return {name: 'title', field: true, key: 'title'};
-  if (/^depends on itself/.test(msg)) return {name: 'Depends on', section: 'Depends on'};
+  if (/^depends on/.test(msg)) return {name: 'Depends on', section: 'Depends on'};
   return {name: '(the draft)', unnamed: true};
 }
 function analyseItem(ctx, {t, kind, id, text, dir}) {
@@ -479,6 +480,11 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     const head = m.replace(/^item "[^"]*"(?:: |, )?/, ''), what = head.replace(/^capability "[^"]*": /, '');
     problems.push({...itemGap(head, it.parsed.capabilities[0]?.name), what: /no such capability/.test(what) ? `${what}; the capabilities are ${capabilities.join(', ') || 'none'}` : what});
   }
+  // A dependency may name an item drafted in this folder, as the route check reads it.
+  try {
+    const view = projectItems(repo, ref, {overlay: {...draftedItems(dir, 'intent'), [id]: it}, except: t.name});
+    for (const m of checkItems(view.wanted, view.delivered)) if (m.startsWith(`item "${id}" depends on "`)) problems.push({...itemGap(m.replace(/^item "[^"]*" /, ''), null), what: m.replace(/^item "[^"]*" /, '')});
+  } catch { /* the route check says why */ }
   return {rows: merge(rows, problems), notes: itemNotes(it.parsed, id)};
 }
 // The row a problem of checkPlan belongs to: the section its message starts with, or a task.
@@ -526,7 +532,12 @@ function submitAll(ctx, o) {
   if (!started || started.target !== t.label) throw bad('not-started', `no action was started for ${t.label}; run govkit start <action> ${t.name}.`);
   const files = draftFiles(started, dir, stage);
   if (!files.length) throw bad('no-draft', `${started.action} has no draft for ${t.label}; make one: govkit record new ${t.name} <kind>.`);
-  const got = files.map(f => { const k = kindOfFile(f); return recordSubmit(ctx, {name: o.name, kind: k.kind, id: k.id}); }), n = got.filter(r => !r.complete).length;
+  // A draft still as `record new` made it is one line, not each section's instruction.
+  const got = files.map(f => {
+    const k = kindOfFile(f), made = started.drafts?.[f], p = join(dir, f);
+    if (made && existsSync(p) && sha1(readFileSync(p, 'utf8')) === made.sha1) return {output: `${f}: not yet answered\n`, complete: false};
+    return recordSubmit(ctx, {name: o.name, kind: k.kind, id: k.id});
+  }), n = got.filter(r => !r.complete).length;
   return {output: got.map(r => r.output).join('\n') + `\n${n ? `${n} of ${got.length} records incomplete` : `all ${got.length} records complete`}\n`, complete: n === 0};
 }
 // The draft files the started action made and still has: the ledger drafts, the items and purposes, the plan at the intent stage.
@@ -562,9 +573,9 @@ export function recordSubmit(ctx, o) {
 export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   // The command writes the reviewer line of a review made in this context; only a worker's `independent · <model>` is left as it was returned.
   if (['plan-review', 'delivery-review'].includes(kind) && !/^reviewer: independent\b/m.test(text)) text = setHeader(text, 'reviewer', reviewerLine(ctx));
-  const label = kind === 'plan-review' && isShort(text) ? 'recheck' : kind, notes = [];
+  const short = ['plan-review', 'delivery-review'].includes(kind) && isShort(text), label = short && kind === 'plan-review' ? 'recheck' : kind, notes = [];
   if (kind === 'plan') { const r = renumberSteps(text); text = r.text; notes.push(...r.notes.map(n => `renumbered, ${n}`)); }
-  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage, dir}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
+  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage, dir, short}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;

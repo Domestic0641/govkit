@@ -39,6 +39,12 @@ export function roundsSince(text) {
   });
   return {count: entries.length, entries};
 }
+// The settled findings (not open, not a note) of the last review entry and of every entry after it that carry no `· why:` (as `finding settle` writes it).
+export function unexplained(text) {
+  let ledger; try { ledger = parseLedger(text); } catch { return []; }
+  const kind = e => e.header.find(h => h.key === 'kind')?.value.trim(), at = Math.max(0, ledger.entries.findLastIndex(e => ['plan-review', 'delivery-review'].includes(kind(e))));
+  return findingsOf(text).filter(f => f.entry >= (ledger.entries[at]?.number ?? 1) && f.status !== 'open' && f.status !== 'note' && !/ · why: \S/.test(f.text));
+}
 export const idOf = f => `${f.entry}.${f.n}`;
 const clip = (s, n = 90) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 export const readLedger = (repo, plan) => { try { return readFileSync(join(repo, planLedger(plan)), 'utf8'); } catch { return ''; } };
@@ -64,27 +70,35 @@ export function list(ctx, {name}) {
   const found = [...findingsOf(readLedger(repo, t.name)), ...draftFindings(dir)].filter(f => f.status === 'open' || f.status === 'note');
   return {output: (found.length ? found.map(f => `${idOf(f)} ${f.line}`) : ['none']).join('\n') + '\n', found};
 }
-// ---- govkit finding settle <plan> <entry>.<n> <corrected|accepted|dropped> --touches <meaning|tasks|delivery> --why "<one line>"
-// Rewrites that one line in the plan's ledger in the worktree; the next route commits it.
-export function settle(ctx, {name, ref, status, touches, why}) {
-  const {repo, t} = context(ctx, name), m = /^(\d+)\.(\d+)$/.exec(String(ref ?? ''));
+// ---- govkit finding settle <plan> <entry>.<n> [<entry>.<n> …] <corrected|accepted|dropped> --touches <meaning|tasks|delivery> --why "<one line>"
+// Rewrites each named line in the plan's ledger in the worktree; the next route commits it. `why`: one reason for all, or one for each id, in order.
+// Nothing is written unless every id can be settled.
+export function settle(ctx, {name, refs, ref, status, touches, why}) {
+  const {repo, t} = context(ctx, name), ids = [].concat(refs ?? ref ?? []), whys = [].concat(why ?? []);
   if (!SETTLES.includes(status)) throw refuse('bad-status', 'retry-safe', `a finding is settled as ${SETTLES.join(', ')}, not "${status ?? ''}".`, NOTHING_WRITTEN);
   if (!TOUCHES.includes(touches)) throw refuse('bad-touches', 'retry-safe', `--touches is one of ${TOUCHES.join(', ')}${touches ? `, not "${touches}"` : ''}.`, NOTHING_WRITTEN);
-  const reason = collapse(why);
-  if (reason === '' || /[\r\n]/.test(String(why)) || /[<>]/.test(reason)) throw refuse('bad-reason', 'retry-safe', '--why is one line, with no "<" or ">": say why the finding is settled so.', NOTHING_WRITTEN);
-  const text = readLedger(repo, t.name), found = findingsOf(text), f = m && found.find(x => x.entry === Number(m[1]) && x.n === Number(m[2]));
-  if (!f) throw refuse('no-such-finding', 'retry-safe', `the plan ledger has no finding ${ref ?? ''}; the findings are ${found.map(idOf).join(', ') || 'none'} (govkit finding list ${t.name}).`, NOTHING_WRITTEN);
-  if (f.status !== 'open') throw refuse('already-settled', 'retry-safe', `finding ${ref} is already ${f.status}${f.status === 'note' ? ' (a note needs no settling)' : ''}.`, NOTHING_WRITTEN);
-  const had = /touches: *([a-z ]+?)(?= · |$)/.exec(f.text)?.[1], claim = had ? f.text.replace(/touches: *[a-z ]+?(?= · |$)/, `touches: ${touches}${had === touches ? '' : ` (the reviewer said ${had})`}`) : `${f.text} · touches: ${touches}`;
-  const now = `- [${status}] ${claim} · why: ${reason}`;
-  // The ledger text with that one line replaced: entry pieces in order, the line found by counting the finding lines of its body.
-  const ledger = parseLedger(text), e = ledger.entries.find(x => x.number === f.entry), lines = e.raw.split('\n');
-  let n = 0, at = lines.indexOf('') + 1;
-  for (; at < lines.length; at++) if (LINE.test(lines[at]) && ++n === f.n) break;
-  lines[at] = now;
-  const out = (ledger.title === '' ? [] : [ledger.title]).concat(ledger.entries.map(x => x === e ? lines.join('\n') : x.raw)).join(SEP);
-  const bad = appendOnly(text, out);
+  if (whys.length !== 1 && whys.length !== ids.length) throw refuse('bad-reason', 'retry-safe', `give one --why for all ${ids.length} findings, or one for each, in order; ${whys.length} were given.`, NOTHING_WRITTEN);
+  const reasons = ids.map((_, i) => collapse(whys[whys.length === 1 ? 0 : i]));
+  for (const [i, reason] of reasons.entries())
+    if (reason === '' || /[\r\n]/.test(String(whys[whys.length === 1 ? 0 : i])) || /[<>]/.test(reason)) throw refuse('bad-reason', 'retry-safe', '--why is one line, with no "<" or ">": say why the finding is settled so.', NOTHING_WRITTEN);
+  const first = readLedger(repo, t.name);
+  let text = first;
+  const done = ids.map((ref, i) => {
+    const m = /^(\d+)\.(\d+)$/.exec(String(ref ?? '')), found = findingsOf(text), f = m && found.find(x => x.entry === Number(m[1]) && x.n === Number(m[2]));
+    if (!f) throw refuse('no-such-finding', 'retry-safe', `the plan ledger has no finding ${ref ?? ''}; the findings are ${found.map(idOf).join(', ') || 'none'} (govkit finding list ${t.name}).`, NOTHING_WRITTEN);
+    if (f.status !== 'open') throw refuse('already-settled', 'retry-safe', `finding ${ref} is already ${f.status}${f.status === 'note' ? ' (a note needs no settling)' : ''}.`, NOTHING_WRITTEN);
+    const had = /touches: *([a-z ]+?)(?= · |$)/.exec(f.text)?.[1], claim = had ? f.text.replace(/touches: *[a-z ]+?(?= · |$)/, `touches: ${touches}${had === touches ? '' : ` (the reviewer said ${had})`}`) : `${f.text} · touches: ${touches}`;
+    const now = `- [${status}] ${claim} · why: ${reasons[i]}`;
+    // The ledger text with that one line replaced: entry pieces in order, the line found by counting the finding lines of its body.
+    const ledger = parseLedger(text), e = ledger.entries.find(x => x.number === f.entry), lines = e.raw.split('\n');
+    let n = 0, at = lines.indexOf('') + 1;
+    for (; at < lines.length; at++) if (LINE.test(lines[at]) && ++n === f.n) break;
+    lines[at] = now;
+    text = (ledger.title === '' ? [] : [ledger.title]).concat(ledger.entries.map(x => x === e ? lines.join('\n') : x.raw)).join(SEP);
+    return `${ref}: ${now}`;
+  });
+  const bad = appendOnly(first, text);
   if (bad.length) throw refuse('ledger-changed', 'stop', bad[0], NOTHING_WRITTEN);
-  writeFileSync(join(repo, planLedger(t.name)), out);
-  return {output: `${ref}: ${now}\nIt is committed with the next route.\n`};
+  writeFileSync(join(repo, planLedger(t.name)), text);
+  return {output: `${done.join('\n')}\nIt is committed with the next route.\n`};
 }

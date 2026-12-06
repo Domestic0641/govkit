@@ -307,7 +307,7 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   start(ctx(wt), {action: 'plan-review', name: 'p1'});
   fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'), {open: true});
   route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'});
-  const o = start(ctx(wt), {action: 'planning', name: 'p1'}).output;
+  const o = start(ctx(wt), {action: 'planning', name: 'p1', full: true}).output;
   assert.match(o, /- Stage: open \(change\/p1\)/);
   assert.match(o, /## The plan as it stands\n\nPath: [^\n]*plans\/p1\/plan\.md\n\n## Items of this plan/);   // planning reads the plan from its file
   assert.ok(!o.includes('- **Decisions:**') && !o.includes('### 1. Add search'));
@@ -325,7 +325,7 @@ test('re-entry: planning again after a review\'s findings shows the plan, its it
   assert.equal(count(read(join(wt, 'plans/p1/ledger.md')), /^kind: approval$/gm), 2);
 }));
 
-test('plan written after findings on the tasks needs no owner, no check and no approval entry while the Meaning is as approved; a Meaning edit still needs the owner', () => inRepo(repo => {
+test('corrected after findings on the tasks needs no owner, no check and no approval entry while the Meaning is as approved; a Meaning edit goes by plan written and the owner', () => inRepo(repo => {
   const wt = planned(repo), p = join(wt, 'plans/p1/plan.md'), ledger = () => read(join(wt, 'plans/p1/ledger.md')), args = {action: 'planning', name: 'p1', route: 'plan written'};
   const findings = () => {
     start(ctx(wt), {action: 'plan-review', name: 'p1'});
@@ -333,32 +333,34 @@ test('plan written after findings on the tasks needs no owner, no check and no a
     route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'findings'});
   };
   findings();
-  assert.match(start(ctx(wt), {action: 'planning', name: 'p1'}).output, /\nThe Meaning is unchanged since its approval \([0-9a-f]+\)\. To send corrected tasks back, no owner is needed: govkit route planning p1 "plan written"\nIf you change the Meaning, check the drafts before you ask the owner: govkit route planning p1 "plan written" --check\n$/);
-  writeFileSync(p, read(p).replace('the find command is described', 'the find command is described, with a flag'));
-  settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'the tasks were corrected'});
-  const r = route(ctx(wt), args);
-  assert.match(r.output, /\nthe Meaning is unchanged since its approval \([0-9a-f]+\): no approval is needed to send the corrected tasks back\nnext: plan-review for plan p1\n/);
-  assert.equal(count(ledger(), /^kind: approval$/gm), 1, 'nothing was recorded as approved');
-  assert.match(git(wt, 'log', '--format=%B', '-1'), /Govkit-Route: plan written\n/);
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/plan.md'), /with a flag/);
-  // the Meaning edit of a second round needs the owner as before; a stale approval draft is not taken as one
-  findings();
-  start(ctx(wt), {action: 'planning', name: 'p1'});
+  assert.match(start(ctx(wt), {action: 'planning', name: 'p1'}).output, /\nThe Meaning is unchanged since its approval \([0-9a-f]+\)\. A correction of the tasks needs no owner and no new review: govkit route planning p1 "corrected"; it goes to execute, or to the delivery review when every task is delivered\.\nIf you change the Meaning, check the drafts before you ask the owner: govkit route planning p1 "plan written" --check\n$/);
+  // with the Meaning as approved, `plan written` after a plan review is refused and names `corrected`; a stale approval draft changes nothing
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
-  refused('needs-owner-route', () => route(ctx(wt), args), 'retry-safe');
+  refused('use-corrected', () => route(ctx(wt), args), 'retry-safe');
+  // the Meaning edit goes by plan written and the owner's words
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(p, read(p).replace('plain grep', 'a slower grep'));
-  settle(ctx(wt), {name: 'p1', ref: '3.1', status: 'corrected', touches: 'meaning', why: 'the Meaning is revised'});
+  settle(ctx(wt), {name: 'p1', ref: '2.1', status: 'corrected', touches: 'meaning', why: 'the Meaning is revised'});
   fill(join(draftsIn(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   assert.doesNotMatch(route(ctx(wt), {...args, check: true}).output, /unchanged since its approval/);
   refused('needs-owner', () => route(ctx(wt), args), 'owner-action');
   takePlan(wt, 'the revision, yes');
   assert.equal(count(ledger(), /^kind: approval$/gm), 2);
+  // a second round on the tasks: the revised Meaning is the approved one, and `corrected` sends the tasks back
+  findings();
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  writeFileSync(p, read(p).replace('the find command is described', 'the find command is described, with a flag'));
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the tasks were corrected'});
+  const r = route(ctx(wt), {...args, route: 'corrected'});
+  assert.match(r.output, /\nthe Meaning is unchanged since its approval \([0-9a-f]+\): no approval, no review of the plan; task 1 still needs work, so the target is execute\nnext: execute for plan p1\n/);
+  assert.equal(count(ledger(), /^kind: approval$/gm), 2, 'nothing was recorded as approved');
+  assert.match(git(wt, 'log', '--format=%B', '-1'), /Govkit-Route: corrected\n/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/plan.md'), /with a flag/);
 }));
 
 test('the other actions: their inputs name the plan\'s items and the requirements now; plan-moved as today', () => inRepo(repo => {
   const wt = planned(repo);
-  const o = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;
+  const o = start(ctx(wt), {action: 'plan-review', name: 'p1', full: true}).output;
   assert.match(o, /## Items of this plan\n\n### alpha\n\n`+markdown\n# It works\n/);
   assert.match(o, /## Requirements now\n\n### notes\n\n`+markdown\n# notes\n/);
   assert.match(o, /## Research the plan relies on\n\nnone\n/);
@@ -367,7 +369,10 @@ test('the other actions: their inputs name the plan\'s items and the requirement
   refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
   refused('plan-moved', () => start(ctx(wt), {action: 'delivery-review', name: 'p1'}), 'stop');
   passReview(wt);
-  const e = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
+  // plan-review gave this session the items and the requirements: execute prints its own card, the Tasks part, and names them
+  const e0 = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
+  assert.ok(/^# Procedure$/m.test(e0) && e0.includes('### 1. Add search') && e0.includes('- Items of this plan: unchanged since you were given it') && e0.includes('- Requirements now: unchanged since you were given it') && !e0.includes('### alpha'));
+  const e = start(ctx(wt), {action: 'execute', name: 'p1', full: true}).output;
   assert.match(e, /## Items of this plan\n\n### alpha\n/);
   assert.match(e, /The Tasks part as it stands[^\n]*\n\n`+markdown\n## Tasks\n\n### Tests\n/);
   assert.ok(e.includes('### 1. Add search') && !e.includes('- **Decisions:**'));

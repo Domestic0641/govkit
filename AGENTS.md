@@ -58,6 +58,8 @@ them.
 - Commit work as you go, on `main`, with plain commit messages. When the
   owner chose direct work for something a capability covers, quote their
   words in the commit message.
+- Work that changes no requirement is done directly. Its tasks go to a
+  cheap worker by preference, and the planner checks the result.
 - **The plan is `govkit/PLAN.md`** for the remaining steps of building the
   kit. Read it at the start of a session of direct work.
 

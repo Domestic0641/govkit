@@ -122,6 +122,10 @@ planner
   - Decided by:
     - `approve-meaning` → approve
     - `write-tasks`
+- **corrected** → execute
+  - Kind: next
+  - Decided by:
+    - `settle-findings`
 - **delivery corrected** → execute
   - Kind: next
   - Decided by:
@@ -154,10 +158,9 @@ owner may withdraw a plan at any stop; the items stay wanted. Before the
 owner's first yes nothing is committed on the change's branch, and a no
 removes everything: the route removes the branch, worktree, drafts and
 workspaces, and records their words on the records branch. A branch that
-holds commits is kept, and the route says how to remove it on their release. Corrected tasks go back to the review by `plan written` with no
-owner words and no new approval entry, when the command says the Meaning is
-unchanged since its approval: the first line of its `--check` says so, and
-then no ask is made. A report that stopped at its budget or was blocked does not
+holds commits is kept, and the route says how to remove it on their release. A correction that leaves the Meaning as approved goes by
+`corrected`: no owner, no new review. The command names the target. `plan
+written` is for a changed Meaning and the first tasks. A report that stopped at its budget or was blocked does not
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.

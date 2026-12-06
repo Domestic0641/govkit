@@ -84,8 +84,8 @@ test('start twice in one session with nothing committed between: the second prin
   assert.ok(card(plan(repo).output));
   const again = plan(repo).output;
   assert.ok(!card(again) && !/^# Records$/m.test(again) && !/^# Routes$/m.test(again));
-  assert.ok(again.startsWith('This output is') && again.includes('# Start again: planning for plan p1') && again.includes('--full') && again.includes('Findings open or noted: none') && again.includes('# Drafts\n\nrecord: intent-approval for p1') && again.includes('--check\n'));
-  assert.ok(!again.includes('## Capabilities\n'), 'the inputs are not printed again');
+  assert.ok(again.startsWith('This output is') && again.includes(notice) && again.includes('--full') && again.includes('# Drafts\n\nrecord: intent-approval for p1') && again.includes('--check\n'));
+  assert.ok(again.includes('- Capabilities: unchanged since you were given it') && !again.includes('## Capabilities\n'), 'the inputs are named, not printed again');
   assert.match(again, /^This output is (\d+) lines\. Read it whole\.\n/);
   assert.equal(Number(/^This output is (\d+) lines/.exec(again)[1]), again.split('\n').length - 1);
   const fullOut = plan(repo, {full: true}).output;
@@ -235,7 +235,7 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
   draftItem(repo, 'alpha', itemBody({cap: 'nowhere'}));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\nitem\.alpha\.md: incomplete: 1 section\n\s+Capability: nowhere: wrong: no such capability; the capabilities are [^\n]*\n[\s\S]*answer: edit the draft, then govkit record submit p1 item --id alpha/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody({deps: ['ghost']}));
-  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^items-invalid \(retry-safe\): item "alpha" depends on "ghost", which is neither wanted nor delivered/.test(e.message));
+  assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-incomplete \(retry-safe\): a record is incomplete\.\nitem\.alpha\.md: incomplete: 1 section\n\s+Depends on: wrong: depends on "ghost", which is neither wanted nor delivered/.test(e.message));
   writeItem(join(dir, 'item.alpha.md'), itemBody());
   edit(join(dir, 'item.alpha.md'), /^- status: wanted$/m, '- status: dropped');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^draft-invalid \(retry-safe\): item\.alpha\.md: its status is "dropped"/.test(e.message));
@@ -567,7 +567,22 @@ test('delivery corrected goes to execute only with the reviewed plan', () => inR
   const out = route(ctx(wt), args).output;
   assert.match(out, /\nnext: execute for plan p1\nRun: govkit start execute p1\n/);
   assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: delivery corrected\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
-  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /# Action: execute|You hold the execute card/);
+  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /# Action: execute|You hold the execute card|## Already delivered/);
+}));
+
+test('start execute after a correction: a task whose text and code are as its evidence found them is already delivered; the route delivered needs no new evidence', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(ctx(wt), {action: 'planning', name: 'p1'});
+  settle(ctx(wt), {name: 'p1', ref: '4.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
+  route(ctx(wt), back);
+  const out = start(ctx(wt), {action: 'execute', name: 'p1'}).output;
+  assert.match(out, /## Already delivered\n\n- task 1: evidence entry 3; neither its text in the plan nor the code changed since\n/);
+  assert.match(out, /- nothing: every task is already delivered\n- Take the route, which needs no new evidence entry: govkit route execute p1 delivered\n/);
+  assert.doesNotMatch(out, /govkit hand p1 --unit tasks/);
+  assert.match(route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}).output, /next: delivery-review/);
+  assert.equal(parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.filter(e => /^evidence$/m.test(e.header.find(h => h.key === 'kind')?.value ?? '')).length, 1, 'no new evidence entry');
 }));
 
 test('a re-review may be made in context after an independent review', () => inRepo(repo => {
@@ -610,7 +625,7 @@ test('review level: a check is taken in context, a review or a challenge needs a
 
 test('a plan review at the level check is done by the planner, so its start is not short', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo), out = start(ctx(wt), {action: 'plan-review', name: 'p1'}).output;
+  const wt = openAndPlan(repo), out = start(ctx(wt, {GOVKIT_SESSION: 's7'}), {action: 'plan-review', name: 'p1'}).output;
   assert.ok(!out.includes('## What will be handed') && out.includes('## The plan as it stands'));
 }));
 
@@ -712,9 +727,63 @@ const findingsOnPlan = wt => {
   start(ctx(wt), {action: 'planning', name: 'p1'});
 };
 
+test('corrected: tasks corrected with the Meaning as approved go to execute, with no owner, approval or review; plan written then names corrected', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md'), ledger = join(wt, 'plans/p1/ledger.md'), args = {action: 'planning', name: 'p1', route: 'corrected'};
+  findingsOnPlan(wt);
+  // a plan review was routed and the Meaning is as approved: `plan written` is for a changed Meaning, so it names `corrected`
+  assert.match(start(c, {action: 'planning', name: 'p1', fresh: true}).output, /govkit route planning p1 "corrected"/);
+  assert.throws(() => route(c, {...args, route: 'plan written'}), e => e.message.startsWith('use-corrected (retry-safe): ') && e.message.includes('take the route corrected'));
+  refused('open-findings', () => route(c, args), 'retry-safe');
+  settle(c, {name: 'p1', ref: '2.1', status: 'corrected', touches: 'tasks', why: 'the task is clearer'});
+  // a settled finding with no reason is refused
+  const settled = read(ledger);
+  writeFileSync(ledger, settled.replace(' · why: the task is clearer', ''));
+  refused('no-reason', () => route(c, args), 'retry-safe');
+  writeFileSync(ledger, settled);
+  // a changed Meaning is refused and names `plan written`
+  const text = read(p);
+  writeFileSync(p, text.replace('A sample.', 'Another sample.'));
+  assert.throws(() => route(c, args), e => e.message.startsWith('meaning-changed (retry-safe): ') && e.message.includes('plan written'));
+  writeFileSync(p, text);
+  // --unchanged belongs to `plan written`
+  refused('unchanged-refused', () => route(c, {...args, unchanged: 'wording'}), 'retry-safe');
+  writeFileSync(p, text.replace('the search file is made', 'the search file is made, with a line'));
+  // the check names the target; the route commits the plan and the ledger and goes to execute, with no approval entry and no owner
+  const kinds = () => [...read(ledger).matchAll(/^kind: (\S+)$/gm)].map(m => m[1]);
+  const before = kinds();
+  assert.match(route(c, {...args, check: true}).output, /task 1 still needs work, so the target is execute/);
+  const out = route(c, args).output;
+  assert.match(out, /^commit: \w+ on change\/p1: plans\/p1\/ledger\.md, plans\/p1\/plan\.md\n/);
+  assert.match(out, /\nnext: execute for plan p1\n/);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-Route: corrected\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
+  assert.deepEqual(kinds(), before, 'no approval entry and no review entry');
+  // execute starts on the corrected plan, with no new plan review
+  assert.match(start(c, {action: 'execute', name: 'p1'}).output, /execute/);
+}));
+
+test('corrected: a correction that leaves every task delivered goes to the delivery review', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), p = join(wt, 'plans/p1/plan.md');
+  passPlanReview(wt); execute(wt); findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  settle(c, {name: 'p1', ref: '4.1', status: 'corrected', touches: 'tasks', why: 'the Documentation line is clearer'});
+  writeFileSync(p, read(p).replace('none, because no user-facing text changes.', 'none, because nothing user-facing changes.'));
+  const out = route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output;
+  assert.match(out, /every task is already delivered, so the target is delivery-review/);
+  assert.match(out, /\nnext: delivery-review for plan p1\n/);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /Govkit-To: delivery-review\n/);
+  // a task changed in its text is no longer delivered: the target is execute
+  findingsOnDelivery(wt);
+  start(c, {action: 'planning', name: 'p1'});
+  settle(c, {name: 'p1', ref: '5.1', status: 'corrected', touches: 'tasks', why: 'the proof is stricter'});
+  writeFileSync(p, read(p).replace('shows the file', 'shows the file and it is not empty'));
+  assert.match(route(c, {action: 'planning', name: 'p1', route: 'corrected'}).output, /task 1 still needs work, so the target is execute/);
+}));
+
 test('finding list and settle: an open line stops every route past it until it is settled; the line is rewritten in the worktree', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), args = {action: 'planning', name: 'p1', route: 'corrected'};
   findingsOnPlan(wt);
   assert.equal(listFindings(c, {name: 'p1'}).output, '2.1 - [open] a finding\n');
   refused('open-findings', () => route(c, args), 'retry-safe');
@@ -730,6 +799,25 @@ test('finding list and settle: an open line stops every route past it until it i
   // the next route commits the rewritten line
   assert.match(route(c, args).output, /^commit: /);
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /- \[corrected\] a finding · touches: tasks · why: the task/);
+}));
+
+test('finding settle takes several ids in one call: one --why for all, or one each; nothing is written unless every id can be settled', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
+  findingsOnPlan(wt);
+  writeFileSync(ledger, read(ledger).replace('- [open] a finding', '- [open] a finding\n- [open] second\n- [open] third'));
+  const was = read(ledger);
+  refused('no-such-finding', () => settle(c, {name: 'p1', refs: ['2.1', '2.9'], status: 'corrected', touches: 'tasks', why: 'fixed'}), 'retry-safe');
+  refused('bad-reason', () => settle(c, {name: 'p1', refs: ['2.1', '2.2', '2.3'], status: 'corrected', touches: 'tasks', why: ['one', 'two']}), 'retry-safe');
+  assert.equal(read(ledger), was, 'nothing was written');
+  const out = settle(c, {name: 'p1', refs: ['2.1', '2.2'], status: 'corrected', touches: 'tasks', why: 'both fixed'}).output;
+  assert.match(out, /^2\.1: - \[corrected\] a finding · touches: tasks · why: both fixed\n2\.2: - \[corrected\] second · touches: tasks · why: both fixed\n/);
+  const run = (...a) => spawnSync('node', [KIT, ...a], {cwd: wt, env: NOLAUNCH, encoding: 'utf8'});
+  assert.equal(listFindings(c, {name: 'p1'}).output, '2.3 - [open] third\n');
+  assert.equal(run('finding', 'settle', 'p1', '2.3', '2.3', 'accepted', '--touches', 'tasks', '--why', 'a', '--why', 'b').status, 1, 'the same id twice is already settled');
+  const cli = run('finding', 'settle', 'p1', '2.3', 'accepted', '--touches', 'tasks', '--why', 'fine as it is');
+  assert.equal(cli.status, 0, cli.stderr);
+  assert.match(read(ledger), /- \[accepted\] third · touches: tasks · why: fine as it is/);
 }));
 
 test('a finding the reviewer tagged with other touches keeps both; the CLI settles and lists', () => inRepo(repo => {
@@ -809,6 +897,43 @@ test('intent approved sets taken the follow-ups an item lists, with the item\'s 
   assert.match(readRecord(repo, `follow-ups/${two}.md`), /^- status: open$/m);
 }));
 
+test('intent approved: the owner\'s yes covers an offered follow-up the item takes up; it is marked taken with their words', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo), offered = addFollowUp(c, {for: 'notes', summary: 'Offered thing', why: 'W', seen: 'S'}).id;
+  start(c, {action: 'planning', name: 'p1'});
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody().replace('## Follow-ups taken up\nnone', `## Follow-ups taken up\n- ${offered}`));
+  fill(join(intentDir(repo), 'governance-ledger.approval.md'));
+  const out = checked(c, {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes, as shown'}).output;
+  assert.match(out, new RegExp(`follow-up: ${offered} · taken · for notes\n`));
+  assert.match(readRecord(repo, `follow-ups/${offered}.md`), /^- status: taken\n- note: taken: alpha \(the owner said: yes, as shown\)$/m);
+}));
+
+test('start by a session that started an action of this plan before prints the short form; --full and a session that started nothing print everything', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo), c = ctx(wt), card = o => /^# Procedure$/m.test(o);
+  const first = start(ctx(wt, {GOVKIT_SESSION: 's9'}), {action: 'plan-review', name: 'p1'}).output;
+  assert.ok(card(first) && first.includes('## The plan as it stands'), 'a session that started nothing of the plan gets everything');
+  // this session started planning for p1 (openAndPlan): plan-review prints its own card the first time, and not the inputs it was given and that have not changed
+  const second = start(c, {action: 'plan-review', name: 'p1'}).output;
+  assert.ok(card(second) && !second.includes('# Start again') && second.includes('Next for the target: plan-review') && second.includes('# Drafts\n'));
+  const again = start(c, {action: 'plan-review', name: 'p1'}).output;
+  assert.ok(!card(again) && again.includes('You hold the plan-review card') && again.includes('- The plan as it stands') && !again.includes('## The plan as it stands') && again.split('\n').length < second.split('\n').length);
+  const all = start(c, {action: 'plan-review', name: 'p1', full: true}).output;
+  assert.ok(card(all) && all.includes('## The plan as it stands'));
+}));
+
+test('a route out of planning that starts planning itself at the open stage makes no intent-approval draft', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo);
+  passPlanReview(wt);
+  // the drafts folder belongs to plan-review's route; a later planning start of the planner's own makes the approval draft only when asked for
+  const r = start(ctx(wt), {action: 'planning', name: 'p1', auto: true, fresh: true});
+  assert.ok(!r.drafts.some(f => f.endsWith('governance-ledger.approval.md')) && !readdirSync(draftsIn(wt)).includes('governance-ledger.approval.md'));
+  assert.ok(!r.records.includes('intent-approval'), 'and none is listed');
+  assert.ok(start(ctx(wt), {action: 'planning', name: 'p1', fresh: true}).drafts.some(f => f.endsWith('governance-ledger.approval.md')), 'a start of the planner\'s own still makes it');
+}));
+
 // ---- rounds since the owner
 const entryText = (n, kind, route, authority = 'none needed') => `entry: ${n}\nkind: ${kind}\nrecord: plan-ledger\nplan: p1\naction: x\nroute: ${route}\ndate: 2026-12-05\nsession: s\nauthority: ${authority}\nbase: abc\nsummary: s\n\n## Findings\nnone\n`;
 const ledgerOf = (...es) => ['# Plan ledger: p1', ...es.map((e, i) => entryText(i + 1, ...e).replace(/\n$/, ''))].join('\n\n---\n\n') + '\n';
@@ -837,7 +962,7 @@ test('rounds since the owner: counted from the ledger text alone', () => {
 
 test('rounds since the owner: a third round\'s correction needs the owner, whose answer is recorded', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
-  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'plan written'}, back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
+  const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md'), written = {action: 'planning', name: 'p1', route: 'corrected'}, back = {action: 'planning', name: 'p1', route: 'delivery corrected'};
   // two plan-review rounds, each corrected freely
   for (const ref of ['2.1', '3.1']) { findingsOnPlan(wt); settle(c, {name: 'p1', ref, status: 'corrected', touches: 'tasks', why: 'fixed'}); route(c, written); }
   assert.match(start(c, {action: 'planning', name: 'p1', fresh: true}).output, /Rounds since the owner's last answer: 2 \(entries 2, 3\)\.\n/);
@@ -847,11 +972,12 @@ test('rounds since the owner: a third round\'s correction needs the owner, whose
   start(c, {action: 'planning', name: 'p1'});
   settle(c, {name: 'p1', ref: '6.1', status: 'corrected', touches: 'delivery', why: 'the delivery was corrected'});
   const head = git(wt, 'rev-parse', 'HEAD'), text = read(ledger);
-  for (const o of [written, back, {...written, check: true}, {...written, unchanged: 'wording only'}]) {
+  for (const o of [written, back, {...written, check: true}]) {
     assert.throws(() => route(c, o), e => e.message.startsWith('owner-action (owner-action): ') && e.message.includes('3 rounds of findings or blocks') && e.message.includes('--owner "<their words>"'));
     assert.equal(git(wt, 'rev-parse', 'HEAD'), head); assert.equal(read(ledger), text);
   }
   refused('unchanged-refused', () => route(c, {...written, unchanged: 'wording', owner: 'yes'}), 'retry-safe');
+  refused('use-corrected', () => route(c, {...written, route: 'plan written', owner: 'yes'}), 'retry-safe');
   const out = start(c, {action: 'planning', name: 'p1', fresh: true}).output;
   assert.match(out, /Rounds since the owner's last answer: 3 \(entries 2, 3, 6\)\. The corrections need the owner's answer first/);
   assert.match(out, /The owner's answer is needed first: 3 rounds of findings or blocks/);

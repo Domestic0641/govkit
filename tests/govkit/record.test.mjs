@@ -26,6 +26,44 @@ test('record new makes the draft with its instructions and names the submit comm
   refused('bad-kind', () => recordNew(ctx(repo), {name: 'p1', kind: 'nonsense'}), 'retry-safe');
 }));
 
+test('record new prints the path, the fields and the section names with instructions once for each kind, and not the draft\'s text', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const first = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}).output;
+  assert.match(first, /\ndraft: \S+item\.alpha\.md\n/);
+  assert.match(first, /\n## Why\n> What is wrong today/);
+  assert.doesNotMatch(first, /- WHEN <a situation>|<One plain sentence/, 'the template text is not printed');
+  const second = recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output;
+  assert.match(second, /\n## Why\n/);
+  assert.doesNotMatch(second, /What is wrong today/, 'the instructions were given once');
+  assert.match(recordNew(ctx(repo), {name: 'p1', kind: 'question'}).output, /a line `---`/, 'the question says how several are written');
+}));
+
+test('record submit with no kind: a draft nothing was answered in is one line; an answered one has its receipt', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
+  recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
+  writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes are tidy'}));
+  const r = recordSubmit(ctx(repo), {name: 'p1'});
+  assert.match(r.output, /^item\.alpha\.md: not yet answered\n/m);
+  assert.doesNotMatch(r.output, /Why: missing/, 'no section by section for the untouched draft');
+  assert.match(r.output, /received: item beta for p1\n/);
+  assert.equal(r.complete, false);
+}));
+
+test('record submit: an item that depends on an item drafted in the same folder is found, with or without backticks round the id', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const dir = intentDir(repo);
+  recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
+  writeItem(join(dir, 'item.alpha.md'), itemBody({}));
+  writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes are tidy', deps: ['alpha']}).replace('- `alpha`: it', '- alpha: it'));
+  assert.match(recordSubmit(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /complete\n$/);
+  writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes are tidy', deps: ['gamma']}));
+  assert.match(recordSubmit(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /Depends on: wrong: depends on "gamma", which is neither wanted nor delivered/);
+}));
+
 // Answers written into a draft: `sections` replace the body of a "## <heading>" section; `fields` replace a header line's value.
 const answer = (file, sections = {}, fields = {}) => {
   let t = read(file);
@@ -114,9 +152,9 @@ test('record submit with no kind submits every draft of the action, one receipt 
   assert.doesNotMatch(recordShow(c, {name: 'p1', kind: 'question'}).output, /instruction: /);
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
   const all = recordSubmit(c, {name: 'p1'});
-  assert.ok((all.output.match(/^received: /gm) ?? []).length >= 2);
-  assert.match(all.output, /received: question for p1/);
-  assert.match(all.output, /received: item alpha for p1/);
+  assert.ok((all.output.match(/: not yet answered$/gm) ?? []).length >= 2, 'a draft nothing was answered in is one line');
+  assert.match(all.output, /^research\.question\.md: not yet answered$/m);
+  assert.match(all.output, /^item\.alpha\.md: not yet answered$/m);
   assert.match(all.output, /\d of \d records incomplete/);
 }));
 
@@ -169,7 +207,7 @@ test('record new with no kind makes every record of the action; record show list
   assert.match(shown, /- question: incomplete: summary, concerns, Question/);
   const all = recordSubmit(c, {name: 'p1'});
   assert.equal(all.complete, false);
-  assert.match(all.output, /received: question for p1[^]*received: note for p1[^]*records incomplete\n$/);
+  assert.match(all.output, /question\.md: not yet answered[^]*note\.md: not yet answered[^]*records incomplete\n$/);
 }));
 
 test('the command writes authority; a section not used is answered "not applicable"', () => inRepo(repo => {

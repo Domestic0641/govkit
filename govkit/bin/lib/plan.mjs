@@ -101,10 +101,10 @@ function subItems(value) {
   return {head: collapse(head.join(' ')), items: items.map(collapse)};
 }
 
-// A dependency is the leading backticked token of each sub-line (or of the value when it has no sub-line); backticked words
-// in a reason are not dependencies.
+// A dependency is the id leading each sub-line (or the value when it has no sub-line), as `<id>: reason` or `\`<id>\`: reason`;
+// backticked words in a reason are not dependencies.
 function dependsTokens(value) {
-  const {head, items} = subItems(value), lead = t => /^`([^`]+)`/.exec(t)?.[1].trim();
+  const {head, items} = subItems(value), lead = t => /^`([^`]+)`/.exec(t)?.[1].trim() ?? /^([^\s:`]+):(?:\s|$)/.exec(t)?.[1];
   return (items.length ? items.map(lead) : [lead(head)]).filter(t => t && NAME.test(t));
 }
 
@@ -751,12 +751,15 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     if (!realized.has(s.requirement)) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
   }
   const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (\`new: ${p}\` if the task makes it)`;
+  const made = new Set();   // a path any step or line of a task marks `new:` is known for that whole task and for the tasks after it
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
-    for (const s of t.steps) if (s.file && !s.isNew && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
+    for (const s of t.steps) if (s.file && s.isNew) made.add(s.file);
+    for (const text of [t.proof, t.read]) for (const line of String(text ?? '').split('\n')) for (const p of pathsIn(line, false)) if (p.isNew) made.add(p.path);
+    for (const s of t.steps) if (s.file && !made.has(s.file) && !has(s.file)) out.push(missing(who, `step ${s.n}.${s.m}`, s.file));
     for (const [label, text] of [['Proof', t.proof], ['Read', t.read]]) {
       for (const line of String(text ?? '').split('\n'))
-        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !has(p.path)) out.push(missing(who, label, p.path));
+        for (const p of pathsIn(line, label !== 'Read')) if (!p.isNew && !made.has(p.path) && !has(p.path)) out.push(missing(who, label, p.path));
     }
     if (!String(t.read ?? '').trim()) out.push(`${who}: Read is empty; name the code, tests and texts read to write the task, each path in backticks, relative to the top folder`);
     else if (!String(t.read).split('\n').some(l => pathsIn(l, false).some(p => !p.isNew && has(p.path)))) out.push(`${who}: Read names no file that exists at HEAD; write each path in backticks, relative to the top folder, as \`dir/file.ext\` (or \`new: dir/file.ext\` for a file the task makes)`);

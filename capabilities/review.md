@@ -14,8 +14,8 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - THEN the delivery is reviewed, and the review is recorded in the ledger, before the owner is asked to accept
 
 #### Scenario: A correction after a review
-- WHEN a plan or a delivery is corrected after a review
-- THEN the planner checks the correction in its own context and records what was corrected and what it was checked against
+- WHEN a plan or a delivery is corrected after a review and the meaning is unchanged
+- THEN the planner writes what was corrected on the finding's own line, no separate review entry is written, and the correction is read by the next review of the delivery
 
 #### Scenario: A correction that replaces most of the plan
 - WHEN a correction replaces more than half of the approved meaning
@@ -25,7 +25,7 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - WHEN a correction changes again more than half of the delivered lines
 - THEN the delivery is reviewed as if for the first time
 
-(plan `direct-20261205`)
+(plan `direct-20261206`)
 
 ### Requirement: The plan is reviewed as hard as the change deserves (R2)
 A plan is reviewed at one of three levels, check, review or challenge, and each level asks more than the one before.
@@ -86,7 +86,7 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 
 #### Scenario: A correction is checked again
 - WHEN a corrected delivery is checked again
-- THEN only the proofs of the corrected tasks are run again
+- THEN only the proofs of the corrected tasks, and of tasks whose proof was reworded, are run again; the project's check is run again only when the code has changed
 
 #### Scenario: The project's check runs once
 - WHEN the project's check has passed on the code as it stands
@@ -96,6 +96,10 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN a delivery is to be reviewed
 - THEN the planning session reviews it in its own context; a fresh session on the same model reviews it instead when the planning session carried out the tasks itself, when the mechanical check raises a doubt, or when the change is too large to read without crowding the planning session's context
 
+#### Scenario: A reviewed delivery is corrected
+- WHEN a delivery that a fresh session has reviewed is corrected
+- THEN the planning session checks only what changed since that review, and no second fresh session is started
+
 #### Scenario: What the review judges
 - WHEN the delivery is reviewed
 - THEN the reviewer judges whether each task is delivered as planned, whether anything unplanned changed, whether the planned tests and documents were made, and whether each scenario is shown by evidence
@@ -104,7 +108,7 @@ Before anyone judges a delivery, a command runs its proofs and compares what cha
 - WHEN the owner says who is to review a delivery
 - THEN that is done, and the owner's words are recorded with the review
 
-(plan `direct-20261205`)
+(plan `direct-20261206`)
 
 ### Requirement: A fresh reviewer sees the work, not the author's account of it (R5)
 A fresh reviewer works in a separate context from whoever wrote the work.
@@ -145,7 +149,7 @@ The planning session settles what each review finding touches, and each correcti
 
 #### Scenario: A correction within the meaning
 - WHEN a finding needs a planning record corrected and the correction leaves the protected meaning unchanged, being an implementation or wording detail
-- THEN the planner corrects it, writes why the meaning is unchanged, and the plan goes back to review with no stop for the owner
+- THEN the planner corrects it, writes why the meaning is unchanged, and the work goes on from the step that raised the finding, with no second review of the plan and no stop for the owner
 
 #### Scenario: A correction that changed the meaning
 - WHEN a re-review finds that such a correction did change the protected meaning
@@ -159,7 +163,7 @@ The planning session settles what each review finding touches, and each correcti
 - WHEN a finding needs the approved meaning changed
 - THEN the planning session stops and asks the owner
 
-(plan `observed-proofs-and-cheap-corrections`)
+(plan `direct-20261206`)
 
 ### Requirement: After two rounds of findings the owner is asked (R8)
 A change is not sent back for another try a third time without the owner, and the kit refuses it whether or not the agent remembers the rule.

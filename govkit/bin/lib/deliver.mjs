@@ -2,9 +2,11 @@
 // It runs each task's Proof command in the change's worktree, compares the changed files with the files the tasks name, lists the evidence
 // that differs from the task or holds a finding, gives the size, runs the project's declared check, and ends with one `flags:` line.
 // The proofs and the project's check run once for the code as it stands: the check records an id of the code (`codeId`: the tree without
-// the plan's own folder), and a later check on the same code reuses what was recorded. `needsFresh` decides from the check, the evidence
+// the plan's own folder), and a later check on the same code reuses what was recorded: the project's check as a whole, and each task's proofs
+// while that task's Proof line is the same text (a changed Proof line runs its own proofs again, alone). `needsFresh` decides from the check, the evidence
 // and the size whether the delivery review is made by a fresh reviewer (rules/independent-review.md).
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
@@ -48,18 +50,55 @@ const list = a => a.length ? a.join(', ') : 'none';
 // branch's commit it stood on, and what the project's check did.
 const CHECKED = /^- Checked on: code ([0-9a-f]{40,64}) · default branch (\S+) · project check (.+)$/m;
 const PROJECT_LINE = /^- Project check: .*(?:\n {4}.*)*/m;
+// A task's Proof line is told from a changed one by a short hash of its text; the check lists them (`- Proof lines: task 1 <hash>; …`).
+const proofKey = proof => createHash('sha1').update(String(proof ?? '').trim()).digest('hex').slice(0, 12);
+const keysOf = mech => new Map([...(/^- Proof lines: (.*)$/m.exec(mech ?? '')?.[1] ?? '').matchAll(/task (\d+) ([0-9a-f]{12})/g)].map(m => [Number(m[1]), m[2]]));
+// A recorded "Proofs run" text, by task: {key, text, flags} (the flags the proofs give, as the check would raise them).
+function proofsByTask(text, keys) {
+  const by = new Map();
+  for (const chunk of String(text ?? '').split(/\n(?=- task \d+ · )/)) {
+    const m = /^- task (\d+) · (.*)/.exec(chunk);
+    if (!m) continue;
+    const n = Number(m[1]), flag = m[2].startsWith('observation:') ? `proof is an observation only, task ${n}` : / · timed out after /.test(chunk.split('\n')[0]) ? `proof timed out, task ${n}` : / · exit 0 · /.test(chunk.split('\n')[0]) ? null : `proof failed, task ${n}`;
+    const x = by.get(n) ?? {key: keys.get(n), text: '', flags: []};
+    x.text += `${x.text ? '\n' : ''}${chunk}`; if (flag) x.flags.push(flag); by.set(n, x);
+  }
+  return by;
+}
 const flagsOf = mech => /^flags: (.*)$/m.exec(mech)?.[1].split('; ').filter(f => f && f !== 'none') ?? [];
 const defaultTip = repo => git(repo, ['rev-parse', '--verify', '-q', `${defaultOrHead(repo)}^{commit}`], {soft: true})?.trim() || 'none';
 // The check a delivery review's ledger entry records, or null when it holds none.
 export function recordedCheck(e) {
   const mech = section(e, 'Mechanical check'), m = CHECKED.exec(mech);
   if (!m) return null;
-  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech)};
+  return {head: hv(e, 'base'), code: m[1], onto: m[2], state: m[3], tasks: null, mech, proofs: section(e, 'Proofs run'), project: PROJECT_LINE.exec(mech)?.[0] ?? '', flags: flagsOf(mech)};
 }
 // The project's check passed on this code, as a delivery review's entry records it (newest first), or null: {code, onto, at}.
 export function passOfEntries(es) {
   for (const e of [...es].reverse()) if (hv(e, 'kind') === 'delivery-review') { const r = recordedCheck(e); if (r) return r.state === 'passed' ? {code: r.code, onto: r.onto, at: 'the delivery review'} : null; }
   return null;
+}
+// The tasks already delivered, as Map(task number → evidence entry number): the task has an evidence entry in the committed ledger, and neither the task's text in
+// the plan nor the code (the tree without the plan's own folder) differs from what the commit that added that entry held.
+// `now`: {plan, tree} to read the plan text and the code from (a tree id, e.g. of the worktree) instead of HEAD, for a correction not yet committed.
+export function deliveredTasks(repo, name, now = {}) {
+  let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(name)) ?? '').entries.filter(e => hv(e, 'kind') === 'evidence'); } catch { return new Map(); }
+  const latest = new Map(es.map(e => [Number(hv(e, 'task')), e]).filter(([n]) => Number.isInteger(n))), out = new Map();
+  if (!latest.size) return out;
+  const text = x => [x.title, x.realizes, x.stepsText, x.proof, x.read, x.where].join('\n'), tasksAt = ref => parsePlan(readAt(repo, ref, planFile(name)) ?? '').tasks, cur0 = now.plan !== undefined ? parsePlan(now.plan).tasks : tasksAt('HEAD'), code = codeId(repo, name, now.tree ?? 'HEAD');
+  const commits = (git(repo, ['log', '--reverse', '--format=%H', 'HEAD', '--', planLedger(name)], {soft: true}) ?? '').split('\n').filter(Boolean);
+  for (const [n, e] of latest) {
+    const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
+    if (!at) continue;
+    const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n);
+    if (then && cur && text(then) === text(cur) && codeId(repo, name, at) === code) out.set(n, e.number);
+  }
+  return out;
+}
+// The tree of the worktree as a commit would hold it (`git add -A` into a throwaway index), to compare the code before it is committed.
+export function worktreeTree(repo) {
+  const dir = mkdtempSync(join(tmpdir(), 'govkit-index-')), env = {GIT_INDEX_FILE: join(dir, 'index')};
+  try { git(repo, ['add', '-A'], {env}); return git(repo, ['write-tree'], {env}).trim(); } finally { rmSync(dir, {recursive: true, force: true}); }
 }
 // How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder.
 export function changedLines(repo, name, base, head = 'HEAD') {
@@ -68,20 +107,24 @@ export function changedLines(repo, name, base, head = 'HEAD') {
 }
 
 // The check. `base`: the commit at which the plan review passed. `tasks`: task numbers, or null for all. `prior`: checks made earlier (the start's, the
-// ledger's); one made on this very code supplies the proofs and the project's check, which are then not run again. `explicit`: the caller named `tasks`.
+// ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
-export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], explicit = false, say = null}) {
+export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null}) {
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
   let c = null, bad = null;
   if (project) try { c = readConfig(repo, 'HEAD').check; } catch (e) { bad = firstLine(e); }
-  // A check on this very code that ran the project's check (when it is wanted) and every task asked for.
-  const old = prior.find(p => p && p.code === code && (!project || bad || p.state !== 'not run') && (!explicit || !tasks || !p.tasks || tasks.every(n => p.tasks.includes(n)))) ?? null;
-  const proofs = [], toRun = old ? 0 : chosen.reduce((n, t) => n + commandsOf(t.proof).length, 0);
-  if (say && (toRun || (!old && c))) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, !old && c && "the project's check"].filter(Boolean).join(' and ')}: up to ${toRun * limit + (!old && c ? c.timeout : 0)} s`);
-  if (old) flags.push(...old.flags.filter(f => /^proof /.test(f)));
-  else for (const t of chosen) {
-    const cmds = commandsOf(t.proof);
+  // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
+  const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run') ?? null : null;
+  const kept = cands.map(p => ({p, by: proofsByTask(p.proofs, keysOf(p.mech))}));
+  const reuseOf = t => commandsOf(t.proof).length ? kept.find(k => k.by.get(t.n)?.key === proofKey(t.proof)) : null;
+  const toRun = chosen.reduce((n, t) => n + (reuseOf(t) ? 0 : commandsOf(t.proof).length), 0);
+  if (say && (toRun || (!oldP && project && c))) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, !oldP && project && c && "the project's check"].filter(Boolean).join(' and ')}: up to ${toRun * limit + (!oldP && project && c ? c.timeout : 0)} s`);
+  const proofs = [], keys = [], reusedTasks = []; let from = null;
+  for (const t of chosen) {
+    const cmds = commandsOf(t.proof), k = reuseOf(t);
+    keys.push(`task ${t.n} ${proofKey(t.proof)}`);
+    if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); reusedTasks.push(t.n); from ??= k.p; continue; }
     if (!cmds.length) { proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`); flags.push(`proof is an observation only, task ${t.n}`); }
     for (const cmd of cmds) {
       const r = run('sh', ['-c', cmd], repo, limit);
@@ -89,6 +132,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
       if (r.timedOut || r.code !== 0) flags.push(`proof ${r.timedOut ? 'timed out' : 'failed'}, task ${t.n}`);
     }
   }
+  if (oldP) from ??= oldP;
   // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
   const changed = git(repo, ['diff', '--name-only', '--no-renames', base, head]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
   const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
@@ -106,7 +150,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   // The project's declared check.
   let proj = 'not run (--no-project-check)', state = 'not run';
   if (bad) { proj = `not run: ${bad}`; flags.push('project check not run: govkit.yaml is malformed'); }
-  else if (project && old) { proj = old.project.replace(/^- Project check: /, ''); state = old.state; flags.push(...old.flags.filter(f => /^project check/.test(f))); }
+  else if (oldP) { proj = oldP.project.replace(/^- Project check: /, ''); state = oldP.state; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
   else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
   else if (project) {
     const r = run(c.command[0], c.command.slice(1), repo, c.timeout), ok = !r.timedOut && r.code === 0;
@@ -114,25 +158,27 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
     if (!ok) flags.push(`project check ${r.timedOut ? 'timed out' : 'failed'}`);
   }
-  const proofsText = old ? old.proofs : proofs.length ? proofs.join('\n') : 'no task checked';
-  const reuse = old ? `Reused: the code is unchanged since the check at ${String(old.ranAt ?? old.head).slice(0, 9)}; its proofs${project ? " and the project's check" : ''} were not run again (--fresh runs them again).` : null;
+  const proofsText = proofs.length ? proofs.join('\n') : 'no task checked';
+  const did = [reusedTasks.length && `the proofs of ${reusedTasks.length === 1 ? 'task' : 'tasks'} ${reusedTasks.join(', ')}`, oldP && "the project's check"].filter(Boolean).join(' and ');
+  const reuse = from ? `Reused: the code is unchanged since the check at ${String(from.ranAt ?? from.head).slice(0, 9)}; not run again: ${did} (--fresh runs everything again).` : null;
   const mech = [...(reuse ? [`- ${reuse}`] : []),
     `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
     `- Changed, and no step or Read line names it: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
     `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
+    ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
     `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
   const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-  return {head, base, tasks, code, onto, state, reused: !!old, ranAt: old ? old.ranAt ?? old.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
+  return {head, base, tasks, code, onto, state, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
 }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
-export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, explicit = false, limit, project, say = null, again = false} = {}) {
+export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, say = null, again = false} = {}) {
   if (!again && !fresh && held?.head === git(repo, ['rev-parse', 'HEAD']).trim()) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
-  return deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, explicit, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  return deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
 }
 
 // A draft delivery-review entry with the check written into its Proofs run and Mechanical check sections.
@@ -150,20 +196,32 @@ export function correctedTasks(es) {
 
 // Whether the delivery review needs a fresh session: {missing} when no check was made for this commit, else {fresh, why}. The planning session reviews
 // in its own context unless it carried out the tasks itself (the newest evidence of a task says "this session"), the mechanical check flagged a
-// doubt, or the change is over `review.fresh_delivery_over_lines` changed lines (govkit.yaml, default 400).
+// doubt, or the change is over `review.fresh_delivery_over_lines` changed lines (govkit.yaml, default 400). Once a fresh session has reviewed this delivery
+// (the newest such entry), the planning session reviews what changed since, whatever else holds ({fresh: false, recheck: {since, entry}}), unless that is more
+// than half of the delivered lines: then it is a first review again.
 export function needsFresh(repo, {name, es, dc, base}) {
   const head = git(repo, ['rev-parse', 'HEAD']).trim();
   if (!dc || dc.head !== head) return {missing: true};
+  const {add, del} = changedLines(repo, name, base), lines = add + del, was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer'))), since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
+  if (since) {
+    const now = changedLines(repo, name, since), moved = now.add + now.del, how = `${moved} of the ${lines} delivered lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)})`;
+    return moved * 2 > lines ? {fresh: true, why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
+  }
   let over = FRESH_OVER_LINES; try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ }
   const evidence = es.filter(e => hv(e, 'kind') === 'evidence'), own = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].filter(n => /^this session\b/i.test(hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')));
-  const {add, del} = changedLines(repo, name, base), lines = add + del;
   const asks = [own.length ? `the planning session carried out ${own.length === 1 ? 'task' : 'tasks'} ${own.join(', ')} itself (the evidence says "this session")` : null,
     dc.flags.length ? `the mechanical check flagged: ${dc.flags.join('; ')}` : null, lines > over ? `the change is large: ${lines} changed lines, over the ${over} that review.fresh_delivery_over_lines allows` : null].filter(Boolean);
   return asks.length ? {fresh: true, why: asks.join('; and ')} : {fresh: false};
 }
+// The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
+export function filesSince(repo, name, since) {
+  const rows = git(repo, ['diff', '--numstat', '--no-renames', since, 'HEAD', '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
+  return rows.map(([a, d, f]) => `- ${f}: +${a} -${d}`);
+}
 // The one line the start of a delivery review gives: who reviews, and what to do.
 export function whoReviews(repo, name, need) {
   if (need.missing) return `Who reviews: not known until the mechanical check is made for this commit: govkit deliver-check ${name}.`;
+  if (need.recheck) return `Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: ${need.why}.`;
   return need.fresh ? `Who reviews: a fresh session, because ${need.why}. Run: govkit hand ${name} --unit delivery-review --wait`
     : 'Who reviews: you, the planning session, in your own context: no task of yours was done here, no flag, and the change is not large.';
 }
@@ -176,7 +234,7 @@ export function deliverCheckCommand(ctx, {name, tasks, limit, project = true, fr
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, 'open'), st = readStart(dir), stored = st?.action === 'delivery-review' && st.target === t.label;
-  const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, explicit: !!tasks, limit, project, again: true, say: ctx.say});
+  const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, say: ctx.say});
   if (stored) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
   return {output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n'), dc};
 }
