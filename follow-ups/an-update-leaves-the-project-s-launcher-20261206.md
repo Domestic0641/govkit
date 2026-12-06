@@ -28,5 +28,5 @@ none
 - summary: An update leaves the project's launcher `bin/govkit` as it was, so a later release's launcher never reaches a project
 - for: distribution
 - seen-in: install-and-upgrade
-- status: open
-- note: open: 3 yes
+- status: taken
+- note: taken: projects-stay-current (the owner said: Yes)
