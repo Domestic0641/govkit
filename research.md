@@ -875,3 +875,26 @@ In `~/Dev/test-offload`: `.openspec-kit/distribution.txt`, `.openspec-kit/instal
 
 ## Answer
 Sure, read directly. The old kit lists its own files in `.openspec-kit/distribution.txt` (the kit folder, the `osgk-*` skills, `osgk`, `osgk.cmd`, `.pi/extensions/osgk.ts`) and its block in `AGENTS.md` sits between two markers; in test-offload the whole of `AGENTS.md` is that block. A spec has a Purpose, then `### Requirement:` and `#### Scenario:` with bold WHEN and THEN, so a command can rewrite it into a capability file; grouping, purposes and what is out of date need judgment. One change is in flight (`home-laptop-admin-setup`, 10 commits, stopped on 29 November at "VPN disconnected"). `README.md`, `laptop/wsl/provision.sh` and `parity/` name the old kit. No roadmaps or improvement proposals there.
+
+---
+
+entry: 15
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: f024ec231
+summary: Every hand-over takes its model from the kit's own role file only; the old kit merged four layers (kit, host, project, change); the project settings file refuses unknown keys; two hosted projects and this host still hold old-kit model files.
+concerns: model-selection
+
+## Question
+Where does a hand-over take its model today, what did the old kit do, and where can host, project and change choices live? It serves the shape of the model-selection item.
+
+## What was read
+`govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/config.mjs`, `govkit/config/model-roles.yaml`, `tests/govkit/launch.test.mjs`, `legacy/bin/lib/model-roles.mjs`, `legacy/framework.md` (model-roles), `~/.config/osgk/model-roles.yaml` and the `.osgk/model-roles.yaml` of two hosted projects.
+
+## Answer
+`resolveRole` (launch.mjs:14) reads only the kit's `config/model-roles.yaml` and its default tier; `hand` has no model option (hand.mjs:276). The old kit merged kit, host (`~/.config/osgk/model-roles.yaml`), project (`.osgk/model-roles.yaml`) and change layers, a higher layer replacing a role's pair whole, workflow lists kept by the kit, an owner-named pair above all. `govkit.yaml` is the project's own file (install leaves it) but `parseConfig` refuses any key but publication, check, review, actions. The old host file sets the plan reviewer to Opus, unlike govkit's Fable. Sure: read directly.

@@ -670,3 +670,97 @@ Work on release-install-update next: the other two depend on it, and nothing dep
 - hand-over-and-cost-recording-work-only-u-20261204: left; about hosts.
 - the others open: not applicable to these two capabilities.
 
+
+---
+
+entry: 8
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: Approve
+base: f024ec231
+summary: One wanted item: the owner chooses each role's model and effort for the host, a project, one change or one hand-over.
+concerns: model-selection (model-selection, execution); purpose model-selection
+checked: 2026-12-06T13:53:58.913Z
+recorded: 2026-12-06T13:57:02.247Z
+
+## Approved
+- purpose model-selection
+- item model-selection
+
+## Shown to the owner
+### New capability: model-selection
+
+Which model and effort each piece of work runs on, in every phase (research, plan review, the tasks, delivery review, live checks), and how the owner chooses them.
+
+### Item 1 of 1: The owner chooses each role's model for host, project or change
+
+- Capability: model-selection (new), execution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- model-selection: says which model each piece of work runs on in every phase, and lets the owner choose it.
+- execution: its sentence on models moves to model-selection, so it is said once.
+- Objective: Outcome and Cost: the owner puts the right model on each job for the project's risk and budget, without the agent guessing.
+
+**Why**
+
+Every worker and reviewer runs on the model the kit's own file names, the same in every project; a project that edits that file is refused its next update. The owner cannot pick a model for one project or one change, or switch mid-change, without editing the kit.
+
+**What changes**
+
+- The owner can name a model and effort for any role (worker, plan reviewer, delivery reviewer, live check, planner) for every project on this host, for one project, or for one change.
+- The narrower choice wins: one change over the project, the project over the host, the host over the kit's defaults.
+- At any time the owner can say "use this model for this one" and that one hand-over runs on it, or "for the rest of this change", and every later hand-over of that role in the change does.
+- A project's choice lives in its own settings, so updating the kit keeps it.
+- The owner can ask which model each role will use and be told where each choice came from.
+
+**You will see**
+
+- Asking which models apply lists each role with its model, effort and where it was set.
+- After naming a different model for a review, the review's record shows that model.
+- A project that sets its own worker model is updated to a later release without a refusal.
+
+**Not included**
+
+- Choosing a model automatically by how hard or risky the work is.
+- The model of the planning session itself: it is the owner's own session, which the kit does not start.
+- What stays in the planning session's context and what goes to a fresh worker (kept as a follow-up).
+- Carrying old-kit model files of hosted projects into govkit (the move from the old kit, as a follow-up).
+- The old kit's three tiers per role (first-line, extraordinary): each role has one model and effort.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The owner chooses each role's model for host, project or change (model-selection).
+- New capability recorded: model-selection.
+
+Recommended next step: Plan and build this item now: it depends on nothing, and the owner asked for it directly. Recommended: approve the item and the plan together.
+## How it was worked out
+The request: "host and project level model selection", grouped by the owner as "A project chooses its models": models set at the host, the project and one change, and the owner can name a different model for any role at any time; the follow-up quotes "the user should be able to say at any time if it wants to use a different model for any purpose". The request was clear, so no question was asked first. Proposed: one item with four levels (host, project, change, one hand-over), model and effort chosen separately, and a command that shows what applies. The owner corrected the capability: not execution but a new concern for every phase, named model-selection ("Use model-selection").
+
+## Research relied on
+- #15: hand-overs read only the kit's own role file; the old kit merged kit, host, project and change layers; the project's settings file refuses unknown keys today; the old kit's host file differs from govkit's defaults, so it is not reused.
+
+## Capabilities and overlaps
+- model-selection (new, a concern): which model and effort each piece of work runs on and who chooses it holds at every stage (research in planning, plan review, the tasks, delivery review, live checks), so by the rule's first test it is a concern, not a stage; no existing concern (authority, owner-approvals, records, research) answers that question. It leaves out who does the work and in which context, which stays in execution. The owner named it: "Use model-selection", after first placing it in execution was judged wrong ("it has to do with the selection of models for each phase").
+- execution (existing, changed): R1's scenario "Which model does the work" moves to model-selection, so it is said once; R1 otherwise stands.
+- distribution (existing, not changed): its R4 already keeps the project's settings through an update, which covers the project's model choice.
+- Overlap with the open plan move-from-old-kit: it carries old settings into the project's settings file. Kept apart: that plan carries no model settings; carrying old-kit model files across is offered as a follow-up.
+
+## Why these items
+One item: the four levels are one outcome (the owner picks the model for any work), and none is worth accepting alone; the owner grouped them as one.
+
+## What comes next
+Plan and build this item now: it depends on nothing, and the owner asked for it directly. Recommended: approve the item and the plan together.
+
+## Follow-ups read
+- a-project-cannot-choose-its-own-models-w-20261206: taken up by model-selection.
+- model-selection-at-host-project-and-chan-20261206: taken up by model-selection.
+- a-later-item-on-model-selection-and-cont-20261204: taken up by model-selection for which model each role uses; its part on what stays in the planning session's context stays open.
+- tasks-that-write-cards-rules-the-constit-20261205: left; once this lands it can be met by naming a model for one hand-over, but its own ask (a rule for document tasks) is separate.
+- the-execute-card-and-the-testing-standar-20261205, once-work-starts-on-a-change-the-plannin-20261205: left, not about models.
+- The follow-ups for distribution (release tag, launcher on update, find every hosted project, hosted project filing for govkit): left, not about models.
