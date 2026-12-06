@@ -123,7 +123,7 @@ Read: `govkit/bin/govkit.mjs`, `bin/govkit`, `govkit/bin/render.mjs`, `govkit/bi
 - 1.5 `govkit/bin/govkit.mjs`: the verbs `install <project folder> [--version <tag>]`, `update [--version <tag>] [--from <repository>]` and `version`, with usage and `help` lines; since the document for users is not in a release, `help update` and `help version` and every refusal say, in the project, what happened and the command or step that resolves it; `install` is run from the kit's repository, `update` and `version` from the project.
 - 1.6 `new: tests/govkit/install.test.mjs`: the install, update, version, ignore and block tests the Tests section names, on scratch repositories (a scratch kit repository made from this checkout's `govkit/` folder with two tags; a scratch project with its own `AGENTS.md`, `govkit.yaml` and a capability file). It also shows whether a fresh project's first command needs a records branch; if it does, the worker changes nothing for it and returns it as a finding, since creating a branch would break "Nothing is committed".
 - 1.7 `govkit.yaml`: the check lists `tests/govkit/install.test.mjs`.
-Proof: `node --test` on `new: tests/govkit/install.test.mjs` passes, every test.
+Proof: `node --test tests/govkit/install.test.mjs` passes, every test.
 Where: a worker
 
 ### 2. Release
@@ -133,7 +133,7 @@ Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/inte
 - 2.2 `govkit/bin/govkit.mjs`: the verb `release <patch|minor|major>`, with its usage and `help` line.
 - 2.3 `new: tests/govkit/release.test.mjs`: the release test the Tests section names: first tag, next tag of each kind, no tag when the check fails, no tag off the default branch, the manifest check.
 - 2.4 `govkit.yaml`: the check lists `tests/govkit/release.test.mjs`.
-Proof: `node --test` on `new: tests/govkit/release.test.mjs` passes, every test.
+Proof: `node --test tests/govkit/release.test.mjs` passes, every test.
 Where: a worker
 
 ### 3. The documents
