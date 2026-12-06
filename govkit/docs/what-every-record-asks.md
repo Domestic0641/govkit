@@ -477,7 +477,7 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 - `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 **Proofs run**
 
-(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is one stopped at the limit (too slow). You run no test: this is the proof of record.
+(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is a hang (stopped at the ceiling). A run that took longer than expected but passed is noted, not a finding. You run no test: this is the proof of record.
 
 **Mechanical check**
 

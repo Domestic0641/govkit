@@ -1,6 +1,6 @@
 // Completion's integration: build the merge apart in a scratch worktree, move the default branch to it, publish as the
 // policy says, and clean up. Git runs with argument arrays, never a shell. Every function leaves no scratch worktree behind.
-import {spawnSync} from 'node:child_process';
+import {runProjectCheck} from './check-lock.mjs';
 import {mkdtempSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -95,14 +95,9 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
       try { c = projectCheck(repo, tree); } catch (e) { return fail('check-failed', e.message); }
       if (c && covered?.(code, base)) check = 'covered';
       else if (c) {
-        const [cmd, ...args] = c.command;
-        say?.(`running the project's check: up to ${c.timeout} s`);
-        const r = spawnSync(cmd, args, {cwd: dir, timeout: c.timeout * 1000, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe']});
-        const out = tail(`${r.stdout ?? ''}${r.stderr ?? ''}`);
-        if (r.error || r.status !== 0) {
-          const why = r.error?.code === 'ETIMEDOUT' ? `timed out after ${c.timeout} s` : r.error ? r.error.message : r.signal ? `killed by ${r.signal}` : `exit ${r.status}`;
-          return fail('check-failed', `${c.command.join(' ')}: ${why}${out ? `\n${out}` : ''}`);
-        }
+        say?.(`running the project's check: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
+        const r = runProjectCheck(repo, c, dir, say), out = tail(r.out);
+        if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}${out ? `\n${out}` : ''}`);
         check = 'passed';
       }
     }

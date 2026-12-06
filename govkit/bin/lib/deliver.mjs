@@ -20,24 +20,28 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan} from './action.mjs';
+import {withCheckLock} from './check-lock.mjs';
+import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 
 export const FRESH_OVER_LINES = 400;
 
 const tail = (s, n = 15) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
 const indent = s => String(s).split('\n').map(l => `    ${l}`).join('\n');
+const ceilingOf = expected => expected * 4;
 const seconds = ms => Math.round(ms / 100) / 10;
 
-// Runs a command in `cwd` with a time limit (a Node timer); its output goes to a file, so a child left behind holds no pipe.
-function run(cmd, args, cwd, limit) {
+// Runs a command in `cwd`, stopped at `ceiling` seconds (a Node timer); its output goes to a file, so a child left behind holds no pipe. `long`: it passed, after more than `expected` seconds.
+function run(cmd, args, cwd, expected, ceiling) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-run-')), out = join(dir, 'out'), fd = openSync(out, 'w'), t0 = Date.now();
   try {
-    const r = spawnSync(cmd, args, {cwd, timeout: limit * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd]});
+    const r = spawnSync(cmd, args, {cwd, timeout: ceiling * 1000, killSignal: 'SIGKILL', stdio: ['ignore', fd, fd]});
     closeSync(fd);
     const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
-    return {code: r.status, signal: r.signal, timedOut, seconds: seconds(Date.now() - t0), tail: tail(text)};
+    const took = seconds(Date.now() - t0);
+    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: tail(text)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
-const how = (r, limit) => r.timedOut ? `timed out after ${limit} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
+const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
 
 // The commands on a Proof line: each backticked piece with a space in it, unless it only names files.
 export const commandsOf = proof => [...String(proof ?? '').matchAll(/`([^`]+)`/g)].map(m => m[1].trim())
@@ -59,7 +63,7 @@ function proofsByTask(text, keys) {
   for (const chunk of String(text ?? '').split(/\n(?=- task \d+ · )/)) {
     const m = /^- task (\d+) · (.*)/.exec(chunk);
     if (!m) continue;
-    const n = Number(m[1]), flag = m[2].startsWith('observation:') ? `proof is an observation only, task ${n}` : / · timed out after /.test(chunk.split('\n')[0]) ? `proof timed out, task ${n}` : / · exit 0 · /.test(chunk.split('\n')[0]) ? null : `proof failed, task ${n}`;
+    const n = Number(m[1]), flag = m[2].startsWith('observation:') ? `proof is an observation only, task ${n}` : / · (timed out after|hang: stopped at) /.test(chunk.split('\n')[0]) ? `proof timed out, task ${n}` : / · (exit 0|passed) · /.test(chunk.split('\n')[0]) ? null : `proof failed, task ${n}`;
     const x = by.get(n) ?? {key: keys.get(n), text: '', flags: []};
     x.text += `${x.text ? '\n' : ''}${chunk}`; if (flag) x.flags.push(flag); by.set(n, x);
   }
@@ -110,16 +114,18 @@ export function changedLines(repo, name, base, head = 'HEAD') {
 // ledger's); one made on this very code supplies the project's check and each task's proofs (while the Proof line is unchanged), which are then not run again.
 // `say(line)` is told what is about to run and the longest it may take. Returns the facts, the flags and the texts.
 export function deliverCheck(repo, {name, base, tasks = null, limit = 120, project = true, prior = [], say = null}) {
+  const ran = [];
   const plan = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), all = plan.tasks.filter(t => t.n !== null), chosen = tasks ? all.filter(t => tasks.includes(t.n)) : all;
   const head = git(repo, ['rev-parse', 'HEAD']).trim(), code = codeId(repo, name, 'HEAD'), onto = defaultTip(repo), flags = [];
   let c = null, bad = null;
   if (project) try { c = readConfig(repo, 'HEAD').check; } catch (e) { bad = firstLine(e); }
   // What an earlier check on this very code gives back: each task's proof result while the task's Proof line is the same, and the project's check.
-  const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run') ?? null : null;
+  const cands = prior.filter(p => p && p.code === code), oldP = project && !bad ? cands.find(p => p.state !== 'not run' && p.state !== 'timed out') ?? null : null;   // a run stopped at its limit is run again, never reused
   const kept = cands.map(p => ({p, by: proofsByTask(p.proofs, keysOf(p.mech))}));
   const reuseOf = t => commandsOf(t.proof).length ? kept.find(k => k.by.get(t.n)?.key === proofKey(t.proof)) : null;
   const toRun = chosen.reduce((n, t) => n + (reuseOf(t) ? 0 : commandsOf(t.proof).length), 0);
-  if (say && (toRun || (!oldP && project && c))) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, !oldP && project && c && "the project's check"].filter(Boolean).join(' and ')}: up to ${toRun * limit + (!oldP && project && c ? c.timeout : 0)} s`);
+  const runCheck = !oldP && project && c;
+  if (say && (toRun || runCheck)) say(`running ${[toRun && `${toRun} proof${toRun === 1 ? '' : 's'}`, runCheck && "the project's check"].filter(Boolean).join(' and ')}: ${toRun * limit + (runCheck ? c.timeout : 0)} s expected, stopped at ${toRun * ceilingOf(limit) + (runCheck ? c.ceiling : 0)} s at most`);
   const proofs = [], keys = [], reusedTasks = []; let from = null;
   for (const t of chosen) {
     const cmds = commandsOf(t.proof), k = reuseOf(t);
@@ -127,8 +133,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     if (k) { const x = k.by.get(t.n); proofs.push(x.text); flags.push(...x.flags); reusedTasks.push(t.n); from ??= k.p; continue; }
     if (!cmds.length) { proofs.push(`- task ${t.n} · observation: not run by the command · Proof: ${collapse(t.proof)}`); flags.push(`proof is an observation only, task ${t.n}`); }
     for (const cmd of cmds) {
-      const r = run('sh', ['-c', cmd], repo, limit);
-      proofs.push(`- task ${t.n} · \`${cmd}\` · ${how(r, limit)} · ${r.seconds} s\n${indent(r.tail || '(no output)')}`);
+      const r = run('sh', ['-c', cmd], repo, limit, ceilingOf(limit));
+      proofs.push(`- task ${t.n} · \`${cmd}\` · ${r.long ? `passed · ${r.seconds} s (expected ${limit} s)` : `${how(r, ceilingOf(limit))} · ${r.seconds} s`}\n${indent(r.tail || '(no output)')}`);
+      if (r.long) ran.push({what: `proof \`${cmd}\` of task ${t.n}`, seconds: r.seconds, expected: limit});
       if (r.timedOut || r.code !== 0) flags.push(`proof ${r.timedOut ? 'timed out' : 'failed'}, task ${t.n}`);
     }
   }
@@ -153,8 +160,9 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   else if (oldP) { proj = oldP.project.replace(/^- Project check: /, ''); state = oldP.state; flags.push(...oldP.flags.filter(f => /^project check/.test(f))); }
   else if (project && !c) { proj = 'none declared'; state = 'none declared'; }
   else if (project) {
-    const r = run(c.command[0], c.command.slice(1), repo, c.timeout), ok = !r.timedOut && r.code === 0;
-    proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.timeout)})`} · ${r.seconds} s${ok ? '' : `\n${indent(r.tail)}`}`;
+    const r = withCheckLock(repo, c.exclusive, say, () => run(c.command[0], c.command.slice(1), repo, c.timeout, c.ceiling)), ok = !r.timedOut && r.code === 0;
+    proj = `\`${c.command.join(' ')}\` ${ok ? 'passed' : `failed (${how(r, c.ceiling)})`} · ${r.seconds} s${r.long ? ` (expected ${c.timeout} s)` : ''}${ok ? '' : `\n${indent(r.tail)}`}`;
+    if (r.long) ran.push({what: "the project's check", seconds: r.seconds, expected: c.timeout});
     state = ok ? 'passed' : r.timedOut ? 'timed out' : 'failed';
     if (!ok) flags.push(`project check ${r.timedOut ? 'timed out' : 'failed'}`);
   }
@@ -165,20 +173,35 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
     `- Size: ${changed.length} file${changed.length === 1 ? '' : 's'} changed, +${size.add} -${size.del} lines`,
     `- Changed, and no step or Read line names it: ${list(unplanned)}`, `- Named by a step, and not changed: ${list(untouched)}`,
     `- Evidence that differs from the task: ${list(differs)}`, `- Open or note findings in the evidence: ${list(found)}`, `- Project check: ${proj}`,
+    ...(ran.length ? [`- Ran long: ${ran.map(x => `${x.what} took ${x.seconds} s (expected ${x.expected} s)`).join('; ')}; it passed, and a follow-up is offered`] : []),
     ...(keys.length ? [`- Proof lines: ${keys.join('; ')}`] : []),
     `- Checked on: code ${code} · default branch ${onto} · project check ${state}`,
     `flags: ${flags.length ? [...new Set(flags)].join('; ') : 'none'}`].join('\n');
   const text = [`# Mechanical delivery check: plan ${name}`, '', `Tasks: ${tasks ? chosen.map(t => t.n).join(', ') || 'none' : 'all'}. Since the plan review passed (${base.slice(0, 9)}), at ${head.slice(0, 9)}.`, '', ...(reuse ? [reuse, ''] : []), '## Proofs run', '', proofsText, '', '## Mechanical check', '', mech, ''].join('\n');
-  return {head, base, tasks, code, onto, state, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
+  return {head, base, tasks, code, onto, state, ran, reused: !!from, ranAt: from ? from.ranAt ?? from.head : head, flags: [...new Set(flags)], proofs: proofsText, project: `- Project check: ${proj}`, mech, text};
 }
 
 // The check for the commit at HEAD: the start's own when it was made at this commit (unless `again`); else made now, reusing what an earlier check on the same code
 // recorded (the start's, or the newest delivery review's in the ledger) unless `fresh`. `es`: the ledger's entries.
-export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, say = null, again = false} = {}) {
+export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks, limit, project, ctx = null, say = ctx?.say ?? null, again = false} = {}) {
   if (!again && !fresh && held?.head === git(repo, ['rev-parse', 'HEAD']).trim()) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
-  return deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  const dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  if (ctx && dc.ran.length) offerRanLong(ctx, t.name, dc.ran);
+  return dc;
+}
+// One offered follow-up (capability review) for each thing that ran long in this plan's delivery check, unless one was filed already. A failure is said in a line.
+function offerRanLong(ctx, plan, ran) {
+  const have = followUpsOf(ctx.repo);
+  for (const x of ran) {
+    const head = `${x.what} ran long in plan ${plan}:`;
+    if (have.some(f => f.seenIn === plan && f.summary.startsWith(head))) continue;
+    try {
+      commitFollowUp(ctx, {target: (() => { try { return checkTarget(ctx.repo, 'review'); } catch { return checkTarget(ctx.repo, 'new'); } })(), summary: collapse(`${head} ${x.seconds} s, expected ${x.expected} s`), seenIn: plan, owner: '',
+        bodies: {why: 'a run that takes longer than expected slows every check and, past the ceiling, is stopped as a hang', seen: `the delivery check of plan ${plan}: ${x.what} passed in ${x.seconds} s, expected ${x.expected} s`, approach: 'none', notChecked: 'none'}});
+    } catch (e) { ctx.say?.(`could not file the follow-up for ${x.what}: ${firstLine(e)}`); }
+  }
 }
 
 // A draft delivery-review entry with the check written into its Proofs run and Mechanical check sections.
@@ -234,7 +257,7 @@ export function deliverCheckCommand(ctx, {name, tasks, limit, project = true, fr
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, 'open'), st = readStart(dir), stored = st?.action === 'delivery-review' && st.target === t.label;
-  const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, say: ctx.say});
+  const dc = checkFor(repo, t, {held: stored ? st.deliverCheck : null, fresh, tasks, limit, project, again: true, ctx});
   if (stored) updateStart(dir, cur => ({...cur, deliverCheck: dc}));
   return {output: dc.text + (stored ? '' : '\n(Not stored: no delivery review is started for this plan.)\n'), dc};
 }

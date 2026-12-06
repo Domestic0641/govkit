@@ -40,7 +40,7 @@ describe('release', () => {
     const {d, bare} = kitRepo();
     let r = release(d, 'minor');
     assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /running the project's check before the release: up to 30 s/);
+    assert.match(r.stdout, /running the project's check before the release: up to 30 s expected, stopped at 120 s/);
     assert.match(r.stdout, /Cut govkit-v0\.1\.0/); assert.match(r.stdout, /Pushed govkit-v0\.1\.0 to origin/); assert.match(r.stdout, /bin\/govkit install <project folder> --version govkit-v0\.1\.0/);
     assert.equal(git(d, 'cat-file', '-t', 'govkit-v0.1.0').trim(), 'tag', 'annotated');
     assert.equal(git(bare.origin, 'tag', '-l').trim(), 'govkit-v0.1.0'); assert.equal(git(bare.other, 'tag', '-l').trim(), '', 'no other remote got it');
