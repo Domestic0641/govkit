@@ -77,6 +77,13 @@ planner
      then put as one decision in one ask. The owner's one answer is passed to
      `govkit open`, and the route `plan written` that follows records both
      approvals.
+   - Also at this stop: the inputs list "Offered follow-ups to put to the
+     owner", offered follow-ups that no open plan will ask about (seen in
+     direct work or in a plan that is no longer open, some from a project's
+     agent). Put each to the owner in the same ask, with a recommendation:
+     keep it (`govkit follow-up set <id> open --owner "<their words>"`) or
+     drop it (`... dropped --owner "<their words>"`). When there are none,
+     say nothing.
 12. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, draft the plan: `govkit record new <plan name> plan
    --items <id>[,<id>]`; write its Meaning part and check it with `govkit record

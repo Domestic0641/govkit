@@ -2,7 +2,7 @@
 // On scratch repositories; no test starts a session.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, rmSync, existsSync} from 'node:fs';
+import {writeFileSync, rmSync, mkdirSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {withCheckLock} from '../../govkit/bin/lib/check-lock.mjs';
@@ -10,7 +10,10 @@ import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {start, reviewedPlan} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {deliverCheck, deliverCheckCommand, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
+import {codeId, codeTree} from '../../govkit/bin/lib/git-store.mjs';
+import {BEGIN, END} from '../../govkit/bin/lib/install.mjs';
+import {next} from '../../govkit/bin/lib/action.mjs';
+import {changedLines, deliverCheck, deliverCheckCommand, needsFresh, whoReviews, filesSince, commandsOf, deliveredTasks} from '../../govkit/bin/lib/deliver.mjs';
 import {validateEntry, parseLedger, appendEntry} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, fill, read, seed, PURPOSE, approveIntent, PLAN, kitRoot, KIT, NOLAUNCH, route} from './fixtures.mjs';
@@ -256,6 +259,32 @@ test('govkit deliver-check on the command line prints the check; it is stored on
   assert.equal(JSON.parse(read(join(draftsIn(wt), '.start.json'))).deliverCheck.tasks, null);
   assert.throws(() => run('--tasks', 'x'), /--tasks takes task numbers/);
   assert.equal(deliverCheckCommand(ctx(wt), {name: 'p1', tasks: [1], limit: 5, project: false}).dc.tasks[0], 1);
+}));
+
+test('an update of the kit merged into a change leaves its delivered tasks delivered, its changed lines and its next action alone; with no install record the code id is whole', () => inRepo(repo => {
+  const wt = delivered(repo), commit = m => { git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', m); };
+  const kitState = n => {   // an install record, a kit file, the launcher and the rules block, as release n holds them
+    mkdirSync(join(wt, 'govkit'), {recursive: true}); mkdirSync(join(wt, 'bin'), {recursive: true});
+    writeFileSync(join(wt, 'govkit', 'kit.txt'), `kit file ${n}\n`);
+    writeFileSync(join(wt, 'govkit', 'install.json'), JSON.stringify({version: `govkit-v0.${n}.0`, source: 'x', commit: 'c', files: {'govkit/kit.txt': `h${n}`}, block: `b${n}`}));
+    writeFileSync(join(wt, 'bin', 'govkit'), `#!/bin/sh\n# launcher ${n}\n`);
+    writeFileSync(join(wt, 'AGENTS.md'), `${BEGIN}\nrules ${n}\n${END}\n`);
+    commit(`kit ${n}`);
+  };
+  const plain = codeId(wt, 'p1', 'HEAD');
+  assert.equal(codeTree(wt, 'HEAD'), git(wt, 'rev-parse', 'HEAD^{tree}').trim(), 'no install record: the tree is whole');
+  const base = git(wt, 'rev-parse', 'HEAD').trim(), nextBefore = next(ctx(wt), {name: 'p1'}).output;
+  kitState(1);
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'the install itself leaves the task delivered');
+  const id1 = codeId(wt, 'p1', 'HEAD'), lines1 = changedLines(wt, 'p1', base);
+  kitState(2);
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'an update leaves it delivered');
+  assert.equal(codeId(wt, 'p1', 'HEAD'), id1, 'the code id leaves out the kit files, the launcher, the record and the rules block');
+  assert.deepEqual(changedLines(wt, 'p1', base), lines1); assert.equal(lines1.files, 0, 'no changed line is the kit\'s');
+  assert.equal(next(ctx(wt), {name: 'p1'}).output, nextBefore, 'the next action is as before');
+  // the rest of AGENTS.md counts
+  writeFileSync(join(wt, 'AGENTS.md'), `${BEGIN}\nrules 2\n${END}\n\nOur own rule.\n`); commit('own text');
+  assert.notEqual(codeId(wt, 'p1', 'HEAD'), id1); assert.deepEqual([...deliveredTasks(wt, 'p1')], []);
 }));
 
 test('deliver-check: a proof or the check that runs past the expected time passes, is noted, and is not a flag; a run at the ceiling is a hang', () => inRepo(repo => {

@@ -198,3 +198,16 @@ A plan adds a document only for what a reader cannot get from the code.
 - THEN it is not written
 
 (plan `direct-20261205`)
+
+### Requirement: A project files follow-ups for the kit in the kit (R14)
+A follow-up about the kit, noticed in a project that uses it, is offered in the kit's own follow-ups.
+
+#### Scenario: Filed for the kit
+- WHEN an agent in a project files a follow-up for the kit
+- THEN it is added to the kit's own follow-ups on this host as offered, naming the project it came from, and nothing is written in the project
+
+#### Scenario: The kit is not here
+- WHEN the kit's checkout cannot be found on this host
+- THEN the follow-up is refused, the refusal says where it looked, and nothing is written
+
+(plan `projects-stay-current`)

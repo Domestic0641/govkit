@@ -40,7 +40,7 @@ function inRepo(fn, {seeded = true} = {}) {
   return fn(repo);
 }
 const SECTIONS = ['## Why it matters', '## What was seen', "## Owner's words", '## Possible approach', '## Not checked'];
-const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'status', 'note'];
+const HEADER = ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'for', 'seen-in', 'project', 'status', 'note'];
 // The file's entry; it passes validateEntry.
 const checkEntry = (repo, id) => {
   const e = footEntry(readRecord(repo, PATH(id)));
@@ -308,3 +308,46 @@ test('the finishing call (the merge already made) does not ask for the offered f
   const again = finish(repo).output;
   assert.match(again, /by an earlier call/);
 }));
+
+// ---- `add --kit`: a follow-up for the kit, filed from a project. A scratch kit (a copy of govkit/, with its records branch) and a scratch project installed from it, both
+// under a scratch ~/Dev (HOME); the stub Paseo lists no projects. Nothing outside the scratch folders is read or written.
+import {cpSync, mkdirSync, readFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+
+const kitCli = repo => join(repo, 'govkit', 'bin', 'govkit.mjs');
+function withKitAndProject(fn, {kit = true} = {}) {
+  const home = tmp('govkit-home-'), dev = join(home, 'Dev'), stubDir = tmp('govkit-paseo-'), stub = join(stubDir, 'paseo');
+  writeFileSync(stub, '#!/bin/sh\necho "[]"\n', {mode: 0o755});
+  const env = {...process.env, HOME: home, GOVKIT_PASEO_CLI: stub, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@example.com', GOVKIT_SESSION: 's1'};
+  const mkRepo = d => { mkdirSync(d, {recursive: true}); git(d, 'init', '-q', '-b', 'main'); git(d, 'config', 'user.name', 'T'); git(d, 'config', 'user.email', 't@example.com'); return d; };
+  const proj = mkRepo(join(dev, 'myproject')); writeFileSync(join(proj, 'README.md'), 'x\n'); git(proj, 'add', '-A'); git(proj, 'commit', '-q', '-m', 'first');
+  const theKit = kit ? mkRepo(join(dev, 'thekit')) : mkRepo(tmp('govkit-kit-'));
+  cpSync(kitRoot, join(theKit, 'govkit'), {recursive: true}); git(theKit, 'add', '-A'); git(theKit, 'commit', '-q', '-m', 'kit'); git(theKit, 'tag', '-a', 'govkit-v0.1.0', '-m', 'one');
+  seed(theKit, {items: {alpha: {}}});
+  const r = spawnSync(process.execPath, [kitCli(theKit), 'install', proj, '--version', 'govkit-v0.1.0'], {cwd: theKit, encoding: 'utf8', env}); assert.equal(r.status, 0, r.stderr);
+  git(proj, 'add', '-A'); git(proj, 'commit', '-q', '-m', 'install');
+  return fn({proj, theKit, env});
+}
+const addKit = (cwd, env, ...extra) => spawnSync(process.execPath, [kitCli(cwd), 'follow-up', 'add', '--for', 'new', '--summary', 'The kit misses a thing', '--why', 'It bears on updates.', '--seen', 'Run abc failed.', ...extra], {cwd, encoding: 'utf8', env});
+
+test('add --kit in a project files an offered follow-up on the kit\'s records branch, seen in direct work, naming the project, and writes nothing in the project', () => withKitAndProject(({proj, theKit, env}) => {
+  const before = git(proj, 'status', '--porcelain') + git(proj, 'rev-parse', 'HEAD') + git(proj, 'branch', '--list');
+  const r = addKit(proj, env, '--kit'); assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Filed in the kit at .*thekit/);
+  const [f] = followUpsOf(theKit); assert.ok(f, 'the kit holds the follow-up');
+  assert.equal(f.status, 'offered'); assert.equal(f.seenIn, 'direct work'); assert.equal(f.project, 'myproject'); assert.equal(f.for, 'new capability');
+  assert.equal(git(proj, 'status', '--porcelain') + git(proj, 'rev-parse', 'HEAD') + git(proj, 'branch', '--list'), before, 'nothing written in the project');
+  assert.equal(followUpsOf(proj).length, 0);
+}));
+
+test('in the kit, add --project writes the project into the follow-up and sees it in direct work whatever the branch', () => withKitAndProject(({theKit, env}) => {
+  git(theKit, 'checkout', '-q', '-b', 'change/some-plan');
+  const r = addKit(theKit, env, '--project', 'other'); assert.equal(r.status, 0, r.stderr);
+  const [f] = followUpsOf(theKit); assert.equal(f.project, 'other'); assert.equal(f.seenIn, 'direct work');
+}));
+
+test('add --kit with no kit found refuses, names where it looked, and writes nothing', () => withKitAndProject(({proj, theKit, env}) => {
+  const r = addKit(proj, env, '--kit'); assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /no-kit/); assert.match(r.stderr, /Dev \(two levels\) and Paseo's projects/);
+  assert.equal(followUpsOf(theKit).length, 0); assert.equal(git(proj, 'status', '--porcelain'), '');
+}, {kit: false}));
