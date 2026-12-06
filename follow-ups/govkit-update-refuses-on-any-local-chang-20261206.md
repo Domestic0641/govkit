@@ -28,5 +28,5 @@ none
 - summary: `govkit update` refuses on any local `change/*` branch, also one that is merged or belongs to no plan
 - for: distribution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Yes
