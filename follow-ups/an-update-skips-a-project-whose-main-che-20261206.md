@@ -28,5 +28,5 @@ none
 - summary: An update skips a project whose main checkout has a running agent, not only a change with one
 - for: distribution
 - seen-in: projects-stay-current
-- status: offered
-- note:
+- status: open
+- note: open: Yes to all

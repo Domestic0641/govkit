@@ -28,5 +28,5 @@ none
 - summary: The delivery check records only the tail of a failing project check, so the failing tests' names are lost and the reviewer cannot see which tests failed without running them
 - for: execution
 - seen-in: projects-stay-current
-- status: offered
-- note:
+- status: open
+- note: open: Yes to all

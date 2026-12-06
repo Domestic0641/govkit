@@ -28,5 +28,5 @@ none
 - summary: Research entries are numbered when written, so two changes drafting at once can take each other's numbers before a plan cites them
 - for: research
 - seen-in: projects-stay-current
-- status: offered
-- note:
+- status: open
+- note: open: Yes to all

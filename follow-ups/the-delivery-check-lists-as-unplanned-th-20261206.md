@@ -28,5 +28,5 @@ none
 - summary: The delivery check lists as unplanned the files a merge of main brought into the change
 - for: review
 - seen-in: projects-stay-current
-- status: offered
-- note:
+- status: open
+- note: open: Yes to all
