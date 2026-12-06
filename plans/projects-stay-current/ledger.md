@@ -511,3 +511,222 @@ none
 
 ## Findings
 - [note] The two new requirements are not yet in `capabilities/`; the trace rows for them point at nothing there until completion adds them · evidence: grep of `capabilities/` for their names
+
+---
+
+entry: 13
+kind: delivery-review
+record: plan-ledger
+plan: projects-stay-current
+action: delivery-review
+route: findings
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: db8b3708b
+summary: every task is built as planned and each scenario has its proof, but the project check fails 2 of 489 tests, very likely because the new `project` key of the follow-up template is required and the records test does not fill it
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/release.test.mjs` · exit 0 · 4.4 s
+        1..7
+    ok 1 - release
+      ---
+      duration_ms: 4075.007635
+      type: 'suite'
+      ...
+    1..1
+    # tests 7
+    # suites 1
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4342.814759
+- task 2 · `node --test tests/govkit/install.test.mjs` · exit 0 · 19 s
+        1..8
+    ok 3 - update and version
+      ---
+      duration_ms: 14957.274912
+      type: 'suite'
+      ...
+    1..3
+    # tests 16
+    # suites 3
+    # pass 16
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 18976.085185
+- task 3 · `node --test tests/govkit/install.test.mjs` · exit 0 · 19 s
+        1..8
+    ok 3 - update and version
+      ---
+      duration_ms: 14899.547033
+      type: 'suite'
+      ...
+    1..3
+    # tests 16
+    # suites 3
+    # pass 16
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 18936.49192
+- task 4 · `node --test tests/govkit/deliver.test.mjs` · exit 0 · 47.5 s
+    # Subtest: an update of the kit merged into a change leaves its delivered tasks delivered, its changed lines and its next action alone; with no install record the code id is whole
+    ok 18 - an update of the kit merged into a change leaves its delivered tasks delivered, its changed lines and its next action alone; with no install record the code id is whole
+      ---
+      duration_ms: 3239.711971
+      type: 'test'
+      ...
+    1..18
+    # tests 18
+    # suites 0
+    # pass 18
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 47431.326692
+- task 5 · `node --test tests/govkit/sweep.test.mjs` · exit 0 · 6.7 s
+    # Subtest: the sweep says when the kit here holds a later release than the source the projects update from
+    ok 3 - the sweep says when the kit here holds a later release than the source the projects update from
+      ---
+      duration_ms: 1366.978808
+      type: 'test'
+      ...
+    1..3
+    # tests 3
+    # suites 0
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6620.099059
+- task 6 · `node --test tests/govkit/follow-up.test.mjs` · exit 0 · 30.2 s
+    # Subtest: add --kit with no kit found refuses, names where it looked, and writes nothing
+    ok 24 - add --kit with no kit found refuses, names where it looked, and writes nothing
+      ---
+      duration_ms: 977.126909
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 30195.781535
+- task 7 · `node --test tests/govkit/action.test.mjs` · exit 0 · 91 s
+    # Subtest: the planning start lists, under its own heading, an offered follow-up from a project and one from direct work, and not one offered in an open plan
+    ok 53 - the planning start lists, under its own heading, an offered follow-up from a project and one from direct work, and not one offered in an open plan
+      ---
+      duration_ms: 1143.699887
+      type: 'test'
+      ...
+    1..53
+    # tests 53
+    # suites 0
+    # pass 53
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 90967.445497
+- task 8 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+
+## Mechanical check
+- Size: 21 files changed, +734 -94 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 5): The shared `releaseBranch` helper now lives in install.mjs (task 2 needs it there); otherwise no., task 2 (entry 6): The install test's scratch Paseo is a stub script chosen through `GOVKIT_PASEO_CLI`. The old test's assertions about an open change and a commit-free update were replaced as the plan review noted., task 3 (entry 7): No. The report lists merged changes in alphabetical order of branch name., task 5 (entry 9): No. Paseo is reached through `GOVKIT_PASEO_CLI`, as the plan review asked., task 6 (entry 10): The header line is `project`, written as `none` for a follow-up that came from no project., task 8 (entry 12): The trace rows name the two new requirements by the plan's wording; `capabilities/distribution.md` and `capabilities/planning.md` do not hold them yet, so check-cards does not test the rows against a requirement. The docs claims were checked against the code and the install test, not run by a separate proof.
+- Open or note findings in the evidence: 12.1 [note] The two new requirements are not yet in `capabilities/`; the trace rows for them point at nothing there until completion adds them · evidence: grep of `capabilities/` for their names
+- Project check: `node --test tests/govkit/action.test.mjs tests/govkit/check-route.test.mjs tests/govkit/foot.test.mjs tests/govkit/migrate.test.mjs tests/govkit/convenience.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/complete.test.mjs tests/govkit/deliver.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/framework.test.mjs tests/govkit/git-store.test.mjs tests/govkit/hand.test.mjs tests/govkit/install.test.mjs tests/govkit/integrate.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/records.test.mjs tests/govkit/release.test.mjs tests/govkit/render.test.mjs tests/govkit/sweep.test.mjs tests/govkit/usage.test.mjs` failed (exit 1) · 298.3 s
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 470 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.948766
+      type: 'test'
+      ...
+    1..470
+    # tests 489
+    # suites 4
+    # pass 487
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 298227.871194
+- Proof lines: task 1 404789c17973; task 2 06118ba6a4b4; task 3 06118ba6a4b4; task 4 e9b23438b80d; task 5 b13b6f5567d5; task 6 9d35aedd5e17; task 7 2946048ea880; task 8 55bee28a6553
+- Checked on: code ed3dfee3965024a8e884c652bda59265ef55579a · default branch d052768de7b424f787790726e6b1240ea0e23488 · project check failed
+flags: differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 5; differs from the task, task 6; differs from the task, task 8; project check failed
+
+## What was read and what the check flagged?
+The mechanical check, the plan (tasks 1 to 8, Tests and Documentation), evidence entries 5 to 12, the list of changed files, and the diff d8371b185..db8b3708b for every changed code, card, rule, record, doc and test file. The check flags: six tasks whose evidence differs from the task (all are small, explained differences: the `releaseBranch` helper moved to install.mjs, the stub Paseo through `GOVKIT_PASEO_CLI`, the alphabetical report order, a `project` header written as `none`, and trace rows that name requirements not yet in `capabilities/`), and **the project check failed**: 487 pass, 2 fail of 489. The recorded output is only the tail of the run, so it does not name the two failing tests. All eight task proofs passed. No file changed that no step or Read line names, and no named file was left unchanged.
+
+## Is each task delivered as planned?
+- Task 1 (release refuses a commit that already holds a release): yes. `release.mjs` checks `git tag --points-at` for `govkit-v*` before `projectCheck` runs and refuses `already-released`, naming the tag. There is a new release test case, and the help names the refusal. Proof passed (7/7).
+- Task 2 (an update commits on main, replaces the launcher, ignores leftover branches): yes. `applyUpdate` refuses a linked worktree, a checkout off the default branch, uncommitted changes outside `.govkit/`, and an edited launcher (by recorded hash, or against `KNOWN_LAUNCHERS` when no hash is recorded). It writes the launcher, adds `launcher` to the record, commits `govkit: update the kit from X to Y`, pushes the default branch only under balanced or always, and ends with a `Report:` line. `openChanges` counts only unmerged change branches that hold a plan whose plan has not ended. `versionOf` names a differing launcher. Proof passed (16/16). One unplanned detail: the commit uses `--no-verify`, so it bypasses the project's own commit hooks (a note below).
+- Task 3 (an update brings open changes along, skipping the busy ones): yes. `bringAlong` skips a change whose worktree has uncommitted edits or a running Paseo agent, tries `git merge-tree --write-tree` first, and leaves the branch alone on a conflict. It merges in the worktree when there is one, and otherwise uses `commit-tree` plus `update-ref`, with no scratch worktree. Paseo that cannot be read is said once. Merged branches are pushed under `always`. A project already current still catches its changes up, because both `update` and `applyUpdate` dropped the `already-current` refusal. Proof passed.
+- Task 4 (delivered work stays delivered after an update): yes. `codeTree` leaves out of the tree the kit files named in the install record, the record itself, `bin/govkit` and the AGENTS.md rules block. `codeId`, `changedLines`, the changed files, `filesSince` and `changedFilesLines` use it. With no install record the tree is whole. Proof passed (18/18).
+- Task 5 (one command updates every project on this host): yes. `sweep.mjs` searches the folder to two levels (skipping hidden and dependency folders) plus Paseo's project folders, takes each project's main checkout once, leaves out the kit itself, runs each project's own launcher with `update`, and prints one line per project. It also says when Paseo was not searched and when the kit here holds a later tag than the source. `govkit.mjs` refuses `update --all` outside the kit and refuses `--in` without `--all`. `govkit.yaml` runs the sweep test. Proof passed (3/3).
+- Task 6 (a project files follow-ups for the kit in the kit): yes, with one difference. `addInKit` finds kit checkouts under `~/Dev` and among Paseo's projects, runs the kit's own `follow-up add … --project <name>`, and refuses `no-kit` naming where it looked. In the kit, `--project` writes `project:` and seen-in `direct work`. The difference: when no kit checkout's origin matches the install record's source, `kitFor` falls back to the first kit it found. The plan said to use the one with that origin. This is harmless on this host (a note below). Proof passed (24/24).
+- Task 7 (planning puts unasked follow-ups to the owner): yes. `inputs.mjs` adds "Offered follow-ups to put to the owner": offered follow-ups seen in direct work or in a plan that is not open, with the project. The planning card's approve-intent stop puts them to the owner. Proof passed (53/53).
+- Task 8 (the guide and the trace say what was built): yes. check-cards exits 0.
+- The delivery as a whole: the project's check fails 2 tests. Reading the code without running it, the likely cause is this: task 6 added `project` to the follow-up template's keys but not to `OPTIONAL` in `records.mjs`, so `validateEntry` now reports `the template's key "project" is missing or empty` for a follow-up without it. `tests/govkit/records.test.mjs` builds follow-ups with `filled('follow-ups', 'follow-up', {for, 'seen-in', status, …})` and no `project`, then asserts `validateEntry(...)` is `[]` at line 75 and at line 135. Those two assertions sit in two separate tests, which matches the count of two. The worker's extra run for task 8 left out `records.test.mjs`. This is an open finding against the delivery.
+
+## Did anything unplanned change?
+No file outside the plan changed (the mechanical check says none, and the diff agrees). `plans/projects-stay-current/ledger.md` holds the plan's own records. Inside tasks:
+- `releaseBranch` moved from release.mjs to install.mjs and is shared; the evidence explains it.
+- `git-store.mjs` now imports `install.mjs`, which already imports `git-store.mjs`. This is a module cycle. It works today because neither file uses the other's exports at load time, but it is fragile.
+- The update's commit uses `--no-verify`.
+- `kitFor` falls back to any kit checkout.
+None of these is outside its task's scope.
+
+## Were the planned tests and documents made?
+- Tests: every planned test exists, and each task's proof passed. They are: the release case; the install cases (commit on main, launcher, leftover branches, main off the default branch or dirty, push under balanced, manual and always, the five changes with catch-up, unreadable Paseo); the deliver case after a merged kit update; the new `sweep.test.mjs` (in the check); the follow-up cases (`--kit`, `--project`, no kit); and the action case for the planning list. The project's check, however, is not green. The cause is an existing test (`records.test.mjs`) that the new template key breaks, not a missing planned test.
+- `govkit/docs/install-and-update.md` makes its planned point to the owner and to an agent: what an update commits, merges and pushes under each setting, when it skips a change and how a later run catches it up, the launcher rule, `update --all` and where it looks, `follow-up add --kit`, and the new refusals (`already-released`, `update-refused` for the checkout or launcher, `no-folder`, `no-kit`). It no longer says an update commits nothing or refuses on an open change. I checked each claim against the code above, and they are true. It does not mention `--no-verify`, which is minor.
+- `govkit/rules/follow-ups.md` says that a kit defect noticed in a project is filed with `--kit`, what that does, the refusal, `--project` in the kit, and that planning puts unasked offered follow-ups to the owner. This is true.
+- `govkit/trace.md` has rows for the two new requirements and the changed distribution rows. The new rows point at requirements that are not yet in `capabilities/` until completion adds them; this is already recorded as the note in evidence entry 12.
+
+## Is each scenario shown by evidence?
+- One command updates every project on this host:
+  - A sweep: the sweep test (one run finds the folder and Paseo projects, updates each, one line each). To check: in the kit's repository run `bin/govkit update --all --in <a folder of scratch projects on an earlier release>`. You should see one line per project with `Report: <old> -> <new> · merged: … · skipped: … · pushed: none`, and each project's main gains one commit `govkit: update the kit from <old> to <new>`.
+  - One project refuses: the sweep test (an edited kit file is reported `refused:` and the others are still updated).
+  - Paseo is not there: the sweep test case with Paseo unreadable.
+  - Already current: the sweep test reports a current project, and the install test shows a current project catching up a freed change.
+- A release is a version tag cut by one command:
+  - A release is cut, The check fails, What a release holds: unchanged, and the existing release cases pass.
+  - The commit is already released: the new release case. To check: in a scratch copy of the kit, run `bin/govkit release patch` twice with no commit between. The second run should refuse with `already-released`, naming the first tag, and no new tag should exist (`git tag --points-at HEAD` shows one).
+- One command updates a project to a later release:
+  - An update: install test (the launcher is replaced along with the kit's files).
+  - The update is committed: install tests (commit on main; push to a bare origin under balanced, none under manual). To check: update a scratch project with an open change and run `git log --oneline -2 main`. You should see one new commit naming both versions. With `publication: manual`, `git log origin/main` should be unchanged.
+  - The default branch is not ready: install test (off main or dirty: refused, nothing changed).
+  - A kit file was edited in the project: install tests (edited kit file and edited launcher are named, nothing changed).
+  - A change is open: install test (a clean change with a worktree and one without both take the update). To check: after that update, `git log --oneline -1 change/<name>` shows `govkit: merge main into this change after the update to <tag>`, and the change's worktree holds the new `govkit/install.json`.
+  - A change is skipped: install test (a conflicting, an edited and a busy change are named and left as they were). To check: in the same project, give one change uncommitted edits in its worktree before the update. The `Skipped (a later update catches them up):` line names it as `uncommitted changes in its worktree (…)`, and its branch tip is unchanged.
+  - A skipped change is caught up: install test (the second run on a current project merges the freed change).
+  - A leftover branch: install test (merged, plan-less and ended branches do not block).
+  - Which version: install test (`version` names a differing launcher).
+- A project files follow-ups for the kit in the kit:
+  - Filed for the kit: follow-up test. To check: in a scratch project installed from the kit, run `bin/govkit follow-up add --kit --for new --summary "x" --why "y" --seen "z"`. It should say `Filed in the kit at <kit folder>`. Then `bin/govkit follow-up list` in the kit shows it as offered, and `follow-up show <id>` shows `project: <scratch project name>`. `git status` in the project shows nothing new.
+  - The kit is not here: follow-up test (refuses `no-kit`, names `~/Dev (two levels)` and Paseo's projects, writes nothing).
+
+These scenarios are shown by the task proofs. The project's check as a whole failed, though, so the delivery is not yet shown green.
+
+## What could be improved
+- The delivery check records only the tail of a failing project check, so the failing tests' names are lost and the reviewer cannot see which tests failed without running them · why: a failed check should say which tests failed, or the review has to guess or rerun · seen: the project check in this review's mechanical check shows `# fail 2` and no `not ok` line · for: execution
+- git-store.mjs and install.mjs now import each other · why: a module cycle that works only while neither uses the other's exports at load time; one small top-level use breaks the kit · seen: `import {locateBlock} from './install.mjs'` in git-store.mjs, `import {git} from './git-store.mjs'` in install.mjs · for: distribution
+
+## Findings
+- [open] The project's check fails 2 of 489 tests. Reading the code, the likely cause is that task 6 made the new follow-up key `project` a required template key (it is not in `OPTIONAL` in `govkit/bin/lib/records.mjs`). The follow-ups that `tests/govkit/records.test.mjs` builds without it then fail `validateEntry(...) === []` at lines 75 and 135. Either make `project` optional or have that test fill it, then confirm the check passes · evidence: mechanical check "Project check … failed (exit 1) … # fail 2"; `govkit/records/follow-ups.md` adds `- project:`; `records.mjs:93,146`; `tests/govkit/records.test.mjs:74-75,134-135` · touches: delivery
+- [note] The update's commit uses `git commit --no-verify`, which bypasses the project's own commit hooks. The plan does not mention it and the guide does not say it · evidence: `govkit/bin/lib/install.mjs` applyUpdate
+- [note] `follow-up add --kit` falls back to the first kit checkout it finds when none has the install record's source as its origin. The plan said to use the one with that origin, and the evidence and guide say "first", so a host with two kit clones could file in the wrong one · evidence: `kitFor` in `govkit/bin/lib/follow-up.mjs`
