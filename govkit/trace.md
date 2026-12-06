@@ -1,7 +1,7 @@
 # Trace: which requirement each part serves
 
 Every card, rule, command and template must serve a requirement of one of
-the kit's eight capabilities (`capabilities/`). This table holds that trace,
+the kit's capabilities (`capabilities/`). This table holds that trace,
 so the cards and rules need not cite requirements. Every live requirement
 has a row. No agent loads it; it is for checking the kit.
 
@@ -23,6 +23,15 @@ has a row. No agent loads it; it is for checking the kit.
 | Acceptance changes the requirements exactly as the items say | `cards/completion.md`, `apply-delivered`; `records/plan-ledger.md, completion`, "Integrated"; `bin/lib/integrate.mjs` |
 | A completed plan is never reopened | `cards/completion.md`, Notes; `bin/lib/complete.mjs` |
 | No change is stopped for a budget, and its cost is measured afterwards | `bin/lib/measure.mjs` (`govkit measure`); no card or command stops a change for cost |
+
+## distribution
+
+| Requirement | Served by |
+|---|---|
+| A release is a version tag cut by one command | `govkit release` in `bin/lib/release.mjs`; the list of what a release holds in `install-manifest.txt` |
+| One command installs the kit in a project | `govkit install` and `install` in `bin/lib/install.mjs`; `docs/install-and-update.md` |
+| One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `versionOf` in `bin/lib/install.mjs`); `docs/install-and-update.md` |
+| The kit's files and the project's files are kept apart | `install-manifest.txt`; the record `govkit/install.json` and the rules block (`locateBlock`, `withBlock`) in `bin/lib/install.mjs` |
 
 ## execution
 

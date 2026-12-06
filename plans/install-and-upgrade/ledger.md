@@ -175,3 +175,115 @@ The plan at 315b74beb, tasks 1 to 3 and the Tests and Documentation sections, ea
 
 ## Findings
 none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: install-and-upgrade
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 3df5f9af6
+summary: install, update and version written; install.test.mjs passes (11 tests)
+task: 1
+outcome: done
+worker: tasks-20261206025548 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/install-manifest.txt` (new, 1.1): bin, cards, records, rules, standards, preamble, config, design.md and itself.
+- `govkit/bin/lib/install.mjs` (new, 1.2 to 1.4): `install`, `update`, `applyUpdate`, `versionOf`, the block writer (`locateBlock`, `withBlock`, `blockText`) and the release fetch (`fetchRelease`: a bare clone of the source in a temporary folder, the manifest's paths unpacked with `git archive`; nothing enters the project's repository). Install writes the kit files, `bin/govkit`, the block in `AGENTS.md` (at the top when there is none), `govkit.yaml` only when absent, `/.govkit/` in `.gitignore` when missing, and `govkit/install.json` (version, source = origin address or the folder, commit, sha256 of each kit file and of the block). It commits nothing and its closing message says to commit on the default branch before a change is opened. Update: the installed command finds and unpacks the release, then runs that release's own `govkit.mjs update --apply` in the project; that code collects every problem (edited or missing kit file, edited block, broken markers, open `change/*` branch, same or earlier release) and refuses naming each one, reads every new file and renders the block first, and only then writes. `govkit.yaml`, `capabilities/`, the records branch, the text outside the markers and any documentation map are never touched.
+- `govkit/bin/govkit.mjs` (1.5): verbs `install`, `update`, `version` with usage, example and a `help` note that says what happened and what to do; `install` needs no checkout around the folder it is run in beyond the kit's. Four internal options of `update` (`--apply`, `--release`, `--commit`, plus `--from`) carry the release's code to its own update; they are not in the usage line.
+- `tests/govkit/install.test.mjs` (new, 1.6) and `govkit.yaml` (1.7): the check lists it.
+
+## Proof observed
+`node --test tests/govkit/install.test.mjs`: 11 tests, 11 pass, 0 fail (about 7 s). It covers: the rules block on four small texts (none, one, a marker missing, a marker doubled); a fresh install from a scratch kit repository with two tags (kit files only, no audit/docs/PLAN/needs/trace, nothing committed, the project's own files unchanged, record contents, the closing message); a release installed in a project runs `bin/govkit status`; `.gitignore` and a file under `.govkit/` not showing in `git status`; every install refusal leaves the folder as it was; `version` before and after an edit; update refusals (edited file, missing file, edited block, open change) and a successful update (dropped file removed, new file added, own files unchanged, no tag or ref of the kit in the project, already-current and earlier-release refusals); an unreadable source; `version` in the kit's own repository. No scratch folder was left in /tmp. passed
+
+## Differs from the task
+- Update passes the release's code four internal options (`--apply <folder>`, `--release`, `--commit`, and `--from` as the source) instead of a separate entry point; the task says only that the release's code does the update. They are accepted by `update` but not in its usage line.
+- On update the launcher `bin/govkit` is written only when it is missing; the task does not say whether an update rewrites it, and the record hashes only the files under `govkit/`.
+- The kit's repository is found from the folder `install` is run in, not from the command's own folder, because `bin/govkit` runs a cached copy of the committed kit.
+- `release.test.mjs` and the `release` verb are task 2; the `govkit.mjs` edits for them are listed in that entry.
+
+## What could be improved
+- A test run that proves no temporary folder is left behind (a runner guard) for the install and release tests · why: each test removes its folders in `after`, but nothing proves it mechanically · seen: `tests/govkit/install.test.mjs`, `tests/govkit/release.test.mjs` · for: distribution
+- `bin/govkit` in a project is written once and never refreshed by an update · why: a later release that changes the launcher would not reach projects · seen: `applyUpdate` in `govkit/bin/lib/install.mjs` · for: distribution
+
+## Findings
+- [note] A fresh project's first command (`status`) needs no records branch: it ran in a scratch project with no `records` branch and the branch was not created · evidence: `tests/govkit/install.test.mjs`, "a release installed in a project runs"
+- [note] The first release (`govkit-v0.1.0`) must be cut from a commit that holds task 1's files, since an install needs `govkit/install-manifest.txt` in the tag · evidence: `govkit/bin/lib/install.mjs`, `fetchRelease`
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: install-and-upgrade
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 3df5f9af6
+summary: release command written; release.test.mjs passes (6 tests)
+task: 2
+outcome: done
+worker: tasks-20261206025548 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/release.mjs` (new, 2.1): `release` takes patch, minor or major. It refuses outside the kit's own repository, off the default branch, with uncommitted changes (ignoring `.govkit/`), when the project's check fails, and when a path of the manifest is not in the commit; it announces the check with its time limit before it runs; the next tag is worked out from the highest `govkit-v<major>.<minor>.<patch>` (the first is `govkit-v0.1.0`); an annotated tag is made and pushed to `origin` only, or stays local with a message when there is no `origin`; it prints the tag and the install line.
+- `govkit/bin/lib/integrate.mjs`: `defaultBranch` is exported (one word added).
+- `govkit/bin/govkit.mjs` (2.2): the verb `release <patch|minor|major>` with usage, example and a `help` note.
+- `tests/govkit/release.test.mjs` (new, 2.3) and `govkit.yaml` (2.4): the check lists it.
+
+## Proof observed
+`node --test tests/govkit/release.test.mjs`: 6 tests, 6 pass, 0 fail (about 3 s): the next number (first tag, each kind, ignoring other tags); a release with a passing check (annotated, announced, pushed to `origin` and not to a second bare remote, then patch, minor, major in turn); no `origin` (stays local, says so); no tag when the check fails and one once it passes; no tag off the default branch, with uncommitted changes, outside the kit's repository, or for a bad kind; the manifest check. Together with install.test.mjs and usage.test.mjs: 25 pass, 0 fail. passed
+
+## Differs from the task
+- The default branch is `origin`'s HEAD when it is set, else `main` or `master` if the repository has one, else the primary checkout's branch (`releaseBranch` in `release.mjs`). `defaultBranch` of `integrate.mjs` alone cannot tell a primary checkout that is on a side branch from the default, so a release cut there would not have been refused.
+- A failed push of the tag leaves the tag made locally and says how to push it; the task does not say what happens then.
+
+## What could be improved
+none
+
+## Findings
+- [note] `release` cuts a tag even when the commit already holds a tag; a second release on the same commit is not refused · evidence: `govkit/bin/lib/release.mjs`
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: install-and-upgrade
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 3df5f9af6
+summary: documents written; check-cards prints no problems
+task: 3
+outcome: done
+worker: tasks-20261206025548 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/docs/install-and-update.md` (new, 3.1): for the owner and for an agent bringing a project onto the kit; it makes the point that one command each releases, installs, updates and reports the version, which files are the kit's and which the project's, and what each refusal means and what to do (a table of the refusal codes of install, update and release); it says what a host needs (`git`, Node 20.11 or later, `tar`), that nothing is committed, and that an install must be committed on the default branch before a change is opened. It is user documentation, not part of a release. Each claim was checked against `install.mjs`, `release.mjs` and the tests.
+- `govkit/design.md` (3.2): the capability table gains `distribution` and `project-processes`, each with its "What it is" line word for word from its purpose on the records branch; the `project-processes` row says it has no requirements yet and names its wanted item `project-defined-processes`.
+- `govkit/trace.md` (3.3): a `distribution` table with one row for each of the four requirements.
+- `AGENTS.md` (3.4), this repository's own part only: "What is where" names the install and update document, says `capabilities/` lists nine, and names the four new commands in the command list.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` printed `6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems`. The check does not read these documents; I read them back against the code. passed
+
+## Differs from the task
+- `govkit/trace.md`: its opening sentence said "eight capabilities"; I changed it to "the kit's capabilities (`capabilities/`)" so that it stays true. 
+- `AGENTS.md`: besides the two edits asked for, the command list in "What is where" names `install`, `update`, `version` and `release`.
+
+## What could be improved
+none
+
+## Findings
+- [note] `capabilities/` holds eight files today; "nine" in `AGENTS.md` and the `distribution` table of the trace are true only once completion adds `capabilities/distribution.md` · evidence: `ls capabilities`; plan task 3.4

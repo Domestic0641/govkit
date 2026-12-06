@@ -16,6 +16,8 @@
 //   govkit follow-up list [--for <capability|new>] [--status <status>] [--plan <name>] | govkit follow-up show <id>
 //   govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>"
 //   govkit record new <name> [<kind> [--level <l>] [--task <n>] [--id <id>] [--items <ids>]] | govkit record show <name> [<kind>] | govkit record submit <name> [<kind> [--file <path>|-]]
+//   govkit install <project folder> [--version <tag>] | govkit update [--version <tag>] [--from <repository>] | govkit version
+//   govkit release patch|minor|major
 //   govkit status
 //   govkit help [<verb>]
 import {join} from 'node:path';
@@ -32,12 +34,14 @@ import {recordNew, recordShow, recordSubmit} from './lib/record-cmd.mjs';
 import {hand, handWait, status} from './lib/hand.mjs';
 import {rule, standard} from './lib/session.mjs';
 import {launcherFor} from './lib/launch.mjs';
+import {release} from './lib/release.mjs';
+import {install, update, applyUpdate, versionOf} from './lib/install.mjs';
 import {list as listFindings, settle as settleFinding} from './lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp, list as listFollowUps, show as showFollowUp} from './lib/follow-up.mjs';
 
 const kitRoot = join(import.meta.dirname, '..');
-const USAGE = 'usage: govkit next [<name>] | govkit start <action> <name> [--request "<words>" | --request-file <file>] [--fresh] [--full] | govkit rule <name> | govkit standard <name> | govkit route <action> <name> <route name> [--owner "<words>" | --unchanged "<why>"] [--check] | govkit draft <name> item <id> | govkit draft <name> purpose <capability> | govkit draft <name> plan --items <id>[,<id>] | govkit open <name> --items <id>[,<id>] --approved "<their words>" | govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>" | govkit hand <name> --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] [--wait [--timeout <seconds>]] | govkit hand wait <id> [--timeout <seconds>] | govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh] | govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"] | govkit measure <plan> [--json] | govkit follow-up add|set|list|show … | govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>" | govkit record new <name> [<kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>[,<id>]]] | govkit record show <name> [<kind> [--id <id>] [--instructions]] | govkit record submit <name> [<kind> [--id <id>] [--file <path>|-]] | govkit status | govkit help [<verb>]';
-const VALUE = ['--plan', '--request', '--request-file', '--owner', '--unchanged', '--item', '--items', '--approved', '--capability', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status', '--touches', '--level', '--task', '--id', '--file'], SWITCH = ['--fresh', '--full', '--check', '--ready', '--all', '--wait', '--json', '--no-project-check', '--instructions'];
+const USAGE = 'usage: govkit next [<name>] | govkit start <action> <name> [--request "<words>" | --request-file <file>] [--fresh] [--full] | govkit rule <name> | govkit standard <name> | govkit route <action> <name> <route name> [--owner "<words>" | --unchanged "<why>"] [--check] | govkit draft <name> item <id> | govkit draft <name> purpose <capability> | govkit draft <name> plan --items <id>[,<id>] | govkit open <name> --items <id>[,<id>] --approved "<their words>" | govkit items [--capability <c>] [--ready] [--all] | govkit item show <id> | govkit item drop <id> --owner "<words>" | govkit hand <name> --unit research|tasks|plan-review|delivery-review [--questions <n,…>] [--tasks <n,…>] [--wait [--timeout <seconds>]] | govkit hand wait <id> [--timeout <seconds>] | govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh] | govkit level <plan> check|review|challenge [--owner "<their words>"] [--why "<reason>"] | govkit measure <plan> [--json] | govkit follow-up add|set|list|show … | govkit finding list <plan> | govkit finding settle <plan> <entry>.<n> corrected|accepted|dropped --touches meaning|tasks|delivery --why "<one line>" | govkit record new <name> [<kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>[,<id>]]] | govkit record show <name> [<kind> [--id <id>] [--instructions]] | govkit record submit <name> [<kind> [--id <id>] [--file <path>|-]] | govkit install <project folder> [--version <tag>] | govkit update [--version <tag>] [--from <repository>] | govkit version | govkit release patch|minor|major | govkit status | govkit help [<verb>]';
+const VALUE = ['--plan', '--request', '--request-file', '--owner', '--unchanged', '--item', '--items', '--approved', '--capability', '--unit', '--questions', '--tasks', '--timeout', '--for', '--summary', '--why', '--seen', '--approach', '--not-checked', '--seen-in', '--status', '--touches', '--level', '--task', '--id', '--file', '--version', '--from', '--apply', '--release', '--commit'], SWITCH = ['--fresh', '--full', '--check', '--ready', '--all', '--wait', '--json', '--no-project-check', '--instructions'];
 // The options of each `govkit follow-up` subcommand, and its positional words after `follow-up` (sub-command first).
 const FOLLOW = {add: {opts: ['for', 'summary', 'why', 'seen', 'approach', 'not-checked', 'seen-in', 'owner'], pos: 1}, set: {opts: ['owner', 'item', 'plan'], pos: 2}, list: {opts: ['for', 'status', 'plan'], pos: 1}, show: {opts: [], pos: 2}};
 const FOLLOW_USAGE = {add: 'govkit follow-up add --for <capability|new> --summary "<one line>" --why "<…>" --seen "<…>" [--approach "<…>"] [--not-checked "<…>"] [--seen-in <plan>] [--owner "<their words>"]',
@@ -48,17 +52,21 @@ const COMMANDS = USAGE.replace(/^usage: /, '').split(/ \| (?=govkit )/);
 const usageOf = v => v === 'follow-up' ? Object.values(FOLLOW_USAGE) : COMMANDS.filter(x => x.split(' ')[1] === v);
 const EXAMPLE = {next: 'govkit next my-plan', start: 'govkit start planning my-plan', rule: 'govkit rule findings', standard: 'govkit standard testing', route: 'govkit route planning my-plan "intent approved" --check',
   draft: 'govkit draft my-plan item search-notes', open: 'govkit open my-plan --items search-notes --approved "yes, as shown"', items: 'govkit items --ready', item: 'govkit item show search-notes', hand: 'govkit hand my-plan --unit tasks --tasks 1,2 --wait',
-  'deliver-check': 'govkit deliver-check my-plan --tasks 2,3',
+  'deliver-check': 'govkit deliver-check my-plan --tasks 2,3', release: 'bin/govkit release minor', install: 'bin/govkit install ../my-project --version govkit-v0.1.0', update: 'bin/govkit update', version: 'bin/govkit version',
   level: 'govkit level my-plan challenge --owner "look at it harder"', measure: 'govkit measure my-plan', record: 'govkit record new my-plan plan-review --level check', finding: 'govkit finding settle my-plan 3.1 corrected --touches tasks --why "fixed in task 2"', status: 'govkit status'};
 EXAMPLE['follow-up'] = 'govkit follow-up set --plan my-plan open --owner "yes, take them up"';
 // What a verb's help adds: a line the agent needs before it calls the verb.
-const NOTE = {'deliver-check': "runs each task's proof (up to 120 s each) and the project's check (up to its own limit), and says before it starts how long that may take; on code an earlier check covered it reuses their results, and --fresh runs them again"};
+const NOTE = {release: "run in the kit's own repository, on the default branch with nothing uncommitted: it announces and runs the project's check (govkit.yaml; the longest it may take is said before it starts), then makes the next annotated tag govkit-v<major>.<minor>.<patch> (the first is govkit-v0.1.0) and pushes that tag to the remote origin only; with no origin the tag stays local. It makes no tag when the check fails, off the default branch, or when a path of govkit/install-manifest.txt is missing",
+  install: "run from the kit's repository, with the project's top folder: it copies a release (the latest, or --version) into the project's govkit/ folder, writes bin/govkit, the kit's rules block in AGENTS.md, govkit.yaml when the project has none and /.govkit/ in .gitignore, and commits nothing; commit what it lists on the default branch before opening a change. It refuses a folder that already has govkit (use update), the old kit, or a bin/govkit or govkit/ that is not the kit's; it never changes the project's own files",
+  update: "run in the project: it brings the kit's files and rules block to the latest later release (or --version) of the recorded source (or --from), removes files the release dropped, and commits nothing. It refuses, naming each file, when a kit file or the block was edited or is missing, and when a change is open (finish or drop it first), and when the project is already at that release",
+  version: "run in the project: says which release is installed, where it came from and which kit files differ from it; in the kit's own repository it names the latest release",
+  'deliver-check': "runs each task's proof (up to 120 s each) and the project's check (up to its own limit), and says before it starts how long that may take; on code an earlier check covered it reuses their results, and --fresh runs them again"};
 // A refusal of the line prints that verb's usage alone; with no verb that is known, all of it.
 const usage = (extra, v = verb) => { const lines = VERBS.includes(v) ? usageOf(v) : []; process.stderr.write((extra ? `${extra}. ` : '') + (lines.length ? `usage: ${lines.map(l => l.replace(/^usage: /, '')).join(' | ')}` : USAGE) + '\n'); process.exit(2); };
 
 const argv = process.argv.slice(2), [verb, ...rest] = argv;
 
-const VERBS = ['next', 'start', 'rule', 'standard', 'route', 'draft', 'open', 'items', 'item', 'hand', 'deliver-check', 'level', 'measure', 'follow-up', 'finding', 'record', 'status'];
+const VERBS = ['next', 'start', 'rule', 'standard', 'route', 'draft', 'open', 'items', 'item', 'hand', 'deliver-check', 'level', 'measure', 'follow-up', 'finding', 'record', 'install', 'update', 'version', 'release', 'status'];
 if (verb === 'help' || verb === '--help' || verb === '-h') {
   const v = rest[0];
   if (v !== undefined && !VERBS.includes(v)) usage(`unknown command "${v}"${didYouMean(v, VERBS)}`, 'help');
@@ -79,10 +87,10 @@ if (verb === 'item' && !['show', 'drop'].includes(pos[0])) usage(`item takes sho
 if (verb === 'follow-up' && !FOLLOW[pos[0]]) usage(`follow-up takes add, set, list or show${pos[0] ? `, not ${pos[0]}` : ''}`);
 if (verb === 'record' && !['new', 'show', 'submit'].includes(pos[0])) usage(`record takes new, show or submit${pos[0] ? `, not ${pos[0]}` : ''}`);
 if (verb === 'finding' && !['list', 'settle'].includes(pos[0])) usage(`finding takes list or settle${pos[0] ? `, not ${pos[0]}` : ''}`);
-const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: [], start: ['request', 'request-file', 'fresh', 'full'], rule: [], standard: [], route: ['owner', 'unchanged', 'check'], level: ['owner', 'why'], 'deliver-check': ['tasks', 'timeout', 'no-project-check', 'fresh'], draft: ['items'], open: ['items', 'approved'], items: ['capability', 'ready', 'all'], item: pos[0] === 'drop' ? ['owner'] : [], finding: pos[0] === 'settle' ? ['touches', 'why'] : [], record: {new: ['level', 'task', 'id', 'items', 'for'], show: ['id', 'instructions'], submit: ['id', 'file', 'owner']}[pos[0]] ?? [], hand: waiting ? ['timeout'] : ['unit', 'questions', 'tasks', 'wait', 'timeout'], measure: ['json'], status: []}[verb];
+const allowed = verb === 'follow-up' ? FOLLOW[pos[0]].opts : {next: [], start: ['request', 'request-file', 'fresh', 'full'], rule: [], standard: [], route: ['owner', 'unchanged', 'check'], level: ['owner', 'why'], 'deliver-check': ['tasks', 'timeout', 'no-project-check', 'fresh'], draft: ['items'], open: ['items', 'approved'], items: ['capability', 'ready', 'all'], item: pos[0] === 'drop' ? ['owner'] : [], finding: pos[0] === 'settle' ? ['touches', 'why'] : [], record: {new: ['level', 'task', 'id', 'items', 'for'], show: ['id', 'instructions'], submit: ['id', 'file', 'owner']}[pos[0]] ?? [], hand: waiting ? ['timeout'] : ['unit', 'questions', 'tasks', 'wait', 'timeout'], measure: ['json'], install: ['version'], update: ['version', 'from', 'apply', 'release', 'commit'], version: [], release: [], status: []}[verb];
 for (const k of Object.keys(flags)) if (!allowed.includes(k)) usage(`--${k} is not an option of ${verb}`);
 if (flags.request !== undefined && flags['request-file'] !== undefined) usage('give --request or --request-file, not both');
-const need = verb === 'follow-up' ? (pos[0] === 'set' ? [flags.plan === undefined ? 3 : 2, flags.plan === undefined ? Infinity : 2] : [FOLLOW[pos[0]].pos, FOLLOW[pos[0]].pos]) : {next: [0, 1], start: [2, 2], rule: [1, 1], standard: [1, 1], route: [3, Infinity], draft: [2, 3], open: [1, 1], items: [0, 0], item: [2, 2], finding: pos[0] === 'settle' ? [4, 4] : [2, 2], record: [2, 3], hand: [waiting ? 2 : 1, waiting ? 2 : 1], level: [2, 2], 'deliver-check': [1, 1], measure: [1, 1], status: [0, 0]}[verb];
+const need = verb === 'follow-up' ? (pos[0] === 'set' ? [flags.plan === undefined ? 3 : 2, flags.plan === undefined ? Infinity : 2] : [FOLLOW[pos[0]].pos, FOLLOW[pos[0]].pos]) : {next: [0, 1], start: [2, 2], rule: [1, 1], standard: [1, 1], route: [3, Infinity], draft: [2, 3], open: [1, 1], items: [0, 0], item: [2, 2], finding: pos[0] === 'settle' ? [4, 4] : [2, 2], record: [2, 3], hand: [waiting ? 2 : 1, waiting ? 2 : 1], level: [2, 2], 'deliver-check': [1, 1], measure: [1, 1], install: [1, 1], update: [0, 0], version: [0, 0], release: [1, 1], status: [0, 0]}[verb];
 if (verb === 'hand' && !waiting && flags.unit === undefined) usage('hand needs --unit <unit>');
 if (verb === 'hand' && !waiting && flags.timeout !== undefined && flags.wait !== true) usage('--timeout goes with --wait');
 if (waiting && flags.timeout !== undefined && !/^\d+$/.test(flags.timeout)) usage('--timeout takes a number of seconds');
@@ -93,13 +101,14 @@ if (pos.length < need[0] || pos.length > need[1]) usage();
 
 try {
   const cwd = process.cwd(), top = git(cwd, ['rev-parse', '--show-toplevel'], {soft: true})?.trim();
-  const reads = verb === 'rule' || verb === 'standard';   // these read the kit alone: a folder outside a checkout remembers nothing
+  const reads = verb === 'rule' || verb === 'standard' || verb === 'install';   // these read the kit alone: a folder outside a checkout remembers nothing
   if (!top && !reads) throw new Refusal('not-a-checkout (stop): this folder is not inside a git checkout. Nothing was written or committed.');
   // A call that names a plan runs in that plan's checkout, whichever one it was typed in (the worktree once the change is open).
   const named = {next: pos[0], start: pos[1], route: pos[1], draft: pos[0], open: pos[0], hand: waiting ? undefined : pos[0], finding: pos[1], record: pos[1], level: pos[0], 'deliver-check': pos[0], measure: pos[0]}[verb];
   const ctx = {repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, `${line}\n`)};
   let r;
   if (verb === 'next') r = next(ctx, {name: pos[0]});
+  else if (verb === 'install') r = install({project: pos[0], version: flags.version, cwd});
   else if (reads) r = (verb === 'rule' ? rule : standard)(ctx, {name: pos[0]});
   else if (verb === 'start') r = start(ctx, {action: pos[0], name: pos[1], request: flags.request, requestFile: flags['request-file'], fresh: flags.fresh === true, full: flags.full === true});
   else if (verb === 'hand' && waiting) r = handWait(ctx, {id: pos[1], ...(flags.timeout !== undefined ? {timeout: Number(flags.timeout)} : {})});
@@ -115,6 +124,10 @@ try {
   }
   else if (verb === 'level') r = level(ctx, {name: pos[0], level: pos[1], owner: flags.owner, why: flags.why});
   else if (verb === 'measure') r = measure(ctx, {name: pos[0], json: flags.json === true});
+  else if (verb === 'update' && flags.apply !== undefined) r = applyUpdate({project: cwd, dir: flags.apply, tag: flags.release, commit: flags.commit, source: flags.from});
+  else if (verb === 'update') r = update({project: cwd, version: flags.version, from: flags.from});
+  else if (verb === 'version') r = versionOf({project: cwd});
+  else if (verb === 'release') r = release({repo: top, kind: pos[0], say: ctx.say});
   else if (verb === 'status') r = status(ctx);
   else if (verb === 'open') r = open(ctx, {name: pos[0], items: flags.items, approved: flags.approved});
   else if (verb === 'draft' && pos[1] === 'plan') r = draftPlan(ctx, {name: pos[0], items: flags.items});
