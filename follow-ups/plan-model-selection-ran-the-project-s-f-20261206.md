@@ -28,5 +28,5 @@ none
 - summary: Plan model-selection ran the project's full check about seven times, three of them blind reruns after timeouts the planner misread
 - for: review
 - seen-in: model-selection
-- status: open
-- note:
+- status: done
+- note: done: A: mark it done, overtaken by main 39f097ed4 (a long check passes and is noted, one check at a time, a pass is reused at the merge); its text keeps the three misread timeouts
