@@ -163,9 +163,9 @@ Loaded in every session, inside an action or not.
   the owner names and nothing beyond it. Quote their words in the commit
   message. If the work makes one of a capability's requirements
   untrue, say so and offer the edit to that requirement under the same yes.
-- **No:** do what the owner directed, directly. The owner may still ask for
-  a plan and its reviews; such a plan says that no requirement
-  changes.
+- **No:** do what the owner directed, directly. Its tasks go to a cheap
+  worker by preference, and you check the result. The owner may still ask
+  for a plan and its reviews; such a plan says that no requirement changes.
 - **No direction from the owner:** write nothing.
 - Never take "directly" from urgency, small size or "just fix it": only
   from the owner saying so. Direct work that grows past the named scope
