@@ -81,3 +81,44 @@ An install or an update writes only the kit's own files.
 - THEN it writes no documentation map; a project may keep its own
 
 (plan `install-and-upgrade`)
+
+### Requirement: A project on the old kit can be moved to govkit (R5)
+A guided, one-time process moves a project from the old kit without losing what the owner decided there.
+
+#### Scenario: Changes in flight
+- WHEN a project has a change in flight under the old kit
+- THEN the move lists it and does not start until it is finished, or the owner says to park it
+
+#### Scenario: Specs become capabilities
+- WHEN a project's specs are moved
+- THEN each requirement and its scenarios go to a capability, the grouping into capabilities is proposed by the kit's rule for capability boundaries, and the owner approves the capabilities and their purposes
+
+#### Scenario: Specs that are better regrouped
+- WHEN a project's specs overlap, or split one subject across several
+- THEN the move proposes how to consolidate or reorganise them, and the owner approves the result
+
+#### Scenario: A spec that looks out of date
+- WHEN a spec no longer matches the project as it is
+- THEN the move points it out, and the owner keeps, corrects or drops it
+
+#### Scenario: History is kept
+- WHEN a project has archived changes, finished roadmaps or closed proposals
+- THEN they stay as they are, in a place named as history
+
+#### Scenario: Unfinished wants
+- WHEN a project has unfinished roadmap items or open improvement proposals
+- THEN each is offered as a wanted item or a follow-up, and the owner keeps or drops it
+
+#### Scenario: The old kit is replaced
+- WHEN the move is carried out
+- THEN the old kit's files and its block in the agent instructions are removed, govkit is installed, and the project's own instructions are kept
+
+#### Scenario: Places that call the old kit
+- WHEN the project's own code, tests or documents name the old kit's files or commands
+- THEN the move lists each place before it starts
+
+#### Scenario: The report
+- WHEN a move has finished
+- THEN it reports what was moved, what was kept as history, what was dropped and what is left for the owner
+
+(plan `move-from-old-kit`)

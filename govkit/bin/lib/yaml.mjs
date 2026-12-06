@@ -78,3 +78,13 @@ export function renderReadableYaml(value, indent = 0) {
   }
   return `${lines.join('\n')}\n`;
 }
+
+// The number of the first line that gives a key an inline `{…}` value (the kit's YAML has no such form; it is written in
+// block form, one key to a line), or null. Comments and quoted text are not looked into.
+export function inlineMapAt(text) {
+  for (const [index, sourceLine] of String(text).split(/\r?\n/u).entries()) {
+    const raw = withoutInlineComment(sourceLine).trim();
+    if (/^(?:- )?[^:"'\[{]+:\s+\{/u.test(raw)) return index + 1;
+  }
+  return null;
+}

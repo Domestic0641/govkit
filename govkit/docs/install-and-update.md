@@ -126,6 +126,16 @@ naming the project; nothing is written in the project. With no such kit found it
 refuses and says where it looked. In the kit, `--project <name>` does the
 same. The kit's planning puts such follow-ups to the owner at its intent stop.
 
+## Choosing models
+
+A project chooses its models in its own `govkit.yaml`, under `models` (block
+form, `<role>: model/thinking`), and the host in its own file,
+`$XDG_CONFIG_HOME/govkit/model-roles.yaml` or `$HOME/.config/govkit/model-roles.yaml`.
+Never edit the kit's `config/model-roles.yaml` for this: it is a kit file, so
+an update refuses while it is edited. An update leaves `govkit.yaml` and the
+host file alone. The levels, the options and the refusals are in
+`govkit/docs/hand-over.md`, "Models".
+
 ## When a command refuses
 
 A refusal changes nothing. The message names what to do; this is the list.

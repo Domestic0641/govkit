@@ -1,4 +1,7 @@
 # The kit's model roles (framework.md, command model-roles; design D3). Only this file maps profiles and keys to roles.
+# These are the defaults. The host's file, the project's `models` in govkit.yaml, a change's models/<plan>.yaml on the records
+# branch and one hand-over's --model/--thinking override them, the narrowest winning (docs/hand-over.md, "Models"). Do not edit
+# this file in a project to change a model: it is a kit file, and an update refuses while it is edited.
 version: 1
 roles:
   planner:

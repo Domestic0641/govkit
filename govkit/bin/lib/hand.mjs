@@ -12,6 +12,7 @@ import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, plan
 import {parsePlan, planLevel, approvedOf, lineDiff} from './plan.mjs';
 import {levelText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
+import {UNIT_WORKFLOW} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
@@ -25,7 +26,7 @@ import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, n
 const UNITS = {research: ['planning'], tasks: ['execute'], 'plan-review': ['plan-review'], 'delivery-review': ['delivery-review']};
 const TEMPLATE = {research: {id: 'research', entry: 'report'}, tasks: {id: 'plan-ledger', entry: 'evidence'},
   'plan-review': {id: 'plan-ledger', entry: 'plan-review'}, 'delivery-review': {id: 'plan-ledger', entry: 'delivery-review'}};
-const WORKFLOW = {research: 'worker', tasks: 'worker', 'plan-review': 'stage-1-plan-review', 'delivery-review': 'stage-1-change-review'};
+const WORKFLOW = UNIT_WORKFLOW;
 // The draft of the calling action that a returned result goes into.
 const DRAFT = {research: 'research.report.md', tasks: 'plan-ledger.evidence.md', 'plan-review': 'plan-ledger.plan-review.md', 'delivery-review': 'plan-ledger.delivery-review.md'};
 const ID = /^(research|tasks|plan-review|delivery-review)-\d{14}(-\d+)?$/;
@@ -244,7 +245,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
 // ---- hand
 // A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
 // the others from inside the open change's worktree.
-export function hand(ctx, {name, unit, questions, tasks}) {
+export function hand(ctx, {name, unit, questions, tasks, model, thinking}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
@@ -273,8 +274,11 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const got = unit === 'research' ? researchInputs(dir, started, questions === undefined ? undefined : numbersOf(questions))
     : unit === 'tasks' ? tasksInputs(repo, t, tasks === undefined ? undefined : numbersOf(tasks)) : reviewInputs(repo, t, unit, doc, started, ctx);
-  const role = resolveRole(kitRoot, WORKFLOW[unit]);
-  if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}).`, NOTHING_WRITTEN);
+  // The role's model and effort: kit, host, project, this plan's change choice, and this hand-over's own options (models.mjs).
+  let role;
+  try { role = resolveRole(kitRoot, WORKFLOW[unit], {repo, env, plan: t.name, choice: model !== undefined || thinking !== undefined ? {model, thinking} : null}); }
+  catch (e) { throw refuse('bad-model-choice', 'stop', `a model choice cannot be used: ${firstLine(e)}.`, NOTHING_WRITTEN); }
+  if (hasModel(l, role) === false) throw refuse('no-such-model', 'stop', `the host does not offer the model ${role.model} (role ${role.role}), chosen at the ${role.modelLevel} level.`, NOTHING_WRITTEN);
   // Nothing has been written so far.
   for (const {d, h, s} of stale) writeJson(join(d, 'hand.json'), {...h, state: 'failed', why: `the worker ended (${s.state}) and was not waited for`});
   const named = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [], standards = got.bounded ? [] : named;
@@ -316,7 +320,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   } catch (e) {
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-        role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, workspace: ws.id ?? null,
+        role: role.role, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null,
         state: 'unknown', why: `the start may have happened: ${firstLine(e)}`, started: new Date().toISOString(), logFile});
       throw refuse('launch-uncertain', 'stop', `the worker may have started; look in Paseo for a session labelled govkit-hand=${id} before handing again.`, `The hand ${id} was written in state unknown; govkit hand wait ${id} settles it.`);
     }
@@ -324,7 +328,7 @@ export function hand(ctx, {name, unit, questions, tasks}) {
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
   const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
-    role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, ref, workspace: ws.id ?? null,
+    role: role.role, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile};
   writeJson(join(folder, 'hand.json'), record);
   return {output: [...(auto ? [auto[1]] : []), `handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`,
