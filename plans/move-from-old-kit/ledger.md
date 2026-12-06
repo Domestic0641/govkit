@@ -728,3 +728,28 @@ none
 ## Findings
 - [corrected] The trace row sat under a new heading `## move-from-old-kit` · evidence: `govkit/trace.md` now has the row under `## distribution` and no such heading · touches: delivery
 - [note] The other delivery-review line, on the survey's list of places that name the old kit, is the planner's to accept or correct; I did not touch it · evidence: `move.mjs`, `survey`
+
+---
+
+entry: 14
+kind: delivery-review
+record: plan-ledger
+plan: move-from-old-kit
+action: delivery-review
+route: passed
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: 0c7284a8c
+summary: The trace row now sits under distribution; the correction holds, no finding.
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+Delivery review entry 12, finding 1: the row "A project on the old kit can be moved to govkit" moved from a heading named after the item to `## distribution`, and the extra heading removed (evidence entry 13, commit 0c7284a8c). Finding 2 was a note, accepted: those folders move whole under `history/`.
+
+## Checked against
+The diff of `govkit/trace.md` since 73d50266f (+1 -6): the row now ends the distribution table with its text unchanged, and no other heading changed; `check-cards` passed and the project check passed at 0c7284a8c.
+
+## Findings
+none
