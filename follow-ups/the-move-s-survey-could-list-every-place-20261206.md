@@ -28,5 +28,5 @@ none
 - summary: The move's survey could list every place that names a path under `openspec/`, `roadmaps/` or `improvements/`, and names of the old kit in capitals
 - for: distribution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Ok to all 3

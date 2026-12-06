@@ -28,5 +28,5 @@ none
 - summary: A task worker writes an outcome word the evidence record refuses (delivered, corrected)
 - for: execution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Ok to all 3

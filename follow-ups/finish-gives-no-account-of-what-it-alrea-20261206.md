@@ -28,5 +28,5 @@ none
 - summary: `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply`
 - for: distribution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Ok to all 3

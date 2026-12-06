@@ -28,5 +28,5 @@ none
 - summary: When the fifth project has moved from the old kit, remove the move skill's folder, its tests and the requirement that describes the move
 - for: distribution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Ok to all 3

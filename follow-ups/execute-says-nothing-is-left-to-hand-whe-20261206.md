@@ -28,5 +28,5 @@ none
 - summary: Execute says nothing is left to hand when a delivery-review finding was settled corrected
 - for: execution
 - seen-in: move-from-old-kit
-- status: offered
-- note:
+- status: open
+- note: open: Ok to all 3
