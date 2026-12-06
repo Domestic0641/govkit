@@ -40,13 +40,25 @@ Another host is another form of this module, and nothing else changes.
 
 Targets are plans now, so a workspace is one per plan (decision 2 above
 spoke of items and capabilities); the title is the plan's name. `govkit
-start` makes none. `govkit open` makes one on the new worktree, and `govkit
-hand` makes one on the folder its worker runs in (the primary checkout,
-for a worker handed before `open`). When the plan ends, by `accepted` or
-by the route `withdrawn`, every workspace titled with the plan's name on
-the primary checkout or on the worktree is archived. No workspace step
-fails a call: the output says what was not made or kept, and the work goes
-on.
+start` makes none. `govkit open` makes the plan's one workspace on the new
+worktree, found by its folder and title before any is made, and every
+later `govkit hand` starts its session there. Before `open` a hand-over
+starts its session in the planning session's own workspace and makes none.
+A running session cannot be moved, so at `open` the planning session
+stays where it is; the output says so.
+
+Every session the kit starts is independent: it is detached from the
+session that started it (a failed detach is printed), so the GUI lists it
+in its workspace. Titles start with the role: `research · <plan>`, `plan
+review · <plan>`, `execution · tasks 1,2 · <plan>`, `delivery review ·
+<plan>`. A session under Paseo that starts `planning` or `open`s a plan, or
+is the first to `start` an action of an open plan, is renamed `planning ·
+<plan>` once; with no Paseo, or if the rename fails, one line says so.
+
+When the plan ends, by `accepted` or by the route `withdrawn`, every
+workspace titled with the plan's name on the primary checkout or on the
+worktree is archived. No workspace step fails a call: the output says what
+was not made or kept, and the work goes on.
 
 ## `govkit hand`
 
@@ -96,8 +108,8 @@ in its own action.
   reading tool stops at 50 KB). The part files are removed when the hand is taken or has failed. The research rule is carried whole for
   research and for a first plan review; every other packet names it with
   `govkit rule research`.
-- **The worker** runs in the plan's workspace, named
-  `worker · <unit> · <plan>`, on the
+- **The worker** runs in the plan's workspace (before `open`, the
+  planning session's), titled by its role (see Workspaces), on the
   model its role has in `config/model-roles.yaml`. A model the host does
   not offer is refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan

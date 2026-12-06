@@ -15,7 +15,7 @@ import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unex
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
+import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine} from './usage.mjs';
 import {checkFor, fillDelivery, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
@@ -233,6 +233,16 @@ export function workspaceLine(ctx, {path, title}) {
   } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
+// The calling session, when it runs under Paseo, is named `planning · <plan>`; one line says what happened, or null when it is no session.
+export function renameLine(ctx, t) {
+  const id = ctx.env?.PASEO_AGENT_ID, name = `planning · ${t.name}`;
+  if (!id) return null;
+  try {
+    const r = renameSession(ctx.launcher, id, name);
+    return r.ok ? (r.same ? null : `session: renamed to ${name}`) : `session: not renamed (${r.why ?? 'failed'})`;
+  } catch (e) { return `session: not renamed (${firstLine(e)})`; }
+}
+
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
 // or challenge, an execute whose tasks all name a worker in Where, a delivery review that needs a fresh session.
 function handedWork(repo, t, action, stage, dc, done = new Map()) {
@@ -396,6 +406,8 @@ export function start(ctx, opts) {
     const shown = (before?.sections || given.length) && !opts.full && !opts.fresh ? changedInputs(parts, known, sha1, {action, name: t.name}) : inputs;
     full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
   }
+  const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t) : null;
+  if (named) full = full.replace(/\n*$/, '\n') + named + '\n';
   // A long output names the next command in its first lines too: the drafts' submit, then the route its last lines give.
   const route1 = /govkit route [^\n]*?(?= *\n|$)/m.exec(hint)?.[0], nextLine = full.split('\n').length > LONG_START ? `Next command: govkit record submit ${t.name} (after you answer the drafts)${route1 ? `; then ${route1}` : ''}\n` : '';
   full = `This output is ${full.split('\n').length + 1 + (nextLine ? 1 : 0)} lines. Read it whole.\n${nextLine}\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
@@ -1126,8 +1138,9 @@ export function open(ctx, opts) {
     ctx.afterDrafts?.(wt);
     ok = true;
     rmSync(dir, {recursive: true, force: true});
-    const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: t.name});
+    const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: t.name}), named = renameLine(ctx, t);
     return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
+      ...(ctx.env?.PASEO_AGENT_ID ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named planning · ' + t.name}.`] : []),
       `Go on in the worktree: cd ${wt}`, `Then: write the tasks (the step write-tasks), then govkit route planning ${t.name} "plan written"`, YES_RECORDED].join('\n') + '\n', worktree: wt, branch, drafts: paths};
   } catch (e) {
     if (ok) throw e;

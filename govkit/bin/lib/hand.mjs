@@ -299,20 +299,22 @@ export function hand(ctx, {name, unit, questions, tasks}) {
   // for research and for a first plan review, and named for the rest. The result template is printed once, as the skeleton above.
   const card = renderCard(doc, 'worker', kitRoot, {whole: true, only: [], standards, given: unit === 'research' || (unit === 'plan-review' && !got.bounded) ? [] : ['research']});
   const body = card.replace('<!-- slot: inputs -->', () => inputs.replace(/\n+$/, '\n')).replace(/\n*$/, '\n\n'), packet = body + result;
-  const wsTitle = t.name;
-  const title = `worker · ${unit}${got.numbers ? ` ${got.numbers.join(',')}` : ''} · ${t.name}`;
+  const wsTitle = t.name, open = stageOf(repo, t) === 'open';
+  const title = `${unit === 'tasks' ? `execution · tasks ${got.numbers.join(',')}` : unit.replace('-', ' ')} · ${t.name}`;
   ensureExcluded(repo);
   mkdirSync(folder, {recursive: true});
   writeFileSync(packetPath, packet);
   const parts = splitPacket(body, result), partPaths = parts.length > 1 ? parts.map((_, k) => join(folder, `packet.${k + 1}.md`)) : [];
   partPaths.forEach((f, k) => writeFileSync(f, parts[k]));
   const logFile = join(folder, 'worker.log');
-  let ws = {id: null}, ref;
+  let ws = {id: null}, ref, started0;
   try {
-    ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
-    ref = startWorker(l, {workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
+    // Before `open` the change has no workspace: the session starts in the planning session's own. After it, in the change's one.
+    if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
+    started0 = startWorker(l, {child: !!env?.PASEO_AGENT_ID, workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
-      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile}).ref;
+      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile});
+    ref = started0.ref;
   } catch (e) {
     if (e?.uncertain) {
       writeJson(join(folder, 'hand.json'), {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
@@ -327,7 +329,8 @@ export function hand(ctx, {name, unit, questions, tasks}) {
     role: role.role, provider: role.provider, model: role.model, thinking: role.thinking, launcher: l.kind, ref, workspace: ws.id ?? null,
     state: 'running', started: new Date().toISOString(), logFile};
   writeJson(join(folder, 'hand.json'), record);
-  return {output: [...(auto ? [auto[1]] : []), `handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : `none (${ws.why ?? 'not made'})`}`,
+  return {output: [...(auto ? [auto[1]] : []), `handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
+    ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
     `model: ${role.model} · ${role.thinking}`, `packet: ${shownPath(ctx, packetPath)}`, `Then: govkit hand wait ${id}`].join('\n') + '\n', id};
 }
 

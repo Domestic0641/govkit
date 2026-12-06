@@ -5,7 +5,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync} from 'n
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -102,8 +102,28 @@ test('startWorker passes each option to paseo run', () => {
   assert.deepEqual(calls()[0], ['run', '--background', '--json', '--workspace', 'w1', '--cwd', '/r/wt', '--title', 'T', '--provider', 'pi', '--model', 'a/m', '--thinking', 'low', '--label', 'change=c1', '--label', 'action=execute', 'do it']);
   startWorker(l, {...opts, workspace: null});
   assert.ok(!calls()[1].includes('--workspace'));
-  // With no workspace Paseo would run in the caller's own: ask for a new one on this folder.
-  assert.deepEqual(calls()[1].slice(3, 5), ['--new-workspace', 'local']);
+  // With no workspace Paseo runs in the caller's own, and never makes a new one.
+  assert.ok(!calls()[1].includes('--new-workspace'));
+});
+
+test('startWorker from inside a session detaches the new one; a failed detach is returned, not thrown', () => {
+  const o = {workspace: 'w1', cwd: '/r/wt', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {}, prompt: 'p'};
+  const a = fakePaseo({run: {out: {agentId: 'ag1'}}, 'agent detach': {out: {}}});
+  assert.deepEqual(startWorker(a.l, {...o, child: true}), {ref: 'ag1', kind: 'paseo'});
+  assert.deepEqual(a.calls()[1], ['agent', 'detach', 'ag1']);
+  startWorker(a.l, o);
+  assert.equal(a.calls().length, 3, 'no detach when not started from a session');
+  const b = fakePaseo({run: {out: {agentId: 'ag2'}}, 'agent detach': {err: 'not a subagent', code: 1}});
+  assert.deepEqual(startWorker(b.l, {...o, child: true}), {ref: 'ag2', kind: 'paseo', detachFailed: 'not a subagent'});
+});
+
+test('renameSession names a session once, and says why when it cannot', () => {
+  const a = fakePaseo({inspect: {out: {Name: 'old'}}, 'agent update': {out: {}}});
+  assert.deepEqual(renameSession(a.l, 'ag1', 'planning · c'), {ok: true});
+  assert.deepEqual(a.calls()[1], ['agent', 'update', 'ag1', '--name', 'planning · c']);
+  assert.deepEqual(renameSession(fakePaseo({inspect: {out: {Name: 'planning · c'}}}).l, 'ag1', 'planning · c'), {ok: true, same: true});
+  assert.deepEqual(renameSession(fakePaseo({inspect: {out: {}}, 'agent update': {err: 'no', code: 1}}).l, 'ag1', 'x'), {ok: false, why: 'no'});
+  assert.equal(renameSession(null, 'ag1', 'x').ok, false);
 });
 
 test('startWorker stops a session Paseo started in another folder', () => {

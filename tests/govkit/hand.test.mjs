@@ -136,13 +136,14 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.ok(p.includes(`- Work in: ${repo}\n- Commit nothing.\n- Write your result to: ${join(repo, '.govkit', 'hand', r.id, 'result.md')}`));
   assert.match(skeleton(p), /^entry: \?\nkind: report\nrecord: research\naction: planning\nroute: pending\n/);
   const run = calls().find(c => c[0] === 'run');
-  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'worker · research 2 · p1']);
-  assert.ok(run.includes('--workspace') && run.includes('w1') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
+  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'research · p1']);
+  assert.ok(!run.includes('--workspace') && !run.includes('--new-workspace') && run.includes('govkit-unit=research') && run.includes(`govkit-hand=${r.id}`) && run.includes('govkit-plan=p1'));
   assert.ok(run.includes('claude-bridge/claude-sonnet-5-5'));
   assert.match(run.at(-1), /^Read the file .*packet\.md in full and do exactly what it says\. Commit nothing\./);
-  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes('p1')));
+  assert.ok(!calls().some(c => c[0] === 'workspace'), 'before open, no workspace is made: the session runs in the planning session\'s own');
+  assert.match(r.output, /^workspace: the planning session's own$/m);
   const h = handJson(repo, r.id);
-  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, 'w1'); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
+  assert.equal(h.state, 'running'); assert.equal(h.ref, 'a1'); assert.equal(h.workspace, null); assert.deepEqual(h.numbers, [2]); assert.equal(h.action, 'planning');
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
@@ -157,7 +158,7 @@ test('B packet tasks: the tasks asked, the Meaning they realize, Tests and Docum
   assert.match(skeleton(p), /\ntask: 2\n/);
   const one = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
   assert.ok(one.includes('### Meaning: How each scenario is shown (the rows for the requirements these tasks realize)\n\n| Item |') && one.includes('| alpha | Notes can be searched | A word finds a note |') && !one.includes('### Meaning: Decisions'));
-  assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'worker · tasks 2 · p1');
+  assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'execution · tasks 2 · p1');
   assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')));
   const two = hand(ctx(wt, {launcher: fake({inspect: {out: {Status: 'idle'}}}).l}), {...P, unit: 'tasks', tasks: '1,2'});
   assert.equal(skeleton(packetOf(wt, two.id)).split(SEP).length, 2);
@@ -375,7 +376,7 @@ test('C workspaces: start makes none; open prints the workspace line on the work
   assert.ok(existsSync(o.worktree));
 }));
 
-test('C a worker handed at the intent stage gets the workspace on the primary checkout; withdrawn archives the plan\'s workspaces on the primary and the worktree, and keeps what fails', () => inRepo(repo => {
+test('C withdrawn archives the plan\'s workspaces on the primary and the worktree, and keeps what fails', () => inRepo(repo => {
   begin(repo);
   const o = openChange(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
   const list = [{workspaceId: 'wA', name: 'p1', cwd: repo}, {workspaceId: 'wB', name: 'p1', cwd: wt}, {workspaceId: 'wC', name: 'other', cwd: repo}, {workspaceId: 'wD', name: 'p1', cwd: '/elsewhere'}];
@@ -849,4 +850,36 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
   assert.equal(found.length, 1); assert.equal(found[0].status, 'offered'); assert.equal(found[0].seenIn, 'p1');
   assert.equal(handWait(ctx(wt, {launcher: l}), {id: t.id}).state, 'returned');
   assert.equal(followUpsOf(repo).length, 1, 'taking the result again files nothing more');
+}));
+
+test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'}, {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}});
+  const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
+  assert.match(s.output, /^session: renamed to planning · p1$/m);
+  assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'update'), ['agent', 'update', 'me', '--name', 'planning · p1']);
+  writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
+  const r = hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research'});
+  assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'detach'), ['agent', 'detach', 'a1']);
+  assert.ok(!calls().some(c => c[0] === 'workspace'), 'no workspace before open');
+  assert.match(r.output, /^workspace: the planning session's own$/m);
+  const none = start(ctx(repo, {launcher: fake().l}), {action: 'planning', name: 'p1'});
+  assert.ok(!none.output.includes('session:'), 'no session id, no rename line');
+  const o = openChange(ctx(repo, {launcher: l, env}), {name: 'p1', items: 'alpha'});
+  assert.match(o.output, /^workspace: p1 \(w1\)$/m);
+  assert.match(o.output, /^The change's workspace is p1; this session cannot be moved into it and stays where it is/m);
+  const bad = start(ctx(o.worktree, {launcher: {kind: 'cli', cli: 'pi'}, env}), {action: 'planning', name: 'p1'});
+  assert.match(bad.output, /^session: not renamed \(/m);
+}));
+
+test('C after open a hand-over starts in the change\'s workspace, found and not made again; a failed detach is said', () => inRepo(repo => {
+  const wt = planned(repo); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  const {l, calls} = fake({'workspace ls': {out: [{workspaceId: 'wX', name: 'p1', cwd: wt}]}, 'agent detach': {err: 'nope', code: 1}});
+  const r = hand(ctx(wt, {launcher: l, env}), {...P, unit: 'tasks', tasks: '1'});
+  const run = calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--workspace') + 1], 'wX');
+  assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'));
+  assert.match(r.output, /^not detached: .*\(nope\)$/m);
 }));

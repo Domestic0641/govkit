@@ -81,6 +81,18 @@ export function ensureWorkspace(l, {repo, path, title}) {
   }
 }
 
+// Names a running session `name`, once: {ok, why}. Never throws. A session already so named is left alone.
+export const WORKER_ROLES = ['research', 'plan review', 'execution', 'delivery review'];
+export function renameSession(l, ref, name) {
+  if (!l || l.kind !== 'paseo' || !ref) return {ok: false, why: l ? 'only Paseo names sessions' : 'no launcher'};
+  const now = runJson(l, ['inspect', String(ref), '--json']).json ?? {};
+  const has = [now.Name, now.Title, now.name, now.title].filter(x => typeof x === 'string');
+  // A session the kit started for a role keeps that role's name: only the planning session is renamed.
+  if (has.includes(name) || has.some(x => WORKER_ROLES.some(r => x.startsWith(`${r} · `)))) return {ok: true, same: true};
+  const r = run(l, ['agent', 'update', String(ref), '--name', name]);
+  return r.ok ? {ok: true} : {ok: false, why: r.why};
+}
+
 // Whether the host offers a model: null when it cannot say, so the caller does not refuse on a guess.
 export function hasModel(l, {provider, model}) {
   if (l.kind !== 'paseo') return null;
@@ -89,12 +101,12 @@ export function hasModel(l, {provider, model}) {
   return r.json.some(m => (typeof m === 'string' ? m : m?.id ?? m?.model) === model);
 }
 
-export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile}) {
+export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile, child = false}) {
   if (l.kind === 'paseo') {
     const args = ['run', '--background', '--json'];
     // Called from inside a session, Paseo runs in the CALLER's workspace and ignores --cwd unless told otherwise
-    // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or a new one on this folder.
-    if (workspace) args.push('--workspace', workspace); else args.push('--new-workspace', 'local');
+    // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or none, which is the caller's own.
+    if (workspace) args.push('--workspace', workspace);
     args.push('--cwd', cwd, '--title', title, '--provider', provider, '--model', model, '--thinking', thinking);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
@@ -110,7 +122,9 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
       runJson(l, ['archive', ref, '--force', '--json']);
       throw new Error(`paseo started the session in ${where}, not in ${cwd}; it was stopped and archived`);
     }
-    return {ref, kind: 'paseo'};
+    // Started from inside a session it is that session's subagent, hidden in the GUI: detach it so it stands on its own.
+    const det = child ? run(l, ['agent', 'detach', ref]) : {ok: true};
+    return {ref, kind: 'paseo', ...(det.ok ? {} : {detachFailed: det.why})};
   }
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
   const fd = openSync(logFile, 'a');
