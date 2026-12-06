@@ -852,3 +852,26 @@ All other `change/*` branches (about 40) are merged or archived leftovers.
 ## Supersedes
 
 none
+
+---
+
+entry: 14
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-06
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 78aab3283
+summary: test-offload holds the old kit as five listed paths, one spec of 12 requirements, one archived change and one change in flight; the old spec format is nearly the kit's own.
+concerns: move-from-old-kit
+
+## Question
+What exactly does test-offload hold of the old kit, and how far is a spec from a capability file? It decides what the move must do by command and what by judgment.
+
+## What was read
+In `~/Dev/test-offload`: `.openspec-kit/distribution.txt`, `.openspec-kit/install-state.json`, `AGENTS.md`, `openspec/specs/remote-test-runner/spec.md`, `openspec/changes/archive`, the branches and worktrees, a search for the old kit's names; and the same counts in `~/Dev/paseo-remote-exec` and `~/Dev/adr-production`. Here: `capabilities/review.md`, `govkit/bin/lib/install.mjs`.
+
+## Answer
+Sure, read directly. The old kit lists its own files in `.openspec-kit/distribution.txt` (the kit folder, the `osgk-*` skills, `osgk`, `osgk.cmd`, `.pi/extensions/osgk.ts`) and its block in `AGENTS.md` sits between two markers; in test-offload the whole of `AGENTS.md` is that block. A spec has a Purpose, then `### Requirement:` and `#### Scenario:` with bold WHEN and THEN, so a command can rewrite it into a capability file; grouping, purposes and what is out of date need judgment. One change is in flight (`home-laptop-admin-setup`, 10 commits, stopped on 29 November at "VPN disconnected"). `README.md`, `laptop/wsl/provision.sh` and `parity/` name the old kit. No roadmaps or improvement proposals there.
