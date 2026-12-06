@@ -921,3 +921,26 @@ What update, release and follow-up add do today that the sweep, the launcher ref
 
 ## Answer
 The project's installed update fetches the release and runs the release's own apply code, so new update behaviour reaches existing installs only if it lives in that apply code. Apply refuses on every local `change/*` branch (any branch, merged or not), commits nothing, and writes `bin/govkit` only when it is missing; release tags the next number with no check for a `govkit-v` tag already on the commit; follow-ups are files on the project's own records branch with no way to mark one for the kit. Sure: read directly.
+
+---
+
+entry: 17
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d052768de
+summary: Paseo lists its projects with their folders and every agent with its folder and a status of running, idle or closed; a project's publication policy pushes the default branch under balanced or always, and change branches too only under always.
+concerns: projects-stay-current
+
+## Question
+How the update can find Paseo's projects and tell that an agent is working in a change, and what a project's publication policy allows to be pushed; this serves the plan's decisions on the sweep and on skipping a change.
+
+## What was read
+`paseo project ls --json`, `paseo ls --json` and `paseo ls --help` run on this host; `govkit/bin/lib/config.mjs`, `govkit/bin/lib/complete.mjs` (publication).
+
+## Answer
+`paseo project ls --json` gives each project's folder (10 today, one at `/`); `paseo ls --global --json` gives each agent's folder (written with `~`) and status, running only while it works (5 running, 34 idle, 3 closed when read). Completion pushes the default and records branches under balanced or always, and change branches only under always; manual pushes nothing. Sure: observed and read directly.
