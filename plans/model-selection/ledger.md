@@ -125,3 +125,177 @@ Yes: review. It reaches every hand-over in every project and a wrong order would
 - [note] That `hand` passes the plan's name to the resolver, so a change's choice reaches a real hand-over, has no planned test (2.3 tests only `--model`); the executor's own test under the testing standard should cover it · evidence: plan Tests, task 2.3
 - [note] The host file is "the kit's shape without the workflow lists", but 1.2 does not say what a `first-line` or `extraordinary` tier, or a `default: {role: …}`, in it means; refusing them as unreadable fits "one model and effort per role" · evidence: plan "What changes where", `govkit/config/model-roles.yaml`
 - [note] On the plain command line a model the host does not offer is not refused before the start, so that scenario holds only under Paseo; the plan states it as an assumption the owner approved · evidence: `govkit/bin/lib/launch.mjs:85`
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: e0483cc36
+summary: Roles resolve from kit, host, project, change and hand-over levels
+task: 1
+outcome: done
+worker: tasks-20261206140118 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/config.mjs`: `models` is a setting (`<role>: {model, thinking}`, block form); any other key, a non-string or empty value, an empty role entry or an inline `{…}` is refused as malformed naming the key. `govkit/bin/lib/yaml.mjs` gained `inlineMapAt` (finds an inline `{…}` value); `govkit/bin/lib/paths.mjs` gained `modelsFile(plan)`.
+- new `govkit/bin/lib/models.mjs`: `resolveModels({kitRoot, repo, env, plan, handOver})` gives each role's model and effort with `modelLevel`/`thinkingLevel` (kit, host, project, change, hand-over), narrowest winning for each separately; `hostFile(env)` (absolute `XDG_CONFIG_HOME`, else `$HOME/.config/govkit/model-roles.yaml` from the given env, else none); host file limited to `default` with `model`/`thinking`; project from `govkit.yaml` at `defaultOrHead`; change from `models/<plan>.yaml` on the records branch; every unreadable file or setting or unknown role throws an error naming the place and the fault.
+- `govkit/bin/lib/launch.mjs`: `resolveRole(kitRoot, workflow, {repo, env, plan, choice})` now takes model and effort from `models.mjs` and returns the two levels as well; the options are optional.
+- new `tests/govkit/models.test.mjs` (order of levels, separate model/effort, host-file location rules, each refusal; scratch repository and host folder removed in `finally`); `tests/govkit/launch.test.mjs` `resolveRole` test now expects the `kit` levels; `tests/govkit/fixtures.mjs`: `NOLAUNCH` carries `XDG_CONFIG_HOME` set to a scratch path that is never made (`NO_HOST_CONFIG`), so no test reads the owner's host file; `govkit.yaml`: the check runs `tests/govkit/models.test.mjs`.
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs`: 20 tests, 0 failed. passed
+
+## Differs from the task
+no. Detail: `resolveRole`'s result gains `modelLevel` and `thinkingLevel`, which 1.3 asks for ("where each was chosen"); `hand.test.mjs`'s one CLI call that used `process.env` now also sets `XDG_CONFIG_HOME` to `NO_HOST_CONFIG` (part of 1.6's aim).
+
+## What could be improved
+- A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found · why: an owner whose host choice is not taking effect has no way to see the path in use · seen: `govkit/bin/lib/models.mjs` `hostFile` and `modelsList` · for: model-selection
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: e0483cc36
+summary: A single hand-over takes --model and --thinking
+task: 2
+outcome: done
+worker: tasks-20261206140118 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/govkit.mjs`: `govkit hand` accepts `--model <id>` and `--thinking <effort>` (usage line, header comment, allowed options, passed to `hand`).
+- `govkit/bin/lib/hand.mjs`: `hand` resolves the unit's role with `resolveRole(..., {repo, env, plan: <the plan>, choice: {model, thinking}})`; an unreadable choice refuses `bad-model-choice` before anything is written, naming the place and fault; `no-such-model` now names the model and the level that chose it; `hand.json` keeps `modelLevel` and `thinkingLevel` beside model and thinking. The unit-to-workflow map now comes from `UNIT_WORKFLOW` in `models.mjs` (so `govkit models` can name the work each role covers).
+- `tests/govkit/hand.test.mjs`: one test `model: …`: `--model`/`--thinking` run one hand-over on that model and the next is back on the kit choice; a change's choice written with `modelsSet` on the records branch reaches the next hand-over (level `change` in `hand.json`); a model the host does not offer is refused naming the model and its level (change, hand-over) with no hand folder written; an unreadable project `models` setting refuses `bad-model-choice`, nothing written.
+
+## Proof observed
+`node --test --test-name-pattern "model" tests/govkit/hand.test.mjs`: 2 tests (the new one and the existing refusals test whose name has "model"), 0 failed. passed
+
+## Differs from the task
+no. The new test also covers the unreadable-choice refusal of 2.2 and the plan-review note about the change's choice reaching a real hand-over.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: e0483cc36
+summary: govkit models lists each role; models set records a change's choice
+task: 3
+outcome: done
+worker: tasks-20261206140118 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/models.mjs`: `modelsList(ctx, {plan})` prints each role with model, effort, the level of each and the hand-over units it covers (`planner` and `live-check`: "no hand-over the kit starts runs on it"), with the change's choices when a plan is given; `modelsSet(ctx, {plan, role, model, thinking, owner})` writes `models/<plan>.yaml` on the records branch in one commit (message holds `Owner: <words>`; the file keeps the words beside the role's choice; the role's entry is replaced whole, other roles kept) and refuses, committing nothing, without `--owner`, without `--model`/`--thinking`, for an unknown role (with a did-you-mean), for a bad plan name or an unreadable existing file.
+- `govkit/bin/govkit.mjs`: the `models` verb, both forms, in `VERBS`, usage, the help example, the allowed options and the dispatch.
+- `tests/govkit/models.test.mjs`: `set` commits one commit with the owner's words and the listing shows it as the change's; `set` without words, without a choice or for an unknown role commits nothing (no records branch exists afterwards).
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs`: 5 tests, 0 failed. passed
+
+## Differs from the task
+no. Detail: setting a role again replaces that role's entry whole (the task did not say; this keeps the owner's words true to the choice), and the output of `models` was checked by hand against the real kit (`node govkit/bin/govkit.mjs models`).
+
+## What could be improved
+none
+
+## Findings
+- [note] `govkit models` and `models set` run from any checkout, not in the plan's worktree, because the records branch and the default branch's `govkit.yaml` are shared; `models set` does not check that the plan exists · evidence: `govkit/bin/govkit.mjs` (`named` has no `models` entry), `govkit/bin/lib/models.mjs` `modelsSet`
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: e0483cc36
+summary: Documented where models are chosen
+task: 4
+outcome: done
+worker: tasks-20261206140118 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/docs/hand-over.md` (readers: agents handing work and the owner): the worker line and the roles list now point to the choice at the narrowest level, and a new section "Models" states once the five levels with where each is written, the host file's location and shape, block form, `govkit models`, `models set`, the `--model`/`--thinking` options, the refusals, that no hand-over the kit starts runs on `planner` or `live-check`, and that choice by difficulty is still open.
+- `govkit/rules/independent-review.md` ("What this does not decide"): models are chosen per role by the owner at the host, project, change and hand-over levels; choice by difficulty is still open.
+- `govkit/docs/install-and-update.md` (owners): new "Choosing models": a project uses `models` in `govkit.yaml`, the host uses its own file, never the kit's `config/model-roles.yaml`; an update leaves both alone.
+- `govkit/config/model-roles.yaml`: header says these are the defaults, overridden by the host, project, change and hand-over, and that only this file maps work to roles.
+- `AGENTS.md`: `model-selection` among the concerns held at every stage, ten capabilities, `models` among the commands.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", exit 0. passed
+
+## Differs from the task
+no. Detail: the capability file `capabilities/model-selection.md` does not exist in this worktree yet, so the references to "the capability model-selection" and the count of ten capabilities rely on its arriving with the merge, as the plan has it.
+
+## What could be improved
+none
+
+## Findings
+- [note] AGENTS.md says "ten capabilities" and names `model-selection`, but `capabilities/` holds nine files until the change's merge adds `model-selection.md` · evidence: `ls capabilities` (authority, completion, distribution, execution, owner-approvals, planning, records, research, review)
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: model-selection
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: none needed
+base: e0483cc36
+summary: Named the new command and choice where the kit is described
+task: 5
+outcome: done
+worker: tasks-20261206140118 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/docs/action-command.md` (readers: agents calling the command): the command table has `govkit models` (both forms) and the `hand` options `--model` and `--thinking`.
+- `govkit/records/README.md`: "Where each thing lives" lists a change's model choice as `models/<plan>.yaml` on the records branch (rewritten whole, not a ledger).
+- `govkit/trace.md`: a new `model-selection` table with the row for "The owner chooses which model each role uses" (`models.mjs`, `launch.mjs`, `hand.mjs`, `config.mjs`, the kit's roles file, `docs/hand-over.md`); the execution row for "Tasks go to a fresh worker unless the work is small" no longer names the roles file and `launch.mjs`.
+- `govkit/needs.md`: E6 and A11 say the model for a role comes from the kit, host, project, change and hand-over choices (A11 also points to `docs/hand-over.md`).
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", exit 0. Also `node --test tests/govkit/convenience.test.mjs tests/govkit/install.test.mjs`: 15 passed, 0 failed (run once to see that the usage change broke nothing). passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none

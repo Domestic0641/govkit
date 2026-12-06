@@ -219,7 +219,7 @@ own for an action.
 ## What is where
 
 - `capabilities/`: what the kit must guarantee, as requirements with
-  scenarios; it lists nine capabilities. `govkit/design.md`: its
+  scenarios; it lists ten capabilities. `govkit/design.md`: its
   definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
@@ -240,7 +240,7 @@ own for an action.
   will see it (`--whole`: with every template, rule and standard in full).
   `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
   `rule` and `standard` (each prints one text whole), `route`, `draft`, `open`,
-  `items`, `item show` and `item drop`, `hand` and `hand wait`, `follow-up`,
+  `items`, `item show` and `item drop`, `hand` and `hand wait`, `models`, `follow-up`,
   `install`, `update`, `version`, `release`, `status`, `help`.
 - `govkit/docs/install-and-update.md`: how to cut a release, install it in
   a project, update it and read the version; which files are the kit's and
@@ -251,7 +251,7 @@ own for an action.
   directly. That rule is the same for every project. For the kit's own
   capabilities, the stages are `planning`, `execution`, `review` and
   `completion`, and the concerns that hold at every stage are `authority`,
-  `owner-approvals`, `records` and `research`.
+  `model-selection`, `owner-approvals`, `records` and `research`.
 - `govkit/audit/`: the inventories of the old kit and the
   recommendations made from them.
 - `govkit/needs.md`: what the cards ask of commands. `govkit/trace.md`:
