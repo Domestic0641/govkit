@@ -19,7 +19,7 @@ There are two ways to work here:
 ## Objectives
 
 Every requirement of the kit, and every piece of work here, serves at least
-one of three objectives. They are the owner's, and only the owner changes
+one of four objectives. They are the owner's, and only the owner changes
 them.
 
 - **Outcome:** the agent builds what the owner wants, only that, and in a
@@ -28,6 +28,8 @@ them.
   allows.
 - **Owner's time:** the owner is asked as little as possible and does not
   have to watch the agent to keep it on course.
+- **Self-improvement:** each change leaves the project better at its other
+  objectives.
 
 ## In both
 
