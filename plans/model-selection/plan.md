@@ -111,21 +111,26 @@ Why: every hand-over in every project takes its model through this, and a wrong 
 - `tests/govkit/launch.test.mjs`'s `resolveRole` test is changed only as far as task 1 changes that function's interface.
 
 ### Documentation
-- `govkit/docs/hand-over.md` · agents handing over work · users · the worker runs on the model chosen for its role at the narrowest level, the order of the levels, the `--model`/`--thinking` options and the refusals · task 4.
+- `govkit/docs/hand-over.md` · agents handing over work · users · the worker runs on the model chosen for its role at the narrowest level, the order of the levels, which work each role covers (none the kit starts for `planner` and `live-check`), the block form of a setting, the `--model`/`--thinking` options and the refusals · task 4.
 - `govkit/rules/independent-review.md` ("What this does not decide") · planners and reviewers · policy · models are chosen per role by the owner at host, project, change or hand-over level (pointing to the capability model-selection); choice by difficulty is still open · task 4.
 - `govkit/docs/install-and-update.md` · owners installing and updating the kit · users · a project chooses models in `govkit.yaml` and the host in its own file, never by editing the kit's `config/model-roles.yaml`, which an update would refuse · task 4.
 - `govkit/config/model-roles.yaml` (its header comment) · whoever reads the kit's defaults · policy · these are the defaults; the host, project and change choices override them, and only this file maps work to roles · task 4.
-- `AGENTS.md` ("What is where") · agents working in this repository · users · `model-selection` joins the concerns that hold at every stage, and `models` joins the list of commands · task 4.
+- `AGENTS.md` ("What is where") · agents working in this repository · users · `model-selection` joins the concerns that hold at every stage, the count of capabilities is ten, and `models` joins the list of commands · task 4.
+- `govkit/docs/action-command.md` · agents calling the command · users · the `models` command and the `hand` options `--model`/`--thinking` are in its command table · task 5.
+- `govkit/records/README.md` ("Where each thing lives") · readers of the records · users · a change's model choice lives on the records branch under `models/<plan>.yaml` · task 5.
+- `govkit/trace.md` · whoever checks what serves which requirement · policy · the new requirement has its row naming `models.mjs`, `launch.mjs` and `hand.mjs`; the execution row no longer gives them to "Tasks go to a fresh worker" · task 5.
+- `govkit/needs.md` (E6, A11) · whoever reads what the cards need of commands · policy · the model for a role comes from the four levels, not the kit's file alone · task 5.
 
 ### 1. Resolve each role's model from four levels
 Realizes: The owner chooses which model each role uses
 Read: `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/paths.mjs`, `govkit/bin/lib/yaml.mjs`, `govkit/config/model-roles.yaml`, `tests/govkit/launch.test.mjs`, `legacy/bin/lib/model-roles.mjs`, `govkit.yaml`
 - 1.1 `govkit/bin/lib/config.mjs`: `models` is a setting; each key is a role name mapping to `model` and/or `thinking` (non-empty strings); anything else is refused as malformed, naming the key.
-- 1.2 new: `govkit/bin/lib/models.mjs`: given the kit folder, the repository, the environment, an optional plan name and an optional one-hand-over choice, it gives each role's model and effort with the level each came from (kit, host, project, change, hand-over), the narrowest level winning for model and for effort separately. The host file is `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that variable is an absolute path, else `~/.config/govkit/model-roles.yaml`, absent meaning no choice; the project's choice is `models` in `govkit.yaml` at the default branch; the change's is `models/<plan>.yaml` on the records branch. Only the kit's file maps workflows to roles. A file or setting that cannot be read, or that names a role the kit lacks, throws an error naming the place and the fault.
-- 1.3 `govkit/bin/lib/launch.mjs`: `resolveRole` takes the model and effort from `models.mjs`, so a caller gets the role, the provider, the model, the effort and where each was chosen.
+- 1.2 new: `govkit/bin/lib/models.mjs`: given the kit folder, the repository, the environment, an optional plan name and an optional one-hand-over choice, it gives each role's model and effort with the level each came from (kit, host, project, change, hand-over), the narrowest level winning for model and for effort separately. The host file is `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that variable is an absolute path in the environment the caller gives, else `$HOME/.config/govkit/model-roles.yaml` from that same environment; with neither variable there is no host choice (the host's home folder is never looked up another way), and an absent file means no choice. The host file names only `default` per role, as `model` and/or `thinking`; any other tier or a `role:` reference is refused as unreadable. A setting is read in YAML block form (an inline `{…}` value is not the kit's YAML); the project's choice is `models` in `govkit.yaml` at the default branch; the change's is `models/<plan>.yaml` on the records branch. Only the kit's file maps workflows to roles. A file or setting that cannot be read, or that names a role the kit lacks, throws an error naming the place and the fault.
+- 1.3 `govkit/bin/lib/launch.mjs`: `resolveRole` takes the model and effort from `models.mjs`, so a caller gets the role, the provider, the model, the effort and where each was chosen; its new arguments are optional, so `hand` works unchanged until task 2.
 - 1.4 new: `tests/govkit/models.test.mjs`: the order of the levels, the separate model and effort, and each refusal, as the Tests section says; the scratch repository and host folder are removed even on failure.
 - 1.5 `tests/govkit/launch.test.mjs`: the `resolveRole` test matches the new interface; with no choices the kit defaults are unchanged.
-- 1.6 `govkit.yaml`: the check runs `tests/govkit/models.test.mjs`.
+- 1.6 `tests/govkit/fixtures.mjs`: the environment the tests give the kit points the host folder at a scratch folder (or carries neither variable), so no existing test reads the owner's own host file.
+- 1.7 `govkit.yaml`: the check runs `tests/govkit/models.test.mjs`.
 Proof: `node --test tests/govkit/models.test.mjs tests/govkit/launch.test.mjs` passes.
 Where: a worker.
 
@@ -134,14 +139,14 @@ Realizes: The owner chooses which model each role uses
 Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/hand.test.mjs`
 - 2.1 `govkit/bin/govkit.mjs`: `govkit hand` accepts `--model <id>` and `--thinking <effort>` (either or both), shown in its usage line.
 - 2.2 `govkit/bin/lib/hand.mjs`: the hand-over runs on the model and effort resolved for its role with the plan's change choice and the one-hand-over choice; `no-such-model` names the model and the level that chose it; a choice that cannot be read refuses the hand-over before anything is written, naming the place and the fault; the hand record keeps the level beside the model.
-- 2.3 `tests/govkit/hand.test.mjs`: one test: `--model` runs the hand-over on that model and the next hand-over without it is back on the role's choice; a refused unavailable model names its level and writes nothing.
+- 2.3 `tests/govkit/hand.test.mjs`: one test: `--model` runs the hand-over on that model and the next hand-over without it is back on the role's choice; a change's choice on the records branch reaches a hand-over of that plan; a refused unavailable model names its level and writes nothing.
 Proof: `node --test --test-name-pattern "model" tests/govkit/hand.test.mjs` passes.
 Where: a worker.
 
 ### 3. Show the models and set a change's choice
 Realizes: The owner chooses which model each role uses
 Read: `govkit/bin/govkit.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/store.mjs`, `govkit/bin/lib/target.mjs`
-- 3.1 `govkit/bin/lib/models.mjs`: `govkit models [<plan>]` prints each role with its model, effort and the level each came from (with a plan, its change's choices included); `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner "<their words>"` writes `models/<plan>.yaml` on the records branch in one commit whose message holds the owner's words, keeping the words in the file beside the choice; it refuses, committing nothing, without `--owner`, without `--model` or `--thinking`, or for a role the kit lacks.
+- 3.1 `govkit/bin/lib/models.mjs`: `govkit models [<plan>]` prints each role with its model, effort, the level each came from (with a plan, its change's choices included) and the work it covers (the hand-over units), saying for `planner` and `live-check` that no hand-over the kit starts runs on it; `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner "<their words>"` writes `models/<plan>.yaml` on the records branch in one commit whose message holds the owner's words, keeping the words in the file beside the choice; it refuses, committing nothing, without `--owner`, without `--model` or `--thinking`, or for a role the kit lacks.
 - 3.2 `govkit/bin/govkit.mjs`: the `models` verb and its two forms are in the verbs, the usage, the help example and the dispatch.
 - 3.3 `tests/govkit/models.test.mjs`: `set` commits the choice with the owner's words and the listing shows it as the change's; `set` without words or for an unknown role commits nothing.
 Proof: `node --test tests/govkit/models.test.mjs` passes.
@@ -150,11 +155,20 @@ Where: a worker.
 ### 4. Say where models are chosen
 Realizes: The owner chooses which model each role uses; Tasks go to a fresh worker unless the work is small
 Read: `govkit/docs/hand-over.md`, `govkit/rules/independent-review.md`, `govkit/docs/install-and-update.md`, `govkit/config/model-roles.yaml`, `AGENTS.md`, `govkit/docs/placement.md`
-- 4.1 `govkit/docs/hand-over.md`: the worker's model is the one chosen for its role at the narrowest level; the levels, the options and the refusals are stated once.
+- 4.1 `govkit/docs/hand-over.md`: the worker's model is the one chosen for its role at the narrowest level; the levels, which work each role covers (no hand-over the kit starts runs on `planner` or `live-check`), a setting's block form, the options and the refusals are stated once.
 - 4.2 `govkit/rules/independent-review.md`: its paragraph on models says the owner chooses them per role at the four levels and that choice by difficulty is still open.
 - 4.3 `govkit/docs/install-and-update.md`: a project chooses its models in `govkit.yaml` and the host in its own file, not by editing the kit's file.
 - 4.4 `govkit/config/model-roles.yaml`: its header says these are the defaults, which the host, project and change override, and that only this file maps work to roles.
-- 4.5 `AGENTS.md`: `model-selection` is among the concerns that hold at every stage, and `models` among the commands listed.
-- 4.6 (no file): no card, rule or document still says that execution decides which model does the work; any that does points to model-selection instead.
+- 4.5 `AGENTS.md`: `model-selection` is among the concerns that hold at every stage, it lists ten capabilities, and `models` is among the commands listed.
+Proof: `node govkit/bin/check-cards.mjs` exits 0.
+Where: a worker.
+
+### 5. Name the new command and choice where the kit is described
+Realizes: The owner chooses which model each role uses; Tasks go to a fresh worker unless the work is small
+Read: `govkit/docs/action-command.md`, `govkit/records/README.md`, `govkit/trace.md`, `govkit/needs.md`
+- 5.1 `govkit/docs/action-command.md`: its command table has `models` (both forms) and the `hand` options `--model` and `--thinking`.
+- 5.2 `govkit/records/README.md`: a change's model choice is listed as living on the records branch under `models/<plan>.yaml`.
+- 5.3 `govkit/trace.md`: the requirement "The owner chooses which model each role uses" has its row naming the parts that serve it; the execution row for "Tasks go to a fresh worker unless the work is small" no longer names the model parts.
+- 5.4 `govkit/needs.md`: E6 and A11 say the model for a role comes from the kit, host, project, change and hand-over choices.
 Proof: `node govkit/bin/check-cards.mjs` exits 0.
 Where: a worker.
