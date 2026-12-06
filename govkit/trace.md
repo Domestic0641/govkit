@@ -32,6 +32,7 @@ has a row. No agent loads it; it is for checking the kit.
 | One command installs the kit in a project | `govkit install` and `install` in `bin/lib/install.mjs`; `docs/install-and-update.md` |
 | One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `versionOf` in `bin/lib/install.mjs`); `docs/install-and-update.md` |
 | The kit's files and the project's files are kept apart | `install-manifest.txt`; the record `govkit/install.json` and the rules block (`locateBlock`, `withBlock`) in `bin/lib/install.mjs` |
+| A project on the old kit can be moved to govkit | `.agents/skills/move-from-old-kit/` (`SKILL.md` and its helper `move.mjs`); it is outside the release, so no project receives it, and it goes once the fifth project has moved |
 
 ## execution
 
