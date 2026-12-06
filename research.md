@@ -898,3 +898,26 @@ Where does a hand-over take its model today, what did the old kit do, and where 
 
 ## Answer
 `resolveRole` (launch.mjs:14) reads only the kit's `config/model-roles.yaml` and its default tier; `hand` has no model option (hand.mjs:276). The old kit merged kit, host (`~/.config/osgk/model-roles.yaml`), project (`.osgk/model-roles.yaml`) and change layers, a higher layer replacing a role's pair whole, workflow lists kept by the kit, an owner-named pair above all. `govkit.yaml` is the project's own file (install leaves it) but `parseConfig` refuses any key but publication, check, review, actions. The old host file sets the plan reviewer to Opus, unlike govkit's Fable. Sure: read directly.
+
+---
+
+entry: 16
+kind: note
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: f024ec231
+summary: Update commits nothing and refuses on any local change/ branch; it never rewrites an existing launcher; release tags without looking for a tag already on the commit; a follow-up lives only on its project's records branch.
+concerns: projects-stay-current
+
+## Question
+What update, release and follow-up add do today that the sweep, the launcher refresh, the leftover-branch fix, the second-tag refusal and a follow-up for the kit must change; this serves the requirements of the item projects-stay-current.
+
+## What was read
+`govkit/bin/lib/install.mjs`, `govkit/bin/lib/release.mjs`, `govkit/bin/lib/follow-up.mjs`, `govkit/bin/lib/inputs.mjs` (openPlans), `capabilities/distribution.md`, `govkit/docs/install-and-update.md`.
+
+## Answer
+The project's installed update fetches the release and runs the release's own apply code, so new update behaviour reaches existing installs only if it lives in that apply code. Apply refuses on every local `change/*` branch (any branch, merged or not), commits nothing, and writes `bin/govkit` only when it is missing; release tags the next number with no check for a `govkit-v` tag already on the commit; follow-ups are files on the project's own records branch with no way to mark one for the kit. Sure: read directly.

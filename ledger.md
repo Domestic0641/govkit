@@ -764,3 +764,121 @@ Plan and build this item now: it depends on nothing, and the owner asked for it 
 - tasks-that-write-cards-rules-the-constit-20261205: left; once this lands it can be met by naming a model for one hand-over, but its own ask (a rule for document tasks) is separate.
 - the-execute-card-and-the-testing-standar-20261205, once-work-starts-on-a-change-the-plannin-20261205: left, not about models.
 - The follow-ups for distribution (release tag, launcher on update, find every hosted project, hosted project filing for govkit): left, not about models.
+
+---
+
+entry: 9
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: Yes
+base: f024ec231
+summary: Two items: one command updates every project on this host (found under ~/Dev and in Paseo), committing and merging into open changes, with the launcher refresh, leftover-branch and second-tag fixes; and a project files follow-ups for the kit straight into the kit.
+concerns: projects-stay-current (distribution); kit-follow-ups-from-projects (planning)
+checked: 2026-12-06T13:58:09.465Z
+recorded: 2026-12-06T13:59:42.414Z
+
+## Approved
+- item projects-stay-current
+- item kit-follow-ups-from-projects
+
+## Shown to the owner
+### Item 1 of 2: A project files follow-ups for the kit straight into the kit
+
+- Capability: planning (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: every opportunity to improve the kit that is noticed in a project is offered to the owner in the kit's own follow-ups, where planning for the kit reads them.
+- Objective: Owner's time: improvements to the kit found in projects reach the kit's list without the owner carrying them across.
+
+**Why**
+
+An agent working in a project meets defects and awkward spots in the kit, but its follow-ups go to that project's own records, where nobody working on the kit reads them, so the improvement is lost.
+
+**What changes**
+
+- An agent in a project can mark a follow-up as being for the kit, and it is written straight into the kit's own follow-ups on this host, offered to the owner like any other.
+- Each such follow-up names the project it came from.
+- When the kit's checkout cannot be found on this host, the command refuses and says why; nothing is kept in the project instead.
+
+**You will see**
+
+- A follow-up filed for the kit in a scratch project appears at once in the kit's follow-up list, as offered, naming that project.
+- With the kit's checkout absent, the same command refuses and says where it looked.
+
+**Not included**
+
+- Filing from another machine, or as a GitHub issue (a follow-up for later, when a project lives elsewhere).
+- Updating projects: that is the item projects-stay-current.
+
+### Item 2 of 2: Every project on this host stays current with the kit
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: keeps every project on this host current with the latest release in one step, its open changes included.
+- Objective: Owner's time: one command replaces a visit to each project and a merge into each open change.
+
+**Why**
+
+Each project is updated by hand, one at a time, and the update refuses while a change is open, so a project with work in progress stays on the old kit.
+
+**What changes**
+
+- One command, run in the kit's repository, finds every project that uses govkit under `~/Dev` or registered in Paseo (or under a folder the owner names), updates each to the latest release, and prints one line per project: its old and new version, the change branches it brought up to date, and anything it could not do and why.
+- An update now goes ahead while a change is open: it commits the new kit on the project's main branch and merges that into each open change branch. A change whose merge would conflict, that has uncommitted edits, or where Paseo shows an agent working, is skipped and reported, and a later run catches it up; it is pushed only where the project's publication setting already allows pushing.
+- An update also brings the project's launcher to the release's, and an old leftover change branch (already merged, or not a govkit plan) no longer blocks it.
+- Cutting a release refuses when the commit already holds a release, instead of giving the same code two version numbers.
+
+**You will see**
+
+- On scratch projects: one run updates them all, commits on each main, merges into their open change branches, and reports a conflict it left alone.
+- A second release on the same commit is refused and names the tag already there.
+
+**Not included**
+
+- Projects that exist only on GitHub and are not checked out on this host: they are not found or changed (a follow-up, if wanted later).
+- Resolving a conflicting merge: it is reported for someone to resolve in that change.
+- Pushing where a project's publication setting is manual.
+- A project filing follow-ups for the kit: that is the item kit-follow-ups-from-projects.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, A project files follow-ups for the kit straight into the kit (kit-follow-ups-from-projects); item 2, Every project on this host stays current with the kit (projects-stay-current).
+
+Recommended next step: Plan both items now, in this one plan (the owner chose one plan): neither depends on anything or on the other, and the update item is needed as soon as a second project is on govkit.
+## How it was worked out
+The owner grouped five follow-ups as one item, "Projects stay current with the kit, and report back to it", in their words: "command to identify all gk hosted projects on this host or even in GitHub , upgrade them all at once and merge upgraded main to their active chnage branches" and "Hosted probers need a way to file follow up's not only for them leaves but for govkit too"; also the launcher refresh, the leftover-branch refusal and the second-tag refusal. Settled with the owner: projects only on GitHub are left out ("1a"); the update commits on the default branch, merges into open change branches, pushes only when the publication policy is not manual, and leaves a conflicting merge undone and reported ("2A"); a change with uncommitted edits or an agent working in it (seen through Paseo) is skipped and reported rather than refusing the whole update, and a later run catches it up (the owner asked "should it warn me or refuse?", then chose "A"); the sweep searches ~/Dev by default and also the projects Paseo lists ("3a, but can it also look at all paseo projects", then "1a"); a follow-up for the kit is written straight into the kit on this host rather than collected by the sweep or sent as a GitHub issue ("can they write directly to govkit?", then "2a"; GitHub issues were weighed at the owner's question and left for when a project lives elsewhere); and the follow-up part is its own item under planning, not distribution ("Don't want to combine the upgrade / distribution vaiablotoy w the follow up capability", then "a": two items in this plan).
+
+## Research relied on
+- 15 (note): the release's own apply code runs the update, so the new update behaviour must live there to reach installed projects; apply refuses on every local change branch, commits nothing and never rewrites an existing launcher; release does not look for a tag already on the commit; follow-ups live only on the project's records branch.
+- Read in this action, not an entry: `paseo project ls` lists ten registered projects, all under ~/Dev but one registered at `/`; the kit's GitHub repository is private with issues enabled.
+
+## Capabilities and overlaps
+- distribution (existing): how govkit gets into a project and is kept current there. The sweep, the update's commit, merge, launcher and leftover-branch behaviour (R3 and the new sweep requirement) and the second-tag refusal (R1) all keep projects current. It leaves out follow-ups, at the owner's word.
+- planning (existing): already holds R5, every opportunity to improve is offered as a follow-up; a follow-up for the kit filed from a project is where such an opportunity is offered, so its requirement goes there, filed by its THEN (the kit's follow-ups gain an offered entry).
+- Overlap with the open plan move-from-old-kit (distribution): kept apart. It moves test-offload off the old kit with its own skill and does not change the update or release code; this plan changes those. Its leftover branch in test-offload is the case the leftover-branch scenario covers.
+- Between the two items: none; the sweep no longer collects follow-ups.
+
+## Why these items
+- projects-stay-current: one outcome, every project on this host kept current in one step; the sweep depends on the update committing, merging and ignoring leftover branches, and the launcher and second-tag fixes are part of a release reaching projects whole.
+- kit-follow-ups-from-projects: a separate outcome in another capability, at the owner's word; it can be accepted on its own.
+
+## What comes next
+Plan both items now, in this one plan (the owner chose one plan): neither depends on anything or on the other, and the update item is needed as soon as a second project is on govkit.
+
+## Follow-ups read
+- one-command-finds-every-project-hosted-o-20261206: taken up by projects-stay-current (GitHub-only projects left out, at the owner's word).
+- an-update-leaves-the-project-s-launcher-20261206: taken up by projects-stay-current.
+- govkit-update-refuses-on-any-local-chang-20261206: taken up by projects-stay-current.
+- release-does-not-refuse-a-second-tag-on-20261206: taken up by projects-stay-current.
+- a-hosted-project-can-file-a-follow-up-fo-20261206: taken up by kit-follow-ups-from-projects.
+- a-project-cannot-choose-its-own-models-w-20261206: left; it is about model settings, not keeping a project current.
+- Open follow-ups for planning: left; none is about follow-ups filed from a project.
