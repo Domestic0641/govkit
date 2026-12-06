@@ -3,11 +3,12 @@
 // govkit.yaml (at the default branch), the change's models/<plan>.yaml (on the records branch), and one hand-over's own option.
 // Only the kit's file maps workflows to roles. A choice that cannot be read throws an Error naming the place and the fault; nothing
 // is skipped or replaced. `govkit models` lists the result; `govkit models set` writes a change's choice.
-import {readFileSync} from 'node:fs';
+import {readFileSync, existsSync} from 'node:fs';
 import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
 import {defaultOrHead} from './inputs.mjs';
+import {hasBranch, draftDir} from './target.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, modelsFile} from './paths.mjs';
@@ -146,6 +147,7 @@ export function modelsList(ctx, {plan} = {}) {
 export function modelsSet(ctx, {plan, role, model, thinking, owner}) {
   const {repo} = ctx, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_COMMITTED);
   if (typeof plan !== 'string' || !NAME.test(plan)) throw no('bad-name', `"${plan}" is not a valid plan name (lower-case letters, digits and hyphens).`);
+  if (!hasBranch(repo, plan) && !existsSync(join(draftDir(repo, {name: plan}, 'intent'), 'plan.md'))) throw no('no-such-plan', `there is no plan "${plan}": it is neither an open plan nor a drafted one (govkit draft ${plan} plan --items <id>).`);
   const words = String(owner ?? '').trim();
   if (!words) throw no('no-owner-words', 'a model choice for a change is recorded on the owner\'s words: give --owner "<their words>".');
   if (model === undefined && thinking === undefined) throw no('no-choice', 'give --model <id> and/or --thinking <effort>.');

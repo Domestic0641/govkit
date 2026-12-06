@@ -26,6 +26,19 @@ import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 export const FRESH_OVER_LINES = 400;
 
 const tail = (s, n = 15) => String(s ?? '').replace(/\s+$/, '').split('\n').slice(-n).join('\n');
+// What a failing run keeps: every `not ok` line with the first lines of its failure (within a size cap), then the last lines; a run stopped says its output is cut.
+const FAILS = {lines: 40, chars: 4000};
+function kept(text, stopped) {
+  const L = String(text ?? '').replace(/\s+$/, '').split('\n'), last = tail(text), from = L.length - last.split('\n').length, out = []; let size = 0;
+  L.forEach((l, i) => {
+    if (i >= from || !/^\s*(not ok|✖)\b/.test(l)) return;
+    for (const x of [l, ...L.slice(i + 1, i + 4).filter(y => /^\s+\S/.test(y) && !/^\s*(not ok|✖)\b/.test(y))]) {
+      if (out.length >= FAILS.lines || size + x.length > FAILS.chars) return;
+      out.push(x); size += x.length + 1;
+    }
+  });
+  return [...(out.length ? [...out, '…'] : []), ...(last ? [last] : []), ...(stopped ? ['(output cut where the run was stopped)'] : [])].join('\n');
+}
 const indent = s => String(s).split('\n').map(l => `    ${l}`).join('\n');
 const ceilingOf = expected => expected * 4;
 const seconds = ms => Math.round(ms / 100) / 10;
@@ -38,7 +51,7 @@ function run(cmd, args, cwd, expected, ceiling) {
     closeSync(fd);
     const timedOut = r.error?.code === 'ETIMEDOUT', text = readFileSync(out, 'utf8') + (r.error && !timedOut ? `\n${r.error.message}` : '');
     const took = seconds(Date.now() - t0);
-    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: tail(text)};
+    return {code: r.status, signal: r.signal, timedOut, seconds: took, long: !timedOut && r.status === 0 && took > expected, tail: r.status === 0 && !timedOut ? tail(text) : kept(text, timedOut)};
   } finally { rmSync(dir, {recursive: true, force: true}); }
 }
 const how = (r, ceiling) => r.timedOut ? `hang: stopped at ${ceiling} s` : r.signal ? `killed by ${r.signal}` : r.code === null ? 'did not run' : `exit ${r.code}`;
@@ -95,7 +108,7 @@ export function deliveredTasks(repo, name, now = {}) {
     const at = commits.find(h => { try { return parseLedger(readAt(repo, h, planLedger(name)) ?? '').entries.some(x => x.number === e.number); } catch { return false; } });
     if (!at) continue;
     const then = tasksAt(at).find(x => x.n === n), cur = cur0.find(x => x.n === n);
-    if (then && cur && text(then) === text(cur) && codeId(repo, name, at) === code) out.set(n, e.number);
+    if (then && cur && text(then) === text(cur) && (codeId(repo, name, at) === code || (now.tree === undefined && sameOwnCode(repo, at)))) out.set(n, e.number);
   }
   return out;
 }
@@ -104,9 +117,23 @@ export function worktreeTree(repo) {
   const dir = mkdtempSync(join(tmpdir(), 'govkit-index-')), env = {GIT_INDEX_FILE: join(dir, 'index')};
   try { git(repo, ['add', '-A'], {env}); return git(repo, ['write-tree'], {env}).trim(); } finally { rmSync(dir, {recursive: true, force: true}); }
 }
-// How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder.
+// The files the change itself edited: those that differ between its merge base with the default branch and `head`, so that what a merge of the default
+// branch brought in is not counted. Null when there is no such base (or the change has no commit of its own).
+function ownFiles(repo, head = 'HEAD') {
+  const mb = git(repo, ['merge-base', defaultOrHead(repo), head], {soft: true})?.trim();
+  if (!mb || mb === git(repo, ['rev-parse', head], {soft: true})?.trim()) return null;
+  return new Set(git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, mb), codeTree(repo, head)], {soft: true})?.split('\n').filter(Boolean));
+}
+// The change's own files are as they were at `at`: the same content in every file it edited then or now, whatever a merge of the default branch brought in since.
+function sameOwnCode(repo, at) {
+  const then = ownFiles(repo, at), now = ownFiles(repo);
+  if (!then || !now) return false;
+  const files = [...new Set([...then, ...now])], at2 = ref => files.length ? git(repo, ['ls-tree', '-r', ref, '--', ...files], {soft: true}) : '';
+  return at2(at) === at2('HEAD');
+}
+// How many changed lines (added and removed) the change has since the plan review, leaving out the plan's own folder and what a merge of the default branch brought in.
 export function changedLines(repo, name, base, head = 'HEAD') {
-  const stat = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, base), codeTree(repo, head), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
+  const own = ownFiles(repo, head), stat = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, base), codeTree(repo, head), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t')).filter(x => !own || own.has(x[2]));
   return {add: stat.reduce((n, x) => n + (Number(x[0]) || 0), 0), del: stat.reduce((n, x) => n + (Number(x[1]) || 0), 0), files: stat.length};
 }
 
@@ -141,7 +168,7 @@ export function deliverCheck(repo, {name, base, tasks = null, limit = 120, proje
   }
   if (oldP) from ??= oldP;
   // Files: changed since the plan review passed (leaving out the plan's own folder) against the files the tasks' steps, Read and `new:` names give.
-  const changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`));
+  const own = ownFiles(repo, head), changed = git(repo, ['diff', '--name-only', '--no-renames', codeTree(repo, base), codeTree(repo, head)]).split('\n').filter(f => f && !f.startsWith(`plans/${name}/`) && (!own || own.has(f)));
   const named = all.flatMap(t => [...t.steps.map(s => s.file).filter(Boolean), ...pathsOf(t.read, false).map(p => p.path), ...pathsOf(t.proof, true).filter(p => p.isNew).map(p => p.path)]);
   const full = new Set(named), bare = new Set(named.filter(p => !p.includes('/')));
   const unplanned = changed.filter(f => !full.has(f) && !bare.has(basename(f)));
@@ -227,7 +254,7 @@ export function needsFresh(repo, {name, es, dc, base}) {
   if (!dc || dc.head !== head) return {missing: true};
   const {add, del} = changedLines(repo, name, base), lines = add + del, was = es.findLast(e => hv(e, 'kind') === 'delivery-review' && /^independent/.test(hv(e, 'reviewer'))), since = was && git(repo, ['rev-parse', '--verify', '-q', `${hv(was, 'base')}^{commit}`], {soft: true})?.trim();
   if (since) {
-    const now = changedLines(repo, name, since), moved = now.add + now.del, how = `${moved} of the ${lines} delivered lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)})`;
+    const now = changedLines(repo, name, since), moved = now.add + now.del, how = `${moved} lines changed since the fresh review (entry ${was.number}, at ${since.slice(0, 9)}), against ${lines} since the plan review`;
     return moved * 2 > lines ? {fresh: true, why: `${how}: more than half, so it is reviewed as for the first time`} : {fresh: false, recheck: {since, entry: was.number}, why: `a fresh session reviewed this delivery (entry ${was.number}); ${how}`};
   }
   let over = FRESH_OVER_LINES; try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ }
@@ -238,7 +265,7 @@ export function needsFresh(repo, {name, es, dc, base}) {
 }
 // The files changed since a commit (the plan's own folder left out), one line each with its changed lines.
 export function filesSince(repo, name, since) {
-  const rows = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, since), codeTree(repo, 'HEAD'), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t'));
+  const own = ownFiles(repo), rows = git(repo, ['diff', '--numstat', '--no-renames', codeTree(repo, since), codeTree(repo, 'HEAD'), '--', '.', `:(exclude)plans/${name}`]).split('\n').filter(Boolean).map(l => l.split('\t')).filter(x => !own || own.has(x[2]));
   return rows.map(([a, d, f]) => `- ${f}: +${a} -${d}`);
 }
 // The one line the start of a delivery review gives: who reviews, and what to do.

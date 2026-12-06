@@ -801,7 +801,7 @@ test('finding list and settle: an open line stops every route past it until it i
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /- \[corrected\] a finding · touches: tasks · why: the task/);
 }));
 
-test('finding settle takes several ids in one call: one --why for all, or one each; nothing is written unless every id can be settled', () => inRepo(repo => {
+test('finding settle takes several ids in one call: one --why for all, or one each; one that is no finding refuses all, one already settled is skipped and said', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo), c = ctx(wt), ledger = join(wt, 'plans/p1/ledger.md');
   findingsOnPlan(wt);
@@ -814,9 +814,10 @@ test('finding settle takes several ids in one call: one --why for all, or one ea
   assert.match(out, /^2\.1: - \[corrected\] a finding · touches: tasks · why: both fixed\n2\.2: - \[corrected\] second · touches: tasks · why: both fixed\n/);
   const run = (...a) => spawnSync('node', [KIT, ...a], {cwd: wt, env: NOLAUNCH, encoding: 'utf8'});
   assert.equal(listFindings(c, {name: 'p1'}).output, '2.3 - [open] third\n');
-  assert.equal(run('finding', 'settle', 'p1', '2.3', '2.3', 'accepted', '--touches', 'tasks', '--why', 'a', '--why', 'b').status, 1, 'the same id twice is already settled');
-  const cli = run('finding', 'settle', 'p1', '2.3', 'accepted', '--touches', 'tasks', '--why', 'fine as it is');
+  refused('already-settled', () => settle(c, {name: 'p1', refs: ['2.1'], status: 'corrected', touches: 'tasks', why: 'x'}), 'retry-safe');
+  const cli = run('finding', 'settle', 'p1', '2.1', '2.3', 'accepted', '--touches', 'tasks', '--why', 'fine as it is');
   assert.equal(cli.status, 0, cli.stderr);
+  assert.match(cli.stdout, /\nskipped: 2\.1 is already corrected\n/);
   assert.match(read(ledger), /- \[accepted\] third · touches: tasks · why: fine as it is/);
 }));
 

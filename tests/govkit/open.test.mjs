@@ -378,7 +378,10 @@ test('the other actions: their inputs name the plan\'s items and the requirement
   assert.ok(e.includes('### 1. Add search') && !e.includes('- **Decisions:**'));
   const p = join(wt, 'plans/p1/plan.md');
   writeFileSync(p, read(p).replace('plain grep', 'a slower grep'));
-  assert.throws(() => route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}), e => e instanceof Refusal && /^plan-moved \(stop\): the plan changed after its review passed \([0-9a-f]+\)\. Put it back: git checkout/.test(e.message));
+  assert.throws(() => route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'}), e => e instanceof Refusal && /^plan-moved \(stop\): the plan changed after its review passed \([0-9a-f]+\)\. Put it back: git checkout[^\n]*If the plan must change, put it back first, take the route findings/.test(e.message));
+  // inside planning the advice is to take the route that fits, not findings again
+  start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'delivery corrected'}), e => e instanceof Refusal && /^plan-moved \(stop\): .*This session is in planning: if the plan must change, take the route corrected/.test(e.message));
 }));
 
 test('the command writes meaning-unchanged: yes after a Tasks edit, no after a Meaning edit', () => inRepo(repo => {

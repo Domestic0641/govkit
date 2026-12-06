@@ -98,8 +98,8 @@ function fillText(text, extra = {}) {
     for (const line of piece.split('\n')) {
       if (header) {
         if (line === '') header = false;
-        const m = /^([a-z-]+):$/.exec(line);
-        out.push(m && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
+        const m = /^([a-z-]+):(.*)$/.exec(line), open = m && (m[2] === '' || /<[^<>]+>/.test(m[2]) || extra[m[1]] !== undefined);
+        out.push(open && m[1] !== 'authority' ? `${m[1]}: ${extra[m[1]] ?? defaults[m[1]] ?? 'x'}` : line);
       } else if (/^## /.test(line)) { out.push(line, 'Filled in.'); }
     }
     return out.join('\n');

@@ -142,7 +142,8 @@ export function checkReviewedPlan(repo, t, tail) {
   const core = text => withoutLevel(text ?? ''), then = core(readAt(repo, stands.commit, rel));
   if (core(readAt(repo, 'HEAD', rel)) !== then || core(planText(repo, t.name)) !== then) {
     const id = shortOf(repo, stands.commit);
-    throw refuse('plan-moved', 'stop', `the plan changed after its review passed (${id}). Put it back: git checkout ${id} -- ${rel}. If the plan must change, put it back first, take the route findings with an open finding that says so, and planning will change it.`, tail);
+    const inPlanning = readStart(draftDir(repo, t))?.action === 'planning';
+    throw refuse('plan-moved', 'stop', `the plan changed after its review passed (${id}). Put it back: git checkout ${id} -- ${rel}. ${inPlanning ? 'This session is in planning: if the plan must change, take the route corrected (the Meaning as approved) or plan written (the Meaning changed).' : 'If the plan must change, put it back first, take the route findings with an open finding that says so, and planning will change it.'}`, tail);
   }
 }
 
@@ -407,7 +408,7 @@ export function start(ctx, opts) {
     full = card.replace(SLOT, () => shown.replace(/\n+$/, '\n')) + drafted + hint;
   }
   const named = action === 'planning' || stage === 'open' ? renameLine(ctx, t) : null;
-  if (named) full = full.replace(/\n*$/, '\n') + named + '\n';
+  if (named) full = `${named}\n\n${full}`;   // first, so the last lines stay the next command
   // A long output names the next command in its first lines too: the drafts' submit, then the route its last lines give.
   const route1 = /govkit route [^\n]*?(?= *\n|$)/m.exec(hint)?.[0], nextLine = full.split('\n').length > LONG_START ? `Next command: govkit record submit ${t.name} (after you answer the drafts)${route1 ? `; then ${route1}` : ''}\n` : '';
   full = `This output is ${full.split('\n').length + 1 + (nextLine ? 1 : 0)} lines. Read it whole.\n${nextLine}\n${full}`;   // the count: the lines below, the notice and its blank line (the text ends in a newline)
@@ -763,7 +764,7 @@ export function route(ctx, opts) {
     if (open) throw refuse('open-findings', 'retry-safe', `${openLine(open, t.name)}.`);
   }
   // Open findings.
-  if (entries.some(x => x.body.split('\n').some(l => OPEN.test(l))) && name !== 'findings' && name !== 'blocked')
+  if (entries.some(x => x.body.split('\n').some(l => OPEN.test(l))) && name !== 'findings' && name !== 'blocked' && name !== 'not accepted')   // the owner's reasons are the open lines; planning settles them
     throw refuse('findings-open', 'retry-safe', `a draft holds a finding that is still open; take the route findings (or blocked), or settle the finding first.`);
   if (name === 'findings' && !entries.some(x => x.body.split('\n').some(l => OPEN.test(l))))
     throw refuse('no-finding', 'retry-safe', 'the route findings needs at least one open finding line in an entry.');

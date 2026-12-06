@@ -139,7 +139,7 @@ export function commitFollowUp(ctx, {target, summary, seenIn, owner, bodies, pro
     while (readRecord(repo, followUpFile(id)) !== null) id = `${stem}-${++n}`;
     try {
       const done = commitRecords({repo, files: [{path: followUpFile(id), content: entryText(kitRoot, header, bodies)}], message: `follow-up: ${id} (${target})`});
-      return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n${status === 'offered' ? 'It is offered: the owner is asked about it at acceptance.\n' : ''}`, id};
+      return {output: `follow-up: ${id} · ${status} · for ${target}\ncommit: ${shortOf(repo, done.commit)} on records: follow-ups/${id}.md\n${status === 'offered' ? `It is offered: ${seenIn === 'direct work' ? 'it was seen outside a plan, so the owner is asked about it at the next planning intent stop, unless a plan asks first' : `the owner is asked about it at the acceptance of plan ${seenIn}`}.\n` : ''}`, id};
     } catch (e) {
       if (!(e instanceof ConflictError)) throw e;
       if (attempt === 3) throw refuse('clash', 'retry-safe', `another session changed the follow-ups on the records branch at the same time (${String(e.message).split('\n')[0]}); run the command again.`);

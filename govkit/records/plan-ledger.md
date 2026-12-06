@@ -34,7 +34,7 @@ recorded: <time the route recorded the entry> (written by the command)
 ## What changed
 > The command writes it: "first approval", or for a revised meaning the parts
 > of the Meaning that changed. For a revised meaning add the finding that
-> caused it.
+> caused it, and fill the `re-check:` line above.
 > Any section may be answered "not applicable: <why>".
 
 ## Follow-ups read
@@ -170,7 +170,7 @@ worker: <the hand that did the tasks, with its model; the command wrote "this se
 > any other detail that had to change, goes here: the delivery review judges
 > it. Neither is a change of meaning, and neither is put to the owner. A
 > split of the tasks among workers is explained here. On a corrected delivery
-> each corrected task gets a new entry, which says which proofs to run again.
+> each corrected task gets a new entry, with outcome `done`, which says which proofs to run again.
 
 ## What could be improved
 > Anything you noticed that could improve the project or the way it works.

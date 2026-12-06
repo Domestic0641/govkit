@@ -14,7 +14,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody, route} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, itemBody, itemRecord, writeItem, approveIntent, checked, REQS, PURPOSE, writePurpose, withBody, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
 
 const made = [];
@@ -214,6 +214,17 @@ test('a plan row confirmed by the owner needs an `observed:` field: a row withou
   writeFileSync(draftFile, sc('observed: the owner saw the note come back after a restart'));
   assert.match(recordSubmit(ctx(wt), {name: 'p1', kind: 'completion'}).output, /complete\n$/);
   assert.match(finish(wt).output, /^merged: /);
+}));
+
+test('not accepted takes the owner\'s reasons as open lines, as its card asks, and goes to planning with them', () => inRepo(repo => {
+  const wt = reviewed(repo);
+  start(ctx(wt), {action: 'completion', name: 'p1'});
+  const file = join(draftsIn(wt), 'plan-ledger.completion.md');
+  fill(file, {extra: {outcome: 'not accepted'}});
+  edit(file, /## Not accepted\n[^\n]*/, '## Not accepted\n- [open] the search is too slow · evidence: the owner\'s words · touches: delivery');
+  const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'not accepted', owner: 'No: the search is too slow'}).output;
+  assert.match(out, /^commit: /);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /- \[open\] the search is too slow/);
 }));
 
 test('--check: what the route would do, and nothing changes; after a cut call it says the merge is already on main', () => inRepo(repo => {

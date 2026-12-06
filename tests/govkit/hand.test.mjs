@@ -282,7 +282,7 @@ test('wait: running at the timeout changes nothing; failed with no result and wi
   const {l, set} = fake({inspect: {out: {Status: 'running'}}});
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), before = readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8');
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id, timeout: 0});
-  assert.equal(w.state, 'running'); assert.match(w.output, /running \(session a1\)/);
+  assert.equal(w.state, 'running'); assert.match(w.output, /still running after \d+ s \(session a1\); wait again: govkit hand wait /);
   assert.equal(readFileSync(join(repo, '.govkit', 'hand', r.id, 'hand.json'), 'utf8'), before);
   set({inspect: {out: {Status: 'idle'}}});
   const f = handWait(ctx(repo, {launcher: l}), {id: r.id});

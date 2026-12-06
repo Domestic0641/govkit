@@ -14,7 +14,8 @@ foot, under `## Record`.
 
 ## Why it matters
 > How this bears on the target's purpose or requirements, a wanted item or a
-> plan. Write what the reader at the target will need and no more.
+> plan. Write what the reader at the target will need and no more. In the
+> short form, `--why` is one line, without `<` or `>`.
 > Any section may be answered "not applicable: <why>".
 
 ## What was seen

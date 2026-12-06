@@ -55,8 +55,8 @@ Why: <one or two plain lines naming the factors that decided the level>
 - **Rejected:** <the alternative, and why not>
 
 ## Risks and assumptions
-> One bullet each: `Assumes: <what is taken as true> (checked: <how> | not
-> checked)` and `Risk: <what could go wrong> → <what limits the damage>`; or
+> One bullet each: `Assumes: <what is taken as true>`, ending with
+> `(checked: <how>)` or `(not checked)`, and `Risk: <what could go wrong> → <what limits the damage>`; or
 > "none", with the reason. The owner sees it.
 - Assumes: <what is taken as true> (checked: <how> | not checked)
 - Risk: <what could go wrong> → <what limits the damage>
@@ -119,13 +119,13 @@ Why: <one or two plain lines naming the factors that decided the level>
 - or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>
 
 ### <n>. <task>
-> Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements.
+> Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements; some task names each of them.
 > Read: the files read to write the task: the code, the tests and the texts it
 > changes, and any test, card or rule that today says the opposite. Write each
 > path in backticks, relative to the top folder: `dir/file.ext`. For a file the
 > task creates, write `new: dir/file.ext`.
 > Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the
-> file is written the same way as in Read.
+> file is written the same way as in Read, or `(no file)`.
 > Proof: one named test or one short check, and its expected result. A proof
 > is small: the delivery review can run it once within two minutes. A suite or
 > a long job is not a proof, and a plan that gives one has a finding.

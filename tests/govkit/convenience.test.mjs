@@ -40,7 +40,8 @@ test('follow-up add says offered; set takes several ids, or --plan, in one commi
   seed(repo);
   const c = ctx(repo), mk = (summary, seenIn) => add(c, {for: 'new', summary, why: 'w', seen: 's', seenIn});
   const a = mk('first thing', 'p1'), b = mk('second thing', 'p1'), o = mk('other plan thing', 'p2');
-  assert.ok(a.output.includes('It is offered: the owner is asked about it at acceptance.'));
+  assert.ok(a.output.includes('It is offered: the owner is asked about it at the acceptance of plan p1.'));
+  assert.match(spawnSync('node', [KIT, 'follow-up', 'add', '--help'], {encoding: 'utf8'}).stdout, /^usage: .*follow-up add/);
   const before = git(repo, 'rev-list', '--count', 'records').trim();
   const r = set(c, {ids: [a.id, b.id], status: 'open', owner: 'yes, both'});
   assert.deepEqual(r.ids, [a.id, b.id]);

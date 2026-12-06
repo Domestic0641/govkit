@@ -53,7 +53,7 @@ const stamp = () => today().replace(/-/g, '');
 test('add writes one entry with every header line and section; offered without an owner', () => inRepo(repo => {
   const {id, output} = add(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'It bears on alpha.', seen: 'The run at abc1234 failed.', approach: 'Look at the parser.', notChecked: 'The Windows path.'});
   assert.equal(id, `check-the-alpha-path-${stamp()}`);
-  assert.equal(output, `follow-up: ${id} · offered · for notes\ncommit: ${git(repo, 'rev-parse', '--short', 'records').trim()} on records: follow-ups/${id}.md\nIt is offered: the owner is asked about it at acceptance.\nThis is the short form, for a follow-up of a line or two; for more text: govkit record new <plan|-> follow-up.\n`);
+  assert.equal(output, `follow-up: ${id} · offered · for notes\ncommit: ${git(repo, 'rev-parse', '--short', 'records').trim()} on records: follow-ups/${id}.md\nIt is offered: it was seen outside a plan, so the owner is asked about it at the next planning intent stop, unless a plan asks first.\nThis is the short form, for a follow-up of a line or two; for more text: govkit record new <plan|-> follow-up.\n`);
   const text = readRecord(repo, PATH(id));
   const e = checkEntry(repo, id);
   assert.deepEqual(e.header.map(h => h.key), HEADER);

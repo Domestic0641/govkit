@@ -66,6 +66,29 @@ test('deliver-check: an unplanned file, a step file that did not change and a di
   assert.deepEqual(dc.flags, ['unplanned file (1)', 'differs from the task, task 1']);
 }));
 
+test('deliver-check: a file a merge of the default branch brought in is not counted as the change\'s own', () => inRepo(repo => {
+  const wt = delivered(repo, {files: {'search.txt': 'a\n'}});
+  writeFileSync(join(repo, 'fromdefault.txt'), 'x\ny\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'main moved');
+  git(wt, 'merge', '-q', '--no-edit', git(repo, 'rev-parse', 'HEAD').trim());
+  const dc = check(wt, {project: false});
+  assert.match(dc.mech, /- Size: 1 file changed, \+1 -0 lines\n/);
+  assert.match(dc.mech, /- Changed, and no step or Read line names it: none\n/);
+  assert.equal(changedLines(wt, 'p1', reviewedPlan(wt, T).commit).files, 1);
+}));
+
+test('deliver-check: a failing project check keeps every "not ok" line with its first lines, not only the tail; a stopped run says its output is cut', () => inRepo(repo => {
+  const wt = delivered(repo);
+  const lines = ['not ok 3 - the broken one', '  ---', '  error: boom', ...Array.from({length: 40}, (_, i) => `ok ${i + 4} - fine`)];
+  writeFileSync(join(wt, 'out.txt'), `${lines.join('\n')}\n`);
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "cat out.txt; exit 1"]\n  timeout: 20\n');
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'declare a check');
+  const dc = check(wt);
+  assert.match(dc.project, /failed \(exit 1\)[^\n]*\n {4}not ok 3 - the broken one\n {4} {2}---\n {4} {2}error: boom\n {4}…\n {4}ok 29 - fine\n/);
+  assert.doesNotMatch(dc.project, /output cut/);
+  writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo not ok 1 - slow; sleep 5"]\n  timeout: 1\n  ceiling: 2\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a slow check');
+  assert.match(check(wt).project, /\n {4}\(output cut where the run was stopped\)$/);
+}));
+
 test('deliver-check: the project check runs in the worktree and is reported; a failure is a flag', () => inRepo(repo => {
   const wt = delivered(repo);
   writeFileSync(join(wt, 'govkit.yaml'), 'check:\n  command: ["sh", "-c", "echo checked; exit 1"]\n  timeout: 20\n');
@@ -160,7 +183,7 @@ test('who reviews after a fresh review: the planning session, whatever else appl
   writeFileSync(join(repo, 'govkit.yaml'), 'review:\n  fresh_delivery_over_lines: 10\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'small limit');
   const need = needsFresh(repo, {name: 'p1', es: [...ev, same, fresh], dc: dc(['unplanned file (1)']), base: start0});
   assert.deepEqual([need.fresh, need.recheck.since, need.recheck.entry], [false, read0, 4]);
-  assert.match(need.why, /a fresh session reviewed this delivery \(entry 4\); 7 of the 37 delivered lines changed since/);
+  assert.match(need.why, /a fresh session reviewed this delivery \(entry 4\); 7 lines changed since the fresh review \(entry 4, at \w+\), against 37 since the plan review/);
   assert.match(whoReviews(repo, 'p1', need), /^Who reviews: you, the planning session, in a short re-check of what changed since the fresh review/);
   assert.match(whoReviews(repo, 'p1', {fresh: true, why: 'the change is large'}), /^Who reviews: a fresh session, because the change is large/);
   assert.deepEqual(filesSince(repo, 'p1', read0), ['- b.txt: +5 -0', '- govkit.yaml: +2 -0']);
@@ -179,7 +202,7 @@ test('a re-check of a delivery after a fresh review: the start prints the change
   git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a fresh review');
   writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\nmore\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'a correction');
   const out = start(ctx(wt), {action: 'delivery-review', name: 'p1', fresh: true}).output;
-  assert.match(out, /Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: a fresh session reviewed this delivery \(entry 4\); 1 of the 2 delivered lines changed since/);
+  assert.match(out, /Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: a fresh session reviewed this delivery \(entry 4\); 1 lines changed since the fresh review \(entry 4, at \w+\), against 2 since the plan review/);
   assert.match(out, /## Changed since the fresh review \(\w+\)\n\n- search\.txt: \+1 -0\n/);
   assert.match(out, /Checked on: code /);
   const draft = read(draftOf(wt));
@@ -246,6 +269,16 @@ test('deliveredTasks: a task with evidence is delivered while its text in the pl
   assert.deepEqual([...deliveredTasks(wt, 'p1')], [], 'the task text changed');
   writeFileSync(planPath, plan); writeFileSync(join(wt, 'search.txt'), 'changed\n'); commit('code');
   assert.deepEqual([...deliveredTasks(wt, 'p1')], [], 'the code changed');
+}));
+
+test('deliveredTasks: a merge of the default branch leaves a task delivered; an edit of the change\'s own file does not', () => inRepo(repo => {
+  const wt = delivered(repo);
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]]);
+  writeFileSync(join(repo, 'fromdefault.txt'), 'x\n'); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'main moved');
+  git(wt, 'merge', '-q', '--no-edit', git(repo, 'rev-parse', 'HEAD').trim());
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [[1, 3]], 'what main brought in is not the task\'s code');
+  writeFileSync(join(wt, 'search.txt'), 'changed\n'); git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'own edit');
+  assert.deepEqual([...deliveredTasks(wt, 'p1')], [], 'the change\'s own code changed');
 }));
 
 test('govkit deliver-check on the command line prints the check; it is stored only with a started delivery review', () => inRepo(repo => {

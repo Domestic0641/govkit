@@ -57,6 +57,14 @@ test('a new entry reports what is unfilled; a filled one reports nothing', () =>
   assert.ok(!HEADER_KEYS.includes('capability') && !REQUIRED.includes('capability'), 'the header has no capability line');
 });
 
+test('a draft shows the words a writer chooses from on the field line, and a command-filled field stays blank', () => {
+  const draft = newEntry(kit, 'plan-ledger', 'evidence', {action: 'execute'});
+  assert.match(draft, /^outcome: <done \| partly done \| blocked>$/m);
+  assert.match(validateEntry(kit, parsed(draft)).join('\n'), /"outcome" still holds a placeholder: <done \| partly done \| blocked>/);
+  assert.match(validateEntry(kit, parsed(draft.replace(/^outcome:.*$/m, 'outcome: delivered'))).join('\n'), /"outcome" is "delivered"; it must be one of done \| partly done \| blocked/);
+  assert.match(newEntry(kit, 'plan-ledger', 'completion', {action: 'completion'}), /^outcome:$/m);
+});
+
 test('an item entry: its header and status are checked; its body is left to checkItem', () => {
   const item = newEntry(kit, 'items', 'item', {...HEADER, summary: '', status: 'wanted'});
   assert.ok(validateEntry(kit, parsed(item)).some(m => /"summary"/.test(m)), 'an empty summary is reported');

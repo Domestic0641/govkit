@@ -297,6 +297,7 @@ export function hand(ctx, {name, unit, questions, tasks, model, thinking}) {
   // The result section ends the packet, and the last part, so that it is read last.
   const result = ['## Result to fill', '',
     'The result file is plain text that begins with the line "entry:"; do not put it in a code fence.', '',
+    ...(unit === 'tasks' ? ['Replace the words on each `outcome:` line with one of them: done, partly done or blocked. A task done again after a finding is `done`.', ''] : []),
     ...(got.bounded ? [`For a section the corrections do not touch, write \`unchanged since entry ${got.bounded}\`. Answer every section.`, ''] : []), ...fence(skeleton), '',
     ...(REVIEWS.includes(unit) ? [`Answer every section; each carries its instruction. When the result is written, check it: \`govkit record submit ${t.name} ${unit} --file ${shownPath(ctx, resultPath)}\`. It lists what is missing; fix that in the result file and run it again until it says complete.`, ''] : [])].join('\n');
   // A worker gets the full text of the rules its unit uses (it cannot run a command to read one). The research rule is long: it is carried whole
@@ -397,7 +398,7 @@ export function handWait(ctx, {id, timeout = 540}) {
     if (s.state !== 'running' && s.state !== 'unknown') break;
     if (Date.now() >= until) return s.state === 'unknown'
       ? {output: `${id}: unknown: ${s.detail}\nThen: govkit hand wait ${id}\n`, state: 'unknown'}
-      : {output: `${id}: running (session ${h.ref})\nThen: govkit hand wait ${id}\n`, state: 'running'};
+      : {output: `${id}: still running after ${timeout} s (session ${h.ref}); wait again: govkit hand wait ${id}\n`, state: 'running'};
     sleep(Math.min(pollMs, until - Date.now()));
   }
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }

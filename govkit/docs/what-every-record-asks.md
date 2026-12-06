@@ -300,7 +300,7 @@ Each decision that shapes how it is built, with its choice, its reason and what 
 - `- **Rejected:** <the alternative, and why not>`
 **Risks and assumptions**
 
-One bullet each: `Assumes: <what is taken as true> (checked: <how> | not checked)` and `Risk: <what could go wrong> → <what limits the damage>`; or "none", with the reason. The owner sees it.
+One bullet each: `Assumes: <what is taken as true>`, ending with `(checked: <how>)` or `(not checked)`, and `Risk: <what could go wrong> → <what limits the damage>`; or "none", with the reason. The owner sees it.
 
 - `- Assumes: <what is taken as true> (checked: <how> | not checked)`
 - `- Risk: <what could go wrong> → <what limits the damage>`
@@ -341,7 +341,7 @@ Always filled, so that the plan shows documentation was considered. Only two thi
 - `- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>`
 **<n>. <task>**
 
-Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: `a worker` is the default. Say `here` only for a small, bounded, low-risk edit that is cheaper to do in the planning session, and say why it is small enough. The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful. A task done here means a fresh session reviews the delivery, or the owner says the planner may. A task handed to a worker lets the planning session review it.
+Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements; some task names each of them. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read, or `(no file)`. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: `a worker` is the default. Say `here` only for a small, bounded, low-risk edit that is cheaper to do in the planning session, and say why it is small enough. The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful. A task done here means a fresh session reviews the delivery, or the owner says the planner may. A task handed to a worker lets the planning session review it.
 
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>`
@@ -373,7 +373,7 @@ Template: `govkit/records/plan-ledger.md`
 
 **What changed**
 
-The command writes it: "first approval", or for a revised meaning the parts of the Meaning that changed. For a revised meaning add the finding that caused it. Any section may be answered "not applicable: <why>".
+The command writes it: "first approval", or for a revised meaning the parts of the Meaning that changed. For a revised meaning add the finding that caused it, and fill the `re-check:` line above. Any section may be answered "not applicable: <why>".
 
 **Follow-ups read**
 
@@ -459,7 +459,7 @@ The check that was run and its actual result, ending in one word: `passed`; `not
 
 **Differs from the task**
 
-How and why, or "no". A planner's correction of a planned test or proof, and any other detail that had to change, goes here: the delivery review judges it. Neither is a change of meaning, and neither is put to the owner. A split of the tasks among workers is explained here. On a corrected delivery each corrected task gets a new entry, which says which proofs to run again.
+How and why, or "no". A planner's correction of a planned test or proof, and any other detail that had to change, goes here: the delivery review judges it. Neither is a change of meaning, and neither is put to the owner. A split of the tasks among workers is explained here. On a corrected delivery each corrected task gets a new entry, with outcome `done`, which says which proofs to run again.
 
 **What could be improved**
 
@@ -557,7 +557,7 @@ Template: `govkit/records/follow-ups.md`
 
 **Why it matters**
 
-How this bears on the target's purpose or requirements, a wanted item or a plan. Write what the reader at the target will need and no more. Any section may be answered "not applicable: <why>".
+How this bears on the target's purpose or requirements, a wanted item or a plan. Write what the reader at the target will need and no more. In the short form, `--why` is one line, without `<` or `>`. Any section may be answered "not applicable: <why>".
 
 **What was seen**
 
@@ -580,6 +580,7 @@ What was not looked at, or "nothing".
 - `- <header, as `header.md`; `summary` is the follow-up in one line>`
 - `- for: <the capability that is the target, or "new" when no capability covers it>`
 - `- seen-in: <plan, or "direct work">`
+- `- project: <the project it came from, when it was filed from another project; else "none">`
 - `- status: <offered | open | dropped | taken | done>`
 - `- note: <dropped: the owner said no; their words. done: how it was done or overtaken. taken: the wanted item that took it.>`
 ## Header (fields every entry carries)

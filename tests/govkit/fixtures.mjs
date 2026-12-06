@@ -15,7 +15,9 @@ import {commitRecords} from '../../govkit/bin/lib/store.mjs';
 export const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = join(kitRoot, 'bin', 'govkit.mjs');
 // No test starts a session, and none reads the owner's own host file of model choices: the host folder is a scratch path that is never made.
 export const NO_HOST_CONFIG = join(tmpdir(), 'govkit-tests-no-host-config');
-export const NOLAUNCH = {...process.env, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG};
+// A test never acts as the Paseo session that happens to run it.
+const {PASEO_AGENT_ID: _session, ...BASE_ENV} = process.env;
+export const NOLAUNCH = {...BASE_ENV, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG};
 export const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 
 // Runs fn(repo) in a scratch repository on branch main with one commit; removes it afterwards, even on failure.

@@ -19,6 +19,7 @@ function scratch(fn) {
     try {
       const env = {XDG_CONFIG_HOME: dir};
       const host = text => { mkdirSync(join(dir, 'govkit'), {recursive: true}); writeFileSync(join(dir, 'govkit', 'model-roles.yaml'), text); };
+      git(repo, 'branch', 'change/p1');   // the open plan p1 that the tests choose models for
       return fn({repo, host, env});
     } finally { rmSync(dir, {recursive: true, force: true}); }
   }, 'govkit-models-test-');
@@ -129,6 +130,7 @@ test('models set without words, without a choice, or for an unknown role commits
   refused('no-choice', set({model: undefined})); refused('no-choice', set({model: ''}));
   refused('no-such-role', set({role: 'wroker'}), 'retry-safe'); refused('bad-name', set({plan: 'Bad Name'}));
   assert.throws(set({role: 'wroker'}), /did you mean worker/);
+  refused('no-such-plan', set({plan: 'p9'}), 'retry-safe'); assert.throws(set({plan: 'p9'}), /neither an open plan nor a drafted one/);
   noCommit();
 }));
 function hasRecords(repo) { try { execFileSync('git', ['-C', repo, 'rev-parse', '--verify', '-q', 'refs/heads/records'], {stdio: 'ignore'}); return true; } catch { return false; } }

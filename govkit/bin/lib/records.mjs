@@ -64,7 +64,7 @@ export function entryDef(kitRoot, record, kind) {
   if (!(info.entries ?? []).some(e => e.name === kind)) throw new Error(`record "${record}" has no entry kind "${kind}"`);
   const lines = templateOf(kitRoot, record, kind).split('\n'), foot = lines.indexOf(FOOT), first = lines.findIndex(l => HEADING.test(l));
   // A template with a foot (an item, a purpose, a follow-up) has its header lines "- key: value" under `## Record`, at the end.
-  const end = foot >= 0 ? foot : first < 0 ? lines.length : first, keys = [], enums = {}, fixed = {}, keyLine = foot >= 0 ? /^- ([a-z][a-z-]*): (.*)$/ : /^([a-z][a-z-]*): (.*)$/;
+  const end = foot >= 0 ? foot : first < 0 ? lines.length : first, keys = [], enums = {}, fixed = {}, words = {}, keyLine = foot >= 0 ? /^- ([a-z][a-z-]*): (.*)$/ : /^([a-z][a-z-]*): (.*)$/;
   for (const l of foot >= 0 ? lines.slice(foot + 1) : lines.slice(1, end)) {
     const m = keyLine.exec(l);
     if (!m) continue;
@@ -72,7 +72,7 @@ export function entryDef(kitRoot, record, kind) {
     const f = /^(.*?) \(written by the command\)$/.exec(m[2].trim());
     if (f && !f[1].startsWith('<')) fixed[m[1]] = f[1];   // a command-filled field with a plain value: the command writes that value when it makes the draft
     const e = /^<([^<>]*)>$/.exec((f ? f[1] : m[2]).trim());
-    if (e && e[1].includes('|')) enums[m[1]] = e[1].split('|').map(s => s.trim());
+    if (e && e[1].includes('|')) { enums[m[1]] = e[1].split('|').map(s => s.trim()); if (!f && !OPTIONAL.includes(m[1])) words[m[1]] = m[2].trim(); }   // `words`: the choice a writer makes, shown in the draft's field line
   }
   const sections = [], guidance = {}, commandFilled = new Set();
   if (first >= 0 && first < (foot >= 0 ? foot : lines.length)) {
@@ -82,7 +82,7 @@ export function entryDef(kitRoot, record, kind) {
     }
     for (const h of sections) { if (guidance[h][0] === COMMAND_MARK) { commandFilled.add(h); guidance[h].shift(); } guidance[h] = guidance[h].join('\n').trim(); }
   }
-  return {record, kind, keys, enums, fixed, sections, guidance, commandFilled};
+  return {record, kind, keys, enums, fixed, words, sections, guidance, commandFilled};
 }
 
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
@@ -121,7 +121,7 @@ export function newEntry(kitRoot, record, kind, header = {}) {
     else if (k === 'authority' && !has(k)) lines.push(`authority: ${COMMAND_MARK}`);
     else if (has(k) || REQUIRED.includes(k)) lines.push(line(k, has(k) ? given[k] : ''));
   }
-  for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? ''));
+  for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? def.words[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
   if (foot < 0 && first >= 0) {   // a review entry holds the question sections of its level
     const keep = new Set(sectionsFor(kitRoot, def, given.level)), out = []; let on = true;
