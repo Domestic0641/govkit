@@ -1059,3 +1059,127 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 23
+kind: delivery-review
+record: plan-ledger
+plan: move-from-old-kit
+action: delivery-review
+route: passed
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: f4793de28
+summary: The correction (merged `change/` branches deleted with their last commit reported, the others renamed) is delivered in the check, finish, the report, the undo text, the test and the guide as the plan says; passed with two notes.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 5.9 s
+    # Subtest: the command line prints the survey and refuses a folder that is not an old-kit project
+    ok 5 - the command line prints the survey and refuses a folder that is not an old-kit project
+      ---
+      duration_ms: 371.793701
+      type: 'test'
+      ...
+    1..5
+    # tests 9
+    # suites 4
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5882.776237
+- task 2 · `node --test tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 5.4 s
+    # Subtest: the command line prints the survey and refuses a folder that is not an old-kit project
+    ok 5 - the command line prints the survey and refuses a folder that is not an old-kit project
+      ---
+      duration_ms: 350.562821
+      type: 'test'
+      ...
+    1..5
+    # tests 9
+    # suites 4
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5378.192265
+- task 3 · `node --test tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 6.2 s
+    # Subtest: the command line prints the survey and refuses a folder that is not an old-kit project
+    ok 5 - the command line prints the survey and refuses a folder that is not an old-kit project
+      ---
+      duration_ms: 357.776501
+      type: 'test'
+      ...
+    1..5
+    # tests 9
+    # suites 4
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6182.273327
+- task 4 · `node --test tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 6.3 s
+    # Subtest: the command line prints the survey and refuses a folder that is not an old-kit project
+    ok 5 - the command line prints the survey and refuses a folder that is not an old-kit project
+      ---
+      duration_ms: 361.549282
+      type: 'test'
+      ...
+    1..5
+    # tests 9
+    # suites 4
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6227.2153
+- task 5 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.1 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+
+## Mechanical check
+- Size: 3 files changed, +36 -21 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit.yaml, govkit/install-manifest.txt, govkit/trace.md, AGENTS.md
+- Evidence that differs from the task: task 1 (entry 18): No edit was needed for this task: the change after the last completion (merged `change/` branches deleted) touches check, finish, the report and the documents, not the survey., task 3 (entry 20): No edit was needed for this task., task 4 (entry 21): Beyond 4.1: a parked change that has only a folder (no unmerged branch) no longer says its work is on an `old-kit/` branch, since none is made. This follows from the new rule and was not in the task text.
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/action.test.mjs tests/govkit/check-route.test.mjs tests/govkit/foot.test.mjs tests/govkit/migrate.test.mjs tests/govkit/convenience.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/complete.test.mjs tests/govkit/deliver.test.mjs tests/govkit/follow-up.test.mjs tests/govkit/framework.test.mjs tests/govkit/git-store.test.mjs tests/govkit/hand.test.mjs tests/govkit/install.test.mjs tests/govkit/move-from-old-kit.test.mjs tests/govkit/integrate.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs tests/govkit/record.test.mjs tests/govkit/records.test.mjs tests/govkit/release.test.mjs tests/govkit/render.test.mjs tests/govkit/usage.test.mjs` passed · 299.5 s
+- Proof lines: task 1 b62eec20b3c4; task 2 b62eec20b3c4; task 3 b62eec20b3c4; task 4 b62eec20b3c4; task 5 629b7607e975
+- Checked on: code 2c1cd6b09ff1e1fb93c845f6a521887f4c69e639 · default branch d052768de7b424f787790726e6b1240ea0e23488 · project check passed
+flags: differs from the task, task 1; differs from the task, task 3; differs from the task, task 4
+
+## What was read and what the check flagged?
+Read: the mechanical check, the changed Meaning (the Finish row, the decision on the old kit's `change/` branches, and the "Where the move is made" undo reason), the plan at HEAD (Tests, Documentation, tasks 1 to 5 as now worded), evidence entries 18 to 22, the diff 0c7284a8c..f4793de28 (`move.mjs`, `SKILL.md`, the test), the survey code that computes `ahead` and the survey fingerprint in `move.mjs`, and the item's scenarios on the records branch. Grep of `govkit/trace.md` and `AGENTS.md` for branch wording: neither speaks of renaming, so neither needed an edit.
+The check flagged: differs from the task for task 1 (entry 18) and task 3 (entry 20), both "no edit needed", and for task 4 (entry 21), the parked-change follow-up wording for a change with no unmerged branch. Named by a step and not changed: `govkit.yaml`, `govkit/install-manifest.txt`, `govkit/trace.md`, `AGENTS.md`, explained by entries 18 and 22. Every proof exited 0 (9 of 9 tests; check-cards "no problems") and the project check passed.
+
+## Is each task delivered as planned?
+- Task 1: no edit, and right. The survey already records every `change/` branch with `ahead` (its commits not on the default branch), which is all the new rule needs; the correction does not touch 1.1 to 1.5.
+- Task 2: delivered. The ask now lists "Branches to be deleted" (each with `ahead` 0, with its last commit) and "Branches to be renamed" (the others), and the closing "Say yes to…" covers "the merged branches deleted and the others renamed" (2.2). The refusal for an existing `old-kit/<name>` now applies only to a branch that will be renamed, which follows from the rule. The check test asserts both lists.
+- Task 3: no edit, and right: apply does not touch branches.
+- Task 4: delivered. `finish` reads the last commit (hash and subject), then deletes each `ahead` 0 branch with `git branch -D` and renames the others unchanged (4.1). The report prints the deleted branches with their last commits before the renamed ones, and the undo line adds `git branch change/<name> <commit>` (4.2). The survey fingerprint, which `finish` compares with the one `apply` left, includes each branch's `ahead`, so a branch whose merged state changed after the yes makes `finish` refuse rather than delete something else. The extra in entry 21 (a parked change with no unmerged branch no longer names an `old-kit/` branch) is needed so that the follow-up is not false; it is inside task 4.
+- Task 5: delivered. `SKILL.md` step 5, the description of `finish` and "Undoing a move" say what the code does, including making a deleted branch again.
+
+## Did anything unplanned change?
+No. Three files changed, all named by tasks 2, 4 and 5; each change in them is inside its task. The parked-change wording is the extra already judged under task 4.
+
+## Were the planned tests and documents made?
+Tests: the check test expects both branch lists with a 40-digit last commit; the finish test expects the merged branch gone, the unmerged one renamed with its tip unchanged and one commit ahead, the deleted branch and its last commit in the report, `git branch change/merged-one <hash>` in the undo text, and the parked-change follow-up with no branch. That is what the Tests section names for tasks 2 and 4. They run in the project check, which passed.
+Documents: `SKILL.md` makes the planned point (a merged branch deleted with its last commit in the report, any other renamed; how to make a deleted branch again) and is true of the code. `govkit/trace.md` and `AGENTS.md` do not describe branch handling, so they are unchanged since entry 14 and still true.
+
+## Is each scenario shown by evidence?
+The scenarios and the Delivered text are unchanged since entry 14, apart from what the report says about branches. "The report" (confirmed by the owner) now also lists the branches deleted, each with its last commit, and the finish test asserts it, so the evidence still shows it.
+To check: in test-offload's report from `finish`, see "Branches deleted, already merged into <main> (n)" with each branch and its last commit, then "Branches renamed (n)", and in the undo line a `git branch change/<name> <commit>` for each deleted branch; then `git branch --list 'change/*'` in test-offload prints nothing.
+The other scenarios the owner confirms are unchanged since entry 14.
+
+## What could be improved
+none
+
+## Findings
+- [note] If `git rev-list --count <default>..<branch>` fails, the survey counts the branch as 0 ahead (`?.trim() || 0`), so `finish` would now delete it rather than just treat it as not in flight. It is recoverable from the reported last commit and the ask names it first, but a failed count could be treated as "not merged" · evidence: `.agents/skills/move-from-old-kit/move.mjs:167`
+- [note] The `check-refused` row in `SKILL.md` still says "an `old-kit/<name>` branch that already exists" without adding "for a branch to be renamed"; it is true but less exact than the code. Line 52 is also longer than the lines around it · evidence: `.agents/skills/move-from-old-kit/SKILL.md:52`, `:162`
