@@ -28,5 +28,5 @@ none
 - summary: The README, docs, GitHub workflow and .agents/skills still describe the old kit.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes to both
+- status: done
+- note: done: Approve
