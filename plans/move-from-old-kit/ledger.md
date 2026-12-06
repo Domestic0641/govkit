@@ -380,3 +380,180 @@ Plan review entry 4 and its findings; the plan at commit a4b9f6543, read whole: 
 
 ## Findings
 - [note] The decision "Unfinished wants" still says a follow-up points to the want's "old file", while task 2.1 points to its place under `history/`; the task is the exact form, and the executor follows it · evidence: plan.md "Unfinished wants" and task 2.1
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d1fc20209
+summary: The survey step of the move helper, its test and its place in the check
+task: 1
+outcome: done
+worker: tasks-20261206131517 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/move.mjs` (new): `survey <project>` refuses a folder that is not a checkout top or has no `.openspec-kit/`, and prints, writing nothing: the old kit's version, the files its list names (expanded over tracked files) with tracked files its install record does not hold named apart, the extras, the `.osgk/` files with what each sets, the old block in `AGENTS.md`, each spec with each requirement by key (`<spec>/<title>`) and its scenario count, the archives, changes in flight (folders and `change/` branches ahead of the default), every `change/` branch with any worktree holding it, live roadmaps and open proposals, and every other tracked file naming `osgk` or `openspec-kit` with its lines.
+- Same file: `readSpec` reads `## Purpose`, `### Requirement:`, `#### Scenario:` with bold WHEN/THEN/AND/GIVEN; GIVEN goes into the WHEN, AND into the WHEN or THEN it follows (prefixed `given ` and `and `); any other scenario line, an AND before anything, or a scenario with no WHEN or no THEN is named as one the move cannot rewrite, and `check`, `apply` and `finish` refuse the project (`unreadable-spec`).
+- `tests/govkit/move-from-old-kit.test.mjs` (new): the inline scratch old-kit project helper (reused by tasks 2 to 4), the survey test (project files, branches, worktrees, refs and `git status` compared before and after; a second test for the unreadable spec) and a runner guard in `after` that fails naming any scratch entry left in the temp folder; every scratch folder and worktree is removed, failure included.
+- `govkit.yaml`: the check lists the test file. `govkit/install-manifest.txt`: checked, unchanged; nothing of `.agents/` is in it.
+- Also ran `survey` on test-offload (read-only): it lists 154 old-kit files, 11 extras, the block at lines 1 to 178, 12 requirements, its one change in flight held by a worktree, and 3 files naming the old kit.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests in 4 suites plus the command-line test, pass 9, fail 0, and no scratch entry left in the temp folder (the file's own guard asserts it); passed
+
+## Differs from the task
+- A scenario part written as `given …` / `and …` in the WHEN/THEN lists (task 1.2 does not give the wording of the carried lines).
+- The unit of a roadmap or proposal is the folder holding `roadmap.md` / `improvement.md`, else a loose `.md` file (the task says "each live roadmap and open proposal" without the unit).
+- The install record's own `install-state.json` is not named as "not held by the record" (it is the record), though it is removed with the list.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d1fc20209
+summary: The proposal form, `check`, and the owner's one ask
+task: 2
+outcome: done
+worker: tasks-20261206131517 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `move.mjs`: `parseProposal` reads the hand-written `<project>/.govkit/move/proposal.md` (sections Capabilities with the five purpose parts, Requirements, Out of date, Wants, Changes in flight, Settings; form shown in SKILL.md).
+- `check <project>` runs the survey again and refuses (`check-refused`), naming each problem: a requirement placed twice, nowhere, or dropped with no reason; a capability with a purpose part missing, a name the kit does not accept, no requirement placed in it, or a clash with an existing `capabilities/<name>.md`; a placement to an undefined capability; an out-of-date recommendation that disagrees with the placement; a live roadmap or open proposal not accounted for; a change in flight neither parked (with the owner's words) nor finished (a change still shown in flight cannot be finished); a `change/` branch checked out in a worktree (names it, to be removed first, branch kept); an `old-kit/<name>` branch that already exists; a settings check that `.osgk/integration-check.yaml` does not set; a spec the survey could not read. With none it prints the one ask in plain words with every part the task lists, including the tracked files the install record does not hold and a closing "Say yes to …" line.
+- `tests/govkit/move-from-old-kit.test.mjs`: the check tests: one passing proposal that merges the two overlapping specs into one capability, splits the second spec's requirements, corrects one requirement and drops one as out of date, and 15 small failing proposals plus the worktree and no-proposal cases, each asserted by the message naming what is wrong.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests in 4 suites plus the command-line test, pass 9, fail 0, and no scratch entry left in the temp folder (the file's own guard asserts it); passed
+
+## Differs from the task
+- The check also refuses a few things the task does not list, each a falsehood in the proposal: a capability with no requirement, a name already used by the project's `capabilities/<name>.md`, a `history/` folder already in the project, an `old-kit/` branch that already exists, a settings check the project's `.osgk/` does not set, and an out-of-date recommendation that contradicts the placement. The plan's note on the ask not showing the unrecorded tracked files is met (the ask lists them).
+- A want may appear on several lines (one for each unfinished item in a roadmap); the pointer under `history/` is computed from the survey, not written by hand.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d1fc20209
+summary: `apply`: the move on its own branch in its own worktree
+task: 3
+outcome: done
+worker: tasks-20261206131517 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `move.mjs`: `apply <project> [--kit <repo>]` refuses, changing nothing, when the check would refuse, the project's tree has changes other than under `.govkit/`, `move-to-govkit` or its worktree exists, or the checkout is not on the default branch. Otherwise it makes `move-to-govkit` from the default branch in `<project>/.govkit/worktrees/move-to-govkit`, and there: removes the old kit's listed files, the extras and the old `AGENTS.md` block (the rest of the file exactly, the blank line after a block at the top is dropped so govkit's block goes first); runs the kit's `install` from the kit repository's latest release; writes the carried check into `govkit.yaml`; writes `capabilities/<name>.md` with requirements numbered R1 onwards, every scenario once, a corrected sentence where recommended, a dropped requirement nowhere, no plan mark; and moves `openspec/`, `roadmaps/`, `improvements/` and `.osgk/` unchanged under `history/`. It commits nothing, lists what it wrote, removed and moved, and leaves `.govkit/move/state.json` (a fingerprint of the proposal and the survey, plus what it did) for `finish`.
+- If a step fails after the worktree is made, it says what was done and prints the two commands that undo it; the project's own checkout and default branch are never touched.
+- `tests/govkit/move-from-old-kit.test.mjs`: the apply tests: the full apply against a tagged scratch copy of this checkout's `govkit/` (project tree, branch and tip unchanged; old files, extras and block gone; own text and own files unchanged; govkit installed; check in `govkit.yaml`; history byte for byte; each capability file read with `parseRequirements` giving back the placed requirements and their scenario lines), plus one assertion each for a dirty tree, an existing branch, a failing proposal, a change not parked, and a failed step (a bad kit repository) with its undo commands, after which the move applies again.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests in 4 suites plus the command-line test, pass 9, fail 0, and no scratch entry left in the temp folder (the file's own guard asserts it); passed
+
+## Differs from the task
+- `apply` also refuses when the project's checkout is not on its default branch (the survey reads that checkout, so a different branch would move something other than the default branch).
+- The fingerprint file `.govkit/move/state.json` is the way `finish` knows what `apply` wrote (the plan note on 4.1).
+- Task 3's test points `apply` at the scratch kit with `--kit` (a function option), as the plan note asked to be decided.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d1fc20209
+summary: `finish` and the report
+task: 4
+outcome: done
+worker: tasks-20261206131517 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `move.mjs`: `finish <project> --owner "<words>"` refuses without the owner's words, with no worktree `move-to-govkit`, or when the proposal or the survey changed since `apply`. Otherwise it commits everything in the worktree on `move-to-govkit` with the owner's words in the message; on the project's records branch commits first one purpose file for each capability (five parts, header at the foot, owner's words as authority), then, with `commitFollowUp` from `follow-up.mjs`, one `open` follow-up for each kept want and each parked change (naming `old-kit/<name>`), none for a dropped want; renames every `change/<name>` to `old-kit/<name>`; removes the worktree, keeping the branch; and leaves the default branch where it was. It prints the report: what was moved (each old spec to its capability, with counts), kept as history, removed, dropped with reasons, the branches renamed, what is left for the owner and how to undo the move before the merge (delete the branch, rename the `old-kit/` branches back, drop the recorded purposes and follow-ups).
+- `tests/govkit/move-from-old-kit.test.mjs`: the finish test (after task 3's apply): the branch has one commit with the owner's words and the default branch did not move; the worktree is gone and the branch kept; branches renamed with their commits unchanged; the purposes and the four follow-ups on the records branch, none for the dropped want; `version` run in the moved branch (a temporary worktree) shows the release and a match; the report read; refusals for no words, no worktree, a changed proposal and a changed survey.
+
+## Proof observed
+`node --test tests/govkit/move-from-old-kit.test.mjs`: 9 tests in 4 suites plus the command-line test, pass 9, fail 0, and no scratch entry left in the temp folder (the file's own guard asserts it); passed
+
+## Differs from the task
+- The worktree and unreadable-spec checks run before the check of the proposal, so a repeated `finish` says `no-worktree` rather than a check problem (the renamed branches would otherwise make the proposal's parked changes look absent).
+- The owner's words taken are those given to `finish`, the yes to the ask `check` printed, used for the commit, the purposes and the follow-ups (the plan note on 4.1).
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: d1fc20209
+summary: The guide, the trace row and the AGENTS.md lines
+task: 5
+outcome: done
+worker: tasks-20261206131517 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/SKILL.md` (new; reader: the agent that moves a project and the owner who reads what it will do; kind: documentation for users): header with `name` and `description`; the order of the steps (survey, proposal, check, the owner's one ask, apply and finish at once on that yes, the owner looks at the committed branch, the merge as a separate yes); the judgment each step needs (grouping by the rule `capabilities`, purposes, what looks out of date, which wants are unfinished, changes in flight, settings); where the proposal file sits and its form; what the helper writes; the refusals and what to do about each; how to undo a move; that it is run from this repository, is in no release and goes after the fifth project. Each command, option and refusal code it names was checked against `move.mjs` as built.
+- `govkit/trace.md`: a `move-from-old-kit` section with one row for "A project on the old kit can be moved to govkit", naming the skill and that it is outside the release.
+- `AGENTS.md` (this repository's own part): a "What is where" bullet naming the skill's folder, that no release holds it, and that it and its tests go once the fifth project has moved.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` printed "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems"; passed. The three documents are not read by that check: confirmation is the delivery review reading them.
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none

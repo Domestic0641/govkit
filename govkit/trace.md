@@ -41,6 +41,12 @@ has a row. No agent loads it; it is for checking the kit.
 | A change's work is kept on its own branch | `cards/planning.md`, `approve-meaning`; `govkit open` in `bin/lib/action.mjs` |
 | A worker returns its result and commits nothing | `cards/worker.md`; `rules/always.md` 6; `cards/execute.md`, `assess-returns`; `bin/lib/hand.mjs` |
 
+## move-from-old-kit
+
+| Requirement | Served by |
+|---|---|
+| A project on the old kit can be moved to govkit | `.agents/skills/move-from-old-kit/` (`SKILL.md` and its helper `move.mjs`); it is outside the release, so no project receives it, and it goes once the fifth project has moved |
+
 ## owner-approvals
 
 | Requirement | Served by |

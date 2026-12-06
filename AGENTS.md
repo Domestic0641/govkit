@@ -256,6 +256,10 @@ own for an action.
   recommendations made from them.
 - `govkit/needs.md`: what the cards ask of commands. `govkit/trace.md`:
   which requirement each part serves.
+- `.agents/skills/move-from-old-kit/`: the skill that moves a project from the old
+  kit to govkit (`SKILL.md`, and its helper `move.mjs`, with its tests in
+  `tests/govkit/move-from-old-kit.test.mjs`). No release holds it, so no
+  project receives it. It and its tests go once the fifth project has moved.
 - `legacy/`: the old kit. `legacy/framework.md` is its normative text and
   `legacy/bin/` its commands.
 - `bin/govkit`: runs the kit as committed on `main` (see above).

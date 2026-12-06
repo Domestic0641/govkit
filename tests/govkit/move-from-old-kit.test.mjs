@@ -1,0 +1,350 @@
+// The move from the old kit (.agents/skills/move-from-old-kit/move.mjs): survey, check, apply and finish, on scratch old-kit projects
+// built inline, and a scratch kit repository (a tagged copy of this checkout's govkit/). Every scratch folder and worktree is removed
+// at the end, failure included, and a guard fails the run naming any entry left behind. Retire with the skill, after the fifth project.
+import {test, describe, before, after} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, rmSync, cpSync, writeFileSync, readFileSync, existsSync, mkdirSync, readdirSync, statSync, chmodSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, dirname} from 'node:path';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {survey, surveyText, check, apply, finish, readSpec, OLD_BEGIN, OLD_END, BRANCH} from '../../.agents/skills/move-from-old-kit/move.mjs';
+import {parseRequirements} from '../../govkit/bin/lib/plan.mjs';
+import {listRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
+import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
+
+const here = join(import.meta.dirname, '..', '..'), MOVE = join(here, '.agents', 'skills', 'move-from-old-kit', 'move.mjs');
+const PREFIX = `mfok-${process.pid}-`;
+const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], {encoding: 'utf8'});
+const scratch = [];
+const mk = () => { const d = mkdtempSync(join(tmpdir(), PREFIX)); scratch.push(d); return d; };
+const put = (root, rel, text, mode) => { const f = join(root, rel); mkdirSync(dirname(f), {recursive: true}); writeFileSync(f, text); if (mode) chmodSync(f, mode); };
+const tree = (dir, skip = ['.git', '.govkit']) => { const out = {}; const walk = (d, rel) => { for (const n of readdirSync(d).sort()) { if (!rel && skip.includes(n)) continue; const f = join(d, n), r = rel ? `${rel}/${n}` : n; if (statSync(f).isDirectory()) walk(f, r); else out[r] = readFileSync(f, 'utf8'); } }; walk(dir, ''); return out; };
+const refuses = (fn, re) => assert.throws(fn, e => re.test(e.message) && /\((stop|retry-safe)\)|failed \(stop\)/.test(e.message), `expected a refusal matching ${re}`);
+
+const SPEC_RUNNER = `# runner Specification
+
+## Purpose
+Runs commands on the laptop.
+
+## Requirements
+
+### Requirement: Run location
+The runner SHALL run a command on the laptop unless local is forced.
+
+#### Scenario: Short command
+- **GIVEN** the laptop is up
+- **WHEN** a short command runs
+- **THEN** it runs on the laptop
+- **AND** the last line says so
+
+#### Scenario: Forced local
+- **WHEN** REMOTE_TEST_LOCAL=1 is set
+- **AND** nothing else is set
+- **THEN** the command runs locally
+
+### Requirement: Run location line
+The last line SHALL say where the command ran.
+
+#### Scenario: Line
+- **WHEN** a command ran
+- **THEN** the last line names the place
+
+### Requirement: Exit codes
+The runner SHALL exit with the command's code.
+
+#### Scenario: Code
+- **WHEN** the command exits 3
+- **THEN** the runner exits 3
+`;
+const SPEC_REPORTING = `# reporting Specification
+
+## Purpose
+Reports what ran.
+
+## Requirements
+
+### Requirement: Report line
+The report SHALL name the place the command ran.
+
+#### Scenario: Report
+- **WHEN** a report is printed
+- **THEN** it names the place
+
+### Requirement: Old thing
+The report SHALL mention the retired laptop.
+
+#### Scenario: Old
+- **WHEN** the retired laptop ran
+- **THEN** it is mentioned
+`;
+const OLD_AGENTS = `${OLD_BEGIN}\nOld rules that mention osgk.\nMore old rules.\n${OLD_END}\n\n# My project\n\nOur own text, kept as written.\n`;
+const KIT_LIST = '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd\n.pi/extensions/osgk.ts\n';
+const MANAGED = ['.openspec-kit/framework.md', '.openspec-kit/distribution.txt', '.agents/skills/osgk-plan/SKILL.md', 'osgk', 'osgk.cmd', '.pi/extensions/osgk.ts'];
+
+// An old-kit project: the old kit's listed files, its extras, a settings file, its block, two overlapping specs, an archived change, a change folder,
+// a merged and an unmerged change/ branch, a live roadmap, two open proposals and the project's own files.
+function oldProject() {
+  const d = mk();
+  git(d, 'init', '-q', '-b', 'main'); git(d, 'config', 'user.name', 'T'); git(d, 'config', 'user.email', 't@example.com');
+  put(d, '.openspec-kit/distribution.txt', KIT_LIST);
+  put(d, '.openspec-kit/install-state.json', JSON.stringify({release: {tag: 'v2.5.8'}, managedFiles: MANAGED.map(path => ({path}))}));
+  put(d, '.openspec-kit/framework.md', 'the old framework\n'); put(d, '.openspec-kit/local-note.txt', 'a file of the project, inside the old kit folder\n');
+  put(d, '.agents/skills/osgk-plan/SKILL.md', 'plan skill\n'); put(d, 'osgk', '#!/bin/sh\n', 0o755); put(d, 'osgk.cmd', '@echo off\n'); put(d, '.pi/extensions/osgk.ts', '// ext\n');
+  put(d, '.agents/skills/openspec-explore/SKILL.md', 'explore\n'); put(d, '.agents/skills/.openspec-target', 'codex\n');
+  put(d, '.osgk/integration-check.yaml', 'version: 1\ncommand: [uv, run, release]\ntimeout: 600\n');
+  put(d, 'AGENTS.md', OLD_AGENTS); put(d, 'README.md', 'Run it with osgk when needed.\n'); put(d, 'src/app.py', 'print(1)\n');
+  put(d, 'openspec/config.yaml', 'schema: x\n'); put(d, 'openspec/specs/runner/spec.md', SPEC_RUNNER); put(d, 'openspec/specs/reporting/spec.md', SPEC_REPORTING);
+  put(d, 'openspec/changes/archive/2026-01-01-first/proposal.md', 'done\n'); put(d, 'openspec/changes/live-one/proposal.md', 'in progress\n');
+  put(d, 'roadmaps/plan-a/roadmap.md', '# plan a\n'); put(d, 'roadmaps/archive/old/roadmap.md', '# old\n');
+  put(d, 'improvements/features/idea/improvement.md', '# idea\n'); put(d, 'improvements/features/idea-b/improvement.md', '# idea b\n');
+  git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'first');
+  git(d, 'branch', 'change/merged-one');
+  git(d, 'checkout', '-q', '-b', 'change/open-one'); put(d, 'src/more.py', 'print(2)\n'); git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'work'); git(d, 'checkout', '-q', 'main');
+  return d;
+}
+const CAP = (name, what) => `### ${name}
+- **What it is:** ${what}
+- **Why it exists:** So that agents can rely on it.
+- **Who uses it, and for what:** Agents, to run tests.
+- **Scope:** Running and reporting / everything else
+- **Success:** Nobody asks where a command ran.
+`;
+const GOOD = `# Proposal
+
+## Capabilities
+
+${CAP('remote-runner', 'Runs a command on the laptop and says where it ran.')}
+${CAP('exit-codes', 'Gives the command\'s exit code back.')}
+## Requirements
+- \`runner/Run location\` → remote-runner
+- \`runner/Run location line\` → remote-runner
+- \`reporting/Report line\` → remote-runner
+- \`runner/Exit codes\` → exit-codes
+- \`reporting/Old thing\` → dropped: the retired laptop no longer exists
+
+## Out of date
+- \`reporting/Old thing\` · drop: the retired laptop no longer exists
+- \`runner/Exit codes\` · correct: The runner SHALL exit with the command's code, or 1 when it cannot run it.
+
+## Wants
+- \`roadmaps/plan-a\` · keep · for: remote-runner · Add the retry step
+- \`improvements/features/idea\` · keep · for: new · Idea of faster sync
+- \`improvements/features/idea-b\` · drop · Second idea · why: overtaken by the first
+
+## Changes in flight
+- \`live-one\` · parked · for: remote-runner · owner: "park it, I will come back"
+- \`open-one\` · parked · for: new · owner: "park this too"
+
+## Settings
+- check: ["uv","run","release"] · timeout 600
+`;
+const withProposal = (p, text = GOOD) => { put(p, '.govkit/move/proposal.md', text); return p; };
+const variant = (from, to) => { assert.ok(GOOD.includes(from), `the good proposal has "${from}"`); return GOOD.replace(from, to); };
+
+let kit;
+before(() => {
+  kit = mk(); git(kit, 'init', '-q', '-b', 'main'); git(kit, 'config', 'user.name', 'T'); git(kit, 'config', 'user.email', 't@example.com');
+  cpSync(join(here, 'govkit'), join(kit, 'govkit'), {recursive: true});
+  git(kit, 'add', '-A'); git(kit, 'commit', '-q', '-m', 'kit'); git(kit, 'tag', '-a', 'govkit-v0.1.0', '-m', 'one');
+});
+after(() => {
+  for (const d of scratch) {
+    if (existsSync(join(d, '.git'))) spawnSync('git', ['-C', d, 'worktree', 'prune']);
+    rmSync(d, {recursive: true, force: true});
+  }
+  const left = readdirSync(tmpdir()).filter(n => n.startsWith(PREFIX));
+  assert.deepEqual(left, [], `scratch entries left behind: ${left.join(', ')}`);
+});
+
+describe('survey', () => {
+  test('lists what an old-kit project holds, writes nothing, and refuses what is not one', () => {
+    const p = oldProject();
+    const before = {tree: tree(p), status: git(p, 'status', '--porcelain'), branches: git(p, 'branch', '--list'), worktrees: git(p, 'worktree', 'list'), refs: git(p, 'for-each-ref')};
+    const S = survey(p), out = surveyText(S);
+    assert.deepEqual({tree: tree(p), status: git(p, 'status', '--porcelain'), branches: git(p, 'branch', '--list'), worktrees: git(p, 'worktree', 'list'), refs: git(p, 'for-each-ref')}, before, 'the project is as it was');
+    assert.ok(!existsSync(join(p, '.govkit')), 'nothing was written in the project');
+    assert.match(out, /Old kit: version v2\.5\.8/);
+    for (const f of ['.openspec-kit/framework.md', '.agents/skills/osgk-plan/SKILL.md', 'osgk.cmd', '.pi/extensions/osgk.ts']) assert.ok(S.listed.files.includes(f), f);
+    assert.deepEqual(S.listed.unrecorded, ['.openspec-kit/local-note.txt'], 'a tracked file the install record does not hold is named apart');
+    assert.deepEqual(S.extras, ['.agents/skills/.openspec-target', '.agents/skills/openspec-explore/SKILL.md']);
+    assert.match(out, /\.osgk\/integration-check\.yaml: sets .*command = \[uv, run, release\].*timeout = 600/);
+    assert.ok(S.block && !S.block.problem && /holds the old block: yes, lines 1 to 4/.test(out));
+    assert.deepEqual(S.specs.map(s => [s.name, s.requirements.length]), [['reporting', 2], ['runner', 3]]);
+    assert.ok(S.specs[1].requirements.some(r => r.key === 'runner/Run location' && r.scenarios.length === 2));
+    const loc = S.specs[1].requirements[0].scenarios;
+    assert.deepEqual(loc[0].when, ['given the laptop is up', 'a short command runs'], 'a GIVEN line is carried into the WHEN');
+    assert.deepEqual(loc[0].then, ['it runs on the laptop', 'and the last line says so'], 'an AND line follows the THEN it follows');
+    assert.deepEqual(loc[1].when, ['REMOTE_TEST_LOCAL=1 is set', 'and nothing else is set'], 'an AND line follows the WHEN it follows');
+    assert.deepEqual(S.history, {changes: ['2026-01-01-first'], roadmaps: ['old'], improvements: []}, 'the archives, counted from their own folders');
+    assert.deepEqual(S.inFlight.map(c => [c.name, c.folder, c.branch]), [['live-one', 'openspec/changes/live-one', null], ['open-one', null, 'change/open-one']]);
+    assert.deepEqual(S.branches.map(b => [b.name, b.ahead, b.worktree]), [['change/merged-one', 0, null], ['change/open-one', 1, null]], 'every change/ branch, merged or not');
+    assert.deepEqual(S.roadmaps.map(u => u.key), ['roadmaps/plan-a']); assert.deepEqual(S.proposals.map(u => u.key), ['improvements/features/idea', 'improvements/features/idea-b']);
+    assert.deepEqual(S.names.map(n => n.file), ['README.md'], 'a place that names the old kit; the block\'s own lines and the old kit\'s files are not listed');
+    assert.match(out, /README\.md\n\s+1: Run it with osgk when needed\./);
+    // a change/ branch held by a worktree is named with it
+    const wt = join(mk(), 'held'); git(p, 'worktree', 'add', '-q', wt, 'change/open-one');
+    try { assert.equal(survey(p).branches[1].worktree, wt); } finally { git(p, 'worktree', 'remove', '--force', wt); }
+    // refusals
+    refuses(() => survey(mk()), /not-a-checkout-top/);
+    const inner = join(p, 'src'); refuses(() => survey(inner), /not-a-checkout-top/);
+    const plain = mk(); git(plain, 'init', '-q', '-b', 'main'); refuses(() => survey(plain), /no-old-kit/);
+  });
+
+  test('a spec the move cannot rewrite is named, and every later step refuses the project', () => {
+    const r = readSpec('odd', '## Purpose\nx\n\n## Requirements\n\n### Requirement: A\nsentence\n\n#### Scenario: s\n- **WHEN** a\n- **MAYBE** b\n- **THEN** c\n\n#### Scenario: t\n- **WHEN** only a when\n');
+    assert.equal(r.problems.length, 2); assert.match(r.problems[0], /not a bold WHEN, THEN, AND or GIVEN/); assert.match(r.problems[1], /no THEN/);
+    const p = oldProject(); put(p, 'openspec/specs/odd/spec.md', '## Purpose\nx\n\n### Requirement: A\ns\n\n#### Scenario: s\n- **AND** first\n- **THEN** c\n'); git(p, 'add', '-A'); git(p, 'commit', '-q', '-m', 'odd');
+    const S = survey(p);
+    assert.equal(S.unreadable.length, 1); assert.match(surveyText(S), /THE MOVE CANNOT REWRITE[\s\S]*openspec\/specs\/odd\/spec\.md[\s\S]*an AND line comes before/);
+    withProposal(p);
+    for (const step of [() => check(p), () => apply(p, {kit}), () => finish(p, {owner: 'yes'})]) refuses(step, /unreadable-spec/);
+  });
+});
+
+describe('check', () => {
+  test('accepts a proposal that merges the two overlapping specs and drops one requirement, and prints the one ask', () => {
+    const p = withProposal(oldProject()), r = check(p);
+    for (const re of [/remote-runner\n\s+What it is: Runs a command on the laptop/, /Why it exists: So that agents can rely on it\./, /Success: Nobody asks where a command ran\./, /- Run location \(from runner, 2 scenarios\)/, /- Report line \(from reporting, 1 scenarios\)/,
+      /Old specs merged or split: reporting → remote-runner \+ \(dropped\); runner → remote-runner \+ exit-codes\./, /- reporting\/Old thing: the retired laptop no longer exists/, /- reporting\/Old thing: drop \(the retired laptop no longer exists\)/,
+      /runner\/Exit codes: correct \(The runner SHALL exit/, /roadmaps\/plan-a → keep, for remote-runner: Add the retry step \[history\/roadmaps\/plan-a\/roadmap\.md\]/, /improvements\/features\/idea-b → drop \(overtaken by the first\)/,
+      /live-one \(for remote-runner\): "park it, I will come back"/, /\.openspec-kit\/local-note\.txt/, /\.agents\/skills\/openspec-explore\/SKILL\.md/, /\.osgk\/ is kept whole under history/, /check before a merge, \["uv","run","release"\]/,
+      /change\/open-one → old-kit\/open-one/, /README\.md \(1 line\)/, /\nSay yes to the move exactly as proposed above/]) assert.match(r.output, re);
+    assert.ok(!existsSync(join(p, 'capabilities')), 'check writes nothing');
+  });
+
+  test('refuses each broken rule, naming what is wrong', () => {
+    const p = withProposal(oldProject()), cases = [
+      ['a requirement placed twice', variant('- `runner/Exit codes` → exit-codes\n', '- `runner/Exit codes` → exit-codes\n- `runner/Exit codes` → remote-runner\n'), /runner\/Exit codes is placed 2 times/],
+      ['a requirement placed nowhere', variant('- `runner/Run location line` → remote-runner\n', ''), /runner\/Run location line is placed nowhere and not dropped/],
+      ['a requirement dropped with no reason', variant('dropped: the retired laptop no longer exists', 'dropped'), /reporting\/Old thing is dropped with no reason/],
+      ['a purpose part missing', variant('- **Success:** Nobody asks where a command ran.\n', ''), /remote-runner has no purpose text for: Success/],
+      ['a name the kit does not accept', variant('### exit-codes', '### Exit Codes').replace('→ exit-codes', '→ Exit Codes'), /"Exit Codes" is not accepted/],
+      ['a requirement placed in a capability not defined', variant('→ exit-codes', '→ nowhere-defined'), /goes to "nowhere-defined"/],
+      ['a live roadmap not accounted for', variant('- `roadmaps/plan-a` · keep · for: remote-runner · Add the retry step\n', ''), /live roadmap roadmaps\/plan-a is not accounted for/],
+      ['an open proposal not accounted for', variant('- `improvements/features/idea` · keep · for: new · Idea of faster sync\n', ''), /open proposal improvements\/features\/idea is not accounted for/],
+      ['a kept want with no capability', variant('keep · for: new', 'keep'), /improvements\/features\/idea is kept but names no capability/],
+      ['a change in flight neither finished nor parked', variant('- `open-one` · parked · for: new · owner: "park this too"\n', ''), /change in flight open-one is neither finished nor parked/],
+      ['a change called finished that is still in flight', variant('`open-one` · parked · for: new · owner: "park this too"', '`open-one` · finished'), /change open-one is still in flight/],
+      ['a parked change with no owner words', variant('owner: "park this too"', 'owner: '), /open-one is parked with no owner words/],
+      ['an out-of-date drop that is placed', variant('- `reporting/Old thing` → dropped: the retired laptop no longer exists', '- `reporting/Old thing` → remote-runner'), /reporting\/Old thing is recommended "drop" but is placed in remote-runner/],
+      ['a settings check that .osgk/ does not set', variant('timeout 600', 'timeout 5'), /not the one \.osgk\/integration-check\.yaml sets/],
+      ['a line the proposal cannot read', variant('## Requirements\n', '## Requirements\n- runner/Exit codes goes somewhere\n'), /proposal line \d+: not "- `<spec>\/<requirement>` →/],
+    ];
+    for (const [name, text, re] of cases) { put(p, '.govkit/move/proposal.md', text); assert.throws(() => check(p), e => /check-refused \(stop\)/.test(e.message) && re.test(e.message), name); }
+    withProposal(p);
+    const wt = join(mk(), 'held'); git(p, 'worktree', 'add', '-q', wt, 'change/open-one');
+    try { assert.throws(() => check(p), e => /change\/open-one is checked out in the worktree .*held: remove that worktree first/.test(e.message), 'a change/ branch held by a worktree'); } finally { git(p, 'worktree', 'remove', '--force', wt); }
+    rmSync(join(p, '.govkit', 'move', 'proposal.md')); refuses(() => check(p), /no-proposal/);
+  });
+});
+
+describe('apply', () => {
+  test('moves the project on its own branch in a worktree of its own and commits nothing', () => {
+    const p = withProposal(oldProject()), before = {tree: tree(p), branch: git(p, 'branch', '--show-current'), tip: git(p, 'rev-parse', 'main'), count: git(p, 'rev-list', '--all', '--count')};
+    const r = apply(p, {kit}), W = join(p, '.govkit', 'worktrees', BRANCH);
+    assert.match(r.output, /Nothing is committed/);
+    assert.deepEqual({tree: tree(p), branch: git(p, 'branch', '--show-current'), tip: git(p, 'rev-parse', 'main'), count: git(p, 'rev-list', '--all', '--count')}, before, 'the project\'s own checkout and its default branch are as they were');
+    assert.equal(git(p, 'rev-parse', BRANCH), before.tip, 'the branch is made from the default branch and holds no commit of its own');
+    assert.equal(git(W, 'branch', '--show-current').trim(), BRANCH);
+    for (const f of ['.openspec-kit', 'osgk', 'osgk.cmd', '.pi/extensions/osgk.ts', '.agents/skills/osgk-plan', '.agents/skills/openspec-explore', '.agents/skills/.openspec-target', '.openspec-kit/local-note.txt']) assert.ok(!existsSync(join(W, f)), `${f} is gone`);
+    for (const f of ['README.md', 'src/app.py']) assert.equal(readFileSync(join(W, f), 'utf8'), before.tree[f], `${f} is as it was`);
+    const agents = readFileSync(join(W, 'AGENTS.md'), 'utf8');
+    assert.ok(!agents.includes(OLD_BEGIN) && !agents.includes(OLD_END) && !agents.includes('Old rules'), 'the old block is gone');
+    assert.ok(agents.startsWith('<!-- BEGIN GOVKIT STATIC RULES') && agents.endsWith('\n# My project\n\nOur own text, kept as written.\n'), 'the project\'s own text is kept exactly, after the govkit block');
+    assert.ok(existsSync(join(W, 'govkit', 'install.json')) && existsSync(join(W, 'bin', 'govkit')), 'govkit is installed');
+    assert.match(readFileSync(join(W, 'govkit.yaml'), 'utf8'), /^check:\n  command: \["uv","run","release"\]\n  timeout: 600$/m);
+    // history, byte for byte
+    for (const n of ['openspec', 'roadmaps', 'improvements', '.osgk']) {
+      const was = Object.fromEntries(Object.entries(before.tree).filter(([k]) => k.startsWith(`${n}/`)).map(([k, v]) => [`history/${k}`, v]));
+      const now = Object.fromEntries(Object.entries(tree(W)).filter(([k]) => k.startsWith(`history/${n}/`)));
+      assert.deepEqual(now, was, n); assert.ok(!existsSync(join(W, n)), `${n} is no longer at the top`);
+    }
+    // the capability files, read with the kit's own reader
+    const S = survey(p), reqs = new Map(S.specs.flatMap(s => s.requirements).map(q => [q.key, q]));
+    const read = n => parseRequirements(readFileSync(join(W, 'capabilities', `${n}.md`), 'utf8'));
+    const runner = read('remote-runner'), exits = read('exit-codes');
+    assert.equal(runner.title, 'remote-runner');
+    assert.deepEqual(runner.requirements.map(q => [q.n, q.name]), [[1, 'Report line'], [2, 'Run location'], [3, 'Run location line']]);
+    assert.deepEqual(exits.requirements.map(q => [q.n, q.name, q.sentence]), [[1, 'Exit codes', 'The runner SHALL exit with the command\'s code, or 1 when it cannot run it.']], 'a corrected requirement carries its corrected text');
+    const same = (got, key) => assert.deepEqual(got.scenarios.map(s => [s.name, s.when, s.then]), reqs.get(key).scenarios.map(s => [s.name, s.when, s.then]), `${key}: every scenario line is kept`);
+    same(runner.requirements[0], 'reporting/Report line'); same(runner.requirements[1], 'runner/Run location'); same(runner.requirements[2], 'runner/Run location line'); same(exits.requirements[0], 'runner/Exit codes');
+    assert.ok(runner.requirements.every(q => q.plan === null), 'no plan mark');
+    const all = readFileSync(join(W, 'capabilities', 'remote-runner.md'), 'utf8') + readFileSync(join(W, 'capabilities', 'exit-codes.md'), 'utf8');
+    assert.equal((all.match(/### Requirement:/g) ?? []).length, 4, 'each placed requirement once'); assert.ok(!/Old thing|retired laptop/.test(all), 'a dropped requirement nowhere');
+    assert.notEqual(git(W, 'status', '--porcelain').trim(), '', 'the worktree holds uncommitted changes');
+  });
+
+  test('refuses on a dirty tree, an existing branch, a failing proposal and a change not parked; a failed step says how to undo it', () => {
+    const dirty = withProposal(oldProject()); put(dirty, 'src/app.py', 'print(99)\n');
+    refuses(() => apply(dirty, {kit}), /dirty-tree/); assert.equal(git(dirty, 'branch', '--list', BRANCH).trim(), '');
+   
+    const twice = withProposal(oldProject()); apply(twice, {kit}); refuses(() => apply(twice, {kit}), /branch-exists/);
+    const notParked = withProposal(oldProject(), variant('- `live-one` · parked · for: remote-runner · owner: "park it, I will come back"\n', ''));
+    refuses(() => apply(notParked, {kit}), /check-refused[\s\S]*live-one is neither finished nor parked/); assert.equal(git(notParked, 'branch', '--list', BRANCH).trim(), '');
+    const failing = withProposal(oldProject(), variant('- `runner/Run location line` → remote-runner\n', ''));
+    refuses(() => apply(failing, {kit}), /placed nowhere/); assert.equal(git(failing, 'branch', '--list', BRANCH).trim(), '');
+    // a step that fails after the worktree is made: the project's checkout and default branch are untouched, and the two commands undo it
+    const half = withProposal(oldProject()), tip = git(half, 'rev-parse', 'main'), W = join(half, '.govkit', 'worktrees', BRANCH);
+    assert.throws(() => apply(half, {kit: mk()}), e => /apply-failed \(stop\)/.test(e.message) && e.message.includes(`git -C ${half} worktree remove --force ${W}`) && e.message.includes(`git -C ${half} branch -D ${BRANCH}`) && /Done before it failed: made the worktree[^\n]*removed \d+ old-kit files/.test(e.message));
+    assert.equal(git(half, 'rev-parse', 'main'), tip); assert.equal(git(half, 'branch', '--show-current').trim(), 'main'); assert.ok(existsSync(join(half, 'osgk')), 'the project\'s own checkout is untouched');
+    git(half, 'worktree', 'remove', '--force', W); git(half, 'branch', '-D', BRANCH);
+    assert.doesNotThrow(() => apply(half, {kit}), 'after the undo the move can be applied again');
+  });
+});
+
+describe('finish', () => {
+  test('commits the branch and the records with the owner\'s words, renames the change/ branches, removes the worktree and prints the report', () => {
+    const p = withProposal(oldProject()), tip = git(p, 'rev-parse', 'main'), W = join(p, '.govkit', 'worktrees', BRANCH), env = {...process.env, GOVKIT_SESSION: 'test'};
+    refuses(() => finish(p, {owner: 'yes', env}), /no-worktree/);
+    apply(p, {kit});
+    refuses(() => finish(p, {owner: '  ', env}), /needs-owner/);
+    const edited = GOOD + '\n';   // the proposal changed after apply: the owner approved other text
+    put(p, '.govkit/move/proposal.md', edited); refuses(() => finish(p, {owner: 'yes', env}), /proposal-changed/); withProposal(p);
+    const words = 'yes, move it as proposed';
+    const r = finish(p, {owner: words, env});
+    // the branch
+    assert.equal(git(p, 'rev-list', '--count', `main..${BRANCH}`).trim(), '1'); assert.equal(git(p, 'rev-parse', 'main'), tip, 'the default branch is where it was');
+    assert.match(git(p, 'log', '-1', '--format=%B', BRANCH), new RegExp(`"${words}"`));
+    assert.equal(git(p, 'status', '--porcelain', '--', ':!.govkit').trim(), '', 'the project\'s own checkout is clean');
+    assert.ok(!existsSync(W) && !git(p, 'worktree', 'list').includes(BRANCH), 'the worktree is removed'); assert.ok(git(p, 'branch', '--list', BRANCH).includes(BRANCH), 'the branch is kept');
+    // the change/ branches
+    const names = git(p, 'branch', '--format=%(refname:short)').split('\n').filter(Boolean);
+    assert.ok(!names.some(n => n.startsWith('change/')) && names.includes('old-kit/open-one') && names.includes('old-kit/merged-one'), names.join(','));
+    assert.equal(git(p, 'rev-list', '--count', 'main..old-kit/open-one').trim(), '1', 'nothing in a renamed branch changed');
+    // the records
+    assert.deepEqual(listRecords(p, 'capabilities').sort(), ['capabilities/exit-codes/purpose.md', 'capabilities/remote-runner/purpose.md']);
+    const purpose = readRecord(p, 'capabilities/remote-runner/purpose.md');
+    assert.match(purpose, /^# remote-runner\n\n## Purpose\n- \*\*What it is:\*\* Runs a command on the laptop and says where it ran\.\n- \*\*Why it exists:\*\*/);
+    assert.match(purpose, new RegExp(`- authority: ${words}\\n`)); assert.match(purpose, /- kind: purpose\n/);
+    const ups = followUpsOf(p).sort((a, b) => a.summary.localeCompare(b.summary));
+    assert.deepEqual(ups.map(f => [f.summary, f.for, f.status]), [
+      ['Add the retry step', 'remote-runner', 'open'], ['Finish the parked change live-one (branch old-kit/live-one)', 'remote-runner', 'open'],
+      ['Finish the parked change open-one (branch old-kit/open-one)', 'new capability', 'open'], ['Idea of faster sync', 'new capability', 'open']], 'one for each kept want and parked change, none for the dropped want');
+    assert.match(readRecord(p, `follow-ups/${ups[0].id}.md`), new RegExp(`"${words}"`));
+    // the moved branch runs govkit
+    const probe = join(mk(), 'probe'); git(p, 'worktree', 'add', '-q', probe, BRANCH);
+    try { const v = spawnSync(process.execPath, [join(probe, 'govkit', 'bin', 'govkit.mjs'), 'version'], {cwd: probe, encoding: 'utf8'}); assert.equal(v.status, 0, v.stderr); assert.match(v.stdout, /^govkit-v0\.1\.0 /); assert.match(v.stdout, /match the release/); }
+    finally { git(p, 'worktree', 'remove', '--force', probe); }
+    // the report
+    for (const re of [/^The move of .* is committed on the branch move-to-govkit/, /Moved:\n\s+reporting \(2 requirements\) → remote-runner/, /capability exit-codes: 1 requirements/, /Kept as history, unchanged:\n\s+openspec → history\/openspec/, /\.osgk → history\/\.osgk/,
+      /Removed: \d+ item\(s\) of the old kit/, /AGENTS\.md \(the old block only\)/, /Dropped: 1 requirement\(s\) and 1 want\(s\)[\s\S]*requirement reporting\/Old thing: the retired laptop[\s\S]*want improvements\/features\/idea-b: overtaken/,
+      /change\/open-one → old-kit\/open-one/, /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
+      /To undo the move before the merge: delete the branch \(git branch -D move-to-govkit\); rename the old-kit\/ branches back[\s\S]*git branch -m old-kit\/open-one change\/open-one[\s\S]*drop the purposes and follow-ups/]) assert.match(r.output, re);
+    refuses(() => finish(p, {owner: words, env}), /no-worktree/);
+  });
+
+  test('refuses when the project has changed since apply', () => {
+    const p = withProposal(oldProject()), env = {...process.env, GOVKIT_SESSION: 'test'};
+    apply(p, {kit}); git(p, 'branch', 'change/late-one');
+    refuses(() => finish(p, {owner: 'yes', env}), /survey-changed/);
+    assert.ok(existsSync(join(p, '.govkit', 'worktrees', BRANCH)) && git(p, 'branch', '--list', 'change/*').includes('change/open-one'), 'nothing was done');
+  });
+});
+
+test('the command line prints the survey and refuses a folder that is not an old-kit project', () => {
+  const p = oldProject(), r = spawnSync(process.execPath, [MOVE, 'survey', p], {encoding: 'utf8'});
+  assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /^Survey of /);
+  const bad = spawnSync(process.execPath, [MOVE, 'survey', mk()], {encoding: 'utf8'});
+  assert.equal(bad.status, 1); assert.match(bad.stderr, /not-a-checkout-top \(stop\)/);
+  assert.match(spawnSync(process.execPath, [MOVE, 'nonsense', p], {encoding: 'utf8'}).stderr, /unknown-step/);
+});
