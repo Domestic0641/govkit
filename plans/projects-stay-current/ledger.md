@@ -217,3 +217,41 @@ Executive summary, What changes where, Decisions, Risks and Research relied on: 
 ## Follow-ups read
 - a-project-cannot-choose-its-own-models-w-20261206 · A project cannot choose its own models without editing a kit file (open when the Meaning was checked)
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: projects-stay-current
+action: plan-review
+route: passed
+date: 2026-12-06
+session: 01a24b90-4433-75f5-a543-2b5968bbb48c
+authority: none needed
+base: d052768de
+summary: the revision answers findings 2.1 to 2.8 and the owner's widening; no open finding
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+
+- 2.1 (delivered work sent back by the merge): new decision "Delivered work stays delivered", a new risk, the row "A change's code and size", and task 4 with its test.
+- 2.2 (offered follow-ups from projects never asked): new decision "Who asks about a follow-up from a project" and task 7; widened at the owner's word "A" to every offered follow-up no open plan will ask about, from projects or direct work.
+- 2.3 (tests reaching the real Paseo): the tasks' preamble makes every test stub `GOVKIT_PASEO_CLI` or point it at a missing path; task 3.3 reads Paseo from it.
+- 2.4 (launcher in `version`): task 2.1 and 2.2 change and test `versionOf`.
+- 2.5 (kit folder recorded): the decision now searches `~/Dev` and Paseo's projects and records nothing.
+- 2.6 (sweep reading the update): decision "How the sweep reads each update"; tasks 2.5 and 5.2 give the one report line.
+- 2.7 (research numbers): cited as #16 and #17.
+- 2.8 (three untested behaviours): ended plan in 2.1, Paseo-only project in 5.1, no-worktree merge in 3.1.
+- Notes taken: commit between releases (1.1), replaced install assertions (2.1), tasks 2 and 3 handed in turn (preamble), five changes in 3.1, a project counted once (5.1, 5.2), `--project` seen in direct work (6.3), later release than the source (5.2), merge-tree without a scratch worktree (decision and 3.2).
+
+## Checked against
+
+The findings 2.1 to 2.8 and notes of the plan review at challenge in plans/projects-stay-current/ledger.md, read against plan.md at commit 6a6ab4857: Executive summary, What changes where, Decisions, Risks, How each scenario is shown, Tests, Documentation and tasks 1 to 8. The owner's widening ("A") was read against task 7, its test line and the follow-ups rule's documentation line.
+
+## Findings
+
+- [note] Tasks 5.2 and 6.3 read Paseo without saying from where; they should take its CLI from `GOVKIT_PASEO_CLI`, as task 3.3 does, so the tests' stub reaches them · evidence: plan tasks 3.3, 5.2, 6.3; govkit/bin/lib/launch.mjs:38
