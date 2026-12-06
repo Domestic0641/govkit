@@ -11,7 +11,7 @@ An entry is added and never edited.
 ```
 <header, as `header.md`; `authority` is written by the command from the
 route>
-concerns: <the capabilities and items this approval covers, by name and id>
+concerns: <the capabilities and items this approval covers, by name and id> (written by the command)
 checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 
@@ -35,8 +35,7 @@ recorded: <time the route recorded the entry> (written by the command)
 
 ## Research relied on
 > Each research entry the intent rests on, by number, with the one thing in
-> it that shaped the intent or ruled something out. Or "none needed", with
-> the reason.
+> it that shaped the intent or ruled something out. Or "none needed: <why>".
 
 ## Capabilities and overlaps
 > Why each requirement belongs to the capability it is in. Only the
@@ -59,8 +58,9 @@ recorded: <time the route recorded the entry> (written by the command)
 > most.
 
 ## Follow-ups read
-> Each open follow-up read: taken up (by which item), left or not applicable.
-> Or "none open".
+> Each open follow-up for these capabilities, read: taken up (by which item),
+> left or not applicable. The command writes "none open" when none is open;
+> answer it when some is.
 ```
 
 ## Entry kind: review

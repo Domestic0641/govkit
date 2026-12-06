@@ -112,7 +112,6 @@ export function checkIntentDrafts(ctx, o) {
     const it = readItem(x.text);
     if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
     if (it.status !== 'wanted') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its status is "${it.status}"; a drafted item is wanted (an item is dropped with govkit item drop).`, tail);
-    if (!it.summary) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its summary is empty; write the outcome in one line.`, tail);
     const {bad} = checkHeader(x, 'item', 'items');
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${x.file}: ${bad[0]}.`, tail);
     const problems = checkItem(it.parsed, {id: x.id, requirementsOf: c => requirementsAt(repo, ref, c), capabilities, placeholders: itemHolders});
@@ -139,12 +138,13 @@ export function checkIntentDrafts(ctx, o) {
 // The refusal for a record that another session changed after the draft was made.
 export const changedSince = (x, t, tail = NOTHING_COMMITTED) => refuse('changed', 'retry-safe', `${recordPath(x.kind, x.id)} changed on the records branch since ${x.file} was drafted; move the draft aside, run govkit draft ${t.name} ${x.kind} ${x.id} again, and redo the edit on the new text.`, tail);
 // An item or purpose draft as it is committed: entry 1, the route, today, the owner's words, the default ref's short id. A purpose
-// with no summary gets its "What it is" line.
+// with no summary gets its "What it is" line, and an item its title.
 export function commitText(text, {route, owner, base, session}) {
   let raw = setFoot(String(text), 'entry', '1');
   for (const [k, v] of [['route', route], ['date', today()], ['authority', owner], ['base', base], ['session', session]]) raw = setFoot(raw, k, v);
   const e = footEntry(raw), at = k => e?.header.find(h => h.key === k)?.value.trim();
   if (at('kind') === 'purpose' && !at('summary')) raw = setFoot(raw, 'summary', collapse(whatItIs(raw)));
+  if (at('kind') === 'item' && !at('summary')) raw = setFoot(raw, 'summary', collapse(/^# (.+)$/m.exec(raw)?.[1] ?? ''));
   return raw.endsWith('\n') ? raw : raw + '\n';
 }
 

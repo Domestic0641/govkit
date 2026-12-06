@@ -63,7 +63,7 @@ test('open one wanted item: the branch, the worktree, the plan with its Items li
   const r = doOpen(repo), wt = wtOf(repo);
   assert.equal(r.worktree, wt);
   assert.match(r.output, /^opened: change\/p1\nitems: alpha\nworktree: .*\.govkit\/worktrees\/p1\nplan file: .*plans\/p1\/plan\.md\ndrafts:\n/);
-  assert.match(r.output, /Then: write the tasks \(the step write-tasks\), then govkit route planning p1 "plan written" --owner "<their words>"\n$/);
+  assert.match(r.output, /Then: write the tasks \(the step write-tasks\), then govkit route planning p1 "plan written"\nthe owner's yes is already recorded: take the route, no new ask\n$/);
   assert.equal(git(wt, 'symbolic-ref', '--short', 'HEAD').trim(), 'change/p1');
   assert.equal(git(wt, 'rev-parse', 'HEAD'), git(repo, 'rev-parse', 'main'));
   const p = read(join(wt, 'plans/p1/plan.md'));
@@ -244,7 +244,11 @@ test('a no before the yes deletes the drafts and nothing else; start planning fi
 test('plan written: the plan keeps the items it was opened for; its check; an item another plan holds is not ready', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}, beta: {add: 'Notes have tags'}}});
   begin(repo); const wt = doOpen(repo).worktree, nd = draftsIn(wt);
+  const planFile = join(wt, 'plans/p1/plan.md'), opened = read(planFile);
+  assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), e => e instanceof Refusal && /^plan-invalid /.test(e.message), 'the owner\'s yes at open stands: no owner is asked for, the template fails the check');
+  writeFileSync(planFile, opened.replace(/(## Executive summary\n)/, '$1- A word changed after the yes.\n'));
   refused('needs-owner', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
+  writeFileSync(planFile, opened);
   assert.throws(() => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the meaning, yes'}), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): /.test(e.message), 'the approval needs no filling, the template does not pass the check');
   fill(join(nd, 'plan-ledger.approval.md'));
   assert.throws(() => takePlan(wt), e => e instanceof Refusal && /^plan-invalid \(retry-safe\): Meaning: /.test(e.message));
@@ -463,6 +467,27 @@ test('plan written: a task of more than eight steps is a note in the output, not
   const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
   assert.equal(e.header.find(x => x.key === 'summary').value, 'A sample.');
   assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: checked here, by the planner, that it is complete and consistent. Why: a fixture plan') && e.body.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && e.body.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
+}));
+
+test('the owner\'s yes given at open stands for the first plan written while the Meaning is unchanged; open and the check say so', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  begin(repo); const o = openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: PLAN('p1')}), wt = o.worktree, args = {action: 'planning', name: 'p1', route: 'plan written'};
+  assert.match(o.output, /\nthe owner's yes is already recorded: take the route, no new ask\n/);
+  assert.ok(!/--owner/.test(o.output.split('\n').find(l => l.startsWith('Then: '))));
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
+  const out = route(ctx(wt), {...args, check: true}).output;
+  assert.ok(out.startsWith("the owner's yes is already recorded: take the route, no new ask\n") && /\nNext: govkit route planning p1 "plan written"\n$/.test(out) && !out.includes('Put this to the owner'), out);
+  assert.match(route(ctx(wt), args).output, /^commit: /);
+  const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
+  assert.equal(e.header.find(x => x.key === 'authority').value, 'yes, as shown', 'the words given at open are the authority');
+}));
+
+test('a task done here is a one-line note of the plan check', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  begin(repo); const wt = doOpen(repo).worktree;
+  writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN('p1'));
+  fill(join(draftsIn(wt), 'plan-ledger.approval.md'));
+  assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output, /\nnote: a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it\n/);
 }));
 
 test('plan written checks the tasks against the repository and the ledger, and lists every problem at once; a finished plan is not re-checked', () => inRepo(repo => {

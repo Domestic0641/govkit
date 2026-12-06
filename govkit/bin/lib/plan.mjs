@@ -720,8 +720,9 @@ export function askShown(spec, plan) {
   const p = intentParts(spec);
   return [...p.blocks, planHow(plan), yesBlock([...p.yes, PLAN_YES], p.next)].join('\n\n');
 }
-// Notes about a plan that do not refuse it: a task of more than eight steps, and an assumption not checked under the level check.
+// Notes about a plan that do not refuse it: a task of more than eight steps, a task kept here (its delivery then needs a fresh reviewer, or the owner's word), and an assumption not checked under the level check.
 export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),
+  ...((plan?.tasks ?? []).some(t => /^here\b/i.test(String(t.where ?? '').trim())) ? ['a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it'] : []),
   ...(plan?.review?.level === 'check' && (plan.risks?.assumptions ?? []).some(a => !a.checked) ? ['an unchecked assumption with level check: consider review'] : [])];
 
 // ---- what `plan written` checks of a plan against the repository and its ledger (the checks that need no judgment)

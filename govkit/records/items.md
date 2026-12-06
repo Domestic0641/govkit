@@ -85,8 +85,8 @@ Because <the reason>.
 > Each follow-up this item answers, by id. Or "none".
 
 ## Record
-- <header, as `header.md`; `summary` is the outcome in one line;
-  `authority` is written by the command from the route>
+- <header, as `header.md`; `summary` and `authority` are written by the
+  command: the summary from the title, the authority from the route>
 - status: <wanted | dropped>
 - note: <dropped: the owner's words>
 ```

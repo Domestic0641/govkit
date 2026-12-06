@@ -43,6 +43,8 @@ export function followUpsOf(repo) {
   }
   return out.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 }
+// The follow-ups open for any of the capabilities `caps` (a Set of names).
+export const openFor = (repo, caps) => followUpsOf(repo).filter(f => f.status === 'open' && caps.has(f.for));
 // One line of counts by status, computed from the follow-ups given: `2 offered, 5 open, 1 taken, 0 dropped, 0 done`.
 export const countsLine = list => STATUSES.map(s => `${list.filter(f => f.status === s).length} ${s}`).join(', ');
 

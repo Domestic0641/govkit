@@ -14,7 +14,7 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle, list as listFindings, roundsSince} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
+import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, body, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 
@@ -390,7 +390,32 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
   const p = spawnSync('bash', ['-c', `node "${KIT}" items | head -5`], {cwd: repo, encoding: 'utf8', env: NOLAUNCH});
   assert.equal(p.status, 0); assert.match(p.stdout, /^- alpha: /);
   const s1 = kit(repo, 'start', 'planning', 'p2'), n = s1.stdout.split('\n').length - 1;
-  assert.equal(s1.stdout.split('\n')[0], `This output is ${n} lines. Read it whole.`); assert.equal(s1.stdout.split('\n')[1], '');
+  assert.equal(s1.stdout.split('\n')[0], `This output is ${n} lines. Read it whole.`); assert.equal(s1.stdout.split('\n')[1], 'Next command: govkit record submit p2 (after you answer the drafts); then govkit route planning p2 "intent approved" --check'); assert.equal(s1.stdout.split('\n')[2], '');
+  assert.ok(s1.stdout.trimEnd().split('\n').at(-1).includes('govkit route planning p2 "intent approved" --check'), 'the last lines name it too');
+}));
+
+test('an item left without a summary gets its title; the approval\'s concerns and an empty Follow-ups read are written by the command', () => inRepo(repo => {
+  seed(repo); plan(repo);
+  const dir = intentDir(repo);
+  draftItem(repo, 'alpha'); writeItem(join(dir, 'item.alpha.md'), itemBody(), '');
+  const got = submitDraft(join(dir, 'item.alpha.md'));
+  assert.ok(got.complete && !/^summary/m.test(got.output), got.output);
+  fill(join(dir, 'governance-ledger.approval.md'));
+  writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
+  take(repo, 'intent approved', {owner: 'yes, as shown'});
+  assert.match(readRecord(repo, 'items/alpha.md'), /^- summary: It works$/m);
+  assert.match(readRecord(repo, 'ledger.md'), /^concerns: alpha \(notes\)$/m);
+  assert.match(readRecord(repo, 'ledger.md'), /## Follow-ups read\nnone open\n/);
+}));
+
+test('a Follow-ups read left empty is incomplete while a follow-up is open for the capability', () => inRepo(repo => {
+  seed(repo); plan(repo);
+  const dir = intentDir(repo);
+  setFollowUp(ctx(repo), {id: addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id, status: 'open', owner: 'yes'});
+  draftItem(repo, 'alpha');
+  fill(join(dir, 'governance-ledger.approval.md'));
+  writeFileSync(join(dir, 'governance-ledger.approval.md'), read(join(dir, 'governance-ledger.approval.md')).replace('## Follow-ups read\nFilled in.', '## Follow-ups read\n'));
+  assert.match(submitDraft(join(dir, 'governance-ledger.approval.md')).output, /Follow-ups read: missing: 1 open follow-up to answer: /);
 }));
 
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)
@@ -748,11 +773,13 @@ test('re-check: a revised Meaning is re-reviewed in context only when the approv
     start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
     writeFileSync(p, read(p).replace(/- \*\*Choice:\*\* .*/, `- **Choice:** ${recheck.slice(0, 5)} grep.`));
     const a = join(draftsIn(wt), 'plan-ledger.approval.md'); fill(a, {extra: {'re-check': recheck, approved: 'meaning'}});
+    writeFileSync(a, read(a).replace('## What changed\nFilled in.', '## What changed\n'));   // the command writes it
     return checked(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'the revision, yes'});
   };
   // a fresh reviewer is asked for: the in-context re-review is refused
   revise('fresh reviewer');
   assert.match(read(ledger), /approved: revised meaning\nre-check: fresh reviewer\nchecked: /);
+  assert.match(read(ledger), /## What changed\nrevised meaning; changed since the last approval: Decisions\n/);
   review();
   refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}), 'stop');
   // the planner's judgment in context allows it, in the short form

@@ -7,10 +7,9 @@ import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
-import {planFile, planLedger, itemFile} from './paths.mjs';
+import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
-import {git, readAt} from './git-store.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
 import {checkItem, itemNotes, dropInstructionLines} from './plan.mjs';
@@ -19,7 +18,7 @@ import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
 import {draftPlan} from './action.mjs';
-import {checkTarget, seenInOf, commitFollowUp} from './follow-up.mjs';
+import {checkTarget, seenInOf, commitFollowUp, openFor} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
 import {targetOf, stageOf, checkout, draftDir, readStart, updateStart, sha1, collapse, setHeader, hv, ensureExcluded} from './target.mjs';
@@ -276,7 +275,7 @@ function showAll(ctx, {name}) {
     const k = kindOf(dir, f), path = k.kind === 'plan' && stage === 'open' ? join(ctx.repo, planFile(t.name)) : join(dir, f);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, 'utf8'), kind = k.kind;
-    const rows = (kind in LEDGER ? analyseLedger(ctx, {t, kind, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id: k.id, text, dir})).rows, left = rows.filter(r => r.status !== 'ok');
+    const rows = (kind in LEDGER ? analyseLedger(ctx, {t, kind, text, stage, dir}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id: k.id, text, dir})).rows, left = rows.filter(r => r.status !== 'ok');
     out.push(`- ${kind}${k.id ? ` ${k.id}` : ''}: ${left.length ? `incomplete: ${left.map(r => r.name).join(', ')}` : 'complete'}`);
   }
   out.push(`Details of one: govkit record show ${name} <kind>   Submit them all: govkit record submit ${name}`);
@@ -354,14 +353,12 @@ export function recordShow(ctx, {name, kind, id, instructions}) {
 // The scenarios of the plan the completion entry answers, as the lines of its Scenarios section read: `- <key>: <who> · <result>`.
 const WHO = {owner: 'confirmed by owner', proof: 'confirmed by proof'};
 const scenarioRowsSafe = (ctx, t) => { try { return scenarioRows(ctx, t); } catch { return []; } };
-function analyseLedger(ctx, {t, kind, text, stage}) {
+function analyseLedger(ctx, {t, kind, text, stage, dir}) {
   const {repo, kitRoot} = ctx, [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), problems = [], rows = [];
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { return {rows: [{name: '(the draft)', status: `wrong: ${String(e.message).split('\n')[0]}`, unnamed: true}]}; }
   if (ledger.title !== '' || !ledger.entries.length) return {rows: [{name: '(the draft)', status: 'wrong: it must hold entries and nothing else (each starting with an "entry:" line)', unnamed: true}]};
   const cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
-  let revised = false;
-  try { revised = stage === 'open' && parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries.some(x => hv(x, 'kind') === 'approval'); } catch { /* none */ }
   ledger.entries.forEach((e, n) => {
     const pre = many ? `entry ${n + 1}: ` : '', short = kind === 'recheck', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level')), secs = sectionsOf(e.body), at = {unnamed: many};
     for (const k of fields) {
@@ -371,7 +368,7 @@ function analyseLedger(ctx, {t, kind, text, stage}) {
     }
     for (const h of heads) {
       const s = secs.find(x => x.heading === h), a = s ? answerOf(s.lines) : '';
-      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed' && !revised) ? 'ok' : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
+      const status = def.commandFilled.has(h) || (entry === 'approval' && record === 'plan-ledger' && h === '## What changed') ? 'ok' : a === '' && h === '## Follow-ups read' && record === 'governance-ledger' && entry === 'approval' ? followUpsStatus(ctx, dir, stage) : a === '' ? (entry === 'delivery-review' && ['## Proofs run', '## Mechanical check'].includes(h) ? `missing: the command could not run the check; run govkit deliver-check ${t.name} and put its "${h.slice(3)}" here` : 'missing') : /^<[^<>]+>$/.test(a) ? STILL : 'ok';
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
@@ -475,7 +472,6 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
     rows.push({name: h, section: h, status: heads.includes(h) && String(v ?? '').trim() ? 'ok' : 'missing'});
   }
   for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length ? 'ok' : c.bad.length ? `wrong: ${c.bad.join('; ')}` : 'missing'});
-  rows.push({name: 'summary', status: it.summary ? 'ok' : 'missing', field: true, key: 'summary'});
   // The capabilities the project has, and those this intent drafts a purpose for.
   const drafted = dir && existsSync(dir) ? readdirSync(dir).map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean) : [];
   const capabilities = [...capabilityNames(repo), ...drafted];
@@ -495,6 +491,15 @@ function planGap(msg, plan) {
   if (/^Tasks:|^the plan has no task/.test(msg)) return {name: 'Tasks', section: 'Tasks'};
   if (/Items line|names no item|names item|the item "/.test(msg)) return {name: 'Items', field: true, key: 'Items'};
   return {name: '(the draft)', unnamed: true};
+}
+// A governance approval's "Follow-ups read" left empty: fine (the command writes "none open") when no follow-up is open for the capabilities the drafts touch.
+export function intentCapabilities(dir, stage) {
+  let files = []; try { files = readdirSync(dir); } catch { /* none */ }
+  return new Set([...Object.values(draftedItems(dir, stage)).flatMap(it => it.parsed.capabilities.map(c => c.name)), ...files.map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean)]);
+}
+function followUpsStatus(ctx, dir, stage) {
+  const open = openFor(ctx.repo, intentCapabilities(dir, stage));
+  return open.length ? `missing: ${open.length} open follow-up${open.length > 1 ? 's' : ''} to answer: ${open.map(f => f.id).join(', ')}` : 'ok';
 }
 // The items drafted in this action (`item.<id>.md`) at the intent stage, as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {
@@ -559,7 +564,7 @@ export function receive(ctx, {t, stage, dir, file, path, text, kind, id}) {
   if (['plan-review', 'delivery-review'].includes(kind) && !/^reviewer: independent\b/m.test(text)) text = setHeader(text, 'reviewer', reviewerLine(ctx));
   const label = kind === 'plan-review' && isShort(text) ? 'recheck' : kind, notes = [];
   if (kind === 'plan') { const r = renumberSteps(text); text = r.text; notes.push(...r.notes.map(n => `renumbered, ${n}`)); }
-  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
+  const a = kind in LEDGER ? analyseLedger(ctx, {t, kind: label, text, stage, dir}) : kind === 'plan' ? analysePlan(ctx, {t, stage, text, dir}) : analyseItem(ctx, {t, kind, id, text, dir});
   text = withoutInstructions(text);
   writeFileSync(path, text);
   const rows = a.rows, left = rows.filter(r => r.status !== 'ok'), complete = left.length === 0;

@@ -133,7 +133,9 @@ Why: <one or two plain lines naming the factors that decided the level>
 > low-risk edit that is cheaper to do in the planning session, and say why it
 > is small enough. The test is what it costs in money and in the planning
 > session's context: will the tasks crowd that context, or is starting a
-> worker for one small correction wasteful.
+> worker for one small correction wasteful. A task done here means a fresh
+> session reviews the delivery, or the owner says the planner may. A task
+> handed to a worker lets the planning session review it.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
 - <n>.1 <file>: <what becomes true there>

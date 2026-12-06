@@ -597,11 +597,12 @@ test('checkPlan: ordinary angle brackets are not placeholders; with no list noth
   assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'it is enough.', 'a < b and Map<string, number>')), planCtx()), []);
   assert.deepEqual(checkPlan(parsePlan(mutate(PLAN, 'it is enough.', '<the cost>')), planCtx({placeholders: undefined})), []);
 });
+const HERE = 'a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it';
 test('planNotes: an unchecked assumption with level check is a note; at review it is not', () => {
   const unchecked = mutate(PLAN, '(checked: read the sample)', '(not checked)'), note = 'an unchecked assumption with level check: consider review';
-  assert.deepEqual(planNotes(parsePlan(mutate(unchecked, NEW, 'Review: check\nWhy: x'))), [note]);
-  assert.deepEqual(planNotes(parsePlan(unchecked)), []);
-  assert.deepEqual(planNotes(parsePlan(mutate(PLAN, NEW, 'Review: check\nWhy: x'))), []);
+  assert.deepEqual(planNotes(parsePlan(mutate(unchecked, NEW, 'Review: check\nWhy: x'))), [HERE, note]);
+  assert.deepEqual(planNotes(parsePlan(unchecked)), [HERE]);
+  assert.deepEqual(planNotes(parsePlan(mutate(PLAN, NEW, 'Review: check\nWhy: x'))), [HERE]);
 });
 test('inLevel: a step belongs to its level and the ones above it; a step with no level to all', () => {
   const at = l => ['read-plan', 'check-tasks', 'review-risks', 'challenge-alternatives', 'level-right'].filter(s => inLevel(s, l));
@@ -644,8 +645,12 @@ test('planNotes: more than eight steps is a note, not a problem', () => {
   const steps = Array.from({length: 9}, (_, k) => `- 1.${k + 1} (no file): step ${k + 1}`).join('\n');
   const big = mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists\n- 1.2 (no file): the command is tried by hand', steps);
   assert.deepEqual(checkPlan(parsePlan(big), planCtx()), []);
-  assert.deepEqual(planNotes(parsePlan(big)), ['task 1 has 9 steps; consider splitting it into two tasks']);
-  assert.deepEqual(planNotes(parsePlan(PLAN)), []);
+  assert.deepEqual(planNotes(parsePlan(big)), ['task 1 has 9 steps; consider splitting it into two tasks', HERE]);
+  assert.deepEqual(planNotes(parsePlan(PLAN)), [HERE]);
+});
+test('planNotes: a task done here is one note; tasks handed to a worker give none', () => {
+  assert.deepEqual(planNotes(parsePlan(PLAN.replace('Where: here\n\n### 2.', 'Where: a worker\n\n### 2.'))), [HERE]);
+  assert.deepEqual(planNotes(parsePlan(PLAN.replaceAll('Where: here', 'Where: a worker'))), []);
 });
 
 // ---- the raw templates

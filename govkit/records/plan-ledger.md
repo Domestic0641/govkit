@@ -32,9 +32,9 @@ recorded: <time the route recorded the entry> (written by the command)
 > built next). The owner is shown this text, and the check fingerprints it.
 
 ## What changed
-> For a revised meaning, you write it: what changed since the last approval,
-> and the finding that caused it. The command writes "first approval" for a
-> first one.
+> The command writes it: "first approval", or for a revised meaning the parts
+> of the Meaning that changed. For a revised meaning add the finding that
+> caused it.
 > Any section may be answered "not applicable: <why>".
 
 ## Follow-ups read

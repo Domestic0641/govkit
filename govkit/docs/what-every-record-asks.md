@@ -71,8 +71,8 @@ Each follow-up this item answers, by id. Or "none".
 
 **Record**
 
-- `- <header, as `header.md`; `summary` is the outcome in one line;`
-- ``authority` is written by the command from the route>`
+- `- <header, as `header.md`; `summary` and `authority` are written by the`
+- `command: the summary from the title, the authority from the route>`
 - `- status: <wanted | dropped>`
 - `- note: <dropped: the owner's words>`
 ## Capability: purpose and requirements
@@ -123,11 +123,11 @@ Template: `govkit/records/research.md`
 ### Entry: question
 
 - `<header, as `header.md`; `summary` is the question in one line>`
-- `concerns: <the capabilities, items or plan the answer serves>`
+- `concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>`
 - `status: open (written by the command)`
 **Question**
 
-The question, and the decision it serves: what will be decided differently depending on the answer. Written after the owner has said what is wanted. The first question is always: which repository surfaces relate to this work? A question a report already answers for the present commit is cited, not asked again. Any section may be answered "not applicable: <why>".
+The question, and the decision it serves: what will be decided differently depending on the answer. Written after the owner has said what is wanted. The first question is always: which repository surfaces relate to this work? A question a report already answers for the present commit is cited, not asked again. One question is one entry; several questions are several entries in the draft file, one after another. Any section may be answered "not applicable: <why>".
 
 **Where to look**
 
@@ -144,7 +144,7 @@ Answered here, or handed to a worker: which, and why.
 ### Entry: report
 
 - `<header, as `header.md`; `summary` is the answer in one line>`
-- `concerns: <the capabilities, items or plan the answer serves>`
+- `concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>`
 - `answers: <question entry numbers> (written by the command for a handed report)`
 - `outcome: <answered | stopped at the budget | blocked>`
 **Answer**
@@ -174,7 +174,7 @@ An earlier report this one overturns, and the finding overturned. Or "none".
 ### Entry: note
 
 - `<header, as `header.md`; `summary` is the answer in one line>`
-- `concerns: <the capabilities, items or plan the answer serves>`
+- `concerns: <what the answer serves: a capability, item or plan that exists, else the plan's name>`
 **Question**
 
 The question, and the decision it serves. One or two lines. Any section may be answered "not applicable: <why>".
@@ -195,7 +195,7 @@ Template: `govkit/records/governance-ledger.md`
 
 - `<header, as `header.md`; `authority` is written by the command from the`
 - `route>`
-- `concerns: <the capabilities and items this approval covers, by name and id>`
+- `concerns: <the capabilities and items this approval covers, by name and id> (written by the command)`
 - `checked: <time of the check> (written by the command)`
 - `recorded: <time the route recorded the entry> (written by the command)`
 **Approved**
@@ -212,7 +212,7 @@ The request in the owner's words, and the points the conversation settled: what 
 
 **Research relied on**
 
-Each research entry the intent rests on, by number, with the one thing in it that shaped the intent or ruled something out. Or "none needed", with the reason.
+Each research entry the intent rests on, by number, with the one thing in it that shaped the intent or ruled something out. Or "none needed: <why>".
 
 **Capabilities and overlaps**
 
@@ -228,7 +228,7 @@ The recommendation, which is printed last in the text the owner is shown: the it
 
 **Follow-ups read**
 
-Each open follow-up read: taken up (by which item), left or not applicable. Or "none open".
+Each open follow-up for these capabilities, read: taken up (by which item), left or not applicable. The command writes "none open" when none is open; answer it when some is.
 
 ### Entry: review
 
@@ -341,7 +341,7 @@ Always filled, so that the plan shows documentation was considered. Only two thi
 - `- or, for each document added or changed: <the file> · <its reader> · <which of the two kinds> · <the point to make> · <the task that writes it>`
 **<n>. <task>**
 
-Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: `a worker` is the default. Say `here` only for a small, bounded, low-risk edit that is cheaper to do in the planning session, and say why it is small enough. The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful.
+Realizes: the names of the requirements it realizes, copied exactly, separated by semicolons. The draft lists the names of the items' requirements. Read: the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite. Write each path in backticks, relative to the top folder: `dir/file.ext`. For a file the task creates, write `new: dir/file.ext`. Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the file is written the same way as in Read. Proof: one named test or one short check, and its expected result. A proof is small: the delivery review can run it once within two minutes. A suite or a long job is not a proof, and a plan that gives one has a finding. Where: `a worker` is the default. Say `here` only for a small, bounded, low-risk edit that is cheaper to do in the planning session, and say why it is small enough. The test is what it costs in money and in the planning session's context: will the tasks crowd that context, or is starting a worker for one small correction wasteful. A task done here means a fresh session reviews the delivery, or the owner says the planner may. A task handed to a worker lets the planning session review it.
 
 - `Realizes: <the names of the requirements it realizes, separated by semicolons>`
 - `Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>`
@@ -373,7 +373,7 @@ Template: `govkit/records/plan-ledger.md`
 
 **What changed**
 
-For a revised meaning, you write it: what changed since the last approval, and the finding that caused it. The command writes "first approval" for a first one. Any section may be answered "not applicable: <why>".
+The command writes it: "first approval", or for a revised meaning the parts of the Meaning that changed. For a revised meaning add the finding that caused it. Any section may be answered "not applicable: <why>".
 
 **Follow-ups read**
 
@@ -392,7 +392,7 @@ What was read, in one or two lines: the commit, and the capabilities the change 
 
 **Do the tasks carry the whole meaning and nothing more?**
 
-Level check. Each scenario of the items has a task that delivers it. The files and entries the tasks name exist. A cheap executor can do each task as written from the repository alone. Each proof would show what it claims and is one named test or one short check (a suite or a long job is a finding). Each Where line that keeps a task here is right: the task is a small, bounded, low-risk edit. Say what you checked and what it showed, or point to a finding ("see finding 2").
+Level check. Each scenario of the items has a task that delivers it. The files and entries the tasks name exist. A cheap executor can do each task as written from the repository alone. Each proof would show what it claims and is one named test or one short check (a suite or a long job is a finding). Run no test: judge a proof's size by reading it. Each Where line that keeps a task here is right: the task is a small, bounded, low-risk edit. Say what you checked and what it showed, or point to a finding ("see finding 2").
 
 **Are the Tests and Documentation sections sound?**
 
@@ -477,11 +477,11 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 - `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 **Proofs run**
 
-(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is one stopped at the limit (too slow). You do not run these proofs again. If you probe where a proof is thin, add a line saying what you ran.
+(written by the command) Written by the command from `govkit deliver-check`: for each task, the proof's command, its exit code, seconds and last lines. A Proof that is not a command is listed as "observation: not run by the command". A failing proof is a finding; so is one stopped at the limit (too slow). You run no test: this is the proof of record.
 
 **Mechanical check**
 
-(written by the command) Written by the command: the size, the files no step names, the evidence that differs from the task, the project check, and the `flags:` line. Judge each flag.
+(written by the command) Written by the command: the size, the files no step names, the evidence that differs from the task, the project check, the `Checked on` line (the code and default branch the check passed on; leave it as written) and the `flags:` line. Judge each flag.
 
 **What was read and what the check flagged?**
 
@@ -489,7 +489,7 @@ The mechanical check above, the plan, the evidence entries, and the list of ever
 
 **Is each task delivered as planned?**
 
-Read the diff task by task. The proof's result in the mechanical check shows what the task claims. Do not run again a proof the command ran; you may probe where a proof is thin, and say what you ran. The worker's evidence is its account, not the proof. A failing proof is a finding; a run stopped at the limit is a finding that the proof is too slow; a proof that is an observation is judged from what it names.
+Read the diff task by task. The proof's result in the mechanical check shows what the task claims. Run no test. The worker's evidence is its account, not the proof. A failing proof is a finding; a run stopped at the limit is a finding that the proof is too slow; a proof that is an observation is judged from what it names.
 
 **Did anything unplanned change?**
 
@@ -510,6 +510,16 @@ Anything you noticed that could improve the project or the way it works. Offer e
 **Findings**
 
 One line each, or "none": `- [open] <the claim> · evidence: <where> · touches: <purpose | wanted items | meaning | tasks | delivery>`. A line that does not touch the meaning and is harmless if left to the executor is a note: `- [note] <the claim> · evidence: <where>`. Notes alone allow the route `passed`. Work that belongs to other work is a follow-up, not a finding. A correction that changed the meaning is a finding that touches the meaning.
+
+### Entry: owner-answer
+
+- `<header, as `header.md`; the command writes the whole entry when the owner`
+- `answers at the third round of findings, or gives words on a route that`
+- `needs no owner: `authority` holds the owner's words, `summary` says how many`
+- `rounds they answer, and `route` is the route they were given on>`
+**Rounds answered**
+
+(written by the command) Any section may be answered "not applicable: <why>". The entries with the route findings or blocked since the owner's last words, which these words answer. The count of rounds starts again from this entry. For words on a route that needs none, "none", and the count does not restart. Written by the command.
 
 ### Entry: completion
 
