@@ -695,3 +695,36 @@ No. Every changed file is named by a task; `plans/move-from-old-kit/ledger.md` h
 ## Findings
 - [corrected] The trace row for "A project on the old kit can be moved to govkit" sits under a new heading `## move-from-old-kit`, the item's name; every other heading of `govkit/trace.md` is a capability, and this requirement is added to `distribution`, so whoever checks the kit by capability does not find it there. Move the row under `## distribution` and drop the extra heading · evidence: `govkit/trace.md` lines 44 to 48; the item's "Capability: distribution" · touches: delivery · why: The trace row belongs under distribution, the capability the requirement is added to; sent back to execute for that one move.
 - [note] The survey's list of places that name the old kit leaves out `roadmaps/`, `improvements/` and `.osgk/` (as well as `openspec/` and the old kit's files), while task 1.1 excludes only the old kit's files and `openspec/`; the evidence does not list this difference. Harmless for the move, since those folders go whole and unchanged under `history/`, but the planner should accept it or have it corrected · evidence: `.agents/skills/move-from-old-kit/move.mjs`, `survey`, the `skip` line before `S.names`
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: move-from-old-kit
+action: execute
+route: delivered
+date: 2026-12-06
+session: 01a249f4-c6ad-7478-9a91-726ed0f5484b
+authority: none needed
+base: 034ca432e
+summary: Task 5 corrected: the trace row moved under distribution and the extra heading dropped.
+task: 5
+outcome: done
+worker: tasks-20261206133334 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/trace.md` (read by whoever checks the kit; context): the row "A project on the old kit can be moved to govkit" now sits under `## distribution`, after the last row there. The `## move-from-old-kit` heading and its table were removed. The row text is unchanged. `SKILL.md` and `AGENTS.md` were not touched.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs` printed "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems". The diff of `govkit/trace.md` shows only the row moved. passed
+
+## Differs from the task
+no. This entry corrects only the delivery-review line on the trace row. The proof to run again is `check-cards`. The delivery review reads the three documents.
+
+## What could be improved
+none
+
+## Findings
+- [corrected] The trace row sat under a new heading `## move-from-old-kit` · evidence: `govkit/trace.md` now has the row under `## distribution` and no such heading · touches: delivery
+- [note] The other delivery-review line, on the survey's list of places that name the old kit, is the planner's to accept or correct; I did not touch it · evidence: `move.mjs`, `survey`

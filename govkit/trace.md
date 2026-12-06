@@ -32,6 +32,7 @@ has a row. No agent loads it; it is for checking the kit.
 | One command installs the kit in a project | `govkit install` and `install` in `bin/lib/install.mjs`; `docs/install-and-update.md` |
 | One command updates a project to a later release | `govkit update` and `govkit version` (`update`, `applyUpdate`, `versionOf` in `bin/lib/install.mjs`); `docs/install-and-update.md` |
 | The kit's files and the project's files are kept apart | `install-manifest.txt`; the record `govkit/install.json` and the rules block (`locateBlock`, `withBlock`) in `bin/lib/install.mjs` |
+| A project on the old kit can be moved to govkit | `.agents/skills/move-from-old-kit/` (`SKILL.md` and its helper `move.mjs`); it is outside the release, so no project receives it, and it goes once the fifth project has moved |
 
 ## execution
 
@@ -40,12 +41,6 @@ has a row. No agent loads it; it is for checking the kit.
 | Tasks go to a fresh worker unless the work is small | "Where" in `records/plan.md`; `rules/independent-review.md`, "Who reviews"; `cards/execute.md`, `hand-tasks`; `config/model-roles.yaml` and `bin/lib/launch.mjs` (the model of a role) |
 | A change's work is kept on its own branch | `cards/planning.md`, `approve-meaning`; `govkit open` in `bin/lib/action.mjs` |
 | A worker returns its result and commits nothing | `cards/worker.md`; `rules/always.md` 6; `cards/execute.md`, `assess-returns`; `bin/lib/hand.mjs` |
-
-## move-from-old-kit
-
-| Requirement | Served by |
-|---|---|
-| A project on the old kit can be moved to govkit | `.agents/skills/move-from-old-kit/` (`SKILL.md` and its helper `move.mjs`); it is outside the release, so no project receives it, and it goes once the fifth project has moved |
 
 ## owner-approvals
 
