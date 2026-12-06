@@ -486,4 +486,23 @@ Yes. The task's proof (hand.test.mjs under a 110 s limit) cannot pass at either 
 - `hand.test.mjs` (127-181 s), `complete.test.mjs` (192-225 s) and `action.test.mjs` (93-129 s) dominate the suite; two "re-review: a changed Meaning..." tests take 10-15 s each · why: shorter files would let the check fit its limit · seen: per-test timing loop · for: records
 
 ## Findings
-- [open] The project check cannot complete in 300 s at the default branch either (475 tests, 447 s), so this change did not cause the stop and no code or fixture edit fixes it; only the owner can raise the limit or move tests between lanes · evidence: full run at main, `govkit.yaml` check timeout 300 · touches: delivery
+- [corrected] The project check cannot complete in 300 s at the default branch either (475 tests, 447 s), so this change did not cause the stop and no code or fixture edit fixes it; only the owner can raise the limit or move tests between lanes · evidence: full run at main, `govkit.yaml` check timeout 300 · touches: delivery · why: the owner settled it on main: a slow check no longer blocks and one full check runs at a time; main is merged into this change with main's govkit.yaml, and task 6 is dropped as moot
+
+---
+
+entry: 10
+kind: owner-answer
+record: plan-ledger
+plan: model-selection
+action: planning
+route: corrected
+date: 2026-12-06
+session: 01a24b90-2d6f-74f2-aa28-d49d676a6357
+authority: The check's time limit no longer blocks: a slow run passes and is noted, and only one full check runs at a time. That is on main now. Do not raise the limit. Merge main into this change; govkit.yaml will conflict on the check line: take main's version (the pattern, with exclusive: host). Then run the delivery check once and carry on to my acceptance.
+base: c14ebac0a
+summary: the owner answered 3 rounds of findings
+
+## Rounds answered
+- entry 2
+- entry 8
+- entry 9
