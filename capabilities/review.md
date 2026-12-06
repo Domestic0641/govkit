@@ -46,7 +46,15 @@ A plan is reviewed at one of three levels, check, review or challenge, and each 
 - WHEN the plan's level is challenge
 - THEN a fresh reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
 
-(plan `direct-20261205`)
+#### Scenario: A revised meaning
+- WHEN the approved meaning is revised after a plan review, and the owner approves the revision
+- THEN the planner checks the revision in its own context against the findings that caused it; a fresh reviewer reviews it again only when more than half of the meaning is replaced, when the revision goes beyond what the findings asked for, or when the owner says so
+
+#### Scenario: The ask for a revised meaning
+- WHEN the owner is asked to approve a revised meaning
+- THEN the ask says whether a new fresh review will follow, with the planner's recommendation and its reason, and the owner may change that with a word
+
+(plan `direct-20261206`)
 
 ### Requirement: Review is in proportion (R3)
 The level of review is chosen by weighing what the change risks against what a harder review costs, and the owner can change it with a word.

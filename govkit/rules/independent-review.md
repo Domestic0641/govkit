@@ -43,10 +43,12 @@ to it. The sections of the plan-review entry say what each level asks.
   plan review.
 - A plan with over half its meaning replaced is new: its review is a first
   review.
-- After a revised meaning, the planner writes on the approval entry's
-  `re-check` line either `in context:` and why the revision is a small,
-  bounded, low-risk edit, or `fresh reviewer`. Only the first lets the
-  re-review be made in context.
+- After a revised meaning the owner approved, the planner checks the
+  revision in its own context against the findings that caused it: the
+  approval entry's `re-check` line says `in context:` and which findings.
+  It says `fresh reviewer:` and why only when over half the meaning is
+  replaced or the revision goes beyond what the findings asked. The ask
+  says which and why, and the owner may change it with a word.
 
 A **delivery review** has no level of its own, and how the plan was reviewed
 does not decide it. The planning session makes it in its own context. A fresh

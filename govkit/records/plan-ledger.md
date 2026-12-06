@@ -15,7 +15,7 @@ route. For a first approval write nothing else: the command fills the entry
 from the plan>
 summary: <the first bullet of the Executive summary> (written by the command)
 approved: <meaning | revised meaning> (written by the command)
-re-check: <for a revised meaning only: "in context: " and why the revision is a small, bounded, low-risk edit, or "fresh reviewer">
+re-check: <for a revised meaning only: "in context: " and the findings the revision answers (the default); or "fresh reviewer: " and why (over half the meaning replaced, or the revision goes beyond what the findings asked). The owner is shown it and may change it>
 checked: <time of the check> (written by the command)
 recorded: <time the route recorded the entry> (written by the command)
 

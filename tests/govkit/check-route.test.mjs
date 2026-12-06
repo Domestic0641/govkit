@@ -289,5 +289,5 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
-  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### If you say yes\n\n- [^\n]*\n\nre-check: in context: one word of a decision\n/);
+  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### If you say yes\n\n- [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
 }));
