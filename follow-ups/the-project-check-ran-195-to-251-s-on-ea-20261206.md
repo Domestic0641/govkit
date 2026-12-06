@@ -28,5 +28,5 @@ none
 - summary: The project check ran 195 to 251 s on earlier changes and now hits its 300 s limit, so each change risks a timed-out check that proves nothing
 - for: review
 - seen-in: model-selection
-- status: offered
-- note:
+- status: done
+- note: done: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up (overtaken by main 39f097ed4: a long check passes and is noted, one check at a time)

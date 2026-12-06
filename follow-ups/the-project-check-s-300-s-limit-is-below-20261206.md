@@ -28,5 +28,5 @@ none
 - summary: The project check's 300 s limit is below the default branch's suite time (447 s)
 - for: records
 - seen-in: model-selection
-- status: offered
-- note:
+- status: done
+- note: done: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up (overtaken by main 39f097ed4: a long check passes and is noted, one check at a time)
