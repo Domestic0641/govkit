@@ -2476,3 +2476,30 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 53
+kind: delivery-review
+record: plan-ledger
+plan: levels
+action: delivery-review
+route: passed
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 372ef5080
+summary: The correction of finding 46.1 is as planned: the Tests and Documentation blocks are due by a condition in the template; the project's check passed on this code; no open finding.
+reviewer: same context · claude-fable-5-2
+
+
+## What was corrected
+Finding 46.1 of the fresh delivery review: whether the Tests and Documentation blocks of a plan are due was decided in code by their names on the simple path. Task 18 put `When: beyond` on the two blocks in `govkit/records/plan.md`, taught `records.mjs` to read a condition on a `###` block as on a section, and removed the list of names in `plan.mjs` and the cut by name in `action.mjs`; `record submit` lists only the rows that are due.
+
+## Checked against
+The diff ae508828e..372ef5080 of `govkit/bin` and `govkit/records` (77 lines), read whole against the finding and steps 18.1 to 18.6; the mechanical check of this start: the proofs of tasks 11, 12, 14, 15 and 18 passed, the project's check passed (172 s) on code 84ad1796; the flags (task 16's proof is an observation; seven files no step names; task 18's entry) were read: the seven files are the ones the fresh review already judged, and task 18's difference is the regenerated guide the planning session asked for.
+
+## Findings
+- [note] The plan check and `record submit` still name the two blocks Tests and Documentation as the ones they know how to check; whether each is due comes from the template · evidence: govkit/bin/lib/plan.mjs `checkPlan`; govkit/bin/lib/record-cmd.mjs `analysePlan`
+- [note] The default branch has moved since the change was opened (9186ffdac); completion merges it and runs the project's check on the merged code · evidence: the mechanical check's "Checked on" line
+
