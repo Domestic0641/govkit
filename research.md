@@ -1203,3 +1203,26 @@ none needed. The packet limits this to the repository; research entry 18 holds t
 
 ## Supersedes
 none
+
+---
+
+entry: 21
+kind: note
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ee6aa1001
+summary: The old kit named each production, destructive, private-data and permission effect for the owner's yes and let the owner say "plan only" to hold a reviewed plan; govkit has neither; outside tools keep a fixed always-ask list a project can add to, apply only what was approved, and gate the run apart from the plan.
+concerns: authority, owner-approvals
+
+## Question
+How did the old kit name risky effects and hold an approved plan, what does govkit do today, and how do other tools gate risky agent actions? It serves the item on actions that always need the owner's yes and on holding a plan.
+
+## What was read
+`legacy/framework.md` (the effect envelope, lines 571-600, 795-802, 1121-1141), `govkit/bin/lib/plan.mjs` (`planShown`, `simpleShown`, `follows`), `govkit/cards/planning.md`, `govkit/cards/execute.md`, `capabilities/owner-approvals.md`, `capabilities/authority.md`, `plans/levels/ledger.md` (line 168). Outside: code.claude.com/docs/en/permissions, code.visualstudio.com/docs/agents/run/approvals, developer.hashicorp.com/terraform/cli/commands/apply, openai.github.io/openai-agents-python/human_in_the_loop.
+
+## Answer
+The old kit's approved design held an effect envelope naming every effect beyond local edits and tests, sensitive ones one by one; an effect outside it blocked execution; "plan only" at approval made the plan review end in hold until the owner started it. govkit's ask, cards and execute hold no field, step or option for either (sure: read whole). Outside, agent tools keep a fixed list of actions that always ask, layered so a project adds rules; Terraform applies exactly the saved plan that was approved, anything new needs a new plan; pipelines and agent SDKs pause at a gate apart from planning and resume on a person's word.

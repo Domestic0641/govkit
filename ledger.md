@@ -1354,3 +1354,96 @@ The plan `levels` for `work-is-rated`, with its revised meaning put to the owner
 
 ## Follow-ups read
 As at the last approval. For planning, now among the item's capabilities: a-wanted-item-is-the-first-section-of-it-20261207 (left: this item is a step toward it), a-plan-s-scenario-table-needs-a-row-for-20261207 (left), the-planner-is-shown-for-each-file-a-tas-20261207 (left), when-the-session-that-takes-in-a-request-20261207 (left), work-whose-result-a-person-reads-or-uses-20261206 (left), show-the-wanted-items-as-one-dependency-20261205 (left), a-follow-up-filed-from-a-project-the-lis-20261206 (not applicable). For owner-approvals: count-how-often-a-plan-review-sends-an-a-20261207 (left). For completion: completion-s-not-accepted-route-refuses-20261206 (not applicable).
+
+---
+
+entry: 14
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: approve.
+base: fb10024f2
+summary: Wanted: risky actions named one by one for the owner's yes, and approved work that can be held
+concerns: risky-actions-need-a-yes (authority, owner-approvals)
+checked: 2026-12-07T19:16:33.519Z
+recorded: 2026-12-07T19:17:11.594Z
+
+## Approved
+- item risky-actions-need-a-yes
+
+## Shown to the owner
+First look (a first guess): risk high, openness high, reach high.
+
+### Item 1 of 1: Risky actions are named for a yes, and approved work can wait
+
+- Capability: authority (existing), owner-approvals (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- authority: the actions an agent may never take without the owner's words are listed, and one not approved stops the work.
+- owner-approvals: the plan ask names each such action and ends with one recommended choice, and the owner can approve a plan and hold it.
+- Objective: Outcome and Owner's time: the agent does only what the owner approved, and the owner need not watch the work to catch a risky step.
+
+**Why**
+
+Today an approved plan can delete, publish, write into another project or act on a Windows host with nothing naming it for the owner, and a yes always starts the build at once. dagster-etl, which touches production data and Windows hosts, waits for this before it moves to govkit.
+
+**What changes**
+
+- A fixed list of actions always needs the owner's yes, whatever the ratings: deleting or overwriting anything outside the change's own branch (changing live or production data included); writing into another project; pushing or publishing; installing software; any action on a Windows host; changing production systems or tools that other people use. A project may add to it, never remove from it.
+- Every plan ask, simple work included, names each such action the work needs, one line each with what, where and why, or says there are none; the owner's yes covers those and nothing else.
+- An action on the list that the approval does not name stops the work before it is taken, and the owner is asked about that one action alone.
+- The plan ask ends with one recommended choice, approve and begin, that a yes follows, then the others: approve and hold, revise, withdraw.
+- Held work is planned and reviewed and then waits; nothing is built until the owner says to go ahead.
+
+**You will see**
+
+- A plan ask with its numbered actions block and its closing choice, as in the sample approved on 7 December.
+- Work stopped before an action on the list that the plan did not name, with an ask about that one action.
+- Work you approved and held waiting, shown as held, and starting when you say to go ahead.
+
+**Not included**
+
+- Stopping the agent technically (a sandbox or blocking commands): the list is enforced by the plan, the ask, the worker's instructions and the review, as every other rule of the kit is.
+- The host's Windows approval prompt that does not recognise govkit changes: its own follow-up.
+- The merge and push the kit already does under the project's publishing setting: that setting stays the owner's standing yes.
+- Which model each role runs on: the item `profiles-follow-the-ratings`.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Risky actions are named for a yes, and approved work can wait (risky-actions-need-a-yes).
+
+Recommended next step: Plan this item now in the same session ("approve and plan now"): dagster-etl's move waits on it. It depends on nothing; `profiles-follow-the-ratings` is planned elsewhere and will move main once.
+## How it was worked out
+The request, from the owner's earlier words: "Other stops are certain mutations and host actions" (2026-12-06 22:59); "really risky work the agent may stop and identify certain risks" (23:45); the follow-up on risky effects and approve-but-hold, kept with "Yes to both".
+Settled in this conversation (2026-12-07):
+- The list. The planner proposed the five shown candidates plus "changing live or production data". The owner: "chaing live or production data is under the category of dleeting/overwriting outside the branch. Changing production systems or tools that other users use." So the sixth line is changing production systems or tools that other people use, and live data sits under deleting or overwriting. A project adds, never removes; the kit's merge and push under the publishing setting is not on the list (proposed, not corrected).
+- Where the actions appear: their own numbered block before "If you say yes"; a later unapproved action is a new stop. The owner: "aciton list is fine."
+- Simple work may carry listed actions in its one ask, the report listing those taken. The owner: "simple work yes".
+- Hold. The planner first proposed a "yes, hold" line, then, when asked why, a hold on the owner's word with no line in the ask. The owner: "hold can be offered as an option (do you approve the plan and begin execution now? (recommmendeD). other options: appovea nd hold, withdraw, etc.. helpful to have one recommended path that i can follow witha  yes and then the other options listed."
+- The sample plan ask with its actions block and closing choice was shown; the owner chose "A" (draft the item from it).
+
+## Research relied on
+- #21: the old kit's effect envelope and "plan only" hold, govkit's lack of both, and outside practice (a fixed always-ask list a project adds to; apply only what was approved; a gate apart from the plan) shaped the list, the later stop and the hold after review.
+
+## Capabilities and overlaps
+- authority (existing): its purpose is what the agent may do without asking; the list of actions that always need a yes, the later stop and the check of what was done are about that.
+- owner-approvals (existing): what the ask shows and its closing choice change R1; the extra stop changes R8's sentence only, naming the authority requirement rather than restating it; holding approved work is how the owner's approval is given, so it is added here.
+- Overlap with `profiles-follow-the-ratings` (open in another session, model-selection): kept apart; this item touches no model choice.
+- Overlap with the follow-up on the host's Windows approval prompt (distribution): kept apart, as its own follow-up.
+
+## Why these items
+One item: the list, the ask that names its actions and the hold are one change to what the owner approves and when work may go on; the owner wants both before dagster-etl moves, and the hold rides on the same closing choice, so neither is useful delivered alone.
+
+## What comes next
+Plan this item now in the same session ("approve and plan now"): dagster-etl's move waits on it. It depends on nothing; `profiles-follow-the-ratings` is planned elsewhere and will move main once.
+
+## Follow-ups read
+- two-things-the-old-kit-showed-the-owner-20261204: taken up by risky-actions-need-a-yes.
+- windows-change-approval-does-not-recogni-20261207: left (distribution, the host's prompt).
+- the-one-ask-for-simple-work-is-long-for-20261207: left; this item adds a block to that ask, which the plan keeps to one line when there are no actions.
+- what-the-agent-says-to-the-owner-at-the-20261207, count-how-often-a-plan-review-sends-an-a-20261207, a-change-to-the-constitution-that-the-re-20261205: left, not touched by this item.
