@@ -1211,3 +1211,234 @@ Filed: planning-can-be-handed-on-only-from-insi-20261207, after-the-first-look-t
 
 ## Findings
 none
+
+---
+
+entry: 19
+kind: delivery-review
+record: plan-ledger
+plan: profiles
+action: delivery-review
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 6f0347779
+summary: Tasks 1 to 9 are delivered as planned and their proofs pass, but the live trial showed that planning cannot be handed on at the point a simple plan's offer is made, without a restart the card does not describe (one open finding).
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · observation: not run by the command · Proof: the twelve reasoning counts are listed with the verdict for each model, said to be a sign and not a proof; the table holds eight rows, each with the proof's exit code from a command run, the reading's finding, and the cost read from the launcher
+- task 2 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1.4 s
+    # Subtest: profile: models <plan> ends with the session's line: its model and effort, the profile it counts as, and the profile called for
+    ok 11 - profile: models <plan> ends with the session's line: its model and effort, the profile it counts as, and the profile called for
+      ---
+      duration_ms: 50.41271
+      type: 'test'
+      ...
+    1..11
+    # tests 11
+    # suites 0
+    # pass 11
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1366.29855
+- task 3 · `node --test tests/govkit/plan.test.mjs` · exit 0 · 0.7 s
+    # Subtest: checkPlan: a task's Profile line names a known profile and gives its reason; a task without one is untouched
+    ok 159 - checkPlan: a task's Profile line names a known profile and gives its reason; a task without one is untouched
+      ---
+      duration_ms: 3.8079
+      type: 'test'
+      ...
+    1..159
+    # tests 159
+    # suites 0
+    # pass 159
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 675.363854
+- task 4 · `node --test --test-name-pattern "profile" tests/govkit/hand-packets.test.mjs` · exit 0 · 9.8 s
+    # Subtest: profile: planning is handed on to one session on the planner's profile, in the change's workspace, titled for planning, with the brief as its first message; it is recorded and not waited for
+    ok 4 - profile: planning is handed on to one session on the planner's profile, in the change's workspace, titled for planning, with the brief as its first message; it is recorded and not waited for
+      ---
+      duration_ms: 2012.182565
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 9741.118435
+- task 5 · `node --test --test-name-pattern "profile" tests/govkit/launch.test.mjs tests/govkit/models.test.mjs tests/govkit/action-intent.test.mjs` · exit 0 · 0.7 s
+    # Subtest: profile: models <plan> ends with the session's line: its model and effort, the profile it counts as, and the profile called for
+    ok 9 - profile: models <plan> ends with the session's line: its model and effort, the profile it counts as, and the profile called for
+      ---
+      duration_ms: 112.524402
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 638.157974
+- task 6 · `node --test --test-name-pattern "profile" tests/govkit/check-route.test.mjs tests/govkit/hand-packets.test.mjs` · exit 0 · 9.1 s
+    # Subtest: profile: planning is handed on to one session on the planner's profile, in the change's workspace, titled for planning, with the brief as its first message; it is recorded and not waited for
+    ok 7 - profile: planning is handed on to one session on the planner's profile, in the change's workspace, titled for planning, with the brief as its first message; it is recorded and not waited for
+      ---
+      duration_ms: 1596.737461
+      type: 'test'
+      ...
+    1..7
+    # tests 7
+    # suites 0
+    # pass 7
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 8996.117282
+- task 7 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/render.test.mjs` · exit 0 · 0.4 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 14 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 16.020005
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 207.353829
+- task 8 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 8 · `git diff main -- govkit.yaml` · exit 0 · 0 s
+    (no output)
+- task 9 · `paseo ls` · exit 0 · 0.1 s
+    a634624       planner · change.propose · idea action-framework                                                                          pi/claude-bridge/claude-opus-5-5                 low           closed      ~/Dev/openspec-governance-kit                                                 4 days ago     
+    3d96328       executor · change.execute · change kit-upgrade-and-release-bundle                                                         pi/claude-bridge/claude-sonnet-5-5               medium        closed      ~/Dev/openspec-governance-kit/.osgk-worktrees/kit-upgrade-and-release-bundle  6 days ago     
+    064b0fd       planner · review.dispose · change kit-upgrade-and-release-bundle                                                          pi/claude-bridge/claude-opus-5-5                 medium        closed      ~/Dev/openspec-governance-kit                                                 6 days ago     
+    8951802       planner · idea.intent · idea domain-packs                                                                                 pi/claude-bridge/claude-opus-5-5                 low           closed      ~/Dev/openspec-governance-kit                                                 7 days ago     
+    bec1868       Work #2 [849d92dd]                                                                                                        pi/claude-bridge/claude-opus-5-5                 low           closed      ~/.paseo/worktrees/3582m97o/fix-sharepoint-401-reauth                         9 days ago     
+    7adbd5a       Work #1 [8f19b156]                                                                                                        pi/claude-bridge/claude-opus-5-5                 low           closed      ~/.paseo/worktrees/3582m97o/fix-sharepoint-401-reauth                         9 days ago     
+    db1e41d       Execute #2 [b609e159]                                                                                                     pi/openrouter/deepseek/deepseek-v4.1-flash-1017  low           closed      ~/.paseo/worktrees/3582m97o/fix-sharepoint-401-reauth                         9 days ago     
+    c862931       Work #1 [406de224]                                                                                                        pi/claude-bridge/claude-opus-5-5                 low           closed      ~/.paseo/worktrees/3582m97o/phase3-retry-bounced                              9 days ago     
+    a3bdf88       Execute #1 [18d08c50]                                                                                                     pi/claude-bridge/claude-sonnet-5-5               medium        closed      ~/.paseo/worktrees/3582m97o/phase3-retry-bounced                              9 days ago     
+    3df99e1       what is the problem ? looked for a known glossary name (Endo                                                              pi/claude-bridge/claude-opus-5-5                 low           closed      ~/Dev/adr-production                                                          13 days ago    
+    a3ca77c       I want some help with the following assisngmneT:                                                                          pi/anthropic/claude-opus-5-5                     low           closed      ~/Dev/reporting-standards                                                     16 days ago    
+    350f251       The folder is fine. This is a bug in the tool, and your coll                                                              pi/anthropic/claude-opus-5-5                     low           closed      ~/Dev/adr-production                                                          17 days ago    
+    b9f890b       Yes if you can share the list, that will be helpful.                                                                      pi/anthropic/claude-sonnet-5-5                   medium        closed      ~/Dev/discretionary-funds                                                     17 days ago    
+    934e550       my colelague gets thsi error on her computer at the rehearsa                                                              pi/anthropic/claude-opus-5-5                     low           closed      ~/Dev/adr-production                                                          17 days ago    
+    73298f2       i need to update this report. can you also change the proces                                                              pi/claude-bridge/claude-opus-5-5                 low           closed      ~/Dev/discretionary-funds                                                     24 days ago
+
+## Mechanical check
+- Size: 2 files changed, +99 -2 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/config/model-roles.yaml, govkit/bin/lib/config.mjs, govkit/bin/lib/models.mjs, tests/govkit/models.test.mjs, govkit/bin/lib/plan.mjs, govkit/records/plan.md, tests/govkit/plan.test.mjs, govkit/bin/lib/launch.mjs, govkit/bin/lib/hand.mjs, tests/govkit/hand-packets.test.mjs, govkit/bin/lib/action.mjs, govkit/bin/lib/level.mjs, tests/govkit/launch.test.mjs, tests/govkit/action-intent.test.mjs, govkit/bin/govkit.mjs, tests/govkit/check-route.test.mjs, govkit/bin/lib/render.mjs, govkit/cards/planning.md, govkit/cards/execute.md, govkit/rules/ratings.md, govkit/rules/always.md, tests/govkit/render.test.mjs, govkit/docs/hand-over.md, govkit/docs/ratings-policy.md, govkit/docs/action-command.md, govkit/design.md, govkit/trace.md, govkit/needs.md, govkit.yaml, govkit/docs/install-and-update.md
+- Evidence that differs from the task: task 1 (entry 7): - Step 1.1's rule says no further task starts when the sign is absent and the owner is asked. Asked twice; the owner answered "a" (one more round with a harder problem) and then "A" [to: build as planned, and record this as an open doubt; the policy guide gets these numbers and says low and medium were not told apart on this host]. - The comparison's sessions were started with the launcher's command-line form (`pi -p --model <model>:medium` in each clone), not `paseo run`: started from inside a session, Paseo ran the first one in this repository's folder and ignored the clone's folder; that session was archived before it wrote anything (`git status` clean). Thirty-eight sessions in all, not twenty., task 2 (entry 8): Small additions beyond the steps: a change's `models/<plan>.yaml` entry may carry `profile` (task 6's recorded choice needs it). The listing line keeps its old order (model, effort, then the profile and its reason), so the old listing test changed only in its pattern., task 3 (entry 9): The wording of the template instruction is mine. The packet says it is settled after the comparison (task 1), which I did not see, so the delivery review or task 8 may reword it., task 4 (entry 10): Two existing plan-review tests that expected the plan reviewer on Fable for a plan rated middle/low/low now expect Opus: by the rule that plan is a normal planner's and its reviewer is the strong planner. Not a change of meaning; the tests followed the rule., task 5 (entry 11): `fixtures.mjs` was changed (not named in the task) to keep tests independent of the session's own PI_* variables. The efforts list lives in `profiles.mjs`, the kit's one list., task 6 (entry 12): The stop applies only on the routes that ask the owner in planning, and only once ratings exist. `UNIT_WORKFLOW` gained `planning: planner`, so the models list says the planner role covers planning. A hand of planning has state `handed-on`, so it does not block later hands as a running worker would. The wrong-unit refusal text now lists planning. Not run: the live trial (task 9) and any real Paseo start; the `paseo inspect` keys (Model, Thinking) were checked only against this session's own record., task 7 (entry 13): - 7.2: the stop for a weaker session has no `Stop:` line and no step of its own; it is prose in `first-look` and the Notes. The render tests fix the planning card at 17 steps and count its stops, and the refusal that holds the stop is in the command. - 7.6: "Delegate cheaply" also says where mechanical work goes (cheap executor, else executor), so the rule names profiles throughout. One sentence under "Project settings" in `AGENTS.md` names the intake profile; it belongs to task 8's step 8.7 and is reported there too., task 8 (entry 17): Done here, not by a worker: a two-line correction after the finding on step 8.7 was settled and the owner chose to set the intake after the merge., task 9 (entry 18): Run A changed the effort on the same model (the strong planner is Opus at medium), not the model family. The hand-on in run B ran only after three refusals and a `start planning --fresh`; filed as a follow-up, as the slow lane asks. Six sessions in all: the handed-on planner started a worker before it was stopped.
+- Open or note findings in the evidence: 13.1 [note] The card schema and `check-cards` still use "profile" for a card's role (the `**Profile:**` field of each card; the check prints "9 profiles"). The plan decided not to rename the field, so the word keeps its second meaning inside the kit's own files, not in what an agent is shown · evidence: `govkit/bin/check-cards.mjs` line 27; `govkit/bin/lib/framework.mjs` lines 96 and 392; the plan's decision "The words on a card"
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 222.2 s
+- Proof lines: task 1 dcf5fb1ced12; task 2 0cfc25ae64b5; task 3 d325d64595c5; task 4 03c17419cb39; task 5 c010ba325386; task 6 d2b5485fa767; task 7 124389a66ce0; task 8 5f239340deda; task 9 0e9ee4be4200
+- Checked on: code 488d6b54751d7f184fbf74985df0a37cafca659a · default branch e2bd6b80900f08acf8b3aa8367795e26cc621ec8 · project check passed
+flags: proof is an observation only, task 1; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9
+
+## What was read and what the check flagged?
+Read: the mechanical check, the plan (all nine tasks, Tests, Documentation, the scenario table), the item, research entry 24, evidence entries 7 to 14, 17 and 18, the list of changed files, and the whole diff of the change from where it left main (`git diff ee6aa1001 6f0347779`, 36 files) task by task, with the live-trial log and the three follow-ups it filed.
+
+The check flagged: task 1's proof is an observation; every task differs from its steps in some way (each difference is written in its evidence entry); one note in the evidence (13.1, the word "profile" still names a card's role inside the kit's own files); the project check passed (222 s); every proof passed.
+
+The check's size and its "named by a step, and not changed" list are wrong for this change: it measured only since the last plan review (34fd53770), which came after the code was built (5ef7a883d) because a finding on step 8.7 sent the plan back. The real delivery is 36 files, not 2, and each of the 30 files listed as unchanged was changed. I reviewed the whole range instead; a follow-up is offered below.
+
+## Is each task delivered as planned?
+- **Task 1 (the two checks before the build):** the proof is an observation. It names what to show, and entry 7 shows it: the twelve reasoning counts with a verdict for each model, plus a second round of eighteen; and the eight-row comparison with exit codes, readings and costs. The effort sign was absent. The step's rule (stop and ask) was followed: the owner answered "a" and then "A" (build, record the doubt), and the policy guide records the doubt first in its new section. The use of `pi -p` in place of `paseo run` for the comparison is explained. Delivered.
+- **Task 2 (the profiles and the pick):** `model-roles.yaml` holds the six profiles with the planned defaults, and each role's default names a profile. `profiles.mjs` (new) holds the names, the efforts and `pickProfile`/`plannerProfile`. I checked the planner cells (both low or one middle and one low: normal planner; both high: strong architect; otherwise strong planner), the plan reviewer, the delivery reviewer (at least the strong planner), and tasks and research. All match the plan. `config.mjs` refuses an unknown profile, an empty profile, an inline form and an executor for intake. `resolveModels` lets a named role win and otherwise takes the picked profile, layered project > host > kit for model and effort separately. Proof passed (11 tests). Two small extras: `profiles.mjs` as its own file (so the plan check can read the names without the settings) and removing the unused `first-line`/`extraordinary` tiers from the kit's file. Both are inside the task's part.
+- **Task 3 (the `Profile:` line):** `parseTask` reads `Profile: <name>: <reason>`, and `checkPlan` names an unknown profile or a missing reason, taking the names from `profiles.mjs`. The plan template's wording is fine, and task 8 kept it after the comparison. Proof passed (159).
+- **Task 4 (hand-overs land on the pick):** `resolveRole` passes the ratings and the task's profile. `hand.mjs` reads the ratings from the plan at HEAD (or the draft, or the first look), records the profile and its reason in `hand.json` and the output, and refuses tasks of different profiles, naming the groups. The two plan-review tests that changed from Fable to Opus follow the rule (a plan rated middle/low/low is a normal planner's). Proof passed.
+- **Task 5 (where the session stands):** `sessionNow` reads Paseo's Model/Thinking, else the PI_* variables, else nothing. `placeSession` and `standing` place the session, and the start of planning, `govkit level` and `govkit models <plan>` say where it stands. One difference: step 5.2 says a model read with an unreadable effort "is placed by exact match only", while the code says "cannot tell" and stops nothing. The guide says the same as the code, and this is harmless (note below). The `fixtures.mjs` change keeps tests from reading the running session's model; it is explained. Proof passed.
+- **Task 6 (the stop, the offer, handing on):** the `planner-weaker` refusal is on the three planning routes that ask the owner, only once ratings exist, and is lifted by a recorded choice that covers the profile called for (`choiceCovers`, by rank). The "Cheaper planner" block is added while the session is stronger and uncovered. `hand --unit planning --brief` starts one session in state `handed-on` and is not waited for. Proof passed. The live trial then showed a gap in when that command can run (finding below).
+- **Task 7 (cards and rules):** the card line reads "role: …". The planning card (first-look, read-context, develop-meaning and Notes "The session's profile"), the execute card (`hand-tasks`), `rules/ratings.md` ("Who runs on what" and the delivery-review sentence) and rule 6 are all as planned. `AGENTS.md` was re-rendered (only rule 6 differs) and "Delegate cheaply" names profiles. The stop is prose, not a `Stop:` step; that is explained and is held by the command. Proof passed (14).
+- **Task 8 (the guides):** all eight steps are done. Step 8.7 was corrected in entry 17 on the owner's choice A: no `intake` line, and `git diff main -- govkit.yaml` prints nothing. Proof passed.
+- **Task 9 (the live trial):** `govkit/audit/profiles-live-trial.md` names the commit, the cost ($1.90 of 10) and, for each run, the commands, the model before and after, and the session the hand-on started. The `paseo ls` in the check shows no session of the trial. Delivered, with the gap the finding names.
+
+## Did anything unplanned change?
+Three files no step names: `govkit/bin/lib/profiles.mjs`, which is the pick split out of `models.mjs` (entry 8); `tests/govkit/fixtures.mjs`, which keeps PI_* out of tests (entry 11); and `tests/govkit/hand-shared.mjs`, where the fake host now offers Haiku (entry 10). Each is explained and stays inside its task. `plans/profiles/*` are this change's records. Inside planned files, the unused `first-line` and `extraordinary` tiers were removed from `model-roles.yaml`; nothing read them. Nothing else is outside a task.
+
+## Was every action taken covered by an approval?
+Every evidence entry says "none" under "Actions that needed a yes". The plan has no "Actions that need a yes" section, and no task has an "Actions:" line. What the tasks did outside the repository was started sessions and spent money. Those are approved as part of the plan itself:
+- task 1: the effort runs and the Haiku-against-Sonnet comparison, capped at 8 dollars;
+- task 9: the Paseo trial, capped at 10 dollars, archived afterwards.
+
+The second effort round ran on the owner's "a", and the build went on on their "A". None taken beyond these.
+
+Parts, ratings and other requirements:
+- **Parts:** every changed file is in Parts affected, or is a test or helper of one (`profiles.mjs` belongs to the models part).
+- **Ratings:** nothing raised the risk, openness or reach beyond middle/high/high.
+- **The model-selection requirement the item changes:** R1's "Nothing chosen" scenario is changed by the item, and its text in `capabilities/` changes at acceptance.
+- **Requirements the item did not name:** rule 6's exception is the one the item names. The worker requirement (a worker returns to the planning session) still holds, since planning handed on is not a worker (`trace.md` says so). No other requirement is made untrue that I found.
+- **One thing for the owner at acceptance (said in the plan):** this host's own model file names every role, so here the pick changes nothing until those lines are replaced.
+
+## Were the planned tests and documents made?
+- **Tests:** each planned test is present and named with "profile" where the proofs select by it, and the check ran them:
+  - the nine cells in one case, the order of what wins and the settings refusals (models.test);
+  - the listing and session line (models.test);
+  - the Profile line (plan.test);
+  - the hand-over model, the refusal of a model the host does not offer, and the refusal of mixed profiles (hand-packets);
+  - the session reading and placement (launch and models);
+  - the first-look comparison (action-intent);
+  - the stop, the cover, the re-stop after a raise and the offer (check-route);
+  - handing planning on (hand-packets);
+  - the card's role line (render).
+
+  No new test file was added. The everyday run took 222 s against its 180 s target; the plan foresaw this, and it is reported, not failed.
+- **Documents:** I checked `rules/ratings.md`, rule 6, both cards, `hand-over.md` ("Models" and "The session that plans"), `ratings-policy.md` (the effort doubt with all thirty counts, matching entry 7, and the comparison's $0.03 against $0.31), `install-and-update.md`, `action-command.md`, `design.md`, `trace.md` and `needs.md` against the code. Each makes its planned point to its reader and is true of what was built. The exception is the live-trial gap in the finding: the planning card's hand-on instruction does not say that it works only while planning is started.
+
+## Is each scenario shown by evidence?
+**The ratings pick each role's profile**
+- **The profiles:** shown by model-roles.yaml, `resolveProfiles` and the models tests.
+- **Intake:** shown by the `## Profile` section of the planning start and the trial (run A).
+- **The planner:** shown by the nine-cell test.
+- **One planner:** partly. Run A's session carried on as planner, and run B's hand-on started one new session that owned the change. But the hand-on was refused three times and needed `start planning --fresh` (finding below).
+  To check: in `govkit/audit/profiles-live-trial.md`, run B, see that `govkit hand notes-count --unit planning --brief` started one session on Opus 5.5 low that took the change over, and note the three refusals before it.
+- **A session on a weaker profile:** shown by run A (stop, three choices, recorded with the owner's words), and by the check-route test for the re-stop after a raise.
+  To check: run A of the trial log. The agent stopped after the first look, asked the three choices with the model change first, and `models/tags-due.yaml` holds profile strong-planner with the owner's words.
+- **Where a session stands:** shown by the placement tests. The one difference (an unreadable effort gives "cannot tell") is in the note below.
+- **Changing the session's model:** shown by run A (Opus low to medium through Paseo's tool; `govkit models` then said "enough"). Only effort changed, not the model family; the log says so.
+  To check: run A of the trial log. Paseo's record went from low to medium, and `govkit models tags-due` then named the strong planner, "enough".
+- **A session on a stronger profile:** shown by run B (it went on; `plan written --check` added "Cheaper planner").
+  To check: run B of the trial log. The first look said the work can go to the normal planner and the agent carried on, and its ask carried the "Cheaper planner" block.
+- **The plan's reviewer:** shown by the pick tests and the hand-packets test.
+- **The check of the delivery:** shown by the same tests.
+- **A task:** shown by the pick and plan tests, and by run B (a `Profile: cheap-executor` task started on Haiku).
+- **The owner's own choice:** shown by the models tests (named roles win).
+- **Which profile applies:** shown by `modelsList` and its test, and by the trial's `govkit models` runs. The trial also saw it say "no ratings yet" just after the intent route, before the plan draft exists (note below).
+  To check: run `bin/govkit models profiles` after the merge. Each role should name its profile, model and effort, and what picked it (for this change, openness high and reach high give the strong architect), and the last line should name this session's standing.
+
+**The owner chooses which model each role uses**
+- **Nothing chosen, Chosen for the host, Chosen for a project, Chosen for one change, Chosen for one hand-over, Which model applies, A model the host does not offer, A choice that cannot be read:** all shown by the models and hand-packets tests, which now also cover a profile naming an unoffered model and a malformed profile block.
+
+The plan proposes no Delivered text, so there is none to check.
+
+## What could be improved
+- The mechanical check measures from the last passed plan review even when the code was built before it (here a re-review after a finding on step 8.7). It then reports 2 files changed and lists 30 changed files as "named by a step, and not changed" · why: a reviewer who trusts the check's size and lists would miss nearly the whole delivery, and the size also decides when the delivery gets a fresh reviewer · seen: the check's "Since the plan review passed (34fd53770)" against `git diff --stat ee6aa1001 6f0347779` (36 files); the code is in 5ef7a883d · for: review
+- `paseo inspect` JSON keys `Model`/`Thinking` are read with no contract test (already raised in entry 11; only to be filed once) · why: a rename makes every session "cannot tell", silently · seen: `sessionNow` in `govkit/bin/lib/launch.mjs` · for: model-selection
+
+## Findings
+- [open] Planning cannot be handed on at the point where a simple plan offers the cheaper planner. `hand --unit planning` runs only inside a started planning action, but on the simple path the offer comes at the last planning ask (`plan written --check`). After the owner answers and the route is taken, the hand is refused (`not-started`, then `wrong-unit` from execute) until `start planning --fresh`, and the planning card does not say to hand on before taking the route. In this repository's intended setting, intake on an architect, this is the most common case for the offer, so the scenarios "One planner" and "A session on a stronger profile" (handing on as an offered choice) are true only with a workaround. The trial filed this as a follow-up, but it is a defect of this change's own feature. The fix is either a card sentence on the order (record the answer and hand on before the route) or letting the hand run once the plan route has ended · evidence: `govkit/audit/profiles-live-trial.md`, run B "Stumbles"; `UNITS.planning` in `govkit/bin/lib/hand.mjs`; `govkit/cards/planning.md`, Notes "The session's profile"; follow-up planning-can-be-handed-on-only-from-insi-20261207 · touches: delivery
+- [note] Step 5.2 says a model read with an effort that cannot be read "is placed by exact match only"; `placeSession` returns "cannot tell" and stops nothing. `hand-over.md` and `rules/ratings.md` describe the code, and entry 11 does not report the difference. Harmless: without an effort no exact match is possible · evidence: `placeSession` in `govkit/bin/lib/models.mjs`; plan step 5.2
+- [note] After the intent route and before the plan draft exists, `ratingsOf` finds no ratings, so `govkit models <plan>` says "no ratings yet" and names the fixed profiles. A planning start on re-entry names the intake profile, not the one the ratings call for. Nothing is put to the owner in that window, and the `plan written` check reads the draft's first-guess ratings, so the stop is not skipped. This is filed as follow-up after-the-first-look-two-outputs-still-n-20261207 · evidence: `ratingsOf` in `govkit/bin/lib/models.mjs`; trial log runs A and B
+- [note] Agreed with entry 13.1: "profile" still names a card's role in the card schema and in `check-cards` output, as the plan decided · evidence: `govkit/bin/check-cards.mjs`; the plan's decision "The words on a card"
