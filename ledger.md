@@ -1612,3 +1612,73 @@ Build this item now, by the plan `profiles`, after a second review on the strong
 - the-live-check-has-no-fixed-default-mode-20261206: left. The live check stays a role with its own model, outside the profiles.
 - a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns which host file is read, not what picks a model.
 - a-model-named-for-one-hand-over-is-recor-20261206: left. How a hand-over's own model is recorded is not changed.
+
+---
+
+entry: 17
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: approve and begin.
+base: 9a836be87
+summary: This repository's settings name the normal architect as its intake profile
+concerns: this-repository-takes-requests-in-on-the-normal-architect (model-selection)
+checked: 2026-12-07T22:40:53.784Z
+recorded: 2026-12-07T22:41:37.831Z
+
+## Approved
+- item this-repository-takes-requests-in-on-the-normal-architect
+
+## Shown to the owner
+First look (a first guess): risk low, openness low, reach low.
+
+### Item 1 of 1: This repository takes requests in on the normal architect
+
+- Capability: model-selection (existing)
+- Depends on: profiles-follow-the-ratings
+
+**Contributes to**
+
+- model-selection: this repository names the profile that takes in its new requests, as the kit lets every project do.
+- Objective: Outcome: requests in this repository are taken in and first rated on a profile fit for work on rules and requirements.
+
+**Why**
+
+This repository's work is mostly rules and requirements, yet a new request here is compared with the kit's default intake profile, the strong planner. The setting could not be part of the profiles change, because the kit that governed it did not yet know the setting.
+
+**What changes**
+
+- This repository's settings name the normal architect as the profile that takes in new requests.
+- A session that starts planning here is told so, and where it stands against that profile.
+- This repository's own rules say that the settings name the intake profile.
+
+**You will see**
+
+- Starting planning for a new request here names the normal architect as the profile this project takes requests in on.
+
+**Not included**
+
+- Any change to the kit, to the six profiles or to the rule that picks.
+- Any change to this host's settings.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, This repository takes requests in on the normal architect (this-repository-takes-requests-in-on-the-normal-architect).
+## What it serves
+model-selection: this repository names the profile that takes in its requests.
+- when-risk-is-rated-high-the-plan-s-revie-20261207: left. It concerns the kit, not this repository's own setting.
+- the-planning-card-does-not-say-which-id-20261207: left. It concerns the kit, not this repository's own setting.
+- the-capability-table-in-govkit-design-md-20261207: left. It concerns the kit, not this repository's own setting.
+- test-the-profile-rules-by-replaying-fini-20261207: left. It concerns the kit, not this repository's own setting.
+- setting-a-model-for-one-task-takes-the-p-20261207: left. It concerns the kit, not this repository's own setting.
+- planning-can-be-handed-on-only-from-insi-20261207: left. It concerns the kit, not this repository's own setting.
+- paseo-inspect-json-keys-model-thinking-a-20261207: left. It concerns the kit, not this repository's own setting.
+- govkit-models-and-the-session-reading-de-20261207: left. It concerns the kit, not this repository's own setting.
+- after-the-first-look-two-outputs-still-n-20261207: left. It concerns the kit, not this repository's own setting.
+- the-live-check-has-no-fixed-default-mode-20261206: left. It concerns the kit, not this repository's own setting.
+- a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns the kit, not this repository's own setting.
+- a-model-named-for-one-hand-over-is-recor-20261206: left. It concerns the kit, not this repository's own setting.
+
