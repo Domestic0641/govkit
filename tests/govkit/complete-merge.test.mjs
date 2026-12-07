@@ -35,7 +35,7 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
   assert.match(next(ctx(repo), {name: 'p1'}).output, /^nothing: the plan ended with accepted/);
   assert.match(out, /\nnot pushed: the policy is manual\n/);
-  assert.match(out, /\nproject check: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
+  assert.match(out, /\nproject check: no check named\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
   assert.match(out, /## Now ready\n\n- beta: outcome of beta — ready · touches notes · depends on alpha\n/);
   assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n$/);
   // Delivery is derived: alpha is delivered, beta is ready.
@@ -48,6 +48,13 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.deepEqual([tipOf(repo, 'main'), tipOf(repo, 'records')], before);
   assert.match(again, /by an earlier call/);
   assert.match(again, /Nothing was changed: the completion was already finished\./);
+}));
+
+test('accepted with check.none set says why there is no check', () => inRepo(repo => {
+  commitOnMain(repo, {'govkit.yaml': 'check:\n  none: a documentation project\n'});
+  const wt = reviewed(repo); readyCompletion(wt);
+  const out = accept(wt).output;
+  assert.match(out, /\nproject check: no check: a documentation project\n/);
 }));
 
 test('two items touching two capabilities: add, change and remove applied, numbers never reused, a new requirements file', () => inRepo(repo => {
@@ -203,7 +210,7 @@ test('--check: what the route would do, and nothing changes; after a cut call it
   const wt = reviewed(repo); readyCompletion(wt);
   const s = state(repo, wt);
   const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
-  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\nproject check: none\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
+  assert.equal(out, 'check passed: completion for plan p1: accepted can be taken.\nwould commit on main: the merge of change/p1\nmerge: clean\nproject check: no check named\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\nRows a test or check confirms (the Scenarios line says "accepted on the proof: <which>"):\n- alpha · Notes can be searched · A word finds a note: a test finds milk\nAsk the owner, then: govkit route completion p1 "accepted" --owner "<their words>"\n');
   assert.deepEqual(state(repo, wt), s);
   refused('needs-owner', () => route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted'}), 'owner-action');
   assert.throws(() => accept(wt, 'p1', {afterAdvance: () => { throw new Error('cut'); }}), /cut/);
@@ -247,7 +254,7 @@ test('start completion prints the scenarios, evidence, reviews, requirement chan
   assert.match(out, /## Evidence\n\nentry: \d+\nkind: evidence\n[\s\S]*summary: EVIDENCE-MARK/);
   assert.match(out, /## Reviews\n\n- plan-review: route passed · reviewer same context · model unknown · PLAN-REVIEW-MARK\n- delivery-review: route passed · reviewer same context · model unknown · DELIVERY-REVIEW-MARK\n/);
   assert.match(out, /## Requirement changes\n\n### notes\n\n- added R2 · Notes can be searched\n\nItems delivered by a yes: alpha\n\n## Follow-ups this change raised\n\nnone\n/);
-  assert.match(out, /## What a yes sets going\n\n- merge change\/p1 into main, with the requirement changes above and the completion entry\n- check: no check declared\n- publication: policy manual: nothing is pushed \(no remote origin\)\n- cleanup: the worktree .*p1, the branch change\/p1\n/);
+  assert.match(out, /## What a yes sets going\n\n- merge change\/p1 into main, with the requirement changes above and the completion entry\n- check: no check named\n- publication: policy manual: nothing is pushed \(no remote origin\)\n- cleanup: the worktree .*p1, the branch change\/p1\n/);
   assert.match(out, /## Cost\n\ncost so far: not recorded\n/);
   assert.doesNotMatch(out, /will refuse/);
 }));

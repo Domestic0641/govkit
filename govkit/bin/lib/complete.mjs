@@ -12,7 +12,8 @@ import {parseLedger, appendEntry} from './records.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, planFile, planLedger, worktreeDir, itemFile, requirementsFile} from './paths.mjs';
 import {parsePlan, scenariosOf, shownFor, applyRequirements} from './plan.mjs';
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs} from './inputs.mjs';
-import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from './integrate.mjs';
+import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
+import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged} from './action.mjs';
@@ -131,7 +132,7 @@ export function completionBlocks(ctx, t) {
   // The policy as it is where the merge will be built: the local default branch, before the merge (what accepted reads).
   const def = defaultName(repo), policy = policyOf(repo, sha(repo, `refs/heads/${def}`) ? `refs/heads/${def}` : ref), remote = git(repo, ['remote', 'get-url', 'origin'], {soft: true}) !== null;
   let check;
-  try { const c = projectCheck(repo, 'HEAD'); check = c ? `${c.command.join(' ')} (limit ${c.timeout} s)` : 'no check declared'; } catch (e) { check = `${firstLine(e)}: the route accepted will refuse`; }
+  try { const k = readConfig(repo, 'HEAD'), c = k.check; check = c ? `${c.command.join(' ')} (limit ${c.timeout} s)` : noCheckLine(k); } catch (e) { check = `${firstLine(e)}: the route accepted will refuse`; }
   const wt = worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`);
   L.push('', '## Follow-ups this change raised', '');
   const raised = followUpsOf(repo).filter(f => f.seenIn === t.name);

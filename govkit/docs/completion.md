@@ -81,7 +81,15 @@ that fails does not undo the merge: the output says what was left unpushed.
       command: ["npm", "test"]
       timeout: 600
 
-No file means no check, and the output says so. `timeout` is the time the
+A project with no check says why, in the same file:
+
+    check:
+      none: "a documentation project; there is nothing to run"
+
+`none` needs a reason and cannot be given with `command`. With no command a
+completion says `no check: <the reason>`, or `no check named` when neither is
+set; install and update add a notice in that case. Nothing is refused.
+`timeout` is the time the
 check is expected to take. A run that takes longer passes and is noted; a
 follow-up is offered. `ceiling` (default 4 × `timeout`) is where a run is
 stopped as a hang, which fails. `exclusive` is `project` (default) or `host`:

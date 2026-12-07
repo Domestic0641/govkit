@@ -30,7 +30,9 @@ export function templateOf(kitRoot, recordId, entryName) {
 }
 
 // The static text: each preamble topic, then each rule that applies always; each is `## <title>`, a blank line and the Statement.
-export const renderStatic = doc => [...doc.topics, ...doc.rules.filter(r => appliesOf(r) === 'always')].map(x => `## ${x.title}\n\n${x.fields.Statement}\n\n`).join('').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
+// The visible line at the top of the kit's block in AGENTS.md (the markers are HTML comments, which a reader of the rendered file does not see).
+export const BLOCK_NOTICE = '> Managed by govkit. This section is replaced on every update; put the project\'s own rules outside it.';
+export const renderStatic = doc => BLOCK_NOTICE + '\n\n' + [...doc.topics, ...doc.rules.filter(r => appliesOf(r) === 'always')].map(x => `## ${x.title}\n\n${x.fields.Statement}\n\n`).join('').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n';
 
 // The entries a returning action drafts (no Records): those its route's drafts items name (parse keeps them as `› entry: …` in the detail), else the steps' Produces.
 const returnedOf = a => {

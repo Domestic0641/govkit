@@ -80,6 +80,9 @@ the project's repository.
 - It replaces the kit's files, the launcher and the block, removes the kit
   files the release no longer holds, rewrites `govkit/install.json` and
   commits all of it on the default branch with a message naming both versions.
+  That commit skips the project's commit hooks (`--no-verify`), because it
+  holds only the kit's files and a failing hook would leave them written and
+  uncommitted; the output says so in one line.
   A project already at the release gets no commit and is not refused: it says
   so, and still carries out the next two points.
 - It merges the default branch into each open change: a change branch with
@@ -98,7 +101,8 @@ the project's repository.
   `manual` nothing is pushed; under `balanced` the default branch is pushed
   to `origin`; under `always` each change branch it merged is pushed too.
 - It ends with one line: `Report: <from> -> <to> · merged: … · skipped: … ·
-  pushed: …`.
+  pushed: …`. When the project's settings name no check, a notice line
+  comes just before it (see "The project's check").
 
 Delivered work stays delivered after an update: the kit's files are left out
 of a change's code id, changed lines and changed files.
@@ -115,6 +119,33 @@ project's own `bin/govkit update`. It prints one line per project: its report,
 others. When Paseo cannot be read it says so and searches the folder alone.
 When a project updates from a source that lacks a release the kit here holds
 (the tag was never pushed), it says so and gives the command to push it.
+
+## The kit's block in `AGENTS.md`
+
+The block starts with a visible line, `> Managed by govkit. This section is
+replaced on every update; put the project's own rules outside it.`, because
+the two markers are HTML comments that a reader of the rendered file does not
+see. An update replaces the block whole, so a project that updates from a
+release without that line gets it.
+
+## The project's check
+
+Every project names its check in `govkit.yaml`, or says why it has none:
+
+    check:
+      command: ["npm", "test"]
+
+or
+
+    check:
+      none: "a documentation project; there is nothing to run"
+
+`none` needs a reason and cannot be given with `command`. When a project names
+neither, `install` and `update` end with a notice saying so (an update puts it
+just before the `Report:` line); it is a notice, never a refusal. A completion
+with no check command says `no check: <the reason>` or `no check named`, and
+merges as before. The settings are in `govkit/docs/completion.md`, "The
+project's check".
 
 ## Follow-ups for the kit
 

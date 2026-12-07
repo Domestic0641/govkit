@@ -300,3 +300,59 @@ describe('update and version', () => {
     const p = project(); const n = run(p, kitCli, 'version'); assert.notEqual(n.status, 0); assert.match(n.stderr, /not installed here/);
   });
 });
+
+describe('the visible notice, the commit hooks line and the check notice', () => {
+  const NOTICE = "> Managed by govkit. This section is replaced on every update; put the project's own rules outside it.";
+  const NO_CHECK = /This project names no check: nothing is run before a merge\./;
+  const withYaml = (yaml, version = 'govkit-v0.1.0') => { const p = project(); writeFileSync(join(p, 'govkit.yaml'), yaml); commitAll(p, 'settings'); assert.equal(install(p, '--version', version).status, 0); return p; };
+
+  test('the block starts with the visible notice, once, and the repository\'s own block carries it', () => {
+    assert.ok(blockText('## Rules\n').startsWith(`${BEGIN}\n${NOTICE}\n\n`));
+    assert.equal(blockText(`${NOTICE}\n\n## Rules\n`), blockText('## Rules\n'), 'a release that renders the line itself does not double it');
+    const p = project(); assert.equal(install(p).status, 0);
+    assert.ok(readFileSync(join(p, 'AGENTS.md'), 'utf8').startsWith(`${BEGIN}\n${NOTICE}\n\n`));
+    const own = readFileSync(join(here, 'AGENTS.md'), 'utf8');
+    assert.ok(own.includes(`\n${BEGIN}\n${NOTICE}\n\n`), 'this repository\'s own block');
+  });
+
+  test('an update over a block that lacks the notice replaces it, and does not take it for an edit', () => {
+    const p = installed();
+    const f = join(p, 'AGENTS.md'), text = readFileSync(f, 'utf8'), old = text.replace(`${NOTICE}\n\n`, '');
+    assert.notEqual(old, text);
+    writeFileSync(f, old);
+    const recFile = join(p, 'govkit', 'install.json'), rec = JSON.parse(readFileSync(recFile, 'utf8'));
+    rec.block = sha256(old.slice(old.indexOf(BEGIN), old.indexOf(END) + END.length + 1)); writeFileSync(recFile, JSON.stringify(rec, null, 2) + '\n');
+    commitAll(p, 'an older release\'s block');
+    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+    const now = readFileSync(f, 'utf8');
+    assert.ok(now.includes(`${BEGIN}\n${NOTICE}\n\n`) && now.endsWith(PROJECT_AGENTS));
+    assert.equal(git(p, 'status', '--porcelain').trim(), '');
+  });
+
+  test('an update that commits says the commit hooks were not run, and the Report stays the last line; one that commits nothing does not say it', () => {
+    const p = installed();
+    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+    assert.match(u.stdout, /The project's commit hooks were not run for this commit, because it holds only the kit's files\./);
+    assert.match(reportOf(u), /^Report: govkit-v0\.1\.0 -> govkit-v0\.2\.0 /);
+    const again = cli(p, 'update'); assert.equal(again.status, 0, again.stderr);
+    assert.doesNotMatch(again.stdout, /commit hooks/);
+  });
+
+  test('install and update say once that no check is named, and say nothing when a command or none is set', () => {
+    const p = project(), r = install(p); assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, NO_CHECK); assert.ok(r.stdout.trim().split('\n').at(-1).startsWith('This project names no check'), 'the last line of the install');
+    commitAll(p);
+    const u = cli(p, 'update'); assert.equal(u.status, 0, u.stderr);
+    assert.match(u.stdout, NO_CHECK); assert.equal(u.stdout.trim().split('\n').at(-2).startsWith('This project names no check'), true, 'just before the Report line');
+    assert.match(reportOf(u), /^Report: /);
+    for (const yaml of ['check:\n  command: ["node", "-e", "1"]\n', 'check:\n  none: "a documentation project"\n']) {
+      const q = withYaml(yaml, 'govkit-v0.1.0'); commitAll(q);
+      const i = cli(q, 'version'); assert.equal(i.status, 0);
+      const v = cli(q, 'update'); assert.equal(v.status, 0, v.stderr); assert.doesNotMatch(v.stdout, NO_CHECK);
+    }
+    const fresh = project(); writeFileSync(join(fresh, 'govkit.yaml'), 'check:\n  none: "no tests here"\n'); commitAll(fresh, 'settings');
+    const r2 = install(fresh); assert.equal(r2.status, 0, r2.stderr); assert.doesNotMatch(r2.stdout, NO_CHECK);
+    const fresh2 = project(); writeFileSync(join(fresh2, 'govkit.yaml'), 'check:\n  command: ["a"]\n'); commitAll(fresh2, 'settings');
+    assert.doesNotMatch(install(fresh2).stdout, NO_CHECK);
+  });
+});

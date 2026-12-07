@@ -95,6 +95,8 @@ status` shows where things stand. Where a card or a message says `govkit
 The rules below apply to every action of a change through govkit.
 
 <!-- BEGIN GOVKIT STATIC RULES (from `node govkit/bin/render.mjs --static`; do not edit here) -->
+> Managed by govkit. This section is replaced on every update; put the project's own rules outside it.
+
 ## The default blocked route
 
 Every action has one `blocked` route, which is not repeated on its card.

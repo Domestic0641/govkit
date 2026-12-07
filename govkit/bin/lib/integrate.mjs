@@ -16,6 +16,8 @@ const isAncestor = (repo, a, b) => git(repo, ['merge-base', '--is-ancestor', a, 
 // malformed.
 export const policyOf = (repo, ref) => readConfig(repo, ref).publication;
 export const projectCheck = (repo, ref) => readConfig(repo, ref).check;
+// What is said when the settings name no check command: the reason when check.none gives one, else that none is named.
+export const noCheckLine = cfg => cfg.noCheck ? `no check: ${cfg.noCheck}` : 'no check named';
 
 // ---- the default branch's local name
 export function defaultBranch(repo) {
@@ -64,7 +66,7 @@ const tail = (s, n = 20) => String(s ?? '').replace(/\s+$/, '').split('\n').slic
 // `change({dir, plan, base, tip})` edits the merged tree before the check; what it returns as `delivered` comes back untouched.
 // `covered(code, base)`: the id of the code the merge produces (`codeId`, without the plan's folder, before `change`) and the default branch's commit it is built on -> the pass that covers both, or null.
 // A covered merge does not run the project's check again. `say(line)` is told before the check starts.
-// `check` is 'none', 'passed' or 'covered'; `code` and `base` name what the check passed on.
+// `check` is 'none' (not run), 'passed', 'covered', or the no-check line (`no check: <why>`, `no check named`); `code` and `base` name what the check passed on.
 export function buildMerge({repo, plan, message, change, runCheck = true, covered, say, tmp}) {
   const def = defaultBranch(repo);
   if (def.error) return {ok: false, code: 'no-default', detail: def.error};
@@ -91,10 +93,11 @@ export function buildMerge({repo, plan, message, change, runCheck = true, covere
     let check = 'none';
     if (runCheck !== false) {
       const tree = git(dir, ['write-tree']).trim();
-      let c;
-      try { c = projectCheck(repo, tree); } catch (e) { return fail('check-failed', e.message); }
-      if (c && covered?.(code, base)) check = 'covered';
-      else if (c) {
+      let c, cfg;
+      try { cfg = readConfig(repo, tree); c = cfg.check; } catch (e) { return fail('check-failed', e.message); }
+      if (!c) check = noCheckLine(cfg);
+      else if (covered?.(code, base)) check = 'covered';
+      else {
         say?.(`running the project's check: up to ${c.timeout} s expected, stopped at ${c.ceiling} s`);
         const r = runProjectCheck(repo, c, dir, say), out = tail(r.out);
         if (!r.ok) return fail('check-failed', `${c.command.join(' ')}: ${r.why}${out ? `\n${out}` : ''}`);

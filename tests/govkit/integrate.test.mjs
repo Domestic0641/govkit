@@ -4,7 +4,8 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {policyOf, projectCheck, buildMerge, advance, publish, cleanup} from '../../govkit/bin/lib/integrate.mjs';
+import {policyOf, projectCheck, noCheckLine, buildMerge, advance, publish, cleanup} from '../../govkit/bin/lib/integrate.mjs';
+import {readConfig, parseConfig} from '../../govkit/bin/lib/config.mjs';
 
 const ROOT = realpathSync(mkdtempSync(join(tmpdir(), 'kit-integrate-test-')));
 after(() => rmSync(ROOT, {recursive: true, force: true}));
@@ -61,11 +62,24 @@ test('projectCheck: none, good, malformed', () => {
   assert.throws(() => projectCheck(s.repo, 'main'), /kit\.yaml/);
 });
 
+test('check.none: accepted with a reason, refused without one or together with a command', () => {
+  const s = setup();
+  commit(s.repo, {'govkit.yaml': 'check:\n  none: a documentation project\n'}, 'kit');
+  assert.equal(projectCheck(s.repo, 'main'), null);
+  assert.equal(readConfig(s.repo, 'main').noCheck, 'a documentation project');
+  assert.equal(noCheckLine(readConfig(s.repo, 'main')), 'no check: a documentation project');
+  assert.equal(noCheckLine(parseConfig('publication: manual\n')), 'no check named');
+  for (const [yaml, why] of [['check:\n  none: ""\n', /check\.none is not a reason/], ['check:\n  none:\n', /check\.none is not a reason/], ['check:\n  none: x\n  command: ["a"]\n', /both none and command/], ['check:\n  none: x\n  timeout: 5\n', /check\.timeout goes with check\.command/]]) {
+    commit(s.repo, {'govkit.yaml': yaml}, 'kit');
+    assert.throws(() => projectCheck(s.repo, 'main'), why, yaml);
+  }
+});
+
 test('buildMerge: a clean merge leaves the default branch where it was', () => {
   const s = setup();
   const r = build(s);
   assert.equal(r.ok, true, JSON.stringify(r));
-  assert.equal(r.base, s.base); assert.equal(r.tip, s.tip); assert.equal(r.check, 'none');
+  assert.equal(r.base, s.base); assert.equal(r.tip, s.tip); assert.equal(r.check, 'no check named');
   assert.deepEqual(r.delivered, {changes: [{capability: 'demo', added: [{n: 1, name: 'It works'}]}], items: ['alpha']});
   assert.deepEqual([given.plan, given.base, given.tip], ['p1', s.base, s.tip]);
   assert.equal(g(s.repo, 'rev-list', '--parents', '-n', '1', r.merge), `${r.merge} ${s.base} ${s.tip}`);

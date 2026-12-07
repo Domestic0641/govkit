@@ -15,7 +15,8 @@ import {spawnSync} from 'node:child_process';
 import {git} from './git-store.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {defaultBranch, publish} from './integrate.mjs';
-import {readConfig} from './config.mjs';
+import {readConfig, parseConfig} from './config.mjs';
+import {BLOCK_NOTICE} from './render.mjs';
 import {endedOn, worktreeOf, primaryTop} from './inputs.mjs';
 import {planFile, draftsDir, CHANGE_PREFIX} from './paths.mjs';
 import {runningFolders} from './launch.mjs';
@@ -62,8 +63,11 @@ export function locateBlock(text) {
   if (ends[0] < begins[0]) return {problem: 'the END marker of the kit\'s rules block comes before its BEGIN marker'};
   return {start: starts[begins[0]], end: Math.min(String(text).length, starts[ends[0]] + lines[ends[0]].length + 1)};
 }
-// The block's text for the given rendered static rules.
-export const blockText = rules => `${BEGIN}\n${HEAD}\n\n${String(rules).trim()}\n${END}\n`;
+// The block's text for the given rendered static rules: the visible notice first (once, whether or not the release's rules carry it), then the head.
+export const blockText = rules => {
+  const body = String(rules).trim();
+  return `${BEGIN}\n${BLOCK_NOTICE}\n\n${HEAD}\n\n${body.startsWith(BLOCK_NOTICE) ? body.slice(BLOCK_NOTICE.length).trim() : body}\n${END}\n`;
+};
 // A text with its block written (added at the top when there is none). Throws a Refusal when a marker is missing or doubled.
 export function withBlock(text, block, where = 'AGENTS.md') {
   const at = locateBlock(text);
@@ -145,6 +149,10 @@ const writeAll = (project, files) => {
 };
 const hasLine = (text, line) => text.split('\n').some(l => l.trim() === line);
 const withIgnore = text => hasLine(text, IGNORE) ? null : `${text}${text && !text.endsWith('\n') ? '\n' : ''}${IGNORE}\n`;
+// Said at the end of an install or an update when the settings name neither a check command nor check.none. A notice, never a refusal.
+export const NO_CHECK_NOTICE = 'This project names no check: nothing is run before a merge. In govkit.yaml, under "check:", name one (a "command:" list) or say why there is none (none: "<why>").';
+export const HOOKS_NOTE = 'The project\'s commit hooks were not run for this commit, because it holds only the kit\'s files.';
+const namesNoCheck = cfg => !cfg.check && !cfg.noCheck;
 const COMMIT_NOTE = 'Nothing is committed. Commit it on the default branch before a change is opened: a change\'s worktree is made from that branch, so a change opened first would not have the kit.';
 
 // ---- install
@@ -180,7 +188,9 @@ export function install({project, version, cwd}) {
     const gi = join(root, '.gitignore'), ig = withIgnore(existsSync(gi) ? readFileSync(gi, 'utf8') : '');
     if (ig !== null) { writeFileSync(gi, ig); written.push('.gitignore'); }
     writeFileSync(join(root, RECORD), recordOf({tag: rel.tag, commit: rel.commit, source, files, block})); written.push(RECORD);
-    return {tag: rel.tag, written, output: `Installed ${rel.tag} in ${root}. Written (${written.length}):\n${written.map(w => `  ${w}`).join('\n')}\n${COMMIT_NOTE}\n`};
+    let notice = '';
+    try { if (namesNoCheck(parseConfig(readFileSync(join(root, SETTINGS), 'utf8')))) notice = `${NO_CHECK_NOTICE}\n`; } catch { /* settings the kit cannot read are reported where they are used */ }
+    return {tag: rel.tag, written, output: `Installed ${rel.tag} in ${root}. Written (${written.length}):\n${written.map(w => `  ${w}`).join('\n')}\n${COMMIT_NOTE}\n${notice}`};
   } finally { rmSync(tmp, {recursive: true, force: true}); }
 }
 
@@ -304,7 +314,7 @@ export function applyUpdate({project, dir, tag, commit, source, env = process.en
     git(top, ['add', '-A', '--', ...written, ...dropped]);
     git(top, ['commit', '--no-verify', '-q', '-m', `govkit: update the kit from ${rec.version} to ${tag}`]);
     committed = true;
-    out.push(`Updated ${rec.version} to ${tag} and committed it on ${def.name}. Written (${written.length}), removed (${dropped.length}):\n${written.map(w => `  ${w}`).join('\n')}${dropped.length ? `\n${dropped.map(w => `  removed ${w}`).join('\n')}` : ''}`);
+    out.push(`Updated ${rec.version} to ${tag} and committed it on ${def.name}. Written (${written.length}), removed (${dropped.length}):\n${written.map(w => `  ${w}`).join('\n')}${dropped.length ? `\n${dropped.map(w => `  removed ${w}`).join('\n')}` : ''}`, HOOKS_NOTE);
   } else out.push(`This project is already current at ${tag}; nothing to write.`);
 
   // Each open change takes the default branch in, unless it is busy.
@@ -327,6 +337,7 @@ export function applyUpdate({project, dir, tag, commit, source, env = process.en
   }
   if (merged.length) out.push(`Merged ${def.name} into: ${merged.join(', ')}.`);
   if (skipped.length) out.push(`Skipped (a later update catches them up): ${skipped.join('; ')}.`);
+  if (namesNoCheck(config)) out.push(NO_CHECK_NOTICE);   // before the Report line, which stays the last line (the sweep reads it)
   out.push(`Report: ${rec.version} -> ${tag} · merged: ${merged.join(', ') || 'none'} · skipped: ${skipped.join('; ') || 'none'} · pushed: ${pushed.join(', ') || 'none'}${failed.length ? ` · push failed: ${failed.join('; ')}` : ''}`);
   return {output: out.join('\n') + '\n'};
 }

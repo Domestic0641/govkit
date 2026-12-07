@@ -1,5 +1,6 @@
 // The project's govkit.yaml, read with git at a ref (the default ref, or a tree the merge built), never from a working tree.
 //   publication: manual | balanced | always      (default manual)
+//   check: {none: <why the project has no check>}      (the explicit way to say there is none; a reason is required, and not with command)
 //   check: {command: [<strings>], timeout: <expected seconds, default 600>, ceiling: <seconds a run is stopped at, over timeout, default 4 × timeout>, exclusive: project|host (default project)}
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
@@ -19,7 +20,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}};
+  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -47,13 +48,20 @@ export function parseConfig(text, where = CONFIG_FILE) {
   if ('check' in doc) {
     const c = doc.check;
     if (!isMap(c)) throw bad('check is not a mapping');
-    if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
-    const timeout = c.timeout === undefined ? 600 : c.timeout;
-    if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
-    const ceiling = c.ceiling === undefined ? timeout * 4 : c.ceiling, exclusive = c.exclusive === undefined ? 'project' : c.exclusive;
-    if (!Number.isInteger(ceiling) || ceiling <= timeout) throw bad('check.ceiling is not a whole number of seconds over check.timeout');
-    if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
-    out.check = {command: c.command, timeout, ceiling, exclusive};
+    if ('none' in c) {
+      if ('command' in c) throw bad('check names both none and command; it is one or the other');
+      if (typeof c.none !== 'string' || c.none.trim() === '') throw bad('check.none is not a reason (a non-empty string saying why the project has no check)');
+      for (const k of Object.keys(c)) if (k !== 'none') throw bad(`check.${k} goes with check.command, not with check.none`);
+      out.noCheck = c.none.trim();
+    } else {
+      if (!Array.isArray(c.command) || !c.command.length || !c.command.every(x => typeof x === 'string' && x)) throw bad('check.command is not a list of strings');
+      const timeout = c.timeout === undefined ? 600 : c.timeout;
+      if (!Number.isInteger(timeout) || timeout <= 0) throw bad('check.timeout is not a whole number of seconds');
+      const ceiling = c.ceiling === undefined ? timeout * 4 : c.ceiling, exclusive = c.exclusive === undefined ? 'project' : c.exclusive;
+      if (!Number.isInteger(ceiling) || ceiling <= timeout) throw bad('check.ceiling is not a whole number of seconds over check.timeout');
+      if (!['project', 'host'].includes(exclusive)) throw bad(`check.exclusive is "${exclusive}"; it is project or host`);
+      out.check = {command: c.command, timeout, ceiling, exclusive};
+    }
   }
   if ('review' in doc) {
     const r = doc.review;
