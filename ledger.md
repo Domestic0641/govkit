@@ -1254,3 +1254,103 @@ The plan `levels` for `work-is-rated`, whose meaning the owner approved in the s
 ## Follow-ups read
 As at the last approval; added since: when-the-session-that-takes-in-a-request-20261207 (left, for planning).
 
+
+---
+
+entry: 13
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: Yes - agree w skipping second fresh review. [then, to the one-engine change put as option A, and adding:] And the policy Shoud live in a doc .. the decisions and rationale for how work is rated and what it means for govnernave . A
+base: 7f9e67dfd
+summary: The item work-is-rated and the purpose of completion revised after the plan review: every piece of work has an item, which may change no requirement; operational and read-only work need no plan; the simple ask shows why the work is the least that does it; the first ask shows the first-look ratings.
+concerns: work-is-rated (proportion, authority, review, research, owner-approvals, planning, completion); purpose completion
+checked: 2026-12-07T12:28:58.434Z
+recorded: 2026-12-07T12:29:07.864Z
+
+## Approved
+- purpose completion
+- item work-is-rated
+
+## Shown to the owner
+### Item 1 of 1: The process a piece of work gets follows three ratings
+
+- Capability: proportion (existing), authority (existing), review (existing), research (existing), owner-approvals (existing), planning (existing), completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- proportion: gives the kit its one way of rating work and says what the ratings decide.
+- authority: direct work becomes the simple path inside the kit, so all directed work is rated and recorded.
+- review: a plan is reviewed because of its ratings, not at a level chosen apart; simple work has no plan review.
+- research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
+- owner-approvals: the ask shows the ratings and what follows from them; simple work is asked once.
+- completion: simple work is merged on the yes to its one ask and ends with a report.
+- planning: an item may change no requirement, so every piece of work has an item.
+- Objective: Cost and the owner's time: simple work carries no step that finds nothing. Outcome: care goes where a mistake, or a missed gain, would cost most.
+
+**Why**
+
+Work today is either "governed", carrying every stop and review even when little is at stake, or "direct", which leaves no record and runs out of the owner's sight. Which of the two a piece of work gets is decided by habit, and how hard it is reviewed and researched by a separate guess each time.
+
+**What changes**
+
+- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
+- The ratings are an educated first guess when planning begins, from your intent and what the repository, its history and its follow-ups show, and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
+- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its ask shows the item (what is wanted, the exact text of any requirement it changes, and why this is the least that does it), the parts affected and the tasks. This replaces direct work, and it leaves a record. Every piece of work has an item, on either path; an item may change no requirement.
+- Operational work, which uses what the project can already do (cutting a release, moving a project), and read-only work, which reads, analyses or answers and changes nothing, need no plan.
+- All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
+- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
+
+**You will see**
+
+- Every ask shows three ratings with a line of reason each, and what follows after your yes: the path, whether the plan is reviewed, and how the result is checked.
+- A simple piece of work goes from your one yes to a report, with its worker visible and its cost counted, and no plan review or acceptance ask in between.
+- The card and the record drafts an agent is given for simple work are visibly shorter than those for other work.
+
+**Not included**
+
+- Which model each role runs on: the item `profiles-follow-the-ratings`.
+- Moving the plan's review before your approval: you approve first, as today.
+- Wanted items folded into plans, as the first section of the plan: kept as a follow-up. Every piece of work has an item and a plan.
+- A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
+- Work whose result a person reads or uses, and its proof: kept as a follow-up.
+- The strategy layer and the self-improvement loop.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The process a piece of work gets follows three ratings (work-is-rated).
+
+Recommended next step: The plan `levels` for `work-is-rated`, with its revised meaning put to the owner in the same ask; `profiles-follow-the-ratings` after it, as its own change. No release of the kit between the two.
+## How it was worked out
+The plan review of `levels` (plan-ledger entry 2) returned 16 open findings; seven touch the purpose, the item or the meaning. The planner put eight recommendations to the owner, who answered "Approve all" (2026-12-07). The planner then proposed to replace the first two (a plan with no item for larger work; an item rated simple) by one rule: every piece of work has an item, on both paths, and an item may hold no requirement change. The owner asked whether plans and items eventually merge (yes: kept as a follow-up) and answered "Yes ." What the revision holds:
+- every piece of work that changes the project has an item; an item may change no requirement (planning, "A wanted item is one outcome", one scenario added);
+- the path follows the ratings alone; on the simple path the one ask shows the item, the parts affected and the tasks;
+- the item holds one line on why it is the least that does what is wanted, shown in the ask;
+- when simple work changes a requirement, the check of the delivery judges whether each scenario is shown by evidence (completion, "The owner accepts what they can observe");
+- the purpose of completion is reworded as the owner approved: "until the owner has accepted it, or, for simple work, approved it beforehand and its check has passed";
+- operational work and read-only work, in the owner's terms, are done on the owner's word with no item and no plan (authority, R4 renamed "Work that changes the project goes through the kit");
+- the ask about what is wanted shows the first-look ratings in one line;
+- the owner naming the simple path is recorded as the reason for the path and leaves the ratings as rated;
+- the simple ask says that a yes also merges and publishes as the project's policy says.
+Ruled out by the owner earlier and unchanged: named levels, review before approval, a budget stop.
+
+## Research relied on
+- 18: three factors and the simple path; unchanged.
+- 20: the repository surfaces; it showed that an item must hold a requirement block (the item check), which this revision changes.
+No new research: the revision answers the review's findings, each with its evidence in the plan-ledger entry 2.
+
+## Capabilities and overlaps
+Existing capabilities only. The new scenario "An item that changes no requirement" belongs to planning, whose purpose covers the wanted items. "Simple work that changes a requirement" belongs to completion, whose requirement on acceptance says who judges the scenarios. Operational and read-only work belong to authority, which says what goes through the kit. The first-look line and the simple ask's last line belong to owner-approvals. Overlap: the follow-up `a-wanted-item-is-the-first-section-of-it-20261207` (items folded into plans) is kept apart; this revision is a step toward it and does not merge the two records.
+
+## Why these items
+Unchanged: `work-is-rated` is one outcome, the single scheme by which work is rated and the ratings decide the steps. The revision adds no item.
+
+## What comes next
+The plan `levels` for `work-is-rated`, with its revised meaning put to the owner in the same ask; `profiles-follow-the-ratings` after it, as its own change. No release of the kit between the two.
+
+## Follow-ups read
+As at the last approval. For planning, now among the item's capabilities: a-wanted-item-is-the-first-section-of-it-20261207 (left: this item is a step toward it), a-plan-s-scenario-table-needs-a-row-for-20261207 (left), the-planner-is-shown-for-each-file-a-tas-20261207 (left), when-the-session-that-takes-in-a-request-20261207 (left), work-whose-result-a-person-reads-or-uses-20261206 (left), show-the-wanted-items-as-one-dependency-20261205 (left), a-follow-up-filed-from-a-project-the-lis-20261206 (not applicable). For owner-approvals: count-how-often-a-plan-review-sends-an-a-20261207 (left). For completion: completion-s-not-accepted-route-refuses-20261206 (not applicable).

@@ -10,12 +10,14 @@ Work today is either "governed", carrying every stop and review even when little
 - research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
 - owner-approvals: the ask shows the ratings and what follows from them; simple work is asked once.
 - completion: simple work is merged on the yes to its one ask and ends with a report.
+- planning: an item may change no requirement, so every piece of work has an item.
 - Objective: Cost and the owner's time: simple work carries no step that finds nothing. Outcome: care goes where a mistake, or a missed gain, would cost most.
 
 ## What changes
 - Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
 - The ratings are an educated first guess when planning begins, from your intent and what the repository, its history and its follow-ups show, and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
-- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its plan opens with what is wanted, including the exact text of any requirement it changes, then the parts affected and the tasks. This replaces direct work, and it leaves a record.
+- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its ask shows the item (what is wanted, the exact text of any requirement it changes, and why this is the least that does it), the parts affected and the tasks. This replaces direct work, and it leaves a record. Every piece of work has an item, on either path; an item may change no requirement.
+- Operational work, which uses what the project can already do (cutting a release, moving a project), and read-only work, which reads, analyses or answers and changes nothing, need no plan.
 - All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
 - The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
 
@@ -27,7 +29,7 @@ Work today is either "governed", carrying every stop and review even when little
 ## Not included
 - Which model each role runs on: the item `profiles-follow-the-ratings`.
 - Moving the plan's review before your approval: you approve first, as today.
-- Wanted items folded into plans for work beyond the simple path: kept as a follow-up.
+- Wanted items folded into plans, as the first section of the plan: kept as a follow-up. Every piece of work has an item and a plan.
 - A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
 - Work whose result a person reads or uses, and its proof: kept as a follow-up.
 - The strategy layer and the self-improvement loop.
@@ -75,8 +77,12 @@ The ratings are a first guess when planning begins, firm when the owner is asked
 - WHEN planning begins for a request
 - THEN the work is rated from the owner's intent, as far as it can be surmised, and from what the repository, its history and its follow-ups show; the ratings are marked as a first guess, and the owner is told them in one line
 
+##### Scenario: The ask about what is wanted
+- WHEN the owner is asked about what is wanted before a plan exists
+- THEN the ask shows the first-look ratings in one line, marked as a first guess
+
 ##### Scenario: At the ask
-- WHEN the owner is asked to approve
+- WHEN the owner is asked to approve a plan
 - THEN the parts the work affects have been listed, reach is rated from that list and risk from the way chosen, and the ask shows the three ratings, a line of reason for each, and what follows from them after a yes; the owner's yes covers the ratings
 
 ##### Scenario: A new fact
@@ -90,6 +96,10 @@ The ratings are a first guess when planning begins, firm when the owner is asked
 ##### Scenario: Cost alone
 - WHEN the only reason for a lower rating is that the work would be cheaper
 - THEN the rating stays as it is
+
+##### Scenario: The owner names the simple path
+- WHEN the owner says that a piece of work is to take the simple path
+- THEN it does, their words are recorded as the reason for the path, and the ratings stay as they were rated
 
 ##### Scenario: The owner sets a rating
 - WHEN the owner says to raise or lower a rating
@@ -105,6 +115,10 @@ Which steps a piece of work goes through, how far its research goes and where th
 ##### Scenario: Other work
 - WHEN any rating is higher than the simple path allows
 - THEN the owner approves what is wanted and its plan, a fresh reviewer reviews the plan before any task is carried out, and the owner accepts the change at the end
+
+##### Scenario: An item on either path
+- WHEN a piece of work is planned, on either path
+- THEN it has a wanted item, and the path follows the ratings alone
 
 ##### Scenario: Nothing is built before a yes
 - WHEN work is on either path
@@ -123,7 +137,7 @@ On either path the records hold the owner's words, the ratings, the parts affect
 
 ##### Scenario: The record of simple work
 - WHEN work is done on the simple path
-- THEN its plan opens with what is wanted, with the exact text of any requirement it adds, changes or removes, then lists the parts affected and the tasks; with the evidence, the check and the cost that is its whole record
+- THEN its item says what is wanted, with the exact text of any requirement it adds, changes or removes and why this is the least that does it, and its plan lists the parts affected and the tasks; with the evidence, the check and the cost that is its whole record
 
 ##### Scenario: A step that is not due
 - WHEN the ratings do not call for a step, such as research beyond the repository, a comparison of alternatives or a review of the plan
@@ -139,19 +153,27 @@ On either path the records hold the owner's words, the ratings, the parts affect
 
 ## Capability: authority
 ### Changed requirements
-#### Requirement: All work the owner directs goes through the kit (R4)
-Every piece of work the owner directs is rated and takes the path its ratings give; none is done outside the kit.
+#### Requirement: Work that changes the project goes through the kit (R4)
+Every piece of work the owner directs that changes the project is rated and takes the path its ratings give; none is done outside the kit.
 
 ##### Scenario: Work that changes what the project must do
 - WHEN a request would change the project's requirements, behaviour, architecture, policies or workflow rules
 - THEN it begins with planning, which works out with the owner what is wanted
+
+##### Scenario: Operational work
+- WHEN the owner directs work that uses what the project can already do and changes none of it, such as cutting a release or moving a project with an existing command
+- THEN it is done on the owner's word, with no item and no plan
+
+##### Scenario: Read-only work
+- WHEN the owner directs work that reads, analyses or answers a question and changes nothing
+- THEN it is done on the owner's word, with no item and no plan
 
 ##### Scenario: The owner names the path
 - WHEN the owner says that a piece of work is to take the simple path
 - THEN it does, for the scope the owner named and no further, and the owner's words are recorded with its ratings
 
 ##### Scenario: Simple work would make a requirement untrue
-- WHEN work on the simple path turns out to make untrue a requirement that its plan did not name
+- WHEN work on the simple path turns out to make untrue a requirement that its item did not name
 - THEN the agent stops, says so, and the work goes on only with the owner's yes to the edit of that requirement
 
 ##### Scenario: Urgency or small size
@@ -293,7 +315,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 ##### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
-- THEN the command composes the ask from the items: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
+- THEN the command composes the ask from the items, after one line with the first-look ratings: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
 
 ##### Scenario: A new capability
 - WHEN the intent proposes a new capability
@@ -309,7 +331,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 ##### Scenario: Simple work to approve
 - WHEN the owner is asked to approve simple work
-- THEN the ask gives what is wanted, the exact text of any requirement added, changed or removed, the parts affected, the tasks and the three ratings, and ends with what a yes does
+- THEN the ask gives the item (what is wanted, why this is the least that does it, and the exact text of any requirement added, changed or removed), the parts affected, the tasks and the three ratings, and ends with what a yes does: the work is built, checked, merged and published as the project's policy says, with no further ask
 
 ##### Scenario: No record names in the ask
 - WHEN the ask is printed
@@ -350,6 +372,31 @@ A change stops for the owner to approve what is wanted, to approve the plan and 
 - WHEN the work cannot go on truthfully without something only the owner knows or decides
 - THEN the agent stops and asks that one question
 
+## Capability: planning
+### Changed requirements
+#### Requirement: A wanted item is one outcome (R2)
+Each wanted item is one outcome that can be delivered, shown and accepted on its own, and the items are the fewest that deliver what the owner wants.
+
+##### Scenario: A request with several outcomes
+- WHEN a request holds outcomes that could each be delivered and accepted alone
+- THEN each becomes its own item, and none is a bundle joined only by timing
+
+##### Scenario: Nothing left over
+- WHEN the items for a request are put to the owner
+- THEN together they deliver all of what the owner asked, with no item the request does not need
+
+##### Scenario: One change, one item
+- WHEN an item is taken to plan
+- THEN the change delivers that one item, unless the owner chooses to deliver several together
+
+##### Scenario: What an item holds
+- WHEN an item is written
+- THEN it holds what is needed to deliver the outcome and no more: it says what is wanted, never how it will be built
+
+##### Scenario: An item that changes no requirement
+- WHEN a piece of work changes the project and none of its requirements
+- THEN its item names the capability it serves and holds no requirement text
+
 ## Capability: completion
 ### Changed requirements
 #### Requirement: A change reaches the default branch only on the owner's yes (R1)
@@ -365,11 +412,38 @@ Nothing of a change is merged into the default branch without the owner's yes: t
 
 ##### Scenario: Simple work is finished
 - WHEN work on the simple path is delivered, the check of the delivery has no open finding and the project's check has passed on the code being merged
-- THEN it is merged on the owner's yes to its one ask, any requirement text its plan named is applied to the capability exactly as approved, and the owner is given a report of what was done, what the check found and what it cost
+- THEN it is merged on the owner's yes to its one ask, any requirement text its item holds is applied to the capability exactly as approved, and the owner is given a report of what was done, what the check found and what it cost
 
 ##### Scenario: Simple work with a finding left
 - WHEN the check of simple work leaves a finding the agent cannot settle within what the owner approved
 - THEN nothing is merged, and the owner is asked
+
+#### Requirement: The owner accepts what they can observe (R2)
+The owner accepts a change against the scenarios of the requirements its items add or change, on evidence they can see; for simple work the check of the delivery judges them.
+
+##### Scenario: The owner is asked to accept
+- WHEN a change is put to the owner for acceptance
+- THEN the ask says what was delivered, which scenarios a proof has shown, and what is left for the owner to look at, with how to look
+
+##### Scenario: A scenario shown by a proof
+- WHEN a scenario was shown by a proof the kit ran
+- THEN its line names the proof
+
+##### Scenario: A scenario the owner checks
+- WHEN a scenario is for the owner to confirm
+- THEN its line records what the owner said they saw, or, when the owner accepts without looking, says "not observed" with their words
+
+##### Scenario: Ticked tasks
+- WHEN every task of work beyond the simple path is marked done
+- THEN the change is still put to the owner on its scenarios
+
+##### Scenario: Simple work that changes a requirement
+- WHEN simple work whose item changes a requirement is delivered
+- THEN the check of the delivery judges whether each of its scenarios is shown by evidence, before the merge
+
+##### Scenario: Part of a change is not accepted
+- WHEN the owner does not accept part of a change
+- THEN the change is not merged, and what the owner did not accept is recorded as findings
 
 ## Follow-ups taken up
 - two-tracks-in-one-framework-governed-wor-20261206
@@ -383,8 +457,8 @@ Nothing of a change is merged into the default branch without the owner's yes: t
 - route: plan written
 - date: 2026-12-07
 - session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: First look is an educated guess based on the human intent and the context of the repo and history and follow Ups. The userntitnent is often highly surmisable. Appprve
-- base: 4b16aaeaab8aa6834814d9900a4891bb1583e61c
+- authority: Yes - agree w skipping second fresh review. [then, to the one-engine change put as option A, and adding:] And the policy Shoud live in a doc .. the decisions and rationale for how work is rated and what it means for govnernave . A
+- base: 1dbe2e1c271d5a56edfc85cc6467a37bb74adb3e
 - summary: The process a piece of work gets follows three ratings: risk, openness and reach.
 - status: wanted
 - note:
