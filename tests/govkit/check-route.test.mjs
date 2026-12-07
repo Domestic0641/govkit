@@ -7,7 +7,7 @@ import {start, open, draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
-import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
+import {parsePlan, planShown, planHow, NO_ACTIONS, ACTIONS_ONLY} from '../../govkit/bin/lib/plan.mjs';
 import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
@@ -32,6 +32,7 @@ const startOf = dir => JSON.parse(read(join(dir, '.start.json')));
 const snap = (repo, ...dirs) => ({refs: git(repo, 'for-each-ref'), status: git(repo, 'status', '--porcelain'), wts: git(repo, 'worktree', 'list'), files: dirs.map(d => walk(join(d, '.govkit', 'drafts')))});
 const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); } catch (e) { a = e.message; } try { route(c, {...args, check: true}); } catch (e) { b = e.message; } return [a, b]; };
 
+const CHOICE_BEYOND = "### Your choice\n\n1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.\n2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.\n3. Revise: nothing is recorded; tell me what to change.\n4. Withdraw: the change is dropped and nothing is recorded.\n\nSay yes to approve and begin.";
 // The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
 const ITEM_BLOCK = (cap, id, mark) => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Contributes to**\n\n- ${cap}: it works.\n- Objective: owner experience.\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.`;
 const LOOK = 'First look (a first guess): risk low, openness low, reach low.\n\n';
@@ -74,7 +75,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(pathless(out), 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nnote: a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it\nthe text to show: PATH\n\nPut this to the owner:\n\n' + LOOK + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n');
+  assert.equal(pathless(out), 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nnote: a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it\nthe text to show: PATH\n\nPut this to the owner:\n\n' + LOOK + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + `\n\n### Actions that need your yes\n\n${NO_ACTIONS}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan's tasks are written next, then reviewed, then built.\n- ${ACTIONS_ONLY}\n\nRecommended next step: Filled in.\n\n${CHOICE_BEYOND}\n\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n`);
   assert.ok(!out.includes('.approval.md') && out.split('### If you say yes').length === 2, 'one text, no file labels, one "If you say yes"');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
@@ -292,7 +293,7 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
   writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
-  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### If you say yes\n\n- [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
+  assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### Actions that need your yes\n\n[^\n]*\n\n### If you say yes\n\n- [^\n]*\n- [^\n]*\n\n### Your choice\n[\s\S]*Say yes to approve and begin\.\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
 }));
 
 test('the check before the ask about what is wanted refuses with no first-look ratings, and with them the text to show starts with the one line', () => inRepo(repo => {
@@ -314,7 +315,7 @@ test('the check before the ask about what is wanted refuses with no first-look r
 
 // ---- the ratings in the ask
 const FIRM = 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file';
-const PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n';
 const ratedPlan = ({simple = false} = {}) => {
   let p = PLAN().replace(/^Review: .*\nWhy: .*/m, FIRM).replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
   if (simple) p = p.replace(/## Executive summary\n\n- A sample\.\n\n/, '');

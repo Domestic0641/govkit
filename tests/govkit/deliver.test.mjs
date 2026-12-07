@@ -364,7 +364,7 @@ test('check lock: a second check waits for the holder and says so once; a holder
 // ---- who reviews and what the entry asks, by the plan's ratings (task 9)
 const PROOF = '`test -f search.txt` shows the file';
 const RATED = (risk = 'middle') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: low: one clear way\nReach: low: one file`)
-  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 const SIMPLE = (noChange = false) => RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '')
   .replace(...(noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']));
 // A first plan review of rated work is a fresh reviewer's: this commits one as an earlier route would have, so the review that follows may be made in context.

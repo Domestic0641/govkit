@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -790,7 +790,7 @@ test('planShown and meaningOf: what the owner is put, and the span the approval 
   assert.ok(shown.startsWith('### How it will be built\n\n- Notes can be searched') && !shown.includes('Executive summary') && !shown.includes('Review:'));
   assert.ok(shown.includes('### What changes where\n\n| Part | Where |') && shown.includes("\nHow it is reviewed: by a fresh reviewer, who tests each risk and assumption it states. Why: a sample plan, reviewed in the test's own context"));
   assert.ok(shown.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && shown.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small (checked: read the sample)') && shown.indexOf('### Simpler') < shown.indexOf('### Risks') && shown.indexOf('### Risks') < shown.indexOf('How it is reviewed'));
-  assert.ok(shown.endsWith("### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built."));
+  assert.ok(shown.endsWith(`### If you say yes\n\n- The plan's tasks are written next, then reviewed, then built.\n- ${ACTIONS_ONLY}\n\n${CHOICE_BEYOND}`), shown);
   assert.ok(!planShown(parsePlan(REF_PLAN())).includes('What changes where'));
   const m = meaningOf(PLAN);
   assert.ok(m.startsWith('Items: item-a, item-b\nReview: review') && m.endsWith('- #1 the file format.') && !m.includes('## Tasks'));
@@ -809,7 +809,11 @@ test('renumberSteps puts the steps of each task in order and says which', () => 
 const RATED = "Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file";
 const PARTS = '## Parts affected\n\n- `govkit/bin/lib/`: the find command · used by: the shell\n- `new: tests/x.test.mjs`: a print test · used by: the check\n- Evidence read: none bears on this work\n\n';
 // A plan with ratings is built by a worker: on the simple path a task kept `here` is refused.
-const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + '## What changes where').replaceAll('Where: here', 'Where: a worker');
+const CHOICE = (begin, hold) => `### Your choice\n\n1. Approve and begin (recommended): ${begin}\n2. Approve and hold: your yes is recorded and ${hold} until you say to go ahead.\n3. Revise: nothing is recorded; tell me what to change.\n4. Withdraw: the change is dropped and nothing is recorded.\n\nSay yes to approve and begin.`;
+const CHOICE_SIMPLE = CHOICE("a worker builds it now, it is checked, merged and published as the project's policy says, and you get a report.", 'nothing is built');
+const CHOICE_BEYOND = CHOICE("the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.", 'the tasks are written and reviewed, and then nothing is built');
+const ACTIONS = '## Actions that need a yes\n\n- none, because nothing here needs one.\n\n';
+const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + ACTIONS + '## What changes where').replaceAll('Where: here', 'Where: a worker');
 test('parsePlan: the three rating lines with their reasons and the first-guess mark, and the Path line', () => {
   const q = parsePlan(rated('Risk: High (first guess): it is hard to undo,\n  and reaches others\nOpenness: middle · two ways are credible\nReach: low: one file\nPath: simple: the owner said "just do it"'));
   assert.deepEqual([q.ratings.present, q.ratings.risk.rating, q.ratings.risk.guess, q.ratings.risk.reason], [true, 'high', true, 'it is hard to undo, and reaches others']);
@@ -937,9 +941,9 @@ test('checkPlan for a plan with ratings requires the sections it is given as due
 test('planShown for a plan with ratings shows them, a reason each and "After your yes" where a Review line shows how it is reviewed', () => {
   const shown = planShown(parsePlan(rated(RATED + '\nReach: low: one file'.slice(0, 0))));
   assert.ok(shown.includes('### The ratings\n\n- Risk: low: nothing is published\n- Openness: low: one clear way\n- Reach: low: one file\n\nAfter your yes: it is built by a worker'), shown);
-  assert.ok(!shown.includes('How it is reviewed') && shown.endsWith("### If you say yes\n\n- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made."), shown);
+  assert.ok(!shown.includes('How it is reviewed') && shown.endsWith(`### If you say yes\n\n- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made.\n- ${ACTIONS_ONLY}\n\n${CHOICE_SIMPLE}`), shown);
   const beyond = planShown(parsePlan(rated(RATED.replace('Openness: low', 'Openness: middle'))));
-  assert.ok(beyond.includes('After your yes: the plan\'s tasks are written, a fresh reviewer reviews it and looks for a better way') && beyond.endsWith(`- ${PLAN_YES}`), beyond);
+  assert.ok(beyond.includes('After your yes: the plan\'s tasks are written, a fresh reviewer reviews it and looks for a better way') && beyond.endsWith(`- ${PLAN_YES}\n- ${ACTIONS_ONLY}\n\n${CHOICE_BEYOND}`), beyond);
   assert.ok(planShown(parsePlan(PLAN)).includes('How it is reviewed: ') && !planShown(parsePlan(PLAN)).includes('The ratings'), 'a Review line is shown as today');
 });
 test('simpleShown: the item, why it is the least, the exact requirement text, the parts, the tasks, the ratings and what a yes does, with no file or section names', () => {
@@ -949,7 +953,8 @@ test('simpleShown: the item, why it is the least, the exact requirement text, th
   assert.ok(shown.startsWith(`### Wanted: ${item.title}`) && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && op && shown.includes(op.raw), shown);
   assert.ok(shown.includes('### Parts affected\n\n- govkit/bin/lib/: the find command · used by: the shell\n- new: tests/x.test.mjs: a print test · used by: the check\n\n### Tasks\n\n1. ') && !shown.includes('Evidence read') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: it is built by a worker'), shown);
   assert.ok(!shown.slice(shown.indexOf('### Parts affected'), shown.indexOf('### Tasks')).includes('`') && !/\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Tasks'))), shown.slice(shown.indexOf('### Tasks')));
-  assert.ok(shown.endsWith('no further ask is made.'), shown);
+  assert.ok(shown.endsWith(`no further ask is made.\n- ${ACTIONS_ONLY}\n\n${CHOICE_SIMPLE}`), shown);
+  assert.ok(shown.indexOf('### The ratings') < shown.indexOf('### Actions that need your yes') && shown.indexOf('### Actions that need your yes') < shown.indexOf('### If you say yes'), 'the block comes before the yes');
 });
 
 test('checkPlan: the blocks of the tasks part that are due are read from the template\'s conditions, not from the path', () => {
@@ -989,4 +994,35 @@ test('checkPlan: a task\'s Profile line names a known profile and gives its reas
   assert.equal(parsePlan(PLAN).tasks[0].profile, null);
   assert.match(checkPlan(parsePlan(withLine('Profile: mighty: needs it')), planCtx()).join('\n'), /task 1: the Profile line names "mighty", which is not a profile/);
   assert.match(checkPlan(parsePlan(withLine('Profile: executor')), planCtx()).join('\n'), /task 1: the Profile line gives no reason/);
+});
+const TWO_ACTIONS = '## Actions that need a yes\n\n- Push the branch `change/p1` to the remote, to share it · where: origin · why: the owner reads it there\n- Delete the scratch folder `tmp/` · where: the worktree · why: the build leaves it behind\n\n';
+test('actions: a plan with ratings and no section is refused for the ask and passes otherwise; a plan with a Review line is not refused', () => {
+  const without = parsePlan(rated().replace(ACTIONS, ''));
+  assert.deepEqual(checkPlan(without, planCtx()), [], 'not asked before the ask');
+  assert.deepEqual(checkPlan(without, {...planCtx(), forAsk: true}), ['Meaning: "Actions that need a yes" is missing or empty']);
+  assert.deepEqual(checkPlan(parsePlan(rated()), {...planCtx(), forAsk: true}), [], 'none, with a reason, is a section');
+  assert.deepEqual(checkPlan(parsePlan(PLAN), {...planCtx(), forAsk: true}), [], 'a plan opened before the section is read as none');
+  assert.deepEqual(without.actions, []);
+});
+test('actions: parsePlan reads the section and each task\'s Actions line; a task without the line takes none', () => {
+  const two = parsePlan(rated().replace(ACTIONS, TWO_ACTIONS).replace('Realizes: Notes can be searched\nRead:', 'Realizes: Notes can be searched\nActions: push the branch; delete the scratch folder\nRead:'));
+  assert.equal(two.actions.length, 2);
+  assert.match(two.actions[0], /^Push the branch `change\/p1`/);
+  assert.deepEqual(two.tasks[0].actions, ['push the branch', 'delete the scratch folder']);
+  assert.ok(!two.tasks[0].read.includes('Actions'), 'the Actions line is a label of its own, not part of Read');
+  assert.deepEqual(parsePlan(rated()).actions, []);
+  assert.deepEqual(parsePlan(rated()).tasks.map(t => t.actions), [[], []]);
+  assert.deepEqual(parsePlan(rated().replace('Realizes: Notes can be searched\nRead:', 'Realizes: Notes can be searched\nActions: none\nRead:')).tasks[0].actions, []);
+});
+test('actions: protectedChanges names the section when it changes', () => {
+  assert.deepEqual(protectedChanges(rated(), rated().replace(ACTIONS, TWO_ACTIONS)), ['Actions that need a yes']);
+  assert.deepEqual(protectedChanges(rated(), rated().replace('nothing here needs one', 'nothing here needs one at all')), ['Actions that need a yes']);
+  assert.deepEqual(protectedChanges(rated(), rated()), []);
+});
+test('actions: the asks show the numbered block (or one line saying none) before "If you say yes", then the choice', () => {
+  const two = planShown(parsePlan(rated(RATED.replace('Openness: low', 'Openness: middle')).replace(ACTIONS, TWO_ACTIONS)));
+  assert.ok(two.includes('### Actions that need your yes\n\n1. Push the branch change/p1 to the remote, to share it · where: origin · why: the owner reads it there\n2. Delete the scratch folder tmp/ · where: the worktree · why: the build leaves it behind\n\n### If you say yes'), two);
+  assert.ok(two.indexOf('### Actions that need your yes') < two.indexOf('### If you say yes') && two.indexOf('### If you say yes') < two.indexOf('### Your choice') && two.endsWith('Say yes to approve and begin.'), two);
+  const none = planShown(parsePlan(rated()));
+  assert.ok(none.includes(`### Actions that need your yes\n\n${NO_ACTIONS}\n\n### If you say yes`), none);
 });

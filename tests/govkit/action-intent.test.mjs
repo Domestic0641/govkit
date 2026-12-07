@@ -667,7 +667,7 @@ test('govkit level: an agent may raise it with a reason, only the owner lowers i
 
 // ---- the ratings: govkit level for a plan with ratings
 const RATED_LINES = 'Risk: low (first guess): nothing is published\nOpenness: low (first guess): one clear way\nReach: low (first guess): one file';
-const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n';
 // A plan with ratings is built by a worker: on the simple path a task kept `here` is refused.
 const ratedPlan = () => PLAN().replace(/^Review: .*\nWhy: .*/m, RATED_LINES).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 const line = (p, label) => new RegExp(`^${label}: (.*)$`, 'm').exec(read(p))?.[1];

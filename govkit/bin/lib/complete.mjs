@@ -133,9 +133,14 @@ function simpleEntry(ctx, t, {yes, rows, raised}) {
 // What the owner is told when simple work is merged: what was done, what the check found, the ratings and any raise (the cost and the requirement text are added after the merge).
 function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
   const done = ledger.filter(e => hv(e, 'kind') === 'evidence').map(e => `- task ${hv(e, 'task') || '?'}: ${hv(e, 'summary')}${hv(e, 'worker') ? ` (worker ${hv(e, 'worker')})` : ''}`);
+  const actions = ledger.filter(e => hv(e, 'kind') === 'evidence').flatMap(e => {
+    const m = /^## Actions that needed a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? e.raw ?? '');
+    return (m ? m[1].split('\n') : []).map(l => l.trim()).filter(l => /^- /.test(l) && !/^- (none|not applicable)\b/i.test(l)).map(l => `- task ${hv(e, 'task') || '?'}: ${l.slice(2)}`);
+  });
   const rev = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1), notes = rev ? rev.body.split('\n').filter(l => /^- \[note\]/.test(l)) : [];
   return {
     done: done.length ? done : ['- no evidence entry'],
+    actions: actions.length ? actions : ['- none was taken'],
     found: [`- delivery review: ${rev ? `${hv(rev, 'route')}${hv(rev, 'summary') ? ` · ${hv(rev, 'summary')}` : ''}` : 'none'}`, ...notes.map(n => `  ${n.replace(/^- /, '')}`), `- project check: ${check}`],
     ratings: ratings.length ? ratings.map(l => `- ${l}`) : ['- none'],
     offered: offered.length ? offered.map(f => `- ${f.id} · for ${f.for} · ${f.summary} (offered; put to the owner at the next ask about what is wanted)`) : ['- none'],
@@ -402,7 +407,7 @@ function finish(ctx, t, info) {
   // Simple work: the report in place of an ask (the yes was given at the plan).
   if (info.said) {
     const s = info.said;
-    L.push('', '## Report', '', `Merged on the owner's yes given at the plan (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'What the check found:', ...s.found, '',
+    L.push('', '## Report', '', `Merged on the owner's yes given at the plan (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'Actions that needed a yes, taken:', ...s.actions, '', 'What the check found:', ...s.found, '',
       'The ratings and any raise since the approval:', ...s.ratings, '', 'The requirement text applied:', ...(appliedText(info.delivered?.changes ?? []).length ? appliedText(info.delivered.changes) : ['- none: the item changes no requirement']), '',
       'Cost:', `- ${costed}`, '', 'Follow-ups the work offered:', ...s.offered);
   }

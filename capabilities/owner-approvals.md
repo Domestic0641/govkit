@@ -15,7 +15,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: A meaning to approve
 - WHEN the owner is asked to approve a meaning
-- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, and what follows from them after a yes, and ends with what a yes does
+- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, what follows from them after a yes, and the actions that need the owner's yes, and ends with what a yes does and the choice
 
 #### Scenario: One small item with its plan
 - WHEN one small item is asked together with its plan
@@ -23,7 +23,15 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: Simple work to approve
 - WHEN the owner is asked to approve simple work
-- THEN the ask gives the item (what is wanted, why this is the least that does it, and the exact text of any requirement added, changed or removed), the parts affected, the tasks and the three ratings, and ends with what a yes does: the work is built, checked, merged and published as the project's policy says, with no further ask
+- THEN the ask gives the item (what is wanted, why this is the least that does it, and the exact text of any requirement added, changed or removed), the parts affected, the tasks, the three ratings and the actions that need the owner's yes, and ends with what a yes does: the work is built, checked, merged and published as the project's policy says, with no further ask; then the choice
+
+#### Scenario: The actions that need a yes
+- WHEN a plan is put to the owner
+- THEN the ask has a numbered block of the actions on the list that the work needs, one line each with what, where and why, or one line saying there are none, and what a yes does says that only those are taken
+
+#### Scenario: The choice at the end
+- WHEN a plan is put to the owner
+- THEN the ask ends with one recommended choice, approve and begin, that a yes takes, and lists the others: approve and hold, revise and withdraw, each with what it does
 
 #### Scenario: No record names in the ask
 - WHEN the ask is printed
@@ -37,7 +45,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is not shown the full record text
 - THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-(plan `levels`)
+(plan `risky-effects-and-hold`)
 
 ### Requirement: A new capability needs a reason (R2) (removed)
 Moved to `planning`, "A new capability needs a reason".
@@ -118,7 +126,7 @@ Every ask to the owner lays out the options, recommends one, and says what a one
 (plan `observed-proofs-and-cheap-corrections`)
 
 ### Requirement: The owner is stopped only to approve what is wanted, to approve the plan and to accept the change (R8)
-A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once, and no work stops at any other point unless only the owner can settle it.
+A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once, and no work stops at any other point unless only the owner can settle it or an action on the list that the owner has not approved is needed.
 
 #### Scenario: Simple work
 - WHEN work on the simple path runs from request to merge
@@ -144,7 +152,7 @@ A change stops for the owner to approve what is wanted, to approve the plan and 
 - WHEN the work cannot go on truthfully without something only the owner knows or decides
 - THEN the agent stops and asks that one question
 
-(plan `levels`)
+(plan `risky-effects-and-hold`)
 
 ### Requirement: The owner is spoken to in plain everyday words (R9)
 Whatever the agent writes for the owner can be read quickly by someone who does not know the kit.
@@ -158,3 +166,24 @@ Whatever the agent writes for the owner can be read quickly by someone who does 
 - THEN it says what the thing is in plain words first, with the code in brackets after it
 
 (plan `direct-20261205`)
+
+### Requirement: Approved work can be held (R10)
+The owner may approve a plan and hold it, and nothing is built until the owner says to go ahead.
+
+#### Scenario: Work beyond the simple path is held
+- WHEN the owner chooses approve and hold for work beyond the simple path
+- THEN its tasks are written and the plan is reviewed, and the work waits before anything is built
+
+#### Scenario: Simple work is held
+- WHEN the owner chooses approve and hold for simple work
+- THEN nothing is built
+
+#### Scenario: The owner says to go ahead
+- WHEN the owner says to go ahead with held work
+- THEN their words are recorded and the build starts
+
+#### Scenario: Where things stand
+- WHEN the state of the work is shown
+- THEN held work is shown as held
+
+(plan `risky-effects-and-hold`)

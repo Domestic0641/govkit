@@ -25,6 +25,7 @@ import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
 import {sha1, firstLine, collapse, shortOf, hv, setHeader, targetOf, branchOf, hasBranch, stageOf, checkout, draftDir, readStart, updateStart, pendingCommit, ensureExcluded, shownPath} from './target.mjs';
 import {gate, gateRefusal, kindOfFile, submitLine, prefill, startRecords, recheckText} from './record-cmd.mjs';
+import {holdOf, heldLine} from './level.mjs';
 import {DRAFT_FILE, purposeField, draftText, checkIntentDrafts, commitText, changedSince} from './items.mjs';
 
 export {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED, sha1, hv, setHeader, targetOf, branchOf, stageOf, checkout, draftDir, readStart, updateStart, ensureExcluded};
@@ -226,7 +227,12 @@ export function nextOf(ctx, doc, t) {
     const again = recheckDue(repo, rt);
     if (again) return {action: 'plan-review', last, why: `${via} ${again}: the plan review is next.`};
   }
-  if (ids.includes(last.to)) return {action: last.to, last, why: via};
+  if (ids.includes(last.to)) {
+    // Approved work the owner holds waits at the build: the plan is still written and reviewed, and `held` is the next, in a shape of its own.
+    const held = last.to === 'execute' && hasBranch(repo, t.name) ? holdOf(repo, t) : null;
+    if (held?.state === 'held') return {action: null, held, last, why: heldLine(t, held)};
+    return {action: last.to, last, why: via};
+  }
   return {action: null, last, ended: last.route, why: via};
 }
 export const next = (...a) => inCommand(() => nextRun(...a));
@@ -237,7 +243,7 @@ function nextRun(ctx, {name} = {}) {
     return {output: [...(lines.length ? lines : ['none']), 'next: planning (govkit start planning <a name> --request "<what the owner asks>")'].join('\n') + '\n', action: 'planning'};
   }
   const t = targetOf(name, NOTHING_COMMITTED), n = nextOf(ctx, doc, t);
-  const lines = [n.action ? `next: ${n.action} for ${t.label}` : `nothing: the plan ended with ${n.ended}`, n.why];
+  const lines = [n.action ? `next: ${n.action} for ${t.label}` : n.held ? `held: ${t.label} is held by the owner` : `nothing: the plan ended with ${n.ended}`, n.why];
   return {output: lines.join('\n') + '\n', action: n.action, last: n.last};
 }
 
@@ -351,6 +357,8 @@ function startRun(ctx, opts) {
   const config = configOf(repo, NOTHING_WRITTEN);
   // Admission.
   const n = nextOf(ctx, doc, t), ref = defaultOrHead(repo);
+  if (stage === 'open' && n.held && !['planning', 'plan-review', 'delivery-review'].includes(action))
+    throw refuse('held', 'stop', `${action} is refused: ${n.why}`, NOTHING_WRITTEN);
   if (stage === 'open' && !['planning', 'plan-review', 'delivery-review'].includes(action) && action !== n.action)
     throw refuse('not-next', 'stop', `the next action for ${t.label} is ${n.action ?? 'nothing (it ended)'}, not ${action}.${n.action ? ' ' + runLine(n.action, t) + '.' : ''}`, NOTHING_WRITTEN);
   if (stage === 'intent' && listAt(repo, ref, `plans/${t.name}`).length)

@@ -69,3 +69,32 @@ Every piece of work the owner directs that changes the project is rated and take
 - THEN it writes nothing
 
 (plan `levels`)
+
+### Requirement: Some actions always need the owner's yes (R5)
+An action on the kit's list, or on the list the project adds to it, is taken only when the owner's words name it, whatever the work's ratings; the kit's list is: deleting or overwriting anything outside the change's own branch, changing live or production data included; writing into another project; pushing or publishing; installing software; any action on a Windows host; changing production systems or tools that other people use.
+
+#### Scenario: The work needs a listed action
+- WHEN the work of a plan needs an action on the list
+- THEN the plan names it on its own line, with what is done, where and why, before the owner is asked to approve it
+
+#### Scenario: An action not approved turns up
+- WHEN , during the work, an action on the list is needed that the owner's approval does not name
+- THEN the work stops before the action, the owner is asked about that one action alone, and a yes covers only it
+
+#### Scenario: A project adds to the list
+- WHEN a project names more actions in its settings
+- THEN they need the owner's yes in the same way, and the kit's own list stays whole
+
+#### Scenario: The project's publishing setting
+- WHEN the kit merges and pushes a change as the project's publishing setting says
+- THEN that is not an action on the list, and a push outside the setting is
+
+#### Scenario: What was done is checked
+- WHEN the work is delivered
+- THEN its record lists each action on the list that was taken, and the delivery review compares them with the actions the owner approved
+
+#### Scenario: Simple work
+- WHEN simple work needs an action on the list
+- THEN it is named in the one ask, and the report at the end lists each one taken
+
+(plan `risky-effects-and-hold`)

@@ -10,12 +10,12 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {LEVELS, RATINGS, FACTORS, parsePlan, withoutLevel, firstLookLine, researchLine, follows} from './plan.mjs';
-import {planFile} from './paths.mjs';
+import {planFile, CHANGE_PREFIX} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart} from './target.mjs';
+import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch} from './target.mjs';
 
 const oneLine = (s, flag) => { const v = collapse(s); if (v === '' || /[\r\n]/.test(String(s)) || /[<>]/.test(v)) throw refuse('bad-words', 'retry-safe', `${flag} is one line of plain words, with no "<" or ">".`, NOTHING_WRITTEN); return v; };
 
@@ -162,4 +162,30 @@ export function level(ctx, {name, level: want, words, owner, why}) {
   git(repo, ['add', '--', rel]);
   git(repo, ['commit', '-q', '-F', '-', '--', rel], {input: message});
   return {output: `Level of ${t.label}: ${now} → ${want}. Committed on its own; the Meaning's approval is not touched.\n`};
+}
+
+// ---- `govkit hold <plan> [go] --owner "<their words>"`: the owner holds approved work, or lets it go ahead. Each is a commit on the open change's branch that holds
+// only the trailer `Govkit-Hold: held: <words>` or `Govkit-Hold: go: <words>`; it changes no file and is no route. `nextOf` reads the newest one (action.mjs).
+// The hold of a change: {state: 'held' | 'go', words} from the newest commit on its branch with a hold trailer; null when it has none.
+export function holdOf(repo, t) {
+  if (!hasBranch(repo, t.name)) return null;
+  const out = git(repo, ['log', '-1', '--format=%B', '--grep=^Govkit-Hold: ', `refs/heads/${CHANGE_PREFIX}${t.name}`], {soft: true}) ?? '';
+  const m = /^Govkit-Hold: (held|go)(?:: (.*))?$/m.exec(out);
+  return m ? {state: m[1], words: (m[2] ?? '').trim()} : null;
+}
+// What the next command says of held work, in its own shape.
+export const heldLine = (t, held) => `${t.label} is held by the owner (\"${held.words}\"): nothing is built until they say to go ahead; then run: govkit hold ${t.name} go --owner "<their words>".`;
+export function hold(ctx, {name, go = false, owner}) {
+  const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t);
+  if (stage !== 'open') throw refuse('not-open', 'stop', `a hold is put on an open change, and there is no branch ${CHANGE_PREFIX}${t.name}; the owner's yes opens it (govkit open).`, NOTHING_WRITTEN);
+  checkout(repo, t, NOTHING_WRITTEN, 'open');
+  if (owner === undefined) throw refuse('owner-needed', 'stop', `only the owner holds work or lets it go ahead; ask them, and give their words with --owner "<their words>".`, NOTHING_WRITTEN);
+  const words = oneLine(owner, '--owner'), now = holdOf(repo, t);
+  if (go && now?.state !== 'held') return {output: `${t.label} is not held; nothing was written.\n`};
+  if (!go && now?.state === 'held') return {output: `${t.label} is already held by the owner (\"${now.words}\"); nothing was written.\n`};
+  const state = go ? 'go' : 'held', message = `hold: ${state} (${t.label})\n\nGovkit-Hold: ${state}: ${words}\nGovkit-Session: ${sessionOf(ctx.env)}\n`;
+  const head = git(repo, ['rev-parse', 'HEAD']).trim(), tree = git(repo, ['rev-parse', 'HEAD^{tree}']).trim();
+  const commit = git(repo, ['commit-tree', tree, '-p', head, '-F', '-'], {input: message}).trim();
+  git(repo, ['update-ref', '-m', `hold: ${state}`, 'HEAD', commit, head]);
+  return {output: go ? `${t.label} is released on the owner's words; the build can start: govkit next ${t.name}.\n` : `${t.label} is held on the owner's words; the plan is still written and reviewed, and nothing is built until they say to go ahead: govkit hold ${t.name} go --owner "<their words>".\n`};
 }

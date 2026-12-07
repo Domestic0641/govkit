@@ -8,6 +8,7 @@ export const PLACEHOLDER = /<[^<>\n]+>/;
 
 // The parts of the Meaning a plan must hold (What changes where is optional); a task may also realize the first of them.
 const MEANING_LABELS = ['Review', 'Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
+export const ACTIONS_LABEL = 'Actions that need a yes';
 const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
 // The levels of the plan review of a plan with a Review line (govkit/rules/ratings.md, "A plan from before the ratings"), lightest first; each adds to the one below.
 export const LEVELS = ['check', 'review', 'challenge'];
@@ -511,7 +512,7 @@ function parseStep(line) {
   const f = FILE_PART.exec(rest);
   return {n: Number(m[1]), m: Number(m[2]), file: f && PATH.test(f[3]) ? f[3].replace(/^\.\//, '') : null, isNew: !!(f && (f[1] || f[2])), noFile: false, text: f ? f[4].trim() : rest};
 }
-const TASK_LABEL = /^(Realizes|Read|Proof|Where|Profile):[ \t]*(.*)$/;
+const TASK_LABEL = /^(Realizes|Read|Actions|Proof|Where|Profile):[ \t]*(.*)$/;
 // A task block: its labelled lines (a line with no label goes on the one before it, up to a blank line or a bullet) and its steps.
 // A task's `Profile: <name>: <reason>` line as {name, reason}, or null when the task has none. The names are checked by the plan check against PROFILES (profiles.mjs).
 function parseProfileLine(text) {
@@ -530,10 +531,14 @@ function parseTask(b) {
     else if (!l.trim() || /^[-*] /.test(l)) cur = null;
     else if (cur) cur.push(l.trim());
   }
-  const lines = steps.map(s => s.join(' '));
-  return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'), read: (labels.read ?? []).join('\n'), proof: (labels.proof ?? []).join('\n'),
+  const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n');
+  return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'), read: (labels.read ?? []).join('\n'), actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'),
     where: (labels.where ?? []).join('\n'), profile: parseProfileLine((labels.profile ?? []).join(' ')), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
+// The actions a task takes: the text of its "Actions:" line split at semicolons; "none", or no line at all, is no action.
+const actionsOfTask = text => startsNone(text) ? [] : String(text ?? '').split(/;|\n/).map(collapse).filter(Boolean);
+// The actions of the Meaning's section "Actions that need a yes": one for each bullet; "none" (with its reason), or no section, is no action.
+const actionsOfMeaning = text => parseNoneSection(text).none ? [] : topBullets(text);
 const NO_SHOWN = {head: [], rows: [], bad: []};
 // "Parts affected": a bullet for each part, with its path(s) in backticks (a folder ends in `/`; `new:` marks a part the work creates); the last bullet names the evidence read and is no part.
 // {parts: [{path, folder, isNew}], bullets}
@@ -648,6 +653,7 @@ export function parsePlan(text) {
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
       affected: parseParts(M('Parts affected')),
+      actions: actionsOfMeaning(M(ACTIONS_LABEL)),
       review,
       ratings,
       research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
@@ -656,7 +662,7 @@ export function parsePlan(text) {
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, affected: {parts: [], bullets: []}, review: parseReview(''), ratings: parseRatings(''), research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, affected: {parts: [], bullets: []}, actions: [], review: parseReview(''), ratings: parseRatings(''), research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -690,7 +696,8 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
 
   const meaning = p.meaning ?? {}, M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
   const present = new Set();
-  for (const label of rated ? (due ? due : [...MEANING_LABELS.filter(l => l !== 'Review'), 'Parts affected']) : MEANING_LABELS) {
+  // The section of the actions that need a yes is required only for the ask (a plan opened before it was added is read as "none" and not refused).
+  for (const label of (rated ? (due ? due : [...MEANING_LABELS.filter(l => l !== 'Review'), 'Parts affected']) : MEANING_LABELS).filter(l => l !== ACTIONS_LABEL).concat(rated && forAsk ? [ACTIONS_LABEL] : [])) {
     if (!M(label).trim()) out.push(`Meaning: "${label}" is missing or empty`); else present.add(label);
   }
   for (const [label, v] of Object.entries(meaning)) hasPlaceholder(`Meaning: "${label}"`, v, out, placeholders);
@@ -789,7 +796,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     });
     // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
     if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
-    hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.proof, t.where].join(' '), out, placeholders);
+    hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.actionsText, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
 }
@@ -815,7 +822,21 @@ export function planHow(plan) {
     ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan) : [`How it is reviewed: ${how}`])].join('\n');
 }
 const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : [])].join('\n');
-export function planShown(plan) { return [planHow(plan), '', yesBlock([yesOf(plan)])].join('\n'); }
+// The actions of the plan that need the owner's yes, numbered, one line each (or one line saying none are needed), and the end of every plan ask: what the yes covers, then the choice.
+export const NO_ACTIONS = 'None are needed beyond this change\'s own branch and the project\'s publishing setting.';
+export const ACTIONS_ONLY = 'Only the actions listed above are taken; any other stops the work and is asked about alone.';
+const actionsBlock = plan => { const list = (plan?.actions ?? []).map(a => collapse(a.replace(/`/g, ''))).filter(Boolean); return ['### Actions that need your yes', '', ...(list.length ? list.map((a, i) => `${i + 1}. ${a}`) : [NO_ACTIONS])].join('\n'); };
+// "Your choice": approve and begin (recommended, with what it does on the plan's path), approve and hold, revise, withdraw.
+const choiceBlock = plan => {
+  const simple = plan?.ratings?.present && follows(plan).path === 'simple';
+  return ['### Your choice', '',
+    `1. Approve and begin (recommended): ${simple ? 'a worker builds it now, it is checked, merged and published as the project\'s policy says, and you get a report.' : 'the plan\'s tasks are written next, then reviewed, then built, and you are asked to accept it.'}`,
+    `2. Approve and hold: your yes is recorded and ${simple ? 'nothing is built' : 'the tasks are written and reviewed, and then nothing is built'} until you say to go ahead.`,
+    '3. Revise: nothing is recorded; tell me what to change.',
+    '4. Withdraw: the change is dropped and nothing is recorded.', '', 'Say yes to approve and begin.'].join('\n');
+};
+const asksEnd = (plan, lines, next) => [actionsBlock(plan), yesBlock([...lines, ACTIONS_ONLY], next), choiceBlock(plan)];
+export function planShown(plan) { return [planHow(plan), '', ...asksEnd(plan, [yesOf(plan)]).flatMap((b, i) => i ? ['', b] : [b])].join('\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
@@ -848,7 +869,7 @@ export const intentShown = spec => { const p = intentParts(spec); return [...loo
 // One small item asked together with its plan: the item blocks, how it will be built, then one "If you say yes" holding both parts' lines.
 export function askShown(spec, plan) {
   const p = intentParts(spec);
-  return [...lookBlock(spec), ...p.blocks, planHow(plan), yesBlock([...p.yes, yesOf(plan)], p.next)].join('\n\n');
+  return [...lookBlock(spec), ...p.blocks, planHow(plan), ...asksEnd(plan, [...p.yes, yesOf(plan)], p.next)].join('\n\n');
 }
 // The one ask for simple work, composed from the items (`spec`, as intentParts takes it, each item also with `least` and `capabilityOps`: [{name, ops}]) and the plan:
 // what is wanted, why it is the least, the exact text of any requirement added, changed or removed, the parts affected, the tasks, the ratings, and what a yes does.
@@ -864,7 +885,7 @@ export function simpleShown(spec, plan) {
   const parts = bullets.slice(0, -1).map(whole).filter(Boolean), tasks = (plan.tasks ?? []).filter(t => t.n !== null);
   const taskLines = tasks.map(t => `${t.n}. ${text(t.title)}${t.steps.length ? `\n${t.steps.map(s => `   - ${text(s.text)}`).join('\n')}` : ''}`);
   const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded: ${items.map(it => `${text(it.title)} (${it.id})`).join('; ')}.`, SIMPLE_YES];
-  return [...blocks, ['### Parts affected', '', ...(parts.length ? parts.map(x => `- ${x}`) : ['- none listed'])].join('\n'), ['### Tasks', '', ...taskLines].join('\n'), ratingsShown(plan).join('\n'), yesBlock(yes, '')].join('\n\n');
+  return [...blocks, ['### Parts affected', '', ...(parts.length ? parts.map(x => `- ${x}`) : ['- none listed'])].join('\n'), ['### Tasks', '', ...taskLines].join('\n'), ratingsShown(plan).join('\n'), ...asksEnd(plan, yes, '')].join('\n\n');
 }
 // Notes about a plan that do not refuse it: a task of more than eight steps, a task kept here (its delivery then needs a fresh reviewer, or the owner's word), and an assumption not checked under the level check.
 export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),
@@ -925,7 +946,7 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
 
 // The parts a wording change (`plan written --unchanged`) may not touch: the Items line and every part of the Meaning but Decisions and Research relied on.
 // The Review and Why lines are not among them: the owner changes the level with `govkit level`, at any stop.
-const PROTECTED = ['Executive summary', 'What changes where', 'Simpler alternatives considered', 'Risks and assumptions', 'How each scenario is shown', 'Not included'];
+const PROTECTED = ['Executive summary', 'What changes where', ACTIONS_LABEL, 'Simpler alternatives considered', 'Risks and assumptions', 'How each scenario is shown', 'Not included'];
 export function protectedChanges(then, now) {
   const a = parsePlan(then), b = parsePlan(now), at = (p, label) => collapse(p.meaning[Object.keys(p.meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '');
   return [...([...a.items].sort().join() === [...b.items].sort().join() ? [] : ['Items']), ...PROTECTED.filter(l => at(a, l) !== at(b, l))];

@@ -43,6 +43,11 @@ planner
    list <name>`) and settle each open one, as the findings rule says, with
    `govkit finding settle`; do not edit the ledger by hand. A finding that touches a purpose, a wanted item or
    the meaning sends the work back through the stop that approved it.
+   A finding that returns an action on the list that always needs a yes
+   (rule `always`, rule 1) which the plan does not name: ask the owner about
+   that one action alone, settle the line with the action and their words,
+   add the action to the "Actions:" line of the task that takes it, with that
+   line's reference, and take `corrected`.
    - Ref: rules `findings`
 4. judge `understand` · Runs only when the request is unclear: ask only
    what is unclear, and go on when the owner has answered. A clear request
@@ -120,12 +125,16 @@ planner
    its reason: reach from that list, risk from the way chosen (`govkit level
    <plan name> risk|openness|reach <rating> --why "<reason>"`). Each call
    says again which profile the work calls for; act on it as at the first
-   look.
+   look. Write the
+   section "Actions that need a yes": each action on the list that always
+   needs the owner's words (rule `always`, rule 1) that the work needs, with
+   what, where and why, or none.
    - Ref: rules `research`, `ratings`
    - Produces: `plan` › meaning
 14. act `write-simple-tasks` · Write the tasks now, in the plan draft, as the
    template asks: the one ask covers them. Each step names a file inside a
-   listed part. Write no Tests or Documentation block: a test or a document
+   listed part. Put each approved action on the "Actions:" line of the task
+   that takes it. Write no Tests or Documentation block: a test or a document
    the work needs is a step of a task. The work is asked once, at
    `approve-meaning`: after the owner's yes and `govkit open`, take `plan
    written` with their words, and write nothing more.
@@ -141,13 +150,19 @@ planner
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
 16. judge `approve-meaning` · Approve the meaning?
-   - Options: approve / revise / withdraw
+   - Options: approve and begin / approve and hold / revise / withdraw
    - Stop: always
    - Ask: show the text the check printed under "Put this to the owner",
-     unchanged, and ask; show the full text only when the owner asks. On
-     yes, open the change with the owner's words: `govkit open <plan name>
+     unchanged, and ask; show the full text only when the owner asks. It ends
+     with the choice: approve and begin (recommended), approve and hold,
+     revise, withdraw. On yes, open the change with the owner's words: `govkit open <plan name>
      --items <id>[,<id>] --approved "<their words>"`. It makes the branch
-     and worktree and moves the plan draft and the drafts there. On no,
+     and worktree and moves the plan draft and the drafts there. On approve
+     and hold, run `govkit hold <plan name> --owner "<their words>"` as the
+     very next step after the yes is recorded, at whichever stop it was
+     given; the plan is still written and reviewed, and nothing is built
+     until the owner says go ahead (`govkit hold <plan name> go --owner
+     "<their words>"`). On no,
      the drafts are deleted and nothing else exists. Simple work has no
      stop before this one: put each follow-up the inputs list under "Offered
      follow-ups to put to the owner" in this same ask, with a
@@ -155,7 +170,9 @@ planner
      "<their words>"`) or drop it (`... dropped --owner "<their words>"`).
      When there are none, say nothing.
 17. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
-   sections, then the tasks, as the template asks.
+   sections, then the tasks, as the template asks. Put each approved action
+   (the plan's section "Actions that need a yes") on the "Actions:" line of
+   the task that takes it.
    - When: beyond
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
