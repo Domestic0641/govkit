@@ -1447,3 +1447,82 @@ Plan this item now in the same session ("approve and plan now"): dagster-etl's m
 - windows-change-approval-does-not-recogni-20261207: left (distribution, the host's prompt).
 - the-one-ask-for-simple-work-is-long-for-20261207: left; this item adds a block to that ask, which the plan keeps to one line when there are no actions.
 - what-the-agent-says-to-the-owner-at-the-20261207, count-how-often-a-plan-review-sends-an-a-20261207, a-change-to-the-constitution-that-the-re-20261205: left, not touched by this item.
+
+---
+
+entry: 15
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251a3-e522-769a-8c3d-d91576811339
+authority: approve. [to: the item and plan shown above, with the two changed scenarios, the strong planner at Opus medium, this repository's intake at Fable 5.2 low, and the Haiku against Sonnet comparison] (given at govkit open on 2026-12-07; the recorded yes was lost by a restart of planning, and the owner said to reuse these words: "yes to both. this is a series defect.")
+base: fb10024f2
+summary: Two scenarios of the item on profiles are changed: a stronger session offers the cheaper planner at its next ask, and a fresh check of a delivery is at least on the strong planner.
+concerns: profiles-follow-the-ratings (model-selection)
+checked: 2026-12-07T19:24:05.534Z
+recorded: 2026-12-07T19:24:11.694Z
+
+## Approved
+- item profiles-follow-the-ratings
+
+## Shown to the owner
+### Item 1 of 1: Each role runs on a profile the ratings pick
+
+- Capability: model-selection (existing)
+- Depends on: work-is-rated
+
+**Contributes to**
+
+- model-selection: the model a role runs on follows the work's ratings, through profiles the owner sets.
+- Objective: Cost: each piece of work is planned, reviewed and carried out on the cheapest profile that is safe for it. Outcome: the strongest profiles go to the work whose ratings call for them.
+
+**Why**
+
+Each role runs on one model whatever the work: an obvious fix and a rewrite of the rules get the same planner and the same reviewer. Most direct work was planned on the strongest model, though by its ratings only a quarter of it needed that.
+
+**What changes**
+
+- The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort that you set for the host or for a project; the kit ships defaults.
+- Each project sets the profile that takes in new requests, by how complex the project is. This repository sets an architect; the kit's default is the strong planner.
+- Intake gives the first-look ratings, and the work then goes to the planner they call for, picked from openness and reach: the normal planner for the simplest work, the strong architect when both are high, the strong planner in between. An executor never plans. One planner writes what is wanted and the plan; when the ratings call for the intake's own profile, the same session carries on.
+- A plan is reviewed one step above its planner, in a fresh session: the strong planner reviews the normal planner's plan, the normal architect the strong planner's, and the strong architect an architect's.
+- The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
+
+**You will see**
+
+- Asking which models a change uses names each role's profile, its model and what picked it.
+- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner, goes on, and offers you the cheaper planner at its next ask.
+
+**Not included**
+
+- Risk picking the planner: risk decides how the plan and the result are checked, not who writes the plan.
+- A separate writer for what is wanted and for the plan.
+- Profiles for work a person reads or uses, such as documentation and interfaces: stronger models, models that can see, and a person's review of mock-ups or drafts are kept as a follow-up.
+- Any change to how you choose a model for a host, a project, a change or one hand-over.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Each role runs on a profile the ratings pick (profiles-follow-the-ratings).
+
+Recommended next step: Build this item now, by the plan `profiles`. It depends on `work-is-rated`, which is delivered. Session orchestration comes next, as the owner said.
+## How it was worked out
+The item was approved earlier today. While its plan was put to the owner, the owner said of a session stronger than needed: "when a profile stronger than needeed is selected, at the next normal governed stop teh agent should stop and suggest the lower model is selected or dispatched to continue... along with whatever other approval it is asking for." The scenario "A session on a stronger profile" is changed to say so. The owner also asked whether outside research should check the principles, and said "openness is high because the criteria themeslves are extremly undefined"; a research worker then read the evidence (entry 22). It contradicts one cell: a fresh check of a delivery at low effort. The scenario "The check of the delivery" is changed so that a fresh session for it is never weaker than the strong planner. The owner ruled out a project setting for the lowest planner: "no we dont need to name a lowest model for planning just the intake model. the palnning model is asigned bsaed on therating."
+
+## Research relied on
+Entry 22: a reviewer on Opus at low effort accepted two in three wrong patches, and nearly all of the gain came from low to medium, so a fresh check of a delivery is not left on the normal planner. Entry 18: the same step on our own replay of a plan review.
+
+## Capabilities and overlaps
+Both scenarios stay in the requirement "The ratings pick each role's profile" of the existing capability model-selection: each says which model a role runs on. No new capability. Overlap: the new follow-up on session orchestration will build on the hand-on of planning; kept apart, since this item only says that the offer is made and that the work can be handed on.
+
+## Why these items
+One item, unchanged in what it is for: each role runs on the profile the ratings pick. The two changed scenarios are part of that one outcome.
+
+## What comes next
+Build this item now, by the plan `profiles`. It depends on `work-is-rated`, which is delivered. Session orchestration comes next, as the owner said.
+
+## Follow-ups read
+- the-live-check-has-no-fixed-default-mode-20261206: left. The live check stays a role with its own model, outside the profiles.
+- a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns which host file is read, not what picks a model.
+- a-model-named-for-one-hand-over-is-recor-20261206: left. How a hand-over's own model is recorded is not changed.

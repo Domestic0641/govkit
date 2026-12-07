@@ -1226,3 +1226,221 @@ How did the old kit name risky effects and hold an approved plan, what does govk
 
 ## Answer
 The old kit's approved design held an effect envelope naming every effect beyond local edits and tests, sensitive ones one by one; an effect outside it blocked execution; "plan only" at approval made the plan review end in hold until the owner started it. govkit's ask, cards and execute hold no field, step or option for either (sure: read whole). Outside, agent tools keep a fixed list of actions that always ask, layered so a project adds rules; Terraform applies exactly the saved plan that was approved, anything new needs a new plan; pipelines and agent SDKs pause at a gate apart from planning and resume on a person's word.
+
+---
+
+entry: 22
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251a3-e522-769a-8c3d-d91576811339
+authority: none needed
+base: fb10024f2
+summary: Are the principles behind the six profiles and the pick sound: is low effort safe for planning and for review, when does high effort pay, when is Haiku enough against Sonnet for execution, and by which criteria is work matched to a model and an effort?
+concerns: profiles-follow-the-ratings
+status: open
+
+## Question
+The decision it serves: the kit's default model and effort for each of the six profiles (cheap executor Haiku medium, executor Sonnet medium, normal planner Opus low, strong planner Opus medium, normal architect Fable 5.2 low, strong architect Fable 5.2 medium), and the rule that picks a profile for each role (planner by openness and reach, plan reviewer one profile above the planner in a fresh session, delivery check on the planner's profile, tasks on the executor, or the cheap executor when mechanical, or the normal planner when they need judgment). The owner fixed the shape of the rule; a default or a cell of the pick changes only if the evidence says it is unsafe or wasteful. Answer each part, saying how strong the evidence is and what it was measured on:
+1. Effort. Is low effort safe for writing a plan, for reviewing one, and for rating work at intake? Where does low effort measurably fail? When does high effort (or higher) pay for its cost, and is it right that no profile uses it? Is a stronger model at low effort better than a weaker one at medium or high, for planning and for review?
+2. Haiku against Sonnet for execution. For which kinds of task is the smallest current model enough, and where does it fail (long tasks, many files, following a written task exactly, tool use)? Is "mechanical, with a proof that checks it" a sound line?
+3. Criteria. By which characteristics of the work do published routing schemes and vendors' guidance choose a model and an effort before the work starts? Do any use how open the problem is and how many parts it touches, as ours do, or something we lack (context length, checkability, cost of a miss)?
+4. Review. Does a reviewer need to be stronger than the author, or is a fresh session of the same strength enough, for plans and for code?
+5. Proof. What would show from a project's own records (each session's model, cost, findings and corrections are kept) that its rules are right or wrong, and how much data that takes?
+End with: each default and each cell of the pick the evidence supports, each it contradicts with the change it suggests, and each it leaves undecided.
+
+## Where to look
+The repository first: research entries 18 and 21 (`bin/govkit` prints nothing for them directly; read them on the records branch: `git show records:research.md`, or the path `git ls-tree -r --name-only records` shows), `govkit/docs/ratings-policy.md`, `govkit/config/model-roles.yaml`. Then outside, compared from sources, since openness is rated high: current primary sources first, each with its address and date: Anthropic's documentation on choosing models and on effort ("Optimizing for cost and intelligence", the model overview, the effort and extended thinking pages, the orchestrator and advisor cookbooks), published measurements of effort levels and of small against mid models on agentic coding (benchmark reports with cost per task), surveys of model routing and cascading (for example arXiv 2603.04445), and studies of review by a stronger, a different or a fresh model (for example "Fresh Eyes Beat a Second Family", arXiv 2610.01471). Entry 21 read only extracts of the first and third of these; read them properly. Say plainly where a claim rests on a vendor's own figures, on one study, or on a blog.
+
+## Budget and stop
+About 30 minutes and at most 6 dollars. Stop when each of the five parts has an answer with its strength of evidence, or when two further sources add nothing that would change a default or a cell. Do not run experiments of your own. Change no file in the repository.
+
+## Handed to
+A worker: it is outside reading across several sources, which would crowd the planning session's context.
+
+
+---
+
+entry: 23
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251a3-e522-769a-8c3d-d91576811339
+authority: none needed
+base: fb10024f2
+summary: Low effort is steepest-losing on Opus at the step the kit uses (low to medium: review misses 11 more of 55 wrong patches; open research tasks lose 13 to 34 points) but nearly free on well-specified coding; Haiku is enough only when a command-run proof checks it; no source keys the model on openness and reach, they key on checkability, context size and cost of a miss; the one cell the evidence contradicts is a delivery check on the normal planner at low effort.
+concerns: profiles-follow-the-ratings
+answers: 1
+outcome: answered
+
+## Answer
+
+Strength marks: [V] = Anthropic's own figures, internal, directional (the page says so); [S] = one outside study, small sample; [B] = a blog or independent benchmark site, one run per cell; [R] = our own record (entry 18, one run per cell). Numbers are as the source gives them; nothing was re-run.
+
+### 1. Effort
+
+- **Low for writing a plan.** No source tests plan writing directly. The closest measures:
+  - [V] Opus 5.5 at low solved 87.4% of SWE-bench Pro tasks (well-specified, test-checked) against 92.8% at medium (the default), 95.3% at high, 96.7% at xhigh (single run), at $0.11, $0.21, $0.29, $0.74 per task. Low matched Sonnet 5.5 at its default (87.6%) for about 7% more per solved task.
+  - [V] On open work the loss is much larger: Opus 5.5 at low scored 34 points under medium on an internal defect-search benchmark (10 runs per setting), 13.3 under on DRACO (research), 14.0 under on a physics set, 3.4 under on HLE. Fable 5.2 at low was 4.3 under high on defect search, and 3.3 under on DeepResearch Bench II (not measurably under at medium).
+  - [R] Entry 18: a replay of the planning of one plan on the strongest model at low effort avoided five of six known review findings, like the mid model at medium, and missed the most serious one; it did not plan better, and asked the owner twelve questions against five (n = 1 per cell).
+  - Reading: low is cheap and holds on checkable, well-specified work, and fails on open work. That matches our rule that the normal planner takes only low-openness work (both ratings low, or one middle and the other low). Inference; not measured on plans.
+- **Low for reviewing.** This is where the evidence is clearest, and it is against low.
+  - [S] arXiv 2611.33639 (preregistered for Opus 5.5; Sonnet 5.5 and Haiku 5.5 exploratory; 90 agent-written Django patches, 55 wrong): a reviewer at low accepted wrong patches more often than at high in every model (false success .67 against .45 for Opus, .65 against .49 Sonnet, .78 against .51 Haiku). For Opus almost all the gain came from low to medium (11 more wrong patches caught of 55; medium to high added 1; medium non-inferior to high within 15 points, 20% cheaper). For Sonnet and Haiku most came from medium to high. Opus at low was beaten on both cost and agreement by Haiku at high. Even the best setting accepted at least 45% of wrong patches. One run per review; labels from strengthened tests that may over-demand.
+  - [R] Entry 18: for the plan review replay, the strongest model at low raised five of eight known findings as must-fix ($1.72); the same model at medium raised eight ($2.08); a mid model at medium three ($1.41). One run per cell.
+  - [V] Haiku 5.5 guide: at low, in long agent prompts, it is more likely to skip a search, stop early or skip a check; at low and medium it sometimes reports a code change as done with no check run.
+  - Reading: low is unsafe for a review that is the gate. Medium is the floor the evidence supports for Opus.
+- **Low for rating work at intake.** Not measured by any source. Anthropic puts classification and routing on the smallest model at low to medium effort, but those are labelling tasks with a known label set; our rating is a judgment whose misses (entry 18: silent failures rated low) were what cost us. Evidence: none direct. Left undecided.
+- **When high or more pays.**
+  - [V] Opus 5.5: medium to high +2.5 points for +38% cost per task; high to xhigh +1.4 points (single run) for 2.5 times the cost. Fable 5.2: "most of the gain in capability is already present at high"; xhigh for long-running work (over 30 minutes) where a gain is measured; max "often for only a small gain".
+  - [V] If failures can be detected, run low and re-run only failures at high: about 97% solved at about $0.17 per task, against 95.3% at $0.29 for everything at high (Opus 5.5, SWE-bench Pro). It needs a trustworthy failure signal and costs latency on the failures.
+  - [V] Fable 5.2 medium over low: DeepResearch Bench II 55.0 against 54.5 (not measurable) for 1.45 times the cost; high 57.7 for 3.2 times low's cost.
+  - Reading: it is sound that no profile uses high or above by default. The evidence supports an escalation, not a default: raise effort on a failure the proof or a review has found.
+- **Stronger model at low against weaker at medium or high.**
+  - [V] For well-specified coding: Opus 5.5 at low ≈ Sonnet 5.5 at its default (high), and Opus medium ≈ Fable 5.1 at its default for about a fifth of the cost per solved task. Fable 5.2 at low solved 94.6% of SWE-bench Pro problems for $0.39 per solved task against 93.1% for $0.22 for Opus 5.5 at medium.
+  - [S] For review of code patches, the order is by effort, not by model: Sonnet at high (.49) and Haiku at high (.51) accepted fewer wrong patches than Opus at low (.67). The result is within one model family and three models.
+  - [R] For plan review: strongest at low beat a mid model at medium (five findings against three). For planning: no better. One run each.
+  - Reading: "stronger at low beats weaker at medium" holds on coding that tests check and for plan review on our one replay; it does not hold for code review, where low is the weak setting.
+
+### 2. Haiku against Sonnet for execution
+
+- Enough, with a proof that checks it:
+  - [V] Anthropic: Haiku 5.5 "suits high-volume and latency-sensitive work with checkable outputs"; 93% of 79 Managed Agents tasks passed at medium (single run), about $0.011 per pass; 85% on GPQA against 91% for Sonnet and Opus, at a tenth to a twentieth of the cost per correct answer. Its guide says to start Haiku at medium "for most work, including agentic coding".
+  - [B] EyesInAI (24 tasks, hidden tests, 9 tier-by-effort cells, one run per task): Haiku medium passed 21 of 24 for $0.93; Sonnet medium 19 for $3.15; Opus high 23 for $13.04. Differences of one to three tasks, no pattern with effort (Haiku and Sonnet were not better at higher effort); every failed run of the 30 claimed it was done.
+  - [B] VulcanBench (23 tasks; compiled from vendors' published reports, not re-run): at the same effort Haiku solved fewer tasks than Sonnet from low to high (13, 13, 17 against 15, 17, 20), equal at xhigh (22) and one fewer at max, for 1.9 to 4 times less cost.
+- Where it falls short:
+  - [V] Anthropic says plainly that Sonnet 5.5 and Opus 5.5 "remain better choices for complex agentic coding tasks like those measured by Terminal-Bench 4.0" (Haiku 39.2% at max against Sonnet 70.6%, as reported by a blog from the launch table [B]). Orchestrator test: Haiku subagents on coding cut cost 32% and pass rate about 4 points, "about what a mix of low and medium without subagents would give".
+  - [V] Haiku guide: stops early in long coding-agent prompts at low (low to medium roughly halves it and doubles output tokens); reports done without running a check at low and medium; skips tool calls with thinking off; weaker on strict instruction following unless at high.
+  - [V] Prompts over 100,000 tokens are billed at 5 times the price on Haiku 5.5, so its cost advantage ends on a task that reads many files.
+  - [V] AA-Omniscience knowledge accuracy 36% (vs 44 to 55% for others, as reported in [B]): it knows less, so a task that needs a fact it must recall is a risk.
+- "Mechanical, with a proof that checks it" is a sound line. It is the line Anthropic uses (checkable outputs), and every failure mode above is a missed check or an early stop, which a proof run by the command (not the agent's claim) catches. Two refinements the evidence supports: the proof must be run by the command, because agents of every size reported done on a failing change; and "mechanical" should also mean few files and small context.
+
+### 3. Criteria used by published schemes
+
+- Anthropic's choosing and cost pages: capability needed, speed, cost; compare on cost per completed task, and on the hardest tenth, not the median; try Haiku first for high-volume work whose output can be checked; run low and re-run failures when a verifier exists; add a second model only after an effort sweep and only for two shapes: routine work with a long cost tail, or work larger than one context window; "advisor" only when the executor consults it (consult rate), and recheck at each release.
+- The routing survey (arXiv 2603.04445, TMLR 2026; abstract and taxonomy only, the 166,000-character body was not read in full) groups routers by what they key on: query difficulty, human preference, clustering, uncertainty, learned policy, cascading (retry upward on a failure signal), plus when the decision is made and what information it uses.
+- Entry 18 [R]: outside practice keys handling on how permanent and far-reaching a mistake is, how uncertain the work is, and how many dependent parts it touches, in two or three tiers.
+- Against ours: openness is the uncertainty/difficulty criterion and reach is the dependent-parts criterion, so the planner pick has support from the process-routing literature, but none of the model-routing sources keys on exactly those two. What they use that we do not:
+  1. Checkability (is there a verifier, a proof): the strongest single lever in Anthropic's guidance. We use it only in the executor rule.
+  2. Context length (work larger than one window; Haiku's 100k-token price step).
+  3. Cost of a miss: our ratings carry risk, but the pick ignores it. A high-risk change that is low in openness and reach gets a normal planner, a strong-planner plan review and a delivery check on the normal planner.
+- The Anthropic effort guidance also varies by model: Fable 5.2 starts at high, Opus 5.5 and Haiku 5.5 at medium, Sonnet 5.5 at medium for well-specified agentic coding and high for harder or longer. Our six cells sit at or below each model's starting effort except Haiku and Sonnet at medium; the vendor says to step down only where evals show quality holds, and ours are evidenced by one replay.
+
+### 4. Review: stronger than the author, or a fresh session enough?
+
+- [S] arXiv 2610.01471 (Song, October 2026; its v2 title is "When Does a Second Model Help? Cross-Model Review in LLM Verification", not the title in the packet; 30 artifacts, 150 planted errors, 900 sessions, one generator, three reviewer models from two developers, older models: GPT-5.4, Gemini 2.5 Pro and Flash): a top-tier cross-model reviewer was not significantly different in F1 from a fresh session of the generator's own model (32.1 to 32.3 against 28.6); a lightweight cross-model reviewer scored no better (24.0 to 27.0, at or below same-session self-review at 27.1). The two find partly different errors (41% overlap), and one fresh plus one cross-model review matched more planted errors than two fresh ones (56.7% against 42.7%). The author says model difference and reviewer capability are not separated. The gap between a fresh session and the same session was 1.5 points. So: capability of the reviewer matters (8.3 points between best and worst cross-model reviewer); model identity is not shown to matter; a fresh session adds a small amount alone.
+- [S] arXiv 2610.01023 (Groundability, Not Scale Alone): a weaker reviewer can audit a stronger agent's patch when given decisive execution evidence (official tests); reviewer size was not a consistent predictor. Where such evidence is missing (generated checks), over-rejection was about two thirds.
+- [S] arXiv 2611.33639 above: within one family, review quality followed effort more than model size (Haiku at high ≈ Opus at medium on agreement, unresolved, at 8% of the cost).
+- [R] Entry 18: on one plan, a stronger model at low reviewed better than a mid model at medium.
+- Reading: for plans, a stronger reviewer is supported by one replay and by the capability result; a fresh session of equal strength is plausible and cheap but the one study's top-tier reviewer was a different, stronger family. For code, a fresh equal-strength session at medium or above, with the proof results in front of it, is supported; being stronger than the author is not required, effort is. Evidence for plans is thin.
+- [S] arXiv 2603.03406 (Review Beats Planning) was read as an abstract only: a reasoning model reviewing a code specialist's output beat reasoning-model-plans-then-code on HumanEval+. Not applied.
+
+### 5. Proof from a project's own records
+
+- What would show the rules right or wrong, from what is kept (model, cost, findings, corrections per session):
+  1. Escape rate by reviewer profile: defects found by a later stage (delivery review, the owner, a merged-then-fixed change) that an earlier review on that profile should have caught, counted per plan, split by rating cell.
+  2. First-pass rate by executor profile: tasks whose command-run proof passed on the first run, and delivery findings per task, by profile and by whether the task was marked mechanical.
+  3. Intake errors: how often a rating is changed after the first look, by the profile that did the first look.
+  4. Cost per accepted change by profile and rating cell (Anthropic's measure: cost per completed task, tail included).
+  5. The count of two-round stops (findings or blocked routes) by planner profile.
+- How much data (my arithmetic, standard two-proportion sample size, 80% power, 5% two-sided, unpaired): to see the difference found in the effort study (a miss rate of .45 against .67) about 80 true defects in each arm; to see 85% against 90% first-pass about 690 tasks per arm; to see 80% against 95% about 75 per arm. Our record has 13 pieces of work in entry 18, so only large differences can be seen from routine records. Also, the profile is chosen by the rating, so comparing profiles across ratings compares easy against hard work: only a comparison inside one rating cell, or a paired replay, is clean.
+- A paired replay (same plan or same delivery reviewed on two profiles, as entry 18 did) is the cheap design: entry 18's replays cost $1.41 to $3.40 each, so ten plans on two profiles is about $30 to $70 (my estimate from those figures). Anthropic's own four-step method is the same idea: outcome checks, cost beside score, a sweep across effort, shadow run.
+- Also unproved: whether the kit's `thinking` level reaches the model as Anthropic's `effort`. EyesInAI notes that for Claude Code the reply does not report the effort used; thinking-token counts rising with the setting are only a sign.
+
+### The defaults and the pick, against the evidence
+
+Supported:
+- Executor Sonnet 5.5 at medium [V]: Anthropic's start for well-specified agentic coding; it states to move to high for harder or longer tasks. Medium cost 59% of high at about 7 points lower on SWE-bench Pro (2 runs) and 62.7 against 77.8 on the internal coding benchmark (1 run), so a hard task that fails its proof is the case for a one-step raise, not a changed default.
+- Cheap executor Haiku 5.5 at medium, for mechanical work with a command-run proof [V][B].
+- Normal planner Opus 5.5 at low, only for low-openness, low-reach plans: well-specified work loses about 5 points at low [V]; open work loses 13 to 34. The pick already keeps open work off it. Evidence is indirect (no plan-writing measure).
+- Plan reviewer for a normal planner = strong planner (Opus at medium): the low-to-medium step is where Opus review quality is gained [S][R].
+- Normal architect Fable 5.2 at low for the biggest-but-still-simple intake and planning work [V]: 94.6% of SWE-bench Pro for $0.39 per solved task; 4.3 points under high on defect search at 37% lower cost.
+- Tasks on the executor, with the plan's line for another profile with a reason (cheap executor for mechanical work, normal planner for judgment) [V] (Anthropic: route by checkability; use a stronger model for work that fails a proof).
+- No profile at high or above [V]: gains above medium are small and uneven, and escalating on a failure is cheaper than a default.
+- A fresh session for the review [S]: not contradicted; the evidence for a fresh session over the same session is small.
+
+Contradicted (with the change it suggests):
+- Delivery check on the planner's profile, when the planner is the normal planner (Opus at low): Opus at low accepted .67 of wrong patches against .45 at high and was beaten by Haiku at high [S]. Change: a fresh delivery check is never on a profile at low effort; for a normal planner it takes the strong planner profile (Opus at medium), as `model-roles.yaml` already does today (delivery-reviewer: Opus medium, owner 2026-12-06). For other planners the planner's profile stands (Opus medium, Fable low or medium) as the effort floor is then medium or the model is the stronger one.
+- Plan review of a high-risk change that is low in openness and reach: the pick gives it a normal planner and a strong-planner review, and the check on the same normal planner; nothing in the pick sees risk. Not contradicted by a measure, but the cost-of-miss criterion that every process source uses is absent from it. Suggested: when risk is high, move the reviewer one profile up. Weak evidence; only [R] and the process sources in entry 18.
+
+Undecided:
+- Intake rating at normal architect low: no measure.
+- Strong architect Fable 5.2 at medium against normal architect at low: on DeepResearch Bench II medium was not measurably above low (55.0 against 54.5, 3 runs) while high was 3.3 above for 3.2 times the cost; the step that pays is medium to high, if any. The two architect cells may differ little on research-like work. One benchmark. Test with a paired replay before changing.
+- Reviewer for the strong architect (top of the ladder): no profile is one above. The evidence says a fresh session of equal strength is not clearly worse than a different top-tier one [S], so a fresh strong architect is plausible; the rule needs a stated choice.
+- Planning (as against review) at low or medium: only one replay [R].
+- Effort at Sonnet medium for long tasks: Anthropic says high for longer or harder tasks; the plan's task line can carry a raise, but the default for tasks over many files is untested.
+
+## Repository surfaces
+
+- `govkit/config/model-roles.yaml` · today's roles: planner Opus 5.5 low, first-line Opus medium; plan-reviewer Fable 5.2 medium; delivery-reviewer Opus 5.5 medium (owner, 2026-12-06); worker Sonnet 5.5 medium (first-line Opus low); live-check on another provider. Shows the delivery reviewer already above low; the new rule would lower it for normal-planner work · `exists`
+- `govkit/docs/ratings-policy.md` · the three ratings; fresh plan review where six or more parts or outside effects; fresh delivery review where parts depend on each other or harm cannot be undone (high risk); "Not decided here: which model each role runs on" names `profiles-follow-the-ratings` · `exists`
+- research entries on the records branch (`git show records:research.md`; the local branch and origin/records both end at entry 20): entry 18 (the outside-practice note and the two replays: the evidence for a stronger model at low reviewing better and not planning better) · `exists`. Entry 21 is not on the records branch or in `.govkit` here; I read its draft `.govkit/drafts/plan-profiles/research.note.md` instead (the note whose extracts of the Anthropic guide and the fresh-session study this report replaces) · `exists but not used` as an evidence source beyond what it cites
+- `.govkit/drafts/plan-profiles/plan.md` · the plan under review: six profiles, the pick (planner by openness and reach; reviewer one above; delivery check on the planner's profile; tasks on the executor with an optional profile line) · `exists`
+- `govkit/bin/lib/models.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`: not re-read; entry 21's draft and the plan describe them (one function decides a role's model from five levels, never sees ratings) · `exists`
+- A way to run the pick by risk, or a floor of medium effort for reviewer roles: `missing`.
+- Project records of model, cost, findings and corrections per session as the proof source: `exists` in the plans' ledgers and session logs; no command aggregates them by profile · `missing` as a measure.
+
+## External sources
+
+Read in full or in the part named; dates as shown on the source.
+- Anthropic, "Optimizing for cost and intelligence", https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-12-07; figures from Anthropic's internal benchmarks, SWE-bench Pro subset, DeepResearch Bench II, DRACO, an internal defect-search set; sections Compare models, Tune effort, Re-run failures, Combine models, Measure on your own workload) · shows the effort and model figures above · vendor's own figures.
+- Anthropic, "Effort", https://platform.claude.com/docs/en/build-with-claude/effort (read in part, through Best practices) · per-model start effort and what low and high are for · vendor.
+- Anthropic, "Choosing the right model", https://platform.claude.com/docs/en/about-claude/models/choosing-a-model · matrix and "tuning effort is often a better lever than switching models" · vendor.
+- Anthropic, Claude Haiku 5.5 overview (released 2026-10-07) https://platform.claude.com/docs/en/models/haiku-5-5/overview and "Prompting Claude Haiku 5.5" https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 · failure modes of low effort and long agent prompts; the 100k-token price step · vendor.
+- Anthropic, "Prompting Claude Opus 5.5" (read through its Calibrate effort section) and the Fable 5.2 page (matches only) · vendor.
+- arXiv 2611.33639, "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches" (preregistered for Opus; abstract, results sections, discussion read; 810 reviews, $50.69) · [S].
+- arXiv 2610.01471 v2 (6 October 2026), Song, "When Does a Second Model Help? Cross-Model Review in LLM Verification" (abstract, results, guidelines, limitations read) · [S]. The packet's title "Fresh Eyes Beat a Second Family" did not appear at this address; I could not confirm the two are the same paper. The earlier fresh-session paper it builds on, arXiv 2603.12123, was not read.
+- arXiv 2610.01023, "Groundability, Not Scale Alone" (abstract only) · [S].
+- arXiv 2603.04445 v3 (30 August 2026), routing and cascading survey (abstract; body fetched but not read in full) · survey.
+- arXiv 2603.03406, "Review Beats Planning" (abstract in a search result only).
+- EyesInAI tier-by-effort bake-off (data as of 2026-10-15; 24 tasks, one run per task and setting, effort not verified by the harness) https://eyesinai.com/claude-effort-bakeoff · [B].
+- VulcanBench, Haiku 5.5 against Sonnet 5.5 and others (2026-10-12; numbers from each vendor's own published reports, not re-run) https://vulcanbench.com/benchmarks/swe-v4-haiku55-vs-frontier.html · [B].
+- ai.satyajit.si, "Claude Haiku 5.5: what '75% less to run' is made of" (a blog re-reading the launch table and system card) · [B]; used only for the Terminal-Bench 4.0 and ProgramBench numbers, which I did not check against Anthropic's announcement.
+- Not opened: Anthropic's orchestrator and advisor cookbook notebooks (the cost page's own summary of the advisor and orchestrator measurements was read instead); Anthropic "Building effective agents" and "measuring agent autonomy" (already in entry 18).
+
+## What this changes
+
+- No change to the six profiles' defaults is demanded by the evidence.
+- One cell of the pick should change: the fresh delivery check should not run on a low-effort profile. For work whose planner is the normal planner, it takes the strong planner profile (Opus at medium). This is the only place the evidence calls the owner's shape unsafe, and the existing roles file already does it.
+- The "mechanical, with a proof" line should say the proof is run by the command and the task is small (few files). Haiku's reports of done cannot stand in for the proof.
+- Worth a decision, not a finding: whether risk (cost of a miss) moves the reviewer up a rung, and what reviews the top rung. Both are gaps the evidence points to and none contradicts.
+- The proof of the rules is a within-cell comparison or a paired replay, not routine records, given our volume; the owner should know that routine records will not settle small differences.
+
+## Not checked
+
+- Whether the claude-bridge provider passes the kit's `thinking` level as Anthropic's `effort`, and whether it takes effect inside a running session.
+- Any measure of plan writing or plan review at low against medium beyond entry 18's single replays; all the outside review evidence is on code patches or planted errors in documents.
+- The body of the routing survey, the earlier fresh-session paper (2603.12123), the Anthropic cookbook notebooks, and any non-Anthropic routing scheme's decision criteria beyond the survey's abstract; the two further sources were not expected to change a default or a cell.
+- Fable 5.2 against Opus 5.5 for review of plans; no study found.
+- The figures from blogs were not cross-checked with the vendors' announcements.
+- Cost figures: Anthropic's per-task costs are on its own harness and caching; ours differ.
+
+## Supersedes
+
+none. It adds to entry 18 (which it does not overturn: its two replays are cited as one-run evidence) and replaces entry 21's extract-only reading of the Anthropic guide and the fresh-session study. One correction to carry forward: the fresh-session study is arXiv 2610.01471, v2 titled "When Does a Second Model Help?"; its finding is that a top-tier cross-model reviewer is not significantly different from a fresh same-model session, not that the fresh session beats a second family.
+
+---
+
+entry: 24
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251a3-e522-769a-8c3d-d91576811339
+authority: none needed
+base: fb10024f2
+summary: Every hand-over takes its model from one function that knows roles but not ratings; a session's own model and effort can be read from the launcher; outside practice decides the model before the work from what the work is like, pairs a strong planner with cheaper executors, and finds a fresh session matters more for a review than a different model, with the checker's strength mattering for plans.
+concerns: profiles-follow-the-ratings
+
+## Question
+Where is each role's model decided today, what would have to know the ratings for a profile to be picked, and can the kit tell which model the session at work is on? It serves the decision how the six profiles are held and picked. A short look outside: is it established practice to choose the model before the work from what the work is like, and to review on a stronger model?
+
+## What was read
+`govkit/bin/lib/models.mjs`, `govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/plan.mjs` (`follows`, `parseTask`), `govkit/config/model-roles.yaml`, `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/rules/ratings.md`, research entry 18, the host's model file, this session's environment and its Paseo record. Outside: Anthropic's guide "Optimizing for cost and intelligence" and the preregistered study "Fresh Eyes Beat a Second Family" (both read through an extract), and the search summaries of a 2026 survey of model routing and cascading and of Anthropic's orchestrator cookbook (summaries only).
+
+## Answer
+In the repository (read in the code, sure): `resolveModels` is the one place a role's model is decided, from five levels (kit, host, project, change, hand-over), and `govkit hand` is its only caller that starts a session; it is given the plan's name but never the ratings or the task. A task's labelled lines are a fixed list (Realizes, Read, Proof, Where). The project settings refuse unknown keys. No command starts a planning session. This host's file names a model for all four working roles, so on this host a role choice would win over every pick. A Paseo session's record gives its model and effort (`paseo inspect <agent> --json`: Model, Thinking), and pi sets `PI_PROVIDER`, `PI_MODEL` and `PI_REASONING_LEVEL`; whether either follows a change of model inside a running session was not tried. Outside (a short look, not a comparison): choosing the model once, before the work, from the work's characteristics is the established form called routing, as against retrying on a stronger model after a failure, which needs a trustworthy failure signal; a strong model that plans with cheaper ones that execute is a documented pattern, which Anthropic found ahead only for routine work with a long cost tail and work larger than one context, and it advises tuning effort before adding a second model; for reviews, the study found a fresh session of the same model caught as much as a different model family, and that for checking plans the checker's capability mattered more. Entry 18 found on our own record that a stronger model at low effort reviewed a plan better than a mid model at medium effort but did not plan better. Together these support a reviewer one step above the planner in a fresh session, and do not argue against any rule the owner fixed.

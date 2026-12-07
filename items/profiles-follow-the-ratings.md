@@ -12,11 +12,14 @@ Each role runs on one model whatever the work: an obvious fix and a rewrite of t
 - Each project sets the profile that takes in new requests, by how complex the project is. This repository sets an architect; the kit's default is the strong planner.
 - Intake gives the first-look ratings, and the work then goes to the planner they call for, picked from openness and reach: the normal planner for the simplest work, the strong architect when both are high, the strong planner in between. An executor never plans. One planner writes what is wanted and the plan; when the ratings call for the intake's own profile, the same session carries on.
 - A plan is reviewed one step above its planner, in a fresh session: the strong planner reviews the normal planner's plan, the normal architect the strong planner's, and the strong architect an architect's.
-- The delivery is checked on the planner's profile. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
+- The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
+
+## Why this is the least
+Six profiles and one rule that picks among them is the least that lets cheap work run cheaply without an agent choosing its own model. Fewer profiles would put simple and open work on the same planner again; no rule would leave the choice to each session.
 
 ## You will see
 - Asking which models a change uses names each role's profile, its model and what picked it.
-- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner.
+- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner, goes on, and offers you the cheaper planner at its next ask.
 
 ## Not included
 - Risk picking the planner: risk decides how the plan and the result are checked, not who writes the plan.
@@ -54,7 +57,7 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 ##### Scenario: A session on a stronger profile
 - WHEN the session at work is on a stronger profile than the ratings call for
-- THEN the kit says which profile the work can go to, and the work does not stop
+- THEN the kit says which profile the work can go to, the work does not stop for it, and the next ask put to the owner also offers to change the session's model or to hand the work to a new session on that profile
 
 ##### Scenario: The plan's reviewer
 - WHEN a plan is reviewed
@@ -62,7 +65,7 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 ##### Scenario: The check of the delivery
 - WHEN a delivery is checked
-- THEN the check runs on the planner's profile, whether in the planner's own context or in a fresh session
+- THEN the check runs on the planner's profile, whether in the planner's own context or in a fresh session; a fresh session for it is never on a weaker profile than the strong planner
 
 ##### Scenario: A task
 - WHEN a task is handed to a worker
@@ -84,11 +87,11 @@ none
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-07
-- session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: Yes
-- base: fd81684ecb3fe39288426d5f51c4447bd0254594
+- session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+- authority: approve. [to: the item and plan shown above, with the two changed scenarios, the strong planner at Opus medium, this repository's intake at Fable 5.2 low, and the Haiku against Sonnet comparison] (given at govkit open on 2026-12-07; the recorded yes was lost by a restart of planning, and the owner said to reuse these words: "yes to both. this is a series defect.")
+- base: ee6aa10012293c6abafc803ee148b3d0e7437c3c
 - summary: Each role runs on a profile picked by the work's ratings.
 - status: wanted
 - note:
