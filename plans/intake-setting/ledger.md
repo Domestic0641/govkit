@@ -82,3 +82,41 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: intake-setting
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: c913050d0
+summary: Set the intake profile to normal-architect in govkit.yaml and named it in AGENTS.md under Project settings.
+task: 1
+outcome: done
+worker: tasks-20261207224144 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit.yaml`: added a comment line "The profile that takes in new requests." and the top-level line `intake: normal-architect`.
+- `AGENTS.md`: under "Project settings", the sentence on what `govkit.yaml` holds now also names the intake profile (`intake`: the normal architect). The kit's rules block is unchanged.
+
+## Proof observed
+Command: `node -e "import('./govkit/bin/lib/config.mjs').then(m=>console.log(m.parseConfig(require('fs').readFileSync('govkit.yaml','utf8')).intake))"`
+Result: printed `normal-architect`.
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
