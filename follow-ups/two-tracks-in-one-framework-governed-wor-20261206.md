@@ -29,5 +29,5 @@ Whether the owner may still send requirement-changing work down the direct track
 - for: authority
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: work-is-rated (the owner said: Ok yes)
