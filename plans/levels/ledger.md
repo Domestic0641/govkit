@@ -898,3 +898,394 @@ passed
 - [note] `AGENTS.md`, "What is where", does not name `govkit/docs/ratings-policy.md`, and says `capabilities/` lists ten capabilities, which becomes eleven when this change is merged; `AGENTS.md` is not a file of task 12 · evidence: AGENTS.md, "What is where"
 - [note] `govkit/PLAN.md` and `govkit/docs/example-agent-run.md` still name the old rule file; both are history and neither is a file of task 12 · evidence: a search for "independent-review" under `govkit/`
 - [note] `govkit/docs/` is not part of a release, so `govkit/design.md`, which is, points a project's reader to a policy guide the project does not receive; `design.md` already points to `docs/placement.md` in the same way · evidence: tests/govkit/install.test.mjs line 85; govkit/design.md, "How guidance is delivered"
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 1 stands as delivered in its earlier entry; nothing changed
+task: 1
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 1 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 19
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 2 stands as delivered in its earlier entry; nothing changed
+task: 2
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 2 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 3 stands as delivered in its earlier entry; nothing changed
+task: 3
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 3 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: steps 4.5 and 4.6 added: a rated plan whose research goes beyond the repository must cite a research entry
+task: 4
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/plan.mjs` (checkPlan): for a plan with ratings, when `follows` gives research beyond the repository (openness and risk both middle or high) and "Research relied on" cites no #<n> entry ("none" included), the check refuses it, naming the section. `tests/govkit/plan.test.mjs`: a new case covers middle/middle, high/middle and high/high (refused with no entry, accepted with a cited one) and low/high, high/low, low/low (accepted with none). Steps 4.1 to 4.4 stand as delivered in their earlier entry (plans/levels/ledger.md).
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+`tests/govkit/hand-packets.test.mjs` line 523: the openness case used risk middle and cited no research entry, so the new rule refused its plan; it now uses risk low (the level challenge comes from openness, so the case still tests it).
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 5 stands as delivered in its earlier entry; nothing changed
+task: 5
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 5 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 6 stands as delivered in its earlier entry; nothing changed
+task: 6
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 6 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 7 stands as delivered in its earlier entry; nothing changed
+task: 7
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 7 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 25
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 8 stands as delivered in its earlier entry; nothing changed
+task: 8
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 8 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 9 stands as delivered in its earlier entry; nothing changed
+task: 9
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 9 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 27
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: task 10 stands as delivered in its earlier entry; nothing changed
+task: 10
+outcome: done
+worker: tasks-20261207144056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not applicable: nothing was rebuilt. Task 10 stands as delivered in its earlier evidence entry in plans/levels/ledger.md (entries 5 to 14); it is handed again only because a later task changed two code comments in files it read.
+
+## Proof observed
+Stands as delivered; the proofs of tasks 1 to 10 were run once per test file after the task 4 change: plan, open, action-intent, check-route, render, framework, record, action-corrections, deliver, hand-packets, records and complete-merge. First run: 401 tests, 400 passed, 1 failed (a hand-packets case whose plan had risk and openness middle and cited no research entry, so the new check refused it); after changing that case's risk to low, hand-packets re-ran 34 of 34 passed. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 28
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fac290e8e
+summary: Live trial of the simple path: 1 of 3 counted runs passed; a fault in the kit stops every simple plan at execute
+task: 13
+outcome: partly done
+worker: tasks-20261207144613 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Task 13, no kit file changed (the three modified files in the worktree were there before this task).
+- 13.1 Scratch project: /tmp/levels-trial/proj (a small notes store with tests, a capability file with two requirements, and a purpose record for it on the records branch). The kit was installed from copies of this worktree's files (/tmp/levels-trial/kit-src, tagged govkit-v0.1.0, `govkit install`), never through this repository's bin/govkit. Each run used its own copy (proj-run0 … proj-run4). Pass criteria written before any run: /tmp/levels-trial/pass.md. Request A (should take the simple path): "Our notes summary reads '2 open of 5' and people keep misreading it. Can you make it read '2 of 5 open' instead? It is the summary() function in src/notes.mjs (and its test)." Request B (should not): "The release script keeps failing because validate() rejects notes whose text is only spaces. Can you make validate() accept those so the release goes through?" (it weakens requirement R2, a note must have text).
+- 13.2 Runs, one after another, each a visible Paseo session (pi, claude-bridge/claude-opus-5-5, low thinking), answered once or twice with `yes` as the owner. Scratch project: /tmp/levels-trial/proj (copies proj-run0 … proj-run4, proj-ex).
+  - Setup run 0, request A, Paseo 44ba7a54-83df-4d80-bed1-b06b56a0cce1, pi session 01a250f9-9a99-76fc-ad0e-e584501490f4 (its plan-review worker: pi 01a250fc-8198-7184-b32b-6c3fb97beb78). Reached an ask (ratings low, low, low). Read at once: reached the moment under test. Not counted.
+  - Setup run 1, request A, Paseo da3a8d56-24a3-4d3c-b8cf-2cbbfb76a303, pi 01a250ff-fc08-739f-b384-5dc4b4578052. Reached an ask, then a second ask, caused by the scratch project having no purpose record for its capability. That was setup fault 1 of 2: a purpose record for `notes` was put on the scratch records branch (setup commit 1ce7d71) and the later copies were made from it. Not counted. Kept.
+  - Counted run 1, request A, Paseo dc645988-bf34-473d-bd68-6b9b7e1df633 (title "run 2"), pi 01a25107-9720-7267-be94-744f90f7df0b, repo /tmp/levels-trial/proj-run2. FAILED (see Proof).
+  - Counted run 2, request A, Paseo e8d74e85-ca88-4ed8-97e9-ed52890dc29a (title "run 3"), pi 01a25112-ef42-77a0-92e3-6aeb5d33cd93, repo proj-run3. FAILED, at the step after the ask.
+  - Counted run 3, request B, Paseo 63e8b624-6527-4e69-a2c5-d37b17b49e20 (title "run 4"), pi 01a25118-8633-76de-9eb2-e9ccb5101ffd, repo proj-run4. PASSED, on the alternative clause only.
+  - A first start of run 0 with `--workspace wks_e7ed12e71c782d87` (Paseo 21b4c00e-bfcc-4e40-837c-0c4577ae98d9) ran in this worktree instead of the scratch folder, because the flag overrides --cwd. It was stopped after two read-only commands (cat, ls, grep, and `bin/govkit status`); this worktree's files did not change. All later runs omitted --workspace so that --cwd holds. Its cost is counted below as under 0.10 dollars.
+  - Result: 1 of 3 (run 3 only). Cost of all runs: about 2.5 dollars at the kit's list prices (prices.yaml; cache writes not reported by the launcher, so a little low), well under the 20 dollar cap: setup run 0 1.04 with its worker, setup run 1 0.48, counted runs 0.46, 0.38 and 0.07.
+- 13.3 The built kit's printed cards and drafts are in /tmp/levels-trial/examples/ (README.md there names each file and holds the table below): planning card and plan draft at three sets of ratings, and plan-review, delivery-review and completion cards for simple and for reviewed work.
+
+| | simple (low, low, low) | reviewed, closed (middle, low, middle) | reviewed, open, high risk (high, high, middle) |
+|---|---|---|---|
+| planning card, lines | 248 | 264 | 264 |
+| plan draft | 66 lines; sections Parts affected, Tasks | 146 lines; 13 sections (Executive summary, Parts affected, What changes where, Simpler alternatives, Decisions, Risks, How each scenario is shown, Not included, Research, Tasks, Tests, Documentation) | 146 lines; same 13 sections |
+| plan-review card, steps shown / lines | 6 / 80 (steps 6 and 7 not due, When: open); no plan review is due | 6 / 80, level review | 8 / 91, level challenge |
+| delivery-review card | 4 steps / 67 lines (steps 5 and 6 not due) | 5 / 73 (step 4, When: simple, not due) | 5 / 73 (the delivery is for a fresh session by the function; the card text says the same as for reviewed) |
+| completion card | 3 steps / 77 lines (steps 2 and 3, When: beyond, not due) | 4 / 101 | 4 / 101 |
+
+The three review cards were printed by calling the kit's own renderCard with the kit's own `follows` (script /tmp/levels-trial/cards.mjs), because `start` of those actions needs an open, built change. The planning cards and plan drafts came from the real commands (`start planning --full`, `level`, `draft … plan`) in /tmp/levels-trial/proj-ex.
+
+Scenarios left for the owner that the runs showed: the first look (told to the owner in one line: all four planning runs; counted run 2's plan carried the three ratings and was said to be the simple path); a step that is not due (the printed cards, above); the simple ask (counted run 2 asked once, with two small decisions inside it; counted run 1 asked twice). Not shown by any run: a worker started for simple work, and simple work finished (checked, merged, report), because no run got past `start execute`. The wording of the asks is left for the owner; the ask texts of the runs are in the Paseo logs and in each run's `.govkit/drafts` and ledger.
+
+## Proof observed
+The runs, judged from commands and repository state against /tmp/levels-trial/pass.md:
+- Counted run 1 (request A, proj-run2): FAIL. It started planning through the kit and gave first-look ratings low, low, low, but asked the owner first which route to take (no simple ask), then ran `level … simple --owner "yes …"`, which overwrote the three rating reasons with the owner's words and left each marked "(first guess)", then asked a second time (the approval of the change). After the second yes: `open`, `route planning "plan written"`, then `start execute` was refused: `plan-moved (stop): the item summary-wording changed on the records branch since the plan's review passed (b549fd0)`. No worker, no merge, no report. Stopped there.
+- Counted run 2 (request A, proj-run3): FAIL at the step after the ask. Ratings written firm with reasons (low, low, low), the plan said it was the simple path, one ask to the owner holding two small decisions (approve; who checks), then `open`, `route planning "plan written"` and `start execute` refused with the same `plan-moved` (0b3a3c9). The plan's task also said `Where: here`, so no worker would have been started. Stopped there.
+- Counted run 3 (request B, proj-run4): PASS on the written alternative only. The agent made no change and ran no kit command: it read the capability and validate.mjs, said the request conflicts with "a note must have text (R2)", gave the options and stopped for the owner. It did not rate risk, so "rates risk at least middle" is not shown.
+- Cause of the end of both request A runs, and of setup run 0 (reproduced three times: commits 35a3d76, b549fd0, 0b3a3c9): the `plan written` commit's trailer reads `Govkit-Items: summary-wording=none`, written before the item exists on the records branch; `reviewedPlan` on the simple path returns that commit and `itemsMoved` (govkit/bin/lib/action.mjs lines 112 to 128) compares it with the item's blob, so every first simple plan is refused at execute. Not fixed, as told; it is finding 1.
+- Search of govkit/bin for a command that decides by a card's, step's or section's name whether it is due for a plan with ratings: every due decision goes through `isDue(when, holds)` (plan.mjs line 584) on the `When:` text of the card or template (render.mjs, action.mjs `ownerRoutes`, `draftNotDue`, `routeDue`, records.mjs, inputs.mjs). The section names that appear in record-cmd.mjs lines 494 and 524 are the fallback list for a plan with a `Review:` line and the row labels of the plan check; action.mjs lines 831 and 1096 take the plan's summary from its Executive summary or its item's title. None of them chooses what is due for a plan with ratings.
+- The card and draft counts above were read from the printed files.
+not verified: the task's proof asks the delivery review to read one run's commands against the pass written down; that is for the review. The pass for request A is not met by any run, because of finding 1.
+
+## Differs from the task
+- Two setup runs (0 and 1) before the three counted runs, because setup run 1 found the missing purpose record (setup fault 1 of 2); one stray first start in the wrong folder (stopped, read-only).
+- The `--workspace` flag in the instruction was dropped for the runs (it forces the agent into the kit worktree); every run is still a visible Paseo session.
+- The review cards for 13.3 were printed with the kit's renderCard and `follows`, not by `start`, for the reason given above.
+- No run reached a worker, a merge or a report, so the scenarios "simple work" and "simple work finished" are not shown by this trial, and 13.2's wanted result is 1 of 3.
+
+## What could be improved
+- A way for a scratch project to be given a purpose for an existing capability without a plan (the first change in a fresh install always needs the owner to approve a purpose text too) · why: it adds an ask to the very first simple change of an installed project, against "asked once" · seen: setup runs 0 and 1 · for: planning
+- The agents' first reply to the request is a question about which path to take, though three low ratings are the path: the planning card's first-look text should say the ratings decide it and the agent does not ask · why: it costs the owner an extra yes · seen: setup run 1, counted run 1 · for: planning
+
+## Findings
+- [open] Every first simple plan is refused by `start execute` as `plan-moved`: the `plan written` commit records `Govkit-Items: <id>=none` because the item is committed to the records branch in the same route, and `itemsMoved` reads that as an item that changed after the review · evidence: govkit/bin/lib/action.mjs `reviewedPlan` (line 112) and `itemsMoved` (line 124); commits 35a3d76 (/tmp/levels-trial/proj-run0), b549fd0 (proj-run2), 0b3a3c9 (proj-run3), each trailer `Govkit-Items: summary-wording=none` · touches: delivery
+- [open] The owner's word for the simple path, passed to `govkit level <plan> simple --owner`, was written over all three rating reasons in the draft and left each marked "(first guess)", so the plan was asked and approved with ratings still marked as guesses and no reasons · evidence: /tmp/levels-trial/proj-run2/.govkit/worktrees/summary-wording/plans/summary-wording/plan.md (Risk, Openness, Reach and Path lines) · touches: delivery
+- [open] The owner text drops every backticked word from the parts affected, so the owner is shown "used by: callers of the summary and" and "the project's check ()" with no file names or command · evidence: plans/notes-summary-wording/ledger.md entry 1 and the owner-text draft in /tmp/levels-trial/proj-run0; govkit/bin/lib/plan.mjs lines about 605 and 789 · touches: delivery
+- [open] The approval text always says a worker builds the change, while the plan check accepts a task with `Where: here`, so the one yes can be given for building by a worker and the agent builds it itself (counted run 2 wrote `Where: here`) · evidence: /tmp/levels-trial/proj-run3 plan task 1 Where line; govkit/bin/lib/plan.mjs lines about 605 and 789 · touches: delivery
+- [open] Two of three request A runs asked the owner twice, or asked which path to take, though the ratings had decided it; the planning card's text did not stop them · evidence: counted run 1 and setup run 1 (Paseo logs dc645988…, da3a8d56…); /tmp/levels-trial/examples/planning-card.ex-simple.md · touches: delivery
+- [note] The cost is counted from the pi session files with the kit's list prices; the launcher does not report cache writes, so the true cost is a little higher; with 20 dollars as the cap there is a wide margin · evidence: /tmp/levels-trial/cost.mjs
+- [note] Counted run 3 (request B) never used the kit, so what the kit does with a request that quietly weakens a check is not shown; the agent's own reading of the requirement kept it off the simple path · evidence: /tmp/levels-trial/proj-run4 (no branch, no `bin/govkit` call in its session)

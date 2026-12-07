@@ -520,7 +520,7 @@ test('E a plan with ratings: the first review is handed to a fresh reviewer and 
 }));
 
 for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a plan with openness ${openness} is reviewed at the level ${open ? 'challenge' : 'review'}: the packet and the entry ${open ? 'ask about the research and a better way' : 'do not'}`, () => inRepo(repo => {
-  const wt = planned(repo, undefined, false, ratedHplan('middle', openness));
+  const wt = planned(repo, undefined, false, ratedHplan('low', openness));
   start(ctx(wt), {action: 'plan-review', ...P});
   const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
   assert.equal(p.includes('at the level challenge. Do these steps'), open);

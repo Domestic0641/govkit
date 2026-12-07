@@ -745,6 +745,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   if (present.has('Research relied on')) {
     const r = p.research ?? {none: false, cited: []};
     if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
+    if (rated && !r.cited.length && follows(p).research !== 'repository') out.push('Research relied on: the ratings take research beyond the repository, so it must cite a research entry (#<n>); "none" is not enough');
     for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
   }
   // A plan on the simple path holds no Tests or Documentation section (the template's conditions leave them out): its tasks carry their own proof.

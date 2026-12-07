@@ -828,6 +828,15 @@ for (const [name, [from, to], re] of RATING_CASES) test(`checkPlan names: ${name
   const out = checkPlan(parsePlan(mutate(rated(), from, to)), planCtx());
   assert.ok(out.some(m => re.test(m)), `${name}: ${out.join(' | ')}`);
 });
+test('checkPlan: research beyond the repository (openness and risk both middle or high) needs a cited research entry', () => {
+  const R = (risk, open) => `Risk: ${risk}: r\nOpenness: ${open}: o\nReach: low: one file`;
+  const none = r => mutate(rated(r), '#1 the file format.', 'none, because nothing outside the repository bears on it.');
+  for (const [risk, open] of [['middle', 'middle'], ['high', 'middle'], ['high', 'high']]) {
+    assert.ok(checkPlan(parsePlan(none(R(risk, open))), planCtx()).some(m => /Research relied on: the ratings take research beyond the repository/.test(m)), `${risk}/${open}`);
+    assert.deepEqual(checkPlan(parsePlan(rated(R(risk, open))), planCtx()).filter(m => /Research relied on/.test(m)), [], 'with a cited entry');
+  }
+  for (const [risk, open] of [['low', 'high'], ['high', 'low'], ['low', 'low']]) assert.deepEqual(checkPlan(parsePlan(none(R(risk, open))), planCtx()).filter(m => /Research relied on/.test(m)), [], `${risk}/${open} stays in the repository`);
+});
 test('checkPlan for the ask names a rating still marked as a first guess; otherwise it is accepted', () => {
   const guess = parsePlan(rated(RATED.replace('Risk: low:', 'Risk: low (first guess):')));
   assert.deepEqual(checkPlan(guess, planCtx()), []);
