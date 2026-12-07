@@ -823,3 +823,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 15
+kind: delivery-review
+record: plan-ledger
+plan: risky-effects-and-hold
+action: delivery-review
+route: passed
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: 03ed9f645
+summary: task 7 brings the two template tests, the trace and the Options line up to date; the project check passes; no finding
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+Task 7 (finding 13.1 and the review's two notes): `tests/govkit/record.test.mjs` reads "Actions that need a yes" as due on both paths; `tests/govkit/records.test.mjs` holds the new delivery-review question; `govkit/trace.md` names `actions-match` and the stop for an action not approved; the `approve-meaning` Options line names the four choices.
+
+## Checked against
+Finding 13.1 and the notes of entry 13; the diff 2e3e1151c..03ed9f645 of the four files (18 lines); the mechanical check at 03ed9f645: task 7's proof passed, check-cards reports no problem, the project check passed (230.5 s).
+
+## Findings
+none
