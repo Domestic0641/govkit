@@ -9,8 +9,8 @@ import {newEntry, parseLedger, SEP} from './records.mjs';
 import {readRecord, listRecords} from './store.mjs';
 import {git, inCommand, readAt, worktreesOf, commitOf} from './git-store.mjs';
 import {HAND, NAME, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, itemFile, planFile, planLedger, purposeFile, requirementsFile, draftsDir, worktreeDir} from './paths.mjs';
-import {parsePlan, planLevel, approvedOf, lineDiff} from './plan.mjs';
-import {levelText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
+import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './plan.mjs';
+import {levelText, itemsHoldText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW} from './models.mjs';
 import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
@@ -178,8 +178,12 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
   const meaningAt = c => approvedOf(readAt(repo, c, planFile(t.name)) ?? ''), meaningNow = meaningAt('HEAD'), meaningMoved = known && meaningAt(from) !== meaningNow;
   const sinceMeaning = meaningMoved ? lineDiff(meaningAt(from), meaningNow) : null, replaced = meaningMoved && sinceMeaning.changed * 2 > sinceMeaning.length;
   const again = known && !replaced, rel = planFile(t.name);
-  const told = levelText(doc, plan, unit);
-  if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told});
+  // A plan with ratings: the steps are those its ratings make due (for the delivery review, with the requirement text of its items read), and the plan review is told the three ratings with their reasons beside its level.
+  const holds = plan.ratings?.present ? follows({...plan, requirementText: itemsHoldText(repo, plan)}).holds : undefined;
+  const ratingsTold = unit === 'plan-review' && plan.ratings?.present
+    ? `\n\nThe plan's ratings, each with its reason. Judge whether the three are right, and whether Parts affected lists every part the work touches:\n\n${FACTORS.map(f => `- ${f[0].toUpperCase()}${f.slice(1)}: ${plan.ratings[f].rating || 'missing'}${plan.ratings[f].guess ? ' (first guess)' : ''}: ${plan.ratings[f].reason || 'no reason given'}`).join('\n')}${plan.ratings.path.line ? `\n- Path: ${plan.ratings.path.line}` : ''}` : '';
+  const told = levelText(doc, plan, unit, true, holds);
+  if (told) inputs.push({heading: unit === 'plan-review' ? 'Review level' : 'Steps to do', body: told + ratingsTold});
   const items = plan.items.map(id => ({id, raw: NAME.test(id) ? readRecord(repo, itemFile(id)) : null}));
   for (const it of items) for (const c of touches(readItem(it.raw))) if (!caps.includes(c)) caps.push(c);
   // By name only in a bounded re-review; the text otherwise.

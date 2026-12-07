@@ -46,7 +46,11 @@ Each wanted item is one outcome that can be delivered, shown and accepted on its
 - WHEN an item is written
 - THEN it holds what is needed to deliver the outcome and no more: it says what is wanted, never how it will be built
 
-(plan `direct-20261205`)
+#### Scenario: An item that changes no requirement
+- WHEN a piece of work changes the project and none of its requirements
+- THEN its item names the capability it serves and holds no requirement text
+
+(plan `levels`)
 
 ### Requirement: The owner is told what can be done next (R3)
 When what is wanted has been worked out, the owner is shown the order the items can go in and a recommendation of which to do first.

@@ -5,7 +5,7 @@ import {existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkS
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
-import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
+import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
@@ -18,7 +18,7 @@ import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan} from './action.mjs';
+import {draftPlan, holdsOfDraft} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp, openFor} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
@@ -136,7 +136,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
   if (kind in LEDGER) {
     const [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), e = parseLedger(text).entries[0];
     const short = kind === 'recheck' || isShort(text), secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
-    const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'));
+    const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'), holdsOfDraft(ctx.repo, targetOf(name), fileOf(kind)));
     const empty = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k) && e && (hv(e, k) === '' || /<[^<>]+>/.test(hv(e, k))));
     if (cmd.length) out.push(`filled by the command (leave them): ${cmd.join(', ')}`);
     if (empty.length && instr) out.push('fields to fill:', ...empty.map(k => `- ${k}: ${ins[k] ?? ''}`));
@@ -222,13 +222,13 @@ function recordNewRun(ctx, o) {
   if (existsSync(path) && !untouched) {
     if (o.level !== undefined || o.task !== undefined) throw bad('draft-exists', `the draft ${path} holds answers already; edit it, or delete it to make it again.`);
   } else {
-    const rawLevel = level === 'recheck' ? 'check' : level;
-    let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})});
+    const rawLevel = level === 'recheck' ? 'check' : level, due = holdsOfDraft(repo, t, file, true);   // before the change is open: the conditions known now, kept with the draft
+    let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})}, {holds: due});
     if (level === 'recheck') text = recheckText(ctx, text); else text = prefill(ctx, t, entry, text, {task: o.task});
     if (entry === 'delivery-review') text = fillDelivery(text, mechanical(ctx, t, started, dir));
     if (tracked && existsSync(path) && text !== readFileSync(path, 'utf8') && !tracked) throw bad('draft-exists', `the draft ${path} exists.`);
     writeFileSync(path, text);
-    updateStart(dir, cur => ({...cur, drafts: {...(cur.drafts ?? {}), [file]: {path, sha1: sha1(text)}}, ...(cur.receipts?.[file] ? {receipts: Object.fromEntries(Object.entries(cur.receipts).filter(([f]) => f !== file))} : {})}));
+    updateStart(dir, cur => ({...cur, drafts: {...(cur.drafts ?? {}), [file]: {path, sha1: sha1(text), ...(stage !== 'open' ? {holds: due} : {})}}, ...(cur.receipts?.[file] ? {receipts: Object.fromEntries(Object.entries(cur.receipts).filter(([f]) => f !== file))} : {})}));
   }
   const e = parseLedger(readFileSync(path, 'utf8')).entries[0];
   return {output: describe(ctx, {name, kind, path, instr: firstTime(ctx, kind, level === 'recheck' ? undefined : hv(e, 'level') || undefined)}), path};
@@ -363,9 +363,9 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { return {rows: [{name: '(the draft)', status: `wrong: ${String(e.message).split('\n')[0]}`, unnamed: true}]}; }
   if (ledger.title !== '' || !ledger.entries.length) return {rows: [{name: '(the draft)', status: 'wrong: it must hold entries and nothing else (each starting with an "entry:" line)', unnamed: true}]};
-  const cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
+  const holds = holdsOfDraft(repo, t, fileOf(kind)), cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
   ledger.entries.forEach((e, n) => {
-    const pre = many ? `entry ${n + 1}: ` : '', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level')), secs = sectionsOf(e.body), at = {unnamed: many};
+    const pre = many ? `entry ${n + 1}: ` : '', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level'), holds), secs = sectionsOf(e.body), at = {unnamed: many};
     for (const k of fields) {
       const v = hv(e, k);
       const status = v === '' ? 'missing' : /<[^<>]+>/.test(v) ? STILL : def.enums[k] && !def.enums[k].includes(v) ? `wrong: it must be one of ${def.enums[k].join(' | ')}` : 'ok';
@@ -377,7 +377,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
       rows.push({name: `${pre}${h.slice(3)}`, section: h.slice(3), status, ...at});
     }
     const known = new Set(fields), skip = new Set(['authority', 'entry', ...cmd]);
-    for (const m of validateEntry(kitRoot, e)) {
+    for (const m of validateEntry(kitRoot, e, holds)) {
       const msg = m.replace(/^entry \S+: /, ''), key = /^(?:required key |the template's key )?"([a-z-]+)"(?: is "| still holds)?/.exec(msg)?.[1];
       if (/^section "/.test(msg) || (key && (known.has(key) || skip.has(key)) && /^(required key|the template's key|"[a-z-]+" (is|still holds))/.test(msg))) continue;
       problems.push({name: '(the draft)', what: `${pre}${msg}`, unnamed: true});
@@ -447,7 +447,7 @@ function fillSection(text, heading, words) {
   all.splice(at, 0, words);
   return all.join('\n');
 }
-const itemLabels = ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Follow-ups taken up'];
+const itemLabels = ['Why this is the least', 'Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Follow-ups taken up'];
 // The row a problem of checkItem belongs to, by the name its message starts with.
 function itemGap(msg, first) {
   const L = itemLabels.find(l => msg.startsWith(l) || msg.startsWith(`"## ${l}"`)), c = /^capability "([^"]+)"/.exec(msg) ?? (/^(add|change|remove) /.test(msg) && first ? [0, first] : null);
@@ -472,11 +472,11 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
   if (!it) return {rows: [{name: '(the draft)', status: 'wrong: it must be a title, the sections, then a "## Record" foot of "- key: value" lines', unnamed: true}]};
   const heads = it.parsed.sections ?? [];
   rows.push({name: 'title', status: it.parsed.title ? 'ok' : 'missing', field: true, key: 'title'});
-  for (const h of ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on']) {
-    const v = { 'Why': it.parsed.why, 'Contributes to': it.parsed.contributesText, 'What changes': it.parsed.whatChanges, 'You will see': it.parsed.see, 'Not included': it.parsed.notIncluded, 'Depends on': it.parsed.dependsText }[h];
+  for (const h of ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on']) {
+    const v = { 'Why': it.parsed.why, 'Contributes to': it.parsed.contributesText, 'What changes': it.parsed.whatChanges, 'Why this is the least': it.parsed.least, 'You will see': it.parsed.see, 'Not included': it.parsed.notIncluded, 'Depends on': it.parsed.dependsText }[h];
     rows.push({name: h, section: h, status: heads.includes(h) && String(v ?? '').trim() ? 'ok' : 'missing'});
   }
-  for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length ? 'ok' : c.bad.length ? `wrong: ${c.bad.join('; ')}` : 'missing'});
+  for (const c of it.parsed.capabilities) rows.push({name: `Capability: ${c.name}`, section: `Capability: ${c.name}`, label: 'Capability', status: c.ops.length || c.noChange ? 'ok' : c.bad.length ? `wrong: ${c.bad.join('; ')}` : 'missing'});
   // The capabilities the project has, and those this intent drafts a purpose for.
   const drafted = dir && existsSync(dir) ? readdirSync(dir).map(f => /^purpose\.(.+)\.md$/.exec(f)?.[1]).filter(Boolean) : [];
   const capabilities = [...capabilityNames(repo), ...drafted];
@@ -492,9 +492,9 @@ function analyseItem(ctx, {t, kind, id, text, dir}) {
   return {rows: merge(rows, problems), notes: itemNotes(it.parsed, id)};
 }
 // The row a problem of checkPlan belongs to: the section its message starts with, or a task.
-function planGap(msg, plan) {
-  const m = /^Meaning: "([^"]+)"/.exec(msg)?.[1], label = ['Executive summary', 'What changes where', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on', 'Tests', 'Documentation']
-    .find(l => msg.startsWith(`${l}:`) || m === l), task = /^task (\d+)/.exec(msg);
+function planGap(msg, plan, names) {
+  const m = /^Meaning: "([^"]+)"/.exec(msg)?.[1], label = (names ?? ['Executive summary', 'Parts affected', 'What changes where', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'])
+    .concat(['Tests', 'Documentation']).find(l => msg.startsWith(`${l}:`) || m === l), task = /^task (\d+)/.exec(msg);
   if (m === 'Review' || /^Review:/.test(msg)) return /the Why line/.test(msg) ? {name: 'Why', field: true, key: 'Why'} : {name: 'Review', field: true, key: 'Review'};
   if (label) return {name: label, section: label};
   if (task) { const found = plan.tasks.find(x => x.n === Number(task[1])); return {name: `task ${task[1]}`, label: 'task', ...(found ? {section: `${found.n}. ${found.title}`} : {unnamed: true})}; }
@@ -521,11 +521,13 @@ function draftedItems(dir, stage) {
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
-  const bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan')}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
-  const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, {name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'},
-    ...['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'].map(name => ({name, section: name, status: 'ok'}))];
-  if (tasksStage) rows.push({name: 'Tests', section: 'Tests', status: 'ok'}, {name: 'Documentation', section: 'Documentation', status: 'ok'}, {name: 'Tasks', section: 'Tasks', status: 'ok'});
-  const problems = bad.filter(m => tasksStage || !tasksPartProblem(m)).map(m => ({...planGap(m, plan), what: m}));
+  const due = dueOf(kitRoot, plan), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
+  // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
+  const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
+  const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
+    ...sections.map(name => ({name, section: name, status: 'ok'}))];
+  if (tasksStage) rows.push(...['Tests', 'Documentation'].filter(n => !dueBlocksOf(kitRoot, plan) || dueBlocksOf(kitRoot, plan).includes(n)).map(n => ({name: n, section: n, status: 'ok'})), {name: 'Tasks', section: 'Tasks', status: 'ok'});
+  const problems = bad.filter(m => tasksStage || !tasksPartProblem(m)).map(m => ({...planGap(m, plan, due), what: m}));
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
   return {rows: merge(rows, problems)};
 }

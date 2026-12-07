@@ -3,7 +3,7 @@
 import {writeFileSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
-import {git, ctx, intentDir, fill, checked, PLAN, openChange, route} from './fixtures.mjs';
+import {firstLook, git, ctx, intentDir, fill, checked, PLAN, openChange, route} from './fixtures.mjs';
 
 export const wtOf = (repo, name = 'p1') => join(repo, '.govkit', 'worktrees', name);
 export const draftsIn = (wt, name = 'p1') => join(wt, '.govkit', 'drafts', `plan-${name}`);
@@ -25,6 +25,9 @@ ${Object.keys(blocks).map(c => `- ${c}: it works.`).join('\n')}
 
 ## What changes
 - It works.
+
+## Why this is the least
+A smaller change would leave the wanted outcome undone.
 
 ## You will see
 - It works.
@@ -58,7 +61,7 @@ export function planFor(name, items, shown, {review = 'check', research = 'none 
 
 // Open `name` for `items` (wanted on the records branch), write `plan` and take plan written. Returns the worktree.
 export function openAndPlan(repo, {name = 'p1', items = ['alpha'], plan = PLAN(name, items), owner = 'the meaning, yes'} = {}) {
-  start(ctx(repo), {action: 'planning', name});
+  start(ctx(repo), {action: 'planning', name}); firstLook(ctx(repo), name);
   const wt = openChange(ctx(repo), {name, items: items.join(','), plan}).worktree;
   checked(ctx(wt), {action: 'planning', name, route: 'plan written', owner});
   return wt;

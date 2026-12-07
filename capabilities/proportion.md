@@ -1,0 +1,123 @@
+# proportion
+
+## Requirements
+
+### Requirement: Work is rated for risk, openness and reach (R1)
+Every piece of work is rated low, middle or high on three factors, and the owner sees the ratings with their reasons in every ask.
+
+#### Scenario: Risk
+- WHEN risk is rated
+- THEN three questions are answered: can the work be undone, would a mistake be noticed at once, and how much do the project's objectives stand to gain or lose on the work being done well; the worst answer is the rating
+
+#### Scenario: A check or a guard is weakened
+- WHEN the work weakens or removes a check or a guard
+- THEN its risk is at least middle
+
+#### Scenario: Harm that cannot be undone or falls outside the project
+- WHEN the work cannot be undone, or a mistake in it would affect other people, other projects, live data, money or anything published
+- THEN its risk is high
+
+#### Scenario: Openness
+- WHEN openness is rated
+- THEN it is rated for the problem as the owner brings it: low when the problem allows one obvious answer, middle when it allows a few, high when it allows many or the problem itself is still to be defined; choosing an answer does not lower it
+
+#### Scenario: Reach
+- WHEN reach is rated
+- THEN it counts the parts of the project the work touches that are in use and depend on each other: low for one part, middle for a few or for one part that others depend on, high for many or for a part that everything uses; removing what nothing uses adds no reach
+
+#### Scenario: A requirement change
+- WHEN the work adds, changes or removes a requirement
+- THEN it is rated by the same questions as any other work, asked of what that requirement governs
+
+#### Scenario: Who rates
+- WHEN work is rated
+- THEN the session that plans it rates it, never the worker that will carry it out
+
+(plan `levels`)
+
+### Requirement: A rating follows the facts (R2)
+The ratings are a first guess when planning begins, firm when the owner is asked, and after the owner's yes are raised by the agent and lowered only by the owner.
+
+#### Scenario: The first look
+- WHEN planning begins for a request
+- THEN the work is rated from the owner's intent, as far as it can be surmised, and from what the repository, its history and its follow-ups show; the ratings are marked as a first guess, and the owner is told them in one line
+
+#### Scenario: The ask about what is wanted
+- WHEN the owner is asked about what is wanted before a plan exists
+- THEN the ask shows the first-look ratings in one line, marked as a first guess
+
+#### Scenario: At the ask
+- WHEN the owner is asked to approve a plan
+- THEN the parts the work affects have been listed, reach is rated from that list and risk from the way chosen, and the ask shows the three ratings, a line of reason for each, and what follows from them after a yes; the owner's yes covers the ratings
+
+#### Scenario: A new fact
+- WHEN a fact shows after the owner's yes that a rating is too low
+- THEN the agent raises it and records why, the steps the higher rating calls for are done before the work goes on, and the owner is told at the next ask or report
+
+#### Scenario: A rating that looks too high
+- WHEN the agent finds after the owner's yes that a rating is too high
+- THEN it says so and why, and the rating stays until the owner lowers it
+
+#### Scenario: Cost alone
+- WHEN the only reason for a lower rating is that the work would be cheaper
+- THEN the rating stays as it is
+
+#### Scenario: The owner names the simple path
+- WHEN the owner says that a piece of work is to take the simple path
+- THEN it does, their words are recorded as the reason for the path, and the ratings stay as they were rated
+
+#### Scenario: The owner sets a rating
+- WHEN the owner says to raise or lower a rating
+- THEN it is changed at once, the owner's words are recorded with it, and nothing already approved is approved again
+
+(plan `levels`)
+
+### Requirement: The ratings decide which steps are done (R3)
+Which steps a piece of work goes through, how far its research goes and where the owner is asked follow from its ratings.
+
+#### Scenario: Simple work
+- WHEN risk and openness are rated low and reach is rated low or middle
+- THEN the work takes the simple path: one ask that holds what is wanted and the tasks, no review of the plan, a check of the delivery, and a report at the end
+
+#### Scenario: Other work
+- WHEN any rating is higher than the simple path allows
+- THEN the owner approves what is wanted and its plan, a fresh reviewer reviews the plan before any task is carried out, and the owner accepts the change at the end
+
+#### Scenario: An item on either path
+- WHEN a piece of work is planned, on either path
+- THEN it has a wanted item, and the path follows the ratings alone
+
+#### Scenario: Nothing is built before a yes
+- WHEN work is on either path
+- THEN nothing is built before the owner's yes to what is wanted and to how it will be built
+
+#### Scenario: Research beyond the repository
+- WHEN research is planned
+- THEN the lower of the ratings for openness and risk decides it: at low, none; at middle, a short look for established practice; at high, the alternatives are compared from outside sources, or new evidence is gathered
+
+#### Scenario: A rating rises on the simple path
+- WHEN a rating rises so that the work no longer fits the simple path
+- THEN the work leaves it: the plan is reviewed before anything more is built, and the owner is told
+
+(plan `levels`)
+
+### Requirement: Every path leaves the same trace (R4)
+On either path the records hold the owner's words, the ratings, the parts affected, the tasks, the evidence, the check of the delivery and the cost, and nothing the ratings do not call for.
+
+#### Scenario: The record of simple work
+- WHEN work is done on the simple path
+- THEN its item says what is wanted, with the exact text of any requirement it adds, changes or removes and why this is the least that does it, and its plan lists the parts affected and the tasks; with the evidence, the check and the cost that is its whole record
+
+#### Scenario: A step that is not due
+- WHEN the ratings do not call for a step, such as research beyond the repository, a comparison of alternatives or a review of the plan
+- THEN the agent is not shown that step, and no record carries a section for it
+
+#### Scenario: What a record must hold
+- WHEN an action's record is checked before the action may go on
+- THEN it is checked against the sections the work's ratings call for: every one of those must be answered, and no other is asked for
+
+#### Scenario: A worker on the simple path
+- WHEN a task of simple work is handed to a worker
+- THEN the worker is started through the kit, as on the other path: the owner can see its session, named by its role, and its cost is measured
+
+(plan `levels`)

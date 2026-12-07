@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, pathsIn, PATH} from '../../govkit/bin/lib/plan.mjs';
+import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -53,6 +56,9 @@ and cannot be searched.
 ## What changes
 - Notes are kept between runs.
 - Notes can be searched.
+
+## Why this is the least
+A smaller change would leave the wanted outcome undone.
 
 ## You will see
 - A note added yesterday is still listed today.
@@ -118,6 +124,9 @@ Output is untidy.
 
 ## What changes
 - Output is tidy.
+
+## Why this is the least
+A smaller change would leave the wanted outcome undone.
 
 ## You will see
 - Each note on one line.
@@ -350,7 +359,7 @@ test('parseItem on a sound example: two capability sections', () => {
   assert.equal(it.dependsNone, true);
   assert.deepEqual(it.dependsOn, []);
   assert.equal(it.followUps, 'none');
-  assert.deepEqual(it.sections, ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
+  assert.deepEqual(it.sections, ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on', 'Capability: notes', 'Capability: shell', 'Follow-ups taken up']);
   assert.deepEqual(it.capabilities.map(c => [c.name, c.ops.map(o => [o.op, o.n, o.name]), c.bad]), [
     ['notes', [['add', undefined, 'Notes can be searched'], ['change', 1, 'Notes survive a restart'], ['remove', 3, 'Notes print in order']], []],
     ['shell', [['add', undefined, 'Shell exits cleanly']], []]]);
@@ -370,6 +379,20 @@ test('parseItem: dependencies, bad blocks, odd input', () => {
   assert.ok(/not Added requirements/.test(it.capabilities[0].bad[0]) && /no sentence/.test(it.capabilities[0].bad[1]));
   for (const x of [null, '', 'prose']) assert.doesNotThrow(() => parseItem(x));
   assert.deepEqual(parseItem(null).capabilities, []);
+});
+
+// ---- checkItem: why it is the least, and a capability section that changes no requirement
+test('checkItem names an item without the line on why it is the least', () => {
+  const out = checkItem(parseItem(ITEM_B.replace(/## Why this is the least\n[^\n]*\n\n/, '')), itemCtx({id: 'item-b'}));
+  assert.ok(out.some(l => /Why this is the least.*missing or empty/.test(l)), out.join('\n'));
+});
+test('checkItem accepts a capability section that states that no requirement changes, with its reason; acceptance applies nothing for it', () => {
+  const noneOf = line => ITEM_B.replace(/## Capability: notes[\s\S]*?(?=## Follow-ups taken up)/, `## Capability: notes\n${line}\n\n`), none = noneOf('No requirement changes: the output is tidied by a wording fix.');
+  const it = parseItem(none), c = it.capabilities.find(x => x.name === 'notes');
+  assert.deepEqual([c.noChange, c.ops.length, c.why], [true, 0, 'the output is tidied by a wording fix.']);
+  assert.deepEqual(checkItem(it, itemCtx({id: 'item-b'})).filter(l => /Capability|requirement/i.test(l)), []);
+  const bare = parseItem(noneOf('No requirement changes'));
+  assert.ok(checkItem(bare, itemCtx({id: 'item-b'})).some(l => /has no reason/.test(l)));
 });
 
 // ---- checkItem
@@ -658,7 +681,7 @@ test('the raw item template parses without throwing and reports placeholders', (
   const m = /```\n([\s\S]*?)\n```/.exec(read('items.md'));
   assert.ok(m, 'no fenced entry');
   const it = parseItem(m[1].slice(0, m[1].indexOf('\n## Record')));
-  assert.deepEqual(it.sections.slice(0, 6), ['Why', 'Contributes to', 'What changes', 'You will see', 'Not included', 'Depends on']);
+  assert.deepEqual(it.sections.slice(0, 7), ['Why', 'Contributes to', 'What changes', 'Why this is the least', 'You will see', 'Not included', 'Depends on']);
   assert.equal(it.capabilities.length, 1);
   const out = checkItem(it, {id: '<id>', requirementsOf: () => [], capabilities: ['notes'], placeholders: PH_ITEMS});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
@@ -668,7 +691,7 @@ test('the raw plan template parses without throwing and checkPlan reports its pl
   assert.ok(p.tasks.length >= 1);
   const out = checkPlan(p, {items: {}, researchCount: 0, placeholders: PH_PLAN});
   assert.ok(out.some(x => /still holds the placeholder/.test(x)));
-  for (const label of ['Review', 'Why', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included']) {
+  for (const label of ['Risk', 'Openness', 'Reach', 'Executive summary', 'Decisions', 'How each scenario is shown', 'Not included']) {
     assert.ok(out.some(x => x.includes(`Meaning: "${label}" still holds the placeholder`)), `no placeholder for ${label}`);
   }
 });
@@ -780,6 +803,175 @@ test('renumberSteps puts the steps of each task in order and says which', () => 
   assert.match(r.text, /- 1\.1 a\n- 1\.2 b/);
   assert.deepEqual(r.notes, ['task 1: steps 1.1, 1.3 renumbered 1.1, 1.2']);
   assert.deepEqual(renumberSteps(r.text).notes, []);
+});
+
+// ---- the three ratings, and the one function that says what follows
+const RATED = "Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file";
+const PARTS = '## Parts affected\n\n- `govkit/bin/lib/`: the find command · used by: the shell\n- `new: tests/x.test.mjs`: a print test · used by: the check\n- Evidence read: none bears on this work\n\n';
+// A plan with ratings is built by a worker: on the simple path a task kept `here` is refused.
+const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + '## What changes where').replaceAll('Where: here', 'Where: a worker');
+test('parsePlan: the three rating lines with their reasons and the first-guess mark, and the Path line', () => {
+  const q = parsePlan(rated('Risk: High (first guess): it is hard to undo,\n  and reaches others\nOpenness: middle · two ways are credible\nReach: low: one file\nPath: simple: the owner said "just do it"'));
+  assert.deepEqual([q.ratings.present, q.ratings.risk.rating, q.ratings.risk.guess, q.ratings.risk.reason], [true, 'high', true, 'it is hard to undo, and reaches others']);
+  assert.deepEqual([q.ratings.openness.rating, q.ratings.openness.guess, q.ratings.openness.reason, q.ratings.reach.rating], ['middle', false, 'two ways are credible', 'low']);
+  assert.deepEqual([q.ratings.path.simple, q.ratings.path.words], [true, 'the owner said "just do it"']);
+  assert.equal(parsePlan(PLAN).ratings.present, false, 'a plan with a Review line has no ratings');
+  assert.deepEqual(checkPlan(parsePlan(rated()), planCtx()), []);
+});
+const RATING_CASES = [
+  ['a missing Risk line', [RATED, 'Openness: low: one clear way\nReach: low: one file'], /Risk: the line is missing/],
+  ['a missing Reach line', [RATED, 'Risk: low: nothing is published\nOpenness: low: one clear way'], /Reach: the line is missing/],
+  ['a rating that is no rating', [RATED, RATED.replace('Risk: low', 'Risk: tiny')], /Risk: the rating is "tiny"/],
+  ['a rating with no reason', [RATED, RATED.replace('Openness: low: one clear way', 'Openness: low')], /Openness: the reason is missing/],
+  ['both ratings and a Review line', [RATED, RATED + '\nReview: check'], /both ratings and a "Review:" line/],
+  ['a Path line that is not simple', [RATED, RATED + '\nPath: quick'], /Path: "quick" is not "simple"/],
+  ['a Path line without the owner\'s words', [RATED, RATED + '\nPath: simple'], /Path: the owner's words are missing/],
+  ['a placeholder in a rating', [RATED, RATED.replace('one file', '<why>')], /"Reach" still holds the placeholder/],
+];
+for (const [name, [from, to], re] of RATING_CASES) test(`checkPlan names: ${name}`, () => {
+  const out = checkPlan(parsePlan(mutate(rated(), from, to)), planCtx());
+  assert.ok(out.some(m => re.test(m)), `${name}: ${out.join(' | ')}`);
+});
+test('checkPlan: research beyond the repository (openness and risk both middle or high) needs a cited research entry', () => {
+  const R = (risk, open) => `Risk: ${risk}: r\nOpenness: ${open}: o\nReach: low: one file`;
+  const none = r => mutate(rated(r), '#1 the file format.', 'none, because nothing outside the repository bears on it.');
+  for (const [risk, open] of [['middle', 'middle'], ['high', 'middle'], ['high', 'high']]) {
+    assert.ok(checkPlan(parsePlan(none(R(risk, open))), planCtx()).some(m => /Research relied on: the ratings take research beyond the repository/.test(m)), `${risk}/${open}`);
+    assert.deepEqual(checkPlan(parsePlan(rated(R(risk, open))), planCtx()).filter(m => /Research relied on/.test(m)), [], 'with a cited entry');
+  }
+  for (const [risk, open] of [['low', 'high'], ['high', 'low'], ['low', 'low']]) assert.deepEqual(checkPlan(parsePlan(none(R(risk, open))), planCtx()).filter(m => /Research relied on/.test(m)), [], `${risk}/${open} stays in the repository`);
+});
+test('checkPlan for the ask names a rating still marked as a first guess; otherwise it is accepted', () => {
+  const guess = parsePlan(rated(RATED.replace('Risk: low:', 'Risk: low (first guess):')));
+  assert.deepEqual(checkPlan(guess, planCtx()), []);
+  assert.ok(checkPlan(guess, {...planCtx(), forAsk: true}).some(m => /Risk: still marked as a first guess/.test(m)));
+  assert.deepEqual(checkPlan(parsePlan(rated()), {...planCtx(), forAsk: true}), []);
+  assert.deepEqual(checkPlan(parsePlan(PLAN), {...planCtx(), forAsk: true}), [], 'a plan with a Review line is checked as today');
+  assert.ok(!checkPlan(parsePlan(rated()), planCtx()).some(m => /"Review"/.test(m)), 'a plan with ratings needs no Review line');
+});
+test('checkPlan: a plan on the simple path refuses a task whose Where line is here; a plan beyond it, a raised plan and a Review line do not', () => {
+  const here = text => text.replace('Where: a worker\n\n### 2.', 'Where: here\n\n### 2.'), say = out => out.filter(m => /Where is "here"/.test(m));
+  const simple = parsePlan(here(rated()));
+  assert.deepEqual(say(checkPlan(simple, planCtx())), ['task 1: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"']);
+  assert.deepEqual(say(checkPlan(parsePlan(here(rated(RATED.replace('Reach: low', 'Reach: high')))), planCtx())), [], 'beyond the simple path');
+  assert.deepEqual(say(checkPlan(simple, {...planCtx(), raised: true})), [], 'a plan raised off the simple path since it was written');
+  assert.deepEqual(say(checkPlan(parsePlan(PLAN), planCtx())), [], 'a plan with a Review line');
+});
+test('the approved Meaning leaves out the rating and Path lines, with their indented lines, so a rating change does not move it', () => {
+  const other = rated('Risk: high: owner raised it,\n  over two lines\nOpenness: middle: x\nReach: middle: y\nPath: simple: ok');
+  assert.notEqual(meaningOf(rated()), meaningOf(other));
+  assert.equal(approvedOf(rated()), approvedOf(other));
+  assert.deepEqual(protectedChanges(rated(), other), []);
+  assert.ok(withoutLevel(other).includes('Items: item-a, item-b\n\n## Executive summary'));
+});
+test('the raw plan template holds the three rating lines and no Review or Why line', () => {
+  const t = read('plan.md'), m = t.slice(t.indexOf('Items: <item id>'));
+  assert.ok(/^Risk: <[^\n]*\nOpenness: <[^\n]*\nReach: <[^\n]*\n/m.test(m) && !/^(Review|Why):/m.test(m.slice(0, m.indexOf('## Executive summary'))));
+});
+test('follows: the path, the plan review and its level, research, the delivery check, the After your yes line and the conditions, for all 27 ratings', () => {
+  const R = ['low', 'middle', 'high'], order = {low: 0, middle: 1, high: 2};
+  for (const risk of R) for (const openness of R) for (const reach of R) {
+    const f = follows({risk, openness, reach}), say = `${risk}/${openness}/${reach}`, simple = risk === 'low' && openness === 'low' && reach !== 'high', open = openness !== 'low';
+    assert.deepEqual([f.rated, f.path], [true, simple ? 'simple' : 'beyond'], say);
+    assert.deepEqual(f.planReview, simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, say);
+    assert.equal(f.research, ['repository', 'practice', 'alternatives'][Math.min(order[openness], order[risk])], say);
+    assert.equal(f.freshDelivery, risk === 'high', say);
+    assert.deepEqual(f.holds, {simple, beyond: !simple, open, 'requirement-text': false}, say);
+    assert.ok(f.afterYes.startsWith('After your yes: '), say);
+    assert.equal(/merged and published/.test(f.afterYes), simple, say);
+    assert.equal(/fresh reviewer/.test(f.afterYes), !simple, say);
+    assert.equal(/by a fresh session/.test(f.afterYes), !simple && risk === 'high', say);
+  }
+});
+test('follows: the owner\'s Path line makes any ratings simple; a missing or odd rating reads as high; requirement text is passed through', () => {
+  const f = follows({risk: 'high', openness: 'high', reach: 'high', path: 'simple'});
+  assert.deepEqual([f.path, f.planReview.due, f.holds.simple, f.holds.beyond, f.freshDelivery, f.research], ['simple', false, true, false, true, 'alternatives']);
+  const odd = follows({risk: 'low', openness: 'low', reach: 'tiny'});
+  assert.deepEqual([odd.path, odd.planReview.due], ['beyond', true]);
+  assert.equal(follows({risk: 'low', openness: 'low'}).path, 'beyond');
+  assert.equal(follows({risk: 'low', openness: 'low', reach: 'middle', requirementText: true}).holds['requirement-text'], true);
+  const p = follows(parsePlan(rated(RATED + '\nPath: simple: ok').replace('Risk: low', 'Risk: high')));
+  assert.deepEqual([p.path, p.planReview.due, p.freshDelivery], ['simple', false, true], 'a parsed plan is read the same way');
+});
+test('follows: a plan with a Review line and no ratings gives what its level means today', () => {
+  for (const [line, level] of [['Review: check\nWhy: x', 'check'], ['Review: review\nWhy: x', 'review'], ['Review: challenge\nWhy: x', 'challenge'], ['Independent review: yes', 'review']]) {
+    const f = follows(parsePlan(mutate(PLAN, NEW, line)));
+    assert.deepEqual([f.rated, f.path, f.planReview, f.research, f.freshDelivery, f.holds.simple, f.holds.beyond, f.holds.open], [false, 'beyond', {due: true, level}, 'as-today', false, false, true, level === 'challenge'], line);
+    assert.equal(f.afterYes, PLAN_YES);
+  }
+  assert.equal(follows(parsePlan(mutate(PLAN, NEW + '\n', ''))).planReview.level, 'review', 'a plan that sets none reads as review');
+  assert.equal(follows({level: 'challenge'}).planReview.level, 'challenge');
+});
+
+test('checkPlan: a plan with ratings and no Parts affected is refused, naming it; a plan with a Review line needs none', () => {
+  const none = mutate(rated(), PARTS, '');
+  assert.ok(checkPlan(parsePlan(none), planCtx()).some(m => /Parts affected" is missing or empty/.test(m)));
+  assert.deepEqual(checkPlan(parsePlan(PLAN), planCtx()), []);
+  assert.deepEqual(parsePlan(rated()).affected.parts.map(p => [p.path, p.folder, p.isNew]), [['govkit/bin/lib', true, false], ['tests/x.test.mjs', false, true]]);
+});
+const RATED_REF = (step, parts = PARTS) => REF_PLAN({step}).replace('Review: check\nWhy: small', RATED).replace('## How each scenario is shown', parts + '## How each scenario is shown');
+test('checkPlanRefs: a listed path must exist, and a step\'s file must lie inside a listed part; a new: file inside a listed folder is accepted', () => {
+  const run = (step, parts) => checkPlanRefs(parsePlan(RATED_REF(step, parts)), {items: REF_ITEMS, has: HAS, entries: []});
+  const has = p => HAS(p) || p === 'govkit/bin/lib';
+  const ok = step => checkPlanRefs(parsePlan(RATED_REF(step)), {items: REF_ITEMS, has, entries: []});
+  assert.deepEqual(ok('`govkit/bin/lib/plan.mjs`'), []);
+  assert.deepEqual(ok('`new: govkit/bin/lib/fresh.mjs`'), [], 'a new file inside a listed folder');
+  assert.deepEqual(ok('`new: tests/x.test.mjs`'), [], 'a new part listed as itself');
+  assert.match(ok('`README.md`')[0], /^task 1: step 1\.1 names README\.md, which lies outside every part listed in Parts affected/);
+  assert.match(ok('`new: govkit/other/fresh.mjs`')[0], /step 1\.1 names govkit\/other\/fresh\.mjs, which lies outside/);
+  assert.ok(run('`govkit/bin/lib/plan.mjs`').some(m => /^Parts affected: no listed path exists at HEAD \(govkit\/bin\/lib, tests\/x\.test\.mjs\)/.test(m)), 'no listed path exists');
+  assert.ok(run('`govkit/bin/lib/plan.mjs`', '## Parts affected\n\n- Evidence read: none\n\n').some(m => /^Parts affected: lists no path/.test(m)));
+  assert.deepEqual(checkPlanRefs(parsePlan(REF_PLAN({})), {items: REF_ITEMS, has: HAS, entries: []}), [], 'a plan with a Review line needs no list');
+});
+
+test('checkPlan for a plan with ratings requires the sections it is given as due and no others; without them it asks for every section', () => {
+  const full = parsePlan(rated()), bare = parsePlan(rated().replace(/## Decisions[\s\S]*?(?=## Risks and assumptions)/, ''));
+  assert.deepEqual(checkPlan(full, planCtx({due: ['Executive summary', 'Parts affected', 'Decisions']})), []);
+  assert.ok(checkPlan(bare, planCtx({due: ['Executive summary', 'Parts affected', 'Decisions']})).some(m => /"Decisions" is missing/.test(m)), 'a due section that is missing is named');
+  assert.ok(!checkPlan(bare, planCtx({due: ['Executive summary', 'Parts affected']})).some(m => /"Decisions"/.test(m)), 'a section that is not due is not asked');
+  assert.ok(checkPlan(bare, planCtx()).some(m => /"Decisions" is missing/.test(m)), 'with no list every section is asked');
+  const justParts = parsePlan(`# Plan: search-notes\n\nItems: item-a\n${RATED}\n\n${PARTS}`);
+  assert.deepEqual(checkPlan(justParts, planCtx({due: ['Parts affected']})).filter(m => /^Meaning:/.test(m)), [], 'a plan with only Parts affected holds all that is due');
+  assert.ok(checkPlan(justParts, planCtx({due: []})).every(m => !/^Meaning:/.test(m)));
+});
+test('planShown for a plan with ratings shows them, a reason each and "After your yes" where a Review line shows how it is reviewed', () => {
+  const shown = planShown(parsePlan(rated(RATED + '\nReach: low: one file'.slice(0, 0))));
+  assert.ok(shown.includes('### The ratings\n\n- Risk: low: nothing is published\n- Openness: low: one clear way\n- Reach: low: one file\n\nAfter your yes: it is built by a worker'), shown);
+  assert.ok(!shown.includes('How it is reviewed') && shown.endsWith("### If you say yes\n\n- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made."), shown);
+  const beyond = planShown(parsePlan(rated(RATED.replace('Openness: low', 'Openness: middle'))));
+  assert.ok(beyond.includes('After your yes: the plan\'s tasks are written, a fresh reviewer reviews it and looks for a better way') && beyond.endsWith(`- ${PLAN_YES}`), beyond);
+  assert.ok(planShown(parsePlan(PLAN)).includes('How it is reviewed: ') && !planShown(parsePlan(PLAN)).includes('The ratings'), 'a Review line is shown as today');
+});
+test('simpleShown: the item, why it is the least, the exact requirement text, the parts, the tasks, the ratings and what a yes does, with no file or section names', () => {
+  const item = parseItem(ITEM_A), plan = parsePlan(rated().replace(/## Executive summary\n[\s\S]*?\n## /, '## '));
+  const spec = {items: [{id: 'item-a', title: item.title, why: item.why, whatChanges: item.whatChanges, least: 'It is the least: one command.', notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops}))}]};
+  const shown = simpleShown(spec, plan), op = item.capabilities.flatMap(c => c.ops)[0];
+  assert.ok(shown.startsWith(`### Wanted: ${item.title}`) && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && op && shown.includes(op.raw), shown);
+  assert.ok(shown.includes('### Parts affected\n\n- govkit/bin/lib/: the find command · used by: the shell\n- new: tests/x.test.mjs: a print test · used by: the check\n\n### Tasks\n\n1. ') && !shown.includes('Evidence read') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: it is built by a worker'), shown);
+  assert.ok(!shown.slice(shown.indexOf('### Parts affected'), shown.indexOf('### Tasks')).includes('`') && !/\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Tasks'))), shown.slice(shown.indexOf('### Tasks')));
+  assert.ok(shown.endsWith('no further ask is made.'), shown);
+});
+
+test('checkPlan: the blocks of the tasks part that are due are read from the template\'s conditions, not from the path', () => {
+  const KIT = join(import.meta.dirname, '..', '..', 'govkit'), strip = t => t.replace(/### Tests\n[\s\S]*?(?=### Documentation)/, '').replace(/### Documentation\n[\s\S]*?(?=### 1\.)/, '');
+  const bare = parsePlan(strip(rated())), hasBlock = (plan, blocks) => checkPlan(plan, planCtx({blocks})).filter(m => /^(Tests|Documentation):/.test(m));
+  assert.ok(!strip(rated()).includes('### Tests'), 'the fixture holds neither block');
+  assert.deepEqual(dueBlocksOf(KIT, bare).filter(b => ['Tests', 'Documentation'].includes(b)), [], 'the template leaves both blocks out of simple work');
+  assert.deepEqual(hasBlock(bare, dueBlocksOf(KIT, bare)), [], 'a simple plan with neither block passes');
+  const beyond = parsePlan(strip(rated(RATED.replace('Risk: low', 'Risk: high'))));
+  assert.deepEqual(dueBlocksOf(KIT, beyond).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests', 'Documentation']);
+  assert.equal(hasBlock(beyond, dueBlocksOf(KIT, beyond)).length, 2, 'beyond the simple path both are asked');
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try {
+    for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(KIT, d), join(dir, d), {recursive: true});
+    const f = join(dir, 'records', 'plan.md'), t = readFileSync(f, 'utf8');
+    assert.ok(t.includes('### Tests\n> When: beyond\n'));
+    writeFileSync(f, t.replace('### Tests\n> When: beyond\n', '### Tests\n').replace('### Documentation\n> When: beyond\n', '### Documentation\n> When: simple\n'));
+    assert.deepEqual(dueBlocksOf(dir, bare).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests', 'Documentation'], 'a block with no condition and one due for simple work are both asked of a simple plan');
+    assert.equal(hasBlock(bare, dueBlocksOf(dir, bare)).length, 2);
+    assert.deepEqual(dueBlocksOf(dir, beyond).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests'], 'beyond the simple path only the block with no condition is asked');
+    assert.deepEqual(hasBlock(beyond, dueBlocksOf(dir, beyond)).map(m => m.split(':')[0]), ['Tests']);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });
 
 test('a path with a slash needs no extension; a bare word does', () => {

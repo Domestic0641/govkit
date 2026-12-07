@@ -360,3 +360,63 @@ test('check lock: a second check waits for the holder and says so once; a holder
   said.length = 0;
   assert.equal(withCheckLock(repo, 'project', l => said.push(l), () => 'took it'), 'took it'); assert.deepEqual(said, []);
 }));
+
+// ---- who reviews and what the entry asks, by the plan's ratings (task 9)
+const PROOF = '`test -f search.txt` shows the file';
+const RATED = (risk = 'middle') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: low: one clear way\nReach: low: one file`)
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
+const SIMPLE = (noChange = false) => RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '')
+  .replace(...(noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']));
+// A first plan review of rated work is a fresh reviewer's: this commits one as an earlier route would have, so the review that follows may be made in context.
+const independentFirst = wt => {
+  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
+  const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md'); fill(file);
+  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: findings')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
+};
+const QUESTION = '## Does the result stay within its listed parts, its ratings and every requirement the item did not name?', TESTS = '## Were the planned tests and documents made?', SCENARIOS = '## Is each scenario shown by evidence?';
+
+test('needsFresh: a plan that rates risk high asks for a fresh session, besides the other reasons; a lower risk, and a plan with a Review line, do not', () => inRepo(repo => {
+  const start0 = git(repo, 'rev-parse', 'HEAD').trim(), plan = risk => { mkdirSync(join(repo, 'plans/p1'), {recursive: true}); writeFileSync(join(repo, 'plans/p1/plan.md'), risk ? RATED(risk) : PLAN()); git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', `plan ${risk}`); };
+  const need = () => needsFresh(repo, {name: 'p1', es: [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'w1 · model'}]}], dc: {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: []}, base: start0});
+  plan('high'); assert.deepEqual([need().fresh, need().why], [true, "the work's risk is rated high (REASON-OF-RISK)"]);
+  plan('middle'); assert.deepEqual(need(), {fresh: false});
+  plan(null); assert.deepEqual(need(), {fresh: false});
+  plan('high');
+  assert.match(needsFresh(repo, {name: 'p1', es: [], dc: {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: ['unplanned file (1)']}, base: start0}).why, /^the work's risk is rated high \(REASON-OF-RISK\); and the mechanical check flagged: unplanned file \(1\)$/);
+}));
+
+for (const [risk, fresh] of [['high', true], ['middle', false]]) test(`a delivery of work rated ${risk} risk is reviewed ${fresh ? 'by a fresh session, and the planner may not in context' : 'in the planning session'}`, () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: RATED(risk)});
+  independentFirst(wt); passPlanReview(wt); execute(wt);
+  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output;
+  assert.match(out, fresh ? /by a fresh session, because the work's risk is rated high \(REASON-OF-RISK\)[\s\S]*govkit hand p1 --unit delivery-review --wait/ : /Who reviews: you, the planning session, in your own context/);
+  fill(draftOf(wt));
+  if (fresh) { refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop'); assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the work's risk is rated high \(REASON-OF-RISK\); this review is independent/); }
+  else assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+}));
+
+for (const [text, noChange] of [['an item that changes a requirement', false], ['an item with no requirement text', true]]) test(`the delivery review of simple work, ${text}: the entry holds the simple path's question, no question on tests and documents, and the question on scenarios only for requirement text`, () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
+  const wt = openAndPlan(repo, {plan: SIMPLE(noChange).replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']))});
+  execute(wt);
+  const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output, draft = read(draftOf(wt));
+  assert.ok(draft.includes(QUESTION) && !draft.includes(TESTS), draft);
+  assert.equal(draft.includes(SCENARIOS), !noChange);
+  assert.match(out, /Does the result stay within its listed parts/);
+  assert.equal(/Is each scenario shown by evidence/.test(out.slice(out.indexOf('Procedure'))), !noChange, 'the card shows the step on scenarios only for requirement text');
+  assert.doesNotMatch(out, /Check the planned tests and documents\./);
+  fill(draftOf(wt));
+  assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed', owner: 'test: the planner reviews it'}).output, /^commit: /);
+  assert.deepEqual(validateEntry(kitRoot, parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries.at(-1), {simple: true, beyond: false, open: false, 'requirement-text': !noChange}).filter(m => /question|section/i.test(m)), []);
+}));
+
+test('the delivery review of work beyond the simple path holds the question on tests and documents and the one on scenarios, and not the simple path\'s', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: RATED('middle')});
+  independentFirst(wt); passPlanReview(wt); execute(wt);
+  start(ctx(wt), {action: 'delivery-review', name: 'p1'});
+  const draft = read(draftOf(wt));
+  assert.ok(draft.includes(TESTS) && draft.includes(SCENARIOS) && !draft.includes(QUESTION), draft);
+}));

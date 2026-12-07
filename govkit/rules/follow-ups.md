@@ -39,11 +39,16 @@ work round it silently: the follow-up says what you did instead.
 In a project that has the kit installed, file it in the kit, not in the
 project: `bin/govkit follow-up add --kit …` finds the kit's repository on
 this host (under `~/Dev` or among Paseo's projects; only the one whose origin is the install record's source), files the follow-up on
-the kit's records branch as `offered`, seen in direct work and naming the
+the kit's records branch as `offered`, seen in `direct work` and naming the
 project, and writes nothing in the project. If it finds no kit it refuses
-and says where it looked. In the kit, `--project <name>` does the same
-directly. The kit's planning puts every offered follow-up that no open plan
+and says where it looked. In the kit, `--project <name>` does the same.
+The kit's planning puts every offered follow-up that no open plan
 will ask about to the owner at its intent stop.
+
+`direct work` is the label a follow-up stores when it was noticed in work
+that had no plan: operational or read-only work, or a project's agent filing
+for the kit. It names no way of working; work that changes the project has
+a plan, and its follow-ups name it.
 
 If it blocks the work, take the route `blocked` and name the follow-up. The
 defect is corrected in a small change of its own, which is merged first; the
@@ -52,8 +57,10 @@ blocked work then goes on with the corrected kit.
 ## The owner decides, once
 
 At the next owner stop, show every `offered` follow-up this work raised and ask
-about them in that stop, with a recommendation for them. When the work has no stop of its own, ask at
-its end. Then set its status:
+about them in that stop, with a recommendation for them. Simple work is asked
+once and does not stop again: a follow-up it offers is named in its report and
+put to the owner at the next ask about what is wanted, as is one offered by
+work that had no plan. Then set its status:
 
 - `open`: the owner said yes. `planning` will
   read it.
@@ -61,7 +68,7 @@ its end. Then set its status:
 - `done`: the work is done, or was overtaken. Add how, with the owner's
   words: `govkit follow-up set <id> done --owner "<words>"`. It is not a no.
 
-At completion the order is: the check (`accepted --check`, which lists the
+At the completion of work beyond the simple path the order is: the check (`accepted --check`, which lists the
 offered follow-ups), one ask that lists every offered follow-up, then each
 set `open` with the owner's words, then the route. One yes accepts, merges
 and keeps them all.
@@ -70,7 +77,8 @@ When the owner raised the item themselves, write it as `open` with their
 words and do not ask again.
 
 `completion` does not ask for acceptance while a follow-up this change raised
-is still `offered`.
+is still `offered`. Simple work has no acceptance ask, and a follow-up it
+offered does not hold its merge.
 
 ## At the target
 

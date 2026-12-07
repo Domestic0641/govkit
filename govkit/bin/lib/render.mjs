@@ -6,7 +6,7 @@
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {stepLines, recordLine, routeLines, rulesOf, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
-import {inLevel} from './plan.mjs';
+import {inLevel, isDue} from './plan.mjs';
 
 const fence = body => { const n = Math.max(4, ...[...body.matchAll(/`+/g)].map(m => m[0].length + 1)), f = '`'.repeat(n); return [f + 'markdown', body, f]; };
 const appliesOf = r => String(r.fields.Applies).trim();
@@ -62,6 +62,7 @@ export function splitOf(a) {
 const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 1][1] = n : r.push([n, n]), r), []).map(([x, y]) => x === y ? `${x}` : `${x}-${y}`).join(', ');
 
 // options: stage ('intent' | 'open': the steps of that stage, for an action that has two), level (the plan review's level: the steps of that level and below),
+// follows (the result of plan.mjs `follows` for a plan with ratings: a step with a `When:` condition is printed only when it holds, and one line names those left out),
 // where ({'<record> › <entry>': where its draft is}),
 // standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
 export function renderCard(doc, actionId, kitRoot, options = {}) {
@@ -73,23 +74,27 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   if (options.notice) return `<!-- slot: inputs -->\n\n${options.notice}\n`;
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return', split = options.stage ? splitOf(a) : null, f = a.fields;
   const all = a.steps.map((s, i) => i), staged = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
-  const idx = options.level ? staged.filter(i => inLevel(a.steps[i].label, options.level)) : staged;
+  const atLevel = options.level ? staged.filter(i => inLevel(a.steps[i].label, options.level)) : staged;
+  const holds = options.follows?.rated ? options.follows.holds : null, idx = holds ? atLevel.filter(i => isDue(a.steps[i].when?.trim(), holds)) : atLevel, notDue = atLevel.filter(i => !idx.includes(i));
   const steps = idx.map(i => a.steps[i]), labels = new Set(steps.map(s => s.label)), where = options.where ?? {};
   // On the intent stage a step that only settles findings does not decide a route: a route decided by such steps alone prints on the open stage.
   const deciding = split && options.stage === 'intent' ? new Set(steps.filter((s, k) => !split.settle.includes(idx[k])).map(s => s.label)) : labels;
+  // A route decided only by steps that are not due is not printed; the default blocked and findings routes stand in for one of those names that was left out.
+  const shownRoutes = a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label)));
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
-  if (idx.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');
+  if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; the plan's ratings put it on the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
+  if (atLevel.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(atLevel.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');
   out.push(...idx.flatMap(i => stepLines(a.steps[i], i)), '', '# Records', '');
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
-  else out.push(...a.records.filter(r => !split || r.steps.some(l => labels.has(l))).map(r => recordLine(options.level ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
+  else out.push(...a.records.filter(r => (!split && !holds) || r.steps.some(l => labels.has(l)) || (holds && !r.steps.length)).map(r => recordLine(options.level || holds ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
   out.push('', 'Each draft is printed with its fields and sections under Drafts below; its fields are the judgments to make.', '', '# Routes', '',
-    ...a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label))).flatMap(routeLines));
+    ...shownRoutes.flatMap(routeLines));
   if (!returning) {
-    if (!a.routes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');
-    if (!a.routes.some(r => r.name === 'findings')) out.push(`- **findings** → ${FINDINGS_TARGET}`, '  - Kind: re-route', '  - See: `findings-route`');
+    if (!shownRoutes.some(r => r.kind === 'blocked')) out.push(`- **blocked** → ${BLOCKED_TARGET}`, '  - Kind: blocked', '  - See: `blocked-route`');
+    if (!shownRoutes.some(r => r.name === 'findings')) out.push(`- **findings** → ${FINDINGS_TARGET}`, '  - Kind: re-route', '  - See: `findings-route`');
   }
   out.push('');
   if (f.Notes) out.push('# Notes', '', f.Notes, '');

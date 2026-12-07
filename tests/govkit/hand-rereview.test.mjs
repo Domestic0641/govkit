@@ -54,7 +54,7 @@ test('re-review: the first plan review is the full packet, with the research rul
   const p = handed(wt, 'plan-review');
   assert.ok(p.includes('keeps notes.') && p.includes('TESTS-MARK') && p.includes('TASK-ONE-MARK') && p.includes('# Testing standard'));
   assert.ok(p.includes('## Rule `research` · Research') && p.includes('The repository first, and completely'));
-  assert.ok(!p.includes('Not included here') && !p.includes('already holds') && !p.includes('This is a re-review'));
+  assert.ok(!p.includes('Not included here') && !p.includes('This is a re-review'));
   assert.equal(count(p, /^kind: plan-review$/gm), 1, 'the template is printed once, as the skeleton');
   assert.ok(!p.includes('## Template:'));
   assert.ok(p.length < 36000 && !readdirSync(join(wt, '.govkit', 'hand')).flatMap(d => readdirSync(join(wt, '.govkit', 'hand', d))).some(f => /^packet\.\d/.test(f)), 'one file');
@@ -231,7 +231,7 @@ test('packet: the research rule is carried whole for research and a first plan r
   const dir = begin(repo), {l} = fake();
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = packetOf(repo, hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}).id);
-  assert.ok(r.includes('## Rule `research` · Research') && !r.includes('Not included here') && !r.includes('already holds'));
+  assert.ok(r.includes('## Rule `research` · Research') && !r.includes('Not included here'));
   rmSync(join(repo, '.govkit', 'hand'), {recursive: true});
   const wt = planned(repo, undefined, true);
   passReview(wt); start(ctx(wt), {action: 'execute', ...P});

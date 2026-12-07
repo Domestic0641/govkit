@@ -82,7 +82,7 @@ test('scenarioName: the first words of the WHEN, at most six, unique', () => {
 });
 test('convertItem: Why keeps the old Outcome, the foot keeps the header, every block and scenario is there', () => {
   const {text} = convertItem(OLD_ITEM), e = footEntry(text), it = parseItem(e.body);
-  assert.ok(text.startsWith('# Notes are searched\n\n## Why\nNotes can be searched.\nIt works by word.\n\n## What changes\n' + SEE_WHY + '\n\n## Not included\nSync.\n'));
+  assert.ok(text.startsWith('# Notes are searched\n\n## Why\nNotes can be searched.\nIt works by word.\n\n## What changes\n' + SEE_WHY + '\n\n## Why this is the least\n' + SEE_WHY + '\n\n## Not included\nSync.\n'));
   assert.deepEqual(e.header.map(h => h.key), ['entry', 'kind', 'record', 'action', 'route', 'date', 'session', 'authority', 'base', 'summary', 'status', 'note']);
   assert.deepEqual(it.capabilities[0].ops.map(o => [o.op, o.n, o.name, o.scenarios?.length]), [['add', undefined, 'Notes can be searched', 2], ['change', 1, 'Notes survive a restart', 1], ['remove', 3, 'Old thing', undefined]]);
   const sc = it.capabilities[0].ops[0].scenarios;

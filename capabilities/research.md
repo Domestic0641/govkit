@@ -33,18 +33,22 @@ The project has one record of research, which holds each question and the report
 (plan `direct-20261205`)
 
 ### Requirement: Research is in proportion to the task (R3)
-The repository is always covered; how far research goes beyond it follows what the task needs.
+The repository and the evidence the project already holds are always covered in full; research goes beyond them only as far as the work's ratings call for.
 
-#### Scenario: A small task
-- WHEN a task is small and the repository answers the question
-- THEN a short note of what was looked at and found is enough
+#### Scenario: The parts affected
+- WHEN work is planned, on any path
+- THEN every part of the repository the work affects is found and listed before the tasks are written, and the list is kept with the plan
 
-#### Scenario: A task with real choices
-- WHEN a task is new to the project, or has several workable approaches, or will be reviewed at the level challenge
-- THEN research goes to outside sources for established practice and the alternatives, and reports the options it found
+#### Scenario: Evidence the project holds
+- WHEN the project already holds evidence that bears on the work, such as session logs, measurements, results of its checks and its own records
+- THEN that evidence is read as part of covering the repository
 
-#### Scenario: What the recommendation touches
-- WHEN research is short
-- THEN it still covers every part of the repository the recommendation touches
+#### Scenario: Simple work
+- WHEN work is on the simple path
+- THEN the list of affected parts, with what was read, is all the research it records
 
-(plan `direct-20261205`)
+#### Scenario: Beyond the repository
+- WHEN the work's ratings call for outside sources or for new evidence
+- THEN research reports the established practice or the options it found, with its sources, and what each new piece of evidence showed
+
+(plan `levels`)

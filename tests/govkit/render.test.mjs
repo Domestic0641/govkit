@@ -3,7 +3,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {load} from '../../govkit/bin/lib/framework.mjs';
+import {follows} from '../../govkit/bin/lib/plan.mjs';
+import {routeDue} from '../../govkit/bin/lib/action.mjs';
 import {renderCard, renderStatic, templateOf, splitOf, standardNames} from '../../govkit/bin/lib/render.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -16,7 +20,7 @@ test('every action renders and starts with the inputs slot', () => {
 
 test('the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule', () => {
   const card = renderCard(doc, 'planning', kit), planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 15);
+  assert.equal(planning.steps.length, 17);
   for (const s of planning.steps) assert.ok(card.includes('`' + s.label + '`'), s.label);
   assert.ok(card.includes('- `items` › item — `shape-items`') && card.includes('Each draft is printed with its fields and sections under Drafts below'));
   assert.ok(!card.includes('## Template') && !card.includes('### Tests') && !card.includes('Two rounds, then the owner'));
@@ -35,19 +39,45 @@ test('the records lines say where each draft is; a notice stands in for the card
 
 test('planning has two stages: the intent stage ends at approve-intent; the open stage has the steps that settle findings and those from develop-meaning; each shows its own routes and records', () => {
   const planning = doc.actions.find(a => a.id === 'planning'), split = splitOf(planning);
-  assert.deepEqual(split, {cut: 11, settle: [1]});
+  assert.deepEqual(split, {cut: 12, settle: [2]});
   for (const id of ['plan-review', 'execute', 'delivery-review', 'completion', 'worker']) assert.equal(splitOf(doc.actions.find(a => a.id === id)), null, id);
   const labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]);
   const intent = renderCard(doc, 'planning', kit, {stage: 'intent'}), open = renderCard(doc, 'planning', kit, {stage: 'open'});
-  assert.deepEqual(labels(intent), planning.steps.slice(0, 11).map(s => s.label));
-  assert.deepEqual(labels(open), ['settle-findings', 'develop-meaning', 'write-meaning', 'approve-meaning', 'write-tasks']);
+  assert.deepEqual(labels(intent), planning.steps.slice(0, 12).map(s => s.label));
+  assert.deepEqual(labels(open), ['settle-findings', 'develop-meaning', 'write-simple-tasks', 'write-meaning', 'approve-meaning', 'write-tasks']);
   const routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
   assert.deepEqual(routes(intent), ['intent approved', 'intent approved and planning', 'withdrawn', 'blocked', 'findings']);
   assert.deepEqual(routes(open), ['plan written', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings']);
   assert.ok(intent.includes('`governance-ledger` › approval') && !intent.includes('`plan` › meaning'));
   assert.ok(open.includes('`plan` › meaning') && open.includes('`plan` › tasks') && !open.includes('`governance-ledger` › approval'));
-  assert.ok(!/`independent-review`/.test(intent.slice(intent.indexOf('# Rules'))) && /`independent-review`/.test(open.slice(open.indexOf('# Rules'))));
+  assert.ok(!/`ratings`/.test(intent.slice(intent.indexOf('# Rules'))) && /`ratings`/.test(open.slice(open.indexOf('# Rules'))));
   assert.equal(renderCard(doc, 'execute', kit, {stage: 'intent'}), renderCard(doc, 'execute', kit), 'an action with one stage ignores the stage');
+});
+
+// What `start` gives the card once the first look is known: the ratings' `follows`, and for simple work no stage (one procedure).
+test('the planning card for work whose first look is on the simple path is one procedure with one stop for the owner, and none of the steps that work out capabilities, several items or their order', () => {
+  const planning = doc.actions.find(a => a.id === 'planning'), labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]), stops = card => (card.match(/^ +- Stop: /gm) ?? []).length;
+  const routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
+  for (const reach of ['low', 'middle']) {
+    const card = renderCard(doc, 'planning', kit, {follows: follows({risk: 'low', openness: 'low', reach})});
+    assert.deepEqual(labels(card), ['first-look', 'read-context', 'settle-findings', 'understand', 'write-intent', 'develop-meaning', 'write-simple-tasks', 'write-meaning', 'approve-meaning'], reach);
+    assert.equal(stops(card), 1, 'the owner is stopped once');
+    assert.deepEqual(routes(card), ['plan written', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings'], 'no route that approves what is wanted on its own');
+    assert.ok(card.includes('`governance-ledger` › approval') && card.includes('`plan` › tasks') && !card.includes('`research` › question'), 'the records of the steps that are due');
+  }
+  const simple = new Set(labels(renderCard(doc, 'planning', kit, {follows: follows({risk: 'low', openness: 'low', reach: 'low'})})));
+  for (const s of planning.steps.filter(x => !simple.has(x.label))) assert.match(s.when.trim(), /^beyond$/, `${s.label} is left out by its own condition`);
+});
+
+test('the planning card for work beyond the simple path is as before: every step but the one that writes simple work\'s tasks, in its two stages, with both stops', () => {
+  const planning = doc.actions.find(a => a.id === 'planning'), labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]), stops = card => (card.match(/^ +- Stop: /gm) ?? []).length;
+  for (const fol of [follows({risk: 'middle', openness: 'low', reach: 'low'}), follows({risk: 'low', openness: 'high', reach: 'low'}), follows({risk: 'low', openness: 'low', reach: 'high'})]) {
+    const whole = renderCard(doc, 'planning', kit, {follows: fol}), intent = renderCard(doc, 'planning', kit, {stage: 'intent', follows: fol});
+    assert.deepEqual(labels(whole), planning.steps.map(s => s.label).filter(l => l !== 'write-simple-tasks'));
+    assert.equal(stops(whole), 2);
+    assert.deepEqual(labels(intent), planning.steps.slice(0, 12).map(s => s.label));
+    assert.equal(intent, renderCard(doc, 'planning', kit, {stage: 'intent'}), 'the intent stage is the card of work with no ratings');
+  }
 });
 
 test('every rule that a card, its notes or its templates name is among the rules the card lists, so the agent can find its command', () => {
@@ -97,4 +127,30 @@ test('the static text holds the always rule and the blocked-route topic', () => 
 test('templateOf throws for an entry that does not exist', () => {
   assert.throws(() => templateOf(kit, 'plan', 'nope'), /template for plan › nope not found in records\/plan\.md/);
   assert.ok(templateOf(kit, 'plan-ledger', 'evidence').includes('## Proof observed'));
+});
+
+// The execute card with a condition on its hand-tasks step, and its two routes decided by the step assess-returns (here the one with a condition).
+test('a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try {
+    for (const d of ['cards', 'rules', 'records', 'preamble', 'config', 'standards']) cpSync(join(kit, d), join(dir, d), {recursive: true});
+    const p = join(dir, 'cards', 'execute.md');
+    writeFileSync(p, readFileSync(p, 'utf8').replace('   - Invokes: worker', '   - When: beyond\n   - Invokes: worker').replace('3. judge `assess-returns`', '3. judge `assess-returns`').replace('   - Ref: rules `findings`, `follow-ups`\n   - Produces: `plan-ledger` › evidence\n\n**Records', '   - When: open\n   - Ref: rules `findings`, `follow-ups`\n   - Produces: `plan-ledger` › evidence\n\n**Records'));
+    const d = load(dir), labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]), routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
+    const simple = follows({risk: 'low', openness: 'low', reach: 'low'}), open = follows({risk: 'low', openness: 'high', reach: 'middle'}), beyond = follows({risk: 'high', openness: 'low', reach: 'low'});
+    const card = renderCard(d, 'execute', dir, {follows: simple});
+    assert.deepEqual(labels(card), ['read-tasks']);
+    assert.ok(card.includes("Not due for this work, left out: step 2 (When: beyond), step 3 (When: open); the plan's ratings put it on the simple path."), card);
+    assert.deepEqual(routes(card), ['blocked', 'findings'], 'the routes decided only by a step that is not due are not printed');
+    const execute = d.actions.find(x => x.id === 'execute'), named = n => execute.routes.find(r => r.name === n);
+    assert.equal(routeDue(execute, named('delivered'), simple), false, 'a route decided only by a step that is not due is not offered');
+    assert.equal(routeDue(execute, named('delivered'), open), true);
+    assert.equal(routeDue(execute, named('findings'), simple), true, 'findings and blocked are always offered');
+    assert.equal(routeDue(execute, named('delivered'), null), true, 'a plan with no ratings offers every route');
+    assert.deepEqual(labels(renderCard(d, 'execute', dir, {follows: beyond})), ['read-tasks', 'hand-tasks']);
+    assert.deepEqual(labels(renderCard(d, 'execute', dir, {follows: open})), ['read-tasks', 'hand-tasks', 'assess-returns']);
+    assert.deepEqual(routes(renderCard(d, 'execute', dir, {follows: open})), ['delivered', 'findings', 'blocked']);
+    for (const o of [{}, {follows: follows({level: 'review'})}]) { const plain = renderCard(d, 'execute', dir, o); assert.deepEqual(labels(plain), ['read-tasks', 'hand-tasks', 'assess-returns']); assert.ok(!plain.includes('Not due')); }
+    assert.ok(!renderCard(load(kit), 'execute', kit, {follows: simple}).includes('Not due'), 'a card with no condition is printed as today');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

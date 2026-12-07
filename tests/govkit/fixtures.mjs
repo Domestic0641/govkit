@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {Refusal, start, route as realRoute, open, draftPlan, targetOf, stageOf, draftDir, readStart} from '../../govkit/bin/lib/action.mjs';
+import {level} from '../../govkit/bin/lib/level.mjs';
 import {approvedOf} from '../../govkit/bin/lib/plan.mjs';
 import {sha1, updateStart} from '../../govkit/bin/lib/target.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
@@ -113,7 +114,7 @@ export const PURPOSE_BODY = c => `# ${c}
 // The purpose as a record on the records branch.
 export const PURPOSE = c => `${PURPOSE_BODY(c)}\n${foot('purpose', 'capability', {summary: 'keeps notes.'})}`;
 // An item body (title to follow-ups) that adds one requirement to `cap` (and depends on `deps`), or changes R1 of notes when `change`.
-export function itemBody({cap = 'notes', deps = [], add = 'Notes can be searched', change = false} = {}) {
+export function itemBody({cap = 'notes', deps = [], add = 'Notes can be searched', change = false, noChange = false} = {}) {
   return `# It works
 
 ## Why
@@ -126,6 +127,9 @@ Notes are lost. The owner wants them kept.
 ## What changes
 - It works.
 
+## Why this is the least
+A smaller change would leave the wanted outcome undone.
+
 ## You will see
 - It works.
 
@@ -137,7 +141,7 @@ ${deps.length ? deps.map(d => `- \`${d}\`: it builds on it`).join('\n') : 'none'
 
 ## Capability: ${cap}
 
-${change ? `### Changed requirements
+${noChange ? 'No requirement changes: it serves the capability and changes none of its requirements.' : change ? `### Changed requirements
 
 #### Requirement: Notes survive a restart (R1)
 Notes are kept in a database.
@@ -183,10 +187,12 @@ export function itemRecord(id, {base = 'none', status = 'wanted', note = '', ...
 export const withBody = (id, base, text, o = {}) => { const r = itemRecord(id, {base, ...o}); return `${text.replace(/\n+$/, '')}\n\n${r.slice(r.indexOf('## Record'))}`; };
 // An owner route as the card asks: the check first (it stores the fingerprints), then the route with the owner's words.
 export const checked = (c, args) => { route(c, {...args, check: true}); return route(c, args); };
+// The first look at the work's ratings, given after `start planning` as the card asks.
+export const firstLook = (c, name = 'p1', words = ['risk', 'low', 'openness', 'low', 'reach', 'low']) => level(c, {name, words, why: 'a small change to one file'});
 // planning at the intent stage, with drafted items (id → itemBody options) and purposes, then intent approved.
 export function approveIntent(repo, {name = 'p1', items = {alpha: {}}, purposes = [], owner = 'yes, as shown', env} = {}) {
   const c = env ? ctx(repo, env) : ctx(repo);
-  start(c, {action: 'planning', name});
+  start(c, {action: 'planning', name}); firstLook(c, name);
   const dir = intentDir(repo, name);
   for (const p of purposes) { draft(c, {name, kind: 'purpose', id: p}); writePurpose(join(dir, `purpose.${p}.md`), p); }
   for (const [id, o] of Object.entries(items)) { draft(c, {name, kind: 'item', id}); writeItem(join(dir, `item.${id}.md`), itemBody(o)); }

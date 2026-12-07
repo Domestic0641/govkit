@@ -13,6 +13,7 @@
 //   **Procedure:**
 //   1. judge `label` · Sentence     (type: observe | judge | act | delegate; label: slug, unique in the action)
 //      continuation of the sentence, indented 3 spaces
+//      - When: simple               (one of plan.mjs CONDITIONS: the step is shown only for work whose ratings make it hold; none means always)
 //      - Options: a / b             (judge only; a judge step with Options is a deciding step)
 //      - Ref: rules `r`, `r`; facts `f`; helpers `h`; steps `label`
 //      - Stop: always | only if ...
@@ -44,13 +45,14 @@
 //   Line endings: CR LF is read as LF.
 import {readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
+import {CONDITIONS, conditionOk} from './plan.mjs';
 
 export const FIELDS = ['Workflow', 'Purpose', 'Context', 'Profile', 'Isolation', 'Notes'];   // Isolation: on the gate review actions only, 'by independent-review' (owner 2026-10-26)
 export const BOTTOM = ['Notes'];
 export const STEP_TYPES = ['observe', 'judge', 'act', 'delegate', 'review'];   // review: checks earlier steps' output and leaves a line in the action's review entry (schema §3a, owner 2026-10-26)
 // Step fields in file order: key, label, which types may carry it.
 export const STEP_PARTS = [
-  ['options', 'Options', ['judge']], ['ref', 'Ref', STEP_TYPES], ['stop', 'Stop', STEP_TYPES], ['ask', 'Ask', STEP_TYPES],
+  ['when', 'When', STEP_TYPES], ['options', 'Options', ['judge']], ['ref', 'Ref', STEP_TYPES], ['stop', 'Stop', STEP_TYPES], ['ask', 'Ask', STEP_TYPES],
   ['produces', 'Produces', STEP_TYPES], ['mutates', 'Mutates', ['act']], ['blocked', 'Blocked if', ['act', 'delegate', 'observe', 'review']],
   ['invokes', 'Invokes', ['delegate']], ['passes', 'Passes', ['delegate']], ['expects', 'Expects', ['delegate']], ['then', 'Then', ['delegate']],
   ['of', 'Of', ['review']], ['against', 'Against', ['review']]];
@@ -100,7 +102,7 @@ const catOf = h => CATALOGUES.find(c => c.heading === h);
 const esc = l => l.replace(/^(#)/, '\\$1');
 const unesc = l => l.replace(/^\\(#)/, '$1');
 
-export const newStep = (type = 'judge', label = '') => ({type, label, text: '', options: '', ref: Object.fromEntries(REF_KINDS.map(k => [k, []])), stop: '', ask: '', produces: [], mutates: '', blocked: '', invokes: '', passes: [], expects: [], then: '', of: [], against: []});
+export const newStep = (type = 'judge', label = '') => ({type, label, text: '', when: '', options: '', ref: Object.fromEntries(REF_KINDS.map(k => [k, []])), stop: '', ask: '', produces: [], mutates: '', blocked: '', invokes: '', passes: [], expects: [], then: '', of: [], against: []});
 export const newAction = (id, title) => ({id, title, fields: Object.fromEntries(FIELDS.map(f => [f, ''])), steps: [], records: [], routes: []});
 export const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').split('-').filter(Boolean).slice(0, 4).join('-');
 
@@ -293,6 +295,7 @@ export function check(doc) {
       else if (labels.filter(x => x === s.label).length > 1) out.push(`${a.id}: step label \`${s.label}\` is used twice`);
       // A label cut from its question (an earlier tool kept four words) ends on a joining word; name the step instead.
       else if (/-(and|or|but|the|a|an|of|in|on|to|for|with|is|are|be|does|do|can|this|that|each|it)$/.test(s.label)) out.push(`${a.id}: step label \`${s.label}\` ends on "${s.label.split('-').pop()}" and reads as cut off; name what the step settles`);
+      if (String(s.when ?? '').trim() && !conditionOk(String(s.when).trim())) out.push(`${a.id}: step \`${s.label}\` has When: ${String(s.when).trim()}, which is not one of ${CONDITIONS.join(', ')}`);
       if (!STEP_TYPES.includes(s.type)) out.push(`${a.id}: step \`${s.label}\` has type ${s.type}; one of ${STEP_TYPES.join(', ')}`);
       for (const [k, name, types] of STEP_PARTS) if (!types.includes(s.type) && (Array.isArray(s[k]) ? s[k].length : String(s[k] ?? '').trim()) && k !== 'ref') out.push(`${a.id}: step \`${s.label}\` (${s.type}) carries ${name}, which only ${types.join('/')} steps carry`);
       for (const x of s.ref?.rules ?? []) { const r = doc.rules.find(c => c.id === x); if (!r) out.push(`${a.id}: step \`${s.label}\` cites rule \`${x}\`, which is not in the catalogue`); else if (String(r.fields.Applies).trim() === 'always') out.push(`${a.id}: step \`${s.label}\` cites \`${x}\`, which applies always and is cited by no step`);

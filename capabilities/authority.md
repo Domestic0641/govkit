@@ -37,27 +37,35 @@ The owner may set a requirement aside for a named change, and the record says so
 
 (plan `direct-20261205`)
 
-### Requirement: The kit governs changes to what the project must do (R4)
-Work that changes the project's requirements, behaviour, architecture, policies or workflow rules goes through the kit's actions, unless the owner says otherwise.
+### Requirement: Work that changes the project goes through the kit (R4)
+Every piece of work the owner directs that changes the project is rated and takes the path its ratings give; none is done outside the kit.
 
 #### Scenario: Work that changes what the project must do
-- WHEN a request would change protected meaning
+- WHEN a request would change the project's requirements, behaviour, architecture, policies or workflow rules
 - THEN it begins with planning, which works out with the owner what is wanted
 
-#### Scenario: The owner says to do it directly
-- WHEN the owner says to do a piece of work directly
-- THEN it is done directly for the scope the owner named and no further, and the commit quotes the owner's words
+#### Scenario: Operational work
+- WHEN the owner directs work that uses what the project can already do and changes none of it, such as cutting a release or moving a project with an existing command
+- THEN it is done on the owner's word, with no item and no plan
 
-#### Scenario: Direct work makes a requirement untrue
-- WHEN direct work makes one of a capability's requirements untrue
-- THEN the agent says so and offers the owner the edit to that requirement
+#### Scenario: Read-only work
+- WHEN the owner directs work that reads, analyses or answers a question and changes nothing
+- THEN it is done on the owner's word, with no item and no plan
+
+#### Scenario: The owner names the path
+- WHEN the owner says that a piece of work is to take the simple path
+- THEN it does, for the scope the owner named and no further, and the owner's words are recorded with its ratings
+
+#### Scenario: Simple work would make a requirement untrue
+- WHEN work on the simple path turns out to make untrue a requirement that its item did not name
+- THEN the agent stops, says so, and the work goes on only with the owner's yes to the edit of that requirement
 
 #### Scenario: Urgency or small size
-- WHEN work is urgent or small and the owner has not said to do it directly
-- THEN it still begins with planning
+- WHEN work is urgent or small
+- THEN it is still rated, and neither urgency nor size lowers a rating
 
 #### Scenario: No direction from the owner
 - WHEN a session has no direction from the owner
 - THEN it writes nothing
 
-(plan `direct-20261205`)
+(plan `levels`)

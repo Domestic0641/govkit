@@ -2,8 +2,8 @@
 
 ## Requirements
 
-### Requirement: A change reaches the default branch only when the owner accepts it (R1)
-Nothing of a change is merged into the default branch before the owner's acceptance.
+### Requirement: A change reaches the default branch only on the owner's yes (R1)
+Nothing of a change is merged into the default branch without the owner's yes: their acceptance, or on the simple path their yes to its one ask.
 
 #### Scenario: The owner accepts
 - WHEN the owner accepts the change
@@ -13,10 +13,18 @@ Nothing of a change is merged into the default branch before the owner's accepta
 - WHEN the owner withdraws a change
 - THEN its drafts, and its branch when nothing was built on it, are removed, and the withdrawal is recorded with the owner's words
 
-(plan `direct-20261205`)
+#### Scenario: Simple work is finished
+- WHEN work on the simple path is delivered, the check of the delivery has no open finding and the project's check has passed on the code being merged
+- THEN it is merged on the owner's yes to its one ask, any requirement text its item holds is applied to the capability exactly as approved, and the owner is given a report of what was done, what the check found and what it cost
+
+#### Scenario: Simple work with a finding left
+- WHEN the check of simple work leaves a finding the agent cannot settle within what the owner approved
+- THEN nothing is merged, and the owner is asked
+
+(plan `levels`)
 
 ### Requirement: The owner accepts what they can observe (R2)
-The owner accepts a change against the scenarios of the requirements its items add or change, on evidence they can see.
+The owner accepts a change against the scenarios of the requirements its items add or change, on evidence they can see; for simple work the check of the delivery judges them.
 
 #### Scenario: The owner is asked to accept
 - WHEN a change is put to the owner for acceptance
@@ -31,14 +39,18 @@ The owner accepts a change against the scenarios of the requirements its items a
 - THEN its line records what the owner said they saw, or, when the owner accepts without looking, says "not observed" with their words
 
 #### Scenario: Ticked tasks
-- WHEN every task is marked done
+- WHEN every task of work beyond the simple path is marked done
 - THEN the change is still put to the owner on its scenarios
+
+#### Scenario: Simple work that changes a requirement
+- WHEN simple work whose item changes a requirement is delivered
+- THEN the check of the delivery judges whether each of its scenarios is shown by evidence, before the merge
 
 #### Scenario: Part of a change is not accepted
 - WHEN the owner does not accept part of a change
 - THEN the change is not merged, and what the owner did not accept is recorded as findings
 
-(plan `direct-20261205`)
+(plan `levels`)
 
 ### Requirement: Acceptance changes the requirements exactly as the items say (R3)
 When a change is accepted, the capabilities' requirements are changed as its items say, and the items are marked delivered.

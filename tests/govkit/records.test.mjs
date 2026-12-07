@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {footEntry} from '../../govkit/bin/lib/foot.mjs';
-import {parseLedger, serializeLedger, newEntry, validateEntry, appendEntry, appendOnly, listEntries, entryDef, HEADER_KEYS, REQUIRED} from '../../govkit/bin/lib/records.mjs';
+import {parseLedger, serializeLedger, newEntry, validateEntry, appendEntry, appendOnly, listEntries, entryDef, sectionsFor, HEADER_KEYS, REQUIRED} from '../../govkit/bin/lib/records.mjs';
 import {purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir, recordOf, followUpFile, GOVERNANCE_LEDGER, RESEARCH_FILE} from '../../govkit/bin/lib/paths.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -166,7 +166,8 @@ test('a re-check in the planner\'s context may be the short entry; an independen
 
 const Q = {'check-tasks': '## Do the tasks carry the whole meaning and nothing more?', 'check-documents': '## Are the Tests and Documentation sections sound?', 'review-risks': '## Are the stated risks true, and what was left out?', 'review-meaning': '## Can the tasks deliver the meaning and serve the purposes?', 'challenge-research': '## Is the research enough to judge the approach?', 'challenge-alternatives': '## Is there a better way the plan did not list?', 'level-right': "## Is the plan's level right?"};
 const IMP = '## What could be improved';
-const DQ = ['## What was read and what the check flagged?', '## Is each task delivered as planned?', '## Did anything unplanned change?', '## Were the planned tests and documents made?', '## Is each scenario shown by evidence?'];
+const SIMPLE_Q = '## Does the result stay within its listed parts, its ratings and every requirement the item did not name?';
+const DQ = ['## What was read and what the check flagged?', '## Is each task delivered as planned?', '## Did anything unplanned change?', SIMPLE_Q, '## Were the planned tests and documents made?', '## Is each scenario shown by evidence?'];
 
 test('the two independent reviews hold one section for each question of their level', () => {
   const heads = text => text.split('\n').filter(l => l.startsWith('## '));
@@ -178,6 +179,19 @@ test('the two independent reviews hold one section for each question of their le
   assert.deepEqual(heads(review('delivery-review')), ['## Proofs run', '## Mechanical check', ...DQ, IMP, '## Findings']);
   const msg = validateEntry(kit, parsed(review('plan-review', 'check').replace(Q['check-documents'], '## Research covers')))[0];
   assert.ok(msg.includes('"## Research covers" is not one of the template\'s headings'), msg);
+});
+
+test('the review entries carry the conditions of their steps: a plan with ratings is asked the sections that are due', () => {
+  const holds = (simple, open, text = false) => ({simple, beyond: !simple, open, 'requirement-text': text});
+  const delivery = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'delivery-review'), level, h).filter(x => DQ.includes(x));
+  assert.deepEqual(delivery(holds(true, false)), [DQ[0], DQ[1], DQ[2], SIMPLE_Q], 'simple work with no requirement text: no tests and documents, no scenarios');
+  assert.deepEqual(delivery(holds(true, false, true)), [DQ[0], DQ[1], DQ[2], SIMPLE_Q, '## Is each scenario shown by evidence?'], 'requirement text brings the question on scenarios');
+  assert.deepEqual(delivery(holds(false, false)), DQ.filter(x => x !== SIMPLE_Q), 'beyond the simple path: every question but the simple path\'s');
+  assert.deepEqual(delivery(null), DQ, 'a plan with no ratings is asked everything');
+  const plan = (h, level) => sectionsFor(kit, entryDef(kit, 'plan-ledger', 'plan-review'), level, h);
+  assert.ok(!plan(holds(false, false), 'challenge').includes(Q['challenge-research']) && !plan(holds(false, false), 'challenge').includes(Q['challenge-alternatives']), 'openness low: neither question on an open problem');
+  assert.ok(plan(holds(false, true), 'challenge').includes(Q['challenge-research']) && plan(holds(false, true), 'challenge').includes(Q['challenge-alternatives']));
+  assert.ok(plan(null, 'challenge').includes(Q['challenge-research']), 'a plan with a Review line at challenge is asked both');
 });
 
 test('the evidence entry holds the section that asks what could be improved', () => {

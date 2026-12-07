@@ -8,7 +8,9 @@ read.
 
 Everything is checked before the owner is asked, and again before anything
 is written. After the owner's yes the command does the rest, in this order,
-and each step can be taken again safely if a later one fails.
+and each step can be taken again safely if a later one fails. For simple
+work the yes is the one given at the plan ("The end of simple work", below);
+the steps are the same.
 
 1. **Builds the merge apart.** In a scratch worktree at the default
    branch's tip it merges the change's branch without committing. A
@@ -54,6 +56,40 @@ again, from any checkout: it does what is left, publication and cleanup.
 A conflict or a failed check is the route `blocked`: the change goes back
 through `planning`. There is no completion worker: after the owner's yes no
 judgment is left, and what can fail is refused before anything is written.
+
+## The end of simple work
+
+Simple work (`rules/ratings.md`, "Who reviews") is asked once, at the plan,
+and that ask says what a yes does: the work is built, checked, merged and
+published as the project's policy says. So completion asks nothing. The
+agent takes the route `accepted` with no owner words, and the command:
+
+- **Takes the yes from the record.** It is the owner's words in the plan's
+  latest approval entry. With none recorded the route is refused (`no-yes`)
+  and the owner is asked.
+- **Merges only on a clean check of the result.** The delivery review must
+  have passed, and no finding may be open: with one open, nothing is merged
+  (`open-findings`) and the owner is asked what to do with it. The project's
+  check must have passed on the code being merged, as for any merge.
+- **Writes the completion entry itself**, with the yes as its authority.
+  Each scenario of a requirement the item adds or changes is recorded as
+  judged by the delivery review, which asked whether it is shown by evidence;
+  an item that changes no requirement records "none".
+- **Applies the item's requirement text** in the merge, exactly as the owner
+  approved it in the ask, by the steps above.
+- **Does not wait for follow-ups.** A follow-up the work offered does not
+  hold the merge. It is named in the report and put to the owner at the next
+  ask about what is wanted (`rules/follow-ups.md`).
+- **Prints the report**, which the agent shows the owner: that the work was
+  merged on their yes; what was done, task by task, with the worker of each;
+  what the delivery review and the project's check found; the ratings and
+  any raise since the approval; the requirement text applied; the cost; and
+  the follow-ups offered.
+
+Work whose rating was raised off the simple path does not end this way: its
+plan is reviewed, and it ends with the owner's acceptance, like any other.
+The acceptance ask of work beyond the simple path names the ratings and any
+raise.
 
 ## Publication policy
 

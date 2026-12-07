@@ -18,10 +18,13 @@ planner
    line the plan changes or removes still reads as the plan quotes it.
    - Blocked if: a scenario has no evidence, a finding is open, or a requirement an item changes or removes has changed since the item was approved
 2. judge `accept` · Does the owner accept the change?
+   - When: beyond
    - Options: accepted / not accepted
    - Stop: always
    - Ask: write the message in plain words, in three parts. (1) What was
-     delivered: what is different for the owner now. (2) The proof: what
+     delivered: what is different for the owner now, with the work's three
+     ratings and any raise since the approval (the check prints them).
+     (2) The proof: what
      was run and what it showed. (3) For you to check: a short numbered
      list from the `owner` rows the check (`accepted --check`) printed
      (the delivery review's `To check:` lines say what to look at),
@@ -33,10 +36,17 @@ planner
 3. act `record-answer` · Write the completion entry with the owner's words:
    the acceptance, or the reasons as findings. Finish the Scenarios lines
    the command wrote.
+   - When: beyond
    - Ref: rules `findings`
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
-4. act `apply-delivered` · Take the route `accepted`. The command applies
+4. act `merge-on-yes` · Take the route `accepted` with no owner words: the
+   work is merged on the owner's yes to its one ask, and the owner is not
+   asked again. Show the owner the report the command prints. When the
+   command refuses because a finding is open, ask the owner.
+   - When: simple
+   - Ref: rules `follow-ups`
+5. act `apply-delivered` · Take the route `accepted`. The command applies
    the items' requirement changes, merges and publishes; nothing is applied by
    hand.
    - Mutates: the capability's Delivered file
@@ -51,6 +61,7 @@ planner
   - Kind: end
   - Decided by:
     - `accept` → accepted
+    - `merge-on-yes`
     - `apply-delivered`
 - **not accepted** → planning
   - Kind: next
@@ -60,7 +71,13 @@ planner
 
 **Notes:**
 Every check runs before the owner is asked; after the owner's yes the route
-only applies and merges, and asks nothing more. The command, not the agent,
+only applies and merges, and asks nothing more. Simple work has no ask here:
+its one yes was given at the plan. The route merges on it when the delivery
+review passed with no open finding and the project's check passed on the code
+being merged, and prints the report: what was done, what the check found, the
+ratings and any raise, the requirement text applied, the cost and any
+follow-up the work offered. Those follow-ups do not hold the merge; they are
+put to the owner at the next ask about what is wanted. The command, not the agent,
 applies the items' requirement changes. A completed plan is
 never reopened: a fix is a new wanted item.
 The route command of `accepted` first runs the project's declared check, if

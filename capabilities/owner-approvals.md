@@ -7,7 +7,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: An intent to approve
 - WHEN the owner is asked to approve an intent
-- THEN the command composes the ask from the items: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
+- THEN the command composes the ask from the items, after one line with the first-look ratings: for each item a block headed with its number and title, giving its capability marked new or existing, what it depends on, its Why, What changes and Not included; and last, what a yes does: the items recorded, their order and the recommendation of what comes next
 
 #### Scenario: A new capability
 - WHEN the intent proposes a new capability
@@ -15,11 +15,15 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 #### Scenario: A meaning to approve
 - WHEN the owner is asked to approve a meaning
-- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, and at which level the plan will be reviewed and why, and ends with what a yes does
+- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, and what follows from them after a yes, and ends with what a yes does
 
 #### Scenario: One small item with its plan
 - WHEN one small item is asked together with its plan
 - THEN the item comes first, then how it will be built, then what a yes does, once, at the end
+
+#### Scenario: Simple work to approve
+- WHEN the owner is asked to approve simple work
+- THEN the ask gives the item (what is wanted, why this is the least that does it, and the exact text of any requirement added, changed or removed), the parts affected, the tasks and the three ratings, and ends with what a yes does: the work is built, checked, merged and published as the project's policy says, with no further ask
 
 #### Scenario: No record names in the ask
 - WHEN the ask is printed
@@ -33,7 +37,7 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is not shown the full record text
 - THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-(plan `intent-ask-from-items`)
+(plan `levels`)
 
 ### Requirement: A new capability needs a reason (R2) (removed)
 Moved to `planning`, "A new capability needs a reason".
@@ -114,10 +118,14 @@ Every ask to the owner lays out the options, recommends one, and says what a one
 (plan `observed-proofs-and-cheap-corrections`)
 
 ### Requirement: The owner is stopped only to approve what is wanted, to approve the plan and to accept the change (R8)
-A change stops for the owner at those three points, and at no other unless only the owner can settle it.
+A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once, and no work stops at any other point unless only the owner can settle it.
+
+#### Scenario: Simple work
+- WHEN work on the simple path runs from request to merge
+- THEN the owner is asked once, before anything is built, and is given a report at the end
 
 #### Scenario: A change with nothing unusual
-- WHEN a change runs from request to merge and no finding touches what the owner approved
+- WHEN work beyond the simple path runs from request to merge and no finding touches what the owner approved
 - THEN the owner is asked at those three points only, or at two when one small item is approved together with its plan
 
 #### Scenario: What is wanted is worked out in conversation
@@ -136,7 +144,7 @@ A change stops for the owner at those three points, and at no other unless only 
 - WHEN the work cannot go on truthfully without something only the owner knows or decides
 - THEN the agent stops and asks that one question
 
-(plan `direct-20261205`)
+(plan `levels`)
 
 ### Requirement: The owner is spoken to in plain everyday words (R9)
 Whatever the agent writes for the owner can be read quickly by someone who does not know the kit.

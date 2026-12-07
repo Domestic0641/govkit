@@ -6,15 +6,19 @@ import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
 import {FOOT} from './foot.mjs';
-import {inLevel, LEVELS} from './plan.mjs';
+import {inLevel, LEVELS, CONDITIONS, conditionOk, isDue, follows} from './plan.mjs';
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
-const HEADING = /^## /;
+const HEADING = /^## /, BLOCK = /^### /;
 // An instruction line of a template section starts with "> ". A section the command fills starts with the line "> (written by the command)".
 export const COMMAND_MARK = '(written by the command)';
 export const isInstruction = l => l === '>' || l.startsWith('> ');
 const instructionText = l => l.slice(2);
+// A template section (a `## ` heading), or a block of it (a `### ` heading), may carry the line `> When: <condition>` among its instruction lines (the condition is one of plan.mjs CONDITIONS, the same list a card step uses);
+// the section is due only when the condition holds. A section with none is always due.
+const WHEN = /^When:[ \t]*(.*?)[ \t]*$/, isWhen = l => isInstruction(l) && WHEN.test(instructionText(l));
+
 // The sections of an entry body: [{heading, lines}] (lines before the first heading are not a section).
 export function sectionsOf(body) {
   const out = [];
@@ -74,15 +78,16 @@ export function entryDef(kitRoot, record, kind) {
     const e = /^<([^<>]*)>$/.exec((f ? f[1] : m[2]).trim());
     if (e && e[1].includes('|')) { enums[m[1]] = e[1].split('|').map(s => s.trim()); if (!f && !OPTIONAL.includes(m[1])) words[m[1]] = m[2].trim(); }   // `words`: the choice a writer makes, shown in the draft's field line
   }
-  const sections = [], guidance = {}, commandFilled = new Set();
+  const sections = [], guidance = {}, commandFilled = new Set(), whens = {};
   if (first >= 0 && first < (foot >= 0 ? foot : lines.length)) {
-    let cur = null;
+    let cur = null, block = null;
     for (const l of lines.slice(first, foot >= 0 ? foot : lines.length)) {
-      if (HEADING.test(l)) { cur = l; sections.push(l); guidance[l] = []; } else if (isInstruction(l)) guidance[cur].push(instructionText(l));
+      if (HEADING.test(l)) { cur = l; block = null; sections.push(l); guidance[l] = []; } else if (BLOCK.test(l)) block = l;
+      else if (isInstruction(l)) { const w = cur && WHEN.exec(instructionText(l)); if (w) whens[block ?? cur] = w[1]; else guidance[cur].push(instructionText(l)); }
     }
     for (const h of sections) { if (guidance[h][0] === COMMAND_MARK) { commandFilled.add(h); guidance[h].shift(); } guidance[h] = guidance[h].join('\n').trim(); }
   }
-  return {record, kind, keys, enums, fixed, words, sections, guidance, commandFilled};
+  return {record, kind, keys, enums, fixed, words, sections, guidance, commandFilled, whens};
 }
 
 const headerKeys = kitRoot => readFileSync(join(kitRoot, 'records', 'header.md'), 'utf8').replace(/\r\n/g, '\n').split('\n').filter(l => KEY.test(l)).map(l => KEY.exec(l)[1]);
@@ -104,16 +109,52 @@ const levelOfEntry = (kind, level) => kind === 'delivery-review' ? 'challenge' :
 // The questions of a review card: Map(heading → step label).
 export const questionsOf = (kitRoot, kind) => new Map((load(kitRoot).actions.find(a => a.id === kind)?.steps ?? []).filter(s => s.ask).map(s => [questionHeading(s.ask), s.label]));
 // The sections an entry of this level holds, in the template's order.
-export function sectionsFor(kitRoot, def, level) {
-  if (def.record !== 'plan-ledger' || !['plan-review', 'delivery-review'].includes(def.kind)) return def.sections;
+// With `holds`, the sections whose `When:` does not hold are left out.
+export function sectionsFor(kitRoot, def, level, holds) {
+  const due = def.sections.filter(h => isDue(def.whens?.[h], holds));
+  if (def.record !== 'plan-ledger' || !['plan-review', 'delivery-review'].includes(def.kind)) return due;
   const q = questionsOf(kitRoot, def.kind), at = levelOfEntry(def.kind, level);
-  return def.sections.filter(h => !q.has(h) || inLevel(q.get(h), at));
+  return due.filter(h => !q.has(h) || inLevel(q.get(h), at));
+}
+// The headings (without `## `) of the sections of a template that are due for a plan with these `holds` and are asked for: a section whose instruction begins "Optional" is not.
+export function dueSections(kitRoot, record, kind, holds) {
+  const def = entryDef(kitRoot, record, kind);
+  return sectionsFor(kitRoot, def, undefined, holds).filter(h => !/^Optional\b/.test(def.guidance[h] ?? '')).map(h => h.replace(/^## /, ''));
+}
+// The sections of the Meaning that a parsed plan with ratings must hold, read from the template; null for a plan with none (its check asks as it always did).
+export const dueOf = (kitRoot, plan) => plan?.ratings?.present ? dueSections(kitRoot, 'plan', 'meaning', follows(plan).holds) : null;
+// The text of a template with the sections that are not due taken out (its other lines stay as they are).
+export function dueText(text, def, holds) {
+  const out = []; let on = true;
+  let sectionOn = true;
+  for (const l of String(text).split('\n')) {
+    if (HEADING.test(l)) on = sectionOn = isDue(def.whens?.[l], holds); else if (BLOCK.test(l)) on = sectionOn && isDue(def.whens?.[l], holds);
+    if (on && !isWhen(l)) out.push(l);
+  }
+  return out.join('\n');
+}
+// The `### ` blocks of a template that are due for a plan with these `holds` (headings without `### `); a block with no `When:` is always due.
+export function dueBlocks(kitRoot, record, kind, holds) {
+  const def = entryDef(kitRoot, record, kind);
+  return templateOf(kitRoot, record, kind).split('\n').filter(l => BLOCK.test(l) && isDue(def.whens?.[l], holds)).map(l => l.replace(/^### /, ''));
+}
+// The blocks of the tasks part that a parsed plan with ratings must hold, read from the template; null for a plan with none.
+export const dueBlocksOf = (kitRoot, plan) => plan?.ratings?.present ? dueBlocks(kitRoot, 'plan', 'tasks', follows(plan).holds) : null;
+// Why a template's `When:` lines are wrong: a condition outside the list (the card check reports them).
+export function templateConditionProblems(kitRoot) {
+  const out = [];
+  for (const r of load(kitRoot).information) for (const e of r.entries ?? []) {
+    let def; try { def = entryDef(kitRoot, r.id, e.name); } catch { continue; }
+    for (const [h, w] of Object.entries(def.whens)) if (!conditionOk(w)) out.push(`${r.id} › ${e.name}: the section "${h}" has When: ${w || '(nothing)'}, which is not one of ${CONDITIONS.join(', ')}`);
+  }
+  return out;
 }
 
 const line = (key, value) => value === '' || value == null ? `${key}:` : `${key}: ${value}`;
 
 // The text of a draft entry: the header, a blank line, and the template's sections.
-export function newEntry(kitRoot, record, kind, header = {}) {
+// `options.holds`: for a plan with ratings, the sections that are not due are left out of the draft.
+export function newEntry(kitRoot, record, kind, header = {}, options = {}) {
   const def = entryDef(kitRoot, record, kind), given = {...header, record, kind};
   const lines = [], has = k => given[k] !== undefined && given[k] !== null && given[k] !== '';
   for (const k of headerKeys(kitRoot)) {
@@ -124,8 +165,8 @@ export function newEntry(kitRoot, record, kind, header = {}) {
   for (const k of def.keys) if (!lines.some(l => l.startsWith(`${k}:`))) lines.push(line(k, given[k] ?? def.fixed[k] ?? def.words[k] ?? ''));
   const t = templateOf(kitRoot, record, kind).split('\n'), foot = t.indexOf(FOOT), first = t.findIndex(l => HEADING.test(l));
   if (foot < 0 && first >= 0) {   // a review entry holds the question sections of its level
-    const keep = new Set(sectionsFor(kitRoot, def, given.level)), out = []; let on = true;
-    for (const l of t.slice(first)) { if (HEADING.test(l)) on = keep.has(l); if (on) out.push(l); }
+    const keep = new Set(sectionsFor(kitRoot, def, given.level, options.holds)), out = []; let on = true;
+    for (const l of t.slice(first)) { if (HEADING.test(l)) on = keep.has(l); if (on && !isWhen(l)) out.push(l); }
     t.splice(first, t.length - first, ...out);
   }
   if (foot >= 0) return `${t.slice(0, foot).join('\n').replace(/\n+$/, '')}\n\n${FOOT}\n${lines.map(l => `- ${l}`).join('\n')}\n`;
@@ -133,7 +174,7 @@ export function newEntry(kitRoot, record, kind, header = {}) {
 }
 
 // Why an entry is not complete: an array of plain messages, empty when it is. The body of an item or a purpose is not checked here.
-export function validateEntry(kitRoot, entry) {
+export function validateEntry(kitRoot, entry, holds) {
   const out = [], L = label(entry), keys = entry.header.map(h => h.key), value = k => (get(entry, k) ?? '').trim();
   let def = null;
   try { def = entryDef(kitRoot, value('record'), value('kind')); } catch (e) { out.push(`${L}: ${e.message}`); }
@@ -157,7 +198,7 @@ export function validateEntry(kitRoot, entry) {
     if (HEADING.test(l)) { cur = l; heads.push(l); text[l] = []; } else if (cur) text[cur].push(l);
   }
   const short = ['plan-review', 'delivery-review'].includes(def.kind) && /^same context\b/.test(value('reviewer')) && JSON.stringify(heads) === JSON.stringify(SHORT_SECTIONS);
-  const want = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, value('level'));
+  const want = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, value('level'), holds);
   if (JSON.stringify(heads) !== JSON.stringify(want)) {
     const extra = heads.filter(h => !want.includes(h)), missing = want.filter(h => !heads.includes(h));
     const why = extra.length ? `"${extra[0]}" is not one of the template's headings${extra.length > 1 ? ` (nor ${extra.length - 1} more)` : ''}` : missing.length ? `the template's heading "${missing[0]}" is missing` : 'the headings repeat or are out of the template\'s order';

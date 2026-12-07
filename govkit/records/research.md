@@ -25,12 +25,13 @@ status: open (written by the command)
 > Any section may be answered "not applicable: <why>".
 
 ## Where to look
-> The repository is always covered. A small task whose answer the repository
-> gives needs only a short note of what was looked at and found. A task that
-> is new to the project, or has several workable approaches, or will be
-> reviewed at the level challenge, also goes to outside sources, for
-> established practice and the alternatives. Prefer current primary sources,
-> and record each with its locator and date.
+> The repository and the project's own evidence (logs, measurements, check
+> results, records) are always covered. A question whose answer they give
+> needs only a short note of what was looked at and found. How far the answer
+> goes beyond them follows the lower of the work's ratings for openness and
+> risk (rule `research`): at middle a short look for the established practice,
+> at high the alternatives compared from outside sources, or new evidence.
+> Prefer current primary sources, and record each with its locator and date.
 
 ## Budget and stop
 > How much effort the answer is worth, and when to stop: when the answer is

@@ -27,9 +27,13 @@ recorded: <time the route recorded the entry> (written by the command)
 ## Shown to the owner
 > (written by the command)
 > Written by the command from the plan: how it will be built (the summary
-> bullets), the What changes where table when it has one, how it is reviewed
-> in plain words, and "If you say yes" (the tasks are written, reviewed and
-> built next). The owner is shown this text, and the check fingerprints it.
+> bullets), the What changes where table when it has one, the three ratings
+> with a line of reason each and "After your yes: …" (a plan with a Review
+> line shows how it is reviewed instead), and "If you say yes". For simple
+> work it is the one ask: the item, why it is the least, the exact text of any
+> requirement it changes, the parts affected, the tasks, the ratings and what
+> a yes does (built, checked, merged and published, with no further ask). The
+> owner is shown this text, and the check fingerprints it, the ratings too.
 
 ## What changed
 > The command writes it: "first approval", or for a revised meaning the parts
@@ -60,7 +64,9 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > Any section may be answered "not applicable: <why>".
 
 ## Do the tasks carry the whole meaning and nothing more?
-> Level check. Each scenario of the items has a task that delivers it. The
+> Level check. Each scenario of the items has a task that delivers it. Parts
+> affected lists every part the work touches: each file a task changes is in
+> it or in a listed folder (a plan with a Review line has no such list). The
 > files and entries the tasks name exist. A cheap executor can do each task as
 > written from the repository alone. Each proof would show what it claims and
 > is one named test or one short check (a suite or a long job is a finding).
@@ -87,6 +93,7 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > change touches stays true, or the items change it. Say what you read and what it showed.
 
 ## Is the research enough to judge the approach?
+> When: open
 > Level challenge. Say whether the research is enough to judge the approach
 > and its alternatives, and what it rests on. If it is not, the finding is the
 > question that must be answered first, not an opinion. Every decision and
@@ -94,6 +101,7 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > left unasked.
 
 ## Is there a better way the plan did not list?
+> When: open
 > Level challenge. Test the plan's "Simpler alternatives considered". Look for
 > a simpler or better way that was not listed, or say why none exists, and say
 > what would make the approach fail. You may read the code and look things up;
@@ -101,9 +109,12 @@ meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the comm
 > as an open line when it should change the work.
 
 ## Is the plan's level right?
-> The level on the plan's Review line, and the reason under Why, are right for
-> this change: weigh the factors of the rule `independent-review` yourself. A
-> level that is too light is a finding that touches the meaning.
+> The three ratings (risk, openness and reach), each with its reason, are
+> right for this change: rate the work yourself by the rule `ratings`, and say
+> for each what you weighed and whether you agree. A rating that is too low is
+> a finding that touches the meaning. For a plan with a Review line, judge the
+> level on it and the reason under Why instead; a level that is too light is a
+> finding that touches the meaning.
 
 ## What could be improved
 > Anything you noticed that could improve the project or the way it works.
@@ -228,11 +239,20 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Every changed file no task names is explained, and each other change is
 > inside its task.
 
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+> When: simple
+> Every changed file is in the plan's Parts affected, the work is still as
+> its ratings say (nothing raised its risk, openness or reach), and it makes
+> untrue no requirement the item did not name. Say what you checked and what
+> it showed.
+
 ## Were the planned tests and documents made?
+> When: beyond
 > Each planned test was written and run. Each document makes its planned point
 > to its reader and is true of what was built.
 
 ## Is each scenario shown by evidence?
+> When: beyond or requirement-text
 > Each scenario of the requirements the items add or change is shown by
 > evidence, and the Delivered text the plan proposes is true of what was
 > built. For each scenario the plan has the owner confirm, add a line

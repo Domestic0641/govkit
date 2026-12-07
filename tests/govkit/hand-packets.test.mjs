@@ -497,6 +497,40 @@ test('hand starts the action itself when this session started it before; the wai
   assert.ok(w.output.includes('findings:\n- [open] a finding the reader must see') && w.output.includes('THE-ANSWER-LINE') && w.output.includes('cost: 0.25'), w.output);
 }));
 
+// ---- a plan with ratings (task 9): its first review is a fresh reviewer's, and the packet names the ratings
+const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const ratedHplan = (risk = 'middle', openness = 'low') => HPLAN('check').replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: ${openness}: REASON-OF-OPENNESS\nReach: low: REASON-OF-REACH`)
+  .replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
+
+test('E a plan with ratings: the first review is handed to a fresh reviewer and a draft made in context is refused; the packet names the three ratings', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ratedHplan()), {l} = fake();
+  start(ctx(wt), {action: 'plan-review', ...P});
+  fill(reviewDraft(wt));
+  refused('needs-independent', () => route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'}), /the plan has ratings, so its first review is by a fresh reviewer/);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'}), p = packetOf(wt, r.id);
+  assert.match(p, /at the level review\. Do these steps/);
+  assert.match(p, /- Risk: middle: REASON-OF-RISK\n- Openness: low: REASON-OF-OPENNESS\n- Reach: low: REASON-OF-REACH/);
+  assert.match(p, /Parts affected lists every part the work touches/);
+  assert.ok(!p.includes('Challenge the alternatives') && !p.includes('Challenge the research'), 'no open problem, no challenge steps');
+  assert.match(p, /^level: review$/m);
+  writeResult(wt, r.id);
+  handWait(ctx(wt, {launcher: l}), {id: r.id});
+  route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-fable-5-2/);
+}));
+
+for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a plan with openness ${openness} is reviewed at the level ${open ? 'challenge' : 'review'}: the packet and the entry ${open ? 'ask about the research and a better way' : 'do not'}`, () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ratedHplan('low', openness));
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const p = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'}).id);
+  assert.equal(p.includes('at the level challenge. Do these steps'), open);
+  assert.equal(p.includes('Challenge the alternatives'), open);
+  assert.equal(skeleton(p).includes('## Is there a better way the plan did not list?'), open);
+  assert.equal(skeleton(p).includes('## Is the research enough to judge the approach?'), open);
+  assert.match(skeleton(p), /## Is the plan's level right\?/);
+  assert.match(p, new RegExp(`^level: ${open ? 'challenge' : 'review'}$`, 'm'));
+}));
+
 test('hand starts the next action itself though this session never started it, and prints no card; when it is not the next, the refusal names the command', () => inRepo(repo => {
   const wt = planned(repo), {l} = fake();
   refused('not-started', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /the next action is plan-review: run govkit start plan-review p1\./);
