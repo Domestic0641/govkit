@@ -548,3 +548,37 @@ Caused by the second plan review's findings 4.1 to 4.6 (entry 4): how the effort
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
 - a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: profiles
+action: plan-review
+route: passed
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: ee6aa1001
+summary: The corrections answer the six findings of the second review; nothing new is open
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+Since the second review (entry 4), for its findings 4.1 to 4.6:
+- 4.1: task 1.1, its proof, the summary line and the decision on the effort check read reasoning tokens over three runs at each effort on Opus 5.5 and Fable 5.2, give the rule for "arrives", and call it a sign.
+- 4.2: task 6.3 adds the offer only while no recorded choice of planner covers the profile called for; the Tests line for task 6 has the case.
+- 4.3: task 5.8 gives `govkit models` a last line for the session at work; task 7.2 names that command; the Tests line for task 2 has it.
+- 4.4: the row "A session on a weaker profile" says the second stop is shown by a test.
+- 4.5: accepted; a line under Risks, and the follow-up on the cost record.
+- 4.6: the decision "A model you name wins" says what the item changes; two pairs of profiles.
+Also from the notes: the order of efforts and the three edge placements in task 5.2, a settings folder of its own for the trial (9.1), a refusal case for a profile's model the host does not offer (Tests, task 4), the build-time stop in the card (7.2), the live check named in the guide (8.1).
+
+## Checked against
+The plan at 19364fa19 read against each finding line of entry 4 and against the item on the records branch: the scenarios "A session on a stronger profile" (the offer at the next ask), "Changing the session's model" (the kit says the profile afterwards) and "A session on a weaker profile" (asked again) each have a task step and a test or trial line that shows them. Task 5 now has eight steps, the template's limit. The tasks' test files and the commands they name exist. No test was run.
+
+## Findings
+- [note] Step 9.1 is one long sentence with two "so that" clauses; its meaning is clear · evidence: plans/profiles/plan.md, task 9.1
