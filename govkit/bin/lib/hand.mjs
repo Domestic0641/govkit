@@ -20,6 +20,7 @@ import {fileImprovements} from './follow-up.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
 import {shownPath} from './target.mjs';
 import {receive, kindOfFile, submitLine, countOf, rowLines} from './record-cmd.mjs';
+import {heldLine} from './level.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, autoStart, sha1, targetOf, checkout, nextOf, draftDir, readStart, updateStart, stageOf, setHeader, hv, reviewedPlan, checkReviewedPlan, ensureExcluded, unchangedReasons} from './action.mjs';
 
 // The actions each unit may be handed from, the template of its result, and the workflow of its role.
@@ -143,7 +144,7 @@ function tasksInputs(repo, t, tasks) {
   const dr = ledger.filter(e => hv(e, 'kind') === 'delivery-review').at(-1);
   const fix = dr && hv(dr, 'route') === 'findings' ? found.filter(f => f.entry === dr.number && (f.status === 'open' || f.status === 'note' || (f.status === 'corrected' && /touches: *delivery\b/.test(f.text)))).map(f => f.line) : [];
   if (fix.length) inputs.push({heading: `Delivery review entry ${dr.number}: the lines to fix`, body: fix.join('\n')});
-  return {numbers: tasks, inputs};
+  return {numbers: tasks, inputs, intro: 'The actions on a task\'s "Actions:" line are approved; take only those actions. A task without the line has none. Stop before any other action that needs the owner\'s yes and return it as an open finding.'};
 }
 // The finding lines (with their settlements) of an entry, as the ledger holds them.
 const findingLines = e => e.body.split('\n').filter(l => /^- \[[^\]]+\]/.test(l));
@@ -255,6 +256,8 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking}) {
   const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
+  // Work the owner holds is not built: no task is handed until they say to go ahead.
+  if (unit === 'tasks') { const held = nextOf(ctx, doc, t).held; if (held) throw refuse('held', 'stop', `tasks are not handed: ${heldLine(t, held)}`, NOTHING_WRITTEN); }
   const dir = draftDir(repo, t), on = t.name;
   let started = readStart(dir), auto = null;
   if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
@@ -484,8 +487,8 @@ export function status(ctx) {
       continue;
     }
     const pt = {kind: 'plan', name: p.plan, label: `plan ${p.plan}`};
-    let n; try { n = nextOf(ctx, doc, pt).action; } catch (e) { n = `unknown (${firstLine(e)})`; }
-    L.push(`- ${p.plan} (items ${p.items.join(', ') || '?'}): next ${n ?? 'nothing'}`);
+    let n, held = null; try { const r = nextOf(ctx, doc, pt); n = r.action; held = r.held ?? null; } catch (e) { n = `unknown (${firstLine(e)})`; }
+    L.push(`- ${p.plan} (items ${p.items.join(', ') || '?'}): ${held ? `held by the owner (\"${held.words}\"); go ahead with: govkit hold ${p.plan} go --owner "<their words>"` : `next ${n ?? 'nothing'}`}`);
     try { L.push(`  - ${planCostLine(ctx, pt)}`); } catch { /* no cost line */ }
   }
   if (!plans.length) L.push('none');

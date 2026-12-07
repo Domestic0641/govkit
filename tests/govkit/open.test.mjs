@@ -216,7 +216,7 @@ test('the plan is checked in scratch for one small item with the intent: the com
   fill(join(dir, 'governance-ledger.approval.md'));
   const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
   assert.match(out, /Put this to the owner:\n\nFirst look \(a first guess\): risk low, openness low, reach low\.\n\n### Item 1 of 1: /);
-  assert.match(out, /### How it will be built[\s\S]*### If you say yes\n\n- The wanted item is recorded[\s\S]*- The plan's tasks are written next/);
+  assert.match(out, /### How it will be built[\s\S]*### Actions that need your yes[\s\S]*### If you say yes\n\n- The wanted item is recorded[\s\S]*- The plan's tasks are written next[\s\S]*### Your choice[\s\S]*Say yes to approve and begin\./);
   assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
   const wt = open(ctx(repo), {name: 'p1', items: 'beta', approved: 'both, as shown'}).worktree;
   const done = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'both, as shown'}).output;
@@ -475,7 +475,7 @@ test('plan written: a task of more than eight steps is a note in the output, not
   assert.match(route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'}).output, /^commit: /);
   const e = parseLedger(read(join(wt, 'plans/p1/ledger.md'))).entries[0];
   assert.equal(e.header.find(x => x.key === 'summary').value, 'A sample.');
-  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: checked here, by the planner, that it is complete and consistent. Why: a fixture plan') && e.body.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && e.body.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.') && !e.body.includes('Executive summary'));
+  assert.ok(e.body.includes('## Shown to the owner\n### How it will be built\n\n- A sample.\n') && e.body.includes('How it is reviewed: checked here, by the planner, that it is complete and consistent. Why: a fixture plan') && e.body.includes('### Simpler alternatives considered\n\n- Reading the file by hand') && e.body.includes('### Risks and assumptions\n\n- Assumes: the notes file stays small') && e.body.includes('### If you say yes\n\n- The plan\'s tasks are written next, then reviewed, then built.\n- Only the actions listed above are taken') && e.body.includes('### Actions that need your yes') && e.body.includes('### Your choice') && e.body.includes('Say yes to approve and begin.') && !e.body.includes('Executive summary'));
 }));
 
 test('the owner\'s yes given at open stands for the first plan written while the Meaning is unchanged; open and the check say so', () => inRepo(repo => {
@@ -535,6 +535,10 @@ Reach: low: one file
 
 - \`README.md\`: the find command is described · used by: readers
 - Evidence read: none bears on this work
+
+## Actions that need a yes
+
+- none, because nothing here needs one.
 
 ## Tasks
 

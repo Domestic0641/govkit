@@ -28,7 +28,7 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks
    - Produces: `plan-ledger` › delivery-review
-4. review `stays-within-plan` · Check that the work stayed within what the owner approved in the one ask.
+4. review `stays-within-plan` · Check that the work stayed within what the owner approved in the one ask. Compare the actions the evidence says were taken (its section "Actions that needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines; one that none of them covers is a finding.
    - When: simple
    - Ask: does the result stay within its listed parts, its ratings and every requirement the item did not name
    - Of: `read-delivery`

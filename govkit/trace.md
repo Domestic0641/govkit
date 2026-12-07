@@ -12,6 +12,7 @@ has a row. No agent loads it; it is for checking the kit.
 | Only the owner's words are authority | `rules/always.md` 1; the `authority` line of `records/header.md`; the owner's words that the routes in `bin/lib/action.mjs` require |
 | A change to what the owner approved needs the owner's approval | `rules/findings.md`; `cards/planning.md`, `settle-findings`; `records/plan-ledger.md, approval` |
 | A waiver is recorded as a waiver | `records/plan-ledger.md, completion`, "Waived" and "Scenarios"; `records/plan-ledger.md, evidence`, "Proof observed" |
+| Some actions always need the owner's yes | `rules/always.md` 1; `records/plan.md`, "Actions that need a yes" and the task `Actions:` line; `bin/lib/plan.mjs`, `checkPlan` and the ask (`actionsBlock`); `cards/planning.md`, `develop-meaning`, `write-tasks`, `approve-meaning` and `settle-findings`; `cards/worker.md`; `cards/execute.md`; `records/plan-ledger.md, evidence`, "Actions that needed a yes"; `cards/delivery-review.md`, `stays-within-plan`; `bin/lib/complete.mjs`, `simpleReport` |
 | Work that changes the project goes through the kit | `rules/always.md` 4; `rules/ratings.md`, "Raising and lowering" (the owner names the simple path; `govkit level <plan> simple` in `bin/lib/level.mjs`); `cards/delivery-review.md`, `stays-within-plan`, and the question "Does the result stay within its listed parts, its ratings and every requirement the item did not name?" in `records/plan-ledger.md, delivery-review` |
 
 ## completion
@@ -53,12 +54,13 @@ has a row. No agent loads it; it is for checking the kit.
 
 | Requirement | Served by |
 |---|---|
-| An approval is a plain summary | `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval`; `records/plan.md`, Meaning; `bin/lib/plan.mjs` (`intentShown`, `askShown`, `planShown`, and `simpleShown` for the one ask of simple work; the ratings, their reasons and "After your yes" in each) |
+| An approval is a plain summary | `bin/lib/plan.mjs`, the actions block and the closing choice of each ask; `cards/planning.md`, `approve-intent`, `approve-meaning` and `write-meaning`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval`; `records/plan.md`, Meaning; `bin/lib/plan.mjs` (`intentShown`, `askShown`, `planShown`, and `simpleShown` for the one ask of simple work; the ratings, their reasons and "After your yes" in each) |
 | The minimum is shown before the approval | `cards/planning.md`, `shape-items` and the "left out" part of `approve-intent` and `approve-meaning`; `cards/plan-review.md`, `review-meaning`; `records/plan-ledger.md, plan-review`, "Can the tasks deliver the meaning and serve the purposes?" |
 | Planning stops only where a decision is needed | `cards/planning.md`, `understand`, `approve-intent` (Stop) and its Notes |
 | What is recorded as approved is what was shown | the check fingerprint on owner routes in `bin/lib/action.mjs`; "Shown to the owner" in `records/governance-ledger.md, approval` and `records/plan-ledger.md, approval` |
 | Every ask can be answered with one word | `rules/always.md` 5; the `Options` and `Ask` lines of the cards; `rules/follow-ups.md`, "The owner decides, once" |
 | The owner is stopped only to approve what is wanted, to approve the plan and to accept the change | the `Stop` lines of `approve-intent`, `approve-meaning` and `accept`; for simple work `accept` is not due (`When: beyond`) and `write-simple-tasks` puts the tasks into the one ask; `rules/always.md` 5; `rules/follow-ups.md`; `cards/planning.md`, Notes |
+| Approved work can be held | `bin/govkit.mjs hold` and `bin/lib/level.mjs`, `hold`; `bin/lib/action.mjs`, `nextOf` (held) and `start`; `bin/lib/hand.mjs` (tasks refused, `status` shows held); `cards/planning.md`, `approve-meaning` |
 | The owner is spoken to in plain everyday words | `rules/always.md` 5 |
 
 ## planning

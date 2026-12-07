@@ -195,7 +195,7 @@ test('the review entries carry the conditions of their steps: a plan with rating
 });
 
 test('the evidence entry holds the section that asks what could be improved', () => {
-  assert.deepEqual(entryDef(kit, 'plan-ledger', 'evidence').sections, ['## Done', '## Proof observed', '## Differs from the task', IMP, '## Findings']);
+  assert.deepEqual(entryDef(kit, 'plan-ledger', 'evidence').sections, ['## Done', '## Proof observed', '## Differs from the task', '## Actions that needed a yes', IMP, '## Findings']);
 });
 
 // A review draft as the command makes it, with every section filled.

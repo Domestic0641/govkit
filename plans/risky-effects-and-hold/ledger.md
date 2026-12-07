@@ -406,3 +406,163 @@ Findings 4.1 to 4.6 of entry 4; commit 1547b11ae and the plan as it stands; ever
 
 ## Findings
 - [note] The hold commit should hold only its trailer, so `govkit hold` works right after open, before the plan is committed; `govkit level`, its model, refuses then (task 3, step 3.1) · evidence: govkit/bin/lib/level.mjs setRatings (plan-changed refusal); govkit/bin/lib/action.mjs openRun (makes no commit)
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ec3f458ba
+summary: Plan and tasks name the actions that need a yes; absent section reads as none.
+task: 1
+outcome: done
+worker: tasks-20261207202846 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/bin/lib/plan.mjs`: `ACTIONS_LABEL`, `Actions` in `TASK_LABEL`, `actionsOfTask`/`actionsOfMeaning`; `parsePlan` returns `plan.actions` and per-task `actions`; `checkPlan` requires the section only when rated and `forAsk` (an older plan without it reads as none); placeholder check covers it; section added to `PROTECTED`. `govkit/records/plan.md`: the section, the task `Actions:` line and its template. Fixtures of seven test files gained the section; `plan.test.mjs` has five new `actions` tests; `hand-packets.test.mjs` asserts the Actions line reaches the packet.
+
+## Proof observed
+`node --test --test-name-pattern actions tests/govkit/plan.test.mjs tests/govkit/hand-packets.test.mjs`: 5 tests pass. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ec3f458ba
+summary: The plan, simple and combined asks show the actions block and end with the choice.
+task: 2
+outcome: done
+worker: tasks-20261207202846 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`plan.mjs`: `actionsBlock`, `choiceBlock`, `asksEnd`, `NO_ACTIONS`, `ACTIONS_ONLY`; every ask ends with the numbered actions (or a none line), the 'Only the actions listed above are taken' bullet, and 'Your choice' (approve and begin recommended, approve and hold, revise, withdraw) then 'Say yes to approve and begin.' `hand.mjs` `tasksInputs` tells the worker the Actions lines are approved and to return any other action as an open finding. Ask assertions in `plan.test.mjs`, `check-route.test.mjs`, `open.test.mjs` changed to the new ending; one case gives two actions and none.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs`: 204 pass, 0 fail. passed
+
+## Differs from the task
+The task's proof runs only `plan.test.mjs`; I also ran the two other files because their assertions changed.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ec3f458ba
+summary: `govkit hold` and `hold … go` hold approved work and release it on the owner's words; held is its own next shape.
+task: 3
+outcome: done
+worker: tasks-20261207202846 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`level.mjs`: `hold`, `holdOf`, `heldLine`; the hold is a commit of the same tree holding only the trailer `Govkit-Hold: held|go: <words>` (works before the plan is committed). `action.mjs`: `nextOf` returns `held` in place of execute once the plan review has passed, `next` prints 'held:', `start execute` refuses with `held`. `hand.mjs`: `hand --unit tasks` refuses, `status` shows held and the go command. `govkit.mjs`: usage, example, note, flags and arity. New `tests/govkit/hold.test.mjs` (beyond the simple path and the simple path).
+
+## Proof observed
+`node --test tests/govkit/hold.test.mjs`: 2 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+- [note] The hold is read from the newest `Govkit-Hold` commit on the change branch; a hold made before `open` is impossible (it refuses `not-open`), so on the simple path the ask's hold step runs after the yes opens the change · evidence: govkit/bin/lib/level.mjs `hold`
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ec3f458ba
+summary: The evidence entry records the actions taken and the simple report lists them.
+task: 4
+outcome: done
+worker: tasks-20261207202846 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`govkit/records/plan-ledger.md`: evidence section 'Actions that needed a yes' (before 'What could be improved'). `complete.mjs` `simpleReport` lists each action taken per task under 'Actions that needed a yes, taken:' or says none was taken. `flow.mjs` `execute` takes an `actions` argument; two new cases in `complete-merge.test.mjs`; `records.test.mjs` section list updated.
+
+## Proof observed
+`node --test --test-name-pattern simple tests/govkit/complete-merge.test.mjs`: 9 pass, 0 fail; `tests/govkit/records.test.mjs`: 20 pass. passed
+
+## Differs from the task
+Two cases (action taken, none taken) instead of one, and the records test's section list changed.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ec3f458ba
+summary: Rules and cards say what needs a yes and what to do; trace and AGENTS updated.
+task: 5
+outcome: done
+worker: tasks-20261207202846 · claude-bridge/claude-sonnet-5-5
+
+## Done
+`rules/always.md` rule 1: the six actions, project additions under 'Actions that always need a yes', the publishing setting is not one, stop and ask alone; Summary line. `AGENTS.md`: managed block regenerated with `render.mjs --static`, 'What is where' names `hold`. Cards: `planning.md` (develop-meaning, write-simple-tasks, write-tasks, approve-meaning with the choice and `govkit hold`, settle-findings for a returned action), `worker.md`, `execute.md` (blocker for the planner), `delivery-review.md` (`stays-within-plan` compares). `trace.md` rows for the two new requirements and the changed one.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: no problems; `node --test tests/govkit/render.test.mjs`: 13 pass, 0 fail. passed
+
+## Differs from the task
+The delivery review's comparison sits in the description of `stays-within-plan` and not in its Ask, because an Ask must equal a template section heading.
+
+## What could be improved
+none
+
+## Findings
+- [open] `stays-within-plan` runs only for simple work (`When: simple`), so work beyond the simple path has no delivery-review step that compares the actions taken with those approved · evidence: govkit/cards/delivery-review.md steps 3-4 · touches: tasks
