@@ -288,8 +288,8 @@ test('a template section with a When condition is drafted and asked only when it
 
 test('the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due', () => inRepo(repo => {
   const simple = follows({risk: 'low', openness: 'low', reach: 'low'}).holds, beyond = follows({risk: 'high', openness: 'low', reach: 'low'}).holds;
-  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Parts affected']);
-  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Parts affected', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on']);
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Parts affected', 'Actions that need a yes']);
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Parts affected', 'Actions that need a yes', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on']);
   assert.equal(dueOf(KIT, parsePlan('# Plan: p1\n\nItems: alpha\nReview: check\nWhy: x\n')), null, 'a plan with a Review line is asked as it always was');
   seed(repo);
   const c = ctx(repo), draft = text => text.includes('\n## Decisions\n');
@@ -298,7 +298,7 @@ test('the plan check and record submit ask a plan with ratings for exactly the M
   recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
   const text = read(join(dir, 'plan.md'));
-  assert.ok(text.includes('\n## Parts affected\n') && !draft(text) && !text.includes('\n## Executive summary\n') && !text.includes('\n## Not included\n'), 'the draft holds Parts affected and none of the sections that are not due');
+  assert.ok(text.includes('\n## Parts affected\n') && text.includes('\n## Actions that need a yes\n') && !draft(text) && !text.includes('\n## Executive summary\n') && !text.includes('\n## Not included\n'), 'the draft holds Parts affected and Actions that need a yes, and none of the sections that are not due');
   assert.ok(!text.includes('When: beyond'), 'the condition line is not left in the draft');
   const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
   assert.match(r.output, /Parts affected: /);

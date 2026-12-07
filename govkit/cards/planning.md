@@ -141,7 +141,7 @@ planner
    - Mutates: the plan-ledger approval entry
    - Produces: `plan-ledger` › approval
 16. judge `approve-meaning` · Approve the meaning?
-   - Options: approve / revise / withdraw
+   - Options: approve and begin / approve and hold / revise / withdraw
    - Stop: always
    - Ask: show the text the check printed under "Put this to the owner",
      unchanged, and ask; show the full text only when the owner asks. It ends

@@ -788,3 +788,38 @@ The owner is stopped only …: unchanged scenarios are shown by the existing tes
 - [corrected] The project check fails on two tests that pin the templates this change edited, and neither file is named by any task: `tests/govkit/record.test.mjs` line 289 expects the Meaning sections due for simple work to be only "Parts affected" (and the beyond list without the new section), but "Actions that need a yes" now has no When line and is due on both paths; `tests/govkit/records.test.mjs` line 172 (`DQ`) lacks the delivery-review section "## Was every action taken covered by an approval?" added by task 6 · evidence: the mechanical check, project check not ok 538 and 556; `govkit/records/plan.md`, `govkit/records/plan-ledger.md` · touches: tasks · why: task 7 updates the two tests, with the trace and Options-line notes
 - [note] `govkit/trace.md` names `stays-within-plan` for the actions comparison (it is now `actions-match`), and the changed stop requirement's row does not name the new stop for an action not approved · evidence: govkit/trace.md lines 15 and 62
 - [note] The `approve-meaning` step's `Options:` line still reads "approve / revise / withdraw"; its Ask offers approve and begin, approve and hold, revise and withdraw · evidence: govkit/cards/planning.md line 144
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: a58b9bdfd
+summary: The two template-pinning tests, the trace and the approve-meaning options now read the new sections and choices.
+task: 7
+outcome: done
+worker: tasks-20261207205102 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/record.test.mjs`: the Meaning sections due test lists "Actions that need a yes" for the simple path and the beyond path (after Parts affected), and the simple-path draft assertion checks it is held.
+- `tests/govkit/records.test.mjs`: the delivery review's list of questions (DQ) holds "Was every action taken covered by an approval?" after "Did anything unplanned change?"; the simple-work case in the next test now expects it too.
+- `govkit/trace.md`: the actions row names `actions-match` (was `stays-within-plan`); the row of the owner-stop requirement names the stop before an action not approved (rules/always.md 1, cards/worker.md, cards/execute.md).
+- `govkit/cards/planning.md`: `approve-meaning` Options line is now "approve and begin / approve and hold / revise / withdraw".
+
+## Proof observed
+`node --test --test-name-pattern "exactly the Meaning sections the template makes due|the two independent reviews hold one section" tests/govkit/record.test.mjs tests/govkit/records.test.mjs`: pass 2, fail 0. `node govkit/bin/check-cards.mjs`: "no problems". Also ran both whole test files: pass 42, fail 0. passed
+
+## Differs from the task
+no (besides updating the simple-work case in the sibling test of records.test.mjs, which the new DQ entry required)
+
+## What could be improved
+none
+
+## Findings
+none
