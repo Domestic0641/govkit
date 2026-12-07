@@ -38,8 +38,8 @@ header at the foot, under `## Record`.
 ## Entry kind: requirements
 
 Changed only by `completion`, when the owner accepts a change: the command
-applies the requirement changes of the items the change delivered. No one
-edits this file by hand, except in direct work the owner approved.
+applies the requirement changes of the items the change delivered, on the
+simple path too. No one edits this file by hand.
 
 ```
 # <capability name>

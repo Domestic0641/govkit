@@ -42,6 +42,11 @@ first yes.
 A command that could hold a sentence but is not built does not count: the
 sentence stays as text and is listed in `needs.md`.
 
+The reasons for a policy live in none of these places. The policy on how
+work is rated, and what the ratings decide, has its decisions, their
+reasons and what was rejected in `docs/ratings-policy.md`; the rule
+`ratings` holds only the criteria.
+
 ## What each place holds
 
 | Place | Holds | Does not hold |

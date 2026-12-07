@@ -48,10 +48,23 @@ kit.
   the owner has approved it and the approval is recorded. A capability's purpose and requirements, and the
   wanted items, are protected meaning too.
 - **Review:** a check of written work against what it must match, recorded
-  in the ledger. It is made at one of three levels. A **check** is made by
-  the planner in its own context. A **review** and a **challenge** are made
-  by a fresh reviewer: a separate context that receives the work and its
-  evidence, and no summary from whoever produced them.
+  in the ledger. Who makes it follows the work's ratings for risk, openness
+  and reach. A plan beyond the simple path is reviewed by a **fresh
+  reviewer**: a separate context that receives the work and its evidence,
+  and no summary from whoever produced them. On an open problem (openness
+  middle or high) that reviewer also judges whether the research is enough
+  and whether a better way exists. A delivery is reviewed by the planning
+  session in its own context, and by a fresh reviewer when the work's risk
+  is rated high, when the planning session carried out the tasks itself,
+  when the mechanical check raises a doubt, or when the change is too large
+  to read in the planning session's context.
+- **Simple path:** the path of work rated low for risk, low for openness
+  and low or middle for reach, and of work the owner says takes it. The
+  owner is asked once, with what is wanted and the tasks. The plan is not
+  reviewed, the delivery is, and the work is merged on that one yes and
+  ends with a report to the owner. All other work is beyond the simple
+  path: the owner approves what is wanted and the plan, a fresh reviewer
+  reviews the plan, and the owner accepts the change.
 - **Record:** what an action commits. Its template names the judgments the
   action must make and the proof it must give. A complete record is what
   lets the action take a route. An **artifact** holds meaning as it stands
@@ -75,6 +88,7 @@ kit.
 | `authority` | What only the owner decides, what the agent may do without asking, and when the kit applies. |
 | `owner-approvals` | When the owner is stopped, how they are asked, and what is recorded as their answer. |
 | `planning` | How the project's work is planned: the wanted items and their order, the follow-ups that feed them, and the plan that delivers an item. |
+| `proportion` | How much process a piece of work gets: how it is rated for risk, openness and reach, and what the ratings decide. Its requirements come with the wanted item `work-is-rated`. |
 | `research` | What the planner finds out before it recommends anything, and where that is kept. |
 | `review` | How written work is checked before it is relied on: the plan before it is built, and the delivery before the owner is asked to accept it. |
 | `execution` | How the tasks of a change are carried out: by whom, in which context, and where the work is kept. |
@@ -106,14 +120,19 @@ that they are true.
 
 | Action | Owner stop | A complete record shows |
 |---|---|---|
-| Planning | approves what is wanted, then the plan's meaning (in one stop for one small item) | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next; the approved meaning; tasks that deliver it |
+| Planning | approves what is wanted, then the plan's meaning; simple work is asked once, with what is wanted and its tasks | the research and repository scan; each capability's purpose written or changed; each item's outcome, dependencies, and requirements with their scenarios; what to work on next; the approved meaning; tasks that deliver it |
 | Plan review | none | that the capabilities and their requirements, the wanted items, the research, the meaning and the tasks were read together; the judgments made; the findings |
 | Execute | none | the evidence for each task |
 | Delivery review | none | the mechanical check; each task's delivery compared with the plan and the evidence; the findings |
-| Completion | accepts the change | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
+| Completion | accepts the change; none for simple work, which is merged on its one yes and reported | each scenario met on observable evidence; then integration, and the requirements changed as the items say |
 
 A sixth card, the worker, does a unit that one of the five hands over and
 returns it. It has no owner stop and no route of its own.
+
+Simple work has no plan review: planning's route goes to execute. Each step
+of a card and each section of a record says when it is due, and an agent is
+shown only what the work's ratings call for (`rules/ratings.md`;
+`docs/ratings-policy.md` gives the reasons).
 
 ## How guidance is delivered
 
@@ -134,8 +153,8 @@ rule. A rule exists only in two cases:
   then stated once and loaded by the actions that use it; or
 - it stands above every action and governs the kit as a whole. These rules
   are always loaded, and they are the fewest that these requirements need:
-  only the owner's words are authority and the kit governs changes to what
-  the project must do (`authority`), the owner is spoken to in plain words
+  only the owner's words are authority and work that changes the project
+  goes through the kit (`authority`), the owner is spoken to in plain words
   (`owner-approvals`), decisions are committed
   (`records`), and noticed work becomes a follow-up (`planning`).
 

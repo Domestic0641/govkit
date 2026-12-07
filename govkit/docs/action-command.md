@@ -10,7 +10,7 @@ comes from its card, so adding or changing a card needs no code.
 | Call | What it does |
 |---|---|
 | `govkit next [<name>]` | Says which action is next for the plan, and why; with no name, the project view. Reads only. |
-| `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. When the work will be handed (a first plan review at the level `review` or `challenge`, an `execute` whose tasks all name a worker in Where, a delivery review that needs a fresh session), the start is short: the target and its state, the open findings, what will be handed and the exact `govkit hand … --wait` line, what the planner does on the return (judge it by its entry, submit, route) and the routes; it leaves out the plan, the items, the requirements, the standards and the records' instructions, and `--full` prints everything. The drafts are still made. `hand` with no earlier `start` stays allowed: it starts the action itself. |
+| `govkit start <action> <name> [--full]` | Checks that the action may start; prints the inputs and the card; writes the draft files the action must fill. The drafts folder is printed once, as a short path. A repeat in one session prints a line in place of the card; if that session has started the action for the plan before, it prints only what is new (routes, open and noted findings, the next command). `--full` prints the card and the inputs again. When the work will be handed (the first review of a plan with ratings, or of a plan whose `Review:` line says `review` or `challenge`; an `execute` whose tasks all name a worker in Where, a delivery review that needs a fresh session), the start is short: the target and its state, the open findings, what will be handed and the exact `govkit hand … --wait` line, what the planner does on the return (judge it by its entry, submit, route) and the routes; it leaves out the plan, the items, the requirements, the standards and the records' instructions, and `--full` prints everything. The drafts are still made. `hand` with no earlier `start` stays allowed: it starts the action itself. |
 | `govkit rule <name>` and `govkit standard <name>` | Print one rule or standard whole, every time they are asked. An unknown name is refused with the list of names. |
 | `govkit route <action> <name> <route>` | Checks the drafts and the route; `completion … accepted` runs the project's check only when no pass covers the code it will merge on the default branch's present commit: a pass recorded at the delivery review, or by an earlier `--check`, is reused (`project check: passed at the delivery review on this code; not run again`); makes the route's one commit on each branch it touches; says what is next. When this session has started the action for the plan before and it is the next action, the route starts it again first and says so in one line. |
 | `govkit hand <name> --unit <unit> [--model <id>] [--thinking <effort>] [--wait [--timeout <s>]]` and `govkit hand wait <id>` | Hands a unit of the started action to a worker, and takes its result into the drafts (`hand-over.md`). `--model` and `--thinking` (either or both) choose the model and effort of this hand-over alone. `--wait` hands and waits in one call. A wait gives up after `--timeout` seconds (540 by default) and says "still running after <n> s; wait again: …"; the worker goes on, and `govkit hand wait <id>` waits again. A `hand` for a plan whose action this session started before starts it again, in one line. |
@@ -19,7 +19,7 @@ comes from its card, so adding or changing a card needs no code.
 | `govkit follow-up add / set / list / show` | Writes and reads the follow-ups on the records branch. `add` says the follow-up is `offered` and will be put to the owner at acceptance. `set <id> [<id>…]` or `set --plan <name>` (each follow-up that plan raised) moves several in one commit; `taken --item <id>` names the wanted item that took it; `open`, `dropped` and `done` need `--owner`; `done` (the work is done or overtaken; the note reads `done: <how>`, the owner's words) moves an offered, open or dropped follow-up and is not a no. `intent approved` sets taken, with the item's id, each follow-up an approved item lists under "Follow-ups taken up"; one marked "(answered …)" is left, and the output says so. |
 | `govkit finding list <plan>` and `govkit finding settle <plan> <entry>.<n> <corrected\|accepted\|dropped> --touches <meaning\|tasks\|delivery> --why "<one line>"` | `list` prints the open and note lines of the plan's ledger and its drafts, numbered `<entry>.<n>`. `settle` rewrites that one `open` line in the ledger in the worktree, in the form the findings rule gives, and prints it; the next route commits it. It refuses an unknown or an already settled line. |
 | `govkit deliver-check <plan> [--tasks <n,…>] [--timeout <seconds>] [--no-project-check] [--fresh]` | The mechanical delivery check: runs each task's Proof command in the worktree (expected 120 s each, stopped at 4 ×), lists the files changed since the plan review passed that no step or Read line names, the step files that did not change, the evidence that differs from the task or holds an open or note finding, the size, and the project's declared check; ends with a line `- Checked on: code <id> · default branch <commit> · project check <state>` and `flags: none` or the flags. The code id is the git tree of HEAD without `plans/<plan>`, so it does not change when only the plan's records do. Before it runs anything it prints, flushed, one line with what, the time expected and the longest it may take (`running 1 proof and the project's check: 420 s expected, stopped at 1680 s at most`). On code an earlier check covered, it reuses that check's proofs and project check and says so; `--fresh` runs them again. `start delivery-review` runs it, writes it into the draft's `## Proofs run` and `## Mechanical check` (the line `Checked on` is how the completion route knows the pass), and stores it for `route` and `hand`. |
-| `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` | Sets the level of the plan review: rewrites the plan's Review line in the worktree and adds ` · set by the owner: <words>` (or ` · raised: <reason>`) to its Why line. The owner may change it up or down at any stop, with no new approval of the Meaning: the Review and Why lines are not part of what is compared with the approval. An agent may only raise it, with `--why`; a lowering without `--owner` is refused (`lower-needs-owner`). It commits the plan file alone, with a `Govkit-Level` trailer naming the level and the words, so a review can follow; it is refused (`plan-changed`) when the plan holds other uncommitted changes. Before the change is open the planner writes the Review line itself. |
+| `govkit level <plan> risk\|openness\|reach <low\|middle\|high> […] --why "<reason>" \| --owner "<their words>"` and `govkit level <plan> simple --owner "<their words>"` | Sets the work's ratings (rule `ratings`); one call may set one, two or all three. **The first look:** when planning has started and no plan is drafted, it takes all three with one line of reason, keeps them in the start record, and prints the line to tell the owner (`First look (a first guess): risk …, openness …, reach ….`) and the line saying how far research goes. **Before the owner's yes** it writes the rating lines of the plan draft; the planner may set any rating, or write the three lines in the draft itself, and nothing is committed. **After the yes** an agent may only raise a rating, with `--why`: the raise is committed on its own, with a `Govkit-Level` trailer, and its reason is added to the rating's line (` · raised: <reason>`); a lower without `--owner` is refused (`lower-needs-owner`). The owner's words set any rating, up or down, and are recorded on its line (` · set by the owner: <words>`). The rating lines are not part of the Meaning that is compared with the approval, so the approval stands. It is refused (`plan-changed`) when the plan holds other uncommitted changes. When a raise takes the work off the simple path, or raises openness after the plan review passed, the output says what is due next. **`simple`** records the owner's word that the work takes the simple path as a line `Path: simple: <their words>`; the ratings stay as they were rated, and it is refused without the owner's words (`simple-needs-owner`). **A plan with a `Review:` line** and no ratings is set as before: `govkit level <plan> <check\|review\|challenge> --owner "<their words>" \| --why "<reason>"` rewrites its Review line on an open change, the owner up or down, an agent only up. |
 | `govkit status` | One screen: the capabilities with their live requirement counts, the wanted items, the open plans and the workers. |
 
 Every call names one plan (`<name>`); there is no capability target. A call runs from the repository's top folder or from the plan's worktree: the command finds the worktree from the name. A file it names is given as a path that works from where the call was typed. Before
@@ -32,7 +32,7 @@ The command's name (`kit` here) is provisional.
 
 A record is made, answered and received the same way, whatever its kind.
 
-- `govkit record new <name|-> <kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>,…] [--for <capability|new>]` makes the draft and prints it: the header fields the writer fills, the fields the command fills (marked "written by the command", never asked, and overwritten if filled), each section with its instruction, and the submit command. With no kind (`record new <name>`) it makes every record of the action that is not waiting on a choice. The command pre-fills what it knows: "none" in a completion's Waived, Follow-ups raised and Not accepted; the Scenarios rows, with the proof of the task for a `proof` row; an evidence entry's `worker` ("this session"), `task`, `summary` and `outcome`; a plan review's Read line and reviewer line; and, for a delivery review, Proofs run and Mechanical check from the mechanical check it runs (or the exact command to run when it cannot). The kinds are `item`, `purpose`, `plan`, `follow-up`, `approval`, `plan-review`, `recheck`, `evidence`, `delivery-review`, `completion`, `intent-approval`, `intent-review`, `question`, `report` and `note`. A plan review has one section for each question of its level, and a delivery review one for each of its five questions. A follow-up (`new -` for work outside a plan) is submitted into its own commit on the records branch; `follow-up add` stays as the short form for a line or two and says so. `govkit draft` is the same call under its old name, and `start <action>` makes its drafts through the same code and prints each one, with its fields and sections, in its own output, ending with the one submit command. A record that waits on a choice (the research question, report or note, a purpose, an item, the plan, a plan review's level) is not made by `start`: its exact `record new` line is printed instead. Each record is printed once for each kind in a session. A route that starts an action by itself prints the same.
+- `govkit record new <name|-> <kind> [--level <check|review|challenge|recheck>] [--task <n>] [--id <id>] [--items <id>,…] [--for <capability|new>]` makes the draft and prints it: the header fields the writer fills, the fields the command fills (marked "written by the command", never asked, and overwritten if filled), each section with its instruction, and the submit command. With no kind (`record new <name>`) it makes every record of the action that is not waiting on a choice. The command pre-fills what it knows: "none" in a completion's Waived, Follow-ups raised and Not accepted; the Scenarios rows, with the proof of the task for a `proof` row; an evidence entry's `worker` ("this session"), `task`, `summary` and `outcome`; a plan review's Read line and reviewer line; and, for a delivery review, Proofs run and Mechanical check from the mechanical check it runs (or the exact command to run when it cannot). The kinds are `item`, `purpose`, `plan`, `follow-up`, `approval`, `plan-review`, `recheck`, `evidence`, `delivery-review`, `completion`, `intent-approval`, `intent-review`, `question`, `report` and `note`. For a plan with ratings, a record holds the sections that are due for them: each section of a template may carry a `When:` condition, and the draft, the instructions and the completeness check leave out a section whose condition does not hold (so a plan review holds the two questions for an open problem only when openness is middle or high, and the plan of simple work holds the ratings, Parts affected and the tasks). For a plan with a `Review:` line, a plan review has one section for each question of its level, as before (`--level`). A follow-up (`new -` for work outside a plan) is submitted into its own commit on the records branch; `follow-up add` stays as the short form for a line or two and says so. `govkit draft` is the same call under its old name, and `start <action>` makes its drafts through the same code and prints each one, with its fields and sections, in its own output, ending with the one submit command. A record that waits on a choice (the research question, report or note, a purpose, an item, the plan, a plan review's level) is not made by `start`: its exact `record new` line is printed instead. Each record is printed once for each kind in a session. A route that starts an action by itself prints the same.
 - The instructions print once for each kind (and level) in a session. A later `record new` of the same kind prints the headings and the line `instructions as before: govkit record show <name> <kind> --instructions`.
 - `govkit record show <name> <kind> [--instructions]` prints the draft; with `--instructions` it prints the instructions again.
 - `govkit record submit <name> [<kind>] [--file <path>|-]` takes the answer, strips the instructions of the answered sections, checks the structure only and prints a receipt: `received: <kind> for <name>`, a line for each section (`ok`, `missing`, `still the template's text`) or structural problem, and `complete` or `incomplete: <n> sections`. A problem line ends with the fix: `edit the draft, then govkit record submit <name>`. With no kind it submits every draft of the action, one receipt each. A section that is not used is answered `not applicable: <why>` in the draft. The receipt (kind, time, hash of the text) is kept in the start record.
@@ -97,7 +97,17 @@ When the work will be handed, `start` prints the short form described under the 
    Drafts, with its fields and sections); the notes; one line per rule the
    printed steps cite (its name, its first sentence, `govkit rule <name>`);
    one line per standard the plan calls for (`govkit standard <name>`).
+   For a plan with ratings, and at the intent stage for the first look's
+   ratings, a step whose `When:` condition does not hold is not printed,
+   and one line names the steps left out and why; the routes shown are
+   those the printed steps decide. A plan with a `Review:` line is given
+   every step of its level, as before.
 3. The path of each draft file it wrote.
+
+When planning starts for a request and no first look has been given, the
+inputs end with "First look": the agent is asked for the three ratings as
+an educated guess, before anything is drafted, with the `govkit level` line
+that gives them. A later `start` prints the first look with the inputs.
 
 Once per session. The command keeps, for each session (`GOVKIT_SESSION` or
 `PI_SESSION_ID`), the file `.govkit/sessions/<session>.json` in the primary
@@ -155,7 +165,9 @@ what to fix, and nothing is committed.
    `approved:` (`meaning` or `revised meaning`), "Shown to the owner" (how it
    will be built: the summary bullets, its What changes where when it has one,
    how it is reviewed in plain words, and "If you say yes"), "Approved", "Follow-ups read" and, for a first
-   approval, "What changed". The fingerprint covers that text. For a revised
+   approval, "What changed". For a plan with ratings, "how it is reviewed" is
+   the three ratings, a line of reason for each, and the line "After your
+   yes: …" that says what follows from them. The fingerprint covers that text. For a revised
    meaning the agent writes "What changed" and the `re-check:` line. A
    revised meaning with no `re-check:` line, or one that is neither `in context: <why>`
    nor `fresh reviewer`, is refused. The check prints the line under the summary. When
@@ -186,7 +198,7 @@ what to fix, and nothing is committed.
    the Meaning's Executive summary, What changes where, Simpler alternatives
    considered, Risks and assumptions, How each scenario is shown or Not included differs from the approved
    Meaning: a wording change is possible only in Decisions and Research
-   relied on (and the level of the review, which is changed with `govkit level`), and the refusal says so. `accepted --check` prints every
+   relied on (and the ratings, or the level of a plan with a `Review:` line, which are changed with `govkit level`), and the refusal says so. It is refused on the simple path, where the tasks are part of what the owner approved: more than was approved is a new ask. `accepted --check` prints every
    `Govkit-Meaning-Unchanged` reason on the change's commits in the text put to the owner.
 
    Both exceptions, and `delivery corrected`, hold only below three rounds
@@ -240,6 +252,57 @@ completion entry, "none needed" into every other. A record made by `record new` 
 the owner's, a filled approval or completion entry, or a changed capability
 record, is refused. The route `findings` needs at least one open finding.
 
+## The ratings, from the first look to the report
+
+One function (`follows` in `bin/lib/plan.mjs`) turns the three ratings
+into what follows: the path, whether a plan review is due, how far
+research goes, whether a fresh session reviews the delivery, the "After
+your yes" line, and whether a `When:` condition holds. Every command asks
+it; none reads a rating itself. `rules/ratings.md` is the policy and
+`docs/ratings-policy.md` its reasons.
+
+- **The first look.** `start planning` for a request asks for it (above).
+  The routes `intent approved`, `intent approved and planning` and `plan
+  written` are refused at the intent stage while it is missing
+  (`no-first-look`): nothing is put to the owner unrated. The ask about
+  what is wanted begins with the first-look line, and a plan draft starts
+  with the three ratings marked `(first guess)`.
+- **The check before an ask.** `plan written --check` refuses a plan whose
+  rating is missing, malformed or still marked a first guess, one that
+  holds both ratings and a `Review:` line, and one whose Parts affected is
+  missing, lists no existing path, or leaves out the file of a task's step.
+  It then prints the text to put to the owner.
+- **The simple path.** For work rated low for risk and openness and low or
+  middle for reach, or named simple by the owner, the tasks are written in
+  the plan draft before the ask, and the check runs on the whole plan and
+  fingerprints all of it. The one ask shows the item (what is wanted, why
+  it is the least, any requirement text), the parts affected, the tasks,
+  the ratings and what a yes does, with no file or section names. On the
+  yes, `open` makes the branch; `plan written --owner` commits the item,
+  the plan and the approval and goes to `execute`, not to the plan review.
+  `execute`, the delivery check and completion rest on that commit where
+  other work rests on a passed plan review. The delivery review holds the
+  simple path's own question (does the result stay within its listed
+  parts, its ratings and every requirement the item did not name), and the
+  question on scenarios when the item holds requirement text. Completion
+  merges on the recorded yes and prints the report (`completion.md`, "The
+  end of simple work").
+- **A raise after the yes.** When a raise takes work off the simple path,
+  `next` names the plan review, by a fresh reviewer, and `execute` is
+  refused until it has passed (`plan-raised`); the work then ends with the
+  owner's acceptance. The plan keeps the sections the owner approved. On
+  the reviewed path, openness raised to middle or high after the plan
+  review passed makes a re-check of the plan due before more is built
+  (`recheck-due`), and risk raised to high makes the delivery review a
+  fresh session's. The next ask or the report names every raise.
+- **A rating is not lowered around the command.** Each route compares the
+  ratings and the path line with what they were at the approval. A rating
+  lower than it was, or a path line added, with no `govkit level` commit
+  that holds the owner's words, is refused (`rating-lowered`).
+- **A plan with a `Review:` line** and no ratings is read as before, in
+  every command: its level, the steps and sections of that level, who
+  reviews it, and `govkit level` for it.
+
 ## Opening a change
 
 `planning` starts on a plan name and ends on a plan. Before the owner's yes to
@@ -255,7 +318,8 @@ worktree under `.govkit/worktrees/`, moves the plan draft in as
 `plans/<name>/plan.md`, and moves the action's drafts there. It is refused
 without the words, without a check, or when the Meaning changed since the
 check. The tasks are written in the worktree after it, and `plan written
---owner` is taken there. If any step fails, the branch and worktree are
+--owner` is taken there; for simple work the tasks are already in the draft
+that `open` moves in. If any step fails, the branch and worktree are
 removed and the drafts stay where they were. A no deletes the drafts only.
 
 An item is opened only when it is ready: it is wanted, every item it
@@ -275,8 +339,10 @@ are mechanical; whether the plan is right is the review's judgment.
   angle brackets of its own.
 - Its items are the ones stored at `draft … plan`.
 - Every scenario of the items' requirement blocks has a row in "How each scenario is shown". A row names its scenario by name or by number; a name that matches none is refused, and the valid names are given. `govkit draft … plan` writes the rows.
+- A plan with ratings holds the sections that are due for them, read from the `When:` lines of `records/plan.md`: for simple work the ratings, Parts affected and the tasks; for other work every section below. What follows on the Meaning's sections holds for the sections that are due.
 - The Executive summary, Simpler alternatives considered (one to three bullets), Decisions, Risks and assumptions, Not included and Research relied on are filled; each decision has its choice, why and rejected. Each bullet of Risks and assumptions is `Assumes: … (checked: <how> | not checked)` or `Risk: … → <what limits the damage>`, or the section says "none" with the reason. An unchecked assumption on a plan at the level `check` gets a note ("consider review").
-- The Review line says `check`, `review` or `challenge`, and a Why line says which factors decided it. A plan finished before the three levels is read by its old line (`Independent review: yes | no`, or `Review: plan <depth> · delivery <depth>`).
+- The three lines Risk, Openness and Reach each hold `low`, `middle` or `high` and one line of reason, and none is still marked `(first guess)` at the ask. A plan with ratings holds a Parts affected section: one bullet for each part with its path, and a last bullet naming the evidence read; at least one listed path exists, and the file of every task step lies inside a listed part (`new:` marks a file the work creates).
+- A plan with a `Review:` line and no ratings is checked as before: the line says `check`, `review` or `challenge`, and a Why line says which factors decided it; it needs no Parts affected. A plan that holds both is refused. A plan finished before the levels is read by its old line (`Independent review: yes | no`, or `Review: plan <depth> · delivery <depth>`).
 - The research it cites exists. The Tests and Documentation sections are
   filled. Every task has its fields (a Read line too) and names a requirement of the items, or the Executive summary, What changes where or Decisions, in its Realizes line.
 - Every step of a task is `<n>.<m> <file>: <what becomes true>`, numbered in order, and names a file or `(no file)`. A task of more than eight steps gets a note in the check output ("consider splitting"), not a refusal.
@@ -293,7 +359,10 @@ dependency a real item, no cycle. Each item's body is checked on its own
 ## The plan does not move after its review
 
 From `plan-review: passed` on, `execute`, `delivery-review` and `completion`
-refuse to start or to route when the plan differs from the reviewed one.
+refuse to start or to route when the plan differs from the reviewed one. On
+the simple path, where no plan review is due, the `plan written` commit
+stands in its place for as long as the plan's ratings keep the work on that
+path, and the tasks are held as well as the Meaning.
 The way back is the route `findings`, after which `planning` changes the
 plan and it is reviewed again. The command writes each review entry's
 `meaning-unchanged` line: whether the Meaning still reads as the owner
@@ -311,7 +380,9 @@ nothing on the records branch. It refuses `item-not-wanted`, `item-stale`
 and `change-failed` (among them a branch that edits `capabilities/*.md`)
 before anything is written. `--check` shows what the route would do and records what it checked. A call
 cut short after the merge is finished by taking the route again, from any
-checkout. `completion.md` has the details.
+checkout. For simple work the route takes no owner words: it merges on the
+yes recorded at the plan and prints the report, and the acceptance ask of
+other work names the ratings and any raise. `completion.md` has the details.
 
 ## What this design does not do yet
 

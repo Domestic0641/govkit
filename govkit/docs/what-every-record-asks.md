@@ -1,8 +1,10 @@
 # What every record asks for
 
-Generated from the templates in `govkit/records/` on 2026-12-05 (regenerate with the templates). For reading, not for editing: change the template, not this file.
+Generated from the templates in `govkit/records/` on 2026-12-07 (regenerate with the templates). For reading, not for editing: change the template, not this file.
 
 How to read it: each **bold line** is a section or field of the record. The text under it is the instruction the agent is given when the record is created, and again whenever that part is missing or wrong. "(written by the command)" means the agent does not fill it.
+
+A line "Due only when …" under a section gives the condition its template carries (`> When: …`): the section is drafted, asked for and required only for work whose ratings meet it (rule `ratings`). A plan with a `Review:` line and no ratings is asked for every section.
 
 ## Item (what the owner wants)
 
@@ -24,6 +26,10 @@ One bullet for each capability the item touches, named as in its Capability sect
 
 Three to five bullets in plain words, with no file or function names: what will be true when it is delivered, in the owner's terms. An item says what is wanted, never how it will be built.
 
+**Why this is the least**
+
+One or two plain sentences: why this is the least that does what is wanted, and what a smaller version would leave undone. The owner sees it when asked to approve the item.
+
 **You will see**
 
 One to three bullets: what the owner can look at or do to know it works.
@@ -38,7 +44,7 @@ What a reader might expect that this item does not do, one bullet each.
 
 **Capability: <name>**
 
-One section for each capability the item touches; each of the three groups below may be left out. The owner accepts a change against the scenarios of the requirements an item adds or changes. A scenario has a short name, one `- WHEN` line and one or more `- THEN` lines; its name is unique within its requirement and has no colon. A requirement is one plain sentence: what will be true; it holds no design choice. Offer concrete scenarios, the edge cases the research found among them, and ask the owner which are right, wrong or missing. A changed requirement is written whole, as it will read, with every scenario.
+One section for each capability the item touches; each of the three groups below may be left out. When the item changes the project and no requirement of a capability it serves (it changes only how something is built, tested or described), the section holds the one line `No requirement changes: <why>` and no group below; it still names the capability, and the item's Contributes to has its bullet. The owner accepts a change against the scenarios of the requirements an item adds or changes. A scenario has a short name, one `- WHEN` line and one or more `- THEN` lines; its name is unique within its requirement and has no colon. A requirement is one plain sentence: what will be true; it holds no design choice. Offer concrete scenarios, the edge cases the research found among them, and ask the owner which are right, wrong or missing. A changed requirement is written whole, as it will read, with every scenario.
 
 **Added requirements**
 
@@ -131,7 +137,7 @@ The question, and the decision it serves: what will be decided differently depen
 
 **Where to look**
 
-The repository is always covered. A small task whose answer the repository gives needs only a short note of what was looked at and found. A task that is new to the project, or has several workable approaches, or will be reviewed at the level challenge, also goes to outside sources, for established practice and the alternatives. Prefer current primary sources, and record each with its locator and date.
+The repository and the project's own evidence (logs, measurements, check results, records) are always covered. A question whose answer they give needs only a short note of what was looked at and found. How far the answer goes beyond them follows the lower of the work's ratings for openness and risk (rule `research`): at middle a short look for the established practice, at high the alternatives compared from outside sources, or new evidence. Prefer current primary sources, and record each with its locator and date.
 
 **Budget and stop**
 
@@ -267,29 +273,44 @@ Template: `govkit/records/plan.md`
 
 ### Entry: meaning
 
-Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Review: `check`, `review` or `challenge` (rule `independent-review`): how the plan is reviewed. The level sets the review steps. The owner sees it and may change it with one word (`govkit level`). Weigh the factors the rule gives. Why: one or two plain lines naming the factors that decided the level.
+Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each `low`, `middle` or `high`, with one line of reason. `(first guess)` stays after a rating until it is made firm, which is due before the ask. They decide the path, the plan review, how far research goes and who checks the result. The owner sees them and may change one with a word (`govkit level`). Risk: can it be undone, would a mistake show at once, how much do the objectives stand to gain or lose; the worst answer. Openness: how many workable answers the problem allows, as the owner brought it. Reach: how many parts in use, depending on each other, the work touches.
 
 - `Items: <item id>[, <item id>]`
-- `Review: <check | review | challenge>`
-- `Why: <one or two plain lines naming the factors that decided the level>`
+- `Risk: <low | middle | high> (first guess): <one line: why it is rated so>`
+- `Openness: <low | middle | high> (first guess): <one line: why it is rated so>`
+- `Reach: <low | middle | high> (first guess): <one line: why it is rated so>`
 **Executive summary**
+
+Due only when the work is beyond the simple path.
 
 Short bullets, one plain sentence each: what will be built, what each item adds, what it does in practice, what is left out. It is what the owner reviews and approves; the rest of the Meaning is what it rests on. Any section may be answered "not applicable: <why>".
 
 - `- <what the owner reviews and approves, one plain sentence>`
+**Parts affected**
+
+Written before the tasks. One bullet for each part of the repository the work affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for a part the work creates), what changes there, and what uses it. The last bullet names the project's own evidence that was read (logs, measurements, check results, records), or says that none bears on the work. A task may touch only a file inside a listed part. Reach is rated from this list.
+
+- `- `<path>`: <what changes there> · used by: <what uses it>`
+- `- Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>`
 **What changes where**
 
-Optional. The concrete thing the owner is most likely to correct later: a table or an outline of what changes where, an interface, a schema. Not a description of it. With none, answer "not applicable: <why>".
+Due only when the work is beyond the simple path.
+
+Optional. The concrete thing the owner is most likely to correct later: a table or an outline of what changes where, an interface, a schema. Not a description of it, and it need not repeat the paths of Parts affected. With none, answer "not applicable: <why>".
 
 | Part | Where | What changes |
 |---|---|---|
 | <part> | <place> | <what changes> |
 **Simpler alternatives considered**
 
+Due only when the work is beyond the simple path.
+
 One to three bullets, each a simpler way that was weighed and why it was not chosen; or one bullet saying this is the simplest way, and why. The owner sees it.
 
 - `- <a simpler way, and why it was not chosen; or "this is the simplest way", and why>`
 **Decisions**
+
+Due only when the work is beyond the simple path.
 
 Each decision that shapes how it is built, with its choice, its reason and what was rejected.
 
@@ -300,11 +321,15 @@ Each decision that shapes how it is built, with its choice, its reason and what 
 - `- **Rejected:** <the alternative, and why not>`
 **Risks and assumptions**
 
+Due only when the work is beyond the simple path.
+
 One bullet each: `Assumes: <what is taken as true>`, ending with `(checked: <how>)` or `(not checked)`, and `Risk: <what could go wrong> → <what limits the damage>`; or "none", with the reason. The owner sees it.
 
 - `- Assumes: <what is taken as true> (checked: <how> | not checked)`
 - `- Risk: <what could go wrong> → <what limits the damage>`
 **How each scenario is shown**
+
+Due only when the work is beyond the simple path.
 
 One row for each scenario the items add or change. The command wrote the first three cells (Item, Requirement, Scenario); leave them. Fill the other two in every row: "What the owner will see" in the owner's terms, naming no test, file or command, and "Confirmed by": `owner` (the owner looks at or runs something) or `proof` (a test or check shows it). The scenarios the owner would notice in practice are `owner`.
 
@@ -313,10 +338,14 @@ One row for each scenario the items add or change. The command wrote the first t
 | <item id> | <requirement name> | <scenario name> | <what the owner will see> | <owner or proof> |
 **Not included**
 
+Due only when the work is beyond the simple path.
+
 What this change will not do; each boundary with another item or an open plan.
 
 - `- <what this change will not do>`
 **Research relied on**
+
+Due only when the work is beyond the simple path.
 
 The research entries the Meaning rests on, as `#n` each with the one thing it settled; or "none needed", with the reason.
 
@@ -325,7 +354,7 @@ The research entries the Meaning rests on, as `#n` each with the one thing it se
 
 **Tasks**
 
-Written after the approval: the tests, the documentation, then the tasks. Read the code each task changes, at the current commit, before writing it. Hand a task whose feasibility is unclear to a research worker (`govkit hand --unit research`). Add no decision about the meaning and omit none. A task states outcomes. Each step names one file and says what becomes true there; a step with no file says `(no file)`. Do not prescribe wording: the task writes it. A task of more than about eight steps is two tasks. Each task traces to a requirement of the items.
+Written after the approval: the tests, the documentation, then the tasks. For simple work the tasks are written before the ask, with no Tests or Documentation block: a test or a document it needs is a step of a task. Read the code each task changes, at the current commit, before writing it. Hand a task whose feasibility is unclear to a research worker (`govkit hand --unit research`). Add no decision about the meaning and omit none. A task states outcomes. Each step names one file and says what becomes true there; a step with no file says `(no file)`. Do not prescribe wording: the task writes it. A task of more than about eight steps is two tasks. Each task traces to a requirement of the items.
 
 **Tests**
 
@@ -369,7 +398,7 @@ Template: `govkit/records/plan-ledger.md`
 
 **Shown to the owner**
 
-(written by the command) Written by the command from the plan: how it will be built (the summary bullets), the What changes where table when it has one, how it is reviewed in plain words, and "If you say yes" (the tasks are written, reviewed and built next). The owner is shown this text, and the check fingerprints it.
+(written by the command) Written by the command from the plan: how it will be built (the summary bullets), the What changes where table when it has one, the three ratings with a line of reason each and "After your yes: …" (a plan with a Review line shows how it is reviewed instead), and "If you say yes". For simple work it is the one ask: the item, why it is the least, the exact text of any requirement it changes, the parts affected, the tasks, the ratings and what a yes does (built, checked, merged and published, with no further ask). The owner is shown this text, and the check fingerprints it, the ratings too.
 
 **What changed**
 
@@ -392,7 +421,7 @@ What was read, in one or two lines: the commit, and the capabilities the change 
 
 **Do the tasks carry the whole meaning and nothing more?**
 
-Level check. Each scenario of the items has a task that delivers it. The files and entries the tasks name exist. A cheap executor can do each task as written from the repository alone. Each proof would show what it claims and is one named test or one short check (a suite or a long job is a finding). Run no test: judge a proof's size by reading it. Each Where line that keeps a task here is right: the task is a small, bounded, low-risk edit. Say what you checked and what it showed, or point to a finding ("see finding 2").
+Level check. Each scenario of the items has a task that delivers it. Parts affected lists every part the work touches: each file a task changes is in it or in a listed folder (a plan with a Review line has no such list). The files and entries the tasks name exist. A cheap executor can do each task as written from the repository alone. Each proof would show what it claims and is one named test or one short check (a suite or a long job is a finding). Run no test: judge a proof's size by reading it. Each Where line that keeps a task here is right: the task is a small, bounded, low-risk edit. Say what you checked and what it showed, or point to a finding ("see finding 2").
 
 **Are the Tests and Documentation sections sound?**
 
@@ -408,15 +437,19 @@ Level review. The tasks can deliver the meaning. The meaning delivers its items 
 
 **Is the research enough to judge the approach?**
 
+Due only when the work's openness is rated middle or high.
+
 Level challenge. Say whether the research is enough to judge the approach and its alternatives, and what it rests on. If it is not, the finding is the question that must be answered first, not an opinion. Every decision and claim in the meaning rests on a report, and no question that mattered was left unasked.
 
 **Is there a better way the plan did not list?**
+
+Due only when the work's openness is rated middle or high.
 
 Level challenge. Test the plan's "Simpler alternatives considered". Look for a simpler or better way that was not listed, or say why none exists, and say what would make the approach fail. You may read the code and look things up; say what you read. Write each alternative under Findings too: as a note, or as an open line when it should change the work.
 
 **Is the plan's level right?**
 
-The level on the plan's Review line, and the reason under Why, are right for this change: weigh the factors of the rule `independent-review` yourself. A level that is too light is a finding that touches the meaning.
+The three ratings (risk, openness and reach), each with its reason, are right for this change: rate the work yourself by the rule `ratings`, and say for each what you weighed and whether you agree. A rating that is too low is a finding that touches the meaning. For a plan with a Review line, judge the level on it and the reason under Why instead; a level that is too light is a finding that touches the meaning.
 
 **What could be improved**
 
@@ -495,11 +528,21 @@ Read the diff task by task. The proof's result in the mechanical check shows wha
 
 Every changed file no task names is explained, and each other change is inside its task.
 
+**Does the result stay within its listed parts, its ratings and every requirement the item did not name?**
+
+Due only when the work is on the simple path.
+
+Every changed file is in the plan's Parts affected, the work is still as its ratings say (nothing raised its risk, openness or reach), and it makes untrue no requirement the item did not name. Say what you checked and what it showed.
+
 **Were the planned tests and documents made?**
+
+Due only when the work is beyond the simple path.
 
 Each planned test was written and run. Each document makes its planned point to its reader and is true of what was built.
 
 **Is each scenario shown by evidence?**
+
+Due only when the work is beyond the simple path, or the item holds requirement text.
 
 Each scenario of the requirements the items add or change is shown by evidence, and the Delivered text the plan proposes is true of what was built. For each scenario the plan has the owner confirm, add a line `To check: <what to look at or run, and what they should see>`.
 

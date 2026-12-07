@@ -197,26 +197,46 @@ roles:
   plain command line the host cannot say which models it offers, so there only
   Paseo gives the second refusal.
 
-Choosing a model by the difficulty of the work is still open (`rules/independent-review.md`).
+The ratings do not yet change which model a role runs on (`rules/ratings.md`, "What this does not decide"); that is the wanted item `profiles-follow-the-ratings`.
 
 ## Independent review
 
-When the plan's Review line says `review` or `challenge`, `plan-review` takes
-the route `passed` or `findings` only with a returned review for the commit
-under review, and the entry must be as the reviewer wrote it. The command
+Who reviews follows the work's ratings (`rules/ratings.md`, "Who reviews").
+
+Simple work has no plan review: `plan written` goes to `execute`, and the
+tasks of simple work are handed to a worker with `govkit hand --unit tasks`
+like any others, so the worker's session is seen and its cost counted.
+
+The first review of a plan with ratings is always a fresh reviewer's:
+`plan-review` takes the route `passed` or `findings` only with a returned
+review for the commit under review, and the entry must be as the reviewer
+wrote it. The reviewer's packet gives the three ratings with their reasons,
+and the entry it fills holds the two questions for an open problem (is the
+research enough, is there a better way) only when openness is middle or
+high. The same holds for a plan with a `Review:` line that says `review` or
+`challenge`; one that says `check` is reviewed in the planner's context. The command
 writes the entry's `reviewer` line: for a review in the planner's context, `same context` and the model of the session (read from the host's log of the session when the environment does not say, else `model unknown`), written again when the draft is submitted, so that it is never typed; for a handed review, `independent` and the model of the role.
 
 This holds for the first plan review on the branch. Once an independent
 review of it is committed there, a later review, a re-review of corrections,
 may be made in the planner's context, with `reviewer: same context`.
 
-`delivery-review` follows the rule `independent-review`: the command reads
-the mechanical check stored with the start (`govkit deliver-check`), the
-evidence in the ledger and the size of the change. A fresh reviewer is needed
-when the planning session carried out a task itself (the evidence says "this
-session"), the check has a flag, or the change is over
-`review.fresh_delivery_over_lines` changed lines (`govkit.yaml`, default 400);
-how the plan was reviewed does not decide. When a fresh reviewer is needed, the route is refused
+A rating raised after the owner's yes brings its review with it. Simple work
+that no longer fits the simple path has the plan review as its next action,
+by a fresh reviewer, and `execute` is refused until it has passed
+(`plan-raised`). Openness raised to middle or high after the plan review
+passed makes a re-check of the plan due on the two questions for an open
+problem, and `execute` is refused until it is recorded (`recheck-due`).
+
+`delivery-review` follows the rule `ratings`: the command reads the plan's
+ratings, the mechanical check stored with the start (`govkit deliver-check`),
+the evidence in the ledger and the size of the change. A fresh reviewer is
+needed when the work's risk is rated high, the planning session carried out
+a task itself (the evidence says "this session"), the check has a flag, or
+the change is over `review.fresh_delivery_over_lines` changed lines
+(`govkit.yaml`, default 400); how the plan was reviewed does not decide. This
+holds on the simple path too, where the planning session otherwise reviews
+the delivery itself. When a fresh reviewer is needed, the route is refused
 (`needs-independent`) without a returned review, unless the owner's words
 are given with `--owner`; the entry's reviewer line then ends `· the owner
 said: <words>`. The delivery review packet carries the check. A fresh

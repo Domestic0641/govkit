@@ -23,9 +23,11 @@ command starts another context).
 | A7 | check | The cards parse: step types, labels, `Produces`, `Decided by`, `Options` | the schema §9 |
 | A8 | check | A ledger entry already committed is not edited, except a bracketed status or a tick | `records/README.md` |
 | A10 | input | What is next for a capability or a plan, derived from its entries; a start that is out of order is refused, with the action that is next | `records/README.md`; reuse of the old admission code |
-| A11 | check | A started session's model and reasoning level are the choice at the narrowest of the kit, host, project, change and hand-over levels (the owner's words); anything else is refused | `rules/independent-review.md`; `docs/hand-over.md`, "Models"; `audit/underway.md`, addition 11 |
+| A11 | check | A started session's model and reasoning level are the choice at the narrowest of the kit, host, project, change and hand-over levels (the owner's words); anything else is refused | `rules/ratings.md`, "What this does not decide"; `docs/hand-over.md`, "Models"; `audit/underway.md`, addition 11 |
 | A12 | write | The session's label (target, action), written by the action command and never by the agent | `audit/underway.md` |
 | A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
+| A13 | input | Only the steps of a card and the sections of a record whose `When:` condition holds for the plan's ratings, with a line on the card naming the steps left out and why; a plan with a `Review:` line is given all of them | the `When:` lines of the cards and of `records/plan.md` and `records/plan-ledger.md` |
+| A14 | check | A record is complete when every section due for the plan's ratings is answered; a route decided only by steps that are not due is not offered | the same `When:` lines |
 
 ## purpose
 
@@ -57,7 +59,12 @@ command starts another context).
 | L8 | git | Create the change's branch and worktree | `develop-meaning` |
 | L9 | git | At the route: commit the Wanted part, its approval and the research on the records branch, then the plan and its ledger on the change's branch | card Notes |
 | L10 | check | Every scenario of the wanted item has a row in How each scenario is shown | `records/plan.md`, Meaning |
-| L11 | check | The Review line says `check`, `review` or `challenge`, with a Why | `rules/independent-review.md` |
+| L11 | check | The plan holds the three rating lines, Risk, Openness and Reach, each `low`, `middle` or `high` with a reason, and none is still marked a first guess when the owner is asked; a plan with a `Review:` line holds `check`, `review` or `challenge` with a Why, and not both | `records/plan.md`; `rules/ratings.md` |
+| L25 | write | The first look: the three first-guess ratings with their reason, kept with the start; the one line to tell the owner and the line saying how far research goes; nothing is put to the owner while it is missing | `first-look`; `rules/ratings.md`, "Who rates, and when" |
+| L26 | write | A rating set in the draft before the yes; after it a raise committed with its reason, a lower refused without the owner's words, the owner's words for a rating or for the simple path recorded on the line; a route refuses a rating lowered, or a path line added, in any other way | `develop-meaning`; `rules/ratings.md`, "Raising and lowering" |
+| L27 | check | Parts affected lists at least one path that exists, and every file a task step names lies inside a listed part | `records/plan.md`, "Parts affected" |
+| L28 | check | For simple work the whole plan, tasks included, is checked and fingerprinted before the one ask, which shows the item, the parts affected, the tasks, the ratings and what a yes does | `write-simple-tasks`, `write-meaning` |
+| L29 | git | For simple work `plan written` goes to `execute`; when a raise takes the work off the simple path the plan review is next and `execute` is refused until it has passed | card Notes; `rules/ratings.md`, "Who reviews" |
 | L13 | check | Every task has a proof and names a line of the Meaning that exists | `records/plan.md`, Tasks |
 | L16 | check | The Tests and Documentation sections are filled: "none" with a reason, or their entries | `records/plan.md` |
 | L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |
@@ -71,8 +78,9 @@ command starts another context).
 | R1 | input | At the plan's commit: the Purpose, the wanted item, the research entries the plan cites, the Meaning and the Tasks | `read-plan` |
 | R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger.md, plan-review` |
 | R3 | check | The Meaning is unchanged since its approval entry; write the result | `read-plan` |
-| R4 | dispatch | When the plan's Review line says review or challenge: a worker in a fresh context that gets R1 and the template, and nothing from the planner | `rules/independent-review.md`; card Notes |
-| R5 | check | When that line says yes, the entry's reviewer is `independent` | `rules/independent-review.md` |
+| R4 | dispatch | For the first review of a plan with ratings, and for a plan whose Review line says review or challenge: a worker in a fresh context that gets R1, the template and the ratings with their reasons, and nothing from the planner | `rules/ratings.md`, "Who reviews" and "What independent means"; card Notes |
+| R5 | check | When R4 holds, the entry's reviewer is `independent` | `rules/ratings.md` |
+| R6 | check | When openness is raised to middle or high after the plan review passed, `execute` is refused until the plan is checked again on the two questions for an open problem | `rules/ratings.md`, "Who reviews" |
 
 ## execute
 
@@ -92,8 +100,8 @@ command starts another context).
 | D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
 | D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
 | D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger.md, delivery-review` |
-| D4 | dispatch | When the mechanical check (D7) has a flag or the plan's level is review or challenge, and the review is the first or substantially new: a worker in a fresh context that gets D1, D2 and D7, and nothing from the planner or executor | `rules/independent-review.md`; card Notes |
-| D5 | check | When D4 holds, the entry's reviewer is `independent`, unless the owner's words are given with `--owner` and the entry records them | `rules/independent-review.md` |
+| D4 | dispatch | When the work's risk is rated high, the planning session carried out a task itself, the mechanical check (D7) has a flag or the change is over the size set in `govkit.yaml`, and the review is the first or substantially new: a worker in a fresh context that gets D1, D2 and D7, and nothing from the planner or executor | `rules/ratings.md`, "Who reviews"; card Notes |
+| D5 | check | When D4 holds, the entry's reviewer is `independent`, unless the owner's words are given with `--owner` and the entry records them | `rules/ratings.md` |
 | D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
 | D7 | check | `govkit deliver-check`: each task's Proof command run in the worktree, the changed files against the files the tasks name, the evidence that differs, the size, the project check, and a `flags:` line; written into the draft | `read-delivery` |
 
@@ -105,13 +113,14 @@ command starts another context).
 | C2 | input | The follow-ups this change raised | `read-evidence` |
 | C3 | check | Each Delivered line the plan changes or removes still reads, on the default branch, as the plan quotes it | `read-evidence` |
 | C4 | check | Every done criterion has evidence, and both reviews passed | `read-evidence` |
-| C5 | check | No follow-up this change raised is still `offered` | `rules/follow-ups.md` |
+| C5 | check | For work beyond the simple path, no follow-up this change raised is still `offered` | `rules/follow-ups.md` |
 | C6 | write | Apply the plan's Delivered changes line by line: add with the next number, change in place, remove; refuse if any line does not match | `apply-delivered` |
 | C11 | write | After the merge, remove the delivered item from Wanted on the records branch; safe to retry, since the item's state is derived from the completion entry | card Notes |
 | C7 | git | On the route `accepted`: merge the change's branch into the default branch | card Notes |
 | C8 | write | The Integrated section of the completion entry | `records/plan-ledger.md, completion` |
 | C10 | check | The project's declared check passes on the tree the merge would produce, when the project declares one | card Notes |
 | C9 | input | The wanted items whose dependencies are now delivered | card Notes |
+| C12 | git | For simple work whose delivery review passed with no open finding: merge on the yes recorded at the plan, with no acceptance ask; write the completion entry; print the report (what was done, what the check found, the ratings and any raise, the requirement text applied, the cost, the follow-ups offered). Offered follow-ups do not hold this merge | `merge-on-yes`; card Notes |
 
 ## worker
 

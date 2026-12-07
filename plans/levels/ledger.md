@@ -808,3 +808,93 @@ passed
 - [note] Two code comments still name the old rule file (`govkit/bin/lib/deliver.mjs` line 7, `govkit/bin/lib/plan.mjs` line 11), as do `govkit/docs/example-agent-run.md` and `govkit/PLAN.md`; none is read by a command or named by task 11 · evidence: a search for "independent-review" under `govkit/`
 - [note] `govkit/trace.md`, `govkit/needs.md`, `govkit/docs/hand-over.md` and `govkit/docs/what-every-record-asks.md` still name `rules/independent-review.md`; they are task 12's files · evidence: the same search
 - [note] The planning card's route `plan written` still shows `plan-review` as its target; the command sends simple work to `execute`, and the card's Notes now say so · evidence: govkit/cards/planning.md, Routes and Notes
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: b2aabe625
+summary: Task 11 stands as delivered in e352bf37c (evidence entry 15); it was handed again only because its Read line was corrected, nothing was changed for it, and its proof was run once and passes.
+task: 11
+outcome: done
+worker: tasks-20261207142912 · claude-bridge/claude-fable-5-2
+
+## Done
+Nothing was changed for this task. It was delivered and committed in e352bf37c, and evidence entry 15 of `plans/levels/ledger.md` says what was changed and where; that entry stands. The task was handed again only because its Read line was corrected (the planning session's direction with this hand-over), so no file of task 11 was edited.
+
+## Proof observed
+Run once, on the worktree as it stood at b2aabe625 before any edit for task 12:
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+- `node --test tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs`: 53 tests, 53 pass, 0 fail.
+passed
+
+## Differs from the task
+no. The task was not done again; it stands as delivered in entry 15, whose own "Differs from the task" still holds.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: b2aabe625
+summary: The guides, the design, the trace and the needs say what is true with the ratings and the simple path; the policy guide is written; one decision of the plan that no command holds is returned as a finding.
+task: 12
+outcome: done
+worker: tasks-20261207142912 · claude-bridge/claude-fable-5-2
+
+## Done
+- 12.1 `govkit/docs/action-command.md`. Reader: an agent or the owner using the commands. Point: the row for `govkit level` describes the rating command (the first look, before the yes, after the yes, the owner's words, `simple`, and the old form for a plan with a `Review:` line); a new section "The ratings, from the first look to the report" gives the first look and its refusal, the check before an ask, the simple path from the one ask to the report, a raise after the yes, the guard against a rating lowered around the command, and that a plan with a `Review:` line is read as before. Also brought up to date: which starts are handed, what `start` prints (steps not due, the first-look request), how a record's sections follow the `When:` lines, what the plan's ask shows, `--unchanged` on the simple path, what the command checks in a plan (rating lines, Parts affected, due sections), what stands for the reviewed plan on the simple path, and the completion paragraph.
+- 12.2 `govkit/docs/hand-over.md`, "Independent review". Reader: the same. Point: who reviews follows the ratings: no plan review for simple work, a fresh reviewer for the first review of every plan with ratings, the two questions for an open problem, what a raise brings (`plan-raised`, `recheck-due`), and a fresh delivery review also when risk is high. The line on models names `rules/ratings.md` and the item `profiles-follow-the-ratings` (ledger note 15.4).
+- 12.3 `govkit/docs/completion.md`: a new section "The end of simple work": the yes is taken from the plan's approval entry (`no-yes` without one), nothing is merged with a finding open, the command writes the completion entry, the requirement text is applied in the merge, offered follow-ups do not hold it, and what the report holds; the acceptance ask of other work names the ratings and any raise.
+- 12.4 `govkit/docs/what-every-record-asks.md`: regenerated from the templates in `govkit/records/` (dated 2026-12-07). A `> When:` line of a template is printed as "Due only when …" under its section, and one line at the top says how to read it. It no longer names the old rule (ledger note 15.4).
+- 12.5 `govkit/design.md`. Reader: whoever checks or learns the kit. Point: the definition of **Review** says who reviews by the ratings (a fresh reviewer for a plan beyond the simple path, the two questions on an open problem, when a fresh reviewer reviews a delivery), and a new definition, **Simple path**, says which work takes it and what it is; the three levels are gone. The actions table says simple work is asked once and has no acceptance stop, where it named one small item's single stop; a short paragraph under it says simple work has no plan review and that steps and sections say when they are due. The capabilities table gains `proportion`; the sentence on the always-loaded rules uses the requirement's new name.
+- 12.6 `govkit/trace.md`: a new section `proportion` with a row for each of its four added requirements; the changed requirements carry their new names and parts (`Work that changes the project goes through the kit`, `A change reaches the default branch only on the owner's yes`, `A plan beyond the simple path is reviewed by a fresh reviewer`) and the rows for `The owner accepts what they can observe`, `An approval is a plain summary`, the owner's stops, `A wanted item is one outcome`, `Research is in proportion to the task`, R1 and R4 of review name the parts that serve them now; the row for the removed `Review is in proportion` is gone; every `rules/independent-review.md` reads `rules/ratings.md` (ledger note 15.4).
+- 12.7 `govkit/needs.md`: the rows on the level and on who reviews (A11, L11, R4, R5, D4, D5, C5) say what the cards ask now, and rows are added for what the cards newly ask of the commands: steps and sections by their `When:` lines (A13, A14), the first look, setting and holding a rating, Parts affected, the one ask and the route of simple work (L25 to L29), the re-check after a raise of openness (R6), and the merge and report of simple work (C12).
+- 12.8 `README.md`: the introduction and "How a change goes" name the ratings, the simple path with its one ask, and operational and read-only work; `docs/` is said to hold how work is rated and why.
+- 12.9 `govkit/docs/ratings-policy.md` (new). Reader: the owner, and whoever changes the scheme later. Kind: policy. Point: how work is rated (the three questions and floors, who rates and when), what the ratings decide (a table of the two paths by asks, plan review, research, record, who checks the result and the end; what stops simple work; what is outside the scheme), and sixteen decisions, each with its choice, its reason and what was rejected, taken from the plan's Decisions and Simpler alternatives and from research entries 18 and 20; then what is not decided here. Its head says it binds nothing and that the requirements and the rule stand where they differ. `govkit/docs/placement.md` names it, after the test, as where this policy's reasons live.
+- 12.10 `govkit/records/capability.md`, under "Entry kind: requirements": "…applies the requirement changes of the items the change delivered, on the simple path too. No one edits this file by hand."
+- 12.11 `govkit/bin/lib/deliver.mjs` (line 7) and `govkit/bin/lib/plan.mjs` (line 11): the comments name `govkit/rules/ratings.md`; no code changed.
+
+## Proof observed
+- `node govkit/bin/check-cards.mjs`, after the last edit: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+- `grep -n "three levels\|do it directly" govkit/docs/action-command.md govkit/docs/hand-over.md govkit/docs/completion.md govkit/design.md govkit/trace.md govkit/needs.md README.md`: no line found (exit 1).
+- Also observed, for the ledger notes 15.3 and 15.4: a search for "independent-review" in `govkit/trace.md`, `govkit/needs.md`, `govkit/docs/hand-over.md`, `govkit/docs/what-every-record-asks.md`, `govkit/docs/action-command.md`, `govkit/bin/lib/deliver.mjs` and `govkit/bin/lib/plan.mjs` finds nothing.
+- For 12.4: the script used to regenerate the guide, run on the templates as they are on `main`, gave the guide as it is on `main` byte for byte (before the "Due only when" lines were added to it), so the regenerated file differs from the old one only where the templates do.
+passed
+
+## Differs from the task
+- 12.4: the repository holds no command that generates this guide. I regenerated it with a throwaway script kept outside the repository (`/tmp/wera/gen.mjs`), checked as said under Proof observed. Two things are new in its form: a template's `> When:` line is printed as "Due only when …", and one line at the top explains it.
+- 12.5: beyond the two definitions and the actions table, the capabilities table gains a row for `proportion` (its purpose is approved on the records branch; its requirements come with this item), and one sentence on the always-loaded rules uses the changed requirement's name. The two definitions (**Review**, **Simple path**) are the worker's wording of what the item and the rule say, for the owner to see at acceptance, as the plan review's note asks.
+- 12.7: rows were added (A13, A14, L25 to L29, R6, C12) besides rewriting the lines on the level and on who reviews, because the file's purpose is one row per thing a card asks of a command, and the cards now ask these.
+- 12.9: the plan's decisions "The rule is renamed" and "One live trial" are left out of the guide: they are about how this change is built, not about the policy. Where a decision's reason links the research to the rule and the plan does not say so in those words (the risk floors answering the work that fails silently; six or more parts being work the ratings keep off the simple path), the link is the worker's reading of research entry 18, for the delivery review to judge. The guide says that the finding on the planner's own plan review rests on two changes and that the decision is the owner's, as the plan review's note records.
+- 12.10: the exception for direct work is removed and the simple path is named in the sentence before it. On the simple path nobody edits the file by hand either: the route applies the item's requirement text in the merge.
+- 12.1: the guide does not say that a plan whose ratings call for research beyond the repository must cite a research entry, because no command holds it (see Findings).
+
+## What could be improved
+- The guide "what every record asks" has no generator in the repository, so "regenerated from the templates" means a script written again each time · why: each regeneration costs a worker the time to rebuild and check the script, and two workers may render the same template differently · seen: step 12.4 of the plan `levels`; `govkit/docs/what-every-record-asks.md` · for: records
+- `govkit/trace.md` and `govkit/needs.md` are kept by hand and nothing checks that every live requirement has a row or that a named step, section or function exists · why: both went stale across this change until a task was written to repair them, and a renamed requirement leaves a wrong row silently · seen: step 12.6 and 12.7 of the plan `levels` · for: records
+
+## Findings
+- [open] The decision "How far research goes" says "Where it is more than nothing, the plan must cite a research entry", and the row for the scenario "Beyond the repository" promises it by proof, but no command holds it: `checkPlan` accepts "Research relied on: none needed" whatever the ratings are, and no task step names such a check · evidence: govkit/bin/lib/plan.mjs lines 745 to 748 (only the form of the section and the entry numbers are checked); plans/levels/plan.md, the decision "How far research goes" and the scenario row "Beyond the repository"; tasks 1 to 10 hold no step for it · touches: tasks
+- [note] `AGENTS.md`, "What is where", does not name `govkit/docs/ratings-policy.md`, and says `capabilities/` lists ten capabilities, which becomes eleven when this change is merged; `AGENTS.md` is not a file of task 12 · evidence: AGENTS.md, "What is where"
+- [note] `govkit/PLAN.md` and `govkit/docs/example-agent-run.md` still name the old rule file; both are history and neither is a file of task 12 · evidence: a search for "independent-review" under `govkit/`
+- [note] `govkit/docs/` is not part of a release, so `govkit/design.md`, which is, points a project's reader to a policy guide the project does not receive; `design.md` already points to `docs/placement.md` in the same way · evidence: tests/govkit/install.test.mjs line 85; govkit/design.md, "How guidance is delivered"

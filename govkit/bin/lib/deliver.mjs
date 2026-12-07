@@ -4,7 +4,7 @@
 // The proofs and the project's check run once for the code as it stands: the check records an id of the code (`codeId`: the tree without
 // the plan's own folder), and a later check on the same code reuses what was recorded: the project's check as a whole, and each task's proofs
 // while that task's Proof line is the same text (a changed Proof line runs its own proofs again, alone). `needsFresh` decides from the check, the evidence
-// and the size whether the delivery review is made by a fresh reviewer (rules/independent-review.md).
+// and the size whether the delivery review is made by a fresh reviewer (govkit/rules/ratings.md).
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, openSync, closeSync, readFileSync, rmSync} from 'node:fs';

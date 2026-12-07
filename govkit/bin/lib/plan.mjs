@@ -8,7 +8,7 @@ export const PLACEHOLDER = /<[^<>\n]+>/;
 // The parts of the Meaning a plan must hold (What changes where is optional); a task may also realize the first of them.
 const MEANING_LABELS = ['Review', 'Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
 const REALIZABLE = ['Executive summary', 'What changes where', 'Decisions'];
-// The levels of the plan review (rule independent-review), lightest first; each adds to the one below.
+// The levels of the plan review of a plan with a Review line (govkit/rules/ratings.md, "A plan from before the ratings"), lightest first; each adds to the one below.
 export const LEVELS = ['check', 'review', 'challenge'];
 // What the four depths of the first version of the rule read as: Verification is a check, Focused a review, Deep and Adversarial a challenge.
 const OLD_LEVEL = {verification: 'check', focused: 'review', deep: 'challenge', adversarial: 'challenge'};
