@@ -143,14 +143,93 @@ Enough. #21 gives the old kit's envelope and "plan only", and outside practice (
 - A plan's "Research relied on" can cite an entry number that points at another item's research once the records are committed · why: this plan cites #23, which is the profiles report, and the right entry is #26 · seen: plans/risky-effects-and-hold/plan.md "Research relied on" against records:research.md · for: research
 
 ## Findings
-- [open] The new section "Actions that need a yes" is not added to `PROTECTED` in `plan.mjs`, so `plan written --unchanged` would let the section change after the yes without the owner, contrary to the Decision "Where the actions are written"; task 1 needs a step that adds it to PROTECTED, with a case in its test · evidence: govkit/bin/lib/plan.mjs 916-920; govkit/bin/lib/action.mjs 758-761 · touches: tasks
-- [open] A worker cannot do the stop in step 5.4, because a tasks packet does not carry the plan's actions section, nor the actions the owner approved later in settled finding lines; `hand.mjs` `tasksInputs` must add both to every tasks packet, with the hand-packets assertion firm rather than "if the packets carry it" · evidence: govkit/bin/lib/hand.mjs 117-140; tests/govkit/hand-packets.test.mjs 54-70; plan step 1.4 · touches: tasks
-- [open] "Research relied on" cites #23 for the repository survey, but #23 on the records branch is the profiles report; the survey is #26 (question #25), so the citation must be corrected (a wording change in Research relied on) · evidence: git show records:research.md, entries 23, 25 and 26 · touches: meaning
-- [open] The scenario "Simple work is held" is marked proof, but `hold.test.mjs` (step 3.6) covers only a reviewed plan beyond the simple path; add a simple-path case in which, after open and hold, `plan written` leads to held and start execute refuses · evidence: plan task 3.6; scenario table row "Simple work is held" · touches: tasks
-- [open] Four scenarios are marked "proof" with no test or check in any task: "An action not approved turns up", "A project adds to the list", "What was done is checked" (the delivery review's comparison) and "Simple work" under the always-ask requirement (only the report half is tested). They are carried by card and rule text, so either mark them owner or name the check that shows each · evidence: plan "How each scenario is shown" against Tasks and Tests; govkit/records/plan.md (proof = a test or check shows it) · touches: meaning
+- [corrected] The new section "Actions that need a yes" is not added to `PROTECTED` in `plan.mjs`, so `plan written --unchanged` would let the section change after the yes without the owner, contrary to the Decision "Where the actions are written"; task 1 needs a step that adds it to PROTECTED, with a case in its test · evidence: govkit/bin/lib/plan.mjs 916-920; govkit/bin/lib/action.mjs 758-761 · touches: tasks · why: task 1 step 1.4 adds the section to PROTECTED, with a case in step 1.6
+- [corrected] A worker cannot do the stop in step 5.4, because a tasks packet does not carry the plan's actions section, nor the actions the owner approved later in settled finding lines; `hand.mjs` `tasksInputs` must add both to every tasks packet, with the hand-packets assertion firm rather than "if the packets carry it" · evidence: govkit/bin/lib/hand.mjs 117-140; tests/govkit/hand-packets.test.mjs 54-70; plan step 1.4 · touches: meaning (the reviewer said tasks) · why: narrowed on the owner's choice: each task names its approved actions on an Actions line that travels in its own block (new Decision, steps 1.2, 1.5, 1.7), not the whole list in every packet; the owner said yes to this
+- [corrected] "Research relied on" cites #23 for the repository survey, but #23 on the records branch is the profiles report; the survey is #26 (question #25), so the citation must be corrected (a wording change in Research relied on) · evidence: git show records:research.md, entries 23, 25 and 26 · touches: meaning · why: Research relied on now cites #26
+- [corrected] The scenario "Simple work is held" is marked proof, but `hold.test.mjs` (step 3.6) covers only a reviewed plan beyond the simple path; add a simple-path case in which, after open and hold, `plan written` leads to held and start execute refuses · evidence: plan task 3.6; scenario table row "Simple work is held" · touches: tasks · why: step 3.7 adds the simple-path case
+- [corrected] Four scenarios are marked "proof" with no test or check in any task: "An action not approved turns up", "A project adds to the list", "What was done is checked" (the delivery review's comparison) and "Simple work" under the always-ask requirement (only the report half is tested). They are carried by card and rule text, so either mark them owner or name the check that shows each · evidence: plan "How each scenario is shown" against Tasks and Tests; govkit/records/plan.md (proof = a test or check shows it) · touches: meaning · why: the four scenarios are marked owner: card and rule text, judged by the delivery review and the owner; the owner said yes to this
 - [note] Alternative not listed: record the hold as a flag of `open`, so the yes and the hold are one commit and the gap between them, on the simple path especially, cannot occur · evidence: govkit/bin/lib/action.mjs 943 (open, then the route), plan step 5.3
 - [note] Step 1.2 must take the new section out of the template's `due` list when `forAsk` is not set, and add it to the fallback label list; `checkPlan` requires every label in `due` regardless of `forAsk` · evidence: govkit/bin/lib/plan.mjs 685; govkit/bin/lib/records.mjs 125
 - [note] A held `nextOf` should not reuse the "ended" shape: `nextRun` (action.mjs 239), the `startRun` refusal (354) and `status` (hand.mjs 487) print "ended" or "nothing" when no action is returned · evidence: those lines
 - [note] Task 2's proof runs only `plan.test.mjs`, although steps 2.5 and 2.6 change `check-route.test.mjs` and `open.test.mjs`; the delivery check's suite run covers them · evidence: plan task 2
 - [note] `launch.mjs` `startWorker` is called only from `hand.mjs` 327, so step 3.7 has nothing to find · evidence: grep of govkit/bin
 - [note] The command list in `AGENTS.md` "What is where" (outside the managed block) will lack `hold` · evidence: AGENTS.md "What is where"
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: risky-effects-and-hold
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: yes
+base: 00ce29216
+summary: The always-on rules gain the six-line list of actions that always need your yes; a project adds its own in its own rules file, and cannot remove one.
+approved: revised meaning
+re-check: fresh reviewer: the revision goes beyond what the findings asked: the hold moves into open (a review note) and each task names its approved actions, both on the owner's choice
+checked: 2026-12-07T19:55:57.587Z
+recorded: 2026-12-07T20:02:35.040Z
+
+## Approved
+The Meaning part of plans/risky-effects-and-hold/plan.md as checked (fingerprint 88b765b5454a).
+## Shown to the owner
+### How it will be built
+
+- The always-on rules gain the six-line list of actions that always need your yes; a project adds its own in its own rules file, and cannot remove one.
+- Every plan gets a section naming each such action the work needs, or "none"; it is part of what you approve, so changing it later needs your yes again.
+- Every plan ask, simple work included, shows those actions as a numbered block, says only they are taken, and ends with one recommended choice (approve and begin) and the others (approve and hold, revise, withdraw), as in the sample you chose.
+- Each task names the approved actions it takes, and its worker takes those without stopping; an action on the list that its task does not name stops the worker before it, you are asked about that one action, and your yes is recorded and added to the task.
+- Each task's record says which listed actions were taken; the review of the delivery compares them with what you approved, and the report that ends simple work lists them.
+- Approve and hold is recorded in the same step as your yes, so nothing can start in between; a new command releases it on your word; held work is planned and reviewed, then waits, and the kit's status shows it as held.
+- Not included: technically blocking an agent, the host's Windows approval prompt, and anything about which model each role uses.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Plan | new Meaning section "Actions that need a yes" | one line per action: what, where, why; or "none" with the reason |
+| Plan ask | before "If you say yes" | "### Actions that need your yes", numbered, or "None: …" |
+| Plan ask | the end | "### Your choice": approve and begin (recommended), approve and hold, revise, withdraw; "Say yes to approve and begin." |
+| Task | a line "Actions:" on each task | the approved actions the task takes, each from the plan's section or a later yes, or none; its worker is given this line |
+| Hold | `govkit open <plan> … --approved "<words>" --hold`, `govkit go <plan> --owner "<words>"` | the hold is recorded in the commit that opens the change, with the owner's words; the go-ahead is a commit with theirs; while held, next says held and execute and the tasks hand refuse |
+| Evidence | new section "Actions that needed a yes" | each listed action taken, or "none" |
+| Always rules | rule 1 | the six-line list; a project's additions under a named heading in its own rules file |
+
+### Simpler alternatives considered
+
+- Prose only (cards and rules, no section, no ask block, no command): cheapest, but you would not see the actions in the ask, nothing would make the plan name them, and a hold would live only in a conversation that can be lost.
+- Hold as an owner instruction in the conversation only, without a command: no code, but a new session reads the repository, not the conversation, and would start building held work.
+- Project additions in `govkit.yaml`: a setting the command could read, but nothing in the command needs the list (the ask is composed from the plan's own section), so it would add a parser key and fixtures for no added guarantee.
+
+### Risks and assumptions
+
+- Assumes: every path to building asks what comes next, so one check there stops them all (checked: the survey confirmed start, route and the tasks hand, and the plan review found that a worker is started only by the hand command)
+- Assumes: workers load the project's agent rules, where the list lives (checked: the worker card and the hand-over start sessions in the project's checkout, which loads them).
+- Risk: an agent takes a listed action anyway, since nothing blocks it technically → the plan names it, the worker is told, the evidence records it and the review compares; a real block is its own work.
+- Risk: the new ending breaks the tests that pin the ask's ending in about six files → those tests are changed in the same task as the ending.
+- Risk: held work goes stale while it waits → nothing new: the review findings and a moved main are handled as today when it is released.
+
+### The ratings
+
+- Risk: high: it is the guard that keeps agents from live data, other projects, publishing and Windows hosts without a yes; a gap in it would not show until something was done that no one approved, in projects like dagster-etl
+- Openness: high: the owner brought it as an open problem; what counts, where it is shown, how a hold works and what simple work does were each chosen among several ways
+- Reach: high: it changes the ask every plan uses, the plan template every plan follows, what decides that building may start, the always-on rules every session loads, and four cards
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked by a fresh session, and you are asked to accept it.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+## What changed
+revised meaning; changed since the last approval: Executive summary, Parts affected, What changes where, Decisions, Risks and assumptions, How each scenario is shown, Research relied on
+## Follow-ups read
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-re-check-line-of-a-revised-meaning-n-20261207 · The re-check line of a revised meaning names what the revision adds beyond the review's findings (open when the Meaning was checked)
+- the-one-ask-for-simple-work-is-long-for-20261207 · The one ask for simple work is long for a small fix and says some things twice (open when the Meaning was checked)
+- restarting-an-action-on-an-open-change-d-20261207 · Restarting an action on an open change drops the owner's recorded yes, so the owner is asked to approve the same plan again (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
+- a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
