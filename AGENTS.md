@@ -236,8 +236,8 @@ Loaded in every session, inside an action or not.
 ## Project settings
 
 `govkit.yaml` holds what this project sets for the kit: the publication
-policy, the check run before a merge, and any rules of its
-own for an action.
+policy, the check run before a merge, any rules of its
+own for an action, and the profile that takes in new requests (`intake`: the normal architect).
 
 ## What is where
 

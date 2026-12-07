@@ -3,3 +3,5 @@ check:
   command: ["node", "--test", "tests/govkit/*.test.mjs"]
   timeout: 300
   exclusive: host
+# The profile that takes in new requests.
+intake: normal-architect
