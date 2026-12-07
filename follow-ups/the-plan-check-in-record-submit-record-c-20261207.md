@@ -1,0 +1,33 @@
+# The plan check in `record submit` (`record-cmd.mjs`, `dueOf`) still asks a raised short plan for the sections of the new path; only the route's check was relaxed
+
+## Why it matters
+the same refusal could appear when the plan draft is submitted after a raise
+
+## What was seen
+action.mjs `checkPlanWritten` vs record-cmd.mjs line 522
+
+## Owner's words
+none yet
+
+## Possible approach
+none
+
+## Not checked
+none
+
+## Record
+- entry: 1
+- kind: follow-up
+- record: follow-ups
+- action: follow-up
+- route: none
+- date: 2026-12-07
+- session: 01a242a3-a700-74e7-a63f-316b45176722
+- authority: none needed
+- base: 8d4e2161a
+- summary: The plan check in `record submit` (`record-cmd.mjs`, `dueOf`) still asks a raised short plan for the sections of the new path; only the route's check was relaxed
+- for: planning
+- seen-in: levels
+- project: none
+- status: offered
+- note:
