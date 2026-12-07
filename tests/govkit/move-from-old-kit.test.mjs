@@ -7,7 +7,7 @@ import {mkdtempSync, rmSync, cpSync, writeFileSync, readFileSync, existsSync, mk
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {survey, surveyText, check, apply, finish, readSpec, OLD_BEGIN, OLD_END, BRANCH} from '../../.agents/skills/move-from-old-kit/move.mjs';
+import {survey, surveyText, check, apply, finish, readSpec, policySection, withoutPolicySection, OLD_BEGIN, OLD_END, BRANCH} from '../../.agents/skills/move-from-old-kit/move.mjs';
 import {parseRequirements} from '../../govkit/bin/lib/plan.mjs';
 import {listRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
@@ -289,6 +289,35 @@ describe('apply', () => {
     assert.equal(git(half, 'rev-parse', 'main'), tip); assert.equal(git(half, 'branch', '--show-current').trim(), 'main'); assert.ok(existsSync(join(half, 'osgk')), 'the project\'s own checkout is untouched');
     git(half, 'worktree', 'remove', '--force', W); git(half, 'branch', '-D', BRANCH);
     assert.doesNotThrow(() => apply(half, {kit}), 'after the undo the move can be applied again');
+  });
+});
+
+describe('publication policy', () => {
+  const POLICY = '## Repository publication policy\n\nPolicy: balanced\n\nKeep speculative work local.\n';
+  test('the section is found before or after the old block, read, and removed with the rest kept exactly', () => {
+    const before = `# My project\n\nOwn text.\n\n${POLICY}\n${OLD_BEGIN}\nold\n${OLD_END}\n`, afterIt = `${OLD_BEGIN}\nold\n${OLD_END}\n\n${POLICY}`;
+    assert.equal(policySection(before).policy, 'balanced'); assert.equal(policySection(afterIt).policy, 'balanced');
+    assert.equal(withoutPolicySection(before), `# My project\n\nOwn text.\n\n${OLD_BEGIN}\nold\n${OLD_END}\n`);
+    assert.equal(withoutPolicySection(afterIt), `${OLD_BEGIN}\nold\n${OLD_END}\n`);
+    assert.equal(policySection('# none\n'), null);
+    assert.equal(policySection('## Repository publication policy\n\nPolicy: sometimes\n').policy, null, 'a word govkit does not know is not carried');
+  });
+  test('the move carries it into govkit.yaml, says so in the ask, and removes the section; without one the default stays', () => {
+    const p = oldProject();
+    put(p, 'AGENTS.md', `# My project\n\nOur own text, kept as written.\n\n${POLICY}\n${OLD_BEGIN}\nOld rules that mention osgk.\n${OLD_END}\n`);
+    git(p, 'commit', '-qam', 'policy'); git(p, 'branch', '-f', 'change/merged-one', 'main');
+    withProposal(p);
+    assert.match(surveyText(survey(p)), /Publication policy in AGENTS\.md: balanced/);
+    assert.match(check(p).output, /publication policy "balanced" is carried from AGENTS\.md into govkit\.yaml/);
+    apply(p, {kit});
+    const W = join(p, '.govkit', 'worktrees', BRANCH);
+    assert.match(readFileSync(join(W, 'govkit.yaml'), 'utf8'), /^publication: balanced$/m);
+    const agents = readFileSync(join(W, 'AGENTS.md'), 'utf8');
+    assert.ok(!/publication policy|Policy: balanced/.test(agents) && agents.includes('# My project\n\nOur own text, kept as written.\n'), 'the section is gone, the own text kept');
+    const q = withProposal(oldProject());
+    assert.match(check(q).output, /AGENTS\.md sets no publication policy/);
+    apply(q, {kit});
+    assert.match(readFileSync(join(q, '.govkit', 'worktrees', BRANCH, 'govkit.yaml'), 'utf8'), /^publication: manual$/m);
   });
 });
 

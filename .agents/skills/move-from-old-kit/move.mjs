@@ -132,6 +132,27 @@ export function oldBlock(text) {
   return {start: starts[b[0]], end: Math.min(String(text).length, starts[e[0]] + lines[e[0]].length + 1), lines: [b[0] + 1, e[0] + 1]};
 }
 
+// The old kit's publication policy: a "## Repository publication policy" section of AGENTS.md with a line "Policy: <word>".
+// Govkit reads it from govkit.yaml instead, so the move carries the word there and removes the section (inside or outside the old block).
+export const POLICIES = ['manual', 'balanced', 'always'];
+export function policySection(text) {
+  const lines = String(text).split('\n');
+  const h = lines.findIndex(l => /^##\s+Repository publication policy\s*$/i.test(l.trim()));
+  if (h < 0) return null;
+  let e = h + 1;
+  while (e < lines.length && !/^#{1,2}\s/.test(lines[e]) && !/^<!--\s*(BEGIN|END)\b/.test(lines[e].trim())) e++;
+  const word = lines.slice(h + 1, e).map(l => /^Policy:\s*(\S+)\s*$/.exec(l.trim())?.[1]?.toLowerCase()).find(Boolean) ?? null;
+  return {policy: POLICIES.includes(word) ? word : null, word, lines: [h + 1, e]};
+}
+export function withoutPolicySection(text) {
+  const sec = policySection(text);
+  if (!sec) return text;
+  const lines = String(text).split('\n');
+  let [b, e] = [sec.lines[0] - 1, sec.lines[1]];
+  if (e >= lines.length) { while (b > 0 && lines[b - 1].trim() === '') b--; return lines.slice(0, b).join('\n') + (b > 0 ? '\n' : ''); }
+  return [...lines.slice(0, b), ...lines.slice(e)].join('\n');
+}
+
 export function survey(folder) {
   const given = resolve(folder ?? '');
   if (!folder || !existsSync(given) || !statSync(given).isDirectory()) throw stop('no-folder', `${folder ?? '(none)'} is not a folder. Give the project's top folder.`);
@@ -155,6 +176,7 @@ export function survey(folder) {
   });
   const agentsText = existsSync(join(top, 'AGENTS.md')) ? readFileSync(join(top, 'AGENTS.md'), 'utf8') : '';
   S.block = oldBlock(agentsText);
+  S.publication = policySection(agentsText);
   S.specs = [];
   for (const f of files.filter(x => /^openspec\/specs\/[^/]+\/spec\.md$/.test(x))) {
     const name = f.split('/')[2], r = readSpec(name, readFileSync(join(top, f), 'utf8'));
@@ -194,6 +216,7 @@ export function surveyText(S) {
   L.push(`Extras its install added that the list leaves out (${S.extras.length}):`, ...(S.extras.length ? S.extras.map(f => `  ${f}`) : ['  none']), '');
   L.push(`The project's own old-kit settings under .osgk/ (${S.osgk.length} file${S.osgk.length === 1 ? '' : 's'}):`, ...(S.osgk.length ? S.osgk.map(o => `  ${o.file}: sets ${o.sets.join('; ') || 'nothing readable'}`) : ['  none']), '');
   L.push(`AGENTS.md holds the old block: ${S.block ? (S.block.problem ? `a problem: ${S.block.problem}` : `yes, lines ${S.block.lines[0]} to ${S.block.lines[1]}`) : 'no'}`, '');
+  L.push(`Publication policy in AGENTS.md: ${S.publication ? `${S.publication.word ?? 'no Policy line'}, lines ${S.publication.lines[0]} to ${S.publication.lines[1]}${S.publication.policy ? '' : ' (not a word govkit knows: manual, balanced or always)'}` : 'none'}`, '');
   L.push(`Specs (${S.specs.length}), each requirement by its key and its count of scenarios:`);
   for (const s of S.specs) {
     L.push(`  ${s.name} (${s.requirements.length} requirement${s.requirements.length === 1 ? '' : 's'}): ${s.purpose.slice(0, 160)}`);
@@ -355,6 +378,7 @@ export function askText(S, P) {
   L.push('', `The old kit's extras to be removed (${S.extras.length}):`, ...(S.extras.length ? S.extras.map(f => `  ${f}`) : ['  none']));
   L.push(`The old kit's own listed files to be removed: ${S.listed.files.length}, among them ${S.listed.unrecorded.length} tracked file(s) its install record does not hold:`, ...(S.listed.unrecorded.length ? S.listed.unrecorded.map(f => `  ${f}`) : ['  none']));
   L.push(`The old block in AGENTS.md is removed${S.block ? '' : ' (there is none)'}, the rest of the file kept exactly.`);
+  L.push(S.publication?.policy ? `The publication policy "${S.publication.policy}" is carried from AGENTS.md into govkit.yaml, and its section is removed from AGENTS.md.` : S.publication ? `AGENTS.md has a publication policy section govkit cannot read ("${S.publication.word ?? 'no Policy line'}"): it is left as it is, and govkit.yaml gets govkit's default, manual.` : 'AGENTS.md sets no publication policy: govkit.yaml gets govkit\'s default, manual.');
   L.push('', P.settings ? `Settings of .osgk/ proposed for govkit.yaml: a check before a merge, ${JSON.stringify(P.settings.command)}, timeout ${P.settings.timeout}.` : 'Settings of .osgk/ proposed for govkit.yaml: none.');
   L.push(S.osgk.length ? `.osgk/ is kept whole under history/ (${S.osgk.map(o => o.file).join(', ')}).` : 'The project has no .osgk/.');
   const gone = S.branches.filter(b => b.ahead === 0).map(b => `${b.name} (last commit ${lastCommit(S.top, b.name)})`), branches = S.branches.filter(b => b.ahead > 0).map(b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`);
@@ -410,6 +434,13 @@ export function apply(folder, {kit = KIT_REPO} = {}) {
       writeFileSync(agents, rest); removed.push('AGENTS.md (the old block only)'); done.push('removed the old block from AGENTS.md');
     }
     install({project: W, cwd: kit}); done.push('installed govkit from the kit repository\'s latest release');
+    if (S.publication?.policy) {
+      const f = join(W, 'govkit.yaml'), t = readFileSync(f, 'utf8');
+      writeFileSync(f, /^publication:.*$/m.test(t) ? t.replace(/^publication:.*$/m, `publication: ${S.publication.policy}`) : `${t}${t.endsWith('\n') ? '' : '\n'}publication: ${S.publication.policy}\n`);
+      wrote.push(`govkit.yaml (publication: ${S.publication.policy}, carried from AGENTS.md)`);
+      if (existsSync(agents)) { const a = readFileSync(agents, 'utf8'), r = withoutPolicySection(a); if (r !== a) { writeFileSync(agents, r); removed.push('AGENTS.md (the publication policy section only)'); } }
+      done.push('carried the publication policy into govkit.yaml');
+    }
     if (P.settings) {
       const f = join(W, 'govkit.yaml'), t = readFileSync(f, 'utf8');
       writeFileSync(f, `${t}${t.endsWith('\n') ? '' : '\n'}check:\n  command: ${JSON.stringify(P.settings.command)}\n  timeout: ${P.settings.timeout}\n`); wrote.push('govkit.yaml (the check carried from .osgk/)');

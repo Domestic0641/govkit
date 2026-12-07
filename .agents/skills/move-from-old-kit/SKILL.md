@@ -28,7 +28,7 @@ changed.
    those paths that its install record does not hold named apart), the
    extras its install added (`.agents/skills/openspec-*`,
    `.agents/skills/.openspec-target`), the settings under `.osgk/`, whether
-   `AGENTS.md` holds the old block, each spec with each requirement by its
+   `AGENTS.md` holds the old block and which publication policy it sets, each spec with each requirement by its
    key (`<spec>/<requirement title>`) and its count of scenarios, the
    history, each change in flight, every `change/` branch (merged or not,
    and any worktree that holds one), each live roadmap and open proposal, and
@@ -134,7 +134,10 @@ applies.
 
 `apply`, in the worktree only: removes the old kit's listed files, its
 extras and the old block of `AGENTS.md` (the rest of that file kept exactly);
-installs govkit; adds the carried check to `govkit.yaml`; writes
+installs govkit; adds the carried check to `govkit.yaml`; carries the
+publication policy from `AGENTS.md` (its section "Repository publication
+policy", line `Policy: manual|balanced|always`) into `govkit.yaml` and removes
+that section, or leaves govkit's default `manual` when there is none; writes
 `capabilities/<name>.md` for each capability (requirements numbered R1
 onwards, every scenario kept, GIVEN and AND lines carried into the WHEN or
 THEN they belong to, no plan mark); and moves `openspec/`, `roadmaps/`,
