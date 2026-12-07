@@ -1444,3 +1444,154 @@ Where is each role's model decided today, what would have to know the ratings fo
 
 ## Answer
 In the repository (read in the code, sure): `resolveModels` is the one place a role's model is decided, from five levels (kit, host, project, change, hand-over), and `govkit hand` is its only caller that starts a session; it is given the plan's name but never the ratings or the task. A task's labelled lines are a fixed list (Realizes, Read, Proof, Where). The project settings refuse unknown keys. No command starts a planning session. This host's file names a model for all four working roles, so on this host a role choice would win over every pick. A Paseo session's record gives its model and effort (`paseo inspect <agent> --json`: Model, Thinking), and pi sets `PI_PROVIDER`, `PI_MODEL` and `PI_REASONING_LEVEL`; whether either follows a change of model inside a running session was not tried. Outside (a short look, not a comparison): choosing the model once, before the work, from the work's characteristics is the established form called routing, as against retrying on a stronger model after a failure, which needs a trustworthy failure signal; a strong model that plans with cheaper ones that execute is a documented pattern, which Anthropic found ahead only for routine work with a long cost tail and work larger than one context, and it advises tuning effort before adding a second model; for reviews, the study found a fresh session of the same model caught as much as a different model family, and that for checking plans the checker's capability mattered more. Entry 18 found on our own record that a stronger model at low effort reviewed a plan better than a mid model at medium effort but did not plan better. Together these support a reviewer one step above the planner in a fresh session, and do not argue against any rule the owner fixed.
+
+---
+
+entry: 25
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ee6aa1001
+summary: Which repository surfaces must change so that listed actions are named in every plan ask, an unapproved one stops the work, actions taken are recorded and checked, and approved work can be held and released?
+concerns: risky-actions-need-a-yes
+status: open
+
+## Question
+Which repository surfaces relate to the item `risky-actions-need-a-yes`, and for each, what must change and what depends on it? Specifically: (1) where the plan ask and the simple ask are composed, checked and fingerprinted (`planShown`, `simpleShown`, `askShown`, the check of `plan written` and `open`), and how an actions block and a closing choice (approve and begin / approve and hold / revise / withdraw) would enter them; (2) where in the plan the actions would be written so the command can compose the block (a Meaning section or a line in Parts affected), and what checks the plan's sections; (3) every place that sends approved work on to be built (plan review `passed` → execute, simple `plan written` → execute, `hand --unit tasks`, launch) where a hold must stop it, and where the owner's go-ahead could be recorded and shown in `govkit status`/`next`; (4) where the kit's list and a project's additions would live (a rule text, `govkit.yaml` and its reader, which refuses unknown keys) and what reads them; (5) where a worker is told what it may do and returns (the worker card, the task packet in `hand.mjs`) and where the evidence entry and the delivery review could record and compare actions taken; (6) the simple path's end report; (7) the tests that pin each of these. The answer decides the plan's parts affected, the way chosen (where the actions live, how hold is stored), and its reach. Do not propose touching `govkit/bin/lib/models.mjs` or `launch.mjs` beyond reading them: another plan changes them.
+
+## Where to look
+The repository at the current main: `govkit/bin/lib/` (plan.mjs, action.mjs, record-cmd.mjs, hand.mjs, config.mjs, complete.mjs, deliver.mjs, integrate.mjs, inputs.mjs, target.mjs), `govkit/cards/`, `govkit/records/`, `govkit/rules/`, `govkit/standards/`, `govkit.yaml`, `tests/govkit/`, `capabilities/`, `govkit/trace.md`, `govkit/needs.md`, `plans/levels/` (how the last change of the ask was built), and research entries 20 and 21. The outside comparison is already in entry 21; no new outside reading unless a surface shows a choice entry 21 does not cover.
+
+## Budget and stop
+About an hour of reading. Stop when every surface above is listed with file, function or step, what changes there and the tests that pin it, and when for (2) and (3) the two or three workable ways are named with what each costs in code and tests. Cover every part the recommendation touches even if short.
+
+## Handed to
+A research worker: the surface list is wide (about a dozen commands, cards and tests) and reading it here would crowd the planning session's context.
+
+---
+
+entry: 26
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ee6aa1001
+summary: Five surfaces change: the ask text and its fingerprint (plan.mjs shown functions, action.mjs printOf/putToOwner), the plan's Meaning (one new labelled section, checked by checkPlan), every hand-on to execute (action.mjs guards, hand.mjs tasks unit), a hold recorded as a commit trailer like Govkit-Level and read by next/status, and a fixed list in a rule plus a new govkit.yaml key; nothing today names or holds risky actions.
+concerns: risky-actions-need-a-yes
+answers: 1
+outcome: answered
+
+## Answer
+
+Marks: observed = read in code or records at base ee6aa1001; inferred = my reading of how a change would fit. Line numbers are from the files as read; those marked "about" were read in a range and not pinned. Nothing was run or changed.
+
+### 1. Where the asks are composed, checked and fingerprinted
+
+Observed.
+- `govkit/bin/lib/plan.mjs` holds `planShown`, `askShown` and `simpleShown`. They compose what the owner is shown: the Meaning sections, the ratings, then a closing `### If you say yes` block. Tests pin that ending literally (`tests/govkit/plan.test.mjs` about 786, 793, 940-942, 945+; `check-route.test.mjs` 37, 52-53, 77, 294, 341; `open.test.mjs` 219, 478).
+- `govkit/bin/lib/action.mjs`: `putToOwner` (about 906-918) composes the owner text through `simpleShown` or `askShown` and writes `owner-text.md` through `askFile`. `printOf` (line 43) fingerprints an approval draft with `shown()`, so the approval entry's "Shown to the owner" must equal what the command composes. `CHECKED_ROUTES` (line 35) is: intent approved, intent approved and planning, plan written, accepted. Those routes run the check; `open` is where an owner yes at the intent stage is carried (line 767: it stands for the first `plan written` while the Meaning is unchanged).
+- The closing text today is a yes block with one recommended next step ("Say yes to ..."); there is no choice list.
+
+Inferred change.
+- An actions block (each listed action named, or "none") and a four-way closing choice (approve and begin, recommended; approve and hold; revise; withdraw) are added inside `planShown`, `askShown` and `simpleShown`, composed by the command from the plan's actions line. Because `printOf` fingerprints what `shown()` returns, the block and the choice enter the fingerprint with no new mechanism, and a draft that omits or alters them fails the existing "what is recorded is what was shown" check (owner-approvals R6).
+- The literal-ending assertions in the tests above all change; this is the largest test cost.
+- Rule 5 of the always text says an ask ends "Say yes to <recommended>"; the four-way choice must be reconciled with it (the owner text for the item already says the recommended choice is approve and begin).
+- A listed action found in the work but not named in the plan stops the work and asks about that one alone: this is a new refusal, outside the plan ask; it fits the existing `refuse(...)` pattern (`govkit/bin/lib/refusal.mjs`) with route-blocked as its way out.
+
+### 2. Where the actions are written in the plan
+
+Observed.
+- `govkit/bin/lib/plan.mjs` line 9, `MEANING_LABELS`: Review, Executive summary, Simpler alternatives considered, Decisions, Risks and assumptions, How each scenario is shown, Not included, Research relied on. `parsePlan` reads them, `checkPlan` checks that each due section is present and not a placeholder, `meaningOf`/`approvedOf` define what the approval covers (Items line down through Research relied on).
+- `govkit/records/plan.md`: simple plans hold ratings, Parts affected and tasks, and write tasks before the ask. Beyond-simple plans write tasks after the approval, so tasks cannot carry the actions for the first ask.
+- `Parts affected` is a ratings-era section (the levels change) that the simple path shows.
+
+Inferred change.
+- Best fit: a new labelled Meaning section (for example "Risky actions") present on every path including simple, with "none" allowed. Reasons: it is inside the span the owner approves, so a later edit counts as a change of meaning and needs a new yes (authority R2); `checkPlan` already checks labelled sections; the command can read lines from it to compose the block. A line in Parts affected would also reach the simple path but sits outside Meaning, so a change to it would not trigger re-approval.
+- Needs: add the label to `MEANING_LABELS`, the template `govkit/records/plan.md`, the `parsePlan` result, `checkPlan` (due on all paths, "none" valid), the `follows()`/`isDue` gating (no `When: beyond`), and the plan fixtures in `tests/govkit/plan.test.mjs`, `open.test.mjs`, `check-route.test.mjs`, `hand-packets.test.mjs` line 60 (it asserts which Meaning sections reach the packets).
+- Execution-time check (an action listed but not named): the delivery review's `nothing-unplanned` and `stays-within-plan` steps (`govkit/cards/delivery-review.md` 3-4) are the natural judgment homes, and the evidence entry (`govkit/records/plan-ledger.md`, "Done", "Differs from the task") is where actions taken are recorded. A new evidence section "Actions taken" would make them checkable by the command (compare against the plan's list); otherwise they are prose only.
+
+### 3. Every place approved work is sent on to be built
+
+Observed. Approved work reaches building by these routes, all decided in `action.mjs` from the last route trailers (`nextOf`, line 205; consumed at 238, 352, 671; `hand.mjs` 262 and 487):
+- plan-review `passed` -> execute (`govkit/cards/plan-review.md` Routes).
+- simple path: `plan written` -> execute directly (no plan review).
+- `hand --unit tasks` (`govkit/bin/lib/hand.mjs` `handRun`, about 250+, which reads the next action at 262, refuses on running workers, and requires a started action); the execute card's step `hand-tasks` calls it.
+- launch (the launcher `hand.mjs` uses to start workers; not read in full).
+- There are about 14 guards fixing approve -> tasks -> review order in `action.mjs`, `complete.mjs`, `deliver.mjs` (entry 20 of the research record), and the rating-lowered guard (about 560-575) which already reads `Govkit-Level` commit trailers.
+- Where the go-ahead could be recorded: `govkit level` (`govkit/bin/lib/level.mjs`) already writes an owner-worded commit with a trailer `Govkit-Level: ... set by the owner: ...`. Owner-worded records are also the approval entry (authority line) and the `owner-answer` entry (`action.mjs` 659, 883).
+- Where it could be shown: `nextOf`'s text (printed by `govkit next <name>`, test at `action-intent.test.mjs` 24-30) and `status` in `hand.mjs` (about 487: per open plan it prints `next:`; tests `hand-packets.test.mjs` 328-336, `open.test.mjs` 411).
+- `inputs.mjs` `endedOn` (line 139) is the existing pattern for "a route that goes to no action ends the plan": a hold is similar in kind (a state read from the last trailer) but must not end the plan.
+
+Inferred change.
+- A hold needs one place to say "waiting for the owner's go-ahead". Cleanest: a commit trailer on the change branch (for example `Govkit-Hold: held · <owner's words>` and `Govkit-Hold: released · <owner's words>`), written by a new small command (model: `level.mjs`), and read by one function that `nextOf` consults. When the last hold trailer is "held", `nextOf` returns "waiting for the owner's go-ahead" in place of `execute`. That one change stops plan-review `passed` -> execute and simple `plan written` -> execute at the start of `execute`, and stops `hand --unit tasks` because `handRun` already asks `nextOf` (262). It does not need to touch each of the 14 guards, provided they all go through `nextOf`; I did not check each one, so that is inferred. `govkit start execute` itself (line 352) also calls `nextOf` and is covered if the same function is used.
+- Approve-and-hold means the plan is still written, reviewed and fixed (planning, plan-review run); only execute and the tasks hand-off wait. So the hold stops at the execute boundary, not earlier. The go-ahead "release" is the owner's words, not a yes read from the repository state (always rule 1).
+- Launch: not read; whatever launches a worker for tasks must be confirmed to go through `handRun`'s check. If it can be started separately, it needs the same guard.
+- `status`/`next` display: add the hold to the line each prints for an open plan, and to the `status` list so the owner sees held plans.
+- Where the go-ahead is recorded for audit: the owner's words go in an `owner-answer` entry (existing kind, `action.mjs` 659) or a new ledger kind; the existing kind says "words on a route that needs no owner" and fits only loosely. Needs a decision.
+
+### 4. Where the list and a project's additions live
+
+Observed.
+- Rules: `govkit/rules/*.md` have `Applies: always | pasted`; `always.md` is rendered into the project's agent text (`render.mjs --static`) at install; `pasted` rules are loaded by cards that cite them (`framework.mjs` `uncitedRules` at line 81 and the citation check at 301 require a pasted rule to be cited by a step). `govkit/docs/placement.md` row 6/7: two or more actions -> a rule; must hold before any action -> `always.md`; a value a project chooses -> a setting.
+- Settings: `govkit/bin/lib/config.mjs` `parseConfig` accepts only `TOP = ['publication','check','review','actions','models']`; `actions.<action>` takes only `rules` and `read` (`ACTION_KEYS`); an unknown key is refused with `ConfigError` (test `action-intent.test.mjs` 365). `readConfig(repo, ref)` reads from git at a ref, not the working tree. Project text reaches packets via `inputs.mjs` `rulesBlock` (line 292, called at 424 and 458) as "## Project rules for this action".
+- The install manifest (`govkit/install-manifest.txt`) lists the kit's files; rules and code ship with the release.
+
+Inferred change.
+- The fixed list: one rule text (say `govkit/rules/risky-actions.md`, `Applies: pasted`, cited by planning, plan-review, execute and delivery-review steps; or the list in code so the command can name them in the ask). The command composes the ask block and a refusal from the list, so the list must be machine-readable: either a constant in the command with the rule text as prose, or the rule parsed. Placement row 1 ("a built command does this -> the command") favours the list in code with the rule giving the judgment (what counts as "outside the branch", "live data").
+- Project additions: a new top-level key in `govkit.yaml` (for example `risky-actions: [<text>, ...]`) means editing `TOP`, `parseConfig`, the default object `out`, the header comment, and the test fixtures; "never remove" is met because the key only adds to the fixed list. Alternative with no parser change: reuse `actions.<action>.rules` (project rules text per action); it reaches packets as prose but the command cannot read it to compose the ask block, so it is weaker.
+- Readers that must consume the combined list: the ask composers (item 1), `checkPlan` (an action in the work not in the plan), the delivery-review packet inputs (`inputs.mjs`), and execute/worker packets (so a worker knows what to stop at).
+
+### Confidence and limits
+- High for items 1, 2 and 4 on the code paths named; medium for item 3 (the claim that `nextOf` is the single choke point rests on the call sites I read, not on all the guards).
+- No source outside the repository was needed.
+
+## Repository surfaces
+
+- `govkit/bin/lib/plan.mjs`: `MEANING_LABELS` (line 9), `parsePlan`, `checkPlan`, `meaningOf`/`approvedOf`, `planShown`, `askShown`, `simpleShown`, ratings and `follows()`; where the ask and the Meaning sections are composed and checked. exists
+- `govkit/records/plan.md`: plan template with Meaning, Parts affected and tasks; the place a new section would be added. exists
+- `govkit/bin/lib/action.mjs`: `CHECKED_ROUTES` (35), `printOf` (43), `YES_RECORDED` (70), `nextOf` (205), `putToOwner`/`askFile` (about 906-918), owner-answer (659, 883), the yes at open (767). exists
+- `govkit/bin/lib/complete.mjs`: `accepted`, `simpleReport` (134), `yesOf`; the merge refuses without the recorded yes; where a report of actions taken could appear. exists
+- `govkit/bin/lib/hand.mjs`: `handRun` (about 250+, next at 262), `status` (487); the tasks hand-off and the display of the next action. exists
+- `govkit/bin/lib/level.mjs`: owner-worded commit with a `Govkit-Level` trailer; the model for recording a hold or go-ahead. exists
+- `govkit/bin/lib/inputs.mjs`: `endedOn` (139), `openPlans` (148), `rulesBlock` (292), packet inputs; reads trailers and project rules. exists
+- `govkit/bin/lib/config.mjs`: `parseConfig`, `TOP`, `ACTION_KEYS`, `readConfig`; refuses unknown keys. exists
+- `govkit/bin/lib/framework.mjs`: rule citation and `Applies` checks (81, 301, 401-407); a new pasted rule must be cited. exists
+- `govkit/cards/plan-review.md`, `execute.md`, `delivery-review.md`, `planning.md`: routes `passed` -> execute, step `hand-tasks`, steps `nothing-unplanned`/`stays-within-plan`. exists
+- `govkit/records/plan-ledger.md`: approval, evidence ("Done", "Differs from the task"), owner-answer entry kinds; where actions named and taken are recorded. exists
+- `govkit/rules/always.md`, `ratings.md` (the risk floors: "cannot be undone ... other people, other projects, live data, money or anything published, is high"), `govkit/docs/placement.md`: where a fixed list and its judgment text would go. exists
+- A named list of risky actions, an actions section of the plan, an actions block in the ask, a hold or go-ahead record, a `risk` or actions key in `govkit.yaml`: none found (searched `govkit/bin`, `govkit/cards`, `govkit/rules`, `govkit/records`, `capabilities/` for hold, Windows and action lists; the only matches are the ratings floor above and unrelated "holds" wording). missing
+- Tests that pin the ask text: `tests/govkit/plan.test.mjs`, `check-route.test.mjs`, `open.test.mjs`, `action-intent.test.mjs`, `hand-packets.test.mjs`, `complete-merge.test.mjs`. exists
+- `capabilities/owner-approvals.md` (R1, R6, R7, R8, R9) and `capabilities/authority.md` (R1, R2): the requirements the ask and approval changes must keep. exists
+- `.govkit/drafts/plan-risky-effects-and-hold/owner-text.md`: the draft item text for this change. exists
+- `records` branch `research.md` entries 20 and 21 (plan level readers and guards; old kit's effects and "plan only"): earlier answers this builds on. exists
+
+## External sources
+
+none needed: the repository answers the question. (Entry 21 holds the outside-tool comparison already.)
+
+## What this changes
+
+- The change is mostly one composing function (the ask) plus one gate function (`nextOf`) plus one new plan section and one setting key; it does not need to touch each guard if every guard goes through `nextOf`.
+- The ask tests are the main cost: the literal ending of the ask is pinned in about six test files.
+- A hold stops at the execute boundary; planning and plan review still run.
+- The simple path needs the block too: its ask is composed by `simpleShown`, and its tasks are written before the ask, so the actions section must be written then.
+- Open decisions for the owner or planner: whether the hold lives as a commit trailer or a ledger entry; whether the list is code or a parsed rule; whether the new section is Meaning (re-approval on change) or Parts affected.
+
+## Not checked
+
+- `govkit/bin/lib/launch.mjs` (whether a worker can be launched around `handRun`), `deliver.mjs` guards one by one, and `govkit/bin/lib/render.mjs`/`install` handling of a new rule file.
+- The exact current text of `govkit/rules/always.md` and the rest of `ratings.md`.
+- The `plan written`/`open` flow in `action.mjs` lines about 1000-1100 beyond the lines named.
+- Line numbers marked "about" were read in a range, not pinned.
+- Nothing was run.
+
+## Supersedes
+
+none
