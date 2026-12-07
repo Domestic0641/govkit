@@ -125,3 +125,99 @@ first approval
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
 - a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: profiles
+action: plan-review
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 4e8bafe1e
+summary: Twelve open findings: the plan's reviewer for most work runs at low effort against our own replay, a session at a higher effort than any profile is stopped as "weaker", the owner's recorded answer silences the stop after a later raise, the always-on rule on one planning session is not touched, and smaller gaps in the parts, the tasks and the citations; the tasks otherwise carry the scenarios.
+reviewer: independent · claude-bridge/claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+## Read
+The packet whole (commit 4e8bafe1e: the purpose and requirement R1 of model-selection, the item profiles-follow-the-ratings, research entry 23, the plan with its Meaning and Tasks). Beyond it: `govkit/bin/lib/models.mjs`, `launch.mjs`, `level.mjs`, `config.mjs` whole; the named functions in `plan.mjs`, `hand.mjs`, `action.mjs`, `framework.mjs`; `govkit/config/model-roles.yaml`, the host's `~/.config/govkit/model-roles.yaml`, `govkit.yaml`; `govkit/rules/ratings.md`, `govkit/rules/always.md` (rule 6); `tests/TESTING.md`, `tests/scratch-trial/README.md`; research entries 18, 22 and 24 on the records branch (headers, and the answers of 18 and 24); `bin/govkit follow-up list`; `paseo inspect` of this session and the models the host offers. No test was run. This session's own record says Fable 5.2 at low effort.
+
+## Do the tasks carry the whole meaning and nothing more?
+Each of the eleven scenarios has a task: the profiles, the planner, the reviewer, the delivery check, a task, the owner's choice and the listing in task 2 (with 3 and 4 for the task line and the hand-over); intake and the comparison in task 5; the stop, the offer and one planner in task 6; the live trial in task 9. Nothing in the tasks goes beyond the item except what the owner's approval names (the comparison of task 1).
+
+Every function a Read line names exists (`profileSections`, `follows`, `FACTORS`, `parseTask`, `TASK_LABEL`, `checkPlan`, `handRun`, `tasksInputs`, `UNITS`, `usageOf`, `usage0`, `putToOwner`, `setFirstLook`, `modelsSet`, `changeChoices`, `startWorker`, `ensureWorkspace`), and so does every file. `profileSections` reads only what follows `roles:`, so a `profiles` block placed before it leaves the catalogue as it is, as task 2.1 says.
+
+Parts affected misses two things and lists one no task changes (finding 10), and misses the always-on rule that handing planning on contradicts (finding 6). Three proofs select tests by the name pattern "profile"; no test in those files has that word in its name today, so a proof passes with no test run if the worker names the new cases otherwise, and task 5's proof leaves out the file that holds 5.6 (notes). Task 9 cannot show the hand-on with the trial's method as written (finding 9). What a session weaker than the intake profile does before the first look is not said (finding 12). The Where lines: task 9 is the slow lane the testing guide gives to the planning session; task 1 is kept here though it is not a small edit (note).
+
+## Are the Tests and Documentation sections sound?
+Tests: each line names one behaviour, the risk, the method and its task, and uses the existing apparatus (the scratch repositories of `models.test.mjs`, the stub launcher of `hand-packets.test.mjs` and `launch.test.mjs`). No large test is added; the live trial is in the slow lane with a cost bound. The everyday run was measured at about 160 s against a target of 180 s, and the section speaks only of the 60 s budget of a file (note).
+
+Documentation: each line names the file, the reader, the kind and the point. One place that makes the same statement is not named: `govkit/docs/install-and-update.md`, "Choosing models", which tells a project and a host how to choose models (finding 11). `govkit/rules/ratings.md` also says, under the delivery review, "A fresh reviewer runs on the planner's model"; task 7.4 names only the last section (note).
+
+## Are the stated risks true, and what was left out?
+- The launcher's record gives model and effort: true. `paseo inspect` of this session gives `Model: claude-bridge/claude-fable-5-2` and `Thinking: low`; the environment gives `PI_PROVIDER`, `PI_MODEL` (without the provider) and `PI_REASONING_LEVEL`.
+- The record follows a change of model inside a session: not checked, and the plan says task 5 "finds out", but no step of task 5 says to (note).
+- The first look is kept for a new session: true in the code (`action.mjs`, the start keeps `firstLook` on a restart of planning before the change is open).
+- This change's own workers run on today's roles: true, `bin/govkit` runs the kit on main.
+- The effort reaches the model: not checked, and nothing in the plan checks it. Three pairs of profiles differ only in effort, and the one change the evidence made (Opus at medium, not low) is an effort. It is the assumption the whole pick rests on (finding 5).
+- "After the merge this host changes nothing": true; the host's file names all four working roles. Haiku 5.5 is offered on this host.
+- "Sessions stop too often": the limit claimed is not right. A session on a profile's model at a higher effort (Opus or Fable at high) matches no profile and is stopped as weaker (finding 3).
+- Left out: the owner's recorded answer ends the comparison for the change, so a rating raised afterwards no longer stops a session that is then too weak (finding 4). Also left out: the session that is compared rates the work itself, so a weak session that rates low is never found weak; the intake profile is the only guard and it is advice. The item asks no more, so this is a note.
+- Research against the repository: entry 24 covers the resolver, the hand-over, the settings and the session's record. It did not look at `govkit/rules/always.md`, whose rule 6 the hand-on changes.
+
+## Can the tasks deliver the meaning and serve the purposes?
+The tasks can deliver the pick, the settings, the listing, the stop and the offer as the Meaning states them. The Meaning serves the item's two purposes (cost, and the strongest profiles for the work that calls for them).
+
+One requirement of the capability does not stay true as written: R1, scenario "Nothing chosen", says that with no role named the work runs on "the kit's default model and effort for that role". After this change it runs on the profile the ratings pick, whose model a host or a project may have changed with no role named. The item adds a requirement and changes none (finding 7). The other R1 scenarios hold.
+
+## Is the research enough to judge the approach?
+Mostly. Entries 23 and 24 are enough for the settings, the resolver, the executor line and the floor for the delivery check, and entry 23 is honest about its strength. Two things:
+
+- The plan cites the entries by the wrong numbers, so this packet held entry 23 and not entry 24 (finding 1).
+- The decision "What the outside evidence changed" says the evidence supports the rest or leaves it undecided. For the plan's reviewer it does not. The only evidence on reviewing a plan is our own replay (entry 18): the strongest model at medium effort raised eight of eight findings for 2.08 dollars, the same model at low five for 1.72, a mid model at medium three for 1.41. Entry 23 reads the outside studies as "low is unsafe for a review that is the gate". The pick puts the review of every strong planner's plan (five of the nine cells, and most work beyond the simple path) on Fable 5.2 at low, where the kit's default today is Fable 5.2 at medium. The floor was applied to the delivery check and not to the plan review, which is the gate (finding 2). One run each; but it is all we have, and it points one way.
+
+## Is there a better way the plan did not list?
+The three alternatives listed are rightly rejected: a table read by agents fails on the weaker model, no hand-on keeps this repository on the architects, and a stop that only speaks is skipped by the session it is for.
+
+Not listed:
+- Placing a session by the model it is on and the order of efforts (low, medium, high and above), so that the same model at a higher effort is stronger, and only a model that no profile names "cannot be placed". It needs no ranking of model families, which is what the plan rejected, and it removes the false stop of finding 3.
+- A floor of medium effort for every reviewer, in place of "one profile above": the plan's reviewer is the strong planner for a normal planner's plan and the strong architect for every other. It is one rule with the delivery check's floor, and it costs about 0.36 dollars a review on the replay's figures (finding 2).
+- The kit always starts the planner after the first look, so that no session need be placed on the ladder. Not better: the item asks that the intake session carries on when it fits, and the comparison is still needed to know that (note).
+
+What would make the approach fail: the effort setting not reaching the model (finding 5); a session rating its own work low; and the host's role lines, which on this host switch the whole pick off until the owner replaces them.
+
+## Is the plan's level right?
+- Risk, middle: agreed. Reverting undoes it; the work weakens a check (a weaker reviewer for some plans), which the rule puts at middle at least; nothing published or outside the project is touched because no release is cut. The reason overstates one thing: a wrong model shows on the hand-over, but a pick that is too weak does not show at once, it shows as findings missed. That does not raise it to high by the rule's floors.
+- Openness, high: agreed, and the owner set it.
+- Reach, middle: too low by the rule. The work changes the one function every hand-over takes its model from and the one check every ask to the owner runs (the plan's own list says of `action.mjs` "used by: every route"), beside nine other code files that depend on each other. The rule says high "for many or for a part that everything uses" (finding 8). With openness already high it changes no step that is due under the kit as it is: the review is a challenge either way.
+- The route (beyond the simple path, a fresh plan review at challenge) is right.
+
+## What could be improved
+- A review packet carries only the research entries the plan cites by number, so a wrong number silently leaves the entry out · why: this packet lacked the entry on the resolver and the session's record, and nothing said so · seen: the plan's "Research relied on" against the records branch (entries 22 to 24) · for: review
+- The cost of a planning that was handed on is not counted for the new session: the start keeps the first session's reading (`usage0.ref`), and the report compares it only with the same agent · why: the cost report of a handed-on change will be short · seen: `govkit/bin/lib/action.mjs` near the `usage0` lines · for: records
+
+## Findings
+- [open] "Research relied on" cites the entries by the wrong numbers: what it says of `#23` is entry 24 (the resolver and the session's record), what it says of `#22` is entry 23 (the evidence), and entry 22 is the question, not a report · evidence: `git show records:research.md`, the headers and summaries of entries 22, 23 and 24; the packet held entry 23 only · touches: meaning
+- [open] The plan's reviewer for a strong planner's plan runs at low effort (the normal architect, Fable 5.2 low), against the only evidence we have on plan review: the same model raised eight of eight findings at medium and five at low, and entry 23 calls low unsafe for a review that is the gate. The decision "What the outside evidence changed" says the evidence supports the rest; for this cell it does not. The floor given to the delivery check should be weighed for the plan review too (for example the strong architect for every plan above a normal planner's) · evidence: research entry 18, "Plan review replay"; entry 23, section 1 "Low for reviewing"; the item's scenario "The plan's reviewer"; `govkit/config/model-roles.yaml` (plan-reviewer Fable 5.2 medium today) · touches: wanted items
+- [open] A session whose model can be read and matches no profile "counts as weaker", so a session on a profile's model at a higher effort (Opus 5.5 or Fable 5.2 at high) is stopped and told it is weaker, and a session at Fable 5.2 high on low-rated work is stopped where the scenario "A session on a stronger profile" says the work does not stop. Placing by model and by the order of efforts avoids it without ranking model families · evidence: the decision "Which profile a session is on" and task 5.2, against the item's two session scenarios · touches: meaning
+- [open] Once the owner's answer is recorded "the comparison is made against your choice", so a rating raised later no longer stops a session that is then weaker than the work calls for; the scenario asks the stop whenever the session is weaker than the ratings call for, and the summary promises the comparison "whenever a rating changes". The answer should hold for the profile that was called for when it was given · evidence: the decision "The stop for a weaker session", tasks 6.1 and 6.2 · touches: meaning
+- [open] Nothing checks that the effort the kit sets reaches the model as its effort, though three pairs of profiles differ only in effort and the plan's own change to the defaults is an effort; the plan lists it as "not checked" and gives it no task. A cheap check before task 2 (the same prompt started at low and at medium through the launcher, and what the provider reports) would say whether six profiles are six · evidence: "Risks and assumptions", fifth line; research entry 23, "Also unproved" · touches: tasks
+- [open] Handing planning on contradicts the always-on rule 6 ("The session that starts `planning` for a change owns it to the end"), which every session reads; `govkit/rules/always.md` and the block rendered from it in `AGENTS.md` are in no task and not in Parts affected · evidence: `govkit/rules/always.md` lines 86 to 98; the decision "Handing the planning on"; tasks 7 and 8 · touches: meaning
+- [open] Requirement R1, scenario "Nothing chosen", stops being true as written: with no role named the work will run on the profile the ratings pick, with a model the host's or the project's `profiles` may have changed, not on "the kit's default model and effort for that role". The item changes no requirement · evidence: `capabilities/model-selection.md` R1 as printed in the packet; the plan's "Order of what wins" · touches: wanted items
+- [open] Reach is rated middle and is high by the rule: the work changes the resolver every hand-over uses and the check every ask runs, which are parts everything uses, beside nine other code files that depend on each other · evidence: `govkit/rules/ratings.md`, "Reach"; Parts affected (`models.mjs`, `action.mjs` "used by: every route") · touches: meaning
+- [open] Task 9 cannot show what its proof names with the trial's method as written: the scratch trial sets `GOVKIT_LAUNCHER=none`, which starts no session, so no hand-on session exists to read, and the session's model can come only from the environment. The task should say which launcher the trial uses and how what it starts is cleared away · evidence: `tests/scratch-trial/README.md`, step 2; task 9.2 and its Proof · touches: tasks
+- [open] Parts affected does not list `govkit/audit/` (task 9.3 adds `govkit/audit/profiles-live-trial.md`), and lists `govkit/bin/lib/inputs.mjs` as changed though no task changes it (task 5.3 puts the start of planning in `action.mjs`) · evidence: Parts affected against tasks 5 and 9 · touches: meaning
+- [open] The Documentation section does not name `govkit/docs/install-and-update.md`, whose section "Choosing models" tells a project and a host how to choose models and will not know `profiles` or `intake` · evidence: `govkit/docs/install-and-update.md` lines 160 to 166; the documentation standard, point 3 · touches: tasks
+- [open] It is not said whether a session weaker than the intake profile is stopped before the first look: the summary says the comparison is made when planning starts and that a weaker session stops, task 5.3 only "says where the session stands", and task 6.1 refuses "while the session is weaker than called for" without saying what is called for before any rating exists. A worker cannot build 6.1 without it · evidence: Executive summary, sixth and seventh bullets; tasks 5.3 and 6.1 · touches: tasks
+- [note] The proofs of tasks 4, 5 and 6 select tests by the name pattern "profile"; no test in those files has the word in its name today, so each proof passes with nothing run unless the new cases are named with it. Say so in the tasks. Task 5's proof also leaves out `tests/govkit/models.test.mjs`, where 5.6 goes · evidence: `grep` of the test names in the seven test files; the Proof lines
+- [note] Task 5.1: the environment gives the provider and the model apart (`PI_PROVIDER`, `PI_MODEL` without the provider), and no step says to find out whether the launcher's record follows a change of model inside a session, which the plan says this task finds out · evidence: this session's environment; "Risks and assumptions", second line
+- [note] Task 1 does not say how its eight sessions are started (the kit's hand-over hands only a plan's tasks, in the change's worktree), nor which result would change the line on mechanical work; with four pairs it is worth writing that down before the runs. Its Where line keeps it here for a reason other than the rule's (it is not a small edit; it changes no file) · evidence: task 1; `govkit/bin/lib/hand.mjs`, `UNITS`
+- [note] `govkit/rules/ratings.md` also says "A fresh reviewer runs on the planner's model" under the delivery review; task 7.4 names only the section "What this does not decide" · evidence: `govkit/rules/ratings.md`, the delivery review paragraph
+- [note] The everyday run was measured at about 160 s against a target of 180 s; the Tests section speaks only of a file's 60 s. The new cases on scratch repositories may take it over, which is reported and not failed · evidence: `tests/TESTING.md`, "Time target"
+- [note] The open follow-up `when-the-session-that-takes-in-a-request-20261207` asks for the one-way hand-on this plan builds, and `setting-a-model-for-one-task-takes-the-p-20261207` is close to the task's Profile line; the item says "Follow-ups taken up: none" · evidence: `bin/govkit follow-up list`
+- [note] Alternative not listed: the kit always starts the planner after the first look. Not better, since the item keeps the intake session when it fits and the comparison is needed for that · evidence: the item's scenario "One planner"
+- [note] The session that is compared rates the work itself, so a weak session that rates low is never found weak; the intake profile is advice only. The item asks no more · evidence: `govkit/bin/lib/level.mjs`, `setFirstLook`; the scenario "Intake"
