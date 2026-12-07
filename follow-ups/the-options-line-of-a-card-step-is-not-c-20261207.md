@@ -29,5 +29,5 @@ none
 - for: records
 - seen-in: risky-effects-and-hold
 - project: none
-- status: open
-- note: open: yes
+- status: done
+- note: done: Yes to all
