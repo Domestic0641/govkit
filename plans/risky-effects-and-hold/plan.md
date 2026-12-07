@@ -11,7 +11,7 @@ Reach: high: it changes the ask every plan uses, the plan template every plan fo
 - Every plan ask, simple work included, shows those actions as a numbered block, says only they are taken, and ends with one recommended choice (approve and begin) and the others (approve and hold, revise, withdraw), as in the sample you chose.
 - Each task names the approved actions it takes, and its worker takes those without stopping; an action on the list that its task does not name stops the worker before it, you are asked about that one action, and your yes is recorded and added to the task.
 - Each task's record says which listed actions were taken; the review of the delivery compares them with what you approved, and the report that ends simple work lists them.
-- Approve and hold is recorded in the same step as your yes, so nothing can start in between; a new command releases it on your word; held work is planned and reviewed, then waits, and the kit's status shows it as held.
+- A new command holds approved work on your word, run as the very next step after your yes, and releases it on your word; held work is planned and reviewed, then waits, and the kit's status shows it as held.
 - Not included: technically blocking an agent, the host's Windows approval prompt, and anything about which model each role uses.
 
 ## Parts affected
@@ -20,9 +20,9 @@ Reach: high: it changes the ask every plan uses, the plan template every plan fo
 - `govkit/records/plan.md`: a new Meaning section for the actions, due on every path · used by: every plan draft and the plan check
 - `govkit/records/plan-ledger.md`: the evidence entry says which listed actions were taken · used by: every task's record, the delivery review, the simple report
 - `govkit/bin/lib/plan.mjs`: the section read and checked; the actions block and the closing choice in the three composed plan asks · used by: the check before every plan ask, open, the approval record
-- `govkit/bin/lib/action.mjs`: opening a change can record a hold; what comes next is "held" while the work is held · used by: open, next, start, route, hand
-- `govkit/bin/lib/level.mjs`: the go-ahead, recorded with the owner's words · used by: the new command
-- `govkit/bin/govkit.mjs`: the hold option of open, the go-ahead command and their help · used by: the owner's agent
+- `govkit/bin/lib/action.mjs`: what comes next is "held" while the work is held · used by: next, start, route, hand
+- `govkit/bin/lib/level.mjs`: the hold and the go-ahead, each recorded with the owner's words · used by: the new command
+- `govkit/bin/govkit.mjs`: the hold command and its help · used by: the owner's agent
 - `govkit/bin/lib/hand.mjs`: a task's packet carries its approved actions; status shows held work; a held plan's tasks are not handed · used by: status, hand
 - `govkit/bin/lib/complete.mjs`: the simple report lists the listed actions taken · used by: completion of simple work
 - `govkit/cards/`: planning (the choice, the hold, a later action's ask), worker (stop before an action not approved), execute (such a stop is a blocker), delivery-review (compare actions) · used by: every action
@@ -37,7 +37,7 @@ Reach: high: it changes the ask every plan uses, the plan template every plan fo
 | Plan ask | before "If you say yes" | "### Actions that need your yes", numbered, or "None: …" |
 | Plan ask | the end | "### Your choice": approve and begin (recommended), approve and hold, revise, withdraw; "Say yes to approve and begin." |
 | Task | a line "Actions:" on each task | the approved actions the task takes, each from the plan's section or a later yes, or none; its worker is given this line |
-| Hold | `govkit open <plan> … --approved "<words>" --hold`, `govkit go <plan> --owner "<words>"` | the hold is recorded in the commit that opens the change, with the owner's words; the go-ahead is a commit with theirs; while held, next says held and execute and the tasks hand refuse |
+| Hold | `govkit hold <plan> --owner "<words>"`, `govkit hold <plan> go --owner "<words>"` | a commit on the change's branch with the owner's words, run as the next step after the yes; the go-ahead is a commit with theirs; while held, next says held and execute and the tasks hand refuse |
 | Evidence | new section "Actions that needed a yes" | each listed action taken, or "none" |
 | Always rules | rule 1 | the six-line list; a project's additions under a named heading in its own rules file |
 
@@ -59,9 +59,9 @@ Reach: high: it changes the ask every plan uses, the plan template every plan fo
 - **Rejected:** a `govkit.yaml` key (see the alternatives); a rule printed only by some cards (operational work and workers would miss it).
 
 ### How a hold is kept
-- **Choice:** `govkit open --hold` records the hold in the commit that opens the change, with the owner's words; `govkit go` writes the go-ahead as a commit with theirs, beside `govkit level`; what-comes-next reads the last of them and gives "held" in place of execute until a go-ahead.
-- **Why:** the yes and the hold are one commit, so nothing can start between them, on the simple path especially; one reader that start, route and the tasks hand already consult; it survives a lost session; planning and the plan review still run, as the owner chose.
-- **Rejected:** a separate hold command run after open (the plan review found a gap between the yes and the hold); a new ledger entry kind (a template and its checks for a two-state record); a new route (it would cut across every card's route list).
+- **Choice:** `govkit hold` writes a commit with the owner's words on the change's branch, beside `govkit level`, run by the session that took the yes as its very next step; `govkit hold … go` writes the go-ahead the same way; what-comes-next reads the last of them and gives "held" in place of execute until a go-ahead.
+- **Why:** one command, whatever stop the yes was given at; nothing starts on its own between the yes and the hold, so only an agent ignoring its card could slip through, and the review and the records would show it; one reader that start, route and the tasks hand already consult; it survives a lost session; planning and the plan review still run, as the owner chose.
+- **Rejected:** recording the hold in the same commit as the yes (it closes that gap, but the yes is recorded at three places, the first approval, a re-approval and simple work, and each would need it); a new ledger entry kind (a template and its checks for a two-state record); a new route (it would cut across every card's route list).
 
 ### What a worker is told about actions
 - **Choice:** each task has a line "Actions:" naming the approved actions it takes, or none; the worker takes those as approved work and stops only before an action on the list its task does not name.
@@ -135,8 +135,8 @@ Reach: high: it changes the ask every plan uses, the plan template every plan fo
 ### Documentation
 
 - `govkit/rules/always.md` · every agent, in every session · policy · the six actions that always need the owner's yes, that a project adds its own under the heading "Actions that always need a yes" in its own agent rules, and that one not approved stops the work before it · task 5
-- `govkit/bin/govkit.mjs` (help and notes for `open --hold` and `go`) · the agent running the kit · documentation for users · how to hold at the yes and release, with the owner's words · task 3
-- `AGENTS.md` "What is where" · agents in this repository · documentation for maintainers · the command list names `go` · task 5
+- `govkit/bin/govkit.mjs` (help and note for `hold`) · the agent running the kit · documentation for users · how to hold and release, with the owner's words · task 3
+- `AGENTS.md` "What is where" · agents in this repository · documentation for maintainers · the command list names `hold` · task 5
 
 ### 1. The plan and each task name the actions that need a yes
 Realizes: Some actions always need the owner's yes
@@ -144,11 +144,11 @@ Read: `govkit/records/plan.md`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/recor
 Actions: none
 - 1.1 `govkit/records/plan.md`: the Meaning has a section "Actions that need a yes", due on every path (no `When:` line), after Parts affected: one bullet per action on the list the work needs, with what, where and why, or "none" with the reason; its instruction names the always rule that holds the list
 - 1.2 `govkit/records/plan.md`: each task has a line "Actions:" after Read, naming the approved actions the task takes (each from the Meaning's section, or a later yes with its ledger line), or "none"
-- 1.3 `govkit/bin/lib/plan.mjs`: `parsePlan` returns the section as a list of actions (empty for "none") and each task's actions; `checkPlan` requires the section only when `forAsk` is set, so the section is left out of the template's due list and the fallback labels otherwise, and a plan opened before this change without it is read as "none" and not refused
+- 1.3 `govkit/bin/lib/plan.mjs`: `parsePlan` returns the section as a list of actions (empty for "none") and each task's actions, with "Actions" a task label of its own and a task without the line read as none; `checkPlan` requires the section only when `forAsk` is set, so the section is left out of the template's due list and the fallback labels otherwise, and a plan opened before this change without it is read as "none" and not refused
 - 1.4 `govkit/bin/lib/plan.mjs`: the section is in `PROTECTED`, so a wording change cannot alter it
 - 1.5 `govkit/bin/lib/hand.mjs`: each handed task's block, with its "Actions:" line, reaches the packet (as it does today), and the packet says the worker takes only those
-- 1.6 `tests/govkit/plan.test.mjs`: cases show a plan draft without the section refused with `forAsk` and passed without it, and `protectedChanges` naming the section when it changes
-- 1.7 `tests/govkit/hand-packets.test.mjs`: one assertion shows a task's "Actions:" line in its packet
+- 1.6 `tests/govkit/plan.test.mjs`: cases, each named with "actions", show a plan draft without the section refused with `forAsk` and passed without it, and `protectedChanges` naming the section when it changes
+- 1.7 `tests/govkit/hand-packets.test.mjs`: one assertion, in a test whose name holds "actions", shows a task's "Actions:" line in its packet
 Proof: `node --test --test-name-pattern "actions" tests/govkit/plan.test.mjs tests/govkit/hand-packets.test.mjs` passes
 Where: a worker
 
@@ -169,13 +169,12 @@ Where: a worker
 Realizes: Approved work can be held
 Read: `govkit/bin/lib/level.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/govkit.mjs`, `govkit/bin/lib/inputs.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/fixtures.mjs`
 Actions: none
-- 3.1 `govkit/bin/lib/action.mjs`: `open` with `--hold` writes a `Govkit-Hold` trailer holding `held` and the owner's words in the commit that opens the change
-- 3.2 `govkit/bin/lib/level.mjs`: `go` writes, on the open change's branch, a commit with a `Govkit-Hold` trailer holding `go` and the owner's words (one line, refused without `--owner`); a go on work not held says so and writes nothing
-- 3.3 `govkit/bin/lib/action.mjs`: `nextOf` reads the last hold trailer on the change's branch; while it is `held` and the next action would be execute, it says the work is held by the owner, with their words, and names the command for the go-ahead, in its own shape, so `next`, `start` and status never print "ended" or "nothing" for it; a hold trailer does not count as a route
-- 3.4 `govkit/bin/lib/action.mjs`: `start execute` on held work refuses with that reason
-- 3.5 `govkit/bin/lib/hand.mjs`: `hand --unit tasks` refuses held work, and `status` prints "held by the owner" for it
-- 3.6 `govkit/bin/govkit.mjs`: `open` takes `--hold`, and the verb `go <plan> --owner "<their words>"` is dispatched, each with its usage, help example and note
-- 3.7 `new: tests/govkit/hold.test.mjs`: on a fixture beyond the simple path opened with a hold, the plan review is still next, and after it next says held, start execute and the tasks hand refuse and status shows held; the go-ahead lets execute start; on a simple-path fixture opened with a hold, `plan written` leads to held and start execute refuses
+- 3.1 `govkit/bin/lib/level.mjs`: `hold` writes, on the open change's branch, a commit with a `Govkit-Hold` trailer holding `held` and the owner's words, and `hold … go` the same with `go` (one line each, refused without `--owner`); a hold on work already held, or a go on work not held, says so and writes nothing
+- 3.2 `govkit/bin/lib/action.mjs`: `nextOf` reads the last hold trailer on the change's branch; while it is `held` and the next action would be execute, it says the work is held by the owner, with their words, and names the command for the go-ahead, in its own shape, so `next`, `start` and status never print "ended" or "nothing" for it; a hold trailer does not count as a route
+- 3.3 `govkit/bin/lib/action.mjs`: `start execute` on held work refuses with that reason
+- 3.4 `govkit/bin/lib/hand.mjs`: `hand --unit tasks` refuses held work, and `status` prints "held by the owner" for it
+- 3.5 `govkit/bin/govkit.mjs`: the verb `hold <plan> [go] --owner "<their words>"` is dispatched, with its usage, help example and note
+- 3.6 `new: tests/govkit/hold.test.mjs`: on a fixture beyond the simple path held right after open, the plan review is still next, and after it next says held, start execute and the tasks hand refuse and status shows held; the go-ahead lets execute start; on a simple-path fixture whose plan is written and then held, next says held and start execute refuses
 Proof: `node --test tests/govkit/hold.test.mjs` passes
 Where: a worker
 
@@ -194,9 +193,9 @@ Realizes: Some actions always need the owner's yes; Approved work can be held; T
 Read: `govkit/rules/always.md`, `AGENTS.md`, `govkit/cards/planning.md`, `govkit/cards/worker.md`, `govkit/cards/execute.md`, `govkit/cards/delivery-review.md`, `govkit/docs/placement.md`, `govkit/trace.md`, `govkit/bin/render.mjs`
 Actions: none
 - 5.1 `govkit/rules/always.md`: rule 1 holds the six actions that always need the owner's words naming them, whatever the ratings and in any kind of work; that a project adds its own under the heading "Actions that always need a yes" in its own agent rules and cannot remove one; that the merge and push under the project's publishing setting is not one; that one not approved stops the work before it, to be asked about alone; the Summary line says so
-- 5.2 `AGENTS.md`: the managed block is the output of `node govkit/bin/render.mjs --static`, and "What is where" names `go` among the commands
-- 5.3 `govkit/cards/planning.md`: `develop-meaning` writes the actions section; `write-tasks` puts each approved action on the "Actions:" line of the task that takes it; `approve-meaning` offers the choice the ask prints and, on approve and hold, opens the change with `--hold`; `settle-findings` handles a returned action not approved: ask the owner about that one action, settle the line with the action and their words, add it to the task's "Actions:" line with that line's reference, and take `corrected`
-- 5.4 `govkit/cards/worker.md`: the actions on its task's "Actions:" line are approved work; before any other action on the list the worker stops and returns it as an open finding, never taking it; each action taken goes in the evidence's new section
+- 5.2 `AGENTS.md`: the managed block is the output of `node govkit/bin/render.mjs --static`, and "What is where" names `hold` among the commands
+- 5.3 `govkit/cards/planning.md`: `develop-meaning` writes the actions section; `write-tasks` puts each approved action on the "Actions:" line of the task that takes it; `approve-meaning` offers the choice the ask prints and, on approve and hold, runs `govkit hold` with the owner's words as the very next step after the yes is recorded, at whichever stop it was given; `settle-findings` handles a returned action not approved: ask the owner about that one action, settle the line with the action and their words, add it to the task's "Actions:" line with that line's reference, and take `corrected`, or on the simple path `plan written --owner` with their words
+- 5.4 `govkit/cards/worker.md`: the actions on its task's "Actions:" line are approved work, and a task without the line has none; before any other action on the list the worker stops and returns it as an open finding, never taking it; each action taken goes in the evidence's new section
 - 5.5 `govkit/cards/execute.md`: a returned action not approved is a blocker for the planner, not something the executor approves
 - 5.6 `govkit/cards/delivery-review.md`: `stays-within-plan` compares the actions the evidence says were taken with the tasks' "Actions:" lines, the plan's actions section and the owner's later yes on the ledger's lines
 - 5.7 `govkit/trace.md`: rows for the two new requirements and the changed ones
