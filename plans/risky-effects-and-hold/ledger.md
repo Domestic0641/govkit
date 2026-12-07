@@ -76,3 +76,81 @@ first approval
 - count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: risky-effects-and-hold
+action: plan-review
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: 570e857dc
+summary: The approach is sound and the ratings are right, but four things need fixing first: the new actions section is not protected from a wording-only change; task packets would not carry it, so the worker's stop cannot work; one research citation points at the wrong entry; and five scenarios marked "proof" have no test or check.
+reviewer: independent · claude-bridge/claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+## Read
+Commit 570e857dc. The plan `plans/risky-effects-and-hold/plan.md` and its ledger (approval entry 1). The item risky-actions-need-a-yes, the purposes of authority and owner-approvals, and the requirements of both capabilities as they stand. Research #21 (old kit and outside tools), #25 and #26 (the repository survey for this item) and #23 on the records branch (`git show records:research.md`). Code: `govkit/bin/lib/plan.mjs` (MEANING_LABELS, meaningOf, approvedOf, parsePlan, checkPlan, planShown, askShown, simpleShown, PROTECTED/protectedChanges), `action.mjs` (nextOf, nextRun, startRun admission, autoStart, approvedMeaning, the `--unchanged` path at 744-761, checkPlanWritten), `hand.mjs` (handRun, tasksInputs 117-140, status 478-490), `level.mjs`, `launch.mjs` (callers of startWorker), `complete.mjs` simpleReport, `records.mjs` dueOf. Also `govkit/records/plan.md`, `govkit/rules/always.md`, `govkit/cards/execute.md`, `govkit/cards/planning.md` (options and withdraw), `govkit.yaml`, and `tests/govkit/hand-packets.test.mjs` 54-70.
+
+## Do the tasks carry the whole meaning and nothing more?
+Mostly. Each requirement has a task: the list and the stop (task 5), the plan section (1), the ask block and the choice (2), the hold (3), the record and the report (4). Every file a task changes is in Parts affected or a listed folder. The files and functions named exist. The proofs are one test file or one named pattern each, except that task 2's proof runs only `plan.test.mjs`, although steps 2.5 and 2.6 change `check-route.test.mjs` and `open.test.mjs` (see the notes). All tasks are handed to workers, which is right for high risk.
+Gaps:
+- The Decision says a change to the actions section after the yes needs a new yes. But no task adds the section to `PROTECTED` in `plan.mjs` (line 916), which `plan written --unchanged` checks. As written, the section could be changed as a wording change without the owner (see finding 1).
+- The worker's stop (5.4) needs the plan's actions section in the task packet. `hand.mjs` `tasksInputs` (117-140) gives a worker only the Executive summary, the scenario rows for its tasks, and the What changes where or Decisions parts that a task's Realizes line names. Step 1.4 hedges with "if the packets carry it", and they do not. An action the owner approved later, recorded in a settled finding line, would not reach a re-handed worker either (see finding 2).
+- The hold test (3.6) covers only a reviewed plan, not simple work (see finding 4).
+- Step 1.2 has to work around `checkPlan`, which requires every section in `due` from the template (`plan.mjs` 685, `records.mjs` `dueOf`) whether or not `forAsk` is set. The new label also has to go into the fallback list used when `due` is null. A worker can work this out from the files named, but it is not stated (note).
+- `nextOf` returning no action is read as "ended" in three places: `nextRun` (action.mjs 239), the refusal in `startRun` (354) and `status` (hand.mjs 487). Steps 3.2-3.4 cover next, start and status, so a held result needs its own field, not `ended` (note).
+
+## Are the Tests and Documentation sections sound?
+Tests: each line names the behaviour, the risk, why this test is the cheapest, and the task. The new `hold.test.mjs` on a fixture repository is justified, because a hold is a commit read from git. The existing render and framework tests cover the card edits. Gaps: no simple-path hold case, and no test or check for four other scenarios the plan marks "proof" (findings 4 and 5). `govkit.yaml` runs `tests/govkit/*.test.mjs`, so the new file joins the project's check without a settings change.
+Documentation: two documents, each with its file, reader, kind and point. Both are right. One small omission: the project's own text in `AGENTS.md` ("What is where") lists every command, and `hold` will be missing from that list. AGENTS.md is in Parts affected only for its managed block (note).
+
+## Are the stated risks true, and what was left out?
+- "Every path to building asks what comes next": true for `start execute` (action.mjs 352), for `autoStart` (671, which goes through `start`), and for the refusal in `handRun` (262). It does not hold for `hand --unit tasks` when execute was already started, which is why step 3.4's own refusal is needed. That step is in the plan.
+- The launcher: `startWorker` is called only from `hand.mjs` 327, so a worker for tasks cannot start except through `handRun`. Checked; step 3.7 only has to record this.
+- Workers load the project's agent rules: plausible, as stated.
+- The six tests that pin the ask's ending: confirmed. `check-route` has 8 places, `plan.test` 3 and `open.test` 2.
+- Left out:
+  - The PROTECTED gap (finding 1).
+  - The packet gap (finding 2).
+  - The gap between `open` and `hold`: the hold is a separate command run after `open`. On the simple path, `plan written` goes straight to execute, so if `hold` is skipped or the session is lost in between, the owner's "approve and hold" sits only in the approval words, which no command reads (see the note on the alternative).
+- The research covers the repository surfaces. Checked against the code above, `hand.mjs` `tasksInputs` and `plan.mjs` `PROTECTED` were missed.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes, once findings 1 and 2 are fixed. The section-plus-ask-plus-evidence design delivers the requirement that some actions always need the owner's yes. The trailer read in `nextOf`, plus the refusal in `hand`, delivers "Approved work can be held". The changed approval and stop requirements (owner-approvals R1 and R8) are carried by task 2 and by the card text in task 5. The authority requirements R1-R4 stay true: a later yes for one action is the owner's words naming it, and an approval still covers only what it names. Rule 5's "Say yes to <recommended>" stays true with "Say yes to approve and begin." The purposes are served: nothing listed happens without the owner's words, and the owner does not have to watch the work to catch a risky step.
+
+## Is the research enough to judge the approach?
+Enough. #21 gives the old kit's envelope and "plan only", and outside practice (a fixed always-ask list that a project adds to, applying only what was approved, and a gate apart from the plan). #26 gives the repository surfaces, the choke point in `nextOf`, and the cost in tests. Each Decision rests on one of them. One error: the Meaning cites "#23" for the repository survey, but #23 on the records branch is the report for profiles-follow-the-ratings. The survey is #26, answering question #25 (finding 3). No question that mattered was left unasked. #26's open points (the launcher, whether every guard goes through `nextOf`) are now checked above.
+
+## Is there a better way the plan did not list?
+- **Hold as a flag of `open`** (`govkit open … --approved "<words>" --hold`), with `govkit hold <plan> go` for the go-ahead. The yes and the hold would then be one commit, and an "approve and hold" could never be recorded without its hold. That matters most on the simple path, where `plan written` goes straight to execute. It costs one flag on an existing command, against a separate step the planning card must remember. Not listed. I recommend it but do not insist (note).
+- **Project additions in `govkit.yaml`**: rightly rejected, since no command reads the list.
+- **Prose only**: rightly rejected.
+- What would make the approach fail: an agent that ignores the list (stated, accepted), and the two gaps in findings 1 and 2.
+
+## Is the plan's level right?
+- **Risk high:** agreed. It guards live data, other projects, publishing and Windows hosts. A miss is silent and may not be undone; the ratings rule puts these at high.
+- **Openness high:** agreed. Where the list lives, where it is shown, how a hold is kept and how simple work is treated were each chosen among several workable ways. The owner's approved sample narrows only the ask's wording.
+- **Reach high:** agreed. It changes every plan ask, the plan template, `nextOf` (used by next, start, route, hand and status), the always rules in every session and project, and four cards.
+- **Path:** challenge-level review and a fresh delivery check follow, as the plan says.
+
+## What could be improved
+- A plan's "Research relied on" can cite an entry number that points at another item's research once the records are committed · why: this plan cites #23, which is the profiles report, and the right entry is #26 · seen: plans/risky-effects-and-hold/plan.md "Research relied on" against records:research.md · for: research
+
+## Findings
+- [open] The new section "Actions that need a yes" is not added to `PROTECTED` in `plan.mjs`, so `plan written --unchanged` would let the section change after the yes without the owner, contrary to the Decision "Where the actions are written"; task 1 needs a step that adds it to PROTECTED, with a case in its test · evidence: govkit/bin/lib/plan.mjs 916-920; govkit/bin/lib/action.mjs 758-761 · touches: tasks
+- [open] A worker cannot do the stop in step 5.4, because a tasks packet does not carry the plan's actions section, nor the actions the owner approved later in settled finding lines; `hand.mjs` `tasksInputs` must add both to every tasks packet, with the hand-packets assertion firm rather than "if the packets carry it" · evidence: govkit/bin/lib/hand.mjs 117-140; tests/govkit/hand-packets.test.mjs 54-70; plan step 1.4 · touches: tasks
+- [open] "Research relied on" cites #23 for the repository survey, but #23 on the records branch is the profiles report; the survey is #26 (question #25), so the citation must be corrected (a wording change in Research relied on) · evidence: git show records:research.md, entries 23, 25 and 26 · touches: meaning
+- [open] The scenario "Simple work is held" is marked proof, but `hold.test.mjs` (step 3.6) covers only a reviewed plan beyond the simple path; add a simple-path case in which, after open and hold, `plan written` leads to held and start execute refuses · evidence: plan task 3.6; scenario table row "Simple work is held" · touches: tasks
+- [open] Four scenarios are marked "proof" with no test or check in any task: "An action not approved turns up", "A project adds to the list", "What was done is checked" (the delivery review's comparison) and "Simple work" under the always-ask requirement (only the report half is tested). They are carried by card and rule text, so either mark them owner or name the check that shows each · evidence: plan "How each scenario is shown" against Tasks and Tests; govkit/records/plan.md (proof = a test or check shows it) · touches: meaning
+- [note] Alternative not listed: record the hold as a flag of `open`, so the yes and the hold are one commit and the gap between them, on the simple path especially, cannot occur · evidence: govkit/bin/lib/action.mjs 943 (open, then the route), plan step 5.3
+- [note] Step 1.2 must take the new section out of the template's `due` list when `forAsk` is not set, and add it to the fallback label list; `checkPlan` requires every label in `due` regardless of `forAsk` · evidence: govkit/bin/lib/plan.mjs 685; govkit/bin/lib/records.mjs 125
+- [note] A held `nextOf` should not reuse the "ended" shape: `nextRun` (action.mjs 239), the `startRun` refusal (354) and `status` (hand.mjs 487) print "ended" or "nothing" when no action is returned · evidence: those lines
+- [note] Task 2's proof runs only `plan.test.mjs`, although steps 2.5 and 2.6 change `check-route.test.mjs` and `open.test.mjs`; the delivery check's suite run covers them · evidence: plan task 2
+- [note] `launch.mjs` `startWorker` is called only from `hand.mjs` 327, so step 3.7 has nothing to find · evidence: grep of govkit/bin
+- [note] The command list in `AGENTS.md` "What is where" (outside the managed block) will lack `hold` · evidence: AGENTS.md "What is where"
