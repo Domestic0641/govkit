@@ -1,0 +1,5 @@
+# The owner's model choices for the change profiles (govkit models set). Each role's entry is replaced whole.
+plan-reviewer:
+  model: "claude-bridge/claude-fable-5-2"
+  thinking: "low"
+  owner: "2 A [to: for this change, the plan review on Fable 5.2 low, which is what the new rule picks for a strong planner's plan; the tasks that write rules, cards and final wording on Fable 5.2 medium; all other tasks on Sonnet medium]"
