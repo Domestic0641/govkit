@@ -210,3 +210,14 @@ Actions: none
 - 6.2 `govkit/records/plan-ledger.md`: the delivery review entry has the section the new step produces, if the card's schema needs one
 Proof: `node govkit/bin/check-cards.mjs` reports no problem, and `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` passes
 Where: a worker
+
+### 7. The tests that pin the templates read the new sections
+Realizes: Some actions always need the owner's yes
+Read: `tests/govkit/record.test.mjs`, `tests/govkit/records.test.mjs`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `govkit/trace.md`, `govkit/cards/planning.md`
+Actions: none
+- 7.1 `tests/govkit/record.test.mjs`: the test of the Meaning sections due reads "Actions that need a yes" as due on both paths, and the simple-path draft holds it
+- 7.2 `tests/govkit/records.test.mjs`: the delivery review's list of sections holds "Was every action taken covered by an approval?"
+- 7.3 `govkit/trace.md`: the actions comparison names `actions-match`, and the row of the changed stop requirement names the stop for an action not approved
+- 7.4 `govkit/cards/planning.md`: the `approve-meaning` step's Options line names approve and begin, approve and hold, revise and withdraw
+Proof: `node --test --test-name-pattern "exactly the Meaning sections the template makes due|the two independent reviews hold one section" tests/govkit/record.test.mjs tests/govkit/records.test.mjs` passes, and `node govkit/bin/check-cards.mjs` reports no problem
+Where: a worker
