@@ -197,11 +197,12 @@ const refText = ref => REF_KINDS.filter(k => ref?.[k]?.length).map(k => `${k} ${
 const entriesText = xs => (xs ?? []).map(x => '`' + x.id + '` › ' + x.entry).join('; ');
 const infoText = xs => (xs ?? []).map(x => '`' + x.id + '`' + (x.detail ? ': ' + one(x.detail) : '')).join('; ');
 
-// One step as the lines serialize writes (also used by the card renderer).
-export function stepLines(s, i) {
+// One step as the lines serialize writes (also used by the card renderer). `opts.noWhen`: leave out its When line (the card printer, for known conditions).
+export function stepLines(s, i, opts = {}) {
   const out = [], [first, ...rest] = String(s.text ?? '').trim().split('\n');
   out.push(`${i + 1}. ${STEP_TYPES.includes(s.type) ? s.type : 'judge'} \`${s.label || 'step-' + (i + 1)}\`${first ? ' · ' + first : ''}`, ...rest.map(l => '   ' + l));
   for (const [k, name] of STEP_PARTS) {
+    if (k === 'when' && opts.noWhen) continue;
     let v = k === 'ref' ? refText(s.ref) : k === 'produces' || k === 'against' ? entriesText(s[k]) : k === 'of' ? (s.of ?? []).map(x => '`' + x + '`').join(', ') : k === 'passes' || k === 'expects' ? infoText(s[k]) : k === 'invokes' ? (s.invokes ? '`' + s.invokes + '`' : '') : String(s[k] ?? '').trim();
     if (!v) continue;
     const [f1, ...fr] = v.split('\n'); out.push(`   - ${name}: ${f1}`.trimEnd(), ...fr.map(l => '     ' + l));

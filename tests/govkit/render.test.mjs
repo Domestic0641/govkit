@@ -5,7 +5,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {load} from '../../govkit/bin/lib/framework.mjs';
+import {load, STEP_PARTS} from '../../govkit/bin/lib/framework.mjs';
 import {follows} from '../../govkit/bin/lib/plan.mjs';
 import {routeDue} from '../../govkit/bin/lib/action.mjs';
 import {renderCard, renderStatic, templateOf, splitOf, standardNames} from '../../govkit/bin/lib/render.mjs';
@@ -85,7 +85,8 @@ test('the planning card for work beyond the simple path is as before: every step
     assert.deepEqual(labels(whole), planning.steps.map(s => s.label).filter(l => l !== 'write-simple-tasks'));
     assert.equal(stops(whole), 2);
     assert.deepEqual(labels(intent), planning.steps.slice(0, 12).map(s => s.label));
-    assert.equal(intent, renderCard(doc, 'planning', kit, {stage: 'intent'}), 'the intent stage is the card of work with no ratings');
+    const noWhen = card => card.split('\n').filter(l => !/^   - When:/.test(l)).join('\n');
+    assert.equal(intent, noWhen(renderCard(doc, 'planning', kit, {stage: 'intent'})), 'the intent stage is the card of work with no ratings, less the When lines');
   }
 });
 
@@ -136,6 +137,27 @@ test('the static text holds the always rule and the blocked-route topic', () => 
 test('templateOf throws for an entry that does not exist', () => {
   assert.throws(() => templateOf(kit, 'plan', 'nope'), /template for plan › nope not found in records\/plan\.md/);
   assert.ok(templateOf(kit, 'plan-ledger', 'evidence').includes('## Proof observed'));
+});
+
+test('a printed step has no When line when the conditions are known, and has it when none are; the left-out line names where the conditions come from', () => {
+  const lines = card => card.split('\n').filter(l => /^   - When:/.test(l)), left = card => card.split('\n').find(l => l.startsWith('Not due for this work'));
+  const rated = follows({risk: 'high', openness: 'low', reach: 'low'}), look = {...rated, source: 'look'};
+  const known = renderCard(doc, 'planning', kit, {stage: 'intent', follows: rated});
+  assert.deepEqual(lines(known), [], 'no When line under a step printed for known conditions');
+  assert.ok(lines(renderCard(doc, 'planning', kit, {stage: 'intent'})).length > 0, 'with no conditions known the When line prints');
+  const simple = follows({risk: 'low', openness: 'low', reach: 'low'});
+  assert.ok(left(renderCard(doc, 'planning', kit, {stage: 'intent', follows: simple})), 'the simple path leaves steps out');
+  assert.notEqual(left(renderCard(doc, 'planning', kit, {stage: 'intent', follows: {...simple, source: 'look'}})), left(renderCard(doc, 'planning', kit, {stage: 'intent', follows: simple})), 'the line differs between the first look and the plan ratings');
+  assert.ok(look.source === 'look');
+});
+
+test('every field line the card source gives a step of the planning card is one the parser knows', () => {
+  const src = readFileSync(join(kit, 'cards', 'planning.md'), 'utf8'), proc = src.slice(src.indexOf('**Procedure:**'), src.indexOf('**Records:**')), known = STEP_PARTS.map(p => p[1]);
+  const labels = [...proc.matchAll(/^ {3}- ([A-Za-z ]+?):/gm)].map(m => m[1]);
+  assert.ok(labels.length > 0);
+  for (const l of labels) assert.ok(known.includes(l), `unknown step field "${l}"`);
+  const step = doc.actions.find(a => a.id === 'planning').steps.find(s => s.label === 'approve-intent');
+  assert.ok(step.ask.includes('\n') && step.ask.split('\n').length > 3, 'the follow-up text is part of the Ask field');
 });
 
 // The execute card with a condition on its hand-tasks step, and its two routes decided by the step assess-returns (here the one with a condition).

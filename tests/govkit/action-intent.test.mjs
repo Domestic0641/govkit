@@ -797,6 +797,17 @@ test('the start of planning asks for the three first-look ratings; once given th
   assert.match(text, /^Risk: low \(first guess\): small\nOpenness: low \(first guess\): small\nReach: low \(first guess\): small$/m);
 }));
 
+test('the first look gives the command to start planning again for simple ratings and not for others', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const simple = level(ctx(repo), {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'small'}).output;
+  assert.ok(simple.includes('govkit start planning p1'), simple);
+  const other = level(ctx(repo), {name: 'p1', words: ['risk', 'middle', 'openness', 'low', 'reach', 'low'], why: 'more'}).output;
+  assert.ok(!other.includes('govkit start planning'), other);
+  const open = level(ctx(repo), {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'low'], why: 'unclear'}).output;
+  assert.ok(!open.includes('govkit start planning'), open);
+}));
+
 test('profile: planning\'s start names the intake profile and where the session stands, and the first look prints the profile the work calls for and what follows', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
   const env = {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}, c = ctx(repo, env);

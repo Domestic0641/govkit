@@ -11,7 +11,7 @@ import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
 import {intakeText, standing, standingLine, choiceCovers, kitRoles, ratingsOf} from './models.mjs';
-import {follows, holdsOf, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, simpleShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
+import {follows, holdsOf, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, simpleShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
@@ -330,7 +330,7 @@ const wholeKey = t => `${planFile(t.name)} (whole)`;
 export const followsOf = (text, requirementText = false) => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows({...p, requirementText}) : null; };
 // The conditions a draft is made under before the change is open: those of the plan draft's ratings once it holds them, else those of the first look; while neither is known,
 // those of work with no ratings (beyond the simple path, as `follows` gives them).
-const lookFollows = look => look && FACTORS.every(f => RATINGS.includes(look[f]?.rating)) ? follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}) : null;
+const lookFollows = look => look && FACTORS.every(f => RATINGS.includes(look[f]?.rating)) ? {...follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}), source: 'look'} : null;
 const holdsToDraft = (planDraft, look) => holdsOf(planDraft) ?? (lookFollows(look) ?? follows({})).holds;
 const planDraftOf = (repo, t) => { try { return readFileSync(join(draftDir(repo, t, 'intent'), 'plan.md'), 'utf8'); } catch { return null; } };
 // The conditions under which a ledger draft is made (`making`) or asked and checked. A draft made before the change was open is asked as it was made: the start record keeps
@@ -881,7 +881,7 @@ function routeRun(ctx, opts) {
       if (blank('summary')) raw = setHeader(raw, 'summary', `${name === 'accepted' ? 'accepted' : 'not accepted'}: ${first || t.name}`.slice(0, 160));
       raw = completionEntry(raw, name);
     }
-    if (d.entry === 'evidence' && hv(e, 'summary') === '' && Number.isInteger(Number(hv(e, 'task'))) && hv(e, 'task') !== '') { const k = parsePlan(planNow()).tasks.find(x => x.n === Number(hv(e, 'task'))); if (k) raw = setHeader(raw, 'summary', `task ${k.n}: ${k.title}`); }
+    if (d.entry === 'evidence' && hv(e, 'summary') === '' && Number.isInteger(Number(hv(e, 'task'))) && hv(e, 'task') !== '') { const k = parsePlan(planNow()).tasks.find(x => x.n === Number(hv(e, 'task'))); if (k) raw = setHeader(raw, 'summary', taskSummary(k.n, k.title)); }
     if (/^checked:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'checked', checkedAt);
     if (/^recorded:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'recorded', new Date().toISOString());
     if (d.id === 'plan-ledger' && d.entry === 'approval') raw = fillApproval(ctx, raw, {t, d, text: planNow(), intent});
@@ -1252,6 +1252,7 @@ function readyToPlan(ctx, t, wanted) {
   const view = intent.view ?? projectItems(repo, ref, {except: t.name});
   const known = [...new Set([...Object.keys(view.wanted), ...intent.items.map(x => x.id)])].sort();
   for (const id of wanted) {
+    if (!known.includes(id) && existsSync(join(dir, `item.${id}.md`))) throw refuse('item-not-submitted', 'retry-safe', `the item ${id} is drafted (${join(dir, `item.${id}.md`)}) and not yet submitted; submit it first: govkit record submit ${t.name} item --id ${id}.`, NOTHING_WRITTEN);
     if (!known.includes(id)) throw refuse('no-such-item', 'retry-safe', `"${id}" is neither a drafted item nor a wanted item on ${RECORDS_BRANCH}; the items are ${known.join(', ') || 'none'}${didYouMean(id, known)}.`, NOTHING_WRITTEN);
     const state = view.states?.[id] ?? view.states?.get?.(id);
     if (state !== 'ready') throw refuse('item-not-ready', 'stop', `the item ${id} is not ready: ${state ?? 'unknown'}.`, NOTHING_WRITTEN);
@@ -1272,7 +1273,7 @@ function draftPlanRun(ctx, opts) {
   const asked = started?.firstLook, rated = md => asked ? FACTORS.reduce((s, f) => s.replace(new RegExp(`^${f[0].toUpperCase()}${f.slice(1)}: <.*$`, 'm'), () => `${f[0].toUpperCase()}${f.slice(1)}: ${asked[f].rating} (first guess): ${asked[f].reason}`), md) : md;
   const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating}).holds : null, meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds);
   // The tasks part holds the blocks its template makes due, by the conditions the template carries.
-  const tasksTemplate = dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds);
+  const simpleWork = lookFollows(asked)?.path === 'simple', tasksTemplate = ((x) => simpleWork ? x.replace(/^Where: <.*>$/m, 'Where: a worker') : x)(dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds));
   const text = `# Plan: ${t.name}\n\n${rated(meaningDraft(meaningTemplate, wanted, scenariosOf(parsed, wanted)))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);

@@ -116,3 +116,121 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: card-faults
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a252d7-566e-703e-9dd1-8a58d1ad8e66
+authority: none needed
+base: c08b1d4d3
+summary: task 1: The planning card and the card printer print what is true
+task: 1
+outcome: done
+worker: tasks-20261207233854 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/cards/planning.md`: the `Also at this stop:` line of step `approve-intent` is now continuation text of its Ask field; the card check passes.
+- `govkit/bin/lib/framework.mjs`: `stepLines(s, i, opts)` leaves out the When line when `opts.noWhen`; `serialize` is unchanged.
+- `govkit/bin/lib/render.mjs`: with known conditions no When line prints under a step; the left-out line says "the first look put the work on" when `follows.source === 'look'`, else "the plan's ratings put it on".
+- `govkit/bin/lib/action.mjs`: `lookFollows` adds `source: 'look'`, which reaches `renderCard` through the `follows` option.
+- `tests/govkit/render.test.mjs`: two new cases (When line absent or present; left-out line differs by source; every field label in the planning card source is a known step part and the Ask holds the follow-up text). The existing case that compared the intent card with the no-conditions card now strips When lines first.
+
+## Proof observed
+`node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs`: 22 pass, 0 fail; `node govkit/bin/check-cards.mjs`: no problems. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: card-faults
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a252d7-566e-703e-9dd1-8a58d1ad8e66
+authority: none needed
+base: c08b1d4d3
+summary: task 2: The plan draft, the template and two commands say the next step
+task: 2
+outcome: done
+worker: tasks-20261207233854 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs`: `draftPlan` writes `Where: a worker` when the first look makes the work simple; other work keeps the placeholder. `readyToPlan` refuses an item that has an unsubmitted draft file with the new code `item-not-submitted` (retry-safe), naming `govkit record submit <name> item --id <id>`.
+- `govkit/bin/lib/level.mjs`: the first look's output gives `govkit start planning <name>` only when the ratings make the work simple, before the profile text.
+- `govkit/records/plan.md` and `govkit/docs/what-every-record-asks.md`: the Where guidance says simple work is always done by a worker and `here` is for other work only; both read the same.
+- `tests/govkit/action-intent.test.mjs`: a case on the presence or absence of the start-planning command for simple, middle-risk and open ratings.
+- `tests/govkit/open.test.mjs`: cases for the Where line of a simple draft, the kept placeholder for other work, and the refusal code and submit command for a drafted unsubmitted item.
+
+## Proof observed
+`node --test --test-name-pattern="level|first look|draft" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs`: 41 pass, 0 fail (with the new cases). passed
+
+## Differs from the task
+The refusal is raised in `readyToPlan`, so `open` refuses a drafted, unsubmitted item the same way as `record new plan`; before, both said the item was neither drafted nor wanted.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: card-faults
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a252d7-566e-703e-9dd1-8a58d1ad8e66
+authority: none needed
+base: c08b1d4d3
+summary: task 3: The evidence summary is accepted as written, and the report names a task once
+task: 3
+outcome: done
+worker: tasks-20261207233854 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/plan.mjs`: new export `taskSummary(n, title)`, giving `task <n>: <title>` with angle brackets and extra spaces removed.
+- `govkit/bin/lib/record-cmd.mjs` (evidence draft) and `govkit/bin/lib/action.mjs` (route filling an empty evidence summary): both use `taskSummary`.
+- `govkit/bin/lib/complete.mjs`: the simple-work report strips a leading `task <n>:` from the summary, so each task shows its number once.
+- `AGENTS.md`: the `capabilities/` line no longer counts the capabilities.
+- `tests/govkit/plan.test.mjs`: a summary made from a title with angle brackets holds none and is not a placeholder.
+- `tests/govkit/complete-merge.test.mjs`: two cases (summary with and without the task prefix) show the report line holds `task 1` once.
+
+## Proof observed
+`node --test --test-name-pattern="summary|simple work: the route merges" tests/govkit/plan.test.mjs tests/govkit/complete-merge.test.mjs`: 6 pass, 0 fail (with the new cases). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -329,6 +329,21 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
   assert.equal(existsSync(wt), false);
 }));
 
+for (const [label, summary] of [['the summary starts with it', 'task 1: Add search'], ['the summary does not', 'Add search']]) {
+  test(`simple work: the route merges and the report's line for a task holds the task's number once (${label})`, () => inRepo(repo => {
+    seed(repo); approveIntent(repo, {items: {alpha: {}}});
+    const wt = openAndPlan(repo, {plan: SIMPLE()});
+    start(ctx(wt), {action: 'execute', name: 'p1'});
+    writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+    const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
+    fill(file, {extra: {summary, outcome: 'done', task: '1', worker: 'w1 · test'}});
+    route(ctx(wt), {action: 'execute', name: 'p1', route: 'delivered'});
+    passDeliveryReview(wt);
+    const done = reportOf(merge(wt).output).split('What was done:\n')[1].split('\n\n')[0];
+    assert.equal((done.match(/\btask 1\b/g) ?? []).length, 1, done);
+  }));
+}
+
 test('simple work: the report lists the actions the evidence says were taken, or says none was', () => inRepo(repo => {
   const wt = simpleToCompletion(repo, {actions: '- delete the old index file · where: notes/index.db'});
   assert.match(reportOf(merge(wt).output), /Actions that needed a yes, taken:\n- task 1: delete the old index file · where: notes\/index\.db\n/);

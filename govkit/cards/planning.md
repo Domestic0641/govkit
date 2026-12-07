@@ -110,7 +110,7 @@ planner
      then put as one decision in one ask. The owner's one answer is passed to
      `govkit open`, and the route `plan written` that follows records both
      approvals.
-   - Also at this stop: the inputs list "Offered follow-ups to put to the
+     Also at this stop: the inputs list "Offered follow-ups to put to the
      owner", offered follow-ups that no open plan will ask about (seen in
      work that had no plan or in a plan that is no longer open, simple work
      that was merged among them, some from a project's agent). Put each to the owner in the same ask, with a recommendation:

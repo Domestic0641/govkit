@@ -242,7 +242,7 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
 ## What is where
 
 - `capabilities/`: what the kit must guarantee, as requirements with
-  scenarios; it lists ten capabilities. `govkit/design.md`: its
+  scenarios. `govkit/design.md`: its
   definitions and parts.
 - `govkit/cards/`: the five actions (planning, plan review,
   execute, delivery review, completion) and the worker, in the old kit's
