@@ -1,8 +1,8 @@
 # The owner's model choices for the change profiles (govkit models set). Each role's entry is replaced whole.
 plan-reviewer:
   model: "claude-bridge/claude-fable-5-2"
-  thinking: "low"
-  owner: "2 A [to: for this change, the plan review on Fable 5.2 low, which is what the new rule picks for a strong planner's plan; the tasks that write rules, cards and final wording on Fable 5.2 medium; all other tasks on Sonnet medium]"
+  thinking: "medium"
+  owner: "yes [to: switching this planning session to Fable 5.2 medium; no plan review at low effort (a normal planner's plan reviewed by the strong planner, every other plan by the strong architect, this change's next review on Fable medium); the model-selection requirement and the always-on ownership rule both changed; a higher effort counts as at least its profile, and the owner's answer holds only for the profile called for when given]"
 planner:
   model: "claude-bridge/claude-fable-5-2"
   thinking: "medium"
