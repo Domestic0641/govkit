@@ -10,6 +10,7 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
+import {intakeText, standing, standingLine, choiceCovers, kitRoles, ratingsOf} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, simpleShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
@@ -385,6 +386,8 @@ function startRun(ctx, opts) {
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
   const look = stage === 'intent' && action === 'planning' && keep ? prior.firstLook : undefined;
   let inputs = inputsBlock(ctx, t, action, n, request, {stage, items, config, firstLook: look, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
+  // The start of planning says which profile the project takes requests in on and where this session stands against it; it stops nothing.
+  if (action === 'planning') { let line; try { line = intakeText(ctx); } catch (e) { line = `The profile this project takes requests in on could not be worked out: ${firstLine(e)}.`; } inputs = inputs.replace(/\n+$/, '\n\n') + `## Profile\n\n${line}\n`; }
   // No first look yet: the start asks for it, before anything is drafted.
   if (stage === 'intent' && action === 'planning' && !look)
     inputs = inputs.replace(/\n+$/, '\n\n') + `## First look\n\nBefore you draft anything, give your first look at the work: the three ratings (risk, openness, reach), each low, middle or high. They are an educated guess from the owner's intent and from what the repository, its history and its follow-ups show; read them first. Give them with one line of reason: govkit level ${t.name} risk <rating> openness <rating> reach <rating> --why "<one line>". They are kept in the start record with the drafts; the check before any ask about what is wanted refuses until they are given. When they make it simple work, start planning again, as the card's first step says: the card and the drafts are then the short ones of simple work.\n`;
@@ -564,6 +567,15 @@ function approvedPlan(repo, t) {
 // A rating lower than at the approval, or a Path line that was not there, needs a `govkit level` commit since the approval that holds the owner's words for it
 // (its trailer `Govkit-Level: <what was set> · set by the owner: <words>`). The rating lines are outside the approved Meaning, so this is what keeps an agent from
 // lowering one by editing the plan. Checked against the committed plan and the one in the worktree; a plan with no ratings at the approval is not checked.
+// The session against the planner's profile the work's ratings call for: {st, covered}, or null while the work has no ratings or nothing can be worked out.
+function plannerStanding(ctx, t) {
+  try {
+    const ratings = ratingsOf(ctx.repo, t.name);
+    if (!ratings) return null;
+    const st = standing(ctx, ratings);
+    return {st, covered: choiceCovers(ctx.repo, t.name, st.called, kitRoles(ctx.kitRoot))};
+  } catch { return null; }
+}
 export function checkRatingsHeld(repo, t, tail) {
   const approval = approvalCommit(repo, t); if (!approval) return;
   const then = parsePlan(readAt(repo, approval, planFile(t.name)) ?? '').ratings; if (!then.present) return;
@@ -717,6 +729,12 @@ function routeRun(ctx, opts) {
     throw refuse('no-first-look', 'retry-safe', `the first look at the work's ratings was not given, and nothing is put to the owner unrated: govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>".`, NOTHING_WRITTEN);
   if (!started || started.action !== action || started.target !== t.label)
     throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
+  // Once the work has ratings, nothing is put to the owner from a session weaker than the planner's profile those ratings call for, unless a recorded choice of planner covers it.
+  const planning = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name) ? plannerStanding(ctx, t) : null;
+  if (planning?.st.state === 'weaker' && !planning.covered) {
+    const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;
+    throw refuse('planner-weaker', 'retry-safe', `this session is weaker than the work calls for: ${standingLine(planning.st)} Nothing is put to the owner from it. Ask the owner first, with these three choices, and recommend the first: (1) change this session's model to ${call}, which keeps what you have learned (change it yourself with your host's tool where it has one, then run govkit models ${t.name} and take this route again); (2) hand the planning to a new session on it (govkit hand ${t.name} --unit planning --brief <file>); (3) carry on as it is. Record their answer with their words: govkit models set ${t.name} planner --model <id> --thinking <effort> --owner "<their words>" (for (3), the model and effort this session runs on).`, NOTHING_WRITTEN);
+  }
   if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
   if (stage === 'open') checkRatingsHeld(repo, t, NOTHING_COMMITTED);
   const earlier = pendingCommit(repo, started);
@@ -911,7 +929,7 @@ function routeRun(ctx, opts) {
     if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review changes nothing it reviews, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`);
   }
   const wrote = action === 'planning' && (name === 'plan written' || corrects) ? checkPlanWritten(ctx, {t, started, intent, entries, text: planNow(), forAsk: meaning, partly: !!opts.check && stopped && followsOf(planNow())?.path !== 'simple'}) : null;
-  const putToOwner = list => {
+  const putToOwner0 = list => {
     const approvals = list.filter(x => x.d.entry === 'approval'), gov = approvals.find(x => x.d.id === 'governance-ledger'), pl = approvals.find(x => x.d.id === 'plan-ledger');
     // Simple work is asked once: the item, its parts, the tasks, the ratings and what a yes does, composed from the item and the plan.
     if (pl && followsOf(planNow())?.path === 'simple') return ['Put this to the owner:', '', simpleShown(planSpec(repo, intent, parsePlan(planNow())), parsePlan(planNow())) + (hv(parseLedger(pl.raw).entries[0], 're-check') ? `\n\n${recheckSaid(hv(parseLedger(pl.raw).entries[0], 're-check'))}` : '')].join('\n');
@@ -921,6 +939,16 @@ function routeRun(ctx, opts) {
       return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw, started.firstLook), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
     }
     return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
+  };
+  // While the session is stronger than the work calls for and no recorded choice of planner covers that profile, the text ends with one block offering the cheaper planner; nothing is refused for it.
+  const putToOwner = list => {
+    const text = putToOwner0(list);
+    if (planning?.st.state !== 'stronger' || planning.covered) return text;
+    const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;
+    return `${text}\n\n${['Cheaper planner (offer this with the rest):', `This session is stronger than the work calls for (the ${planning.st.called}: ${call}). Offer the owner a cheaper planner, two ways, and carry on as it is if they decline:`,
+      `- Change this session's model to ${call} (recommended: it keeps what has been learned; the agent changes it itself where its host has a tool for it, then runs govkit models ${t.name}).`,
+      `- Hand the planning to a new session on that profile: govkit hand ${t.name} --unit planning --brief <file>.`,
+      `Record the answer with their words, carry on included: govkit models set ${t.name} planner --model <id> --thinking <effort> --owner "<their words>". Say yes to changing the model.`].join('\n')}`;
   };
   // The text to put to the owner, written under the drafts folder so that it can be shown as it is.
   const askFile = list => { const ask = join(dir, 'owner-text.md'); mkdirSync(dir, {recursive: true}); writeFileSync(ask, putToOwner(list) + '\n'); return `the text to show: ${shownPath(ctx, ask)}`; };

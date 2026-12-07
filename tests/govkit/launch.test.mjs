@@ -1,11 +1,11 @@
 // The launcher (bin/lib/launch.mjs) against a fake `paseo` and a fake `pi`. The real commands are never called.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync} from 'node:fs';
+import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -34,9 +34,9 @@ function fakePaseo(answers) {
 }
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
-  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit'});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit'});
-  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit'});   // the planner's model, at medium effort
+  assert.deepEqual(resolveRole(kitRoot, 'worker'), {role: 'worker', provider: 'pi', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'executor', profileWhy: 'a task or research runs on the executor'});
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-plan-review'), {role: 'plan-reviewer', provider: 'pi', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-architect', profileWhy: "no ratings yet: the kit's fixed profile for this role"});
+  assert.deepEqual(resolveRole(kitRoot, 'stage-1-change-review'), {role: 'delivery-reviewer', provider: 'pi', model: 'claude-bridge/claude-opus-5-5', thinking: 'medium', modelLevel: 'kit', thinkingLevel: 'kit', profile: 'strong-planner', profileWhy: "no ratings yet: the kit's fixed profile for this role"});   // the planner's model, at medium effort
   assert.throws(() => resolveRole(kitRoot, 'no-such-flow'), /no-such-flow/);
 });
 
@@ -198,4 +198,22 @@ setTimeout(() => process.exit(0), 400);
   assert.equal(lastWords(l, ref, {logFile, lines: 1}), 'line two');
   assert.equal(lastWords(l, ref, {logFile: join(dir, 'missing.log')}), '');
   assert.throws(() => startWorker({kind: 'cli', cli: join(dir, 'nope')}, {cwd: dir, model: 'm', thinking: 'low', prompt: 'p', logFile}));
+});
+
+test('profile: resolveRole passes the ratings and a task\'s profile on, and says what picked the profile', () => {
+  const r = resolveRole(kitRoot, 'stage-1-plan-review', {ratings: {risk: 'low', openness: 'high', reach: 'high'}});
+  assert.deepEqual([r.profile, r.model, r.thinking], ['strong-architect', 'claude-bridge/claude-fable-5-2', 'medium']);
+  const w = resolveRole(kitRoot, 'worker', {taskProfile: {name: 'cheap-executor', reason: 'mechanical'}});
+  assert.deepEqual([w.profile, w.model, w.profileWhy], ['cheap-executor', 'claude-bridge/claude-haiku-5-5', "the plan's line on the task: mechanical"]);
+});
+
+test('profile: the session\'s model and effort come from Paseo\'s record, else pi\'s environment, else not at all', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'sess-')), cli = join(dir, 'paseo');
+  writeFileSync(cli, '#!/bin/sh\necho \'{"Model":"claude-bridge/claude-opus-5-5","Thinking":"high","Status":"running"}\'\n', {mode: 0o755});
+  try {
+    const env = {PASEO_AGENT_ID: 'a1', GOVKIT_PASEO_CLI: cli, PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'};
+    assert.deepEqual(sessionNow({kind: 'paseo', cli}, env), {model: 'claude-bridge/claude-opus-5-5', thinking: 'high'}, 'Paseo\'s record wins');
+    assert.deepEqual(sessionNow(null, {PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'}), {model: 'claude-bridge/claude-haiku-5-5', thinking: 'low'}, 'pi\'s model has no provider: it is added');
+    assert.equal(sessionNow(null, {}), null);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

@@ -18,6 +18,15 @@ test('every action renders and starts with the inputs slot', () => {
   for (const a of doc.actions) for (const o of [{}, {whole: true}]) assert.ok(renderCard(doc, a.id, kit, o).startsWith('<!-- slot: inputs -->\n\n'), a.id);
 });
 
+// "Profile" means one of the six profiles (a model and an effort); the line on a card names the role the action runs as.
+test('a card\'s line names its role ("role: planner"), in both forms, and never calls it a profile', () => {
+  for (const o of [{}, {whole: true}]) {
+    assert.ok(renderCard(doc, 'planning', kit, o).includes('\nRuns in: same · role: planner\n'), 'planning');
+    assert.ok(renderCard(doc, 'worker', kit, o).includes('\nRuns in: either · role: worker\n'), 'worker');
+    for (const a of doc.actions) assert.ok(!/^Runs in: .*profile:/m.test(renderCard(doc, a.id, kit, o)), a.id);
+  }
+});
+
 test('the planning card holds its steps, the record lines, the rule lines, default routes, and no template, no rule text, not the always rule', () => {
   const card = renderCard(doc, 'planning', kit), planning = doc.actions.find(a => a.id === 'planning');
   assert.equal(planning.steps.length, 17);

@@ -23,13 +23,20 @@ planner
    which path to take. When they make it simple work (risk low, openness
    low, reach low or middle), start planning again (`govkit start planning
    <name>`): the card and the drafts then hold only what simple work is due.
+   The command ends with the profile the work calls for and where this
+   session stands against it. On a weaker profile, stop and ask the owner
+   before anything else is put to them; on a stronger one, carry on and
+   offer the cheaper planner in your next ask (Notes, "The session's
+   profile").
    - Mutates: the start record
 2. observe `read-context` · Read what the command printed: the owner's
    request in their words when there is one; every capability's purpose and
    the names of its requirements; the wanted items, with what each depends
    on and its state; the open follow-ups; the research entries with their
    summaries (those older than their sources are flagged); the open plans;
-   the project's own rules for this action. On re-entry also the plan as it
+   the project's own rules for this action; under "Profile", the profile
+   this project takes requests in on and where this session stands against
+   it, which stops nothing. On re-entry also the plan as it
    stands and the open findings in its ledger. Read the research entries
    the summaries show to be relevant.
 3. judge `settle-findings` · On re-entry: list the findings (`govkit finding
@@ -116,7 +123,9 @@ planner
    submit <plan name> plan`. No branch or worktree exists until the owner says
    yes. List the parts affected, then make the three ratings firm, each with
    its reason: reach from that list, risk from the way chosen (`govkit level
-   <plan name> risk|openness|reach <rating> --why "<reason>"`). Write the
+   <plan name> risk|openness|reach <rating> --why "<reason>"`). Each call
+   says again which profile the work calls for; act on it as at the first
+   look. Write the
    section "Actions that need a yes": each action on the list that always
    needs the owner's words (rule `always`, rule 1) that the work needs, with
    what, where and why, or none.
@@ -229,3 +238,37 @@ goes to `execute`, since no plan review is due. A report that stopped at its bud
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.
+
+The session's profile: `govkit level` names the profile the work calls for
+(`govkit rule ratings`, "Who runs on what") after the first look and whenever a
+rating is set, and says where this session stands against it.
+- On a weaker profile, stop and ask the owner before anything else is put
+  to them. Three choices, the first recommended: change this session's
+  model, which keeps what the session has learned; hand the planning to a
+  new session on the profile called for; or carry on as it is. The check
+  before any ask in planning refuses until their answer is recorded.
+- On a stronger profile, carry on. The check before your next ask adds the
+  offer of the cheaper planner to the text to show: put it to the owner
+  with the rest, changing this session's model first, handing on second.
+- A change of model is made by you, with your host's own tool where it has
+  one (Paseo's tool for agents sets a session's model and effort); where it
+  has none, tell the owner how to change it. Then run `govkit models
+  <name>`: its last line names the profile the session is now on.
+- Every answer is recorded with the owner's words, carry on included:
+  `govkit models set <name> planner --model <id> --thinking <effort>
+  --owner "<their words>"`. It holds for the profile called for when it was
+  given; a rating raised past it brings the stop again.
+- During the build no ask comes before acceptance, so nothing refuses: when
+  a rating you raise makes `govkit level` say this session is weaker, stop
+  there and ask the owner the same three choices.
+- To hand the planning on, write a brief and run `govkit hand <name> --unit
+  planning --brief <file>`. The brief holds the owner's request in their
+  words, what they have decided and approved so far, the ratings with their
+  reasons, what was read and what it showed, where the drafts and records
+  are, and what is left to do. It is the new session's whole account of the
+  conversation; the first look and the drafts stay in place for it. The
+  command runs at any point of the change. When the owner's answer came
+  with a yes to an ask, record that yes by its route first, then hand on:
+  the new session works from the records, not from the brief's word. After
+  the command, write nothing more for that work: the new session owns the
+  change (rule 6).

@@ -1,6 +1,7 @@
 // Parsers and checks for requirements files, wanted items and the plan. Pure: they take text and return values; they read no file
 // and run no git. Nothing here throws on odd input: what is missing comes back as '', [] or null, and the checks say so.
 import {NAME} from './paths.mjs';
+import {PROFILES} from './profiles.mjs';
 
 // An angle-bracket placeholder of a template, left unfilled.
 export const PLACEHOLDER = /<[^<>\n]+>/;
@@ -511,8 +512,15 @@ function parseStep(line) {
   const f = FILE_PART.exec(rest);
   return {n: Number(m[1]), m: Number(m[2]), file: f && PATH.test(f[3]) ? f[3].replace(/^\.\//, '') : null, isNew: !!(f && (f[1] || f[2])), noFile: false, text: f ? f[4].trim() : rest};
 }
-const TASK_LABEL = /^(Realizes|Read|Actions|Proof|Where):[ \t]*(.*)$/;
+const TASK_LABEL = /^(Realizes|Read|Actions|Proof|Where|Profile):[ \t]*(.*)$/;
 // A task block: its labelled lines (a line with no label goes on the one before it, up to a blank line or a bullet) and its steps.
+// A task's `Profile: <name>: <reason>` line as {name, reason}, or null when the task has none. The names are checked by the plan check against PROFILES (profiles.mjs).
+function parseProfileLine(text) {
+  const t = String(text ?? '').trim();
+  if (!t) return null;
+  const m = /^([^:\s]+)\s*(?::\s*(.*))?$/.exec(t);
+  return m ? {name: m[1], reason: (m[2] ?? '').trim()} : {name: t, reason: ''};
+}
 function parseTask(b) {
   const m = /^(\S+?)\.\s*(.*)$/.exec(b.title), labels = {}, steps = [];
   let cur = null;
@@ -525,7 +533,7 @@ function parseTask(b) {
   }
   const lines = steps.map(s => s.join(' ')), actionsText = (labels.actions ?? []).join('\n');
   return {n: /^\d+$/.test(m[1]) ? Number(m[1]) : null, title: m[2].trim(), realizes: (labels.realizes ?? []).join('\n'), read: (labels.read ?? []).join('\n'), actionsText, actions: actionsOfTask(actionsText), proof: (labels.proof ?? []).join('\n'),
-    where: (labels.where ?? []).join('\n'), steps: lines.map(parseStep), stepsText: lines.join('\n')};
+    where: (labels.where ?? []).join('\n'), profile: parseProfileLine((labels.profile ?? []).join(' ')), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
 // The actions a task takes: the text of its "Actions:" line split at semicolons; "none", or no line at all, is no action.
 const actionsOfTask = text => startsNone(text) ? [] : String(text ?? '').split(/;|\n/).map(collapse).filter(Boolean);
@@ -775,6 +783,10 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     }
     const known = [...reqNames, ...REALIZABLE], miss = realizesOf(t.realizes).filter(n => !known.includes(n));
     if (miss.length) out.push(`${who}: Realizes names ${miss.map(n => `"${quote(n)}"`).join(', ')}, which ${miss.length === 1 ? 'is' : 'are'} not a requirement of the items; copy exactly, separated by semicolons: ${known.join('; ')}`);
+    if (t.profile) {
+      if (!PROFILES.includes(t.profile.name)) out.push(`${who}: the Profile line names "${t.profile.name}", which is not a profile; write "Profile: <name>: <reason>" with one of ${PROFILES.join(', ')}`);
+      else if (!t.profile.reason) out.push(`${who}: the Profile line gives no reason; write "Profile: ${t.profile.name}: <why this task is on it>"`);
+    }
     if (!(t.steps ?? []).length) out.push(`${who}: no step; write each as "- ${t.n ?? '<n>'}.1 <file>: <what becomes true>"`);
     (t.steps ?? []).forEach((s, i) => {
       const at = `${who}: step ${s.n}.${s.m}`;

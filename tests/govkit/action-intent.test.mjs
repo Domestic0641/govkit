@@ -796,3 +796,18 @@ test('the start of planning asks for the three first-look ratings; once given th
   const text = read(draftPlan(ctx(repo), {name: 'p1', items: 'beta'}).path);
   assert.match(text, /^Risk: low \(first guess\): small\nOpenness: low \(first guess\): small\nReach: low \(first guess\): small$/m);
 }));
+
+test('profile: planning\'s start names the intake profile and where the session stands, and the first look prints the profile the work calls for and what follows', () => inRepo(repo => {
+  seed(repo, {items: {alpha: {}}});
+  const env = {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}, c = ctx(repo, env);
+  const o = start(c, {action: 'planning', name: 'p1', request: 'I want search'}).output;
+  assert.match(o, /## Profile\n\nSession: claude-bridge\/claude-sonnet-5-5 · medium, which counts as at least the executor; the work calls for the strong-planner \(the profile this project takes requests in on, the kit's default\): weaker\./, 'a start stops nothing');
+  assert.doesNotMatch(o, /Stop and ask the owner/);
+  const weak = level(c, {name: 'p1', words: ['risk', 'low', 'openness', 'high', 'reach', 'high'], why: 'wide and open'}).output;
+  assert.match(weak, /The work calls for the strong-architect: .*weaker\. Stop and ask the owner before anything else is put to them: change this session's model to claude-bridge\/claude-fable-5-2 · medium/);
+  const strong = {...env, PI_MODEL: 'claude-fable-5-2'}, c2 = ctx(repo, strong);
+  const low = level(c2, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'a small change'}).output;
+  assert.match(low, /The work calls for the normal-planner: .*stronger\. .*your next ask to the owner offers the cheaper planner/);
+  const read = level(ctx(repo, {GOVKIT_SESSION: 's1'}), {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'a small change'}).output;
+  assert.match(read, /cannot be read.*Nothing is stopped/);
+}));

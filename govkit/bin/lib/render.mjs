@@ -82,7 +82,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   // A route decided only by steps that are not due is not printed; the default blocked and findings routes stand in for one of those names that was left out.
   const shownRoutes = a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label)));
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
-    `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
+    `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
   if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; the plan's ratings put it on the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
@@ -117,7 +117,7 @@ function wholeCard(doc, actionId, kitRoot, options = {}) {
 
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return';
   const f = a.fields, out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
-    `Runs in: ${f.Context} · profile: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, ''];
+    `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, ''];
   out.push('# Procedure', '', ...a.steps.flatMap((s, i) => stepLines(s, i)), '');
 
   let shown = returning ? returnedOf(a) : a.records;

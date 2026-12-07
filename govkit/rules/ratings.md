@@ -1,7 +1,7 @@
 # Rating work
 
 Applies: pasted
-Summary: Every piece of work that changes the project is rated low, middle or high for risk, openness and reach, by the session that plans it. The ratings are a first guess when planning starts and firm when the owner is asked; after the owner's yes an agent may only raise one, and only the owner lowers one. A plan beyond the simple path is first reviewed by a fresh reviewer. The planning session reviews the delivery in its own context, unless risk is high, it did the tasks itself, the mechanical check has a flag, or the change is large. Cost alone never lowers a rating.
+Summary: Every piece of work that changes the project is rated low, middle or high for risk, openness and reach, by the session that plans it. The ratings are a first guess when planning starts and firm when the owner is asked; after the owner's yes an agent may only raise one, and only the owner lowers one. A plan beyond the simple path is first reviewed by a fresh reviewer. The planning session reviews the delivery in its own context, unless risk is high, it did the tasks itself, the mechanical check has a flag, or the change is large. The ratings also pick the profile, a model and an effort, that each role runs on. Cost alone never lowers a rating.
 
 Shared by `planning`, which rates the work, and the two reviews and
 `execute`, which act on the ratings.
@@ -94,7 +94,8 @@ the simple path.
   reviewer, and the owner accepts it at the end. Openness raised to middle
   or high after the plan review passed has the plan checked again on the
   two questions above. Risk raised to high has a fresh session review the
-  delivery.
+  delivery. A raise that calls for a stronger planner than the session at
+  work has that session stop and ask the owner ("Who runs on what").
 
 **The delivery review** is made by the planning session in its own context.
 A fresh session makes it when the work's risk is rated high, when the
@@ -105,7 +106,8 @@ deliver-check`) has any flag, or when the change is over
 Once a fresh session has reviewed the delivery, the planning session reviews
 what changed since, whatever else applies, unless that is more than half of
 the delivered lines: then it is fresh again. A fresh reviewer runs on the
-planner's model. The owner may ask for a fresh review at any time, and
+planner's profile, and never under the strong planner ("Who runs on
+what"). The owner may ask for a fresh review at any time, and
 may say in a word that the planner reviews in context what needed a fresh
 reviewer; the entry records the words.
 
@@ -138,11 +140,46 @@ one below: a check is made in the planner's own context, a review or a
 challenge by a fresh reviewer at the first plan review. The owner may change
 the level with a word; the planner may raise it; only the owner lowers it.
 
-## What this does not decide
+## Who runs on what
 
-Models. Each role (planner, plan reviewer, delivery reviewer, executor, worker) has a default
-model and reasoning level in `config/model-roles.yaml`, so no task names a
-model. The owner chooses them per role, at four levels above the kit's
-defaults: the host, the project, one change and one hand-over, the narrowest
-winning (`docs/hand-over.md`, "Models"; the capability `model-selection`).
-The ratings do not yet change which model a role runs on.
+A profile is a model and an effort. The kit names six, weakest to
+strongest: cheap executor, executor, normal planner, strong planner, normal
+architect, strong architect. The ratings pick the profile each role runs
+on, by the profile they call for and not by the model the planning session
+happens to be on. A model the owner names for a role wins over the pick.
+
+- **The planner** follows openness and reach only: the normal planner when
+  both are low, or one is middle and the other low; the strong architect
+  when both are high; the strong planner otherwise. Risk does not move it.
+- **The plan's reviewer** is the strong planner for a normal planner's
+  plan and the strong architect for every other plan. No plan is reviewed
+  at low effort.
+- **A fresh reviewer of the delivery** runs on the planner's profile, and
+  on the strong planner when the planner is the normal planner: a review at
+  low effort misses too much.
+- **A task** runs on the executor, unless its `Profile:` line in the plan
+  names another profile with a reason: the cheap executor for small
+  mechanical work whose proof a command runs, the normal planner for work
+  that needs judgment, any other profile for the reason the line gives.
+  Research runs on the executor.
+- **Work with no ratings** (a plan from before them, research before the
+  first look) runs on fixed profiles: the strong planner, the strong
+  architect for the plan review, the executor.
+
+**The session that plans** is compared with the planner's profile from the
+first look on. It counts as at least a profile when it runs that profile's
+model at that profile's effort or a higher one; a session whose model no
+profile names counts as weaker, and one whose model cannot be read is told
+the profile called for and is not stopped.
+
+- **On a weaker profile** it stops and asks the owner: change the session's
+  own model, which is recommended because the session keeps what it has
+  learned; hand the planning to a new session on the profile called for; or
+  carry on. Their answer is recorded with their words and holds for the
+  profile called for when they gave it.
+- **On a stronger profile** it carries on, and at its next ask offers the
+  owner the cheaper planner, by the same two ways.
+
+The models and efforts behind the six names, and how the owner sets them or
+names a model for a role, are in `docs/hand-over.md`, "Models"; the reasons
+for the pick are in `docs/ratings-policy.md`.

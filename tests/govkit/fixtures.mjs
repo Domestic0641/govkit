@@ -17,7 +17,8 @@ export const kitRoot = join(import.meta.dirname, '..', '..', 'govkit'), KIT = jo
 // No test starts a session, and none reads the owner's own host file of model choices: the host folder is a scratch path that is never made.
 export const NO_HOST_CONFIG = join(tmpdir(), 'govkit-tests-no-host-config');
 // A test never acts as the Paseo session that happens to run it.
-const {PASEO_AGENT_ID: _session, ...BASE_ENV} = process.env;
+// Nor does it read the model of the session that runs it (PI_PROVIDER, PI_MODEL, PI_REASONING_LEVEL).
+const {PASEO_AGENT_ID: _session, PI_PROVIDER: _p, PI_MODEL: _m, PI_REASONING_LEVEL: _r, ...BASE_ENV} = process.env;
 export const NOLAUNCH = {...BASE_ENV, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG};
 export const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], {encoding: 'utf8'});
 

@@ -6,7 +6,7 @@ import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {resolveModels, hostFile, modelsList, modelsSet} from '../../govkit/bin/lib/models.mjs';
+import {resolveModels, resolveProfiles, pickProfile, placeSession, intakeProfile, hostFile, modelsList, modelsSet} from '../../govkit/bin/lib/models.mjs';
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -110,9 +110,9 @@ test('models set commits the choice with the owner\'s words; the listing shows i
   const file = readRecord(repo, 'models/p1.yaml');
   assert.match(file, /plan-reviewer:/); assert.match(file, /owner: "yes: \\"use opus\\" # for p1"/);
   const listed = modelsList(c, {plan: 'p1'}).output;
-  assert.match(listed, /- plan-reviewer: claude-bridge\/claude-opus-5-5 \(change\) · high \(change\) · covers plan-review/);
-  assert.match(listed, /- worker: claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · covers research, tasks/);
-  assert.match(listed, /- planner: .*no hand-over the kit starts runs on it/);
+  assert.match(listed, /- plan-reviewer: claude-bridge\/claude-opus-5-5 \(change\) · high \(change\) · .*covers plan-review/);
+  assert.match(listed, /- worker: claude-bridge\/claude-sonnet-5-5 \(kit\) · medium \(kit\) · profile executor: .*covers research, tasks/);
+  assert.match(listed, /- planner: .*covers planning/);
   assert.match(listed, /- live-check: .*no hand-over the kit starts runs on it/);
   assert.match(modelsList(c).output, /- plan-reviewer: claude-bridge\/claude-fable-5-2 \(kit\)/, 'without the plan, the change\'s choice is not shown');
   // a second role is added, the first kept; the same role again is replaced whole, with its new words
@@ -134,3 +134,68 @@ test('models set without words, without a choice, or for an unknown role commits
   noCommit();
 }));
 function hasRecords(repo) { try { execFileSync('git', ['-C', repo, 'rev-parse', '--verify', '-q', 'refs/heads/records'], {stdio: 'ignore'}); return true; } catch { return false; } }
+
+// ---- profiles
+test('profile: all nine combinations of openness and reach pick the planner, the plan reviewer and the delivery reviewer\'s profile', () => {
+  const L = ['low', 'middle', 'high'], got = [];
+  for (const o of L) for (const r of L) {
+    const k = {risk: 'low', openness: o, reach: r};
+    got.push([o, r, ...['planner', 'plan-reviewer', 'delivery-reviewer'].map(role => pickProfile(role, {ratings: k}).profile)].join(' '));
+  }
+  assert.deepEqual(got, [
+    'low low normal-planner strong-planner strong-planner', 'low middle normal-planner strong-planner strong-planner', 'low high strong-planner strong-architect strong-planner',
+    'middle low normal-planner strong-planner strong-planner', 'middle middle strong-planner strong-architect strong-planner', 'middle high strong-planner strong-architect strong-planner',
+    'high low strong-planner strong-architect strong-planner', 'high middle strong-planner strong-architect strong-planner', 'high high strong-architect strong-architect strong-architect']);
+  assert.equal(pickProfile('planner', {ratings: {risk: 'high', openness: 'low', reach: 'low'}}).profile, 'normal-planner', 'risk does not move the planner');
+  assert.deepEqual(['planner', 'plan-reviewer', 'delivery-reviewer', 'worker', 'live-check'].map(r => pickProfile(r)?.profile ?? null), ['strong-planner', 'strong-architect', 'strong-planner', 'executor', null], 'no ratings: each role\'s own profile');
+  assert.equal(pickProfile('worker', {taskProfile: {name: 'normal-planner', reason: 'judgment'}}).profile, 'normal-planner');
+  assert.throws(() => pickProfile('worker', {taskProfile: {name: 'mighty', reason: 'x'}}), /not a profile/);
+});
+
+test('profile: profiles are read from the kit, the host and the project, the narrowest winning for the model and the effort separately; none can be added', () => scratch(({repo, host, env}) => {
+  const at = o => { const r = resolveProfiles({kitRoot, ...o})['strong-planner']; return [r.model, r.modelLevel, r.thinking, r.thinkingLevel]; };
+  assert.deepEqual(at({repo, env}), ['claude-bridge/claude-opus-5-5', 'kit', 'medium', 'kit']);
+  host('version: 1\nprofiles:\n  strong-planner:\n    model: host-m\n    thinking: high\n');
+  assert.deepEqual(at({repo, env}), ['host-m', 'host', 'high', 'host']);
+  project(repo, 'profiles:\n  strong-planner:\n    thinking: low\n');
+  assert.deepEqual(at({repo, env}), ['host-m', 'host', 'low', 'project']);
+  assert.equal(resolveModels({kitRoot, repo, env, ratings: {risk: 'low', openness: 'middle', reach: 'high'}}).planner.model, 'host-m', 'the role takes its picked profile\'s settings');
+  host('version: 1\nprofiles:\n  mighty:\n    model: m\n');
+  assert.throws(() => resolveProfiles({kitRoot, repo, env}), /not a profile.*does not add one/);
+}));
+
+test('profile: govkit.yaml takes intake and a profiles block; an unknown profile, an empty profile and an executor for intake are refused', () => {
+  assert.equal(parseConfig('intake: normal-architect\n').intake, 'normal-architect');
+  assert.deepEqual(parseConfig('profiles:\n  executor:\n    thinking: high\n').profiles, {executor: {thinking: 'high'}});
+  assert.throws(() => parseConfig('intake: executor\n'), /intake is "executor", an executor profile/);
+  assert.throws(() => parseConfig('intake: mighty\n'), /intake is "mighty"/);
+  assert.throws(() => parseConfig('profiles:\n  mighty:\n    model: m\n'), /profiles\.mighty is not a profile/);
+  assert.throws(() => parseConfig('profiles:\n  executor: {}\n'), /line 2.*block form/);
+  assert.throws(() => parseConfig('profiles:\n  executor:\n    other: x\n'), /profiles\.executor\.other is not a setting/);
+});
+
+test('profile: intake is the project\'s profile, else the strong planner', () => scratch(({repo}) => {
+  assert.equal(intakeProfile(repo), 'strong-planner');
+  project(repo, 'intake: normal-architect\n');
+  assert.equal(intakeProfile(repo), 'normal-architect');
+}));
+
+test('profile: a session counts as at least a profile by its model and effort; an unnamed model is weaker; nothing read is "cannot tell"', () => {
+  const P = resolveProfiles({kitRoot, env: {}}), at = (model, thinking) => placeSession({model, thinking}, P);
+  const opus = 'claude-bridge/claude-opus-5-5', fable = 'claude-bridge/claude-fable-5-2', haiku = 'claude-bridge/claude-haiku-5-5';
+  assert.equal(at(opus, 'low').atLeast, 'normal-planner');
+  assert.equal(at(opus, 'medium').atLeast, 'strong-planner');
+  assert.equal(at(opus, 'max').atLeast, 'strong-planner', 'a higher effort of the same model is at least that profile');
+  assert.equal(at(fable, 'low').atLeast, 'normal-architect');
+  assert.equal(at(fable, 'high').atLeast, 'strong-architect');
+  assert.equal(at(haiku, 'minimal').atLeast, null, 'a profile\'s model at a lower effort than any of its profiles is at least none');
+  assert.deepEqual(at('some/other-model', 'max'), {state: 'read', atLeast: null});
+  assert.equal(at(opus, null).state, 'cannot-tell');
+  assert.equal(placeSession(null, P).state, 'cannot-tell');
+});
+
+test('profile: models <plan> ends with the session\'s line: its model and effort, the profile it counts as, and the profile called for', () => scratch(({repo, env}) => {
+  const e = {...env, PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-fable-5-2', PI_REASONING_LEVEL: 'medium'};
+  const out = modelsList({...ctx(repo, e), env: e}, {plan: 'p1'}).output.trimEnd().split('\n').at(-1);
+  assert.match(out, /^Session: claude-bridge\/claude-fable-5-2 · medium, which counts as at least the strong-architect; the work calls for the strong-planner \(no ratings yet: .*\): stronger\.$/);
+}));

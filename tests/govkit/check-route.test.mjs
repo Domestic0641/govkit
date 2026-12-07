@@ -12,6 +12,7 @@ import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
+import {modelsSet} from '../../govkit/bin/lib/models.mjs';
 
 // ---- a snapshot: refs, status, worktrees, every drafts folder's files
 // A check stores its fingerprints in the start record, so a snapshot leaves that key out (and the lock folder).
@@ -363,4 +364,48 @@ test('the check before the simple ask refuses a rating still marked as a first g
   assert.match(said(check(here)), /task 1: Where is "here"; simple work is built by a worker the owner can see/);
   const out = check(plain)().output;
   assert.ok(out.includes('### Parts affected\n\n- README.md: the find command is described · used by: readers\n- new: search.txt: the search file · used by: the find command\n\n### Tasks'), out);
+}));
+
+// ---- profiles: the stop while the session is weaker than the work calls for, and the offer while it is stronger
+const onModel = (repo, model) => ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: model, PI_REASONING_LEVEL: 'medium'});
+const prepared = (repo, model, look) => {
+  seed(repo);
+  const c = onModel(repo, model), dir = intentDir(repo);
+  start(c, {action: 'planning', name: 'p1'});
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  return {c, dir, args: {action: 'planning', name: 'p1', route: 'intent approved'}, look: () => firstLook(c, 'p1', look)};
+};
+test('profile: while the session is weaker than the planner\'s profile the ratings call for, the check before any ask refuses with the three choices, until a choice of planner is recorded', () => inRepo(repo => {
+  const {c, args, look} = prepared(repo, 'claude-sonnet-5-5', ['risk', 'low', 'openness', 'high', 'reach', 'high']);
+  refused('no-first-look', () => route(c, {...args, check: true}), 'retry-safe');   // before the first look nothing is refused for the profile
+  look();
+  for (const a of [{check: true}, {owner: 'yes'}]) {
+    const e = (() => { try { route(c, {...args, ...a}); } catch (x) { return x; } })();
+    assert.ok(e?.message.startsWith('planner-weaker (retry-safe)'), String(e?.message));
+    assert.match(e.message, /weaker than the work calls for: Session: claude-bridge\/claude-sonnet-5-5 · medium.*strong-architect/);
+    assert.match(e.message, /\(1\) change this session's model to claude-bridge\/claude-fable-5-2 · medium.*\(2\) hand the planning to a new session on it \(govkit hand p1 --unit planning --brief <file>\).*\(3\) carry on as it is.*govkit models set p1 planner .*--owner/);
+  }
+  modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', owner: 'carry on as it is'});
+  assert.match(route(c, {...args, check: true}).output, /^check passed/, 'a recorded choice of planner covers the profile that was called for');
+  firstLook(c, 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  assert.match(route(c, {...args, check: true}).output, /^check passed/, 'and every weaker one');
+}));
+test('profile: a recorded choice of planner covers no stronger profile than the one called for when it was made', () => inRepo(repo => {
+  const {c, args, look} = prepared(repo, 'claude-sonnet-5-5', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  look();
+  refused('planner-weaker', () => route(c, {...args, check: true}), 'retry-safe');
+  modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-sonnet-5-5', thinking: 'medium', owner: 'carry on'});
+  assert.match(route(c, {...args, check: true}).output, /^check passed/);
+  firstLook(c, 'p1', ['risk', 'low', 'openness', 'middle', 'reach', 'high']);   // the work now calls for the strong planner
+  refused('planner-weaker', () => route(c, {...args, check: true}), 'retry-safe');
+}));
+test('profile: while the session is stronger than called for the text to the owner ends with one block offering the cheaper planner; nothing is refused, and a recorded answer drops it', () => inRepo(repo => {
+  const {c, args, look} = prepared(repo, 'claude-fable-5-2', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  look();
+  const text = route(c, {...args, check: true}).output;
+  assert.equal(text.split('Cheaper planner (offer this with the rest):').length, 2, 'one block');
+  assert.match(text, /stronger than the work calls for \(the normal-planner: claude-bridge\/claude-opus-5-5 · low\).*Change this session's model.*govkit hand p1 --unit planning --brief <file>.*Say yes to changing the model\./s);
+  modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', owner: 'carry on'});
+  assert.ok(!route(c, {...args, check: true}).output.includes('Cheaper planner'), 'the block is no longer added');
 }));

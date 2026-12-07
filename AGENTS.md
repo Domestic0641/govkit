@@ -51,8 +51,11 @@ them.
 - **Skip what is unproven.** Anything "possibly needed" goes on the parked
   list in the plan and is not built until work shows it is needed.
 - **Delegate cheaply.** Inventories and mechanical work go to the cheapest
-  capable worker. Judgment, recommendations and final wording are done on
-  Fable 5.2 at medium effort (`claude-bridge/claude-fable-5-2`).
+  capable profile: the cheap executor where a command runs the proof, else
+  the executor. Judgment, recommendations and final wording are done on the
+  strong architect; a task that writes cards, rules, documents or final
+  wording names it on its `Profile:` line (`govkit rule ratings`, "Who runs
+  on what").
 - **Keep test runs small.** Run only the tests that cover what changed,
   once, and no single test command for more than 10 minutes. Never rerun a
   failure to see whether it passes.
@@ -214,9 +217,12 @@ Loaded in every session, inside an action or not.
 
 ## 6. One planning session owns a change
 
-- The session that starts `planning` for a change owns it to the end. It
-  runs each action in turn and holds the whole change in view: what was
-  approved, what was found, what is left.
+- The session that starts `planning` for a change owns it to the end, with
+  one exception: it may hand the planning on with the kit's command
+  (`govkit hand <name> --unit planning`), and the new session then owns the
+  change. The session that owns a change runs each action in turn and holds
+  the whole change in view: what was approved, what was found, what is
+  left.
 - Research, the tasks and the reviews may go to workers in fresh contexts.
   Every worker returns to the planning session, and commits nothing. A
   worker that is blocked gets its direction from the planning session.
