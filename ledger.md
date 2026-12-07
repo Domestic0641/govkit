@@ -1682,3 +1682,78 @@ model-selection: this repository names the profile that takes in its requests.
 - a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns the kit, not this repository's own setting.
 - a-model-named-for-one-hand-over-is-recor-20261206: left. It concerns the kit, not this repository's own setting.
 
+
+---
+
+entry: 18
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a252d7-566e-703e-9dd1-8a58d1ad8e66
+authority: Yes to all
+base: e86f4b1b0
+summary: Wanted: small faults in what cards, templates and commands print are fixed
+concerns: card-faults (planning, records)
+checked: 2026-12-07T23:33:59.200Z
+recorded: 2026-12-07T23:38:48.287Z
+
+## Approved
+- item card-faults
+
+## Shown to the owner
+First look (a first guess): risk low, openness low, reach middle.
+
+### Item 1 of 1: Small faults in what cards, templates and commands print are fixed
+
+- Capability: planning (existing), records (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- planning: the planning card, the plan template and the rating command say what is true and what to do next, so an agent on the simple path is not refused or misled.
+- records: what the kit fills into an evidence entry and into the report of simple work is accepted as written and reads once.
+- Objective: Cost: an agent spends fewer commands and retries on each change. Owner's time: fewer wrong readings for the owner to catch.
+
+**Why**
+
+Trial runs and log reviews found small faults in what the kit prints: a broken sentence on the planning card, lines that are noise or name a plan that does not exist, messages that leave out the next step, and two stale texts. Each cost an agent a wrong reading or extra commands.
+
+**What changes**
+
+- The planning card prints whole and in its place the instruction to put offered follow-ups to the owner at the first ask. A step that is due prints without its condition line, and the line naming the steps left out names the first look when no plan exists yet.
+- For simple work the plan draft's task says it is done by a worker, and the template's guidance says simple work is never done in the planning session.
+- The rating command says to start planning again when the first look makes the work simple.
+- Naming an item that is drafted and not yet submitted is refused with the words that it must be submitted first.
+- The summary the kit writes for a task's evidence holds no angle brackets, so it is not refused as unfilled; the report of simple work names each task once; this repository's rules no longer give a count of the capabilities.
+
+**You will see**
+
+- The planning card for a new request shows the follow-ups instruction as part of the ask of its first stop, and no step shows a condition line once the ratings are known.
+- The report at the end of this change names each task once.
+
+**Not included**
+
+- Anchors for middle and high in the ratings rule, the meaning steps printing only after the change is open, and the purpose approval on a fresh install: each needs a decision of the owner's first, and stays an open follow-up.
+- A check of a card step's options against its ask: the mismatch it named is already corrected, and such a check could only compare wording.
+- The notice printed twelve times: the command prints it once for each run, on its normal output; the twelve were twelve runs.
+- A word from the rating command that the ask must be checked again after a rating changes: it already says so.
+- The reviewer line of the ratings rule, already rewritten by the profiles change; and the words "at any level" in the review requirement, which still hold for plans from before the ratings.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Small faults in what cards, templates and commands print are fixed (card-faults).
+## What it serves
+planning and records: what the planning card, the plan template and the commands print is true and says the next step.
+Open follow-ups for planning:
+- the-planning-card-s-also-at-this-stop-li-20261207, the-when-line-prints-under-a-step-on-the-20261207, the-card-line-not-due-for-this-work-left-20261207, on-the-simple-path-the-plan-draft-s-task-20261207, stale-texts-after-levels-the-where-here-20261207, two-small-faults-from-the-fourth-scratch-20261207, govkit-level-could-say-when-a-first-look-20261207: taken up by the item.
+- a-govkit-level-change-by-the-owner-after-20261207: left; the rating command already says to check again, so the owner is asked to close it.
+- a-way-for-a-scratch-project-to-be-given-20261207: left; it needs a decision of the owner's.
+- when-the-session-that-takes-in-a-request-20261207, the-planner-is-shown-for-each-file-a-tas-20261207, the-plan-check-in-record-submit-record-c-20261207, make-the-record-check-s-rows-plangap-ana-20261207, a-wanted-item-is-the-first-section-of-it-20261207, a-planning-hand-over-can-open-with-a-ver-20261207, a-plan-s-scenario-table-needs-a-row-for-20261207, a-plan-has-no-command-to-add-or-revise-o-20261207, a-follow-up-can-be-merged-into-another-i-20261207, work-whose-result-a-person-reads-or-uses-20261206, a-follow-up-filed-from-a-project-the-lis-20261206, show-the-wanted-items-as-one-dependency-20261205: not applicable; each is other work, not a fault in a printed text.
+Open follow-ups for records:
+- the-agent-writes-a-placeholder-looking-s-20261207: taken up by the item.
+- the-options-line-of-a-card-step-is-not-c-20261207: left; the mismatch it named is corrected and a check could only compare wording, so the owner is asked to close it.
+- small-faults-in-what-the-commands-print-20261207: left; its first fault was not found in the kit (the notice prints once for each run), its other three are other work.
+- the-guide-what-every-record-asks-has-no-20261207, the-cost-measure-gives-a-change-s-own-sh-20261207, govkit-trace-md-and-govkit-needs-md-are-20261207, govkit-docs-example-agent-run-md-still-s-20261207, case-tests-pin-prose-headings-of-rules-t-20261207, a-session-s-use-is-recorded-under-one-mo-20261207, follow-up-add-warns-about-similar-follow-20261206: not applicable; other work.
+Left from other capabilities, named in the request: the-ratings-rule-gives-no-anchor-for-mid-20261207 and the-meaning-stage-steps-print-only-after-20261204; each needs a decision of the owner's.
