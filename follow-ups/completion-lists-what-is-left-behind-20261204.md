@@ -28,5 +28,5 @@ none
 - summary: Completion lists what is left behind.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes to both
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

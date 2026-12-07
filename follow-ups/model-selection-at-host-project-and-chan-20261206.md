@@ -28,5 +28,5 @@ none
 - summary: Model selection at host, project and change level, as the old kit had, and the owner can name a different model for any purpose at any time
 - for: execution
 - seen-in: move-from-old-kit
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

@@ -28,5 +28,5 @@ none
 - summary: Execution is slow because the tests a task's proof runs take too long; the kit's tests need looking at.
 - for: new capability
 - seen-in: stale-item-in-lists
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

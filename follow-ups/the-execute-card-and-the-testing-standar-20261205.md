@@ -28,5 +28,5 @@ none
 - summary: The execute card and the testing standard disagree on who may change a planned test.
 - for: execution
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

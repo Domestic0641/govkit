@@ -28,5 +28,5 @@ none
 - summary: The delivery check lists as unplanned the files a merge of main brought into the change
 - for: review
 - seen-in: projects-stay-current
-- status: open
-- note: open: Yes to all
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

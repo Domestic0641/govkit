@@ -28,5 +28,5 @@ none
 - summary: Completion's not-accepted route refuses the owner's reasons written as [open], as its own card asks, and findings refuses an owner decision
 - for: completion
 - seen-in: move-from-old-kit
-- status: open
-- note: open: Ok to all 3
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

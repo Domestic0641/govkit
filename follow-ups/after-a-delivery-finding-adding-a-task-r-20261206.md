@@ -28,5 +28,5 @@ none
 - summary: After a delivery finding, adding a task refuses the route 'delivery corrected' with advice that sends the planner in a circle
 - for: review
 - seen-in: model-selection
-- status: open
-- note: open: A: accept, merge, close the three overlaps as overtaken or duplicates, keep five, file the new duplicate-check follow-up
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

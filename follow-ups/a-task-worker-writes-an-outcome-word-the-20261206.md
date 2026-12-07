@@ -28,5 +28,5 @@ none
 - summary: A task worker writes an outcome word the evidence record refuses (delivered, corrected)
 - for: execution
 - seen-in: move-from-old-kit
-- status: open
-- note: open: Ok to all 3
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)

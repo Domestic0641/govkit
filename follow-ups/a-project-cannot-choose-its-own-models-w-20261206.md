@@ -28,5 +28,5 @@ none
 - summary: A project cannot choose its own models without editing a kit file
 - for: distribution
 - seen-in: install-and-upgrade
-- status: open
-- note: open: 3 yes
+- status: done
+- note: done: Yes to all (asked: mark as done the 11 found delivered on main; evidence for each in govkit/audit/follow-ups-sorted-20261207.md, section A)
