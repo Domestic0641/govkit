@@ -29,5 +29,5 @@ none
 - for: review
 - seen-in: profiles
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: yes [to: accept and merge, keep the eleven follow-ups open, and remove the host's four role lines after the merge]
