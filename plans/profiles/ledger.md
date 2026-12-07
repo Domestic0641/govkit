@@ -1137,3 +1137,77 @@ The plan at 9bce55193 against the finding line and the item: no scenario asks th
 
 ## Findings
 - [note] The worktree still holds the intake line and the sentence in `AGENTS.md` (committed at 5ef7a883d); execute takes them out as step 8.7 now says · evidence: `git diff main -- govkit.yaml`
+
+---
+
+entry: 17
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: e2bd6b809
+summary: Step 8.7 corrected: the intake line and the sentence naming it are out of this change
+task: 8
+outcome: done
+worker: this session
+
+## Done
+`govkit.yaml` is as on main again (no `intake` line). `AGENTS.md`, "Project settings": the sentence no longer names an intake setting. The rest of task 8 stands as its worker delivered it (evidence entry 14).
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "no problems". `git diff main -- govkit.yaml`: prints nothing. Also `node govkit/bin/govkit.mjs models profiles` ran and ended with this session's line. passed
+
+## Differs from the task
+Done here, not by a worker: a two-line correction after the finding on step 8.7 was settled and the owner chose to set the intake after the merge.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 18
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: e2bd6b809
+summary: Live trial: the weaker session stopped, asked and changed its own model; the stronger one offered the cheaper planner and handed planning on
+task: 9
+outcome: done
+worker: this session
+
+## Done
+New: `govkit/audit/profiles-live-trial.md`, for whoever reads what the trial showed: two runs through Paseo on a scratch project with the changed kit at 34fd53770, what each agent did, what was not shown, and what was cleared away. Cost 1.90 US dollars at list prices (cap 10).
+
+## Proof observed
+Read from the scratch project's records, the agents' logs and Paseo before clearing away:
+- Run A (Opus 5.5 low): `govkit level` said the session was weaker than the strong planner; the agent's first ask gave the three choices, the model change first; it changed its own session (Paseo's record: low before, medium after); `govkit models tags-due` then said "enough"; `models/tags-due.yaml` on the records branch held profile strong-planner with the owner's words.
+- Run B (Fable 5.2 medium): `plan written --check` added the block "Cheaper planner" to the ask; `govkit hand notes-count --unit planning --brief` started session d551c746 on Opus 5.5 low, titled planning · notes-count, which started execute and handed task 1 to a worker on Haiku 5.5 (the task's Profile line).
+- `paseo ls` shows no session of the trial left; the workspaces are archived and the projects deleted.
+passed
+
+## Differs from the task
+Run A changed the effort on the same model (the strong planner is Opus at medium), not the model family. The hand-on in run B ran only after three refusals and a `start planning --fresh`; filed as a follow-up, as the slow lane asks. Six sessions in all: the handed-on planner started a worker before it was stopped.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+Filed: planning-can-be-handed-on-only-from-insi-20261207, after-the-first-look-two-outputs-still-n-20261207, the-planning-card-does-not-say-which-id-20261207, a-worker-s-result-with-one-blank-line-to-20261207.
+
+## Findings
+none
