@@ -1168,3 +1168,89 @@ Plan `work-is-rated` first, alone. With approval kept before review it is much s
 ## Follow-ups read
 As at the first approval. Added since: a-wanted-item-is-the-first-section-of-it-20261207 (left: the rest of what the simple path starts) and a-change-s-workspace-is-made-at-its-firs-20261207 (left, for execution).
 
+
+---
+
+entry: 12
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a24ee6-9b4a-7048-a281-1d091c70d1a8
+authority: First look is an educated guess based on the human intent and the context of the repo and history and follow Ups. The userntitnent is often highly surmisable. Appprve
+base: fd81684ec
+summary: One scenario of work-is-rated reworded on the owner's word: the first look is an educated guess from the owner's intent and the repository, its history and its follow-ups.
+concerns: work-is-rated (proportion, authority, review, research, owner-approvals, completion)
+checked: 2026-12-07T05:20:54.884Z
+recorded: 2026-12-07T05:23:27.517Z
+
+## Approved
+- item work-is-rated
+
+## Shown to the owner
+### Item 1 of 1: The process a piece of work gets follows three ratings
+
+- Capability: proportion (existing), authority (existing), review (existing), research (existing), owner-approvals (existing), completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- proportion: gives the kit its one way of rating work and says what the ratings decide.
+- authority: direct work becomes the simple path inside the kit, so all directed work is rated and recorded.
+- review: a plan is reviewed because of its ratings, not at a level chosen apart; simple work has no plan review.
+- research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
+- owner-approvals: the ask shows the ratings and what follows from them; simple work is asked once.
+- completion: simple work is merged on the yes to its one ask and ends with a report.
+- Objective: Cost and the owner's time: simple work carries no step that finds nothing. Outcome: care goes where a mistake, or a missed gain, would cost most.
+
+**Why**
+
+Work today is either "governed", carrying every stop and review even when little is at stake, or "direct", which leaves no record and runs out of the owner's sight. Which of the two a piece of work gets is decided by habit, and how hard it is reviewed and researched by a separate guess each time.
+
+**What changes**
+
+- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
+- The ratings are an educated first guess when planning begins, from your intent and what the repository, its history and its follow-ups show, and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
+- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its plan opens with what is wanted, including the exact text of any requirement it changes, then the parts affected and the tasks. This replaces direct work, and it leaves a record.
+- All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
+- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
+
+**You will see**
+
+- Every ask shows three ratings with a line of reason each, and what follows after your yes: the path, whether the plan is reviewed, and how the result is checked.
+- A simple piece of work goes from your one yes to a report, with its worker visible and its cost counted, and no plan review or acceptance ask in between.
+- The card and the record drafts an agent is given for simple work are visibly shorter than those for other work.
+
+**Not included**
+
+- Which model each role runs on: the item `profiles-follow-the-ratings`.
+- Moving the plan's review before your approval: you approve first, as today.
+- Wanted items folded into plans for work beyond the simple path: kept as a follow-up.
+- A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
+- Work whose result a person reads or uses, and its proof: kept as a follow-up.
+- The strategy layer and the self-improvement loop.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The process a piece of work gets follows three ratings (work-is-rated).
+
+Recommended next step: The plan `levels` for `work-is-rated`, whose meaning the owner approved in the same answer; `profiles-follow-the-ratings` after it, as its own change.
+## How it was worked out
+One scenario of the item `work-is-rated` is reworded on the owner's word, given with their approval of the plan's meaning (2026-12-07): "First look is an educated guess based on the human intent and the context of the repo and history and follow Ups. The userntitnent is often highly surmisable." The scenario "The first look" said the work is rated "from the request alone"; it now says from the owner's intent, as far as it can be surmised, and from what the repository, its history and its follow-ups show. The matching bullet under What changes is reworded the same way. Nothing else in the item changes.
+
+## Research relied on
+none needed: a rewording the owner dictated; entries 18 and 20 stand as before.
+
+## Capabilities and overlaps
+Unchanged: the scenario stays in proportion, in the requirement "A rating follows the facts". No overlap found.
+
+## Why these items
+Unchanged: `work-is-rated` is the one item changed, by one scenario.
+
+## What comes next
+The plan `levels` for `work-is-rated`, whose meaning the owner approved in the same answer; `profiles-follow-the-ratings` after it, as its own change.
+
+## Follow-ups read
+As at the last approval; added since: when-the-session-that-takes-in-a-request-20261207 (left, for planning).
+

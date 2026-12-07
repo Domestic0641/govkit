@@ -14,7 +14,7 @@ Work today is either "governed", carrying every stop and review even when little
 
 ## What changes
 - Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
-- The ratings are a first guess when planning begins and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
+- The ratings are an educated first guess when planning begins, from your intent and what the repository, its history and its follow-ups show, and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
 - Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its plan opens with what is wanted, including the exact text of any requirement it changes, then the parts affected and the tasks. This replaces direct work, and it leaves a record.
 - All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
 - The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
@@ -73,7 +73,7 @@ The ratings are a first guess when planning begins, firm when the owner is asked
 
 ##### Scenario: The first look
 - WHEN planning begins for a request
-- THEN the work is rated from the request alone, the ratings are marked as a first guess, and the owner is told them in one line
+- THEN the work is rated from the owner's intent, as far as it can be surmised, and from what the repository, its history and its follow-ups show; the ratings are marked as a first guess, and the owner is told them in one line
 
 ##### Scenario: At the ask
 - WHEN the owner is asked to approve
@@ -380,11 +380,11 @@ Nothing of a change is merged into the default branch without the owner's yes: t
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-07
 - session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: Yes
-- base: fd81684ecb3fe39288426d5f51c4447bd0254594
+- authority: First look is an educated guess based on the human intent and the context of the repo and history and follow Ups. The userntitnent is often highly surmisable. Appprve
+- base: 4b16aaeaab8aa6834814d9900a4891bb1583e61c
 - summary: The process a piece of work gets follows three ratings: risk, openness and reach.
 - status: wanted
 - note:
