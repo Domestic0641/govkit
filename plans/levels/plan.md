@@ -285,6 +285,7 @@ The tasks are handed one at a time, in order: most of them change `govkit/bin/li
 - The planning card for work whose first look is on the simple path prints one procedure with one stop for the owner, and the approval entry of what is wanted asks only the sections due there · an agent asking the owner twice, or filling sections that say nothing for simple work · cases in the existing render and record tests · task 15
 - The second round of the live trial (task 16), as the first: three counted runs within what is left of the 20 dollars · the same failures, after the corrections · it is the only way to see an agent act on the corrected texts
 - The report of simple work names the cost after the change's worktree is gone · a report with no cost, as both runs of the second trial round gave · one case in the existing completion test · task 17
+- The Tests and Documentation blocks of a plan are left out on the simple path by a condition in the template, and a block whose condition is changed in a scratch template follows it · a section switched by its name in code · cases in the existing plan and record tests · task 18
 - The testing guide: the project has none yet; this plan goes on with the testing standard alone.
 
 ### Documentation
@@ -503,4 +504,16 @@ Read: `govkit/bin/lib/complete.mjs`, `tests/govkit/complete-merge.test.mjs`, `pl
 - 17.1 `tests/govkit/complete-merge.test.mjs`: the case of simple work merged on its one yes also shows that the report holds a cost line when the change's worktree has been removed by the merge.
 - 17.2 `govkit/bin/lib/complete.mjs`: the cost for the report is worked out before the worktree is removed, or its price list is read from the kit that is running, so the report of simple work names the cost.
 Proof: `node --test tests/govkit/complete-merge.test.mjs` passes.
+Where: a worker
+
+### 18. The Tests and Documentation blocks follow the template's condition
+Realizes: Every path leaves the same trace
+Read: `govkit/records/plan.md`, `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/records.mjs`, `govkit/bin/lib/record-cmd.mjs`, `plans/levels/ledger.md`, `tests/govkit/plan.test.mjs`, `tests/govkit/record.test.mjs`
+- 18.1 `tests/govkit/plan.test.mjs`: the cases for a simple plan with no Tests or Documentation block stay; a new case shows that the plan check takes which blocks of the tasks part are due from the template's conditions, by checking against a template in which one block's condition is changed.
+- 18.2 `govkit/records/plan.md`: the `### Tests` and `### Documentation` blocks carry the condition "beyond the simple path".
+- 18.3 `govkit/bin/lib/records.mjs`: a `###` block of a template may carry the `When:` line, read as a section's is.
+- 18.4 `govkit/bin/lib/plan.mjs`: the plan check asks for the blocks of the tasks part that the template makes due; the list that names Tests and Documentation for the simple path is removed.
+- 18.5 `govkit/bin/lib/action.mjs`: the draft of the tasks part holds the blocks the template makes due; the cut by name is removed.
+- 18.6 `govkit/bin/lib/record-cmd.mjs`: `record submit` lists, for an open simple plan, only the rows the template makes due.
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/record.test.mjs` passes, and a search of `govkit/bin` for a condition on the simple path beside the words Tests or Documentation finds nothing.
 Where: a worker
