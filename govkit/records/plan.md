@@ -170,10 +170,16 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > worker for one small correction wasteful. A task done here means a fresh
 > session reviews the delivery, or the owner says the planner may. A task
 > handed to a worker lets the planning session review it.
+> Profile: optional, one line `<profile>: <reason>`. A task runs on the executor
+> unless it has this line. Use `cheap-executor` for small mechanical work whose
+> proof a command runs, `normal-planner` for work that needs judgment, and any
+> other profile (`executor`, `strong-planner`, `normal-architect`,
+> `strong-architect`) with the reason it is needed.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
 - <n>.1 <file>: <what becomes true there>
 - <n>.2 (no file): <what becomes true>
 Proof: <one named test or one short check, and its expected result>
 Where: <a worker, or here: why it is small enough to do in the planning session>
+Profile: <optional: a profile, and why this task is on it>
 ```

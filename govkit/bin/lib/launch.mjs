@@ -13,12 +13,13 @@ const LIMIT_MS = 60_000;
 const firstLine = s => String(s ?? '').trim().split('\n')[0];
 
 // The role covering a workflow, with its model and effort and the level each was chosen at (models.mjs). The provider defaults to 'pi': the
-// model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}}; without it the kit's defaults apply.
-export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null} = {}) {
-  const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null});
+// model string names the backend. `opts` is optional: {repo, env, plan, choice: {model, thinking}, ratings, taskProfile: {name, reason}}; without it the kit's defaults apply.
+// The role's profile and what picked it come back too (null for a role with none).
+export function resolveRole(kitRoot, workflow, {repo = null, env = {}, plan = null, choice = null, ratings = null, taskProfile = null} = {}) {
+  const roles = resolveModels({kitRoot, repo, env, plan, handOver: choice ? {workflow, ...choice} : null, ratings, taskProfile});
   for (const r of Object.values(roles)) {
     if (!r.workflows.includes(workflow)) continue;
-    return {role: r.role, provider: r.provider, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel};
+    return {role: r.role, provider: r.provider, model: r.model, thinking: r.thinking, modelLevel: r.modelLevel, thinkingLevel: r.thinkingLevel, profile: r.profile, profileWhy: r.profileWhy};
   }
   throw new Error(`no model role covers the workflow '${workflow}'`);
 }
@@ -195,6 +196,21 @@ export function workerState(l, ref) {
   else if (status === 'idle') state = 'idle';
   else state = 'running';
   return {state, cost, detail: o.Status ?? ''};
+}
+
+// The model and effort of the session the command runs in, as {model, thinking} (either may be null), or null when neither can be read. Read each time, so a
+// change of model made inside the session shows: from the launcher's record of the session (Paseo: its Model and Thinking), else from pi's environment
+// (PI_PROVIDER and PI_MODEL, which holds the model without its provider, and PI_REASONING_LEVEL), else not at all. Never throws.
+export function sessionNow(l, env = process.env) {
+  const paseo = l?.kind === 'paseo' ? l : paseoFor(env), id = env.PASEO_AGENT_ID;
+  if (paseo && id) {
+    try {
+      const r = runJson(paseo, ['inspect', id, '--json']), o = r.ok ? r.json ?? {} : {};
+      if (o.Model) return {model: String(o.Model), thinking: o.Thinking ? String(o.Thinking) : null};
+    } catch { /* fall through to the environment */ }
+  }
+  if (env.PI_MODEL) return {model: env.PI_PROVIDER && !String(env.PI_MODEL).includes('/') ? `${env.PI_PROVIDER}/${env.PI_MODEL}` : String(env.PI_MODEL), thinking: env.PI_REASONING_LEVEL || null};
+  return null;
 }
 
 export function lastWords(l, ref, {logFile, lines = 20} = {}) {

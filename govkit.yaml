@@ -1,4 +1,5 @@
 publication: balanced
+intake: normal-architect
 check:
   command: ["node", "--test", "tests/govkit/*.test.mjs"]
   timeout: 300

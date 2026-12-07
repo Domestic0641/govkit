@@ -85,9 +85,12 @@ Loaded in every session, inside an action or not.
 
 ## 6. One planning session owns a change
 
-- The session that starts `planning` for a change owns it to the end. It
-  runs each action in turn and holds the whole change in view: what was
-  approved, what was found, what is left.
+- The session that starts `planning` for a change owns it to the end, with
+  one exception: it may hand the planning on with the kit's command
+  (`govkit hand <name> --unit planning`), and the new session then owns the
+  change. The session that owns a change runs each action in turn and holds
+  the whole change in view: what was approved, what was found, what is
+  left.
 - Research, the tasks and the reviews may go to workers in fresh contexts.
   Every worker returns to the planning session, and commits nothing. A
   worker that is blocked gets its direction from the planning session.

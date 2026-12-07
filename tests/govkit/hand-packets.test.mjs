@@ -116,7 +116,7 @@ test('B refusals: not-started, wrong-unit, wrong-checkout, no-launcher, no-quest
   refused('not-started', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}));
   const dir = begin(repo);
   for (const k of ['question', 'report', 'note']) researchDraft(repo, k);
-  refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand research/);
+  refused('wrong-unit', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'tasks', tasks: '1'}), /planning cannot hand tasks; it can hand planning, research/);
   refused('no-launcher', () => hand(ctx(repo), {name: 'p1', unit: 'research'}));
   refused('no-questions', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /not filled in/);
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
@@ -337,7 +337,7 @@ test('status with nothing says none under each heading', () => inRepo(repo => {
 }));
 
 test('govkit.mjs: hand and status verbs, with GOVKIT_LAUNCHER=none', () => inRepo(repo => {
-  const KIT = join(kitRoot, 'bin', 'govkit.mjs'), run = (...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG}});
+  const KIT = join(kitRoot, 'bin', 'govkit.mjs'), run = (...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, PI_MODEL: '', GOVKIT_LAUNCHER: 'none', XDG_CONFIG_HOME: NO_HOST_CONFIG}});
   const s = run('status'); assert.equal(s.status, 0); assert.match(s.stdout, /^## Capabilities\n\nnone\n/);
   assert.match(run('hand', 'p1').stderr, /hand needs --unit/);
   assert.match(run('hand', 'wait', 'research-20260101000000', '--unit', 'x').stderr, /--unit is not an option of hand/);
@@ -516,7 +516,7 @@ test('E a plan with ratings: the first review is handed to a fresh reviewer and 
   writeResult(wt, r.id);
   handWait(ctx(wt, {launcher: l}), {id: r.id});
   route(ctx(wt), {action: 'plan-review', ...P, route: 'passed'});
-  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-fable-5-2/);
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /kind: plan-review[\s\S]*reviewer: independent · claude-bridge\/claude-opus-5-5/);   // a normal planner's plan (openness and reach low) is reviewed by the strong planner
 }));
 
 for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a plan with openness ${openness} is reviewed at the level ${open ? 'challenge' : 'review'}: the packet and the entry ${open ? 'ask about the research and a better way' : 'do not'}`, () => inRepo(repo => {
@@ -538,4 +538,52 @@ test('hand starts the next action itself though this session never started it, a
   assert.ok(existsSync(join(wt, '.govkit', 'hand', r.id)));
   assert.equal(startJson(wt).action, 'plan-review');
   assert.doesNotMatch(r.output, /^# |## /m, 'no card is printed');
+}));
+
+// ---- profiles: a hand-over lands on the picked model, and tasks that call for different profiles are not handed together
+test('profile: a tasks hand-over lands on the task\'s Profile line, else the executor; the hand record and the output say which profile and why', () => inRepo(repo => {
+  const text = HPLAN().replace('### 2. Do more', 'Profile: cheap-executor: a mechanical edit a command proves\n\n### 2. Do more');
+  const wt = planned(repo, undefined, false, text); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  const a = fake(), one = hand(ctx(wt, {launcher: a.l}), {...P, unit: 'tasks', tasks: '1'});
+  assert.match(one.output, /^model: claude-bridge\/claude-haiku-5-5 · medium \(profile cheap-executor: the plan's line on the task: a mechanical edit a command proves\)$/m);
+  assert.equal(handJson(wt, one.id).profile, 'cheap-executor');
+  assert.ok(a.calls().find(c => c[0] === 'run').includes('claude-bridge/claude-haiku-5-5'));
+  const b = fake({inspect: {out: {Status: 'idle'}}}), two = hand(ctx(wt, {launcher: b.l}), {...P, unit: 'tasks', tasks: '2'});
+  assert.match(two.output, /^model: claude-bridge\/claude-sonnet-5-5 · medium \(profile executor: /m);
+  assert.equal(handJson(wt, two.id).profile, 'executor');
+}));
+test('profile: tasks that call for different profiles are refused together, the refusal naming which go together', () => inRepo(repo => {
+  const text = HPLAN().replace('### 2. Do more', 'Profile: cheap-executor: a mechanical edit a command proves\n\n### 2. Do more');
+  const wt = planned(repo, undefined, false, text); passReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  refused('no-such-task', () => hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1,2'}), /call for different profiles.*1 \(cheap-executor\); 2 \(executor\)/);
+}));
+test('profile: a plan\'s ratings pick the reviewer\'s profile at the hand-over (a normal planner\'s plan: the strong planner; openness and reach high: the strong architect)', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ratedHplan('middle', 'low'));
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const r = hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'plan-review'});
+  assert.match(r.output, /^model: claude-bridge\/claude-opus-5-5 · medium \(profile strong-planner: /m);
+  assert.equal(handJson(wt, r.id).profile, 'strong-planner');
+}));
+
+test('profile: planning is handed on to one session on the planner\'s profile, in the change\'s workspace, titled for planning, with the brief as its first message; it is recorded and not waited for', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ratedHplan('low', 'high')), {l, calls} = fake(), brief = join(wt, '.govkit', 'brief.md');
+  writeFileSync(brief, 'BRIEF-MARK: the owner wants search; the first look is risk low, openness high, reach low.\n');
+  start(ctx(wt), {action: 'planning', ...P});
+  refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning'}), /--brief/);
+  refused('no-brief', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief: join(wt, 'nope.md')}), /cannot be read/);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
+  assert.match(r.id, /^planning-\d{14}$/);
+  const run = calls().find(c => c[0] === 'run');
+  assert.deepEqual(run.slice(run.indexOf('--title'), run.indexOf('--title') + 2), ['--title', 'planning · p1']);
+  assert.equal(run.at(-1), 'BRIEF-MARK: the owner wants search; the first look is risk low, openness high, reach low.\n', 'the brief is the first message');
+  assert.ok(run.includes('--workspace') && calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt)), 'the change\'s workspace');
+  assert.ok(run.includes('claude-bridge/claude-opus-5-5') && run[run.indexOf('--thinking') + 1] === 'medium', 'openness high, reach low: the strong planner');
+  const h = handJson(wt, r.id);
+  assert.deepEqual([h.unit, h.state, h.profile], ['planning', 'handed-on', 'strong-planner']);
+  assert.match(r.output, /^model: claude-bridge\/claude-opus-5-5 · medium \(profile strong-planner: /m);
+  assert.doesNotMatch(r.output, /^Then: govkit hand wait/m, 'not waited for');
+  refused('no-brief-here', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'research', brief}), /goes with --unit planning/);
+  assert.equal(startJson(wt).action, 'planning', 'the start record stays for the new session');
 }));

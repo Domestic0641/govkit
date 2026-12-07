@@ -13,6 +13,7 @@ import {LEVELS, RATINGS, FACTORS, parsePlan, withoutLevel, firstLookLine, resear
 import {planFile} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
+import {standingText} from './models.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart} from './target.mjs';
 
@@ -62,6 +63,8 @@ function rewriteRatings(text, form, reasonOf, words) {
   }
   return lines.join('\n');
 }
+// The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
+const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
   const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, 'intent'), 'plan.md');
@@ -100,6 +103,7 @@ function setRatings(ctx, t, stage, {words, owner, why}) {
     if (todo.some(c => c.factor === 'openness' && RATINGS.indexOf(c.rating) > Math.max(RATINGS.indexOf(k.openness.rating), 0) && c.rating !== 'low') && reviewPassed(ctx.repo, t))
       after.push('A re-check of the plan is due: review it again, answering whether the research is enough and whether a better way exists, and cite a research entry; execute is refused until it is recorded.');
   }
+  after.push(standingTextSafe(ctx, t.name, parsePlan(out).ratings));
   return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${reason}`, said: `Ratings of ${t.label}: ${moves}.`, after});
 }
 // Writes the plan text; before the change is open that is the draft (nothing is committed), after it a commit of its own with the `Govkit-Level` trailer.
@@ -108,7 +112,7 @@ const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--a
 function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
   const {repo} = ctx;
   writeFileSync(file, out);
-  if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n`};
+  if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n${after.map(l => l + '\n').join('')}`};
   const message = `level: ${head} (${t.label})\n\nGovkit-Level: ${head}${note}\nGovkit-Session: ${sessionOf(ctx.env)}\n`;
   git(repo, ['add', '--', rel]);
   git(repo, ['commit', '-q', '-F', '-', '--', rel], {input: message});
@@ -125,7 +129,7 @@ function setFirstLook(ctx, t, {words, owner, why}) {
   const reason = owner !== undefined ? `set by the owner: ${oneLine(owner, '--owner')}` : oneLine(why, '--why');
   const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
   updateStart(dir, cur => ({...(cur ?? started), firstLook: look}));
-  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n`};
+  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${standingTextSafe(ctx, t.name, look)}\n`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).

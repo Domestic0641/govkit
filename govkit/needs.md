@@ -23,7 +23,7 @@ command starts another context).
 | A7 | check | The cards parse: step types, labels, `Produces`, `Decided by`, `Options` | the schema §9 |
 | A8 | check | A ledger entry already committed is not edited, except a bracketed status or a tick | `records/README.md` |
 | A10 | input | What is next for a capability or a plan, derived from its entries; a start that is out of order is refused, with the action that is next | `records/README.md`; reuse of the old admission code |
-| A11 | check | A started session's model and reasoning level are the choice at the narrowest of the kit, host, project, change and hand-over levels (the owner's words); anything else is refused | `rules/ratings.md`, "What this does not decide"; `docs/hand-over.md`, "Models"; `audit/underway.md`, addition 11 |
+| A11 | check | A started session's model and reasoning level are the owner's choice for its role at the narrowest of the hand-over, change, project and host levels, else those of the profile the ratings pick; anything else is refused | `rules/ratings.md`, "Who runs on what"; `docs/hand-over.md`, "Models"; `audit/underway.md`, addition 11 |
 | A12 | write | The session's label (target, action), written by the action command and never by the agent | `audit/underway.md` |
 | A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
 | A13 | input | Only the steps of a card and the sections of a record whose `When:` condition holds for the plan's ratings, with a line on the card naming the steps left out and why; a plan with a `Review:` line is given all of them | the `When:` lines of the cards and of `records/plan.md` and `records/plan-ledger.md` |
@@ -70,6 +70,11 @@ command starts another context).
 | L17 | input | The testing standard when the Tests section is not "none"; the documentation standard when the Documentation section is not "none": to the planner, to the worker of each such task, and to both reviewers | `standards/` |
 | L14 | check | Every research entry number the plan cites exists | `records/plan.md`, Meaning |
 | L15 | write | A follow-up's bracket becomes `taken: <item>` when an approved item takes it up | `rules/follow-ups.md` |
+| L30 | input | The profile line: at the start of planning, the profile the project takes requests in on and where the session stands against it; after the first look and after every rating set, the profile the work calls for, where the session stands (weaker, enough, stronger, or cannot tell) and what follows | `read-context`, `first-look`, `develop-meaning`; card Notes; `rules/ratings.md`, "Who runs on what" |
+| L31 | check | Once the work has ratings, nothing is put to the owner from a session weaker than the planner's profile unless a choice of planner recorded with the owner's words covers that profile; a stronger session's ask carries the offer of the cheaper planner until such a choice is recorded | card Notes; `rules/ratings.md`, "Who runs on what" |
+| L32 | input | After a change of the session's model: the profile the session is now on, as the last line of `govkit models <plan>` | card Notes |
+| L33 | dispatch | Planning handed on: one visible session on the planner's profile, with the brief as its first message, recorded and not waited for; the first look and the drafts stay for it | card Notes; `rules/always.md` 6 |
+| L34 | check | A task's `Profile:` line names one of the six profiles and gives a reason | `records/plan.md`, Tasks |
 
 ## plan-review
 
@@ -88,10 +93,10 @@ command starts another context).
 |---|---|---|---|
 | E1 | input | The Tasks and, for each, the Meaning lines it realizes | `read-tasks` |
 | E2 | dispatch | An executor in a fresh context for the whole action, when the planner hands it over | card Notes |
-| E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else | `hand-tasks` |
+| E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else, started on the profile the tasks call for (the executor, or their `Profile:` line); tasks of different profiles are refused in one hand, naming which go together | `hand-tasks` |
 | E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger.md, evidence` |
 | E5 | check | Every task has an evidence entry with a proof observed | card Records |
-| E6 | input | The model and reasoning level for each role: the kit's, the host's, the project's, the change's and the one hand-over's choices, the narrowest winning | `config/model-roles.yaml`; `bin/lib/models.mjs` |
+| E6 | input | The model and reasoning level for each role: the owner's choice at the hand-over, the change, the project or the host, the narrowest winning; else the profile the ratings pick, with its model and effort from the project's, the host's or the kit's `profiles` | `config/model-roles.yaml`; `bin/lib/models.mjs`; `bin/lib/profiles.mjs` |
 
 ## delivery-review
 
@@ -142,7 +147,6 @@ command starts another context).
 | Need | What is open |
 |---|---|
 | every row | The folder names on each branch, and the name of the records branch. |
-| E6 | How difficulty should change the model. An open research question; the roles file is the interim answer. |
 
 Settled by `audit/recommendations.md`: the framework is read from files by
 a loader; records live on three branches; commits to the records branch

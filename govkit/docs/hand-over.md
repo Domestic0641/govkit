@@ -68,7 +68,9 @@ plan's.
 
 It is called inside a started action, and the unit must suit the action:
 research in `planning`, at either stage, tasks in `execute`, each review
-in its own action.
+in its own action. A fifth unit, `planning`, hands no work to a worker: it
+hands the planning itself on to a new session ("Handing planning on",
+below).
 
 - **The packet** is the worker card, the result skeleton (the unit's
   template, filled with its header, printed once), the rules the unit needs, and the unit's inputs: the questions as drafted; or
@@ -110,14 +112,18 @@ in its own action.
   `govkit rule research`.
 - **The worker** runs in the plan's workspace (before `open`, the
   planning session's), titled by its role (see Workspaces), on the model
-  and effort chosen for its role at the narrowest level (see "Models"
-  below). A model the host does not offer is refused.
+  and effort of the profile the ratings pick for its role, or on the model
+  the owner named for that role (see "Models" below). The output names the
+  model, the profile and what picked it. A model the host does not offer is
+  refused.
 - **Roles.** Research and tasks run on the worker role. An independent plan
   review runs on the plan-reviewer role. A fresh delivery review runs on the
-  delivery-reviewer role, which defaults to the planner's model (owner,
-  2026-12-05). No hand-over the kit starts runs on the `planner` or the
-  `live-check` role; they can be chosen like the others, and the choice is
-  shown, but it changes nothing the kit starts.
+  delivery-reviewer role. Planning handed on runs on the `planner` role. No
+  hand-over runs on the `live-check` role; it can be chosen like the
+  others, and the choice is shown, but it changes nothing the kit starts.
+- **Tasks of different profiles** are not handed in one call. The hand is
+  refused and names which task numbers go together; hand each group on its
+  own.
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
 - `govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the
@@ -143,15 +149,78 @@ in its own action.
 
 ## Models
 
-For agents handing work, and for the owner choosing models. Each role has a
-model and an effort (`thinking`), chosen at five levels. The narrowest level
-that names one wins, for the model and for the effort separately, so a choice
-that names only a model leaves the effort to the next level out.
+For agents handing work, and for the owner choosing models.
+
+### The six profiles
+
+A profile is a model and an effort (`thinking`). The kit names six, weakest
+to strongest. The names and their order are fixed; a settings file may
+change a profile's model or its effort, and may not add or remove one.
+
+| Profile | The kit's default | Used for |
+|---|---|---|
+| `cheap-executor` | Haiku 5.5, medium | a task the plan marks as small mechanical work whose proof a command runs |
+| `executor` | Sonnet 5.5, medium | tasks and research |
+| `normal-planner` | Opus 5.5, low | planning work rated low for openness and reach, or middle for one of them and low for the other; a task the plan marks as needing judgment |
+| `strong-planner` | Opus 5.5, medium | planning all other work, unless both ratings are high; reviewing a normal planner's plan; a fresh review of a delivery planned on the normal or the strong planner |
+| `normal-architect` | Fable 5.2, low | taking in requests, where a project names it for that |
+| `strong-architect` | Fable 5.2, medium | planning work rated high for openness and for reach, and a fresh review of its delivery; reviewing every plan that is not a normal planner's |
+
+The ratings pick the profile for each role. The rule is in
+`rules/ratings.md`, "Who runs on what", and its reasons are in
+`docs/ratings-policy.md`. Work with no ratings (a plan from before them,
+research before the first look) runs on the profile the kit's file names
+as the role's `default`: the strong planner for the planner and the
+delivery reviewer, the strong architect for the plan reviewer, the executor
+for the worker.
+
+The live check is a role outside the profiles. It has a model and an effort
+of its own in the kit's file, no profile is picked for it, and no hand-over
+runs on it.
+
+### Setting a profile
+
+A profile is set in the same three files as a role, in a `profiles` block,
+in block form. Name only what you change: a profile that names only
+`thinking` keeps its model from the next file out.
+
+For the host, in `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that
+variable is an absolute path, else `$HOME/.config/govkit/model-roles.yaml`:
+
+```yaml
+version: 1
+profiles:
+  strong-planner:
+    model: claude-bridge/claude-opus-5-5
+    thinking: high
+```
+
+For a project, in its `govkit.yaml`, read at the default branch. `intake`
+names the profile that takes in new requests: a planner or an architect
+profile, the strong planner when the line is absent.
+
+```yaml
+intake: normal-architect
+profiles:
+  executor:
+    thinking: high
+```
+
+The project's `profiles` win over the host's, and the host's over the
+kit's, for the model and for the effort separately. A name that is not one
+of the six, an empty profile or an executor profile for `intake` is
+refused, naming the file and the key.
+
+### Naming a model for a role
+
+The owner may also name a model, an effort or both for a role, at four
+levels. A role named at any of them wins over the profile the ratings
+pick.
 
 | Level | Where it is written | Written by |
 |---|---|---|
-| kit | `config/model-roles.yaml`: the defaults, and the only file that says which work a role covers | the kit; never edited in a project |
-| host | `$XDG_CONFIG_HOME/govkit/model-roles.yaml` when that variable is an absolute path, else `$HOME/.config/govkit/model-roles.yaml`; no variable, no host choice; no file, no choice | the owner, by hand |
+| kit | `config/model-roles.yaml`: the six profiles' defaults, each role's profile for work with no ratings, and the only list of which work a role covers | the kit; never edited in a project |
+| host | `roles` in the host's file (above); no variable, no host choice; no file, no choice | the owner, by hand |
 | project | `models` in the project's `govkit.yaml`, read at the default branch; an update leaves it alone | the owner, by hand |
 | change | `models/<plan>.yaml` on the records branch | `govkit models set` |
 | hand-over | `--model` and/or `--thinking` on one `govkit hand` | the caller; the next hand-over is back on the usual choice |
@@ -166,9 +235,9 @@ models:
     thinking: high
 ```
 
-The host file has the kit file's shape without the workflow lists, and names
-only `default` for a role, as `model` and/or `thinking`; any other tier, a
-`role:` reference or an unknown role is refused:
+In the host file a role names only `default`, as `model` and/or `thinking`;
+any other tier, a `role:` or `profile:` reference or an unknown role is
+refused:
 
 ```yaml
 version: 1
@@ -178,26 +247,102 @@ roles:
       model: claude-bridge/claude-opus-5-5
 ```
 
-- `govkit models [<plan>]` lists each role with its model, its effort, the
-  level each came from and the work it covers (with a plan, that change's
-  choices are included).
+### The order of what wins
+
+For the model and for the effort separately, the first of these that names
+one:
+
+1. one hand-over's `--model` or `--thinking`;
+2. the owner's choice for the change;
+3. the role in the project's `models`;
+4. the role in the host's `roles`;
+5. the profile the ratings pick, or the task's `Profile:` line; that
+   profile's model and effort come from the project's `profiles`, then the
+   host's, then the kit's.
+
+So a role that names only a model takes its effort from the picked profile.
+A host or a project whose file names a role gets no pick for that role
+until the line is removed. The reviews follow the profile the ratings call
+for, whatever model the owner named for the planner.
+
+### The commands
+
+- `govkit models [<plan>]` lists each role with its model and effort, the
+  level each came from, its profile and what picked it (the ratings, the
+  plan's line on a task, or the owner's choice at a named level), and the
+  work it covers. With a plan, that change's choices and ratings are used,
+  and the last line says which model and effort the session at work is on,
+  which profile that counts as, and whether it is weaker than, enough for
+  or stronger than the profile the work calls for.
 - `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner
   "<their words>"` writes the change's choice for a role in one commit on the
   records branch, with the owner's words in the commit message and beside the
-  choice in the file; the role's entry is replaced whole. It refuses, committing
+  choice in the file; the role's entry is replaced whole. It works once
+  planning has started for the plan. A choice of planner also keeps the
+  profile the work called for when it was made. It refuses, committing
   nothing, without the words, without `--model` or `--thinking`, or for a role
   the kit lacks.
 - `govkit hand <name> --unit <unit> --model <id> --thinking <effort>` (either or
   both) applies to that one hand-over, for the role of its unit. The hand
-  record keeps the level beside the model.
+  record keeps the level, the profile and what picked it beside the model.
 - **Refusals**, each before anything is written: a file or setting that cannot
   be read is refused, naming the place and the fault (`bad-model-choice`); a
-  model the host does not offer is refused with the model's name and the level
-  that chose it (`no-such-model`). Nothing else runs in place of it. On the
-  plain command line the host cannot say which models it offers, so there only
-  Paseo gives the second refusal.
+  model the host does not offer is refused with the model's name, the profile
+  that named it when one did, and the level that chose it (`no-such-model`).
+  Nothing else runs in place of it. On the plain command line the host cannot
+  say which models it offers, so there only Paseo gives the second refusal.
 
-The ratings do not yet change which model a role runs on (`rules/ratings.md`, "What this does not decide"); that is the wanted item `profiles-follow-the-ratings`.
+### The session that plans
+
+The kit reads the model and effort of the session a command runs in: from
+Paseo's record of the session, else from pi's environment (`PI_PROVIDER`,
+`PI_MODEL`, `PI_REASONING_LEVEL`). It is read on every call, so a change of
+model made inside a session shows on the next command.
+
+- A session counts as at least a profile when it runs that profile's model
+  at that profile's effort or a higher one. The efforts are ordered
+  minimal, low, medium, high, xhigh, max. No model is ranked against
+  another: only the order of the six profiles is used.
+- A session whose model no profile names counts as weaker than all of them.
+- A session whose model or effort cannot be read is told the profile called
+  for, and is not stopped.
+
+`govkit start planning` says where the session stands against the project's
+intake profile, and stops nothing. After the first look, and after every
+rating set with `govkit level`, the output names the profile the work calls
+for and where the session stands. From then on, while the session is weaker
+and no choice of planner the owner made for the change covers that profile,
+the routes that put something to the owner in planning (`intent approved`,
+`intent approved and planning`, `plan written`) are refused
+(`planner-weaker`), naming the three choices: change the session's model,
+hand the planning on, or carry on. The owner's answer is recorded with
+`govkit models set <plan> planner … --owner "<their words>"`; it covers the
+profile called for when it was given and every weaker one. While the
+session is stronger, nothing is refused: the text the check prints for the
+owner ends with a block that offers the cheaper planner, until a choice of
+planner is recorded.
+
+The kit does not change a session's model. The agent does it with the
+host's own tool where it has one (Paseo's tool for agents), or the owner
+does; `govkit models <plan>` then says which profile the session is on.
+
+### Handing planning on
+
+`govkit hand <name> --unit planning --brief <file>`, called in a started
+`planning`, starts one session on the planner's profile (or on the model
+the owner named for the planner; `--model` and `--thinking` apply to it as
+to any hand-over). The session is titled `planning · <name>`, runs in the
+plan's workspace (before `open`, the planning session's own) and gets the
+brief as its first message. The cards say what a brief holds
+(`cards/planning.md`, Notes).
+
+Nothing is waited for and nothing returns: the hand is recorded as
+`handed-on`, the new session owns the change to its end (`rules/always.md`,
+6), and the first session writes nothing more for it. The first look and
+the drafts stay where they are for the new session, which starts with
+`govkit start planning <name>`. The command refuses without a brief, or
+with one that is empty or cannot be read (`no-brief`); `--brief` with
+another unit is refused (`no-brief-here`).
 
 ## Independent review
 
@@ -258,7 +403,8 @@ its cost; each worker handed out, its unit and state.
 
 - Holding, labelling, verifying and closing sessions; packets between
   sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
-- Starting a whole action in a fresh session by command. Every action can
-  be started in any session, since its state is in git and its drafts; the
-  owner opens the session in the plan's workspace.
+- Starting a whole action in a fresh session by command, except planning
+  handed on ("Handing planning on"). Every action can be started in any
+  session, since its state is in git and its drafts; the owner opens the
+  session in the plan's workspace.
 - The check that the owner took a turn after a question.

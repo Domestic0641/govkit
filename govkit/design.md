@@ -76,6 +76,14 @@ kit.
 - **Finding:** anything a review, a worker or the owner raises against the
   work. A blocker is a finding that stops the action that raised it.
 - **Follow-up:** something noticed that belongs to other work.
+- **Profile:** a model and an effort, under one of six names the kit
+  fixes, weakest to strongest: cheap executor, executor, normal planner,
+  strong planner, normal architect, strong architect. The work's ratings
+  pick the profile each role runs on. A settings file may change a
+  profile's model or effort, and may not add or remove a profile. A
+  **role** is what a session does in a change (planner, plan reviewer,
+  delivery reviewer, worker); a card names its role, and a role runs on a
+  profile.
 - **Small, bounded, low-risk edit:** work small enough to do and check
   in one pass, confined to named lines or files, whose mistake would be
   easy to see and undo and would reach no data, money, security or

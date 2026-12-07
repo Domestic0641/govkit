@@ -29,7 +29,7 @@ for (let n = argv.length; n > 0; n--) {
 }
 process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); process.exit(2);
 `;
-export const MODELS = ['claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
+export const MODELS = ['claude-bridge/claude-haiku-5-5', 'claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
 export const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
   'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
 export function fake(over = {}) {

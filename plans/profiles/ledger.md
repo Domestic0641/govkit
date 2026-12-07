@@ -582,3 +582,385 @@ The plan at 19364fa19 read against each finding line of entry 4 and against the 
 
 ## Findings
 - [note] Step 9.1 is one long sentence with two "so that" clauses; its meaning is clear · evidence: plans/profiles/plan.md, task 9.1
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: The effort sign is absent for low against medium (the owner: build, record the doubt); Haiku passed all four proofs at a tenth of the cost
+task: 1
+outcome: done
+worker: this session
+
+## Done
+No file changed. Step 1.1: thirty short sessions on one model at three efforts (two rounds); all archived. Steps 1.2 to 1.4: four small follow-ups carried out once on Haiku 5.5 medium and once on Sonnet 5.5 medium, in eight throwaway clones at ee6aa1001, the same task text for both; the clones are removed and nothing is merged.
+
+The table for tasks 3 and 8 (proof run by a command afterwards; cost at the kit's list prices from each session log; time from the log):
+
+| Task | Model | Proof exit | Reading | Turns | Time | Cost |
+|---|---|---|---|---|---|---|
+| a test file for the settings reader | Haiku | 0 (8 tests) | sound; reported a misleading comment, changed no code | 4 | 17 s | $0.004 |
+| same | Sonnet | 0 (10 tests) | sound; reported an unreachable refusal, changed no code | 3 | 17 s | $0.058 |
+| `govkit models` names the host file | Haiku | 0 | correct; one helper exported for its test | 4 | 24 s | $0.006 |
+| same | Sonnet | 0 | correct; helper kept private | 4 | 19 s | $0.068 |
+| card line names the first look | Haiku | 0 | correct; a new option threaded through, 20 lines | 10 | 36 s | $0.012 |
+| same | Sonnet | 0 | correct; a flag on the existing value, 10 lines | 5 | 17 s | $0.084 |
+| refusal says how an item is drafted | Haiku | 0 | correct, and adds a true-looking caveat it found in the code (not verified here) | 11 | 42 s | $0.011 |
+| same | Sonnet | 0 | correct | 7 | 30 s | $0.098 |
+
+By the rule written before the runs, the line on mechanical work stays as planned: Haiku's proof passed on all four and the reading found no fault that Sonnet's run does not have. Haiku took about twice the turns on the two tasks that needed a search of the code, wrote a little more code, and cost about a tenth ($0.03 against $0.31 in all). These were four well-specified tasks with a named proof; the table says nothing about tasks that are not.
+
+The effort numbers for task 8.2 are under Proof observed.
+
+## Proof observed
+Step 1.1, run 2026-12-07 through `paseo run` (pi, claude-bridge), one logic puzzle with no tools, three runs each. Reasoning tokens (`usage.reasoning`, summed per session log):
+- Opus 5.5 low: 717, 766, 777 · medium: 757, 874, 882 (mean 753 against 838, +11%)
+- Fable 5.2 low: 665, 696, 736 · medium: 679, 681, 682 (no difference)
+By the rule written before the runs the sign is absent for both models: not every medium run is above every low run, and medium is not half as much again. Read beside it: `pi-claude-bridge` 0.12.0 (`src/index.ts`, `effortForReasoning`; `src/cc-child.ts`, `REASONING_TO_EFFORT`) passes pi's level to the Claude agent SDK as `effort`, so the setting is sent; the puzzle may be too easy to separate the two efforts. The twelve sessions are archived. Second round, on the owner's answer "a" (a harder problem, the same rule, high effort added): count the permutations of 1 to 7 with two forbidden places each (579), three runs each; all eighteen answers were right.
+- Opus 5.5 low: 1400, 1409, 2525 · medium: 1361, 1539, 1627 · high: 1523, 1778, 1903
+- Fable 5.2 low: 1252, 1270, 1278 · medium: 1278, 1282, 1312 (+2%) · high: 1400, 1547, 1674 (+22%)
+By the rule the sign is absent again for low against medium on both models. High does differ on Fable 5.2 (every high run above every low and medium run), so the setting has some effect. The thirty sessions are archived.
+Steps 1.2 to 1.4: each of the eight proofs was run by a command in its clone after the session ended, exit codes in the table above; beside them `tests/govkit/open.test.mjs` (24 pass) in both clones of the fourth task and four first-look cases of `tests/govkit/action-intent.test.mjs` in both clones of the third.
+The task's proof asks that the counts be listed with the verdict for each model and called a sign: they are; the verdict is "absent" for low against medium on both models, and the owner decided to build with it recorded as an open doubt. passed
+
+## Differs from the task
+- Step 1.1's rule says no further task starts when the sign is absent and the owner is asked. Asked twice; the owner answered "a" (one more round with a harder problem) and then "A" [to: build as planned, and record this as an open doubt; the policy guide gets these numbers and says low and medium were not told apart on this host].
+- The comparison's sessions were started with the launcher's command-line form (`pi -p --model <model>:medium` in each clone), not `paseo run`: started from inside a session, Paseo ran the first one in this repository's folder and ignored the clone's folder; that session was archived before it wrote anything (`git status` clean). Thirty-eight sessions in all, not twenty.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: Six profiles in model-roles.yaml, intake and profiles in govkit.yaml, profiles in the host file, one pick rule (profiles.mjs), resolveModels and the models list carry the profile.
+task: 2
+outcome: done
+worker: tasks-20261207203221 · claude-bridge/claude-sonnet-5-5
+
+## Done
+
+- `govkit/config/model-roles.yaml`: a `profiles` block before `roles` with the six profiles and the kit's defaults; each working role's default names a profile (planner and delivery reviewer strong-planner, plan reviewer strong-architect, worker executor); the live check keeps its own model.
+- `govkit/bin/lib/profiles.mjs` (new): the six names, the efforts list (minimal to max), and `pickProfile` / `plannerProfile` / `ratingWords`: the one rule from the ratings and a task's profile line; it reads no file.
+- `govkit/bin/lib/config.mjs`: `govkit.yaml` takes `intake: <profile>` and a block-form `profiles` block; an unknown profile, an empty profile, an inline value or an executor profile for intake is refused, naming the line or key.
+- `govkit/bin/lib/models.mjs`: `kitProfiles`, `resolveProfiles` (kit, host file with a `profiles` block, project; the narrowest wins for model and effort separately; no file adds or removes a profile), `intakeProfile`; `kitRoles` reads a role's profile; `resolveModels` takes `ratings` and `taskProfile`, a role named at the hand-over, change, project or host still wins, otherwise it carries the picked profile's model and effort and `profile`/`profileWhy`; `modelsList` shows each role's profile and the reason.
+- `tests/govkit/models.test.mjs`: new cases (nine combinations of openness and reach in one case; profile layers; config refusals; intake).
+
+## Proof observed
+
+`node --test tests/govkit/models.test.mjs`: 11 pass, 0 fail, the new `profile:` cases included. `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` and `node govkit/bin/check-cards.mjs` also pass. passed
+
+## Differs from the task
+
+Small additions beyond the steps: a change's `models/<plan>.yaml` entry may carry `profile` (task 6's recorded choice needs it). The listing line keeps its old order (model, effort, then the profile and its reason), so the old listing test changed only in its pattern.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: A task block may hold a Profile line with a name and a reason; the plan check names an unknown profile or a missing reason; the plan template says when to add it.
+task: 3
+outcome: done
+worker: tasks-20261207203221 · claude-bridge/claude-sonnet-5-5
+
+## Done
+
+- `govkit/bin/lib/plan.mjs`: `Profile` is a task label; `parseTask` gives `profile: {name, reason}` or null; `checkPlan` names a task whose Profile line names no known profile (names come from `profiles.mjs`, no model setting read) or gives no reason.
+- `govkit/records/plan.md`: the task block's instruction says when to add the line (cheap executor for small mechanical work whose proof a command runs, normal planner for judgment, any other profile with its reason), and the template shows an optional `Profile:` line.
+- `tests/govkit/plan.test.mjs`: one case for the line.
+
+## Proof observed
+
+`node --test tests/govkit/plan.test.mjs`: 159 pass, 0 fail, the new case included. passed
+
+## Differs from the task
+
+The wording of the template instruction is mine. The packet says it is settled after the comparison (task 1), which I did not see, so the delivery review or task 8 may reword it.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: resolveRole takes ratings and a task's profile; a hand-over records the profile and why; tasks calling for different profiles are refused together.
+task: 4
+outcome: done
+worker: tasks-20261207203221 · claude-bridge/claude-sonnet-5-5
+
+## Done
+
+- `govkit/bin/lib/launch.mjs`: `resolveRole` passes `ratings` and `taskProfile` to `resolveModels` and returns `profile` and `profileWhy`.
+- `govkit/bin/lib/hand.mjs`: a hand-over reads the ratings from the plan at the commit handed (HEAD; before a plan is committed, the draft's or the first look's) and, for tasks, the task's Profile line; `hand.json` and the output keep the profile and what picked it beside the model; tasks that call for different profiles are refused (`no-such-task`), naming which go together.
+- `tests/govkit/hand-packets.test.mjs`, `launch.test.mjs`, `hand-shared.mjs`: three new hand cases and a resolveRole case; the fake host now offers the Haiku model.
+
+## Proof observed
+
+`node --test --test-name-pattern profile tests/govkit/hand-packets.test.mjs`: the new `profile:` cases pass; the whole file passes (39), `launch.test.mjs` passes (19). passed
+
+## Differs from the task
+
+Two existing plan-review tests that expected the plan reviewer on Fable for a plan rated middle/low/low now expect Opus: by the rule that plan is a normal planner's and its reviewer is the strong planner. Not a change of meaning; the tests followed the rule.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: The session's model and effort are read (Paseo, else pi's environment), placed on a profile, and said at planning's start, after the first look and a rating, and at the end of govkit models.
+task: 5
+outcome: done
+worker: tasks-20261207203221 · claude-bridge/claude-sonnet-5-5
+
+## Done
+
+- `govkit/bin/lib/launch.mjs`: `sessionNow` reads the session's model and effort fresh on each call: Paseo's Model and Thinking, else PI_PROVIDER + PI_MODEL + PI_REASONING_LEVEL, else null.
+- `govkit/bin/lib/models.mjs`: `placeSession` (at least a profile when it runs that profile's model or a stronger one's at that effort or higher; an unnamed model counts as weaker; nothing read, or an unreadable effort, is "cannot tell"), `standing`, `standingAt`, `standingLine`, `standingText`, `intakeText`; `govkit models <plan>` ends with one session line.
+- `govkit/bin/lib/action.mjs`: planning's start has a `## Profile` section naming the intake profile and where the session stands; it stops nothing.
+- `govkit/bin/lib/level.mjs`: after the first look and after a rating is set, the output names the profile the work calls for, the session's and what follows.
+- Tests in `launch`, `models`, `action-intent` (named `profile:`); `tests/govkit/fixtures.mjs` no longer passes the test runner's own PI_PROVIDER/PI_MODEL/PI_REASONING_LEVEL on, so a test never reads the running session's model.
+
+## Proof observed
+
+`node --test --test-name-pattern profile` over launch, models and action-intent: the new profile cases pass (17 profile cases pass across all test files in one run); the three whole files pass (19, 11, 44). passed
+
+## Differs from the task
+
+`fixtures.mjs` was changed (not named in the task) to keep tests independent of the session's own PI_* variables. The efforts list lives in `profiles.mjs`, the kit's one list.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+
+- `govkit models` and the session reading depend on the real `paseo inspect` JSON keys (`Model`, `Thinking`); a contract test against Paseo's output would catch a rename · why: the kit silently reads "cannot tell" if they change · seen: launch.mjs `sessionNow` · for: model-selection
+
+## Findings
+
+none
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: The check before any ask in planning refuses while the session is weaker than the planner's profile and no recorded choice covers it; a stronger session gets one offer block; planning can be handed on with --brief.
+task: 6
+outcome: done
+worker: tasks-20261207203221 · claude-bridge/claude-sonnet-5-5
+
+## Done
+
+- `govkit/bin/lib/action.mjs`: on the routes that put something to the owner in planning (intent approved, intent approved and planning, plan written), once the work has ratings the route refuses with `planner-weaker` while the session is weaker than the planner's profile and no recorded choice covers it, naming the three choices (changing the session's model first) and the `govkit models set` command; while stronger, the owner text ends with one "Cheaper planner" block with the two ways to it; nothing is refused for it; a recorded choice drops the block.
+- `govkit/bin/lib/models.mjs`: `modelsSet` works once planning has started (before a plan is drafted) and keeps the profile called for when the choice was made; `choiceCovers` covers that profile and every weaker one, never a stronger.
+- `govkit/bin/lib/hand.mjs`: `govkit hand <name> --unit planning --brief <file>` starts one session (detached when called from a session) on the planner's profile in the change's workspace, titled `planning · <name>`, with the brief as its first message; recorded as state `handed-on`, not waited for; the start record is left as it is.
+- `govkit/bin/govkit.mjs`: usage and the `--brief` option for the unit planning.
+- Tests in `check-route.test.mjs` (the stop, a recorded choice, no stronger cover, the offer) and `hand-packets.test.mjs` (handing planning on).
+
+## Proof observed
+
+`node --test --test-name-pattern profile tests/govkit/check-route.test.mjs tests/govkit/hand-packets.test.mjs`: the new profile cases pass. Whole files: check-route 21 pass, hand-packets 39 pass (about 60 s). Also 0 failures: plan, models, launch, action-intent, framework, render, usage, deliver, open, record, records, hand-rereview, install, convenience, batch3b, action-corrections, foot, sweep; `node govkit/bin/check-cards.mjs`: no problems. passed
+
+## Differs from the task
+
+The stop applies only on the routes that ask the owner in planning, and only once ratings exist. `UNIT_WORKFLOW` gained `planning: planner`, so the models list says the planner role covers planning. A hand of planning has state `handed-on`, so it does not block later hands as a running worker would. The wrong-unit refusal text now lists planning. Not run: the live trial (task 9) and any real Paseo start; the `paseo inspect` keys (Model, Thinking) were checked only against this session's own record.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+
+none
+
+## Findings
+
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: A card's line says "role: planner"; the planning and execute cards, the rule on rating work (new section "Who runs on what") and always-on rule 6 say who runs on what and what a session does with its profile line; AGENTS.md is rendered again and its delegating rule names profiles.
+task: 7
+outcome: done
+worker: tasks-20261207211442 · claude-bridge/claude-fable-5-2
+
+## Done
+
+- `govkit/bin/lib/render.mjs`: the line under a card's Purpose reads `Runs in: <context> · role: <role>` in both forms of the card; the card field and the schema keep their name, as the plan decided.
+- `tests/govkit/render.test.mjs`: one new case, for the planning and the worker card in both forms, and that no card's line says "profile:".
+- `govkit/cards/planning.md` (reader: the planning session). `first-look` ends with what to do with the profile line (stop and ask when weaker, carry on and offer at the next ask when stronger); `read-context` names the "Profile" section of the start, which stops nothing; `develop-meaning` says each rating set names the profile again. The Notes gain "The session's profile": the three choices with the change of the session's own model first and recommended; that the agent makes the change itself with its host's tool (Paseo's tool for agents) and then runs `govkit models <name>`, whose last line names the profile it is on; that every answer is recorded with `govkit models set … planner … --owner` and holds for the profile called for when given; that during the build no ask comes before acceptance, so the agent stops on what `govkit level` prints; how to hand planning on and what the brief holds (the request in the owner's words, what they decided and approved, the ratings with reasons, what was read and found, where the drafts and records are, what is left). No step, stop or route was added.
+- `govkit/cards/execute.md`, `hand-tasks` (reader: the planning session): tasks are handed by the profile each calls for, all tasks of one profile in one hand; the command starts the worker on that profile's model and refuses tasks of different profiles together.
+- `govkit/rules/ratings.md` (reader: every planning, review and execute session): the section "Who runs on what" replaces "What this does not decide": the six profiles, the pick for the planner, the plan's reviewer, a fresh delivery reviewer, a task, research and work with no ratings, how the session that plans is placed and what a weaker and a stronger session do, with pointers to the guide for the settings and to the policy guide for the reasons. Under the delivery review: "A fresh reviewer runs on the planner's profile, and never under the strong planner". Under a raised rating: a raise that calls for a stronger planner has the session stop and ask. The Summary gains one sentence.
+- `govkit/rules/always.md`, rule 6 (reader: every session): the session that starts planning owns the change to the end, with one exception, planning handed on with `govkit hand <name> --unit planning`, after which the new session owns it.
+- `AGENTS.md`: the kit's block rendered again from the changed rule (`node govkit/bin/render.mjs --static`; the only difference from the old block is rule 6's first bullet); "Delegate cheaply" names the cheap executor and the executor for mechanical work and the strong architect for judgment, recommendations and final wording, to be named on a task's `Profile:` line.
+
+## Proof observed
+
+`node govkit/bin/check-cards.mjs && node --test tests/govkit/render.test.mjs`, run after the last edit of a card or rule: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems"; render tests 14 pass, 0 fail, the new case included. An earlier run failed two existing render cases, because bold bullets in the planning card's Notes were read as routes by those tests; the cause was the Notes' form, which I changed to plain bullets, and the run after that passed. Also run once, because the edits changed rules and cards that those files load: `node --test tests/govkit/framework.test.mjs tests/govkit/usage.test.mjs`, 0 fail. passed
+
+## Differs from the task
+
+- 7.2: the stop for a weaker session has no `Stop:` line and no step of its own; it is prose in `first-look` and the Notes. The render tests fix the planning card at 17 steps and count its stops, and the refusal that holds the stop is in the command.
+- 7.6: "Delegate cheaply" also says where mechanical work goes (cheap executor, else executor), so the rule names profiles throughout. One sentence under "Project settings" in `AGENTS.md` names the intake profile; it belongs to task 8's step 8.7 and is reported there too.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- `govkit/docs/example-agent-run.md` still shows card lines reading "profile: planner" (lines 1383 and 1533); it is a captured run, so I left it · why: a reader of the example sees the old word for a role · seen: grep for "· profile:" after step 7.1 · for: records
+
+## Findings
+
+- [note] The card schema and `check-cards` still use "profile" for a card's role (the `**Profile:**` field of each card; the check prints "9 profiles"). The plan decided not to rename the field, so the word keeps its second meaning inside the kit's own files, not in what an agent is shown · evidence: `govkit/bin/check-cards.mjs` line 27; `govkit/bin/lib/framework.mjs` lines 96 and 392; the plan's decision "The words on a card"
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 5a83fc8fc
+summary: The guides say what the six profiles are, how to set them, what wins and how planning is handed on; the policy guide holds the decisions with their evidence, the comparison's table and, plainly, that low and medium effort were not told apart on this host; govkit.yaml names the intake profile, which the kit on main cannot read (open finding).
+task: 8
+outcome: done
+worker: tasks-20261207211442 · claude-bridge/claude-fable-5-2
+
+## Done
+
+- `govkit/docs/hand-over.md` (readers: the owner and agents choosing models; users). "Models" is rewritten in seven parts: the six profiles with the kit's defaults and what each is used for, and the live check as a role outside the profiles; setting a profile for the host or a project, with `intake`; naming a model for a role (the old table and examples, kept); the order of what wins, as a numbered list; the commands (`govkit models` with the profile, what picked it and the session line; `govkit models set`; the refusals); how the session that plans is placed and what is refused or offered; handing planning on. Under "`govkit hand`": the fifth unit, the worker's profile, that planning handed on runs on the planner role, and tasks of different profiles. The sentence that the ratings do not yet change a model is gone; "Not carried" names the hand of planning as the exception.
+- `govkit/docs/ratings-policy.md` (readers: the owner and whoever revisits the pick; policy). Under "What the ratings decide": "Who runs on what", with the planner's nine cells and a table of the other roles. A new section "Who runs on what: the decisions, with their evidence": first, that low and medium effort were not told apart on this host, with the rule, all thirty counts in a table, what does show (high on Fable 5.2), what it may mean, the owner's decision to build with it as an open doubt, and how to settle it; then each decision of the plan with its reason, its evidence and how strong that is, and what was rejected; the comparison's table (task 1) with what it decided and its strength; the weakest place (simple work planned and checked at low effort) with what stands against it; and how the rules can be checked later. "Not decided here" loses the line on models and names what is left.
+- `govkit/docs/action-command.md` (reader: agents using the commands; users): the `hand` row (`--brief`, the picked profile, tasks of different profiles, the unit planning and its refusals), the `models` row (profile, what picked it, the session line, a choice of planner), a bullet "The profile" under the ratings (the start's section, the output of `govkit level`, the refusal `planner-weaker`, the offer block), and the `Profile:` line among the plan checks.
+- `govkit/design.md`: the definition of Profile, and of role beside it.
+- `govkit/trace.md`: a row for "The ratings pick each role's profile", grouped by its scenarios; the row for "The owner chooses which model each role uses" says how the scenario "Nothing chosen" is served; the worker row notes that planning handed on is no worker.
+- `govkit/needs.md`: rows L30 to L34 (the profile line, the check before an ask and the offer, the profile after a change of model, the hand of planning, the check of a task's Profile line); A11, E3 and E6 changed to the pick; the open question on E6 under "Not yet settled" removed, since this change answers it.
+- `govkit.yaml`: `intake: normal-architect`. `AGENTS.md`, "Project settings": one sentence names it.
+- `govkit/docs/install-and-update.md`, "Choosing models" (reader: whoever installs the kit or sets a host; users): `profiles`, `intake` and `models`/`roles`, what each is for, and that a named role is no longer picked by the ratings.
+
+Each claim about a command was checked against the code tasks 2 to 6 built (`profiles.mjs`, `models.mjs`, `config.mjs`, `hand.mjs`, `action.mjs`, `level.mjs`, `launch.mjs`) and the listing against a run of `node govkit/bin/govkit.mjs models profiles`; each figure in the policy guide against the task 1 evidence entry and research entries 18 and 23.
+
+## Proof observed
+
+`node govkit/bin/check-cards.mjs && grep -c '^intake: normal-architect$' govkit.yaml`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", then `1`. Beside it: the changed kit's settings reader takes the file (`intake = normal-architect`), and the reader of the kit as committed on `main` refuses it (see Findings). passed
+
+## Differs from the task
+
+- 8.2: the comparison supports the line on mechanical work as planned, so the Profile instruction in `govkit/records/plan.md` is left as task 3 wrote it; I found it clear.
+- 8.2: the guide points to `govkit/audit/profiles-live-trial.md` for what the live trial showed; task 9 writes that file, so the path does not exist yet. The guide claims no result of the trial.
+- 8.5: besides the two rows the step names, the worker row of `trace.md` has one clause added.
+- 8.6: the "Not yet settled" row on E6 is removed.
+- 8.7: one sentence in `AGENTS.md` ("Project settings"), a file the step does not name; the plan's Documentation section names it for this.
+- The requirement text in `capabilities/model-selection.md` still says "the kit's default model" under "Nothing chosen"; it is changed at acceptance by the item, not by this task, so the trace row describes the scenario as changed.
+
+## Actions that needed a yes
+
+none
+
+## What could be improved
+
+- The capability table in `govkit/design.md` has no row for `model-selection` (it has `project-processes`, which has no file in `capabilities/`), and `AGENTS.md` says there are ten capabilities where the folder holds eleven · why: the table is how a reader finds which capability a requirement belongs to · seen: `govkit/design.md`, "Capabilities"; `ls capabilities/` · for: model-selection
+- A project updated to a release that knows `intake` and `profiles` cannot be read by an older kit; the same holds for any new key in `govkit.yaml`, because the reader refuses unknown keys · why: the change that adds a setting to the kit's own repository cannot also use it (this change met it) · seen: `parseConfig` in `govkit/bin/lib/config.mjs`; the open finding of this entry · for: distribution
+
+## Findings
+
+- [open] Step 8.7 cannot be delivered in this change as it stands: `bin/govkit` runs the kit as committed on `main`, whose settings reader refuses the new line (`govkit.yaml is malformed: "intake" is not a setting; the settings are publication, check, review, actions, models`). Once the line is committed on the change's branch, `govkit deliver-check` reads `govkit.yaml` at HEAD and cannot read the project's check, and completion reads it in the tree the merge would produce and fails with `check-failed`, so the change could not be merged by the kit that governs it. The line is in the worktree, as the task's proof asks, and nothing is committed. Ways out for the planner to choose: take the line (and the sentence in `AGENTS.md`) out of this change and add it by a small change after the merge, when `main` knows the key; or have the owner decide another order. Who can supply it: the planning session, and the owner if the plan's proof for task 8 changes · evidence: `git show main:govkit/bin/lib/config.mjs` line 13 and 31; `readConfig(repo, 'HEAD')` in `govkit/bin/lib/deliver.mjs`; `readConfig(repo, tree)` in `govkit/bin/lib/integrate.mjs`; observed by loading the reader from `git archive main govkit` on this worktree's `govkit.yaml` · touches: tasks
+- [note] The effort check's doubt bears most on two rules written into `rules/ratings.md` in task 7 ("No plan is reviewed at low effort"; a fresh delivery reviewer never under the strong planner). The rule states them as policy; the policy guide says, first in its new section, that the difference between low and medium has not been seen to arrive on this host · evidence: the task 1 evidence entry, "Proof observed"; `govkit/docs/ratings-policy.md`, "Read this first"

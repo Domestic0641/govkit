@@ -5,12 +5,15 @@
 //   review: {fresh_delivery_over_lines: <changed lines over which a fresh session reviews the delivery, default 400>}
 //   actions: {<action>: {rules: [<one line>], read: [<a path in the repository>]}}
 //   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
+//   profiles: {<profile>: {model: <id>, thinking: <effort>}}      (block form; changes a kit profile's model and/or effort; names only the six profiles)
+//   intake: <profile>      (the profile that takes in new requests; a planner or architect profile; default strong-planner)
 import {readAt} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
+import {PROFILES, canTakeIn} from './profiles.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
-const TOP = ['publication', 'check', 'review', 'actions', 'models'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -20,7 +23,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}};
+  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -40,6 +43,24 @@ export function parseConfig(text, where = CONFIG_FILE) {
       if (!MODEL_KEYS.some(k => k in m)) throw bad(`models.${role} names neither model nor thinking`);
       out.models[role] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
     }
+  }
+  if ('profiles' in doc) {
+    const at = inlineMapAt(text);
+    if (at !== null) throw bad(`line ${at} has an inline {…} value; write profiles in block form, one key to a line`);
+    if (!isMap(doc.profiles)) throw bad('profiles is not a mapping');
+    for (const [name, m] of Object.entries(doc.profiles)) {
+      if (!PROFILES.includes(name)) throw bad(`profiles.${name} is not a profile; the profiles are ${PROFILES.join(', ')} (a project changes a profile, it does not add one)`);
+      if (!isMap(m)) throw bad(`profiles.${name} is not a mapping`);
+      for (const k of Object.keys(m)) if (!MODEL_KEYS.includes(k)) throw bad(`profiles.${name}.${k} is not a setting; a profile has ${MODEL_KEYS.join(' and ')}`);
+      for (const k of MODEL_KEYS) if (k in m && !(typeof m[k] === 'string' && m[k].trim() !== '')) throw bad(`profiles.${name}.${k} is not a non-empty string`);
+      if (!MODEL_KEYS.some(k => k in m)) throw bad(`profiles.${name} names neither model nor thinking`);
+      out.profiles[name] = Object.fromEntries(MODEL_KEYS.filter(k => k in m).map(k => [k, m[k]]));
+    }
+  }
+  if ('intake' in doc) {
+    if (typeof doc.intake !== 'string' || !PROFILES.includes(doc.intake)) throw bad(`intake is "${doc.intake}"; it is one of ${PROFILES.filter(canTakeIn).join(', ')}`);
+    if (!canTakeIn(doc.intake)) throw bad(`intake is "${doc.intake}", an executor profile; a request is taken in on ${PROFILES.filter(canTakeIn).join(', ')}`);
+    out.intake = doc.intake;
   }
   if ('publication' in doc) {
     if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);

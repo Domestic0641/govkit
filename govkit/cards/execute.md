@@ -14,11 +14,15 @@ executor
    lines of the Meaning it realizes. On re-entry by `delivery corrected`,
    correct only what the settled delivery findings name.
    - Blocked if: a task cannot be done as written
-2. delegate `hand-tasks` · Use the fewest workers. By default hand all of
-   the change's tasks to one worker in one hand (`govkit hand <name> --unit
-   tasks --tasks 1,2,3`, listing every task number, then `govkit hand
-   wait`). Split them only for a different model, for tasks that can run at
-   the same time, or for a gain in time, cost or quality; the evidence states it. A task whose Where line says why it is small enough to do
+2. delegate `hand-tasks` · Use the fewest workers. Hand the tasks by the
+   profile each calls for: the executor, or the profile its `Profile:` line
+   names. By default hand all the tasks of one profile to one worker in one
+   hand (`govkit hand <name> --unit tasks --tasks 1,2,3`, listing every
+   task number, then `govkit hand wait`); the command starts the worker on
+   that profile's model, and refuses tasks of different profiles in one
+   hand, naming which go together. Split them further only for tasks that
+   can run at the same time, or for a gain in time, cost or quality; the
+   evidence states it. A task whose Where line says why it is small enough to do
    here is done here. A worker never changes a planned test or proof itself: it returns it.
    The planning session decides the correction. On re-entry by
    `delivery corrected`, the planner makes a fix itself when it is a small,
