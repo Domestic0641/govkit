@@ -120,3 +120,54 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: intake-setting
+action: delivery-review
+route: passed
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 3c66ee32d
+summary: Delivered as planned: the settings name the normal architect for intake; proof and project check passed
+reviewer: same context · claude-fable-5-2
+
+## Proofs run
+- task 1 · `node -e "import('./govkit/bin/lib/config.mjs').then(m=>console.log(m.parseConfig(require('fs').readFileSync('govkit.yaml','utf8')).intake))"` · exit 0 · 0.1 s
+    normal-architect
+
+## Mechanical check
+- Size: 2 files changed, +4 -2 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 231.3 s
+- Proof lines: task 1 f628f225acff
+- Checked on: code 3d2a6ce5d0633e495acb63f792573b9f2b476c40 · default branch 9a836be8746ecda0cd35986c7a99d4d32c59df03 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+The mechanical check, the plan, evidence entry for task 1, and the two changed files (`govkit.yaml`, `AGENTS.md`), both named by task 1. The check flagged nothing.
+
+## Is each task delivered as planned?
+Yes. Read the diff (two files, four lines): `govkit.yaml` holds the comment and `intake: normal-architect`; `AGENTS.md`, Project settings, names the intake profile and nothing inside the kit's block changed. The command ran task 1's proof: exit 0, printing normal-architect.
+
+## Did anything unplanned change?
+No: the diff holds only the two planned files.
+
+## Was every action taken covered by an approval?
+Yes: the task names none and took none; the worker committed nothing.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. Both files are listed parts; the ratings stand at low; no requirement is touched (R1 and R2 of model-selection describe the setting this uses). The project's check passed on the change.
+
+## What could be improved
+The project's check took 231 s, the second run in a row over its 180 s target (193 s before): offered as a follow-up, as the testing guide says.
+
+## Findings
+none
