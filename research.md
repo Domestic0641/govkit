@@ -944,3 +944,32 @@ How the update can find Paseo's projects and tell that an agent is working in a 
 
 ## Answer
 `paseo project ls --json` gives each project's folder (10 today, one at `/`); `paseo ls --global --json` gives each agent's folder (written with `~`) and status, running only while it works (5 running, 34 idle, 3 closed when read). Completion pushes the default and records branches under balanced or always, and change branches only under always; manual pushes nothing. Sure: observed and read directly.
+
+---
+
+entry: 18
+kind: note
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fd81684ec
+summary: Outside practice keys the handling of a change on how permanent and how far-reaching a mistake is, on how uncertain the work is, and on how many dependent parts it touches, in two or three tiers; on our own thirteen pieces of work, seams between parts predicted the mistakes and line counts did not; a stronger model at low effort reviewed a plan better than a mid model at medium effort but did not plan better.
+concerns: The two model comparisons are one plan each. The research report and the four replays were written outside the kit, by visible workers, on 2026-12-06; this note is their record.
+
+## Question
+Which factors should decide how much process a piece of work gets, what should each decide, and which model strength does each role need? It serves the capability `proportion` and its two items.
+
+## What was read
+Outside sources (the 2015 Amazon shareholder letter on one-way and two-way doors; ITIL 4 change enablement; Ship / Show / Ask; DORA on change approval; Anthropic on measuring agent autonomy and on building effective agents; the Knight Institute's levels of autonomy; the Google SRE workbook on canarying). Our own record: `plans/*/plan.md` and `plans/*/ledger.md` of the nine changes, the direct batches in the history of `main`, and the session logs of the three changes merged on 2026-12-06. Two replays of the plan review of `plans/move-from-old-kit/plan.md` and two replays of the planning of `plans/projects-stay-current/plan.md`, each on two models.
+
+## Answer
+- Every source keys on how permanent a mistake is and on what it affects beyond the work itself; several also on how quickly a mistake shows, on how uncertain or new the work is, and on dependencies. None uses more than three working tiers. DORA found that more outside approval did not lower failure rates.
+- Rated on three factors, ten of our thirteen pieces of work would have been handled as they needed. The misses: changes that fail silently were rated low because a revert fixes them; a second fresh delivery review after a small correction found nothing; size in lines misled both ways.
+- Nearly every finding that mattered sat where two parts meet, or outside the project: a document or a test in a part the plan did not name. The largest batch by lines (unused code removed) had no mistake. A fresh plan review earned its cost wherever six or more parts were touched or anything outside the project was affected; a fresh delivery review only where the delivered parts depended on each other, or the harm could not be undone.
+- Plan review replay (eight findings of the original review, all later corrected): the strongest model at low effort raised five as must-fix for $1.72; a mid model at medium effort three for $1.41; the original, strongest at medium, eight for $2.08.
+- Planning replay (six of the original review's findings applied): both models avoided five; both missed the most serious; the strongest at low effort cost $3.40, the mid model at medium $2.27, and asked the owner twelve questions against five.
+- The direct batches of 2026-12-04 to 12-06 had no review of their briefs and one check of each result by the planner; their mistakes came from the briefs (too few tests named, badly worded proofs) and were cheap to correct. Eight of twelve rated pieces were planned on the strongest model; by the ratings three needed it.
+

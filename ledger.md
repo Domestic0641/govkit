@@ -882,3 +882,149 @@ Plan both items now, in this one plan (the owner chose one plan): neither depend
 - a-hosted-project-can-file-a-follow-up-fo-20261206: taken up by kit-follow-ups-from-projects.
 - a-project-cannot-choose-its-own-models-w-20261206: left; it is about model settings, not keeping a project current.
 - Open follow-ups for planning: left; none is about follow-ups filed from a project.
+
+---
+
+entry: 10
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: Ok yes
+base: fd81684ec
+summary: A new capability, proportion, and two items: work is rated for risk, uncertainty and reach and the ratings decide its steps; each role runs on a profile the ratings pick.
+concerns: work-is-rated (proportion, authority, review, research, owner-approvals, completion); profiles-follow-the-ratings (model-selection); purpose proportion
+checked: 2026-12-07T01:35:05.489Z
+recorded: 2026-12-07T01:35:09.212Z
+
+## Approved
+- purpose proportion
+- item work-is-rated
+- item profiles-follow-the-ratings
+
+## Shown to the owner
+### New capability: proportion
+
+How much process a piece of work gets. Each piece of work is rated for risk, uncertainty and reach, and the ratings decide which steps are done, where the owner is asked, what is researched, who reviews, and what the records hold.
+
+### Item 1 of 2: The process a piece of work gets follows three ratings
+
+- Capability: proportion (new), authority (existing), review (existing), research (existing), owner-approvals (existing), completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- proportion: gives the kit its one way of rating work and says what the ratings decide.
+- authority: direct work becomes the simple path inside the kit, so all directed work is rated and recorded.
+- review: a plan is reviewed because of its ratings, not at a level chosen apart; simple work has no plan review.
+- research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
+- owner-approvals: the owner is asked once before anything is built, after the plan's review, and earlier only when what is wanted is not settled.
+- completion: simple work is merged on the yes to its one ask and ends with a report.
+- Objective: Cost and the owner's time: simple work carries no step that finds nothing, and the owner approves a plan once, after its review. Outcome: care goes where a mistake would cost most.
+
+**Why**
+
+Work today is either "governed", carrying every stop and review even when little is at stake, or "direct", which leaves no record and runs out of the owner's sight. Which of the two a piece of work gets is decided by habit, and how hard it is reviewed and researched by a separate guess each time.
+
+**What changes**
+
+- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, who and what is affected), uncertainty (how much is still to be decided) and reach (how many parts in use it touches that depend on each other). You see the ratings and their reasons in the first ask.
+- Work that is low on risk and uncertainty, and low or middle on reach, takes the simple path: one ask with what is wanted and the tasks, no plan review, a check of the result, and a report at the end. This replaces direct work, and it leaves a record: your words, the ratings, the parts affected, the tasks, the evidence, the check and the cost.
+- All other work has its plan reviewed by a fresh reviewer before you are asked. You approve what is wanted and the reviewed plan in one ask, and accept the change at the end. You are asked earlier only when what is wanted needs settling first.
+- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both uncertainty and risk are middle or high.
+- The agent raises a rating when a fact calls for it and tells you; only you lower one. The agent is shown only the steps and record sections that the ratings call for.
+
+**You will see**
+
+- The first ask about any work shows three ratings with a line of reason each, and the path it will take.
+- A simple piece of work goes from your one yes to a report, with its worker visible and its cost counted, and no plan review or acceptance ask in between.
+- For other work, the first ask for approval already holds what the plan's review found.
+
+**Not included**
+
+- Which model each role runs on: the item `profiles-follow-the-ratings`.
+- A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
+- Work whose result a person reads or uses, and its proof: kept as a follow-up.
+- The strategy layer and the self-improvement loop.
+- How many tests a project runs for a change.
+
+### Item 2 of 2: Each role runs on a profile the ratings pick
+
+- Capability: model-selection (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- model-selection: the model a role runs on follows the work's ratings, through profiles the owner sets.
+- Objective: Cost: each piece of work is planned, reviewed and carried out on the cheapest profile that is safe for it. Outcome: the strongest profiles go to the work whose ratings call for them.
+
+**Why**
+
+Each role runs on one model whatever the work: an obvious fix and a rewrite of the rules get the same planner and the same reviewer. Most direct work was planned on the strongest model, though by its ratings only a quarter of it needed that.
+
+**What changes**
+
+- The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort that you set for the host or for a project; the kit ships defaults.
+- A project says which profile leads its work, that is, rates it and works out with you what is wanted. The kit's default is the strong planner, and no project may set an executor profile. This repository sets an architect.
+- The planner of each piece of work is picked from its uncertainty and reach once what is wanted is settled: an executor when both are low, up to the strong architect when both are high or the work is wording that carries meaning.
+- A plan is reviewed on the normal architect, or on the strong architect when any rating is high, and never on a weaker profile than its planner's. The delivery is checked on the planner's profile.
+- Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment. A model you name yourself still wins over every pick.
+
+**You will see**
+
+- Asking which models a change uses names each role's profile, its model and the rating that picked it.
+- Simple, low-reach work is planned and carried out by one executor session, and work on the rules is planned on the strong architect, without your saying so each time.
+
+**Not included**
+
+- The kit starting the leading session itself: it stays the session you open, and the kit says which profile the project asks for it.
+- Choosing a model by the kind of file a task writes.
+- Any change to how you choose a model for a host, a project, a change or one hand-over.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The process a piece of work gets follows three ratings (work-is-rated); item 2, Each role runs on a profile the ratings pick (profiles-follow-the-ratings).
+- New capability recorded: proportion.
+
+Recommended next step: Plan `work-is-rated` first, alone: it is the large one, and it changes the cards, the records and the routes. `profiles-follow-the-ratings` depends on it and is small; plan it as its own change once the first is merged, so each change stays readable. The owner has said that removing wasted steps and making direct work visible matter most.
+## How it was worked out
+The owner asked for "one single set of criteria", decided up front and revisited when needed, to replace the split between governed and direct work and the separate choices of review level, research depth and model. It was worked out in conversation on 2026-12-06 and 12-07:
+- Three factors, each low, middle or high. The owner: "The factors look good." The third was renamed from size: "Prefer reach and not spread". Stakes were added to risk: "Does risk also have to do with stakes - who and what could be impacted ?"
+- The four adjustments from the research ("2 yes"): risk asks whether a mistake can be undone and would be noticed; a change to a check, a guard, a requirement or a rule is at least middle; reach counts dependent parts in use, not lines; the affected parts are listed.
+- No count of stops and no named levels. The owner: "I don't think that there's like different numbers of stops. I don't think that's what makes for good governance. It's defining like what needs a stop and what steps we can skip in terms of reviews." A governance level is "just another decision among the other".
+- The simple path: "Only low uncertainty, low risk , and low to medium reach tasks shoukd take the light route (one stop , no review)"; "the simple path, it should have the simplest record keeping. So, you know, just a list of affected paths, no other research, and just the list of tasks".
+- When the owner approves: "Yes to the plan can happen after the review where the review is necessary. Where the item definition and plan are both clear then a single stop after rvejw is fine." Uncertain work may first settle the item with questions.
+- Research: "External Research shoukd be a function of uncertainty and risk"; "the full scope of all impacted repo surfaces must always be explored and listed"; the lowest tier "should include logs and telemetry and relevant evidence generated by the repo itself But not devising new mechanisms or experiments".
+- Models: "The models shoudk be associated with profile names that are configurable", six profiles named by the owner; the planner "decided by reach and uncertainty"; the lead "has to vary with the scope and complexity of the Project The very minimum, you know, we would want to see a planner, not Sonnet, maybe even a strong planner"; the delivery check on the planner's profile, and for high risk "let's do it and fresh".
+- Uncertainty is rated again once the item is confirmed: "once you've confirmed the item, that's where the uncertainty is less. And so then maybe ... we can choose a lower model to write the plan."
+- Deferred by the owner: a fourth consideration for work a person reads or uses ("let's defer this to a future item").
+- Not said by the owner in so many words, and put as the planner's recommendation: that simple work ends with a report and no acceptance ask (the owner's last answer was "Yes" to a message that recommended it), and that the profile "strong planner" names a stronger setting than "normal planner" (the owner's list gave the same model for both).
+
+## Research relied on
+The note drafted with this intent (the next research entry): outside practice supports the three factors and no more than three tiers; on our own thirteen pieces of work seams between parts predicted mistakes and line counts did not, which made reach the third factor and the list of affected parts universal; silent failures were under-rated, which gave risk its second question; the plan-review and planning replays shaped which profile reviews and which plans.
+
+## Capabilities and overlaps
+- proportion (new): how much process a piece of work gets. No existing capability answers that question; today its pieces are said four times over (review R3 and the levels of R2, research R3, owner-approvals R8, authority R4's direct work) and would change together. It holds the factors, how they are rated and rated again, and what they decide; it leaves out what each step is.
+- authority R4 (changed): when the kit applies is authority's question; direct work becomes the simple path.
+- review R1, R2, R4 (changed), R3 (removed): what a review reads and judges stays in review; how hard is no longer chosen there.
+- research R3 (changed): what research always covers stays in research; how far beyond is decided in proportion and only named here.
+- owner-approvals R1, R4, R8 (changed): where and how the owner is asked.
+- completion R1 (changed): what lets a change reach the default branch.
+- model-selection (added): which profile a role runs on is the model question, so the picks live there, not in proportion.
+- Overlaps: the follow-up on two tracks and the follow-up on direct work's workers are taken up. The follow-up on risky effects named one by one and "approve but hold" is kept apart: it is about particular actions, not ratings. The follow-up on work a person reads or uses is kept apart by the owner's word. The wanted items `wanted-items-compatible` and `project-defined-processes` do not touch these requirements.
+
+## Why these items
+- `work-is-rated`: the ratings and the steps they decide are one outcome; ratings that decided nothing would not be worth accepting alone, and the steps cannot follow ratings that do not exist.
+- `profiles-follow-the-ratings`: which model does the work is a separate outcome the owner can accept or leave on its own, and it can be built after the first without touching it.
+
+## What comes next
+Plan `work-is-rated` first, alone: it is the large one, and it changes the cards, the records and the routes. `profiles-follow-the-ratings` depends on it and is small; plan it as its own change once the first is merged, so each change stays readable. The owner has said that removing wasted steps and making direct work visible matter most.
+
+## Follow-ups read
+Read: the open follow-ups for authority, review, research, owner-approvals, completion, model-selection, execution and planning.
+- taken up by `work-is-rated`: two-tracks-in-one-framework-governed-wor-20261206; direct-work-and-strategy-work-start-thei-20261206.
+- left, related: two-things-the-old-kit-showed-the-owner-20261204 (risky effects, approve but hold); work-whose-result-a-person-reads-or-uses-20261206; tasks-that-write-cards-rules-the-constit-20261205 and a-later-item-on-model-selection-and-cont-20261204 (partly answered by `profiles-follow-the-ratings`, the rest left); the-meaning-stage-steps-print-only-after-20261204 (the plan for `work-is-rated` should read it); the-live-check-has-no-fixed-default-mode-20261206.
+- the others: not applicable to these items.
+
