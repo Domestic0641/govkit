@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: levels
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Approve all
