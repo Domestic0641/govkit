@@ -4,6 +4,8 @@
 //   node .agents/skills/move-from-old-kit/move.mjs check  <project>                    checks <project>/.govkit/move/proposal.md; prints the owner's one ask
 //   node .agents/skills/move-from-old-kit/move.mjs apply  <project> [--kit <repo>]     makes branch move-to-govkit in a worktree of its own; commits nothing
 //   node .agents/skills/move-from-old-kit/move.mjs finish <project> --owner "<words>"  commits the branch and the records, deletes merged change/ branches, renames the others, prints the report
+//   node .agents/skills/move-from-old-kit/move.mjs worker <project> --role architect|grouping [--specs a,b] [--part n] [--model p/m] [--thinking e]
+//                                                                                       starts a visible Paseo worker on the project, detached; writes only .govkit/move/
 // SKILL.md beside this file says how to use each step. The skill is in no release and goes once the fifth project has moved.
 import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync, rmdirSync, renameSync} from 'node:fs';
 import {join, resolve, dirname} from 'node:path';
@@ -17,6 +19,7 @@ import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, WORKTREES, purposeFile, requirement
 import {commitRecords} from '../../../govkit/bin/lib/store.mjs';
 import {footText} from '../../../govkit/bin/lib/foot.mjs';
 import {commitFollowUp, checkTarget} from '../../../govkit/bin/lib/follow-up.mjs';
+import {runningFolders, launcherFor, ensureWorkspace, startWorker} from '../../../govkit/bin/lib/launch.mjs';
 
 const KIT_REPO = resolve(import.meta.dirname, '..', '..', '..'), KIT_ROOT = join(KIT_REPO, 'govkit');
 export const BRANCH = 'move-to-govkit', OLD_PREFIX = 'old-kit/';
@@ -153,7 +156,23 @@ export function withoutPolicySection(text) {
   return [...lines.slice(0, b), ...lines.slice(e)].join('\n');
 }
 
-export function survey(folder) {
+// Paths into the folders the move puts under history/. Root .gitattributes and .gitignore lines that start with one are rewritten by
+// the move (so their rules still hold, line endings included); any other file that names one is listed, never edited.
+export const MOVED = ['openspec', 'roadmaps', 'improvements', '.osgk'];
+const PATH_RE = /(^|[^\w.\/-])\/?(openspec|roadmaps|improvements|\.osgk)\//;
+const PATTERN_FILES = ['.gitattributes', '.gitignore'];
+const PATTERN_RE = /^(\s*!?\/?)(openspec|roadmaps|improvements|\.osgk)\//;
+export const rewritePatterns = text => String(text).split('\n').map(l => (/^\s*#/.test(l) ? l : l.replace(PATTERN_RE, '$1history/$2/'))).join('\n');
+const pathKind = f => (PATTERN_FILES.includes(f) ? 'patterns' : /\.(md|txt|rst)$/i.test(f) ? 'docs' : 'code');
+// Agents Paseo shows running in the project's folder or one of its worktrees. Not part of the survey's fingerprint: it changes by itself.
+function runningIn(top, wts, env) {
+  const r = runningFolders(env);
+  if (!r.ok) return {ok: false, why: r.why, agents: []};
+  const roots = [top, ...wts.map(w => w.path)].map(real), inside = f => roots.some(t => f === t || f.startsWith(`${t}/`));
+  return {ok: true, agents: [...new Set(r.folders.map(real).filter(inside))].sort()};
+}
+
+export function survey(folder, {env = process.env} = {}) {
   const given = resolve(folder ?? '');
   if (!folder || !existsSync(given) || !statSync(given).isDirectory()) throw stop('no-folder', `${folder ?? '(none)'} is not a folder. Give the project's top folder.`);
   const top = tryGit(given, ['rev-parse', '--show-toplevel'])?.trim();
@@ -203,6 +222,18 @@ export function survey(folder) {
     text.split('\n').forEach((l, i) => { if (/osgk|openspec-kit/i.test(l) && !(blk && i + 1 >= blk[0] && i + 1 <= blk[1])) hits.push({n: i + 1, text: collapse(l).slice(0, 160)}); });
     if (hits.length) S.names.push({file: f, lines: hits});
   }
+  S.paths = [];
+  for (const f of files) {
+    if (skip.has(f) || /^(openspec|\.osgk|roadmaps|improvements)\//.test(f)) continue;
+    const text = readText(join(top, f));
+    if (text === null) continue;
+    const kind = pathKind(f), hits = [];
+    text.split('\n').forEach((l, i) => { if (kind === 'patterns' ? PATTERN_RE.test(l) && !/^\s*#/.test(l) : PATH_RE.test(l)) hits.push({n: i + 1, text: collapse(l).slice(0, 160)}); });
+    if (hits.length) S.paths.push({file: f, kind, lines: hits});
+  }
+  const mine = [real(top), real(worktreePath(top))];
+  S.worktrees = wts.filter(w => !mine.includes(real(w.path)) && !(w.branch ?? '').startsWith(CHANGE_PREFIX)).map(w => ({path: w.path, branch: w.branch}));
+  Object.defineProperty(S, 'running', {value: runningIn(top, wts.filter(w => !mine.includes(real(w.path))), env), enumerable: false});
   S.unreadable = S.specs.filter(s => s.problems.length).map(s => ({name: s.name, file: s.file, problems: s.problems}));
   if (S.block?.problem) S.unreadable.push({name: 'AGENTS.md', file: 'AGENTS.md', problems: [S.block.problem]});
   return S;
@@ -232,18 +263,25 @@ export function surveyText(S) {
   L.push(`Places outside the old kit's own files and openspec/ that name it (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`);
   for (const n of S.names) L.push(`  ${n.file}`, ...n.lines.slice(0, 12).map(x => `    ${x.n}: ${x.text}`), ...(n.lines.length > 12 ? [`    (${n.lines.length - 12} more lines)`] : []));
   if (!S.names.length) L.push('  none');
+  const byKind = k => S.paths.filter(x => x.kind === k), listPaths = xs => xs.flatMap(n => [`  ${n.file}`, ...n.lines.slice(0, 12).map(x => `    ${x.n}: ${x.text}`), ...(n.lines.length > 12 ? [`    (${n.lines.length - 12} more lines)`] : [])]);
+  L.push('', `Paths into the folders the move puts under history/ (${MOVED.map(m => `${m}/`).join(', ')}):`);
+  L.push(`  Rules the move rewrites to history/<folder>/ (${byKind('patterns').length} file(s)):`, ...listPaths(byKind('patterns')));
+  L.push(`  Code and settings that use them, left as they are and likely to break (${byKind('code').length} file(s)):`, ...listPaths(byKind('code')));
+  L.push(`  Documents that mention them, left as they are (${byKind('docs').length} file(s)): ${byKind('docs').map(n => n.file).join(', ') || 'none'}`);
+  L.push('', `Other worktrees of the project (${S.worktrees.length}), not holding a ${CHANGE_PREFIX} branch:`, ...(S.worktrees.length ? S.worktrees.map(w => `  ${w.path} · ${w.branch ?? 'detached'}`) : ['  none']));
+  L.push(S.running.ok ? `Agents running in the project or its worktrees (${S.running.agents.length}): ${S.running.agents.join(', ') || 'none'}` : `Agents running in the project: could not check (${S.running.why}); check by hand before apply.`);
   return L.join('\n') + '\n';
 }
 
 // ---------------------------------------------------------------- the proposal
 // One file the agent writes at <project>/.govkit/move/proposal.md; SKILL.md shows its form.
 export function parseProposal(text) {
-  const P = {capabilities: new Map(), placements: [], outdated: [], wants: [], changes: [], settings: undefined, problems: []};
+  const P = {capabilities: new Map(), placements: [], outdated: [], wants: [], changes: [], leave: [], review: undefined, settings: undefined, problems: []};
   let section = null, cap = null, field = null;
   const bad = (n, why) => P.problems.push(`proposal line ${n}: ${why}`);
   String(text).replace(/\r\n/g, '\n').split('\n').forEach((l, i) => {
     const n = i + 1, h2 = /^##(?!#)\s+(.+?)\s*$/.exec(l), h3 = /^###(?!#)\s+(.+?)\s*$/.exec(l);
-    if (h2) { section = h2[1].toLowerCase(); cap = field = null; if (!['capabilities', 'requirements', 'out of date', 'wants', 'changes in flight', 'settings'].includes(section)) bad(n, `"## ${h2[1]}" is not a section of the proposal`); return; }
+    if (h2) { section = h2[1].toLowerCase(); cap = field = null; if (!['capabilities', 'requirements', 'out of date', 'wants', 'changes in flight', 'worktrees', 'architect review', 'settings'].includes(section)) bad(n, `"## ${h2[1]}" is not a section of the proposal`); if (section === 'architect review') P.review = {by: '', notes: []}; return; }
     if (section === 'capabilities') {
       if (h3) {
         if (P.capabilities.has(h3[1])) bad(n, `the capability "${h3[1]}" is written twice`);
@@ -257,9 +295,9 @@ export function parseProposal(text) {
     if (!/^- /.test(l)) return;
     if (section === 'requirements') {
       const m = /^- `([^`]+)`\s*(?:→|->)\s*(.+?)\s*$/.exec(l);
-      if (!m) return bad(n, `not "- \`<spec>/<requirement>\` → <capability | dropped: reason>": ${collapse(l).slice(0, 80)}`);
-      const d = /^dropped\b\s*:?\s*(.*)$/.exec(m[2]);
-      P.placements.push(d ? {key: m[1], dropped: true, reason: d[1].trim()} : {key: m[1], dropped: false, target: m[2].trim()});
+      if (!m) return bad(n, `not "- \`<spec>/<requirement>\` → <capability | dropped: reason | merged into: \`<spec>/<requirement>\`>": ${collapse(l).slice(0, 80)}`);
+      const d = /^dropped\b\s*:?\s*(.*)$/.exec(m[2]), g = /^merged into\b\s*:?\s*`([^`]+)`\s*$/.exec(m[2]);
+      P.placements.push(d ? {key: m[1], dropped: true, reason: d[1].trim()} : g ? {key: m[1], merged: true, into: g[1]} : {key: m[1], dropped: false, target: m[2].trim()});
     } else if (section === 'out of date') {
       const m = /^- `([^`]+)`\s*·\s*(keep|correct|drop)\b\s*:?\s*(.*)$/.exec(l);
       if (!m) return bad(n, `not "- \`<key>\` · keep | correct: <corrected text> | drop: <reason>": ${collapse(l).slice(0, 80)}`);
@@ -275,6 +313,14 @@ export function parseProposal(text) {
       if (!m) return bad(n, `not "- <change> · finished" or "- <change> · parked · for: <capability | new> · owner: \\"<their words>\\"": ${collapse(l).slice(0, 80)}`);
       const parts = m[3].split(' · ').map(x => x.trim()).filter(Boolean), tag = k => parts.find(x => x.toLowerCase().startsWith(`${k}:`))?.slice(k.length + 1).trim() ?? '';
       P.changes.push({name: m[1].trim(), state: m[2], target: tag('for'), owner: tag('owner').replace(/^"(.*)"$/, '$1').trim()});
+    } else if (section === 'worktrees') {
+      const m = /^- `([^`]+)`\s*·\s*leave\b(.*)$/.exec(l);
+      if (!m) return bad(n, `not "- \`<worktree path>\` · leave · owner: \\"<their words>\\"": ${collapse(l).slice(0, 80)}`);
+      const o = /owner:\s*"(.*)"\s*$/.exec(m[2]);
+      P.leave.push({path: m[1], owner: o ? o[1].trim() : ''});
+    } else if (section === 'architect review') {
+      const b = /^- by:\s*(.+?)\s*$/.exec(l);
+      if (b) P.review.by = b[1]; else P.review.notes.push(collapse(l.slice(2)));
     } else if (section === 'settings') {
       if (/^- none\s*$/i.test(l)) { P.settings = null; return; }
       const m = /^- check:\s*(\[.*\])\s*·\s*timeout\s+(\d+)\s*$/.exec(l);
@@ -286,14 +332,29 @@ export function parseProposal(text) {
 }
 
 // ---------------------------------------------------------------- the check
+// A line `<spec>/*` places (or drops) every requirement of that spec that no line of its own places: so a spec that moves whole is one line.
+export function prepare(S, P) {
+  const specs = new Map(S.specs.map(s => [s.name, s])), own = P.placements.filter(p => !p.key.endsWith('/*')), whole = P.placements.filter(p => p.key.endsWith('/*'));
+  const seen = new Set(), out = [...own];
+  for (const w of whole) {
+    const name = w.key.slice(0, -2), spec = specs.get(name);
+    if (!spec) { P.problems.push(`the proposal places the whole spec "${name}", which the survey does not list`); continue; }
+    if (seen.has(name)) { P.problems.push(`the whole spec ${name} is placed more than once`); continue; }
+    if (w.merged) { P.problems.push(`the whole spec ${name} cannot be merged into one requirement; merge its requirements one by one`); continue; }
+    seen.add(name);
+    for (const r of spec.requirements) if (!own.some(p => p.key === r.key)) out.push({...w, key: r.key, whole: true});
+  }
+  P.placements = out; P.wholeSpecs = whole.map(w => w.key.slice(0, -2));
+  return P;
+}
 const refuseUnreadable = S => { if (S.unreadable.length) throw stop('unreadable-spec', `the move cannot rewrite ${S.unreadable.map(u => `${u.file} (${u.problems[0]})`).join('; ')}. Deal with it (the survey lists every problem), then run this again.`); };
-function loadMove(folder) {
-  const S = survey(folder);
+function loadMove(folder, env = process.env) {
+  const S = survey(folder, {env});
   refuseUnreadable(S);
   const pf = proposalFile(S.top);
   if (!existsSync(pf)) throw stop('no-proposal', `there is no proposal at ${pf}. Write it by hand, in the form SKILL.md shows, then run this again.`);
   const text = readFileSync(pf, 'utf8');
-  return {S, text, P: parseProposal(text)};
+  return {S, text, P: prepare(S, parseProposal(text))};
 }
 export function problemsOf(S, P) {
   const out = [...P.problems], reqs = new Map(S.specs.flatMap(s => s.requirements).map(r => [r.key, r]));
@@ -311,20 +372,27 @@ export function problemsOf(S, P) {
     if (!reqs.has(p.key)) { out.push(`the proposal places "${p.key}", which the survey does not list as a requirement`); continue; }
     seen.set(p.key, (seen.get(p.key) ?? 0) + 1);
     if (p.dropped && !p.reason) out.push(`the requirement ${p.key} is dropped with no reason`);
-    if (!p.dropped && !P.capabilities.has(p.target)) out.push(`the requirement ${p.key} goes to "${p.target}", which the proposal does not define as a capability`);
+    if (p.merged) {
+      const t = P.placements.find(x => x.key === p.into);
+      if (!reqs.has(p.into)) out.push(`the requirement ${p.key} is merged into "${p.into}", which the survey does not list as a requirement`);
+      else if (p.into === p.key) out.push(`the requirement ${p.key} is merged into itself`);
+      else if (!t || t.dropped || t.merged) out.push(`the requirement ${p.key} is merged into ${p.into}, which is ${!t ? 'placed nowhere' : t.dropped ? 'dropped' : 'itself merged'}: merge into a requirement that is placed in a capability`);
+    } else if (!p.dropped && !P.capabilities.has(p.target)) out.push(`the requirement ${p.key} goes to "${p.target}", which the proposal does not define as a capability`);
   }
   for (const [k, n] of seen) if (n > 1) out.push(`the requirement ${k} is placed ${n} times`);
   for (const k of reqs.keys()) if (!seen.has(k)) out.push(`the requirement ${k} is placed nowhere and not dropped`);
   for (const o of P.outdated) {
     const p = P.placements.find(x => x.key === o.key);
     if (!reqs.has(o.key)) out.push(`"${o.key}" is flagged out of date but is not a requirement the survey lists`);
+    else if (p?.merged) out.push(`the requirement ${o.key} is merged into ${p.into}: flag ${p.into} instead (its sentence is the one kept)`);
     else if (o.rec === 'drop' && p && !p.dropped) out.push(`the requirement ${o.key} is recommended "drop" but is placed in ${p.target}`);
     else if (o.rec !== 'drop' && p?.dropped) out.push(`the requirement ${o.key} is recommended "${o.rec}" but is dropped`);
     else if (o.rec === 'correct' && !o.text) out.push(`the requirement ${o.key} is recommended "correct" with no corrected text`);
   }
   const units = new Map([...S.roadmaps, ...S.proposals].map(u => [u.key, u]));
   for (const w of P.wants) {
-    if (!units.has(w.key)) out.push(`"${w.key}" is not a live roadmap or an open proposal the survey lists`);
+    if (w.key === 'new' && w.kind !== 'keep') out.push(`a want found during the move ("new") can only be kept: "${w.summary || w.reason}"`);
+    if (w.key !== 'new' && !units.has(w.key)) out.push(`"${w.key}" is not a live roadmap or an open proposal the survey lists`);
     if (w.kind === 'keep' && (!w.target || (w.target !== 'new' && !P.capabilities.has(w.target)))) out.push(`the want ${w.key} is kept but names no capability of the proposal (or new) after "for:"`);
     if (w.kind !== 'closed' && !w.summary) out.push(`the want ${w.key} has no summary`);
     if (w.kind === 'drop' && !w.reason) out.push(`the want ${w.key} is dropped with no reason ("why: …")`);
@@ -345,6 +413,15 @@ export function problemsOf(S, P) {
     if (b.worktree) out.push(`the branch ${b.name} is checked out in the worktree ${b.worktree}: remove that worktree first (git worktree remove <path>), keeping the branch`);
     if (b.ahead > 0 && tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
   }
+  const left = new Map(P.leave.map(x => [real(x.path), x]));
+  for (const w of S.worktrees) {
+    const x = left.get(real(w.path));
+    if (!x) out.push(`the worktree ${w.path} (${w.branch ?? 'detached'}) is still there: remove it once its work is safe (git worktree remove <path>), or leave it with the owner's words under "## Worktrees"`);
+    else if (!x.owner) out.push(`the worktree ${w.path} is left with no owner words ("owner: \\"…\\"")`);
+  }
+  for (const x of P.leave) if (!S.worktrees.some(w => real(w.path) === real(x.path))) out.push(`the proposal leaves a worktree "${x.path}" that the survey does not show`);
+  if (!P.review) out.push('the proposal has no "## Architect review" section: run the architect review (move.mjs worker <project> --role architect), which writes it');
+  else if (!P.review.by || !P.review.notes.length) out.push('the "## Architect review" section needs a line "- by: <model> · <effort>" and at least one line saying what the review changed or checked');
   if (P.settings === undefined) out.push('the proposal has no "## Settings" section: write "- none" when nothing of .osgk/ is carried');
   else if (P.settings) {
     const have = S.osgk.map(o => o.check).find(c => c && c.command?.length);
@@ -358,14 +435,20 @@ const refused = (problems, tail = NOTHING_WRITTEN) => stop('check-refused', `the
 export function askText(S, P) {
   const reqs = new Map(S.specs.flatMap(s => s.requirements).map(r => [r.key, r])), L = [];
   L.push(`Moving ${S.top} from the old kit (${S.version}) to govkit. Nothing has been changed yet. The move is made on a branch, ${BRANCH}, and reaches the default branch (${S.default}) only on your own later yes.`, '');
-  L.push(`Capabilities proposed (${P.capabilities.size}), each with its whole purpose and its requirements:`);
+  const total = S.specs.reduce((n, s) => n + s.requirements.length, 0), placed = P.placements.filter(x => !x.dropped && !x.merged);
+  L.push(`Capabilities proposed (${P.capabilities.size}), each with its whole purpose and where its requirements come from (${placed.length} of the ${total} old requirements kept; corrections, merges and drops are listed below; every requirement by name is in the survey, and in capabilities/ once applied):`);
+  if (P.review) L.push('', `The architect review (${P.review.by}) changed and checked:`, ...P.review.notes.map(x => `  - ${x}`));
   for (const [name, c] of P.capabilities) {
-    L.push('', `${name}`, ...PURPOSE_FIELDS.map(f => `  ${f}: ${c.fields[f]}`), '  Requirements:');
-    for (const p of P.placements.filter(x => !x.dropped && x.target === name)) {
-      const o = P.outdated.find(x => x.key === p.key);
-      L.push(`    - ${reqs.get(p.key)?.title ?? p.key} (from ${reqs.get(p.key)?.spec ?? p.key}, ${reqs.get(p.key)?.scenarios.length ?? 0} scenarios)${o?.rec === 'correct' ? `, corrected to: ${o.text}` : ''}`);
+    const here = placed.filter(x => x.target === name);
+    L.push('', `${name}`, ...PURPOSE_FIELDS.map(f => `  ${f}: ${c.fields[f]}`), `  Requirements (${here.length}):`);
+    for (const s of S.specs) {
+      const mine = here.filter(x => reqs.get(x.key)?.spec === s.name);
+      if (!mine.length) continue;
+      L.push(mine.length === s.requirements.length ? `    - from ${s.name}: all ${s.requirements.length}` : `    - from ${s.name}: ${mine.length} of ${s.requirements.length}: ${mine.map(x => reqs.get(x.key).title).join('; ')}`);
     }
   }
+  const merged = P.placements.filter(x => x.merged);
+  L.push('', `Requirements merged into another that states the same rule (${merged.length}), their scenarios kept under the one merged into:`, ...(merged.length ? merged.map(x => `  - ${x.key} into ${x.into}`) : ['  none']));
   const dropped = P.placements.filter(p => p.dropped);
   L.push('', `Old specs merged or split: ${S.specs.map(s => `${s.name} → ${[...new Set(P.placements.filter(p => p.key.startsWith(`${s.name}/`)).map(p => (p.dropped ? '(dropped)' : p.target)))].join(' + ') || 'nowhere'}`).join('; ') || 'none'}.`);
   L.push('', `Requirements dropped (${dropped.length}):`, ...(dropped.length ? dropped.map(p => `  - ${p.key}: ${p.reason}`) : ['  none']));
@@ -385,12 +468,18 @@ export function askText(S, P) {
   L.push('', `Branches to be deleted (${gone.length}), already merged into ${S.default}, so they hold nothing it does not (the report gives each last commit, so it can be made again):`, ...(gone.length ? gone.map(b => `  ${b}`) : ['  none']));
   L.push('', `Branches to be renamed (${branches.length}), not merged into ${S.default}, kept unchanged so that govkit does not mistake them for its own changes:`, ...(branches.length ? branches.map(b => `  ${b}`) : ['  none']));
   L.push('', `Places that name the old kit (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`, ...(S.names.length ? S.names.map(n => `  ${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`) : ['  none']));
+  const pk = k => S.paths.filter(x => x.kind === k), lines = n => `${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`;
+  L.push('', `Rules rewritten so they still apply to the moved folders, each path given history/ in front: ${pk('patterns').map(lines).join(', ') || 'none'}.`);
+  L.push(`Code and settings that use the old folders' paths, left as they are and likely to break after the move (${pk('code').length} file(s))${pk('code').length ? '; one follow-up is filed to update them' : ''}:`, ...(pk('code').length ? pk('code').map(n => `  ${lines(n)}`) : ['  none']));
+  L.push(`Documents that mention those paths, left as they are: ${pk('docs').length} file(s).`);
+  if (P.leave.length) L.push('', `Worktrees left as they are, on your words (${P.leave.length}):`, ...P.leave.map(x => `  - ${x.path}: "${x.owner}"`));
+  L.push('', S.running.ok ? (S.running.agents.length ? `AGENTS ARE RUNNING in ${S.running.agents.join(', ')}: apply refuses until they stop.` : 'No agent is running in the project or its worktrees.') : `Whether an agent is running in the project could not be checked (${S.running.why}).`);
   L.push('', 'openspec/, roadmaps/, improvements/ and .osgk/ move unchanged under history/.', '');
-  L.push('Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, the merges, the drops, the requirements kept, corrected or dropped as recommended, the wants kept or dropped as recommended, the changes parked, the files removed, the settings carried, the merged branches deleted and the others renamed.');
+  L.push('Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, the merges, the drops, the requirements kept, corrected or dropped as recommended, the wants kept or dropped as recommended, the changes parked, the requirements merged, the files removed, the rules rewritten, the settings carried, the follow-ups filed, the merged branches deleted and the others renamed.');
   return L.join('\n') + '\n';
 }
-export function check(folder) {
-  const {S, P} = loadMove(folder), problems = problemsOf(S, P);
+export function check(folder, {env = process.env} = {}) {
+  const {S, P} = loadMove(folder, env), problems = problemsOf(S, P);
   if (problems.length) throw refused(problems);
   return {S, P, output: askText(S, P)};
 }
@@ -402,7 +491,16 @@ const readSet = (S, P) => {
     const placed = [];
     for (const r of S.specs.flatMap(s => s.requirements)) {
       const p = P.placements.find(x => x.key === r.key);
-      if (p && !p.dropped && p.target === name) { const o = P.outdated.find(x => x.key === r.key && x.rec === 'correct'); placed.push({...reqs.get(r.key), sentence: o ? o.text : r.sentence}); }
+      if (p && !p.dropped && !p.merged && p.target === name) {
+        const o = P.outdated.find(x => x.key === r.key && x.rec === 'correct'), scenarios = [...r.scenarios];
+        // Scenarios of the requirements merged into this one follow its own: an identical one once, a name already used marked with its origin.
+        for (const m of P.placements.filter(x => x.merged && x.into === r.key)) for (const sc of reqs.get(m.key).scenarios) {
+          const same = scenarios.find(x => x.name === sc.name);
+          if (same && JSON.stringify([same.when, same.then]) === JSON.stringify([sc.when, sc.then])) continue;
+          scenarios.push(same ? {...sc, name: `${sc.name} (from ${reqs.get(m.key).title})`} : sc);
+        }
+        placed.push({...reqs.get(r.key), scenarios, sentence: o ? o.text : r.sentence});
+      }
     }
     caps.push({name, requirements: placed});
   }
@@ -412,9 +510,10 @@ export const capabilityText = cap => [`# ${cap.name}`, '', '## Requirements', ..
 const prune = (dir, stopAt) => { for (let d = dir; d !== stopAt && d.startsWith(stopAt); d = dirname(d)) { try { rmdirSync(d); } catch { break; } } };
 const dirty = top => (tryGit(top, ['status', '--porcelain']) ?? '').split('\n').filter(l => l && !/^.. "?\.govkit\//.test(l));
 
-export function apply(folder, {kit = KIT_REPO} = {}) {
-  const {S, P, text} = loadMove(folder), problems = problemsOf(S, P);
+export function apply(folder, {kit = KIT_REPO, env = process.env} = {}) {
+  const {S, P, text} = loadMove(folder, env), problems = problemsOf(S, P);
   if (problems.length) throw refused(problems);
+  if (S.running.agents.length) throw stop('agents-running', `an agent is running in ${S.running.agents.join(', ')}. Wait until it stops (or ask the owner to stop it), then apply again.`);
   const top = S.top, W = worktreePath(top);
   const cur = tryGit(top, ['symbolic-ref', '--short', 'HEAD'])?.trim();
   if (cur !== S.default) throw stop('not-on-default', `the project's checkout is on ${cur ?? 'no branch'}, not on its default branch ${S.default}. The move is made from the default branch: check it out first.`);
@@ -454,6 +553,11 @@ export function apply(folder, {kit = KIT_REPO} = {}) {
       mkdirSync(join(W, 'history'), {recursive: true}); renameSync(join(W, n), join(W, 'history', n)); moved.push(`${n} → history/${n}`);
     }
     done.push('moved the old folders under history/');
+    for (const f of PATTERN_FILES) {
+      if (!S.paths.some(x => x.file === f && x.kind === 'patterns') || !existsSync(join(W, f))) continue;
+      const t = readFileSync(join(W, f), 'utf8'), n = S.paths.find(x => x.file === f).lines.length;
+      writeFileSync(join(W, f), rewritePatterns(t)); wrote.push(`${f} (${n} rule${n === 1 ? '' : 's'} pointed at history/)`);
+    }
     mkdirSync(moveDir(top), {recursive: true});
     writeFileSync(stateFile(top), JSON.stringify({proposal: sha(text), survey: surveyFingerprint(S), version: S.version, wrote, removed, moved, capabilities: caps.map(c => ({name: c.name, requirements: c.requirements.length}))}, null, 2) + '\n');
   } catch (e) {
@@ -483,13 +587,23 @@ export function finish(folder, {owner, env = process.env} = {}) {
   if (state.survey !== surveyFingerprint(S)) throw stop('survey-changed', 'the project has changed since apply (the survey differs). Run check, ask again, and apply again (remove the worktree and branch first).');
   const words = collapse(owner), base = tryGit(top, ['rev-parse', '--short', S.default])?.trim() || 'none', kept = P.wants.filter(w => w.kind === 'keep'), parked = P.changes.filter(c => c.state === 'parked');
   git(W, ['add', '-A']);
+  // The old folders must arrive under history/ byte for byte: compare each file's blob and mode with the default branch's.
+  const was = new Map((tryGit(top, ['ls-tree', '-r', S.default, '--', ...MOVED]) ?? '').split('\n').filter(Boolean).map(l => { const [m, , h] = l.split('\t')[0].split(' '); return [`history/${l.split('\t')[1]}`, `${m} ${h}`]; }));
+  const now = new Map((tryGit(W, ['ls-files', '-s', '--', 'history/']) ?? '').split('\n').filter(Boolean).map(l => { const [m, h] = l.split('\t')[0].split(' '); return [l.split('\t')[1], `${m} ${h}`]; }));
+  const changed = [...was].filter(([f, v]) => now.get(f) !== v).map(([f]) => f);
+  if (changed.length) throw stop('history-changed', `${changed.length} file(s) would not arrive under history/ unchanged (${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}), most likely through a line-ending rule. Nothing is committed; the worktree is as apply left it. Find the rule (git check-attr -a <file>), tell the owner, and start again.`, '');
   git(W, ['commit', '-q', '-m', `Move this project from the old kit to govkit\n\nThe owner approved the move: "${words}"`]);
   const sha1 = tryGit(W, ['rev-parse', '--short', 'HEAD'])?.trim();
   const ctx = {repo: top, kitRoot: KIT_ROOT, env};
   commitRecords({repo: top, files: [...P.capabilities.keys()].map(n => ({path: purposeFile(n), content: purposeText(S, P, n, words, base, env)})), message: `purposes: ${[...P.capabilities.keys()].join(', ')} (moved from the old kit)`});
   const filed = [];
   const file = (target, summary, why, seen) => filed.push(commitFollowUp(ctx, {target: checkTarget(top, target), summary: collapse(summary).slice(0, 200), seenIn: 'direct work', owner: words, bodies: {why, seen, approach: 'none', notChecked: 'nothing'}}).id);
-  for (const w of kept) file(w.target, w.summary, 'The owner kept this unfinished want of the old kit when the project moved to govkit; it needs requirements written and approved before it is planned.', `In the old kit's ${w.key}; its place after the move is history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key).file}.`);
+  for (const w of kept) {
+    if (w.key === 'new') { file(w.target, w.summary, 'Found during the move to govkit (by the architect review or the moving agent), and kept by the owner.', 'In the move\'s proposal; the move carried the requirements as they were.'); continue; }
+    file(w.target, w.summary, 'The owner kept this unfinished want of the old kit when the project moved to govkit; it needs requirements written and approved before it is planned.', `In the old kit's ${w.key}; its place after the move is history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key).file}.`);
+  }
+  const code = S.paths.filter(x => x.kind === 'code');
+  if (code.length) file('new', `Update the code and settings that still use the old folders' paths (${MOVED.map(m => `${m}/`).join(', ')})`, `The move put these folders under history/, so ${code.length} file(s) that use their paths may no longer work.`, `${code.slice(0, 20).map(n => `${n.file} (lines ${n.lines.map(x => x.n).slice(0, 8).join(', ')})`).join('; ')}${code.length > 20 ? `; and ${code.length - 20} more (the survey lists them)` : ''}.`);
   for (const c of parked) { const kept = S.branches.some(x => x.ahead > 0 && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
   const renamed = [], deleted = [];
   for (const b of S.branches) {
@@ -505,16 +619,47 @@ export function finish(folder, {owner, env = process.env} = {}) {
   L.push('', `Dropped: ${dropped.length} requirement(s) and ${droppedWants.length} want(s):`, ...dropped.map(p => `  requirement ${p.key}: ${p.reason}`), ...droppedWants.map(w => `  want ${w.key}: ${w.reason}`));
   L.push('', `Branches deleted, already merged into ${S.default} (${deleted.length}):`, ...deleted.map(d => `  ${d.name} · last commit ${d.last}`), ...(deleted.length ? [] : ['  none']));
   L.push('', `Branches renamed (${renamed.length}):`, ...renamed.map(r => `  ${r}`), ...(renamed.length ? [] : ['  none']));
-  L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
+  L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  code and settings that use the old folders' paths, not edited: ${S.paths.filter(x => x.kind === 'code').map(n => n.file).join(', ') || 'none'}`, ...(P.leave.length ? [`  worktrees left as they were: ${P.leave.map(x => x.path).join(', ')}`] : []), `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
   L.push('', `To undo the move before the merge: delete the branch (git branch -D ${BRANCH}); rename the ${OLD_PREFIX} branches back${renamed.length ? ` (${renamed.map(r => `git branch -m ${r.split(' → ')[1]} ${r.split(' → ')[0]}`).join('; ')})` : ''}${deleted.length ? `; make each deleted branch again at its last commit (${deleted.map(d => `git branch ${d.name} ${d.last.split(' ')[0]}`).join('; ')})` : ''}; and drop the purposes and follow-ups the move recorded on the ${RECORDS_BRANCH} branch (${[...P.capabilities.keys()].map(purposeFile).join(', ')}${filed.length ? `, ${filed.map(i => `follow-ups/${i}.md`).join(', ')}` : ''}).`);
   return {output: L.join('\n') + '\n', filed, renamed, deleted};
+}
+
+// ---------------------------------------------------------------- workers
+// A visible Paseo session on the project (a workspace of its own, detached from the caller), started with the role first in its title.
+// It writes only under .govkit/move/ and commits nothing. The moving agent reads its result; the owner sees it in Paseo.
+export const WORKER_MODELS = {architect: {model: 'claude-bridge/claude-fable-5-2', thinking: 'high', minutes: '15 to 45'}, grouping: {model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', minutes: '10 to 30'}};
+export function workerPrompt(role, S, {specs = [], part = 1} = {}) {
+  const md = moveDir(S.top), skill = join(import.meta.dirname, 'SKILL.md'), rule = join(KIT_ROOT, 'rules', 'capabilities.md'), helper = fileURLToPath(import.meta.url);
+  const read = `Read: the survey ${join(md, 'survey.txt')}; the proposal's form, in the section "The proposal file" of ${skill}; the rule for grouping requirements into capabilities, ${rule}; and the project's code wherever a requirement's truth depends on it.`;
+  const limits = 'Change no file outside .govkit/move/, commit nothing, run nothing that changes the project, and finish with a summary of at most ten lines.';
+  if (role === 'grouping') return `You group part ${part} of a project's old specs into govkit capabilities, for its move from the old kit. The project is ${S.top}. ${read}\nYour specs: ${specs.join(', ')}. Write ${join(md, `part-${part}.md`)} with the sections "## Capabilities", "## Requirements" and "## Out of date" only, in the proposal's form, covering every requirement of your specs and no other. Use a line \`<spec>/*\` where a spec moves whole. Name each capability for the question it answers; another part may use the same name, and the moving agent joins the parts. Merge a requirement into another of your specs that states the same rule (\`→ merged into: \\\`<spec>/<requirement>\\\`\`). Flag as out of date only what the code shows, citing file:line. ${limits}`;
+  return `You are the architect reviewing the move of a project from the old kit to govkit, so that its owner need not read every capability and requirement. The project is ${S.top}. ${read} The proposal is ${proposalFile(S.top)}.\nMake the capabilities and requirements right, editing the proposal in place:\n- grouping: regroup, split, join or rename capabilities so each answers one question, by the rule; keep \`<spec>/*\` lines where a spec moves whole;\n- purposes: rewrite each of the five parts in plain words, true to the project;\n- duplicates: where two requirements state the same rule, merge one into the other (\`→ merged into: \\\`<spec>/<requirement>\\\`\`), and correct the kept one's sentence if the merge changes it;\n- truth: check requirements against the code; correct (with the corrected sentence) or drop (with the reason and file:line) what is out of date; never drop or weaken a requirement only because it is long or awkward;\n- scenarios are carried word for word: where one should be rewritten or a requirement split, add a want \`- \\\`new\\\` · keep · for: <capability> · <what to do>\`.\nThen write the section "## Architect review": a line \`- by: <your model> · <your effort>\`, then one line for each decision of note (what you changed and why, and what you checked and found sound), at most 25 lines, in plain words for the owner, who reads these lines instead of every requirement.\nRun \`node ${helper} check ${S.top}\` until it prints the ask; fix each problem it names that is yours. ${limits}`;
+}
+export function worker(folder, {role, specs, part, model, thinking, env = process.env} = {}) {
+  if (!WORKER_MODELS[role]) throw stop('bad-role', `--role is architect or grouping, not "${role ?? ''}".`);
+  const S = survey(folder, {env});
+  refuseUnreadable(S);
+  const list = role === 'grouping' ? String(specs ?? '').split(',').map(x => x.trim()).filter(Boolean) : [];
+  if (role === 'grouping') { const unknown = list.filter(x => !S.specs.some(s => s.name === x)); if (!list.length || unknown.length) throw stop('bad-specs', `--specs names the specs of this part, comma-separated, from the survey${unknown.length ? `; not specs: ${unknown.join(', ')}` : ''}.`); }
+  if (role === 'architect' && !existsSync(proposalFile(S.top))) throw stop('no-proposal', `there is no proposal at ${proposalFile(S.top)} for the architect to review. Write it first.`);
+  const l = launcherFor(env);
+  if (!l || l.kind !== 'paseo') throw stop('no-paseo', 'a worker is started through Paseo, so that the owner can see it; there is no paseo command here (GOVKIT_PASEO_CLI, or paseo on PATH).');
+  const m = model ?? WORKER_MODELS[role].model, effort = thinking ?? WORKER_MODELS[role].thinking, cut = m.indexOf('/');
+  if (cut < 1) throw stop('bad-model', `--model is <provider>/<model>, not "${m}".`);
+  mkdirSync(moveDir(S.top), {recursive: true}); writeFileSync(join(moveDir(S.top), 'survey.txt'), surveyText(S));
+  const name = S.top.split('/').pop(), title = `${role}: ${name} move${role === 'grouping' ? ` part ${part ?? 1}` : ''}`;
+  const ws = ensureWorkspace(l, {repo: S.top, path: S.top, title});
+  if (!ws.id) throw stop('no-workspace', `Paseo made no workspace for ${S.top} (${ws.why}); without one the worker would start in this session's folder.`);
+  const r = startWorker(l, {workspace: ws.id, cwd: S.top, title, provider: m.slice(0, cut), model: m.slice(cut + 1), thinking: effort, prompt: workerPrompt(role, S, {specs: list, part: Number(part ?? 1)}), child: true});
+  return {ref: r.ref, output: `Started the ${role} worker "${title}" (${r.ref}) on ${m} at ${effort} thinking, in its own Paseo workspace, ${r.detachFailed ? `NOT detached (${r.detachFailed}): it may be hidden under this session` : 'detached so that the owner sees it'}. Expected: ${WORKER_MODELS[role].minutes} minutes. Look in on it with: paseo inspect ${r.ref}\n`};
 }
 
 // ---------------------------------------------------------------- the command line
 export function main(argv) {
   const [step, folder, ...rest] = argv, opt = k => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : undefined; };
-  const run = {survey: () => ({output: surveyText(survey(folder))}), check: () => check(folder), apply: () => apply(folder, {kit: opt('kit') ? resolve(opt('kit')) : KIT_REPO}), finish: () => finish(folder, {owner: opt('owner')})}[step];
-  if (!run) throw stop('unknown-step', `"${step ?? ''}" is not a step. The steps are survey, check, apply and finish: node .agents/skills/move-from-old-kit/move.mjs <step> <project folder>.`);
+  const run = {survey: () => ({output: surveyText(survey(folder))}), check: () => check(folder), apply: () => apply(folder, {kit: opt('kit') ? resolve(opt('kit')) : KIT_REPO}), finish: () => finish(folder, {owner: opt('owner')}),
+    worker: () => worker(folder, {role: opt('role'), specs: opt('specs'), part: opt('part'), model: opt('model'), thinking: opt('thinking')})}[step];
+  if (!run) throw stop('unknown-step', `"${step ?? ''}" is not a step. The steps are survey, check, apply, finish and worker: node .agents/skills/move-from-old-kit/move.mjs <step> <project folder>.`);
   return run().output;
 }
 if (process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))) {

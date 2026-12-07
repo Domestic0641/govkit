@@ -14,7 +14,7 @@ has moved.
 Run every step from this repository:
 
 ```
-node .agents/skills/move-from-old-kit/move.mjs <survey|check|apply|finish> <project folder> [options]
+node .agents/skills/move-from-old-kit/move.mjs <survey|check|apply|finish|worker> <project folder> [options]
 ```
 
 The project folder is the top of its git checkout. Nothing is merged or
@@ -32,17 +32,37 @@ changed.
    key (`<spec>/<requirement title>`) and its count of scenarios, the
    history, each change in flight, every `change/` branch (merged or not,
    and any worktree that holds one), each live roadmap and open proposal, and
-   every other tracked file that names `osgk` or `openspec-kit`. Read it
-   whole before writing anything.
-2. **Proposal.** Write `<project>/.govkit/move/proposal.md` by hand, in the
-   form below. It stays untracked in the project.
-3. **Check** (`check <project>`). Reads the proposal against a fresh survey.
+   every other tracked file that names `osgk` or `openspec-kit`; then every
+   tracked file that uses a path into `openspec/`, `roadmaps/`,
+   `improvements/` or `.osgk/` (the root `.gitattributes` and `.gitignore`
+   rules the move rewrites; code and settings likely to break; documents),
+   every other worktree, and any agent Paseo shows running in the project or
+   its worktrees. Read it whole before writing anything.
+2. **Proposal.** Write `<project>/.govkit/move/proposal.md`, in the form
+   below. It stays untracked in the project. For a project with many specs,
+   split the grouping into parts and start one grouping worker for each
+   (`worker <project> --role grouping --specs a,b,c --part <n>`; each writes
+   `.govkit/move/part-<n>.md`), then join the parts into the proposal,
+   settling capabilities that two parts named alike.
+3. **Architect review** (`worker <project> --role architect`). A strong
+   reviewer (Fable 5.2 at high thinking unless `--model`/`--thinking` say
+   otherwise) reads the proposal against the project's code and edits it:
+   regroups, rewrites purposes, merges duplicates, corrects or drops what is
+   out of date, files scenario rewrites as found wants, and writes the
+   section `## Architect review`, which the ask shows the owner instead of
+   every requirement. `check` refuses a proposal without it. Tell the owner
+   the worker's name and expected time; do not block on it (look in with
+   `paseo inspect <id>`). Read its summary when it is done.
+4. **Check** (`check <project>`). Reads the proposal against a fresh survey.
    It either refuses, naming each problem, or prints the owner's one ask.
-   Repeat 2 and 3 until it prints the ask.
-4. **The owner's one ask.** Show the owner the ask `check` printed, whole,
+   Repeat until it prints the ask. The ask is compact: each capability's
+   purpose and where its requirements come from (a whole spec, or the titles
+   of those taken from a split one), then the merges, corrections, drops,
+   wants, path rewrites and code likely to break.
+5. **The owner's one ask.** Show the owner the ask `check` printed, whole,
    in the reply. It ends "Say yes to …". Their yes covers all of it. Nothing
    has been changed yet.
-5. **Apply and finish, at once, on that yes.**
+6. **Apply and finish, at once, on that yes.**
    `apply <project> [--kit <kit repository>]` makes the branch
    `move-to-govkit` in its own worktree at
    `<project>/.govkit/worktrees/move-to-govkit` and commits nothing.
@@ -54,9 +74,9 @@ changed.
    release (a tag `govkit-v<major>.<minor>.<patch>`; the kit repository
    defaults to this one; cut a release with `bin/govkit release minor` first
    if it has none).
-6. **The owner looks at the committed branch** `move-to-govkit`, with the
+7. **The owner looks at the committed branch** `move-to-govkit`, with the
    report in hand.
-7. **The merge is a separate yes.** Merging `move-to-govkit` into the
+8. **The merge is a separate yes.** Merging `move-to-govkit` into the
    default branch is ordinary git in the project, done only on the owner's own
    yes. This helper never merges.
 
@@ -80,6 +100,11 @@ changed.
   unfinished want is recommended keep (filed as a follow-up pointing to its
   place under `history/`) or drop (with a reason). The rest are closed with a
   reason. Do not write wanted items for them.
+- **Live work.** Do not move a project while work goes on in it. A change
+  in flight is parked with the owner's words or finished under the old kit
+  first. Every other worktree is removed once its work is safe, or left with
+  the owner's words under `## Worktrees`. `apply` refuses while Paseo shows
+  an agent running in the project or its worktrees.
 - **Changes in flight.** One is parked with the owner's own words (and a
   capability or `new` for its follow-up), or it has finished and is absent.
   A change cannot be "finished" while the survey still shows it.
@@ -102,8 +127,10 @@ changed.
 - **Success:** <how the owner will know it is succeeding>
 
 ## Requirements
+- `<spec>/*` → <capability name>
 - `<spec>/<requirement title>` → <capability name>
 - `<spec>/<requirement title>` → dropped: <reason>
+- `<spec>/<requirement title>` → merged into: `<spec>/<requirement title>`
 
 ## Out of date
 - `<spec>/<requirement title>` · keep
@@ -114,17 +141,31 @@ changed.
 - `<roadmap or proposal key>` · keep · for: <capability name | new> · <summary>
 - `<roadmap or proposal key>` · drop · <summary> · why: <reason>
 - `<roadmap or proposal key>` · closed · <reason>
+- `new` · keep · for: <capability name | new> · <summary>
 
 ## Changes in flight
 - `<change name>` · parked · for: <capability name | new> · owner: "<their words>"
 - `<change name>` · finished
+
+## Worktrees
+- `<worktree path>` · leave · owner: "<their words>"
+
+## Architect review
+- by: <provider/model> · <thinking>
+- <one line per change made or point checked, for the owner>
 
 ## Settings
 - check: ["cmd", "arg"] · timeout <seconds>
 - none
 ```
 
-Keys are the ones the survey prints. A want may appear on several lines (one
+Keys are the ones the survey prints. A line `<spec>/*` places (or drops)
+every requirement of that spec that no line of its own places, so a spec that
+moves whole is one line. A requirement merged into another is not written on
+its own: its scenarios follow the kept one's (an identical one once, a
+clashing name marked "(from <title>)"); correct the kept one's sentence under
+`## Out of date` when the merge changes it. A want keyed `new` is one found
+during the move; it can only be kept. A want may appear on several lines (one
 for each unfinished item in a roadmap); each live roadmap and open proposal
 needs at least one. In `## Settings` write one of the two forms. In
 `## Out of date` and `## Capabilities`, leave a section empty when nothing
@@ -141,13 +182,18 @@ that section, or leaves govkit's default `manual` when there is none; writes
 `capabilities/<name>.md` for each capability (requirements numbered R1
 onwards, every scenario kept, GIVEN and AND lines carried into the WHEN or
 THEN they belong to, no plan mark); and moves `openspec/`, `roadmaps/`,
-`improvements/` and `.osgk/` unchanged under `history/`. It lists what it wrote,
-removed and moved.
+`improvements/` and `.osgk/` unchanged under `history/`; and rewrites each
+line of the root `.gitattributes` and `.gitignore` whose path starts with one
+of those folders to start with `history/` (so line-ending and ignore rules
+still apply to the moved files). It lists what it wrote, removed and moved.
 
-`finish`: commits everything in the worktree on `move-to-govkit` with the
+`finish`: first proves that every file of the old folders arrives under
+`history/` byte for byte (blob and mode, against the default branch); then
+commits everything in the worktree on `move-to-govkit` with the
 owner's words in the message; on the project's records branch commits one
 purpose file for each capability, then one follow-up (status `open`, with
-the owner's words) for each want kept and each parked change; deletes each
+the owner's words) for each want kept (found wants included) and each parked change, and one
+for the code and settings that still use the old folders' paths, if any; deletes each
 `change/<name>` branch whose tip is already in the default branch's history
 (the report gives its last commit) and renames every other one to
 `old-kit/<name>`, unchanged; removes the worktree and keeps the
@@ -162,7 +208,10 @@ never edited.
 | `no-old-kit` | no `.openspec-kit/` | the project is not on the old kit |
 | `unreadable-spec` | a spec has a scenario line other than bold WHEN, THEN, AND or GIVEN, or a scenario without a WHEN or a THEN (the survey names each) | deal with that spec (the owner's decision), then start again |
 | `no-proposal` | no `.govkit/move/proposal.md` | write it |
-| `check-refused` | the proposal lists problems: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want or change not accounted for; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
+| `check-refused` | the proposal lists problems: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want or change not accounted for; a worktree neither removed nor left; no architect review; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
+| `agents-running` | Paseo shows an agent running in the project or a worktree of it | wait until it stops, or ask the owner to stop it |
+| `history-changed` | a moved file would not arrive unchanged, most likely through a line-ending rule the move did not rewrite; nothing was committed | find the rule (`git check-attr -a <file>`), tell the owner, remove the worktree and branch, start again |
+| `bad-role`, `bad-specs`, `bad-model`, `no-paseo`, `no-workspace` | `worker` was given a wrong option, or Paseo cannot start a visible session in the project | fix the option; without Paseo, ask the owner how to run the review |
 | `not-on-default` | the project's checkout is not on its default branch | check the default branch out |
 | `dirty-tree` | the project has changes other than under `.govkit/` | commit or put them away |
 | `branch-exists` | `move-to-govkit` or its worktree exists | to start again, remove the worktree and delete the branch (the refusal prints both commands) |

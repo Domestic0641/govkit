@@ -7,7 +7,7 @@ import {mkdtempSync, rmSync, cpSync, writeFileSync, readFileSync, existsSync, mk
 import {tmpdir} from 'node:os';
 import {join, dirname} from 'node:path';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {survey, surveyText, check, apply, finish, readSpec, policySection, withoutPolicySection, OLD_BEGIN, OLD_END, BRANCH} from '../../.agents/skills/move-from-old-kit/move.mjs';
+import {survey, surveyText, check, apply, finish, worker, readSpec, policySection, withoutPolicySection, rewritePatterns, OLD_BEGIN, OLD_END, BRANCH} from '../../.agents/skills/move-from-old-kit/move.mjs';
 import {parseRequirements} from '../../govkit/bin/lib/plan.mjs';
 import {listRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
@@ -135,14 +135,31 @@ ${CAP('exit-codes', 'Gives the command\'s exit code back.')}
 - \`live-one\` · parked · for: remote-runner · owner: "park it, I will come back"
 - \`open-one\` · parked · for: new · owner: "park this too"
 
+## Architect review
+- by: claude-bridge/claude-fable-5-2 · high
+- Joined runner and reporting into remote-runner: both answer where a command ran.
+
 ## Settings
 - check: ["uv","run","release"] · timeout 600
 `;
 const withProposal = (p, text = GOOD) => { put(p, '.govkit/move/proposal.md', text); return p; };
 const variant = (from, to) => { assert.ok(GOOD.includes(from), `the good proposal has "${from}"`); return GOOD.replace(from, to); };
 
-let kit;
+// A fake Paseo: logs each call to FAKE_PASEO_LOG and reports the folders in FAKE_PASEO_RUNNING (JSON) as running agents.
+const FAKE = `#!/usr/bin/env node
+const fs = require('fs'), a = process.argv.slice(2), at = k => a[a.indexOf(k) + 1];
+if (process.env.FAKE_PASEO_LOG) fs.appendFileSync(process.env.FAKE_PASEO_LOG, JSON.stringify(a) + '\\n');
+const out = a[0] === 'ls' ? JSON.parse(process.env.FAKE_PASEO_RUNNING || '[]').map(cwd => ({status: 'running', cwd}))
+  : a[0] === 'project' && a[1] === 'ls' ? [] : a[0] === 'project' ? {projectId: 'p1'}
+  : a[0] === 'workspace' && a[1] === 'ls' ? [] : a[0] === 'workspace' ? {workspaceId: 'w1'}
+  : a[0] === 'run' ? {id: 'a1', cwd: at('--cwd')} : a[0] === 'agent' ? null : {};
+if (out !== null) process.stdout.write(JSON.stringify(out));
+`;
+let kit, fakePaseo;
+// Govkit's launcher runs Paseo with this process's environment, so the fake's settings go there for the length of one call.
+const withEnv = (vars, fn) => { Object.assign(process.env, vars); try { return fn(); } finally { for (const k of Object.keys(vars)) delete process.env[k]; } };
 before(() => {
+  fakePaseo = join(mk(), 'paseo'); put(dirname(fakePaseo), 'paseo', FAKE, 0o755); process.env.GOVKIT_PASEO_CLI = fakePaseo; delete process.env.FAKE_PASEO_RUNNING;
   kit = mk(); git(kit, 'init', '-q', '-b', 'main'); git(kit, 'config', 'user.name', 'T'); git(kit, 'config', 'user.email', 't@example.com');
   cpSync(join(here, 'govkit'), join(kit, 'govkit'), {recursive: true});
   git(kit, 'add', '-A'); git(kit, 'commit', '-q', '-m', 'kit'); git(kit, 'tag', '-a', 'govkit-v0.1.0', '-m', 'one');
@@ -204,7 +221,7 @@ describe('survey', () => {
 describe('check', () => {
   test('accepts a proposal that merges the two overlapping specs and drops one requirement, and prints the one ask', () => {
     const p = withProposal(oldProject()), r = check(p);
-    for (const re of [/remote-runner\n\s+What it is: Runs a command on the laptop/, /Why it exists: So that agents can rely on it\./, /Success: Nobody asks where a command ran\./, /- Run location \(from runner, 2 scenarios\)/, /- Report line \(from reporting, 1 scenarios\)/,
+    for (const re of [/remote-runner\n\s+What it is: Runs a command on the laptop/, /Why it exists: So that agents can rely on it\./, /Success: Nobody asks where a command ran\./, /Requirements \(3\):\n\s+- from reporting: 1 of 2: Report line\n\s+- from runner: 2 of 3: Run location; Run location line/, /The architect review \(claude-bridge\/claude-fable-5-2 · high\) changed and checked:\n\s+- Joined runner and reporting/, /No agent is running in the project/,
       /Old specs merged or split: reporting → remote-runner \+ \(dropped\); runner → remote-runner \+ exit-codes\./, /- reporting\/Old thing: the retired laptop no longer exists/, /- reporting\/Old thing: drop \(the retired laptop no longer exists\)/,
       /runner\/Exit codes: correct \(The runner SHALL exit/, /roadmaps\/plan-a → keep, for remote-runner: Add the retry step \[history\/roadmaps\/plan-a\/roadmap\.md\]/, /improvements\/features\/idea-b → drop \(overtaken by the first\)/,
       /live-one \(for remote-runner\): "park it, I will come back"/, /\.openspec-kit\/local-note\.txt/, /\.agents\/skills\/openspec-explore\/SKILL\.md/, /\.osgk\/ is kept whole under history/, /check before a merge, \["uv","run","release"\]/,
@@ -228,6 +245,11 @@ describe('check', () => {
       ['a parked change with no owner words', variant('owner: "park this too"', 'owner: '), /open-one is parked with no owner words/],
       ['an out-of-date drop that is placed', variant('- `reporting/Old thing` → dropped: the retired laptop no longer exists', '- `reporting/Old thing` → remote-runner'), /reporting\/Old thing is recommended "drop" but is placed in remote-runner/],
       ['a settings check that .osgk/ does not set', variant('timeout 600', 'timeout 5'), /not the one \.osgk\/integration-check\.yaml sets/],
+      ['no architect review', variant('## Architect review\n- by: claude-bridge/claude-fable-5-2 · high\n- Joined runner and reporting into remote-runner: both answer where a command ran.\n\n', ''), /no "## Architect review" section/],
+      ['an architect review that says nothing', variant('- Joined runner and reporting into remote-runner: both answer where a command ran.\n', ''), /needs a line "- by: <model> · <effort>" and at least one line/],
+      ['a whole spec the survey does not list', variant('## Requirements\n', '## Requirements\n- `nosuch/*` → remote-runner\n'), /places the whole spec "nosuch"/],
+      ['a merge into a dropped requirement', variant('- `runner/Run location line` → remote-runner', '- `runner/Run location line` → merged into: `reporting/Old thing`'), /merged into reporting\/Old thing, which is dropped/],
+      ['a want found during the move that is dropped', variant('## Wants\n', '## Wants\n- `new` · drop · Something · why: no\n'), /"new"\) can only be kept/],
       ['a line the proposal cannot read', variant('## Requirements\n', '## Requirements\n- runner/Exit codes goes somewhere\n'), /proposal line \d+: not "- `<spec>\/<requirement>` →/],
     ];
     for (const [name, text, re] of cases) { put(p, '.govkit/move/proposal.md', text); assert.throws(() => check(p), e => /check-refused \(stop\)/.test(e.message) && re.test(e.message), name); }
@@ -318,6 +340,74 @@ describe('publication policy', () => {
     assert.match(check(q).output, /AGENTS\.md sets no publication policy/);
     apply(q, {kit});
     assert.match(readFileSync(join(q, '.govkit', 'worktrees', BRANCH, 'govkit.yaml'), 'utf8'), /^publication: manual$/m);
+  });
+});
+
+describe('at scale, paths into the old folders, and live work', () => {
+  // Whole-spec lines, a merge and a want found during the move; a line-ending rule and code that read the old folders.
+  const SCALE = variant('- `runner/Run location` → remote-runner\n- `runner/Run location line` → remote-runner\n', '- `runner/*` → remote-runner\n- `runner/Run location line` → merged into: `runner/Run location`\n')
+    .replace('## Wants\n', '## Wants\n- `new` · keep · for: remote-runner · Rewrite the Forced local scenario in plain words\n');
+  const withPaths = p => {
+    put(p, '.gitattributes', '* text=auto\nopenspec/changes/archive/** -text -eol\n# openspec/ is the old kit\n');
+    put(p, 'openspec/changes/archive/2026-01-01-first/crlf.txt', 'one\r\ntwo\r\n');
+    put(p, 'src/read.py', 'open("openspec/specs/runner/spec.md")\n'); put(p, 'docs/notes.md', 'See roadmaps/plan-a.\n');
+    git(p, 'add', '-A'); git(p, 'commit', '-q', '-m', 'paths'); git(p, 'branch', '-f', 'change/merged-one', 'main');
+    return p;
+  };
+  test('a whole-spec line, a merge and a found want are placed, asked compactly, written and filed', () => {
+    const p = withProposal(oldProject(), SCALE), r = check(p).output;
+    assert.match(r, /- from runner: 1 of 3: Run location\n/, "a whole-spec line yields to the lines of its own requirements");
+    assert.match(r, /Requirements merged into another that states the same rule \(1\)[^\n]*\n\s+- runner\/Run location line into runner\/Run location/);
+    apply(p, {kit});
+    const cap = parseRequirements(readFileSync(join(p, '.govkit', 'worktrees', BRANCH, 'capabilities', 'remote-runner.md'), 'utf8'));
+    const loc = cap.requirements.find(q => q.name === 'Run location');
+    assert.deepEqual(loc.scenarios.map(x => x.name), ['Short command', 'Forced local', 'Line'], 'the merged requirement\'s scenario follows the kept one\'s');
+    assert.ok(!cap.requirements.some(q => q.name === 'Run location line'), 'the merged requirement is not written on its own');
+    const f = finish(p, {owner: 'yes', env: {}});
+    const all = followUpsOf(p).map(x => x.summary);
+    assert.ok(all.includes('Rewrite the Forced local scenario in plain words'), 'the found want is filed'); assert.equal(f.filed.length, 5, "three wants kept, two changes parked");
+  });
+  test('rules into the old folders are rewritten so the moved files arrive unchanged; code that reads them is listed and filed', () => {
+    assert.equal(rewritePatterns('/openspec/a -text\n!roadmaps/x\n# openspec/ note\n'), '/history/openspec/a -text\n!history/roadmaps/x\n# openspec/ note\n');
+    const p = withProposal(withPaths(oldProject())), S = survey(p);
+    assert.deepEqual(S.paths.map(x => [x.file, x.kind, x.lines.length]), [['.gitattributes', 'patterns', 1], ['docs/notes.md', 'docs', 1], ['src/read.py', 'code', 1]]);
+    const ask = check(p).output;
+    assert.match(ask, /Rules rewritten[^\n]*\.gitattributes \(1 line\)/); assert.match(ask, /likely to break after the move \(1 file\(s\)\); one follow-up is filed[^\n]*\n\s+src\/read\.py \(1 line\)/);
+    apply(p, {kit});
+    assert.equal(readFileSync(join(p, '.govkit', 'worktrees', BRANCH, '.gitattributes'), 'utf8'), '* text=auto\nhistory/openspec/changes/archive/** -text -eol\n# openspec/ is the old kit\n');
+    finish(p, {owner: 'yes', env: {}});
+    assert.equal(git(p, 'show', `${BRANCH}:history/openspec/changes/archive/2026-01-01-first/crlf.txt`), 'one\r\ntwo\r\n', 'the line endings are kept');
+    assert.ok(followUpsOf(p).some(x => /Update the code and settings that still use the old folders/.test(x.summary)));
+    // a rule the move cannot rewrite: finish refuses before committing, rather than change a moved file
+    const q = withPaths(oldProject()); put(q, '.gitattributes', '* text=auto\nopensp*c/changes/archive/** -text -eol\n'); git(q, 'commit', '-qam', 'odd rule'); git(q, 'branch', '-f', 'change/merged-one', 'main');
+    withProposal(q); apply(q, {kit});
+    refuses(() => finish(q, {owner: 'yes', env: {}}), /history-changed[\s\S]*crlf\.txt/);
+    assert.equal(git(q, 'rev-parse', BRANCH), git(q, 'rev-parse', 'main'), 'nothing was committed');
+  });
+  test('another worktree stops the check until it is removed or left on the owner\'s words; a running agent stops apply', () => {
+    const p = withProposal(oldProject()), wt = join(mk(), 'scratch');
+    git(p, 'worktree', 'add', '-q', '--detach', wt, 'main');
+    assert.throws(() => check(p), e => /the worktree .*scratch \(detached\) is still there/.test(e.message));
+    withProposal(p, GOOD.replace('## Architect review', `## Worktrees\n- \`${wt}\` · leave · owner: "leave my scratch"\n\n## Architect review`));
+    assert.match(check(p).output, /Worktrees left as they are, on your words \(1\):\n\s+- .*scratch: "leave my scratch"/);
+    withEnv({FAKE_PASEO_RUNNING: JSON.stringify([join(wt, 'sub')])}, () => {
+      assert.match(check(p).output, /AGENTS ARE RUNNING in .*scratch\/sub: apply refuses/);
+      refuses(() => apply(p, {kit}), /agents-running/);
+    });
+    git(p, 'worktree', 'remove', '--force', wt);
+  });
+  test('the worker step starts a visible, detached Paseo session in the project, and writes only the survey', () => {
+    const p = withProposal(oldProject()), log = join(mk(), 'log'), env = process.env;
+    const r = withEnv({FAKE_PASEO_LOG: log}, () => worker(p, {role: 'architect'}));
+    const calls = readFileSync(log, 'utf8').trim().split('\n').map(l => JSON.parse(l)), run = calls.find(c => c[0] === 'run');
+    const at = k => run[run.indexOf(k) + 1];
+    assert.equal(at('--workspace'), 'w1'); assert.equal(at('--cwd'), p); assert.match(at('--title'), /^architect: mfok-.* move$/);
+    assert.deepEqual([at('--provider'), at('--model'), at('--thinking')], ['claude-bridge', 'claude-fable-5-2', 'high']);
+    assert.match(run.at(-1), /## Architect review/); assert.ok(calls.some(c => c[0] === 'agent' && c[1] === 'detach' && c[2] === 'a1'), 'detached');
+    assert.match(r.output, /Started the architect worker .* detached so that the owner sees it/);
+    assert.ok(existsSync(join(p, '.govkit', 'move', 'survey.txt')));
+    refuses(() => worker(p, {role: 'grouping', specs: 'runner,nosuch', env}), /bad-specs[\s\S]*nosuch/);
+    refuses(() => worker(p, {role: 'boss', env}), /bad-role/);
   });
 });
 
