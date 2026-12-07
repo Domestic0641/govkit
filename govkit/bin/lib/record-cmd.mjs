@@ -14,7 +14,7 @@ import {checkFor, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
-import {purposeField, draft, DRAFT_FILE} from './items.mjs';
+import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -331,9 +331,11 @@ function followSubmit(ctx, o) {
   let text = readFileSync(path, 'utf8');
   if (o.file !== undefined) text = (o.file === '-' ? o.input : readFileSync(o.file, 'utf8')).replace(/\n*$/, '\n');
   text = withoutInstructions(text);
+  const back = restoreFoot(ctx, 'follow-up', name, text);
+  if (back !== null) text = back;
   writeFileSync(path, text);
   const a = analyseFollow(ctx, text), complete = a.rows.every(r => r.status === 'ok');
-  const out = [`received: follow-up for ${name}`, ...rowLines(ctx, {name, kind: 'follow-up', rows: a.rows, cmd: `${name} follow-up`})];
+  const out = [`received: follow-up for ${name}`, ...(back !== null ? ['restored the Record foot'] : []), ...rowLines(ctx, {name, kind: 'follow-up', rows: a.rows, cmd: `${name} follow-up`})];
   if (!complete) return {output: [...out, `incomplete: ${countOf(a.rows)}`].join('\n') + '\n', complete: false};
   const bodies = Object.fromEntries([['why', 'Why it matters'], ['seen', 'What was seen'], ['approach', 'Possible approach'], ['notChecked', 'Not checked']].map(([k, h]) => [k, answerOf(a.secs.find(x => x.heading === `## ${h}`).lines)]));
   const owner = o.owner === undefined ? '' : collapse(o.owner), target = hv(a.e, 'for');
@@ -529,6 +531,8 @@ function analysePlan(ctx, {t, stage, text, dir}) {
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
   return {rows: merge(rows, problems)};
 }
+// The entries the route fills from the owner's words: left as `record new` made them, they are not incomplete.
+const APPROVALS = ['approval', 'intent-approval'];
 // `record submit <name>` with no kind: every draft the started action has, one receipt each.
 function submitAll(ctx, o) {
   if (o.file !== undefined) throw bad('needs-kind', 'give the kind to submit a file: govkit record submit <name> <kind> --file <path>');
@@ -539,10 +543,10 @@ function submitAll(ctx, o) {
   // A draft still as `record new` made it is one line, not each section's instruction.
   const got = files.map(f => {
     const k = kindOfFile(f), made = started.drafts?.[f], p = join(dir, f);
-    if (made && existsSync(p) && sha1(readFileSync(p, 'utf8')) === made.sha1) return {output: `${f}: not yet answered\n`, complete: false};
+    if (made && existsSync(p) && sha1(readFileSync(p, 'utf8')) === made.sha1) return APPROVALS.includes(k.kind) ? {output: `${f}: filled at the route, from the owner's words\n`, complete: true, atRoute: true} : {output: `${f}: not yet answered\n`, complete: false};
     return recordSubmit(ctx, {name: o.name, kind: k.kind, id: k.id});
-  }), n = got.filter(r => !r.complete).length;
-  return {output: got.map(r => r.output).join('\n') + `\n${n ? `${n} of ${got.length} records incomplete` : `all ${got.length} records complete`}\n`, complete: n === 0};
+  }), n = got.filter(r => !r.complete).length, m = got.filter(r => !r.atRoute).length;
+  return {output: got.map(r => r.output).join('\n') + `\n${n ? `${n} of ${m} records incomplete` : m ? `all ${m} records complete` : 'nothing to answer before the owner answers'}\n`, complete: n === 0};
 }
 // The draft files the started action made and still has: the ledger drafts, the items and purposes, the plan at the intent stage.
 function draftFiles(started, dir, stage) {
@@ -569,8 +573,10 @@ function recordSubmitRun(ctx, o) {
     if (given === undefined) throw bad('no-input', 'nothing was given to submit.');
     text = given.replace(/\n*$/, '\n');
   }
+  const back = kind === 'item' || kind === 'purpose' ? restoreFoot(ctx, kind, o.id, text) : null;
+  if (back !== null) text = back;
   const r = receive(ctx, {t, stage, dir, file, path: planPath, text, kind, id: o.id});
-  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...rowLines(ctx, {name, rows: r.rows, kind: r.label, cmd: `${name} ${kind}${idArg(o.id)}`}), ...r.notes.map(n => `note: ${n}`), r.complete ? 'complete' : `incomplete: ${countOf(r.rows)}`];
+  const out = [`received: ${kind}${o.id ? ` ${o.id}` : ''} for ${name}`, ...(back !== null ? ['restored the Record foot'] : []), ...rowLines(ctx, {name, rows: r.rows, kind: r.label, cmd: `${name} ${kind}${idArg(o.id)}`}), ...r.notes.map(n => `note: ${n}`), r.complete ? 'complete' : `incomplete: ${countOf(r.rows)}`];
   return {output: out.join('\n') + '\n', complete: r.complete};
 }
 // The text of a draft taken in: checked, its answered sections stripped of their instructions and written back, the receipt (kind, time, hash of the text kept,

@@ -530,3 +530,12 @@ for (const [openness, open] of [['middle', true], ['low', false]]) test(`E a pla
   assert.match(skeleton(p), /## Is the plan's level right\?/);
   assert.match(p, new RegExp(`^level: ${open ? 'challenge' : 'review'}$`, 'm'));
 }));
+
+test('hand starts the next action itself though this session never started it, and prints no card; when it is not the next, the refusal names the command', () => inRepo(repo => {
+  const wt = planned(repo), {l} = fake();
+  refused('not-started', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /the next action is plan-review: run govkit start plan-review p1\./);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  assert.ok(existsSync(join(wt, '.govkit', 'hand', r.id)));
+  assert.equal(startJson(wt).action, 'plan-review');
+  assert.doesNotMatch(r.output, /^# |## /m, 'no card is printed');
+}));

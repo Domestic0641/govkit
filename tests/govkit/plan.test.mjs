@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -972,4 +972,11 @@ test('checkPlan: the blocks of the tasks part that are due are read from the tem
     assert.deepEqual(dueBlocksOf(dir, beyond).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests'], 'beyond the simple path only the block with no condition is asked');
     assert.deepEqual(hasBlock(beyond, dueBlocksOf(dir, beyond)).map(m => m.split(':')[0]), ['Tests']);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('a path with a slash needs no extension; a bare word does', () => {
+  assert.deepEqual(pathsIn('Where `bin/tool`, `word` and `src/x.mjs`').map(p => p.path), ['bin/tool', 'src/x.mjs']);
+  assert.deepEqual(['bin/remote-test', 'word', 'x.mjs'].map(w => PATH.test(w)), [true, false, true]);
+  assert.equal(parsePlan(mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 `bin/tool`: the find command exists')).tasks[0].steps[0].file, 'bin/tool');
+  assert.equal(parsePlan(mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 `word`: the find command exists')).tasks[0].steps[0].file, null);
 });

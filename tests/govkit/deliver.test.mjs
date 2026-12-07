@@ -36,6 +36,7 @@ const draftOf = wt => join(draftsIn(wt), 'plan-ledger.delivery-review.md');
 test('commandsOf: backticked pieces with a space; a file name or a new: path is not a command', () => {
   assert.deepEqual(commandsOf('`npm test` passes; see `README.md` and `new: a/b.mjs` and `a.txt b.txt`; `node --test x.mjs` too'), ['npm test', 'node --test x.mjs']);
   assert.deepEqual(commandsOf('the tests pass'), []);
+  assert.deepEqual(commandsOf('`bin/tool src/x` and `bin/tool --now`'), ['bin/tool --now']);
 });
 
 test('deliver-check: a passing proof, a failing one and a hung one are recorded with exit code and last lines; flags name them', () => inRepo(repo => {

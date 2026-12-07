@@ -57,6 +57,16 @@ export function draftText(ctx, kind, id, current) {
   return kind === 'purpose' ? text.replace(/^# .*/, `# ${id}`) : text;
 }
 
+// A draft of an item, a purpose or a follow-up (kind 'follow-up', id the name it was seen in) that was overwritten without its "## Record" foot:
+// the text with the foot `record new` would write now, or null when the text has a foot, or no title and sections to give one to.
+export function restoreFoot(ctx, kind, id, text) {
+  if (/^## Record\s*$/m.test(text) || !/^# \S/m.test(text) || !/^## /m.test(text)) return null;
+  const made = kind === 'follow-up'
+    ? newEntry(ctx.kitRoot, 'follow-ups', 'follow-up', {action: 'follow-up', route: 'none', date: today(), session: sessionOf(ctx.env), base: shortRef(ctx.repo, defaultOrHead(ctx.repo)), status: 'offered', 'seen-in': id === '-' ? 'direct work' : id}).replace(/^- entry: \?$/m, '- entry: 1')
+    : draftText(ctx, kind, id, null);
+  return `${text.replace(/\n*$/, '\n\n')}${made.slice(made.lastIndexOf('\n## Record\n') + 1)}`;
+}
+
 // The fields a capability's Purpose holds (records/capability.md), each "- **<field>:** <text>".
 const PURPOSE_FIELDS = ['What it is', 'Why it exists', 'Who uses it, and for what', 'Scope', 'Success'];
 export const purposeField = (text, f) => {
@@ -72,11 +82,13 @@ const staleRecord = (repo, tip, id, ref) => {
 // o: {t, dir, started, route, ownerRoute, collect, earlier, tail}. Returns {purposes, items, overlay, view}.
 export function checkIntentDrafts(ctx, o) {
   const {repo, kitRoot} = ctx, {t, dir, started, route, tail = NOTHING_COMMITTED} = o, ref = defaultOrHead(repo);
-  const touched = [];
+  const touched = [], restored = [];
   for (const [file, d] of Object.entries(started.drafts ?? {})) {
     const m = DRAFT_FILE.exec(file);
     if (!m) continue;
     let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* removed: not collected */ }
+    const back = text === null ? null : restoreFoot(ctx, m[1], m[2], text);
+    if (back !== null) { text = back; writeFileSync(join(dir, file), text); restored.push(file); }
     const tip = d.tip ?? started.recordsTip ?? null;
     // An untouched draft is not collected, unless it is an item whose record is stale: the owner may approve it again as
     // written, against the requirements as they are now (only on the owner's route).
@@ -86,13 +98,13 @@ export function checkIntentDrafts(ctx, o) {
   }
   if (touched.length && !o.ownerRoute)
     throw refuse('needs-owner-route', 'retry-safe', `${touched.map(x => x.file).join(', ')} ${touched.length > 1 ? 'record' : 'records'} what the owner wants, and the route ${route} is not one the owner decides; take the owner's route, or put the draft back.`, tail);
-  const out = {purposes: [], items: [], overlay: {}, view: null, notes: []};
+  const out = {purposes: [], items: [], overlay: {}, view: null, notes: restored.map(f => `${f}: restored the Record foot`)};
   if (!o.collect) return out;
   const purposes = touched.filter(x => x.kind === 'purpose'), items = touched.filter(x => x.kind === 'item');
   const capHolders = templatePlaceholders(kitRoot, 'capability'), itemHolders = templatePlaceholders(kitRoot, 'items');
   const checkHeader = (x, kind, record) => {
     const e = footEntry(x.text), at = k => (e?.header.find(h => h.key === k)?.value ?? '').trim();
-    if (!e) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
+    if (!e) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines; to start it again, delete it and run govkit draft ${t.name} ${kind} ${x.id}.`, tail);
     if (at('kind') !== kind || at('record') !== record) throw refuse('draft-invalid', 'retry-safe', `${x.file}: its kind and record are "${at('kind')}" and "${at('record')}"; ${kind === 'item' ? 'an item is kind item, record items' : 'a purpose is kind purpose, record capability'}.`, tail);
     if (at('route') !== 'pending' && at('route') !== route) throw refuse('entry-elsewhere', 'retry-safe', `${x.file}: its "route" is "${at('route')}" but this call takes "${route}".`, tail);
     return {at, bad: validateEntry(kitRoot, footEntry(commitText(x.text, {route, owner: 'checked', base: 'checked', session: 'checked'})))};
@@ -110,7 +122,7 @@ export function checkIntentDrafts(ctx, o) {
   const capabilities = [...new Set([...capabilityNames(repo), ...purposes.map(p => p.id)])];
   for (const x of items) {
     const it = readItem(x.text);
-    if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines.`, tail);
+    if (!it) throw refuse('draft-invalid', 'retry-safe', `${x.file}: it must be a title, the sections, then a "## Record" foot of "- key: value" lines; to start it again, delete it and run govkit draft ${t.name} item ${x.id}.`, tail);
     if (it.status !== 'wanted') throw refuse('draft-invalid', 'retry-safe', `${x.file}: its status is "${it.status}"; a drafted item is wanted (an item is dropped with govkit item drop).`, tail);
     const {bad} = checkHeader(x, 'item', 'items');
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${x.file}: ${bad[0]}.`, tail);
