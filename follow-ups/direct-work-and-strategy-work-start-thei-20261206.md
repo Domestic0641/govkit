@@ -29,5 +29,5 @@ Where such a worker's result is kept when there is no plan ledger; whether direc
 - for: execution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: work-is-rated (the owner said: Ok yes)
