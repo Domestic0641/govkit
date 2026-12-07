@@ -28,5 +28,5 @@ none
 - summary: The govkit section of AGENTS.md carries a visible notice: managed by govkit, replaced on every update, project rules go outside it
 - for: distribution
 - seen-in: move-from-old-kit
-- status: open
-- note:
+- status: done
+- note: done: Yes
