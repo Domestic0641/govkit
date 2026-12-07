@@ -376,11 +376,15 @@ Written after the approval: the tests, the documentation, then the tasks. For si
 
 **Tests**
 
+Due only when the work is beyond the simple path.
+
 Always filled, so that the plan shows tests were considered: "none", with the reason (what proves the change instead); or, for each test added or changed, the behaviour it protects, the risk that could break it, why this is the cheapest test that shows it, and the task that writes it. A test earns its cost: keep it only while it protects a named accepted behaviour against a credible regression risk, by the cheapest faithful method; prior cost, apparent rigor or test count never justify keeping one. A materially expensive group also states its distinct value, when it runs, and the condition for narrowing or retiring it (`govkit standard testing`).
 
 - `- <"none", with the reason: what proves the change instead>`
 - `- or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>`
 **Documentation**
+
+Due only when the work is beyond the simple path.
 
 Always filled, so that the plan shows documentation was considered. Only two things are documented: the policy or context that shaped or constrained the code, and documentation for users. Nothing that can be read from the code.
 

@@ -130,6 +130,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > traces to a requirement of the items.
 
 ### Tests
+> When: beyond
 > Always filled, so that the plan shows tests were considered: "none", with
 > the reason (what proves the change instead); or, for each test added or
 > changed, the behaviour it protects, the risk that could break it, why this is
@@ -143,6 +144,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 - or, for each test added or changed: <the behaviour it protects> · <the risk that could break it> · <why this is the cheapest test that shows it> · <the task that writes it>
 
 ### Documentation
+> When: beyond
 > Always filled, so that the plan shows documentation was considered. Only two
 > things are documented: the policy or context that shaped or constrained the
 > code, and documentation for users. Nothing that can be read from the code.

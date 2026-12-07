@@ -2278,3 +2278,201 @@ To check: the end of `/tmp/levels-trial/round2/run1.log` shows the report after 
 - [note] AGENTS.md "What is where" still says `capabilities/` lists ten capabilities, which becomes eleven once `proportion` is applied, and does not name `govkit/docs/ratings-policy.md` (as entry 17 noted) · evidence: AGENTS.md line 223
 - [note] In round 2 run 1 the agent did not show the owner the composed simple ask unchanged, as the card's approve-meaning step says: its version gave only the risk rating and no "why this is the least". The ledger records the full composed text as shown. Run 2 showed it nearly whole · evidence: /tmp/levels-trial/round2/run1.log (the ask before "[User] yes"); /tmp/levels-trial/proj-r2-run1 plans/summary-wording/ledger.md entry 1; govkit/cards/planning.md approve-meaning Ask
 - [note] Neither trial round saw the kit rate a request that should be kept off the simple path. Request B was stopped by the agent before planning both times, so the floor for a weakened check is shown only by the rule and the tests · evidence: entries 28 and 33; /tmp/levels-trial/round2/run3.log
+
+---
+
+entry: 47
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: task 11 stands as delivered in its earlier entry; handed again only because task 18 changed files it read
+task: 11
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed for task 11. It was built and committed earlier; its evidence entries are in plans/levels/ledger.md. It was handed again only because task 18 changed files it read.
+
+## Proof observed
+not applicable: the task was not redone, and its proof was not run again here; its earlier entry stands. (The later run of the listed test files and the card check, after task 18, passed: see task 18.)
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 48
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: task 12 stands as delivered in its earlier entry; handed again only because task 18 changed files it read
+task: 12
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed for task 12. It was built and committed earlier; its evidence entries are in plans/levels/ledger.md. It was handed again only because task 18 changed files it read.
+
+## Proof observed
+not applicable: the task was not redone, and its proof was not run again here; its earlier entry stands. (The later run of the listed test files and the card check, after task 18, passed: see task 18.)
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 49
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: task 14 stands as delivered in its earlier entry; handed again only because task 18 changed files it read
+task: 14
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed for task 14. It was built and committed earlier; its evidence entries are in plans/levels/ledger.md. It was handed again only because task 18 changed files it read.
+
+## Proof observed
+not applicable: the task was not redone, and its proof was not run again here; its earlier entry stands. (The later run of the listed test files and the card check, after task 18, passed: see task 18.)
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 50
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: task 15 stands as delivered in its earlier entry; handed again only because task 18 changed files it read
+task: 15
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed for task 15. It was built and committed earlier; its evidence entries are in plans/levels/ledger.md. It was handed again only because task 18 changed files it read.
+
+## Proof observed
+not applicable: the task was not redone, and its proof was not run again here; its earlier entry stands. (The later run of the listed test files and the card check, after task 18, passed: see task 18.)
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 51
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: task 16 stands as delivered in its earlier entry; handed again only because task 18 changed files it read
+task: 16
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Nothing changed for task 16. It was built and committed earlier; its evidence entries are in plans/levels/ledger.md. It was handed again only because task 18 changed files it read.
+
+## Proof observed
+not applicable: the task was not redone, and its proof was not run again here; its earlier entry stands. (The later run of the listed test files and the card check, after task 18, passed: see task 18.)
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 52
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 45f69be0b
+summary: Tests and Documentation blocks are due by the template's `When: beyond` condition, read by the plan check, the draft and record submit
+task: 18
+outcome: done
+worker: tasks-20261207163513 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- govkit/records/plan.md: `### Tests` and `### Documentation` carry `> When: beyond`.
+- govkit/bin/lib/records.mjs: `entryDef` reads `When:` under a `###` block as under a section; `dueText` follows block conditions; new `dueBlocks` and `dueBlocksOf` give the blocks the template makes due.
+- govkit/bin/lib/plan.mjs: `checkPlan` takes `blocks` and asks only for those of Tests and Documentation; the simple-path list is removed.
+- govkit/bin/lib/action.mjs: the tasks draft is `dueText` of the tasks template (the cut by name is removed); the plan check passes `blocks`.
+- govkit/bin/lib/record-cmd.mjs: `record submit` rows for Tests and Documentation only when due; passes `blocks` to the check.
+- tests/govkit/plan.test.mjs: one new case checks against a scratch template whose conditions are changed (a block with none, one with `simple`); the existing simple-plan cases stay.
+- govkit/docs/what-every-record-asks.md: added the line "Due only when the work is beyond the simple path." under Tests and Documentation (the printed instructions changed; edited by hand, as no generator script exists in the repository).
+
+## Proof observed
+node --test of plan, record, open, check-route, action-corrections, render, framework and records tests: tests 280, pass 280, fail 0. `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems". Search of govkit/bin: no condition on the simple path beside Tests or Documentation remains (two comments reworded). passed
+
+## Differs from the task
+no. Only the extra step of editing what-every-record-asks.md was asked for by the planning session. AGENTS.md was left alone, as told.
+
+## What could be improved
+none
+
+## Findings
+none

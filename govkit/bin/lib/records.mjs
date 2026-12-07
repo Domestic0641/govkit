@@ -10,12 +10,12 @@ import {inLevel, LEVELS, CONDITIONS, conditionOk, isDue, follows} from './plan.m
 
 export const SEP = '\n\n---\n\n';
 const KEY = /^([a-z][a-z-]*):(?: (.*))?$/s;
-const HEADING = /^## /;
+const HEADING = /^## /, BLOCK = /^### /;
 // An instruction line of a template section starts with "> ". A section the command fills starts with the line "> (written by the command)".
 export const COMMAND_MARK = '(written by the command)';
 export const isInstruction = l => l === '>' || l.startsWith('> ');
 const instructionText = l => l.slice(2);
-// A template section may carry the line `> When: <condition>` among its instruction lines (the condition is one of plan.mjs CONDITIONS, the same list a card step uses);
+// A template section (a `## ` heading), or a block of it (a `### ` heading), may carry the line `> When: <condition>` among its instruction lines (the condition is one of plan.mjs CONDITIONS, the same list a card step uses);
 // the section is due only when the condition holds. A section with none is always due.
 const WHEN = /^When:[ \t]*(.*?)[ \t]*$/, isWhen = l => isInstruction(l) && WHEN.test(instructionText(l));
 
@@ -80,9 +80,10 @@ export function entryDef(kitRoot, record, kind) {
   }
   const sections = [], guidance = {}, commandFilled = new Set(), whens = {};
   if (first >= 0 && first < (foot >= 0 ? foot : lines.length)) {
-    let cur = null;
+    let cur = null, block = null;
     for (const l of lines.slice(first, foot >= 0 ? foot : lines.length)) {
-      if (HEADING.test(l)) { cur = l; sections.push(l); guidance[l] = []; } else if (isInstruction(l)) { const w = cur && WHEN.exec(instructionText(l)); if (w) whens[cur] = w[1]; else guidance[cur].push(instructionText(l)); }
+      if (HEADING.test(l)) { cur = l; block = null; sections.push(l); guidance[l] = []; } else if (BLOCK.test(l)) block = l;
+      else if (isInstruction(l)) { const w = cur && WHEN.exec(instructionText(l)); if (w) whens[block ?? cur] = w[1]; else guidance[cur].push(instructionText(l)); }
     }
     for (const h of sections) { if (guidance[h][0] === COMMAND_MARK) { commandFilled.add(h); guidance[h].shift(); } guidance[h] = guidance[h].join('\n').trim(); }
   }
@@ -125,9 +126,20 @@ export const dueOf = (kitRoot, plan) => plan?.ratings?.present ? dueSections(kit
 // The text of a template with the sections that are not due taken out (its other lines stay as they are).
 export function dueText(text, def, holds) {
   const out = []; let on = true;
-  for (const l of String(text).split('\n')) { if (HEADING.test(l)) on = isDue(def.whens?.[l], holds); if (on && !isWhen(l)) out.push(l); }
+  let sectionOn = true;
+  for (const l of String(text).split('\n')) {
+    if (HEADING.test(l)) on = sectionOn = isDue(def.whens?.[l], holds); else if (BLOCK.test(l)) on = sectionOn && isDue(def.whens?.[l], holds);
+    if (on && !isWhen(l)) out.push(l);
+  }
   return out.join('\n');
 }
+// The `### ` blocks of a template that are due for a plan with these `holds` (headings without `### `); a block with no `When:` is always due.
+export function dueBlocks(kitRoot, record, kind, holds) {
+  const def = entryDef(kitRoot, record, kind);
+  return templateOf(kitRoot, record, kind).split('\n').filter(l => BLOCK.test(l) && isDue(def.whens?.[l], holds)).map(l => l.replace(/^### /, ''));
+}
+// The blocks of the tasks part that a parsed plan with ratings must hold, read from the template; null for a plan with none.
+export const dueBlocksOf = (kitRoot, plan) => plan?.ratings?.present ? dueBlocks(kitRoot, 'plan', 'tasks', follows(plan).holds) : null;
 // Why a template's `When:` lines are wrong: a condition outside the list (the card check reports them).
 export function templateConditionProblems(kitRoot) {
   const out = [];

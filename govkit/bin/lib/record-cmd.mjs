@@ -5,7 +5,7 @@ import {existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkS
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {templateOf} from './render.mjs';
-import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
+import {newEntry, entryDef, parseLedger, validateEntry, sectionsOf, answerOf, withoutInstructions, isInstruction, sectionsFor, dueOf, dueBlocksOf, SHORT_SECTIONS, OPTIONAL} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
@@ -519,12 +519,12 @@ function draftedItems(dir, stage) {
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
-  const due = dueOf(kitRoot, plan), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
+  const due = dueOf(kitRoot, plan), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
     ...sections.map(name => ({name, section: name, status: 'ok'}))];
-  if (tasksStage) rows.push({name: 'Tests', section: 'Tests', status: 'ok'}, {name: 'Documentation', section: 'Documentation', status: 'ok'}, {name: 'Tasks', section: 'Tasks', status: 'ok'});
+  if (tasksStage) rows.push(...['Tests', 'Documentation'].filter(n => !dueBlocksOf(kitRoot, plan) || dueBlocksOf(kitRoot, plan).includes(n)).map(n => ({name: n, section: n, status: 'ok'})), {name: 'Tasks', section: 'Tasks', status: 'ok'});
   const problems = bad.filter(m => tasksStage || !tasksPartProblem(m)).map(m => ({...planGap(m, plan, due), what: m}));
   for (const r of rows) if (r.status === 'ok' && bad.some(m => new RegExp(`^Meaning: "${r.name}" is missing`).test(m))) r.status = 'missing';
   return {rows: merge(rows, problems)};

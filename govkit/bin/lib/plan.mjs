@@ -670,8 +670,8 @@ export function renumberSteps(text) {
 export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?:|task \S+ still|the plan has no task)/.test(s);
 
 // `due`: for a plan with ratings, the headings of the Meaning's sections that the template makes due and required (records.mjs `dueSections`); the plan check requires those and no others.
-// Without it a plan with ratings is asked for every section.
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null} = {}) {
+// Without it a plan with ratings is asked for every section. `blocks`: likewise for the `### ` blocks of the tasks part (records.mjs `dueBlocksOf`).
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null, blocks = null} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
@@ -748,9 +748,9 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     if (rated && !r.cited.length && follows(p).research !== 'repository') out.push('Research relied on: the ratings take research beyond the repository, so it must cite a research entry (#<n>); "none" is not enough');
     for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
   }
-  // A plan on the simple path holds no Tests or Documentation section (the template's conditions leave them out): its tasks carry their own proof.
+  // The blocks of the tasks part that the template makes due are required; a block it leaves out is not.
   const simplePath = rated && follows(p).path === 'simple';
-  for (const [label, s] of simplePath ? [] : [['Tests', p.tests], ['Documentation', p.documentation]]) {
+  for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]].filter(([l]) => !blocks || blocks.includes(l))) {
     if (!s || !s.filled) out.push(`${label}: not filled (the section holds no bullet)`);
     else if (s.none && !s.reason) out.push(`${label}: "none" has no reason`);
   }

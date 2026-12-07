@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
 import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
@@ -947,4 +950,26 @@ test('simpleShown: the item, why it is the least, the exact requirement text, th
   assert.ok(shown.includes('### Parts affected\n\n- govkit/bin/lib/: the find command · used by: the shell\n- new: tests/x.test.mjs: a print test · used by: the check\n\n### Tasks\n\n1. ') && !shown.includes('Evidence read') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: it is built by a worker'), shown);
   assert.ok(!shown.slice(shown.indexOf('### Parts affected'), shown.indexOf('### Tasks')).includes('`') && !/\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Tasks'))), shown.slice(shown.indexOf('### Tasks')));
   assert.ok(shown.endsWith('no further ask is made.'), shown);
+});
+
+test('checkPlan: the blocks of the tasks part that are due are read from the template\'s conditions, not from the path', () => {
+  const KIT = join(import.meta.dirname, '..', '..', 'govkit'), strip = t => t.replace(/### Tests\n[\s\S]*?(?=### Documentation)/, '').replace(/### Documentation\n[\s\S]*?(?=### 1\.)/, '');
+  const bare = parsePlan(strip(rated())), hasBlock = (plan, blocks) => checkPlan(plan, planCtx({blocks})).filter(m => /^(Tests|Documentation):/.test(m));
+  assert.ok(!strip(rated()).includes('### Tests'), 'the fixture holds neither block');
+  assert.deepEqual(dueBlocksOf(KIT, bare).filter(b => ['Tests', 'Documentation'].includes(b)), [], 'the template leaves both blocks out of simple work');
+  assert.deepEqual(hasBlock(bare, dueBlocksOf(KIT, bare)), [], 'a simple plan with neither block passes');
+  const beyond = parsePlan(strip(rated(RATED.replace('Risk: low', 'Risk: high'))));
+  assert.deepEqual(dueBlocksOf(KIT, beyond).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests', 'Documentation']);
+  assert.equal(hasBlock(beyond, dueBlocksOf(KIT, beyond)).length, 2, 'beyond the simple path both are asked');
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try {
+    for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(KIT, d), join(dir, d), {recursive: true});
+    const f = join(dir, 'records', 'plan.md'), t = readFileSync(f, 'utf8');
+    assert.ok(t.includes('### Tests\n> When: beyond\n'));
+    writeFileSync(f, t.replace('### Tests\n> When: beyond\n', '### Tests\n').replace('### Documentation\n> When: beyond\n', '### Documentation\n> When: simple\n'));
+    assert.deepEqual(dueBlocksOf(dir, bare).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests', 'Documentation'], 'a block with no condition and one due for simple work are both asked of a simple plan');
+    assert.equal(hasBlock(bare, dueBlocksOf(dir, bare)).length, 2);
+    assert.deepEqual(dueBlocksOf(dir, beyond).filter(b => ['Tests', 'Documentation'].includes(b)), ['Tests'], 'beyond the simple path only the block with no condition is asked');
+    assert.deepEqual(hasBlock(beyond, dueBlocksOf(dir, beyond)).map(m => m.split(':')[0]), ['Tests']);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

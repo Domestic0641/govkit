@@ -5,7 +5,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync}
 import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, splitOf} from './render.mjs';
-import {newEntry, entryDef, dueText, dueOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
+import {newEntry, entryDef, dueText, dueOf, dueBlocksOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
@@ -1141,7 +1141,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   // A plan written on the simple path and raised since is still the short plan: it is not refused for the sections it lacks.
   const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && (w => !!w && followsOf(readAt(repo, w.commit, planFile(t.name)))?.path === 'simple')(writtenPlan(repo, t));
   const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
-  const bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort)});
+  const bad = checkPlan(asShort, {items, researchCount, placeholders, forAsk, raised, due: dueOf(kitRoot, asShort), blocks: dueBlocksOf(kitRoot, asShort)});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
@@ -1234,8 +1234,8 @@ function draftPlanRun(ctx, opts) {
   const parsed = Object.fromEntries(wanted.map(id => [id, (intent.overlay[id] ?? view.all[id])?.parsed]).filter(([, p]) => p));
   const asked = started?.firstLook, rated = md => asked ? FACTORS.reduce((s, f) => s.replace(new RegExp(`^${f[0].toUpperCase()}${f.slice(1)}: <.*$`, 'm'), () => `${f[0].toUpperCase()}${f.slice(1)}: ${asked[f].rating} (first guess): ${asked[f].reason}`), md) : md;
   const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating}).holds : null, meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds);
-  // Work on the simple path holds no Tests or Documentation block: its tasks carry their own proof.
-  const tasksTemplate = holds?.simple ? templateOf(kitRoot, 'plan', 'tasks').replace(/^### (Tests|Documentation)\n[\s\S]*?(?=^### )/gm, '') : templateOf(kitRoot, 'plan', 'tasks');
+  // The tasks part holds the blocks its template makes due, by the conditions the template carries.
+  const tasksTemplate = dueText(templateOf(kitRoot, 'plan', 'tasks'), entryDef(kitRoot, 'plan', 'tasks'), holds);
   const text = `# Plan: ${t.name}\n\n${rated(meaningDraft(meaningTemplate, wanted, scenariosOf(parsed, wanted)))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);
