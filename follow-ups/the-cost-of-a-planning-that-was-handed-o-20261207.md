@@ -29,5 +29,5 @@ none
 - for: records
 - seen-in: profiles
 - project: none
-- status: offered
-- note:
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up a-session-s-use-is-recorded-under-one-mo-20261207, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)
