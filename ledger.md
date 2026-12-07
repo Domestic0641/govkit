@@ -1526,3 +1526,89 @@ Build this item now, by the plan `profiles`. It depends on `work-is-rated`, whic
 - the-live-check-has-no-fixed-default-mode-20261206: left. The live check stays a role with its own model, outside the profiles.
 - a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns which host file is read, not what picks a model.
 - a-model-named-for-one-hand-over-is-recor-20261206: left. How a hand-over's own model is recorded is not changed.
+
+---
+
+entry: 16
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: yes [to: approve the item and plan shown before, with the changes described: changing the session's model offered first, no plan review at low effort, the changed model-selection requirement, the exception to the ownership rule, where a session stands, the answer holding for the profile called for, and the planner's own fixes; a fresh review on Fable 5.2 medium follows]
+base: c026880d9
+summary: The item is revised after the plan review: no plan review at low effort, a changed requirement on the owner's choice, where a session stands, and changing the session's model first
+concerns: profiles-follow-the-ratings (model-selection)
+checked: 2026-12-07T19:38:57.924Z
+recorded: 2026-12-07T19:39:58.372Z
+
+## Approved
+- item profiles-follow-the-ratings
+
+## Shown to the owner
+### Item 1 of 1: Each role runs on a profile the ratings pick
+
+- Capability: model-selection (existing)
+- Depends on: work-is-rated
+
+**Contributes to**
+
+- model-selection: the model a role runs on follows the work's ratings, through profiles the owner sets.
+- Objective: Cost: each piece of work is planned, reviewed and carried out on the cheapest profile that is safe for it. Outcome: the strongest profiles go to the work whose ratings call for them.
+
+**Why**
+
+Each role runs on one model whatever the work: an obvious fix and a rewrite of the rules get the same planner and the same reviewer. Most direct work was planned on the strongest model, though by its ratings only a quarter of it needed that.
+
+**What changes**
+
+- The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort that you set for the host or for a project; the kit ships defaults.
+- Each project sets the profile that takes in new requests, by how complex the project is. This repository sets an architect; the kit's default is the strong planner.
+- Intake gives the first-look ratings, and the work then goes to the planner they call for, picked from openness and reach: the normal planner for the simplest work, the strong architect when both are high, the strong planner in between. An executor never plans. One planner writes what is wanted and the plan; when the ratings call for the intake's own profile, the same session carries on.
+- A plan is reviewed in a fresh session that is never at low effort by default: the strong planner reviews the normal planner's plan, and the strong architect reviews every other plan. The normal architect takes in and plans work; it reviews nothing.
+- The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
+- The requirement that you choose each role's model now says what happens when you chose nothing: the role runs on the profile the ratings pick, and on the kit's default for the role only when the work has no ratings.
+- The always-on rule that the session that starts planning owns the change to the end gets one exception: planning handed on with the kit's command, after which the new session owns the change.
+
+**You will see**
+
+- Asking which models a change uses names each role's profile, its model and what picked it.
+- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner, goes on, and offers you the cheaper planner at its next ask. In both cases the first thing offered is to change the model of the session you are in, which the agent does itself where the host lets it, so nothing learned is lost.
+- If a rating is raised after you answered, and the work then calls for a stronger profile than the one you answered for, you are asked again.
+
+**Not included**
+
+- Risk picking the planner: risk decides how the plan and the result are checked, not who writes the plan.
+- A separate writer for what is wanted and for the plan.
+- Profiles for work a person reads or uses, such as documentation and interfaces: stronger models, models that can see, and a person's review of mock-ups or drafts are kept as a follow-up.
+- Any change to how you choose a model for a host, a project, a change or one hand-over: only what happens when you chose nothing changes.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Each role runs on a profile the ratings pick (profiles-follow-the-ratings).
+
+Recommended next step: Build this item now, by the plan `profiles`, after a second review on the strong architect. It depends on `work-is-rated`, which is delivered. Session orchestration comes next, as the owner said.
+## How it was worked out
+The item was approved and its plan went to a fresh review, which sent it back with twelve findings. Four were put to the owner in one ask, with the fixes proposed: no plan review at low effort (a normal planner's plan reviewed by the strong planner, every other by the strong architect); the requirement on the owner's own choice and the always-on rule on who owns a change both changed to stay true; a session at a higher effort counted as at least its profile; and the owner's answer to a weaker session holding only for the profile called for when it was given. The owner answered "yes". The owner also chose to switch the planning session to Fable 5.2 at medium effort, and after seeing it done said: "VERY interesting that you are able to chnage the model mid session. that should be standard practice i had no idea this was even possible." The item now offers changing the session's model first, made by the agent itself where the host lets it.
+
+## Research relied on
+Entry 18: on our own replay of a plan review the reviewer's model found eight of eight known faults at medium effort and five at low, so no plan review runs at low effort. Entry 23: low effort is unsafe for a review that is the gate, and nothing shows that the effort set reaches the model, which the plan now checks first. Entry 24: a session's model and effort can be read from the launcher, which is how the kit says where a session stands.
+
+## Capabilities and overlaps
+The changed requirement (R1) and the added one both stay in the existing capability model-selection: each says which model a role runs on. R1 is changed only in what happens when the owner chose nothing. The always-on rule on who owns a change is a rule, not a requirement, and no requirement states it; the requirement that a worker returns to the planning session (execution R6) covers tasks, research and reviews and is untouched. Overlap: the follow-up on session orchestration builds on the hand-on of planning; kept apart, since this item only makes the hand-on possible. Two follow-ups are taken in: the one-way hand-on of planning, and a task's model named with the planner's own reason.
+
+## Why these items
+One item, unchanged in what it is for: each role runs on the profile the ratings pick. The changed scenarios, the two added ones and the changed requirement are all needed for that one outcome to be true and safe.
+
+## What comes next
+Build this item now, by the plan `profiles`, after a second review on the strong architect. It depends on `work-is-rated`, which is delivered. Session orchestration comes next, as the owner said.
+
+## Follow-ups read
+- when-the-session-that-takes-in-a-request-20261207: taken up by profiles-follow-the-ratings. Planning is handed on one way, with a brief, and the first session steps back.
+- setting-a-model-for-one-task-takes-the-p-20261207: taken up by profiles-follow-the-ratings. A task's profile is named in the plan with the planner's reason.
+- when-risk-is-rated-high-the-plan-s-revie-20261207: left. Only a normal planner's plan now has a reviewer below the strongest; whether high risk should lift it stays open.
+- test-the-profile-rules-by-replaying-fini-20261207: left. The paired replay stays a later measurement.
+- the-live-check-has-no-fixed-default-mode-20261206: left. The live check stays a role with its own model, outside the profiles.
+- a-relative-xdg-config-home-is-silently-i-20261206: left. It concerns which host file is read, not what picks a model.
+- a-model-named-for-one-hand-over-is-recor-20261206: left. How a hand-over's own model is recorded is not changed.
