@@ -28,5 +28,5 @@ none
 - summary: An update commits in a project with --no-verify, skipping the project's own commit hooks
 - for: distribution
 - seen-in: projects-stay-current
-- status: open
-- note: open: Yes to all
+- status: done
+- note: done: Yes
