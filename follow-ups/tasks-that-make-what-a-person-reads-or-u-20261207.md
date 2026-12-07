@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up work-whose-result-a-person-reads-or-uses-20261206, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)
