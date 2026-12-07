@@ -29,5 +29,5 @@ none
 - for: owner-approvals
 - seen-in: levels
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: ok i approve. [to: Accept: merge and push, mark the five fixed follow-ups done, keep the 19 open]
