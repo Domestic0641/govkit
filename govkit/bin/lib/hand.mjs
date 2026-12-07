@@ -253,8 +253,11 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking}) {
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
   const dir = draftDir(repo, t), on = t.name;
   let started = readStart(dir), auto = null;
-  if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit]); started = auto ? auto[0] : null; }
-  if (!started || started.target !== t.label) throw refuse('not-started', 'retry-safe', `no action was started for ${t.label}; a unit is handed from inside a started action (govkit start <action> ${on}).`, NOTHING_WRITTEN);
+  if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
+  if (!started || started.target !== t.label) {
+    let next = null; try { next = nextOf(ctx, doc, t).action; } catch { /* no next action to name */ }
+    throw refuse('not-started', 'retry-safe', `no action was started for ${t.label}; a unit is handed from inside a started action${next ? `; the next action is ${next}: run govkit start ${next} ${on}` : ` (govkit start <action> ${on})`}.`, NOTHING_WRITTEN);
+  }
   const action = started.action;
   if (!UNITS[unit].includes(action)) {
     const can = Object.keys(UNITS).filter(u => UNITS[u].includes(action));

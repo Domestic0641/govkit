@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, pathsIn, PATH} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -780,4 +780,11 @@ test('renumberSteps puts the steps of each task in order and says which', () => 
   assert.match(r.text, /- 1\.1 a\n- 1\.2 b/);
   assert.deepEqual(r.notes, ['task 1: steps 1.1, 1.3 renumbered 1.1, 1.2']);
   assert.deepEqual(renumberSteps(r.text).notes, []);
+});
+
+test('a path with a slash needs no extension; a bare word does', () => {
+  assert.deepEqual(pathsIn('Where `bin/tool`, `word` and `src/x.mjs`').map(p => p.path), ['bin/tool', 'src/x.mjs']);
+  assert.deepEqual(['bin/remote-test', 'word', 'x.mjs'].map(w => PATH.test(w)), [true, false, true]);
+  assert.equal(parsePlan(mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 `bin/tool`: the find command exists')).tasks[0].steps[0].file, 'bin/tool');
+  assert.equal(parsePlan(mutate(PLAN, '- 1.1 `govkit/bin/lib/plan.mjs`: the find command exists', '- 1.1 `word`: the find command exists')).tasks[0].steps[0].file, null);
 });

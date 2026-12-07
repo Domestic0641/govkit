@@ -496,3 +496,12 @@ test('hand starts the action itself when this session started it before; the wai
   const w = handWait(ctx(repo, {launcher: l}), {id: r.id});
   assert.ok(w.output.includes('findings:\n- [open] a finding the reader must see') && w.output.includes('THE-ANSWER-LINE') && w.output.includes('cost: 0.25'), w.output);
 }));
+
+test('hand starts the next action itself though this session never started it, and prints no card; when it is not the next, the refusal names the command', () => inRepo(repo => {
+  const wt = planned(repo), {l} = fake();
+  refused('not-started', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '1'}), /the next action is plan-review: run govkit start plan-review p1\./);
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'plan-review'});
+  assert.ok(existsSync(join(wt, '.govkit', 'hand', r.id)));
+  assert.equal(startJson(wt).action, 'plan-review');
+  assert.doesNotMatch(r.output, /^# |## /m, 'no card is printed');
+}));

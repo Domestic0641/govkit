@@ -550,10 +550,11 @@ function ownerAnswerEntry(ctx, t, owner, rs, route) {
 }
 
 // A session that started `action` for this target before, when it is the next action, starts it again without printing: [the start record, the line saying so], or null.
-export function autoStart(ctx, t, actions) {
+// With `any`, an action this session never started is started too when it is the next one, except planning, which the owner's request begins.
+export function autoStart(ctx, t, actions, {any = false} = {}) {
   const held = heldBy(ctx).starts ?? {}, doc = load(ctx.kitRoot);
   let next; try { next = nextOf(ctx, doc, t).action; } catch { return null; }
-  const action = actions.find(a => a === next && held[`${t.name}:${a}`]);
+  const action = actions.find(a => a === next && (held[`${t.name}:${a}`] || (any && a !== 'planning')));
   if (!action) return null;
   const r = start(ctx, {action, name: t.name, auto: true});
   return [readStart(draftDir(ctx.repo, t)), `started ${action} for ${t.label} again: this session started it before and it is the next action. Its card is as printed earlier (govkit start ${action} ${t.name} --full prints it).`, r.records];

@@ -208,6 +208,8 @@ test('record new with no kind makes every record of the action; record show list
   const all = recordSubmit(c, {name: 'p1'});
   assert.equal(all.complete, false);
   assert.match(all.output, /question\.md: not yet answered[^]*note\.md: not yet answered[^]*records incomplete\n$/);
+  assert.match(all.output, /governance-ledger\.approval\.md: filled at the route, from the owner's words\n/);
+  assert.match(all.output, /\n3 of 3 records incomplete\n$/, 'the approval entry is not counted');
 }));
 
 test('the command writes authority; a section not used is answered "not applicable"', () => inRepo(repo => {
@@ -255,3 +257,19 @@ test('the reviewer line is written by the command: the model of the session, or 
   assert.equal(reviewerLine({env: {}}), 'same context · model unknown');
   assert.equal(sessionModel({env: {ANTHROPIC_MODEL: 'm2'}}), 'm2');
 });
+
+test('an item draft overwritten without its foot is restored by submit, and the follow-up too', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'});
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  const file = join(intentDir(repo), 'item.alpha.md');
+  writeFileSync(file, itemBody({}));   // no "## Record" foot
+  const r = recordSubmit(c, {name: 'p1', kind: 'item', id: 'alpha'});
+  assert.match(r.output, /^received: item alpha for p1\nrestored the Record foot\n/);
+  assert.match(read(file), /\n## Record\n[^]*- kind: item\n/);
+  assert.doesNotMatch(recordSubmit(c, {name: 'p1', kind: 'item', id: 'alpha'}).output, /restored/, 'only once');
+  const f = /^draft: (.+)$/m.exec(recordNew(c, {name: '-', kind: 'follow-up', for: 'notes'}).output)[1];
+  writeFileSync(f, '# Search ignores tags\n\n## Why it matters\nx\n');
+  assert.match(recordSubmit(c, {name: '-', kind: 'follow-up'}).output, /^received: follow-up for -\nrestored the Record foot\n/);
+}));

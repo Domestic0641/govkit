@@ -487,8 +487,8 @@ function parseRisks(text) {
   return {none: none.none, reason: none.reason, assumptions, risks, bad, filled: none.filled};
 }
 const parseDecisions = text => splitSections(text, '###').map(d => { const b = bullets(d.lines); return {title: d.heading.trim(), choice: byLabel(b, 'Choice'), why: byLabel(b, 'Why'), rejected: byLabel(b, 'Rejected')}; });
-// A path in backticks that looks like a repository path: a `/`, a file extension, no space or glob. On the Read line a bare file name counts too.
-export const PATH = /^(?:\.\/)?[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*$/;
+// A path in backticks that looks like a repository path: no space or glob, and a `/` or a file extension (a name with a `/` needs no extension). On the Read line a bare file name counts too.
+export const PATH = /^(?:\.\/)?(?:[\w.@-]+(?:\/[\w.@-]+)*\.[A-Za-z][A-Za-z0-9]*|[\w.@-]+(?:\/[\w.@-]+)+)$/;
 // A step: `- <n>.<m> <file>: <what becomes true>`; the file may stand in backticks, be marked `new:`, or be `(no file)`. `file` is null when none is named.
 const STEP = /^- (\d+)\.(\d+)[ \t]+(.*)$/, FILE_PART = /^(new:[ \t]*)?`?(new:[ \t]*)?([^\s`:()]+)`?(?:[ \t]*\([^)]*\))?[ \t]*:[ \t]*(.*)$/s;
 function parseStep(line) {
