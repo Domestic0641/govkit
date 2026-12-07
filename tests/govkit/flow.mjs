@@ -71,12 +71,13 @@ export function passPlanReview(wt, name = 'p1') {
   fill(join(draftsIn(wt, name), 'plan-ledger.plan-review.md'), {extra: {summary: 'PLAN-REVIEW-MARK'}});
   return route(ctx(wt), {action: 'plan-review', name, route: 'passed'});
 }
-export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no', worker = 'w1 · test') {
+export function execute(wt, name = 'p1', files = {'search.txt': 'DELIVERED-FILE\n'}, differs = 'no', worker = 'w1 · test', actions = null) {
   start(ctx(wt), {action: 'execute', name});
   for (const [p, t] of Object.entries(files)) writeFileSync(join(wt, p), t);
   const file = join(draftsIn(wt, name), 'plan-ledger.evidence.md');
   fill(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker}});
   writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', `## Differs from the task\n${differs}`));
+  if (actions) writeFileSync(file, readFileSync(file, 'utf8').replace('## Actions that needed a yes\nFilled in.', `## Actions that needed a yes\n${actions}`));
   return route(ctx(wt), {action: 'execute', name, route: 'delivered'});
 }
 export function passDeliveryReview(wt, name = 'p1') {

@@ -294,14 +294,14 @@ test('the policy always: a route pushes the branches it committed to; balanced d
 // ---- simple work is merged on its one yes and ends with a report (task 10)
 const PROOF = '`test -f search.txt` shows the file';
 const RATED = (risk = 'low') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: low: one clear way\nReach: low: one file`)
-  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 const SIMPLE = (noChange = false) => RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '').replace(...(noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']))
   .replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']));
 // Simple work carried to where completion is next: no plan review, one delivery review.
-function simpleToCompletion(repo, {noChange = false} = {}) {
+function simpleToCompletion(repo, {noChange = false, actions = null} = {}) {
   seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
   const wt = openAndPlan(repo, {plan: SIMPLE(noChange)});
-  execute(wt); passDeliveryReview(wt);
+  execute(wt, 'p1', undefined, 'no', 'w1 · test', actions); passDeliveryReview(wt);
   return wt;
 }
 const merge = (wt, extra = {}) => { start(ctx(wt), {action: 'completion', name: 'p1'}); return route({...ctx(wt), ...extra}, {action: 'completion', name: 'p1', route: 'accepted'}); };
@@ -327,6 +327,15 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
   assert.doesNotMatch(rep, /cost so far: unknown \(/, 'the cost is not reported as failed');
   assert.match(rep, /Follow-ups the work offered:\n- [a-z0-9-]+ · for notes · Index the notes \(offered; /, 'an offered follow-up is listed and does not hold the merge');
   assert.equal(existsSync(wt), false);
+}));
+
+test('simple work: the report lists the actions the evidence says were taken, or says none was', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo, {actions: '- delete the old index file · where: notes/index.db'});
+  assert.match(reportOf(merge(wt).output), /Actions that needed a yes, taken:\n- task 1: delete the old index file · where: notes\/index\.db\n/);
+}));
+test('simple work: with no action taken the report says so', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo, {actions: 'none'});
+  assert.match(reportOf(merge(wt).output), /Actions that needed a yes, taken:\n- none was taken\n/);
 }));
 
 test('simple work: the report names the cost although the kit that is running lived in the worktree the merge removes', () => inRepo(repo => {

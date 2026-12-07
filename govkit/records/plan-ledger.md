@@ -183,6 +183,11 @@ worker: <the hand that did the tasks, with its model; the command wrote "this se
 > split of the tasks among workers is explained here. On a corrected delivery
 > each corrected task gets a new entry, with outcome `done`, which says which proofs to run again.
 
+## Actions that needed a yes
+> Each action on the list that the task took (its "Actions:" line in the plan),
+> one bullet each: `- <the action> · where: <what it was done to>`. Or "none".
+> An action the task does not name is never taken: return it as an open finding.
+
 ## What could be improved
 > Anything you noticed that could improve the project or the way it works.
 > Offer each one as a follow-up with `govkit follow-up add` (or the draft
@@ -238,6 +243,13 @@ reviewer: written by the command: "same context" or "independent", and the model
 ## Did anything unplanned change?
 > Every changed file no task names is explained, and each other change is
 > inside its task.
+
+## Was every action taken covered by an approval?
+> Compare the actions the evidence says were taken (its section "Actions that
+> needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions
+> that need a yes" and the owner's later yes on the ledger's lines. One that
+> none of them covers is a finding. Say what you compared and what it showed,
+> or "none taken".
 
 ## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
 > When: simple

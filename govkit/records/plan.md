@@ -52,6 +52,16 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 - `<path>`: <what changes there> · used by: <what uses it>
 - Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>
 
+## Actions that need a yes
+> Due on every path. One bullet for each action on the list that always needs
+> the owner's words (rule `always`, rule 1; `govkit rule always`, plus any the
+> project adds under "Actions that always need a yes" in its own agent rules)
+> that the work needs: what it is, where it happens and why the work needs it.
+> Or `- none`, with the reason. The merge and push under the project's
+> publishing setting are not listed. It is part of what the owner approves, so
+> a change to it needs their yes again; a task takes only the actions listed here.
+- <the action: what it is, where it happens, why the work needs it>
+
 ## What changes where
 > When: beyond
 > Optional. The concrete thing the owner is most likely to correct later: a
@@ -158,6 +168,9 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > changes, and any test, card or rule that today says the opposite. Write each
 > path in backticks, relative to the top folder: `dir/file.ext`. For a file the
 > task creates, write `new: dir/file.ext`.
+> Actions: the approved actions the task takes, each from the Meaning's section
+> "Actions that need a yes" or a later yes of the owner with its ledger line,
+> separated by semicolons; or `none`. A task without the line takes none.
 > Steps: `<n>.<m> <file>: <what becomes true there>`, numbered in order; the
 > file is written the same way as in Read, or `(no file)`.
 > Proof: one named test or one short check, and its expected result. A proof
@@ -172,6 +185,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > handed to a worker lets the planning session review it.
 Realizes: <the names of the requirements it realizes, separated by semicolons>
 Read: <the files read to write the task: the code, the tests and the texts it changes, and any test, card or rule that today says the opposite>
+Actions: <the approved actions the task takes, separated by semicolons, or none>
 - <n>.1 <file>: <what becomes true there>
 - <n>.2 (no file): <what becomes true>
 Proof: <one named test or one short check, and its expected result>

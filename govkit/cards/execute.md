@@ -14,6 +14,7 @@ executor
    lines of the Meaning it realizes. On re-entry by `delivery corrected`,
    correct only what the settled delivery findings name.
    - Blocked if: a task cannot be done as written
+   - A returned action not approved (a worker stopped before an action on the always-yes list that no "Actions:" line names) is a blocker for the planner: take `findings`. The executor never approves it.
 2. delegate `hand-tasks` · Use the fewest workers. By default hand all of
    the change's tasks to one worker in one hand (`govkit hand <name> --unit
    tasks --tasks 1,2,3`, listing every task number, then `govkit hand

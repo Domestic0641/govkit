@@ -51,7 +51,7 @@ test('B packet research: the questions picked, only the report template, the ske
   assert.match(r.output, /Then: govkit hand wait research-\d{14}\n$/);
 }));
 
-test('B packet tasks: the tasks asked, the Meaning they realize, Tests and Documentation; evidence entries per task', () => inRepo(repo => {
+test('B packet tasks: the tasks asked, their actions line, the Meaning they realize, Tests and Documentation; evidence entries per task', () => inRepo(repo => {
   const wt = planned(repo); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
   const {l, calls} = fake(), r = hand(ctx(wt, {launcher: l}), {...P, unit: 'tasks', tasks: '2'}), p = packetOf(wt, r.id);
@@ -60,6 +60,7 @@ test('B packet tasks: the tasks asked, the Meaning they realize, Tests and Docum
   assert.ok(p.includes('### Meaning: Decisions') && p.includes('### Meaning: Executive summary') && !p.includes('### Meaning: How each scenario is shown') && !p.includes('### Meaning: Not included'), 'task 2 realizes Decisions: no scenario rows');
   assert.ok(p.includes('### Tests') && p.includes('### Documentation'));
   assert.match(skeleton(p), /\ntask: 2\n/);
+  assert.ok(p.includes('\nActions: ACTION-TWO-MARK\n') && p.includes('take only those actions'), 'the task\'s Actions line reaches the packet, which says the worker takes only those');
   const one = packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit: 'tasks', tasks: '1'}).id);
   assert.ok(one.includes('### Meaning: How each scenario is shown (the rows for the requirements these tasks realize)\n\n| Item |') && one.includes('| alpha | Notes can be searched | A word finds a note |') && !one.includes('### Meaning: Decisions'));
   assert.equal(calls().find(c => c[0] === 'run').at(calls().find(c => c[0] === 'run').indexOf('--title') + 1), 'execution · tasks 2 · p1');
@@ -498,7 +499,7 @@ test('hand starts the action itself when this session started it before; the wai
 }));
 
 // ---- a plan with ratings (task 9): its first review is a fresh reviewer's, and the packet names the ratings
-const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n';
 const ratedHplan = (risk = 'middle', openness = 'low') => HPLAN('check').replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: ${openness}: REASON-OF-OPENNESS\nReach: low: REASON-OF-REACH`)
   .replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 

@@ -71,6 +71,7 @@ export const HPLAN = (review = 'check') => `${PLAN('p1')
 
 Realizes: Decisions
 Read: \`README.md\`
+Actions: ACTION-TWO-MARK
 - 2.1 \`README.md\`: TASK-TWO-MARK
 Proof: passes
 Where: here
