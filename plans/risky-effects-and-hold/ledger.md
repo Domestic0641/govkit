@@ -565,4 +565,4 @@ The delivery review's comparison sits in the description of `stays-within-plan` 
 none
 
 ## Findings
-- [open] `stays-within-plan` runs only for simple work (`When: simple`), so work beyond the simple path has no delivery-review step that compares the actions taken with those approved · evidence: govkit/cards/delivery-review.md steps 3-4 · touches: tasks
+- [corrected] `stays-within-plan` runs only for simple work (`When: simple`), so work beyond the simple path has no delivery-review step that compares the actions taken with those approved · evidence: govkit/cards/delivery-review.md steps 3-4 · touches: tasks · why: task 6 adds a delivery-review step due on every path that compares the actions, and takes the comparison out of stays-within-plan

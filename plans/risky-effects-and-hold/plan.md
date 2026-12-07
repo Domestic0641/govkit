@@ -201,3 +201,12 @@ Actions: none
 - 5.7 `govkit/trace.md`: rows for the two new requirements and the changed ones
 Proof: `node govkit/bin/check-cards.mjs` reports no problem, and `node --test tests/govkit/render.test.mjs` passes
 Where: a worker
+
+### 6. The delivery review compares the actions on every path
+Realizes: Some actions always need the owner's yes
+Read: `govkit/cards/delivery-review.md`, `govkit/records/plan-ledger.md`, `govkit/docs/placement.md`, `tests/govkit/framework.test.mjs`, `tests/govkit/render.test.mjs`
+Actions: none
+- 6.1 `govkit/cards/delivery-review.md`: a step with no `When:` line, due on every path, compares the actions the evidence says were taken with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines, one that none of them covers being a finding; `stays-within-plan` no longer carries that comparison
+- 6.2 `govkit/records/plan-ledger.md`: the delivery review entry has the section the new step produces, if the card's schema needs one
+Proof: `node govkit/bin/check-cards.mjs` reports no problem, and `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` passes
+Where: a worker
