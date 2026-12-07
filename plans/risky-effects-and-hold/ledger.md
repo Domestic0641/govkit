@@ -566,3 +566,36 @@ none
 
 ## Findings
 - [corrected] `stays-within-plan` runs only for simple work (`When: simple`), so work beyond the simple path has no delivery-review step that compares the actions taken with those approved · evidence: govkit/cards/delivery-review.md steps 3-4 · touches: tasks · why: task 6 adds a delivery-review step due on every path that compares the actions, and takes the comparison out of stays-within-plan
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: risky-effects-and-hold
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: 1ef3c222c
+summary: Delivery review gets its own step on every path that compares actions taken with the approvals.
+task: 6
+outcome: done
+worker: tasks-20261207204056 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/cards/delivery-review.md`: new step 4 `actions-match`, no `When:` line (due on every path), comparing the actions the evidence says were taken with the tasks' "Actions:" lines, the plan's "Actions that need a yes" and the owner's later yes on the ledger's lines; one none covers is a finding. `stays-within-plan` no longer carries that comparison (now step 5, still `When: simple`). Later steps renumbered; the new step is in the records list and in the decided-by lists of both routes.
+- `govkit/records/plan-ledger.md`: delivery-review entry gained the section "Was every action taken covered by an approval?", placed before the "stay within" section.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems". `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs`: pass 19, fail 0. passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+- [note] `govkit/trace.md` line 15 still names `stays-within-plan` for the actions comparison; it should name `actions-match` · evidence: govkit/trace.md 15 (outside this task's files, not edited)

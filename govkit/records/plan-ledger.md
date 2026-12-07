@@ -244,6 +244,13 @@ reviewer: written by the command: "same context" or "independent", and the model
 > Every changed file no task names is explained, and each other change is
 > inside its task.
 
+## Was every action taken covered by an approval?
+> Compare the actions the evidence says were taken (its section "Actions that
+> needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions
+> that need a yes" and the owner's later yes on the ledger's lines. One that
+> none of them covers is a finding. Say what you compared and what it showed,
+> or "none taken".
+
 ## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
 > When: simple
 > Every changed file is in the plan's Parts affected, the work is still as

@@ -28,19 +28,24 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks
    - Produces: `plan-ledger` › delivery-review
-4. review `stays-within-plan` · Check that the work stayed within what the owner approved in the one ask. Compare the actions the evidence says were taken (its section "Actions that needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines; one that none of them covers is a finding.
+4. review `actions-match` · Compare the actions the evidence says were taken (its section "Actions that needed a yes") with the tasks' "Actions:" lines, the plan's section "Actions that need a yes" and the owner's later yes on the ledger's lines; one that none of them covers is a finding.
+   - Ask: was every action taken covered by an approval
+   - Of: `read-delivery`
+   - Against: `plan` › tasks; `plan-ledger` › evidence
+   - Produces: `plan-ledger` › delivery-review
+5. review `stays-within-plan` · Check that the work stayed within what the owner approved in the one ask.
    - When: simple
    - Ask: does the result stay within its listed parts, its ratings and every requirement the item did not name
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-5. review `tests-and-documents` · Check the planned tests and documents.
+6. review `tests-and-documents` · Check the planned tests and documents.
    - When: beyond
    - Ask: were the planned tests and documents made
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-6. review `criteria-shown` · Check each scenario against the evidence.
+7. review `criteria-shown` · Check each scenario against the evidence.
    - When: beyond or requirement-text
    - Ask: is each scenario shown by evidence
    - Of: `read-delivery`
@@ -48,17 +53,19 @@ by independent-review
    - Produces: `plan-ledger` › delivery-review
 
 **Records:**
-- `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, `stays-within-plan`, `tests-and-documents`, `criteria-shown`
+- `plan-ledger` › delivery-review — `read-delivery`, `tasks-delivered`, `nothing-unplanned`, `actions-match`, `stays-within-plan`, `tests-and-documents`, `criteria-shown`
 
 **Routes:**
 - **passed** → completion
   - Kind: next
   - Decided by:
+    - `actions-match`
     - `stays-within-plan`
     - `criteria-shown`
 - **findings** → planning
   - Kind: next
   - Decided by:
+    - `actions-match`
     - `stays-within-plan`
     - `criteria-shown`
 
