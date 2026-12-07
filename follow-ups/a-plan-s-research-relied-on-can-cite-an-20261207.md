@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: risky-effects-and-hold
 - project: none
-- status: open
-- note: open: yes
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up the-packet-for-a-plan-review-prints-a-re-20261206, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)
