@@ -28,5 +28,5 @@ Whether renaming the main workspace is wanted when several changes are planned f
 - summary: A change and all its sessions sit in one clearly labelled workspace, and each session is named by its role first
 - for: execution
 - seen-in: direct work
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up session-orchestration-one-strategy-sessi-20261207, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)

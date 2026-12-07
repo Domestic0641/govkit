@@ -28,5 +28,5 @@ What Paseo allows for renaming or moving a running agent.
 - summary: Once work starts on a change, the planning session is renamed for it or moved to the change's workspace, beside its workers.
 - for: execution
 - seen-in: owner-facing-approvals
-- status: open
-- note:
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up session-orchestration-one-strategy-sessi-20261207, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)

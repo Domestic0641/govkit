@@ -28,5 +28,5 @@ none
 - summary: One change made two Paseo workspaces of the same name: one for its research hand-over before open, another at open.
 - for: new capability
 - seen-in: owner-facing-approvals
-- status: open
-- note: open: Keep all.
+- status: done
+- note: done: Yes to all (asked: merge into the follow-up session-orchestration-one-strategy-sessi-20261207, which is kept; what this one adds is in govkit/audit/follow-ups-sorted-20261207.md, section D)
