@@ -234,3 +234,102 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: card-faults
+action: delivery-review
+route: passed
+date: 2026-12-07
+session: 01a252d7-566e-703e-9dd1-8a58d1ad8e66
+authority: none needed
+base: 8fd25d704
+summary: passed: the three tasks are delivered as planned, inside the listed parts, with no action needing a yes and one note on the wider refusal
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/render.test.mjs tests/govkit/framework.test.mjs` · exit 0 · 0.6 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 22 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 18.111056
+      type: 'test'
+      ...
+    1..22
+    # tests 22
+    # suites 0
+    # pass 22
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 518.551086
+- task 2 · `node --test --test-name-pattern="level|first look|draft" tests/govkit/action-intent.test.mjs tests/govkit/open.test.mjs tests/govkit/plan.test.mjs` · exit 0 · 21.5 s
+    # Subtest: follows: a plan with a Review line and no ratings gives what its level means today
+    ok 41 - follows: a plan with a Review line and no ratings gives what its level means today
+      ---
+      duration_ms: 1.255847
+      type: 'test'
+      ...
+    1..41
+    # tests 41
+    # suites 0
+    # pass 41
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 21428.821972
+- task 3 · `node --test --test-name-pattern="summary|simple work: the route merges" tests/govkit/plan.test.mjs tests/govkit/complete-merge.test.mjs` · exit 0 · 8 s
+    # Subtest: the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+    ok 6 - the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder
+      ---
+      duration_ms: 0.758444
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7917.160894
+
+## Mechanical check
+- Size: 16 files changed, +100 -19 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 3): The refusal is raised in `readyToPlan`, so `open` refuses a drafted, unsubmitted item the same way as `record new plan`; before, both said the item was neither drafted nor wanted.
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 266.8 s
+- Proof lines: task 1 b5429ea7b24b; task 2 8bbfbd291d06; task 3 96ab6fd4ea21
+- Checked on: code f3b361e48cc6ec75c32d2fb823d68bf2e2811fca · default branch e86f4b1b0000090f012eb14eec4c035b0504a24f · project check passed
+flags: differs from the task, task 2
+
+## What was read and what the check flagged?
+I read the mechanical check, the plan (Parts affected, Actions that need a yes, the three tasks), the evidence entries 2 to 4, the item, the requirements of planning and records, the list of changed files, and the whole diff c08b1d4d3..8fd25d704 apart from the plan's own ledger. The check shows all three proofs exit 0 (22, 41 and 6 passing), the project check passed, no changed file is unnamed and no named file is unchanged. It flagged one thing: task 2's evidence says it differs from the task, because the refusal of a drafted, unsubmitted item is raised in `readyToPlan` and so also reaches `govkit open`.
+
+## Is each task delivered as planned?
+- Task 1: yes. In `govkit/cards/planning.md` the "Also at this stop" text is now continuation of the Ask field of `approve-intent`; `stepLines` in `govkit/bin/lib/framework.mjs` takes `opts.noWhen` and `serialize` still calls it without options; `govkit/bin/lib/render.mjs` passes `noWhen` whenever conditions are known and the left-out line says "the first look put the work on" when `follows.source === 'look'`; `lookFollows` in `govkit/bin/lib/action.mjs` adds `source: 'look'` and its result is the `follows` given to `renderCard` (lines 480 to 502). The new render tests are structural (When-line presence, the left-out line differing by source, every step field label in the card source being one of `STEP_PARTS`, the Ask holding the follow-up text), and the existing intent-card case was brought in line by stripping When lines. Proof passed, 22 of 22.
+- Task 2: yes. `draftPlanRun` writes `Where: a worker` when the first look's path is simple and keeps the placeholder otherwise; `readyToPlan` refuses with `item-not-submitted` (retry-safe) naming `govkit record submit <name> item --id <id>`; `setFirstLook` in `govkit/bin/lib/level.mjs` adds the line with `govkit start planning <name>` only for the simple path; the template and the guide read the same new Where guidance. Tests check presence or absence of the command and the refusal code, not sentences. Proof passed, 41 of 41. The difference the evidence names is judged below.
+- Task 3: yes. `taskSummary` in `govkit/bin/lib/plan.mjs` drops angle brackets and extra spaces; `record-cmd.mjs` prefill and the route in `action.mjs` both use it; `simpleReport` in `complete.mjs` strips a leading `task <n>:` so the number shows once; the AGENTS.md line no longer counts capabilities and is outside the managed section. Tests cover the summary against the plan template's placeholders and the report line with and without the prefix. Proof passed, 6 of 6.
+
+## Did anything unplanned change?
+No. Every changed file is named by a task's steps or Read line, and `plans/card-faults/ledger.md` is the plan's own record. The only change beyond a task's words is task 2's refusal also reaching `govkit open`, since both commands go through `readyToPlan`; it is inside the item's "Naming an item that is drafted and not yet submitted is refused with the words that it must be submitted first", and replaces a message that was wrong (it said the item was neither drafted nor wanted). Recorded as a note.
+
+## Was every action taken covered by an approval?
+None taken. All three evidence entries say "none" under Actions that needed a yes; each task's Actions line is "none" and the plan's section says none. The diff touches only files of this repository on the change's branch.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Every changed file is in the plan's Parts affected (the tests under `tests/govkit/`). The ratings hold: each fix is one printed text or one prefilled line, a revert undoes it, and no check or guard is weakened; the new refusal adds a guard rather than removing one. No requirement is made untrue: the records requirement that a message gives the command that corrects it (records R2) is served better by the new refusal, and the requirement that a command judges form, not words (records R3), is untouched. The planning requirements are unaffected.
+
+## What could be improved
+none
+
+## Findings
+- [note] Task 2's refusal of a drafted, unsubmitted item is also raised by `govkit open`, because it sits in `readyToPlan`; this is inside the item and replaces a wrong message · evidence: govkit/bin/lib/action.mjs readyToPlan, evidence entry 3
