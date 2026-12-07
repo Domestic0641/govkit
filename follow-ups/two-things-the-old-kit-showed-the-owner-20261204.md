@@ -28,5 +28,5 @@ Whether the owner wants either.
 - summary: Two things the old kit showed the owner at approval are missing with no recorded decision: the risky effects named one by one, and approve but hold before execution.
 - for: new capability
 - seen-in: direct work
-- status: open
-- note: open: Yes to both
+- status: taken
+- note: taken: risky-actions-need-a-yes (the owner said: approve.)
