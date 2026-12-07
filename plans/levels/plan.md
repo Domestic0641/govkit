@@ -337,6 +337,8 @@ Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/record-cmd.mjs`, `govkit/record
 - 4.2 `govkit/records/plan.md`: a section "Parts affected" with its instruction: one bullet for each part (its path, what changes there, what uses it) and a last bullet naming the project's own evidence that was read, or that none bears on the work; the instruction of "What changes where" says that it need not repeat the paths.
 - 4.3 `govkit/bin/lib/plan.mjs`: for a plan with ratings the plan check requires the section, needs at least one listed path that exists, and refuses a task step whose file lies outside every listed part, naming the step; a `new:` file inside a listed folder is accepted.
 - 4.4 `govkit/bin/lib/record-cmd.mjs`: the plan's completeness rows hold the section.
+- 4.5 `tests/govkit/plan.test.mjs`: new cases: a plan whose ratings take research beyond the repository (openness and risk both middle or high) and whose "Research relied on" cites no entry is refused, naming it; with a cited entry, or with lower ratings, it is accepted.
+- 4.6 `govkit/bin/lib/plan.mjs`: for a plan with ratings the plan check refuses "Research relied on" with no cited research entry when the function says research goes beyond the repository.
 Proof: `node --test tests/govkit/plan.test.mjs` passes.
 Where: a worker
 
