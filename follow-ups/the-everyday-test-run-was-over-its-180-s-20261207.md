@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: intake-setting
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes to all
