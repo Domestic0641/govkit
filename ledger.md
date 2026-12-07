@@ -1028,3 +1028,143 @@ Read: the open follow-ups for authority, review, research, owner-approvals, comp
 - left, related: two-things-the-old-kit-showed-the-owner-20261204 (risky effects, approve but hold); work-whose-result-a-person-reads-or-uses-20261206; tasks-that-write-cards-rules-the-constit-20261205 and a-later-item-on-model-selection-and-cont-20261204 (partly answered by `profiles-follow-the-ratings`, the rest left); the-meaning-stage-steps-print-only-after-20261204 (the plan for `work-is-rated` should read it); the-live-check-has-no-fixed-default-mode-20261206.
 - the others: not applicable to these items.
 
+
+---
+
+entry: 11
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: Yes
+base: fd81684ec
+summary: The two items revised before planning: approval stays before review, the second factor is openness of the problem, a requirement change is rated on its own, one planner picked from openness and reach, the reviewer one profile above the planner.
+concerns: work-is-rated (proportion, authority, review, research, owner-approvals, completion); profiles-follow-the-ratings (model-selection); purpose proportion
+checked: 2026-12-07T05:03:05.584Z
+recorded: 2026-12-07T05:03:09.431Z
+
+## Approved
+- purpose proportion
+- item work-is-rated
+- item profiles-follow-the-ratings
+
+## Shown to the owner
+### Item 1 of 2: The process a piece of work gets follows three ratings
+
+- Capability: proportion (existing), authority (existing), review (existing), research (existing), owner-approvals (existing), completion (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- proportion: gives the kit its one way of rating work and says what the ratings decide.
+- authority: direct work becomes the simple path inside the kit, so all directed work is rated and recorded.
+- review: a plan is reviewed because of its ratings, not at a level chosen apart; simple work has no plan review.
+- research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
+- owner-approvals: the ask shows the ratings and what follows from them; simple work is asked once.
+- completion: simple work is merged on the yes to its one ask and ends with a report.
+- Objective: Cost and the owner's time: simple work carries no step that finds nothing. Outcome: care goes where a mistake, or a missed gain, would cost most.
+
+**Why**
+
+Work today is either "governed", carrying every stop and review even when little is at stake, or "direct", which leaves no record and runs out of the owner's sight. Which of the two a piece of work gets is decided by habit, and how hard it is reviewed and researched by a separate guess each time.
+
+**What changes**
+
+- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
+- The ratings are a first guess when planning begins and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
+- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its plan opens with what is wanted, including the exact text of any requirement it changes, then the parts affected and the tasks. This replaces direct work, and it leaves a record.
+- All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
+- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
+
+**You will see**
+
+- Every ask shows three ratings with a line of reason each, and what follows after your yes: the path, whether the plan is reviewed, and how the result is checked.
+- A simple piece of work goes from your one yes to a report, with its worker visible and its cost counted, and no plan review or acceptance ask in between.
+- The card and the record drafts an agent is given for simple work are visibly shorter than those for other work.
+
+**Not included**
+
+- Which model each role runs on: the item `profiles-follow-the-ratings`.
+- Moving the plan's review before your approval: you approve first, as today.
+- Wanted items folded into plans for work beyond the simple path: kept as a follow-up.
+- A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
+- Work whose result a person reads or uses, and its proof: kept as a follow-up.
+- The strategy layer and the self-improvement loop.
+
+### Item 2 of 2: Each role runs on a profile the ratings pick
+
+- Capability: model-selection (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- model-selection: the model a role runs on follows the work's ratings, through profiles the owner sets.
+- Objective: Cost: each piece of work is planned, reviewed and carried out on the cheapest profile that is safe for it. Outcome: the strongest profiles go to the work whose ratings call for them.
+
+**Why**
+
+Each role runs on one model whatever the work: an obvious fix and a rewrite of the rules get the same planner and the same reviewer. Most direct work was planned on the strongest model, though by its ratings only a quarter of it needed that.
+
+**What changes**
+
+- The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort that you set for the host or for a project; the kit ships defaults.
+- Each project sets the profile that takes in new requests, by how complex the project is. This repository sets an architect; the kit's default is the strong planner.
+- Intake gives the first-look ratings, and the work then goes to the planner they call for, picked from openness and reach: the normal planner for the simplest work, the strong architect when both are high, the strong planner in between. An executor never plans. One planner writes what is wanted and the plan; when the ratings call for the intake's own profile, the same session carries on.
+- A plan is reviewed one step above its planner, in a fresh session: the strong planner reviews the normal planner's plan, the normal architect the strong planner's, and the strong architect an architect's.
+- The delivery is checked on the planner's profile. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
+
+**You will see**
+
+- Asking which models a change uses names each role's profile, its model and what picked it.
+- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner.
+
+**Not included**
+
+- Risk picking the planner: risk decides how the plan and the result are checked, not who writes the plan.
+- A separate writer for what is wanted and for the plan.
+- Profiles for work a person reads or uses, such as documentation and interfaces: stronger models, models that can see, and a person's review of mock-ups or drafts are kept as a follow-up.
+- Any change to how you choose a model for a host, a project, a change or one hand-over.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, The process a piece of work gets follows three ratings (work-is-rated); item 2, Each role runs on a profile the ratings pick (profiles-follow-the-ratings).
+
+Recommended next step: Plan `work-is-rated` first, alone. With approval kept before review it is much smaller than first thought: the ratings replace the review level, and the simple path is added. `profiles-follow-the-ratings` depends on it; plan it as its own change once the first is merged.
+## How it was worked out
+A revision of the intent approved on 2026-12-07 ("Ok yes"), made before any plan was written. The owner's questions after that approval changed it:
+- Approval stays before review: "Does it make more sense to keep approval before review given that the fast path will not have a review". The plan's review is a step the simple path skips; nothing exists before the owner's yes, as before.
+- A requirement change is rated on its own: "I thought we agreed that some direct work shoudk be able to change requirements. Doesn't each requirement be assessed for its own risks". Only a weakened check or guard is at least middle.
+- The simple path's plan opens with what is wanted: "Shoukd items just be the first section of what ultimately becomes the plan?" Done for the simple path; for other work it is a follow-up.
+- The second factor is openness, of the problem: "uncertainty is not about the level of certainty that we have in the plan. It's about the open-endedness of the problem"; "openness should just stay ... about the problem, the initial problem and not about the specific way of building it".
+- When the ratings are made: a quick first assessment "when the agent initially enters planning just based on what the information the agent has received", and before the approval "it should say based on this approval ... we are or not going to a review".
+- Risk includes the project's objectives, both ways: "it can impact directly the objectives of the project"; "It's also a risk of not being successful in meeting the objective".
+- An open problem that is otherwise simple gets "a simple review", not an adversarial one.
+- Models: risk does not pick the planner ("I don't think that risk does and have to decide which model we use to plan"); no separate writer of the item and of the plan ("we're adding so much complication"); an executor never plans ("simple pass, I don't think it should ever be planned by an executor"); the reviewer is "relative to who the planner is" (Opus low is reviewed by Opus medium, "Fable Lowe can be the reviewer of Opus Medium", Fable by Fable medium); "Project sets its strategic planning setting based on the overall complexity of the project ... just for like intake of initial ideas. Those ideas could end up being very simple and then it it goes to a lower setting."
+- The owner's "Yes" (2026-12-07) was to revising both items to this design.
+- Still the planner's reading, not the owner's exact words: that simple work ends with a report and no acceptance ask; that "strong planner" names a stronger setting than "normal planner".
+
+## Research relied on
+Entry 18 (note): the three factors and what our own record showed, as before. Entry 19 and the report drafted with this intent (the surfaces): the review level is read in about 30 places, and moving the review before the owner's approval would rework about 14 guards and need a branch before the owner's yes; that cost against a small gain is why approval stays first.
+
+## Capabilities and overlaps
+- proportion (new, purpose reworded for the factor's new name): how much process a piece of work gets. It holds the factors, when they are rated, and what they decide; it leaves out what each step is.
+- authority R4 (changed): direct work becomes the simple path.
+- review R1, R2, R4 (changed), R3 (removed): what a review reads and judges stays in review; how hard is no longer chosen there.
+- research R3 (changed): what research always covers stays in research; how far beyond is decided in proportion and only named here.
+- owner-approvals R1, R8 (changed): what an ask shows, and where the owner is asked. R4 is no longer changed.
+- completion R1 (changed): what lets a change reach the default branch.
+- model-selection (added): which profile a role runs on.
+- Overlaps: as before. New follow-up kept apart: a wanted item as the first section of its plan for all work.
+
+## Why these items
+- `work-is-rated`: the ratings and the steps they decide are one outcome; ratings that decided nothing would not be worth accepting alone.
+- `profiles-follow-the-ratings`: which model does the work is a separate outcome the owner can accept or leave on its own, built after the first.
+
+## What comes next
+Plan `work-is-rated` first, alone. With approval kept before review it is much smaller than first thought: the ratings replace the review level, and the simple path is added. `profiles-follow-the-ratings` depends on it; plan it as its own change once the first is merged.
+
+## Follow-ups read
+As at the first approval. Added since: a-wanted-item-is-the-first-section-of-it-20261207 (left: the rest of what the simple path starts) and a-change-s-workspace-is-made-at-its-firs-20261207 (left, for execution).
+

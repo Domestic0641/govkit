@@ -9,18 +9,19 @@ Each role runs on one model whatever the work: an obvious fix and a rewrite of t
 
 ## What changes
 - The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort that you set for the host or for a project; the kit ships defaults.
-- A project says which profile leads its work, that is, rates it and works out with you what is wanted. The kit's default is the strong planner, and no project may set an executor profile. This repository sets an architect.
-- The planner of each piece of work is picked from its uncertainty and reach once what is wanted is settled: an executor when both are low, up to the strong architect when both are high or the work is wording that carries meaning.
-- A plan is reviewed on the normal architect, or on the strong architect when any rating is high, and never on a weaker profile than its planner's. The delivery is checked on the planner's profile.
-- Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment. A model you name yourself still wins over every pick.
+- Each project sets the profile that takes in new requests, by how complex the project is. This repository sets an architect; the kit's default is the strong planner.
+- Intake gives the first-look ratings, and the work then goes to the planner they call for, picked from openness and reach: the normal planner for the simplest work, the strong architect when both are high, the strong planner in between. An executor never plans. One planner writes what is wanted and the plan; when the ratings call for the intake's own profile, the same session carries on.
+- A plan is reviewed one step above its planner, in a fresh session: the strong planner reviews the normal planner's plan, the normal architect the strong planner's, and the strong architect an architect's.
+- The delivery is checked on the planner's profile. Each task runs on the executor, on the cheap executor when the plan marks it as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name another profile for a task, with its reason. A model you name yourself still wins over every pick.
 
 ## You will see
-- Asking which models a change uses names each role's profile, its model and the rating that picked it.
-- Simple, low-reach work is planned and carried out by one executor session, and work on the rules is planned on the strong architect, without your saying so each time.
+- Asking which models a change uses names each role's profile, its model and what picked it.
+- A session that is on a weaker profile than the ratings call for is told so and stops to ask you; one on a stronger profile is told that the work can go to a cheaper planner.
 
 ## Not included
-- The kit starting the leading session itself: it stays the session you open, and the kit says which profile the project asks for it.
-- Choosing a model by the kind of file a task writes.
+- Risk picking the planner: risk decides how the plan and the result are checked, not who writes the plan.
+- A separate writer for what is wanted and for the plan.
+- Profiles for work a person reads or uses, such as documentation and interfaces: stronger models, models that can see, and a person's review of mock-ups or drafts are kept as a follow-up.
 - Any change to how you choose a model for a host, a project, a change or one hand-over.
 
 ## Depends on
@@ -35,25 +36,29 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the kit is used in a project
 - THEN it offers six profiles, from weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect and strong architect, each naming a model and an effort that the owner can set for the host or for the project
 
-##### Scenario: The lead
-- WHEN a session rates work and works out with the owner what is wanted
-- THEN the kit tells it which profile the project names for that, the strong planner unless the project names another
-
-##### Scenario: A lead set too low
-- WHEN a project names an executor profile for its lead
-- THEN the setting is refused, naming it
+##### Scenario: Intake
+- WHEN a session takes in a new request
+- THEN the kit tells it which profile the project names for intake, the strong planner unless the project names another, and the session gives the first-look ratings
 
 ##### Scenario: The planner
-- WHEN what is wanted is settled and the plan is to be written
-- THEN its planner is picked from the ratings for uncertainty and reach: the executor when both are low, the normal planner when one is middle and the other low, the strong architect when both are high, and the strong planner otherwise
+- WHEN the first-look ratings are given
+- THEN the planner is picked from the ratings for openness and reach: the normal planner when both are low or when one is middle and the other low, the strong architect when both are high, and the strong planner otherwise; an executor profile never plans
 
-##### Scenario: Wording that carries meaning
-- WHEN the work is the wording of requirements, rules or strategy
-- THEN it is planned on the strong architect
+##### Scenario: One planner
+- WHEN a piece of work is planned
+- THEN one planner writes what is wanted and the plan; when the ratings call for the profile the intake session is on, that session carries on as the planner
+
+##### Scenario: A session on a weaker profile
+- WHEN the session at work is on a weaker profile than the ratings call for
+- THEN the kit says so and the agent stops and asks the owner: change the session's model, hand the work to a new session on the profile called for, or carry on; the owner's choice is recorded
+
+##### Scenario: A session on a stronger profile
+- WHEN the session at work is on a stronger profile than the ratings call for
+- THEN the kit says which profile the work can go to, and the work does not stop
 
 ##### Scenario: The plan's reviewer
 - WHEN a plan is reviewed
-- THEN the reviewer runs on the normal architect, or on the strong architect when any rating is high, and never on a weaker profile than the planner's
+- THEN the reviewer is a fresh session one profile above the planner's: the strong planner for a normal planner's plan, the normal architect for a strong planner's, and the strong architect for a plan written on either architect profile
 
 ##### Scenario: The check of the delivery
 - WHEN a delivery is checked
@@ -61,7 +66,7 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 ##### Scenario: A task
 - WHEN a task is handed to a worker
-- THEN it runs on the executor, on the cheap executor when the plan marks the task as mechanical, and on the normal planner when the plan marks it as needing judgment
+- THEN it runs on the executor, on the cheap executor when the plan marks the task as mechanical, and on the normal planner when the plan marks it as needing judgment; the plan may name any other profile for a task, with a line of reason
 
 ##### Scenario: The owner's own choice
 - WHEN the owner has named a model for a role, for the change or for one hand-over
@@ -82,7 +87,7 @@ none
 - route: intent approved and planning
 - date: 2026-12-07
 - session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: Ok yes
+- authority: Yes
 - base: fd81684ecb3fe39288426d5f51c4447bd0254594
 - summary: Each role runs on a profile picked by the work's ratings.
 - status: wanted

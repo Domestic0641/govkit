@@ -8,82 +8,83 @@ Work today is either "governed", carrying every stop and review even when little
 - authority: direct work becomes the simple path inside the kit, so all directed work is rated and recorded.
 - review: a plan is reviewed because of its ratings, not at a level chosen apart; simple work has no plan review.
 - research: the repository and the project's own evidence are always covered in full; anything beyond follows the ratings.
-- owner-approvals: the owner is asked once before anything is built, after the plan's review, and earlier only when what is wanted is not settled.
+- owner-approvals: the ask shows the ratings and what follows from them; simple work is asked once.
 - completion: simple work is merged on the yes to its one ask and ends with a report.
-- Objective: Cost and the owner's time: simple work carries no step that finds nothing, and the owner approves a plan once, after its review. Outcome: care goes where a mistake would cost most.
+- Objective: Cost and the owner's time: simple work carries no step that finds nothing. Outcome: care goes where a mistake, or a missed gain, would cost most.
 
 ## What changes
-- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, who and what is affected), uncertainty (how much is still to be decided) and reach (how many parts in use it touches that depend on each other). You see the ratings and their reasons in the first ask.
-- Work that is low on risk and uncertainty, and low or middle on reach, takes the simple path: one ask with what is wanted and the tasks, no plan review, a check of the result, and a report at the end. This replaces direct work, and it leaves a record: your words, the ratings, the parts affected, the tasks, the evidence, the check and the cost.
-- All other work has its plan reviewed by a fresh reviewer before you are asked. You approve what is wanted and the reviewed plan in one ask, and accept the change at the end. You are asked earlier only when what is wanted needs settling first.
-- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both uncertainty and risk are middle or high.
-- The agent raises a rating when a fact calls for it and tells you; only you lower one. The agent is shown only the steps and record sections that the ratings call for.
+- Every piece of work is rated low, middle or high for risk (can it be undone, would we know at once, how much the project's objectives stand to gain or lose), openness (how many workable answers the problem allows, as you bring it) and reach (how many parts in use it touches that depend on each other). A requirement change is rated like any other work.
+- The ratings are a first guess when planning begins and firm at the ask, which shows them with their reasons and what follows from them. After your yes the agent may raise one and tells you; only you lower one.
+- Work that is low on risk and openness, and low or middle on reach, takes the simple path: one ask, no plan review, a check of the result, and a report at the end. Its plan opens with what is wanted, including the exact text of any requirement it changes, then the parts affected and the tasks. This replaces direct work, and it leaves a record.
+- All other work goes as today: you approve what is wanted and the plan, a fresh reviewer then reviews the plan, and you accept the change at the end. On an open problem the reviewer is also asked whether a better way exists.
+- The affected parts of the repository are always found and listed, and the evidence the project already holds (logs, measurements, check results) is always read. Outside sources and new experiments are used only when both openness and risk are middle or high. The agent is shown only the steps and record sections that the ratings call for.
 
 ## You will see
-- The first ask about any work shows three ratings with a line of reason each, and the path it will take.
+- Every ask shows three ratings with a line of reason each, and what follows after your yes: the path, whether the plan is reviewed, and how the result is checked.
 - A simple piece of work goes from your one yes to a report, with its worker visible and its cost counted, and no plan review or acceptance ask in between.
-- For other work, the first ask for approval already holds what the plan's review found.
+- The card and the record drafts an agent is given for simple work are visibly shorter than those for other work.
 
 ## Not included
 - Which model each role runs on: the item `profiles-follow-the-ratings`.
+- Moving the plan's review before your approval: you approve first, as today.
+- Wanted items folded into plans for work beyond the simple path: kept as a follow-up.
 - A yes for particular risky actions (deleting, publishing, writing into another project, host actions): kept as the follow-up on risky effects.
 - Work whose result a person reads or uses, and its proof: kept as a follow-up.
 - The strategy layer and the self-improvement loop.
-- How many tests a project runs for a change.
 
 ## Depends on
 none
 
 ## Capability: proportion
 ### Added requirements
-#### Requirement: Work is rated for risk, uncertainty and reach before it is planned
-Every piece of work is rated low, middle or high on three factors by the session that works out with the owner what is wanted, and the owner sees the ratings with their reasons in the first ask.
+#### Requirement: Work is rated for risk, openness and reach
+Every piece of work is rated low, middle or high on three factors, and the owner sees the ratings with their reasons in every ask.
 
 ##### Scenario: Risk
 - WHEN risk is rated
-- THEN three questions are answered: can the work be undone, would a mistake be noticed at once, and who and what is affected if it is wrong; the worst answer is the rating
+- THEN three questions are answered: can the work be undone, would a mistake be noticed at once, and how much do the project's objectives stand to gain or lose on the work being done well; the worst answer is the rating
 
-##### Scenario: A guard or a rule
-- WHEN the work changes a check, a guard, a requirement or a rule
+##### Scenario: A check or a guard is weakened
+- WHEN the work weakens or removes a check or a guard
 - THEN its risk is at least middle
 
 ##### Scenario: Harm that cannot be undone or falls outside the project
 - WHEN the work cannot be undone, or a mistake in it would affect other people, other projects, live data, money or anything published
 - THEN its risk is high
 
-##### Scenario: Uncertainty
-- WHEN uncertainty is rated
-- THEN it is low when there is one obvious way to do the work, middle when real choices remain, and high when the ground is new to the project or the work is wording that carries meaning, such as a requirement, a rule or a strategy
+##### Scenario: Openness
+- WHEN openness is rated
+- THEN it is rated for the problem as the owner brings it: low when the problem allows one obvious answer, middle when it allows a few, high when it allows many or the problem itself is still to be defined; choosing an answer does not lower it
 
 ##### Scenario: Reach
 - WHEN reach is rated
 - THEN it counts the parts of the project the work touches that are in use and depend on each other: low for one part, middle for a few or for one part that others depend on, high for many or for a part that everything uses; removing what nothing uses adds no reach
 
+##### Scenario: A requirement change
+- WHEN the work adds, changes or removes a requirement
+- THEN it is rated by the same questions as any other work, asked of what that requirement governs
+
 ##### Scenario: Who rates
 - WHEN work is rated
-- THEN the session that works out with the owner what is wanted rates it, never the worker that will carry it out
-
-##### Scenario: The first ask
-- WHEN the owner is first asked about a piece of work
-- THEN the ask shows the three ratings, each with one line of reason, and the path the work will take
+- THEN the session that plans it rates it, never the worker that will carry it out
 
 #### Requirement: A rating follows the facts
-The agent raises a rating when a fact calls for it, and a rating is lowered only with the owner's yes.
+The ratings are a first guess when planning begins, firm when the owner is asked, and after the owner's yes are raised by the agent and lowered only by the owner.
 
-##### Scenario: After the repository is explored
-- WHEN the parts the work affects have been listed
-- THEN reach is rated again from that list
+##### Scenario: The first look
+- WHEN planning begins for a request
+- THEN the work is rated from the request alone, the ratings are marked as a first guess, and the owner is told them in one line
 
-##### Scenario: After what is wanted is settled
-- WHEN the owner is asked to settle what is wanted
-- THEN the ask shows the uncertainty of what is left to decide, and the owner's yes covers that rating
+##### Scenario: At the ask
+- WHEN the owner is asked to approve
+- THEN the parts the work affects have been listed, reach is rated from that list and risk from the way chosen, and the ask shows the three ratings, a line of reason for each, and what follows from them after a yes; the owner's yes covers the ratings
 
 ##### Scenario: A new fact
-- WHEN a fact shows that a rating is too low
+- WHEN a fact shows after the owner's yes that a rating is too low
 - THEN the agent raises it and records why, the steps the higher rating calls for are done before the work goes on, and the owner is told at the next ask or report
 
 ##### Scenario: A rating that looks too high
-- WHEN the agent finds a rating too high
+- WHEN the agent finds after the owner's yes that a rating is too high
 - THEN it says so and why, and the rating stays until the owner lowers it
 
 ##### Scenario: Cost alone
@@ -98,12 +99,12 @@ The agent raises a rating when a fact calls for it, and a rating is lowered only
 Which steps a piece of work goes through, how far its research goes and where the owner is asked follow from its ratings.
 
 ##### Scenario: Simple work
-- WHEN risk and uncertainty are rated low and reach is rated low or middle
+- WHEN risk and openness are rated low and reach is rated low or middle
 - THEN the work takes the simple path: one ask that holds what is wanted and the tasks, no review of the plan, a check of the delivery, and a report at the end
 
 ##### Scenario: Other work
 - WHEN any rating is higher than the simple path allows
-- THEN the plan is reviewed by a fresh reviewer before the owner is asked to approve it, and the owner accepts the change at the end
+- THEN the owner approves what is wanted and its plan, a fresh reviewer reviews the plan before any task is carried out, and the owner accepts the change at the end
 
 ##### Scenario: Nothing is built before a yes
 - WHEN work is on either path
@@ -111,18 +112,18 @@ Which steps a piece of work goes through, how far its research goes and where th
 
 ##### Scenario: Research beyond the repository
 - WHEN research is planned
-- THEN the lower of the ratings for uncertainty and risk decides it: at low, none; at middle, a short look for established practice; at high, the alternatives are compared from outside sources, or new evidence is gathered
+- THEN the lower of the ratings for openness and risk decides it: at low, none; at middle, a short look for established practice; at high, the alternatives are compared from outside sources, or new evidence is gathered
 
 ##### Scenario: A rating rises on the simple path
 - WHEN a rating rises so that the work no longer fits the simple path
-- THEN the work leaves it: the plan is reviewed and put to the owner before anything more is built
+- THEN the work leaves it: the plan is reviewed before anything more is built, and the owner is told
 
 #### Requirement: Every path leaves the same trace
 On either path the records hold the owner's words, the ratings, the parts affected, the tasks, the evidence, the check of the delivery and the cost, and nothing the ratings do not call for.
 
 ##### Scenario: The record of simple work
 - WHEN work is done on the simple path
-- THEN its record holds those seven things and no other section
+- THEN its plan opens with what is wanted, with the exact text of any requirement it adds, changes or removes, then lists the parts affected and the tasks; with the evidence, the check and the cost that is its whole record
 
 ##### Scenario: A step that is not due
 - WHEN the ratings do not call for a step, such as research beyond the repository, a comparison of alternatives or a review of the plan
@@ -150,7 +151,7 @@ Every piece of work the owner directs is rated and takes the path its ratings gi
 - THEN it does, for the scope the owner named and no further, and the owner's words are recorded with its ratings
 
 ##### Scenario: Simple work would make a requirement untrue
-- WHEN work on the simple path turns out to make one of a capability's requirements untrue
+- WHEN work on the simple path turns out to make untrue a requirement that its plan did not name
 - THEN the agent stops, says so, and the work goes on only with the owner's yes to the edit of that requirement
 
 ##### Scenario: Urgency or small size
@@ -167,8 +168,8 @@ Every piece of work the owner directs is rated and takes the path its ratings gi
 Every part of a plan and every part of a delivery is checked before it is relied on, and the plan's ledger holds an entry that says so.
 
 ##### Scenario: A plan is written
-- WHEN a plan is written for work beyond the simple path
-- THEN the plan is reviewed, and the review is recorded in the ledger, before the owner is asked to approve it and before any task is carried out
+- WHEN the plan of work beyond the simple path is approved and its tasks are written
+- THEN the plan is reviewed, and the review is recorded in the ledger, before any task is carried out
 
 ##### Scenario: A delivery is made
 - WHEN the tasks are delivered
@@ -191,7 +192,7 @@ Every part of a plan and every part of a delivery is checked before it is relied
 - THEN the delivery is reviewed as if for the first time
 
 #### Requirement: A plan beyond the simple path is reviewed by a fresh reviewer (R2)
-A fresh reviewer reviews every plan beyond the simple path, and asks more of it when its uncertainty is high.
+A fresh reviewer reviews every plan beyond the simple path, and on an open problem also asks whether a better way exists.
 
 ##### Scenario: What every plan review reads
 - WHEN a plan is reviewed, at any level
@@ -201,16 +202,16 @@ A fresh reviewer reviews every plan beyond the simple path, and asks more of it 
 - WHEN a plan is reviewed
 - THEN a fresh reviewer judges whether the tasks carry the whole meaning and nothing more, whether the planned tests and documents are sound, whether the plan lists every part of the project the work affects, what the stated risks and assumptions leave out, whether the tasks can deliver the meaning and keep the capabilities' requirements true, and whether the ratings are right
 
-##### Scenario: High uncertainty
-- WHEN the work's uncertainty is rated high
+##### Scenario: An open problem
+- WHEN the work's openness is rated middle or high
 - THEN the reviewer also judges whether the research is enough to support the approach, and whether a better way exists that the plan did not list
 
 ##### Scenario: A revised meaning
-- WHEN the meaning is revised after a plan review
+- WHEN the approved meaning is revised after a plan review, and the owner approves the revision
 - THEN the planner checks the revision in its own context against the findings that caused it; a fresh reviewer reviews it again only when more than half of the meaning is replaced, when the revision goes beyond what the findings asked for, or when the owner says so
 
 ##### Scenario: The ask for a revised meaning
-- WHEN the owner is asked to approve a meaning that was revised after they approved it
+- WHEN the owner is asked to approve a revised meaning
 - THEN the ask says whether a new fresh review will follow, with the planner's recommendation and its reason, and the owner may change that with a word
 
 #### Requirement: The delivery is checked mechanically, then reviewed against the plan (R4)
@@ -300,11 +301,15 @@ Every approval planning asks of the owner is a plain summary under plain heading
 
 ##### Scenario: A meaning to approve
 - WHEN the owner is asked to approve a meaning
-- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings and what they decide, and what the plan's review found, and ends with what a yes does
+- THEN the ask gives the plan's summary bullets, what changes where, the simpler alternatives considered, the risks and assumptions, the work's three ratings with a line of reason each, and what follows from them after a yes, and ends with what a yes does
 
-##### Scenario: What is wanted asked together with its plan
-- WHEN what is wanted is asked together with its plan
+##### Scenario: One small item with its plan
+- WHEN one small item is asked together with its plan
 - THEN the item comes first, then how it will be built, then what a yes does, once, at the end
+
+##### Scenario: Simple work to approve
+- WHEN the owner is asked to approve simple work
+- THEN the ask gives what is wanted, the exact text of any requirement added, changed or removed, the parts affected, the tasks and the three ratings, and ends with what a yes does
 
 ##### Scenario: No record names in the ask
 - WHEN the ask is printed
@@ -318,39 +323,16 @@ Every approval planning asks of the owner is a plain summary under plain heading
 - WHEN the owner is not shown the full record text
 - THEN the summary is recorded with the approval; the owner may ask to see the full text
 
-#### Requirement: Planning stops only where a decision is needed (R4)
-Planning stops for the owner only to settle something unclear or to approve, and proposes only the capabilities the request needs.
-
-##### Scenario: A clear request
-- WHEN the owner's request is clear
-- THEN planning goes to its proposal with no stop to say the request back
-
-##### Scenario: An unclear request
-- WHEN the request is truly unclear
-- THEN planning asks what is unclear, and nothing more, before it proposes
-
-##### Scenario: Approve and plan now
-- WHEN the owner chooses "approve and plan now"
-- THEN the intent is recorded and planning carries on to the meaning in the same session, with no second start
-
-##### Scenario: What is wanted and the plan are both clear
-- WHEN what is wanted and how it will be built are both clear
-- THEN they are approved in one stop
-
-#### Requirement: The owner is stopped only to settle what is wanted, to approve and to accept (R8)
-Work stops for the owner to approve it before anything is built and to accept it at the end, before that only when what is wanted is not yet settled, and at no other point unless only the owner can settle it.
+#### Requirement: The owner is stopped only to approve what is wanted, to approve the plan and to accept the change (R8)
+A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once, and no work stops at any other point unless only the owner can settle it.
 
 ##### Scenario: Simple work
 - WHEN work on the simple path runs from request to merge
 - THEN the owner is asked once, before anything is built, and is given a report at the end
 
 ##### Scenario: A change with nothing unusual
-- WHEN work beyond the simple path runs from request to merge, what is wanted was clear from the start, and no finding touches what the owner approved
-- THEN the owner is asked twice: once to approve what is wanted together with its reviewed plan, and once to accept the change
-
-##### Scenario: What is wanted is not yet settled
-- WHEN what is wanted is not clear at the start
-- THEN the owner is asked first to settle it, and the plan is put to them once it has been reviewed
+- WHEN work beyond the simple path runs from request to merge and no finding touches what the owner approved
+- THEN the owner is asked at those three points only, or at two when one small item is approved together with its plan
 
 ##### Scenario: What is wanted is worked out in conversation
 - WHEN planning works out what is wanted
@@ -383,7 +365,7 @@ Nothing of a change is merged into the default branch without the owner's yes: t
 
 ##### Scenario: Simple work is finished
 - WHEN work on the simple path is delivered, the check of the delivery has no open finding and the project's check has passed on the code being merged
-- THEN it is merged on the owner's yes to its one ask, and the owner is given a report of what was done, what the check found and what it cost
+- THEN it is merged on the owner's yes to its one ask, any requirement text its plan named is applied to the capability exactly as approved, and the owner is given a report of what was done, what the check found and what it cost
 
 ##### Scenario: Simple work with a finding left
 - WHEN the check of simple work leaves a finding the agent cannot settle within what the owner approved
@@ -401,8 +383,8 @@ Nothing of a change is merged into the default branch without the owner's yes: t
 - route: intent approved and planning
 - date: 2026-12-07
 - session: 01a242a3-a700-74e7-a63f-316b45176722
-- authority: Ok yes
+- authority: Yes
 - base: fd81684ecb3fe39288426d5f51c4447bd0254594
-- summary: The process a piece of work gets follows three ratings: risk, uncertainty and reach.
+- summary: The process a piece of work gets follows three ratings: risk, openness and reach.
 - status: wanted
 - note:

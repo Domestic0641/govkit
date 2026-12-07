@@ -973,3 +973,233 @@ Outside sources (the 2015 Amazon shareholder letter on one-way and two-way doors
 - Planning replay (six of the original review's findings applied): both models avoided five; both missed the most serious; the strongest at low effort cost $3.40, the mid model at medium $2.27, and asked the owner twelve questions against five.
 - The direct batches of 2026-12-04 to 12-06 had no review of their briefs and one check of each result by the planner; their mistakes came from the briefs (too few tests named, badly worded proofs) and were cheap to correct. Eight of twelve rated pieces were planned on the strongest model; by the ratings three needed it.
 
+
+---
+
+entry: 19
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fd81684ec
+summary: Which repository surfaces must change so that a piece of work is rated on three factors and its steps, asks and records follow the ratings, including a simple path with one ask and no plan review?
+concerns: the item work-is-rated and the plan levels
+status: open
+
+## Question
+Which repository surfaces relate to the item `work-is-rated` (read it whole: `git show records:items/work-is-rated.md`), and what would each have to change? It decides the plan's tasks and how large the change is. Answer in these parts, each as a list of surfaces with file and line and one line on what it does today:
+1. Where the plan's review level (check, review, challenge, recheck) is set, stored, read and acted on: commands, cards, records, rules, tests. The three ratings would replace it.
+2. Every place that fixes the order "the owner approves the meaning, then the tasks are written, then the plan is reviewed" (`open --approved`, the routes of planning and plan review, `nextOf`, fingerprints of what the owner was shown, the completion guards). The item asks for the review before the owner's one approval. Say which guards assume the present order and what each would refuse under the new one.
+3. What the shortest possible simple path could reuse: the item `One small item` ask (intent and meaning in one stop), the level `check`, the evidence and delivery-check entries, `complete`. List what a run needs today from request to merge that the simple path would drop (plan review entry, acceptance ask, intent approval apart from meaning approval, purposes, research entries), and where each is enforced.
+4. How a card step and a record section are shown or hidden today (stage-limited steps, `when:` lines on records, level-limited review questions, `record submit` completeness): the mechanism a condition on a rating could extend, with the functions that implement it.
+5. Every text that tells an agent about direct work or the review levels and would become untrue: `govkit/rules/*.md`, `govkit/cards/*`, `govkit/preamble/*`, `govkit/docs/*`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `AGENTS.md` (both parts), `README.md`, the standards.
+6. Tests that pin any of the above (file and test name), so the plan can say which change.
+7. The open follow-up `the-meaning-stage-steps-print-only-after-20261204` (`bin/govkit follow-up show …`): what it says and whether this work would settle or worsen it.
+
+## Where to look
+The repository only: `govkit/bin/` (especially `lib/action.mjs`, `lib/hand.mjs`, `lib/deliver.mjs`, `lib/complete.mjs`, `lib/plan.mjs`, `lib/record-cmd.mjs`, `lib/framework.mjs`), `govkit/cards/`, `govkit/records/`, `govkit/rules/`, `govkit/preamble/`, `govkit/docs/`, `govkit/design.md`, `capabilities/`, `tests/govkit/`, `AGENTS.md`. No outside sources: research entry 18 holds them.
+
+## Budget and stop
+About 40 minutes of reading. Stop when each of the seven parts lists every surface found; say plainly where a part was not finished. No recommendation on design is asked for: surfaces and what they do today.
+
+## Handed to
+A worker: the reading is wide (seven parts across commands, cards, records and tests) and would crowd the planning session's context.
+
+
+---
+
+entry: 20
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: fd81684ec
+summary: The plan level is read in about 30 places across 12 commands, 3 cards, 2 templates and 9 test files; the order "approve, then tasks, then review" is fixed by about 14 guards in action.mjs, complete.mjs and deliver.mjs, and a review before the one ask needs a plan with tasks to exist before `open` makes the branch the review and every later guard read from.
+concerns: the item work-is-rated and the plan levels
+answers: 1
+outcome: answered
+
+## Answer
+
+### Part 1: where the review level is set, stored, read and acted on
+
+Observed. The level is one word, `check | review | challenge`, on the plan's `Review:` line with a `Why:` line, in the Meaning part of `plans/<name>/plan.md`. A plan that sets none reads as `review`. There is no `recheck` level in the plan: `recheck` is only the short entry kind of a re-check in context. (The packet says four levels; the plan holds three.)
+
+Set
+- `govkit/records/plan.md:18-24` template lines `Review: <check | review | challenge>` / `Why:`; the planner writes them at step `develop-meaning` (`govkit/cards/planning.md:87-93`, "Set the level of the plan review", Ref rules `independent-review`).
+- `govkit/bin/lib/level.mjs:1-60` `level()`: `govkit level <plan> <level> --owner|--why`. Agent may only raise, owner lowers; rewrites the `Review`/`Why` lines (`rewrite`, l.18-27) and commits on its own with trailer `Govkit-Level`. Wired at `govkit/bin/govkit.mjs:13,28,59,73,133`. The owner's change does not move the approved Meaning.
+- `govkit/rules/independent-review.md:1-104` the rule: "What to weigh" (factors, l.9-32), "The three levels" (l.34-37), "Who reviews" (l.39-64), "The decision" (l.78-85).
+- Draft: `govkit/bin/lib/record-cmd.mjs:218-227` `recordNew` takes `--level` (default from the plan, `planLevel`); `record new <plan> plan-review --level <l>`.
+
+Stored
+- `govkit/bin/lib/plan.mjs:11-24` `LEVELS`, `OLD_LEVEL`, `inLevel`, `levelOf`, `planLevel`, `withoutLevel`; `:517-531` `parseReview` (also reads the old four-depth line and `Independent review: yes|no`); `:626-633` `checkPlan` requires a valid level and a Why when the section `Review` is present; `:36` `approvedOf` = Meaning without the Review/Why lines; `:775-779` `protectedChanges` leaves them out.
+- Plan-review entry header `level:` (`govkit/records/plan-ledger.md:52`), written by the command at `action.mjs:745` and by `start` at `action.mjs:338` and `hand.mjs:291-292`. `records.mjs:93` lists `level` among keys an entry may leave empty (old entries).
+- Commit trailer `Govkit-Level` (`level.mjs`).
+
+Read and acted on
+- Who reviews: `action.mjs:468-475` `planNeedsFresh(...,yes)` (yes = level is not `check`); `:477-506` `checkIndependent` refuses `needs-independent` when the level is review/challenge and no independent entry exists (l.499-503), or when the Meaning was revised without `re-check: in context`, or over half replaced.
+- Hand-over: `action.mjs:248-256` `handedWork` (a first plan review at review/challenge is handed with `govkit hand … --unit plan-review --wait`); `hand.mjs:181-182` adds the heading "Review level" to the packet; `inputs.mjs:17-25` `levelText` lists the steps of the level for the reviewer; `action.mjs:307` adds it to `start`.
+- Card steps: `render.mjs:62-85` `renderCard` with `options.level` filters steps by `inLevel` and prints "Level X: steps … The others belong to a deeper level" (l.82); `action.mjs:384,403` pass the level; `action.mjs:384-388` the held-card key includes the level. Step labels `check-*`, `review-*`, `challenge-*` in `govkit/cards/plan-review.md` (steps 2-7); step 8 `level-right` ("Is the plan's level right") applies to every level.
+- Record sections: `records.mjs:99-110` `questionHeading`, `levelOfEntry`, `sectionsFor`; `:126-129` `newEntry` keeps the sections of the entry's level; `:160` `validateEntry`; `record-cmd.mjs:138-139,366` (show / analyse use `sectionsFor`); `:163-164,234,244` (instructions are given once for each kind and level); `:253` hint "another level of the plan review". Template: `govkit/records/plan-ledger.md:46-106` (sections "Level check/review/challenge …").
+- Owner text: `plan.mjs:685-692` `LEVEL_HOW`, `planHow` ("How it is reviewed: …") inside `planShown` / `askShown`; `:723-726` `planNotes` (an unchecked assumption at level check is a note).
+- Delivery side: not read from the level. `deliver.mjs:252-276` `needsFresh` decides who reviews a delivery from flags, size, "this session" evidence; the test `deliver.test.mjs:144` pins "whatever the plan review level". A delivery review entry is always `challenge`-shaped (`records.mjs:103`).
+- Models: `govkit/config/model-roles.yaml:17-19` role `plan-reviewer` (`stage-1-plan-review`); `models.mjs:20`. Excluded by the item (profiles-follow-the-ratings).
+
+Tests that pin these: part 6.
+
+Replacement note (inferred): the three ratings would replace the `Review`/`Why` pair and the level word. The level also drives (a) who reviews, (b) which steps print, (c) which sections the entry holds, (d) the owner's "How it is reviewed" text, (e) `govkit level`. Each of those five uses has its own code path above.
+
+### Part 2: where the order "meaning approved, tasks written, plan reviewed" is fixed
+
+Observed. Today's order: intent stage (no branch) -> drafts of plan Meaning in the drafts folder -> `route planning <n> "plan written" --check` -> owner's yes -> `govkit open --approved "<words>"` makes the branch and worktree -> tasks written in the worktree -> route `plan written` (commits intent + approval entry + plan) -> `plan-review` (needs the branch) -> `execute`.
+
+- `govkit/cards/planning.md`: steps 12-15 (`develop-meaning`, `write-meaning`, `approve-meaning` "Stop: always", `write-tasks`) in that order; l.101-113 says "On yes, open the change ... On no, the drafts are deleted and nothing else exists"; l.94-98 says the check "stores the fingerprint ... before the tasks are written"; route `plan written` -> `plan-review` (l.127-131, decided by `approve-meaning` -> approve and `write-tasks`); records `plan › tasks` "when: on plan written" (l.124).
+- `render.mjs:52-59` `splitOf`: the intent/open stage cut is found from records whose `when:` is `on <a next route>` (here `plan › meaning`, `plan-ledger › approval`, `plan › tasks` at steps 12-15). Steps 1-11 print at the intent stage, 12-15 only after `open` (or when the plan draft exists, `action.mjs:277-278,384`).
+- `target.mjs:31` `stageOf`: stage `open` iff the change branch exists. `action.mjs:151-157` `checkAction`: every action but `planning` refuses `not-open` before the branch. `nextOf` `action.mjs:166-183`: with no branch it always answers `planning`; with a branch it follows the last route's `Govkit-To`; `findings`/`blocked` return to `planning`.
+- `open`: `action.mjs:1102-1160` `openRun` needs `--approved` words (l.1105-1106), a plan draft, a stored check of group `plan written` (l.1114-1115), compares the draft's fingerprints with the check (l.1116-1121; error `changed-since-check`), makes the branch/worktree (l.1136-1139), stores `approved` and `yesFor` in the start record (l.1143), moves drafts, prints "Then: write the tasks ... then govkit route planning … plan written" (l.1150). `readyToPlan` `:1058-1086` refuses `plan-exists` if the branch exists and `item-not-ready` unless the items are wanted-and-ready (or drafted in this action: `overlay`).
+- `draftPlan` `:1088-1100` writes only `plan.md` and `plan-ledger.approval.md` in the drafts folder.
+- Fingerprints of what the owner was shown: `action.mjs:35` `CHECKED_ROUTES = [intent approved, intent approved and planning, plan written, accepted]`; `:43` `printOf`; `:792-806` `fingerprints`/`storeCheck`/the `no-check` and `changed-since-check` refusals; `:793` only when the route is a stopped (owner) route. The plan-written fingerprint is the Meaning only (`:797` `(Meaning)` key), so the tasks may be written after the ask.
+- `plan written` before the branch: `:586-591` `meaning` flag: without `--check` it refuses `not-open` ("the owner's yes opens it"); with `--check` it passes without tasks (`:803-811`, `checkPlanWritten` with `partly`, `:990-1022`; the pending list is "tasks not yet written").
+- Owner yes carried through `open`: `:645-647` `yes` (owner's words from `open` stand for the first `plan written` while `yesFor` equals the Meaning's hash, `:640-641`), `YES_RECORDED` (`:63`).
+- `plan written` at the open stage: `:653-654` `onWritten`; `:654-656` `free` / `use-corrected` (a reviewed, unchanged Meaning goes by `corrected`); `:701-725` `unchanged`; `corrected` is allowed only after a plan review was routed since `plan written` (`:451-456` `reviewedSinceWritten`, `correctable`).
+- Reviewed-plan guards (`action.mjs:99` `REVIEWED_ACTIONS = execute, delivery-review, completion`): `:102-105` `reviewedPlan` = newest `plan-review: passed` commit on the branch, else the oldest `corrected`; `:106-111` `standingPlan`; `:130-149` `checkReviewedPlan`: refuses `plan-moved` when no review passed ("no review of this plan has passed on its branch"), when the plan was `plan written` again after the review, when an item moved/dropped since, or the plan text changed after the review. Called at `start` (`:285`), at `route` (`:590`; also for `planning delivery corrected`).
+- `planNeedsFresh` `:468-475` reads `approval` entries (`approved: revised meaning`, `re-check`) positioned against the review entries in the ledger, so it assumes an approval entry exists before a review.
+- Completion: `complete.mjs:182-184` `accepted` needs the last route to be `delivery-review: passed`; `:200-204` re-reads `reviewedPlan` and refuses `plan-moved` (the message tells the agent to run `govkit start plan-review`); `:114-118` `completionBlocks` prints the last plan-review and delivery-review entries (a missing plan review prints "none").
+- `deliver.mjs:219` uses `reviewedPlan(repo,t).commit` as base of the mechanical check (also `:136,142,172,209` text "Since the plan review passed"); `deliver.mjs:259-260` compares lines against "since the plan review"; `action.mjs:329-342,483` call `needsFresh` with `base: reviewedPlan(...).commit`. So the delivery check has no base on a plan that was never reviewed.
+- Round counting: `finding.mjs:45` `roundsSince` anchors on plan-review/delivery-review entries; the `findings` rule `govkit/rules/findings.md:50-69`.
+- Docs that state the order: `govkit/docs/action-command.md:140-190` (what `route` checks; "before the tasks are written"), `:290-302` ("The plan does not move after its review"), `govkit/cards/planning.md:154-173` notes, `capabilities/owner-approvals.md` R4/R8 scenarios (part 5).
+
+What each guard would refuse under "review first, one ask" (inferred; not run):
+- `nextOf` / `checkAction` (`not-open`): a plan-review cannot start before the branch. For a review before the ask, either the branch exists before the yes (then `open` would no longer be "the yes"), or the review runs on the drafts folder. The latter has no action, ledger, trailers or `reviewedPlan` there: `route` of a review action reads `planLedger` on the branch (`action.mjs:340-343,725-745`).
+- `openRun`: its requirement of `--approved` and the `plan written` check group would refuse a review entry already in the ledger? No: it never looks at the ledger. It would still require the check fingerprints of the Meaning only; the tasks would then be inside the ask but not in the fingerprint (`:797`), so the ask would show tasks the check did not compare (that is `checkPlanWritten` with `partly`, `:1016`).
+- `route plan written` after `open`: refuses `use-corrected` (`:654-656`) if a review has run and the Meaning is unchanged, and refuses `needs-owner` (`:699-703`) if the review changed the Meaning and no `--owner` is given. Under the new order the owner's yes would come after the review, so these two refusals would fire on the normal path.
+- `checkReviewedPlan`: its `written` vs `reviewed` order test (l.133-136) says the plan written again after the review is `plan-moved`. The new order puts "plan written" (the tasks) before the review, which matches, but `execute` would still need the owner's yes recorded somewhere: nothing checks an approval entry before `execute` (the guards check a passed review, not an approval).
+- `planNeedsFresh` `fresh` test (`ap > prior`) assumes the approval after the review is a revision; with the approval last it would always read as "revised meaning" and force a fresh reviewer.
+- `correctable` / `reviewedSinceWritten` / `approvedMeaning` (`:444-456`): `corrected` needs both an approval entry and a review since `plan written`; with the approval after the review these read the wrong way round.
+- Owner-count guards: `roundsSince` counts since "the last approval, completion or owner-answer entry holding the owner's words"; a findings round that happens before the single approval is not restarted by any owner words.
+- Completion `accepted` (`complete.mjs:182`) and `completionBlocks` need no change for the order itself.
+
+Confidence: high on what is read; the "would refuse" lines are inferences from reading, none was run.
+
+### Part 3: the shortest simple path
+
+Reusable today
+- The `One small item` ask: `planning.md:72-79` (step `approve-intent`: plan drafted and Meaning written before the stop; one `plan written --check`; one answer passed to `govkit open`; route `plan written` records both approvals). Code: `action.mjs:773-778` `putToOwner` (gov + pl + `wants` -> `askShown`), `plan.mjs:718-722` `askShown`, `:688` `PLAN_YES`; `action.mjs:1102-1160` `open`; `intentRoute` includes `plan written` (`:659`). Test `open.test.mjs:210` pins it.
+- Level `check`: review in the planner's own context, no fresh reviewer (`action.mjs:481-483`, `hand-packets.test.mjs:283`). But the review entry, route `passed` and `reviewedPlan` are still required (see below).
+- Evidence entries (`plan-ledger › evidence`), `deliver-check` (`deliver.mjs`) and the delivery-review entry, `cost` (`complete.mjs:44` `costBlock`; usage trailers `action.mjs:508-521`), `complete` (`accepted`, `complete.mjs:162-345`) all exist and can be reused as they are.
+- Workers: `hand.mjs` units `research | tasks | plan-review | delivery-review` (`UNITS`, l.26), named by role (`launch.mjs:113` `WORKER_ROLES`), cost measured (`usage.mjs`, `hand` usage in `action.mjs:513-519`). Reusable for the simple path's workers.
+
+What a run needs today from request to merge, and what the simple path would drop (with where each is enforced)
+1. Intent approval apart from the Meaning approval: enforced by two routes and two stops (`intent approved` / `intent approved and planning`, then `plan written --check` + `open`), `planning.md:68-79,101-114`, `CHECKED_ROUTES` (`action.mjs:35`). The combined ask already avoids the second stop; it still writes two approval entries (`governance-ledger › approval` and `plan-ledger › approval`) in one route (`action.mjs:651-668,771-778`). Dropping it needs no change for the stop; the two entries stay.
+2. Purposes: `capability › purpose` is "when: a capability is new or its purpose changes" (`planning.md:119`); `checkIntentDrafts` (`items.mjs:73-118`) collects only touched drafts; not enforced otherwise.
+3. Research entries: `research › question/report/note` are `when:` conditional (`planning.md:116-118`); no guard needs one. `checkPlan` (`plan.mjs:620-624`) requires the plan section `Research relied on` to say "none" or cite `#n` (and `n <= researchCount`, `action.mjs:1008`). So only the section is enforced, not an entry. Step `plan-research` (judge, `planning.md:32-35`) and `conduct-research` are procedure only.
+4. Plan sections: `MEANING_LABELS` (`plan.mjs:9`) forces Review, Executive summary, Simpler alternatives considered (1-3 bullets), Decisions, Risks and assumptions, How each scenario is shown (a row per scenario), Not included, Research relied on, plus Tests, Documentation and Tasks (`plan.mjs:600-678`; mirrored in `record-cmd.mjs:520-528` `analysePlan`). The item's simple-path record lists only seven things (words, ratings, parts affected, tasks, evidence, check, cost): `Simpler alternatives`, `Decisions`, `Risks and assumptions`, `Research relied on`, `Not included` would not be asked on it. Where each is required: `plan.mjs:603-636,639-644`.
+5. Plan review entry: required by the guards in part 2 (`reviewedPlan`/`checkReviewedPlan`, `action.mjs:130-149`, called from `start` l.285 and `route` l.590 for execute, delivery-review, completion; `complete.mjs:200-204`; `deliver.mjs:219`) and by `nextOf` (`plan written` -> `plan-review`, `planning.md:127`; `execute` start refuses `not-next`, `action.mjs:281-282`). The simple path would need a different "reviewed" anchor for the delivery check's base, e.g. the `plan written` commit (`writtenPlan`, `action.mjs:112`).
+6. Acceptance ask: card `completion.md:20-31` `accept` step "Stop: always"; `ownerRoutes` (`action.mjs:163`) makes `accepted` an owner route (`stopped`, l.639); `no-check`/`changed-since-check` on it (l.801-806); `complete.mjs:187` `follow-ups-offered`; `completionEntry` (`complete.mjs:154-161`). Simple work "merged on the yes to its one ask" would need `accepted` to be reachable with the yes already recorded (the mechanism for the first `plan written` is `yes`/`YES_RECORDED`, `action.mjs:645-647`), plus the guard at `complete.mjs:182-184` that wants `delivery-review: passed` stays satisfiable.
+7. Delivery check: `deliver.mjs` + delivery-review card (`delivery-review.md`), reused; its base needs item 5.
+8. Follow-up asks: `rules/follow-ups.md` "The owner decides, once" and `complete.mjs:187`; they are asked at the same stop and need no change for the order.
+9. Offered follow-ups at the intent stop: `inputs.mjs:397-405` prints them; `planning.md:80-86`.
+
+### Part 4: how a step and a record section are shown or hidden
+
+Observed mechanisms (each could carry a rating condition):
+- Stage-limited steps: `render.mjs:52-59` `splitOf(a)` finds the cut from records whose `when:` names a `next` route; `:62-85` `renderCard` prints `all.slice(0,cut)` for `intent` and `[...settle, ...all.slice(cut)]` for `open`; text "Intent stage: steps … The others print once the change is open" (l.80-81); `action.mjs:384` `cardStage` (open when a plan draft exists, `:277-278`); `meaningSteps` (`action.mjs:1040-1048`) re-prints steps 12-15 after `approve and plan now`. Test `render.test.mjs:36` pins the stages.
+- Level-limited steps: `plan.mjs:17` `inLevel(label, level)` by label prefix; `render.mjs:74` filters; `inputs.mjs:17-25` `levelText` for a worker; record lines reduced to the shown steps (`render.mjs:85`).
+- `when:` on a record (card text `· when: <text>`): parsed at `framework.mjs:164-165`, shown by `recordLine` (`:209`), enforced by `action.mjs:200-219` `draftsOf`/`needOf` (`on <routes>` = required on those routes; no `when` = required unless the route leaves early; other text = optional, collected when touched; none matched = skip), `action.mjs:665-679` (the collect loop: `record-missing` when a required draft is untouched), and `framework.mjs:330-339` (invariant 4: a record no step writes on some terminal route needs a `when:`). `when:` text other than `on …` is free prose; nothing evaluates it.
+- Level-limited sections of a record: `records.mjs:99-110` (`sectionsFor`); `newEntry` keeps only the sections of the entry's level (`:126-129`); `validateEntry` checks the entry against the same list (`:160-168`) and accepts the short re-check form (`SHORT_SECTIONS`, `:97`).
+- `record submit` completeness: `record-cmd.mjs:359-411` `analyseLedger` (rows for header fields and for each section of `sectionsFor(...)`; a section left as the template wrote it is "missing"); `:520-528` `analysePlan` (rows for plan sections, tasks only at the open stage); `:576-587` `receive` stores a receipt per file (`complete` when no row is left); `:593-607` `gate` is the route's check (validates a record never submitted or changed since its receipt; refuses `record-incomplete`). `record-cmd.mjs:30-41,264-265` map file names to kinds and make a short plan-review draft a `recheck`.
+- Plan sections are not conditional: `plan.mjs:600-678` `checkPlan` requires every label in `MEANING_LABELS`; `present` is used only for `Review`, alternatives, risks, research (`:626-661`).
+
+Inferred: a rating condition could extend (a) `inLevel`/`sectionsFor` (replace the level by a function of the three ratings), (b) the `when:` prose of a record (it would need a parser: today only `on <route>` is read), (c) `splitOf` (a stage keyed by a rating, not by route kinds), and (d) `checkPlan`/`analysePlan` (conditional `MEANING_LABELS`). The step labels' prefix convention (`check-`, `review-`, `challenge-`) is the only existing per-step condition and it is keyed to the plan-review card alone.
+
+### Part 5: texts that tell an agent about direct work or the review levels
+
+Direct work (would become untrue or incomplete once "direct work" is the simple path inside the kit):
+- `AGENTS.md:7-17` (two ways to work), `:56-66` ("Direct work"), `:62-63` quoted commit message rule, `:161-174` (block copied from `govkit/rules/always.md`: rule 4, "Yes, but the owner says to do it directly", "No: do what the owner directed, directly", "Never take 'directly' from urgency"), `:78,92,253` (uses of "directly" about the kit command or the self-pin; not about work, no change needed).
+- `govkit/rules/always.md:39-55` rule 4 "When the kit applies" (the static block; the AGENTS.md block is generated from it by `node govkit/bin/render.mjs --static`, so both change together).
+- The other part of AGENTS: the global `~/.pi/agent/AGENTS.md` (not in this repository; "Linux first", "Test offload") says nothing about direct work or levels, so it is untouched. (Observed in the project context, not a file under the repository.)
+- `govkit/rules/follow-ups.md:42,45` and `govkit/cards/planning.md:82`, `govkit/docs/install-and-update.md:124`, `govkit/docs/what-every-record-asks.md:582`, `govkit/records/follow-ups.md:40`, `govkit/records/capability.md:42` use "direct work"/"seen-in: direct work" as a name of where a follow-up came from; they would need the new name of that path.
+- `capabilities/authority.md:47-56` scenarios "The owner says to do it directly", "Direct work makes a requirement untrue", "Urgency or small size" (the item's `authority` change replaces R4); `capabilities/*.md` carry `(plan direct-2026120x)` source lines (history, not rules).
+
+Review levels:
+- Rule `govkit/rules/independent-review.md` (whole), cited by `planning.md:92`, `delivery-review.md:13,18`, `plan-review.md:15,59`, `govkit/design.md:51-54`, `govkit/trace.md:104-110`, `govkit/needs.md:60 (L11), :74-75 (R4,R5), :95-96 (D4,D5)`.
+- Cards: `planning.md:87-93` (develop-meaning), `plan-review.md` (whole: steps 2-8 and routes; note l.75 "Run `govkit record new <plan> plan-review --level …`"), `delivery-review.md` (ref only), `worker.md:17,37`.
+- Records: `govkit/records/plan.md:18-24` and `plan-ledger.md:46-106`; `govkit/docs/what-every-record-asks.md:270-275,382-420` (a generated mirror of the templates).
+- Docs: `govkit/docs/action-command.md:22` (`govkit level`), `:35-36` (`record new --level`), `:86`, `:189`, `:278-279`, `:295-302`; `govkit/docs/hand-over.md:65,109,200-215`; `govkit/docs/completion.md` (grep: no level text); `govkit/docs/front-half-proposal.md` and `example-agent-run.md` (history/example, level text appears in the run output, e.g. l.729,802,994,1053).
+- `README.md:22-37` (five actions, "plan review ... by a fresh reviewer when the change deserves one", "the owner is asked at three stops"), `govkit/design.md:51-54` (Review defined as three levels), `:109` (Planning "in one stop for one small item"), `govkit/trace.md:42,104-106` ("Review is in proportion" -> `level.mjs`), `govkit/needs.md:60,74-75,95-96`.
+- Rules: `govkit/rules/findings.md:33,56` (no new plan review after `corrected`; two rounds), `govkit/rules/research.md:6,24-31` ("will be reviewed at the level challenge", "Outside sources, in proportion"); `govkit/records/research.md:31` repeats the "level challenge" condition.
+- Standards: `govkit/standards/testing.md:8` and `documentation.md:34` name the plan review as a judge; neither mentions levels. `testing-guide.md`: "Every level" is about test levels, unrelated.
+- Capabilities (`capabilities/`, changed only through the item's own blocks): `review.md:28-80` (three levels, R3 "Review is in proportion" to be removed by the item), `research.md:43` ("reviewed at the level challenge"), `owner-approvals.md:18-21,67-69,121,129` ("at which level the plan will be reviewed", "One small item"), `completion.md`, `authority.md`. There is no `proportion` capability yet (the item names it as new).
+- `govkit/preamble/*` (`blocked-route.md`, `findings-route.md`): no direct-work or level text. `govkit.yaml`: no level text (review.fresh_delivery_over_lines is in the config, about delivery size).
+
+### Part 6: tests that pin these
+
+(All in `tests/govkit/`.)
+Level and review:
+- `action-intent.test.mjs:600` "review level: a check is taken in context, a review or a challenge needs an independent reviewer; the draft and the card carry the level"; `:617` "a plan review at the level check is done by the planner, so its start is not short"; `:623` "the plan-review card of a check prints only the check steps"; `:630` "an old entry header with `depth:` is still a valid entry"; `:639` "govkit level: an agent may raise it with a reason, only the owner lowers it, and the approval of the Meaning stands"; `:668` "an old 'Independent review: no' line reads as a check"; `:579` "a re-review may be made in context after an independent review"; `:544` "delivery corrected goes to execute only with the reviewed plan".
+- `plan.test.mjs:486` (Review line and Why), `:496` (planLevel; a plan that sets none reads review), `:504` (approved Meaning leaves out Review and Why), `:544` (a Review level that is no level), `:601` (planNotes: unchecked assumption at check), `:607` (inLevel).
+- `hand-packets.test.mjs:258` (D independent review: needs-independent; review-edited), `:283` (a plan at the level check needs no independent review, and refuses a draft that claims one), `:373,386` (fix 2, fix 3), `:456` (fix 9); `hand-rereview.test.mjs:51,113,124,135` (first review packet, bounded packet, over half replaced, after --unchanged), `:159`.
+- `records.test.mjs:153,171,195,203,211` (short entry; "hold one section for each question of their level"; instructions; accepted at each level; short re-check); `record.test.mjs:161` ("a review is one record with a section per question of its level; a short re-check is its own kind"), `:229`.
+- `action-corrections.test.mjs:185` (re-check: a revised Meaning is re-reviewed in context only when the approval says so), `:20` (--unchanged), `:66,101` (corrected), `:174` (a review with only [note] lines).
+- `deliver.test.mjs:134,144,160,172` (who reviews a delivery, "whatever the plan review level"), `:105,122,151`.
+- `framework.test.mjs:41` ("a review step without a review entry is reported"); `render.test.mjs:17,36` (the planning card, the two stages).
+- Fixtures that hard-code `Review: check|review|challenge`: `fixtures.mjs:200`, `flow.mjs:54`, `hand-shared.mjs:67`, `hand-rereview.test.mjs:64`, `plan.test.mjs:146-150,686,773`, `open.test.mjs:70,172` (the draft's `Review: <…` placeholder lines). A change of the `Review`/`Why` lines touches every plan these build.
+The order of approval, open, tasks and review:
+- `open.test.mjs:58,86,110,137,151,166` (before the yes only the drafts hold the plan), `:210` (one small item with the intent: the combined ask), `:225` (a no deletes the drafts and nothing else), `:244,271,328` (plan written; corrected after findings needs no owner), `:361,387,467,480` (the yes given at open stands for the first plan written), `:501`.
+- `check-route.test.mjs:37,59,87,110,131,159,172,181,235,266` (checks, `no-check`, `changed-since-check`, "the early plan check does not refuse on the template's untouched Tasks part", approve and plan now).
+- `complete-clones-and-checks.test.mjs:98,119` (plan-review passed records each item's blob; plan-moved at start, route and accepted), `:229-257` (project check once); `complete-merge.test.mjs:21,191,244` (accepted, not accepted, start completion prints reviews).
+- `action-intent.test.mjs:24` (next: planning until a change is open), `:284,303` (plan written needs a plan draft; intent approved refused once open).
+- `action-corrections.test.mjs:278,300,331` (rounds since the owner; the third round; owner-answer).
+Direct work text: no test pins "direct work" wording in AGENTS.md, rules or docs. `install.test.mjs`, `release.test.mjs` pin which files the kit ships (a new rule/record file would need an entry there; not read in detail).
+
+### Part 7: the open follow-up `the-meaning-stage-steps-print-only-after-20261204`
+
+Observed (via `bin/govkit follow-up show`): open, for "new capability", seen in `owner-facing-approvals`, entry 1 dated 2026-12-04, note "open: Keep all." It says the steps of the meaning stage print only after `govkit open`, yet the Meaning is developed and approved before it; and `plan written --check` cannot check the Meaning until the tasks exist (it refused on the Tasks placeholders before the Meaning was asked). Possible approach: none written.
+Current code (observed): the second half is already handled. `--check` fingerprints a passing Meaning with tasks pending (`action.mjs:803-811`, `checkPlanWritten` `partly`, `:990-1022`; test `check-route.test.mjs:172`). The first half is only partly handled: after "approve and plan now" `carryStart`/`meaningSteps` print steps 12-15 (`action.mjs:1040-1048,917-918`), and a `start` with a plan draft in the drafts folder prints the open stage (`:277-278,384`); a repeat `start` before `draft plan` still prints only the intent-stage steps (steps 1-11, `splitOf`).
+Effect of this work (inferred): it would settle the follow-up if the stage cut stops depending on the branch and the new order (Meaning and tasks drafted, reviewed, then one ask) puts steps 12-15 in one stage before the ask; the plan-written check could then check the whole plan. It would worsen it if the ratings add a third boundary (review before the ask) and the cut is again keyed to `open` (because `splitOf` keys on route kinds and `stageOf` keys on the branch) so that the review-before-ask steps print only after something that happens later than they do. Nothing was run to confirm.
+
+### Not finished
+No part was cut short. Limits: the three prefix-less test helper files and `install.test.mjs`/`release.test.mjs` were counted, not read; `docs/completion.md`, `docs/hand-over.md` and `docs/placement.md` were grepped for level/direct text, not read whole; test lists in part 6 are by title, none was run.
+
+## Repository surfaces
+- `govkit/bin/lib/level.mjs`: `govkit level`, sets the Review line; exists.
+- `govkit/bin/lib/plan.mjs` (l.9-24, 36, 517-531, 600-678, 685-726, 775-779): level parse, check, owner text, protected parts; exists.
+- `govkit/bin/lib/action.mjs` (l.35, 63, 99-149, 163-183, 248-256, 277-278, 384-403, 421-520, 586-811, 990-1022, 1040-1160): start, route, open, reviewed-plan guards, fingerprints; exists.
+- `govkit/bin/lib/complete.mjs` (l.44, 100-135, 154-215): costs, completion blocks, accepted guards; exists.
+- `govkit/bin/lib/deliver.mjs` (l.136-276): delivery check base and who reviews; exists.
+- `govkit/bin/lib/hand.mjs` (l.26-33, 181-182, 285-306), `inputs.mjs` (l.17-25, 397-405), `render.mjs` (l.52-98), `records.mjs` (l.91-168), `record-cmd.mjs` (l.30-41, 138-139, 163-164, 190-265, 359-411, 520-607), `framework.mjs` (l.164-165, 209, 330-339), `target.mjs` (l.31-56), `items.mjs` (l.73-118), `finding.mjs` (l.45), `models.mjs` (l.20), `launch.mjs` (l.113), `govkit/bin/govkit.mjs` (l.13, 28, 59, 73, 133, 151); exist.
+- `govkit/cards/planning.md`, `plan-review.md`, `delivery-review.md`, `completion.md`, `execute.md`, `worker.md`; exist.
+- `govkit/records/plan.md`, `plan-ledger.md`, `README.md`, `header.md`; exist.
+- `govkit/rules/independent-review.md`, `always.md`, `findings.md`, `research.md`, `follow-ups.md`; exist.
+- `govkit/docs/action-command.md`, `hand-over.md`, `what-every-record-asks.md`, `install-and-update.md`, `placement.md`; exist.
+- `govkit/design.md`, `trace.md`, `needs.md`, `README.md`, `AGENTS.md` (project), `govkit.yaml`, `govkit/config/model-roles.yaml`; exist.
+- `capabilities/review.md`, `research.md`, `owner-approvals.md`, `authority.md`, `completion.md`, `planning.md`; exist. A `proportion` capability: missing (the item adds it).
+- `tests/govkit/*.test.mjs` and `fixtures.mjs`, `flow.mjs`, `hand-shared.mjs`; exist (titles in part 6).
+- `records:items/work-is-rated.md` (the item, read whole); exists. Follow-up `the-meaning-stage-steps-print-only-after-20261204`; exists, status open.
+- `~/.pi/agent/AGENTS.md` (global part of AGENTS, outside the repository): seen only in the session's project context; exists, no direct-work text.
+
+## External sources
+none needed. The packet limits this to the repository; research entry 18 holds the outside sources.
+
+## What this changes
+- Size: the ratings touch five separate uses of the level (who reviews, which steps print, which entry sections, owner text, `govkit level`) and the plan's two lines; replacing them is a change to `plan.mjs`, `action.mjs`, `inputs.mjs`, `render.mjs`, `records.mjs`, `record-cmd.mjs`, `level.mjs`, `hand.mjs`, two templates, three cards and about nine test files. The order change is a separate, larger piece: `reviewedPlan` and its eight call sites assume a review on a branch that exists only after the owner's yes.
+- The decision with the most weight: where a plan review runs when it comes before the one ask. Today it cannot run before `open` (`checkAction` `not-open`; the ledger, trailers and `reviewedPlan` live on the branch). The item says "nothing is built before a yes", which allows the branch to exist earlier only if the plan counts as not built; `open.test.mjs:166,225` and the `withdrawn` bare-removal path (`action.mjs:739-741`) pin "nothing exists before the yes".
+- The simple path needs a different base for the delivery check and for `checkReviewedPlan` (no passed review exists), and `accepted` would need to be reachable from the recorded yes. These are the guards listed in parts 2 and 3.
+- Direct work is described in `AGENTS.md`, `govkit/rules/always.md` and the follow-up wording only; no code reads it, so replacing it with the simple path is a text change plus the `authority` requirement.
+- The follow-up (part 7) is settled or worsened by how the stage cut is redefined.
+
+## Not checked
+- No code path or test was run; every "would refuse" is an inference from reading.
+- `install.test.mjs`, `release.test.mjs` and `govkit/bin/lib/install.mjs`/`release.mjs` were not read to see whether a new file must be registered to ship.
+- `govkit/docs/completion.md`, `hand-over.md`, `placement.md` were grepped, not read whole; `front-half-proposal.md` and `example-agent-run.md` were treated as history.
+- The self-improvement follow-ups and the follow-ups taken up by the item (`two-tracks-in-one-framework-governed-wor-20261206`, `direct-work-and-strategy-work-start-thei-20261206`) were not read.
+- `status` output and `bin/govkit` launcher were not read for level text.
+
+## Supersedes
+none
