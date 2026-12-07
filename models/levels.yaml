@@ -1,0 +1,5 @@
+# The owner's model choices for the change levels (govkit models set). Each role's entry is replaced whole.
+plan-reviewer:
+  model: "claude-bridge/claude-fable-5-2"
+  thinking: "high"
+  owner: "But please send to fable high for review . And have it rvejw our entire precplannign discussion"
