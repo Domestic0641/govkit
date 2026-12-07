@@ -523,6 +523,25 @@ test('record submit of a drafted plan finds the drafted item, as the route check
 }));
 
 
+test('a plan draft for simple work has Where: a worker; for other work it keeps the two-way placeholder', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  begin(repo);
+  const simple = read(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path);
+  assert.match(simple, /^Where: a worker$/m);
+  assert.doesNotMatch(simple, /^Where: </m);
+}));
+test('a plan draft for other work keeps the placeholder in its Where line', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  begin(repo, {}, BEYOND);
+  const text = read(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path);
+  assert.match(text, /^Where: <.*>$/m);
+}));
+test('a plan draft that names an item drafted and not submitted is refused with the command that submits it', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'});
+  assert.throws(() => draftPlan(ctx(repo), {name: 'p1', items: 'beta'}), e => e instanceof Refusal && /^item-not-submitted \(retry-safe\)/.test(e.message) && e.message.includes('govkit record submit p1 item --id beta'), 'the refusal names its code and the submit command');
+}));
 // ---- simple work: one ask for the whole plan, its tasks written before it
 const SIMPLE = (name = 'p1', extra = '') => `# Plan: ${name}
 

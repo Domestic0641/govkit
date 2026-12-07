@@ -71,6 +71,8 @@ function unquote(s, whole = false) {
 // Only the template's own spans count, so that `a < b`, `Map<string, number>` or `<details>` in a filled text are not problems.
 // A template's instruction lines (`> `) are for the writer and are never part of what is written.
 export const dropInstructionLines = text => String(text ?? '').split('\n').filter(l => l !== '>' && !l.startsWith('> ')).join('\n');
+// The summary a task's evidence entry starts with: its number and title, with any angle brackets of the title left out (they would read as a placeholder).
+export const taskSummary = (n, title) => `task ${n}: ${String(title ?? '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim()}`;
 export const placeholdersOf = templateText => [...new Set(collapse(templateText).match(/<[^<>]+>/g) ?? [])];
 // The first span of `list` found in a text. A short span (under 12 characters, like `<n>` or `<id>`) is also used as ordinary
 // notation inside code, so it counts only outside backtick code spans; a long one counts anywhere. No list: nothing is checked.

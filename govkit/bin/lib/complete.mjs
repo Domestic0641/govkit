@@ -132,7 +132,7 @@ function simpleEntry(ctx, t, {yes, rows, raised}) {
 }
 // What the owner is told when simple work is merged: what was done, what the check found, the ratings and any raise (the cost and the requirement text are added after the merge).
 function simpleReport(repo, t, ledger, {ratings, check, offered, yes}) {
-  const done = ledger.filter(e => hv(e, 'kind') === 'evidence').map(e => `- task ${hv(e, 'task') || '?'}: ${hv(e, 'summary')}${hv(e, 'worker') ? ` (worker ${hv(e, 'worker')})` : ''}`);
+  const done = ledger.filter(e => hv(e, 'kind') === 'evidence').map(e => `- task ${hv(e, 'task') || '?'}: ${hv(e, 'summary').replace(new RegExp(`^task ${hv(e, 'task') || '$^'}:\\s*`), '')}${hv(e, 'worker') ? ` (worker ${hv(e, 'worker')})` : ''}`);
   const actions = ledger.filter(e => hv(e, 'kind') === 'evidence').flatMap(e => {
     const m = /^## Actions that needed a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(e.body ?? e.raw ?? '');
     return (m ? m[1].split('\n') : []).map(l => l.trim()).filter(l => /^- /.test(l) && !/^- (none|not applicable)\b/i.test(l)).map(l => `- task ${hv(e, 'task') || '?'}: ${l.slice(2)}`);

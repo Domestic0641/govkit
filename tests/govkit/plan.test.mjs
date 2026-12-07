@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -1025,4 +1025,12 @@ test('actions: the asks show the numbered block (or one line saying none) before
   assert.ok(two.indexOf('### Actions that need your yes') < two.indexOf('### If you say yes') && two.indexOf('### If you say yes') < two.indexOf('### Your choice') && two.endsWith('Say yes to approve and begin.'), two);
   const none = planShown(parsePlan(rated()));
   assert.ok(none.includes(`### Actions that need your yes\n\n${NO_ACTIONS}\n\n### If you say yes`), none);
+});
+
+test('the evidence summary made from a task title with angle brackets holds none, and is not read as a placeholder', () => {
+  const made = taskSummary(2, 'Add <b>search</b> for <notes>');
+  assert.ok(!/[<>]/.test(made), made);
+  assert.ok(made.startsWith('task 2: '));
+  assert.equal(placeholderIn(made, PH_PLAN), null);
+  assert.equal(taskSummary(1, 'Plain title'), 'task 1: Plain title');
 });

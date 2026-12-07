@@ -176,7 +176,8 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > Proof: one named test or one short check, and its expected result. A proof
 > is small: the delivery review can run it once within two minutes. A suite or
 > a long job is not a proof, and a plan that gives one has a finding.
-> Where: `a worker` is the default. Say `here` only for a small, bounded,
+> Where: `a worker` is the default, and simple work is always done by a
+> worker. Say `here` only for other work, and only for a small, bounded,
 > low-risk edit that is cheaper to do in the planning session, and say why it
 > is small enough. The test is what it costs in money and in the planning
 > session's context: will the tasks crowd that context, or is starting a

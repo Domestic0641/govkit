@@ -129,7 +129,8 @@ function setFirstLook(ctx, t, {words, owner, why}) {
   const reason = owner !== undefined ? `set by the owner: ${oneLine(owner, '--owner')}` : oneLine(why, '--why');
   const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
   updateStart(dir, cur => ({...(cur ?? started), firstLook: look}));
-  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${standingTextSafe(ctx, t.name, look)}\n`};
+  const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
+  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${standingTextSafe(ctx, t.name, look)}\n`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).

@@ -85,9 +85,9 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
     `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
-  if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; the plan's ratings put it on the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
+  if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; ${options.follows.source === 'look' ? 'the first look put the work on' : "the plan's ratings put it on"} the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
   if (atLevel.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(atLevel.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');
-  out.push(...idx.flatMap(i => stepLines(a.steps[i], i)), '', '# Records', '');
+  out.push(...idx.flatMap(i => stepLines(a.steps[i], i, {noWhen: !!holds})), '', '# Records', '');
   if (returning) out.push(...returnedOf(a).map(x => `- \`${x.id}\` › ${x.entry}`));
   else out.push(...a.records.filter(r => (!split && !holds) || r.steps.some(l => labels.has(l)) || (holds && !r.steps.length)).map(r => recordLine(options.level || holds ? {...r, steps: r.steps.filter(l => labels.has(l))} : r) + (where[`${r.id} › ${r.entry}`] ? ` · draft: ${where[`${r.id} › ${r.entry}`]}` : '')));
   out.push('', 'Each draft is printed with its fields and sections under Drafts below; its fields are the judgments to make.', '', '# Routes', '',

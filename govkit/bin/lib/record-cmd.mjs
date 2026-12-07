@@ -11,7 +11,7 @@ import {planFile, itemFile} from './paths.mjs';
 import {readRecord} from './store.mjs';
 import {inCommand} from './git-store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
-import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
+import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf, taskSummary} from './plan.mjs';
 import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE, restoreFoot} from './items.mjs';
@@ -426,7 +426,7 @@ export function prefill(ctx, t, entry, text, {task} = {}) {
     const numbered = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), found = task === undefined ? (numbered.length === 1 ? numbered[0] : null) : numbered.find(x => x.n === Number(task));
     if (!found) return text;
     text = setHeader(text, 'task', String(found.n));
-    return addToSection(text.replace(/^summary:.*$/m, `summary: task ${found.n}: ${found.title}`), '## Proof observed', found.proof.split('\n').filter(Boolean).map((l, i) => i ? l : `The plan's proof for task ${found.n}: ${l}`), true);
+    return addToSection(text.replace(/^summary:.*$/m, () => `summary: ${taskSummary(found.n, found.title)}`), '## Proof observed', found.proof.split('\n').filter(Boolean).map((l, i) => i ? l : `The plan's proof for task ${found.n}: ${l}`), true);
   }
   if (entry === 'plan-review') {
     const plan = parsePlan(planText(repo, t.name) ?? ''), caps = [...new Set(plan.items.flatMap(id => (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).map(c => c.name)))];
