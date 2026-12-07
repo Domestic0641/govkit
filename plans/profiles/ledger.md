@@ -1442,3 +1442,38 @@ The plan proposes no Delivered text, so there is none to check.
 - [note] Step 5.2 says a model read with an effort that cannot be read "is placed by exact match only"; `placeSession` returns "cannot tell" and stops nothing. `hand-over.md` and `rules/ratings.md` describe the code, and entry 11 does not report the difference. Harmless: without an effort no exact match is possible · evidence: `placeSession` in `govkit/bin/lib/models.mjs`; plan step 5.2
 - [note] After the intent route and before the plan draft exists, `ratingsOf` finds no ratings, so `govkit models <plan>` says "no ratings yet" and names the fixed profiles. A planning start on re-entry names the intake profile, not the one the ratings call for. Nothing is put to the owner in that window, and the `plan written` check reads the draft's first-guess ratings, so the stop is not skipped. This is filed as follow-up after-the-first-look-two-outputs-still-n-20261207 · evidence: `ratingsOf` in `govkit/bin/lib/models.mjs`; trial log runs A and B
 - [note] Agreed with entry 13.1: "profile" still names a card's role in the card schema and in `check-cards` output, as the plan decided · evidence: `govkit/bin/check-cards.mjs`; the plan's decision "The words on a card"
+
+---
+
+entry: 20
+kind: evidence
+record: plan-ledger
+plan: profiles
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: e2bd6b809
+summary: Corrected: planning is handed on from inside any action or none, also after the plan's route
+task: 6
+outcome: done
+worker: this session
+
+## Done
+For delivery finding 19.1. `govkit/bin/lib/hand.mjs`: `hand --unit planning` no longer needs a started planning; it runs from inside any action or none, and its last line tells the new session to run `govkit next`. `govkit/cards/planning.md`: the hand-on runs at any point, and a yes that came with the owner's answer is recorded by its route first. `govkit/docs/hand-over.md`: the same, in two sentences. `tests/govkit/hand-packets.test.mjs`: one new case.
+
+## Proof observed
+`node --test --test-name-pattern "profile" tests/govkit/hand-packets.test.mjs`: 5 tests, 5 pass, the new case "profile: planning is handed on from inside another action too, and with no action started" among them; `node govkit/bin/check-cards.mjs`: no problems. The first run of the new case failed for a missing import in the test file (`mkdirSync`), which was added. Proofs to run again: task 6's. passed
+
+## Differs from the task
+Step 6.4 named no restriction to a started planning; the first delivery had one. Done here: a small, bounded edit of one guard, two sentences and one test.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -249,6 +249,9 @@ rating is set, and says where this session stands against it.
   words, what they have decided and approved so far, the ratings with their
   reasons, what was read and what it showed, where the drafts and records
   are, and what is left to do. It is the new session's whole account of the
-  conversation; the first look and the drafts stay in place for it. After
+  conversation; the first look and the drafts stay in place for it. The
+  command runs at any point of the change. When the owner's answer came
+  with a yes to an ask, record that yes by its route first, then hand on:
+  the new session works from the records, not from the brief's word. After
   the command, write nothing more for that work: the new session owns the
   change (rule 6).

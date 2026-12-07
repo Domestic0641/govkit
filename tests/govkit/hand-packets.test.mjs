@@ -3,7 +3,7 @@
 // This file: the packets, refusals, waits, review levels, workspaces and the corrections after the review of the hand-over.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync} from 'node:fs';
+import {rmSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
@@ -586,4 +586,17 @@ test('profile: planning is handed on to one session on the planner\'s profile, i
   assert.doesNotMatch(r.output, /^Then: govkit hand wait/m, 'not waited for');
   refused('no-brief-here', () => hand(ctx(wt, {launcher: l}), {...P, unit: 'research', brief}), /goes with --unit planning/);
   assert.equal(startJson(wt).action, 'planning', 'the start record stays for the new session');
+}));
+
+test('profile: planning is handed on from inside another action too, and with no action started', () => inRepo(repo => {
+  const wt = planned(repo, undefined, false, ratedHplan('low', 'low')), {l, calls} = fake(), brief = join(wt, '.govkit', 'brief.md');
+  mkdirSync(join(wt, '.govkit'), {recursive: true}); writeFileSync(brief, 'BRIEF-MARK\n');
+  const none = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
+  assert.match(none.output, /^handed planning on: planning-\d{14}/, 'no action started');
+  assert.match(none.output, /runs govkit next p1 itself/);
+  start(ctx(wt), {action: 'plan-review', ...P});
+  const r = hand(ctx(wt, {launcher: l}), {...P, unit: 'planning', brief});
+  assert.equal(handJson(wt, r.id).state, 'handed-on', 'from inside plan-review');
+  assert.equal(calls().filter(c => c[0] === 'run').length, 2);
+  assert.equal(startJson(wt).action, 'plan-review', 'the start record is left as it is');
 }));

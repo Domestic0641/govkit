@@ -69,8 +69,8 @@ plan's.
 It is called inside a started action, and the unit must suit the action:
 research in `planning`, at either stage, tasks in `execute`, each review
 in its own action. A fifth unit, `planning`, hands no work to a worker: it
-hands the planning itself on to a new session ("Handing planning on",
-below).
+hands the planning itself on to a new session, from inside any action or
+none ("Handing planning on", below).
 
 - **The packet** is the worker card, the result skeleton (the unit's
   template, filled with its header, printed once), the rules the unit needs, and the unit's inputs: the questions as drafted; or
@@ -339,8 +339,8 @@ brief as its first message. The cards say what a brief holds
 Nothing is waited for and nothing returns: the hand is recorded as
 `handed-on`, the new session owns the change to its end (`rules/always.md`,
 6), and the first session writes nothing more for it. The first look and
-the drafts stay where they are for the new session, which starts with
-`govkit start planning <name>`. The command refuses without a brief, or
+the drafts stay where they are for the new session, which runs `govkit
+next <name>` to see which action is next. The command refuses without a brief, or
 with one that is empty or cannot be read (`no-brief`); `--brief` with
 another unit is refused (`no-brief-here`).
 

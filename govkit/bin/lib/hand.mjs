@@ -254,7 +254,7 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
 
 // ---- hand
 // A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
-// the others from inside the open change's worktree.
+// the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
 function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
@@ -263,6 +263,11 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
   if (!UNITS[unit]) throw refuse('no-such-unit', 'retry-safe', `"${unit}" is not a unit; the units are ${Object.keys(UNITS).join(', ')}.`, NOTHING_WRITTEN);
   const dir = draftDir(repo, t), on = t.name;
   let started = readStart(dir), auto = null;
+  // Planning is handed on at any point of the change, from inside any action or none: the offer of a cheaper planner can come at the last ask of planning, after which no planning is started.
+  if (unit === 'planning') {
+    if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no worker can be started.', NOTHING_WRITTEN);
+    return handPlanningOn(ctx, {t, action: started?.target === t.label ? started.action : null, brief, model, thinking});
+  }
   if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
   if (!started || started.target !== t.label) {
     let next = null; try { next = nextOf(ctx, doc, t).action; } catch { /* no next action to name */ }
@@ -394,7 +399,7 @@ function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
   return {output: [`handed planning on: ${id}`, `session: ${started0.ref}`, `workspace: ${ws.id ? `${t.name} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
     ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
     `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`,
-    'Not waited for: the new session owns this change from here, and runs govkit start planning ' + t.name + ' itself; the first look stays.'].join('\n') + '\n', id};
+    'Not waited for: the new session owns this change from here, and runs govkit next ' + t.name + ' itself to see which action is next; the first look stays.'].join('\n') + '\n', id};
 }
 
 // ---- wait
