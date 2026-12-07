@@ -422,7 +422,7 @@ Where: a worker
 
 ### 11. The rules say how work is rated and which work goes through the kit
 Realizes: Work is rated for risk, openness and reach; A rating follows the facts; Work that changes the project goes through the kit; Research is in proportion to the task
-Read: `govkit/rules/independent-review.md`, `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/records/research.md`, `govkit/records/README.md`, `govkit/records/plan.md`, `govkit/records/items.md`, `govkit/records/plan-ledger.md`, `govkit/cards/completion.md`, `govkit/docs/placement.md`, `AGENTS.md`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`
+Read: `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/rules/research.md`, `govkit/rules/findings.md`, `govkit/rules/follow-ups.md`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/records/research.md`, `govkit/records/README.md`, `govkit/records/plan.md`, `govkit/records/items.md`, `govkit/records/plan-ledger.md`, `govkit/cards/completion.md`, `govkit/docs/placement.md`, `AGENTS.md`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`
 - 11.1 `new: govkit/rules/ratings.md`: the rule on rating work, in place of `govkit/rules/independent-review.md`, which is removed: the three questions of risk and its two floors, openness as the problem the owner brings, reach counted from the parts affected, a requirement change rated like any other work, who rates, the first look as an educated guess, cost alone never lowering a rating, how a rating is raised and lowered, who reviews and what independent means.
 - 11.2 `govkit/rules/always.md`: rule 4 says that work that changes the project is rated and goes through the kit, that operational work (using what the project can already do) and read-only work are done on the owner's word with no item and no plan, that urgency and size lower no rating, and that the owner may name the simple path; it no longer speaks of doing work directly.
 - 11.3 `AGENTS.md`: the generated block is regenerated from the rules, and this repository's own part names one way to work, with the simple path, in place of the two ways and the section "Direct work".
@@ -436,7 +436,7 @@ Where: a worker
 
 ### 12. The guides and the design say what is true now
 Realizes: The ratings decide which steps are done; Every path leaves the same trace
-Read: `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/what-every-record-asks.md`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `README.md`, `govkit/docs/placement.md`, `plans/levels/plan.md`
+Read: `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/what-every-record-asks.md`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `README.md`, `govkit/docs/placement.md`, `plans/levels/plan.md`, `govkit/records/capability.md`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/plan.mjs`, `govkit/rules/ratings.md`
 - 12.1 `govkit/docs/action-command.md`: the rating command, the first look, the check before an ask and the simple path from ask to report are described where the level and its command were; a plan with a `Review:` line is said to be read as before.
 - 12.2 `govkit/docs/hand-over.md`: who reviews a plan and a delivery follows the ratings.
 - 12.3 `govkit/docs/completion.md`: the end of simple work: the merge on the recorded yes and the report.
@@ -446,6 +446,8 @@ Read: `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/
 - 12.7 `govkit/needs.md`: the lines on the level and on who reviews say what the cards ask of the commands now.
 - 12.8 `README.md`: how a change runs names the ratings and the simple path.
 - 12.9 `new: govkit/docs/ratings-policy.md`: the policy in one place: how work is rated, what each rating means for how the work is governed (the path, the asks, the review, the research, the record, who checks the result), and each decision behind it with its reason and what was rejected, taken from this plan's decisions and research entries 18 and 20; `govkit/docs/placement.md` names it as where this policy's reasons live.
+- 12.10 `govkit/records/capability.md`: the sentence on who edits a capability's requirements names the simple path where it named direct work.
+- 12.11 `govkit/bin/lib/deliver.mjs`: the comment that names the old rule file names `govkit/rules/ratings.md`, as does the one in `govkit/bin/lib/plan.mjs`; no behaviour changes.
 Proof: `node govkit/bin/check-cards.mjs` prints "no problems", and a search of `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md` and `README.md` for "three levels" and "do it directly" finds nothing.
 Where: a worker
 
