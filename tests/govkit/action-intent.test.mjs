@@ -7,7 +7,7 @@ import {writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, readdirSync} 
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
-import {Refusal, next, start, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
+import {Refusal, next, start, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
@@ -15,7 +15,7 @@ import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
+import {KIT, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
@@ -61,7 +61,7 @@ test('start planning at the intent stage: the three drafts in the primary checko
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
   seed(repo);
   const o = plan(repo).output;
-  assert.match(o, /^Intent stage: steps 1-11 of 15\./m);
+  assert.match(o, /^Intent stage: steps 1-12 of 17\./m);
   const stepped = l => new RegExp(`^\\d+\\. \\w+ \`${l}\``, 'm').test(o);   // as a step; the unedited sentences and the withdrawn route still name them
   for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
   for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
@@ -108,7 +108,7 @@ test('rule and standard print one text whole every time and note it for the sess
   const held = JSON.parse(read(join(repo, '.govkit', 'sessions', 's1.json')));
   assert.deepEqual([Object.keys(held.rules), Object.keys(held.standards)], [['findings'], ['testing']]);
   refused('no-such-rule', () => rule(ctx(repo), {name: 'nope'}), 'retry-safe');
-  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are capabilities, findings, follow-ups, independent-review, research\./);
+  assert.throws(() => rule(ctx(repo), {name: 'nope'}), /the rules are capabilities, findings, follow-ups, ratings, research\./);
   assert.throws(() => standard(ctx(repo), {name: 'nope'}), /no-such-standard.*the standards are documentation, live-check, testing, testing-guide\./);
   assert.throws(() => rule(ctx(repo), {name: 'always'}), /no-such-rule/);
   const cli = (...args) => spawnSync('node', [KIT, ...args], {cwd: repo, env: {...NOLAUNCH, GOVKIT_SESSION: 's3'}, encoding: 'utf8'});
@@ -121,11 +121,11 @@ test('rule and standard print one text whole every time and note it for the sess
 
 test('start: a restart keeps the drafts and the item drafts; --fresh replaces them', () => inRepo(repo => {
   seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo), q = researchDraft(repo);
   edit(q, 'summary:', 'summary: kept');
   draftItem(repo, 'alpha');
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   assert.match(read(q), /^summary: kept$/m);
   assert.ok(existsSync(join(dir, 'item.alpha.md')));
   assert.ok(JSON.parse(read(join(dir, '.start.json'))).drafts['item.alpha.md']);
@@ -151,7 +151,7 @@ test('start refuses what is not allowed, each before any write', () => inRepo(re
 // ---- draft
 test('draft: a new item and a new purpose come from the templates; an existing one from its record', () => inRepo(repo => {
   const base = seed(repo, {items: {alpha: {}}});
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   assert.match(draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}).output, /^draft: .*item\.beta\.md\nfrom the template: a new item\n$/);
   const beta = read(join(dir, 'item.beta.md'));
@@ -171,7 +171,7 @@ test('draft: a new item and a new purpose come from the templates; an existing o
 test('draft refuses: not started, a bad kind or id, a draft that exists, an item that is not wanted', () => inRepo(repo => {
   seed(repo, {items: {gone: {status: 'dropped', note: 'dropped: no'}}});
   refused('not-started', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}), 'retry-safe');
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   refused('bad-kind', () => draft(ctx(repo), {name: 'p1', kind: 'task', id: 'alpha'}), 'retry-safe');
   refused('bad-name', () => draft(ctx(repo), {name: 'p1', kind: 'item', id: 'Alpha'}), 'retry-safe');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
@@ -183,7 +183,7 @@ test('draft refuses: not started, a bad kind or id, a draft that exists, an item
 // ---- intent approved
 test('intent approved: purposes, items, the approval and research in one records commit, with the owner\'s words and base', () => inRepo(repo => {
   const base = seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draftItem(repo, 'alpha');
@@ -219,7 +219,7 @@ test('intent approved: purposes, items, the approval and research in one records
 
 test('intent approved refuses: no owner, nothing drafted, no approval, a placeholder, a bad item, an authority filled in', () => inRepo(repo => {
   seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo), appr = join(dir, 'governance-ledger.approval.md');
   refused('needs-owner', () => take(repo, 'intent approved'), 'owner-action');
   fill(appr);
@@ -249,14 +249,14 @@ test('intent approved refuses: no owner, nothing drafted, no approval, a placeho
 
 test('intent approved: an approval is required once a purpose or an item is drafted', () => inRepo(repo => {
   seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   draftItem(repo, 'alpha');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^record-missing \(retry-safe\): a purpose or an item is drafted, so the approval is required/.test(e.message));
 }));
 
 test('an item delivered, dropped or in progress is not drafted over; a record that moved since the draft is changed', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}, beta: {add: 'B works'}, gamma: {add: 'G works'}, delta: {add: 'D works'}}});
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   fill(join(dir, 'governance-ledger.approval.md'));
   // Drafted while open; then alpha is delivered (a plan on main with an accepted completion), gamma dropped, delta taken by a plan.
@@ -268,7 +268,7 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item alpha cannot be changed here: it was delivered\./.test(e.message));
   rmSync(join(dir, 'item.alpha.md'));
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^item-not-open \(stop\): the item gamma cannot be changed here: it is dropped\./.test(e.message));
@@ -283,7 +283,7 @@ test('an item delivered, dropped or in progress is not drafted over; a record th
 
 test('intent routes: plan written needs a plan draft; withdrawn, blocked and findings commit research only', () => inRepo(repo => {
   seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   assert.throws(() => take(repo, 'plan written', {owner: 'yes'}), e => e instanceof Refusal && /^no-plan-draft \(retry-safe\): the plan is not drafted: govkit draft p1 plan --items <id>\[,<id>\]; the change is opened only on the owner's yes\. Nothing was committed\.$/.test(e.message));
   draftItem(repo, 'alpha');
@@ -295,14 +295,14 @@ test('intent routes: plan written needs a plan draft; withdrawn, blocked and fin
   assert.match(out, /^commit: [0-9a-f]+ on records: research\.md\nnext: withdrawn for plan p1\n$/);
   assert.equal(readRecord(repo, 'items/alpha.md'), null);
   // findings: research with an open finding line, at the intent stage.
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   fill(researchDraft(repo), {extra: {status: 'open'}, open: true});
   assert.match(take(repo, 'findings').output, /^commit: [0-9a-f]+ on records: research\.md\nnext: planning for plan p1\nRun: govkit start planning p1\n$/);
 }));
 
 test('intent approved is refused once the change is open; a planning route on a change branch for another plan is refused', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   git(repo, 'branch', 'change/p1');
   assert.throws(() => take(repo, 'intent approved', {owner: 'yes'}), e => e instanceof Refusal && /^wrong-checkout \(stop\): the change change\/p1 is open/.test(e.message));
 }));
@@ -376,7 +376,7 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
   assert.equal(kit(repo, 'open', 'demo', 'p1', '--item', 'a').status, 2);
   assert.equal(kit(repo, 'item', 'list').status, 2);
   seed(repo, {items: {alpha: {}}});
-  assert.equal(kit(repo, 'start', 'planning', 'p1').status, 0);
+  assert.equal(kit(repo, 'start', 'planning', 'p1').status, 0); assert.equal(kit(repo, 'level', 'p1', 'risk', 'low', 'openness', 'low', 'reach', 'low', '--why', 'small').status, 0);
   const d = kit(repo, 'draft', 'p1', 'item', 'beta');
   assert.equal(d.status, 0); assert.match(d.stdout, /^draft: .*item\.beta\.md\n/);
   assert.match(kit(repo, 'items', '--ready').stdout, /^- alpha: /);
@@ -391,7 +391,7 @@ test('govkit.mjs: the usage names the new commands; old forms are usage errors; 
 }));
 
 test('an item left without a summary gets its title; the approval\'s concerns and an empty Follow-ups read are written by the command', () => inRepo(repo => {
-  seed(repo); plan(repo);
+  seed(repo); plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   draftItem(repo, 'alpha'); writeItem(join(dir, 'item.alpha.md'), itemBody(), '');
   const got = submitDraft(join(dir, 'item.alpha.md'));
@@ -405,7 +405,7 @@ test('an item left without a summary gets its title; the approval\'s concerns an
 }));
 
 test('a Follow-ups read left empty is incomplete while a follow-up is open for the capability', () => inRepo(repo => {
-  seed(repo); plan(repo);
+  seed(repo); plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   setFollowUp(ctx(repo), {id: addFollowUp(ctx(repo), {for: 'notes', summary: 'Check the alpha path', why: 'W', seen: 'S'}).id, status: 'open', owner: 'yes'});
   draftItem(repo, 'alpha');
@@ -417,7 +417,7 @@ test('a Follow-ups read left empty is incomplete while a follow-up is open for t
 // ---- a record changed by another session between the checks and the commit (r5 finding 2)
 test('a concurrent change to an item or a purpose between the check and the commit is refused changed; a ledger is retried', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   edit(join(dir, 'item.alpha.md'), 'It works.', 'It works, MINE.');
@@ -466,7 +466,7 @@ test('a stale item drafted again and left as it is is collected by intent approv
   writeFileSync(join(repo, 'capabilities/notes.md'), read(join(repo, 'capabilities/notes.md')).replace('Notes are kept in a file.', 'Notes are kept in two files.'));
   git(repo, 'commit', '-q', '-am', 'R1 moved');
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'q'});
+  start(c, {action: 'planning', name: 'q'}); firstLook(c, 'q');
   refused('item-stale', () => openChange(c, {name: 'q', items: 'old'}), 'owner-action');
   draft(c, {name: 'q', kind: 'item', id: 'old'}); draft(c, {name: 'q', kind: 'item', id: 'fresh'});
   fill(join(intentDir(repo, 'q'), 'governance-ledger.approval.md'));
@@ -479,7 +479,7 @@ test('a stale item drafted again and left as it is is collected by intent approv
   const rec = readRecord(repo, 'items/old.md');
   assert.match(rec, new RegExp(`^- base: ${git(repo, 'rev-parse', '--short', 'HEAD').trim()}`, 'm'));
   assert.match(rec, /^- authority: .*yes, still as written/m);
-  start(c, {action: 'planning', name: 'q2'});
+  start(c, {action: 'planning', name: 'q2'}); firstLook(c, 'q2');
   assert.match(openChange(c, {name: 'q2', items: 'old'}).output, /^opened: change\/q2\n/);
 }));
 
@@ -491,8 +491,8 @@ test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-
   writeFileSync(join(repo, 'plans', 'old', 'ledger.md'), '# Plan ledger: old\n\n---\n\nentry: 1\nkind: completion\nrecord: plan-ledger\noutcome: accepted\nsummary: done\n\n## A\nx\n');
   git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'old plan accepted');
   itemDrop(ctx(repo), {id: 'gamma', owner: 'not now'});
-  start(ctx(repo), {action: 'planning', name: 'p9'}); openChange(ctx(repo), {name: 'p9', items: 'delta'});
-  plan(repo);
+  start(ctx(repo), {action: 'planning', name: 'p9'}); firstLook(ctx(repo), 'p9'); openChange(ctx(repo), {name: 'p9', items: 'delta'});
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo), before = read(join(dir, '.start.json'));
   for (const [id, re] of [['alpha', /^item-not-open \(stop\): the item alpha was delivered; .*Nothing was written\.$/],
     ['gamma', /^item-not-open \(stop\): the item gamma is dropped; only a wanted item is drafted again\. Nothing was written\.$/],
@@ -506,7 +506,7 @@ test('draft: a delivered, dropped or elsewhere-in-progress item is refused item-
 // ---- a purpose draft must be the purpose of its capability (r5 finding 9)
 test('intent approved: a purpose draft that is empty, headed for another capability, or with an empty Purpose field is draft-invalid', () => inRepo(repo => {
   seed(repo);
-  plan(repo);
+  plan(repo); firstLook(ctx(repo));
   const dir = intentDir(repo);
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
   fill(join(dir, 'governance-ledger.approval.md'));
@@ -665,9 +665,120 @@ test('govkit level: an agent may raise it with a reason, only the owner lowers i
   assert.equal(meaningUnchanged(wt, {name: 'p1', label: 'plan p1'}), true);
 }));
 
+// ---- the ratings: govkit level for a plan with ratings
+const RATED_LINES = 'Risk: low (first guess): nothing is published\nOpenness: low (first guess): one clear way\nReach: low (first guess): one file';
+const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const ratedPlan = () => PLAN().replace(/^Review: .*\nWhy: .*/m, RATED_LINES).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered');
+const line = (p, label) => new RegExp(`^${label}: (.*)$`, 'm').exec(read(p))?.[1];
+
+test('govkit level on a rated plan draft: any rating, with a reason or the owner\'s words, written in the draft and committed nowhere; simple needs the owner', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = draftChecked(ctx(repo), {plan: ratedPlan()}), p = join(dir, 'plan.md'), args = {name: 'p1'}, before = git(repo, 'rev-parse', 'HEAD');
+  refused('no-reason', () => level(ctx(repo), {...args, words: ['risk', 'high']}), 'retry-safe');
+  refused('bad-form', () => level(ctx(repo), {...args, words: ['risk']}), 'retry-safe');
+  refused('bad-form', () => level(ctx(repo), {...args, words: ['risk', 'huge'], why: 'x'}), 'retry-safe');
+  refused('bad-form', () => level(ctx(repo), {...args, words: ['check'], why: 'x'}), 'retry-safe');
+  refused('simple-needs-owner', () => level(ctx(repo), {...args, words: ['simple'], why: 'x'}), 'stop');
+  assert.match(level(ctx(repo), {...args, words: ['risk', 'high', 'openness', 'middle'], why: 'it touches the store'}).output, /risk low → high, openness low → middle/);
+  assert.equal(line(p, 'Risk'), 'high: it touches the store'); assert.equal(line(p, 'Openness'), 'middle: it touches the store'); assert.match(line(p, 'Reach'), /^low \(first guess\)/);
+  level(ctx(repo), {...args, words: ['risk', 'low'], owner: 'it is only a note'});   // the planner may lower a rating in the draft
+  assert.equal(line(p, 'Risk'), 'low: set by the owner: it is only a note');
+  assert.match(level(ctx(repo), {...args, words: ['reach', 'low'], why: 'one file'}).output, /Ratings of plan p1/);   // the same rating, still a first guess: made firm
+  assert.equal(line(p, 'Reach'), 'low: one file');
+  assert.match(level(ctx(repo), {...args, words: ['reach', 'low'], why: 'one file'}).output, /already low/);
+  level(ctx(repo), {...args, words: ['simple'], owner: 'take the simple path'});
+  assert.equal(line(p, 'Path'), 'simple: take the simple path'); assert.equal(line(p, 'Risk'), 'low: set by the owner: it is only a note');
+  assert.equal(git(repo, 'rev-parse', 'HEAD'), before, 'nothing is committed before the change is open');
+}));
+
+test('govkit level on a rated plan: an agent raises with a reason in a commit of its own, only the owner lowers, the owner\'s word for simple is a Path line, the approval stands', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: ratedPlan().replace(/ \(first guess\)/g, '')}), p = join(wt, 'plans/p1/plan.md'), args = {name: 'p1'};
+  refused('no-reason', () => level(ctx(wt), {...args, words: ['risk', 'high']}), 'retry-safe');
+  assert.match(level(ctx(wt), {...args, words: ['risk', 'high', 'reach', 'middle'], why: 'it touches the store'}).output, /risk low → high, reach low → middle/);
+  assert.equal(line(p, 'Risk'), 'high: nothing is published · raised: it touches the store');
+  assert.equal(line(p, 'Reach'), 'middle: one file · raised: it touches the store');
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /^level: risk high, reach middle \(plan p1\)\n\nGovkit-Level: risk high, reach middle · raised: it touches the store\n/);
+  assert.equal(git(wt, 'status', '--porcelain', '--', 'plans').trim(), '', 'committed alone');
+  const head = git(wt, 'rev-parse', 'HEAD');
+  refused('lower-needs-owner', () => level(ctx(wt), {...args, words: ['risk', 'low', 'openness', 'middle'], why: 'cheaper'}), 'stop');
+  assert.equal(git(wt, 'rev-parse', 'HEAD'), head, 'a refused lower writes nothing, not even the raise beside it'); assert.match(line(p, 'Risk'), /^high/); assert.match(line(p, 'Openness'), /^low/);
+  assert.match(level(ctx(wt), {...args, words: ['risk', 'high'], why: 'again'}).output, /already high/);
+  level(ctx(wt), {...args, words: ['risk', 'low'], owner: 'it is only a note'});
+  assert.match(line(p, 'Risk'), /^low: nothing is published · raised: it touches the store · set by the owner: it is only a note$/);
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /^Govkit-Level: risk low · set by the owner: it is only a note$/m);
+  level(ctx(wt), {...args, words: ['simple'], owner: 'take the simple path'});
+  assert.equal(line(p, 'Path'), 'simple: take the simple path'); assert.match(line(p, 'Risk'), /^low:/, 'the ratings are left as they were');
+  assert.match(git(wt, 'log', '-1', '--format=%B'), /^Govkit-Level: simple · set by the owner: take the simple path$/m);
+  refused('simple-needs-owner', () => level(ctx(wt), {...args, words: ['simple'], why: 'x'}), 'stop');
+  writeFileSync(p, read(p).replace('plain grep', 'a plain grep'));
+  refused('plan-changed', () => level(ctx(wt), {...args, words: ['risk', 'high'], why: 'x'}), 'stop');
+  writeFileSync(p, read(p).replace('a plain grep', 'plain grep'));
+  assert.equal(meaningUnchanged(wt, {name: 'p1', label: 'plan p1'}), true, 'the approval of the Meaning stands');
+}));
+
+test('a raise off the simple path names the plan review as next and says the owner is to be told; a raise of openness after a passed review says a re-check is due', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const simple = ratedPlan().replace(/ \(first guess\)/g, '').replace(/## Executive summary\n\n- A sample\.\n\n/, '');
+  const wt = openAndPlan(repo, {plan: simple}), args = {name: 'p1'};
+  assert.equal(next(ctx(wt), args).action, 'execute', 'simple work goes from the plan to the build');
+  const said = level(ctx(wt), {...args, words: ['reach', 'high'], why: 'it touches the store too'}).output;
+  assert.match(said, /off the simple path: the plan review is next, by a fresh reviewer, before more is built\. Tell the owner now; they accept at the end\./);
+  assert.doesNotMatch(said, /re-check/, 'no review had passed, so none is to be checked again');
+  assert.equal(next(ctx(wt), args).action, 'plan-review');
+  assert.match(next(ctx(wt), args).output, /next: plan-review for plan p1/);
+}));
+
+test('the routes refuse a plan whose rating is lower than at the approval, or that has gained a Path line, with no level commit holding the owner\'s words', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: ratedPlan().replace(/ \(first guess\)/g, '').replace('Risk: low', 'Risk: high')}), p = join(wt, 'plans/p1/plan.md'), args = {name: 'p1'}, was = read(p);
+  const go = () => start(ctx(wt), {action: 'plan-review', name: 'p1'});
+  go();   // as approved: fine
+  writeFileSync(p, was.replace('Risk: high', 'Risk: low'));
+  refused('rating-lowered', go, 'stop');
+  git(wt, 'commit', '-qam', 'edit by hand');   // committed by hand: still no owner's words
+  refused('rating-lowered', go, 'stop');
+  start(ctx(wt), {action: 'planning', name: 'p1', fresh: true});
+  refused('rating-lowered', () => route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}), 'stop');
+  git(wt, 'revert', '--no-edit', 'HEAD');
+  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
+  writeFileSync(p, was.replace('Reach: low', 'Path: simple: i said so\nReach: low'));
+  refused('rating-lowered', go, 'stop');
+  writeFileSync(p, was);
+  level(ctx(wt), {...args, words: ['risk', 'low'], owner: 'it is only a note'});   // the owner's words, by the command: allowed
+  go();
+  level(ctx(wt), {...args, words: ['simple'], owner: 'take the simple path'});
+  go();
+  level(ctx(wt), {...args, words: ['openness', 'high'], why: 'a raise needs no owner'});
+  go();
+}));
+
 test('an old "Independent review: no" line reads as a check: the review is taken in context', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo, {plan: PLAN().replace(/^Review: .*\nWhy: .*/m, 'Independent review: no: a one-line edit')});
   start(ctx(wt), {action: 'plan-review', name: 'p1'}); fill(join(draftsIn(wt), 'plan-ledger.plan-review.md'));
   assert.match(route(ctx(wt), {action: 'plan-review', name: 'p1', route: 'passed'}).output, /^commit: /);
+}));
+
+// ---- the first look when planning starts
+test('the start of planning asks for the three first-look ratings; once given they are kept with the drafts, told in one line with how far research goes, and a new plan draft starts with them', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const out = start(ctx(repo), {action: 'planning', name: 'p1'}).output, dir = intentDir(repo);
+  assert.match(out, /## First look\n\nBefore you draft anything, give your first look .*educated guess from the owner's intent and from what the repository, its history and its follow-ups show.*govkit level p1 risk <rating> openness <rating> reach <rating> --why/);
+  refused('no-reason', () => level(ctx(repo), {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low']}), 'retry-safe');
+  refused('bad-form', () => level(ctx(repo), {name: 'p1', words: ['risk', 'low', 'reach', 'low'], why: 'x'}), 'retry-safe');
+  refused('bad-form', () => level(ctx(repo), {name: 'p1', words: ['simple'], why: 'x'}), 'retry-safe');
+  const said = level(ctx(repo), {name: 'p1', words: ['risk', 'high', 'openness', 'high', 'reach', 'middle'], why: 'it changes a check'}).output;
+  assert.match(said, /First look \(a first guess\): risk high, openness high, reach middle\.\nResearch goes to the repository, the project's own evidence, the options found outside it, and a look for a better way\./);
+  assert.deepEqual(JSON.parse(read(join(dir, '.start.json'))).firstLook, {risk: {rating: 'high', reason: 'it changes a check'}, openness: {rating: 'high', reason: 'it changes a check'}, reach: {rating: 'middle', reason: 'it changes a check'}});
+  const again = start(ctx(repo), {action: 'planning', name: 'p1'}).output;   // a restart keeps them, and says so
+  assert.match(again, /## First look\n\nTell the owner, in one line: First look \(a first guess\): risk high, openness high, reach middle\./);
+  assert.doesNotMatch(again, /Before you draft anything/);
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes have tags'}));
+  fill(join(dir, 'governance-ledger.approval.md'));
+  checked(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); level(ctx(repo), {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'small'});
+  const text = read(draftPlan(ctx(repo), {name: 'p1', items: 'beta'}).path);
+  assert.match(text, /^Risk: low \(first guess\): small\nOpenness: low \(first guess\): small\nReach: low \(first guess\): small$/m);
 }));

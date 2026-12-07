@@ -1,7 +1,7 @@
 # Always-on rules
 
 Applies: always
-Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes protected meaning goes through the actions unless the owner says otherwise; speak to the owner in plain everyday words and answer their questions first; one planning session owns a change.
+Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes the project is rated and goes through the kit, and operational and read-only work is done on the owner's word; speak to the owner in plain everyday words and answer their questions first; one planning session owns a change.
 
 Loaded in every session, inside an action or not.
 
@@ -36,23 +36,28 @@ Loaded in every session, inside an action or not.
 
 ## 4. When the kit applies
 
-- Before you write anything, ask: does this change protected meaning, that
-  is, the requirements, behaviour, architecture, policies or workflow rules
-  that govern what the project does?
-- **Yes:** it goes through the actions. Start with `planning` for the
-  request; it works out with the owner what is wanted before anything is planned.
-- **Yes, but the owner says to do it directly:** the owner may choose this
-  for any work, a change to a capability included. It holds for the scope
-  the owner names and nothing beyond it. Quote their words in the commit
-  message. If the work makes one of a capability's requirements
-  untrue, say so and offer the edit to that requirement under the same yes.
-- **No:** do what the owner directed, directly. Its tasks go to a cheap
-  worker by preference, and you check the result. The owner may still ask
-  for a plan and its reviews; such a plan says that no requirement changes.
+- Before you write anything, ask what kind of work the owner directed.
+- **Work that changes the project** is rated and goes through the kit:
+  every change to its requirements, behaviour, architecture, policies or
+  workflow rules, and to the code, tests and documents that carry them.
+  Start with `planning` for the request. It rates the work for risk,
+  openness and reach (`govkit rule ratings`) and works out with the owner
+  what is wanted; the ratings give the path. None is done outside the kit.
+- **Operational work** uses what the project can already do and changes
+  none of it, such as cutting a release or moving a project with an
+  existing command. Do it on the owner's word, with no item and no plan.
+- **Read-only work** reads, analyses or answers a question and changes
+  nothing. Do it on the owner's word, with no item and no plan.
+- **Urgent or small work** is still rated. Neither urgency nor size lowers
+  a rating, and "just fix it" does not either.
+- **The owner may name the simple path** for a piece of work. It then takes
+  that path, for the scope the owner names and no further, and their words
+  are recorded with its ratings. Work outside what the owner approved stops
+  until the owner decides.
+- If simple work would make untrue a requirement its item did not name,
+  stop and say so. It goes on only with the owner's yes to the edit of
+  that requirement.
 - **No direction from the owner:** write nothing.
-- Never take "directly" from urgency, small size or "just fix it": only
-  from the owner saying so. Direct work that grows past the named scope
-  pauses until the owner decides.
 
 ## 5. Speaking with the owner
 

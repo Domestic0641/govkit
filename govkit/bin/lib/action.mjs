@@ -5,20 +5,20 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync}
 import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, splitOf} from './render.mjs';
-import {newEntry, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
+import {newEntry, entryDef, dueText, dueOf, validateEntry, parseLedger, appendEntry, listEntries, answerOf, withoutInstructions, SEP} from './records.mjs';
 import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {requirementNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
+import {follows, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, simpleShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
-import {splitInputs, changedInputs, NAMED_INPUTS, levelText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
+import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
 import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine} from './usage.mjs';
-import {checkFor, fillDelivery, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
+import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
 import {Refusal, refuse, NOTHING_WRITTEN, NOTHING_COMMITTED} from './refusal.mjs';
@@ -54,10 +54,17 @@ const recheckSaid = rc => { const m = /^(in context|fresh reviewer)(?:: (\S.*))?
 const shownBlock = raw => { const rc = hv(parseLedger(raw).entries[0], 're-check'); return shownOf(raw) + (rc ? `\n\n${recheckSaid(rc)}` : ''); };
 // The text the owner is shown of an intent approval, composed by the command from the drafted items and purposes and the entry's "What comes next".
 const comesNextOf = raw => new RegExp(`^## What comes next\\n([\\s\\S]*?)(?=\\n## (?:${[...AFTER_SHOWN, 'Approved', 'Shown to the owner', 'Follow-ups read'].join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
-function intentSpec(repo, intent, raw) {
-  const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed])), titles = id => parsed[id];
-  return {items: orderOf(parsed).map(id => ({id, title: titles(id).title, capabilities: titles(id).capabilities.map(c => c.name), dependsOn: titles(id).dependsOn, contributesText: titles(id).contributesText, why: titles(id).why, whatChanges: titles(id).whatChanges, see: titles(id).see, notIncluded: titles(id).notIncluded})),
-    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: comesNextOf(raw)};
+const specItem = (id, p) => ({id, title: p.title, capabilities: p.capabilities.map(c => c.name), dependsOn: p.dependsOn, contributesText: p.contributesText, why: p.why, whatChanges: p.whatChanges, see: p.see, notIncluded: p.notIncluded, least: p.least,
+  capabilityOps: p.capabilities.map(c => ({name: c.name, ops: c.ops ?? []}))});
+function intentSpec(repo, intent, raw, firstLook) {
+  const parsed = Object.fromEntries(intent.items.map(x => [x.id, x.item.parsed]));
+  return {items: orderOf(parsed).map(id => specItem(id, parsed[id])),
+    newCapabilities: intent.purposes.map(p => ({name: p.capability, whatItIs: purposeField(p.text, 'What it is')})), existing: capabilityNames(repo), next: raw ? comesNextOf(raw) : '', ...(firstLook ? {firstLook} : {})};
+}
+// The spec of the items a plan names, for the ask of simple work: the drafts of this intent, else the items already recorded.
+function planSpec(repo, intent, plan) {
+  if (intent.items.length) return intentSpec(repo, intent, '', null);
+  return {items: plan.items.map(id => NAME.test(id) ? readItem(readRecord(repo, itemFile(id)))?.parsed : null).map((p, i) => p ? specItem(plan.items[i], p) : null).filter(Boolean), newCapabilities: [], existing: capabilityNames(repo), next: ''};
 }
 const LONG_START = 40;   // lines of a start output after which its first lines name the next command
 const YES_RECORDED = "the owner's yes is already recorded: take the route, no new ask";
@@ -99,8 +106,12 @@ export const trailersOf = (repo, ref, target) => trailersWhere(repo, ref, '^Govk
 const REVIEWED_ACTIONS = ['execute', 'delivery-review', 'completion'];
 const refOf = t => `refs/heads/${CHANGE_PREFIX}${t.name}`;
 const correctedAt = (repo, t, oldest) => trailersWhere(repo, refOf(t), '^Govkit-Action: planning$', c => c.action === 'planning' && c.route === 'corrected' && c.target === t.label, oldest);
+// On the simple path nothing is reviewed: the `plan written` commit stands for the reviewed plan, while the plan on the branch is on the simple path; as soon as
+// it is not (a rating was raised), a passed plan review is needed.
+export const simpleOnBranch = (repo, t) => followsOf(readAt(repo, refOf(t), planFile(t.name)))?.path === 'simple';
 export function reviewedPlan(repo, t) {
-  return trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label) ?? correctedAt(repo, t, true);
+  return trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label) ?? correctedAt(repo, t, true)
+    ?? (simpleOnBranch(repo, t) ? writtenPlan(repo, t) : null);
 }
 // The commit whose plan is the plan now: the newest `corrected` after the review that passed, else that review.
 const standingPlan = (repo, t) => {
@@ -127,10 +138,37 @@ export function itemsDropped(repo, reviewed, ids, blobs = itemBlobs(repo, ids)) 
   });
 }
 export const droppedRefusal = (dropped, why, tail) => refuse('item-not-wanted', 'stop', `${dropped.join('; ')}; the plan cannot be completed with it. ${why}`, tail);
+// A raise of openness to middle or high after a plan review passed needs the plan checked again: a later passed review whose entry answers the two openness
+// questions and cites a research entry. Null when none is due, else the reason. A raise before any review passed belongs to the first review, not to this.
+const OPENNESS_QUESTIONS = ['Is the research enough to judge the approach?', 'Is there a better way the plan did not list?'];
+export function recheckDue(repo, t) {
+  const log = git(repo, ['log', '--topo-order', '--format=%H%x1f%B%x1e', '--grep=^Govkit-Level: ', refOf(t)], {soft: true}) ?? '';
+  let raise = null;
+  for (const piece of log.split('\x1e')) {
+    const at = piece.indexOf('\x1f'); if (at < 0) continue;
+    const head = /^Govkit-Level: (.*?)(?: · |$)/m.exec(piece.slice(at + 1))?.[1] ?? '';
+    if (/\bopenness (middle|high)\b/.test(head)) { raise = piece.slice(0, at).replace(/^\s+/, ''); break; }
+  }
+  if (!raise) return null;
+  const passed = trailersWhere(repo, refOf(t), '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label);
+  if (!passed || !trailersWhere(repo, raise, '^Govkit-Action: plan-review$', c => c.action === 'plan-review' && c.route === 'passed' && c.target === t.label)) return null;
+  const why = `the openness was raised (${shortOf(repo, raise)}) after a plan review passed, so the plan is checked again, and the check answers "${OPENNESS_QUESTIONS[0]}" and "${OPENNESS_QUESTIONS[1]}" and cites a research entry as #<n>`;
+  if (passed.commit === raise || git(repo, ['merge-base', '--is-ancestor', raise, passed.commit], {soft: true}) === null) return why;
+  const entriesAt = ref => { try { return parseLedger(readAt(repo, ref, planLedger(t.name)) ?? '').entries; } catch { return []; } };
+  // The entries written since the raise: any plan review among them that answers both questions and cites a research entry is the re-check.
+  const since = entriesAt(passed.commit).slice(entriesAt(raise).length).filter(x => hv(x, 'kind') === 'plan-review');
+  const sec = (e, title) => { const m = new RegExp(`^## ${title.replace(/[?]/g, '\\?')}\\n([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm').exec(e.body ?? ''); return m ? m[1].split('\n').filter(l => l.trim() && !l.startsWith('>')).join('\n') : ''; };
+  return since.some(e => OPENNESS_QUESTIONS.every(q => sec(e, q)) && /#\d+/.test(sec(e, OPENNESS_QUESTIONS[0]))) ? null : why;
+}
 export function checkReviewedPlan(repo, t, tail) {
   const rel = planFile(t.name), back = why => refuse('plan-moved', 'stop', `${why}; it goes back through planning: govkit start planning ${t.name}.`, tail);
   const reviewed = reviewedPlan(repo, t);
-  if (!reviewed) throw back('no review of this plan has passed on its branch');
+  if (!reviewed) {
+    const wasSimple = (w => !!w && followsOf(readAt(repo, w.commit, rel))?.path === 'simple')(writtenPlan(repo, t));
+    throw wasSimple ? refuse('plan-raised', 'stop', `a rating was raised after the plan was written, so the work is off the simple path and no plan review has passed; the owner is to be told, the plan is reviewed by a fresh reviewer (govkit start plan-review ${t.name}) and the work ends with the owner's acceptance.`, tail) : back('no review of this plan has passed on its branch');
+  }
+  const again = recheckDue(repo, t);
+  if (again) throw refuse('recheck-due', 'stop', `${again}; run: govkit start plan-review ${t.name}.`, tail);
   const written = writtenPlan(repo, t), stands = standingPlan(repo, t);
   if (written && git(repo, ['merge-base', '--is-ancestor', written.commit, reviewed.commit], {soft: true}) === null)
     throw refuse('plan-moved', 'stop', `the plan was written again (${shortOf(repo, written.commit)}) after its review passed (${shortOf(repo, reviewed.commit)}); review it again: govkit start plan-review ${t.name}.`, tail);
@@ -160,7 +198,8 @@ function checkAction(doc, action, t, stage, tail) {
 export const STOP_AT = 3;
 const runLine = (to, t) => `Run: govkit start ${to} ${t.name}`;
 // The routes the owner decides: those decided by a step that stops for the owner.
-const ownerRoutes = a => a.routes.filter(r => r.decided.some(d => String(a.steps.find(s => s.label === d.label)?.stop ?? '').trim())).map(r => r.name);
+// A step that is not due for this work (its `When:` does not hold for the plan's ratings, `fol`) does not stop it: simple work's yes was given at the plan.
+const ownerRoutes = (a, fol) => a.routes.filter(r => r.decided.some(d => { const s = a.steps.find(x => x.label === d.label); return String(s?.stop ?? '').trim() && (!fol?.rated || isDue(s.when?.trim(), fol.holds)); })).map(r => r.name);
 
 // ---- what is next
 export function nextOf(ctx, doc, t) {
@@ -179,6 +218,13 @@ export function nextOf(ctx, doc, t) {
   if (!last) return {action: 'planning', last, why: 'no route has been committed for the plan yet.'};
   const via = `the last route was ${last.action}: ${last.route}, which goes to ${last.to}.`;
   if (last.route === 'findings' || last.route === 'blocked') return {action: 'planning', last, why: via};
+  // A rating raised after the plan was written, or the plan checked again for a raise of openness: work that is not on the simple path and has no passed plan review goes to the plan review first.
+  if (hasBranch(repo, t.name) && ['execute', 'delivery-review', 'completion'].includes(last.to)) {
+    const rt = {name: t.name, label: t.label};
+    if (!reviewedPlan(repo, rt)) return {action: 'plan-review', last, why: `${via} A rating was raised after the plan was written, so the work is off the simple path: the plan is reviewed next, by a fresh reviewer, before more is built; the owner is to be told and accepts at the end.`};
+    const again = recheckDue(repo, rt);
+    if (again) return {action: 'plan-review', last, why: `${via} ${again}: the plan review is next.`};
+  }
   if (ids.includes(last.to)) return {action: last.to, last, why: via};
   return {action: null, last, ended: last.route, why: via};
 }
@@ -203,12 +249,15 @@ function draftsOf(doc, action, withPlan, open = false) {
     if (!LEDGERS.includes(r.id) || (r.id === 'plan-ledger' && !withPlan) || (r.id === 'governance-ledger' && open)) continue;
     const file = `${r.id}.${r.entry}.md`, d = files.get(file) ?? {file, id: r.id, entry: r.entry, whens: []};
     d.whens.push(String(r.when ?? '').trim());
+    d.steps = [...(d.steps ?? []), ...(r.steps ?? [])];
     files.set(file, d);
   }
   return [...files.values()];
 }
 // How a route treats a draft: 'on' (required on this route), 'plain' (no condition: required, unless the route leaves early),
 // 'optional' (collected when touched) or 'skip' (a record that belongs to other routes only).
+// A draft whose steps are all not due for this work (its ratings' `fol`) is not made or asked for; planning's drafts are left to its stages.
+const draftNotDue = (a, d, fol) => a.id !== 'planning' && !!fol?.rated && !!d.steps?.length && d.steps.every(l => { const s = a.steps.find(x => x.label === l); return !!s && !isDue(s.when?.trim(), fol.holds); });
 const ON = /^on (.+)$/;
 function needOf(d, name) {
   const ons = d.whens.map(w => ON.exec(w)).filter(Boolean).map(m => m[1].split(', ').map(x => x.trim()));
@@ -251,11 +300,11 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   if (stage !== 'open') return null;
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   if (action === 'plan-review') {
-    const level = planLevel(planText(repo, t.name) ?? ''), n = planNeedsFresh(repo, t, action, es, level !== 'check');
+    const level = planLevel(planText(repo, t.name) ?? ''), n = planNeedsFresh(repo, t, action, es, ratedPlan(planText(repo, t.name)) || level !== 'check');
     return n.fresh || n.replaced || n.first ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review --wait`} : null;
   }
   if (action === 'delivery-review') {
-    const need = dc ? needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit}) : {};
+    const need = dc ? needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)}) : {};
     return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review --wait`} : null;
   }
   if (action === 'execute') {
@@ -265,8 +314,17 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   }
   return null;
 }
+// The fingerprint of a whole plan, its rating lines left out (the owner may change them at any stop), and the key a check stores it under.
+export const wholeOf = text => sha1(withoutLevel(String(text ?? '')));
+const ratingsKey = t => `${planFile(t.name)} (ratings)`;
+const wholeKey = t => `${planFile(t.name)} (whole)`;
+// What follows from a plan's ratings, for the card and the routes: null for a plan with none (a Review line, or no plan yet), so every step is due.
+// `requirementText`: whether the plan's items hold requirement text (the delivery review's step on scenarios is due for it, on the simple path too).
+export const followsOf = (text, requirementText = false) => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows({...p, requirementText}) : null; };
+// A route decided only by steps that are not due (their `When:` does not hold) is not offered for that work.
+export const routeDue = (a, r, fol) => !fol?.rated || !r.decided.length || r.name === 'blocked' || r.name === 'findings' || r.decided.some(d => { const s = a.steps.find(x => x.label === d.label); return !s || isDue(s.when?.trim(), fol.holds); });
 // The routes of an action as `name → target`, with findings and blocked.
-const routesOf = a0 => [...a0.routes.map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])].map(([name, to]) => `${name} → ${to}`).join(' · ');
+const routesOf = (a0, fol) => [...a0.routes.filter(r => routeDue(a0, r, fol)).map(r => [r.name, r.to]), ...(a0.routes.some(r => r.name === 'findings') ? [] : [['findings', FINDINGS_TARGET]]), ...(a0.routes.some(r => r.name === 'blocked') ? [] : [['blocked', BLOCKED_TARGET]])].map(([name, to]) => `${name} → ${to}`).join(' · ');
 
 // ---- start
 export const start = (...a) => inCommand(() => startRun(...a));
@@ -283,6 +341,7 @@ function startRun(ctx, opts) {
   if (stage === 'intent' && listAt(repo, ref, `plans/${t.name}`).length)
     throw refuse('plan-exists', 'stop', `plans/${t.name}/ is on the default branch: a plan of that name was opened before; choose another name.`, NOTHING_WRITTEN);
   if (REVIEWED_ACTIONS.includes(action)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
+  if (stage === 'open' && (REVIEWED_ACTIONS.includes(action) || action === 'plan-review')) checkRatingsHeld(repo, t, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, stage), prior = readStart(dir), startKey = `${t.name}:${action}`, before = heldBy(ctx).starts?.[startKey];
   {
     const pend = pendingCommit(repo, prior);
@@ -302,7 +361,11 @@ function startRun(ctx, opts) {
   const planPath = join(dir, 'plan.md'), planDrafted = stage === 'intent' && keep && !!prior.drafts?.['plan.md'] && existsSync(planPath);
   const items = stage === 'open' ? (parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items.length ? parsePlan(readAt(repo, 'HEAD', planFile(t.name))).items : (same ? prior.items ?? [] : [])) : planDrafted ? prior.items ?? [] : [];
   const standards = ['plan-review', 'execute', 'delivery-review'].includes(action) ? standardsFor(planText(repo, t.name)) : [];
-  let inputs = inputsBlock(ctx, t, action, n, request, {stage, items, config, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
+  const look = stage === 'intent' && action === 'planning' && keep ? prior.firstLook : undefined;
+  let inputs = inputsBlock(ctx, t, action, n, request, {stage, items, config, firstLook: look, plan: planDrafted ? {path: planPath, text: readFileSync(planPath, 'utf8')} : null});
+  // No first look yet: the start asks for it, before anything is drafted.
+  if (stage === 'intent' && action === 'planning' && !look)
+    inputs = inputs.replace(/\n+$/, '\n\n') + `## First look\n\nBefore you draft anything, give your first look at the work: the three ratings (risk, openness, reach), each low, middle or high. They are an educated guess from the owner's intent and from what the repository, its history and its follow-ups show; read them first. Give them with one line of reason: govkit level ${t.name} risk <rating> openness <rating> reach <rating> --why "<one line>". They are kept in the start record with the drafts; the check before any ask about what is wanted refuses until they are given.\n`;
   if (action === 'plan-review' && unchangedReasons(repo, t).length) inputs = inputs.replace(/\n+$/, '\n\n') + `Written with --unchanged since the last plan review: ${unchangedReasons(repo, t).join('; ')}\n`;
   const told = isReviewEntry(action) ? levelText(doc, parsePlan(planText(repo, t.name) ?? ''), action, false) : '';
   if (told) inputs = inputs.replace(/\n+$/, '\n\n') + `${told}\n`;
@@ -318,12 +381,13 @@ function startRun(ctx, opts) {
   if (mech) {
     try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
     dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh: opts.fresh, es, again: true, ctx});
-    need = needsFresh(repo, {name: t.name, es, dc, base: reviewedPlan(repo, t).commit});
+    need = needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)});
     inputs = inputs.replace(/\n+$/, '\n\n') + `## Mechanical check\n\n${dc.text.replace(/^# .*\n\n/, '')}\n${whoReviews(repo, t.name, need)}\n`;
     // A short re-check: the files changed since the commit the fresh review read, not the diff.
     if (need.recheck) inputs += `\n## Changed since the fresh review (${need.recheck.since.slice(0, 9)})\n\n${filesSince(repo, t.name, need.recheck.since).join('\n') || 'no file'}\n`;
   }
-  const drafts = draftsOf(doc, action, stage === 'open' || planDrafted, stage === 'open' && !!opts.auto);
+  const folNow = stage === 'open' ? followsOf(planText(repo, t.name)) : null, a1 = doc.actions.find(x => x.id === action);
+  const drafts = draftsOf(doc, action, stage === 'open' || planDrafted, stage === 'open' && !!opts.auto).filter(d => !draftNotDue(a1, d, folNow));
   const tip = branchTip(repo, RECORDS_BRANCH).tip, base = git(repo, ['rev-parse', '--short', 'HEAD'], {soft: true})?.trim() || 'none';
   const header = {action, route: 'pending', date: today(), session: sessionOf(env), base};
   // Nothing has been written so far. Build the drafts to write.
@@ -335,7 +399,7 @@ function startRun(ctx, opts) {
     const old = prior?.drafts?.[d.file], keepIt = keep && existsSync(path) && !(mech && d.entry === 'delivery-review' && old && sha1(readFileSync(path, 'utf8')) === old.sha1);   // an untouched delivery draft is made again from a new check
     if (keepIt) record.drafts[d.file] = {path, sha1: old?.sha1 ?? sha1(readFileSync(path, 'utf8'))};
     else {
-      let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})});
+      let text = newEntry(kitRoot, d.id, d.entry, {...header, ...(d.id === 'plan-ledger' ? {plan: t.name} : {}), ...(d.entry === 'plan-review' ? {level: planLevel(planText(repo, t.name) ?? '')} : {})}, {holds: holdsFor(repo, t.name)});
       if (d.entry === 'delivery-review' && need?.recheck) text = recheckText(ctx, text);
       else { if (d.entry === 'delivery-review' && dc) text = fillDelivery(text, dc); text = prefill(ctx, t, d.entry, text); }
       toWrite.push({path, text});
@@ -360,6 +424,7 @@ function startRun(ctx, opts) {
   if (keep && prior.receipts) record.receipts = Object.fromEntries(Object.entries(prior.receipts).filter(([f]) => record.drafts[f] && !toWrite.some(w => w.path === record.drafts[f].path)));
   // What the calling session has used so far (docs/completion.md, "Cost"); a restart of the same action keeps the first reading.
   const agent = env?.PASEO_AGENT_ID;
+  if (look) record.firstLook = look;
   if (keep && prior.usage0) record.usage0 = prior.usage0;
   else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
   if (keep && Array.isArray(prior.hands)) record.hands = prior.hands;
@@ -381,8 +446,11 @@ function startRun(ctx, opts) {
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
-  const lvl = action === 'plan-review' ? planLevel(planText(repo, t.name) ?? '') : undefined, cardStage = planDrafted ? 'open' : stage, key = `${action}:${cardStage}${lvl ? ':' + lvl : ''}`, hash = sha1(renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
-  const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0)[0];
+  // At the intent stage, with no plan drafted yet, the first look's ratings say which steps are due (a step of research beyond the repository is not, for simple work).
+  const folText = stage === 'open' ? planText(repo, t.name) : planDrafted ? readFileSync(planPath, 'utf8') : null;
+  const fol = followsOf(folText, action === 'delivery-review' && itemsHoldText(repo, parsePlan(folText ?? ''))) ?? (look && FACTORS.every(f => RATINGS.includes(look[f]?.rating)) ? follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}) : null);
+  const lvl = action === 'plan-review' ? planLevel(planText(repo, t.name) ?? '') : undefined, cardStage = planDrafted ? 'open' : stage, key = `${action}:${cardStage}${lvl ? ':' + lvl : ''}${fol ? ':' + fol.path + (fol.holds.open ? ':open' : '') : ''}`, hash = sha1(renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl, follows: fol})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
+  const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0, fol)[0];
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
@@ -396,11 +464,11 @@ function startRun(ctx, opts) {
     full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '',
       ...(done.size ? ['## Already delivered', '', ...[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither its text in the plan nor the code changed since`), ''] : []),
       '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : [`- Hand it and wait for it: ${handed.cmd}`, '',
-      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0)}`, '']),
+      '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']),
       `To print the plan, the items, the requirements, the standards and the card: govkit start ${action} ${t.name} --full`].join('\n') + '\n' + `\nThe drafts are in ${shownPath(ctx, dir)}.\n` + hint;
   } else {
     const card = holds ? renderCard(doc, action, kitRoot, {notice: `You hold the ${action} card (printed earlier in this session). To print it again: govkit start ${action} ${t.name} --full`})
-      : renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl, standards, where: whereOf(ctx, a0, t, cardStage, record.drafts)});
+      : renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl, follows: fol, standards, where: whereOf(ctx, a0, t, cardStage, record.drafts)});
     if (!holds) remember(ctx, 'procedures', key, hash);
     // The inputs go where the card has its slot (a function replacer: project text may hold `$` sequences).
     // A restart after commits: the inputs that changed since this session's last start, the others in a line each.
@@ -445,7 +513,9 @@ function approvedMeaning(repo, t) {
   const written = writtenPlan(repo, t), text = planText(repo, t.name);
   if (!written || text === null) return null;
   const approved = hasApproval(repo, t), then = approvedOf(readAt(repo, written.commit, planFile(t.name)) ?? '');
-  return approved && then !== null && approvedOf(text) === then ? written.commit : null;
+  // On the simple path the tasks are part of what the owner approved in the one ask: a change in them is a new ask.
+  const whole = followsOf(text)?.path !== 'simple' || wholeOf(text) === wholeOf(readAt(repo, written.commit, planFile(t.name)) ?? '');
+  return approved && then !== null && approvedOf(text) === then && whole ? written.commit : null;
 }
 // yes when a plan review (passed or findings) was routed after the newest `plan written`: the Meaning as written has been reviewed.
 const reviewedSinceWritten = (repo, t) => {
@@ -455,13 +525,38 @@ const reviewedSinceWritten = (repo, t) => {
 // The newest `plan written` commit when a tasks-only correction may take the route `corrected`: the Meaning is as approved and has been reviewed.
 const correctable = (repo, t) => reviewedSinceWritten(repo, t) ? approvedMeaning(repo, t) : null;
 // The plan as it was in the commit that added the newest approval entry to the plan's ledger, or null.
-function approvedPlan(repo, t) {
+function approvalCommit(repo, t) {
   const rel = planLedger(t.name), count = ref => { try { return parseLedger(readAt(repo, ref, rel) ?? '').entries.filter(e => hv(e, 'kind') === 'approval').length; } catch { return 0; } };
-  const c = (git(repo, ['log', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean).find(x => count(x) > count(`${x}^`));
+  return (git(repo, ['log', '--format=%H', 'HEAD', '--', rel], {soft: true}) ?? '').split('\n').filter(Boolean).find(x => count(x) > count(`${x}^`)) ?? null;
+}
+function approvedPlan(repo, t) {
+  const c = approvalCommit(repo, t);
   return c ? readAt(repo, c, planFile(t.name)) : null;
+}
+// A rating lower than at the approval, or a Path line that was not there, needs a `govkit level` commit since the approval that holds the owner's words for it
+// (its trailer `Govkit-Level: <what was set> · set by the owner: <words>`). The rating lines are outside the approved Meaning, so this is what keeps an agent from
+// lowering one by editing the plan. Checked against the committed plan and the one in the worktree; a plan with no ratings at the approval is not checked.
+export function checkRatingsHeld(repo, t, tail) {
+  const approval = approvalCommit(repo, t); if (!approval) return;
+  const then = parsePlan(readAt(repo, approval, planFile(t.name)) ?? '').ratings; if (!then.present) return;
+  const owned = new Set(), log = git(repo, ['log', '--format=%B%x1e', `${approval}..HEAD`, '--grep=^Govkit-Level: '], {soft: true}) ?? '';
+  for (const piece of log.split('\x1e')) for (const l of piece.split('\n')) {
+    const m = /^Govkit-Level: (.*?) · set by the owner: \S/.exec(l);
+    if (m) for (const w of m[1].toLowerCase().split(/[\s,]+/)) owned.add(w);
+  }
+  const bad = [];
+  for (const [where, text] of [['the plan', readAt(repo, 'HEAD', planFile(t.name))], ['the plan in the worktree', planText(repo, t.name)]]) {
+    if (text === null || text === undefined) continue;
+    const now = parsePlan(text).ratings, low = rating => RATINGS.indexOf(rating);
+    for (const f of FACTORS) if (low(now[f].rating) < low(then[f].rating) && !owned.has(f)) bad.push(`${f} is ${now[f].rating || 'missing'} in ${where}, lower than ${then[f].rating} at the approval`);
+    if (now.path.line && !then.path.line && !owned.has('simple')) bad.push(`${where} has a Path line that the approved plan did not`);
+  }
+  if (bad.length) throw refuse('rating-lowered', 'stop', `${[...new Set(bad)].join('; ')}, and no \`govkit level\` commit holds the owner's words for it. Put the lines back, or ask the owner and give their words: govkit level ${t.name} <risk|openness|reach> <rating> --owner "<their words>" (or simple).`, tail);
 }
 const pathsOf = (repo, commit) => git(repo, ['show', '--name-only', '--format=', commit]).split('\n').filter(Boolean).join(', ');
 
+// A plan with ratings always has a first review by a fresh reviewer (the simple path, which has none, is never at a plan review); only a Review line at the level check lets the planner review it.
+const ratedPlan = text => Boolean(parsePlan(text ?? '').ratings?.present);
 const isReviewEntry = x => x === 'plan-review' || x === 'delivery-review';
 // Whether a plan review (`action`, with the plan's ledger entries `es`) needs a fresh reviewer, and why: once an independent review of this action is committed
 // on the branch, a later one, a re-review of corrections, may be made in context. After a revised Meaning that holds only when the newest approval entry says
@@ -480,7 +575,7 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   // A plan review: a fresh reviewer for a first review at the level review or challenge. A delivery review: see needsFresh (deliver.mjs).
   const level = planLevel(readAt(repo, 'HEAD', planFile(t.name)) ?? ''), delivery = action === 'delivery-review';
-  const need = delivery ? needsFresh(repo, {name: t.name, es, dc: started.deliverCheck, base: reviewedPlan(repo, t).commit}) : null, yes = delivery ? !!need.fresh : level !== 'check';
+  const need = delivery ? needsFresh(repo, {name: t.name, es, dc: started.deliverCheck, base: reviewBase(repo, t)}) : null, yes = delivery ? !!need.fresh : ratedPlan(readAt(repo, 'HEAD', planFile(t.name))) || level !== 'check';
   const again = `Run govkit hand ${t.name} --unit ${action} again for a new one.`;
   let text = null; try { text = readFileSync(join(dir, file), 'utf8'); } catch { /* absent */ }
   let reviewer = '';
@@ -500,7 +595,7 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
   if (fresh || replaced || first)
     throw refuse('needs-independent', 'stop', fresh ? `the Meaning was revised after the last plan review, and its approval entry does not say "re-check: in context: <why>"; the re-review is independent: run: govkit hand ${t.name} --unit ${action}.`
       : replaced ? `over half of the Meaning was replaced since the last plan review, so the plan is new and its review is a first review, independent: run: govkit hand ${t.name} --unit ${action}.`
-        : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
+        : ratedPlan(readAt(repo, 'HEAD', planFile(t.name))) ? `the plan has ratings, so its first review is by a fresh reviewer (level ${level}); run: govkit hand ${t.name} --unit ${action}.` : `the plan's Review line gives this review the level ${level}, which needs an independent review; run: govkit hand ${t.name} --unit ${action}.`);
   return null;
 }
 
@@ -583,11 +678,18 @@ function routeRun(ctx, opts) {
     throw refuse('not-at-intent', 'retry-safe', `the change ${CHANGE_PREFIX}${t.name} is open, so the intent is committed with the plan: take plan written; the routes here are plan written, withdrawn, findings, blocked.`);
   // The start record.
   const dir = draftDir(repo, t, stage), planNow = () => meaning ? readFileSync(join(dir, 'plan.md'), 'utf8') : planText(repo, t.name) ?? '';
+  {
+    const fol = followsOf(planNow(), action === 'delivery-review' && itemsHoldText(repo, parsePlan(planNow())));
+    if (!routeDue(a, r, fol)) throw refuse('route-not-due', 'retry-safe', `"${name}" is decided only by steps that are not due for this work (the plan's ratings put it on the ${fol.path} path); the routes offered are: ${routes.filter(x => routeDue(a, x, fol)).map(x => x.name).join(', ')}.`);
+  }
   let started = readStart(dir), auto = null;
   if (!started || started.action !== action || started.target !== t.label) { auto = opts.check ? null : autoStart(ctx, t, [action]); started = auto ? auto[0] : null; }
+  if (action === 'planning' && stage === 'intent' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name) && started?.action === action && started.target === t.label && !started.firstLook)
+    throw refuse('no-first-look', 'retry-safe', `the first look at the work's ratings was not given, and nothing is put to the owner unrated: govkit level ${t.name} risk <low|middle|high> openness <low|middle|high> reach <low|middle|high> --why "<one line>".`, NOTHING_WRITTEN);
   if (!started || started.action !== action || started.target !== t.label)
     throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
   if (REVIEWED_ACTIONS.includes(action) || (action === 'planning' && name === 'delivery corrected')) checkReviewedPlan(repo, t, NOTHING_COMMITTED);
+  if (stage === 'open') checkRatingsHeld(repo, t, NOTHING_COMMITTED);
   const earlier = pendingCommit(repo, started);
   if (earlier) {
     if (started.recordsRoute && started.recordsRoute !== name)
@@ -616,6 +718,8 @@ function routeRun(ctx, opts) {
     r = {...r, to};
     corrected = `the Meaning is unchanged since its approval (${shortOf(repo, same)}): no approval, no review of the plan; ${to === 'execute' ? `${todo.length === 1 ? 'task' : 'tasks'} ${todo.map(x => x.n).join(', ') || 'none'} still ${todo.length === 1 ? 'needs' : 'need'} work` : 'every task is already delivered'}, so the target is ${to}`;
   }
+  // On the simple path nothing is reviewed: the plan written goes to execute.
+  if (onWritten && followsOf(planNow())?.path === 'simple') r = {...r, to: 'execute'};
   // `plan written --unchanged "<why>"`: a Meaning changed only in wording or an implementation detail, on a plan that holds an approval, goes back without the owner;
   // the reason is recorded in the commit's trailer and judged by the next plan review.
   const reason = opts.unchanged;
@@ -628,19 +732,20 @@ function routeRun(ctx, opts) {
     if (typeof reason !== 'string' || reason.trim() === '' || /[\r\n<>]/.test(reason))
       throw refuse('bad-reason', 'retry-safe', '--unchanged needs a reason in one line, with no "<" or ">": say what in the Meaning changed and why it is not a change of meaning.');
   }
-  const wording = reason !== undefined && !free ? (drafted ? null : hasApproval(repo, t) ? reason.trim() : null) : null;
+  const wording = reason !== undefined && !free ? (drafted || followsOf(planNow())?.path === 'simple' ? null : hasApproval(repo, t) ? reason.trim() : null) : null;
   if (reason !== undefined && !free && wording === null)
-    throw refuse('unchanged-refused', 'retry-safe', drafted ? 'an item or a purpose is drafted: that needs the owner, so take plan written with --owner.' : 'the plan ledger holds no approval of the Meaning: it needs the owner, so take plan written with --owner.');
+    throw refuse('unchanged-refused', 'retry-safe', drafted ? 'an item or a purpose is drafted: that needs the owner, so take plan written with --owner.' : followsOf(planNow())?.path === 'simple' ? 'the work is on the simple path, where the tasks are part of what the owner approved in the one ask: more than was approved needs the owner, so take plan written with --owner on a new ask.' : 'the plan ledger holds no approval of the Meaning: it needs the owner, so take plan written with --owner.');
   if (wording !== null) {
     const was = approvedPlan(repo, t), differs = was === null ? [] : protectedChanges(was, planText(repo, t.name) ?? '');
     if (differs.length) throw refuse('unchanged-refused', 'retry-safe', `${differs.length > 1 ? 'the lines' : 'the line'} ${differs.map(l => `"${l}"`).join(', ')} differ${differs.length > 1 ? '' : 's'} from the approved Meaning; that is not a change in wording (a wording change is possible only in Decisions and Research relied on), so take plan written with --owner.`);
   }
   const ownerless = !!free || wording !== null || corrects;
-  const stopped = ownerRoutes(a).includes(name) && !ownerless, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
+  const folHere = followsOf(planNow()), simpleEnd = action === 'completion' && name === 'accepted' && folHere?.path === 'simple';
+  const stopped = ownerRoutes(a, folHere).includes(name) && !ownerless, kept = corrected ?? (free ? `the Meaning is unchanged since its approval (${shortOf(repo, free)}): no approval is needed to send the corrected tasks back` : wording !== null ? `the Meaning was changed in wording only, as you say: ${wording}; the plan review judges it` : null);
   // A route decided by a step that stops for the owner needs the owner's words, whatever drafts there are.
   // The owner's yes given at `open` stands for the first `plan written`, while the Meaning is as it was when they said it (the rest is held by the check's fingerprints).
   const yes = onWritten && stopped && opts.owner === undefined && started.approved && !hasApproval(repo, t)
-    && started.yesFor === sha1(approvedOf(planNow()) ?? '') ? collapse(started.approved) : '';
+    && started.yesFor === sha1(approvedOf(planNow()) ?? '') && (started.yesWhole === undefined || started.yesWhole === wholeOf(planNow())) ? collapse(started.approved) : '';
   const owner = collapse(opts.owner) || yes;
   if (stopped && !owner && !opts.check) {
     const was = action === 'planning' && name === 'plan written' ? writtenPlan(repo, t) : null;
@@ -659,7 +764,7 @@ function routeRun(ctx, opts) {
   const intentRoute = action === 'planning' && ['intent approved', 'intent approved and planning', 'plan written'].includes(name);
   // Collect the drafts.
   const collected = [], unfilled = [], allDelivered = () => { const all = parsePlan(planNow()).tasks.filter(x => x.n !== null), done = deliveredTasks(repo, t.name); return all.length > 0 && all.every(x => done.has(x.n)); };
-  for (const d of draftsOf(doc, action, stage === 'open' || meaning)) {
+  for (const d of draftsOf(doc, action, stage === 'open' || meaning).filter(x => !draftNotDue(a, x, folHere))) {
     const need = needOf(d, name), path = join(dir, d.file);
     let text = null; try { text = readFileSync(path, 'utf8'); } catch { /* absent */ }
     const untouched = text === null || sha1(text) === started.drafts?.[d.file]?.sha1;
@@ -732,19 +837,19 @@ function routeRun(ctx, opts) {
     if (d.entry === 'evidence' && hv(e, 'summary') === '' && Number.isInteger(Number(hv(e, 'task'))) && hv(e, 'task') !== '') { const k = parsePlan(planNow()).tasks.find(x => x.n === Number(hv(e, 'task'))); if (k) raw = setHeader(raw, 'summary', `task ${k.n}: ${k.title}`); }
     if (/^checked:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'checked', checkedAt);
     if (/^recorded:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry))) raw = setHeader(raw, 'recorded', new Date().toISOString());
-    if (d.id === 'plan-ledger' && d.entry === 'approval') raw = fillApproval(ctx, raw, {t, d, text: planNow()});
+    if (d.id === 'plan-ledger' && d.entry === 'approval') raw = fillApproval(ctx, raw, {t, d, text: planNow(), intent});
     // An intent approval's "Shown to the owner" is composed from the items, whatever the draft held there.
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) {
       const listed = [...intent.purposes.map(p => `- purpose ${p.capability}`), ...intent.items.map(x => `- item ${x.id}`)].join('\n');
       raw = raw.replace(/(^## Approved\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${listed}\n`);   // written by the command, whatever the draft held
     }
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) raw = fillIntentApproval(raw, intent, openFor(repo, new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))])));
-    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, started.firstLook)); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     if (d.entry === 'plan-review') raw = setHeader(raw, 'level', planLevel(planText(repo, t.name) ?? ''));
     raw = withoutInstructions(raw);
-    const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed);
+    const fixed = parseLedger(raw).entries[0], bad = validateEntry(kitRoot, fixed, holdsFor(repo, t.name));
     if (bad.length) throw refuse('draft-invalid', 'retry-safe', `${d.file}: ${bad[0]}.`);
     entries.push({d, raw, body: fixed.body});
   }
@@ -764,7 +869,7 @@ function routeRun(ctx, opts) {
   // No route past an open finding of the plan's ledger (settled with `govkit finding settle`) or of a draft being committed.
   if (['plan written', 'corrected', 'delivery corrected', 'delivered', 'accepted'].includes(name) && stage === 'open') {
     const open = [...findingsOf(readLedger(repo, t.name)), ...entries.filter(x => x.d.id === 'plan-ledger').flatMap(x => findingsOf(x.raw, x.d.file))].find(f => f.status === 'open');
-    if (open) throw refuse('open-findings', 'retry-safe', `${openLine(open, t.name)}.`);
+    if (open) throw refuse('open-findings', 'retry-safe', `${openLine(open, t.name)}.${simpleEnd ? ' Nothing was merged: the work is simple, which merges on the owner\'s yes given at the plan, and it cannot with a finding open; the owner is to be asked what to do with it (a finding that cannot be settled within what they approved stops the work for them).' : ''}`);
   }
   // Open findings.
   if (entries.some(x => x.body.split('\n').some(l => OPEN.test(l))) && name !== 'findings' && name !== 'blocked' && name !== 'not accepted')   // the owner's reasons are the open lines; planning settles them
@@ -776,13 +881,15 @@ function routeRun(ctx, opts) {
     const dirty = git(repo, ['status', '--porcelain']).split('\n').filter(l => l && !/^\?\? "?\.govkit\//.test(l)).map(l => l.slice(3));
     if (dirty.length) throw refuse('dirty-worktree', 'stop', `a review changes nothing it reviews, and the worktree has changes: ${dirty.slice(0, 5).join(', ')}${dirty.length > 5 ? ', …' : ''}; put them back or commit them first.`);
   }
-  const wrote = action === 'planning' && (name === 'plan written' || corrects) ? checkPlanWritten(ctx, {t, started, intent, entries, text: planNow(), partly: !!opts.check && stopped}) : null;
+  const wrote = action === 'planning' && (name === 'plan written' || corrects) ? checkPlanWritten(ctx, {t, started, intent, entries, text: planNow(), partly: !!opts.check && stopped && followsOf(planNow())?.path !== 'simple'}) : null;
   const putToOwner = list => {
     const approvals = list.filter(x => x.d.entry === 'approval'), gov = approvals.find(x => x.d.id === 'governance-ledger'), pl = approvals.find(x => x.d.id === 'plan-ledger');
+    // Simple work is asked once: the item, its parts, the tasks, the ratings and what a yes does, composed from the item and the plan.
+    if (pl && followsOf(planNow())?.path === 'simple') return ['Put this to the owner:', '', simpleShown(planSpec(repo, intent, parsePlan(planNow())), parsePlan(planNow())) + (hv(parseLedger(pl.raw).entries[0], 're-check') ? `\n\n${recheckSaid(hv(parseLedger(pl.raw).entries[0], 're-check'))}` : '')].join('\n');
     // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
     if (gov && pl && wants) {
       const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
-      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
+      return ['Put this to the owner:', '', askShown(intentSpec(repo, intent, gov.raw, started.firstLook), parsePlan(planNow())) + (rc ? `\n\n${recheckSaid(rc)}` : '')].join('\n');
     }
     return ['Put this to the owner:', '', ...approvals.map(x => shownBlock(x.raw)).flatMap((text, i) => i ? ['', text] : [text])].join('\n');
   };
@@ -795,6 +902,10 @@ function routeRun(ctx, opts) {
     for (const x of [...intent.purposes, ...intent.items]) drafts[x.file] = sha1(x.text);
     for (const c of collected) if (c.entry !== 'completion') drafts[c.file] = printOf(c.file, c.text, () => planShown(parsePlan(planNow())));
     if (name === 'plan written') drafts[`${planFile(t.name)} (Meaning)`] = sha1(approvedOf(planNow()) ?? '');
+    // The Meaning's fingerprint leaves the rating lines out, so they are fingerprinted here: a rating changed after the check was not what the owner was shown.
+    if (name === 'plan written' && ratingLinesOf(planNow())) drafts[ratingsKey(t)] = sha1(ratingLinesOf(planNow()));
+    // On the simple path the one ask covers the tasks too: the whole plan is fingerprinted (the rating lines left out, as the approval leaves them out).
+    if (name === 'plan written' && (followsOf(planNow())?.path === 'simple' || started.check?.drafts?.[wholeKey(t)] !== undefined)) drafts[wholeKey(t)] = wholeOf(planNow());
     return drafts;
   };
   const storeCheck = () => { const drafts = fingerprints(); if (drafts) updateStart(dir, cur => ({...(cur ?? started), check: {group: checkGroup(name), at: checkedAt, drafts}})); };
@@ -814,7 +925,9 @@ function routeRun(ctx, opts) {
   }
   // ---- Commit.
   // A review that passes records the version of each of the plan's items it saw.
-  const reviewedItems = (action === 'plan-review' && name === 'passed') || corrects ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n` : '';
+  const simpleWritten = onWritten && followsOf(planNow())?.path === 'simple';
+  const reviewedItems = (action === 'plan-review' && name === 'passed') || corrects ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(readAt(repo, 'HEAD', planFile(t.name)) ?? '').items))}\n`
+    : simpleWritten ? `Govkit-Items: ${itemsTrailer(itemBlobs(repo, parsePlan(planNow()).items))}\n` : '';
   const session = sessionOf(env), message = `${action}: ${name} (${t.label})\n\nGovkit-Action: ${action}\nGovkit-Route: ${name}\nGovkit-Target: ${t.label}\nGovkit-To: ${r.to}\nGovkit-Session: ${session}\n` + reviewedItems + (wording !== null ? `Govkit-Meaning-Unchanged: ${wording}\n` : '') + usageTrailers(ctx, started).map(l => l + '\n').join('');
   const onRecords = entries.filter(x => x.d.id !== 'plan-ledger'), base = fullRef(repo, defaultOrHead(repo));
   const artifacts = [...intent.purposes.map(p => ({file: p.file, text: p.text, path: purposeFile(p.capability), content: commitText(p.text, {route: name, owner, base, session}), draft: p})),
@@ -970,7 +1083,7 @@ function fillIntentApproval(raw, intent, open) {
 // A plan's approval entry as the route completes it: `approved`, the summary line and the sections the command knows are written here,
 // "Shown to the owner" among them, from the plan (what the owner approves is the plan's own text, never a second summary). The agent writes
 // only, for a revised meaning, the `re-check` line and the finding behind "What changed", which are kept; the command writes the rest of it.
-function fillApproval(ctx, raw, {t, d, text}) {
+function fillApproval(ctx, raw, {t, d, text, intent}) {
   const {repo, kitRoot} = ctx, revised = hasApproval(repo, t), e = parseLedger(raw).entries[0], rc = hv(e, 're-check');
   raw = setHeader(raw, 'approved', revised ? 'revised meaning' : 'meaning');
   if (!revised) { const l = raw.split('\n'), end = l.indexOf(''); raw = [...l.slice(0, end).filter(x => !x.startsWith('re-check:')), ...l.slice(end)].join('\n'); }
@@ -980,8 +1093,11 @@ function fillApproval(ctx, raw, {t, d, text}) {
   const open = openFor(repo, caps);
   const fills = {'Approved': `The Meaning part of ${planFile(t.name)} as checked (fingerprint ${sha1(approvedOf(text) ?? '').slice(0, 12)}).`,
     'Follow-ups read': open.length ? open.map(f => `- ${f.id} · ${f.summary} (open when the Meaning was checked)`).join('\n') : 'none open', 'What changed': revised ? changedParts(approvedPlan(repo, t), plan) : 'first approval'};
-  if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || `the Meaning of ${t.name}`);
-  raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${planShown(plan)}`);
+  // A plan on the simple path has no Executive summary: its summary is the title of its item.
+  const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
+  if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || titleOf || `the Meaning of ${t.name}`);
+  const shown = followsOf(text)?.path === 'simple' ? simpleShown(planSpec(repo, intent ?? {items: [], purposes: []}, plan), plan) : planShown(plan);
+  raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`);
   for (const [h, to] of Object.entries(fills))
     raw = raw.replace(new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}${to}` : all);
   return raw;
@@ -1000,7 +1116,10 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
   const view = intent.view ?? projectItems(repo, ref, {except: t.name});
   const items = Object.fromEntries(plan.items.filter(id => view.wanted[id]).map(id => [id, view.wanted[id]]));
   const researchCount = ledgerCount(readRecord(repo, RESEARCH_FILE)) + entries.filter(x => x.d.id === 'research').length;
-  const bad = checkPlan(plan, {items, researchCount, placeholders});
+  // A plan written on the simple path and raised since is still the short plan: it is not refused for the sections it lacks.
+  const raised = hasBranch(repo, t.name) && plan.ratings?.present && follows(plan).path !== 'simple' && (w => !!w && followsOf(readAt(repo, w.commit, planFile(t.name)))?.path === 'simple')(writtenPlan(repo, t));
+  const asShort = raised ? {...plan, ratings: {...plan.ratings, path: {line: 'Path: simple: as written', simple: true, words: 'as written'}}} : plan;
+  const bad = checkPlan(asShort, {items, researchCount, placeholders, due: dueOf(kitRoot, asShort)});
   // The mechanical checks of the tasks against the repository and the ledger: every problem, one line each.
   let numbers = []; try { numbers = parseLedger(readLedger(repo, t.name)).entries.map(e => e.number); } catch { /* none */ }
   for (const x of entries.filter(x => x.d.id === 'plan-ledger')) numbers.push(Math.max(0, ...numbers) + 1);
@@ -1091,7 +1210,11 @@ function draftPlanRun(ctx, opts) {
   const {ref, dir, started, intent, view} = readyToPlan(ctx, t, wanted), path = join(dir, 'plan.md'), approvalPath = join(dir, 'plan-ledger.approval.md');
   if (existsSync(path)) throw refuse('draft-exists', 'retry-safe', `the draft ${path} already exists; edit it, or delete it to draft it again.`, NOTHING_WRITTEN);
   const parsed = Object.fromEntries(wanted.map(id => [id, (intent.overlay[id] ?? view.all[id])?.parsed]).filter(([, p]) => p));
-  const text = `# Plan: ${t.name}\n\n${meaningDraft(templateOf(kitRoot, 'plan', 'meaning'), wanted, scenariosOf(parsed, wanted))}\n\n${templateOf(kitRoot, 'plan', 'tasks').replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items: ${requirementNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
+  const asked = started?.firstLook, rated = md => asked ? FACTORS.reduce((s, f) => s.replace(new RegExp(`^${f[0].toUpperCase()}${f.slice(1)}: <.*$`, 'm'), () => `${f[0].toUpperCase()}${f.slice(1)}: ${asked[f].rating} (first guess): ${asked[f].reason}`), md) : md;
+  const holds = asked ? follows({risk: asked.risk.rating, openness: asked.openness.rating, reach: asked.reach.rating}).holds : null, meaningTemplate = dueText(templateOf(kitRoot, 'plan', 'meaning'), entryDef(kitRoot, 'plan', 'meaning'), holds);
+  // Work on the simple path holds no Tests or Documentation block: its tasks carry their own proof.
+  const tasksTemplate = holds?.simple ? templateOf(kitRoot, 'plan', 'tasks').replace(/^### (Tests|Documentation)\n[\s\S]*?(?=^### )/gm, '') : templateOf(kitRoot, 'plan', 'tasks');
+  const text = `# Plan: ${t.name}\n\n${rated(meaningDraft(meaningTemplate, wanted, scenariosOf(parsed, wanted)))}\n\n${tasksTemplate.replace(/^> Realizes: .*$/m, `> Realizes: copy the names exactly, separated by semicolons. The requirements of the items (an item that changes none is named by its id): ${realizableNames(parsed, wanted).join('; ') || 'none'}.`)}\n`;
   const approval = newEntry(kitRoot, 'plan-ledger', 'approval', {plan: t.name, action: 'planning', route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, ref)});
   writeFileSync(path, text);
   writeFileSync(approvalPath, approval);
@@ -1115,6 +1238,8 @@ function openRun(ctx, opts) {
   if (!was || was.group !== 'plan written') throw refuse('no-check', 'stop', `no check was run on the plan draft; run govkit route planning ${t.name} "plan written" --check, show the owner what it checked, and ask again.`, NOTHING_WRITTEN);
   const changed = Object.entries(was.drafts ?? {}).filter(([k, sum]) => {
     if (k === `${planFile(t.name)} (Meaning)`) return sha1(approvedOf(plan) ?? '') !== sum;
+    if (k === wholeKey(t)) return wholeOf(plan) !== sum;
+    if (k === ratingsKey(t)) return sha1(ratingLinesOf(plan)) !== sum;
     try { return printOf(k, readFileSync(join(dir, k), 'utf8'), () => planShown(parsedPlan)) !== sum; } catch { return true; }
   }).map(([k]) => k);
   if (changed.length) throw refuse('changed-since-check', 'stop', `${changed.join(', ')} changed since the check (an owner is asked only about what was checked); check again: govkit route planning ${t.name} "plan written" --check, and show the owner the changed text.`, NOTHING_WRITTEN);
@@ -1135,7 +1260,7 @@ function openRun(ctx, opts) {
     mkdirSync(join(planPath, '..'), {recursive: true});
     writeFileSync(planPath, plan);
     mkdirSync(newDir, {recursive: true});
-    const record = {...started, check: was, approved: words, yesFor: was.drafts?.[`${planFile(t.name)} (Meaning)`], stage: 'open', head: commitOf(wt, 'HEAD'), items: wanted, drafts: {}};
+    const record = {...started, check: was, approved: words, yesFor: was.drafts?.[`${planFile(t.name)} (Meaning)`], yesWhole: was.drafts?.[wholeKey(t)], stage: 'open', head: commitOf(wt, 'HEAD'), items: wanted, drafts: {}};
     for (const [f, text] of moved) {
       writeFileSync(join(newDir, f), text);
       record.drafts[f] = {...(started.drafts?.[f] ?? {sha1: null}), path: join(newDir, f)};   // same text, same sha1: touched stays touched

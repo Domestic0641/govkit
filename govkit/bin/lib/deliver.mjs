@@ -12,7 +12,7 @@ import {tmpdir} from 'node:os';
 import {basename, join} from 'node:path';
 import {git, inCommand, readsChanged, readAt, codeId, codeTree, commitOf} from './git-store.mjs';
 import {planFile, planLedger} from './paths.mjs';
-import {parsePlan, pathsIn, PATH} from './plan.mjs';
+import {parsePlan, pathsIn, PATH, follows} from './plan.mjs';
 import {parseLedger} from './records.mjs';
 import {findingsOf, idOf} from './finding.mjs';
 import {readConfig} from './config.mjs';
@@ -20,6 +20,8 @@ import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {hv, firstLine, collapse, targetOf, stageOf, checkout, draftDir, readStart, updateStart} from './target.mjs';
 import {defaultOrHead} from './inputs.mjs';
 import {reviewedPlan, checkReviewedPlan} from './action.mjs';
+// The commit the delivery check and the count of changed lines both start from: the passed plan review, or on the simple path the `plan written` commit.
+export const reviewBase = (repo, t) => reviewedPlan(repo, t).commit;
 import {withCheckLock} from './check-lock.mjs';
 import {followUpsOf, commitFollowUp, checkTarget} from './follow-up.mjs';
 
@@ -216,7 +218,7 @@ export function checkFor(repo, t, {held = null, fresh = false, es = null, tasks,
   if (!again && !fresh && held?.head === (commitOf(repo, 'HEAD') ?? git(repo, ['rev-parse', 'HEAD']).trim())) return held;
   if (!es) { es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ } }
   const ledgered = [...es].reverse().filter(e => hv(e, 'kind') === 'delivery-review').map(recordedCheck).find(Boolean) ?? null;
-  const dc = deliverCheck(repo, {name: t.name, base: reviewedPlan(repo, t).commit, tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
+  const dc = deliverCheck(repo, {name: t.name, base: reviewBase(repo, t), tasks: tasks === undefined ? correctedTasks(es) : tasks, limit, project, say, prior: fresh ? [] : [held, ledgered]});
   if (ctx && dc.ran.length) offerRanLong(ctx, t.name, dc.ran);
   return dc;
 }
@@ -248,7 +250,7 @@ export function correctedTasks(es) {
 
 // Whether the delivery review needs a fresh session: {missing} when no check was made for this commit, else {fresh, why}. The planning session reviews
 // in its own context unless it carried out the tasks itself (the newest evidence of a task says "this session"), the mechanical check flagged a
-// doubt, or the change is over `review.fresh_delivery_over_lines` changed lines (govkit.yaml, default 400). Once a fresh session has reviewed this delivery
+// doubt, the plan rates the work's risk high, or the change is over `review.fresh_delivery_over_lines` changed lines (govkit.yaml, default 400). Once a fresh session has reviewed this delivery
 // (the newest such entry), the planning session reviews what changed since, whatever else holds ({fresh: false, recheck: {since, entry}}), unless that is more
 // than half of the delivered lines: then it is a first review again.
 export function needsFresh(repo, {name, es, dc, base}) {
@@ -261,7 +263,8 @@ export function needsFresh(repo, {name, es, dc, base}) {
   }
   let over = FRESH_OVER_LINES; try { over = readConfig(repo, 'HEAD').review.fresh_delivery_over_lines; } catch { /* the check flagged it */ }
   const evidence = es.filter(e => hv(e, 'kind') === 'evidence'), own = [...new Set(evidence.map(e => Number(hv(e, 'task'))))].filter(n => /^this session\b/i.test(hv(evidence.findLast(e => Number(hv(e, 'task')) === n), 'worker')));
-  const asks = [own.length ? `the planning session carried out ${own.length === 1 ? 'task' : 'tasks'} ${own.join(', ')} itself (the evidence says "this session")` : null,
+  const rated = parsePlan(readAt(repo, 'HEAD', planFile(name)) ?? ''), high = rated.ratings?.present && follows(rated).freshDelivery ? rated.ratings.risk : null;
+  const asks = [high ? `the work's risk is rated high${high.reason ? ` (${high.reason})` : ''}` : null, own.length ? `the planning session carried out ${own.length === 1 ? 'task' : 'tasks'} ${own.join(', ')} itself (the evidence says "this session")` : null,
     dc.flags.length ? `the mechanical check flagged: ${dc.flags.join('; ')}` : null, lines > over ? `the change is large: ${lines} changed lines, over the ${over} that review.fresh_delivery_over_lines allows` : null].filter(Boolean);
   return asks.length ? {fresh: true, why: asks.join('; and ')} : {fresh: false};
 }

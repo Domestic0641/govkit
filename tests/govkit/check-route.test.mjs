@@ -8,8 +8,8 @@ import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
-import {git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
-import {toCompletion, readyCompletion, accept, draftsIn, wtOf} from './flow.mjs';
+import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
+import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 
 // ---- a snapshot: refs, status, worktrees, every drafts folder's files
@@ -32,11 +32,12 @@ const both = (c, args) => { let a, b; try { route(c, {...args, owner: 'yes'}); }
 
 // The text the command composes for one item `It works` (itemBody) of capability `cap`, up to its "Not included".
 const ITEM_BLOCK = (cap, id, mark) => `### Item 1 of 1: It works\n\n- Capability: ${cap} (${mark})\n- Depends on: nothing\n\n**Contributes to**\n\n- ${cap}: it works.\n- Objective: owner experience.\n\n**Why**\n\nNotes are lost. The owner wants them kept.\n\n**What changes**\n\n- It works.\n\n**You will see**\n\n- It works.\n\n**Not included**\n\nSync.`;
-const NEW_TAGS = '### New capability: tags\n\nkeeps notes.\n\n' + ITEM_BLOCK('tags', 'alpha', 'new') + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n- New capability recorded: tags.\n\nRecommended next step: Filled in.';
+const LOOK = 'First look (a first guess): risk low, openness low, reach low.\n\n';
+const NEW_TAGS = LOOK + '### New capability: tags\n\nkeeps notes.\n\n' + ITEM_BLOCK('tags', 'alpha', 'new') + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n- New capability recorded: tags.\n\nRecommended next step: Filled in.';
 
 test('intent approved --check: refuses as the route would, passes without --owner, changes nothing; the real route then commits', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
   draft(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'}); writePurpose(join(dir, 'purpose.tags.md'), 'tags');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody({cap: 'nowhere'}));
@@ -58,7 +59,7 @@ test('intent approved --check: refuses as the route would, passes without --owne
 
 test('plan written and a review route pass --check and change nothing; the real routes then succeed', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(intentDir(repo), 'item.beta.md'), itemBody({add: 'Notes have tags'}));
   const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree, d = join(wt, '.govkit', 'drafts', 'plan-p1');
   writeFileSync(join(wt, 'plans/p1/plan.md'), PLAN());
@@ -71,7 +72,7 @@ test('plan written and a review route pass --check and change nothing; the real 
   writeFileSync(join(d, 'plan-ledger.approval.md'), good);
   let before = snap(repo, repo, wt);
   let out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.equal(pathless(out), 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nnote: a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it\nthe text to show: PATH\n\nPut this to the owner:\n\n' + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n');
+  assert.equal(pathless(out), 'check passed: planning for plan p1: plan written can be taken.\nwould commit on records: ledger.md, items/beta.md\nwould commit on change/p1: plans/p1/plan.md, plans/p1/ledger.md\nnote: a task is done here: a fresh session reviews the delivery, or the owner says the planner may review it\nthe text to show: PATH\n\nPut this to the owner:\n\n' + LOOK + ITEM_BLOCK('notes', 'beta', 'existing') + '\n\n' + planHow(parsePlan(PLAN())) + '\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (beta).\n- The plan\'s tasks are written next, then reviewed, then built.\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "plan written" --owner "<their words>"\n');
   assert.ok(!out.includes('.approval.md') && out.split('### If you say yes').length === 2, 'one text, no file labels, one "If you say yes"');
   assert.deepEqual(snap(repo, repo, wt), before);
   route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes'});
@@ -86,7 +87,7 @@ test('plan written and a review route pass --check and change nothing; the real 
 
 test('start: the hint for the owner route at each stage, and the number of the next research entry', () => inRepo(repo => {
   seed(repo);
-  let out = start(ctx(repo), {action: 'planning', name: 'p1'}).output;
+  let out = start(ctx(repo), {action: 'planning', name: 'p1'}).output; firstLook(ctx(repo), 'p1');
   assert.match(out, /\nBefore you ask the owner, check the drafts\. The check exits 0 and prints the text to put to the owner: govkit route planning p1 "intent approved" --check\n$/);
   assert.match(out, /## Research entries\n\nnone\nThe next research entry will be number 1\. Entries drafted in this action are numbered in the order they are committed: questions first, then reports and notes\.\n/);
   const dir = intentDir(repo), qf = researchDraft(repo);
@@ -96,7 +97,7 @@ test('start: the hint for the owner route at each stage, and the number of the n
   fill(join(dir, 'governance-ledger.approval.md'));
   checked(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'});
   assert.equal(parseLedger(git(repo, 'show', 'records:research.md')).entries.length, 2);
-  out = start(ctx(repo), {action: 'planning', name: 'p2'}).output;
+  out = start(ctx(repo), {action: 'planning', name: 'p2'}).output; firstLook(ctx(repo), 'p2');
   assert.match(out, /\nThe next research entry will be number 3\. Entries drafted/);
   const wt = openChange(ctx(repo), {name: 'p2', items: 'alpha'}).worktree;
   out = start(ctx(wt), {action: 'planning', name: 'p2'}).output;
@@ -109,7 +110,7 @@ const planAt = (repo, name = 'p1', item = 'alpha') => { start(ctx(repo), {action
 
 test('an owner route refuses a draft changed since the check, and names it', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'beta'}); writeItem(join(dir, 'item.beta.md'), itemBody({add: 'Notes have tags'}));
@@ -130,7 +131,7 @@ test('an owner route refuses a draft changed since the check, and names it', () 
 
 test('an approval changed after the check is refused and the check prints its summary; the route writes only `checked:` beside the owner\'s words', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'}, approval = join(dir, 'governance-ledger.approval.md');
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   // an approval entry not written is refused under --check, as the real route would
@@ -140,7 +141,7 @@ test('an approval changed after the check is refused and the check prints its su
   writeFileSync(approval, read(approval).replace(/## Shown to the owner\nFilled in\./, `## Shown to the owner\n${shown}`));
   const out = route(ctx(repo), {...args, check: true}).output;
   // the summary written by hand is replaced: the check prints the text composed from the item
-  assert.ok(out.includes(`\nPut this to the owner:\n\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n`) && !out.includes('Alpha adds search'), out);
+  assert.ok(out.includes(`\nPut this to the owner:\n\n${LOOK}${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes\n\n- The wanted item is recorded: item 1, It works (alpha).\n\nRecommended next step: Filled in.\n\nAsk the owner, then: govkit route planning p1 "intent approved" --owner "<their words>"\n`) && !out.includes('Alpha adds search'), out);
   const at = startOf(dir).check.at;
   assert.match(at, /^\d{4}-\d\d-\d\dT[\d:.]+Z$/);
   // an edit of the summary after the check is refused; the route's own header lines are not compared
@@ -153,12 +154,12 @@ test('an approval changed after the check is refused and the check prints its su
   const entry = parseLedger(readRecord(repo, 'ledger.md')).entries.at(-1), h = k => entry.header.find(x => x.key === k)?.value;
   assert.equal(h('checked'), at2);
   assert.equal(h('authority'), 'yes, as shown');
-  assert.ok(entry.body.includes(`## Shown to the owner\n${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes`) && !entry.body.includes('Alpha adds search; nothing else.'), 'the record holds the composed text, not the hand-written one');
+  assert.ok(entry.body.includes(`## Shown to the owner\n${LOOK}${ITEM_BLOCK('notes', 'alpha', 'existing')}\n\n### If you say yes`) && !entry.body.includes('Alpha adds search; nothing else.'), 'the record holds the composed text, not the hand-written one');
 }));
 
 test('an owner route refuses without a check', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'};
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
@@ -234,7 +235,7 @@ test('accepted compares: no check was run, so it is refused', () => inRepo(repo 
 
 test('approve and plan now records the intent and goes on to the meaning', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved and planning'};
   draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
   fill(join(dir, 'governance-ledger.approval.md'));
@@ -290,4 +291,55 @@ test('the summary may hold a ### line; the route writes recorded beside checked,
   writeFileSync(plan, read(plan).replace('plain grep', 'a plain grep'));
   fill(approval, {extra: {'re-check': 'in context: one word of a decision'}});
   assert.match(route(ctx(wt), {...args, check: true}).output, /\nHow it is reviewed: [^\n]*\n\n### If you say yes\n\n- [^\n]*\n\nAfter your yes: the planner checks this revision itself, against the findings that caused it; no new fresh review\. Why: one word of a decision Say "fresh review" to have one\.\n/);
+}));
+
+test('the check before the ask about what is wanted refuses with no first-look ratings, and with them the text to show starts with the one line', () => inRepo(repo => {
+  seed(repo);
+  const out = start(ctx(repo), {action: 'planning', name: 'p1'}).output, dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
+  assert.match(out, /## First look\n\nBefore you draft anything, give your first look .*educated guess from the owner's intent and from what the repository, its history and its follow-ups show/);
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  refused('no-first-look', () => route(ctx(repo), {...args, check: true}), 'retry-safe');
+  refused('no-first-look', () => route(ctx(repo), {...args, owner: 'yes'}), 'retry-safe');
+  refused('bad-form', () => firstLook(ctx(repo), 'p1', ['risk', 'low']), 'retry-safe');   // all three are given
+  const said = firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'middle', 'reach', 'low']).output;
+  assert.match(said, /First look \(a first guess\): risk middle, openness middle, reach low\.\nResearch goes to the repository, the project's own evidence and the established practice outside it\./);
+  assert.ok(startOf(dir).firstLook.openness.rating === 'middle');
+  assert.ok(pathless(route(ctx(repo), {...args, check: true}).output).includes('Put this to the owner:\n\nFirst look (a first guess): risk middle, openness middle, reach low.\n\n### Item 1 of 1'));
+  assert.match(start(ctx(repo), {action: 'planning', name: 'p1'}).output, /## First look\n\nTell the owner, in one line: First look \(a first guess\): risk middle, openness middle, reach low\.\nResearch goes to the repository/);
+  assert.match(readFileSync(draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}).path, 'utf8'), /^Risk: middle \(first guess\): a small change to one file\nOpenness: middle \(first guess\): a small change to one file\nReach: low \(first guess\)/m);
+}));
+
+// ---- the ratings in the ask
+const FIRM = 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file';
+const PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
+const ratedPlan = ({simple = false} = {}) => {
+  let p = PLAN().replace(/^Review: .*\nWhy: .*/m, FIRM).replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered');
+  if (simple) p = p.replace(/## Executive summary\n\n- A sample\.\n\n/, '');
+  return p;
+};
+test('the check before the ask stores the ratings: one changed in the draft after the check is refused, naming them', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = draftChecked(ctx(repo), {plan: ratedPlan()}), p = join(dir, 'plan.md');
+  assert.ok(Object.keys(startOf(dir).check.drafts).includes('plans/p1/plan.md (ratings)'), Object.keys(startOf(dir).check.drafts).join(', '));
+  writeFileSync(p, read(p).replace('Reach: low: one file', 'Reach: middle: one file and its tests'));
+  assert.throws(() => open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}), e => /^changed-since-check \(stop\)/.test(e.message) && e.message.includes('plans/p1/plan.md (ratings)') && !e.message.includes('(Meaning)'));
+  writeFileSync(p, read(p).replace('Reach: middle: one file and its tests', 'Reach: low: one file'));
+  assert.ok(open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}).worktree, 'unchanged ratings: the change opens');
+}));
+test('the ask for a plan with ratings shows the ratings and "After your yes"; simple work is asked once, without file names, and its summary is its item\'s title', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = draftChecked(ctx(repo), {plan: ratedPlan({simple: true})});
+  const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
+  assert.ok(out.includes('### Wanted: It works') && out.includes('**Why this is the least that does it**') && out.includes('### Parts affected\n\n- the find command is described · used by: readers\n- the search file · used by: the find command'), out);
+  assert.ok(out.includes('### Tasks\n\n1. Add search\n   - the find command is described') && out.includes('### The ratings\n\n- Risk: low: nothing is published\n- Openness: low: one clear way\n- Reach: low: one file\n\nAfter your yes: it is built by a worker, checked, merged and published as the project\'s policy says'), out);
+  const ask = out.slice(out.indexOf('Put this to the owner:'), out.indexOf('Ask the owner, then'));
+  assert.ok(!/README\.md|search\.txt|\.md\b/.test(ask) && !ask.includes('Executive summary') && ask.split('### If you say yes').length === 2 && ask.includes('no further ask is made'), ask);
+}));
+test('the approval of a simple plan, which has no Executive summary, takes its summary from its item\'s title', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: ratedPlan({simple: true})});
+  assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /^summary: It works$/m);
 }));

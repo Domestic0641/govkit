@@ -11,17 +11,25 @@ import {parseLedger} from './records.mjs';
 import {roundsSince, readLedger} from './finding.mjs';
 import {footEntry} from './foot.mjs';
 import {NAME, ACTIONS, CHANGE_PREFIX, RECORDS_BRANCH, RESEARCH_FILE, purposeFile, itemFile, requirementsFile, planFile, planLedger, draftsDir} from './paths.mjs';
-import {parsePlan, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
+import {parsePlan, follows, isDue, firstLookLine, researchLine, levelOf, inLevel, planPart, meaningOf, parseItem, parseRequirements, itemStates, orderOf, placeholdersOf, scenarioLines} from './plan.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
 
 // The lines that tell a plan review its level, and with `steps` the steps of that level (those of the plan-review card up to it), as a worker is given them.
 // A delivery review has no level: a worker is given all the steps of its card. '' for any other action.
-export function levelText(doc, plan, action, steps = true) {
-  if (action === 'delivery-review') return steps ? `This is the delivery review. Do these steps and write what you find in the entry:\n\n${(doc.actions.find(a => a.id === action)?.steps ?? []).map(s => `- ${collapse(s.text)}`).join('\n')}` : '';
+export function levelText(doc, plan, action, steps = true, holds = undefined) {
+  const f = plan?.ratings?.present ? follows(plan) : null, due = s => isDue(s.when?.trim(), holds === undefined ? f?.holds ?? null : holds);
+  if (action === 'delivery-review') return steps ? `This is the delivery review. Do these steps and write what you find in the entry:\n\n${(doc.actions.find(a => a.id === action)?.steps ?? []).filter(due).map(s => `- ${collapse(s.text)}`).join('\n')}` : '';
   if (action !== 'plan-review') return '';
-  const level = levelOf(plan) || 'review', card = doc.actions.find(a => a.id === 'plan-review');
-  const todo = steps ? (card?.steps ?? []).filter(s => s.label !== 'read-plan' && inLevel(s.label, level)).map(s => `- ${collapse(s.text)}`) : [];
+  const level = f ? f.planReview.level ?? 'review' : levelOf(plan) || 'review', card = doc.actions.find(a => a.id === 'plan-review');
+  const todo = steps ? (card?.steps ?? []).filter(s => s.label !== 'read-plan' && inLevel(s.label, level) && due(s)).map(s => `- ${collapse(s.text)}`) : [];
   return `This is the plan review, at the level ${level}${steps ? '. Do these steps, each level adding to the one below, and write what you find in the entry' : ''}.${todo.length ? `\n\n${todo.join('\n')}` : ''}`;
+}
+// Whether any item of the plan holds requirement text (an added, changed or removed requirement), read from the items on the records branch.
+export const itemsHoldText = (repo, plan) => (plan?.items ?? []).some(id => NAME.test(id) && (readItem(readRecord(repo, itemFile(id)))?.parsed?.capabilities ?? []).some(c => c.ops?.length));
+// The conditions that hold for the named plan, with its items' requirement text read; null for a plan with no ratings, so that every step and section is due.
+export function holdsFor(repo, name) {
+  const p = parsePlan(planText(repo, name) ?? '');
+  return p.ratings?.present ? follows({...p, requirementText: itemsHoldText(repo, p)}).holds : null;
 }
 
 // The placeholders of one record template (`plan`, `capability`, `items`, …).
@@ -385,6 +393,8 @@ export function inputsBlock(ctx, t, action, n, request, o = {}) {
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];
   if (action === 'planning') {
+    // The first look, once given: the line to tell the owner, and how far research goes.
+    if (o.firstLook) L.push('## First look', '', `Tell the owner, in one line: ${firstLookLine(o.firstLook)}`, researchLine(o.firstLook), '');
     capabilitiesBlock(repo, ref, L);
     const view = projectItems(repo, ref, {except: t.name}), lines = itemLines(view);
     L.push('## Wanted items', '', ...(lines.length ? lines : ['none']), '');

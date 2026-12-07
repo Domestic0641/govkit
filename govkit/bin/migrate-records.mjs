@@ -104,7 +104,7 @@ export function convertItem(text, ctx) {
     }
     return out;
   });
-  const L = [`# ${title}`, '', '## Why', textOf(find(/^Outcome$/i)) || '(not written)', '', '## What changes', SEE_WHY, '', '## Not included', textOf(find(/^Leaves out$/i)) || '(not written)', '',
+  const L = [`# ${title}`, '', '## Why', textOf(find(/^Outcome$/i)) || '(not written)', '', '## What changes', SEE_WHY, '', '## Why this is the least', SEE_WHY, '', '## Not included', textOf(find(/^Leaves out$/i)) || '(not written)', '',
     '## Depends on', textOf(find(/^Depends on$/i)) || 'none', ''];
   for (const c of caps) {
     L.push(`## Capability: ${c.name}`);

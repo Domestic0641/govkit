@@ -12,8 +12,12 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route} from './fixtures.mjs';
-import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf} from './flow.mjs';
+import {firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route} from './fixtures.mjs';
+import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, passPlanReview, execute, passDeliveryReview} from './flow.mjs';
+import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
+import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
+import {appendEntry} from '../../govkit/bin/lib/records.mjs';
+import {PLAN} from './fixtures.mjs';
 import {commitOnMain, reviewed, state, throwsWith, hv, BALANCED, bareOrigin, cleanup} from './complete-shared.mjs';
 
 after(cleanup);
@@ -61,7 +65,7 @@ test('two items touching two capabilities: add, change and remove applied, numbe
   seed(repo);
   commitOnMain(repo, {'capabilities/notes.md': `${REQS}\n### Requirement: Notes can be listed (R2)\nA list shows every note.\n\n#### Scenario: Two notes exist\n- WHEN two notes exist and \`list\` runs\n- THEN both are printed\n\n(plan \`seed\`)\n`});
   const c = ctx(repo);
-  start(c, {action: 'planning', name: 'p0'});
+  start(c, {action: 'planning', name: 'p0'}); firstLook(c, 'p0');
   draft(c, {name: 'p0', kind: 'purpose', id: 'tags'}); writePurpose(join(intentDir(repo, 'p0'), 'purpose.tags.md'), 'tags');
   draft(c, {name: 'p0', kind: 'item', id: 'alpha'});
   writeItem(join(intentDir(repo, 'p0'), 'item.alpha.md'), body({notes: [change(1, 'Notes survive a restart'), remove(2, 'Notes can be listed')]}));
@@ -286,3 +290,95 @@ test('the policy always: a route pushes the branches it committed to; balanced d
     }
   });
 });
+
+// ---- simple work is merged on its one yes and ends with a report (task 10)
+const PROOF = '`test -f search.txt` shows the file';
+const RATED = (risk = 'low') => PLAN().replace(/^Proof: .*/m, `Proof: ${PROOF}`).replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: low: one clear way\nReach: low: one file`)
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered');
+const SIMPLE = (noChange = false) => RATED('low').replace(/## Executive summary\n\n- A sample\.\n\n/, '').replace(...(noChange ? [/^Realizes: .*/m, 'Realizes: alpha'] : ['', '']))
+  .replace(...(noChange ? [/## How each scenario is shown[\s\S]*?\n(?=## )/, ''] : ['', '']));
+// Simple work carried to where completion is next: no plan review, one delivery review.
+function simpleToCompletion(repo, {noChange = false} = {}) {
+  seed(repo); approveIntent(repo, {items: {alpha: {noChange}}});
+  const wt = openAndPlan(repo, {plan: SIMPLE(noChange)});
+  execute(wt); passDeliveryReview(wt);
+  return wt;
+}
+const merge = (wt, extra = {}) => { start(ctx(wt), {action: 'completion', name: 'p1'}); return route({...ctx(wt), ...extra}, {action: 'completion', name: 'p1', route: 'accepted'}); };
+const reportOf = out => out.slice(out.indexOf('## Report'), out.indexOf('## Now ready'));
+
+test('simple work: the route merges on the yes recorded at the plan, asks nothing, applies the item\'s requirement text and prints the report', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo);
+  addFollowUp(ctx(wt), {for: 'notes', summary: 'Index the notes', why: 'W', seen: 'S', plan: 'p1'});
+  const before = tipOf(repo, 'main');
+  const out = merge(wt).output;   // no --owner: the owner's yes was recorded when the plan was approved
+  assert.notEqual(tipOf(repo, 'main'), before);
+  assert.match(out, /^merged: [0-9a-f]+ into main/);
+  assert.match(git(repo, 'show', 'main:capabilities/notes.md'), /\n### Requirement: Notes can be searched \(R2\)\nSearching finds notes by a word\.\n/);
+  const c = parseLedger(git(repo, 'show', 'main:plans/p1/ledger.md')).entries.at(-1);
+  assert.equal(hv(c, 'kind'), 'completion'); assert.equal(hv(c, 'outcome'), 'accepted'); assert.equal(hv(c, 'authority'), 'the meaning, yes', 'the yes of the approval entry');
+  assert.match(c.body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- notes: added R2 · Notes can be searched\n- Items delivered: alpha\n*$/);
+  const rep = reportOf(out);
+  assert.match(rep, /What was done:\n- task 1: EVIDENCE-MARK/);
+  assert.match(rep, /What the check found:\n- delivery review: passed · DELIVERY-REVIEW-MARK\n- project check: no check named/);
+  assert.match(rep, /Risk: low: REASON-OF-RISK\n- Openness: low: one clear way\n- Reach: low: one file/);
+  assert.match(rep, /The requirement text applied:\n- notes R2 · Notes can be searched\n {4}### Requirement: Notes can be searched \(R2\)\n {4}Searching finds notes by a word\./);
+  assert.match(rep, /Cost:\n- cost so far: /);
+  assert.match(rep, /Follow-ups the work offered:\n- [a-z0-9-]+ · for notes · Index the notes \(offered; /, 'an offered follow-up is listed and does not hold the merge');
+  assert.equal(existsSync(wt), false);
+}));
+
+test('simple work with an item that changes no requirement is merged too; the report says no requirement text was applied', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo, {noChange: true});
+  const out = merge(wt).output;
+  assert.match(reportOf(out), /The requirement text applied:\n- none: the item changes no requirement/);
+  assert.doesNotMatch(git(repo, 'show', 'main:capabilities/notes.md'), /R2/);
+}));
+
+test('simple work: a raise that keeps it simple is named in the report with its reason', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo);
+  setLevel(ctx(wt), {name: 'p1', words: ['reach', 'middle'], why: 'RAISE-REASON'});
+  assert.match(reportOf(merge(wt).output), /- Reach: middle \(raised from low since the approval\)[^\n]*RAISE-REASON/);
+}));
+
+test('simple work with an open finding: nothing is merged and the route says the owner is to be asked', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo);
+  const ledger = join(wt, 'plans/p1/ledger.md');
+  const text = read(ledger), entry = parseLedger(text).entries.filter(e => hv(e, 'kind') === 'evidence').at(-1);
+  writeFileSync(ledger, appendEntry(text, entry.raw.replace(/^entry:.*$/m, 'entry: ?').replace(/^## Findings\n[\s\S]*$/m, '## Findings\n- [open] a flaw the agent cannot settle · evidence: README.md · touches: delivery\n')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an open finding');
+  const main = tipOf(repo, 'main');
+  assert.throws(() => merge(wt), /open-findings[\s\S]*Nothing was merged[\s\S]*the owner is to be asked/);
+  assert.equal(tipOf(repo, 'main'), main);
+  assert.equal(existsSync(wt), true);
+}));
+
+test('simple work whose project check fails is not merged', () => inRepo(repo => {
+  commitOnMain(repo, {'govkit.yaml': 'check:\n  command: ["node", "-e", "process.exit(1)"]\n'});
+  const wt = simpleToCompletion(repo), main = tipOf(repo, 'main');
+  assert.throws(() => merge(wt), /check-failed/);
+  assert.equal(tipOf(repo, 'main'), main);
+}));
+
+test('work beyond the simple path still asks: the owner\'s words are needed, and the check names the ratings and any raise since the approval', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo, {plan: RATED('middle')});
+  start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true});
+  const file = join(draftsIn(wt), 'plan-ledger.plan-review.md'), ledger = join(wt, 'plans/p1/ledger.md'); fill(file);
+  writeFileSync(ledger, appendEntry(read(ledger), read(file).replace(/^reviewer:.*$/m, 'reviewer: independent · test').replace(/^route:.*$/m, 'route: passed')));
+  git(wt, 'add', '-A'); git(wt, 'commit', '-q', '-m', 'an independent review');
+  passPlanReview(wt); execute(wt);
+  setLevel(ctx(wt), {name: 'p1', words: ['reach', 'middle'], why: 'RAISE-REASON'});
+  passDeliveryReview(wt);
+  const shown = start(ctx(wt), {action: 'completion', name: 'p1'}).output;
+  assert.match(shown, /## Ratings and any raise since the approval\n\n- Risk: middle: REASON-OF-RISK\n- Openness: low: one clear way\n- Reach: middle \(raised from low since the approval\)[^\n]*RAISE-REASON/);
+  fill(join(draftsIn(wt), 'plan-ledger.completion.md'), {extra: {outcome: 'accepted', summary: 'COMPLETION-MARK'}});
+  const main = tipOf(repo, 'main');
+  assert.throws(() => merge(wt), /needs-owner|decided by the owner/);
+  assert.equal(tipOf(repo, 'main'), main);
+  const out = route(ctx(wt), {action: 'completion', name: 'p1', route: 'accepted', check: true}).output;
+  assert.match(out, /ratings and any raise since the approval:\n- Risk: middle: REASON-OF-RISK\n- Openness: low[^\n]*\n- Reach: middle \(raised from low since the approval\)/);
+  assert.doesNotMatch(out, /merged on the owner's yes given at the plan/);
+  assert.match(finish(wt).output, /^merged: /);
+  assert.doesNotMatch(finish(repo).output, /## Report/);
+}));

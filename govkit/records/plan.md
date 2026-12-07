@@ -4,6 +4,11 @@ One file per change, on the change's branch: `plans/<plan>/plan.md`. Its
 approvals, reviews, evidence and completion are in the plan ledger beside
 it; earlier versions are in the history.
 
+A section that carries `> When: beyond` is due only for work beyond the simple
+path (rule `ratings`). For simple work it is not drafted, asked for or required:
+such a plan holds the ratings, Parts affected and the tasks, and its tasks are
+written before the ask, so that the one yes covers the whole plan.
+
 The Meaning is the part the owner approves: everything from the Items line
 down to the end of Research relied on. The owner approves the Executive
 summary; the rest of the Meaning is what it rests on. The Tasks are written
@@ -15,37 +20,58 @@ after the approval.
 > Items: the ids of the items this plan delivers, written by the command. One
 > item is the default; several only when the owner says so or they cannot be
 > delivered apart.
-> Review: `check`, `review` or `challenge` (rule `independent-review`): how the
-> plan is reviewed. The level sets the review steps. The owner sees it and may
-> change it with one word (`govkit level`). Weigh the factors the rule gives.
-> Why: one or two plain lines naming the factors that decided the level.
+> Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each
+> `low`, `middle` or `high`, with one line of reason. `(first guess)` stays
+> after a rating until it is made firm, which is due before the ask. They
+> decide the path, the plan review, how far research goes and who checks the
+> result. The owner sees them and may change one with a word (`govkit level`).
+> Risk: can it be undone, would a mistake show at once, how much do the
+> objectives stand to gain or lose; the worst answer. Openness: how many
+> workable answers the problem allows, as the owner brought it. Reach: how many
+> parts in use, depending on each other, the work touches.
 Items: <item id>[, <item id>]
-Review: <check | review | challenge>
-Why: <one or two plain lines naming the factors that decided the level>
+Risk: <low | middle | high> (first guess): <one line: why it is rated so>
+Openness: <low | middle | high> (first guess): <one line: why it is rated so>
+Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ## Executive summary
+> When: beyond
 > Short bullets, one plain sentence each: what will be built, what each item
 > adds, what it does in practice, what is left out. It is what the owner
 > reviews and approves; the rest of the Meaning is what it rests on.
 > Any section may be answered "not applicable: <why>".
 - <what the owner reviews and approves, one plain sentence>
 
+## Parts affected
+> Written before the tasks. One bullet for each part of the repository the work
+> affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for
+> a part the work creates), what changes there, and what uses it. The last
+> bullet names the project's own evidence that was read (logs, measurements,
+> check results, records), or says that none bears on the work. A task may touch
+> only a file inside a listed part. Reach is rated from this list.
+- `<path>`: <what changes there> · used by: <what uses it>
+- Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>
+
 ## What changes where
+> When: beyond
 > Optional. The concrete thing the owner is most likely to correct later: a
 > table or an outline of what changes where, an interface, a schema. Not a
-> description of it. With none, answer "not applicable: <why>".
+> description of it, and it need not repeat the paths of Parts affected. With
+> none, answer "not applicable: <why>".
 
 | Part | Where | What changes |
 |---|---|---|
 | <part> | <place> | <what changes> |
 
 ## Simpler alternatives considered
+> When: beyond
 > One to three bullets, each a simpler way that was weighed and why it was not
 > chosen; or one bullet saying this is the simplest way, and why. The owner
 > sees it.
 - <a simpler way, and why it was not chosen; or "this is the simplest way", and why>
 
 ## Decisions
+> When: beyond
 > Each decision that shapes how it is built, with its choice, its reason and
 > what was rejected.
 
@@ -55,6 +81,7 @@ Why: <one or two plain lines naming the factors that decided the level>
 - **Rejected:** <the alternative, and why not>
 
 ## Risks and assumptions
+> When: beyond
 > One bullet each: `Assumes: <what is taken as true>`, ending with
 > `(checked: <how>)` or `(not checked)`, and `Risk: <what could go wrong> → <what limits the damage>`; or
 > "none", with the reason. The owner sees it.
@@ -62,6 +89,7 @@ Why: <one or two plain lines naming the factors that decided the level>
 - Risk: <what could go wrong> → <what limits the damage>
 
 ## How each scenario is shown
+> When: beyond
 > One row for each scenario the items add or change. The command wrote the
 > first three cells (Item, Requirement, Scenario); leave them. Fill the other
 > two in every row: "What the owner will see" in the owner's terms, naming no
@@ -74,11 +102,13 @@ Why: <one or two plain lines naming the factors that decided the level>
 | <item id> | <requirement name> | <scenario name> | <what the owner will see> | <owner or proof> |
 
 ## Not included
+> When: beyond
 > What this change will not do; each boundary with another item or an open
 > plan.
 - <what this change will not do>
 
 ## Research relied on
+> When: beyond
 > The research entries the Meaning rests on, as `#n` each with the one thing
 > it settled; or "none needed", with the reason.
 - <`#n` and the one thing it settled; or "none needed", with the reason>
@@ -89,6 +119,8 @@ Why: <one or two plain lines naming the factors that decided the level>
 ```
 ## Tasks
 > Written after the approval: the tests, the documentation, then the tasks.
+> For simple work the tasks are written before the ask, with no Tests or
+> Documentation block: a test or a document it needs is a step of a task.
 > Read the code each task changes, at the current commit, before writing it.
 > Hand a task whose feasibility is unclear to a research worker (`govkit hand
 > --unit research`). Add no decision about the meaning and omit none.

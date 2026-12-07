@@ -1,15 +1,20 @@
-// `govkit level <plan> <check|review|challenge> [--owner "<words>" | --why "<reason>"]`: sets the level of the plan review on the plan's Review line.
+// `govkit level <plan> risk|openness|reach <low|middle|high> [… more] | simple  [--owner "<words>" | --why "<reason>"]`: for a plan with ratings, sets one or several of its
+// ratings, or (with the owner's words) writes the owner's word for the simple path as a Path line and leaves the ratings as they are. Before the change is open it writes the
+// plan draft, which the planner may set to any rating (a rating set so is firm: the first-guess mark goes). Once it is open an agent's lower is refused, a raise is committed on
+// its own with its reason, and the owner's words set any rating, recorded on its line; the approval of the Meaning stands (the rating lines are not part of it). The commit's
+// trailer `Govkit-Level` names what was set and the words; the routes look for the owner's words there (checkRatingsHeld, action.mjs).
+// `govkit level <plan> <check|review|challenge> [--owner "<words>" | --why "<reason>"]`: for a plan with a Review line, sets the level of the plan review on that line.
 // The owner may change it with one word, up or down, at any stop. An agent may only raise it, and says why. The change is made in the plan's file in the
 // worktree and is committed by the next route; it is not a change of the Meaning, so the owner's approval of it stands. It is recorded in the plan's own
 // Why line (" · set by the owner: <words>" or " · raised: <reason>") and in the commit's trailer `Govkit-Level` which names the new level and the words.
 import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {LEVELS, parsePlan, withoutLevel} from './plan.mjs';
+import {LEVELS, RATINGS, FACTORS, parsePlan, withoutLevel, firstLookLine, researchLine, follows} from './plan.mjs';
 import {planFile} from './paths.mjs';
 import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
-import {targetOf, stageOf, checkout, collapse} from './target.mjs';
+import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart} from './target.mjs';
 
 const oneLine = (s, flag) => { const v = collapse(s); if (v === '' || /[\r\n]/.test(String(s)) || /[<>]/.test(v)) throw refuse('bad-words', 'retry-safe', `${flag} is one line of plain words, with no "<" or ">".`, NOTHING_WRITTEN); return v; };
 
@@ -25,9 +30,117 @@ function rewrite(text, level, note) {
   return lines.join('\n');
 }
 
-export function level(ctx, {name, level: want, owner, why}) {
-  const {repo} = ctx, t = targetOf(name);
-  if (stageOf(repo, t) !== 'open') throw refuse('not-open', 'stop', `the level is on the plan of an open change, and there is no branch for ${t.label}; before it is open, the planner writes the Review line in the plan draft.`, NOTHING_WRITTEN);
+const LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'}, OWNER_MARK = ' · set by the owner: ';
+// The words after `govkit level <plan>`: {simple} or {changes: [{factor, rating}]}. Refuses what is not one of the forms.
+function readForm(words) {
+  const form = 'risk|openness|reach <low|middle|high> (one or more), or simple (with --owner)', bad = why => refuse('bad-form', 'retry-safe', `${why}; give ${form}.`, NOTHING_WRITTEN);
+  const w = words.map(x => String(x).toLowerCase());
+  if (w.length === 0) throw bad('nothing to set');
+  if (w.includes('simple')) { if (w.length > 1) throw bad('simple stands alone: the ratings are left as they were rated'); return {simple: true}; }
+  const changes = [];
+  for (let i = 0; i < w.length; i += 2) {
+    if (!FACTORS.includes(w[i])) throw bad(`"${words[i]}" is not risk, openness or reach`);
+    if (!RATINGS.includes(w[i + 1])) throw bad(`the rating of ${w[i]} is one of ${RATINGS.join(', ')}, not "${words[i + 1] ?? ''}"`);
+    if (changes.some(c => c.factor === w[i])) throw bad(`${w[i]} is given twice`);
+    changes.push({factor: w[i], rating: w[i + 1]});
+  }
+  return {changes};
+}
+// The plan text with the rating lines of `changes` set (each rewritten as one line; `reasonOf(factor, old)` gives its reason) or, for `simple`, a Path line after the last of them.
+function rewriteRatings(text, form, reasonOf, words) {
+  const lines = text.split('\n'), end = lines.findIndex(l => /^## /.test(l)), top = i => end < 0 || i < end, parsed = parsePlan(text).ratings;
+  const span = label => { const at = lines.findIndex((l, i) => top(i) && new RegExp(`^${label}:`).test(l)); if (at < 0) return null; let j = at; while (top(j + 1) && /^[ \t]+\S/.test(lines[j + 1])) j++; return [at, j]; };
+  if (form.simple) {
+    const old = span('Path'), line = `Path: simple: ${words}`;
+    if (old) lines.splice(old[0], old[1] - old[0] + 1, line);
+    else { const last = Math.max(...FACTORS.map(f => span(LABEL[f])?.[1] ?? -1)); if (last < 0) return null; lines.splice(last + 1, 0, line); }
+    return lines.join('\n');
+  }
+  for (const {factor, rating} of form.changes) {
+    const at = span(LABEL[factor]); if (!at) return null;
+    lines.splice(at[0], at[1] - at[0] + 1, `${LABEL[factor]}: ${rating}: ${reasonOf(factor, parsed[factor].reason)}`);
+  }
+  return lines.join('\n');
+}
+// A plan with ratings: the plan draft before the change is open, the plan of the change after.
+function setRatings(ctx, t, stage, {words, owner, why}) {
+  const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, 'intent'), 'plan.md');
+  const form = readForm(words);
+  let text; try { text = readFileSync(file, 'utf8'); } catch { throw refuse('no-plan-draft', 'retry-safe', `the plan of ${t.label} has no draft to set a rating in: govkit draft ${t.name} plan --items <id>.`, NOTHING_WRITTEN); }
+  if (stage === 'open') {
+    const head = readAt(repo, 'HEAD', rel);
+    if (head === null || withoutLevel(head) !== withoutLevel(text)) throw refuse('plan-changed', 'stop', `the plan of ${t.label} has changes that are not committed; a rating is changed on the committed plan. Take the route that commits them first.`, NOTHING_WRITTEN);
+  }
+  const k = parsePlan(text).ratings;
+  if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give --owner "<their words>" for the owner\'s change, or --why "<reason>" as the agent.', NOTHING_WRITTEN);
+  const ownerWords = owner === undefined ? undefined : oneLine(owner, '--owner'), reason = why === undefined ? undefined : oneLine(why, '--why');
+  if (form.simple) {
+    if (ownerWords === undefined) throw refuse('simple-needs-owner', 'stop', 'only the owner says that work takes the simple path; ask them, and give their words with --owner.', NOTHING_WRITTEN);
+    if (k.path.simple && k.path.words === ownerWords) return {output: `${t.label} already takes the simple path on those words.\n`};
+    const out = rewriteRatings(text, form, null, ownerWords);
+    if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating lines to put the Path line after.`, NOTHING_WRITTEN);
+    return finish(ctx, t, stage, file, rel, out, {head: 'simple', note: `${OWNER_MARK}${ownerWords}`, said: `Path of ${t.label}: simple, on the owner's words; the ratings are as they were.`});
+  }
+  const now = f => RATINGS.indexOf(k[f].rating), todo = form.changes.filter(c => stage !== 'open' ? (k[c.factor].rating !== c.rating || k[c.factor].guess) : k[c.factor].rating !== c.rating);
+  for (const c of form.changes) if (!k[c.factor].line) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no ${LABEL[c.factor]} line to change.`, NOTHING_WRITTEN);
+  if (stage === 'open' && ownerWords === undefined)
+    for (const c of todo) if (RATINGS.indexOf(c.rating) < now(c.factor)) throw refuse('lower-needs-owner', 'stop', `${c.factor} is rated ${k[c.factor].rating}; only the owner may lower it to ${c.rating}. Ask them, and give their words with --owner.`, NOTHING_WRITTEN);
+  if (!todo.length) return {output: `${form.changes.map(c => `${c.factor} is already ${c.rating}`).join('; ')} for ${t.label}.\n`};
+  const reasonOf = (f, old) => stage !== 'open'
+    ? [reason, ownerWords === undefined ? '' : `set by the owner: ${ownerWords}`].filter(Boolean).join(' · ')
+    : [old, ownerWords !== undefined ? `set by the owner: ${ownerWords}` : `raised: ${reason}`].filter(Boolean).join(' · ');
+  const out = rewriteRatings(text, {changes: todo}, reasonOf);
+  if (out === null) throw refuse('no-rating-line', 'stop', `the plan of ${t.label} has no rating line to change.`, NOTHING_WRITTEN);
+  const moves = todo.map(c => `${c.factor} ${k[c.factor].rating || 'none'} → ${c.rating}`).join(', ');
+  // After the yes, what a raise calls for is said at once: a raise off the simple path makes the plan review next and the owner is told; a raise of openness after a passed plan review makes a re-check due.
+  const after = [];
+  if (stage === 'open') {
+    if (follows(parsePlan(text)).path === 'simple' && follows(parsePlan(out)).path !== 'simple')
+      after.push('This takes the work off the simple path: the plan review is next, by a fresh reviewer, before more is built. Tell the owner now; they accept at the end.');
+    if (todo.some(c => c.factor === 'openness' && RATINGS.indexOf(c.rating) > Math.max(RATINGS.indexOf(k.openness.rating), 0) && c.rating !== 'low') && reviewPassed(ctx.repo, t))
+      after.push('A re-check of the plan is due: review it again, answering whether the research is enough and whether a better way exists, and cite a research entry; execute is refused until it is recorded.');
+  }
+  return finish(ctx, t, stage, file, rel, out, {head: todo.map(c => `${c.factor} ${c.rating}`).join(', '), note: ownerWords !== undefined ? `${OWNER_MARK}${ownerWords}` : ` · raised: ${reason}`, said: `Ratings of ${t.label}: ${moves}.`, after});
+}
+// Writes the plan text; before the change is open that is the draft (nothing is committed), after it a commit of its own with the `Govkit-Level` trailer.
+// Whether a plan review has passed on the change's branch.
+const reviewPassed = (repo, t) => !!(git(repo, ['log', '-1', '--format=%H', '--all-match', '--grep=^Govkit-Action: plan-review$', '--grep=^Govkit-Route: passed$', `--grep=^Govkit-Target: ${t.label}$`, 'HEAD'], {soft: true}) ?? '').trim();
+function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
+  const {repo} = ctx;
+  writeFileSync(file, out);
+  if (stage !== 'open') return {output: `${said} Written in the plan draft; check it again before the owner is asked.\n`};
+  const message = `level: ${head} (${t.label})\n\nGovkit-Level: ${head}${note}\nGovkit-Session: ${sessionOf(ctx.env)}\n`;
+  git(repo, ['add', '--', rel]);
+  git(repo, ['commit', '-q', '-F', '-', '--', rel], {input: message});
+  return {output: `${said} Committed on its own; the Meaning's approval is not touched.\n${after.map(l => l + '\n').join('')}`};
+}
+
+// The first look, when planning starts for a request and no plan is drafted: all three ratings with one reason, kept in the start record with the drafts.
+function setFirstLook(ctx, t, {words, owner, why}) {
+  const {repo} = ctx, dir = draftDir(repo, t, 'intent'), started = readStart(dir);
+  if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
+  const form = readForm(words);
+  if (form.simple || form.changes.length !== 3) throw refuse('bad-form', 'retry-safe', 'the first look gives all three: risk, openness and reach, each low, middle or high.', NOTHING_WRITTEN);
+  if (owner === undefined && why === undefined) throw refuse('no-reason', 'retry-safe', 'give the reason for the ratings in one line: --why "<reason>".', NOTHING_WRITTEN);
+  const reason = owner !== undefined ? `set by the owner: ${oneLine(owner, '--owner')}` : oneLine(why, '--why');
+  const look = Object.fromEntries(form.changes.map(c => [c.factor, {rating: c.rating, reason}]));
+  updateStart(dir, cur => ({...(cur ?? started), firstLook: look}));
+  return {output: `First look kept in the start record of ${t.label}.\nTell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n`};
+}
+
+// `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).
+export function level(ctx, {name, level: want, words, owner, why}) {
+  const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
+  if (stage === 'intent') {
+    let draft = null; try { draft = readFileSync(join(draftDir(repo, t, 'intent'), 'plan.md'), 'utf8'); } catch { /* absent */ }
+    if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'intent'); return setRatings(ctx, t, 'intent', {words: given, owner, why}); }
+    if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, 'intent'); return setFirstLook(ctx, t, {words: given, owner, why}); }
+  } else {
+    const text = (() => { try { return readFileSync(join(repo, planFile(t.name)), 'utf8'); } catch { return ''; } })();
+    if (parsePlan(text).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'open'); return setRatings(ctx, t, 'open', {words: given, owner, why}); }
+  }
+  want = given[0];
+  if (stage !== 'open') throw refuse('not-open', 'stop', `the level is on the plan of an open change, and there is no branch for ${t.label}; before it is open, the planner writes the Review line in the plan draft.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   if (!LEVELS.includes(want)) throw refuse('bad-level', 'retry-safe', `the level is one of ${LEVELS.join(', ')}, not "${want ?? ''}".`, NOTHING_WRITTEN);
   const rel = planFile(t.name), file = join(repo, rel), text = readFileSync(file, 'utf8'), head = readAt(repo, 'HEAD', rel);

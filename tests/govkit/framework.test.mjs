@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {load, check} from '../../govkit/bin/lib/framework.mjs';
+import {templateConditionProblems} from '../../govkit/bin/lib/records.mjs';
 
 const kit = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 // A copy of the kit's text with one edit, checked, then removed.
@@ -18,7 +19,7 @@ test('the kit loads whole and passes the schema checks', () => {
   const doc = load(kit);
   assert.deepEqual(doc.actions.map(a => a.id).sort(), ['completion', 'delivery-review', 'execute', 'plan-review', 'planning', 'worker']);
   const planning = doc.actions.find(a => a.id === 'planning');
-  assert.equal(planning.steps.length, 15);
+  assert.equal(planning.steps.length, 17);
   assert.deepEqual(planning.steps.at(-1).produces, [{id: 'plan', entry: 'tasks'}]);
   assert.equal(planning.routes.find(r => r.name === 'withdrawn').kind, 'end');
   assert.equal(planning.routes.find(r => r.name === 'intent approved').kind, 'end');
@@ -46,4 +47,20 @@ test('a review step without a review entry is reported', () => {
 test('a rule file without a summary is reported', () => {
   const out = withEdit('rules/research.md', 'Summary: ', 'Note: ');
   assert.ok(out.some(m => m.includes('Summary is empty')), out.join('\n'));
+});
+
+test('a step or a template section with a When condition outside the list is reported; one from the list is not', () => {
+  const stepOut = withEdit('cards/execute.md', '   - Blocked if: a task cannot be done as written', '   - When: sometimes\n   - Blocked if: a task cannot be done as written');
+  assert.ok(stepOut.some(m => m.includes('execute') && m.includes('read-tasks') && m.includes('When: sometimes')), stepOut.join('\n'));
+  assert.deepEqual(withEdit('cards/execute.md', '   - Blocked if: a task cannot be done as written', '   - When: beyond\n   - Blocked if: a task cannot be done as written'), []);
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try {
+    for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(kit, d), join(dir, d), {recursive: true});
+    assert.deepEqual(templateConditionProblems(dir), []);
+    const p = join(dir, 'records', 'plan.md');
+    writeFileSync(p, readFileSync(p, 'utf8').replace('> When: beyond\n> Short bullets', '> When: whenever\n> Short bullets'));
+    const out = templateConditionProblems(dir);
+    assert.equal(out.length, 1);
+    assert.match(out[0], /plan › meaning: the section "## Executive summary" has When: whenever/);
+  } finally { rmSync(dir, {recursive: true, force: true}); }
 });

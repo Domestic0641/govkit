@@ -9,8 +9,9 @@ in progress while an open plan names it, and delivered when a completion
 entry names it. Only `dropped` is written, with the owner's words. A
 delivered item's file stays, as the record of what was wanted.
 
-The file reads from the top: a title, why, what it contributes to, what changes, what the
-owner will see, then the requirements. Its header is at the foot, under `## Record`.
+The file reads from the top: a title, why, what it contributes to, what
+changes, why this is the least that does it, what the owner will see, then
+the requirements. Its header is at the foot, under `## Record`.
 
 ## Entry kind: item
 
@@ -35,6 +36,11 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 > will be true when it is delivered, in the owner's terms. An item says what
 > is wanted, never how it will be built.
 
+## Why this is the least
+> One or two plain sentences: why this is the least that does what is wanted,
+> and what a smaller version would leave undone. The owner sees it when asked
+> to approve the item.
+
 ## You will see
 > One to three bullets: what the owner can look at or do to know it works.
 
@@ -47,7 +53,11 @@ owner will see, then the requirements. Its header is at the foot, under `## Reco
 
 ## Capability: <name>
 > One section for each capability the item touches; each of the three groups
-> below may be left out. The owner accepts a change against the scenarios of
+> below may be left out. When the item changes the project and no requirement
+> of a capability it serves (it changes only how something is built, tested
+> or described), the section holds the one line `No requirement changes: <why>`
+> and no group below; it still names the capability, and the item's Contributes
+> to has its bullet. The owner accepts a change against the scenarios of
 > the requirements an item adds or changes. A scenario has a short name, one
 > `- WHEN` line and one or more `- THEN` lines; its name is unique within its
 > requirement and has no colon. A requirement is one plain sentence: what will

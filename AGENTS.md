@@ -5,16 +5,20 @@ project: what the owner wants, a plan, its review, the work, its review and
 the owner's acceptance. It replaces the OpenSpec Governance Kit (OSGK), from
 whose repository it was cloned (remote `legacy`).
 
-There are two ways to work here:
+There is one way to work here: every piece of work that changes the
+repository goes through govkit, which rates it for risk, openness and reach.
+The section "Working through govkit" says how, and rule 4 there says exactly
+when the kit applies.
 
-- **Through govkit: the default for anything that concerns a capability.**
-  That is any change to what the kit must do or how it behaves: its
-  requirements, behaviour, architecture, policies or workflow rules. The
-  section "Changes through govkit" says how, and rule 4 there says exactly
-  when the kit applies.
-- **Directly: for any other work, or when the owner asks for it.** The owner
-  may ask for direct work on anything, a capability included; it holds for
-  the scope they name. The section "Direct work" says how.
+- **Simple work** (risk low, openness low, reach low or middle) takes the
+  simple path: the owner is asked once, then it is built by a worker,
+  checked, merged and reported. The owner may also name the simple path for
+  a piece of work; it holds for the scope they name.
+- **All other work** is approved, planned, reviewed by a fresh reviewer,
+  built, reviewed and accepted by the owner.
+- **Operational and read-only work** needs no item and no plan: using what
+  the kit can already do (cutting a release, moving a project), or reading,
+  analysing and answering. It is done on the owner's word.
 
 ## Objectives
 
@@ -31,7 +35,7 @@ them.
 - **Self-improvement:** each change leaves the project better at its other
   objectives.
 
-## In both
+## In all work
 
 - **The spec is the requirements in `capabilities/`.** Every card, rule,
   command and template must serve one of them. `govkit/design.md`
@@ -53,19 +57,7 @@ them.
   once, and no single test command for more than 10 minutes. Never rerun a
   failure to see whether it passes.
 
-## Direct work
-
-- **The owner approves in chat.** Show a draft's substance in the reply and
-  wait for a yes before treating it as settled.
-- Commit work as you go, on `main`, with plain commit messages. When the
-  owner chose direct work for something a capability covers, quote their
-  words in the commit message.
-- Work that changes no requirement is done directly. Its tasks go to a
-  cheap worker by preference, and the planner checks the result.
-- **The plan is `govkit/PLAN.md`** for the remaining steps of building the
-  kit. Read it at the start of a session of direct work.
-
-## Changes through govkit
+## Working through govkit
 
 Run the kit as `bin/govkit`, from the repository's top folder or from a
 change's worktree. `bin/govkit help` lists its commands and `bin/govkit
@@ -89,10 +81,10 @@ status` shows where things stand. Where a card or a message says `govkit
 - **If a merged change breaks the kit**, so that `bin/govkit` itself fails:
   set `GOVKIT_SELF_COMMIT=<a commit of main from before the break>` to run
   the kit as it was then, tell the owner, and repair `main` by a change of
-  its own, or directly if the owner says so. Use the pin for nothing else,
-  and drop it once `main` is sound.
+  its own, run with the pin. Use the pin for nothing else, and drop it once
+  `main` is sound.
 
-The rules below apply to every action of a change through govkit.
+The rules below apply to every action of work through govkit.
 
 <!-- BEGIN GOVKIT STATIC RULES (from `node govkit/bin/render.mjs --static`; do not edit here) -->
 > Managed by govkit. This section is replaced on every update; put the project's own rules outside it.
@@ -157,23 +149,28 @@ Loaded in every session, inside an action or not.
 
 ## 4. When the kit applies
 
-- Before you write anything, ask: does this change protected meaning, that
-  is, the requirements, behaviour, architecture, policies or workflow rules
-  that govern what the project does?
-- **Yes:** it goes through the actions. Start with `planning` for the
-  request; it works out with the owner what is wanted before anything is planned.
-- **Yes, but the owner says to do it directly:** the owner may choose this
-  for any work, a change to a capability included. It holds for the scope
-  the owner names and nothing beyond it. Quote their words in the commit
-  message. If the work makes one of a capability's requirements
-  untrue, say so and offer the edit to that requirement under the same yes.
-- **No:** do what the owner directed, directly. Its tasks go to a cheap
-  worker by preference, and you check the result. The owner may still ask
-  for a plan and its reviews; such a plan says that no requirement changes.
+- Before you write anything, ask what kind of work the owner directed.
+- **Work that changes the project** is rated and goes through the kit:
+  every change to its requirements, behaviour, architecture, policies or
+  workflow rules, and to the code, tests and documents that carry them.
+  Start with `planning` for the request. It rates the work for risk,
+  openness and reach (`govkit rule ratings`) and works out with the owner
+  what is wanted; the ratings give the path. None is done outside the kit.
+- **Operational work** uses what the project can already do and changes
+  none of it, such as cutting a release or moving a project with an
+  existing command. Do it on the owner's word, with no item and no plan.
+- **Read-only work** reads, analyses or answers a question and changes
+  nothing. Do it on the owner's word, with no item and no plan.
+- **Urgent or small work** is still rated. Neither urgency nor size lowers
+  a rating, and "just fix it" does not either.
+- **The owner may name the simple path** for a piece of work. It then takes
+  that path, for the scope the owner names and no further, and their words
+  are recorded with its ratings. Work outside what the owner approved stops
+  until the owner decides.
+- If simple work would make untrue a requirement its item did not name,
+  stop and say so. It goes on only with the owner's yes to the edit of
+  that requirement.
 - **No direction from the owner:** write nothing.
-- Never take "directly" from urgency, small size or "just fix it": only
-  from the owner saying so. Direct work that grows past the named scope
-  pauses until the owner decides.
 
 ## 5. Speaking with the owner
 
@@ -251,8 +248,7 @@ own for an action.
   which the project's; what each refusal means.
 - `govkit/docs/placement.md`: where each sentence of kit text lives.
   Read it before editing a card, rule, template or standard.
-  Read `govkit/rules/capabilities.md` before editing `capabilities/`
-  directly. That rule is the same for every project. For the kit's own
+  Read `govkit/rules/capabilities.md` before writing a requirement. That rule is the same for every project. For the kit's own
   capabilities, the stages are `planning`, `execution`, `review` and
   `completion`, and the concerns that hold at every stage are `authority`,
   `model-selection`, `owner-approvals`, `records` and `research`.

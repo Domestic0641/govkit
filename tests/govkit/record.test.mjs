@@ -2,10 +2,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
-import {writeFileSync, readFileSync} from 'node:fs';
+import {writeFileSync, readFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {newEntry, validateEntry, parseLedger, dueSections, dueOf} from '../../govkit/bin/lib/records.mjs';
+import {follows, parsePlan} from '../../govkit/bin/lib/plan.mjs';
 import {start, route as realRoute, Refusal} from '../../govkit/bin/lib/action.mjs';
 import {recordNew, recordShow, recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
-import {inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill} from './fixtures.mjs';
+import {firstLook, inRepo, ctx, intentDir, read, seed, itemBody, writeItem, approveIntent, refused, fill} from './fixtures.mjs';
 import {openAndPlan, draftsIn} from './flow.mjs';
 import {add, followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -111,7 +114,7 @@ test('a section left as the template wrote it is named; the words of an answer a
 
 test('the route validates a record never submitted, and refuses only for what is missing; --check says the same', () => inRepo(repo => {
   seed(repo);
-  start(ctx(repo), {action: 'planning', name: 'p1'});
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo));
   const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved'};
   recordNew(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'});
   recordNew(ctx(repo), {name: 'p1', kind: 'purpose', id: 'tags'});
@@ -255,3 +258,60 @@ test('the reviewer line is written by the command: the model of the session, or 
   assert.equal(reviewerLine({env: {}}), 'same context · model unknown');
   assert.equal(sessionModel({env: {ANTHROPIC_MODEL: 'm2'}}), 'm2');
 });
+
+const KIT = join(import.meta.dirname, '..', '..', 'govkit');
+test('a template section with a When condition is drafted and asked only when it holds; a section with none is always due', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-'));
+  try {
+    for (const d of ['cards', 'rules', 'records', 'preamble', 'config']) cpSync(join(KIT, d), join(dir, d), {recursive: true});
+    const p = join(dir, 'records', 'plan-ledger.md'), t = readFileSync(p, 'utf8');
+    assert.ok(t.includes('## Differs from the task\n> '));
+    writeFileSync(p, t.replace('## Differs from the task\n> ', '## Differs from the task\n> When: open\n> '));
+    const simple = follows({risk: 'low', openness: 'low', reach: 'low'}).holds, open = follows({risk: 'low', openness: 'high', reach: 'low'}).holds, head = {action: 'execute', route: 'pending', date: '2026-12-07', session: 's', base: 'b', plan: 'p1'};
+    const draftOf = holds => newEntry(dir, 'plan-ledger', 'evidence', head, {holds});
+    assert.ok(!draftOf(simple).includes('## Differs from the task') && draftOf(simple).includes('## Proof observed'));
+    assert.ok(draftOf(open).includes('## Differs from the task') && draftOf(undefined).includes('## Differs from the task'), 'with no ratings every section is drafted');
+    assert.ok(!draftOf(open).includes('When: open'), 'the condition line is not an instruction the agent is given');
+    // A draft answered in every section it holds is complete for its ratings; the section that is not due is neither asked nor accepted.
+    // Every section of a draft answered, so that only the headings decide whether it is complete.
+    const fill = text => text.split('\n').flatMap(l => /^## /.test(l) ? [l, 'answered'] : [l]).join('\n');
+    const lines = text => parseLedger(fill(text.replace(/^> .*\n/gm, ''))).entries[0];
+    const complete = (holds, drafted) => validateEntry(dir, lines(draftOf(drafted)), holds).filter(m => /section|heading/.test(m));
+    assert.deepEqual(complete(simple, simple), []);
+    assert.deepEqual(complete(open, open), []);
+    assert.ok(complete(open, simple).some(m => m.includes('"## Differs from the task"')), 'a simple draft is incomplete for work that asks the section');
+    assert.ok(complete(simple, open).some(m => m.includes('"## Differs from the task"')), 'a section that is not due is not accepted');
+  } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+test('the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due', () => inRepo(repo => {
+  const simple = follows({risk: 'low', openness: 'low', reach: 'low'}).holds, beyond = follows({risk: 'high', openness: 'low', reach: 'low'}).holds;
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', simple), ['Parts affected']);
+  assert.deepEqual(dueSections(KIT, 'plan', 'meaning', beyond), ['Executive summary', 'Parts affected', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on']);
+  assert.equal(dueOf(KIT, parsePlan('# Plan: p1\n\nItems: alpha\nReview: check\nWhy: x\n')), null, 'a plan with a Review line is asked as it always was');
+  seed(repo);
+  const c = ctx(repo), draft = text => text.includes('\n## Decisions\n');
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c);
+  const dir = intentDir(repo);
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  const text = read(join(dir, 'plan.md'));
+  assert.ok(text.includes('\n## Parts affected\n') && !draft(text) && !text.includes('\n## Executive summary\n') && !text.includes('\n## Not included\n'), 'the draft holds Parts affected and none of the sections that are not due');
+  assert.ok(!text.includes('When: beyond'), 'the condition line is not left in the draft');
+  const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  assert.match(r.output, /Parts affected: /);
+  assert.doesNotMatch(r.output, /Executive summary|Decisions|Not included|Research relied on|How each scenario/, 'no section that is not due is asked');
+}));
+
+test('a plan with ratings that put it beyond the simple path is drafted and asked with every section', () => inRepo(repo => {
+  seed(repo);
+  const c = ctx(repo);
+  start(c, {action: 'planning', name: 'p1'}); firstLook(c, 'p1', ['risk', 'high', 'openness', 'low', 'reach', 'low']);
+  const dir = intentDir(repo);
+  recordNew(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  recordNew(c, {name: 'p1', kind: 'plan', items: 'alpha'});
+  const text = read(join(dir, 'plan.md'));
+  for (const h of ['Executive summary', 'Parts affected', 'Decisions', 'Not included', 'Research relied on']) assert.ok(text.includes(`\n## ${h}\n`), h);
+  const r = recordSubmit(c, {name: 'p1', kind: 'plan'});
+  for (const h of ['Executive summary', 'Parts affected', 'Decisions', 'Not included']) assert.match(r.output, new RegExp(`${h}: `), h);
+}));

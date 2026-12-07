@@ -18,21 +18,25 @@ export const inLevel = (label, level) => { const at = LEVELS.findIndex(l => Stri
 // The level a plan sets, '' when it sets none.
 export const levelOf = plan => plan?.review?.level ?? '';
 // The level of a plan's text: check, review or challenge. A plan that sets none is read as review: the safer of the two that are not the lightest.
-export const planLevel = text => levelOf(parsePlan(text)) || 'review';
-// The plan text without its Review and Why lines. The owner may change the level at any stop (govkit level), and that is not a change of the Meaning they approved.
+// A plan with ratings has the level its ratings give (`follows`: challenge for an open problem, review otherwise); the simple path, which has no plan review, reads as review.
+export const planLevel = text => { const p = parsePlan(text); return p.ratings?.present ? follows(p).planReview.level ?? 'review' : levelOf(p) || 'review'; };
+// The plan text without its Review and Why lines, and without its Risk, Openness, Reach and Path lines (each with the indented lines that run on from it).
+// The owner may change the level or a rating at any stop (govkit level), and that is not a change of the Meaning they approved.
 export function withoutLevel(text) {
   const lines = String(text ?? '').split('\n'), end = lines.findIndex(l => /^## /.test(l)), out = [];
-  let why = false;
+  let why = false, rating = false;
   lines.forEach((l, i) => {
     const top = end < 0 || i < end;
-    if (top && /^(Review|Independent review):/.test(l)) { why = false; return; }
-    if (top && /^Why:/.test(l)) { why = true; return; }
+    if (top && /^(Review|Independent review):/.test(l)) { why = false; rating = false; return; }
+    if (top && /^Why:/.test(l)) { why = true; rating = false; return; }
+    if (top && /^(Risk|Openness|Reach|Path):/.test(l)) { rating = true; why = false; return; }
     if (why && top && l.trim()) return;
-    why = false; out.push(l);
+    if (rating && top && /^[ \t]+\S/.test(l)) return;
+    why = false; rating = false; out.push(l);
   });
   return out.join('\n');
 }
-// The Meaning as it is compared with its approval: without the Review and Why lines.
+// The Meaning as it is compared with its approval: without the Review and Why lines and the rating lines.
 export const approvedOf = text => { const m = meaningOf(text); return m === null ? null : withoutLevel(m); };
 // A line diff of two texts (blank lines left out): -  and + lines in order, and how much changed against how long the longer text is.
 export function lineDiff(a, b) {
@@ -237,8 +241,12 @@ const textOf = s => (s ? s.lines.join('\n').trim() : '');
 const GROUPS = {added: 'add', changed: 'change', removed: 'remove'};
 // The requirement changes of one `## Capability:` section: `### Added|Changed|Removed requirements`, each holding `#### Requirement:` blocks.
 function parseOps(sec) {
-  const ops = [], bad = [];
-  for (const g of splitSections(sec.lines.join('\n'), '###')) {
+  const ops = [], bad = [], groups = splitSections(sec.lines.join('\n'), '###');
+  // `No requirement changes: <why>` and no group: the item serves the capability and changes none of its requirements.
+  const none = /^No requirement changes\b[ \t]*[:.\-—–]?[ \t]*([\s\S]*)$/i.exec(textOf(sec));
+  if (none && !groups.length) return {ops, bad, noChange: true, why: collapse(none[1])};
+  if (none) bad.push('it says "No requirement changes" and also holds requirement groups; keep one of them');
+  for (const g of groups) {
     const kind = /^(Added|Changed|Removed) requirements$/i.exec(g.heading.trim())?.[1].toLowerCase();
     if (!kind) { bad.push(`"${quote(g.heading)}" is not Added requirements, Changed requirements or Removed requirements`); continue; }
     const blocks = splitSections(g.lines.join('\n'), '####');
@@ -263,7 +271,7 @@ function parseOps(sec) {
       ops.push(op);
     }
   }
-  return {ops, bad};
+  return {ops, bad, noChange: false, why: ''};
 }
 // The `- <label>: <text>` bullets of a section, a bullet running on over its continuation lines.
 function labelled(text) {
@@ -283,12 +291,12 @@ export function parseItem(body) {
     const depends = textOf(find(/^Depends on$/i)), sections = secs.map(s => s.heading);
     const capabilities = secs.filter(s => /^Capability:/i.test(s.heading)).map(s => ({name: s.heading.replace(/^Capability:\s*/i, '').trim(), ...parseOps(s)}));
     return {
-      title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), notIncluded: textOf(find(/^Not included$/i)),
+      title: /^# (.+?)\s*$/m.exec(String(body ?? ''))?.[1] ?? '', why: textOf(find(/^Why$/i)), whatChanges: textOf(find(/^What changes$/i)), least: textOf(find(/^Why this is the least$/i)), notIncluded: textOf(find(/^Not included$/i)),
       contributes: labelled(textOf(find(/^Contributes to$/i))), contributesText: textOf(find(/^Contributes to$/i)), see: textOf(find(/^You will see$/i)),
       dependsOn: dependsTokens(depends), dependsNone: startsNone(depends), dependsText: depends,
       capabilities, followUps: textOf(find(/^Follow-ups taken up$/i)), sections,
     };
-  } catch { return {title: '', why: '', whatChanges: '', notIncluded: '', contributes: [], contributesText: '', see: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
+  } catch { return {title: '', why: '', whatChanges: '', least: '', notIncluded: '', contributes: [], contributesText: '', see: '', dependsOn: [], dependsNone: false, dependsText: '', capabilities: [], followUps: '', sections: []}; }
 }
 
 const WHY_SENTENCES = 2, WHY_WORDS = 60, TITLE_WORDS = 12;
@@ -305,6 +313,7 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
   for (const [k, v] of [['Why', it.why], ['What changes', it.whatChanges], ['Not included', it.notIncluded]]) if (!String(v ?? '').trim()) out.push(`${who}: ${k} is empty`);
   if (!it.dependsNone && !(it.dependsOn ?? []).length) out.push(`${who}: Depends on is neither "none" nor names an id`);
   if ((it.dependsOn ?? []).includes(id)) out.push(`${who} depends on itself`);
+  if (!String(it.least ?? '').trim()) out.push(`${who}: "## Why this is the least" is missing or empty; say why this is the least that does what is wanted`);
   if (!String(it.see ?? '').trim()) out.push(`${who}: "## You will see" is missing or empty; say what the owner can look at or do to know it works`);
   const bl = it.contributes ?? [], objective = bl.filter(b => /^objective$/i.test(b.label)), forCap = bl.filter(b => !/^objective$/i.test(b.label));
   if (!bl.length) out.push(`${who}: "## Contributes to" is missing or empty; give one "- <capability>: <what the item does for it>" bullet for each capability section and one "- Objective: <objective it serves and how>"`);
@@ -318,14 +327,16 @@ export function checkItem(item, {id = '?', requirementsOf = () => [], capabiliti
   if (!caps.length) out.push(`${who} has no "## Capability:" section`);
   for (const n of dupes(caps.map(c => c.name))) out.push(`${who}: capability "${n}" has two sections`);
   const where = (k, v) => hasPlaceholder(`${who}: ${k}`, v, out, placeholders);
-  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Not included', it.notIncluded); where('Contributes to', it.contributesText); where('You will see', it.see); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
+  where('Title', it.title); where('Why', it.why); where('What changes', it.whatChanges); where('Why this is the least', it.least); where('Not included', it.notIncluded); where('Contributes to', it.contributesText); where('You will see', it.see); where('Depends on', it.dependsText); where('Follow-ups taken up', it.followUps);
   for (const c of caps) {
     const w = `${who}, capability "${c.name}"`;
     where(`capability "${c.name}"`, c.name);
     if (!capabilities.includes(c.name)) out.push(`${w}: no such capability`);
-    if (!c.ops.length && !c.bad.length) out.push(`${w}: the section has no block`);
+    if (!c.ops.length && !c.bad.length && !c.noChange) out.push(`${w}: the section has no block; add the requirements it changes, or write "No requirement changes: <why>"`);
+    if (c.noChange && !c.why) out.push(`${w}: "No requirement changes" has no reason; say why in the same line`);
     for (const b of c.bad) out.push(`${w}: ${b}`);
     for (const op of c.ops) where(`${op.op} "${op.name}"`, op.raw);
+    if (c.noChange) where(`capability "${c.name}", No requirement changes`, c.why);
     if (!capabilities.includes(c.name)) continue;
     const reqs = requirementsOf(c.name) ?? [], after = finalNames(reqs.filter(r => !r.removed), c.ops.filter(o => o.op !== 'add'));
     const liveNames = new Set(after.values()), seenN = new Set(), seenAdd = new Set();
@@ -438,6 +449,8 @@ const exactRef = (m, s) => m.item === s.item && m.requirement === s.requirement 
 export const shownFor = (rows, s) => (rows ?? []).find(m => exactRef(m, s));
 // The names of the requirements the plan's items add, change or remove, in order, each once: what a task's Realizes line copies.
 export const requirementNames = (items, ids) => [...new Set([...new Set(ids ?? [])].flatMap(id => (items?.[id]?.capabilities ?? []).flatMap(c => c.ops.map(o => o.name))))];
+// What a task's Realizes may name: those requirement names, and the id of an item that changes no requirement (it has none to name).
+export const realizableNames = (items, ids) => [...requirementNames(items, ids), ...[...new Set(ids ?? [])].filter(id => items?.[id] && !requirementNames(items, [id]).length)];
 // What a Realizes line holds: names separated by semicolons.
 export const realizesOf = text => String(text ?? '').split(';').map(x => x.trim()).filter(Boolean);
 // The Meaning, the part the owner approves: from the Items line to where the Tasks begin (the end of Research relied on); null with no Items line.
@@ -514,6 +527,21 @@ function parseTask(b) {
     where: (labels.where ?? []).join('\n'), steps: lines.map(parseStep), stepsText: lines.join('\n')};
 }
 const NO_SHOWN = {head: [], rows: [], bad: []};
+// "Parts affected": a bullet for each part, with its path(s) in backticks (a folder ends in `/`; `new:` marks a part the work creates); the last bullet names the evidence read and is no part.
+// {parts: [{path, folder, isNew}], bullets}
+function parseParts(text) {
+  const bullets = topBullets(text), parts = [];
+  for (const b of bullets.slice(0, -1)) for (const m of b.matchAll(/`([^`]+)`/g)) {
+    const fresh = /^\s*new:/i.test(m[1]) || /\bnew:\s*$/i.test(b.slice(0, m.index));
+    for (const w of m[1].replace(/^\s*new:/i, '').split(/\s+/)) {
+      const path = w.replace(/^\.\//, '');
+      if (/^[\w.@-]+(?:\/[\w.@-]*)*$/.test(path)) parts.push({path: path.replace(/\/+$/, ''), folder: path.endsWith('/'), isNew: fresh});
+    }
+  }
+  return {parts, bullets};
+}
+// A file lies inside a listed part when it is that path or below it.
+export const inParts = (file, parts) => (parts ?? []).some(p => file === p.path || file.startsWith(`${p.path}/`));
 // The Review line and its Why, from the lines above the Meaning's first heading: {level, why, line, legacy}. Two older forms are read for history:
 // the four-depth line `Review: plan <depth> · delivery <depth>` (legacy 'depths'; the plan's depth is the level) and `Independent review: yes | no: <reason>`
 // (legacy 'yes' is a review, 'no' a check; 'bad' is neither).
@@ -529,6 +557,58 @@ function parseReview(head) {
   if (word === 'yes' || word === 'no') return {level: word === 'yes' ? 'review' : 'check', why: word === 'no' && old.includes(':') ? old.slice(old.indexOf(':') + 1).trim() : '', line: old, legacy: word};
   return {level: '', why, line: old, legacy: old ? 'bad' : ''};
 }
+// ---- the three ratings (rule ratings): `Risk: <low | middle | high> [(first guess)]: <reason>`, likewise Openness and Reach, and the owner's `Path: simple: <their words>`.
+export const RATINGS = ['low', 'middle', 'high'];
+export const FACTORS = ['risk', 'openness', 'reach'];
+const FACTOR_LABEL = {risk: 'Risk', openness: 'Openness', reach: 'Reach'};
+// One rating line with the indented lines that run on from it: {line, rating, reason, guess}; line is '' when there is none.
+function parseRating(head, label) {
+  const m = new RegExp(`^${label}:[ \\t]*([^\\n]*(?:\\n[ \\t]+\\S[^\\n]*)*)`, 'm').exec(head);
+  if (!m) return {line: '', rating: '', reason: '', guess: false};
+  const line = collapse(m[1]), r = /^([^\s:·;,()]*)[ \t]*(\(first guess\))?[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
+  return {line, rating: r[1].toLowerCase(), reason: r[3].trim(), guess: Boolean(r[2])};
+}
+// The Path line: {line, simple, words}; `Path: simple: <the owner's words>` is the owner's word that the work takes the simple path.
+function parsePath(head) {
+  const line = collapse(/^Path:[ \t]*([^\n]*(?:\n[ \t]+\S[^\n]*)*)/m.exec(head)?.[1] ?? ''), m = /^([a-z]+)\b[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
+  return {line, simple: m?.[1].toLowerCase() === 'simple', words: m ? m[2].trim() : ''};
+}
+// The ratings of a plan, from the lines above the Meaning's first heading; `present` when any of the three lines is there.
+function parseRatings(head) {
+  const out = {risk: parseRating(head, 'Risk'), openness: parseRating(head, 'Openness'), reach: parseRating(head, 'Reach'), path: parsePath(head)};
+  return {...out, present: FACTORS.some(f => out[f].line !== '')};
+}
+export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text'];
+// Whether a step or a template section with this `When:` condition is due: it has none, the plan has no ratings (holds is null), or the condition holds.
+// A condition may name two with `or` ("beyond or requirement-text"): the step or section is due when either holds.
+export const isDue = (when, holds) => !when || !holds || String(when).split(/\s+or\s+/).some(w => holds[w.trim()] === true);
+export const conditionOk = when => String(when ?? '').split(/\s+or\s+/).every(w => CONDITIONS.includes(w.trim()));
+const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
+// What follows from the ratings: the one place that says which steps are done. Takes a parsed plan, or {risk, openness, reach, path, level, requirementText}
+// (each rating a word or {rating}; path `'simple'`, true or {simple}; level the old review level; requirementText: whether the item holds requirement text).
+// Returns {rated, path: 'simple' | 'beyond', planReview: {due, level: 'review' | 'challenge' | null}, research: 'repository' | 'practice' | 'alternatives' | 'as-today',
+// freshDelivery, afterYes, holds: {simple, beyond, open, 'requirement-text'}}. A rating that is missing or not low, middle or high is read as high, so no review is dropped by mistake.
+// A plan with a Review line and no ratings gives what its level means today: never the simple path, a review at its level (review when it sets none).
+export function follows(input) {
+  const x = input ?? {}, isPlan = x.ratings !== undefined || x.review !== undefined, src = isPlan ? (x.ratings ?? {}) : x;
+  const word = v => String(typeof v === 'object' && v !== null ? v.rating : v ?? '').toLowerCase(), rate = f => RATINGS.includes(word(src[f])) ? word(src[f]) : 'high';
+  const pathLine = src.path, said = pathLine === true || (typeof pathLine === 'string' ? /^simple\b/i.test(pathLine) : Boolean(pathLine?.simple));
+  const requirementText = Boolean(x.requirementText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
+  if (!hasRatings) {
+    const level = (isPlan ? x.review?.level : x.level) || 'review', open = level === 'challenge';
+    return {rated: false, path: 'beyond', planReview: {due: true, level}, research: 'as-today', freshDelivery: false, afterYes: PLAN_YES,
+      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText}};
+  }
+  const [risk, openness, reach] = FACTORS.map(rate), simple = said || (risk === 'low' && openness === 'low' && reach !== 'high'), open = openness !== 'low';
+  const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)], freshDelivery = risk === 'high';
+  const afterYes = simple
+    ? 'After your yes: it is built by a worker, checked, merged and published as the project\'s policy says, and you get a report.'
+    : `After your yes: the plan's tasks are written, a fresh reviewer ${open ? 'reviews it and looks for a better way' : 'reviews it'}, then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`;
+  return {rated: true, path: simple ? 'simple' : 'beyond', planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
+    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText}};
+}
+// The conditions that hold for a plan text with ratings (the `holds` of `follows`); null for a plan with none, so that every step and section is due.
+export const holdsOf = text => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows(p).holds : null; };
 export function parsePlan(text) {
   try {
     text = dropInstructionLines(String(text ?? '').replace(/\r\n/g, '\n'));
@@ -544,8 +624,9 @@ export function parsePlan(text) {
       else if (mode === 'meaning') cur.lines.push(l);
       else if (mode === 'tasks') { const b = /^### (.*)$/.exec(l); if (b) blocks.push({title: b[1].trim(), lines: []}); else if (blocks.length) blocks.at(-1).lines.push(l); }
     }
-    const head = top.join('\n'), review = parseReview(head);
-    const meaning = {Review: review.line, ...(['yes', 'no', 'bad'].includes(review.legacy) ? {} : {Why: review.why})};
+    const head = top.join('\n'), review = parseReview(head), ratings = parseRatings(head);
+    const meaning = {Review: review.line, ...(['yes', 'no', 'bad'].includes(review.legacy) ? {} : {Why: review.why}),
+      ...(ratings.present ? {Risk: ratings.risk.line, Openness: ratings.openness.line, Reach: ratings.reach.line, ...(ratings.path.line ? {Path: ratings.path.line} : {})} : {})};
     for (const s of sections) meaning[s.heading] = s.lines.join('\n').trim();
     const M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
     const research = firstBullet(M('Research relied on').split('\n')) || M('Research relied on');
@@ -558,14 +639,16 @@ export function parsePlan(text) {
       risks: parseRisks(M('Risks and assumptions')),
       decisions: parseDecisions(M('Decisions')),
       shown: parseShown(M('How each scenario is shown')),
+      affected: parseParts(M('Parts affected')),
       review,
+      ratings,
       research: {none: startsNone(research), cited: [...research.matchAll(/#(\d+)/g)].map(m => Number(m[1]))},
       tests: parseNoneSection(tests ? body(tests) : ''),
       documentation: parseNoneSection(docs ? body(docs) : ''),
       tasks: blocks.filter(b => b !== tests && b !== docs && /^(\S+?)\.\s*/.test(b.title)).map(parseTask),
     };
   } catch {
-    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, review: parseReview(''), research: {none: false, cited: []},
+    return {name: '', items: [], meaning: {}, alternatives: [], risks: parseRisks(''), decisions: [], shown: NO_SHOWN, affected: {parts: [], bullets: []}, review: parseReview(''), ratings: parseRatings(''), research: {none: false, cited: []},
       tests: parseNoneSection(''), documentation: parseNoneSection(''), tasks: []};
   }
 }
@@ -586,8 +669,10 @@ export function renumberSteps(text) {
 // A problem checkPlan reports about the Tests, the Documentation or the tasks: the part written after the Meaning is approved.
 export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?:|task \S+ still|the plan has no task)/.test(s);
 
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = []} = {}) {
-  const out = [], p = plan ?? {}, ids = p.items ?? [];
+// `due`: for a plan with ratings, the headings of the Meaning's sections that the template makes due and required (records.mjs `dueSections`); the plan check requires those and no others.
+// Without it a plan with ratings is asked for every section.
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, due = null} = {}) {
+  const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
   hasPlaceholder("the plan's name", p.name, out, placeholders);
@@ -597,7 +682,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
 
   const meaning = p.meaning ?? {}, M = label => meaning[Object.keys(meaning).find(k => k.toLowerCase() === label.toLowerCase())] ?? '';
   const present = new Set();
-  for (const label of MEANING_LABELS) {
+  for (const label of rated ? (due ? due : [...MEANING_LABELS.filter(l => l !== 'Review'), 'Parts affected']) : MEANING_LABELS) {
     if (!M(label).trim()) out.push(`Meaning: "${label}" is missing or empty`); else present.add(label);
   }
   for (const [label, v] of Object.entries(meaning)) hasPlaceholder(`Meaning: "${label}"`, v, out, placeholders);
@@ -623,7 +708,19 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       out.push(`How each scenario is shown: "${m.item} · ${m.requirement} · ${m.scenario}" matches no scenario of the items; the scenarios are: ${list || 'none'}`);
     }
   }
-  if (present.has('Review')) {
+  if (rated) {
+    const k = p.ratings;
+    for (const f of FACTORS) {
+      const L = FACTOR_LABEL[f], r = k[f];
+      if (!r.line) { out.push(`${L}: the line is missing; write "${L}: <${RATINGS.join(' | ')}>: <the reason>"`); continue; }
+      if (!RATINGS.includes(r.rating)) out.push(`${L}: the rating is ${r.rating ? `"${quote(r.rating)}"` : 'missing'}; it is one of ${RATINGS.join(', ')}`);
+      if (!r.reason) out.push(`${L}: the reason is missing; say in one line why it is rated so`);
+      if (forAsk && r.guess) out.push(`${L}: still marked as a first guess; make it firm before the ask`);
+    }
+    if (p.review?.line) out.push('Review: the plan holds both ratings and a "Review:" line; keep the ratings, or the Review line');
+    if (k.path.line && !k.path.simple) out.push(`Path: "${quote(k.path.line)}" is not "simple"; write "Path: simple: <the owner's words>"`);
+    else if (k.path.simple && !k.path.words) out.push('Path: the owner\'s words are missing; write "Path: simple: <the owner\'s words>"');
+  } else if (present.has('Review')) {
     const r = p.review ?? {};
     if (r.legacy === 'bad') out.push(`Review: the old "Independent review" line is neither "yes" nor "no"; write "Review: ${LEVELS.join(' | ')}"`);
     else if (r.legacy === 'no' && !r.why) out.push('Review: "no" needs the reason the change is a small, bounded, low-risk edit');
@@ -650,7 +747,9 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
     if (!r.none && !r.cited.length) out.push('Research relied on: neither "none" nor any #<n> entry');
     for (const n of r.cited) if (n < 1 || n > researchCount) out.push(`Research relied on: #${n} is not an entry of the research ledger (it holds ${researchCount})`);
   }
-  for (const [label, s] of [['Tests', p.tests], ['Documentation', p.documentation]]) {
+  // A plan on the simple path holds no Tests or Documentation section (the template's conditions leave them out): its tasks carry their own proof.
+  const simplePath = rated && follows(p).path === 'simple';
+  for (const [label, s] of simplePath ? [] : [['Tests', p.tests], ['Documentation', p.documentation]]) {
     if (!s || !s.filled) out.push(`${label}: not filled (the section holds no bullet)`);
     else if (s.none && !s.reason) out.push(`${label}: "none" has no reason`);
   }
@@ -660,7 +759,7 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
   const nums = tasks.map(t => t.n);
   for (const n of new Set(nums.filter((x, i) => x !== null && nums.indexOf(x) !== i))) out.push(`Tasks: number ${n} is used twice`);
   if (tasks.length && nums.some((n, i) => n !== i + 1)) out.push(`Tasks: numbers must run 1, 2, 3… (found ${nums.map(n => n ?? '?').join(', ')})`);
-  const reqNames = requirementNames(items, ids);
+  const reqNames = realizableNames(items, ids);
   for (const t of tasks) {
     const who = `task ${t.n ?? '?'}`;
     for (const [k, v] of [['Realizes', t.realizes], ['Proof', t.proof], ['Where', t.where]]) {
@@ -686,14 +785,22 @@ const planPartOf = (plan, label) => plan.meaning[Object.keys(plan.meaning).find(
 const LEVEL_HOW = {check: 'checked here, by the planner, that it is complete and consistent', review: 'by a fresh reviewer, who tests each risk and assumption it states',
   challenge: 'by a fresh reviewer, who also looks for a simpler or better way and for what would make it fail'};
 export const PLAN_YES = 'The plan\'s tasks are written next, then reviewed, then built.';
+export const SIMPLE_YES = 'It is built by a worker you can see, checked, merged and published as the project\'s policy says; no further ask is made.';
+// What a yes sets going for a plan: a plan on the simple path is built, checked, merged and published; any other is written out, reviewed, then built.
+export const yesOf = plan => plan?.ratings?.present && follows(plan).path === 'simple' ? SIMPLE_YES : PLAN_YES;
+// The three ratings, a line of reason each, and what follows after the yes: what the owner is shown where a plan with a Review line shows how it is reviewed.
+const ratingsShown = plan => {
+  const k = plan.ratings, cap = f => f[0].toUpperCase() + f.slice(1);
+  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), '', follows(plan).afterYes];
+};
 export function planHow(plan) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };
   const r = plan.review ?? parseReview(''), how = LEVEL_HOW[r.level] ? `${LEVEL_HOW[r.level]}.${r.why ? ` Why: ${r.why}` : ''}` : planPartOf(plan, 'Review');
   return ['### How it will be built', '', planPartOf(plan, 'Executive summary'), ...part('What changes where', 'What changes where'), ...part('Simpler alternatives considered', 'Simpler alternatives considered'),
-    ...part('Risks and assumptions', 'Risks and assumptions'), '', `How it is reviewed: ${how}`].join('\n');
+    ...part('Risks and assumptions', 'Risks and assumptions'), '', ...(plan.ratings?.present ? ratingsShown(plan) : [`How it is reviewed: ${how}`])].join('\n');
 }
 const yesBlock = (lines, next) => ['### If you say yes', '', ...lines.map(l => `- ${l}`), ...(next ? ['', `Recommended next step: ${next}`] : [])].join('\n');
-export function planShown(plan) { return [planHow(plan), '', yesBlock([PLAN_YES])].join('\n'); }
+export function planShown(plan) { return [planHow(plan), '', yesBlock([yesOf(plan)])].join('\n'); }
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
@@ -714,11 +821,35 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
     ...(created.length ? [`New ${created.length === 1 ? 'capability' : 'capabilities'} recorded: ${created.join(', ')}.`] : [])];
   return {blocks, yes, next: text(next)};
 }
-export const intentShown = spec => { const p = intentParts(spec); return [...p.blocks, yesBlock(p.yes, p.next)].join('\n\n'); };
+// The first-look ratings of a request, kept in the start record as {risk, openness, reach}, each {rating, reason}: told in one line, marked as a first guess.
+export const firstLookLine = look => `First look (a first guess): ${FACTORS.map(f => `${f} ${look?.[f]?.rating ?? '?'}`).join(', ')}.`;
+// How far research goes for the first look, from the one rule (`follows`).
+export function researchLine(look) {
+  const how = follows({risk: look?.risk?.rating, openness: look?.openness?.rating, reach: look?.reach?.rating}).research;
+  return `Research goes ${{repository: 'as far as the repository and the project\'s own evidence', practice: 'to the repository, the project\'s own evidence and the established practice outside it', alternatives: 'to the repository, the project\'s own evidence, the options found outside it, and a look for a better way'}[how]}.`;
+}
+const lookBlock = spec => spec.firstLook ? [firstLookLine(spec.firstLook)] : [];
+export const intentShown = spec => { const p = intentParts(spec); return [...lookBlock(spec), ...p.blocks, yesBlock(p.yes, p.next)].join('\n\n'); };
 // One small item asked together with its plan: the item blocks, how it will be built, then one "If you say yes" holding both parts' lines.
 export function askShown(spec, plan) {
   const p = intentParts(spec);
-  return [...p.blocks, planHow(plan), yesBlock([...p.yes, PLAN_YES], p.next)].join('\n\n');
+  return [...lookBlock(spec), ...p.blocks, planHow(plan), yesBlock([...p.yes, yesOf(plan)], p.next)].join('\n\n');
+}
+// The one ask for simple work, composed from the items (`spec`, as intentParts takes it, each item also with `least` and `capabilityOps`: [{name, ops}]) and the plan:
+// what is wanted, why it is the least, the exact text of any requirement added, changed or removed, the parts affected, the tasks, the ratings, and what a yes does.
+// It names no file and no section: a part is shown by what it says, not its path.
+const OPS = {add: 'Added', change: 'Changed', remove: 'Removed'};
+export function simpleShown(spec, plan) {
+  const items = spec?.items ?? [], text = s => String(s ?? '').trim(), block = (head, body) => text(body) ? ['', `**${head}**`, '', text(body)] : [];
+  const blocks = items.map((it, i) => {
+    const reqs = (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).flatMap(o => ['', `**${OPS[o.op] ?? o.op} requirement, in ${c.name}**`, '', text(o.raw)]));
+    return [`### Wanted${items.length > 1 ? ` ${i + 1} of ${items.length}` : ''}: ${text(it.title)}`, ...block('Why', it.why), ...block('What changes', it.whatChanges), ...block('Why this is the least that does it', it.least), ...reqs, ...block('Not included', it.notIncluded)].join('\n');
+  });
+  const strip = b => text(String(b).replace(/`[^`]*`:?/g, '').replace(/\bnew:\s*/gi, '')).replace(/^[\s:·-]+/, ''), bullets = plan.affected?.bullets ?? [];
+  const parts = bullets.slice(0, -1).map(strip).filter(Boolean), tasks = (plan.tasks ?? []).filter(t => t.n !== null);
+  const taskLines = tasks.map(t => `${t.n}. ${text(t.title)}${t.steps.length ? `\n${t.steps.map(s => `   - ${text(s.text)}`).join('\n')}` : ''}`);
+  const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded: ${items.map(it => `${text(it.title)} (${it.id})`).join('; ')}.`, SIMPLE_YES];
+  return [...blocks, ['### Parts affected', '', ...(parts.length ? parts.map(x => `- ${x}`) : ['- none listed'])].join('\n'), ['### Tasks', '', ...taskLines].join('\n'), ratingsShown(plan).join('\n'), yesBlock(yes, '')].join('\n\n');
 }
 // Notes about a plan that do not refuse it: a task of more than eight steps, a task kept here (its delivery then needs a fresh reviewer, or the owner's word), and an assumption not checked under the level check.
 export const planNotes = plan => [...(plan?.tasks ?? []).filter(t => t.steps.length > 8).map(t => `task ${t.n} has ${t.steps.length} steps; consider splitting it into two tasks`),
@@ -749,6 +880,12 @@ export function checkPlanRefs(plan, {items = {}, has = () => true, entries = []}
     if (named.has(key)) continue;
     named.add(key);
     if (!realized.has(s.requirement)) out.push(`Tasks: no task's Realizes line names the requirement "${s.requirement}" (item ${s.item})`);
+  }
+  if (plan.ratings?.present) {
+    const parts = plan.affected?.parts ?? [], real = parts.filter(p => !p.isNew && has(p.path));
+    if (!parts.length) out.push('Parts affected: lists no path; write one bullet for each part, its path in backticks, then a last bullet naming the evidence read');
+    else if (!real.length) out.push(`Parts affected: no listed path exists at HEAD (${parts.map(p => p.path).join(', ')}); list at least one part that exists`);
+    for (const t of tasks) for (const s of t.steps) if (s.file && !inParts(s.file, parts)) out.push(`task ${t.n ?? '?'}: step ${s.n}.${s.m} names ${s.file}, which lies outside every part listed in Parts affected; list its part, or its folder ending in "/"`);
   }
   const missing = (who, label, p) => `${who}: ${label} names ${p}, which is not in the repository at HEAD; write the path in backticks, relative to the top folder (\`new: ${p}\` if the task makes it)`;
   const made = new Set();   // a path any step or line of a task marks `new:` is known for that whole task and for the tasks after it
@@ -785,3 +922,5 @@ export function meaningDraft(template, ids, scenarios) {
   const row = /^\|.*<scenario name>.*\|[ \t]*$/m, cell = s => `| ${s.item} | ${s.requirement} | ${s.name} | <what the owner will see> |  |`;
   return String(template).replace(/^Items:.*$/m, `Items: ${ids.join(', ')}`).replace(row, scenarios.map(cell).join('\n')).replace(/\n\n\n+/g, '\n\n');
 }
+// The three rating lines and the Path line of a plan, as they stand: what a check fingerprints beside the Meaning, which leaves them out.
+export const ratingLinesOf = text => { const k = parsePlan(text ?? '').ratings; return k?.present ? [k.risk.line, k.openness.line, k.reach.line, k.path.line].join('\n') : ''; };
