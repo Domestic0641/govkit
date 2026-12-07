@@ -1110,3 +1110,30 @@ Caused by the open finding of task 8's worker (the execute entry): the kit on th
 - the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
 - a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
 - a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+
+---
+
+entry: 16
+kind: plan-review
+record: plan-ledger
+plan: profiles
+action: plan-review
+route: passed
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: 3d4d56617
+summary: The correction answers the finding on step 8.7; the intake line leaves this change
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+For the open finding of task 8's worker (step 8.7): this repository's intake line in `govkit.yaml` and the sentence naming it in `AGENTS.md` leave this change. The summary's second line, Parts affected, Not included, the Documentation line for `AGENTS.md`, step 8.7 and task 8's proof say so. The owner chose it ("a").
+
+## Checked against
+The plan at 9bce55193 against the finding line and the item: no scenario asks that this repository's own settings be changed (the scenario Intake speaks of what a project names, and the default); the kit on main refuses an unknown top-level setting (`git show main:govkit/bin/lib/config.mjs`, line 31). Task 8's new proof is a check and a one-line diff. No test was run.
+
+## Findings
+- [note] The worktree still holds the intake line and the sentence in `AGENTS.md` (committed at 5ef7a883d); execute takes them out as step 8.7 now says · evidence: `git diff main -- govkit.yaml`
