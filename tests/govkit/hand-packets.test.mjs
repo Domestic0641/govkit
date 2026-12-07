@@ -500,7 +500,7 @@ test('hand starts the action itself when this session started it before; the wai
 // ---- a plan with ratings (task 9): its first review is a fresh reviewer's, and the packet names the ratings
 const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
 const ratedHplan = (risk = 'middle', openness = 'low') => HPLAN('check').replace(/^Review: .*\nWhy: .*/m, `Risk: ${risk}: REASON-OF-RISK\nOpenness: ${openness}: REASON-OF-OPENNESS\nReach: low: REASON-OF-REACH`)
-  .replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered');
+  .replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 
 test('E a plan with ratings: the first review is handed to a fresh reviewer and a draft made in context is refused; the packet names the three ratings', () => inRepo(repo => {
   const wt = planned(repo, undefined, false, ratedHplan()), {l} = fake();

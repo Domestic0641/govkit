@@ -544,7 +544,7 @@ Realizes: Notes can be searched
 Read: \`README.md\`
 - 1.1 \`README.md\`: the find command is described${extra}
 Proof: \`test -f README.md\` shows the file
-Where: here
+Where: a worker
 `;
 test('simple work: the check before the ask requires the tasks and fingerprints the whole plan; open and plan written take the one yes', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});

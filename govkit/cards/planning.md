@@ -19,7 +19,10 @@ planner
    is rated): `govkit level <name> risk <rating> openness <rating> reach
    <rating> --why "<one line>"`. Tell the owner the line the command prints,
    which marks it as a first guess. The command also says how far research
-   goes.
+   goes. The ratings decide which path the work takes: do not ask the owner
+   which path to take. When they make it simple work (risk low, openness
+   low, reach low or middle), start planning again (`govkit start planning
+   <name>`): the card and the drafts then hold only what simple work is due.
    - Mutates: the start record
 2. observe `read-context` · Read what the command printed: the owner's
    request in their words when there is one; every capability's purpose and
@@ -36,8 +39,8 @@ planner
    - Ref: rules `findings`
 4. judge `understand` · Runs only when the request is unclear: ask only
    what is unclear, and go on when the owner has answered. A clear request
-   goes straight on to `plan-research`. With no request, the work starts at
-   `develop-meaning` for items that exist.
+   goes straight on. With no request, the work starts at `develop-meaning`
+   for items that exist.
 5. judge `plan-research` · Write the questions that the intent and the
    meaning depend on, after the owner has said what is wanted.
    - When: beyond
@@ -56,31 +59,38 @@ planner
 7. judge `scope` · Propose the capabilities the request needs. Talk
    it through until the owner agrees. Draft the purpose of each new
    capability.
+   - When: beyond
    - Ref: rules `research`, `capabilities`
    - Produces: `capability` › purpose
 8. judge `shape-items` · Propose the pieces of work, with the items each
    depends on. Talk it through. Settle each
    overlap with another item or an open plan: take it in, keep it apart
    with the boundary written down, or send it on as a follow-up.
+   - When: beyond
    - Ref: rules `research`, `follow-ups`
    - Produces: `items` › item
 9. judge `shape-requirements` · Take one item at a time. For each
    capability it touches, propose the requirements it adds, changes or
    removes, with their scenarios.
+   - When: beyond
    - Ref: rules `capabilities`
    - Produces: `items` › item
 10. judge `order` · Say what can be done first. Where it is not already
    known, ask what matters most to the owner. Recommend what to work on
    next.
-11. act `write-intent` · Write the purposes and the items (`govkit record new <plan name> purpose --id <capability>`, `... item --id <id>`) and answer the approval draft the start printed. Then check the drafts: `govkit route planning <name>
-   "intent approved" --check`.
+   - When: beyond
+11. act `write-intent` · Write the purposes and the items (`govkit record
+   new <plan name> purpose --id <capability>`, `... item --id <id>`) and
+   answer the approval draft the start printed.
    - Mutates: the capability purposes and wanted items named
    - Produces: `capability` › purpose; `items` › item; `governance-ledger` › approval
 12. judge `approve-intent` · Approve the intent?
+   - When: beyond
    - Options: approve and plan now / approve and stop / revise / withdraw
    - Stop: when a purpose or an item is new or changed
-   - Ask: show the text the check printed under "Put this to the owner",
-     unchanged, and ask; show the full text only when the owner asks. "What
+   - Ask: check the drafts first: `govkit route planning <name> "intent
+     approved" --check`. Show the text the check printed under "Put this to
+     the owner", unchanged, and ask; show the full text only when the owner asks. "What
      comes next" holds the recommendation, and the route taken records the
      owner's choice. When the intent is one small item, the plan is drafted
      and its Meaning written before this stop, and one check, `plan written
@@ -107,7 +117,9 @@ planner
 14. act `write-simple-tasks` · Write the tasks now, in the plan draft, as the
    template asks: the one ask covers them. Each step names a file inside a
    listed part. Write no Tests or Documentation block: a test or a document
-   the work needs is a step of a task.
+   the work needs is a step of a task. The work is asked once, at
+   `approve-meaning`: after the owner's yes and `govkit open`, take `plan
+   written` with their words, and write nothing more.
    - When: simple
    - Mutates: the plan's Tasks part
    - Produces: `plan` › tasks
@@ -127,7 +139,12 @@ planner
      yes, open the change with the owner's words: `govkit open <plan name>
      --items <id>[,<id>] --approved "<their words>"`. It makes the branch
      and worktree and moves the plan draft and the drafts there. On no,
-     the drafts are deleted and nothing else exists.
+     the drafts are deleted and nothing else exists. Simple work has no
+     stop before this one: put each follow-up the inputs list under "Offered
+     follow-ups to put to the owner" in this same ask, with a
+     recommendation: keep it (`govkit follow-up set <id> open --owner
+     "<their words>"`) or drop it (`... dropped --owner "<their words>"`).
+     When there are none, say nothing.
 17. act `write-tasks` · In the worktree, write the plan's Tests and Documentation
    sections, then the tasks, as the template asks.
    - When: beyond

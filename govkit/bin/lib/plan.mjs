@@ -671,7 +671,7 @@ export const tasksPartProblem = s => /^(Tests\b|Documentation\b|Tasks:|task \S+?
 
 // `due`: for a plan with ratings, the headings of the Meaning's sections that the template makes due and required (records.mjs `dueSections`); the plan check requires those and no others.
 // Without it a plan with ratings is asked for every section.
-export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, due = null} = {}) {
+export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [], forAsk = false, raised = false, due = null} = {}) {
   const out = [], p = plan ?? {}, ids = p.items ?? [], rated = Boolean(p.ratings?.present);
   if (!p.name) out.push('the plan has no name in its title');
   if (!ids.length) out.push('the plan names no item');
@@ -775,6 +775,8 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       if (!s.file && !s.noFile) out.push(`${at} names no file; give the file's path, or write "(no file)" when the step has none`);
       if (!s.text) out.push(`${at} does not say what becomes true`);
     });
+    // Simple work is built by a worker the owner can see; a plan raised off the simple path since it was written is not refused for it.
+    if (simplePath && !raised && /^here\b/i.test(String(t.where ?? '').trim())) out.push(`${who}: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"`);
     hasPlaceholder(who, [t.title, t.realizes, t.stepsText, t.proof, t.where].join(' '), out, placeholders);
   }
   return out;
@@ -838,7 +840,7 @@ export function askShown(spec, plan) {
 }
 // The one ask for simple work, composed from the items (`spec`, as intentParts takes it, each item also with `least` and `capabilityOps`: [{name, ops}]) and the plan:
 // what is wanted, why it is the least, the exact text of any requirement added, changed or removed, the parts affected, the tasks, the ratings, and what a yes does.
-// It names no file and no section: a part is shown by what it says, not its path.
+// Each bullet of the parts affected is shown whole, its path as plain text; the other parts name no file and no section.
 const OPS = {add: 'Added', change: 'Changed', remove: 'Removed'};
 export function simpleShown(spec, plan) {
   const items = spec?.items ?? [], text = s => String(s ?? '').trim(), block = (head, body) => text(body) ? ['', `**${head}**`, '', text(body)] : [];
@@ -846,8 +848,8 @@ export function simpleShown(spec, plan) {
     const reqs = (it.capabilityOps ?? []).flatMap(c => (c.ops ?? []).flatMap(o => ['', `**${OPS[o.op] ?? o.op} requirement, in ${c.name}**`, '', text(o.raw)]));
     return [`### Wanted${items.length > 1 ? ` ${i + 1} of ${items.length}` : ''}: ${text(it.title)}`, ...block('Why', it.why), ...block('What changes', it.whatChanges), ...block('Why this is the least that does it', it.least), ...reqs, ...block('Not included', it.notIncluded)].join('\n');
   });
-  const strip = b => text(String(b).replace(/`[^`]*`:?/g, '').replace(/\bnew:\s*/gi, '')).replace(/^[\s:·-]+/, ''), bullets = plan.affected?.bullets ?? [];
-  const parts = bullets.slice(0, -1).map(strip).filter(Boolean), tasks = (plan.tasks ?? []).filter(t => t.n !== null);
+  const whole = b => text(String(b).replace(/`/g, '')), bullets = plan.affected?.bullets ?? [];
+  const parts = bullets.slice(0, -1).map(whole).filter(Boolean), tasks = (plan.tasks ?? []).filter(t => t.n !== null);
   const taskLines = tasks.map(t => `${t.n}. ${text(t.title)}${t.steps.length ? `\n${t.steps.map(s => `   - ${text(s.text)}`).join('\n')}` : ''}`);
   const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded: ${items.map(it => `${text(it.title)} (${it.id})`).join('; ')}.`, SIMPLE_YES];
   return [...blocks, ['### Parts affected', '', ...(parts.length ? parts.map(x => `- ${x}`) : ['- none listed'])].join('\n'), ['### Tasks', '', ...taskLines].join('\n'), ratingsShown(plan).join('\n'), yesBlock(yes, '')].join('\n\n');

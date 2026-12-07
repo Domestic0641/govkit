@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {next, start} from '../../govkit/bin/lib/action.mjs';
+import {next, start, open, draftPlan, itemsMoved} from '../../govkit/bin/lib/action.mjs';
 import {draft, items} from '../../govkit/bin/lib/items.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
@@ -369,7 +369,7 @@ test('the planning start lists, under its own heading, an offered follow-up from
 
 // ---- the simple path through the routes, and a raise after the yes
 const RATED = () => PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file')
-  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered')
+  .replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker')
   ;
 const SIMPLE = () => RATED().replace(/## Executive summary\n\n- A sample\.\n\n/, '');
 const nextAction = (wt, name = 'p1') => nextOf(ctx(wt), load(KIT.replace(/bin\/govkit\.mjs$/, '')), {name, label: `plan ${name}`});
@@ -409,6 +409,28 @@ test('the simple path: plan written goes to execute with no plan review, and exe
   passDeliveryReview(wt);
   assert.equal(reviewBase(wt, {name: 'p1', label: 'plan p1'}), written.commit, 'the delivery check and the count of changed lines start from the plan written commit');
   assert.equal(nextAction(wt).action, 'completion');
+}));
+
+test('the simple path: an item and its plan drafted in one action, opened and written by plan written, are accepted by the start of execute', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'plan written'};
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'}); writeFileSync(join(dir, 'plan.md'), SIMPLE());
+  route(ctx(repo), {...args, check: true});
+  const wt = open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}).worktree;
+  assert.ok(!readRecord(repo, 'items/alpha.md'), 'the item is not recorded before plan written');
+  checked(ctx(wt), {...args, owner: 'yes, as shown'});
+  assert.match(last(wt), /Govkit-Route: plan written\nGovkit-Target: plan p1\nGovkit-To: execute\n/);
+  assert.match(readRecord(repo, 'items/alpha.md'), /^- route: plan written$/m, 'the item was first recorded by the same route');
+  assert.match(last(wt), new RegExp(`^Govkit-Items: alpha=${git(repo, 'rev-parse', 'records:items/alpha.md').trim()}$`, 'm'), 'the item is held as it was recorded, not as none');
+  assert.equal(nextAction(wt).action, 'execute');
+  assert.match(start(ctx(wt), {action: 'execute', name: 'p1'}).output, /# Start .*: execute for plan p1/, 'the start of execute accepts the plan');
+  // an item changed afterwards is still read as changed since the plan was approved
+  const reviewed = reviewedPlan(wt, {name: 'p1', label: 'plan p1'}), id = git(repo, 'rev-parse', 'records:items/alpha.md').trim();
+  assert.equal(itemsMoved(wt, reviewed, ['alpha'], [['alpha', id]]), null);
+  assert.match(itemsMoved(wt, reviewed, ['alpha'], [['alpha', 'ffff']]), /^the item alpha changed on the records branch since the plan's review passed/);
 }));
 
 test('a raise off the simple path: the plan review is next and execute is refused until it has passed; then the work goes on', () => inRepo(repo => {

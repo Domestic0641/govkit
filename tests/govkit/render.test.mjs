@@ -54,6 +54,32 @@ test('planning has two stages: the intent stage ends at approve-intent; the open
   assert.equal(renderCard(doc, 'execute', kit, {stage: 'intent'}), renderCard(doc, 'execute', kit), 'an action with one stage ignores the stage');
 });
 
+// What `start` gives the card once the first look is known: the ratings' `follows`, and for simple work no stage (one procedure).
+test('the planning card for work whose first look is on the simple path is one procedure with one stop for the owner, and none of the steps that work out capabilities, several items or their order', () => {
+  const planning = doc.actions.find(a => a.id === 'planning'), labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]), stops = card => (card.match(/^ +- Stop: /gm) ?? []).length;
+  const routes = card => [...card.matchAll(/^- \*\*([^*]+)\*\*/gm)].map(m => m[1]);
+  for (const reach of ['low', 'middle']) {
+    const card = renderCard(doc, 'planning', kit, {follows: follows({risk: 'low', openness: 'low', reach})});
+    assert.deepEqual(labels(card), ['first-look', 'read-context', 'settle-findings', 'understand', 'write-intent', 'develop-meaning', 'write-simple-tasks', 'write-meaning', 'approve-meaning'], reach);
+    assert.equal(stops(card), 1, 'the owner is stopped once');
+    assert.deepEqual(routes(card), ['plan written', 'corrected', 'delivery corrected', 'withdrawn', 'blocked', 'findings'], 'no route that approves what is wanted on its own');
+    assert.ok(card.includes('`governance-ledger` › approval') && card.includes('`plan` › tasks') && !card.includes('`research` › question'), 'the records of the steps that are due');
+  }
+  const simple = new Set(labels(renderCard(doc, 'planning', kit, {follows: follows({risk: 'low', openness: 'low', reach: 'low'})})));
+  for (const s of planning.steps.filter(x => !simple.has(x.label))) assert.match(s.when.trim(), /^beyond$/, `${s.label} is left out by its own condition`);
+});
+
+test('the planning card for work beyond the simple path is as before: every step but the one that writes simple work\'s tasks, in its two stages, with both stops', () => {
+  const planning = doc.actions.find(a => a.id === 'planning'), labels = card => [...card.matchAll(/^\d+\. \w+ `([^`]+)`/gm)].map(m => m[1]), stops = card => (card.match(/^ +- Stop: /gm) ?? []).length;
+  for (const fol of [follows({risk: 'middle', openness: 'low', reach: 'low'}), follows({risk: 'low', openness: 'high', reach: 'low'}), follows({risk: 'low', openness: 'low', reach: 'high'})]) {
+    const whole = renderCard(doc, 'planning', kit, {follows: fol}), intent = renderCard(doc, 'planning', kit, {stage: 'intent', follows: fol});
+    assert.deepEqual(labels(whole), planning.steps.map(s => s.label).filter(l => l !== 'write-simple-tasks'));
+    assert.equal(stops(whole), 2);
+    assert.deepEqual(labels(intent), planning.steps.slice(0, 12).map(s => s.label));
+    assert.equal(intent, renderCard(doc, 'planning', kit, {stage: 'intent'}), 'the intent stage is the card of work with no ratings');
+  }
+});
+
 test('every rule that a card, its notes or its templates name is among the rules the card lists, so the agent can find its command', () => {
   const ids = doc.rules.filter(r => r.fields.Applies.trim() !== 'always').map(r => r.id);
   for (const a of doc.actions.filter(x => x.id !== 'worker')) for (const stage of a.id === 'planning' ? ['intent', 'open'] : [undefined]) {

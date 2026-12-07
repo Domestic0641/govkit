@@ -8,6 +8,7 @@ import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger, SEP} from '../../govkit/bin/lib/records.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {parsePlan, planShown, planHow} from '../../govkit/bin/lib/plan.mjs';
+import {Refusal} from '../../govkit/bin/lib/refusal.mjs';
 import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, itemBody, writeItem, approveIntent, checked, refused, researchDraft, PLAN, writePurpose, openChange, route} from './fixtures.mjs';
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -314,7 +315,7 @@ test('the check before the ask about what is wanted refuses with no first-look r
 const FIRM = 'Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file';
 const PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
 const ratedPlan = ({simple = false} = {}) => {
-  let p = PLAN().replace(/^Review: .*\nWhy: .*/m, FIRM).replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered');
+  let p = PLAN().replace(/^Review: .*\nWhy: .*/m, FIRM).replace('## Simpler alternatives considered', PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
   if (simple) p = p.replace(/## Executive summary\n\n- A sample\.\n\n/, '');
   return p;
 };
@@ -333,13 +334,32 @@ test('the ask for a plan with ratings shows the ratings and "After your yes"; si
   start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = draftChecked(ctx(repo), {plan: ratedPlan({simple: true})});
   const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
-  assert.ok(out.includes('### Wanted: It works') && out.includes('**Why this is the least that does it**') && out.includes('### Parts affected\n\n- the find command is described · used by: readers\n- the search file · used by: the find command'), out);
+  assert.ok(out.includes('### Wanted: It works') && out.includes('**Why this is the least that does it**') && out.includes('### Parts affected\n\n- README.md: the find command is described · used by: readers\n- new: search.txt: the search file · used by: the find command'), out);
   assert.ok(out.includes('### Tasks\n\n1. Add search\n   - the find command is described') && out.includes('### The ratings\n\n- Risk: low: nothing is published\n- Openness: low: one clear way\n- Reach: low: one file\n\nAfter your yes: it is built by a worker, checked, merged and published as the project\'s policy says'), out);
   const ask = out.slice(out.indexOf('Put this to the owner:'), out.indexOf('Ask the owner, then'));
-  assert.ok(!/README\.md|search\.txt|\.md\b/.test(ask) && !ask.includes('Executive summary') && ask.split('### If you say yes').length === 2 && ask.includes('no further ask is made'), ask);
+  const outside = ask.replace(/### Parts affected\n\n[\s\S]*?\n\n(?=### )/, '');
+  assert.ok(!/README\.md|search\.txt|\.md\b/.test(outside) && !ask.includes('Executive summary') && ask.split('### If you say yes').length === 2 && ask.includes('no further ask is made'), ask);
 }));
 test('the approval of a simple plan, which has no Executive summary, takes its summary from its item\'s title', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = openAndPlan(repo, {plan: ratedPlan({simple: true})});
   assert.match(git(wt, 'show', 'HEAD:plans/p1/ledger.md'), /^summary: It works$/m);
+}));
+
+test('the check before the simple ask refuses a rating still marked as a first guess, also with a path line, and a task whose Where line is here; the ask shows each part affected as a whole line', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
+  const dir = intentDir(repo), p = join(dir, 'plan.md'), args = {action: 'planning', name: 'p1', route: 'plan written', check: true}, plain = ratedPlan({simple: true});
+  const check = text => { writeFileSync(p, text); return () => route(ctx(repo), args); };
+  const asks = fn => assert.throws(fn, e => e instanceof Refusal && e.message.startsWith('plan-invalid'), 'refused');
+  const said = fn => { try { fn(); } catch (e) { return e.message; } return ''; };
+  const guess = plain.replace('Risk: low:', 'Risk: low (first guess):');
+  asks(check(guess)); assert.match(said(check(guess)), /Risk: still marked as a first guess; make it firm before the ask/);
+  const pathed = guess.replace('Reach: low: one file', 'Reach: low: one file\nPath: simple: take the simple path');
+  assert.match(said(check(pathed)), /Risk: still marked as a first guess/, 'a path line does not make a guess firm');
+  const here = plain.replace('Where: a worker', 'Where: here');
+  assert.match(said(check(here)), /task 1: Where is "here"; simple work is built by a worker the owner can see/);
+  const out = check(plain)().output;
+  assert.ok(out.includes('### Parts affected\n\n- README.md: the find command is described · used by: readers\n- new: search.txt: the search file · used by: the find command\n\n### Tasks'), out);
 }));

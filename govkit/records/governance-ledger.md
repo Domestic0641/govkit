@@ -6,6 +6,10 @@ items an intent conversation wrote, and what the owner chose to do next.
 Every entry begins with the header in `header.md`, which the command writes.
 An entry is added and never edited.
 
+A section that carries `> When: simple` is due only for work on the simple
+path, and one that carries `> When: beyond` only for work beyond it
+(`govkit rule ratings`); the command leaves the others out of the draft.
+
 ## Entry kind: approval
 
 ```
@@ -29,15 +33,24 @@ recorded: <time the route recorded the entry> (written by the command)
 > written here is replaced. The owner is shown this text, and the check
 > fingerprints its inputs.
 
+## What it serves
+> When: simple
+> The capability the item serves, in one line. Then each open follow-up for
+> that capability, read: taken up by the item, left or not applicable; or
+> "none open".
+
 ## How it was worked out
+> When: beyond
 > The request in the owner's words, and the points the conversation settled:
 > what was proposed and changed, and what the owner ruled out.
 
 ## Research relied on
+> When: beyond
 > Each research entry the intent rests on, by number, with the one thing in
 > it that shaped the intent or ruled something out. Or "none needed: <why>".
 
 ## Capabilities and overlaps
+> When: beyond
 > Why each requirement belongs to the capability it is in. Only the
 > capabilities the request needs: an existing one when its purpose fits, a new
 > one only when none fits, with one line each on what it covers and leaves
@@ -47,17 +60,20 @@ recorded: <time the route recorded the entry> (written by the command)
 > (`govkit rule capabilities`).
 
 ## Why these items
+> When: beyond
 > Why each item is needed, and why no two can be one. The fewest items that
 > deliver what the owner wants, each one outcome the owner would accept on
 > its own.
 
 ## What comes next
+> When: beyond
 > The recommendation, which is printed last in the text the owner is shown:
 > the item or items to work on next, and why. Also what each item depends
 > on, or that nothing depends on anything, and what the owner said matters
 > most.
 
 ## Follow-ups read
+> When: beyond
 > Each open follow-up for these capabilities, read: taken up (by which item),
 > left or not applicable. The command writes "none open" when none is open;
 > answer it when some is.

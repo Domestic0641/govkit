@@ -805,7 +805,8 @@ test('renumberSteps puts the steps of each task in order and says which', () => 
 // ---- the three ratings, and the one function that says what follows
 const RATED = "Risk: low: nothing is published\nOpenness: low: one clear way\nReach: low: one file";
 const PARTS = '## Parts affected\n\n- `govkit/bin/lib/`: the find command · used by: the shell\n- `new: tests/x.test.mjs`: a print test · used by: the check\n- Evidence read: none bears on this work\n\n';
-const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + '## What changes where');
+// A plan with ratings is built by a worker: on the simple path a task kept `here` is refused.
+const rated = (r = RATED) => mutate(mutate(PLAN, NEW, r), '## What changes where', PARTS + '## What changes where').replaceAll('Where: here', 'Where: a worker');
 test('parsePlan: the three rating lines with their reasons and the first-guess mark, and the Path line', () => {
   const q = parsePlan(rated('Risk: High (first guess): it is hard to undo,\n  and reaches others\nOpenness: middle · two ways are credible\nReach: low: one file\nPath: simple: the owner said "just do it"'));
   assert.deepEqual([q.ratings.present, q.ratings.risk.rating, q.ratings.risk.guess, q.ratings.risk.reason], [true, 'high', true, 'it is hard to undo, and reaches others']);
@@ -844,6 +845,14 @@ test('checkPlan for the ask names a rating still marked as a first guess; otherw
   assert.deepEqual(checkPlan(parsePlan(rated()), {...planCtx(), forAsk: true}), []);
   assert.deepEqual(checkPlan(parsePlan(PLAN), {...planCtx(), forAsk: true}), [], 'a plan with a Review line is checked as today');
   assert.ok(!checkPlan(parsePlan(rated()), planCtx()).some(m => /"Review"/.test(m)), 'a plan with ratings needs no Review line');
+});
+test('checkPlan: a plan on the simple path refuses a task whose Where line is here; a plan beyond it, a raised plan and a Review line do not', () => {
+  const here = text => text.replace('Where: a worker\n\n### 2.', 'Where: here\n\n### 2.'), say = out => out.filter(m => /Where is "here"/.test(m));
+  const simple = parsePlan(here(rated()));
+  assert.deepEqual(say(checkPlan(simple, planCtx())), ['task 1: Where is "here"; simple work is built by a worker the owner can see, so write "Where: a worker"']);
+  assert.deepEqual(say(checkPlan(parsePlan(here(rated(RATED.replace('Reach: low', 'Reach: high')))), planCtx())), [], 'beyond the simple path');
+  assert.deepEqual(say(checkPlan(simple, {...planCtx(), raised: true})), [], 'a plan raised off the simple path since it was written');
+  assert.deepEqual(say(checkPlan(parsePlan(PLAN), planCtx())), [], 'a plan with a Review line');
 });
 test('the approved Meaning leaves out the rating and Path lines, with their indented lines, so a rating change does not move it', () => {
   const other = rated('Risk: high: owner raised it,\n  over two lines\nOpenness: middle: x\nReach: middle: y\nPath: simple: ok');
@@ -935,7 +944,7 @@ test('simpleShown: the item, why it is the least, the exact requirement text, th
   const spec = {items: [{id: 'item-a', title: item.title, why: item.why, whatChanges: item.whatChanges, least: 'It is the least: one command.', notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops}))}]};
   const shown = simpleShown(spec, plan), op = item.capabilities.flatMap(c => c.ops)[0];
   assert.ok(shown.startsWith(`### Wanted: ${item.title}`) && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && op && shown.includes(op.raw), shown);
-  assert.ok(shown.includes('### Parts affected\n\n- the find command') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: it is built by a worker'), shown);
-  assert.ok(!/`|\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Parts affected'))), shown);
+  assert.ok(shown.includes('### Parts affected\n\n- govkit/bin/lib/: the find command · used by: the shell\n- new: tests/x.test.mjs: a print test · used by: the check\n\n### Tasks\n\n1. ') && !shown.includes('Evidence read') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: it is built by a worker'), shown);
+  assert.ok(!shown.slice(shown.indexOf('### Parts affected'), shown.indexOf('### Tasks')).includes('`') && !/\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Tasks'))), shown.slice(shown.indexOf('### Tasks')));
   assert.ok(shown.endsWith('no further ask is made.'), shown);
 });

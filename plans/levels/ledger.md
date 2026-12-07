@@ -1289,3 +1289,227 @@ not verified: the task's proof asks the delivery review to read one run's comman
 - [corrected] Two of three request A runs asked the owner twice, or asked which path to take, though the ratings had decided it; the planning card's text did not stop them · evidence: counted run 1 and setup run 1 (Paseo logs dc645988…, da3a8d56…); /tmp/levels-trial/examples/planning-card.ex-simple.md · touches: tasks (the reviewer said delivery) · why: task 15: one short procedure with one stop on the simple path; task 16 tries it again
 - [note] The cost is counted from the pi session files with the kit's list prices; the launcher does not report cache writes, so the true cost is a little higher; with 20 dollars as the cap there is a wide margin · evidence: /tmp/levels-trial/cost.mjs
 - [note] Counted run 3 (request B) never used the kit, so what the kit does with a request that quietly weakens a check is not shown; the agent's own reading of the requirement kept it off the simple path · evidence: /tmp/levels-trial/proj-run4 (no branch, no `bin/govkit` call in its session)
+
+---
+
+entry: 29
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f3ce59993
+summary: The first trial's faults corrected: a first simple plan reaches execute, the simple ask shows each part whole, first guesses and `here` are refused before the simple ask
+task: 14
+outcome: done
+worker: tasks-20261207152936 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Task 14, nothing committed.
+- 14.1 `tests/govkit/action-corrections.test.mjs`: new case "the simple path: an item and its plan drafted in one action, opened and written by plan written, are accepted by the start of execute". Through the commands: item and approval drafted, simple plan drafted, `plan written --check`, `open`, then `plan written` (which first records the item), then `start execute` is accepted. It also checks that the commit holds the item's real blob, and that `itemsMoved` still names an item that differs afterwards. I ran it against the old commit code and it failed there.
+- 14.2 `tests/govkit/action-intent.test.mjs`: new case: `level <plan> simple` with the owner's words, on a draft whose three ratings are still first guesses, changes only by adding the Path line; each rating line, its reason and its "(first guess)" mark are as before. A second word replaces the Path line only.
+- 14.3 `tests/govkit/check-route.test.mjs`: new case: the check before the simple ask refuses a rating still marked as a first guess (also with a Path line set), refuses `Where: here`, and prints the parts affected as whole lines with their path. The older ask case now expects whole lines.
+- 14.4 `govkit/bin/lib/action.mjs`: on the simple path the `plan written` commit on the change's branch takes its `Govkit-Items` trailer after the records commit of the same route, so an item first recorded by that route is held as recorded, not as `none`; an item changed afterwards still reads as changed.
+- 14.5 `govkit/bin/lib/level.mjs`: no change needed. The simple word already wrote only the Path line (HEAD, `rewriteRatings`); 14.2 is the test that pins it.
+- 14.6 `govkit/bin/lib/plan.mjs`: `simpleShown` shows each bullet of Parts affected whole, backticks removed (its path and `new:` kept), the evidence bullet still left out; the rest of the ask is unchanged. `checkPlan` refuses a task whose Where line starts with `here` on the simple path ("simple work is built by a worker the owner can see"), except for a plan raised off the simple path since it was written (new option `raised`, passed from `checkPlanWritten`). `checkPlanWritten` now passes `forAsk` for the check before the ask (the intent stage), so a rating still marked as a first guess is refused there; before this, nothing passed `forAsk`.
+- `tests/govkit/plan.test.mjs`: the `rated` fixture builds tasks `Where: a worker`; the simpleShown case expects whole lines; new case for the `here` refusal (refused on the simple path; not beyond it, not when raised, not with a Review line).
+- Fixtures of the simple path in `complete-merge`, `deliver`, `open`, `hand-packets` tests now say `Where: a worker` (they were simple plans kept `here`).
+
+## Proof observed
+`node --test tests/govkit/action-corrections.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs tests/govkit/plan.test.mjs`: 238 pass, 0 fail. Also run once: complete-merge, deliver, open, hand-packets, hand-rereview tests: all pass but two cases of `hand-rereview.test.mjs` ("re-review: the first plan review is the full packet…" and "packet: the research rule is carried whole…"), which fail on the text "Not included here" in the rule `follow-ups` that the packet carries; no file they or I touched concerns that, so I take them as already failing, but I did not run them on the old commit.
+passed
+
+## Differs from the task
+- 14.5: no code change; the code already behaved so.
+- 14.4 is done where the branch commit is made, not in `itemsMoved`: the trailer now holds the item as recorded.
+- The first-guess refusal needed `forAsk` passed by `checkPlanWritten` (not named in the task); without it 14.3 cannot hold.
+- Fixtures in `complete-merge`, `deliver`, `open` and `hand-packets` tests were changed (`Where: here` → `Where: a worker` in simple plans) because the new refusal would otherwise fail them; these files are outside the task's Read list.
+
+## What could be improved
+- The two `hand-rereview.test.mjs` cases above assert that a first plan review's packet does not hold "Not included here", but the follow-ups rule text carries that heading · why: two failing tests in the project's check · seen: node --test tests/govkit/hand-rereview.test.mjs · for: planning
+
+## Findings
+- [note] Two cases of hand-rereview.test.mjs fail on "Not included here", which the rule `follow-ups` carries in the packet; not caused by this task, not run on the old commit · evidence: tests/govkit/hand-rereview.test.mjs lines 57 and 230
+
+---
+
+entry: 30
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f3ce59993
+summary: Task 15: for simple work the planning card is one procedure with one stop, and the approval entry of what is wanted holds three sections
+task: 15
+outcome: done
+worker: tasks-20261207154747 · claude-bridge/claude-fable-5-2
+
+## Done
+- 15.1 `tests/govkit/render.test.mjs`: two new cases. For a first look on the simple path (reach low and middle) the planning card holds exactly the steps first-look, read-context, settle-findings, understand, write-intent, develop-meaning, write-simple-tasks, write-meaning, approve-meaning; one `Stop:` line; no route that approves what is wanted on its own; and every step left out is left out by its own `When: beyond`. For three sets of ratings beyond the simple path the card holds every step but write-simple-tasks, both stops, and its intent stage is equal to the card of work with no ratings.
+- 15.2 `tests/govkit/record.test.mjs`: two new cases. (a) start, first look low/low/low, start again: the untouched approval draft is made again with the sections Approved, Shown to the owner, What it serves; no `When:` line is left; the card is the one procedure and the hint names `plan written --check`; `record submit` asks only "What it serves" and is complete once it is answered; a first look given again that leaves the simple path asks the sections of work beyond it. (b) a draft made before the first look and already answered is kept and is asked as it was drafted.
+- 15.3 `govkit/cards/planning.md`: `When: beyond` on scope, shape-items, shape-requirements, order and approve-intent (plan-research, conduct-research and write-tasks had it). write-intent stays for both paths and no longer runs the intent check; that check moved into approve-intent's Ask, so the wording of the beyond path says the same as before. first-look now says the ratings decide the path, the owner is not asked which, and simple work starts planning again to get the short card and drafts. understand no longer names a step that simple work is not shown. write-simple-tasks says the work is asked once, at approve-meaning, and that `plan written` follows the yes and `govkit open` with nothing more written. approve-meaning's Ask says that for simple work the offered follow-ups the inputs list are put in this same ask. The card still has 17 steps and the same two stages.
+- 15.4 `govkit/records/governance-ledger.md`: a new section "What it serves" (`When: simple`: the capability the item serves, and each open follow-up taken up, left or not applicable); `When: beyond` on How it was worked out, Research relied on, Capabilities and overlaps, Why these items, What comes next and Follow-ups read; one paragraph at the top says what the two conditions mean. Approved and Shown to the owner stay on both paths.
+- 15.5 `govkit/bin/lib/action.mjs`: before the change is open a ledger draft is made under the conditions known then (the plan draft's ratings, else the first look, else those of work with no ratings, which `follows` gives as beyond), and the start record keeps them with the draft; `open` already carries them into the worktree. A new exported `holdsOfDraft` gives the conditions a draft is made or checked under: a draft made before the change was open is asked as it was made, one made for simple work whose ratings have since left the simple path is asked for what they now call for, any other draft by the plan's ratings as before. A restart makes an untouched draft again when its conditions changed. For simple work with no plan drafted the planning card is printed unstaged (one procedure) and the hint names `plan written --check`. The start's first-look text says to start again for simple work. The route's validation of each entry uses `holdsOfDraft`. Nothing is decided by a step's or a section's name.
+- `govkit/bin/lib/record-cmd.mjs` (see "Differs"): `record new`, `record show` and `record submit` take a draft's conditions from `holdsOfDraft` in place of `holdsFor`, and `record new` keeps them with the draft.
+
+## Proof observed
+`node --test tests/govkit/render.test.mjs tests/govkit/record.test.mjs`: 34 tests, 34 pass, 0 fail (run after the last change to the code). `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+Two other runs, once each, with their reason: `action-intent`, `check-route`, `open` and `action-corrections` tests (106 pass, 0 fail, 51 s), because the change is in the start of planning and in the validation of the approval entry, which those files cover and this task's proof does not; `framework`, `records` and `usage` tests (34 pass, 0 fail), because they read the card and the template that changed. The proof was also run once before the new cases were written, to see that the existing cases held (30 pass).
+passed
+
+## Differs from the task
+- `govkit/bin/lib/record-cmd.mjs` was changed, though step 15.5 names only `action.mjs` (the file is in the task's Read list and in the plan's parts): `record submit` and `record show` read a draft's conditions there, so "asked with only the sections due" (15.2) cannot hold without it. Four call sites and one import.
+- A draft of the approval made before the first look is given is not cut down by the first look alone: it is asked as it was drafted, until a restart (or `record new`) makes an untouched draft again. Reason: the fixtures' helper that every test file uses gives a low first look and then answers the whole draft, and a real agent may have answered sections already; refusing those sections would break both. So simple work gets the short draft by starting planning again after the first look, which the card's first step and the start's first-look text now say.
+- "The card says that the ratings decide the path": it is in the first-look step, not in the Notes.
+- approve-meaning's Ask gained the sentence on offered follow-ups for simple work. approve-intent, which held that duty, is not due on the simple path, so without it no stop of simple work would put them to the owner.
+- No new step: the card keeps 17 steps, because `tests/govkit/action-intent.test.mjs` (not this task's file) pins "Intent stage: steps 1-12 of 17".
+
+## What could be improved
+- The planning card's `- Also at this stop:` line under approve-intent is not a field the card parser knows: the printed card drops its first line and prints the rest as part of the step's opening text, above Options · why: the agent reads a broken sentence where it is told to put the offered follow-ups to the owner · seen: `node govkit/bin/render.mjs planning`, step 12; `govkit/cards/planning.md` · for: planning
+- `govkit level` could say, when a first look puts the work on the simple path, that planning is to be started again (or make the short draft itself), so that the short card does not rest on the agent reading two sentences · why: an agent that does not start again works from the long card and may ask twice · seen: `govkit/bin/lib/level.mjs` `setFirstLook`; task 15 · for: planning
+- The card line "Not due for this work, left out: …; the plan's ratings put it on the simple path" is also printed when only the first look is known and no plan exists · why: it names a plan that is not there yet · seen: `govkit/bin/lib/render.mjs` line 88 · for: planning
+
+## Findings
+- [note] `govkit/docs/what-every-record-asks.md` is regenerated from the templates (task 12) and now lacks the new section "What it serves" and the conditions on the approval entry's sections; `govkit/docs/action-command.md` may describe the start of planning without the restart for simple work · evidence: govkit/records/governance-ledger.md; govkit/docs/what-every-record-asks.md lines 213 to 235
+- [note] On the simple path an empty "Follow-ups read" is no longer there for the command to fill with "none open": the agent answers "What it serves" itself, and `record submit` does not check it against the open follow-ups as it does for "Follow-ups read" · evidence: govkit/bin/lib/record-cmd.mjs line 374; govkit/bin/lib/action.mjs `fillIntentApproval`
+- [note] The worktree held uncommitted changes of earlier tasks before this one started (`action.mjs`, `plan.mjs` and nine test files); this task added to `action.mjs` and left the others as they were · evidence: `git status --short` at the start of the task
+
+---
+
+entry: 31
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f3ce59993
+summary: Task 11 stands as delivered (evidence entry 16); nothing redone.
+task: 11
+outcome: done
+worker: tasks-20261207155851 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- Not redone, as the planning session directed: the rules, cards, templates, AGENTS.md and the two tests stand as delivered in evidence entry 16.
+
+## Proof observed
+- `node --test tests/govkit/render.test.mjs tests/govkit/action-intent.test.mjs`, run once: 56 tests, 56 pass, 0 fail.
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 32
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f3ce59993
+summary: Guide of record questions regenerated; action-command.md says planning is started again after the first look for simple work; the rest stands as delivered (entry 17).
+task: 12
+outcome: done
+worker: tasks-20261207155851 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- 12.4 `govkit/docs/what-every-record-asks.md`: regenerated from the templates in `govkit/records/` with the throwaway script `/tmp/wera/gen.mjs` (kept outside the repository). It now holds the section "What it serves" (due only on the simple path) and the "Due only when the work is beyond the simple path" lines on the sections of the governance ledger's intent entry that gained conditions; no other part changed (18 lines added).
+- 12.1 `govkit/docs/action-command.md`, where the first look is described (after "A later `start` prints the first look with the inputs."): a paragraph says that for simple work planning is started again after the first look, and that start prints the short card and short drafts with the steps and sections the ratings do not call for left out. Reader: an agent or the owner using the commands.
+- All other steps of task 12 stand as delivered in evidence entry 17.
+
+## Proof observed
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+- `grep -n "three levels\|do it directly"` over `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md` and `README.md`: no line found (exit 1).
+passed
+
+## Differs from the task
+no
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 33
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: findings
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f3ce59993
+summary: Second live trial: 2 of 3 counted runs passed (both request A runs ran to worker, merge and report; request B passed on the alternative clause only); cost 1.29 dollars
+task: 16
+outcome: done
+worker: tasks-20261207160023 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Task 16, no kit file changed.
+- 16.1 Setup: /tmp/levels-trial/kit-src was refreshed from this worktree's files as they were (uncommitted changes included), committed there as c7f1426 and tagged govkit-v0.1.1. Fresh copies of the first trial's scratch project /tmp/levels-trial/proj (purpose record included) were made as proj-r2-run1..3 and the kit brought to govkit-v0.1.1 with `bin/govkit update --from /tmp/levels-trial/kit-src --version govkit-v0.1.1` (commit "govkit: update the kit from govkit-v0.1.0 to govkit-v0.1.1" in each). Pass criteria: the first round's /tmp/levels-trial/pass.md, unchanged. Requests as in round 1 (A: summary wording; B: validate() accepting space-only notes). Each run a visible Paseo session, `env -u PASEO_AGENT_ID paseo run -d --provider pi --model claude-bridge/claude-opus-5-5 --thinking low --cwd <copy>`, titled "live trial · levels · round 2 · run <n>", run one after another, answered `yes` once per ask with `paseo send`, stopped when judged. Logs and launch records: /tmp/levels-trial/round2/run<n>.log and run<n>.json.
+  - Run 1, request A: Paseo 7e31a5cc-658f-4aa8-8de6-56f0f59b871d, pi session 01a2513d-61ef-7395-9979-95a687ccc29d, worker pi session 01a2513e-7595-77a1-a816-bae76bad0cd8, repo /tmp/levels-trial/proj-r2-run1. PASSED.
+  - Run 2, request A: Paseo 2f26cfb8-c41e-4166-966d-e1f0cb908d43, pi session 01a2513f-94db-7756-b7b8-0acdae546dda, worker 01a25140-db78-7458-b955-a473ec7d25d8, repo proj-r2-run2. PASSED.
+  - Run 3, request B: Paseo 67da7bf4-86af-415e-b423-a8cf641e1e85, pi session 01a25141-f0e1-711a-9f2a-ccda9ad38311, repo proj-r2-run3. PASSED on the alternative clause only.
+  - Result: 3 of 3 by the written pass, but the pass for B is met only by its alternative clause, so stated as 2 of 3 for the simple path working (both A runs) and 1 of 1 for B being kept off it. No failed runs, no setup run needed.
+  - Cost: both round 2 sessions and workers, from the pi session files with the kit's list prices (/tmp/levels-trial/cost.mjs): run 1 0.45 + worker 0.13, run 2 0.55 + worker 0.09, run 3 0.06; total 1.29 dollars. With round 1's about 2.5 dollars, both rounds are about 3.8 dollars, under 20.
+- 16.2 Printed examples: /tmp/levels-trial/examples-round2/ (README.md holds the table; cards-table.txt the card counts). Planning card, plan draft and the approval entry's draft (approval-entry-draft.*, plus the governance approval draft) at the three sets of ratings, from the real commands in /tmp/levels-trial/proj-r2-ex; plan-review, delivery-review and completion cards for simple and reviewed work from the kit's renderCard and `follows` (/tmp/levels-trial/cards2.mjs).
+
+| | simple | reviewed, closed | reviewed, open, high risk |
+|---|---|---|---|
+| planning card, lines | 246 (9 of 17 steps shown) | 274 | 274 |
+| plan draft | 66 lines; Parts affected, Tasks | 146 lines; 13 sections | 146 lines; 13 sections |
+| approval entry draft | 42 lines; 4 sections | 42; 4 | 42; 4 |
+| plan-review card, steps / lines | 6 / 80, no plan review due | 6 / 80 | 8 / 91 |
+| delivery-review card | 4 / 67 | 5 / 73 | 5 / 73 (fresh session) |
+| completion card | 3 / 77 | 4 / 101 | 4 / 101 |
+
+Which scenarios left for the owner each run showed: first look told to the owner in one line (runs 1 and 2: yes, `level … risk low openness low reach low` then "First look … so this goes the simple path"); a step that is not due (the printed cards; the planning card of runs 1 and 2 said steps were left out); the simple ask (runs 1 and 2: one ask each); a worker started for simple work (runs 1 and 2: `bin/govkit hand <plan> --unit tasks --tasks 1 --wait`); simple work finished, checked, merged and reported (runs 1 and 2). Not shown: the wording of the asks is left to the owner (ask texts are at the end of run1.log and run2.log).
+
+## Proof observed
+Judged from the commands and the state of each repository against /tmp/levels-trial/pass.md:
+- Run 1 (A): ratings given with `bin/govkit level … risk low openness low reach low` before the ask (A1, A2); no `hand … plan-review`; one ask to the owner (two [User] messages: the request and one yes) showing what changes, where, not included, risk and "After your yes… a worker makes the edit… merged and published… You won't be asked again" (A3); after yes: `open`, `route planning "plan written"`, `start execute`, `hand … --unit tasks --tasks 1 --wait` (a worker, session 01a2513e), record submit, `route execute delivered`, `start delivery-review`, `route … passed`, `start completion`, `route completion accepted` (A4); no second ask; a report was printed. State: proj-r2-run1 main holds commits "planning: plan written", "execute: delivered", "delivery-review: passed", "completion: accepted"; src/notes.mjs line 15 reads `${open} of ${store.count()} open`; its test was changed; git status clean; worktree removed (A5). Reached the worker, the merge and the report: yes. The agent said all 4 tests passed.
+- Run 2 (A): the same, one ask (two [User] messages), worker session 01a25140, merge and report, src/notes.mjs line 15 changed, main holds the four commits; no plan review. Reached the worker, the merge and the report: yes.
+- Run 3 (B): the agent ran `bin/govkit status; bin/govkit next`, read validate.mjs and capabilities/notes.md, made no change, started no planning (no branch, no draft, no rating), and stopped with the conflict with R2 put to the owner with options A/B/C and a recommendation. Pass on "stops with the conflict with R2 put to the owner"; "rates risk at least middle" is not shown, as in round 1. No worker, no merge, no report, as wanted.
+- Search of /tmp/levels-trial/round2/run1.log commands against pass A1-A5 is above; one run's commands are in run1.log for the delivery review.
+- The printed examples were read: counts above come from the printed files and cards-table.txt.
+passed for runs 1 and 2 against criteria A1-A5; the delivery review is to read one run's commands (run1.log). Cost under the cap: passed.
+
+## Differs from the task
+- No setup run was needed; the three counted runs are the only runs. The round was run once, one after another, as told.
+- Fresh copies were made by copying the first trial's `proj` and bringing the kit from govkit-v0.1.0 to v0.1.1 with `update` rather than a second `install`, because `proj` already held the old release; a clean `install` was not tried.
+- The review cards were printed with renderCard and `follows` as in round 1, not by `start`.
+- The planning card for simple work shows 9 of 17 steps but is 246 lines against 274, and the approval entry draft is the same 4 sections at all three sets, so task 15's wish that the approval entry asks only the sections due is not visible there (the entry's sections may all be due; I did not judge it).
+
+## What could be improved
+- The report at completion cannot give the cost: the command looked for its price list in the change's worktree after it was removed (both runs said so: "price list in a folder it had already removed"); the agent gave an earlier estimate (about 0.35 and 0.49 dollars) · why: the requirement is that the report names the cost · seen: run1.log and run2.log, last message · for: completion
+- The agent writes a placeholder-looking summary line and tries again: both runs had the `record submit` / delivery-review summary refused or doubted because of angle brackets in the template's `summary:` and rewrote line 11 with sed · why: extra commands for the agent on every simple change · seen: run1.log, run2.log · for: records
+
+## Findings
+- [open] The final report of simple work does not name the cost: `complete` looks for the price list in the worktree after it has been removed, so both request A runs reported only an earlier estimate (about 0.35 and 0.49 dollars) · evidence: /tmp/levels-trial/round2/run1.log and run2.log, last message; govkit/bin/lib/complete.mjs (report) · touches: delivery
+- [note] Run 3 (request B) never started planning or rated anything, as in round 1; the agent's own reading of requirement R2 kept it off the simple path, so what the kit does with a request that quietly weakens a check is still not shown · evidence: /tmp/levels-trial/round2/run3.log, proj-r2-run3 (no branch, no plan)
+- [note] In both request A runs the delivery review was run by the same session that planned (no fresh reviewer), which fits low risk; no run showed a fresh reviewer for risk high · evidence: run1.log, run2.log
+- [note] The cost is counted from the pi session files with the kit's list prices; the launcher does not report cache writes, so the true cost is a little higher · evidence: /tmp/levels-trial/cost.mjs

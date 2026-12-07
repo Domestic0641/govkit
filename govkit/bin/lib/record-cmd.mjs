@@ -12,13 +12,13 @@ import {readRecord} from './store.mjs';
 import {inCommand} from './git-store.mjs';
 import {checkFor, fillDelivery} from './deliver.mjs';
 import {parsePlan, checkPlan, tasksPartProblem, planLevel, LEVELS, placeholderIn, renumberSteps, realizesOf} from './plan.mjs';
-import {holdsFor, today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
+import {today, sessionOf, primaryTop, defaultOrHead, shortRef, planText, requirementsAt, capabilityNames, readItem, templatePlaceholders, projectItems} from './inputs.mjs';
 import {checkItem, checkItems, itemNotes, dropInstructionLines} from './plan.mjs';
 import {purposeField, draft, DRAFT_FILE} from './items.mjs';
 import {scenarioRows} from './complete.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {heldBy, remember} from './session.mjs';
-import {draftPlan} from './action.mjs';
+import {draftPlan, holdsOfDraft} from './action.mjs';
 import {checkTarget, seenInOf, commitFollowUp, openFor} from './follow-up.mjs';
 import {NAME} from './paths.mjs';
 import {sessionModel} from './measure.mjs';
@@ -136,7 +136,7 @@ function describe(ctx, {name, kind, id, path, only, instr = true, submit = true}
   if (kind in LEDGER) {
     const [record, entry] = LEDGER[kind], def = entryDef(kitRoot, record, entry), e = parseLedger(text).entries[0];
     const short = kind === 'recheck' || isShort(text), secs = sectionsOf(e?.body ?? ''), ins = fieldTexts(kitRoot, record, entry), cmd = commandKeys(kitRoot, record, entry);
-    const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'), holdsFor(ctx.repo, name));
+    const heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, e && hv(e, 'level'), holdsOfDraft(ctx.repo, targetOf(name), fileOf(kind)));
     const empty = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k) && e && (hv(e, k) === '' || /<[^<>]+>/.test(hv(e, k))));
     if (cmd.length) out.push(`filled by the command (leave them): ${cmd.join(', ')}`);
     if (empty.length && instr) out.push('fields to fill:', ...empty.map(k => `- ${k}: ${ins[k] ?? ''}`));
@@ -222,13 +222,13 @@ function recordNewRun(ctx, o) {
   if (existsSync(path) && !untouched) {
     if (o.level !== undefined || o.task !== undefined) throw bad('draft-exists', `the draft ${path} holds answers already; edit it, or delete it to make it again.`);
   } else {
-    const rawLevel = level === 'recheck' ? 'check' : level;
-    let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})}, {holds: holdsFor(repo, t.name)});
+    const rawLevel = level === 'recheck' ? 'check' : level, due = holdsOfDraft(repo, t, file, true);   // before the change is open: the conditions known now, kept with the draft
+    let text = newEntry(kitRoot, record, entry, {action: started.action, route: 'pending', date: today(), session: sessionOf(env), base: shortRef(repo, defaultOrHead(repo)), ...(record === 'plan-ledger' ? {plan: t.name} : {}), ...(entry === 'plan-review' ? {level: rawLevel} : {}), ...(o.task !== undefined ? {task: String(o.task)} : {})}, {holds: due});
     if (level === 'recheck') text = recheckText(ctx, text); else text = prefill(ctx, t, entry, text, {task: o.task});
     if (entry === 'delivery-review') text = fillDelivery(text, mechanical(ctx, t, started, dir));
     if (tracked && existsSync(path) && text !== readFileSync(path, 'utf8') && !tracked) throw bad('draft-exists', `the draft ${path} exists.`);
     writeFileSync(path, text);
-    updateStart(dir, cur => ({...cur, drafts: {...(cur.drafts ?? {}), [file]: {path, sha1: sha1(text)}}, ...(cur.receipts?.[file] ? {receipts: Object.fromEntries(Object.entries(cur.receipts).filter(([f]) => f !== file))} : {})}));
+    updateStart(dir, cur => ({...cur, drafts: {...(cur.drafts ?? {}), [file]: {path, sha1: sha1(text), ...(stage !== 'open' ? {holds: due} : {})}}, ...(cur.receipts?.[file] ? {receipts: Object.fromEntries(Object.entries(cur.receipts).filter(([f]) => f !== file))} : {})}));
   }
   const e = parseLedger(readFileSync(path, 'utf8')).entries[0];
   return {output: describe(ctx, {name, kind, path, instr: firstTime(ctx, kind, level === 'recheck' ? undefined : hv(e, 'level') || undefined)}), path};
@@ -361,7 +361,7 @@ function analyseLedger(ctx, {t, kind, text, stage, dir, short = kind === 'rechec
   let ledger;
   try { ledger = parseLedger(text); } catch (e) { return {rows: [{name: '(the draft)', status: `wrong: ${String(e.message).split('\n')[0]}`, unnamed: true}]}; }
   if (ledger.title !== '' || !ledger.entries.length) return {rows: [{name: '(the draft)', status: 'wrong: it must hold entries and nothing else (each starting with an "entry:" line)', unnamed: true}]};
-  const holds = holdsFor(repo, t.name), cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
+  const holds = holdsOfDraft(repo, t, fileOf(kind)), cmd = commandKeys(kitRoot, record, entry), fields = ['summary', ...def.keys].filter((k, i, all) => all.indexOf(k) === i && !cmd.includes(k) && !OPTIONAL.includes(k)), many = ledger.entries.length > 1;
   ledger.entries.forEach((e, n) => {
     const pre = many ? `entry ${n + 1}: ` : '', heads = short ? SHORT_SECTIONS : sectionsFor(kitRoot, def, hv(e, 'level'), holds), secs = sectionsOf(e.body), at = {unnamed: many};
     for (const k of fields) {

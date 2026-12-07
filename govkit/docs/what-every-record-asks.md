@@ -212,27 +212,45 @@ Template: `govkit/records/governance-ledger.md`
 
 (written by the command) Written by the command from the items and purposes and the "What comes next" section: each item as a block, a new capability explained once, and "If you say yes" last. Leave it as the template gives it; whatever is written here is replaced. The owner is shown this text, and the check fingerprints its inputs.
 
+**What it serves**
+
+Due only when the work is on the simple path.
+
+The capability the item serves, in one line. Then each open follow-up for that capability, read: taken up by the item, left or not applicable; or "none open".
+
 **How it was worked out**
+
+Due only when the work is beyond the simple path.
 
 The request in the owner's words, and the points the conversation settled: what was proposed and changed, and what the owner ruled out.
 
 **Research relied on**
 
+Due only when the work is beyond the simple path.
+
 Each research entry the intent rests on, by number, with the one thing in it that shaped the intent or ruled something out. Or "none needed: <why>".
 
 **Capabilities and overlaps**
+
+Due only when the work is beyond the simple path.
 
 Why each requirement belongs to the capability it is in. Only the capabilities the request needs: an existing one when its purpose fits, a new one only when none fits, with one line each on what it covers and leaves out, and which is existing and which is new. Each overlap with another item or an open plan: taken in, kept apart (name the boundary), or sent on as a follow-up. Or "none found". Judge it by the rule `capabilities` (`govkit rule capabilities`).
 
 **Why these items**
 
+Due only when the work is beyond the simple path.
+
 Why each item is needed, and why no two can be one. The fewest items that deliver what the owner wants, each one outcome the owner would accept on its own.
 
 **What comes next**
 
+Due only when the work is beyond the simple path.
+
 The recommendation, which is printed last in the text the owner is shown: the item or items to work on next, and why. Also what each item depends on, or that nothing depends on anything, and what the owner said matters most.
 
 **Follow-ups read**
+
+Due only when the work is beyond the simple path.
 
 Each open follow-up for these capabilities, read: taken up (by which item), left or not applicable. The command writes "none open" when none is open; answer it when some is.
 

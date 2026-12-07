@@ -109,6 +109,11 @@ inputs end with "First look": the agent is asked for the three ratings as
 an educated guess, before anything is drafted, with the `govkit level` line
 that gives them. A later `start` prints the first look with the inputs.
 
+For simple work, planning is started again after the first look
+(`start planning` once more, now that the ratings are known): that start
+prints the short card and the short drafts, with the steps and sections
+the ratings do not call for left out.
+
 Once per session. The command keeps, for each session (`GOVKIT_SESSION` or
 `PI_SESSION_ID`), the file `.govkit/sessions/<session>.json` in the primary
 checkout: the card of each action and stage the session was given, each by

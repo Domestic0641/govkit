@@ -668,7 +668,8 @@ test('govkit level: an agent may raise it with a reason, only the owner lowers i
 // ---- the ratings: govkit level for a plan with ratings
 const RATED_LINES = 'Risk: low (first guess): nothing is published\nOpenness: low (first guess): one clear way\nReach: low (first guess): one file';
 const RATED_PARTS = '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n';
-const ratedPlan = () => PLAN().replace(/^Review: .*\nWhy: .*/m, RATED_LINES).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered');
+// A plan with ratings is built by a worker: on the simple path a task kept `here` is refused.
+const ratedPlan = () => PLAN().replace(/^Review: .*\nWhy: .*/m, RATED_LINES).replace('## Simpler alternatives considered', RATED_PARTS + '## Simpler alternatives considered').replaceAll('Where: here', 'Where: a worker');
 const line = (p, label) => new RegExp(`^${label}: (.*)$`, 'm').exec(read(p))?.[1];
 
 test('govkit level on a rated plan draft: any rating, with a reason or the owner\'s words, written in the draft and committed nowhere; simple needs the owner', () => inRepo(repo => {
@@ -690,6 +691,19 @@ test('govkit level on a rated plan draft: any rating, with a reason or the owner
   level(ctx(repo), {...args, words: ['simple'], owner: 'take the simple path'});
   assert.equal(line(p, 'Path'), 'simple: take the simple path'); assert.equal(line(p, 'Risk'), 'low: set by the owner: it is only a note');
   assert.equal(git(repo, 'rev-parse', 'HEAD'), before, 'nothing is committed before the change is open');
+}));
+
+test('govkit level <plan> simple with the owner\'s words writes the Path line only: each rating, its reason and its first-guess mark stay as they were', () => inRepo(repo => {
+  seed(repo); approveIntent(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  const dir = draftChecked(ctx(repo), {plan: ratedPlan()}), p = join(dir, 'plan.md'), was = read(p), args = {name: 'p1', words: ['simple']};
+  assert.match(was, /^Risk: low \(first guess\): nothing is published$/m);
+  level(ctx(repo), {...args, owner: 'yes, take the simple path'});
+  const now = read(p);
+  assert.equal(now, was.replace('Reach: low (first guess): one file', 'Reach: low (first guess): one file\nPath: simple: yes, take the simple path'), 'the Path line is the only change');
+  for (const l of ['Risk: low (first guess): nothing is published', 'Openness: low (first guess): one clear way', 'Reach: low (first guess): one file']) assert.ok(now.split('\n').includes(l), l);
+  level(ctx(repo), {...args, owner: 'simple, I said'});
+  assert.equal(read(p), was.replace('Reach: low (first guess): one file', 'Reach: low (first guess): one file\nPath: simple: simple, I said'), 'said again: the Path line is replaced and nothing else');
 }));
 
 test('govkit level on a rated plan: an agent raises with a reason in a commit of its own, only the owner lowers, the owner\'s word for simple is a Path line, the approval stands', () => inRepo(repo => {
