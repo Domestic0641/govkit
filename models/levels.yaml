@@ -4,6 +4,6 @@ plan-reviewer:
   thinking: "high"
   owner: "But please send to fable high for review . And have it rvejw our entire precplannign discussion"
 worker:
-  model: "claude-bridge/claude-sonnet-5-5"
+  model: "claude-bridge/claude-fable-5-2"
   thinking: "medium"
-  owner: "Sonnet medium executes by default (the owner's practice); the Fable setting was for tasks 11 and 12 only"
+  owner: "Judgment, recommendations and final wording are done on Fable 5.2 at medium effort (this repository's AGENTS.md); task 15 writes card steps and template instructions"
