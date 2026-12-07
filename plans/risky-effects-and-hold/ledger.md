@@ -376,3 +376,33 @@ revised meaning; changed since the last approval: Executive summary, Parts affec
 - count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: risky-effects-and-hold
+action: plan-review
+route: passed
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: ee6aa1001
+summary: the revision answers the review's three findings; the hold is back to a plain command on the owner's choice; one note for task 3
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- The hold is a plain command again (`govkit hold`, `hold … go`), run by the session that took the yes as its next step, on the owner's choice (findings 4.1, 4.2): Decision "How a hold is kept", the What changes where row, Parts affected, task 3, step 5.3 and the Documentation lines; no `--hold` option remains.
+- Step 5.3: on the simple path a later yes to an action takes `plan written --owner` (finding 4.3).
+- Notes 4.4 to 4.6: "Actions" is a task label, a task without it has none (steps 1.3, 5.4), and task 1's tests are named so its proof runs them (steps 1.6, 1.7).
+
+
+## Checked against
+Findings 4.1 to 4.6 of entry 4; commit 1547b11ae and the plan as it stands; every line of the plan naming hold or held, read for a leftover `--hold`, `go` verb or opening-commit wording (none); `govkit/bin/lib/level.mjs` setRatings (refuses an uncommitted plan) and `action.mjs` openRun (makes no commit).
+
+## Findings
+- [note] The hold commit should hold only its trailer, so `govkit hold` works right after open, before the plan is committed; `govkit level`, its model, refuses then (task 3, step 3.1) · evidence: govkit/bin/lib/level.mjs setRatings (plan-changed refusal); govkit/bin/lib/action.mjs openRun (makes no commit)
