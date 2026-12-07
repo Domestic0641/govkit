@@ -599,3 +599,192 @@ none
 
 ## Findings
 - [note] `govkit/trace.md` line 15 still names `stays-within-plan` for the actions comparison; it should name `actions-match` · evidence: govkit/trace.md 15 (outside this task's files, not edited)
+
+---
+
+entry: 13
+kind: delivery-review
+record: plan-ledger
+plan: risky-effects-and-hold
+action: delivery-review
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: 2e3e1151c
+summary: All six tasks are delivered and their proofs pass, but the project check fails on two template-pinning tests no task updated; two small text gaps are notes.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern "actions" tests/govkit/plan.test.mjs tests/govkit/hand-packets.test.mjs` · exit 0 · 3.6 s
+    # Subtest: actions: the asks show the numbered block (or one line saying none) before "If you say yes", then the choice
+    ok 5 - actions: the asks show the numbered block (or one line saying none) before "If you say yes", then the choice
+      ---
+      duration_ms: 1.565609
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3504.215767
+- task 2 · `node --test tests/govkit/plan.test.mjs tests/govkit/check-route.test.mjs tests/govkit/open.test.mjs` · exit 0 · 36.3 s
+    # Subtest: actions: the asks show the numbered block (or one line saying none) before "If you say yes", then the choice
+    ok 204 - actions: the asks show the numbered block (or one line saying none) before "If you say yes", then the choice
+      ---
+      duration_ms: 1.074125
+      type: 'test'
+      ...
+    1..204
+    # tests 204
+    # suites 0
+    # pass 204
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 36246.744875
+- task 3 · `node --test tests/govkit/hold.test.mjs` · exit 0 · 3.7 s
+    # Subtest: hold on the simple path: a plan written and then held waits; next says held and execute is refused
+    ok 2 - hold on the simple path: a plan written and then held waits; next says held and execute is refused
+      ---
+      duration_ms: 1499.444527
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 3641.00153
+- task 4 · `node --test --test-name-pattern "simple" tests/govkit/complete-merge.test.mjs` · exit 0 · 30.1 s
+    # Subtest: work beyond the simple path still asks: the owner's words are needed, and the check names the ratings and any raise since the approval
+    ok 9 - work beyond the simple path still asks: the owner's words are needed, and the check names the ratings and any raise since the approval
+      ---
+      duration_ms: 4383.575895
+      type: 'test'
+      ...
+    1..9
+    # tests 9
+    # suites 0
+    # pass 9
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 30078.437222
+- task 5 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 5 · `node --test tests/govkit/render.test.mjs` · exit 0 · 0.3 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 13 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 19.501264
+      type: 'test'
+      ...
+    1..13
+    # tests 13
+    # suites 0
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 227.00304
+- task 6 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 6 · `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` · exit 0 · 0.8 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 19 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 44.172834
+      type: 'test'
+      ...
+    1..19
+    # tests 19
+    # suites 0
+    # pass 19
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 755.972077
+
+## Mechanical check
+- Size: 27 files changed, +346 -61 lines
+- Changed, and no step or Read line names it: tests/govkit/action-corrections.test.mjs, tests/govkit/deliver.test.mjs, tests/govkit/flow.mjs, tests/govkit/hand-shared.mjs, tests/govkit/records.test.mjs
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 8): The task's proof runs only `plan.test.mjs`; I also ran the two other files because their assertions changed., task 4 (entry 10): Two cases (action taken, none taken) instead of one, and the records test's section list changed., task 5 (entry 11): The delivery review's comparison sits in the description of `stays-within-plan` and not in its Ask, because an Ask must equal a template section heading.
+- Open or note findings in the evidence: 9.1 [note] The hold is read from the newest `Govkit-Hold` commit on the change branch; a hold made before `open` is impossible (it refuses `not-open`), so on the simple path the ask's hold step runs after the yes opens the change · evidence: govkit/bin/lib/level.mjs `hold`, 12.1 [note] `govkit/trace.md` line 15 still names `stays-within-plan` for the actions comparison; it should name `actions-match` · evidence: govkit/trace.md 15 (outside this task's files, not edited)
+- Project check: `node --test tests/govkit/*.test.mjs` failed (exit 1) · 326.4 s
+    not ok 538 - the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due
+      ---
+      duration_ms: 83.941244
+      type: 'test'
+    not ok 556 - the two independent reviews hold one section for each question of their level
+      ---
+      duration_ms: 9.41221
+      type: 'test'
+    …
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 587 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.889925
+      type: 'test'
+      ...
+    1..587
+    # tests 617
+    # suites 11
+    # pass 615
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 326297.481804
+- Proof lines: task 1 75c630fba1d2; task 2 9ed0bb5e9153; task 3 cf50d287b043; task 4 816dac893a3c; task 5 383cbf2fab39; task 6 09175f24756c
+- Checked on: code fb224a71f10373c8efda44cdfe75554c5561a770 · default branch ee6aa10012293c6abafc803ee148b3d0e7437c3c · project check failed
+flags: unplanned file (5); differs from the task, task 2; differs from the task, task 4; differs from the task, task 5; project check failed
+
+## What was read and what the check flagged?
+Read: the mechanical check above; the plan (Meaning, Tests, Documentation, tasks 1-6); evidence entries 7-12; the changed-file list; the whole diff ec3f458ba..2e3e1151c for govkit/, AGENTS.md and the test files; `tests/govkit/hold.test.mjs` whole; the two failing tests in `tests/govkit/record.test.mjs` (line 289) and `tests/govkit/records.test.mjs` (line 172). The check flagged: every task proof passed (tasks 1-6, exit 0); five changed files that no step or Read line names; evidence that differs from the task for tasks 2, 4 and 5; two notes (9.1 hold only after open, 12.1 trace row); and the project check failed, 615 pass and 2 fail (tests 538 and 556).
+
+## Is each task delivered as planned?
+- Task 1: delivered. `govkit/records/plan.md` has the Meaning section "Actions that need a yes" after Parts affected, with no When line, naming rule `always` rule 1, and the task "Actions:" line in the instructions and the template. `plan.mjs`: `parsePlan` returns `actions` (empty for "none" or no section) and each task's `actions`; `Actions` is a task label; `checkPlan` requires the section only when rated and `forAsk`, so an older open plan without it reads as none; the section is in `PROTECTED`; placeholders are checked on the task's Actions text. The packet now carries an intro telling the worker that only the Actions line is approved (`hand.mjs` `tasksInputs`, consumed at `hand.mjs:305`). Proof passed (5 tests).
+- Task 2: delivered. `actionsBlock`, `choiceBlock` and `asksEnd` put "### Actions that need your yes" (numbered, or the none line) before "### If you say yes", add the "Only the actions listed above are taken…" bullet, and end `planShown`, `askShown` and `simpleShown` with "### Your choice" (approve and begin recommended, worded per path; approve and hold; revise; withdraw) and "Say yes to approve and begin." `intentShown` is unchanged. Ending assertions in the three test files changed. Proof passed (204 tests). Running the other two files beyond the named proof is the task's own Proof as written in the plan, so the "differs" line is harmless.
+- Task 3: delivered. `level.mjs` `hold`: refused without `--owner` and off an open change; a commit of the same tree carrying only `Govkit-Hold: held|go: <words>`; a repeat hold or a go on unheld work writes nothing. `holdOf` reads the newest hold trailer on the change branch. `nextOf` gives `{action: null, held}` when the next would be execute; `next` prints "held:", never "nothing"/"ended"; `start` refuses with `held` for any action but planning, plan-review and delivery-review; `hand --unit tasks` refuses; `status` shows "held by the owner" with the go command. `govkit.mjs` has the verb, options, arity, usage, example and note. Proof passed (2 tests, both paths).
+- Task 4: delivered. Evidence template has "Actions that needed a yes"; `simpleReport` lists each taken action per task or "none was taken", printed under "Actions that needed a yes, taken:". Two cases instead of one, and the records test's section list follows the template: both inside the task. Proof passed (9 tests).
+- Task 5: delivered, with two small gaps (notes below). Rule 1 of `always.md` holds the six actions, the project's additions under "Actions that always need a yes", the publishing-setting exception and the stop-and-ask-alone; Summary line updated; `AGENTS.md` managed block matches the rule text and "What is where" names `hold`. Cards: planning (develop-meaning, write-simple-tasks, write-tasks, approve-meaning with the choice and `govkit hold` as the very next step, settle-findings for a returned action), worker, execute, delivery-review. Gaps: the `approve-meaning` step's `Options:` line still reads "approve / revise / withdraw" while its Ask now offers four choices; `trace.md` names `stays-within-plan` for the comparison (12.1) and gives no new served-by for the changed stop requirement. Proof passed.
+- Task 6: delivered. New step 4 `actions-match`, no When line, in the records list and both routes' decided-by; `stays-within-plan` is back to its old wording; the delivery-review template has "## Was every action taken covered by an approval?" with no When line. Proof passed (19 tests). But this new template section broke a test the task did not name (finding 1).
+
+## Did anything unplanned change?
+The five files no step or Read line names are all explained and inside their tasks: `tests/govkit/action-corrections.test.mjs` and `tests/govkit/deliver.test.mjs` add the new Meaning section to rated plan fixtures, so their asks pass the check now that the section is required for the ask (task 1); `tests/govkit/hand-shared.mjs` adds the `Actions: ACTION-TWO-MARK` line that step 1.7's packet assertion reads (task 1); `tests/govkit/flow.mjs` gives `execute` an `actions` argument for the simple report cases (task 4); `tests/govkit/records.test.mjs` updates the evidence section list (task 4). `tests/govkit/action-intent.test.mjs` is in task 3's Read and gets the same fixture section. Nothing else outside the tasks changed. The actions comparison (the new `actions-match` question, which this entry's template, from the kit on main, does not yet hold): every task's "Actions:" line is none, the plan predates its own section, no later yes is on the ledger, and the evidence and the diff show no listed action taken (no push, install, Windows step, other project or deletion outside the branch; `AGENTS.md` was regenerated inside the branch). None taken. Within the plan: Every changed file is in Parts affected (`tests/govkit/` is listed as a folder; the plan's own files are records). Nothing raised the ratings: the work stays at risk, openness and reach high, as rated. I checked the requirements the item did not name that touch what changed: "What is recorded as approved is what was shown" still holds, since the actions section is protected and composed into the ask; "Every ask can be answered with one word" is served better by the choice block; the intent ask keeps its ending, so the "An intent to approve" scenario still holds. None is made untrue.
+
+## Were the planned tests and documents made?
+Tests: all six planned tests were written and their proofs passed, as the check shows: the actions section cases in `plan.test.mjs` and the packet assertion (task 1); the new ending and the two-actions/none case (task 2); `hold.test.mjs` on both paths (task 3); the simple report cases (task 4); framework and render still load (tasks 5, 6). But the work broke two existing tests that pin the templates, and the project check fails (finding 1). Documents: `always.md` makes its planned point and is true of what was built; the `hold` help and note say how to hold and release with the owner's words and match `level.mjs`; `AGENTS.md` "What is where" names `hold`.
+
+## Is each scenario shown by evidence?
+Some actions always need the owner's yes:
+- The work needs a listed action: shown by the plan section, `actionsBlock` and the two-actions case (task 1, 2 proofs). To check: run `node govkit/bin/govkit.mjs` with a plan that lists two actions through `route … --check` (or read the "actions:" case in `tests/govkit/plan.test.mjs`); the ask shows "Actions that need your yes" numbered 1 and 2 before "If you say yes".
+- An action not approved turns up: shown only by text (worker card, the packet intro, execute card, settle-findings); no proof exercises it, as planned. To check: read the worker card step `do-unit` and planning `settle-findings`; they say stop before it, return it open, ask about that one action alone, add it to the task's Actions line.
+- A project adds to the list: rule 1 names the heading "Actions that always need a yes" in the project's own agent rules and says the kit's list cannot be reduced. To check: `bin/govkit rule always` after merge; rule 1 shows the six actions and the heading.
+- The project's publishing setting: rule 1 and the none line say the merge and push under the setting are not on the list. To check: a plan ask with no actions reads "None are needed beyond this change's own branch and the project's publishing setting."
+- What was done is checked: the evidence section and the `actions-match` step exist; this review did the comparison by hand because the kit on main does not yet ask it. To check: after merge, the delivery-review entry of the next change holds "Was every action taken covered by an approval?".
+- Simple work: `simpleShown` ends with the actions block and the choice; the report lists actions taken (task 2 and 4 proofs). To check: the report of the next simple change shows "Actions that needed a yes, taken:".
+Approved work can be held: beyond the simple path, simple work held, and the go-ahead are shown by `hold.test.mjs` (proof task 3). Where things stand: the status line is asserted in the same test. To check: on a held change, `bin/govkit status` shows "held by the owner ("<words>")" and the go command.
+An approval is a plain summary: intent ask, new capability, hand-written summary and full text unchanged (existing tests in the task 2 proof pass); one small item and simple work end with the block and the choice (`askShown`, `simpleShown`, task 2 proof); no record names: the block and choice contain no file or section names. A meaning to approve: To check: the plan ask shows the actions block and ends with "Your choice" and "Say yes to approve and begin." The actions that need a yes: To check: the numbered block, or one none line, and the bullet "Only the actions listed above are taken; any other stops the work and is asked about alone." The choice at the end: To check: four numbered choices, approve and begin marked recommended, each saying what it does.
+The owner is stopped only …: unchanged scenarios are shown by the existing tests in the proofs; the new exception (a listed action not approved) is carried by the worker and planning cards.
+
+## What could be improved
+- The `Options:` line of a card step is not checked against the choices its Ask text offers, so `approve-meaning` can drift (it says approve / revise / withdraw while the ask offers four) · why: the card schema check is the only guard on card consistency · seen: `govkit/cards/planning.md` line 144 · for: records
+
+## Findings
+- [open] The project check fails on two tests that pin the templates this change edited, and neither file is named by any task: `tests/govkit/record.test.mjs` line 289 expects the Meaning sections due for simple work to be only "Parts affected" (and the beyond list without the new section), but "Actions that need a yes" now has no When line and is due on both paths; `tests/govkit/records.test.mjs` line 172 (`DQ`) lacks the delivery-review section "## Was every action taken covered by an approval?" added by task 6 · evidence: the mechanical check, project check not ok 538 and 556; `govkit/records/plan.md`, `govkit/records/plan-ledger.md` · touches: tasks
+- [note] `govkit/trace.md` names `stays-within-plan` for the actions comparison (it is now `actions-match`), and the changed stop requirement's row does not name the new stop for an action not approved · evidence: govkit/trace.md lines 15 and 62
+- [note] The `approve-meaning` step's `Options:` line still reads "approve / revise / withdraw"; its Ask offers approve and begin, approve and hold, revise and withdraw · evidence: govkit/cards/planning.md line 144
