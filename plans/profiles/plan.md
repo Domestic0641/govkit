@@ -7,7 +7,7 @@ Reach: high: a few parts that depend on each other: the model settings and their
 
 ## Executive summary
 - The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort. The kit ships defaults (Haiku medium, Sonnet medium, Opus low, Opus medium, Fable 5.2 low, Fable 5.2 medium), and one line in your host's settings or in a project's settings changes any of them.
-- A project's settings name the profile that takes in new requests; without it, it is the strong planner. This repository names the normal architect.
+- A project's settings name the profile that takes in new requests; without it, it is the strong planner. This repository will name the normal architect by a small change of its own right after this one is merged: the kit that governs this change, as it is on the main branch, refuses a settings line it does not know, so the line cannot be part of this change.
 - From the ratings, one rule picks the profile for each role. The planner follows openness and reach only: the normal planner when both are low or one is middle and the other low, the strong architect when both are high, the strong planner otherwise. A plan is reviewed by the strong planner when the ratings give it to the normal planner, and by the strong architect otherwise, so no plan review runs at low effort. The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner, because a review at low effort misses too much.
 - A task runs on the executor. The plan can put one line on a task that names another profile with a reason: the cheap executor for small mechanical work whose proof is a command that is run, the normal planner for work that needs judgment, or any other.
 - Every worker and reviewer the kit starts lands on the picked model with nothing for the agent to choose. Work that has no ratings (a plan from before them, research before the first look) runs on fixed profiles: strong planner, strong architect for the plan review, executor.
@@ -42,7 +42,7 @@ Reach: high: a few parts that depend on each other: the model settings and their
 - `govkit/rules/always.md`: rule 6 allows planning handed on with the kit's command · used by: every session, through the block rendered into a project's `AGENTS.md`
 - `govkit/docs/`: `ratings-policy.md` (the decisions and their reasons), `hand-over.md` (the profiles, their settings, handing planning on), `action-command.md`, `install-and-update.md` ("Choosing models") · used by: the owner and agents using the commands
 - `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`: the word profile, and the new requirement mapped to its parts · used by: whoever checks or learns the kit
-- `AGENTS.md`, `govkit.yaml`: this repository's own part names profiles, its block of the kit's rules is rendered again from the changed rule, and its settings name the intake profile · used by: every session in this repository
+- `AGENTS.md`: this repository's own part names profiles, and its block of the kit's rules is rendered again from the changed rule; `govkit.yaml` is not changed by this change · used by: every session in this repository
 - `govkit/audit/profiles-live-trial.md` (new): the log of the live trial · used by: whoever reads what the trial showed
 - `tests/govkit/`: the tests of the files above · used by: the project's check
 - Evidence read: research entry 18 (thirteen pieces of our own work rated after the fact, and which model planned and reviewed them), the finished plan `levels` with its ledger (what it left for this change), the host's model file, and this session's Paseo record.
@@ -220,6 +220,7 @@ Profile: cheap-executor: renames only, no judgment
 - Risk picking the planner; a separate writer for what is wanted and for the plan; profiles for work a person reads or uses: as the item says.
 - Any change to how you name a model for a host, a project, a change or one hand-over.
 - Changing this host's settings file: asked at acceptance, done only on your yes.
+- This repository's own intake line in `govkit.yaml`: added by a small change after the merge, when the main branch's kit knows the setting.
 - A release of the kit, and updating any other project.
 - Profiles a project adds, a ranking of models outside the six, and retrying a failed task on a stronger profile or a higher effort.
 - The kit's command changing a session's model: the agent does it with the launcher's tool, or you do.
@@ -259,7 +260,7 @@ Profile: cheap-executor: renames only, no judgment
 - `govkit/docs/install-and-update.md` · whoever installs the kit or sets a host · users · "Choosing models" names `profiles` and `intake` beside `models` · task 8
 - `govkit/docs/action-command.md` · agents using the commands · users · `govkit models`, the hand of planning, the `Profile:` line · task 8
 - `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md` · whoever checks or learns the kit · policy · the word profile; the new requirement mapped to its parts · task 8
-- `AGENTS.md` and `govkit.yaml` · every session in this repository · policy · this repository takes requests in on the normal architect (task 8), and its own rule names the profile for tasks that write rules and final wording in place of a model (task 7)
+- `AGENTS.md` · every session in this repository · policy · its own rule names the profile for tasks that write rules and final wording in place of a model (task 7); it does not yet say that this repository takes requests in on the normal architect, which comes with the settings line after the merge
 
 ### 1. Two checks before the build: the effort arrives, and where the cheap executor is enough
 Realizes: The ratings pick each role's profile
@@ -353,9 +354,9 @@ Read: `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/
 - 8.4 `govkit/design.md`: the word profile
 - 8.5 `govkit/trace.md`: the new requirement and the changed scenario "Nothing chosen" mapped to their parts
 - 8.6 `govkit/needs.md`: what the cards now ask of the commands (the profile line, the hand of planning)
-- 8.7 `govkit.yaml`: this repository takes requests in on the normal architect
+- 8.7 `govkit.yaml`: holds no `intake` line in this change: the kit on the main branch, which governs this change, refuses a setting it does not know, so the line is added after the merge; `AGENTS.md` does not name an intake setting either
 - 8.8 `govkit/docs/install-and-update.md`: "Choosing models" names `profiles` and `intake` beside `models`, for a project and for the host
-Proof: `node govkit/bin/check-cards.mjs && grep -c '^intake: normal-architect$' govkit.yaml` passes and prints 1
+Proof: `node govkit/bin/check-cards.mjs` passes and `git diff main -- govkit.yaml` prints nothing
 Where: a worker, on Fable 5.2 at medium effort, named on the hand-over: the owner's choice for tasks that write rules, documents and final wording
 
 ### 9. A live trial of the stop and the offer

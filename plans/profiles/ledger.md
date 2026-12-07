@@ -962,5 +962,151 @@ none
 
 ## Findings
 
-- [open] Step 8.7 cannot be delivered in this change as it stands: `bin/govkit` runs the kit as committed on `main`, whose settings reader refuses the new line (`govkit.yaml is malformed: "intake" is not a setting; the settings are publication, check, review, actions, models`). Once the line is committed on the change's branch, `govkit deliver-check` reads `govkit.yaml` at HEAD and cannot read the project's check, and completion reads it in the tree the merge would produce and fails with `check-failed`, so the change could not be merged by the kit that governs it. The line is in the worktree, as the task's proof asks, and nothing is committed. Ways out for the planner to choose: take the line (and the sentence in `AGENTS.md`) out of this change and add it by a small change after the merge, when `main` knows the key; or have the owner decide another order. Who can supply it: the planning session, and the owner if the plan's proof for task 8 changes · evidence: `git show main:govkit/bin/lib/config.mjs` line 13 and 31; `readConfig(repo, 'HEAD')` in `govkit/bin/lib/deliver.mjs`; `readConfig(repo, tree)` in `govkit/bin/lib/integrate.mjs`; observed by loading the reader from `git archive main govkit` on this worktree's `govkit.yaml` · touches: tasks
+- [corrected] Step 8.7 cannot be delivered in this change as it stands: `bin/govkit` runs the kit as committed on `main`, whose settings reader refuses the new line (`govkit.yaml is malformed: "intake" is not a setting; the settings are publication, check, review, actions, models`). Once the line is committed on the change's branch, `govkit deliver-check` reads `govkit.yaml` at HEAD and cannot read the project's check, and completion reads it in the tree the merge would produce and fails with `check-failed`, so the change could not be merged by the kit that governs it. The line is in the worktree, as the task's proof asks, and nothing is committed. Ways out for the planner to choose: take the line (and the sentence in `AGENTS.md`) out of this change and add it by a small change after the merge, when `main` knows the key; or have the owner decide another order. Who can supply it: the planning session, and the owner if the plan's proof for task 8 changes · evidence: `git show main:govkit/bin/lib/config.mjs` line 13 and 31; `readConfig(repo, 'HEAD')` in `govkit/bin/lib/deliver.mjs`; `readConfig(repo, tree)` in `govkit/bin/lib/integrate.mjs`; observed by loading the reader from `git archive main govkit` on this worktree's `govkit.yaml` · touches: meaning (the reviewer said tasks) · why: the owner chose A: the intake line and its sentence leave this change and are added by a small change after the merge; the summary, Parts affected, Not included and task 8 say so
 - [note] The effort check's doubt bears most on two rules written into `rules/ratings.md` in task 7 ("No plan is reviewed at low effort"; a fresh delivery reviewer never under the strong planner). The rule states them as policy; the policy guide says, first in its new section, that the difference between low and medium has not been seen to arrive on this host · evidence: the task 1 evidence entry, "Proof observed"; `govkit/docs/ratings-policy.md`, "Read this first"
+
+---
+
+entry: 15
+kind: approval
+record: plan-ledger
+plan: profiles
+action: planning
+route: plan written
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: a [to: A. Set the intake right after the merge: the settings line and the half-sentence in this repository's rules leave this change and are added back by a small change of its own once the main branch knows the setting]
+base: 5ef7a883d
+summary: The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model 
+approved: revised meaning
+re-check: in context: the revision answers the open finding of the execute entry on step 8.7 and adds nothing beyond it
+checked: 2026-12-07T21:29:21.974Z
+recorded: 2026-12-07T21:29:24.079Z
+
+## Approved
+The Meaning part of plans/profiles/plan.md as checked (fingerprint 9c93d801ba05).
+## Shown to the owner
+### How it will be built
+
+- The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort. The kit ships defaults (Haiku medium, Sonnet medium, Opus low, Opus medium, Fable 5.2 low, Fable 5.2 medium), and one line in your host's settings or in a project's settings changes any of them.
+- A project's settings name the profile that takes in new requests; without it, it is the strong planner. This repository will name the normal architect by a small change of its own right after this one is merged: the kit that governs this change, as it is on the main branch, refuses a settings line it does not know, so the line cannot be part of this change.
+- From the ratings, one rule picks the profile for each role. The planner follows openness and reach only: the normal planner when both are low or one is middle and the other low, the strong architect when both are high, the strong planner otherwise. A plan is reviewed by the strong planner when the ratings give it to the normal planner, and by the strong architect otherwise, so no plan review runs at low effort. The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner, because a review at low effort misses too much.
+- A task runs on the executor. The plan can put one line on a task that names another profile with a reason: the cheap executor for small mechanical work whose proof is a command that is run, the normal planner for work that needs judgment, or any other.
+- Every worker and reviewer the kit starts lands on the picked model with nothing for the agent to choose. Work that has no ratings (a plan from before them, research before the first look) runs on fixed profiles: strong planner, strong architect for the plan review, executor.
+- The kit compares the session that plans with the profile called for. When planning starts it says where the session stands against the intake profile, and stops nothing. At the first look and whenever a rating changes it says which profile the work calls for and which the session is on. A session on a profile's model at that effort or a higher one counts as at least that profile.
+- A session on a weaker profile stops and asks you: change the session's model, hand the work to a new session on the right profile, or carry on. Your answer is recorded with your words as your choice of planner for that change, and no ask about what is wanted or about the plan can be put to you until it is. It holds for the profile called for when you gave it: if a rating is raised and a stronger profile is called for, you are asked again. A session whose model no profile names is treated as weaker.
+- Changing the session's own model is offered first and recommended, because the session keeps what it has learned. The agent makes the change itself where the host lets it (Paseo does), and the kit then says which profile the session is on.
+- A session on a stronger profile is told which profile the work can go to and does not stop for it. At its next ask it also offers you the cheaper planner: change the session's model, or hand the work on. One command hands the whole planning to a new session you can see, on that profile, with a brief the first session writes; the first session then steps back.
+- Two texts change to stay true. The requirement that you choose each role's model says that a role you chose nothing for runs on the profile the ratings pick. The always-on rule that the session that starts planning owns the change to the end allows one exception: planning handed on with the kit's command, after which the new session owns it.
+- A model you name for a role still wins over every pick, at each of the four places you can name one today. This host's own settings name a model for every role, so here nothing would be picked until those lines are replaced by the six profiles; I will ask you about that at acceptance, and change nothing on the host before.
+- Asking which models a change uses lists each role with its profile, its model and effort, and what picked it: the ratings, the plan's line on a task, or your choice.
+- The rule on rating work and the guide to the ratings policy say who runs on what and why; this repository's own rules name the profile for tasks that write rules and final wording in place of a model.
+- Before anything is built, one small check looks for a sign that the effort the kit sets reaches the model: a prompt that needs reasoning, run three times at low and three times at medium on Opus and on Fable 5.2, and the reasoning each run used. Nothing reports the effort itself, so this is a sign and not a proof. Two pairs of profiles differ only in effort; if medium does not clearly use more reasoning than low, the work stops and comes back to you.
+- One live trial on a scratch project shows a real agent being told, stopping when it is on a weaker profile, and handing on when it is on a stronger one (two runs through Paseo in a workspace of their own, which is archived afterwards; at most 10 dollars).
+- One comparison shows where the cheap executor is enough: four small real tasks, each carried out on Haiku and on Sonnet from the same starting point, judged by whether the task's proof passes when a command runs it, by what a reading of the result finds, and by cost (at most 8 dollars; the results are thrown away). What it shows is written into the line that says when a task is mechanical, and into the policy guide.
+- Left out: risk picking the planner, a separate writer for what is wanted, profiles for work a person reads or uses, any change to how you name a model yourself, and any release of the kit.
+
+### What changes where
+
+The settings, which is what you are most likely to correct. The kit's file, and the host's file in the same shape:
+
+```yaml
+profiles:
+  cheap-executor:
+    model: claude-bridge/claude-haiku-5-5
+    thinking: medium
+  executor:
+    model: claude-bridge/claude-sonnet-5-5
+    thinking: medium
+  normal-planner:
+    model: claude-bridge/claude-opus-5-5
+    thinking: low
+  strong-planner:
+    model: claude-bridge/claude-opus-5-5
+    thinking: medium
+  normal-architect:
+    model: claude-bridge/claude-fable-5-2
+    thinking: low
+  strong-architect:
+    model: claude-bridge/claude-fable-5-2
+    thinking: medium
+```
+
+A project's `govkit.yaml` (this repository's):
+
+```yaml
+intake: normal-architect
+profiles:
+  executor:
+    thinking: high      # only what the project changes
+```
+
+A task in a plan:
+
+```
+Profile: cheap-executor: renames only, no judgment
+```
+
+| Part | Where | What changes |
+|---|---|---|
+| The pick | one function in `govkit/bin/lib/models.mjs` | planner: by openness and reach · plan reviewer: the strong planner for a normal planner's plan, the strong architect for every other · delivery reviewer: the planner's, at least the strong planner · task: executor, or the task's `Profile:` line · research: executor |
+| Order of what wins | `govkit/bin/lib/models.mjs` | one hand-over's option, your choice for the change, a role named in the project, a role named for the host, then the picked profile, whose model comes from the project's `profiles`, then the host's, then the kit's |
+| Which models | `govkit models <plan>` | `- plan-reviewer: strong architect · claude-bridge/claude-fable-5-2 · medium · the plan is above a normal planner's (openness middle, reach middle)` |
+
+### Simpler alternatives considered
+
+- Only the settings and a table in the rule, with the agent passing the model on each hand-over: rejected, because the pick would rest on every agent reading a table right every time, and on a cheaper model that is exactly where it goes wrong; one function costs little and can be tested for every combination.
+- Let the first session always carry on, with no way to hand planning on: rejected, because this repository takes requests in on an architect, so nearly all of its work would still be planned on the strongest models, which is the cost the item is for.
+- Only say when a session is on a weaker profile, with nothing that refuses: rejected, because the session that would skip the stop is the weaker one; the refusal sits in the one check every ask already runs.
+
+### Risks and assumptions
+
+- Assumes: the launcher's record of a session gives its model and effort (checked: this session's own record gives both)
+- Assumes: that record follows a change of model made inside a running session (checked: this session was changed from Opus to Fable 5.2 between two turns; Paseo's record and the session's environment both showed the new model on the next turn)
+- Assumes: a new session started on a plan's name finds the first look the first session gave (checked: read in the start code, which keeps it for the same plan; not run)
+- Assumes: this change is itself governed to its end by the kit as it is on the main branch, so its own workers run on the roles as set today (checked: the launcher runs the committed kit)
+- Assumes: the effort the kit sets on a session reaches the model as its effort; task 1 checks it before anything is built (not checked)
+- Risk: simple work is planned at low effort with no plan review, and its planner checks the result in its own context at low effort, where a review misses most → the project's check and each task's proof are run by the command, not judged; a flag, high risk or size sends the check to a fresh session, which is at least the strong planner; the policy guide records this as the weakest place.
+- Risk: a normal planner's plan is reviewed on a weaker model than today (the strong planner, at medium effort) → the reviewer is still fresh, stronger than the planner and never at low effort; every other plan keeps today's reviewer; risk does not lower a pick; you can name a reviewer for a host, a project or a change; the policy guide records the evidence so the step can be revisited.
+- Risk: the wrong profile is picked for a role without anyone noticing → every hand-over prints the model it started; the listing names what picked it; the function is tested for all nine combinations of openness and reach and for each kind of task line.
+- Risk: sessions stop too often because their model matches no profile → it happens only when a model is read that no profile names; a higher effort never causes it; one answer settles it for the whole change; a host that reports nothing is not stopped.
+- Risk: after the merge this host changes nothing, because its own file names every role → said in the summary; I ask at acceptance whether to replace those lines with the profiles.
+- Risk: a project is updated before its owner has looked at the profiles → the defaults are the models the kit ships today for the same work, except the plan reviewer of a normal planner's plan; no release is cut by this change.
+- Risk: the cost record of a change is wrong where a session's model was changed or planning was handed on: a route gives all the session's use to the model it is on at that moment, and a handed-on planner's use is counted only from the opening of the change → accepted for this change and kept as the follow-up `a-session-s-use-is-recorded-under-one-mo-20261207`; no pick and no check reads the cost record.
+- Risk: planning handed on loses what the first session learned → the brief is required and the card says what it holds; the first look and the drafts stay in place for the new session.
+
+### The ratings
+
+- Risk: middle: it changes which model plans and reviews every piece of work, and a normal planner's plan is reviewed on a weaker model than today; a wrong pick shows on each hand-over and in the listing, and reverting undoes it
+- Openness: high: set by the owner: openness is high because the criteria themselves are extremely undefined
+- Reach: high: a few parts that depend on each other: the model settings and their resolver, the hand-over, the start and check of planning, the plan's task block, and the texts that describe them · raised: the plan review found it: the resolver every hand-over uses and the check every ask runs are parts everything uses
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+Caused by the open finding of task 8's worker (the execute entry): the kit on the main branch refuses the new settings line, so this repository's intake line leaves this change and is added after the merge.
+
+## Follow-ups read
+- when-risk-is-rated-high-the-plan-s-revie-20261207 · When risk is rated high, the plan's reviewer moves one profile up (open when the Meaning was checked)
+- test-the-profile-rules-by-replaying-fini-20261207 · Test the profile rules by replaying finished plans and deliveries on two profiles and comparing what each finds, inside one rating cell (open when the Meaning was checked)
+- setting-a-model-for-one-task-takes-the-p-20261207 · Setting a model for one task takes the planner's own reason, so that --owner holds only the owner's words (open when the Meaning was checked)
+- the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
+- a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
+- a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
