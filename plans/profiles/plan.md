@@ -8,16 +8,19 @@ Reach: high: a few parts that depend on each other: the model settings and their
 ## Executive summary
 - The kit names six profiles, weakest to strongest: cheap executor, executor, normal planner, strong planner, normal architect, strong architect. Each is a model and an effort. The kit ships defaults (Haiku medium, Sonnet medium, Opus low, Opus medium, Fable 5.2 low, Fable 5.2 medium), and one line in your host's settings or in a project's settings changes any of them.
 - A project's settings name the profile that takes in new requests; without it, it is the strong planner. This repository names the normal architect.
-- From the ratings, one rule picks the profile for each role. The planner follows openness and reach only: the normal planner when both are low or one is middle and the other low, the strong architect when both are high, the strong planner otherwise. The plan's reviewer is one profile above the planner. The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner, because a review at low effort misses too much.
+- From the ratings, one rule picks the profile for each role. The planner follows openness and reach only: the normal planner when both are low or one is middle and the other low, the strong architect when both are high, the strong planner otherwise. A plan is reviewed by the strong planner when the ratings give it to the normal planner, and by the strong architect otherwise, so no plan review runs at low effort. The delivery is checked on the planner's profile; a fresh session that checks it is at least on the strong planner, because a review at low effort misses too much.
 - A task runs on the executor. The plan can put one line on a task that names another profile with a reason: the cheap executor for small mechanical work whose proof is a command that is run, the normal planner for work that needs judgment, or any other.
 - Every worker and reviewer the kit starts lands on the picked model with nothing for the agent to choose. Work that has no ratings (a plan from before them, research before the first look) runs on fixed profiles: strong planner, strong architect for the plan review, executor.
-- The kit compares the session that plans with the profile called for: when planning starts (against the intake profile), at the first look and whenever a rating changes. It says which profile the work calls for and which the session is on.
-- A session on a weaker profile stops and asks you: change the session's model, hand the work to a new session on the right profile, or carry on. Your answer is recorded with your words as your choice of planner for that change, and no ask about what is wanted or about the plan can be put to you until it is. A session whose model matches no profile is treated the same way.
+- The kit compares the session that plans with the profile called for. When planning starts it says where the session stands against the intake profile, and stops nothing. At the first look and whenever a rating changes it says which profile the work calls for and which the session is on. A session on a profile's model at that effort or a higher one counts as at least that profile.
+- A session on a weaker profile stops and asks you: change the session's model, hand the work to a new session on the right profile, or carry on. Your answer is recorded with your words as your choice of planner for that change, and no ask about what is wanted or about the plan can be put to you until it is. It holds for the profile called for when you gave it: if a rating is raised and a stronger profile is called for, you are asked again. A session whose model no profile names is treated as weaker.
+- Changing the session's own model is offered first and recommended, because the session keeps what it has learned. The agent makes the change itself where the host lets it (Paseo does), and the kit then says which profile the session is on.
 - A session on a stronger profile is told which profile the work can go to and does not stop for it. At its next ask it also offers you the cheaper planner: change the session's model, or hand the work on. One command hands the whole planning to a new session you can see, on that profile, with a brief the first session writes; the first session then steps back.
+- Two texts change to stay true. The requirement that you choose each role's model says that a role you chose nothing for runs on the profile the ratings pick. The always-on rule that the session that starts planning owns the change to the end allows one exception: planning handed on with the kit's command, after which the new session owns it.
 - A model you name for a role still wins over every pick, at each of the four places you can name one today. This host's own settings name a model for every role, so here nothing would be picked until those lines are replaced by the six profiles; I will ask you about that at acceptance, and change nothing on the host before.
 - Asking which models a change uses lists each role with its profile, its model and effort, and what picked it: the ratings, the plan's line on a task, or your choice.
 - The rule on rating work and the guide to the ratings policy say who runs on what and why; this repository's own rules name the profile for tasks that write rules and final wording in place of a model.
-- One live trial on a scratch project shows a real agent being told, stopping when it is on a weaker profile, and handing on when it is on a stronger one (two runs, at most 10 dollars).
+- Before anything is built, one small check shows that the effort the kit sets reaches the model: the same prompt started at low and at medium, and what the provider reports for each. Three pairs of profiles differ only in effort; if the effort does not arrive, the work stops and comes back to you.
+- One live trial on a scratch project shows a real agent being told, stopping when it is on a weaker profile, and handing on when it is on a stronger one (two runs through Paseo in a workspace of their own, which is archived afterwards; at most 10 dollars).
 - One comparison shows where the cheap executor is enough: four small real tasks, each carried out on Haiku and on Sonnet from the same starting point, judged by whether the task's proof passes when a command runs it, by what a reading of the result finds, and by cost (at most 8 dollars; the results are thrown away). What it shows is written into the line that says when a task is mechanical, and into the policy guide.
 - Left out: risk picking the planner, a separate writer for what is wanted, profiles for work a person reads or uses, any change to how you name a model yourself, and any release of the kit.
 
@@ -29,17 +32,18 @@ Reach: high: a few parts that depend on each other: the model settings and their
 - `govkit/bin/lib/hand.mjs`: a hand-over gives the ratings and the task's line to the pick; tasks that call for different profiles are not handed together; planning can be handed on, one way · used by: the cards `planning`, `plan-review`, `execute`, `delivery-review`
 - `govkit/bin/lib/plan.mjs`: a task may hold a `Profile:` line, which the plan check reads: a known profile and a reason · used by: `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/record-cmd.mjs`
 - `govkit/bin/lib/level.mjs`: after the first look and after a rating is set, says which profile the work calls for and which the session is on · used by: `govkit/bin/govkit.mjs`
-- `govkit/bin/lib/inputs.mjs`: the start of planning names the intake profile and compares the session with it · used by: `govkit/bin/lib/action.mjs`
-- `govkit/bin/lib/action.mjs`: the check before an ask refuses while the planning session is on a weaker profile than called for and no choice of the owner's is recorded · used by: every route
+- `govkit/bin/lib/action.mjs`: the start of planning names the intake profile and says where the session stands against it; the check before an ask refuses while the planning session is on a weaker profile than called for and no choice of the owner's covers it, and adds the offer to an ask from a stronger session · used by: every route
 - `govkit/bin/lib/render.mjs`: a card's line that names its role says "role", so that "profile" has one meaning · used by: `govkit start`
 - `govkit/bin/govkit.mjs`: the usage and help of the changed commands · used by: `bin/govkit`
 - `govkit/records/plan.md`: the task block's instruction for the `Profile:` line · used by: the plan draft and the plan check
 - `govkit/cards/planning.md`: what to do with the profile line at the first look: stop and ask when weaker, hand on or carry on when stronger · used by: the planning session
 - `govkit/cards/execute.md`: tasks are handed by the profile each calls for · used by: the planning session
-- `govkit/rules/ratings.md`: a section on which profile each role runs on, in place of "What this does not decide" · used by: planning, both reviews and execute
-- `govkit/docs/`: `ratings-policy.md` (the decisions and their reasons), `hand-over.md` (the profiles, their settings, handing planning on), `action-command.md` · used by: the owner and agents using the commands
+- `govkit/rules/ratings.md`: a section on which profile each role runs on, in place of "What this does not decide", and the sentence on a fresh delivery reviewer's model · used by: planning, both reviews and execute
+- `govkit/rules/always.md`: rule 6 allows planning handed on with the kit's command · used by: every session, through the block rendered into a project's `AGENTS.md`
+- `govkit/docs/`: `ratings-policy.md` (the decisions and their reasons), `hand-over.md` (the profiles, their settings, handing planning on), `action-command.md`, `install-and-update.md` ("Choosing models") · used by: the owner and agents using the commands
 - `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`: the word profile, and the new requirement mapped to its parts · used by: whoever checks or learns the kit
-- `AGENTS.md`, `govkit.yaml`: this repository's own part names profiles, and its settings name the intake profile · used by: every session in this repository
+- `AGENTS.md`, `govkit.yaml`: this repository's own part names profiles, its block of the kit's rules is rendered again from the changed rule, and its settings name the intake profile · used by: every session in this repository
+- `govkit/audit/profiles-live-trial.md` (new): the log of the live trial · used by: whoever reads what the trial showed
 - `tests/govkit/`: the tests of the files above · used by: the project's check
 - Evidence read: research entry 18 (thirteen pieces of our own work rated after the fact, and which model planned and reviewed them), the finished plan `levels` with its ledger (what it left for this change), the host's model file, and this session's Paseo record.
 
@@ -86,9 +90,9 @@ Profile: cheap-executor: renames only, no judgment
 
 | Part | Where | What changes |
 |---|---|---|
-| The pick | one function in `govkit/bin/lib/models.mjs` | planner: by openness and reach · plan reviewer: one above the planner, at most the strong architect · delivery reviewer: the planner's, at least the strong planner · task: executor, or the task's `Profile:` line · research: executor |
+| The pick | one function in `govkit/bin/lib/models.mjs` | planner: by openness and reach · plan reviewer: the strong planner for a normal planner's plan, the strong architect for every other · delivery reviewer: the planner's, at least the strong planner · task: executor, or the task's `Profile:` line · research: executor |
 | Order of what wins | `govkit/bin/lib/models.mjs` | one hand-over's option, your choice for the change, a role named in the project, a role named for the host, then the picked profile, whose model comes from the project's `profiles`, then the host's, then the kit's |
-| Which models | `govkit models <plan>` | `- plan-reviewer: normal architect · claude-bridge/claude-fable-5-2 · low · one above the planner (openness middle, reach middle)` |
+| Which models | `govkit models <plan>` | `- plan-reviewer: strong architect · claude-bridge/claude-fable-5-2 · medium · the plan is above a normal planner's (openness middle, reach middle)` |
 
 ## Simpler alternatives considered
 - Only the settings and a table in the rule, with the agent passing the model on each hand-over: rejected, because the pick would rest on every agent reading a table right every time, and on a cheaper model that is exactly where it goes wrong; one function costs little and can be tested for every combination.
@@ -122,8 +126,8 @@ Profile: cheap-executor: renames only, no judgment
 - **Rejected:** Recording the planning session's own model and counting from it: a second record to keep, and a stronger session would raise the cost of every review after it.
 
 ### What the outside evidence changed
-- **Choice:** Two things. A fresh session that checks a delivery is never on a weaker profile than the strong planner. The strong planner is Opus at medium effort. Nothing else in the defaults or the pick is changed: the evidence supports the rest or leaves it undecided.
-- **Why:** In the one preregistered study of review effort, Opus at low effort accepted two in three wrong patches, and nearly all of the gain came from low to medium; our own replay of a plan review showed the same step. Low effort lost little on well-specified work and much on open work, which is what the pick already keeps off the normal planner.
+- **Choice:** Three things. A fresh session that checks a delivery is never on a weaker profile than the strong planner. No plan is reviewed at low effort: the strong planner reviews a normal planner's plan and the strong architect every other, so the normal architect only takes in and plans. The strong planner is Opus at medium effort. Nothing else in the defaults or the pick is changed: the evidence supports the rest or leaves it undecided.
+- **Why:** In the one preregistered study of review effort, Opus at low effort accepted two in three wrong patches, and nearly all of the gain came from low to medium; our own replay of a plan review showed the same step on the reviewer's own model (eight of eight known faults found at medium, five at low), which the plan review of this plan raised against its first version. Low effort lost little on well-specified work and much on open work, which is what the pick already keeps off the normal planner.
 - **Rejected:** Risk moving the reviewer up a step, and a higher effort for long tasks: the evidence for each is weak, and a plan can already name a profile for a task. Measuring the rules on our own record first: at our volume routine records show only large differences; a paired replay is the cheap design and is left as a follow-up.
 
 ### Haiku against Sonnet on our own tasks
@@ -132,24 +136,34 @@ Profile: cheap-executor: renames only, no judgment
 - **Rejected:** Running this change's own tasks twice: its tasks build on each other, so a second run has no clean starting point. A larger sample: at about 700 tasks an arm for a small difference, only a large difference can be seen either way, and four pairs show that.
 
 ### Which profile a session is on
-- **Choice:** The kit reads the model and effort of the session at work from the launcher's record of it, or from the session's own environment where there is no launcher. It is on the strongest profile that names exactly that model and effort. When nothing can be read, the kit says that it cannot tell and names the profile called for; the work goes on. A model that can be read and matches no profile counts as weaker.
-- **Why:** An exact match needs no ranking of models or efforts; an unknown model planning unasked is the case the stop exists for, while a host that reports nothing should not stop on every piece of work.
-- **Rejected:** Ranking efforts and model families so that any session can be placed: a table to maintain for a rare case. Having the agent declare its own profile: it is the weaker session that would get it wrong.
+- **Choice:** The kit reads the model and effort of the session at work from the launcher's record of it, or from the session's own environment where there is no launcher. The session counts as at least a profile when it runs that profile's model at that profile's effort or a higher one, or does so for a stronger profile; the efforts are ordered as the launcher orders them. A model that can be read and that no profile names counts as weaker. When nothing can be read, the kit says that it cannot tell and names the profile called for; the work goes on.
+- **Why:** Only efforts are ordered, which every provider already does; no model family is ranked against another. A session at a higher effort than its profile is then never stopped as weaker. An unknown model planning unasked is the case the stop exists for, while a host that reports nothing should not stop on every piece of work.
+- **Rejected:** An exact match of model and effort: a session on Opus or Fable at high effort would be stopped and told it is weaker. Ranking model families so that any session can be placed: a table to maintain for a rare case. Having the agent declare its own profile: it is the weaker session that would get it wrong.
 
 ### The stop for a weaker session
-- **Choice:** The comparison is printed when planning starts (against the intake profile), at the first look and when a rating is set. While the session is weaker than called for, the check before any ask refuses and names the three choices. Each of your three answers is recorded the same way, as your choice of planner model for this change with your words: the session's own model to carry on, the called-for model when the session is changed or the work is handed on. Once it is recorded the comparison is made against your choice.
-- **Why:** The record and its command exist; one refusal in a check that every ask already runs holds the stop.
-- **Rejected:** A new record for the answer; refusing every command while the session is weaker, which would also stop the reading and research that harm nothing.
+- **Choice:** When planning starts, the kit says where the session stands against the intake profile and stops nothing: no ratings exist yet. From the first look on, the profile called for is the planner's by the ratings. While the session is weaker than that and no answer of yours covers it, the check before any ask refuses and names the three choices. Each of your three answers is recorded the same way, as your choice of planner model for this change with your words: the session's own model to carry on, the called-for model when the session is changed or the work is handed on. The record keeps the profile that was called for when you answered. Your answer covers that profile and every weaker one; when a rating is raised and a stronger profile is called for, the check refuses again.
+- **Why:** The record and its command exist; one refusal in a check that every ask already runs holds the stop. An answer given for simpler work is not an answer for harder work.
+- **Rejected:** A new record for the answer; refusing every command while the session is weaker, which would also stop the reading and research that harm nothing; a stop before the first look, which in a project that takes requests in on an architect would stop most sessions before they know what the work is.
+
+### Changing the session's model comes first
+- **Choice:** Of the three choices, changing the model of the session at work is named first and recommended, for a weaker session and in the offer from a stronger one. The planning card tells the agent to make the change itself with the launcher's own tool where it has one, then to run the comparison again, which reads the session's record and says which profile it is now on. Where the agent cannot, it tells you how to change it. The kit's command does not change a session's model.
+- **Why:** You said it should be standard practice. This session did it on your yes: Paseo changed the model between two turns, the record and the session's environment both showed the new model on the next turn, and nothing learned was lost. A hand-on starts from a brief; a change costs one re-reading of the context.
+- **Rejected:** The kit's command making the change: Paseo's command line changes only the effort, and the model only through its tool for agents, so the kit would promise what it cannot do on every host.
 
 ### The offer from a stronger session
-- **Choice:** While the planning session is on a stronger profile than called for, the check before an ask adds one block to the text you are shown: the profile the work can go to, and the two ways to get there. It refuses nothing. Your answer is recorded like any choice of planner for the change.
+- **Choice:** While the planning session is on a stronger profile than called for, the check before an ask adds one block to the text you are shown: the profile the work can go to, and the two ways to get there, changing this session's model first. It refuses nothing. Your answer is recorded like any choice of planner for the change.
 - **Why:** You asked that it be offered at the next stop that is due anyway, with whatever else is asked; the check already composes that text.
 - **Rejected:** A stop of its own: one more interruption to save money on work that is already safe.
 
 ### Handing the planning on
-- **Choice:** `govkit hand <name> --unit planning --brief <file>` starts one visible session on the planner's profile, in the place the change's sessions go, named for planning, with the brief as its first message. It is not waited for and returns nothing; the first session writes nothing more for that work. The first look stays in the start record for the new session.
+- **Choice:** `govkit hand <name> --unit planning --brief <file>` starts one visible session on the planner's profile, in the place the change's sessions go, named for planning, with the brief as its first message. It is not waited for and returns nothing; the first session writes nothing more for that work, and the new session owns the change to its end. The first look stays in the start record for the new session. The always-on rule on who owns a change says so, as its one exception.
 - **Why:** A stronger session told that the work can go to a cheaper planner needs a way to send it, and you asked that every session be started through the kit and be visible.
-- **Rejected:** A packet and a result as for a worker: a planner owns the work to its end and reports to you, not to the session that started it.
+- **Rejected:** A packet and a result as for a worker: a planner owns the work to its end and reports to you, not to the session that started it. The requirement that a worker returns to the planning session is untouched: it covers tasks, research and reviews.
+
+### The effort is checked before the build
+- **Choice:** Before task 2, the same short prompt is started through the launcher at low and at medium effort on one model, and what the provider reports for each is read from the session's log. If the two do not differ as set, the build does not start and you are asked.
+- **Why:** Three pairs of profiles differ only in effort, and the plan review found that nothing showed the effort arrives.
+- **Rejected:** Trusting the launcher's own record of the setting: it shows what was asked for, not what the model got.
 
 ### The words on a card
 - **Choice:** The line a card prints as "profile: planner" says "role: planner".
@@ -157,22 +171,22 @@ Profile: cheap-executor: renames only, no judgment
 - **Rejected:** Renaming the field inside the cards and the card schema: more files for the same effect.
 
 ### Proof by trial
-- **Choice:** One live trial of two runs on a scratch project with the changed kit: a session on a weaker profile than its request calls for, and a session on a stronger one. Judged from what the agent did. At most 10 dollars.
+- **Choice:** One live trial of two runs on a scratch project with the changed kit: a session on a weaker profile than its request calls for, and a session on a stronger one. Unlike the earlier scratch trials it runs through Paseo, in a workspace made for the trial, because the session's model is read from Paseo and the hand-on must start a real session; every session it starts is archived and the workspace and the scratch folder are removed afterwards. Judged from what the agent did. At most 10 dollars.
 - **Why:** Whether an agent stops, asks the three choices and hands on is behaviour that no test of a command can show.
 - **Rejected:** A run for each role's pick: those are fixed by the function and shown by its tests.
 
 ## Risks and assumptions
 - Assumes: the launcher's record of a session gives its model and effort (checked: this session's own record gives both)
-- Assumes: that record follows a change of model made inside a running session; if it does not, a session whose model was changed is handed on instead, and the task that builds the comparison finds out (not checked)
+- Assumes: that record follows a change of model made inside a running session (checked: this session was changed from Opus to Fable 5.2 between two turns; Paseo's record and the session's environment both showed the new model on the next turn)
 - Assumes: a new session started on a plan's name finds the first look the first session gave (checked: read in the start code, which keeps it for the same plan; not run)
 - Assumes: this change is itself governed to its end by the kit as it is on the main branch, so its own workers run on the roles as set today (checked: the launcher runs the committed kit)
-- Assumes: the effort the kit sets on a session reaches the model as its effort (not checked)
+- Assumes: the effort the kit sets on a session reaches the model as its effort; task 1 checks it before anything is built (not checked)
 - Risk: simple work is planned at low effort with no plan review, and its planner checks the result in its own context at low effort, where a review misses most → the project's check and each task's proof are run by the command, not judged; a flag, high risk or size sends the check to a fresh session, which is at least the strong planner; the policy guide records this as the weakest place.
-- Risk: a plan is reviewed on a weaker model than today, since a normal planner's plan goes to the strong planner → the reviewer is still fresh and one step above the planner; risk does not lower a pick; you can name a reviewer for a host, a project or a change; the policy guide records the evidence so the step can be revisited.
+- Risk: a normal planner's plan is reviewed on a weaker model than today (the strong planner, at medium effort) → the reviewer is still fresh, stronger than the planner and never at low effort; every other plan keeps today's reviewer; risk does not lower a pick; you can name a reviewer for a host, a project or a change; the policy guide records the evidence so the step can be revisited.
 - Risk: the wrong profile is picked for a role without anyone noticing → every hand-over prints the model it started; the listing names what picked it; the function is tested for all nine combinations of openness and reach and for each kind of task line.
-- Risk: sessions stop too often because their model matches no profile → it happens only when a model is read and is not one of the six; one answer settles it for the whole change; a host that reports nothing is not stopped.
+- Risk: sessions stop too often because their model matches no profile → it happens only when a model is read that no profile names; a higher effort never causes it; one answer settles it for the whole change; a host that reports nothing is not stopped.
 - Risk: after the merge this host changes nothing, because its own file names every role → said in the summary; I ask at acceptance whether to replace those lines with the profiles.
-- Risk: a project is updated before its owner has looked at the profiles → the defaults are the models the kit ships today for the same work, except the plan reviewer of simpler work; no release is cut by this change.
+- Risk: a project is updated before its owner has looked at the profiles → the defaults are the models the kit ships today for the same work, except the plan reviewer of a normal planner's plan; no release is cut by this change.
 - Risk: planning handed on loses what the first session learned → the brief is required and the card says what it holds; the first look and the drafts stay in place for the new session.
 
 ## How each scenario is shown
@@ -183,13 +197,23 @@ Profile: cheap-executor: renames only, no judgment
 | profiles-follow-the-ratings | The ratings pick each role's profile | Intake | A session that takes in a request is told which profile this project names for intake, before it rates the work | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | The planner | The planner picked is the normal planner, the strong planner or the strong architect, by the ratings for openness and reach only, for all nine combinations | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | One planner | When the ratings call for the profile the session is on, it carries on and writes both what is wanted and the plan; otherwise one command hands the whole planning to one new session | owner |
-| profiles-follow-the-ratings | The ratings pick each role's profile | A session on a weaker profile | In a live trial, a session on a weaker profile than the work calls for stops, gives you the three choices, and what you choose is recorded with your words | owner |
+| profiles-follow-the-ratings | The ratings pick each role's profile | A session on a weaker profile | In a live trial, a session on a weaker profile than the work calls for stops, gives you the three choices, and what you choose is recorded with your words; after a rating is raised past the profile you answered for, it stops again | owner |
 | profiles-follow-the-ratings | The ratings pick each role's profile | A session on a stronger profile | In a live trial, a session on a stronger profile is told which profile the work can go to, goes on, and its next ask to you offers the cheaper planner | owner |
-| profiles-follow-the-ratings | The ratings pick each role's profile | The plan's reviewer | A plan review starts in a fresh session one profile above the planner's, and on the strong architect for a plan written on either architect profile | proof |
+| profiles-follow-the-ratings | The ratings pick each role's profile | Where a session stands | A session on a profile's model at a higher effort counts as at least that profile; one on a model no profile names counts as weaker; one whose model cannot be read is told and not stopped | proof |
+| profiles-follow-the-ratings | The ratings pick each role's profile | Changing the session's model | In a live trial, on your choice the agent changes its own session's model, carries on, and the kit names the profile it is on afterwards | owner |
+| profiles-follow-the-ratings | The ratings pick each role's profile | The plan's reviewer | A plan review starts in a fresh session on the strong planner for a normal planner's plan, and on the strong architect for every other plan | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | The check of the delivery | A fresh check of a delivery starts on the planner's profile, and on the strong planner when the planner is the normal planner | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | A task | A task starts on the executor; on the cheap executor or the normal planner when the plan marks it so; on any other profile the plan names with a reason | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | The owner's own choice | A model you named for a role, for the change or for one hand-over is the one used, whatever the ratings pick | proof |
 | profiles-follow-the-ratings | The ratings pick each role's profile | Which profile applies | Asking which models a change uses lists each role with its profile, its model and effort, and the ratings or the choice of yours that picked it | owner |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Nothing chosen | With no role named anywhere, a hand-over runs on the profile the ratings pick, and on the role's default profile when the work has no ratings | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Chosen for the host | Unchanged: a role named in the host's settings is used in place of the pick, unless the project or the change names another | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Chosen for a project | Unchanged: a role named in a project's settings is used in place of the pick, and an update keeps it | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Chosen for one change | Unchanged: a role you name for a change is used for every later hand-over of that role, and recorded with your words | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Chosen for one hand-over | Unchanged: a model named for one hand-over is used for it, and nothing else changes | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | Which model applies | Asking which models a project or a change uses names each role's model and effort and where each was chosen, now with its profile | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | A model the host does not offer | Unchanged: a hand-over to a model the host does not offer is refused, also when a profile named it | proof |
+| profiles-follow-the-ratings | The owner chooses which model each role uses | A choice that cannot be read | Unchanged: a malformed choice is refused, naming the place; a malformed profile block is refused the same way | proof |
 
 ## Not included
 - Risk picking the planner; a separate writer for what is wanted and for the plan; profiles for work a person reads or uses: as the item says.
@@ -197,54 +221,59 @@ Profile: cheap-executor: renames only, no judgment
 - Changing this host's settings file: asked at acceptance, done only on your yes.
 - A release of the kit, and updating any other project.
 - Profiles a project adds, a ranking of models outside the six, and retrying a failed task on a stronger profile or a higher effort.
+- The kit's command changing a session's model: the agent does it with the launcher's tool, or you do.
 - Risk moving the reviewer up, and measuring the rules by replaying finished plans and deliveries on two profiles: kept as follow-ups.
 - The live check's model: it stays a role with its own model, outside the profiles.
 - The other open follow-ups on hand-overs (a worker returning by itself, the workspace of a change's sessions): they stay open.
 
 ## Research relied on
-- `#23`: every hand-over takes its model from one resolver that does not know the ratings, and a session's model and effort can be read from the launcher; outside practice picks the model before the work from what the work is like.
-- `#22`: the evidence supports the six defaults and the pick except a fresh check of a delivery at low effort; low effort is safe for well-specified work and for nothing that is the last check; the smallest model is enough for mechanical work whose proof is run by a command; no source proves the rules for our own work. Its note that one study was misnamed is itself mistaken: the question named two studies as one; both were read (the first in entry 23, the second in this one).
-- `#18`: on our own record a stronger model at low effort reviewed a plan better than a mid model at medium effort and did not plan better, which is why the reviewer sits one profile above the planner.
+- `#24`: every hand-over takes its model from one resolver that does not know the ratings, and a session's model and effort can be read from the launcher; outside practice picks the model before the work from what the work is like.
+- `#23`: the evidence supports the six defaults and the pick except a review at low effort; low effort is safe for well-specified work and for nothing that is the last check; the smallest model is enough for mechanical work whose proof is run by a command; no source proves the rules for our own work, and nothing shows that the effort set reaches the model.
+- `#18`: on our own record a stronger model at low effort reviewed a plan better than a mid model at medium effort and did not plan better; the same model found eight of eight known faults in a plan at medium effort and five at low, which is why no plan review runs at low effort.
 
 ## Tasks
 
 ### Tests
 
-- The pick gives the planner for all nine combinations of openness and reach, the plan reviewer one above it (the strong architect at the top), the delivery reviewer at the planner's profile and never under the strong planner, tasks on the executor or their line, research on the executor, and fixed profiles for work with no ratings · a wrong cell sends work to the wrong model with nobody noticing · in-process calls on the one function, no repository needed for the cells · task 2
+- The pick gives the planner for all nine combinations of openness and reach, the plan reviewer (the strong planner for a normal planner's plan, the strong architect for every other), the delivery reviewer at the planner's profile and never under the strong planner, tasks on the executor or their line, research on the executor, and fixed profiles for work with no ratings · a wrong cell sends work to the wrong model with nobody noticing · in-process calls on the one function, no repository needed for the cells · task 2
 - The order of what wins: a role named at the hand-over, the change, the project or the host beats the pick; the pick's model comes from the project's profiles, then the host's, then the kit's, for the model and the effort separately; a settings file that adds a profile, names an unknown one or sets an executor for intake is refused, naming the place · an owner's choice silently lost, or a typo picked up as a model · extends the existing scratch-repository tests in `tests/govkit/models.test.mjs`, which already build host and project files · task 2
 - `govkit models <plan>` names each role's profile, model, effort and what picked it · the listing is how the owner checks the pick · one more case in the same file · task 2
 - A task's `Profile:` line is read, and the plan check names a line with an unknown profile or no reason · a misspelt line would fall back to the executor without a word · in-process plan text, as the other cases in `tests/govkit/plan.test.mjs` · task 3
 - A hand-over of a plan review, a delivery review or tasks starts the picked model; tasks that call for different profiles are refused together and named · the pick computed right but not used where sessions start · the stub launcher of `tests/govkit/hand-packets.test.mjs` records the model passed, no session starts · task 4
-- The session's own model and effort are read from the launcher's record, else from the environment, else not at all; a session is placed on the strongest profile naming exactly its model and effort, and one matching none counts as weaker · a session read wrongly is stopped for nothing, or not stopped · stub launcher in `tests/govkit/launch.test.mjs`, in-process placement in `tests/govkit/models.test.mjs` · task 5
+- The session's own model and effort are read from the launcher's record, else from the environment, else not at all; a session counts as at least a profile on that profile's model at its effort or a higher one, a model no profile names counts as weaker, and nothing read is "cannot tell" · a session read wrongly is stopped for nothing, or not stopped · stub launcher in `tests/govkit/launch.test.mjs`, in-process placement in `tests/govkit/models.test.mjs` · task 5
 - The first look and a rating set print the profile the work calls for and the session's; the start of planning names the intake profile · the agent is never told · the first-look cases of `tests/govkit/action-intent.test.mjs` · task 5
-- The check before an ask refuses while the planning session is weaker than called for and no choice of planner is recorded, and passes once one is; a stronger session's ask carries the offer block · the stop the item promises is skipped by the weaker session · the route-check cases of `tests/govkit/check-route.test.mjs` · task 6
+- The check before an ask refuses while the planning session is weaker than called for and no choice of planner is recorded, passes once one is, and refuses again when a rating is raised past the profile the answer was given for; nothing is refused before the first look; a stronger session's ask carries the offer block · the stop the item promises is skipped by the weaker session · the route-check cases of `tests/govkit/check-route.test.mjs` · task 6
 - Handing planning on starts one session on the planner's profile with the brief, records it and waits for nothing · planning handed to the wrong model, or a second planner left running · stub launcher in `tests/govkit/hand-packets.test.mjs` · task 6
 - A card's line names its role ("role: planner") · the word profile keeps two meanings · one assertion in `tests/govkit/render.test.mjs` · task 7
-- No new test file; none of the additions should take a file over its 60 s budget. The behaviour of a real agent (stopping, asking, handing on) is shown by the live trial (task 9), in the slow lane, not by a test.
+- The new cases of tasks 4, 5 and 6 carry the word "profile" in their names, since their proofs select by it.
+- No new test file; none of the additions should take a file over its 60 s budget. The everyday run was last measured at about 160 s against its 180 s target; the new cases on scratch repositories may take it over, which is reported and fails nothing. The behaviour of a real agent (stopping, asking, handing on) is shown by the live trial (task 9), in the slow lane, not by a test.
 
 ### Documentation
 
-- `govkit/rules/ratings.md` · every planning, review and execute session · policy · which profile each role runs on and why, in place of "What this does not decide" · task 7
-- `govkit/cards/planning.md` and `govkit/cards/execute.md` · the planning session · policy · what to do with the profile line: stop and ask when weaker, offer at the next ask when stronger, what a hand-on brief holds; tasks handed by profile · task 7
+- `govkit/rules/ratings.md` · every planning, review and execute session · policy · which profile each role runs on and why, in place of "What this does not decide"; the sentence on a fresh delivery reviewer's model · task 7
+- `govkit/rules/always.md` and its block in `AGENTS.md` · every session · policy · planning handed on with the kit's command is the one exception to one session owning a change · task 7
+- `govkit/cards/planning.md` and `govkit/cards/execute.md` · the planning session · policy · what to do with the profile line: stop and ask when weaker, offer at the next ask when stronger, change the session's own model first and how, what a hand-on brief holds; tasks handed by profile · task 7
 - `govkit/docs/hand-over.md` · the owner and agents choosing models · users · the six profiles, how to set one for the host or a project, the order of what wins, how to hand planning on · task 8
 - `govkit/docs/ratings-policy.md` · the owner and whoever revisits the pick · policy · the decisions of this plan with the evidence and its strength, the weakest place (simple work checked at low effort), and the comparison's table and what it decided · task 8
+- `govkit/docs/install-and-update.md` · whoever installs the kit or sets a host · users · "Choosing models" names `profiles` and `intake` beside `models` · task 8
 - `govkit/docs/action-command.md` · agents using the commands · users · `govkit models`, the hand of planning, the `Profile:` line · task 8
 - `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md` · whoever checks or learns the kit · policy · the word profile; the new requirement mapped to its parts · task 8
-- `AGENTS.md` and `govkit.yaml` · every session in this repository · policy · this repository takes requests in on the normal architect, and its own rule names the profile for tasks that write rules and final wording in place of a model · task 8
+- `AGENTS.md` and `govkit.yaml` · every session in this repository · policy · this repository takes requests in on the normal architect (task 8), and its own rule names the profile for tasks that write rules and final wording in place of a model (task 7)
 
-### 1. Where the cheap executor is enough
+### 1. Two checks before the build: the effort arrives, and where the cheap executor is enough
 Realizes: The ratings pick each role's profile
-Read: the open follow-ups that are small fixes with a test (`bin/govkit follow-up list`), `govkit/docs/hand-over.md` ("Models"), `tests/TESTING.md`
-- 1.1 (no file): four such follow-ups are picked, each with a proof a command runs; each is carried out once on Haiku 5.5 at medium effort and once on Sonnet 5.5 at medium effort, with the same task text, in throwaway clones at the same commit; at most 8 dollars in all
-- 1.2 (no file): for each run, whether the proof passed when run by a command, what a reading of the change finds, the time and the cost; the clones are removed and nothing is merged
-- 1.3 (no file): a short table of the eight runs and the line it supports on when a task names the cheap executor, handed to tasks 3 and 8
-Proof: the table holds eight rows, each with the proof's exit code from a command run, the reading's finding, and the cost read from the launcher
-Where: here: it starts eight sessions, runs their proofs and judges the results, which is the planner's judgment; it changes no file in the repository
+Read: the open follow-ups that are small fixes with a test (`bin/govkit follow-up list`), `govkit/docs/hand-over.md` ("Models"), `govkit/bin/lib/launch.mjs` (`startWorker`, `usageOf`), `tests/TESTING.md`
+- 1.1 (no file): the same short prompt is started with the launcher's own command (`paseo run`, as `startWorker` builds it) on Opus 5.5 at low and at medium effort; from each session's log, the effort the provider reports and the reasoning it used; when the two do not differ as set, no further task starts and the owner is asked
+- 1.2 (no file): four small follow-ups are picked, each with a proof a command runs; each is carried out once on Haiku 5.5 at medium effort and once on Sonnet 5.5 at medium effort, started the same way with the same task text, in throwaway clones at the same commit; at most 8 dollars in all
+- 1.3 (no file): for each run, whether the proof passed when run by a command, what a reading of the change finds, the time and the cost; the sessions are archived, the clones are removed and nothing is merged
+- 1.4 (no file): a short table of the eight runs, handed to tasks 3 and 8. Written down before the runs: the line on mechanical work stays as planned when Haiku's proof passes on all four and the reading finds no fault that Sonnet's run does not have; otherwise the line is narrowed to the kind of task that passed, or to none
+Proof: the two efforts read from the two session logs differ as set; the table holds eight rows, each with the proof's exit code from a command run, the reading's finding, and the cost read from the launcher
+Where: here: it changes no file; it is ten short sessions started outside the plan's tasks, which the kit's hand-over cannot start, and reading their results is cheaper here than briefing a worker to do it
 
 ### 2. The profiles and the one rule that picks
 Realizes: The ratings pick each role's profile
 Read: `govkit/config/model-roles.yaml`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/framework.mjs` (`profileSections`, which reads the roles file), `govkit/bin/lib/plan.mjs` (`follows`, `FACTORS`), `tests/govkit/models.test.mjs`, `govkit/docs/hand-over.md` ("Models")
-- 2.1 `govkit/config/model-roles.yaml`: a `profiles` block, placed before `roles`, holds the six profiles in order with the kit's defaults; each working role's default names a profile (planner and delivery reviewer the strong planner, plan reviewer the strong architect, worker the executor); the live check keeps its own model; the framework's catalogue still lists only the roles
+- 2.1 `govkit/config/model-roles.yaml`: a `profiles` block, placed before `roles`, holds the six profiles in order with the kit's defaults; each working role's default names a profile, used when the work has no ratings (planner and delivery reviewer the strong planner, plan reviewer the strong architect, worker the executor); the live check keeps its own model; the framework's catalogue still lists only the roles
 - 2.2 `govkit/bin/lib/config.mjs`: `govkit.yaml` takes `intake: <profile>` and a `profiles` block in block form; an unknown profile, a profile with neither model nor thinking, or an executor profile for intake is refused, naming the line
 - 2.3 `govkit/bin/lib/models.mjs`: the profiles are read from the kit, the host's file (which now takes a `profiles` block too) and the project, the narrowest winning for the model and the effort separately; a file cannot add or remove a profile
 - 2.4 `govkit/bin/lib/models.mjs`: one exported function gives a role's profile and the reason for it, from the ratings and a task's profile line, as the Executive summary states; with no ratings, the profile each role's default names
@@ -271,65 +300,69 @@ Read: `govkit/bin/lib/launch.mjs` (`resolveRole`), `govkit/bin/lib/hand.mjs` (`h
 - 4.2 `govkit/bin/lib/hand.mjs`: a hand-over reads the ratings from the plan as committed at the commit handed, and for tasks each task's Profile line; the hand record and the output keep the profile and what picked it beside the model
 - 4.3 `govkit/bin/lib/hand.mjs`: tasks that call for different profiles are not handed in one call; the refusal names which tasks go together
 - 4.4 `tests/govkit/hand-packets.test.mjs`: the case of the Tests section for task 4
-Proof: `node --test --test-name-pattern "profile" tests/govkit/hand-packets.test.mjs` passes
+Proof: `node --test --test-name-pattern "profile" tests/govkit/hand-packets.test.mjs` passes, and its output names the new case
 Where: a worker
 
 ### 5. Which profile the session is on, said when it matters
 Realizes: The ratings pick each role's profile
 Read: `govkit/bin/lib/launch.mjs` (`usageOf`, `runJson`), `govkit/bin/lib/models.mjs`, `govkit/bin/lib/level.mjs` (`setFirstLook`, `finish`), `govkit/bin/lib/action.mjs` (the start of an action, near `usage0`), `govkit/bin/lib/inputs.mjs`, `tests/govkit/launch.test.mjs`, `tests/govkit/action-intent.test.mjs`
-- 5.1 `govkit/bin/lib/launch.mjs`: the model and effort of the session at work are read from the launcher's record of it (Paseo: its Model and Thinking), else from pi's environment, else not at all
-- 5.2 `govkit/bin/lib/models.mjs`: a session is placed on the strongest profile naming exactly its model and effort; a model read that matches none counts as weaker; nothing read is "cannot tell"
-- 5.3 `govkit/bin/lib/action.mjs`: the start of planning names the intake profile the project sets (the strong planner when none) and says where the session stands against it
+- 5.1 `govkit/bin/lib/launch.mjs`: the model and effort of the session at work are read from the launcher's record of it (Paseo: its Model and Thinking), else from pi's environment (`PI_PROVIDER` and `PI_MODEL`, which holds the model without its provider, and `PI_REASONING_LEVEL`), else not at all; both follow a change of model made inside the session
+- 5.2 `govkit/bin/lib/models.mjs`: a session counts as at least a profile when it runs that profile's model, or a stronger profile's, at that one's effort or a higher one, the efforts ordered as the launcher orders them; a model read that no profile names counts as weaker; nothing read is "cannot tell"
+- 5.3 `govkit/bin/lib/action.mjs`: the start of planning names the intake profile the project sets (the strong planner when none) and says where the session stands against it; it stops nothing
 - 5.4 `govkit/bin/lib/level.mjs`: after the first look, and after a rating is set, the output names the profile the work calls for, the session's, and what follows (stop and ask, carry on, or the cheaper planner can take it)
 - 5.5 `tests/govkit/launch.test.mjs`: reading a session's model and effort
 - 5.6 `tests/govkit/models.test.mjs`: placing a session on a profile
 - 5.7 `tests/govkit/action-intent.test.mjs`: the comparison printed at the first look
-Proof: `node --test --test-name-pattern "profile" tests/govkit/launch.test.mjs tests/govkit/action-intent.test.mjs` passes
+Proof: `node --test --test-name-pattern "profile" tests/govkit/launch.test.mjs tests/govkit/models.test.mjs tests/govkit/action-intent.test.mjs` passes, and its output names the new cases
 Where: a worker
 
 ### 6. The stop, the offer and handing planning on
 Realizes: The ratings pick each role's profile
 Read: `govkit/bin/lib/action.mjs` (the route check, `putToOwner`), `govkit/bin/lib/models.mjs` (`modelsSet`, `changeChoices`), `govkit/bin/lib/hand.mjs` (`UNITS`, `handRun`), `govkit/bin/lib/launch.mjs` (`startWorker`, `ensureWorkspace`), `govkit/bin/govkit.mjs`, `tests/govkit/check-route.test.mjs`, `tests/govkit/hand-packets.test.mjs`
-- 6.1 `govkit/bin/lib/action.mjs`: the check before any ask to the owner in planning refuses while the session is weaker than called for and the change records no choice of planner; the refusal names the three choices and the command that records the owner's answer
-- 6.2 `govkit/bin/lib/models.mjs`: a choice of planner can be recorded once planning has started, before a plan is drafted; once recorded, the comparison is made against it
-- 6.3 `govkit/bin/lib/action.mjs`: while the session is stronger than called for, the text put to the owner ends with one block offering the cheaper planner and the two ways to it; nothing is refused for it
+- 6.1 `govkit/bin/lib/action.mjs`: once the work has ratings, the check before any ask to the owner in planning refuses while the session is weaker than the planner's profile by those ratings and no recorded choice of planner covers that profile; the refusal names the three choices, changing the session's model first, and the command that records the owner's answer; before the first look it refuses nothing
+- 6.2 `govkit/bin/lib/models.mjs`: a choice of planner can be recorded once planning has started, before a plan is drafted, and keeps the profile that was called for when it was made; it covers that profile and every weaker one, and no stronger one
+- 6.3 `govkit/bin/lib/action.mjs`: while the session is stronger than called for, the text put to the owner ends with one block offering the cheaper planner and the two ways to it, changing the session's model first; nothing is refused for it
 - 6.4 `govkit/bin/lib/hand.mjs`: `govkit hand <name> --unit planning --brief <file>` starts one visible session on the planner's profile, in the change's workspace, titled for planning, with the brief as its first message; it is recorded, not waited for, and the first look stays for the new session
 - 6.5 `govkit/bin/govkit.mjs`: the usage and help of the unit planning and `--brief`
 - 6.6 `tests/govkit/check-route.test.mjs`: the stop and the offer, as the Tests section says for task 6
 - 6.7 `tests/govkit/hand-packets.test.mjs`: handing planning on, as the Tests section says for task 6
-Proof: `node --test --test-name-pattern "profile" tests/govkit/check-route.test.mjs tests/govkit/hand-packets.test.mjs` passes
+Proof: `node --test --test-name-pattern "profile" tests/govkit/check-route.test.mjs tests/govkit/hand-packets.test.mjs` passes, and its output names the new cases
 Where: a worker
 
-### 7. The cards and the rule say who runs on what
-Realizes: The ratings pick each role's profile
-Read: `govkit/bin/lib/render.mjs`, `tests/govkit/render.test.mjs`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/rules/ratings.md`, `govkit/docs/placement.md`, and what tasks 2 to 6 built
+### 7. The cards and the rules say who runs on what
+Realizes: The ratings pick each role's profile; The owner chooses which model each role uses
+Read: `govkit/bin/lib/render.mjs`, `tests/govkit/render.test.mjs`, `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `AGENTS.md`, `govkit/docs/placement.md`, and what tasks 2 to 6 built
 - 7.1 `govkit/bin/lib/render.mjs`: a card's line names its role ("role: planner")
-- 7.2 `govkit/cards/planning.md`: at the start and the first look, what the session does with the profile line: stop and ask the three choices when weaker, carry on and offer the cheaper planner at the next ask when stronger, and what a hand-on brief holds
+- 7.2 `govkit/cards/planning.md`: at the start and the first look, what the session does with the profile line: stop and ask the three choices when weaker, carry on and offer the cheaper planner at the next ask when stronger; changing the session's own model is named first and recommended, the agent makes the change itself with the launcher's tool where it has one and runs the comparison again; what a hand-on brief holds
 - 7.3 `govkit/cards/execute.md`: tasks are handed by the profile each calls for
-- 7.4 `govkit/rules/ratings.md`: a section on which profile each role runs on replaces "What this does not decide"
-- 7.5 `tests/govkit/render.test.mjs`: the case of the Tests section for task 7
+- 7.4 `govkit/rules/ratings.md`: a section on which profile each role runs on replaces "What this does not decide"; under the delivery review, a fresh reviewer runs on the planner's profile and never under the strong planner
+- 7.5 `govkit/rules/always.md`: rule 6 says the session that starts planning owns the change to the end unless it hands the planning on with the kit's command, after which the new session owns it
+- 7.6 `AGENTS.md`: the block of the kit's rules is rendered again from the changed rule (`node govkit/bin/render.mjs --static`), and the rule on delegating names profiles for judgment and final wording in place of a model
+- 7.7 `tests/govkit/render.test.mjs`: the case of the Tests section for task 7
 Proof: `node govkit/bin/check-cards.mjs && node --test tests/govkit/render.test.mjs` passes
 Where: a worker, on Fable 5.2 at medium effort, named on the hand-over: the owner's choice for tasks that write cards, rules and final wording
 
 ### 8. The guides and this repository's own settings
-Realizes: The ratings pick each role's profile
-Read: `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `AGENTS.md`, `govkit.yaml`, `govkit/docs/placement.md`, `govkit/standards/documentation.md`, research entries 22 and 23, the comparison's table (task 1), and what tasks 2 to 7 built
+Realizes: The ratings pick each role's profile; The owner chooses which model each role uses
+Read: `govkit/docs/hand-over.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/action-command.md`, `govkit/docs/install-and-update.md` ("Choosing models"), `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `govkit.yaml`, `govkit/docs/placement.md`, `govkit/standards/documentation.md`, research entries 18, 23 and 24, the comparison's table (task 1), and what tasks 2 to 7 built
 - 8.1 `govkit/docs/hand-over.md`: the six profiles, setting one for the host or a project, the order of what wins, and handing planning on
 - 8.2 `govkit/docs/ratings-policy.md`: the decisions with the evidence and its strength, the weakest place, the comparison's table and what it decided
 - 8.3 `govkit/docs/action-command.md`: `govkit models`, the unit planning, the `Profile:` line
 - 8.4 `govkit/design.md`: the word profile
-- 8.5 `govkit/trace.md`: the requirement mapped to its parts
+- 8.5 `govkit/trace.md`: the new requirement and the changed scenario "Nothing chosen" mapped to their parts
 - 8.6 `govkit/needs.md`: what the cards now ask of the commands (the profile line, the hand of planning)
 - 8.7 `govkit.yaml`: this repository takes requests in on the normal architect
-- 8.8 `AGENTS.md`: the rule on delegating names profiles for judgment and final wording in place of a model
+- 8.8 `govkit/docs/install-and-update.md`: "Choosing models" names `profiles` and `intake` beside `models`, for a project and for the host
 Proof: `node govkit/bin/check-cards.mjs && grep -c '^intake: normal-architect$' govkit.yaml` passes and prints 1
 Where: a worker, on Fable 5.2 at medium effort, named on the hand-over: the owner's choice for tasks that write rules, documents and final wording
 
 ### 9. A live trial of the stop and the offer
 Realizes: The ratings pick each role's profile
 Read: `tests/scratch-trial/README.md`, `tests/scratch-trial/seed-example.mjs`, `tests/TESTING.md` (the slow lane), what tasks 2 to 8 built
-- 9.1 (no file): on a scratch project with the changed kit, one session on a weaker profile than its request calls for and one on a stronger one, at most 10 dollars for both
-- 9.2 (no file): from what each agent did: the weaker one stopped before any ask and gave the three choices, and the answer was recorded with the owner's words; the stronger one went on and its next ask offered the cheaper planner, and a hand-on started one session on that profile
-- 9.3 new: `govkit/audit/profiles-live-trial.md`: the trial's log with its commit, cost and what each run showed, as the slow-lane record asks; what it found is filed as follow-ups
-Proof: the log names, for each run, the commands that showed the stop or the offer and the session the hand-on started, read from the scratch project's records
+- 9.1 (no file): a scratch project with the changed kit, set up as the scratch trial says except for the launcher: the runs go through Paseo, in a workspace made for the trial, so that the session's model can be read and a hand-on starts a real session; at most 10 dollars for both runs
+- 9.2 (no file): one session on a weaker profile than its request calls for: it stopped before any ask and gave the three choices, the session's own model first; on the answer to change the model it changed it itself and the kit named its new profile; the answer was recorded with the owner's words
+- 9.3 (no file): one session on a stronger profile: it went on, its next ask offered the cheaper planner, and a hand-on started one session on that profile, which took the planning over
+- 9.4 (no file): every session the trial started is archived, its workspace is archived and the scratch folder is removed
+- 9.5 new: `govkit/audit/profiles-live-trial.md`: the trial's log with its commit, cost and what each run showed, as the slow-lane record asks; what it found is filed as follow-ups
+Proof: the log names, for each run, the commands that showed the stop or the offer, the session's model before and after the change, and the session the hand-on started, read from the scratch project's records and from Paseo; `paseo ls` shows no session of the trial left
 Where: here: it is the slow-lane trial the testing guide gives to the planning session, and it is judged from what the agents did
