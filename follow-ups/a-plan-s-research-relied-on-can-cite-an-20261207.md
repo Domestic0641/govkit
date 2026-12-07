@@ -29,5 +29,5 @@ none
 - for: research
 - seen-in: risky-effects-and-hold
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: yes
