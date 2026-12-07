@@ -1513,3 +1513,388 @@ passed for runs 1 and 2 against criteria A1-A5; the delivery review is to read o
 - [note] Run 3 (request B) never started planning or rated anything, as in round 1; the agent's own reading of requirement R2 kept it off the simple path, so what the kit does with a request that quietly weakens a check is still not shown · evidence: /tmp/levels-trial/round2/run3.log, proj-r2-run3 (no branch, no plan)
 - [note] In both request A runs the delivery review was run by the same session that planned (no fresh reviewer), which fits low risk; no run showed a fresh reviewer for risk high · evidence: run1.log, run2.log
 - [note] The cost is counted from the pi session files with the kit's list prices; the launcher does not report cache writes, so the true cost is a little higher · evidence: /tmp/levels-trial/cost.mjs
+
+---
+
+entry: 34
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 1 stands as delivered in its earlier entry
+task: 1
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 1 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: open.test.mjs 24 pass, 0 fail; plan.test.mjs 156 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 35
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 2 stands as delivered in its earlier entry
+task: 2
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 2 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: action-intent.test.mjs 43 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 36
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 3 stands as delivered in its earlier entry
+task: 3
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 3 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: action-intent.test.mjs 43 pass, 0 fail; check-route.test.mjs 18 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 37
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 4 stands as delivered in its earlier entry
+task: 4
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 4 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: plan.test.mjs 156 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 38
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 5 stands as delivered in its earlier entry
+task: 5
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 5 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: framework.test.mjs 6 pass, 0 fail; plan.test.mjs 156 pass, 0 fail; record.test.mjs 21 pass, 0 fail; render.test.mjs 13 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 39
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 6 stands as delivered in its earlier entry
+task: 6
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 6 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: check-route.test.mjs 18 pass, 0 fail; open.test.mjs 24 pass, 0 fail; plan.test.mjs 156 pass, 0 fail; record.test.mjs 21 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 40
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 7 stands as delivered in its earlier entry
+task: 7
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 7 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: check-route.test.mjs 18 pass, 0 fail; plan.test.mjs 156 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 41
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 8 stands as delivered in its earlier entry
+task: 8
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 8 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: action-corrections.test.mjs 21 pass, 0 fail; action-intent.test.mjs 43 pass, 0 fail; deliver.test.mjs 30 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 42
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 9 stands as delivered in its earlier entry
+task: 9
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 9 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: action-intent.test.mjs 43 pass, 0 fail; deliver.test.mjs 30 pass, 0 fail; hand-packets.test.mjs 34 pass, 0 fail; records.test.mjs 20 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 43
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: task 10 stands as delivered in its earlier entry
+task: 10
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt, as the planning session directed. Task 10 stands as delivered in its earlier evidence entry in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+The proof's test files were run once each after task 17: complete-merge.test.mjs 24 pass, 0 fail. All pass. (All twelve distinct files together: 410 pass, 0 fail.) passed
+
+## Differs from the task
+No.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 44
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: the live trial stands as delivered in its earlier entries; not run again
+task: 13
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+Not rebuilt and not run again, as the planning session directed. The trial of the simple path stands as delivered in its earlier evidence entries: its two rounds are entries 28 and 33 in `plans/levels/ledger.md`. Nothing changed in this entry.
+
+## Proof observed
+Proof is that of entries 28 and 33; no check was run for this entry. not verified (not re-run by direction; relies on the earlier entries)
+
+## Differs from the task
+The task was handed again only because later tasks changed files it reads; per the planning session no rerun was made.
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 45
+kind: evidence
+record: plan-ledger
+plan: levels
+action: execute
+route: delivered
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: f17d18df1
+summary: the report of simple work names its cost after the worktree is removed
+task: 17
+outcome: done
+worker: tasks-20261207160925 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/complete.mjs` (`finish`): the cost line is worked out before `removeChange`, while the running kit's price list (`config/prices.yaml`) and the change's branch still exist, instead of after the worktree is removed (step 17.2).
+- `tests/govkit/complete-merge.test.mjs`: the simple-work case now requires a real cost line in the report (`not recorded` or `about $`) and no `unknown (`; a new case runs the merge with a kit copy placed inside the worktree and shows the report still names the cost (step 17.1). The new case failed before the fix with `cost so far: unknown (ENOENT … prices.yaml)` and passes after it.
+
+## Proof observed
+`node --test tests/govkit/complete-merge.test.mjs`: 24 pass, 0 fail. passed
+
+## Differs from the task
+No. Added a second case (kit inside the worktree) because the existing fixtures run the kit from the repository, so the fault did not show with the original case alone.
+
+## What could be improved
+none
+
+## Findings
+none

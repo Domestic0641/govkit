@@ -391,6 +391,8 @@ function finish(ctx, t, info) {
     if (pub.deleted.length) changed = true;
     L.push(...pushLines(repo, pub, {def, change: branch}));
   } catch (e) { L.push(`not pushed: ${firstLine(e)}`); }
+  // The cost is worked out first: the running kit (its price list) may live in the worktree that is about to be removed.
+  const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
   const {removed, kept} = removeChange(ctx, t);
   if (removed.length) changed = true;
   L.push(`removed: ${removed.length ? removed.join(', ') : 'nothing'}`, ...kept.map(k => `kept: ${k}`));
@@ -398,7 +400,6 @@ function finish(ctx, t, info) {
   if (info.already && !changed) L.push('Nothing was changed: the completion was already finished.');
   // What is now ready, the cost, and the end.
   // Simple work: the report in place of an ask (the yes was given at the plan).
-  const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
   if (info.said) {
     const s = info.said;
     L.push('', '## Report', '', `Merged on the owner's yes given at the plan (${s.yes}); nobody was asked again.`, '', 'What was done:', ...s.done, '', 'What the check found:', ...s.found, '',

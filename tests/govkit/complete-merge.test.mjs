@@ -3,7 +3,7 @@
 // This file: the merge route, its refusals, the default branch moving, the publication policy and a bare origin.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync} from 'node:fs';
+import {writeFileSync, existsSync, cpSync} from 'node:fs';
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
@@ -12,7 +12,7 @@ import {items as itemsView} from '../../govkit/bin/lib/items.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {commitRecords, readRecord} from '../../govkit/bin/lib/store.mjs';
-import {firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route} from './fixtures.mjs';
+import {kitRoot, firstLook, git, inRepo, ctx, refused, intentDir, read, fill, edit, seed, writeItem, approveIntent, checked, REQS, writePurpose, withBody, route} from './fixtures.mjs';
 import {draftsIn, body, add, change, remove, planFor, toCompletion, readyCompletion, accept, finish, OWNER, tipOf, openAndPlan, passPlanReview, execute, passDeliveryReview} from './flow.mjs';
 import {level as setLevel} from '../../govkit/bin/lib/level.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
@@ -323,9 +323,19 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
   assert.match(rep, /What the check found:\n- delivery review: passed · DELIVERY-REVIEW-MARK\n- project check: no check named/);
   assert.match(rep, /Risk: low: REASON-OF-RISK\n- Openness: low: one clear way\n- Reach: low: one file/);
   assert.match(rep, /The requirement text applied:\n- notes R2 · Notes can be searched\n {4}### Requirement: Notes can be searched \(R2\)\n {4}Searching finds notes by a word\./);
-  assert.match(rep, /Cost:\n- cost so far: /);
+  assert.match(rep, /Cost:\n- cost so far: (not recorded|about \$)/, 'the report names the cost although the merge removed the worktree');
+  assert.doesNotMatch(rep, /cost so far: unknown \(/, 'the cost is not reported as failed');
   assert.match(rep, /Follow-ups the work offered:\n- [a-z0-9-]+ · for notes · Index the notes \(offered; /, 'an offered follow-up is listed and does not hold the merge');
   assert.equal(existsSync(wt), false);
+}));
+
+test('simple work: the report names the cost although the kit that is running lived in the worktree the merge removes', () => inRepo(repo => {
+  const wt = simpleToCompletion(repo), live = join(wt, '.govkit', 'kit-in-worktree');
+  cpSync(kitRoot, live, {recursive: true});
+  const out = merge(wt, {kitRoot: live}).output;
+  assert.equal(existsSync(wt), false);
+  assert.match(reportOf(out), /Cost:\n- cost so far: (not recorded|about \$)/);
+  assert.doesNotMatch(out, /cost so far: unknown \(/);
 }));
 
 test('simple work with an item that changes no requirement is merged too; the report says no requirement text was applied', () => inRepo(repo => {
