@@ -28,5 +28,5 @@ none
 - summary: Every project names its check before a merge, or says plainly it has none and why
 - for: distribution
 - seen-in: move-from-old-kit
-- status: open
-- note:
+- status: done
+- note: done: Yes
