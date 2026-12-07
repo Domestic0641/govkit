@@ -336,3 +336,33 @@ Revised after the findings of the plan review (entry 2, findings 1 to 8 and the 
 - after-a-delivery-finding-adding-a-task-r-20261206 · After a delivery finding, adding a task refuses the route 'delivery corrected' with advice that sends the planner in a circle (open when the Meaning was checked)
 - a-research-report-does-not-close-the-que-20261206 · A research report does not close the questions it answers, and a packet can carry the question without its report (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: levels
+action: plan-review
+route: passed
+date: 2026-12-07
+session: 01a242a3-a700-74e7-a63f-316b45176722
+authority: none needed
+base: 1dbe2e1c2
+summary: The revision answers all 16 findings of entry 2 and adds, on the owner's word, one mechanism for conditions (in the cards and templates) and a policy guide; no open finding.
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+Findings 2.1 to 2.8 (meaning): every piece of work has an item, which may change no requirement; the simple path follows the ratings and its one ask shows the item, the parts affected and the tasks; a line on why the work is the least; the scenario question stays due when the item holds requirement text; the purpose of completion and its R2; operational and read-only work; the first-look line in the first ask; a plan with a Review line read wholly as today. Findings 2.9 to 2.16 (tasks): no refusal of drafts; each task names the tests it changes; the simple ask composed in task 7; the guard against a rating lowered by editing the plan; a raise on the reviewed path; the stored label "direct work" kept; one live run that should not be simple. Beyond the findings, on the owner's words of 2026-12-07: a template's section carries the same `When:` line as a card's step, so no command decides by name what is due; the final wording of changed cards and templates in task 11; a policy guide in task 12; printed examples of cards and drafts for the acceptance in task 13.
+
+## Checked against
+Each finding line of entry 2 against commit ee3f25700: the item `work-is-rated` and the purpose of completion on the records branch, the decisions "An item on every path", "A plan from before the ratings", "The first look", "How a step or a section is due", "A raise after the yes", "A rating cannot be lowered around the command", "Operational and read-only work" and "The stored words", the scenario table (every scenario of the revised item has a row, by the command's check), and tasks 1 to 13 with their proofs. The plan was searched for the wording the revision replaced ("plan did not name", a plan with no item, sections given by the function); what is left is in the rejected alternatives and the research line.
+
+## Findings
+- [note] Step 11.7 names `govkit/cards/planning.md` as its file and covers three cards and three templates; the worker is told so in its hand-over · evidence: task 11.7
+- [note] Tasks 5, 9 and 12 have nine or ten steps; they are kept whole because each step is small and they share one proof · evidence: the command's notes at the check
+- [note] Step 9.4 and the Tests line for task 9 say "the level the function gives", which is today's review or challenge level used for the entry's sections; with task 5 the sections come from the template's conditions, and the worker of task 9 follows task 5 · evidence: tasks 5.5, 9.4
+
