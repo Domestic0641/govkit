@@ -233,3 +233,67 @@ revised meaning; changed since the last approval: Executive summary, Parts affec
 - count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
 - after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: risky-effects-and-hold
+action: plan-review
+route: findings
+date: 2026-12-07
+session: 01a251d8-d7a6-73e4-a25f-4e6ea23ce660
+authority: none needed
+base: 044985644
+summary: The corrections settle entry 2, but the new hold Decision rests on a commit that does not exist (open makes no commit; the first commit on the branch is plan written), a re-ask's "approve and hold" has no way to record the hold, and on the simple path a later action's yes cannot go by corrected as step 5.3 says.
+reviewer: independent · claude-bridge/claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+## Read
+
+The plan at 044985644 and its diff from 570e857dc, the settled lines of entry 2, research entries 25 and 26 on the records branch. Code read to check the corrections: `govkit/bin/lib/action.mjs` openRun (1249-1320), approvedMeaning/correctable (530-545), the corrected route (732-740), simple plan written to execute (742-743); `govkit/bin/lib/plan.mjs` parseTask and TASK_LABEL (505-530), checkPlan (674-690); `govkit/bin/lib/hand.mjs` tasksInputs (117-145); `govkit/bin/govkit.mjs` the open verb and option tables (48-107, 147); `govkit/cards/planning.md` settle-findings and routes.
+
+## Do the tasks carry the whole meaning and nothing more?
+
+Checked the corrections. PROTECTED: step 1.4 adds the section and step 1.6 tests it, so that is settled. Actions line: hand.mjs `tasksInputs` fences each task's whole block into the packet (hand.mjs 128), so the Actions line does reach the worker as step 1.5 says. Today `parseTask` would add an unlabelled "Actions:" line to the Read label (plan.mjs 513-520), so step 1.3 has to add Actions to TASK_LABEL (see note). Simple-path hold test: step 3.7 now covers it. The four scenarios marked owner match card and rule text. Task 2's proof now runs the three files it changes. The launch step is gone, as entry 2 noted it should be.
+
+The hold tasks are wrong. Step 3.1 has open write a trailer "in the commit that opens the change", but `openRun` makes no commit: it adds the branch and worktree, writes the plan and drafts, and keeps the owner's words in the start record (action.mjs 1278-1290). The first commit on the branch is the `plan written` route. A cheap executor would not find the commit the step names (see finding 1). Step 5.3 says to take `corrected` after a later action's yes. On the simple path that route is refused: no plan review was routed (action.mjs 734-735), and the tasks are part of the whole-plan fingerprint (537). See finding 3. Parts affected lists every file the tasks change, including AGENTS.md and trace.md. The Where lines (a worker) are right.
+
+## Are the Tests and Documentation sections sound?
+
+Mostly sound. The new rows have a file, a failure and a task each: the hand-packets assertion, the protectedChanges case and the simple-path hold. The Documentation row for AGENTS.md "What is where" settles entry 2's note. Task 1's proof filters on the name pattern "actions" across two files. The hand-packets assertion is "beside the existing packet assertions", and if it is added inside an existing test whose name lacks "actions", the proof skips it (see note). The hold test does not cover a hold given at a re-ask (see finding 2).
+
+## Are the stated risks true, and what was left out?
+
+The changed assumption is true: a worker is started only through the hand command (entry 2's grep of launch.mjs). The plan leaves out one risk. The hold is kept only in the start record (an untracked file in the worktree) until `plan written` commits it. That is safe, because nothing can build before `plan written`. But the record must carry the hold into that commit, or it is lost (finding 1). A second gap: a task block with no Actions line, as in every plan written before this change, should be read as "none", so its worker stops before any listed action. That is the safe default, but no step says so (see note).
+
+## Can the tasks deliver the meaning and serve the purposes?
+
+The summary line "Approve and hold is recorded in the same step as your yes" can be delivered. The yes given at open is itself committed by `plan written` (action.mjs 943, "the owner's yes given at open is used"). So the hold, carried in the start record and written as a trailer on that same commit, keeps the two in one commit. But the Decision and the "What changes where" row name a commit that does not exist (finding 1). The ask offers "approve and hold" at every plan ask (step 2.3), including a re-ask after a Meaning change. There the yes goes by `route planning … "plan written" --owner`, not by open, so the hold the owner chooses there would not be recorded (finding 2). The later-action Decision keeps the Meaning closed, which holds beyond the simple path. On the simple path the only route is a new ask through `plan written --owner` (finding 3). The other requirements are unchanged since entry 2.
+
+## Is the research enough to judge the approach?
+
+The citation now points to #26, the survey report (question #25), which is correct. The new hold Decision was made in reply to the review, not to research. The review's own suggestion assumed that open commits, and it does not (see finding 1). The answer is a fact about the repository, and the code settles it. No new question is needed.
+
+## Is there a better way the plan did not list?
+
+The simplest faithful form of the chosen way: `--hold` is a switch wherever the owner's yes is recorded (open and `plan written --owner`). Open keeps it in the start record beside `approved`, and the `plan written` commit that records the approval writes the `Govkit-Hold: held` trailer. `go` stays a commit of its own. This needs no new commit at open and covers the re-ask too (findings 1 and 2). The listed "Actions:" line is simpler than handing every worker the whole list, as the plan says.
+
+## Is the plan's level right?
+
+unchanged since entry 2: risk high, openness high and reach high are each right. The corrections add the open option, the go verb and the task line, which only widen the reach.
+
+## What could be improved
+
+none
+
+## Findings
+
+- [open] The hold Decision, the "What changes where" row and step 3.1 record the hold "in the commit that opens the change", but `open` makes no commit: it creates the branch and worktree and keeps the owner's yes in the start record, and the first commit is the `plan written` route that records the approval. The hold should be kept in the start record beside `approved` and written as the `Govkit-Hold` trailer by that `plan written` commit, which keeps the yes and the hold in one commit · evidence: govkit/bin/lib/action.mjs 1278-1290 (openRun: worktree add, writes, updateStart, no commit), 943 (the yes given at open is used at plan written); plan Decision "How a hold is kept", step 3.1 · touches: meaning
+- [open] "Approve and hold" is offered at every plan ask (step 2.3), but `--hold` exists only on open. At a re-ask after a Meaning change, the yes is recorded by `route planning … "plan written" --owner`, so a hold chosen there is never recorded and the work goes on to be built. `--hold` must also be taken where the yes is recorded by that route, with a case in hold.test.mjs, and step 5.3 must say so · evidence: govkit/bin/govkit.mjs 96 (route takes owner, unchanged, check); plan steps 2.3, 3.1, 3.6, 3.7, 5.3 · touches: tasks
+- [open] Step 5.3 has the planner take `corrected` after the owner's yes to a later action. On the simple path `corrected` is refused, because no plan review was routed since the plan was written and the tasks are inside the whole-plan fingerprint. There the card must have the planner add the action to the task's Actions line and take `plan written --owner` with the owner's words · evidence: govkit/bin/lib/action.mjs 534-538, 734-735; plan step 5.3 · touches: tasks
+- [note] Step 1.3 must add Actions to TASK_LABEL. Today an "Actions:" line after Read is joined to the task's Read text · evidence: govkit/bin/lib/plan.mjs 513-520
+- [note] A task with no Actions line (every plan written before this change) should be read as "none", so its worker stops before any listed action; say so in 1.3 and 5.4 · evidence: plan steps 1.2, 1.3, 5.4
+- [note] Task 1's proof filters on the name pattern "actions"; the hand-packets assertion must sit in a test whose name matches, or the proof does not run it · evidence: plan task 1 Proof, step 1.7
