@@ -1477,3 +1477,28 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 21
+kind: delivery-review
+record: plan-ledger
+plan: profiles
+action: delivery-review
+route: passed
+date: 2026-12-07
+session: 01a251ed-e5bb-70c8-8942-a242d9b7269e
+authority: none needed
+base: d9212cd24
+summary: The correction for finding 19.1 holds: planning is handed on at any point; the project's check passed
+reviewer: same context · claude-fable-5-2
+
+
+## What was corrected
+For finding 19.1: `hand --unit planning` runs from inside any action or none (`govkit/bin/lib/hand.mjs`); the planning card says the hand-on runs at any point and that a yes is recorded by its route first; the guide says the same; one new test.
+
+## Checked against
+The diff since the fresh review (6f0347779 to d9212cd24, 37 lines in four files) read against finding 19.1 and the trial log's run B: the three refusals it met (`not-started`, `wrong-unit`, and the restart they forced) can no longer occur for this unit, since the guard returns before both checks; the launcher is still required. The command's run: task 6's proof exit 0 with the new case named; the project's check passed in 194 s, over its 180 s target (reported, as the testing guide says; the first run over).
+
+## Findings
+- [note] The follow-up planning-can-be-handed-on-only-from-insi-20261207 is answered in its first half by this correction; its second half (where on the simple path the offer is made) stays open · evidence: the follow-up's text
