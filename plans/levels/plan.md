@@ -284,6 +284,7 @@ The tasks are handed one at a time, in order: most of them change `govkit/bin/li
 - The faults the first trial found: the first simple plan of an item drafted in the same action reaches execute (the item recorded in the same route is not read as changed since); the owner's word for the simple path writes only the path line and leaves each rating and its reason; a plan asked on the simple path with a rating still marked as a first guess, or with a task whose Where line is `here`, is refused; the simple ask shows each part affected as a whole line · the simple path stopping at its first real use · cases in the existing action, check-route and plan tests · task 14
 - The planning card for work whose first look is on the simple path prints one procedure with one stop for the owner, and the approval entry of what is wanted asks only the sections due there · an agent asking the owner twice, or filling sections that say nothing for simple work · cases in the existing render and record tests · task 15
 - The second round of the live trial (task 16), as the first: three counted runs within what is left of the 20 dollars · the same failures, after the corrections · it is the only way to see an agent act on the corrected texts
+- The report of simple work names the cost after the change's worktree is gone · a report with no cost, as both runs of the second trial round gave · one case in the existing completion test · task 17
 - The testing guide: the project has none yet; this plan goes on with the testing standard alone.
 
 ### Documentation
@@ -494,4 +495,12 @@ Read: `govkit/standards/live-check.md`, `govkit/cards/planning.md`, `govkit/rule
 - 16.1 (no file): with the kit as corrected by tasks 14 and 15 installed in fresh copies of the first trial's scratch project, three counted runs are made one after another, each a visible session: two of the request that should take the simple path and one of the request that should not, with the same pass as written down for the first round. The result is stated as n of 3, judged from what each agent did, with failed runs kept. The cost of both rounds together stays under 20 dollars.
 - 16.2 (no file): the printed examples for the owner's acceptance are made again from the corrected kit: the planning card, the plan draft and the approval entry's draft at the three sets of ratings, and the plan-review, delivery-review and completion cards for simple and for reviewed work, with the count of steps and sections of each.
 Proof: the evidence entry names the three runs' session ids, the result n of 3 and the cost, says for each run whether it reached a worker, the merge and the report, and names the folder that holds the printed examples; the delivery review reads one run's commands against the pass written down.
+Where: a worker
+
+### 17. The report of simple work names its cost
+Realizes: Every path leaves the same trace
+Read: `govkit/bin/lib/complete.mjs`, `tests/govkit/complete-merge.test.mjs`, `plans/levels/ledger.md`
+- 17.1 `tests/govkit/complete-merge.test.mjs`: the case of simple work merged on its one yes also shows that the report holds a cost line when the change's worktree has been removed by the merge.
+- 17.2 `govkit/bin/lib/complete.mjs`: the cost for the report is worked out before the worktree is removed, or its price list is read from the kit that is running, so the report of simple work names the cost.
+Proof: `node --test tests/govkit/complete-merge.test.mjs` passes.
 Where: a worker
