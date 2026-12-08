@@ -391,7 +391,7 @@ for (const [risk, fresh] of [['high', true], ['middle', false]]) test(`a deliver
   const wt = openAndPlan(repo, {plan: RATED(risk)});
   independentFirst(wt); passPlanReview(wt); execute(wt);
   const out = start(ctx(wt), {action: 'delivery-review', name: 'p1'}).output;
-  assert.match(out, fresh ? /by a fresh session, because the work's risk is rated high \(REASON-OF-RISK\)[\s\S]*govkit hand p1 --unit delivery-review --wait/ : /Who reviews: you, the planning session, in your own context/);
+  assert.match(out, fresh ? /by a fresh session, because the work's risk is rated high \(REASON-OF-RISK\)[\s\S]*govkit hand p1 --unit delivery-review/ : /Who reviews: you, the planning session, in your own context/);
   fill(draftOf(wt));
   if (fresh) { refused('needs-independent', () => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), 'stop'); assert.throws(() => route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}), /the work's risk is rated high \(REASON-OF-RISK\); this review is independent/); }
   else assert.match(route(ctx(wt), {action: 'delivery-review', name: 'p1', route: 'passed'}).output, /^commit: /);

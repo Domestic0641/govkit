@@ -329,8 +329,8 @@ test('C open with a launcher names the plan workspace on the worktree; status li
   const out = status(ctx(repo, {launcher: l2})).output;
   assert.match(out, /^## Capabilities\n\n- notes: 1 requirement\n\n## Wanted items\n\n- alpha: outcome of alpha — in progress: plan p1 · touches notes · depends on nothing\n- beta: outcome of beta — ready · touches notes · depends on nothing\n\n/);
   assert.match(out, /## Open plans\n\n- p1 \(items alpha\): next plan-review\n {2}- cost so far: /);
-  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · running · session a1 · claude-bridge/claude-fable-5-2`));
-  assert.match(status(ctx(repo, {launcher: fake().l})).output, /ended \(idle\); run: govkit hand wait plan-review-/);
+  assert.ok(out.includes(`## Workers\n\n- ${r.id}: plan-review for plan p1 · out for 0 minutes · session a1 · claude-bridge/claude-fable-5-2`));
+  assert.match(status(ctx(repo, {launcher: fake().l})).output, /ended \(idle\), not filed; run: govkit next p1/);
 }));
 
 test('status with nothing says none under each heading', () => inRepo(repo => {

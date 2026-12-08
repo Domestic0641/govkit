@@ -5,7 +5,7 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync}
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -14,6 +14,7 @@ const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govki
 const FAKE_PASEO = `#!/usr/bin/env node
 const fs = require('fs'), path = require('path'), dir = __dirname, argv = process.argv.slice(2);
 fs.appendFileSync(path.join(dir, 'calls.jsonl'), JSON.stringify(argv) + '\\n');
+fs.appendFileSync(path.join(dir, 'envs.jsonl'), JSON.stringify(process.env.PASEO_AGENT_ID ?? null) + '\\n');
 const answers = JSON.parse(fs.readFileSync(path.join(dir, 'answers.json'), 'utf8'));
 for (let n = argv.length; n > 0; n--) {
   const a = answers[argv.slice(0, n).join(' ')];
@@ -30,7 +31,8 @@ function fakePaseo(answers) {
   writeFileSync(cli, FAKE_PASEO); chmodSync(cli, 0o755);
   writeFileSync(join(dir, 'answers.json'), JSON.stringify(answers));
   const calls = () => existsSync(join(dir, 'calls.jsonl')) ? readFileSync(join(dir, 'calls.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
-  return {l: {kind: 'paseo', cli}, dir, calls};
+  const envs = () => existsSync(join(dir, 'envs.jsonl')) ? readFileSync(join(dir, 'envs.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+  return {l: {kind: 'paseo', cli}, dir, calls, envs};
 }
 
 test('resolveRole maps workflows to roles and their kit defaults, saying the defaults came from the kit', () => {
@@ -216,4 +218,84 @@ test('profile: the session\'s model and effort come from Paseo\'s record, else p
     assert.deepEqual(sessionNow(null, {PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'}), {model: 'claude-bridge/claude-haiku-5-5', thinking: 'low'}, 'pi\'s model has no provider: it is added');
     assert.equal(sessionNow(null, {}), null);
   } finally { rmSync(dir, {recursive: true, force: true}); }
+});
+
+// ---- the host's operations (task 1): what each adapter has, the session a command runs in, close, stop and the timed wake-up
+const CLI = {kind: 'cli', cli: 'pi'};
+test('operationsOf: Paseo has every operation; the command line has start, state and last words and says why for the rest', () => {
+  const {l} = fakePaseo({});
+  assert.deepEqual(Object.keys(operationsOf(l)), OPERATIONS);
+  assert.ok(OPERATIONS.every(op => operationsOf(l)[op] === true));
+  const cli = operationsOf(CLI);
+  for (const op of OPERATIONS) {
+    if (['start', 'state', 'lastWords'].includes(op)) assert.equal(cli[op], true, op);
+    else assert.match(cli[op].cannot, /^this host cannot /, op);
+  }
+  assert.ok(OPERATIONS.every(op => operationsOf(null)[op].cannot), 'no launcher has none');
+});
+
+test('ownSession is the one place that reads the host environment: Paseo inside a session only', () => {
+  const {l} = fakePaseo({});
+  assert.deepEqual(ownSession(l, {PASEO_AGENT_ID: 'me'}), {id: 'me'});
+  assert.equal(ownSession(l, {}), null);
+  assert.equal(ownSession(l, {PASEO_AGENT_ID: '  '}), null);
+  assert.equal(ownSession(CLI, {PASEO_AGENT_ID: 'me'}), null, 'plain pi has no session to name');
+  assert.equal(ownSession(null, {PASEO_AGENT_ID: 'me'}), null);
+});
+
+test('sessionOpen says open, closed or gone, and unknown when the host cannot say', () => {
+  const {l} = fakePaseo({'inspect a': {out: {Status: 'idle'}}, 'inspect b': {out: {Status: 'closed', Archived: true}}, 'inspect c': {err: 'agent not found', code: 1}, 'inspect d': {err: 'daemon down', code: 1}});
+  assert.equal(sessionOpen(l, 'a').state, 'open');
+  assert.equal(sessionOpen(l, 'b').state, 'closed');
+  assert.equal(sessionOpen(l, 'c').state, 'gone');
+  assert.equal(sessionOpen(l, 'd').state, 'unknown');
+  assert.equal(sessionOpen(CLI, 'a').state, 'unknown');
+  assert.equal(sessionOpen(l, 'pid:12').state, 'unknown');
+});
+
+test('closeSession archives one open session; one already closed or gone counts as closed; a failure is said; plain pi cannot', () => {
+  const {l, calls} = fakePaseo({'inspect a': {out: {Status: 'idle'}}, 'inspect b': {out: {Status: 'closed', Archived: true}}, 'inspect c': {err: 'agent not found', code: 1}, 'inspect d': {out: {Status: 'idle'}}, 'archive a': {out: {}}, 'archive d': {err: 'busy', code: 1}});
+  assert.deepEqual(closeSession(l, 'a'), {ok: true, did: true});
+  assert.deepEqual(calls().find(c => c[0] === 'archive'), ['archive', 'a', '--force', '--json']);
+  assert.equal(closeSession(l, 'b').did, false); assert.equal(closeSession(l, 'c').ok, true);
+  assert.equal(calls().filter(c => c[0] === 'archive').length, 1, 'a closed or gone session is not archived again');
+  assert.deepEqual(closeSession(l, 'd'), {ok: false, why: 'busy'});
+  assert.deepEqual(closeSession(CLI, 'a'), {ok: false, cannot: true, why: 'this host cannot close a session'});
+});
+
+test('stopSession interrupts and leaves the session open (no archive); plain pi cannot', () => {
+  const {l, calls} = fakePaseo({'stop a': {out: {}}, 'stop b': {err: 'no daemon', code: 1}});
+  assert.deepEqual(stopSession(l, 'a'), {ok: true});
+  assert.deepEqual(calls(), [['stop', 'a', '--json']]);
+  assert.deepEqual(stopSession(l, 'b'), {ok: false, why: 'no daemon'});
+  assert.equal(stopSession(CLI, 'a').cannot, true);
+});
+
+test('wakeTimes: the first time and then every interval until the end of the window, up to a whole minute, across midnight', () => {
+  const now = new Date('2026-12-08T23:20:30Z');
+  assert.deepEqual(wakeTimes({first: new Date('2026-12-08T23:50:10Z'), every: 10, within: 60, now}).map(d => d.toISOString()),
+    ['2026-12-08T23:51:00.000Z', '2026-12-09T00:01:00.000Z', '2026-12-09T00:11:00.000Z', '2026-12-09T00:21:00.000Z', '2026-12-09T00:31:00.000Z', '2026-12-09T00:41:00.000Z', '2026-12-09T00:51:00.000Z']);
+  assert.equal(wakeTimes({first: new Date('2026-12-08T23:00:00Z'), now})[0].toISOString(), '2026-12-08T23:21:00.000Z', 'a first time already past moves to the next whole minute');
+  assert.equal(cronAt(new Date('2026-12-09T00:01:00Z'), 'UTC'), '1 0 9 12 *');
+  assert.equal(cronAt(new Date('2026-12-09T00:01:00Z'), 'America/New_York'), '1 19 8 12 *', 'the line is in the named zone');
+});
+
+test('setWakeup makes one expiring one-shot heartbeat per time, as the session named, in the zone; removeWakeup deletes by id and counts a gone one as removed', () => {
+  const {l, calls, envs} = fakePaseo({'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, 'schedule delete hbx': {err: 'Schedule not found', code: 1}, 'schedule delete hby': {err: 'locked', code: 1}});
+  const now = new Date('2026-12-08T23:20:00Z');
+  const r = setWakeup(l, {session: 'planner', first: new Date('2026-12-08T23:50:00Z'), every: 10, within: 20, prompt: 'run govkit next p --timed', name: 'govkit-p', timeZone: 'UTC', now});
+  assert.equal(r.ok, true); assert.deepEqual(r.ids, ['hb1', 'hb1', 'hb1']); assert.equal(r.times.length, 3);
+  assert.deepEqual(calls()[0], ['heartbeat', 'create', 'run govkit next p --timed', '--cron', '50 23 8 12 *', '--timezone', 'UTC', '--name', 'govkit-p-1', '--max-runs', '1', '--expires-in', '40m', '--json']);
+  assert.equal(calls()[1][4], '0 0 9 12 *'); assert.equal(calls()[2][4], '10 0 9 12 *');
+  assert.deepEqual(envs(), ['planner', 'planner', 'planner'], 'made as the session it wakes');
+  assert.deepEqual(removeWakeup(l, ['hb1', 'hbx']), {ok: true, removed: ['hb1', 'hbx'], failed: []});
+  assert.deepEqual(removeWakeup(l, ['hby']), {ok: false, removed: [], failed: [{id: 'hby', why: 'locked'}]});
+  assert.equal(setWakeup(CLI, {session: 's', first: now, prompt: 'p', name: 'n'}).cannot, true);
+  assert.equal(removeWakeup(CLI, ['x']).cannot, true);
+});
+
+test('setWakeup that fails part-way removes the ones it made', () => {
+  const dir = fakePaseo({'heartbeat create': {err: 'daemon down', code: 1}, 'schedule delete': {out: {}}});
+  const r = setWakeup(dir.l, {session: 's', first: new Date(Date.now() + 3_600_000), prompt: 'p', name: 'n'});
+  assert.deepEqual(r, {ok: false, why: 'daemon down'});
 });

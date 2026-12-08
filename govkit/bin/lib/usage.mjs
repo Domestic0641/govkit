@@ -68,3 +68,26 @@ export function costLine(cost, prices, {today} = {}) {
   if (prices?.date && days(prices.date, now) > 60) line += ` · the price table is dated ${prices.date}, older than 60 days`;
   return line;
 }
+
+// The result of a worker taken in, as the route's Govkit-Worker-Result trailer records it: the kind of work (the unit), the minutes from the worker's
+// start to the end of its last turn as the host has them, and how the result came back (by the host's notice, by a timed check or by a later command).
+// Only a result that came back is recorded, so the usual time of a kind leans low (hand-over.md, "The expected time").
+export const CAME = ['notice', 'check', 'later'];
+export const resultLine = ({kind, minutes, came}) => `kind=${String(kind).replace(/[^a-z-]/g, '')};minutes=${Math.round(Number(minutes) * 10) / 10};came=${CAME.includes(came) ? came : 'later'}`;
+export function parseResult(line) {
+  const m = /^kind=([a-z-]+);minutes=(\d+(?:\.\d+)?);came=(notice|check|later)$/.exec(String(line ?? '').trim());
+  return m ? {kind: m[1], minutes: Number(m[2]), came: m[3]} : null;
+}
+// Every recorded result of `kind` in the history of the repository's local branches (a commit on several counts once), as [{kind, minutes, came}].
+export function workerResultsIn(repo, kind) {
+  const out = git(repo, ['log', '--branches', '--format=%H%x1f%B%x1e', '-F', `--grep=Govkit-Worker-Result: kind=${kind};`], {soft: true}) ?? '', found = [], seen = new Set();
+  for (const piece of out.split('\x1e')) {
+    const at = piece.indexOf('\x1f');
+    if (at < 0) continue;
+    const id = piece.slice(0, at).trim();
+    if (seen.has(id)) continue;
+    seen.add(id);
+    for (const l of piece.slice(at + 1).split('\n')) { const m = /^Govkit-Worker-Result: (.*)$/.exec(l.trim()), r = m && parseResult(m[1]); if (r && r.kind === kind) found.push(r); }
+  }
+  return found;
+}

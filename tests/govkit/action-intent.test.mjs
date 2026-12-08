@@ -606,7 +606,7 @@ test('review level: a check is taken in context, a review or a challenge needs a
   assert.match(r.output, /\d\. review `challenge-alternatives`/);
   // without --full the start is short: what is handed and the exact line, what to do on the return, the routes; no plan, items, requirements or card
   const short = start(ctx(wt), {action: 'plan-review', name: 'p1', fresh: true}).output;
-  assert.match(short, /## What will be handed\n\n- the plan review, at the level challenge, by a fresh reviewer\n- Hand it and wait for it: govkit hand p1 --unit plan-review --wait\n/);
+  assert.match(short, /## What will be handed\n\n- the plan review, at the level challenge, by a fresh reviewer\n- Hand it: govkit hand p1 --unit plan-review\n/);
   assert.match(short, /## When it returns[\s\S]*Judge the return by its entry[\s\S]*Take a route: passed → /);
   assert.ok(short.includes('## Open findings') && short.includes('--full') && !/^## (The plan as it stands|Items of this plan|Requirements now|Standards)/m.test(short) && !/^# Procedure$/m.test(short), 'the short start leaves out the plan, items, requirements, standards and card');
   assert.ok(r.output.includes('## The plan as it stands') && r.output.length > short.length * 2, '--full prints everything');

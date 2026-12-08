@@ -1,8 +1,9 @@
 // Helpers shared by the hand tests, which are split into hand-packets.test.mjs and hand-rereview.test.mjs.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, chmodSync} from 'node:fs';
+import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, chmodSync, mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
+import {spawn} from 'node:child_process';
 import {join} from 'node:path';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {hand} from '../../govkit/bin/lib/hand.mjs';
@@ -11,7 +12,8 @@ import {inRepo as inScratch, ctx as baseCtx, intentDir, seed, approveIntent, PLA
 import {draftsIn, openAndPlan} from './flow.mjs';
 
 export const made = [];
-export const cleanup = () => { for (const d of made) rmSync(d, {recursive: true, force: true}); };
+const kids = [];
+export const cleanup = () => { for (const k of kids) k.kill(); for (const d of made) rmSync(d, {recursive: true, force: true}); };
 
 // ---- the fake paseo: records its argv in calls.jsonl; answers from answers.json by the longest matching prefix ({out, err, code});
 // an answer to `run` with `result` writes that text as result.md beside the packet the prompt names, as a worker would.
@@ -31,7 +33,7 @@ process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); pro
 `;
 export const MODELS = ['claude-bridge/claude-haiku-5-5', 'claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
 export const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
-  'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
+  'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
 export function fake(over = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kit-fake-paseo-')); made.push(dir);
   const cli = join(dir, 'paseo');
@@ -109,3 +111,23 @@ export const skeleton = packet => /## Result to fill\n\n(?:[^\n]+\n\n)+(`{4,})ma
 export const writeResult = (repo, id, extra) => writeFileSync(join(repo, '.govkit', 'hand', id, 'result.md'), fillText(skeleton(packetOf(repo, id)), extra));
 export const templates = packet => [...packet.matchAll(/^## Template: `([^`]+)` › (.+)$/gm)].map(m => `${m[1]} › ${m[2]}`);
 export const reviewDraft = wt => join(drafts(wt), 'plan-ledger.plan-review.md');
+
+// ---- a stub of the local service a start with the finish notice calls (launch.mjs, createWithNotice). It runs in a child process, because the
+// launcher's call is synchronous. Every call is logged to requests.jsonl; it answers with a session id (`agentId`) unless `answer` says otherwise.
+const SERVER = `const http = require('http'), fs = require('fs'), path = require('path'), dir = process.argv[1];
+http.createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => {
+  fs.appendFileSync(path.join(dir, 'requests.jsonl'), JSON.stringify({method: req.method, url: req.url, body: b}) + '\\n');
+  const a = JSON.parse(fs.readFileSync(path.join(dir, 'answer.json'), 'utf8'));
+  res.writeHead(a.status ?? 200, {'content-type': 'application/json'}); res.end(a.text ?? '');
+}); }).listen(0, '127.0.0.1', function () { console.log(this.address().port); });`;
+export async function service(answer = {text: JSON.stringify({jsonrpc: '2.0', id: 1, result: {structuredContent: {agentId: 'n1'}}})}) {
+  const dir = mkdtempSync(join(tmpdir(), 'kit-fake-service-')); made.push(dir);
+  const home = join(dir, 'home'); mkdirSync(home);
+  const set = a => writeFileSync(join(dir, 'answer.json'), JSON.stringify(a));
+  set(answer);
+  const child = spawn(process.execPath, ['-e', SERVER, dir], {stdio: ['ignore', 'pipe', 'inherit']}); kids.push(child);
+  const port = await new Promise(ok => child.stdout.once('data', d => ok(Number(String(d).trim()))));
+  writeFileSync(join(home, 'config.json'), JSON.stringify({daemon: {listen: `127.0.0.1:${port}`}}));
+  const requests = () => existsSync(join(dir, 'requests.jsonl')) ? readFileSync(join(dir, 'requests.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+  return {env: {PASEO_HOME: home}, set, requests};
+}

@@ -1,7 +1,7 @@
 // `govkit hand`, `govkit hand wait` and `govkit status` (docs/hand-over.md). A unit of work is handed to a worker session started through
 // the launcher in ctx.launcher; nothing here picks a launcher itself. Each function takes {repo, cwd, env, kitRoot, launcher, ...}
 // and returns {output, ...} or throws Refusal. Every check comes before the first write.
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, openSync, writeSync, closeSync} from 'node:fs';
 import {join} from 'node:path';
 import {load} from './framework.mjs';
 import {renderCard} from './render.mjs';
@@ -13,7 +13,8 @@ import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './pl
 import {levelText, itemsHoldText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf} from './launch.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen} from './launch.mjs';
+import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
 import {fileImprovements} from './follow-up.mjs';
@@ -100,6 +101,41 @@ function blocksOf(text, name) {
 }
 const handDirs = top => { const d = join(top, HAND); try { return readdirSync(d).map(x => join(d, x)).filter(x => existsSync(join(x, 'hand.json'))); } catch { return []; } };
 const worktrees = repo => worktreesOf(repo).map(w => w.path);
+// Every checkout a hand-over may be kept in: this one, the primary one and the worktrees.
+const checkouts = repo => [...new Set([repo, primaryTop(repo), ...worktrees(repo)])];
+// The folder, file and record of a hand-over, kept in the checkout it was handed from.
+function locateHand(ctx, id) {
+  if (typeof id !== 'string' || !ID.test(id)) throw refuse('no-such-hand', 'retry-safe', `"${id}" is not a hand id (like tasks-20261204120000).`, NOTHING_WRITTEN);
+  const repo = checkouts(ctx.repo).find(d => existsSync(join(d, HAND, id, 'hand.json'))) ?? ctx.repo;
+  const folder = join(repo, HAND, id), file = join(folder, 'hand.json'), h = readJson(file);
+  if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
+  return {repo, folder, file, h};
+}
+const OUT_STATES = ['running', 'unknown'];
+// A hand-over whose worker is out: started, and neither filed nor failed. Planning handed on is not waited for.
+const isOut = h => !!h && h.unit !== 'planning' && OUT_STATES.includes(h.state);
+// What a hand-over does to its record is done under a lock of its own, so that two commands at the same moment have one outcome: the second finds the
+// record as the first left it. A holder whose process is gone loses the lock; the wait is at most half a minute.
+function withHandLock(folder, fn) {
+  const lock = join(folder, 'hand.lock'), mine = `${process.pid} ${new Date().toISOString()}\n`, until = Date.now() + 30_000;
+  const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+  for (;;) {
+    try { const fd = openSync(lock, 'wx'); writeSync(fd, mine); closeSync(fd); break; } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    let held = null; try { held = readFileSync(lock, 'utf8'); } catch { continue; }
+    const pid = Number(held.trim().split(' ')[0]);
+    if (!pid || !alive(pid)) { try { if (readFileSync(lock, 'utf8') === held) rmSync(lock, {force: true}); } catch { /* gone */ } continue; }
+    if (Date.now() > until) throw refuse('hand-busy', 'retry-safe', `another command holds the hand-over ${folder.split('/').at(-1)} (pid ${pid}); try again in a moment.`, NOTHING_WRITTEN);
+    sleep(50);
+  }
+  try { return fn(); } finally { try { if (readFileSync(lock, 'utf8') === mine) rmSync(lock, {force: true}); } catch { /* gone */ } }
+}
+// The message a timed wake-up gives the handing session.
+const wakePrompt = (id, plan) => `The worker ${id} for ${plan} has not come back by twice its expected time. Run govkit next ${plan} --timed and do what it says.`;
+const MINUTE = 60_000;
+// When the wake-ups of a hand-over fall, as milliseconds. A record made before the times were kept has its first time and the ten-minute step.
+const wakeTimesOf = h => { const w = h?.wakeups; if (!w?.ids?.length) return []; if (Array.isArray(w.times) && w.times.length) return w.times.map(x => Date.parse(x)); const f = Date.parse(w.first); return Number.isFinite(f) ? w.ids.map((_, k) => f + k * 10 * MINUTE) : []; };
+const firstCheckOf = h => h.firstCheck ?? h.wakeups?.first ?? new Date(Date.parse(h.started) + 2 * (h.expected?.minutes ?? 20) * MINUTE).toISOString();
+const clockOf = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date);
 
 // ---- the inputs of each unit: [{heading, body}]
 function researchInputs(dir, started, questions) {
@@ -253,11 +289,29 @@ function reviewInputs(repo, t, unit, doc, started, ctx) {
       : `This is a re-review. An earlier review read everything at ${at}. ${check}`};
 }
 
+// ---- the expected time of a worker
+// The starting figures, in minutes, until five results of a kind are recorded: measured on this change's own hand-overs (research 2 to 20 minutes, the
+// middle 6; a plan review 18), and set above them so that a healthy worker is rarely checked (hand-over.md, "The expected time").
+export const STARTING_MINUTES = {research: 10, 'plan-review': 20, 'delivery-review': 20, tasks: 20, planning: 20};
+export const ENOUGH_RECORDED = 5;
+// The minutes to expect for a kind of work, and where they come from: {minutes, source: 'given' | 'measured' | 'starting figure', n}. `given` (from --minutes) wins; else
+// the middle of the recorded times of the kind when five or more are recorded in the repository's history; else the starting figure.
+export function expectedMinutes(repo, unit, given) {
+  if (given !== undefined && given !== null) return {minutes: Number(given), source: 'given', n: 0};
+  const times = workerResultsIn(repo, unit).map(r => r.minutes).sort((a, b) => a - b), n = times.length;
+  if (n >= ENOUGH_RECORDED) { const mid = n % 2 ? times[(n - 1) / 2] : (times[n / 2 - 1] + times[n / 2]) / 2; return {minutes: Math.max(1, Math.round(mid * 10) / 10), source: 'measured', n}; }
+  return {minutes: STARTING_MINUTES[unit] ?? 20, source: 'starting figure', n};
+}
+const expectedWords = (unit, e) => e.source === 'given' ? 'as given with the hand-over'
+  : e.source === 'measured' ? `the middle of ${e.n} recorded ${unit} results`
+    : `the starting figure for ${unit}; ${e.n === 0 ? 'none' : `only ${e.n}`} recorded, five are needed to measure it`;
+const clock = (date, timeZone) => new Intl.DateTimeFormat('en-GB', {timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date);
+
 // ---- hand
 // A unit is handed from inside a started action, at either stage of the plan: research from planning (before or after `open`),
 // the others from inside the open change's worktree. Planning itself is handed on from any action or none.
 export const hand = (...a) => inCommand(() => handRun(...a));
-function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
+function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief, wait = false, minutes}) {
   const {repo, kitRoot, env} = ctx, doc = load(kitRoot), l = ctx.launcher;
   const t = targetOf(name, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN);
@@ -269,6 +323,11 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
   // Planning is handed on at any point of the change, from inside any action or none: the offer of a cheaper planner can come at the last ask of planning, after which no planning is started.
   if (unit === 'planning') {
     if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no worker can be started.', NOTHING_WRITTEN);
+    // The notice and the wake-ups of a worker that is out are addressed to the session that handed it: planning is not handed on past them.
+    for (const wt of checkouts(repo)) for (const d of handDirs(wt)) {
+      const h = readJson(join(d, 'hand.json'));
+      if (isOut(h) && h.target === t.label) throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) is out for ${t.label}; planning is not handed on while it is. Check it: govkit next ${t.name}; or stop it: govkit hand stop ${h.id} --why "<reason>".`, NOTHING_WRITTEN);
+    }
     return handPlanningOn(ctx, {t, action: started?.target === t.label ? started.action : null, brief, model, thinking});
   }
   if ((!started || started.target !== t.label) && UNITS[unit]) { auto = autoStart(ctx, t, UNITS[unit], {any: true}); started = auto ? auto[0] : null; }
@@ -283,6 +342,7 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
   }
   if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no worker can be started.', NOTHING_WRITTEN);
   if (unit === 'planning') return handPlanningOn(ctx, {t, action, brief, model, thinking});
+  if (minutes !== undefined && !(Number(minutes) > 0)) throw refuse('bad-minutes', 'retry-safe', `--minutes takes a number of minutes above zero, not "${minutes}".`, NOTHING_WRITTEN);
   if (brief !== undefined) throw refuse('no-brief-here', 'retry-safe', '--brief goes with --unit planning: it is the first message of the session the planning is handed on to.', NOTHING_WRITTEN);
   const stale = [];
   for (const d of handDirs(repo)) {
@@ -338,13 +398,15 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
   const parts = splitPacket(body, result), partPaths = parts.length > 1 ? parts.map((_, k) => join(folder, `packet.${k + 1}.md`)) : [];
   partPaths.forEach((f, k) => writeFileSync(f, parts[k]));
   const logFile = join(folder, 'worker.log');
+  // A hand-over made without --wait from a session the launcher can name starts its worker with the notice to that session.
+  const me = ownSession(l, env), tell = !wait && me && operationsOf(l).startNotify === true ? me.id : null;
   let ws = {id: null}, ref, started0;
   try {
     // Before `open` the change has no workspace: the session starts in the planning session's own. After it, in the change's one.
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: wsTitle});
-    started0 = startWorker(l, {child: !!env?.PASEO_AGENT_ID, workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
+    started0 = startWorker(l, {child: !!me, notify: tell, workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': unit, 'govkit-hand': id},
-      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile});
+      prompt: `Read the file ${packetPath} in full and do exactly what it says. Commit nothing. ${sizeOf(packet, partPaths)} When you are done, write the result file it names and reply with one line.`, logFile, env});
     ref = started0.ref;
   } catch (e) {
     if (e?.uncertain) {
@@ -356,13 +418,43 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief}) {
     rmSync(folder, {recursive: true, force: true});
     throw refuse('launch-failed', 'stop', `the worker could not be started: ${firstLine(e)}.`, NOTHING_WRITTEN);
   }
+  const expected = expectedMinutes(repo, unit, minutes === undefined ? undefined : Number(minutes));
   const record = {id, unit, action, target: t.label, plan: t.name, numbers: got.numbers, head,
     role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, ref, workspace: ws.id ?? null,
-    state: 'running', started: new Date().toISOString(), logFile};
+    state: 'running', started: new Date().toISOString(), logFile, session: me?.id ?? null, expected: {minutes: expected.minutes, source: expected.source, n: expected.n},
+    ...(tell ? {notice: started0.notice === true, ...(started0.notice === true ? {} : {noticeWhy: started0.noticeWhy ?? 'not said'})} : {})};
+  // The timed wake-up of the session that handed the work: first at twice the expected time, then every ten minutes (hand-over.md, "The timer").
+  let timer = null, firstAt = null;
+  if (!wait && me && operationsOf(l).wakeup === true) {
+    firstAt = new Date(Date.now() + 2 * expected.minutes * 60_000);
+    timer = setWakeup(l, {session: me.id, first: firstAt, every: 10, within: 60, name: `govkit-${id}`, env,
+      prompt: wakePrompt(id, t.name)});
+    if (timer.ok) { record.wakeups = {ids: timer.ids, first: timer.times[0].toISOString(), times: timer.times.map(x => x.toISOString()), timeZone: timer.timeZone}; firstAt = timer.times[0]; } else record.wakeupWhy = timer.why;
+  }
   writeJson(join(folder, 'hand.json'), record);
-  return {output: [...(auto ? [auto[1]] : []), `handed: ${id}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
+  // A failed worker's session stays open to be looked at until the same work is handed again.
+  const closedNow = [];
+  for (const d of handDirs(repo)) {
+    const p = readJson(join(d, 'hand.json'));
+    if (!p || p.id === id || p.state !== 'failed' || p.closed || !p.ref || p.target !== t.label || p.unit !== unit || String(p.numbers ?? '') !== String(got.numbers ?? '')) continue;
+    const c = closeSession(l, p.ref);
+    if (c.ok) { writeJson(join(d, 'hand.json'), {...p, closed: true}); closedNow.push(`closed the session of the failed hand-over ${p.id} (${p.ref})`); }
+    else if (!c.cannot) closedNow.push(`the session of the failed hand-over ${p.id} (${p.ref}) was not closed: ${c.why}`);
+  }
+  const noticeSet = record.notice === true, timerSet = timer?.ok === true;
+  const common = [...(auto ? [auto[1]] : []), `handed: ${id}`, `worker: ${title}`, `session: ${ref}`, `workspace: ${ws.id ? `${wsTitle} (${ws.id})` : !open && l.kind === 'paseo' ? "the planning session's own" : `none (${ws.why ?? 'not made'})`}`,
     ...(started0.detachFailed ? [`not detached: the session is a subagent of this one (${started0.detachFailed})`] : []),
-    `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`, `packet: ${shownPath(ctx, packetPath)}`, `Then: govkit hand wait ${id}`].join('\n') + '\n', id};
+    `model: ${role.model} · ${role.thinking}${role.profile ? ` (profile ${role.profile}: ${role.profileWhy})` : ''}`, `packet: ${shownPath(ctx, packetPath)}`, ...closedNow];
+  if (!wait && (noticeSet || timerSet)) {
+    return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`,
+      noticeSet ? `notice: set; session ${me.id} is told within seconds when the worker finishes, errors or is stopped` : `notice: not set (${record.noticeWhy ?? operationsOf(l).startNotify?.cannot ?? 'not asked for'})`,
+      timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; wake-ups: ${timer.ids.join(', ')}` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, run: govkit hand wait ${id}`,
+      'The worker is out; this session can end its turn now: tell the owner its name and the expected time above.'].join('\n') + '\n', id};
+  }
+  const why = wait ? null : me ? `no notice or wake-up could be set (${[record.noticeWhy, record.wakeupWhy].filter(Boolean).join('; ') || 'this host cannot'})`
+    : l.kind !== 'paseo' ? `${operationsOf(l).wakeup.cannot}, so the wait is done in this command`
+      : 'this call is not inside a session, so there is no session to tell or wake';
+  return {output: [...common, ...(why ? [`waiting: ${why}`] : []), `Then: govkit hand wait ${id}`].join('\n') + '\n', id};
 }
 
 // Planning handed on: one visible session on the planner's profile, in the change's workspace, with the brief as its first message. It is recorded and not
@@ -386,7 +478,7 @@ function handPlanningOn(ctx, {t, action, brief, model, thinking}) {
   let ws = {id: null}, started0;
   try {
     if (open) ws = ensureWorkspace(l, {repo: primaryTop(repo), path: repo, title: t.name});
-    started0 = startWorker(l, {child: !!env?.PASEO_AGENT_ID, workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
+    started0 = startWorker(l, {child: !!ownSession(l, env), workspace: ws.id, cwd: repo, title, provider: role.provider, model: role.model, thinking: role.thinking,
       labels: {'govkit-plan': t.name, 'govkit-unit': 'planning', 'govkit-hand': id}, prompt: text, logFile});
   } catch (e) {
     const rec = {id, unit: 'planning', action, target: t.label, plan: t.name, numbers: undefined, head, role: role.role, profile: role.profile ?? null, profileWhy: role.profileWhy ?? null, provider: role.provider, model: role.model, modelLevel: role.modelLevel, thinking: role.thinking, thinkingLevel: role.thinkingLevel, launcher: l.kind, workspace: ws.id ?? null, logFile};
@@ -442,14 +534,39 @@ function costText(cost, fromLog) {
   return `cost: ${w.cost === null ? `unpriced, no price for ${w.model || 'the model'}` : `$${w.cost.toFixed(2)}`} (from the session log: ${t.input} in, ${t.cacheWrite} cache-write, ${t.cacheRead} cache-read, ${t.output} out)`;
 }
 // What to do after a hand failed: hand the unit again, or do it here; blocked when it keeps failing.
-const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''} --wait; or do the work in this session; if it fails again, take the route blocked.`;
+const retryLine = h => `Next: hand it again: govkit hand ${h.plan} --unit ${h.unit}${h.unit === 'tasks' && h.numbers?.length ? ` --tasks ${h.numbers.join(',')}` : h.unit === 'research' && h.numbers?.length ? ` --questions ${h.numbers.join(',')}` : ''}; or do the work in this session; if it fails again, take the route blocked.`;
+// The drafts of the action that handed a hand-over: in the worktree once the change is open (research handed at the intent stage is
+// taken there when the change was opened meanwhile), else in the primary checkout.
+function draftsOf(repo, h) {
+  const t = targetOf(h.plan, NOTHING_WRITTEN);
+  const top = stageOf(repo, t) === 'open' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
+  const live = !!started && started.action === h.action && started.target === h.target;
+  const noteHand = () => updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(h.id) ? now : {...now, hands: [...(now.hands ?? []), h.id]}; });
+  return {t, dir, started, live, noteHand};
+}
+// A hand-over recorded as failed, for the reasons a stop or a check finds: the record keeps what the worker used and its state, the parts of its
+// packet go, and the worker's last words are returned. The record is read again inside the lock, so `h` is what is on disk.
+function markFailed(ctx, {repo, folder, file, h, why, s, extra = {}}) {
+  const l = ctx.launcher, usage = h.ref && l ? usageOf(l, h.ref) : null, kept = usage ? {usage} : {};
+  const words = h.ref && l ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
+  writeJson(file, {...h, state: 'failed', why, workerState: s?.state, cost: s?.cost ?? null, ...kept, ...extra, ended: new Date().toISOString()}); dropParts(folder);
+  if (usage) { try { const d = draftsOf(repo, h); if (d.live) d.noteHand(); } catch { /* the drafts are not there: the usage stays in the record */ } }
+  return words;
+}
+// Removes the timed wake-ups of a hand-over and records that it has none. Returns lines to say when one could not be removed.
+function dropWakeups(ctx, file) {
+  const h = readJson(file), ids = h?.wakeups?.ids ?? [], out = [];
+  if (!ids.length || !ctx.launcher) return out;
+  const r = removeWakeup(ctx.launcher, ids);
+  if (r.cannot) return out;
+  writeJson(file, {...h, wakeups: r.failed.length ? {...h.wakeups, ids: r.failed.map(f => f.id)} : undefined});
+  for (const f of r.failed) out.push(`wake-up ${f.id} was not removed: ${f.why}`);
+  return out;
+}
+
 export function handWait(ctx, {id, timeout = 540}) {
   const l = ctx.launcher;
-  if (typeof id !== 'string' || !ID.test(id)) throw refuse('no-such-hand', 'retry-safe', `"${id}" is not a hand id (like tasks-20261204120000).`, NOTHING_WRITTEN);
-  // The hand is kept in the checkout it was handed from: this one, the primary one or a worktree.
-  const repo = [ctx.repo, primaryTop(ctx.repo), ...worktrees(ctx.repo)].find(d => existsSync(join(d, HAND, id, 'hand.json'))) ?? ctx.repo;
-  const folder = join(repo, HAND, id), file = join(folder, 'hand.json'), h = readJson(file);
-  if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
+  const {repo, folder, file, h} = locateHand(ctx, id);
   if (h.state === 'unknown' && !existsSync(join(folder, 'result.md'))) {
     writeJson(file, {...h, state: 'failed', why: 'the start was uncertain and no result came back', ended: new Date().toISOString()}); dropParts(folder);
     return {output: `${id}: failed: the start was uncertain and no result came back\n${retryLine(h)}\n`, state: 'failed'};
@@ -467,21 +584,26 @@ export function handWait(ctx, {id, timeout = 540}) {
       : {output: `${id}: still running after ${timeout} s (session ${h.ref}); wait again: govkit hand wait ${id}\n`, state: 'running'};
     sleep(Math.min(pollMs, until - Date.now()));
   }
+  return withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s}));
+}
+
+// The take-in of a result: the one place a worker's result is filed or its hand-over failed, run under the lock of the hand-over by the wait and by the
+// check. A second caller finds the record as the first left it and writes nothing. `came` says how the result came back (the notice, a timed check or a
+// later command); `s` is the worker's state, read from the host by the caller. Returns {output, state, filed}.
+function takeIn(ctx, {repo, folder, file, id, s, came}) {
+  const l = ctx.launcher, h = readJson(file);
+  if (!h) throw refuse('no-such-hand', 'retry-safe', `there is no hand ${id} in ${join(repo, HAND)}.`, NOTHING_WRITTEN);
+  if (h.state !== 'running' && h.state !== 'unknown') return {output: `${id}: ${h.state}${h.taken ? ' (taken into the drafts)' : ''}${h.why ? `: ${h.why}` : ''}\n${h.state === 'failed' ? retryLine(h) + '\n' : ''}`, state: h.state, filed: false};
   let text = null; try { text = normalResult(readFileSync(join(folder, 'result.md'), 'utf8')); } catch { /* absent */ }
   // What the worker used, kept whether or not its result is taken, for the route's Govkit-Worker-Usage trailer (docs/completion.md, "Cost").
   const usage = h.ref ? usageOf(l, h.ref) : null, kept = usage ? {usage} : {};
-  const t = targetOf(h.plan, NOTHING_WRITTEN);
-  // The drafts of the action that handed it: in the worktree once the change is open (research handed at the intent stage is
-  // taken there when the change was opened meanwhile), else in the primary checkout.
-  const top = stageOf(repo, t) === 'open' ? worktreeOf(repo, `${CHANGE_PREFIX}${t.name}`) ?? repo : primaryTop(repo), dir = join(top, draftsDir(t.name)), started = readStart(dir);
-  const live = started && started.action === h.action && started.target === h.target;
-  const noteHand = () => updateStart(dir, cur => { const now = cur ?? started; return (now.hands ?? []).includes(id) ? now : {...now, hands: [...(now.hands ?? []), id]}; });
+  const {t, dir, started, live, noteHand} = draftsOf(repo, h);
   const why = resultProblem(h, text);
   if (why) {
     const words = h.ref ? lastWords(l, h.ref, {logFile: h.logFile}) : '';
     writeJson(file, {...h, state: 'failed', why, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (live && usage) noteHand();
-    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)', retryLine(h)].join('\n') + '\n', state: 'failed'};
+    return {output: [`${id}: failed: ${why}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}`, 'last words:', words.trimEnd() || '(none)', retryLine(h)].join('\n') + '\n', state: 'failed', filed: false};
   }
   // Take the result into the calling action's drafts.
   if (!live)
@@ -490,16 +612,16 @@ export function handWait(ctx, {id, timeout = 540}) {
     const moved = "the plan's branch moved since the review was handed; hand it again";
     writeJson(file, {...h, state: 'failed', why: moved, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
     if (usage) noteHand();
-    return {output: `${id}: failed: ${moved}\n${retryLine(h)}\n`, state: 'failed'};
+    return {output: `${id}: failed: ${moved}\n${retryLine(h)}\n`, state: 'failed', filed: false};
   }
   const draftFile = DRAFT[h.unit], draftPath = join(dir, draftFile), entries = parseLedger(text).entries;
   let written, receipt = null;
   // The result is a submitted record: it gets its receipt as `govkit record submit` gives one.
-  const takeIn = body => { const k = kindOfFile(draftFile); receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: body, kind: k.kind}); return receipt.text; };
+  const receiveBody = body => { const k = kindOfFile(draftFile); receipt = receive(ctx, {t, stage: stageOf(repo, t), dir, file: draftFile, path: draftPath, text: body, kind: k.kind}); return receipt.text; };
   if (REVIEWS.includes(h.unit)) {
     written = setHeader(entries[0].raw, 'reviewer', `independent · ${h.model}`).replace(/\n*$/, '\n');
     writeFileSync(draftPath, written);
-    written = takeIn(written);
+    written = receiveBody(written);
     const independent = {unit: h.unit, hand: id, head: h.head, sha1: sha1(written)};
     updateStart(dir, cur => ({...(cur ?? started), independent}));
   } else {
@@ -513,14 +635,223 @@ export function handWait(ctx, {id, timeout = 540}) {
     // Taken before (a wait cut short after the draft was written): not appended again.
     if (!untouched && taken.every(e => have.includes(e.raw.trim()))) written = cur;
     else { written = (untouched ? added : cur.replace(/\n+$/, '') + SEP + added) + '\n'; writeFileSync(draftPath, written); }
-    written = takeIn(written);
+    written = receiveBody(written);
   }
   noteHand();
-  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ended: new Date().toISOString()}); dropParts(folder);
+  // The minutes the worker ran, from the host's own times for its session (its start to the end of its last turn), not from the time of filing: a result
+  // filed hours later by a later command must not spoil the expected times. Recorded only for a result that came back.
+  const times = h.ref ? workerTimes(l, h.ref) : null, ran = times ? Math.round((times.updated - times.created) / 6000) / 10 : null;
+  writeJson(file, {...h, taking: undefined, state: 'returned', taken: true, workerState: s.state, cost: s.cost, ...kept, ...(ran !== null ? {minutes: ran} : {}), came: came ?? h.came ?? 'later', ended: new Date().toISOString()}); dropParts(folder);
   const filed = fileImprovements(ctx, {entries, plan: h.plan});
   return {output: [`${id}: returned`, `taken into: ${shownPath(ctx, draftPath)}`, ...resultSummary(text), ...filed, costText(s.cost, () => workerFromLog(ctx, {id, dir: repo})),
     ...(receipt ? (receipt.complete ? ['receipt: complete'] : [`receipt: incomplete: ${countOf(receipt.rows)}`, ...rowLines(ctx, {name: h.plan, kind: receipt.label, rows: receipt.rows, all: false}), `answer them in the draft, then run ${submitLine(h.plan, draftFile)}`]) : []),
-    `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned'};
+    `Read the draft; then go on with ${h.action}.`].join('\n') + '\n', state: 'returned', filed: true};
+}
+
+// ---- what routes and the end of a change need to know of the hand-overs
+// The hand-overs of a target whose worker is out and was handed for `action` (any action when none is given), as [{id, unit, folder, file}]. Planning handed on is not one.
+export function outFor(ctx, {target, action}) {
+  const out = [];
+  for (const wt of checkouts(ctx.repo)) for (const d of handDirs(wt)) {
+    const h = readJson(join(d, 'hand.json'));
+    if (isOut(h) && h.target === target && (!action || h.action === action)) out.push({id: h.id, unit: h.unit, action: h.action, folder: d, file: join(d, 'hand.json')});
+  }
+  return out;
+}
+// The hand-over of `unit` for a target made at the commit now at HEAD and not failed, or null: a route taken again must not hand a second reviewer.
+export function handedAtHead(ctx, {target, unit}) {
+  const head = commitOf(ctx.repo, 'HEAD');
+  for (const wt of checkouts(ctx.repo)) for (const d of handDirs(wt)) {
+    const h = readJson(join(d, 'hand.json'));
+    if (h && h.unit === unit && h.target === target && h.head === head && h.state !== 'failed') return {id: h.id, state: h.state};
+  }
+  return null;
+}
+// Ends everything the hand-overs of a change started, for the end of the change: the session of every hand-over that is not a planner's is closed through
+// the launcher (a worker still running is interrupted by the close) and each timed wake-up is removed. The records are read in every checkout (the change's
+// worktree and the primary one). Returns {ended: [line], failed: [line]}; it never throws, and what it could not do is a line, not a stop.
+export function endHands(ctx, {name}) {
+  const ended = [], failed = [], l = ctx.launcher;
+  try {
+    for (const wt of checkouts(ctx.repo)) for (const d of handDirs(wt)) {
+      const file = join(d, 'hand.json'), h = readJson(file);
+      if (!h || h.plan !== name || h.unit === 'planning') continue;
+      try {
+        let rec = {...h};
+        const ids = h.wakeups?.ids ?? [];
+        if (ids.length) {
+          if (!l) failed.push(`wake-ups of ${h.id} (${ids.join(', ')}) were not removed: this call has no launcher`);
+          else {
+            const r = removeWakeup(l, ids);
+            if (r.cannot) failed.push(`wake-ups of ${h.id} were not removed: ${r.why}`);
+            else {
+              if (r.removed.length) ended.push(`wake-up${r.removed.length > 1 ? 's' : ''} ${r.removed.join(', ')} of ${h.id}`);
+              for (const f of r.failed) failed.push(`wake-up ${f.id} of ${h.id} was not removed: ${f.why}`);
+              rec = {...rec, wakeups: r.failed.length ? {...h.wakeups, ids: r.failed.map(f => f.id)} : undefined};
+            }
+          }
+        }
+        if (h.ref && !h.closed) {
+          if (!l) failed.push(`session ${h.ref} of ${h.id} was not closed: this call has no launcher`);
+          else {
+            const c = closeSession(l, h.ref);
+            if (c.ok) { rec = {...rec, closed: true}; if (c.did) ended.push(`session ${h.ref} of ${h.id} (${h.unit})`); }
+            else failed.push(`session ${h.ref} of ${h.id} was not closed: ${c.why}`);
+          }
+        }
+        if (isOut(rec) && rec.closed) rec = {...rec, state: 'failed', why: 'the change ended', ended: new Date().toISOString()};
+        if (JSON.stringify(rec) !== JSON.stringify(h)) { try { writeJson(file, rec); } catch { /* the folder is already gone */ } }
+      } catch (e) { failed.push(`${h.id} was not ended: ${firstLine(e)}`); }
+    }
+  } catch (e) { failed.push(`the workers of ${name} were not ended: ${firstLine(e)}`); }
+  return {ended: ended.map(x => `closed: ${x}`), failed};
+}
+
+// ---- stop, again and the check
+// Who may act on a hand-over from where the command is run: the session that made it, or a command outside any session; another session is refused.
+function notOwner(ctx, h) {
+  const own = ownSession(ctx.launcher, ctx.env);
+  return own && h.session && own.id !== h.session ? refuse('not-owner', 'retry-safe', `the hand-over ${h.id} belongs to session ${h.session}; this is session ${own.id}. Run it there.`, NOTHING_WRITTEN) : null;
+}
+const notOut = (ctx, h) => refuse('not-out', 'retry-safe', `the worker ${h.id} is not out: it is ${h.state}${h.why ? ` (${h.why})` : ''}.`, NOTHING_WRITTEN);
+
+// `govkit hand stop <id>`: interrupts the worker through the launcher and records the hand-over as failed with the reason and the worker's last words,
+// removes its timed wake-ups and leaves its session open. A second stop, or a check at the same moment, finds the record as the first left it.
+export function handStop(ctx, {id, why}) {
+  const l = ctx.launcher, {repo, folder, file, h: h0} = locateHand(ctx, id);
+  if (!isOut(h0)) throw notOut(ctx, h0);
+  if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so the worker cannot be stopped.', NOTHING_WRITTEN);
+  const bad = notOwner(ctx, h0); if (bad) throw bad;
+  const reason = String(why ?? '').trim() || 'stopped by the session that handed it';
+  return withHandLock(folder, () => {
+    const h = readJson(file);
+    if (!isOut(h)) return {output: `${id}: ${h?.state ?? 'gone'}${h?.why ? `: ${h.why}` : ''} (nothing stopped: it was no longer out)\n`, state: h?.state};
+    if (h.ref) {
+      const r = stopSession(l, h.ref);
+      if (!r.ok) throw refuse(r.cannot ? 'cannot-stop' : 'stop-failed', 'stop', `the worker ${id} was not stopped: ${r.why}. Nothing was changed.`, NOTHING_WRITTEN);
+    }
+    const s = h.ref ? workerState(l, h.ref) : {state: 'unknown', cost: null, detail: ''};
+    const words = markFailed(ctx, {repo, folder, file, h, why: `stopped: ${reason}`, s, extra: {stopped: true}});
+    const left = dropWakeups(ctx, file);
+    return {output: [`${id}: stopped and recorded as failed: ${reason}`, `worker: ${s.state}${s.detail ? ` (${s.detail})` : ''}; its session ${h.ref ?? 'none'} is left open`, 'last words:', words.trimEnd() || '(none)', ...left, retryLine(h)].join('\n') + '\n', state: 'failed'};
+  });
+}
+
+// `govkit hand again <id> --minutes <n>`: the next check of a worker that is out moves to <n> minutes from now: the wake-ups are replaced by ones from that time, repeating every ten minutes.
+export function handAgain(ctx, {id, minutes}) {
+  const l = ctx.launcher, {folder, file, h: h0} = locateHand(ctx, id);
+  if (!(Number(minutes) > 0)) throw refuse('bad-minutes', 'retry-safe', `--minutes takes a number of minutes above zero, not "${minutes}".`, NOTHING_WRITTEN);
+  if (!isOut(h0)) throw notOut(ctx, h0);
+  if (!l) throw refuse('no-launcher', 'stop', 'this call has no launcher, so no wake-up can be set.', NOTHING_WRITTEN);
+  if (operationsOf(l).wakeup !== true) throw refuse('cannot-wake', 'stop', `${operationsOf(l).wakeup.cannot}; wait for the worker with: govkit hand wait ${id}.`, NOTHING_WRITTEN);
+  if (!h0.session) throw refuse('no-session', 'stop', `the hand-over ${id} was made outside any session, so there is no session to wake.`, NOTHING_WRITTEN);
+  const bad = notOwner(ctx, h0); if (bad) throw bad;
+  return withHandLock(folder, () => {
+    const h = readJson(file);
+    if (!isOut(h)) return {output: `${id}: ${h?.state ?? 'gone'} (nothing moved: it was no longer out)\n`, state: h?.state};
+    const set = rewake(ctx, {file, h, session: h.session, at: new Date(Date.now() + Number(minutes) * MINUTE), within: 60});
+    if (!set.ok) throw refuse('wakeup-failed', 'stop', `the wake-ups were removed but new ones could not be set: ${set.why}. Run: govkit hand again ${id} --minutes ${minutes}.`, `The old wake-ups of ${id} were removed.`);
+    return {output: `${id}: next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone} (in ${minutes} minutes), then every 10 minutes; wake-ups: ${set.ids.join(', ')}\n`, state: h.state};
+  });
+}
+// Replaces the wake-ups of a hand-over by ones for `session`, the first at `at`, then every ten minutes while within `within` minutes of it. Records them
+// (and the first check of the hand-over, which stays the first). {ok, ids, times, timeZone} or {ok: false, why}.
+function rewake(ctx, {file, h, session, at, within}) {
+  const l = ctx.launcher, prompt = wakePrompt(h.id, h.plan), first = firstCheckOf(h);
+  if (h.wakeups?.ids?.length) removeWakeup(l, h.wakeups.ids);
+  const r = setWakeup(l, {session, first: at, every: 10, within, name: `govkit-${h.id}-${Date.now().toString(36)}`, env: ctx.env, prompt});
+  const now = readJson(file) ?? h;
+  if (!r.ok) { writeJson(file, {...now, wakeups: undefined, firstCheck: first, wakeupWhy: r.why}); return r; }
+  writeJson(file, {...now, wakeups: {ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone}, firstCheck: first, wakeupWhy: undefined});
+  return r;
+}
+
+// The check (hand-over.md, "The check"): for each hand-over of the change whose worker is out, the one thing to do now. A worker that has stopped with a
+// result in form has it filed, its session closed and its wake-ups removed, and what the take-in prints is returned; one that stopped without a result is
+// recorded as failed with its last words; one still running is shown as one line, and a wake-up is set when none lies ahead. It reads the worker's state and
+// its result from the host and the disk, never from a message. It files and sets wake-ups only for the session that owns the hand-over; from outside any
+// session, or from another while the owner is open, it shows the state and writes nothing. `timed` says the command is the timed wake-up's own.
+// Returns {output}: empty when no worker is out. Never throws: a hand-over it cannot read is a line.
+export function handCheck(ctx, {name, verb = null, timed = false}) {
+  const lines = [];
+  try {
+    for (const repo of checkouts(ctx.repo)) for (const d of handDirs(repo)) {
+      const h = readJson(join(d, 'hand.json'));
+      if (!isOut(h) || (name !== undefined && name !== null && h.plan !== name)) continue;
+      try { lines.push(...checkOne(ctx, {repo, folder: d, id: h.id, verb, timed})); }
+      catch (e) { lines.push(`${h.id}: not checked: ${e instanceof Refusal ? e.message : firstLine(e)}`); }
+    }
+  } catch (e) { lines.push(`worker check failed: ${firstLine(e)}`); }
+  return {output: lines.length ? lines.join('\n') + '\n' : ''};
+}
+function checkOne(ctx, {repo, folder, id, timed}) {
+  const l = ctx.launcher, file = join(folder, 'hand.json'), now = Date.now();
+  let h = readJson(file);
+  if (!isOut(h)) return [];
+  if (!l) return [`${id}: out (${h.unit}); this call has no launcher, so the worker cannot be read`];
+  const canName = operationsOf(l).ownSession === true, own = canName ? ownSession(l, ctx.env) : null;
+  // Who may act: the session that made the hand-over; a session whose owner is closed or gone, which then takes it over; on a host that cannot name sessions, the command itself.
+  let mayAct = !canName, takeover = false, why = null;
+  if (canName) {
+    if (!own) why = 'this command is not run inside a session';
+    else if (h.session && own.id === h.session) mayAct = true;
+    else if (!h.session) { mayAct = true; takeover = true; }
+    else {
+      const open = sessionOpen(l, h.session);
+      if (open.state === 'closed' || open.state === 'gone') { mayAct = true; takeover = true; }
+      else why = `the session ${h.session} that made it is ${open.state === 'open' ? 'open' : `not known to be closed (${open.detail})`}`;
+    }
+  }
+  const s = h.ref ? workerState(l, h.ref) : {state: 'unknown', cost: null, detail: 'the start was uncertain'};
+  const ran = Math.round((now - Date.parse(h.started)) / 6000) / 10, expected = h.expected?.minutes ?? STARTING_MINUTES[h.unit] ?? 20;
+  const noActing = lines => [...lines, ...(why ? [`(shown only: ${why}, so nothing is filed or set from here)`] : [])];
+  // A worker that has stopped (or a hand-over whose start was uncertain): its result is filed, or it is failed.
+  if (!h.ref || (s.state !== 'running' && s.state !== 'unknown')) {
+    if (!mayAct) return noActing([`${id}: ${h.unit} ended${h.ref ? ` (${s.state})` : ' (no session)'}; its result is not filed yet`]);
+    if (!h.ref) { const w = handWait(ctx, {id, timeout: 0}); return [w.output.trimEnd()]; }
+    const notified = h.notice === true && (!h.wakeups?.first || now < Date.parse(h.wakeups.first));
+    const came = timed ? 'check' : notified ? 'notice' : 'later';
+    const r = withHandLock(folder, () => {
+      const taken = takeIn(ctx, {repo, folder, file, id, s, came});
+      if (takeover && (taken.state === 'returned' || taken.state === 'failed')) { const c = readJson(file); if (c) writeJson(file, {...c, session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}}); }
+      return taken;
+    });
+    const out = [...(takeover ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), r.output.trimEnd()];
+    if (r.state === 'returned' || r.state === 'failed') {
+      out.push(...dropWakeups(ctx, file));
+      if (r.filed) {
+        const c = closeSession(l, h.ref);
+        if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${h.ref} closed; its log can still be opened`); }
+        else if (!c.cannot) out.push(`session ${h.ref} was not closed: ${c.why}`);
+      }
+    }
+    return out;
+  }
+  // The state cannot be read: nothing is said about the worker and nothing is written.
+  if (s.state === 'unknown') return [`${id}: ${h.unit} state unknown (${s.detail}); nothing was written`];
+  // A worker still running: one line, a wake-up when none lies ahead, and after an hour past the first check, the two choices.
+  const pastHour = (now - Date.parse(firstCheckOf(h))) / MINUTE, over = Math.round(pastHour);
+  if (pastHour >= 60)
+    return noActing([`${id}: ${h.unit} still running after ${ran} minutes (${expected} expected), ${over} minutes past its first check. Two choices: stop it: govkit hand stop ${id} --why "<reason>"; or tell the owner that it is still running.`]);
+  const tail = lastWords(l, h.ref, {logFile: h.logFile, lines: 3}).split('\n').map(x => x.trim()).filter(Boolean).join(' / ');
+  let next = '';
+  if (mayAct && operationsOf(l).wakeup === true) {
+    const ahead = !takeover && wakeTimesOf(h).some(x => x > now);
+    if (!ahead) {
+      const session = takeover ? own.id : h.session;
+      if (session) {
+        const set = withHandLock(folder, () => {
+          const cur = readJson(file);
+          if (!isOut(cur)) return null;
+          if (takeover) writeJson(file, {...cur, session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}});
+          return rewake(ctx, {file, h: readJson(file), session, at: new Date(now + 10 * MINUTE), within: 0});
+        });
+        next = set?.ok ? `; next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone}` : set ? `; no wake-up could be set (${set.why})` : '';
+      }
+    }
+  }
+  const head = `${id}: ${h.unit} running ${ran} minutes of ${expected} expected${tail ? `; last lines: ${tail.length > 300 ? tail.slice(0, 299) + '…' : tail}` : ''}${next}`;
+  return noActing([...(takeover && mayAct ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), head]);
 }
 
 // ---- status
@@ -553,13 +884,18 @@ export function status(ctx) {
     const h = readJson(join(d, 'hand.json'));
     if (!h) continue;
     let state = h.state;
+    const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
     if (state === 'unknown') state = `unknown (the start was uncertain); run: govkit hand wait ${h.id}`;
-    else if (state === 'running' && ctx.launcher) {
-      const s = workerState(ctx.launcher, h.ref);
-      if (s.state === 'unknown') state = `unknown: ${s.detail}`;
-      else if (s.state !== 'running') state = `ended (${s.state}); run: govkit hand wait ${h.id}`;
-    }
-    seen.push(`- ${h.id}: ${h.unit} for ${h.target} · ${state}${h.taken ? ' (taken)' : ''} · session ${h.ref ?? 'none'} · ${h.model}`);
+    else if (state === 'running') {
+      state = out;
+      if (ctx.launcher) {
+        const s = workerState(ctx.launcher, h.ref);
+        if (s.state === 'unknown') state = `unknown: ${s.detail}`;
+        else if (s.state !== 'running') state = `ended (${s.state}), not filed; run: govkit next ${h.plan}`;
+      }
+    } else if (state === 'returned') state = 'filed';
+    else if (state === 'failed') state = `failed${h.why ? `: ${h.why}` : ''}${h.closed ? ' (session closed)' : ''}`;
+    seen.push(`- ${h.id}: ${h.unit} for ${h.target} · ${state} · session ${h.ref ?? 'none'} · ${h.model}`);
   }
   L.push(...(seen.length ? seen : ['none']));
   return {output: L.join('\n') + '\n'};

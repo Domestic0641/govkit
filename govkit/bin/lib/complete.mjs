@@ -15,6 +15,7 @@ import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem
 import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
 import {archiveWorkspaces, archiveNotes} from './launch.mjs';
+import {endHands} from './hand.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan} from './action.mjs';
 import {followUpsOf, countsLine} from './follow-up.mjs';
@@ -370,6 +371,8 @@ export function removeChange(ctx, t, {force = false} = {}) {
   const wt = worktreeOf(repo, branch), wtPath = wt ?? join(primary, worktreeDir(t.name));
   try {
     if (wt && within(process.cwd(), wt)) process.chdir(primary);
+    // The workers the change's hand-overs started are closed, and their timed wake-ups removed, while their records are still in the worktree; a failure stops nothing.
+    try { const e = endHands(ctx, {name: t.name}); removed.push(...e.ended); kept.push(...e.failed); } catch (e) { kept.push(`the workers of ${t.name} (${firstLine(e)})`); }
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
     if (ctx.launcher) {
