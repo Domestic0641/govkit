@@ -264,11 +264,13 @@ Where: a worker
 
 ### 4. The main session is not compared with the planner's profile at the yes
 Realizes: The ratings pick each role's profile
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/models.mjs`, `tests/govkit/action-intent.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/render.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`
 Actions: none
 - 4.1 `govkit/bin/lib/action.mjs`: the intent routes compare the session with the planner's profile (`plannerStanding`, `planner-weaker`) only when the work is simple or the host cannot start a session; when a planner is started, they do not, and the ask does not offer to switch for the planner.
 - 4.2 `tests/govkit/action-intent.test.mjs`: the cases of the Tests section for this task.
-Proof: `node --test tests/govkit/action-intent.test.mjs` passes.
+- 4.3 `govkit/bin/lib/action.mjs`: when the place cannot be made or the planner cannot be started, so that this session carries on as the planner, the session is compared with the planner's profile as today, before it carries on; a case for it in `action-intent.test.mjs`.
+- 4.4 `tests/govkit/render.test.mjs`: the pin of the planning card's stages ("planning has two stages") includes the `meaning` stage task 1 added.
+Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: a bounded change whose proof a command runs.
 

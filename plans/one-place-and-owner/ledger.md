@@ -611,5 +611,5 @@ none
 none
 
 ## Findings
-- [open] The check is skipped when the planner is to be started, but if the place cannot be made the planner is never started and this session carries on as the planner without the check; the rule says "when a planner is started". · evidence: `govkit/bin/lib/action.mjs` (the `startsPlanner` line and the `place: not made` branch near line 1150) · touches: tasks
-- [open] `render.test.mjs:49` ("planning has two stages") fails with and without this change; it comes from other uncommitted work in the tree. · evidence: `node --test tests/govkit/render.test.mjs` (1 fail of 16) · touches: tasks
+- [accepted] The check is skipped when the planner is to be started, but if the place cannot be made the planner is never started and this session carries on as the planner without the check; the rule says "when a planner is started". · evidence: `govkit/bin/lib/action.mjs` (the `startsPlanner` line and the `place: not made` branch near line 1150) · touches: tasks · why: step 4.3 added: where the planner is not started the session is compared as today
+- [accepted] `render.test.mjs:49` ("planning has two stages") fails with and without this change; it comes from other uncommitted work in the tree. · evidence: `node --test tests/govkit/render.test.mjs` (1 fail of 16) · touches: tasks · why: it comes from task 1's meaning stage in render.mjs, not other work; step 4.4 updates the pin and task 4's proof runs render.test
