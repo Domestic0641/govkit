@@ -2405,3 +2405,63 @@ Build sessions-run-themselves as the change session-orchestration, with the corr
 
 ## Follow-ups read
 As read at the first approval. Filed since and kept open by the owner ("Yes"): ask-paseo-s-makers-for-a-finish-notice-o-20261208, the-live-check-standard-says-the-real-ag-20261208, the-live-check-standard-asks-that-a-live-20261208, open-ended-exploration-needs-its-own-way-20261208. None is taken into this item.
+
+---
+
+entry: 25
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Yes to all
+base: 6f2bd9a32
+summary: A worker that is out shows in the host as one worker under its planner and one named timer, in place of seven timers and no worker
+concerns: workers-out-are-visible (sessions)
+checked: 2026-12-08T14:16:25.894Z
+recorded: 2026-12-08T14:26:44.165Z
+
+## Approved
+- item workers-out-are-visible
+
+## Shown to the owner
+First look (a first guess): risk low, openness low, reach low.
+
+### Item 1 of 1: A worker that is out shows as one worker and one timer
+
+- Capability: sessions (existing)
+- Depends on: sessions-run-themselves
+
+**Contributes to**
+
+- sessions: what the host shows for a worker that is out is the worker and one timed check, named so that you can read them.
+- Objective: Owner's time: you see what is running at a glance and do not have to ask the planner.
+
+**Why**
+
+While a worker is out, Paseo's app shows seven timers with names like `govkit-research-20261208140022-3` under its planner and does not show the worker at all, so you cannot see what is running.
+
+**What changes**
+
+- A running worker shows in Paseo's app under the planner that handed it the work, and leaves when its result is filed.
+- Each worker that is out has one timer line, not seven, named `check`, then the kind of work, then the change.
+- The timed check keeps its times: first at twice the expected time, then every ten minutes, ending an hour after the first.
+- Moving the next check, stopping a worker and ending a change leave no timer behind, as now.
+
+**You will see**
+
+- In Paseo's app, under a planner whose worker is out: the worker by its name, and one line `check · research · <the change>` in place of seven.
+- After the result is filed: neither.
+
+**Not included**
+
+- Hiding the timer: Paseo lists every active timer of a session, and nothing in its code leaves one out.
+- Any change to when a check comes or to what the planner does at one.
+- Workers started the old way, without the finish notice, on a host that cannot tell a session.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, A worker that is out shows as one worker and one timer (workers-out-are-visible).
+## What it serves
+sessions: what the host shows for a worker that is out. Open follow-ups for sessions, read: none is taken up; when-govkit-open-and-the-route-that-star-20261208, status-shows-whole-minutes-only-a-hand-o-20261208, the-text-a-worker-that-is-out-is-the-sam-20261208, govkit-design-md-what-the-kit-does-not-g-20261208, ask-paseo-s-makers-for-a-finish-notice-o-20261208 and a-service-call-that-fails-with-no-error-20261208 are left: none concerns the timers or the listing of a worker.

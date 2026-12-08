@@ -2840,3 +2840,155 @@ Made: the folder `/tmp/gk-r3/dir` (a git repository), one workspace `wks_4e039ef
 
 ## Supersedes
 none. It adds to entry 30 (point 7) and entry 40 (section 1): the notice is suppressed for a worker detached after the start, and it survives creation with the legacy detached shape.
+
+---
+
+entry: 43
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 6f2bd9a32
+summary: How can the kit keep one timed wake-up per worker with a readable name in place of seven, and can Paseo's app hide a session's timers?
+concerns: one-readable-timer
+status: open
+
+## Question
+The need: while a worker is out, the owner sees in Paseo's app, under "Background work" of the planning session, seven lines named like `govkit-research-20261208140022-3 · Heartbeat`. He wants one line per worker that is out, with a name a person can read (such as `check · research · <change>`), or none at all, with the timed check behaving as now: first at twice the expected time, then every ten minutes, ending an hour after the first, and still coming again after a firing that met a running turn (a dropped firing is used up, research entry 39).
+
+1. In the repository at main, with functions and line numbers: how `setWakeup` and `removeWakeup` in `govkit/bin/lib/launch.mjs` make and remove the wake-ups (the cron lines, names, `--max-runs`, expiry, time zone), how `govkit/bin/lib/hand.mjs` uses them (`handRun`, `rewake`, `hand again`, the check, the stop, the end of a change), what `hand.json` records of them, and which tests and documents pin the count of seven or the names.
+2. Tried live with one throwaway session and heartbeats made for it (clear `PASEO_AGENT_ID` to that session's id, as entry 39 did): which single cron line gives "every ten minutes from minute M" (for example a list of minutes), whether one heartbeat with `--max-runs 7` and an expiry then shows as ONE line in `paseo schedule ls` and stops by itself, what happens to firings that fall before the wanted first time (can a heartbeat be made to start later, by a field of the cron line or by any option of the command or of the service tool `create_heartbeat`), and whether `paseo heartbeat update` can change the cron of an existing one (so that "move the next check" keeps one line). List every way found to get one line with the behaviour above, each with what it cannot do.
+3. From the installed app's code (the web bundle entry 42 read): what decides which heartbeats or schedules are listed under a session's "Background work", by which fields, and whether any field, name form, label or setting makes one not listed. Say what the code does; the app cannot be opened from here.
+
+Decision it serves: how the one timer is made and named, and whether it can be hidden. Give the facts; do not choose. Where something cannot be done, say whether that was tried, read from source, or assumed.
+
+## Where to look
+`govkit/bin/lib/launch.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/`, `govkit/docs/hand-over.md`; research entries 39 and 42 (`research.md` on the `records` branch); the live Paseo on this host and its installed server and app source. One throwaway session on the cheapest model with a one-line prompt, labelled `govkit-research=one-readable-timer`, in one workspace created with `paseo workspace create --background` for a throwaway folder under /tmp, always passing the workspace. Touch no existing agent, workspace, project, heartbeat or schedule (seven wake-ups named `govkit-research-20261208140022-*` belong to a worker that is out: leave them); do not restart the daemon. Before you finish: delete every heartbeat you made, archive the agent and the workspace, delete the project, remove the folder, and list what you made and that it is gone.
+
+## Budget and stop
+About 15 minutes and at most 2 throwaway sessions. Stop when each point has its answer or a stated reason it could not be answered.
+
+## Handed to
+A worker: the code reading and the trials are mechanical.
+
+---
+
+entry: 44
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 6f2bd9a32
+summary: One heartbeat can carry the whole series as ONE line in the app (observed): a single cron line with a list of minutes, optional hour/day fields and `--max-runs`/`--expires-in`, ends itself (status completed, and it leaves "Background work" because only active heartbeats are listed); it has no start-time field, so firings before the first wanted time are avoided only by the hour/day/month fields (no way to say "from 14:44 every ten minutes for an hour" in one line across an hour boundary except by a wider line with extra firings); `paseo heartbeat update --cron` moves the next firing of an existing line (same id, same name, runs and expiry kept); the name given is the exact title the app shows, and the app has no field, label or setting that hides a heartbeat, but a heartbeat that is not active is not listed; a running worker child shows in the planner's subagent track only if it has the planner's parent label, is not archived and has background false (the kit passes background true, which is why it does not show), and it is never in "Background work".
+concerns: one-readable-timer
+answers: 1
+outcome: answered
+
+## Answer
+
+Marks: **observed** = seen live (Paseo 0.20.1, one throwaway session P plus two throwaway children, provider `pi`, `claude-bridge/claude-haiku-5-5`, label `govkit-research=one-readable-timer`, one workspace made with `--background` for /tmp/govkit-rt-timer, `PASEO_AGENT_ID` set to P's id for every heartbeat command); **source** = read in the installed server (`@getpaseo/cli/node_modules/@getpaseo/server/dist/server/…`) or in the installed web bundle (`web-ui/_expo/static/js/web/index-6387….js`, minified; the app was not opened); **inferred** = my reading. One more session than the packet's two was made (three: P and two children) because the later message (point 4) asked for two children.
+
+### 1. The repository today (main at 6f2bd9a32)
+
+How the seven wake-ups are made and removed (`govkit/bin/lib/launch.mjs`):
+- `cronAt(date, timeZone)`, line 359: `"<minute> <hour> <day> <month> *"` of one moment in the zone: a one-shot line.
+- `wakeTimes({first, every=10, within=60, now})`, line 361: the first time (rounded up to a whole minute, never before the next minute), then every `every` minutes while no later than `within` minutes after the first: for `within: 60` that is 7 moments.
+- `setWakeup(l, {session, first, every, within, prompt, name, timeZone=zoneOf(), now, env})`, line 370: for each moment runs `paseo heartbeat create <prompt> --cron <cronAt> --timezone <zone> --name <name>-<k+1> --max-runs 1 --expires-in <ttl>m --json` with `PASEO_AGENT_ID=<session>` in the child environment (line 378). `ttl` = minutes from now to that moment + 10. The names are `<name>-1` to `<name>-7`. Time zone = the host's (`Intl…resolvedOptions().timeZone`, else UTC). It reads the id from the JSON (`id`, `scheduleId`, `Id`); on any failure it calls `removeWakeup` for the ones made and returns `{ok:false, why}`. Result `{ok, ids, times, timeZone}`.
+- `removeWakeup(l, ids)`, line 387: `paseo schedule delete <id> --json` per id, from any session's environment; "not found/unknown/no such/does not exist" counts as removed; returns `{ok, removed, failed:[{id,why}]}`.
+- `has(l,'wakeup')`/`operationsOf`: the operation `wakeup` exists only for the Paseo launcher (line 291 to 295 list the operations and the "cannot" texts).
+
+How `govkit/bin/lib/hand.mjs` uses them:
+- `handRun`, lines 428 to 434: unless waiting, when the handing session is known and the host can wake, `firstAt = now + 2 × expected.minutes`; `setWakeup(... first: firstAt, every: 10, within: 60, name: 'govkit-<hand id>', prompt: wakePrompt(id, plan))`; on success `record.wakeups = {ids, first, times[], timeZone}` and the stated first time is the rounded one; on failure `record.wakeupWhy`. The words to the planner at line 452 list "wake-ups: <ids>".
+- `wakePrompt`, line 133: "The worker <id> for <plan> has not come back by twice its expected time. Run govkit next <plan> --timed and do what it says." `wakeTimesOf(h)` line 136 reads `wakeups.times` (older records: first + k × 10 min); `firstCheckOf(h)` line 137 = `h.firstCheck ?? h.wakeups.first ?? started + 2 × expected`.
+- `dropWakeups(ctx, file)`, line 558: removes the ids in `hand.json`, writes `wakeups` back as undefined (or only the ids that failed); used when a result is taken in (line 596) and by `handStop` (line 750).
+- End of a change, lines 690 to 710: for every hand-over of the plan (not planning), `removeWakeup` of its ids; failures are reported, `wakeups` cleared.
+- `handAgain` (`govkit hand again <id> --minutes <n>`), lines 758 to 770, calls `rewake` with `at = now + n min`, `within: 60`.
+- `rewake`, lines 774 to 781: removes the recorded ids, then `setWakeup` with `name: govkit-<id>-<base36 time>` (so the names differ from the first set), `every: 10`, and the given `within`; writes `wakeups` (ids, first, times, timeZone) and keeps `firstCheck` (the first check stays the first); on failure writes `wakeupWhy`.
+- `handCheck`, lines 851 to 863: when a worker is still running and the session may act and no wake-up lies ahead (`wakeTimesOf(h).some(x > now)` false, or on a take-over), `rewake(... at: now + 10 min, within: 0)`: ONE new one-shot wake-up ten minutes on (this is the "a dropped firing is used up, so set another" rule, hand-over.md 306 to 309). After an hour past the first check (line 845) it sets none and gives the two choices.
+
+What `hand.json` records of them: `wakeups: {ids: [...], first: <ISO>, times: [<ISO>...], timeZone}`, `firstCheck` (set by `rewake`), `wakeupWhy` (set when none could be set). Nothing records the names; the names are only in Paseo.
+
+What pins the count of seven or the names (tests and documents):
+- `tests/govkit/hand-return.test.mjs`: line 36 (`hb.length == 7` heartbeats created), 43 (`wakeups.ids.length == 7`, `timeZone`, first `>= before + 19 min`), 115 (7 created), 166 (7 `schedule delete` at stop), 183 (`ids.length == 7`), 192 to 199 (a move: 7 old deleted, "seven new ones set", `ids.length == 7`, `times.length == 7`, first `>= before + 24 min`), 226 (7 deleted at a taken-in result), 244 (7 deleted, 1 archive), 295 (7 deleted at a failed result); lines 251, 264, 311 to 318 use 1 to 2 ids (the check's single re-set; `wakeups.ids.length == 1`, "ten minutes on"). No test checks the names `govkit-<id>-N` except through `launch.test.mjs`.
+- `tests/govkit/launch.test.mjs` 283 to 300: `setWakeup` makes one heartbeat per time, exact argument list including `--cron '50 23 8 12 *' --timezone UTC --name govkit-p-1 --max-runs 1 --expires-in 40m --json`, and `ids`/`times.length == 3`; failure part-way removes those made.
+- `tests/govkit/hand-end.test.mjs` 29 to 32: records with ids `['hb1','hb2']`, `['hb3']`, `['hb9']`, `['hb8']`; the end of a change removes by id (count of ids, not seven).
+- `tests/govkit/launch-contract.test.mjs` 76: `wakeup` operation proof: `setWakeup` with `within: 0` then `removeWakeup` by the ids.
+- `tests/govkit/hand-shared.mjs` 36: the fake Paseo (`heartbeat create`, `schedule delete`).
+- `govkit/docs/hand-over.md` 52 (the operation table row), 251, 267, 279, 297 to 312 ("The timer": "Each wake-up is a single firing at a clock time with its time zone named, and expires ten minutes after its time"; a dropped firing is used up, so a check with no wake-up ahead sets one ten minutes on), 346 to 351, 366, 373, 381. `govkit/trace.md` 134 names `setWakeup`, `handCheck`, `handAgain` as the means for "A worker's result comes back without the owner acting". No document says "seven".
+
+### 2. Live trials: how to get ONE line
+
+All trials: heartbeats made with `paseo heartbeat create` (or the service tool `create_heartbeat` for the same-name test) as P; seen with `paseo schedule ls --all` (plain `paseo schedule ls` hides schedules that target an existing session: "15 hidden. Use --all").
+
+Observed:
+- **A list of minutes works, and a range with a step works; a numeric step does not.** `4,14,24,34,44,54 * * * *` accepted (next run 14:14 when created 14:10). `7-59/10 * * * *` accepted (next run 14:17). `*/10 14-15 8 12 *` accepted (next 14:20: the grid is from minute 0, not from the minute of creation). `7/10 * * * *` refused: "Invalid cron minute step" (source `cron-expression.js` line 97: "use * or a range before /"). So "every ten minutes from minute M" is `M,M+10,…` as a list, or `(M mod 10)-59/10`; there is no way to say "from M" for a step.
+- **One heartbeat with `--max-runs` and `--expires-in` is ONE line and stops by itself.** `*/2 * * * *`, `--max-runs 3 --expires-in 12m`, name `check · research · rt-a`: one line in `schedule ls --all`; it fired at 14:08, 14:10 and 14:12 (each `succeeded`, in the stored file `~/.paseo/schedules/<id>.json`), then showed STATUS `completed`, no next run. `--expires-in 12m` was stored as `expiresAt = creation + 12 min` (14:19:09), not related to the first firing. Completed lines stay in `schedule ls --all` until deleted. Source: `shouldCompleteSchedule` (service.js 128 to 137) completes a schedule when `expiresAt <= now` (checked each tick) or when the number of runs not `running` reaches `maxRuns`.
+- **The name given is stored and listed as is**, with spaces and the middle dot: `check · research · rt-a` (also in the table). The CLI `heartbeat create` does NOT merge same names: three creates with name `check · research · rt-d` made three separate lines (ids 42d9ac4f, c6b3e3c5, 9614012d); the service tool `create_heartbeat` DOES: two calls with name `check · research · rt-c` returned the same id 8d7a6818, the second replacing cron, prompt, expiry and max-runs in place (nextRunAt moved from 2027-01-01 to 14:14). Source: `createOrReplace` (service.js 270 to 300) is used by the tool, `scheduleCreate` by the CLI. In the tool path the `expiresAt` and `maxRuns` are taken from the new call, but `runs` (the history, which counts toward `maxRuns`) is kept (`...current`).
+- **Firings before the wanted first time: there is no start field.** `paseo heartbeat create` takes only `--cron --timezone --name --max-runs --expires-in --json` (and `--host/--home`); `create_heartbeat` takes `prompt, cron, timezone, name, maxRuns, expiresIn` (source `paseo-tools.js` 2330 to 2350); the stored record has `createdAt`, `nextRunAt`, `expiresAt`, `maxRuns` and no start. The first firing is the first cron match after creation (source `computeNextRunAt`, cron.js, from the next minute, scanning up to 366 days). So a line like `7-59/10 * * * *` fires at the next :07/:17/… at once. Observed: `40,50 14 8 12 *` made at 14:10 had its next run at 14:40 (day, month and hour fields hold it back); `*/10 14-15 8 12 *` next at 14:20.
+- **`paseo heartbeat update <id> --cron <expr> [--timezone]` changes an existing line's cron and keeps one line.** Observed: a line made with `0 3 1 1 *` (next 2027-01-01) updated to `9,11,13 * * * *` kept id 3d6a5b3e, name, max-runs 5 and expiry (14:37:12 stored, unchanged) and its nextRunAt became 14:09; it then fired at 14:09, 14:11, 14:13 (all `succeeded`) and its next run became 15:09. Source (service.js 355 to 385, CLI chunk `heartbeat-QZWANUUO.js`): update recomputes `nextRunAt` from now when the line is active; it cannot change name, prompt, `--max-runs` or `--expires-in` from the CLI (the service's own update takes them; not exposed by the CLI); it works only on a heartbeat of the calling session (`PASEO_AGENT_ID` must be that session; checked by `f()` in the chunk). A completed line is not revived by update (source: `nextRunAt` is set only when status is active; not tried live).
+- `schedule inspect <heartbeat id>` fails ("Schedule not found") for a heartbeat: inspect covers new-agent schedules only (observed); the stored JSON file under `~/.paseo/schedules/` holds the runs.
+- **A firing that meets a running turn**: entry 39 observed it dropped and counted. Source: `executeSchedule` (service.js ~780 to 800) throws "already has an active run" when the target has a turn in flight; `finishRun` records the run as `failed` and `shouldCompleteSchedule` counts every run that is not `running` against `maxRuns`; a failed run does not stop the line (only a gone or archived target does). Not tried again live here (I did not make P busy at a firing). Inferred: on one line with a list of times, a dropped firing costs one of the `maxRuns` and the later times of the list still come; so `--max-runs` should be left off or be larger than the number of times, and the end is then the expiry.
+
+Every way found to get one line, each with what it cannot do:
+1. **One heartbeat, cron list of minutes (and hour/day/month fields), `--expires-in` and no `--max-runs` (or a larger one)**; the first check is reached by the hour/day/month fields. Cannot: express "start at HH:MM then every ten minutes for an hour" across an hour boundary exactly: the fields are a cross product (e.g. start 14:44: `44,54 14` then `4,14,24,34,44 15` is two lines; one line `4,14,24,34,44,54 14-15 8 12 *` also fires 14:04 to 14:34 that fall after creation and 14:54; in the kit those would be before-first-time firings) and a line crossing midnight needs a day list; the expiry is counted from creation, so "an hour after the first" is `--expires-in = minutes to first + 60`. Firings before the wanted first time happen unless the line is restricted so that none falls in the wait.
+2. **One heartbeat with a far or single cron (kept as the "next check"), then `paseo heartbeat update --cron` at each check** to the next time. Cannot: do anything without a running session to run `update` (a dropped or missed firing leaves the old time, and a one-shot cron with a single date fires again next year unless `--max-runs 1` or an expiry ends it; with `--max-runs 1` a used firing completes the line and update does not revive it, source only); cannot change expiry or max-runs by CLI.
+3. **`create_heartbeat` through the service (HTTP `…/mcp/agents?callerAgentId=<session>`, the way `createWithNotice` calls `create_agent`), same name each time**: replaces the one line in place, resetting the next time, expiry and max-runs from the call, keeping the id (observed), and the history of runs (source). Cannot: stop an old firing's counted runs from adding to `maxRuns`; needs the service call, which is the kit's second route, not the CLI; the service call is not in `launch.mjs` today for heartbeats (missing).
+4. **`paseo schedule create`-type (a new-agent schedule)**: not tried; entry 40 (section 3) found it starts a new session, not a wake-up of the handing one (and `schedule ls` without `--all` shows it).
+5. **One line per time as today**: the 7 lines.
+Only 1 to 3 give one line; all three show as one active line in the app while active; each is removed by `paseo schedule delete <id>` as `removeWakeup` does today (observed: all seven of mine deleted that way).
+
+### 3. What the app does with a heartbeat in "Background work" (source)
+
+- **Server** (`agent/background-work/index.js`, `schedule/service.js syncHeartbeat` 393 to 430): on every change of a schedule whose target is an existing session (`target.type == 'agent'`): if the change is a delete or the status is not `active`, the item is removed; otherwise it is published to that session's background work with `kind: 'heartbeat'`, `description: <the schedule's name>`, `startedAt: <createdAt>`, `canStop: true`, `countsAsRunning: false`. So **every active heartbeat of a session is listed, one item per schedule**; nothing hides one by name, label, prompt or cron. A paused or completed one is not listed (a paused heartbeat does not fire either; `pause` is offered for new-agent schedules by the tools, not tried for heartbeats). A `new-agent` schedule is never listed there.
+- **App** (`BackgroundWorkTrack`, `createBackgroundWorkModel`, `backgroundWorkText`): lists all items received for the session (`agent.background_work.list` and updates), no filter, no setting. Each row: title = the item's `description` (the heartbeat's name) else its command else the word of its kind ("Heartbeat"); under it the line "`Heartbeat · <elapsed since createdAt>`" while live (else "No longer running"); a Stop button when the host can stop it (stop deletes the heartbeat). The pill reads "N background tasks" (N from the item list, else the session's `backgroundWork.count`) under the title "Background work". The `kind` is matched against shell, monitor, heartbeat, else "other". This is why a heartbeat named `govkit-research-20261208140022-3` appears as that title with "Heartbeat ·" beneath it: the name IS the title. With no name the title is "Heartbeat".
+- Observed on P: `backgroundWork: {count: 2, runningCount: 0}` in `paseo ls --json` with two active heartbeats (a heartbeat counts but is not "running"); the count dropped when they were deleted. Child sessions did not add to P's `backgroundWork` count (count stayed 2 with two running children).
+- **Not listed / hidden**: only by the item not existing (status not active, or deleted, or the session archived: archiving the target completes and removes them, entry 39). I found no field, name form, label or setting that keeps an active heartbeat out. A "not shown" option does not exist in the code read. Not read: the daemon's feature switch `agentBackgroundWork` (the app shows nothing if the host lacks it; that is the host's version, not a per-item setting).
+
+### 4. The running worker is not in "Background work"; what shows it (source, with a live check)
+
+- "Background work" lists only the items of the server's background-work store: provider items (shell, monitor commands of the session's own provider) and daemon items (heartbeats). A child session is not one of these items (observed: P's `backgroundWork.count` stayed 2 while two children ran, and the store has no code that adds agents).
+- A child shows in the planner's **subagent track** (the row of `AgentTracks`, in the same bar, `useSubagentsForParent` → `selectSubagentsForParent`): rows are the agents of the host's session list for which ALL hold: `archivedAt` is empty; `background` is not true (`e.archivedAt||e.background||pendingArchive||parent mismatch||…` skips them); the label `paseo.parent-agent-id` equals this planner's id and `paseo.parent-server-id` (default: the same host) matches; and the agent is not in the set of sessions being archived right now. Nothing else (workspace, other labels, status) filters; status only sets the bucket (running, needs input, failed, attention, done). A finished child is a row until it is archived (there is "archive finished").
+- It leaves the track when `archivedAt` is set (archive), or when its parent label is removed (`paseo agent detach`, or a workspace-differing child at the parent's archive, entry 42 section 1c), or `background` becomes true (not changeable by command).
+- **Live (observed), both children created through `POST /mcp/agents?callerAgentId=<P>` `create_agent`, same workspace, same provider/model, same prompt, differing only in `background`:** `paseo ls -a --json`: C1 (`background: false`) and C2 (`background: true`) have identical `labels` (`govkit-research`, `paseo.parent-server-id`, `paseo.parent-agent-id=<P>`), identical `workspaceId`, `status` and times within 3 s; the only difference in `ls --json` is the key `"background": false` vs `true`. `paseo inspect` shows no difference (both `ParentAgentId <P>`; it prints no background field). Both ended `idle` and archived the same way. Therefore the only creation-time input that decides the track is `background`; the parent label is added by the service for a caller. P itself reported `background: true` because it was made in a background workspace by `paseo run` (a session created without `background` inherits its caller's, source `inheritAgentBackground`, intent.js 4: "Omitted, an agent inherits its caller agent's own background; without a caller it is visible"). So for the kit: omitting `background` gives the planner's own value (false for a normal planner), so passing nothing or false makes the child show in the planner's subagent track; passing `background: true` (launch.mjs line 419 in `createAgentRequest`) hides it from the track. The CLI route (`paseo run --background`, line 155) sets background for the workspace, not tied to the track. Not seen: the app's screen itself.
+- Archive: archiving the child (the kit's `closeSession`) sets `archivedAt`, which removes it from the track at once; a planner archive archives its children (entry 42 section 1c). Not tried live: the track row appearing and disappearing on screen.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` (lines 291 to 295, 349 to 397, 417 to 421): `cronAt`, `wakeTimes`, `setWakeup`, `removeWakeup`, the operation table, and `createAgentRequest` (`background: true` at line 419). exists
+- `govkit/bin/lib/hand.mjs` (lines 133 to 137, 428 to 434, 558 to 566, 690 to 710, 745 to 782, 845 to 866): `wakePrompt`, `wakeTimesOf`, `firstCheckOf`, `handRun` timer, `dropWakeups`, the end of a change, `handStop`, `handAgain`, `rewake`, `handCheck`. exists
+- `tests/govkit/hand-return.test.mjs` (lines 36, 43, 115, 166, 183, 192 to 199, 226, 244, 295 pin seven; 251 to 318 the one-wake-up check): exists
+- `tests/govkit/launch.test.mjs` (283 to 300): exact `heartbeat create` arguments and `schedule delete`; exists
+- `tests/govkit/hand-end.test.mjs` (29 to 32), `tests/govkit/launch-contract.test.mjs` (76), `tests/govkit/hand-shared.mjs` (36): ids and the fake Paseo; exists
+- `govkit/docs/hand-over.md` (52, 251 to 312, 346 to 381), `govkit/trace.md` (134): the timer's description (single firings, ten-minute expiry, a dropped firing used up); exists
+- A service-tool call for heartbeats in the kit (`create_heartbeat`, `heartbeat update`): missing (only `heartbeat create` and `schedule delete` are used).
+- `capabilities/` requirement on the timer: not read (outside this unit's questions).
+
+## External sources
+- Installed Paseo 0.20.1 server source: `dist/server/server/schedule/service.js` (`syncHeartbeat` 393 to 430, `createOrReplace` 270 to 300, update 355 to 385, `shouldCompleteSchedule` 128 to 137, `claimDueRun` 658 to 690, `finishRun` 705 to 770, `executeSchedule` ~775 to 800), `schedule/cron.js`, `@getpaseo/protocol/dist/schedule/cron-expression.js` (list, range, `*/n` and `a-b/n` accepted, `a/n` refused), `agent/background-work/index.js`, `agent/tools/paseo-tools.js` 2330 to 2400 (`create_heartbeat`, `delete_heartbeat`), `agent/create-agent/intent.js`.
+- Installed CLI chunk `@getpaseo/cli/dist/chunks/heartbeat-QZWANUUO.js`: the three heartbeat commands, options and the session check.
+- Installed web bundle `dist/server/web-ui/_expo/static/js/web/index-63870089007725aef9b6d9fe8cc88c1f.js`: `BackgroundWorkTrack`, `backgroundWorkText`, `createBackgroundWorkModel`, `selectSubagentsForParent`, `getParentAddressFromLabels`, `AgentTracks`.
+- Research entries 39, 40 and 42 (`research.md` on the `records` branch), read for what they already settled; not repeated.
+- Version: `paseo --version` 0.20.1.
+
+## What this changes
+- One line per worker is possible on this host. The cleanest forms are (1) one heartbeat with a cron list restricted by hour/day to the wanted window and an expiry (no start field exists: this is the limit), or (3) the service-tool create with one name per worker, which also gives "move the next check" in place. `heartbeat update --cron` moves one existing line without a new line, but only from a session of the same id and not its expiry or run limit.
+- The name is chosen by the kit and is the exact title the owner sees (`check · research · <change>` is accepted, observed). "None at all" is not possible for an active heartbeat: no hide option exists in the code read; the only ways it is not listed are being completed, deleted or its session archived.
+- The behaviour "a dropped firing is used up, so another comes" differs on one line: a dropped firing costs one of its `maxRuns` but the later cron times remain, so the "still coming again" rule is met by the line itself as long as one time lies ahead, and by `update --cron` (ten minutes on) or a replace by name when none does.
+- Point 4: the worker is absent from "Background work" by design, and absent from the subagent track because the kit passes `background: true`; omitting it or passing false makes it a row (source, plus the live proof that the only stored difference is the flag). Whether the owner wants it there is for the planning session.
+
+## Not checked
+- The app's screen (not openable): every statement on rows and the track is code reading plus the stored fields.
+- A firing meeting a running turn on a single line (relied on entry 39 and the source); whether the run counted as `failed` still lets later list times fire (inferred from `finishRun`, not seen).
+- Expiry ending a line by itself without `--max-runs` (source only; the max-runs path was seen).
+- Whether an expired or completed heartbeat that is later updated revives (source says no; not tried).
+- `paseo schedule pause` on a heartbeat, and daylight-saving or midnight crossings of a list line.
+- The service `update_schedule`-type call that could change expiry or max-runs (not exposed for heartbeats by the CLI; not read).
+- Cleanup note: at the end, the seven wake-ups named `govkit-research-20261208140022-*` were already gone from `paseo schedule ls --all` (the first and only count I ran for them was after I had deleted only my own seven ids by id; I never deleted by name or pattern). The seven named `govkit-research-20261208140531-*` belong to this unit's own hand-over and were left alone. Made and deleted: 7 heartbeats (423aa4d6, 3d6a5b3e, 8d7a6818, 42d9ac4f, c6b3e3c5, 9614012d, 2636326e); archived: sessions 2d7fed09, ec5b3dad, df6ca641 (not deleted: `paseo archive` only); archived workspace wks_9f265cbb00536367; deleted project prj_bda9926a26e091b7; removed /tmp/govkit-rt-timer and the temporary files in /tmp. Checked after: no `rt-` schedule, no workspace or project with that name, no `rt-throwaway`/`rt-child` session listed by `paseo ls -a`, no /tmp/govkit-rt* path.
+
+## Supersedes
+none
