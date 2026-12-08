@@ -390,3 +390,33 @@ Two assumptions in "Risks and assumptions" are restated as facts the review chec
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: cfa6b6118
+summary: The corrections for the eleven findings of the first plan review are in the plan as the owner approved them; no open finding, one note
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+For the six findings that touched the meaning (2.1, 2.2, 2.4, 2.7, 2.8, 2.9), approved by the owner as a revised meaning: the decision on work done in place (the list read as it stood before the edit; no edit to the list, the check or the publishing setting; the default narrowed to text documents); the project's own list taken out of this change; a new decision on the one ask for an item with its plan; the trial runs rewritten (six moments, one session a run at its moment, the owner's answer typed in, 24 runs within $60, sessions closed, the log kept); four more parts in Parts affected; the item's planning requirement reworded to "the yes that the work's path calls for".
+For the five that touched the tasks (2.3, 2.5, 2.6, 2.10, 2.11): what the approval entry of simple work states and how it is told from an approval of the plan (3.3, 3.4, 4.2, 5.3, 6.5); the command that takes the mark off (1.4, 5.3); the refusal of an item with requirement text (1.4, 5.3); proofs that run every test file a task changes (tasks 1 to 5); task 2 on the strong architect.
+The notes 12, 15, 17 and 18 were taken up as well (assumptions restated, a raise of openness before the ask in 4.2 and 6.3, text documents only, 6.6 copied by hand).
+
+## Checked against
+The plan at ad3ce97d8, read whole in its Decisions, Risks, Parts affected, Tests, Documentation and all nine tasks, against each finding line of ledger entry 2 and against the item as revised on the records branch. For each finding: the step or decision that answers it exists, names a file inside Parts affected, and where the finding asked for a test the Tests section names it and a task's proof runs its file. The four ways and the decisions the findings did not touch read as they did at the first approval.
+
+## Findings
+- [note] The title of task 8 still says "and this project's setting" though its step for the setting was taken out; the steps are right and the title misleads nobody who reads them · evidence: plans/simple-work-approved-by-its-item/plan.md, task 8
+- [note] The reviewer's note 16 stands as the order of the hand-overs: tasks 1 to 5 one after another, task 6 before 7 and 8, task 9 last · evidence: ledger entry 2, note 16
