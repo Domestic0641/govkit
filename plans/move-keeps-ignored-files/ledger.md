@@ -147,3 +147,42 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: move-keeps-ignored-files
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a253d9-deb3-7229-aeb3-acea6359ccb8
+authority: none needed
+base: b53940043
+summary: finish now force-adds the old folders' tracked files that ignore rules hide, and a new test covers an ignore-rule project; both pass.
+task: 1
+outcome: done
+worker: tasks-20261208225529 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/move.mjs`, in `finish`: right after the usual `git add -A`, it lists the paths the default branch tracks under `openspec`, `roadmaps`, `improvements` and `.osgk` (NUL-separated, `-z`), keeps those that now exist under `history/`, and runs `git add -f` on exactly those, read as literal paths (`GIT_LITERAL_PATHSPECS=1`) from standard input (`--pathspec-from-file=- --pathspec-file-nul`). Untracked files in the old folders are not touched. The byte-for-byte comparison and its refusal are unchanged; the refusal's hint now reads "a line-ending rule or an ignore rule" and names `git check-ignore -v <file>` as well as `git check-attr -a <file>`.
+- `tests/govkit/move-from-old-kit.test.mjs`: one new test in the "at scale" block, named so that `--test-name-pattern="ignore"` selects it. A scratch project has a top-level `.gitignore` of `history/`, and `openspec/changes/archive/.gitignore` of `*` with its files tracked by force. After apply, an untracked ignored file is put into the worktree. After finish, every file that main tracks under `openspec/` is on the move branch under `history/` with the same blob, the untracked file is absent, and both ignore files keep their content.
+- Diff: two files, 25 insertions and 1 deletion. Nothing committed.
+
+## Proof observed
+`node --test --test-name-pattern="ignore" tests/govkit/move-from-old-kit.test.mjs`: tests 1, pass 1, fail 0. Ran once after the first failure of the test, which was in its own assertion about the top-level `.gitignore` (see below); the rerun after that edit passed. No other test file or the suite was run, as the packet says.
+Not verified: that the new test fails against the old `move.mjs`. I did not run that check, because the packet allows a rerun only after a change the proof covers.
+Not verified: the other move-from-old-kit tests (apply, finish and the rest), which the packet did not ask me to run.
+
+## Differs from the task
+Yes, in one assertion. The packet says "the ignore files are unchanged". The kit's install appends `/.govkit/` to the project's top-level `.gitignore` on every apply (`IGNORE` in `govkit/bin/lib/install.mjs`). So the test asserts that the moved top-level `.gitignore` equals main's content plus that one `/.govkit/` line. The nested `history/openspec/changes/archive/.gitignore` is asserted byte-identical to main's. The planned wording would have failed on install's existing behaviour, which this task does not change.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
