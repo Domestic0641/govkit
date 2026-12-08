@@ -1577,3 +1577,30 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 24
+kind: delivery-review
+record: plan-ledger
+plan: one-place-and-owner
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: e54bfb529
+summary: Re-check passed: the fresh review's three findings are fixed by task 11, main is merged in, and the full suite passes on the merged code
+reviewer: same context · claude-opus-5-5
+
+
+## What was corrected
+- Finding 22.1 (nine tests pinned the old end and the old name): task 11 steps 11.3 to 11.7, plus `complete-merge.test.mjs` line 44, whose end-anchored pattern was widened for the new last lines of the accepted output.
+- Finding 22.2 (conflicts with main): main (b59c31deb) is merged into the branch at e54bfb529, with `hand.mjs` and `launch.test.mjs` resolved.
+- Finding 22.3 (an untrue sentence): `action-command.md` now says a withdrawal at meaning leaves the emptied folder and its workspace.
+
+## Checked against
+Entry 22's findings; e54bfb529 (parents 8a22cb4a9 and b59c31deb, so main is in); the mechanical check above: the project check passed, 0 failures, on code fffb1e4e7; the diff of `hand-packets.test.mjs` since 7b05f8c76.
+
+## Findings
+- [note] `hand-packets.test.mjs` "C withdrawn…" no longer covers a workspace whose archive fails being kept and reported ("kept: workspace wB (busy)"), since the change's folder's workspace is now left alone; no other case makes an archive fail on withdraw · evidence: `git diff 7b05f8c76 HEAD -- tests/govkit/hand-packets.test.mjs`
