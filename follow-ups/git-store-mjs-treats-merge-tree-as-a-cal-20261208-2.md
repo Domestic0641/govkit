@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: move-helper-fixes
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Accept
