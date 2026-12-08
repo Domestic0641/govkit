@@ -29,5 +29,5 @@ How much reading the first look really needs; what a research hand-over costs ag
 - for: research
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: work-has-one-place-and-owner (the owner said: Swap it)
