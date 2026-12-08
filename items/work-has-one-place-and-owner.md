@@ -14,12 +14,11 @@ Today a change's planner sits in the main workspace while its workers sit in the
 ## What changes
 - A session in the project's main workspace is a main session, for any purpose. It is named `main`, then a keyword for its topic, which changes as the topic changes; while it scopes a change the kit sets the keyword to that change.
 - A main session takes in a request, has a research worker gather the facts, and shows you the item: what is wanted. It does not write the plan.
-- At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for: a cheaper one for simple work. That planner owns the change to its end, you hear from it there, and the main session writes nothing more for it.
-- Only the smallest work, one bounded edit whose lines or files the request names, is done by the main session itself.
+- At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for. That planner owns the change to its end, you hear from it there, and the kit refuses the main session's writes for that change while the planner is there.
+- Simple work, the smallest edits included, stays as today: the main session plans it, asks you once for the item and its plan together, and carries it to its end. Moving simple work to its own planner comes with `simple-work-approved-by-its-item`.
 - Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
-- An item and its plan are no longer approved in one stop.
 - Every session of a change sits in that change's workspace, named by its role and then the change.
-- When a change ends, its workers are closed and its folder removed; its planner and its workspace stay for you to read and close, since closing the workspace would cut the planner off mid-reply.
+- When a change ends, its workers are closed and its folder removed, and an empty folder is put back in its place so that its planner can still answer you; the planner and its workspace stay for you to read, talk to and close, since closing the workspace would cut the planner off mid-reply.
 - A host without workspaces or session names works as it does today.
 
 ## Why this is the least
@@ -96,12 +95,12 @@ The session that takes in a request owns it until the owner directs work on a ch
 - THEN the planner for it is started at once, as at a yes to what is wanted
 
 ##### Scenario: Simple work
-- WHEN the owner approves the item of simple work
-- THEN its planner is started in the same way, on the profile its ratings call for, and carries it to its end with the asks of the simple path
+- WHEN the ratings put the work on the simple path, the smallest edits included
+- THEN no planner is started: the session that took in the request plans it, asks the owner once for the item and its plan together, and owns it to its end, as today
 
-##### Scenario: The smallest work
-- WHEN the work is one small, bounded, low-risk edit whose lines or files the request names
-- THEN the session that took it in does it and owns it to its end, and no planner is started
+##### Scenario: The session that handed the change on
+- WHEN the session that took in the request tries to write for a change whose planner it handed it to
+- THEN the kit refuses it and names the planner, while the planner's session is there; once that session is closed, gone or never came up, the refusal lifts
 
 ##### Scenario: A host that cannot start a session
 - WHEN the host cannot start a session
@@ -121,7 +120,7 @@ The kit closes each session it started when that session's work is done.
 
 ##### Scenario: A change ends
 - WHEN the owner accepts a change or withdraws it
-- THEN every worker session of the change is closed and the change's folder is removed; the planner's session and the change's workspace are kept for the owner to read and close
+- THEN every worker session of the change is closed and the change's folder is removed, then made again empty so that the planner's session can still take a turn; the planner's session and the change's workspace are kept for the owner to read, talk to and close
 
 ## Capability: model-selection
 ### Changed requirements
@@ -142,7 +141,7 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 ##### Scenario: One planner
 - WHEN a piece of work is planned
-- THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; only a small, bounded edit that the session does itself has no separate planner
+- THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's profile; simple work has no separate planner and is planned by the session that took it in
 
 ##### Scenario: A session on a weaker profile
 - WHEN the session at work is on a weaker profile than the ratings call for
@@ -249,8 +248,8 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - route: plan written
 - date: 2026-12-08
 - session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
-- authority: Approve
-- base: 6f2bd9a3267c5f2b09642225a231fc53b8b0395e
+- authority: approve.
+- base: b96a74c88c6a576a7915d02f957fb828cf19baa8
 - summary: Every piece of work has one place and one owning session
 - status: wanted
 - note:

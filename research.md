@@ -3392,3 +3392,202 @@ none needed
 
 ## Supersedes
 none
+
+---
+
+entry: 51
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 6f2bd9a32
+summary: For every place in the kit that reads where a change stands (stageOf, hasBranch, draftDir, checkout, stage checks), what it does today and what it must do for a change whose branch and folder exist and whose plan is not yet approved
+concerns: one-place-and-owner
+status: open
+
+## Question
+The plan `plans/one-place-and-owner/plan.md` (this worktree) makes the change's branch, folder and workspace at the owner's yes to what is wanted, before any plan exists, with nothing committed on the branch until the plan's yes; a withdraw before then removes them. The plan review (its entry in `plans/one-place-and-owner/ledger.md`, finding 3) found that the stage of a change is read in about eighty places in ten files (`action.mjs`, `hand.mjs`, `record-cmd.mjs`, `level.mjs`, `items.mjs`, `finding.mjs`, `deliver.mjs`, `inputs.mjs`, `models.mjs`, `render.mjs`, plus `govkit.mjs` `planCheckout` and `target.mjs`), and that `readyToPlan` and `draft plan` refuse once the branch or folder exists.
+
+1. List every place that reads `stageOf`, `hasBranch`, `draftDir`, `checkout(` or compares `stage ===`/`stage !==` (file, line, function), grouped by kind of caller (for example: picks the checkout/drafts folder; refuses at intent; refuses when open; prints status/next; chooses the card's steps). For each group: what it does today for "no branch" and for "branch exists", and what it would do, unchanged, for a branch with no own commits and no plan approval. Mark each place that would then do the wrong thing.
+2. Where the kit could read "the plan is approved" from at that point: today the approval sits in the uncommitted start record between `open` and `plan written`. What record or commit exists that a reader could use (the plan ledger's approval entry, a trailer, the start record), and which is read by what today.
+3. A change opened by today's kit that is between `open` and `plan written` when the new code merges: what would the new reading make of it.
+4. For each group, the nearest existing test (file and test name) that pins it, so a test per kind of caller can be added.
+
+Decision it serves: how task 1 (the new stage reading) is bounded: which places it changes, which record says the plan is approved, and its tests. Give facts with lines; do not choose.
+
+## Where to look
+The repository in this worktree: `govkit/bin/`, `tests/govkit/`. Repository only.
+
+## Budget and stop
+About 25 minutes. Stop when point 1 is complete and 2 to 4 have their facts. Point 1 matters most: be complete there, read each place.
+
+## Handed to
+A worker: a mechanical inventory of the code; the planning session reads little of the repository itself.
+
+---
+
+entry: 52
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 5e472d2f5
+summary: Every reader of stageOf/hasBranch/draftDir/checkout/stage (about 130 lines in 12 files) grouped into 9 kinds; today "branch" means "open" everywhere, so a branch with no plan approval reads as open and is wrong in 7 of the 9 groups; the plan's approval is an approval entry in the committed plan ledger (hasApproval, approvalCommit), not the start record
+concerns: one-place-and-owner
+answers: 1
+outcome: answered
+
+## Answer
+
+Vocabulary used below. "No branch" = `stageOf` returns `'intent'`. "Branch" = `stageOf` returns `'open'` (target.mjs:30-31: `hasBranch` is only whether `refs/heads/change/<name>` exists). "New state" = the branch, folder and workspace exist, nothing committed on the branch, no plan approval; the old code reads it as `'open'` (observed from target.mjs:31). Everything marked WRONG is inferred by reading the code with `stageOf === 'open'` for the new state; no code was run.
+
+The grep `stageOf|hasBranch|draftDir|checkout\(|stage ?[!=]==` over `govkit/bin` finds 132 lines (target.mjs 5, action.mjs 74, record-cmd.mjs 14, level.mjs 22, hand.mjs 9, items.mjs 3, finding.mjs 4, deliver.mjs 4, inputs.mjs 5, models.mjs 4, render.mjs 3 uses of an `options.stage` of the card, govkit.mjs 1 import of `planCheckout`). Besides those, four more readers decide on "a branch exists" without those words: `openPlans` (inputs.mjs:148-162), `openChanges` (install.mjs:213-226), `ratingsOf` (models.mjs:190-203, reads `refs/heads/change/<p>` and the intent drafts folder) and `nextOf` (action.mjs:209-216, `hasBranch`). They are included below.
+
+### 1. The places, by kind of caller
+
+**G1. The primitives that pick the checkout and the drafts folder** (target.mjs)
+- `hasBranch` :30, `stageOf` :31, `planCheckout` :34-39, `checkout` :45-55, `draftDir` :56.
+- No branch: `planCheckout` returns the primary checkout, or the primary top when the call is typed inside another change's worktree (:38). `checkout` refuses when the checkout is on any `change/*` branch (:51-52, `wrong-checkout`). `draftDir` = `<primaryTop>/.govkit/drafts/plan-<n>/` (:56).
+- Branch: `planCheckout` returns the change's worktree (:36). `checkout` requires the current branch to be exactly `change/<n>` (:47-50). `draftDir` = the worktree's own `.govkit/drafts/plan-<n>/`.
+- New state, unchanged: calls run in the worktree (what the plan wants); drafts are read from the worktree folder. Not wrong in itself, but it moves where every draft is: the start record, first look, item and purpose drafts, `plan.md` and the approval draft, all of which today sit in the primary folder until `open` moves them (action.mjs:1370-1381 `open` copies them, writes the start record with `stage: 'open'`, then `rmSync(dir)` of the primary folder). Something has to put the start record in the worktree at the yes.
+
+**G2. Callers that hard-code `'intent'` or `'open'` as the draft/checkout place (not the stage read)**
+- `'intent'`: action.mjs:336 `planDraftOf`; :1299 and :1303 (`readyToPlan`); level.mjs:70 (`setRatings`, draft), :124 (`setFirstLook`), :140-142 (`level`); models.mjs:199 (`ratingsOf`), :276 (`planningStarted`), :283 (`modelsSet`, reads `draftDir(...,'intent')/plan.md`).
+- `'open'`: level.mjs:145, :149, :182; deliver.mjs:290, :292.
+- No branch: the draft is read in the primary folder. Branch: these callers still read the primary folder (level.mjs:124, models.mjs:199/276/283, action.mjs:336) because they do not use `stageOf`.
+- New state, unchanged: WRONG for every `'intent'` caller if the drafts now live in the worktree: `setFirstLook` (level.mjs:124) finds no start record there (`not-started`), `ratingsOf` (models.mjs:199) misses the first look and the plan draft so the planner profile and `standing` come out `null` ("cannot tell"), `planningStarted` and `modelsSet` (models.mjs:276, 283) say `no-such-plan` only if the branch check at :283 fails (it does not: `hasBranch` is true, so :283 passes by luck), `planDraftOf` (action.mjs:336) returns null so `holdsOfDraft` makes conditions from nothing. The `'open'` callers (level.mjs:145-149, deliver.mjs:290) are in G4.
+
+**G3. Refuse at the intent stage (`needs an open change`)**
+- action.mjs:197 `checkAction` (every action but planning needs a branch; message "run govkit start planning, draft its plan, open on the owner's yes"); record-cmd.mjs:217 (a plan-ledger record is refused unless open: `not-open`); level.mjs:148 (`level` with a Review line) and :181 (`hold`, "a hold is put on an open change"); finding.mjs:63 (`finding list/settle`); deliver.mjs:289 (`deliver-check`); action.mjs:763-764 (`plan written` at the intent stage refuses `not-open` unless `--check`); action.mjs:766-767 (`intent approved*` refused when a branch exists: `not-at-intent`); action.mjs:365 (`start` at intent refuses when `plans/<n>/` is on the default branch).
+- No branch: these refuse with a message that says there is no branch. Branch: they run.
+- New state, unchanged: WRONG, they all run because a branch exists, and several must still refuse:
+  - `checkAction` :197 lets `plan-review`, `execute`, `delivery-review`, `completion` start for a change that has no plan at all (they then fail later in other ways, e.g. `no review of this plan has passed` via `checkReviewedPlan` :150-185, but `start plan-review` has no such guard: `REVIEWED_ACTIONS` :362 holds only execute, delivery-review, completion).
+  - record-cmd.mjs:217 lets a plan-ledger record be drafted before the plan exists.
+  - level.mjs:181 `hold` would write an empty commit (`Govkit-Hold` trailer, no file) on the branch: breaks "nothing committed until the plan's yes" and makes `ownCommits` (action.mjs:669) non-zero so a later withdraw is not `bare`.
+  - finding.mjs:63 and deliver.mjs:289-292 run on a change that has no ledger; they then read a missing ledger (`readLedger`) and a missing plan.
+  - action.mjs:766 refuses `intent approved` (`not-at-intent`, "the intent is committed with the plan; take plan written"): if the intent route is still taken after the branch exists (see G9) it is refused.
+  - action.mjs:763-764 is the one that stays right (it is only reached at `'intent'`).
+
+**G4. Refuse when open (the intent-stage commands that must now run with a branch)**
+- action.mjs:1297-1328 `readyToPlan`: `checkout(repo,t,…,'intent')` :1299 (refuses when the checkout is on a `change/*` branch); `hasBranch` → `plan-exists` "the branch … already exists" :1302; `existsSync(wt)` → `plan-exists` "the folder … already exists" (in the same function, right after the `plans/<n>` check); `readStart(draftDir(repo,t,'intent'))` :1303 (primary folder). Called by `draftPlanRun` :1331 (`draft <name> plan`, reached also from `record new plan` record-cmd.mjs:209) and by `openRun` :1350.
+- No branch: runs. Branch: refuses (this is the refusal the plan review found).
+- New state, unchanged: WRONG, the two commands that write and open the plan draft both refuse (`plan-exists`), and the check at :1299 refuses when the planner stands in the worktree (it is on `change/<n>`). `openRun` itself makes the branch (action.mjs:1363 `git worktree add -b`) and moves the drafts; with the branch already made it must instead use the existing folder (the plan lists this).
+- Also in `openRun`: `rmSync(dir)` of the primary drafts folder :1384-ish and `renameLine`/`workspaceLine` :1385 (workspace is made at `open` today: action.mjs:1385 `workspaceLine(ctx,{path: wt, title: t.name})`).
+
+**G5. `next`, `status` and the workspace lines**
+- action.mjs:209-216 (`nextOf`): with a branch it reads the trailers on the branch tip (`trailersOf(refs/heads/change/<n>)`, :211); with none it reads the default branch then the records branch and returns `stage: 'intent'` with a message "no change is open for …" (:213-216). :225 and :233: the `plan-review`/hold look-ups are guarded by `hasBranch`.
+- hand.mjs:881-895 (`status`, "Open plans") through `openPlans` inputs.mjs:148-162: every `change/*` branch is an open plan; its items come from the committed plan, else the worktree's `plan.md`, else the worktree start record's `items`; it is listed with `next <action>` from `nextOf`.
+- inputs.mjs:391 (the `Stage:` line), :428 and :432 (plan block, rounds line printed when `o.stage === 'open'`).
+- hand.mjs:394, :406-407, :446 (worker workspace: `ws = ensureWorkspace(...)` only when `open`; otherwise the output says "the planning session's own"), :476, :481, :495 (same for `hand --unit planning`).
+- action.mjs:515 (`renameLine` when `action === 'planning' || stage === 'open'`).
+- No branch: `next` says planning with the records-branch route; `status` lists nothing for this change; workers/planner start in the planning session's own workspace. Branch: `next` reads the branch; `status` lists the change; workers get the change's workspace.
+- New state, unchanged: mostly RIGHT or harmless. `nextOf` finds no route on a branch with no commits (`last` null → `{action:'planning', why:'no route has been committed for the plan yet.'}`, :217; no `stage` field set); it no longer says the `intent approved` route that sits on the records branch (inputs/test text at action-intent.test.mjs:28-30 will differ). `status` lists the change as an open plan with `next planning` and items from the start record (the start record needs `items` for them; today `items` is written by `draft plan`, action.mjs:1342). `inputs.mjs:391` prints `open (change/<n>)` for the new state: WRONG text (the Stage line has three texts today: intent, "meaning, drafted and not approved", open; the middle one is selected by `o.plan` which `startRun` sets only at `stage === 'intent'`, action.mjs:385-387). `openPlans` lists the new change as an open plan in the other changes' inputs and holds its items "in progress" (inputs.mjs:164-168, 199-200): probably wanted; it is a behaviour change to note. install.mjs:213-226 skips the branch (its tip is an ancestor of the default branch), so `update` leaves it alone: harmless. `hand` workspace lines: RIGHT for the planner (the workspace exists).
+
+**G6. `startRun`: what the card shows, what is drafted, what is asked**
+action.mjs:355-516, every `stage ===`:
+- :355 `stage = stageOf`; :357 `checkout`; :361, :363 (held / `not-next` admissions, `open` only); :365 (`plan-exists` at intent); :368 `checkRatingsHeld` (open only; returns at once when there is no approval entry, so harmless); :369 `dir = draftDir(repo,t,stage)`; :385 `planDrafted = stage === 'intent' && keep && prior.drafts['plan.md'] && existsSync`; :386 `items` (open: items of the committed plan at HEAD, else the start record; intent: the plan draft's, else none); :388 `look` (the first look is read only at intent); :393 (the `## First look` ask is added only at intent, for planning, with no look yet); :401, :405 (execute/delivery-review inputs, open only); :415-416 (`folNow` and the drafts: `draftsOf(doc, action, withPlan = stage==='open' || planDrafted, …)` decides whether the plan-ledger approval draft is made); :421 (the start record's `items` field); :426-429 (draft `holds`); :483 (`folText`: the plan the card's conditions come from: open → `planText` from the worktree file `plans/<n>/plan.md`, else the plan draft); :486 (`oneProcedure`, intent only); :489, :491 (`free` correctable / `rounds` for the hint, open only); :515 renameLine.
+- Also `handedWork` action.mjs:309 (`stage !== 'open'` → null; the delivery of plan-review/execute/delivery-review is handed to workers only when open) and render.mjs:75-87, 64: `renderCard(..., {stage})` prints "Intent stage: steps 1..cut" for `'intent'` and "Open stage: steps settle..+after cut" for `'open'` (`cardStage = oneProcedure ? undefined : planDrafted ? 'open' : stage`, action.mjs:487).
+- No branch: planning prints the intent stage of the card (steps up to the intent approval), asks for the first look, drafts `governance-ledger.approval.md` only, shows the plan draft when drafted (planDrafted prints the open-stage card). Branch: prints the open stage of the card, no first look, drafts the plan-ledger approval, reads `plans/<n>/plan.md` from the worktree.
+- New state, unchanged: WRONG. The planner would be given the open-stage card (steps after the intent approval: write tasks) with no first look asked, and conditions (`folNow`, `fol`) computed from a missing `plans/<n>/plan.md` (so "every step due", the pre-ratings reading, action.mjs:339), though the work might already be rated by the first look kept in the start record (start record `firstLook`). The item and the meaning of the plan are still to be written by this planner (the plan makes the planner write the plan), so it needs the intent-stage steps that do not repeat the ask for the item, and the meaning-stage steps; today only the "meaning drafted" form (`planDrafted`) gives the planner the open-stage card.
+
+**G7. `routeRun`: which routes may be taken, what is committed, where**
+action.mjs:742-1160, every `stage`:
+- :744 (`stage = stageOf`), :746 `checkAction`, :749 `checkout`, :761 `meaning` = `planning && stage === 'intent' && name === 'plan written'`; :762-766 (`no-plan-draft`, `not-open`, `not-at-intent`); :769 `dir`; :776 (`no-first-look` check, intent only); :787 `checkRatingsHeld` (open only; no-op without an approval); :800 `onWritten` and `corrects` (`planning && stage==='open' && name==='plan written'|'corrected'`); :842 `yes` (the owner's yes carried from the start record, see Q2); :851 (third round check, open only); :862 `draftsOf(…, stage==='open' || meaning)`; :944 (`meaning-unchanged` header, open only); :953 `withdrawing`/`bare` (open only; `bare` = `ownCommits(repo) === 0`, :669); :956 `spare` owner-answer entry (open only); :965 (open-findings refusal on `plan written|corrected|delivery corrected|delivered|accepted`, open only); :1047 (`--check` report); :1093 (records commit note, open only); :1102 (the commit on the change's branch: `stage === 'open' && !bare`, with `git commit --allow-empty`, so every route taken on the branch commits trailers, "that is how `next` is read"); :1129 (`committed` branches list for `publishAlways`); :1140 (`withdrawn` on an open change with commits: kept); :1155 (`startReviewer` after a route, open only).
+- No branch: planning routes `intent approved`, `intent approved and planning`, `blocked`, `findings`, `withdrawn` commit on the records branch only; `plan written` is refused with `not-open` unless `--check`; the drafts folder is removed after the route (:1131-1134, kept for `intent approved and planning` by `carryStart` :1263). Branch: they also commit on the change's branch.
+- New state, unchanged: WRONG in four ways.
+  1. Any route taken before the plan's yes (`blocked`, `findings`, `withdrawn` with `--owner`, or `corrected`) is committed on the branch with `--allow-empty` (:1102-1108): "nothing committed on the branch until the plan's yes" does not hold, and `withdrawn` is then not `bare` (:953), so the branch and folder are kept, not removed.
+  2. `plan written` (the first, the owner's yes) is taken as `onWritten` (:800) with `hasApproval` false: this is today's path after `open`, so it works, provided the plan file and approval draft are in the places it reads (`plans/<n>/plan.md` in the worktree, `plan-ledger.approval.md` in the drafts folder). Today `draft plan` writes them in the drafts folder and `open` writes `plan.md` into `plans/<n>/` (action.mjs:1372-1376); the route checks at :761-764 and `checkIntentDrafts` (action.mjs:~1030-1035, `meaning` path) read the drafts-folder `plan.md`. Which of the two places the plan is in for the new state is open.
+  3. `intent approved*` is refused (`not-at-intent`, :766) for a change with a branch; the plan says the branch is made at that yes, so the route itself needs a path that makes the branch (or runs before it).
+  4. `start`'s card for `plan written` etc. is G6.
+- `bare` withdraw (action.mjs:953-956, :1126-1133 `removeChange`): exists and tested (batch3b.test.mjs:14); it works for a branch with zero own commits: removes the worktree, branch, drafts and workspace archive (complete.mjs:368-385 `removeChange`).
+
+**G8. `record` commands, drafts and the plan file** (record-cmd.mjs)
+- `where` :47-52 (`stageOf`, `checkout`, `draftDir`): the same as G1.
+- :195-205 `record new plan`: at `open` prints "The Meaning is approved; write the tasks in `plans/<n>/plan.md`" and returns the worktree path; else calls `draftPlan`.
+- :217 plan-ledger record needs open (G3). :231 draft `holds` kept only when not open. :247 `later` list (`started.stage !== 'open'`: which records the card says come later). :262-281 (`kindsOfStart`, `showAll`: for kind `plan` at open the path is the worktree plan file). :517 `draftedItems` (reads `item.*.md` overlay only at intent). :524 `analysePlan` (`tasksStage = stage !== 'intent'`: at open the check asks for Tests, Documentation and Tasks). :554 `draftFiles` adds `plan.md` of the drafts folder only at intent. :568 `recordSubmit` of a plan at open reads the worktree plan file; :578 `receive`.
+- hand.mjs:543 (`draftsOf`), :635 (`receive(..., stage: stageOf(...))`), items.mjs:26-28 (`draft item/purpose`: `stageOf`, `checkout`, `draftDir`), level.mjs.
+- No branch: items/purposes/plan are drafted in the primary drafts folder; the plan draft is `drafts/plan.md`; analysis asks only for the Meaning sections; `record submit plan` reads the draft. Branch: the plan file is `plans/<n>/plan.md` in the worktree; analysis asks for the Meaning and the tasks.
+- New state, unchanged: WRONG for the plan: `record new plan` says "The Meaning is approved" (:202); `analysePlan` asks for Tasks, Tests and Documentation of a Meaning-only plan (:524) and does not overlay the drafted items (:517), so a plan that names a drafted item is refused; `draftFiles` does not list the drafts-folder `plan.md` (:554); `record new plan --items` (:208-209) never reaches `draftPlan` because `stage === 'open'`. For items/purposes: RIGHT if the drafts are in the worktree folder (items.mjs:26 uses the same `draftDir`); items.mjs:33 `inProgress` refuses re-drafting an item that "is in progress in the plan X" when X is another plan; the new change itself is excepted (`except: t.name`).
+
+**G9. `level`, `hold`, `finding`, `deliver-check`, `models` (command-level stage reads)**
+- level.mjs:138-149 (`level`): `intent` → the plan draft in the primary folder (`setRatings` 'intent') or `setFirstLook`; else the plan file in the worktree (`setRatings` 'open', which requires the plan to equal HEAD's and commits a `Govkit-Level` commit on the branch, level.mjs:100-115). :172 `holdOf` (`hasBranch`), :180-182 `hold`.
+- No branch: ratings are written to the draft, nothing committed. Branch: ratings change in the committed plan, committed on the branch.
+- New state, unchanged: WRONG. `level <plan> risk …` on the new change would read `plans/<n>/plan.md` (absent → `readFileSync` ENOENT caught as '' at :144, so `ratings.present` is false → goes on to :148-150 where the file read at :150 `readFileSync(file)` throws); the first look is not reachable (`stage==='open'` skips :139-143). `hold` writes an empty commit (G3).
+- models.mjs:190-203, :276, :283: see G2.
+- finding.mjs:62-65, deliver.mjs:289-292: see G3.
+
+### Tally
+
+Of the nine groups, G1 and G5 are mostly right or harmless for the new state; G2, G3, G4, G6, G7, G8 and G9 each contain at least one place that does the wrong thing, and the three states (no branch, branch with no approval, approved) are the real distinction. Today's code already has two partial ideas of the middle state, neither keyed on the branch: `planDrafted` (action.mjs:385, start) and `meaning` (action.mjs:761, route), both "no branch and a plan draft in the primary drafts folder"; `o.plan` in inputs.mjs:391 is the same idea.
+
+### 2. Where "the plan is approved" can be read from
+
+Observed:
+- The owner's yes to the Meaning is today recorded in three places. (a) The uncommitted start record `.start.json` in the drafts folder: `open` writes `approved` (the owner's words), `yesFor` (sha1 of the approved Meaning), `yesWhole` (sha1 of the whole plan, for simple work), `check`, `stage: 'open'` (action.mjs:1384). Read by `routeRun` only: `yes = onWritten && stopped && opts.owner === undefined && started.approved && !hasApproval(repo,t) && started.yesFor === sha1(approvedOf(plan)) && …` (action.mjs:842-843); by `record-cmd.mjs:247` (`started.stage`); by `hand.mjs` none. It is dropped when the folder is removed (the route removes the drafts after it commits, :1131-1134). (b) The plan ledger `plans/<n>/plan-ledger.md` on the branch: the first `plan written` route appends an `approval` entry whose `authority` is the owner's words (the command fills it: `fillApproval` action.mjs:1206-1224, `yes` as authority :922) and commits it with `plan.md` on the change's branch in one commit whose trailers are `Govkit-Action: planning`, `Govkit-Route: plan written`, `Govkit-Target`, `Govkit-To`, `Govkit-Items` (message built at action.mjs:1036). (c) The trailers of that commit.
+- Readers of the ledger entry (kind `approval`): `hasApproval` (action.mjs:546; HEAD's ledger has any approval entry) used by `approvedMeaning` :548-555, by `yes` :842, by the `--unchanged` path :818-830; `approvalCommit` :562-565 (newest commit that added one: counts approval entries per commit) used by `approvedPlan` :566-569, `checkRatingsHeld` :583-598 (a no-op without it); `planNeedsFresh`/`needsIndependent` :609 (`ap`, the newest approval index); `yesOf` complete.mjs:117 (the owner's words for completion); `roundsSince` finding.mjs:23-40 (`RESTARTS` includes `approval`, the count restarts at an approval with owner's words); record-cmd.mjs:376 (command-filled sections).
+- Readers of the trailer: `writtenPlan` action.mjs:126 (newest `Govkit-Route: plan written` on the branch); `reviewedSinceWritten` :556; `correctable` :560; `reviewedPlan` :103-105 (route `plan-review passed` or `corrected`, or for simple work `writtenPlan`); `unchangedReasons` :537-541 (`Govkit-Meaning-Unchanged`).
+- Not committed anywhere before `plan written`: the owner's yes at `open`. Before it, `hasApproval` is false, `approvalCommit` null, `writtenPlan` null, `reviewedPlan` null, `ownCommits` 0.
+
+Inferred: a branch with zero own commits (`ownCommits === 0`, action.mjs:669, the test the existing bare-withdraw uses) or no `approval` entry in the committed ledger reads as "the plan is not approved"; the first commit on the branch is the one that carries the approval, so "has an own commit" and "has an approval entry" are the same fact on a change that follows the plan, unless a route committed an empty trailer commit first (G7 point 1). A trailer-only reading is not available for the approval: no trailer says "approved" on its own; `Govkit-Route: plan written` is on every `plan written`, including those that follow findings.
+
+### 3. A change opened by today's kit between `open` and `plan written`
+
+Observed state (from `openRun`, action.mjs:1363-1392): branch `change/<n>` at the default branch tip (no own commit); worktree made; `plans/<n>/plan.md` in the worktree, uncommitted (the Meaning, no tasks); drafts folder in the worktree with `.start.json` (`stage: 'open'`, `approved`, `yesFor`, `yesWhole`, `check`, `items`, `drafts`), the ledger drafts (including `plan-ledger.approval.md`) and no `plan.md` in the folder; a workspace for the change (`workspaceLine`); the primary drafts folder removed.
+Inferred under a reading of "branch, no own commit, no approval entry" = the new state: the same state, so the new code reads it as unapproved: right for `hasApproval` (it is unapproved in the ledger) and `bare` withdraw; but wrong for the plan's place if the new code looks for the Meaning in the drafts-folder `plan.md` (it is in `plans/<n>/plan.md`), and it would ask the owner for the yes again if the new code reads the approval only from the ledger, although `started.approved` holds it (action.mjs:842 still carries the yes when `yesFor` matches). Under a reading "needs the start record's `stage`" the field is `'open'`, as the new flow would also write; there is no marker telling the two apart except `approved` in the start record and the plan file's place. No code was run on such a change.
+
+### 4. The nearest tests
+
+(File:test name; line of the `test(` call.)
+- G1: convenience.test.mjs:15, "a plan name works from the top folder and from the worktree; a repeated call names a path that works from where it was run" (pins `planCheckout`); action-intent.test.mjs:303 "intent approved is refused once the change is open; a planning route on a change branch for another plan is refused" and :137 "start refuses what is not allowed, each before any write" (pins `checkout`, line 147 `wrong-checkout`); open.test.mjs:111 "open refuses, each before any write: …a name taken" (line 133 `wrong-checkout`, 127/130 `plan-exists`).
+- G2: nearest: action-intent.test.mjs:779 "the start of planning asks for the three first-look ratings; once given they are kept with the drafts…" and :675 "govkit level on a rated plan draft: any rating, …written in the draft and committed nowhere" (level.mjs:124/70); models.test.mjs:197 "profile: models <plan> ends with the session's line…" and :104 "models set commits the choice…" (models.mjs:199/283; line 133 pins `no-such-plan`). No test pins `ratingsOf` with a branch and the drafts in the worktree.
+- G3: action-intent.test.mjs:137 (line 142 pins `not-open` for `start plan-review` at intent); open.test.mjs:167 "before the owner's yes only the drafts folder holds the plan…" (line 195 pins `not-open` for `plan written` at intent); open.test.mjs:272 "plan written refuses a stale item; intent approved is refused on an open change" (line 280 pins `not-at-intent`). No test pins `finding` (finding.mjs:63), `deliver-check` (deliver.mjs:289), `hold` (level.mjs:181) or `level` (level.mjs:148) at the intent stage: grep of `tests/govkit` for "no branch" / "not-open'" finds only the lines above.
+- G4: open.test.mjs:111 (127, 130: `plan-exists` for folder and branch); open.test.mjs:59 "open one wanted item: the branch, the worktree, the plan with its Items line, the drafts moved, the items recorded"; :152 "a failure after the worktree is made removes the branch and the worktree and leaves the drafts" (the `created` rollback in `openRun`); :167 "…the yes carries the checked draft in".
+- G5: action-intent.test.mjs:24 "next: with no name the project view and how to start; with a name, planning until a change is open" (lines 28 and 30 pin the two intent-stage messages of `nextOf`); open.test.mjs:405 "a withdrawn plan holds no item…; status shows the plan as ended" (status/`openPlans`); hand-packets.test.mjs:320-337 (status "Open plans" lines); action-intent.test.mjs:35 "start planning at the intent stage…" (line 45 pins the `Stage:` line) and open.test.mjs:226 (line 231 pins "meaning, drafted and not approved"), :306 (line 312 pins `Stage: open (change/p1)`); hand-packets.test.mjs:29 "B packet research… the worker started in the workspace" (line 48 pins "workspace: the planning session's own" before `open`), :321 pins `workspace: p1 (w1)` after; hand-rereview.test.mjs:323/327 the same pair; hand-packets.test.mjs:596 pins `handed planning on`.
+- G6: action-intent.test.mjs:35 and :61 "start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step" (pins `cardStage 'intent'`); :77 "start twice in one session…"; open.test.mjs:226 (pins `planDrafted`: the open-stage card and "drafted, not approved"); open.test.mjs:306 "re-entry: planning again after a review's findings…" (stage open); render.test.mjs (render `stage` option; no test name read).
+- G7: open.test.mjs:481 "the owner's yes given at open stands for the first plan written while the Meaning is unchanged; open and the check say so" (pins `started.approved`/`yesFor`, action.mjs:842); open.test.mjs:329 "corrected after findings on the tasks needs no owner…" and :388 "the command writes meaning-unchanged…" (`onWritten`/`corrects`); batch3b.test.mjs:14 "withdrawn on a change with no commits removes the branch, worktree and drafts, and the words go on the records branch" (the `bare` path); action-intent.test.mjs:284 "intent routes: plan written needs a plan draft; withdrawn, blocked and findings commit research only" (no-branch routes); hold.test.mjs:44 and :71 (empty `Govkit-Hold` commit).
+- G8: record.test.mjs:289 "the plan check and record submit ask a plan with ratings for exactly the Meaning sections the template makes due"; open.test.mjs:516 "record submit of a drafted plan finds the drafted item, as the route check does" (pins `draftedItems`); open.test.mjs:539 "a plan draft that names an item drafted and not submitted is refused…"; record.test.mjs:18 "record new makes the draft…"; action-intent.test.mjs:152 and :171 (`draft item/purpose`).
+- G9: action-intent.test.mjs:639, :675, :696, :709 (the four `level` tests); hold.test.mjs:44; open.test.mjs:572 "simple work: the check before the ask requires the tasks and fingerprints the whole plan…"; deliver.test.mjs:285 "govkit deliver-check on the command line prints the check; it is stored only with a started delivery review"; no `finding` test at intent (finding is exercised in hand-rereview.test.mjs:22, :163 with an open change).
+- Approval reading (Q2): open.test.mjs:329 and :388 (`hasApproval`/`approvedMeaning` through `corrected`/`meaning-unchanged`); action-corrections.test.mjs and hand-rereview.test.mjs (plan-review needing fresh after a revised Meaning: `needsIndependent` action.mjs:609; test names not read).
+
+## Repository surfaces
+
+- `govkit/bin/lib/target.mjs` · the stage, branch, checkout and drafts-folder primitives (`hasBranch` :30, `stageOf` :31, `planCheckout` :34-39, `checkout` :45-55, `draftDir` :56) · the root of every stage read · exists.
+- `govkit/bin/lib/action.mjs` · `checkAction` :197, `nextOf` :209-236, `startRun` :355-516, `routeRun` :742-1160, `readyToPlan` :1297, `draftPlanRun` :1331, `openRun` :1347-1397, `hasApproval` :546, `approvalCommit` :562, `writtenPlan` :126, `ownCommits` :669, `handedWork` :309 · most of the ~74 stage lines · exists.
+- `govkit/bin/lib/record-cmd.mjs` · `where` :47, `recordNew` :195-231, `later` :247, `analysePlan` :522, `draftFiles` :552, `recordSubmitRun` :562 · plan/ledger records by stage · exists.
+- `govkit/bin/lib/level.mjs` · `level` :138-165, `setRatings` :69, `setFirstLook` :123, `holdOf` :172, `hold` :179 · exists.
+- `govkit/bin/lib/hand.mjs` · `handRun` :315-, worker workspace :394-407, `handPlanningOn` :476-495, `draftsOf` :541, `receive` :635, `status` :876-895 · exists.
+- `govkit/bin/lib/inputs.mjs` · `openPlans` :148-162, `inProgressOf` :164, `inputsBlock` :391-432 · exists.
+- `govkit/bin/lib/models.mjs` · `ratingsOf` :190-203, `planningStarted` :275, `modelsSet` :279-283 · exists.
+- `govkit/bin/lib/items.mjs` :26-28, `finding.mjs` :62-65, `deliver.mjs` :289-292, `render.mjs` :64-87, `govkit.mjs` :30 and :121, `install.mjs` :213-226, `complete.mjs` :117 and :368-385 · exists.
+- `plans/one-place-and-owner/plan.md`, `plans/one-place-and-owner/ledger.md` · the plan and its review (finding 3) · exists.
+- `tests/govkit/` (the nearest tests above) · exists; tests for the new state: missing.
+
+## External sources
+
+none needed: the repository answers the question.
+
+## What this changes
+
+For the decision "how task 1 (the new stage reading) is bounded":
+- The stage is read in three ways today: (a) from the branch (`stageOf`), (b) from "no branch and a plan draft in the primary folder" (`planDrafted`, `meaning`, `o.plan`), (c) from the ledger/trailers (`hasApproval`, `approvalCommit`, `writtenPlan`). The new state needs a third value of the first reading ("branch, plan not approved") that today only exists as reading (b), and then the places in G2, G3, G4, G6, G7, G8, G9 have to say which of the three they mean. G1 and G5 need little. Places marked WRONG: the four hard-coded `'intent'` readers (G2), the refusals that must remain refusals (G3: `checkAction`, record-cmd.mjs:217, `hold`, `finding`, `deliver-check`), `readyToPlan` and its two callers (G4), `startRun`'s card and draft choices (G6), the empty trailer commit and `intent approved` refusal in `routeRun` (G7), `record new plan`/`analysePlan`/`draftFiles` (G8), `level` (G9).
+- The record that says "the plan is approved" is the `approval` entry in the committed plan ledger (read through `hasApproval` and `approvalCommit`); the start record's `approved` is only a carrier between `open` and the first `plan written`, not read by any other reader and removed after that route.
+- The route's empty trailer commit (action.mjs:1102-1108, `--allow-empty`) and `hold` are the two places that would put a commit on the branch before the plan's yes; either must be kept off the new state or the withdraw is no longer `bare`.
+- Test gaps: there is no test per kind of caller for the new state; no test pins `finding`, `deliver-check`, `hold` or `level` at the intent stage, `ratingsOf` with the drafts in the worktree, or `status`/`openPlans` for a branch with no plan.
+
+## Not checked
+
+- No code was run; marks WRONG/RIGHT are read from the source. Not run: the new state built by hand and each command tried on it.
+- Not read in full: action.mjs 520-740 and 860-950, 1036-1090 (the route's collection and check code, only its `stage` lines were read), `checkIntentDrafts`, `checkPlanWritten` (1226-1262) beyond :1240, `plan.mjs`, `record-cmd.mjs` 232-250 and 360-505, launch.mjs and session.mjs, `render.mjs` `splitOf`, `govkit.mjs` beyond :121. Their stage dependence is assumed from the grep: they take `stage` as a parameter.
+- The test names for action-corrections.test.mjs, hand-rereview.test.mjs and render.test.mjs were not read; the lines cited there are from grep.
+- Whether Paseo's workspace/session start already exists at the intent route (the plan's own live trials) was not part of this unit.
+- Line numbers are from commit 5e472d2f5; a few ("action.mjs:1384", "1385", ":~1030") are approximate within a few lines (marked with ~).
+
+## Supersedes
+
+none
