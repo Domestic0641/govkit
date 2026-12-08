@@ -540,3 +540,42 @@ revised meaning; changed since the last approval: Executive summary, Parts affec
 ## Follow-ups read
 - ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: plan-review
+record: plan-ledger
+plan: session-orchestration
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8bde219f4
+summary: Re-check in the planner's context of the corrections for findings 1 to 9: each finding's correction is in the Meaning, the item and a task; no open finding, three notes for the executor
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 1 (a next check not always set; the limit counted commands): the check sets a wake-up whenever a worker is out and none lies ahead; waiting ends an hour past the first check; `hand again` is never refused (rows "The timer" and "Check again, or stop", Decisions "What wakes the handing session for a check" and "A worker that is still running at a check", tasks 2.5, 3.2, 4.3, item scenarios).
+- Finding 2 (the worker is a child, which the kit avoids): decided by the owner ("Children are fine .", "Because I never have to interact w them") after research; Decision "A worker is its planner's child", tasks 1.3, 2.8, the policy line of `hand-over.md` in the Documentation section, two risk lines.
+- Finding 3 (who may file): Decision "Who owns a hand-over that is out", row "Who files", task 4.5, two item scenarios.
+- Finding 4 (three routes passed while a worker is out): they stop the worker first; row "Moving on too early", the Decision, task 5.4, item scenario "A step is given up while its worker is out".
+- Finding 5 (one number, two jobs; cost not measured): research measured the cost; the owner is told the middle time and the first check is at twice it; the Decision, the rows, tasks 2.2 and 2.5.
+- Finding 6 (how it came back was inferred from the clock): the timed form of the command and the rule of task 4.4.
+- Finding 7 (nothing always loaded says what to do on the notice): rule 6 of `always.md`, tasks 8.1 and 9.6, Parts affected.
+- Finding 8 (the live runs did not test the real session): tasks 10.1 to 10.8.
+- Finding 9 (the restart run): tasks 11.1 and 11.2.
+- The notes of that review: the Read line of task 2, the minutes taken from the host's end time, what a route's output says after it starts a reviewer, where the check prints, a hand-over from outside any session, the expiry and time zone of a wake-up, the two cases without a notice, the repeated question, the Documentation line, the command list in `AGENTS.md`, the Paseo version.
+
+## Checked against
+The nine finding lines and the notes of the plan review entry of 2026-12-08, read one by one against the plan at 231658882: the Executive summary, Parts affected, the table "What changes where", the Decisions, the risks, the scenario table, and tasks 1 to 11 with the Tests and Documentation sections; and against the item's scenarios on the records branch at d96d2431a. Each scenario of the item has a row in the table and a test or a live case. The plan was also searched for what the corrections replaced (a count of six checks, "three of four", a check "at the expected time", a message sent by a worker): none is left outside the rejected alternatives.
+
+## Findings
+- [note] A wake-up "first at twice the expected time and then every ten minutes" is not one five-field cron line when the first time is not on a ten-minute mark; task 1.6 should take a first time and an interval and may need two wake-ups or rounding to the minute grid, and its test should pin what it does · evidence: tasks 1.6, 2.5; research entry 39 (cron form, minutes)
+- [note] Task 2 has nine steps; the worker may take 2.1 and 2.2 (the record of times and the expected minutes) before the rest · evidence: the check's note on task 2
+- [note] A hand-over made before `govkit open` starts its worker in the planner's own workspace, where closing the planner closes the worker; after `open` they differ. The live case 10.7 covers only the second; the first is the risk line and is found by the next kit command · evidence: research report on a worker as its planner's child (1a, 1c); task 10.7
+
