@@ -410,3 +410,16 @@ Actions: none
 Proof: `node govkit/bin/check-cards.mjs` passes, and `grep -c "does not wait" govkit/cards/planning.md govkit/cards/execute.md govkit/cards/plan-review.md govkit/cards/delivery-review.md` gives 1 or more for each
 Where: a worker
 Profile: strong-architect: it writes card text, which is final wording agents act on
+
+### 15. Corrections after the delivery review
+Realizes: A worker's result comes back without the owner acting; A step starts the hand-over that must follow it
+Read: the ledger's delivery review entry (its three open findings and its notes on `notified`, on the `not-started` refusal and on the hand-over's last line), `govkit/bin/lib/hand.mjs` (`checkOne`: `mayAct`, the take-over, `notified`, `rewake`; the refusal near line 625; the end of `handRun`), `govkit/docs/hand-over.md` ("A host that cannot tell or wake a session"), `tests/govkit/hand-return.test.mjs`, `tests/govkit/hand-rereview.test.mjs` (the "route …" cases), `tests/govkit/hold.test.mjs`
+Actions: none
+- 15.1 `govkit/bin/lib/hand.mjs`: a session that is a hand-over's own worker is shown the state by the check and writes nothing: it never takes its own hand-over over, files it or has wake-ups set for itself
+- 15.2 `govkit/bin/lib/hand.mjs`: "after the notice" is recorded only when the notice was set and no wake-up of the hand-over had come due, judged by the first check as first set and not as moved by `hand again`; the `not-started` refusal of the take-in names the check where the host can wake a session; the hand-over's last line says the host tells the session only when the notice is set, and otherwise that it is woken at the first check
+- 15.3 `govkit/docs/hand-over.md`: the bullet on a host with the notice and no timed wake-up says what the hand-over prints now: the next kit command for the change checks the worker, and no wait is named
+- 15.4 `tests/govkit/hand-return.test.mjs`: cases: the hand-over's own worker runs a kit command with the handing session closed, and nothing is taken over, filed or set; a result filed by a later command after a moved check is recorded as come by a later command
+- 15.5 `tests/govkit/hand-rereview.test.mjs`: one case named "route starts the reviewer for held work": `plan written` for held work with a launcher starts the plan's reviewer and hands no task
+Proof: `node --test tests/govkit/hand-return.test.mjs tests/govkit/hand-rereview.test.mjs` passes
+Where: a worker
+
