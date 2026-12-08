@@ -1801,3 +1801,260 @@ Options found for the return: (A) a watcher process runs `govkit hand wait` and 
 ## Supersedes
 
 none
+
+---
+
+entry: 31
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8bde219f4
+summary: For each part the plan session-orchestration changes: the exact functions and lines, what each does now, and the tests and texts that pin today's behaviour
+concerns: session-orchestration
+status: open
+
+## Question
+The plan `plans/session-orchestration/plan.md` (read its Meaning whole first, above all "Parts affected", "What changes where" and "Decisions") is approved and its tasks are to be written. Research entry 30 lists the surfaces; do not repeat it. For the tasks, give the facts below at this commit, each with file, function and line numbers, and quote the few lines that matter. Do not design or recommend.
+
+1. `govkit/bin/lib/action.mjs`: where the routes `plan written` (planning) and `delivered` (execute) are committed and what the command prints after them; the functions that decide a fresh reviewer is due (`planNeedsFresh`, `needsFresh`, `handedWork`) and what each needs as input; `autoStart`; how held work is read (`nextOf(...).held`); every read of `PASEO_AGENT_ID` (lines 296, 455, 645, 1204, 1334) and what it is used for. Could the route call the hand-over (`hand` in hand.mjs) after its commit without an import cycle? Say which modules import which.
+2. `govkit/bin/lib/complete.mjs`: `removeChange` and its callers (completion, the withdrawn route): what it removes, in what order, and where a step "close every worker session named in the change's hand records" would sit; where the hand records (`.govkit/hand/*/hand.json`) of a change live when the change ends and whether they still exist at that point.
+3. `govkit/bin/govkit.mjs`: how a verb is dispatched, where `ctx` (repo, env, launcher) is built, how `hand wait` is parsed, and the one place where "before any command for a change, take in and announce a waiting result" could run; which verbs take a change's name and how the name is known there.
+4. `govkit/bin/lib/hand.mjs` `handWait`: every write it makes (hand.json, the draft files through `receive`, `.start.json` through `updateStart`) in order, and which of them is guarded by a lock today (`target.mjs`); what `taking: true` is for; what a second concurrent call for the same id would do today.
+5. The texts that tell an agent to hand over with `--wait` or to wait: every line in `govkit/cards/*.md`, `govkit/rules/*.md`, `govkit/preamble/`, `govkit/docs/hand-over.md`, `govkit/docs/*.md`, `AGENTS.md` (the block rendered from the kit's rules: say which source file it is rendered from), and the strings in `action.mjs` and `hand.mjs` that print such a command (`retryLine`, `handedWork`, the "Then: govkit hand wait" line).
+6. Tests: for each of `tests/govkit/launch.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-shared.test.mjs`, `usage.test.mjs` and any other that pins the above: how the launcher is faked (the fake `paseo` script or injected launcher, with the file and helper name), which test names pin `--wait` in printed text, pin "start makes no workspace", pin archiving at completion or withdrawal, and how long each of these test files takes to run alone (run each once with `node --test <file>` and give the seconds).
+7. `govkit/design.md`, `govkit/trace.md`, `govkit/needs.md`, `AGENTS.md` "What is where": the lines that list capabilities or trace hand-over parts, so a new capability `sessions` and a new file `govkit/bin/lib/watch.mjs` can be added in the same form.
+
+Decision it serves: the tasks of the plan: which file each step names, which tests change, and how the work is cut into tasks of at most eight steps.
+
+## Where to look
+The files named above in this worktree, at HEAD. Nothing outside the repository. Change no file; the test runs in point 6 are the only commands besides reading.
+
+## Budget and stop
+About 30 minutes. Stop when each of the seven points has its facts with line numbers.
+
+## Handed to
+A worker: an inventory of many files; the planner keeps its context for writing the tasks, as the owner asked.
+
+
+---
+
+entry: 32
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8bde219f4
+summary: Facts for the tasks of session-orchestration at 8bde219f4, with lines: the two routes and the fresh-reviewer deciders, every PASEO_AGENT_ID read, the completion order, the verb dispatch, handWait's writes and locks, every text with --wait, the tests, and the lists to extend
+concerns: session-orchestration
+answers: 1
+outcome: answered
+
+## Answer
+All paths are under `govkit/bin/lib/` unless stated. Observed means read in the code or run; inferred is marked. Line numbers are at 8bde219f4.
+
+### 1. action.mjs
+
+**Where the two routes commit.** Both go through `routeRun` (698). A route has two commit steps, and both are the same code for `plan written` (action planning) and `delivered` (action execute):
+- Records branch: `commitRecords({repo, files, message, ...})` at 1031, inside the retry loop 1021-1036. It only runs when there are non-plan-ledger entries or artifacts (`onRecords.length || artifacts.length`, 1019). For `delivered` there are none, so it is skipped.
+- The change's branch: `git commit -q --allow-empty -F - ...` at 1066, then `lines.push('commit: <sha> on <branch>: <paths>')` at 1068. It runs when `stage === 'open' && !bare` (1043). `plan written` from the intent stage is not here: at the intent stage the first `plan written` is taken after `open`, and `open` makes the branch (`openRun` 1286). For a review action (`isReview(a)`) only the plan ledger is staged; for planning and execute it is `git add -A` (1056).
+- After the commits: `committed` (1076), `publishAlways` (1077, push under policy `always`), then `rmSync(dir …)` of the drafts folder (1081) unless `carryOn` (the `intent approved and planning` route, 1080).
+- Workspace archiving (1082-1093) only for `bare` or `withdrawn`.
+
+**What the command prints after them** (1095-1100):
+`out = [...lines, ...spaces, kept?, owner-answer note?, 'next: ${r.to} for ${t.label}']`; then `if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t))` (1096), which is `Run: govkit start <to> <name>` (203). The return is `{output: (auto ? auto[1]… : '') + out.join('\n') + '\n', commits: lines, to: r.to}` (1100). So the route prints no hand line today. A reviewer is started by a separate `govkit start` then `govkit hand`.
+- What `r.to` is for `plan written`: the card's route target (`r`, resolved earlier in `routeRun`); `nextOf` (207) then sends a later `next` to `plan-review` when `!reviewedPlan(repo, rt)` (222-224) and to `execute` on the simple path (the comment at 111 and 768).
+- `delivered`: `r.to` is the delivery review (the route's card target). The route does not run the mechanical check.
+
+**The deciders (inputs):**
+- `planNeedsFresh(repo, t, action, es, yes)` (604-611, not exported). Needs: `repo`; `t` (`{name,label}`); `action` (`'plan-review'`); `es` = parsed entries of the plan's ledger at HEAD (`parseLedger(readAt(repo,'HEAD',planLedger(t.name)))`, as 308 and 614 do); `yes` = `ratedPlan(planText) || level !== 'check'` (`ratedPlan` is 599). It reads `readAt` of the plan at the base of the last review entry and at HEAD for the over-half test (`lineDiff`). It returns `{fresh, replaced, first}`. `first: yes && indAt < 0` (no earlier independent plan-review entry).
+- `needsFresh(repo, {name, es, dc, base})` (deliver.mjs:256). Needs `dc` = the mechanical check at HEAD: `if (!dc || dc.head !== head) return {missing: true}` (257-258). So it cannot answer at a `delivered` route unless `dc.head` equals the HEAD it reads. It calls `changedLines` (git diff), reads `readConfig(...).review.fresh_delivery_over_lines` (264, default `FRESH_OVER_LINES`), the evidence entries ("this session"), and the plan's ratings. `base` is `reviewBase(repo,t)` = `reviewedPlan(repo,t).commit` (deliver.mjs:24). It returns `{missing}` or `{fresh, why}` or `{fresh:false, recheck}`.
+- Where `dc` comes from today: only `startRun` for action `delivery-review` (402-409): `dc = checkFor(repo, t, {held: prior?.deliverCheck, fresh, es, again: true, ctx})` then `need = needsFresh(...)`; it stores `deliverCheck: dc` in `.start.json` (420). `checkFor` (deliver.mjs:~212-224) runs each task's proof and the project check (minutes; `deliverCheckCommandRun` sets the limits). The route `delivered` runs none of it. `checkIndependent` (612) reads `started.deliverCheck` at the review's own routes (618).
+- `handedWork(repo, t, action, stage, dc, done)` (306-323, not exported). Needs: repo, t, action (the started action), stage (`'open'` only; else null), `dc` (null for non-delivery-review), `done` (Map of delivered tasks). It calls `planNeedsFresh` (310), `needsFresh` (314) and `parsePlan(...).tasks`. It returns `{what, cmd}` or `{what, none:true}` or null. Its callers: only `startRun` at 474 (`opts.auto || opts.full ? null : handedWork(...)`), which turns it into the short start text (496-497).
+- The three `cmd` strings, each ending `--wait`: 311 (`govkit hand ${t.name} --unit plan-review --wait`), 315 (`... --unit delivery-review --wait`), 320 (`... --unit tasks --tasks … --wait`).
+
+**autoStart** (689-696, exported). Signature `autoStart(ctx, t, actions, {any=false})`. It reads `heldBy(ctx).starts` (the session's memory, `session.mjs:17`, a file `.govkit/sessions/<session>.json` under the primary checkout, keyed by `GOVKIT_SESSION ?? PI_SESSION_ID`), `load(ctx.kitRoot)`, `nextOf(ctx, doc, t).action`. If `next` is one of `actions` and (this session started it before, or `any` and it is not planning), it runs `start(ctx, {action, name, auto: true})` (693) and returns `[readStart(draftDir), 'started … again: …', r.records]`. Callers: `routeRun` 727 (`autoStart(ctx, t, [action])`) and `handRun` 279 (`autoStart(ctx, t, UNITS[unit], {any:true})`). So `hand --unit plan-review` after `plan written` starts the plan review itself, and `hand --unit delivery-review` after `delivered` starts the delivery review (and runs `checkFor`, 408).
+
+**Held work.** `nextOf` (207-236) returns `held` at 230-232: `const held = last.to === 'execute' && hasBranch(repo, t.name) ? holdOf(repo, t) : null; if (held?.state === 'held') return {action: null, held, last, why: heldLine(t, held)}`. `holdOf` is `level.mjs:171`. Reads of `.held`: `nextRun` 246; `startRun` 360 (refuses every action except planning, plan-review, delivery-review while held); `handRun` 263-264 (`unit === 'tasks'` only: `const held = nextOf(ctx, doc, t).held; if (held) throw refuse('held', …)`); `status` 549 (`held = r.held ?? null`). So a held change still gets its plan reviewed (plan-review is allowed, 360) and a hand of `plan-review` or `delivery-review` is not refused by the hold; `tasks` is.
+
+**Every read of `PASEO_AGENT_ID`:**
+- 296 `renameLine(ctx, t)`: `id = ctx.env?.PASEO_AGENT_ID`; if set, `renameSession(ctx.launcher, id, 'planning · <name>')` (launch.mjs:115); prints `session: renamed to …` or `not renamed (…)`; called at 1329 (`openRun`) and 508-509 (`startRun`, when action is planning or stage open).
+- 455 `startRun`: `const agent = env?.PASEO_AGENT_ID`; with a Paseo launcher it records `record.usage0 = {ref: agent, ...usageOf(launcher, agent)}` (the calling session's usage at the start, for `Govkit-Usage`).
+- 645 `usageTrailers(ctx, started)`: only when `ctx.env.PASEO_AGENT_ID === u0.ref` does it write the `Govkit-Usage` trailer (difference since the start).
+- 1204 `carryStart`: re-reads usage of that id and sets `usage0` after `intent approved and planning`.
+- 1334 `openRun` output: if set, prints "The change's workspace is …; this session cannot be moved into it and stays where it is …".
+- Same variable elsewhere in `bin/lib`: `hand.mjs:345` and `:389` (`startWorker(l, {child: !!env?.PASEO_AGENT_ID, …})`: detach the new session from its parent), `launch.mjs:205` (`sessionNow`: reads the session's model and thinking via `paseo inspect <id>`). None stores the id in a hand record: `hand.json` (362) holds `id, unit, action, target, plan, numbers, head, role, profile, provider, model, …, launcher, ref, workspace, state, started, logFile` and no handing-session field. The `session:` header of drafts is `sessionOf(env)` = `GOVKIT_SESSION ?? PI_SESSION_ID ?? 'unknown'` (`inputs.mjs:38`), not the Paseo id.
+
+**Could a route call `hand` after its commit without an import cycle?** Observed imports:
+- `hand.mjs` imports `action.mjs` (line 24: `autoStart, targetOf, checkout, nextOf, draftDir, readStart, updateStart, …`) and `complete.mjs`, `deliver.mjs`, `record-cmd.mjs`, `launch.mjs`, etc.
+- `action.mjs` imports (lines 4-29) `complete.mjs`, `deliver.mjs`, `record-cmd.mjs`, `launch.mjs`, `session.mjs`, `target.mjs`, `inputs.mjs`, `items.mjs`, `models.mjs`, `follow-up.mjs`, `finding.mjs`, … and NOT `hand.mjs`.
+- Who imports `hand.mjs`: `govkit.mjs:38` and tests only (`grep` for `hand.mjs` and `import(` in `govkit/bin` finds nothing else).
+- Cycles already present: `action.mjs` ⇄ `complete.mjs` (complete.mjs:19 imports from action), `action.mjs` ⇄ `deliver.mjs` (deliver imports action), `action.mjs` ⇄ `record-cmd.mjs` (record-cmd imports action and complete), `hand.mjs` → `action.mjs` → `complete.mjs` → `action.mjs`. They work because each use is inside a function body.
+- So `action.mjs` importing `hand.mjs` would add the cycle `action.mjs → hand.mjs → action.mjs`. Inferred (not run): it loads, because `hand.mjs` uses no `action.mjs` binding at module evaluation: its top level (25-34) defines `UNITS`, `TEMPLATE`, `WORKFLOW = UNIT_WORKFLOW` (from `models.mjs`), `DRAFT`, `ID`, `REVIEWS`, and `export {Refusal}` (567), which is a live re-export of the binding `action.mjs` itself re-exports from `refusal.mjs`. The entry `govkit.mjs` loads `action.mjs` at 35 before `hand.mjs` at 38. The new `watch.mjs` would be a leaf if it imports only `hand`-independent modules; if it calls `handWait`'s take-in it imports `hand.mjs`, and `govkit.mjs` imports `watch.mjs`.
+
+### 2. complete.mjs
+
+**`removeChange(ctx, t, {force=false})`** (368-384). In order:
+1. `primary = primaryTop(repo)`, `wt = worktreeOf(repo, branch)`, `wtPath = wt ?? join(primary, worktreeDir(name))` (369-370).
+2. If the process stands inside the worktree it `process.chdir(primary)` (372).
+3. `cleanup({repo: primary, plan, force})` (integrate.mjs:166-188): `git worktree remove --force <wt>` (180) unless the worktree has uncommitted or untracked files outside `.govkit/drafts/plan-<name>/` and `.govkit/hand/` (173-179: those two folders do not count as dirty), then `git worktree prune`, then `git branch -d|-D` (184).
+4. If `ctx.launcher`: `archiveWorkspaces(launcher, {repo: primary, paths: [primary, wtPath], title: name})` then `archiveNotes` (375-377). `archiveWorkspaces` (launch.mjs:246) returns early unless `l.kind === 'paseo'` and the repo is a Paseo project; it archives each workspace named `title` whose `cwd` is one of `paths`.
+5. `rmSync(<wtPath>/.govkit/drafts/plan-<name>)` (379).
+Errors in any of it are caught into `kept` (381). It returns `{removed, kept, primary}`.
+
+**Callers.** (a) `finish` (386), called from `accepted` at 324 (already merged) and 334, and at 340; `finish` calls `removeChange(ctx, t)` at 401, after the merge and publication and after `planCostLine` is computed (399, "the running kit may live in the worktree about to be removed"). (b) `routeRun` at 1084: `removeChange(ctx, t, {force:true})` when `bare` (a withdrawn plan with nothing committed on its branch). (c) The `withdrawn` route with commits does not call `removeChange`: it keeps the branch and worktree and only runs `archiveNotes(archiveWorkspaces(...))` at 1089-1092 (paths: primary and the worktree).
+
+**Where "close every worker session named in the change's hand records" would sit.** Observed: no step reads hand records in `complete.mjs` today (no `HAND` or `hand` in it). It would have to read `<wtPath>/.govkit/hand/*/hand.json` before step 3, because step 3 removes the worktree and, with it, the folder. In `removeChange` that is between 372 and 373, so it covers `accepted` (via `finish` 401) and the `bare` withdrawal (1084). The non-bare `withdrawn` route (1088-1093) is a separate place and needs the same step before or beside 1089. In `finish`, `removeChange` is the last cleanup step and runs after the merge (so a close step in `removeChange` runs after the merge commit; "a call cut short after the merge is finished by taking the route again", `docs/completion.md:53`).
+
+**Where hand records live and whether they exist at the end.**
+- A hand folder is `<ctx.repo>/.govkit/hand/<id>/` (`handRun` 313-314 `join(repo, HAND, id)`; `HAND = '.govkit/hand'`, `paths.mjs:6`). `ctx.repo` is the primary checkout before `open` (intent stage: research handed there) and the change's worktree after `open`. So a change's hands are in two places: the primary's `.govkit/hand/` (research handed before `open`) and the worktree's. `handDirs(top)` (101) lists the folders that hold a `hand.json`; `status` and `handRun` scan `worktrees(repo)`, `handWait` searches `[ctx.repo, primaryTop, ...worktrees]` (448).
+- `.govkit/` is excluded from git (`ensureExcluded`, target.mjs:~77-84), so the records are untracked. At `accepted` they still exist when `removeChange` starts (the worktree is intact until step 3). After step 3 the worktree's copies are gone; the primary's copies remain (nothing removes them). On the non-bare `withdrawn` route the worktree is kept, so its records remain. They hold `ref` (the session id), `state`, `workspace`, `launcher`, `taken`.
+- Hand states seen in the code: `running`, `unknown`, `failed`, `returned` (with `taken: true`), and `handed-on` (planning handed on, 400; `unit: 'planning'`). A `planning` hand's session is the new planner, not a worker.
+
+### 3. govkit.mjs
+
+- **Dispatch.** `argv.slice(2)` → `[verb, ...rest]` (74). `VERBS` (76) is checked (81); then a loop over `rest` (84-91) fills `flags` and `pos`: `VALUE` (50) options take the next word, `SWITCH` (`--fresh --full --kit --check --ready --all --wait --json --no-project-check --instructions`) are booleans, any other `--x` is a usage error. Per-verb checks 92-111 (`allowed` option lists at 97, arity `need` at 100). Then `try {` at 112. The dispatch is one `if/else if` chain on `verb` from 120 to 167 (`next`, `install`, `rule`/`standard`, `start`, `hand`+wait, `hand`, `models`, `deliver-check`, `level`, `hold`, `measure`, `update`, `version`, `release`, `status`, `open`, `draft`, `items`, `item`, `record`, `finding`, `follow-up`, and the final `else` is `route`, 167). `process.stdout.write(r.output)` is at 168; the catch at 169 prints a `Refusal` to stderr and sets `process.exitCode`.
+- **`ctx` is built** at 118: `{repo: top && named ? planCheckout(top, named) : top ?? null, cwd, env: process.env, kitRoot, launcher: launcherFor(process.env), say: line => writeSync(1, …)}`. `top` is `git rev-parse --show-toplevel` of `cwd` (113). `planCheckout` is target.mjs:34 (the plan's worktree once its branch exists, else the primary). `launcherFor` is launch.mjs:36: `{kind:'cli', cli}` or `{kind:'paseo', cli}`, null for `GOVKIT_LAUNCHER=none`. Tests build a ctx by hand (`fixtures.mjs`, `hand-shared.mjs`: `ctx(repo, {launcher, pollMs, env, afterCheck, …})`).
+- **`hand wait` is parsed** by `const waiting = verb === 'hand' && pos[0] === 'wait'` (92). Arity `hand: [waiting ? 2 : 1, waiting ? 2 : 1]` (100): `hand wait <id>` has two positional words. `--timeout` must be digits when waiting (106); for `hand <name>` without `wait`, `--timeout` needs `--wait` (105); `--unit` is needed unless waiting (104). Dispatch: `verb === 'hand' && waiting` → `handWait(ctx, {id: pos[1], timeout})` (124); `hand` → `hand(ctx, {name: pos[0], unit, brief, questions, tasks, model, thinking})` (126), and `if (flags.wait === true && r.id) { const w = handWait(ctx, {id: r.id, …}); r = {output: r.output + w.output}; }` (127). `named` for `hand wait` is `undefined` (117: `hand: waiting ? undefined : pos[0]`), so `ctx.repo` is the checkout the command was typed in; `handWait` then finds the hand's checkout itself (448).
+- **Verbs that take a change's name, and where it is** (the `named` map, line 117): `next` pos[0]; `start` pos[1]; `route` pos[1]; `draft` pos[0]; `open` pos[0]; `hand` pos[0] (not for `wait`); `finding` pos[1]; `record` pos[1]; `level` pos[0]; `hold` pos[0]; `deliver-check` pos[0]; `measure` pos[0]. Names not in the map: `models` (pos[0] is the plan, or `set` then pos[1]; ctx.repo is the typed-in checkout), `follow-up` (`--plan <name>`), `status` (no name), `hand wait` (the plan is `h.plan` inside the hand record), `items`, `item`, `rule`, `standard`, `install`, `update`, `version`, `release`. For the named verbs the name is known at 117 before ctx is built (so `planCheckout` can pick the worktree).
+- **The one place** where "before any command for a change, take in and announce a waiting result" could run in this file: after 118 and before the `if (verb === 'next')` chain at 120, using `named` (a name, known for 12 verbs) and `ctx`; the output would be prefixed where `process.stdout.write(r.output)` is (168). Inferred: `status` and `models` have no `named` entry, so a hook keyed on `named` would not cover them; `status` (hand.mjs:527) lists hands itself.
+
+### 4. hand.mjs `handWait` (446-525)
+
+Writes, in order, per outcome (every `writeJson` is an unlocked `writeFileSync` of `hand.json`, 48):
+1. Start uncertain and no result (453-455): `writeJson(file, {...h, state:'failed', why, ended})` (454), `dropParts` (deletes `packet.<n>.md`, 429). Returns.
+2. A hand already past running (456): no write.
+3. Poll loop (463-468) with `workerState(l, h.ref)` every `ctx.pollMs ?? 5000` ms until not running/unknown or `timeout` s (default 540); timeout returns "still running…" with no write.
+4. Reads `result.md` (469), `usageOf` (472), the start record of the handing action (`readStart(dir)`, 476).
+5. Invalid result (480-484): `writeJson(file, {...h, state:'failed', why, workerState, cost, usage, ended})` (482), `dropParts`, and `noteHand()` if the action is live and usage was read (483).
+6. Result valid but its action is not started: refusal `not-started` (488), no write.
+7. A review whose branch moved (490-493): `writeJson(file, failed…)` (491), `dropParts`, `noteHand()`.
+8. Review path (499-505): `writeFileSync(draftPath, written)` (501; the reviewer line is set to `independent · <model>`), then `takeIn` → `receive` (record-cmd.mjs:584), which does `writeFileSync(path, text)` (591) and `updateStart(dir, …receipts…)` (593); then `updateStart(dir, … independent …)` (504).
+9. Other units (505-516): `writeJson(file, {...h, taking: true})` (506); read the draft; `writeFileSync(draftPath, written)` (515) unless this result is already in the draft (514, "taken before"); `takeIn` → `receive` (writes the draft again, 591, and `updateStart` receipts, 593).
+10. `noteHand()` = `updateStart(dir, … hands …)` (518).
+11. `writeJson(file, {...h, taking: undefined, state:'returned', taken:true, workerState, cost, usage, ended})` (519); `dropParts` (519).
+12. `fileImprovements(ctx, {entries, plan})` (520): commits one follow-up file on the records branch per new "What could be improved" bullet (follow-up.mjs:169; `commitFollowUp`).
+13. Output built from `resultSummary`, `costText` (`workerFromLog` may read the session log), the receipt lines.
+
+**Locks today** (target.mjs): only `updateStart` (58-77) takes a lock: a folder `<drafts>/.start.lock` made with `mkdirSync` (64), up to 1000 tries with 5-20 ms pauses, stale after 10 s (67), `.start.json` written to a temp file and renamed (72-73). Guarded: steps 8 (two `updateStart`s), 9 (the receipts one inside `receive`), 10. Not guarded: every `hand.json` write (454, 482, 491, 506, 519, and `handRun`'s 309, 362); `writeFileSync(draftPath)` (501, 515, and 591 in `receive`); `normalResult`/`result.md` reads; `fileImprovements`' commit has its own records-branch retry (`ConflictError`, action.mjs-style) in `commitRecords`. `check-lock.mjs` is a different lock (the project check).
+
+**`taking: true`** (506) is written to `hand.json` before the draft is touched on the non-review path, and removed (`taking: undefined`, 519) when the hand is marked returned. Observed: nothing in `govkit/` or the tests reads it except one test that sets it (`hand-packets.test.mjs:445`, test "fix 7: a result taken twice (a wait cut short) is not appended twice") to simulate a call cut short between 506 and 519. The state stays `running` while `taking` is set, so a second `handWait` goes through the whole path again, and the draft dedupe at 514 (`taken.every(e => have.includes(e.raw.trim()))`) is what prevents a second append. Inferred: `taking` is a marker of an interrupted take-in; no code branches on it.
+
+**A second concurrent call for the same id today** (inferred from the code, not run): both read `hand.json` as `running` (449), both poll, both read `result.md`, both reach the take-in. On the review path both write the same draft text and both `receive`. On the other path each reads the draft at 507; if both read before either writes, both append (the dedupe at 514 compares against what each read); if the second reads after the first wrote, 514 finds the entries and does not append. Both then write `returned` and both run `fileImprovements` (which skips a follow-up already filed for the same summary, 173). `updateStart` serialises the `.start.json` writes only. Nothing refuses the second caller; no lock covers 506-519.
+
+### 5. Texts that tell an agent to hand over with `--wait` or to wait
+
+Strings in code:
+- `action.mjs:311`, `:315`, `:320`: the three `cmd` strings, each `… --wait`. Printed at `action.mjs:497`: `- Hand it and wait for it: ${handed.cmd}` (also under `## What will be handed`, 496) and the heading `## When it returns` (497).
+- `deliver.mjs:280` (`whoReviews`): `Who reviews: a fresh session, because <why>. Run: govkit hand <name> --unit delivery-review --wait`. Printed in the delivery review's start inputs (`action.mjs:410`).
+- `action.mjs`, refusals that tell an agent to run `govkit hand … ` without `--wait`: 637-639 (`needs-independent`: "run: govkit hand <name> --unit <action>"), 619 (`again`), 633; they do not say wait.
+- `hand.mjs:365`: the last line of the `hand` output, `Then: govkit hand wait ${id}`.
+- `hand.mjs:445` `retryLine`: `Next: hand it again: govkit hand <plan> --unit <unit> [--tasks …|--questions …] --wait; or do the work in this session; if it fails again, take the route blocked.` Printed at 455 (via 454 branch), 466 area, 471 and 493 and for a `failed` hand read again (457).
+- `hand.mjs:466`: `<id>: unknown: <detail>\nThen: govkit hand wait <id>`; `:467`: `still running after <n> s (session <ref>); wait again: govkit hand wait <id>`.
+- `hand.mjs:291-295` (refusals `worker-out`): `…then run govkit hand wait <id>`, `…wait for it: govkit hand wait <id>`, `…its result is waiting: run govkit hand wait <id> first`. `hand.mjs:354` and `:395`: `The hand <id> was written in state unknown; govkit hand wait <id> settles it.` `hand.mjs:488`: `…start it again, then run govkit hand wait <id>.`
+- `hand.mjs:556` and `:560` (`status`): `unknown (the start was uncertain); run: govkit hand wait <id>` and `ended (<state>); run: govkit hand wait <id>`.
+- `govkit.mjs`: usage line (USAGE, line 49) and `EXAMPLE.hand` (line 60: `govkit hand my-plan --unit tasks --tasks 1,2 --wait`) and `NOTE.hand` (69: `--wait and \`hand wait\` give up after --timeout seconds (540 by default) …`), the header comment at line 15, the `--timeout goes with --wait` check at 105.
+
+Texts that the agent reads:
+- `govkit/cards/planning.md:64` (step `conduct-research`): "Otherwise ask a worker (`govkit hand --unit research --wait`)."
+- `govkit/cards/execute.md:21-22` (step `hand-tasks`): "(`govkit hand <name> --unit tasks --tasks 1,2,3`, listing every task number, then `govkit hand wait`)".
+- `govkit/cards/plan-review.md:15` and `delivery-review.md:13`: `by independent-review` (the Isolation field, no command). `delivery-review.md:73`: "The command runs the mechanical check when this action starts… Who…" (a paragraph about who reviews; it names no command in the lines checked: not quoted in full).
+- `govkit/rules/ratings.md:129-132` ("What independent means"): "The review action hands it over with `govkit hand --unit plan-review` or `--unit delivery-review` with `--wait`, which brings the reviewer's entry back."
+- `govkit/rules/always.md:106` (rule 6): "(`govkit hand <name> --unit planning`)" — handing planning on; no wait. This line is rendered into `AGENTS.md:222`.
+- `govkit/preamble/*.md` (`blocked-route.md`, `findings-route.md`): no hand or wait text.
+- `govkit/docs/hand-over.md`: 129-131 ("`govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the hand, waits and reports `running`, `returned` or `failed`…"); 142-143 ("One worker at a time for a target."); 144-149 (unknown start blocks another hand; "A finished worker's result that has not been taken also blocks another hand"); 339 ("Nothing is waited for and nothing returns" for planning handed on); 405 ("Not carried: … packets between sessions (`return`, `send`, `wait`, `branch`); the per-target lock"). Lines 25-37 describe the launcher as "two forms with the same four operations: make sure a workspace exists, start a worker, read a worker's state, read its last words". Lines 51-61: workspaces, the rename, and "When the plan ends… every workspace titled with the plan's name … is archived". 98-112 (not read in full): the packets and the workflow roles.
+- `govkit/docs/action-command.md:16` (the `govkit hand … [--wait [--timeout <s>]]` and `govkit hand wait <id>` row), `:42` ("`hand wait` reports an incomplete result as incomplete"), and `:13` (row for `start`).
+- `govkit/docs/example-agent-run.md:88-89`: the command list `govkit hand … [--wait [--timeout <seconds>]]` and `govkit hand wait <id> [--timeout <seconds>]`.
+- `govkit/docs/ratings-policy.md:595`: "It is not waited for" (planning handed on).
+- `govkit/docs/completion.md:80`, `govkit/standards/testing.md:10`: contain the word "wait"/"waits" in other meanings (follow-ups; proofs); not hand-over.
+- `govkit/records/plan.md:135`: "Hand a task whose feasibility is unclear to a research worker (`govkit hand …`" — no `--wait`.
+- `AGENTS.md` (this repository's): the block between line 92 (BEGIN) and 234 (END) is rendered by `renderStatic` (render.mjs:35) from `doc.topics` and the rules whose `appliesOf(r) === 'always'`, i.e. `govkit/rules/always.md` (the numbered rules 1-6). That block holds no `--wait`; its hand mention is `AGENTS.md:222`, from `rules/always.md:106`. `AGENTS.md:82` ("ask in the reply, and wait for the answer") is outside the block and is about the owner. `AGENTS.md:266` ("`hand` and `hand wait`" in the list of `govkit.mjs` commands) is outside the block, in "What is where".
+
+### 6. Tests
+
+**How the launcher is faked.**
+- `tests/govkit/hand-shared.mjs`: `FAKE` (a Node script, 15-27), `BASE` answers (36-37), and `fake(over)` (38-45) returning `{l: {kind:'paseo', cli}, set, calls}`. The script appends its argv to `calls.jsonl`, answers from `answers.json` by the longest matching prefix of the arguments (`{out, err, code}`), and an answer to `run` with `result` writes `result.md` beside the packet named in the prompt (so a worker "returns"). It is a script in an OS temp folder; no real `paseo` is called. `ctx(repo, extra)` (hand-shared 51ish) adds `pollMs: 5`. Used by `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hold.test.mjs`.
+- `tests/govkit/launch.test.mjs`: its own `FAKE_PASEO` (14-27) and `fakePaseo(answers)` (28-35) (same protocol, no `result`), returning `{l, dir, calls}`. The command-line form is tested with a real detached `pi` stand-in script (test at 178).
+- `tests/govkit/usage.test.mjs`: its own `FAKE` (64-76), `BASE` (78-80), `fake()` (80-85) returning `{l, set}`; a ctx with `env: {GOVKIT_SESSION, PASEO_AGENT_ID: 'me'}`.
+- The tests take a launcher by injecting `ctx.launcher`; the CLI test (`hand-packets.test.mjs:340`) uses `GOVKIT_LAUNCHER=none`.
+
+**Run time, each file alone once (`node --test <file>`, seconds, all passed):**
+- `launch.test.mjs`: 2.2 s (19 tests)
+- `hand-packets.test.mjs`: 56.8 s (40 tests)
+- `hand-rereview.test.mjs`: 37.6 s (17 tests)
+- `usage.test.mjs`: 4.0 s (8 tests)
+- `hand-shared.mjs` is a helper with no tests of its own (node --test on it: 0.2 s, 1 pass, nothing of the kit).
+- Others that pin the same texts (also timed once): `deliver.test.mjs` 68.5 s (30 tests); `action-intent.test.mjs` 35.0 s (45); `hold.test.mjs` 3.2 s (2); `complete-merge.test.mjs` 83.0 s (28; it uses no launcher).
+
+**Test names that pin the texts and behaviours:**
+- `--wait` in printed text:
+  - `action-intent.test.mjs:609`: asserts `- Hand it and wait for it: govkit hand p1 --unit plan-review --wait` in the short start of a plan review (the test containing line 609; name not read in full; it asserts `## What will be handed`).
+  - `hand-rereview.test.mjs:271`, in test `start: an execute whose tasks all name a worker is short, with the exact hand line; --full prints all; a task done here keeps the full start` (267): `Hand it and wait for it: govkit hand p1 --unit tasks --tasks 1,2 --wait`.
+  - `deliver.test.mjs:394`: `govkit hand p1 --unit delivery-review --wait` in the `whoReviews` line (the `fresh` branch of a helper used by the tests around 380-400).
+  - `Then: govkit hand wait <id>`: `hand-packets.test.mjs:51` (test `B packet research …`, 29) and `:587` (`doesNotMatch(… /^Then: govkit hand wait/m …)` in `profile: planning is handed on …`, 571).
+  - `wait again: govkit hand wait` / `run: govkit hand wait`: `hand-packets.test.mjs:189` (test `wait: running at the timeout changes nothing …`, 182), `:333` (test `C open with a launcher names the plan workspace …; status lists … workers`, 318), `:408` (`fix 4`, 399), `:434` (`fix 6`, 429); `:350` asserts `help` prints `govkit hand wait <id>` (test `govkit.mjs: hand and status verbs, with GOVKIT_LAUNCHER=none`, 340).
+  - No test asserts `retryLine`'s `--wait` text (searched `hand it again` and `--wait` in `tests/govkit/*.mjs`; only `hand-packets.test.mjs:366` matches `hand it again` and it is the "branch moved" text).
+- "start makes no workspace": `hand-packets.test.mjs:295`, test `C workspaces: start makes none; open prints the workspace line on the worktree with a launcher; no line and no call without one` (asserts `calls().length === 0` after `start`, 300-301). Related: `hand-packets.test.mjs:47` (`before open, no workspace is made`) and `hand-rereview.test.mjs:308` (`no workspace before open`), in test `C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change's one workspace after open` (299).
+- Archiving at withdrawal: `hand-packets.test.mjs:306`, test `C withdrawn archives the plan's workspaces on the primary and the worktree, and keeps what fails` (asserts the archive calls `['wA','wB']` and the `removed:`/`kept:` lines, 313-315). `launch.test.mjs:73`, test `archiveWorkspaces archives each workspace of the title on the given folders, and keeps a failure with its reason`.
+- Archiving at completion: none found. `grep -in archive tests/govkit/*.mjs` outside `launch`, `hand-packets:306-315` and `move-from-old-kit` finds nothing; `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs` run with no launcher (their header says so), so `accepted`'s `removeChange` archive step (complete.mjs:375-377) is not exercised by a launcher in any test (observed by search).
+- The launcher operations: `launch.test.mjs` tests `launcherFor` (43), `ensureWorkspace` (58, 65, 81), `archiveWorkspaces` (73), `hasModel` (88), `startWorker` (98, 109, 129, 137, 142), `renameSession` (120), `workerState` (149, 155), `lastWords` (171), the command-line form (178), `resolveRole` (36, 203), `sessionNow` (210). There is no contract test over both adapters, no test of `send`/`close`/`name`/capabilities (none of those operations exist).
+- Waiting and taking: `hand-packets.test.mjs` 182 (wait failures), 205 (fenced/CRLF result), 221 (returned and taken, a second wait changes nothing), 247, 259 (independent review), 399-448 (fixes 4-7: unknown, ended-not-taken blocks a hand, a result taken twice), 467 (research at the intent stage), 486 (hand starts the action itself), 535 (hand starts the next action though never started). `hand-rereview.test.mjs:285` (`a taken worker result files its improvements as offered follow-ups, once`). `usage.test.mjs:118,135,154` (usage trailers, worker usage).
+- Held work: `hold.test.mjs` (`hand(... unit:'tasks')` refused `held`, status shows held).
+
+### 7. The lists to extend
+
+- `govkit/design.md`, the section `## Capabilities` (line 92): a table `| Capability | What it is |` (94-95) with one row per capability, lines 96-106: `authority` (96), `owner-approvals` (97), `planning` (98), `proportion` (99), `research` (100), `review` (101), `execution` (102), `records` (103), `completion` (104), `distribution` (105), `project-processes` (106; "It has no requirements yet"). Each row is `` | `name` | one sentence | ``. Only the rows at 96, 105 and 106 were numbered by grep; the rows between them follow in the order listed, one line each. The design file also mentions the concerns at lines 16, 75, 164-166.
+- `govkit/trace.md`: 124 lines; opening text 1-6; one `## <capability>` heading per capability, each with a `| Requirement | Served by |` table, in alphabetical order: `authority` (8), `completion` (18), `distribution` (28), `execution` (39), `model-selection` (47), `owner-approvals` (54), `planning` (67), `proportion` (86), `records` (95), `research` (104), `review` (112). Alphabetically a `sessions` section would follow `review` (the last section, 112 to the end at 124). Rows that trace hand-over parts today: `execution` 45 (`bin/lib/hand.mjs`; "A worker returns its result and commits nothing"), `model-selection` 51-52 (`bin/lib/launch.mjs` (`resolveRole`), `bin/lib/hand.mjs`), `owner-approvals` 64 (`hand.mjs` tasks refused; `status` shows held), `review` 117 and 121 (`hand.mjs`, `needsFresh`, `whoReviews`, `rules/ratings.md` "What independent means"), `distribution` 35 (`paseoProjectFolders` in `launch.mjs`). A row has the form `| <the requirement's title as in capabilities/<cap>.md> | <paths in backticks, with function names, tests> |`.
+- `govkit/needs.md`: 159 lines; opening text 1-11 (kinds: input, write, check, git, dispatch); sections `## Every action` (13), `## purpose` (32), `## planning` (42), `## plan-review` (79), `## execute` (90), `## delivery-review` (101), `## completion` (113), `## worker` (130), `## Follow-ups` (137), `## Not yet settled` (145), `## Clauses no command is asked to serve` (155). Rows are `| <letter+number> | <kind> | <need> | <asked by> |`. Hand-over needs: planning `L33` (76: "Planning handed on … recorded and not waited for"), execute `E2` (95), `E3` (96: a worker for a task or group of tasks), `E6` (99), worker `W1` (133) and `W2` (134: "Take the returned drafts into the calling action's working tree; the worker commits nothing"). Needs rows are grouped by card, not by capability, so a `sessions` capability has no section there; the rows for a new route start or a notice would go under the card they serve (`planning`, `execute`, `delivery-review`, `plan-review`).
+- `AGENTS.md`, "What is where" (the bullet list from about line 240): line 244 `capabilities/` bullet; 245-246 `govkit/design.md` ... ; 262-266 `govkit/bin/` bullet listing `govkit.mjs` commands (266: "`items`, `item show` and `item drop`, `hand` and `hand wait`, `hold`, …"); lines 271-276 the sentence "Read `govkit/rules/capabilities.md` before writing a requirement… For the kit's own capabilities, the stages are `planning`, `execution`, `review` and `completion`, and the concerns that hold at every stage are `authority`, `model-selection`, `owner-approvals`, `records` and `research`." A new `sessions` is a concern (it holds at every stage: planning, execution, review, completion), so it would be added to that list at 275-276. `AGENTS.md` does not list `launch.mjs` or `hand.mjs` by name (grep).
+- `capabilities/` today: authority, completion, distribution, execution, model-selection, owner-approvals, planning, proportion, records, research, review (11 files; no `sessions.md`). `govkit/rules/capabilities.md` rule 0 (line 11) is "Stage or concern".
+- Not listed anywhere found: a list of `bin/lib/*.mjs` files (grep for `launch.mjs` in `AGENTS.md`, `design.md`, `needs.md` finds none); `trace.md` names files in its rows only.
+
+## Repository surfaces
+- `plans/session-orchestration/plan.md` — the approved Meaning; read first. exists. Note: `git status` shows `plans/session-orchestration/` as untracked in this worktree at the time of the run (inferred: the plan was not committed on this branch yet).
+- `govkit/bin/lib/action.mjs` — `routeRun` (698), `nextOf` (207), `handedWork` (306), `planNeedsFresh` (604), `checkIndependent` (612), `usageTrailers` (643), `autoStart` (689), `carryStart` (1202), `openRun` (1286). exists.
+- `govkit/bin/lib/deliver.mjs` — `needsFresh` (256), `whoReviews` (277), `checkFor`, `reviewBase` (24). exists.
+- `govkit/bin/lib/hand.mjs` — `handRun` (260), `handPlanningOn` (370), `handWait` (446), `status` (527), `retryLine` (445). exists.
+- `govkit/bin/lib/complete.mjs` — `removeChange` (368), `finish` (386), `publishAlways`. exists.
+- `govkit/bin/lib/integrate.mjs` — `cleanup` (166). exists.
+- `govkit/bin/lib/launch.mjs` — `launcherFor` (36), `run`/`runJson` (71, 79), `renameSession` (115), `startWorker` (133), `workerState` (178), `sessionNow` (204), `lastWords` (216), `usageOf` (232), `archiveWorkspaces` (246). exists.
+- `govkit/bin/lib/target.mjs` — `planCheckout` (34), `updateStart` with its lock (58-77), `ensureExcluded`. exists.
+- `govkit/bin/lib/record-cmd.mjs` — `receive` (584), `gate` (601). exists.
+- `govkit/bin/lib/session.mjs` — `heldBy`, `remember` (the session's memory file). exists.
+- `govkit/bin/lib/paths.mjs` — `HAND` (6). exists.
+- `govkit/bin/govkit.mjs` — the dispatcher. exists.
+- `govkit/bin/lib/watch.mjs` — missing (to be new).
+- `capabilities/sessions.md` — missing (to be new).
+- Cards, rules, docs, standards texts listed in point 5. exists.
+- Tests: `tests/govkit/launch.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-shared.mjs`, `usage.test.mjs`, `hold.test.mjs`, `deliver.test.mjs`, `action-intent.test.mjs`, `complete-merge.test.mjs`. exists.
+
+## External sources
+none needed: the repository answers the questions.
+
+## What this changes
+Facts the tasks can rely on (no recommendation made):
+- A route that starts a reviewer has a ready seam: `autoStart(..., {any:true})` already starts the next action from `hand` (279). For the delivery review, `needsFresh` needs a mechanical check at the HEAD it reads; the only code that makes one is `startRun` for `delivery-review` (408), and the route `delivered` has none, so the "fresh review due" answer after `delivered` has to come from that start (or `checkFor`) at the new HEAD. For the plan review it needs only the ledger and plan text (`planNeedsFresh`).
+- `hand.json` has no field for the handing session, and the Paseo session id is read only from `env.PASEO_AGENT_ID` (five places in `action.mjs`, two in `hand.mjs`, one in `launch.mjs`); `session:` in records is a different id (`GOVKIT_SESSION`/`PI_SESSION_ID`).
+- Hand folders sit in the worktree after `open` and in the primary before it, and are deleted with the worktree by `cleanup` (integrate.mjs:180). The "close every worker session" step must read them before `removeChange` step 3 (complete.mjs:373); the non-bare `withdrawn` route is a second place (action.mjs:1088-1093).
+- `handWait` has no lock round `hand.json` or the draft writes; `taking` is written and never read. Two takers can both append on the non-review path if both read the draft before either writes. The plan's "take-in by one taker at a time" needs a new lock; the only lock now is `updateStart`'s `.start.lock`.
+- `--wait` appears in 8 code strings and 5 documents/cards (point 5), and 7 test assertions in 4 files pin printed `--wait` or `hand wait` text (point 6). The tests that pin `--wait` in printed commands are `action-intent.test.mjs:609`, `hand-rereview.test.mjs:271`, `deliver.test.mjs:394` (change with the route and start texts); `hand-packets.test.mjs:51`, `:189`, `:333`, `:350`, `:408`, `:434` pin `hand wait` text that the plan keeps (`--wait` stays for hosts that cannot wake a session).
+- No test covers archiving at `accepted`; the withdrawn route and `archiveWorkspaces` are covered.
+- Cutting into tasks of at most eight steps (inferred from the sizes): `launch.mjs` plus its tests (`launch.test.mjs`, 2.2 s) is separable from `hand.mjs`/watcher; the `action.mjs` route change is separable; `complete.mjs` plus `hand` records is small; docs/trace/needs/AGENTS are separable. The slow files are `hand-packets` (57 s), `hand-rereview` (38 s), `deliver` (69 s), `action-intent` (35 s), `complete-merge` (83 s); none is near 10 minutes.
+
+## Not checked
+- The text of `govkit/docs/hand-over.md` lines 76-118 and 150-395 beyond the lines grepped (packets, roles, models, planning handed on); `govkit/docs/ratings-policy.md` beyond line 595; the full text of `cards/delivery-review.md:73`.
+- Whether the import cycle `action.mjs → hand.mjs` loads: inferred from the module tops, not run.
+- The two-taker behaviour of `handWait`: inferred from the code, not run (no test does it; the plan says a test is to be written).
+- The exact `r.to` of `plan written` and `delivered` (set from the card's routes via `framework.mjs`, not read here).
+- What `govkit measure`, `usage.mjs` and `models.mjs` print about workers; not relevant to the question.
+- The live Paseo behaviour (research entry 30 holds it).
+- The tests of `check-route`, `follow-up`, `models`, `hold` for other `hand` text beyond the grep for `--wait`, `hand wait`, `Then: govkit`, `hand it again`.
+
+## Supersedes
+none

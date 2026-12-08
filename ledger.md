@@ -1993,3 +1993,85 @@ Plan all four items now, in one change named session-orchestration, built in thi
 - planning-can-be-handed-on-only-from-insi-20261207, the-planning-card-does-not-say-which-id-20261207, a-worker-s-result-with-one-blank-line-to-20261207, a-session-s-use-is-recorded-under-one-mo-20261207, the-cost-measure-gives-a-change-s-own-sh-20261207, a-long-wait-for-the-owner-s-acceptance-e-20261204: left; each touches the hand-over and is read again when the plan is written.
 - The other open follow-ups concern other capabilities: not applicable.
 
+
+---
+
+entry: 20
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Yes
+base: 8bde219f4
+summary: One scenario of the item sessions-run-themselves is corrected: held work still has its plan reviewed, as the requirement on held work already says
+concerns: sessions-run-themselves (sessions)
+checked: 2026-12-08T00:31:19.429Z
+recorded: 2026-12-08T00:31:26.108Z
+
+## Approved
+- item sessions-run-themselves
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach high.
+
+### Item 1 of 1: A worker's result comes back by itself and its session is closed
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: work passes to a worker and comes back without anyone waiting or prompting, and a finished session is closed.
+- Objective: Owner's time: you can talk to the session that handed work on while the worker runs, and you never have to nudge it. Outcome: a result cannot be lost between a worker and the session that asked for it.
+
+**Why**
+
+Today the planner waits for each worker, so you wait too and see nothing, and every finished worker's session stays open: one change left about twenty. In the old kit, returns that depended on a session noticing a message came late or were missed.
+
+**What changes**
+
+- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs.
+- When a worker stops for any reason, its result is taken into the records by a program, with no model in the loop, and the session that handed the work on is told and carries on by itself. The notice waits behind your conversation and never interrupts it, and it is repeated until that session has picked the result up.
+- A result that cannot be delivered is kept and shown first by every kit command for that change.
+- Where only one thing can follow a step, that step starts it: the plan's review, and a fresh review of the delivery when one is due. Tasks are still handed by the planner's own command.
+- A finished worker's session is closed when its result is taken in; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
+- The kit reaches every host through one set of operations. A host that lacks one, such as sending a message to a session, keeps working as it does today.
+
+**You will see**
+
+- While a worker runs you can ask its planner a question and get an answer; when the worker ends the planner goes on without a word from you.
+- In a change's workspace, at most the planner and the one worker that is out are open.
+- Before you accept: counted live runs of a worker that crashes, one that is interrupted, a planner in conversation with you, a planner that is closed, and the host restarted.
+
+**Not included**
+
+- Several workers out for one change at the same time.
+- Tasks started by a route without the planner's command.
+- New adapters for other hosts; only the seam and a test that every adapter must pass.
+- An inbox and an escalation ladder beyond "a blocked worker wakes the session that handed it the work".
+
+### If you say yes
+
+- The wanted item is recorded: item 1, A worker's result comes back by itself and its session is closed (sessions-run-themselves).
+
+Recommended next step: Build sessions-run-themselves now, as the change session-orchestration. The other three items stay wanted and are planned after it is delivered: scratch-runs-leave-nothing and work-has-one-place-and-owner each depend on it, and simple-work-approved-by-its-item depends on work-has-one-place-and-owner. The owner said the return matters most.
+## How it was worked out
+The owner approved four items on 2026-12-08 ("Appprbe"). Writing the plan for the first, the planner found that one scenario it had written, "Held work: no step starts anything", contradicts the requirement "Approved work can be held" (owner-approvals), under which held work beyond the simple path still has its tasks written and its plan reviewed. The scenario is corrected to say that the plan's review is still started and nothing that builds is started. Nothing else in the item changes. The planner also found that the kit plans an item only when the items it depends on are delivered, so the four items cannot be one change as it had recommended; this change delivers the first item, and the other three stay wanted.
+
+## Research relied on
+none needed: the correction follows from the text of the requirement "Approved work can be held" in capabilities/owner-approvals.md; entry 30 stands for the item as before.
+
+## Capabilities and overlaps
+sessions (new, approved): unchanged. The corrected scenario stays in the requirement "A step starts the hand-over that must follow it"; it names what the owner-approvals requirement on held work already says and does not restate it. Overlaps: none found.
+
+## Why these items
+The same four items; only one scenario of sessions-run-themselves changes.
+
+## What comes next
+Build sessions-run-themselves now, as the change session-orchestration. The other three items stay wanted and are planned after it is delivered: scratch-runs-leave-nothing and work-has-one-place-and-owner each depend on it, and simple-work-approved-by-its-item depends on work-has-one-place-and-owner. The owner said the return matters most.
+
+## Follow-ups read
+As read at the first approval; nothing new bears on the correction.
+

@@ -89,7 +89,7 @@ Where a step can be followed by only one hand-over, recording the step starts th
 
 ##### Scenario: Held work
 - WHEN the owner holds the work
-- THEN no step starts anything
+- THEN its plan's review is still started, and nothing that builds is started
 
 ##### Scenario: A host that cannot start a session
 - WHEN the host cannot start a session
@@ -129,10 +129,10 @@ The kit starts, names, places, wakes and closes sessions through one set of oper
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-08
 - session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
-- authority: Appprbe
+- authority: Yes
 - base: 8bde219f476b0001935f5eee53b252dc8b0b8f30
 - summary: A worker's result comes back by itself and its session is closed
 - status: wanted
