@@ -367,3 +367,18 @@ Actions: none
 - 10.3 `tests/govkit/check-route.test.mjs`: the line is in the ask for work beyond simple and absent for simple work and where no planner can start.
 Proof: `node --test tests/govkit/check-route.test.mjs` passes.
 Where: a worker
+
+### 11. Bring the branch up to main and the old pins in line
+Realizes: A finished session is closed; A change's work is kept on its own branch
+Read: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/hand.mjs`, `tests/govkit/launch.test.mjs`
+Actions: none
+- 11.1 `govkit/bin/lib/hand.mjs`: the delivery review's result at .govkit/hand/delivery-review-20261208175705/result.md lists the failing pins and conflicts; merge `main` into `change/one-place-and-owner` and resolve the conflict here, keeping both `one-readable-timer`'s code and this change's.
+- 11.2 `tests/govkit/launch.test.mjs`: resolve the merge's conflict here the same way, keeping both changes' cases.
+- 11.3 `tests/govkit/batch3b.test.mjs`: the pins at lines 14 and 64 expect the change's folder present and empty after a withdraw, keeping the test's other assertions.
+- 11.4 `tests/govkit/complete-merge.test.mjs`: the pins at lines 25, 241, 310 and 356 expect the folder present and empty after acceptance.
+- 11.5 `tests/govkit/complete-clones-and-checks.test.mjs`: the pin at line 60 likewise.
+- 11.6 `tests/govkit/hand-packets.test.mjs`: the pin at line 307 expects the workspace on the change's folder left, not archived.
+- 11.7 `tests/govkit/hand-rereview.test.mjs`: the pin at line 307 expects `main · p1` at `start planning` in the main checkout.
+- 11.8 `govkit/docs/action-command.md`: lines 415-418 say a withdrawal at meaning removes the branch and drafts, makes the folder again empty and leaves its workspace.
+Proof: `node --test tests/govkit/*.test.mjs` passes.
+Where: a worker
