@@ -401,12 +401,13 @@ export function moveWakeup(l, {session, id, expires, at, every = 10, within = 60
   if (!has(l, 'wakeup')) return cannot('wakeup');
   if (!session) return {ok: false, why: 'no session to wake'};
   const end = expires ? new Date(expires) : null;
+  const lineIn = lineZone(wakeTimes({first: at, every, within, now})[0], timeZone);
   if (id && end && Number.isFinite(end.getTime()) && at.getTime() < end.getTime()) {
-    const times = timerTimes({first: at, every, within, now, timeZone, until: end});
+    const times = timerTimes({first: at, every, within, now, timeZone: lineIn, until: end});
     if (times.length) {
       try {
-        const r = run(l, ['heartbeat', 'update', String(id), '--cron', cronOfHour(times, timeZone), '--timezone', timeZone, '--json'], {...env, PASEO_AGENT_ID: String(session)});
-        if (r.ok) return {ok: true, ids: [String(id)], times, timeZone, expires: end, moved: true};
+        const r = run(l, ['heartbeat', 'update', String(id), '--cron', cronOfHour(times, lineIn), '--timezone', lineIn, '--json'], {...env, PASEO_AGENT_ID: String(session)});
+        if (r.ok) return {ok: true, ids: [String(id)], times, timeZone: lineIn, expires: end, moved: true};
       } catch { /* not moved: removed and set again below */ }
     }
   }

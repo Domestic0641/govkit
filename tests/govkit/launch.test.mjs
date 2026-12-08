@@ -322,6 +322,19 @@ test('moveWakeup moves the one timer in place with heartbeat update, as the sess
   assert.equal(moveWakeup(CLI, {...args, at: now}).cannot, true);
 });
 
+test('a move late in an hour or across midnight keeps at least two later ten-minute times where the expiry allows, none before the moved time', () => {
+  for (const [nowAt, at, expiresAt, cron, zone] of [
+    ['2026-12-08T14:57:00Z', '2026-12-08T14:59:00Z', '2026-12-08T15:37:00Z', '29,39,49,59 20 8 12 *', 'Asia/Kolkata'],
+    ['2026-12-08T23:55:00Z', '2026-12-08T23:59:00Z', '2026-12-09T00:37:00Z', '29,39,49,59 5 9 12 *', 'Asia/Kolkata']]) {
+    const f = fakePaseo({'heartbeat update': {out: {}}});
+    const r = moveWakeup(f.l, {session: 'planner', id: 'hb1', expires: new Date(expiresAt), at: new Date(at), prompt: 'p', name: 'n', timeZone: 'UTC', now: new Date(nowAt)});
+    assert.equal(r.ok, true); assert.equal(r.moved, true);
+    assert.ok(r.times.length >= 3, 'the moved time and at least two later');
+    assert.equal(r.times[0].getTime(), new Date(at).getTime()); assert.ok(r.times.every(t => t >= new Date(at) && t <= new Date(expiresAt)));
+    assert.deepEqual(f.calls(), [['heartbeat', 'update', 'hb1', '--cron', cron, '--timezone', zone, '--json']]);
+  }
+});
+
 test('setWakeup that fails makes nothing', () => {
   const dir = fakePaseo({'heartbeat create': {err: 'daemon down', code: 1}, 'schedule delete': {out: {}}});
   const r = setWakeup(dir.l, {session: 's', first: new Date(Date.now() + 3_600_000), prompt: 'p', name: 'n'});

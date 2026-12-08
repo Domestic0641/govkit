@@ -534,3 +534,41 @@ The item's three scenarios (a worker is running, the timed check, the next check
 ## Findings
 - [corrected] A moved timer is still kept to the host zone's clock hour, so a move late in an hour leaves one check on the timer even when its expiry allows more; if that firing falls in a running turn it is dropped and no other follows, which leaves "A check meets a running turn ... THEN it comes again" untrue on the move path, as entry 4's first finding was for the first set. A way past it: `moveWakeup` uses the same half-hour zone choice as `setWakeup` (`lineZone`), so that a move keeps at least two times wherever the expiry allows, with a test for a move at minute 59 · evidence: `launch.mjs` `moveWakeup` (`timerTimes` in the host zone); stub-CLI probe: first set 14:57 UTC giving expiry 15:37, then a move to 14:59 giving `--cron 59 14 8 12 * --timezone UTC` with times `[14:59]`; `hand.mjs` `checkOne` moves to now + 10 minutes; entry 6 "Differs from the task" and "What could be improved" · touches: delivery (the reviewer said tasks) · why: 7.1: differs from the reviewer's reading (tasks): step 1.4 already asks that a check moves the timer to every ten minutes until the checks end so that a lost firing is followed by the next, and the delivery does not do it on the move path; the delivery is corrected under task 1 (the move uses the same choice of zone as the first set, with a test of a move at minute 59), and the note on hand-over.md is taken in with it
 - [note] "The timer" in `govkit/docs/hand-over.md` does not say that a first timer whose check falls after minute 30 is written in a zone half an hour off (Asia/Kolkata or UTC) · evidence: `hand-over.md` "When."; `launch.mjs` `lineZone`
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: one-readable-timer
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 0abd6cef4
+summary: Correction of the delivery of task 1 against step 1.4: a moved timer now uses the same zone choice as the first set, so a move late in an hour keeps at least two later ten-minute times where the expiry allows.
+task: 1
+outcome: done
+worker: tasks-20261208151131 · claude-bridge/claude-sonnet-5-5
+
+## Done
+This is the correction of task 1 after the delivery review (its open finding and its note); task 1 itself is not redone.
+- `govkit/bin/lib/launch.mjs` `moveWakeup`: the line's zone is chosen with `lineZone` (as `setWakeup` does) from the moved time, and the times, cron line, `--timezone` and returned `timeZone` use it; times stay within the expiry and none is before the moved time.
+- `tests/govkit/launch.test.mjs`: a new case for a move at minute 59 and one across midnight (UTC day change), checking at least three times, none before the moved time, none past the expiry, and the exact `heartbeat update` call.
+- `govkit/docs/hand-over.md`, "The timer", "When": says a line may be written in a zone half an hour off (Asia/Kolkata, else UTC) so its times lie in one clock hour.
+
+## Proof observed
+`node --test tests/govkit/launch.test.mjs`: 30 pass, 0 fail. `node --test tests/govkit/hand-return.test.mjs`: 26 pass, 0 fail. Each run on its own. passed
+
+## Differs from the task
+no (it is a correction of the delivery; nothing else changed). Proofs to run again: launch.test.mjs and hand-return.test.mjs.
+
+## Actions that needed a yes
+none (no throwaway Paseo sessions were started; the fake Paseo was used)
+
+## What could be improved
+none
+
+## Findings
+none

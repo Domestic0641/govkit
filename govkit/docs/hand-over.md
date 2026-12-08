@@ -306,7 +306,10 @@ it when the session is closed (research entry 39).
   they fall in that hour (Paseo takes a list of minutes and no start time,
   so the hour, day and month are part of the line). The timer expires ten
   minutes after its last check, so it ends by itself and does not fire a
-  day late. Its message names the command in the form that says it is a
+  day late. A line keeps to one clock hour, so where the first check (or a
+  moved one) falls after minute 30 of the host's hour, the line is written in
+  a zone half an hour off (Asia/Kolkata, else UTC) so that its times lie in
+  one hour and at least two follow the first. Its message names the command in the form that says it is a
   timed check (`govkit next <name> --timed`).
 - **A firing that falls in a running turn is dropped.** So a check that
   finds the worker still running moves the same timer to ten minutes on and
