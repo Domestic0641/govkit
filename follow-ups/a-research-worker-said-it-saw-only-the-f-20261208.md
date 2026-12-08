@@ -29,5 +29,5 @@ whether the packet or the worker's reading cut it
 - for: research
 - seen-in: one-place-and-owner
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept

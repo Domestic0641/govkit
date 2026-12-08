@@ -29,5 +29,5 @@ How it meets the approval requirements that put the owner's yes before the plan 
 - for: owner-approvals
 - seen-in: one-place-and-owner
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept

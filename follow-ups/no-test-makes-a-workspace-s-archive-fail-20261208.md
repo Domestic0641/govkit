@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: one-place-and-owner
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Accept
