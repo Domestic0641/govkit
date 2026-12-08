@@ -2642,3 +2642,90 @@ Build this item now, through the revised plan; it depends on `sessions-run-thems
 
 ## Follow-ups read
 session-orchestration-one-strategy-sessi-20261207, when-the-session-that-takes-in-a-request-20261207, a-planner-reads-only-a-very-small-amount-20261208: taken up by work-has-one-place-and-owner, as before. Others for sessions, model-selection, owner-approvals, execution and research: left.
+
+---
+
+entry: 28
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: i think first look is just the asessement at the item stage. its not different. approve and begin
+base: 97855b5a1
+summary: The item work-has-one-place-and-owner gains the planner's model at the item ask; the first look is never a stop of its own
+concerns: work-has-one-place-and-owner (sessions, model-selection, owner-approvals, execution, research)
+checked: 2026-12-08T17:07:47.598Z
+recorded: 2026-12-08T17:08:39.562Z
+
+## Approved
+- item work-has-one-place-and-owner
+
+## Shown to the owner
+### Item 1 of 1: Every piece of work has one place and one owning session
+
+- Capability: sessions (existing), model-selection (existing), owner-approvals (existing), execution (existing), research (existing)
+- Depends on: sessions-run-themselves
+
+**Contributes to**
+
+- sessions: each piece of work has one place and one session that owns it, named so that you can find it.
+- model-selection: the planner of a change is started on the profile its ratings call for, in place of a session being asked to switch.
+- owner-approvals: your yes to what is wanted is also the moment the work moves to its planner.
+- execution: a change has its own folder from the moment its planner starts.
+- research: a session that plans has the repository read by a research worker, within a set limit on what it reads itself.
+- Objective: Owner's time: you know where to go for each piece of work and do not have to watch sessions to keep them apart. Cost: the session you talk to stays small, and the plan is written on the cheapest profile that is safe for it.
+
+**Why**
+
+Today a change's planner sits in the main workspace while its workers sit in the change's, and nothing says which session owns what. You have to look for where to go to steer a piece of work.
+
+**What changes**
+
+- A session in the project's main workspace is a main session, for any purpose. It is named `main`, then a keyword for its topic, which changes as the topic changes; while it scopes a change the kit sets the keyword to that change.
+- A main session takes in a request, has a research worker gather the facts, and shows you the item: what is wanted. It does not write the plan.
+- At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for. That planner owns the change to its end, you hear from it there, and the kit refuses the main session's writes for that change while the planner is there.
+- The item ask says which model the planner will be started on and why, beside the choice whether to begin planning. The first look is part of working out the item and is never a stop of its own.
+- Simple work, the smallest edits included, stays as today: the main session plans it, asks you once for the item and its plan together, and carries it to its end. Moving simple work to its own planner comes with `simple-work-approved-by-its-item`.
+- Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
+- Every session of a change sits in that change's workspace, named by its role and then the change.
+- When a change ends, its workers are closed and its folder removed, and an empty folder is put back in its place so that its planner can still answer you; the planner and its workspace stay for you to read, talk to and close, since closing the workspace would cut the planner off mid-reply.
+- A host without workspaces or session names works as it does today.
+
+**You will see**
+
+- In Paseo: your main session in the main workspace, and for each change one workspace named for it that holds `planning · <change>` and its workers.
+- After your yes to what is wanted, the main session says where the planner is and steps back.
+
+**Not included**
+
+- Deciding what to work on and in which order (the strategy capability); a main session is only where requests come in.
+- An inbox of what waits for you, and escalation from a planner to a main session: kept as the open follow-up, for the strategy work.
+- A limit on how many main sessions are open; two on the same topic carry the same name.
+- Moving a running session between workspaces.
+- A notice to the main session when a change is merged; you hear from the planner in the change's workspace.
+- Counting what a session read before it handed research on.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Every piece of work has one place and one owning session (work-has-one-place-and-owner).
+
+Recommended next step: Finish this change: tasks 4, 5 and 10, then the documents, then the delivery check. `simple-work-approved-by-its-item` follows it.
+## How it was worked out
+After task 8 the owner set out the shape they want: item definition is the main session's first step, deciding the item or sequence of items, with a recommended model and an ask whether to begin planning; they asked whether the first look is a separate stop. It is not meant to be; a leftover message made it one. The owner chose to fix that in this change and to show the planner's model at the item ask ("a and a").
+
+## Research relied on
+none needed: the composed item ask is in `plan.mjs` `intentParts` and the first-look message in `level.mjs` `setFirstLook`, both named by task 8's findings.
+
+## Capabilities and overlaps
+The new scenario belongs to model-selection's requirement that the ratings pick each role's profile, beside "One planner". It overlaps `simple-work-approved-by-its-item`, which reworks the same ask: kept apart, that item builds on this line.
+
+## Why these items
+One item, as approved.
+
+## What comes next
+Finish this change: tasks 4, 5 and 10, then the documents, then the delivery check. `simple-work-approved-by-its-item` follows it.
+
+## Follow-ups read
+session-orchestration-one-strategy-sessi-20261207, when-the-session-that-takes-in-a-request-20261207, a-planner-reads-only-a-very-small-amount-20261208: taken up by work-has-one-place-and-owner, as before. Others for sessions, model-selection, owner-approvals, execution and research: left.

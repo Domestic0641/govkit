@@ -15,6 +15,7 @@ Today a change's planner sits in the main workspace while its workers sit in the
 - A session in the project's main workspace is a main session, for any purpose. It is named `main`, then a keyword for its topic, which changes as the topic changes; while it scopes a change the kit sets the keyword to that change.
 - A main session takes in a request, has a research worker gather the facts, and shows you the item: what is wanted. It does not write the plan.
 - At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for. That planner owns the change to its end, you hear from it there, and the kit refuses the main session's writes for that change while the planner is there.
+- The item ask says which model the planner will be started on and why, beside the choice whether to begin planning. The first look is part of working out the item and is never a stop of its own.
 - Simple work, the smallest edits included, stays as today: the main session plans it, asks you once for the item and its plan together, and carries it to its end. Moving simple work to its own planner comes with `simple-work-approved-by-its-item`.
 - Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
 - Every session of a change sits in that change's workspace, named by its role and then the change.
@@ -143,6 +144,10 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN a piece of work is planned
 - THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's profile; simple work has no separate planner and is planned by the session that took it in
 
+##### Scenario: The planner at the item ask
+- WHEN the owner is asked to approve what is wanted for work beyond simple, on a host that can start a planner
+- THEN the ask names the profile the planner will be started on, the model and effort it names, and the ratings that picked it, beside the choice whether to begin planning
+
 ##### Scenario: A session on a weaker profile
 - WHEN the session at work is on a weaker profile than the ratings call for
 - THEN the kit says so and the agent stops and asks the owner: change the session's model, hand the work to a new session on the profile called for, or carry on; the owner's choice is recorded
@@ -248,7 +253,7 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 - route: plan written
 - date: 2026-12-08
 - session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
-- authority: approve.
+- authority: i think first look is just the asessement at the item stage. its not different. approve and begin
 - base: b96a74c88c6a576a7915d02f957fb828cf19baa8
 - summary: Every piece of work has one place and one owning session
 - status: wanted
