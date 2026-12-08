@@ -29,5 +29,5 @@ none
 - for: distribution
 - seen-in: move-helper-fixes
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
