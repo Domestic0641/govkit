@@ -7,6 +7,7 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
+import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
@@ -367,6 +368,15 @@ test('route starts the plan review when a fresh reviewer is due, and says what t
   assert.ok(!/Its card is as printed earlier|started plan-review for .* again/.test(out), 'the session is not said to have been shown the review card');
   assert.match(out, /was not shown the review's card/);
   assert.ok(!out.includes('Run: govkit start plan-review'), 'the next command is replaced by what the route started');
+}));
+
+test('route starts the reviewer for held work', () => inRepo(repo => {
+  const wt = readyToWrite(repo, 'review'), {l, calls} = fake();
+  hold(ctx(wt), {name: 'p1', owner: 'yes, but hold it'});
+  planWritten(wt, {launcher: l, env: ME});
+  assert.equal(runs(calls).length, 1, 'one reviewer started');
+  const dirs = handDirs(wt); assert.equal(dirs.length, 1, 'no task is handed');
+  assert.equal(handJson(wt, dirs[0]).unit, 'plan-review');
 }));
 
 test('route starts nothing for a plan review the planner makes in its own context, and prints the next command', () => inRepo(repo => {

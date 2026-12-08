@@ -257,6 +257,33 @@ test('the check records a result as come back at a timed check, or by a later co
     });
 });
 
+test('a result filed after a moved check is recorded as come by a later command, because the first check as first set had come due', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, id, set} = handedOut(repo, svc), ahead = minutesAgo(-30);
+    rec(repo, id, {firstCheck: minutesAgo(5), wakeups: {ids: ['hb1'], first: ahead, times: [ahead], timeZone: 'UTC'}});
+    set({...HOST, inspect: {out: IDLE}}); writeResult(repo, id, {outcome: 'answered'});
+    handCheck(x, {name: 'p1'});
+    assert.equal(handJson(repo, id).state, 'returned'); assert.equal(handJson(repo, id).came, 'later');
+  });
+});
+
+test('the hand-over\'s own worker, running a kit command with the handing session closed, is shown the state and takes nothing over, files nothing and sets nothing', async () => {
+  const svc = await service();
+  for (const [name, worker, writes] of [['running', RUNNING, false], ['ended with a result', IDLE, true]])
+    inRepo(repo => {
+      const {x, calls, id, set} = handedOut(repo, svc);
+      set({...HOST, 'inspect n1': {out: worker}, 'inspect me': {out: {Status: 'closed'}}});
+      if (writes) writeResult(repo, id, {outcome: 'answered'});
+      const made = heartbeats(calls).length, before = readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8');
+      const r = handCheck({...x, env: {...x.env, PASEO_AGENT_ID: 'n1'}}, {name: 'p1'});
+      assert.match(r.output, /this session is the worker of this hand-over/, name); assert.match(r.output, /shown only/, name);
+      assert.doesNotMatch(r.output, /takes it over/, name);
+      assert.equal(heartbeats(calls).length, made, name); assert.equal(named(calls, 'archive').length, 0, name); assert.equal(named(calls, 'schedule', 'delete').length, 0, name);
+      assert.equal(readFileSync(join(repo, '.govkit', 'hand', id, 'hand.json'), 'utf8'), before, `${name}: hand.json is untouched`);
+    });
+});
+
 test('the check records a worker that stopped without a result as failed with its last words, and leaves its session open', async () => {
   const svc = await service();
   inRepo(repo => {

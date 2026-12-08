@@ -1823,3 +1823,42 @@ Every host is reached through the same operations
 - [note] The project check took 232.2 s against the 180 s target for the everyday run; the plan expected about 170 to 180 s. Reported, as the plan says, and offered as a follow-up · evidence: the mechanical check, "Project check"; `tests/TESTING.md` lines 30 to 34
 - [note] The refusal `not-started` of the take-in still ends "start it again, then run govkit hand wait <id>" on a host that can wake a session, where task 12 made the other refusals name the check · evidence: `govkit/bin/lib/hand.mjs` line 625
 - [note] The hand-over's last line says "the host tells this session when the worker ends" also when the notice is not set and only the timer is; there the session is woken at the first check instead. The line above it says "notice: not set" · evidence: `govkit/bin/lib/hand.mjs`, the end of `handRun`
+
+---
+
+entry: 26
+kind: evidence
+record: plan-ledger
+plan: session-orchestration
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: efdbcf061
+summary: Task 15 done: a hand-over's own worker only sees the state, "after the notice" follows the first check as first set, the not-started refusal and the last line of the hand-over are corrected, the doc bullet is fixed, and three new cases are added.
+task: 15
+outcome: done
+worker: tasks-20261208132716 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/hand.mjs` (15.1): in `checkOne`, a session whose id is the hand-over's `ref` gets `why = 'this session is the worker of this hand-over'` and `mayAct` stays false. It is shown the state and never takes over, files or sets wake-ups.
+- `govkit/bin/lib/hand.mjs` (15.2): `notified` is judged by `h.firstCheck ?? h.wakeups?.first` (the first check as first set, which `hand again` does not move). The `not-started` refusal of the take-in names `govkit next <plan>` (the check) when the host can wake a session, else `govkit hand wait <id>`. The hand-over's last line says the host tells the session only when the notice is set, and otherwise that it is woken at the first check.
+- `govkit/docs/hand-over.md` (15.3; reader: whoever changes the launcher or hands work on; point: policy): the bullet "The timed wake-up only is missing" now says the hand-over prints "if the notice is lost, the next kit command for this change checks the worker" and names no wait.
+- `tests/govkit/hand-return.test.mjs` (15.4): two cases. The own worker runs a kit command with the handing session closed (running, and ended with a result): nothing is taken over, filed or set, and `hand.json` is byte-identical. A result filed after a moved check is recorded as `later`.
+- `tests/govkit/hand-rereview.test.mjs` (15.5): "route starts the reviewer for held work": `plan written` for held work with a launcher starts one plan-review reviewer and hands no task.
+
+## Proof observed
+`node --test tests/govkit/hand-return.test.mjs tests/govkit/hand-rereview.test.mjs`: 49 tests, 49 pass, 0 fail. I did not run the new cases against the old code to see them fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The `not-started` refusal chooses the check on `operationsOf(l).wakeup === true` (the host can wake a session). No test pins its text, and none existed for it before. · evidence: `govkit/bin/lib/hand.mjs` `takeIn`

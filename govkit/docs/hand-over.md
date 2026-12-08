@@ -378,8 +378,9 @@ evidence.
   wake, so the same holds.
 - **The notice only is missing**, or was refused: the timed check brings
   the result back.
-- **The timed wake-up only is missing:** the notice brings it back, and the
-  hand-over names `govkit hand wait <id>` for a notice that is lost.
+- **The timed wake-up only is missing:** the notice brings it back. The
+  hand-over says "if the notice is lost, the next kit command for this
+  change checks the worker", and names no wait.
 - **No close or no stop:** a filed worker's session stays as it is, and
   `govkit hand stop` is refused and changes nothing.
 
