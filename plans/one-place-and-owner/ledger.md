@@ -385,3 +385,39 @@ Say yes to approve and begin.
 - tasks-that-write-cards-rules-the-constit-20261205 · Tasks that write cards, rules, the constitution or documents go once to a named strong model, with the related documentation in context. (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 4
+kind: plan-review
+record: plan-ledger
+plan: one-place-and-owner
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: b96a74c88
+summary: Re-check passed: each of the ten findings and three notes is answered in the revised Meaning and tasks, as the owner decided; one note for the executor
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Findings 1 and 2: simple work, one-line fixes included, keeps the main session and its one ask (owner 1 A); item scenarios Simple work reworded and The smallest work removed; the one-stop removal task dropped, so owner-approvals R1 and R8 and render.test stay true.
+- Finding 3: task 1 rebuilt from the new research report: a `meaning` reading in `stageOf`, keyed on no own commits and no `approved` in the start record, so old-kit changes read as open; one step per place by kind, a test per kind; routes and `hold` commit nothing on the branch before the plan's yes.
+- Finding 4: the refusal lifts when the planner's session is not there or cannot be read, and covers every writing command, built in `govkit.mjs` (task 3, owner 3 A); new item scenario.
+- Finding 5: the "moves out" claim dropped; the planner runs later commands from the main folder (task 5.2, task 8.2); the calling planner is renamed, every workspace on the folder kept.
+- Finding 6: the folder is made again empty (owner 2 A; entry 49, trial A4); item scenario A change ends reworded.
+- Finding 7: the check-route and hand-rereview pins go to task 2 and its proof runs them; the four documents join task 9.
+- Finding 8: `--items` in `govkit.mjs` and its ratings source (2.2, 2.3); the order at the yes and a failed start (2.4, decision); `govkit name` in always-on rule 6 (8.3).
+- Finding 9: Research relied on names 48, 49, 50 and the new report.
+- Finding 10: task 4 and the two rows; ratings rule line corrected in 8.4 (owner 4 A).
+- Notes 11 to 14: the branch brought up to `main` at the plan's yes (1.7); acceptance after `one-readable-timer`; the risk reason corrected; tasks 1 to 6 handed in order.
+
+## Checked against
+The review's entry 2 in `plans/one-place-and-owner/ledger.md`; the plan and item at commit 6ed248bfc; the research report research-20261208145307 (groups G1 to G9); the owner's answers 1 A, 2 A, 3 A, 4 A recorded with the approval. Each scenario row matches the revised item; Parts affected lists each file a step names.
+
+## Findings
+- [note] The empty folder made again at the end (task 5) and at a withdraw would make `readyToPlan` and the new place-making refuse a later change of the same name ("the folder already exists"): an empty folder of a change with no branch must count as absent, and be reused or removed, in tasks 1.7 and 5.2 · evidence: research report G4 (`existsSync(wt)` → `plan-exists` in `readyToPlan`); plan tasks 1.7, 5.2, 5.3
