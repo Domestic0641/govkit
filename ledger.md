@@ -3125,3 +3125,75 @@ Go on with this change: the corrected plan is checked by its planner against the
 - planning-takes-one-of-two-paths-an-optio-20261208 (owner-approvals): taken up by this item, as before.
 - a-change-that-adds-a-setting-cannot-use-20261208 (planning): left; the plan review filed it, and this change now works round it by a follow-up of its own.
 - the other open follow-ups for these capabilities: not applicable to these two edits.
+
+---
+
+entry: 33
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253d9-deb3-7229-aeb3-acea6359ccb8
+authority: approve.
+base: cd68e245b
+summary: The move carries every history file into the project, whatever its ignore rules
+concerns: move-keeps-ignored-files (distribution)
+checked: 2026-12-08T22:54:00.553Z
+recorded: 2026-12-08T22:55:21.358Z
+
+## Approved
+- item move-keeps-ignored-files
+
+## Shown to the owner
+First look (a first guess): risk low, openness low, reach low.
+
+### Item 1 of 1: The move carries every history file, whatever the ignore rules
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: a project on the old kit can be moved to govkit even when its own ignore rules match the history folder or files in it.
+- Objective: Outcome — the move delivers the project the owner approved, with its history whole, without the owner changing the project's own ignore rules.
+
+**Why**
+
+The move of dagster-etl stopped before committing: that project ignores a folder named history for its own runtime files, so none of the 4,376 old-kit files moved under history were taken in. Any project with such a rule cannot be moved today.
+
+**What changes**
+
+- Every file the old kit's folders hold in the project's history arrives under history, tracked and byte for byte the same, even when the project's ignore rules would match it.
+- The project's ignore rules are not changed by the move.
+- Files in those folders that were never tracked stay untracked, as today.
+
+**You will see**
+
+- The dagster-etl move finishes, and its move branch holds all 4,376 history files.
+- A test of the move with an ignore rule for history passes.
+
+**Not included**
+
+- It does not change the project's ignore rules or the line-ending check the move already makes.
+- It does not change how the move reads specs, groups capabilities or treats branches.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The move carries every history file, whatever the ignore rules (move-keeps-ignored-files).
+## What it serves
+distribution: a project on the old kit can be moved to govkit even when its ignore rules match the history folder.
+- the-skill-md-error-table-row-for-check-r-20261208: left (another part of the refusal table)
+- release-when-the-kit-s-check-fails-name-20261208: not applicable
+- windows-change-approval-does-not-recogni-20261207: not applicable
+- project-check-runs-without-installed-dep-20261207: not applicable
+- follow-ups-filed-by-the-move-are-labelle-20261207: left (labels, not the files moved)
+- a-project-updated-to-a-release-that-know-20261207: not applicable
+- a-change-to-the-move-helper-landed-while-20261207: left; no move is in flight now (the dagster-etl move was undone before this change), so this change cannot alter one
+- when-the-fifth-project-has-moved-from-th-20261206: not applicable
+- the-project-settings-reader-has-no-test-20261206: not applicable
+- the-move-s-survey-could-list-every-place-20261206: not applicable
+- the-move-from-the-old-kit-carries-a-proj-20261206: not applicable
+- git-store-mjs-and-install-mjs-now-import-20261206: not applicable
+- finish-gives-no-account-of-what-it-alrea-20261206: not applicable (done by an earlier change; this one keeps the refusal before the commit)
+- an-update-skips-a-project-whose-main-che-20261206: not applicable
