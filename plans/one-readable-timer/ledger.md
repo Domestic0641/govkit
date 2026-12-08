@@ -206,3 +206,87 @@ Yes, in two ways. (1) Four sessions were made, not two or three: the first handi
 
 ## Findings
 - [note] A worker is `background: false` only when its handing session is; a planner made in a hidden workspace shows its workers as background (observed: W1 `background: true` under P) · evidence: Proof observed, run 1; research report section 4 (`inheritAgentBackground`)
+
+---
+
+entry: 4
+kind: delivery-review
+record: plan-ledger
+plan: one-readable-timer
+action: delivery-review
+route: findings
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: dc6c04e8a
+summary: Task 1 is built as planned and its proof passes; task 2's live look shows one named timer, a visible worker, an in-place move and nothing left behind. Two open findings: a timer whose first check falls in the last ten minutes of an hour has one firing, so a firing lost to a running turn never comes again; and the live look made four sessions where two or three were approved.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/hand-end.test.mjs` · exit 0 · 36.1 s
+    # Subtest: setWakeup that fails makes nothing
+    ok 65 - setWakeup that fails makes nothing
+      ---
+      duration_ms: 38.261882
+      type: 'test'
+      ...
+    1..65
+    # tests 65
+    # suites 0
+    # pass 65
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 36057.092293
+- task 2 · `background: false` · exit 127 · 0 s
+    sh: 1: background:: not found
+- task 2 · `paseo schedule ls --all` · exit 0 · 0.1 s
+    (no output)
+
+## Mechanical check
+- Size: 7 files changed, +165 -80 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 2): - The planned live trial in Paseo was not run: the proof is the test command, and the cron list, `heartbeat update` and the expiry rest on the research report (observed there), not on a new live run here. Not verified live by this task. - A check moves the timer only from the timer's own firing or when no time lies ahead (not at every check by any command), to keep the existing rule that a plain check by another command writes nothing while a time lies ahead. - `hand-shared.mjs` was edited (one answer added to the fake Paseo); it is not on the task's file list. - In the first set and in each move, the timer's times are kept to one hour (the research found no start time); the expiry is therefore at most about an hour after the first check, and a later check moves it on or falls back to a new timer., task 2 (entry 3): Yes, in two ways. (1) Four sessions were made, not two or three: the first handing session P gave `background: true` to its worker (it inherits the caller's mark, and a session in a hidden workspace has `background: true`), which could not show `background: false`; so a second handing session B was made with `background: false` explicitly through the local service (`create_agent` with `background: false`, the kit's own request builder otherwise) and the hand-over was repeated. The first hand-over was stopped and its timer removed first, so there were never two timers for one hand-over. (2) 2.2's "the worker is archived" was seen as `closed` with an archivedAt time (the kit's own close), and the other sessions were archived by `paseo archive`.
+- Open or note findings in the evidence: 3.1 [note] A worker is `background: false` only when its handing session is; a planner made in a hidden workspace shows its workers as background (observed: W1 `background: true` under P) · evidence: Proof observed, run 1; research report section 4 (`inheritAgentBackground`)
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 235.8 s
+- Proof lines: task 1 3b4f8cfd88d5; task 2 cb51511aeafa
+- Checked on: code c26a308420eae0bbb1c7d1ba22366a773eed16d0 · default branch 6f2bd9a3267c5f2b09642225a231fc53b8b0395e · project check passed
+flags: proof failed, task 2; differs from the task, task 1; differs from the task, task 2
+
+## What was read and what the check flagged?
+Read: the mechanical check and its proofs above, the plan (tasks 1 and 2, Parts affected, Actions that need a yes), the item `workers-out-are-visible` and the sessions requirements, evidence entries 2 and 3, the list of changed files, and the full diff 627f1eeb4..dc6c04e8a of `launch.mjs`, `hand.mjs`, `hand-over.md`, `hand-shared.mjs` and `launch-contract.test.mjs` (the two other test files by stat and the evidence). One read-only probe: `wakeTimes` and `cronOfHour` of this change, evaluated for a first check at 14:57 (no test run).
+Flags: "proof failed, task 2", which is the check trying to run the observation's text `background: false` as a shell command (exit 127), not a failure of the work; the second line (`paseo schedule ls --all`, no output) agrees with the proof's last clause. "Differs from the task" for task 1 (no live trial in task 1; moves only from the timer's own firing or when no time lies ahead; `hand-shared.mjs` edited; times kept to one hour) and for task 2 (four sessions; "archived" seen as closed with archivedAt). One note finding from entry 3 (a worker inherits its planner's background mark). Project check passed; no changed file unnamed; no named file unchanged.
+
+## Is each task delivered as planned?
+- Task 1: yes, by the diff. 1.1: `createAgentRequest` drops `background: true`. 1.2: `setWakeup` makes one heartbeat under the given name with a minute list for the hour, no `--max-runs`, `--expires-in` ten minutes after its last time; `moveWakeup` moves it with `heartbeat update` and falls back to remove-and-set, keeping a timer it cannot remove. 1.3 and 1.5: `timerName` gives `check · <unit> · <plan>`; the record holds `ids` (one), `first`, `times`, `expires`; the printed line names the one timer. 1.4: `rewake` moves the one timer, `checkOne` moves it on a timed check or when none lies ahead, `hand again` moves it, the stop/take/end paths still remove the ids. 1.6-1.8: tests and document follow (below). Proof: 65 of 65 passed in the mechanical check. The plan's 1.2 is itself contradictory ("the later ten-minute times that fall in the same hour" and "an expiry ... an hour after the first"); the worker followed the first half and said so. Its consequence is the first finding.
+- Task 2: delivered, judged from what the observation names. Entry 3 quotes the listing with one line `b4b4faef  check · research · p1  cron:57 14 8 12 *`, the worker's JSON with `"background":false` and the handing session as `paseo.parent-agent-id`, the move keeping the same id (`cron:40,50 14 ...`), no `check ·` line after the result was filed, and no timer of the run left after 2.3. The mechanical "proof failed" is the check's misreading of an observation, not a failure.
+
+## Did anything unplanned change?
+`tests/govkit/hand-shared.mjs` is not on task 1's file list but is on its Read line and within "tests/govkit/" in Parts affected; the change is one canned answer for `heartbeat update` in the fake Paseo, which the new move needs. `plans/one-readable-timer/ledger.md` is the record. Nothing else; every hunk in `launch.mjs` and `hand.mjs` belongs to 1.1-1.5.
+
+## Was every action taken covered by an approval?
+Compared entry 3's "Actions that needed a yes" with task 2's Actions line and the plan's "Actions that need a yes" ("two or three throwaway sessions in Paseo ... with one timer, in one hidden workspace"); entry 2 took none. No later owner yes is on the ledger lines given. The kind of action, the one hidden workspace, the single timer the kit made and the full removal are covered. The count is not: four sessions were made (P, W1, B, W2), and B was made directly through the local service with an explicit `background: false`. Four exceeds the "two or three" the owner approved. This is the second finding; only the owner can settle it.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Every changed file is in Parts affected (the two lib files, tests/govkit/, the one document). Ratings still hold for reach (two functions and their callers) and openness. Requirements the item did not name: R2's "A check meets a running turn ... THEN it comes again" is made untrue in one case. With the timer kept to one clock hour, a first check at minute 50-59 has one firing (probe: first 14:57 gives cron `57 14 8 12 *`, expiry 15:07; the live listing shows the same line). If that firing falls in a running turn it is dropped, and no further wake-up comes; before this change six more one-shot wake-ups followed. The finish notice and any later kit command still bring the result back, so the risk stays low in effect, but the scenario is not true as written. R2 "The session does not say when to check again" holds only via moves. R4 and R5 are unaffected. In `rewake`, the removal of several old ids or of a taken-over session's timer ignores a failed removal before setting a new one; a closed session's heartbeat ends with it, so this is a note.
+
+Planned tests and documents (the packet asked this as its own section; the command refuses that heading, so it is answered here). Tests: the `launch.test.mjs` wake-up cases (one create, name, cron list, no `--max-runs`, `--expires-in`, move in place, fall-back when the update fails and past expiry, kept timer), the contract case with no `background` key, and in `hand-return.test.mjs` the counts of seven turned to one plus the name, move, fall-back and no-second-timer cases, per entry 2 and the stat; all run and pass in the mechanical check. No test covers a first check late in an hour (the case of the first finding). Document: `hand-over.md` "The timer" and the operations table say one named timer, how it moves and ends, and that the worker shows under its planner; this is true of the code. It also says a firing in a running turn "is dropped" and the move follows from the next check, without saying that a timer with one time left has no next check.
+
+## Is each scenario shown by evidence?
+- A worker is running: shown by entry 3 run 2 (worker `research · p1` listed with the handing session as parent and `background: false`; closed and archived once filed). Only when the handing session itself is not in the background (run 1, the note in entry 3).
+To check: in Paseo's app, under the planner of the next change that hands work, the worker appears by its name while out and is gone after the result is filed.
+- The timed check: shown by entry 3 (one line `check · research · p1`, none after filing) and the tests for stop and end of a change (the paths remove the ids, unchanged in `hand-end.test.mjs`, which passes).
+To check: under that planner there is one timer line `check · <kind> · <change>`, not seven, and none after the result is filed.
+- The next check is moved: shown by entry 3 2.2 (`hand again --minutes 3`, the same id `b4b4faef`, one timer) and the move tests.
+
+## What could be improved
+- The mechanical check runs every backticked text on an observation's Proof line as a command, so an observation proof that quotes a value (`background: false`) is flagged "proof failed" · why: a false flag every reviewer has to explain away · seen: this review, mechanical check, task 2 · for: review
+- The packet's result template has a section "Were the planned tests and documents made?" that `govkit record submit` (as on main) refuses as not one of the template's headings · why: a reviewer following the packet is refused and has to fold the answer elsewhere · seen: this review, first submit · for: review
+- The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly · why: the item's aim is a visible worker under its planner · seen: entry 3 run 1 and its note · for: sessions
+
+## Findings
+- [open] A timer whose first check falls in the last ten minutes of a clock hour carries one firing and expires ten minutes later, so a firing dropped in a running turn is never followed by another; this makes untrue "A check meets a running turn ... it comes again" (R2) and the item's "then every ten minutes, ending an hour after the first", and no test covers it. The plan's 1.2 prescribes the same-hour limit, so the tasks need a way past the hour boundary (for example a second line or a re-set at the hour) · evidence: `launch.mjs` `timerTimes`/`setWakeup`; probe of first 14:57 giving `57 14 8 12 *`, expiry 15:07; entry 3 listing `cron:57 14 8 12 *` · touches: tasks
+- [open] The live look made four Paseo sessions (P, W1, B, W2) where the approved action names "two or three"; the extra session was made directly through the local service. Everything was removed, but the count lies outside the owner's words and needs their yes after the fact · evidence: entry 3 "Differs from the task" (1) and "Actions that needed a yes"; plan "Actions that need a yes" · touches: delivery
+- [note] `rewake` removes several old ids, or a taken-over session's timer, without checking that the removal worked before it sets a new one, so "no path leaves two timers" rests on Paseo ending a closed session's heartbeat · evidence: `hand.mjs` `rewake`, the line with `removeWakeup(l, ids); id = null;`
