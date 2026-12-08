@@ -1481,3 +1481,345 @@ none
 ## Findings
 - [note] Whether a timed wake-up that is pending is restored after a restart was not seen: the failed hand-over's wake-ups were removed by the check right after the restart, and the heartbeat that fired later belonged to the second hand-over, made after it. It stays as read from Paseo's source (research entry 39) · evidence: /tmp/rev7/restart-run.log, the lines "just after the restart"
 - [note] A restart of Paseo ends every worker that is in a turn; each planner is told and has to hand the work again · evidence: the same log
+
+---
+
+entry: 25
+kind: delivery-review
+record: plan-ledger
+plan: session-orchestration
+action: delivery-review
+route: findings
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: a56ad8a2d
+summary: The whole change was read against the plan (31 files since 8bde219f4): the fourteen tasks are delivered and their proofs pass, the actions taken were all approved, and the live runs reach their counts; three things are open: a worker's own kit command can take its own hand-over over when its planner is closed, one line of hand-over.md is untrue since task 13, and the planned test of held work was not written
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Proofs run
+- task 1 · `node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs` · exit 0 · 2.9 s
+    # Subtest: setWakeup that fails part-way removes the ones it made
+    ok 34 - setWakeup that fails part-way removes the ones it made
+      ---
+      duration_ms: 33.675545
+      type: 'test'
+      ...
+    1..34
+    # tests 34
+    # suites 0
+    # pass 34
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 2897.560322
+- task 2 · `node --test --test-name-pattern "returns at once|expected time" tests/govkit/hand-return.test.mjs` · exit 0 · 6.1 s
+    # Subtest: the check shows a running worker in one line with its minutes against the expected time and writes nothing; it sets a wake-up only when none lies ahead
+    ok 4 - the check shows a running worker in one line with its minutes against the expected time and writes nothing; it sets a wake-up only when none lies ahead
+      ---
+      duration_ms: 1420.645487
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 6095.093772
+- task 3 · `node --test --test-name-pattern "stopping|next check" tests/govkit/hand-return.test.mjs` · exit 0 · 5.3 s
+    # Subtest: stopping and moving the next check are forms of hand on the command line
+    ok 4 - stopping and moving the next check are forms of hand on the command line
+      ---
+      duration_ms: 487.65188
+      type: 'test'
+      ...
+    1..4
+    # tests 4
+    # suites 0
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5297.257629
+- task 4 · `node --test --test-name-pattern "check" tests/govkit/hand-return.test.mjs` · exit 0 · 23.7 s
+    # Subtest: the check is run by the kit command: before the verb, after the first line of a card, and not by the stop, the move or the wait
+    ok 13 - the check is run by the kit command: before the verb, after the first line of a card, and not by the stop, the move or the wait
+      ---
+      duration_ms: 2091.785737
+      type: 'test'
+      ...
+    1..13
+    # tests 13
+    # suites 0
+    # pass 13
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 23684.700926
+- task 5 · `node --test --test-name-pattern "route starts|route refused" tests/govkit/hand-rereview.test.mjs` · exit 0 · 17.5 s
+    # Subtest: route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first
+    ok 6 - route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first
+      ---
+      duration_ms: 2576.280841
+      type: 'test'
+      ...
+    1..6
+    # tests 6
+    # suites 0
+    # pass 6
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 17420.880114
+- task 6 · `node --test --test-name-pattern "What will be handed|exact hand line" tests/govkit/action-intent.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 2 s
+    # Subtest: start: an execute whose tasks all name a worker is short, with the exact hand line; --full prints all; a task done here keeps the full start
+    ok 2 - start: an execute whose tasks all name a worker is short, with the exact hand line; --full prints all; a task done here keeps the full start
+      ---
+      duration_ms: 1820.858529
+      type: 'test'
+      ...
+    1..2
+    # tests 2
+    # suites 0
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1985.592954
+- task 7 · `node --test tests/govkit/hand-end.test.mjs` · exit 0 · 7.8 s
+    # Subtest: end: an acceptance closes the workers and removes the wake-ups before the worktree goes
+    ok 5 - end: an acceptance closes the workers and removes the wake-ups before the worktree goes
+      ---
+      duration_ms: 3089.777265
+      type: 'test'
+      ...
+    1..5
+    # tests 5
+    # suites 0
+    # pass 5
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 7784.608592
+- task 7 · `grep -n "PASEO_AGENT_ID" govkit/bin/lib/action.mjs govkit/bin/lib/hand.mjs` · exit 1 · 0 s
+    (no output)
+- task 8 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 8 · `grep -n "govkit next" govkit/rules/always.md` · exit 0 · 0 s
+    114:  a set time, run `govkit next <name>` before anything else, in the form
+- task 8 · `grep -rn -- "--wait" govkit/cards govkit/rules` · exit 0 · 0 s
+    govkit/rules/ratings.md:134:has ended. Only on a host that cannot wake a session is it waited for (`--wait`).
+- task 9 · `grep -n "sessions" govkit/design.md AGENTS.md govkit/trace.md` · exit 0 · 0 s
+    govkit/design.md:105:| `sessions` | Which sessions exist for a piece of work, where each sits and what it is called, how work passes from one to another and comes back, and when each is closed. Its first requirements come with the wanted item `sessions-run-themselves`. |
+    govkit/design.md:178:- The mechanics of sessions, worktrees and the cleanup of drafts. Commands
+    AGENTS.md:281:  `model-selection`, `owner-approvals`, `records`, `research` and `sessions`.
+    govkit/trace.md:126:## sessions
+    govkit/trace.md:128:Its requirements come with the wanted item `sessions-run-themselves`, and
+    govkit/trace.md:129:are written to `capabilities/sessions.md` when that change is accepted.
+- task 9 · `grep -c "govkit next" AGENTS.md` · exit 0 · 0 s
+    3
+- task 10 · `paseo ls -a --label govkit-live=session-orchestration --json` · exit 0 · 0.1 s
+    []
+- task 10 · `paseo schedule ls --all` · exit 0 · 0.1 s
+    (no output)
+- task 10 · `paseo project ls --json` · exit 0 · 0.1 s
+        "path": "/home/ubuntu/Dev/adr-delivery"
+      },
+      {
+        "projectId": "prj_c310698dc7e7d3c7",
+        "name": "test-offload",
+        "kind": "git",
+        "path": "/home/ubuntu/Dev/test-offload"
+      },
+      {
+        "projectId": "prj_0dd48c427a71d63b",
+        "name": "osgk-minimal",
+        "kind": "git",
+        "path": "/home/ubuntu/Dev/osgk-minimal"
+      }
+    ]
+- task 11 · `bash -n plans/session-orchestration/restart-run.sh` · exit 0 · 0 s
+    (no output)
+- task 12 · `node --test tests/govkit/hand-return.test.mjs tests/govkit/hand-packets.test.mjs` · exit 0 · 64.5 s
+    # Subtest: the status says of each hand-over whether its worker is out and for how long, was filed or failed
+    ok 62 - the status says of each hand-over whether its worker is out and for how long, was filed or failed
+      ---
+      duration_ms: 1664.157991
+      type: 'test'
+      ...
+    1..62
+    # tests 62
+    # suites 0
+    # pass 62
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 64487.281322
+- task 12 · `grep -n "wait for it: govkit hand wait" govkit/bin/lib/hand.mjs` · exit 1 · 0 s
+    (no output)
+- task 13 · `node --test tests/govkit/hand-return.test.mjs` · exit 0 · 38.2 s
+    # Subtest: the status says of each hand-over whether its worker is out and for how long, was filed or failed
+    ok 22 - the status says of each hand-over whether its worker is out and for how long, was filed or failed
+      ---
+      duration_ms: 1654.701141
+      type: 'test'
+      ...
+    1..22
+    # tests 22
+    # suites 0
+    # pass 22
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 38183.92584
+- task 14 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.2 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 14 · `grep -c "does not wait" govkit/cards/planning.md govkit/cards/execute.md govkit/cards/plan-review.md govkit/cards/delivery-review.md` · exit 0 · 0 s
+    govkit/cards/planning.md:2
+    govkit/cards/execute.md:2
+    govkit/cards/plan-review.md:1
+    govkit/cards/delivery-review.md:1
+
+## Mechanical check
+- Size: 6 files changed, +24 -10 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/bin/lib/launch.mjs, tests/govkit/launch.test.mjs, tests/govkit/launch-contract.test.mjs, govkit/bin/lib/action.mjs, govkit/bin/govkit.mjs, tests/govkit/hand-rereview.test.mjs, govkit/bin/lib/deliver.mjs, tests/govkit/action-intent.test.mjs, tests/govkit/deliver.test.mjs, govkit/bin/lib/complete.mjs, tests/govkit/hand-end.test.mjs, govkit/rules/always.md, govkit/rules/ratings.md, govkit/docs/hand-over.md, govkit/docs/action-command.md, govkit/design.md, govkit/trace.md, govkit/needs.md, AGENTS.md, plans/session-orchestration/restart-run.sh, tests/govkit/hand-packets.test.mjs
+- Evidence that differs from the task: task 2 (entry 8): The wake-up count (7: first plus six every ten minutes within an hour) and the starting figures (research 10, reviews and tasks 20 minutes) are my choice where the packet left them open. The `govkit hand wait` fallback still waits as before. `--minutes` with `--wait` is accepted and ignored. `--timed` on `govkit next` is named in the wake-up prompt but is not part of these tasks., task 3 (entry 9): - The stop takes an optional `--why`; without it the reason is "stopped by the session that handed it". It may be run from outside any session; only a different session is refused. - `hand again` needs the hand-over to name a session (it wakes that one) and a host with the timed wake-up. - The lock (`withHandLock`) is not named in task 3 but is needed for "one outcome" and is the one task 4.1 asks for., task 4 (entry 10): - A hand-over that names no session and is checked from a session is taken over by that session (the task only names the closed-or-gone case); a worker made outside a session otherwise has no owner. - Hand-overs in state `unknown` with no session reference are settled through `handWait` with no wait, as today. - `handWait` itself does not close the worker's session or remove wake-ups; only the check does, as 4.2 says. Printed texts that still say to wait (`retryLine`, the `worker-out` refusals) are unchanged. - The two status assertions in `hand-packets.test.mjs` changed in wording only (the task says no new case there)., task 5 (entry 11): - The existing assertion in hand-rereview "C sessions" that a plain-pi launcher with the host's session variable set prints "session: not renamed (" changed to "prints no session line": task 7.4 asks the launcher's `ownSession`, which a host that cannot name sessions answers with none. - `handed` in hand-rereview.test.mjs marks its hand-over failed so later routes in those tests are not refused (the planned refusal). - The reviewer start is guarded by `handedAtHead` and not by a record on the route; a route that is taken again finds the start record gone and is refused as not started, so a second reviewer cannot start either way., task 6 (entry 13): - The task names `govkit/bin/lib/hand.mjs` for "the lines a hand-over … print about what to do next". I changed only `retryLine` there. The "Then:" line and the refusals are left as described above. - The reviewer-already-started text is applied to any hand already made for this commit, not only one made by a route. This is the same condition `startReviewer` already checks before it starts a reviewer. No test covers the new branch; the existing tests do not reach it. - The working tree already held uncommitted edits from other tasks in these files (action.mjs, hand.mjs, govkit.mjs, and others). I edited only the lines above and did not touch them. Nothing was committed., task 7 (entry 12): - The close of a session and the removal of wake-ups are reported as `closed: …` lines by `endHands`; `removeChange` shows them as `removed:` and the failures as `kept:`. - A host that cannot name sessions (plain pi) no longer prints "session: not renamed" or the workspace-cannot-be-moved line when only the environment names a session; see task 5's entry for the one test changed because of it., task 8 (entry 15): - 8.2 and 8.3: the step itself says to hand without a wait, to tell the owner the name and the printed time and to end the turn; the rest of what the Documentation section lists is in the card's Notes under "A worker that is out", which the step names. Why: a step cannot hold a list (the card parser drops a line of a step that starts with "- " and is not one of its fields), the two review cards have no step that hands and need the same text in their Notes, and the planning card already keeps such text in Notes ("The session's profile"). - 8.1: the new bullet of rule 6 also says that a running turn finishes what it was doing first, and that the wake-up's message gives the form of the command. Without the first, rule 6 ("before anything else") and the cards ("finish what the turn was doing first") would contradict each other; the second is because the wake-up's message names `govkit next <name> --timed`. - 8.4 and 8.5: the cards also say that the command is run by hand where the route could not start the reviewer, since the route prints that case., task 9 (entry 16): - 9.6, "the count of capabilities is right": `AGENTS.md` states no count of capabilities, so nothing was changed for it. - 9.2: the rows for `next`, `start` and `status` were changed too, beside `hand` and `route`: `next` said "Reads only" and is now the command that files a result, `start` named a `--wait` line that is no longer printed, and `status` runs the check. - 9.3: the row says that the capability's first requirements come with the wanted item, as the `proportion` row does, because `capabilities/sessions.md` does not exist until the change is accepted; the trace section says the same. - The claim in `hand-over.md` that the host keeps a timed wake-up across a restart is from research entry 39 and Paseo's source; the live run of task 11 is what shows it., task 10 (entry 23): - The plain start: the kit has no switch to start without the notice. The handing session of the lost-notice runs was given an environment where the service cannot be reached, and the kit took its own fall-back to the plain start. That start is detached, and hand.json says `notice: false`. - Set-up fixes, not counted: - The project's govkit.yaml was first written with models on one line each, which the kit refuses. - The first dead address used port 1, which Node's fetch refuses as a "bad port" with no error code. The kit read this as an uncertain start, recorded two hand-overs as failed, and P took `blocked` on change search. The address was moved to port 59999 and P was told to hand the question again. That hand-over was the first counted run. - In both hang runs P moved the next check itself (`hand again --minutes 2`). The criteria allow this. So round 2 did not show "woken again without having asked"; round 1's run 2 showed it. - 10.3: both changes were set up with the fixtures (`approveIntent`, `firstLook`, `draftPlan`, a plan rated for a fresh reviewer). Run 2 used the same session as run 1. - The take-over run: W was detached so that archiving P would not close it, as in round 1. To get a commit, the owner answered Q's ask with "approve and hold". Nothing was built. - The sessions the kit started (workers and reviewers) are labelled `govkit-plan`/`govkit-unit`/`govkit-hand`, not `govkit-live=session-orchestration`. Only the handing sessions carry that label., task 11 (entry 24): - The script's models lines were corrected by the planning session before the run, after its form without the restart showed the fault. - The worker did not outlive the restart: `paseo restart` ended its running turn. So the run shows that the handing session is told across a restart and records the failure truly; it does not show a result that is written across a restart being filed.
+- Open or note findings in the evidence: 8.1 [note] The wake-up prompt names `govkit next <name> --timed`; the option must exist before a wake-up can use it · evidence: hand.mjs `setWakeup` prompt, 10.1 [note] The check reads the worker's last lines with `paseo logs` on every check of a running worker, and the state with `inspect`; on a busy host six commands in five minutes make that many calls · evidence: `handCheck` in `govkit/bin/lib/hand.mjs`, 11.1 [note] The documentation and the card text that still print `--wait` in the next-command lines (`handedWork` cmd, `Who reviews`) are task 6's; the route prints `handedWork`'s command unchanged for the "run by hand" line · evidence: `govkit/bin/lib/action.mjs` `startReviewer`, `handedWork`, 13.2 [note] The status line for a worker in state unknown (`hand.mjs` about line 888) still says `run: govkit hand wait <id>`. Task 6.3 leaves `hand wait` in place only where the host cannot wake a session, so this line may need the same decision · evidence: `govkit/bin/lib/hand.mjs` 888, 15.1 [note] The plan puts the same text into four cards (task 8.2 to 8.5), which the placement guide's row 6 would put in one shared rule; done as the plan says, and offered as a follow-up above · evidence: `govkit/docs/placement.md`, "The test"; the Notes of the four cards, 15.2 [note] On plain `pi` the hand-over prints "waiting: this host cannot wake a session at a set time, so the wait is done in this command" and then "Then: govkit hand wait <id>"; the command does not itself wait, so the cards and `hand-over.md` say "names the command that waits" · evidence: `govkit/bin/lib/hand.mjs`, the end of `handRun`; `tests/govkit/hand-return.test.mjs` lines 91 and 92, 15.3 [note] No route is named in the cards as refused while a worker is out: the command refuses it and says what to do, so by the placement guide's row 1 it needs no text · evidence: `govkit/bin/lib/action.mjs`, `routeRun` (`worker-out`), 16.1 [note] `hand-over.md` grew by about 240 lines, most of them reasons the plan's Documentation section lists; the documentation standard asks that nothing readable from the code is written again, so the delivery review may want to cut the parts of "The timer" that restate what `setWakeup` does · evidence: `govkit/docs/hand-over.md`, "The timer"; `govkit/standards/documentation.md`, point 1, 16.2 [note] The needs rows A15 to A18 are new numbers in "Every action"; no row was added for the refusal of a route while a worker is out, because no card, rule or template asks for it (the requirement does, and `trace.md` has it) · evidence: `govkit/needs.md`, "Every action"; `govkit/trace.md`, `sessions`, 23.1 [note] Counted over both rounds, the lost notice has 5 passes in 6 runs and the hang 3 in 4. Each failure is a round-1 run that was already returned and settled (entry 17, finding 1, corrected by tasks 13 and 14). No run of round 2 failed · evidence: the table above, 23.2 [note] `paseo ls -a --label …` lists no session at all once the project is deleted, so the proof command cannot by itself show that the workers were archived. That was shown before the deletion, by the folder · evidence: Proof observed, 24.1 [note] Whether a timed wake-up that is pending is restored after a restart was not seen: the failed hand-over's wake-ups were removed by the check right after the restart, and the heartbeat that fired later belonged to the second hand-over, made after it. It stays as read from Paseo's source (research entry 39) · evidence: /tmp/rev7/restart-run.log, the lines "just after the restart", 24.2 [note] A restart of Paseo ends every worker that is in a turn; each planner is told and has to hand the work again · evidence: the same log, 22.1 [note] The grep half of the Proof gave 1 or more for each card before the change too (the old sentence held "does not wait"), so it does not show the new sentence; the delivery review should read the sentence itself · evidence: `git diff govkit/cards/`; task 14's Proof line, 22.2 [note] No test other than the Proof was run; a test that pins the rendered text of these cards, if there is one, is run by the delivery's check · evidence: testing standard, "Who runs what"
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 232.2 s
+- Proof lines: task 1 c269f8bcbc6a; task 2 d83f357549db; task 3 7bb39d8d805f; task 4 5f94e337952b; task 5 43b882fa1da5; task 6 84a567dcbde8; task 7 071e2ecdcd6d; task 8 4fc1929d1364; task 9 2e8a532f3f4f; task 10 6a746eeaf7f4; task 11 83250faa7e09; task 12 3a4bfb33031d; task 13 b0fc86c512dc; task 14 6b69f25e4b9c
+- Checked on: code d396a7e1158cf9fccb92b20af1603db4c9147461 · default branch 8fa81a1815c5bebc993fee6f672b628addfda4e2 · project check passed
+flags: proof failed, task 7; proof failed, task 12; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 6; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; differs from the task, task 10; differs from the task, task 11
+
+## What was read and what the check flagged?
+Read: the packet whole in its eight parts (the purpose `sessions`, the item sessions-run-themselves, research entry 30, the plan, evidence entries 7 to 18 and 21 to 24, the mechanical check, the rules and the two standards). Beyond it, in the worktree at a56ad8a2d: the whole diff of the change against the default branch's commit 8bde219f4 for `govkit/bin/lib/launch.mjs`, `hand.mjs`, `action.mjs`, `usage.mjs`, `complete.mjs`, `deliver.mjs`, `govkit/bin/govkit.mjs`, the four cards, `rules/always.md`, `rules/ratings.md`, `docs/hand-over.md`, `docs/action-command.md`, `design.md`, `trace.md`, `needs.md`; the names of the new and changed test cases; the diff since the plan review (95175a69a) for `hand.mjs` and `restart-run.sh`; the last lines of the restart run's log (/tmp/rev7/restart-run.log); the ledger's entries 19 and 20 for the owner's words. No test was run.
+
+What the check flagged:
+- "proof failed, task 7" and "proof failed, task 12": both are the `grep` half of a Proof that must print nothing (`grep -n "PASEO_AGENT_ID" …`, `grep -n "wait for it: govkit hand wait" …`). Each printed nothing and so exited 1, which is the pass the Proof asks for. The test halves passed (5 of 5, 62 of 62). Not a failure of the delivery; see the note and the follow-up.
+- "differs from the task" for tasks 2 to 11: each is answered under the tasks below. None changes the meaning.
+- The check's "Size: 6 files, +24 -10" and its list "Named by a step, and not changed" count only what changed since the last plan review (95175a69a), though it says "Tasks: all". The change as a whole is 31 files, +4153 -150 (28 without the plan's own records); this review read the whole.
+- Project check: passed, in 232.2 s, which is over the 180 s target of `tests/TESTING.md` (note below).
+
+## Is each task delivered as planned?
+- Task 1 (host operations, one contract): delivered. `OPERATIONS`/`operationsOf`, `ownSession`, `sessionOpen`, `closeSession`, `stopSession`, `setWakeup`/`removeWakeup`, the start with the notice through the local service with the address read from Paseo's settings, the fall-back with `notice: false` and the reason, and "uncertain" where a session may have been made. Plain `pi` answers "this host cannot …". Proof passed, 34 of 34.
+- Task 2 (returns at once, expected time): delivered. `expectedMinutes` (given, the middle of five or more, else the starting figure, and it says which), the record of session, notice, expected minutes and wake-ups, `--minutes`, the `Govkit-Worker-Result` trailer. The wake-ups are seven single firings (the first, then every ten minutes for an hour), each with its time zone and an expiry; this is the worker's choice and matches the plan's table. The helpers for the recorded times are in `usage.mjs`, which the plan's Parts affected does not list (note). Proof passed, 4 of 4.
+- Task 3 (stop, move the next check): delivered, with `--why` on the stop and a lock for each hand-over. Proof passed, 4 of 4.
+- Task 4 (the check): delivered as written, with one hole. `checkOne` lets any session take a hand-over over when the session that made it is closed or gone, and does not except the worker of that hand-over itself. Every packet tells its worker to run `govkit record submit <plan> …`, which is a kit command for the change, so with the planner closed a worker takes its own hand-over over while it is still running: the record then names the worker as owner, the wake-ups are set for the worker, and every other session is told "shown only" for as long as the worker's session stays open (finding 1). The rest is as planned: filing once under the lock, failed without a result, the running line, a wake-up only when none lies ahead, the two choices from an hour past the first check, shown-only from a terminal or another session, `--timed`, the check after a card's first line. Proof passed, 13 of 13.
+- Task 5 (two routes start the reviewer, no route passes a worker): delivered. `startReviewer` after the commit, `handedAtHead` against a second reviewer, the refusal `worker-out` before anything is written, and the stop by `blocked`, `findings` and `withdrawn`. Proof passed, 6 of 6. The planned case for held work was not written (finding 3).
+- Task 6 (printed commands): delivered; what it left (the refusals, the unknown-state line) was taken by task 12. The Proof's pattern selects no case in `action-intent.test.mjs`, as the worker said; the changed assertion there ran in the project check, which passed.
+- Task 7 (the end of a change): delivered. `endHands` from `removeChange` and from the withdrawal that keeps the branch; no read of the host's session variable is left in `action.mjs` or `hand.mjs` (the grep prints nothing). Proof passed, 5 of 5.
+- Task 8 (cards and rules): delivered. Rule 6 has the line; the four cards carry the same paragraph "A worker that is out" (compared: identical); "What independent means" no longer hands with a wait. Putting the list in the Notes rather than in the step is sound: the step names it. Proofs passed.
+- Task 9 (documents): delivered, and true of the code as it was then; one line of `hand-over.md` became untrue with task 13 (finding 2). `trace.md` has the five rows, `design.md` the row, `needs.md` A15 to A18, and the rules block in `AGENTS.md` has the new line.
+- Task 10 (live runs): delivered over two rounds on Paseo 0.20.1, 18.72 of 30 dollars. Counts: a worker finishes 10 of 10; a plan recorded 3 of 3; errors at start 3 of 3; the lost notice 5 passes in 6 counted runs; the hang 3 passes in 4; the long turn 3 of 3; the open question 3 of 3; the planner closed 1 of 1, and the take-over recorded as "later" 1 of 1. The two failed runs are round 1's, returned as findings then and settled with the owner's "Approve all" (ledger entry 19: the cap raised, the timer case taken to five passes); no run of round 2 failed. The clean-up proofs show nothing left. In round 2 the lost notice was made by a service that cannot be reached, so the kit took its own fall-back; that is a fair way to have "no notice set".
+- Task 11 (the restart): delivered. The script passes `bash -n`; the run's log ends "RESULT: pass: P was told or woken 2 time(s) with no prompt after the first, and the record says failed; the restart ended the worker before it wrote a result" (read in /tmp/rev7/restart-run.log). The run shows the handing session told across a restart and a true record; it does not show a pending wake-up restored, nor a result written across a restart being filed. Both are said in the evidence (entry 24) and stay as read from Paseo's source.
+- Task 12 (the wait closes too, refusals name the check): delivered through `afterTakeIn`; the refusals and the unknown-state line name `govkit next <plan>` where the host can wake. Proof passed, 62 of 62; the grep prints nothing.
+- Task 13 (the hand-over says not to wait; a take-over is recorded truly): delivered; read in the diff since the plan review. Proof passed, 22 of 22.
+- Task 14 (the cards say not to wait): delivered. The sentence was read itself, as the worker asked: "after a hand-over, made by your command or by a route, this session ends its turn and does not wait on the worker with a command (`govkit hand wait`, a sleep, a poll of its session), also when the owner asked it to see the work through, unless the hand-over's output names the wait", the same in the four cards.
+
+## Did anything unplanned change?
+No file changed that no task names. Three changes go a little beyond their task's words and are inside its purpose:
+- `govkit/bin/lib/usage.mjs` (+23 lines: `resultLine`, `parseResult`, `workerResultsIn`) is named only by task 2's Read line; it holds the reading and writing of the recorded times that 2.1 and 2.2 ask for.
+- `restart-run.sh` was corrected by the planning session before its run (the models of `govkit.yaml`, one key to a line); the evidence says so.
+- One existing assertion of `hand-rereview.test.mjs` ("session: not renamed" on plain `pi`) changed because plain `pi` now names no session (7.4); two status assertions of `hand-packets.test.mjs` changed in wording only.
+`plans/session-orchestration/plan.md` and `ledger.md` are the change's own records.
+
+## Was every action taken covered by an approval?
+Compared: the sections "Actions that needed a yes" of entries 7 to 18 and 21 to 24, the "Actions:" lines of tasks 10 and 11, the plan's two actions, and the owner's words on the ledger (entry 19, "Approve all"; entry 24, "Now").
+- Entries 17 and 23: starting, messaging, interrupting (stopping or killing a throwaway worker's process, detaching one worker) and closing throwaway Paseo sessions, and removing the throwaway workspaces and projects. Covered by the plan's first action and task 10's Actions line. The cost, 18.72 dollars, is inside the 30 the owner allowed.
+- Entry 24: one restart of Paseo's daemon, at 12:47:18 UTC on the owner's "Now", and throwaway sessions, a workspace and a project made and removed. Covered by the plan's second action and task 11's Actions line. The two runs without the restart are the form step 11.2 asks for.
+- Every other entry: none taken.
+Nothing was taken that is not covered. One file a worker's session left outside the runs' folder (/tmp/pi-bash-5c8559adad28589b.log) was rightly not deleted.
+
+Within its listed parts, its ratings and the requirements the item did not name (the packet's entry asks this under a heading of its own, which `govkit record submit` refuses, so it is answered here):
+- Parts: every changed file is in the plan's Parts affected except `govkit/bin/lib/usage.mjs` (note 2); `tests/govkit/hand-shared.mjs` is under `tests/govkit/`.
+- Ratings: nothing raised them. Risk stays middle: no check or guard is weakened, and a revert undoes it. Reach and openness are as rated.
+- Other requirements: execution's "a worker returns its result and commits nothing" holds (only the handing session's command files). Distribution's refusal of an update while an agent runs in a change's worktree is untouched. The update command, named in Parts affected as a user of the launcher, was not changed and needs no change. `design.md` still says under "What the kit does not guarantee" that commands own the mechanics of sessions; that is true of the mechanics and was offered as a follow-up by task 9.
+
+## Were the planned tests and documents made?
+Tests: the three new files and the cases named for tasks 1 to 7, 12 and 13 exist and ran in the proofs and the project check. What is short of the plan's Tests section:
+- "held work still has its plan reviewed" (task 5): no case takes `plan written` for held work with a launcher and sees the reviewer started; the one hold test (`hold.test.mjs`) has no launcher. Finding 3.
+- "two checks at the same moment file once" and "a stop and a check at the same moment leave one outcome": the cases run the second call after the first, so the lock's waiting path is not exercised (note 4).
+- The everyday run took 232.2 s against the 180 s target; the plan expected 10 to 20 s more than 160 s. It is reported, as the plan says, and fails nothing (note 6).
+Documents: each planned document was written for its reader and makes its points. Checked against the code: the operations table, the fall-back, the check, who owns a hand-over, the timer, the expected time, closing. Two things are not true of what was built:
+- `hand-over.md`, "A host that cannot tell or wake a session": "The timed wake-up only is missing: the notice brings it back, and the hand-over names `govkit hand wait <id>` for a notice that is lost." Since task 13 the hand-over prints "if the notice is lost, the next kit command for this change checks the worker" and no wait command. Finding 2.
+- `hand-over.md`, "How it came back": "no wake-up of the hand-over had come due". The code compares with the first of the wake-ups now set, which `hand again` moves (note 3).
+`hand-over.md` grew by about 240 lines; they are reasons and rejected alternatives, which the standard allows. "The timer" restates a little of `setWakeup` (the expiry, the single firings); harmless.
+
+## Is each scenario shown by evidence?
+The plan proposes no Delivered text of its own; the scenarios are the item's.
+
+A hand-over does not hold the session that makes it
+- Work is handed on: shown by the returns-at-once test and by every live run of round 2 (the session ended its turn after each hand-over).
+  To check: in a planner's session ask for a piece of research; it should name the worker and a time in minutes and stop; write to it while the worker runs and it should answer.
+- The expected time: shown by the expected-time test (starting figure, the middle from five, minutes given).
+  To check: the line `expected: <n> minutes (…)` in the hand-over's output says "the starting figure" or "the middle of <n> recorded results"; in the live runs workers took 0.3 to 3.4 minutes against a starting figure of 10, so expect the figure to be high until five are recorded.
+- The session would move on while its worker is out: shown by the route-refused test.
+- A step is given up while its worker is out: shown by the same test (`blocked`, `findings`, `withdrawn`).
+- A host that cannot wake a session: shown by the test of plain `pi` and of a call outside any session.
+
+A worker's result comes back without the owner acting
+- A worker finishes: shown live, 10 of 10 by the notice.
+  To check: after a hand-over do nothing; within seconds of the worker ending the planner should start a turn by itself, run `govkit next <name>` and show what the worker found.
+- A worker fails or is stopped: shown live, 3 of 3, and across the restart.
+  To check: archive or kill a worker's session in Paseo while it runs; the planner should say at once that it failed and why, and a failed worker's session should still be in the list (after a kill; an archived one is closed by you).
+- No result by the expected time: shown live (lost notice, 5 passes) and by the check tests.
+  To check: hand with `--minutes 1` to a worker that takes longer; about two minutes later the planner should wake, run `govkit next <name> --timed` and say how the worker stands.
+- The session does not say when to check again: shown by the tests (a wake-up set when none lies ahead; the two choices after the hour) and live once (round 1, hang run 2). After the hour no further wake-up is set (note 5).
+- The handing session is busy: shown live, 3 of 3.
+  To check: start a long command in the planner and let the worker end meanwhile; the command's answer should come whole, and the result be filed after it.
+- A check meets a running turn: shown by the test that the check sets a wake-up ten minutes on when none lies ahead; not shown live.
+- An ask is open: shown live, 3 of 3.
+  To check: leave a planner's "Say yes to …" unanswered while its worker ends; it should file the result, ask nothing new and repeat the same question once.
+- The handing session cannot be reached: shown by two tests and live once, for a session other than the worker. Not true when the worker itself runs a kit command for the change after its planner is closed (finding 1).
+- A command from outside the handing session: shown by the test.
+- A notice arrives twice: shown by the files-once test (a second check and a wait file nothing again).
+- How it came back is recorded: shown by the tests and by the live commit 8ffe6f0 (`Govkit-Worker-Result: kind=research;minutes=1.9;came=later`).
+
+A step starts the hand-over that must follow it
+- A plan that needs a fresh reviewer: shown by the test and live, 3 of 3.
+  To check: record a plan that needs a fresh reviewer; a session titled `plan-review · <plan>` should appear in Paseo with no further command.
+- A delivery that needs a fresh reviewer: shown by the test (after the mechanical check); not live.
+- Tasks: shown by the test "route never hands tasks".
+- Held work: the code holds only tasks and the build, so the review is still started; no test shows the route starting it for held work (finding 3).
+- A host that cannot start a session: shown by the test (no launcher, outside a session, a failed start).
+
+A finished session is closed
+- A result is filed: shown by the tests (the check and the wait) and live.
+  To check: after a result is filed the worker is gone from `paseo ls` and still listed by `paseo ls -a`; `paseo logs <id>` still prints its log.
+- A failed worker: shown by the tests and live (kept until the work is handed again).
+- A change ends: shown by `hand-end.test.mjs` for acceptance and both withdrawals; not live.
+  To check: after you accept this change, `paseo ls` should show no worker of it, `paseo schedule ls --all` no timer named `govkit-…` for it, its workspace archived, and the planner's session still there.
+
+Every host is reached through the same operations
+- A host that lacks an operation: shown by the contract test and the plain `pi` cases.
+- A new host: shown by `launch-contract.test.mjs`, which runs the same cases over each adapter.
+
+## What could be improved
+- The mechanical check flags a Proof as failed when it is a `grep` that must print nothing and so exits 1 · why: two false "proof failed" flags on this delivery, which alone make a fresh review due and have to be explained by each reviewer · seen: the flags for tasks 7 and 12 of session-orchestration · for: review
+- The mechanical check's "Size" and "Named by a step, and not changed" count only what changed since the last plan review, while its first line says "Tasks: all" · why: the reviewer is told 6 files and +24 lines for a change of 31 files, and is given a list of 21 files as "not changed" that the change did change · seen: the mechanical check of session-orchestration at a56ad8a2d · for: review
+- The everyday test run took 232 s against its 180 s target after this change; `tests/TESTING.md` asks for a follow-up when two runs in a row are over it · why: every change waits for this run · seen: "Project check: … passed · 232.2 s" in the mechanical check · for: review
+- The entry a delivery-review packet gives its worker has the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", and `govkit record submit` refuses that heading as not one of the template's · why: a reviewer who answers every section, as the packet says, is told the result is incomplete and has to fold the answer into another section · seen: packet of delivery-review-20261208132155, "Result to fill"; the submit's answer "is not one of the template's headings" · for: review
+
+## Findings
+- [open] A worker can take its own hand-over over. The check runs before every kit command that names the change, and `checkOne` lets the session that runs it take a hand-over over when the session that made it is closed or gone, without excepting the hand-over's own worker. Each packet tells its worker to run `govkit record submit <plan> …`. With the planner closed (after `open` the planner sits in another workspace, so its workers are not closed with it), the worker's own command records the worker as the owner and sets the wake-ups for the worker; the worker then ends, stays open and is woken to check itself, and any other session is told "shown only" and files nothing, so the result is not filed while the worker's session is open. The scenario "The handing session cannot be reached" is then untrue. A session whose id is the hand-over's `ref` should be shown the state and write nothing, with a test · evidence: `govkit/bin/lib/hand.mjs`, `checkOne` (the `mayAct`/`takeover` lines and the running branch that calls `rewake`); `govkit/bin/govkit.mjs`, `doCheck` and `named` (`record: pos[1]`); the packet's last line · touches: delivery
+- [open] `govkit/docs/hand-over.md`, "A host that cannot tell or wake a session", says that with only the timed wake-up missing "the hand-over names `govkit hand wait <id>` for a notice that is lost". Since task 13 the hand-over prints "if the notice is lost, the next kit command for this change checks the worker" and names no wait · evidence: `govkit/docs/hand-over.md`, that bullet; `govkit/bin/lib/hand.mjs`, the end of `handRun` (the `no wake-up set` line) · touches: delivery
+- [open] The planned test "held work still has its plan reviewed" (Tests section, task 5) was not written: no case takes `plan written` for held work with a launcher and sees the reviewer started and no task handed. The scenario "Held work" is marked as confirmed by proof and has none for the route's start · evidence: `tests/govkit/hand-rereview.test.mjs` (the seven "route …" cases); `tests/govkit/hold.test.mjs` line 44, which has no launcher · touches: delivery
+- [note] The flags "proof failed, task 7" and "proof failed, task 12" are greps that must print nothing; each printed nothing and exited 1, which is the pass · evidence: the mechanical check, "Proofs run"
+- [note] `govkit/bin/lib/usage.mjs` changed (+23 lines) and is not in the plan's Parts affected; task 2's Read line names it and the change is the recorded times of 2.1 and 2.2 · evidence: `git diff 8bde219f4..a56ad8a2d -- govkit/bin/lib/usage.mjs`
+- [note] "After the notice" is decided against the first of the wake-ups now set (`h.wakeups.first`), which `govkit hand again` moves forward; the plan and `hand-over.md` say "no wake-up of the hand-over had come due". After a moved check, a result filed by any command that is not timed is recorded as come by the notice, also when the notice was lost · evidence: `govkit/bin/lib/hand.mjs`, `checkOne` (`notified`), `rewake`
+- [note] The cases for "two checks at the same moment" and "a stop and a check at the same moment" make the second call after the first has ended; the waiting path of `withHandLock` is not exercised by any test · evidence: `tests/govkit/hand-return.test.mjs` lines 158 to 174 and 217 to 235
+- [note] From an hour past the first check the check sets no further wake-up. A planner that then tells the owner, for a worker whose notice is not set or is lost, is not woken again; the requirement's "a next check lies ahead whenever a check finds a worker out" ends there, as the plan's decision "waiting must have an end" has it · evidence: `govkit/bin/lib/hand.mjs`, `checkOne` (`pastHour >= 60` returns before the wake-up is set)
+- [note] The project check took 232.2 s against the 180 s target for the everyday run; the plan expected about 170 to 180 s. Reported, as the plan says, and offered as a follow-up · evidence: the mechanical check, "Project check"; `tests/TESTING.md` lines 30 to 34
+- [note] The refusal `not-started` of the take-in still ends "start it again, then run govkit hand wait <id>" on a host that can wake a session, where task 12 made the other refusals name the check · evidence: `govkit/bin/lib/hand.mjs` line 625
+- [note] The hand-over's last line says "the host tells this session when the worker ends" also when the notice is not set and only the timer is; there the session is woken at the first check instead. The line above it says "notice: not set" · evidence: `govkit/bin/lib/hand.mjs`, the end of `handRun`
