@@ -418,3 +418,206 @@ none
 ## Findings
 - [note] A `---` line directly under a step line, with no blank line between, is not skipped by the reader: it is joined to that step's text ("… ---") and raises no problem. The guide describes only the divider after a blank line, which is what the plan names · evidence: `.agents/skills/move-from-old-kit/move.mjs` `readSpec` (the divider skip applies only when no step is open; otherwise the continuation branch runs)
 - [note] The report's line on renamed empty branches says a deleted one can be made again "for about two weeks"; the guide does not repeat that figure, as it depends on the project's git settings · evidence: `move.mjs` `finish`, the "Left for you" lines
+
+---
+
+entry: 8
+kind: delivery-review
+record: plan-ledger
+plan: move-helper-fixes
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 6dd9405de
+summary: All three tasks are delivered as planned and every proof passed; the three flags are mechanical false alarms, and two small notes are left that need no change.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern "divider" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 0.4 s
+        1..2
+    ok 1 - survey
+      ---
+      duration_ms: 6.115032
+      type: 'suite'
+      ...
+    1..1
+    # tests 2
+    # suites 1
+    # pass 2
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 332.210961
+- task 1 · `node --test --test-name-pattern "cannot rewrite|divider" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 0.8 s
+        1..3
+    ok 1 - survey
+      ---
+      duration_ms: 489.745276
+      type: 'suite'
+      ...
+    1..1
+    # tests 3
+    # suites 1
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 793.594085
+- task 2 · `node --test --test-name-pattern "holds|refuses each broken rule|deletes the merged" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 5.3 s
+        1..1
+    ok 3 - finish
+      ---
+      duration_ms: 1885.966834
+      type: 'suite'
+      ...
+    1..3
+    # tests 4
+    # suites 3
+    # pass 4
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5250.307943
+- task 3 · `grep -c "already in the default branch's history" .agents/skills/move-from-old-kit/SKILL.md` · exit 1 · 0 s
+    0
+- task 3 · `grep -n "merge-tree\|would change nothing" .agents/skills/move-from-old-kit/SKILL.md` · exit 0 · 0 s
+    223:| holds nothing | it has such commits, but a trial merge into the default branch (`git merge-tree --write-tree`) would change nothing: the result is the default branch's own files | no | renamed to `old-kit/<name>`, unchanged; the ask lists it apart, and the report asks the owner which to keep (step 7) |
+
+## Mechanical check
+- Size: 3 files changed, +138 -39 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 5): no. A `---` directly after a step line with no blank line between is still read as a continuation of that step, as before ("no step is open" is read as: after a blank line or a scenario heading)., task 2 (entry 6): no. Detail: "fully merged" (deleted) is the stored `merged` flag, set in the survey from a successful count of zero. The decisions read that flag, not the count. The survey's "lists what an old-kit project holds" case is not covered by the Proof and was not run, as the testing standard says. Its assertions read only fields that still exist (`ahead`, and name/folder/branch of the in-flight entries).
+- Open or note findings in the evidence: 6.1 [note] The survey's `S.branches` entries gain `merged`, `work` and `files`, and the in-flight entries gain `ahead` and `files`, so the survey fingerprint changes. A move applied under the old helper would stop at finish with survey-changed (as plan review note 4 expects) · evidence: move.mjs surveyFingerprint, finish, 7.1 [note] A `---` line directly under a step line, with no blank line between, is not skipped by the reader: it is joined to that step's text ("… ---") and raises no problem. The guide describes only the divider after a blank line, which is what the plan names · evidence: `.agents/skills/move-from-old-kit/move.mjs` `readSpec` (the divider skip applies only when no step is open; otherwise the continuation branch runs), 7.2 [note] The report's line on renamed empty branches says a deleted one can be made again "for about two weeks"; the guide does not repeat that figure, as it depends on the project's git settings · evidence: `move.mjs` `finish`, the "Left for you" lines
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 230 s
+- Proof lines: task 1 1d843f5780c7; task 2 f50d99d34f94; task 3 8f20ddd293d1
+- Checked on: code 107cb7a6e2c6fe0b0fe94ce4dfa3b4ef9e79f793 · default branch 8bde219f476b0001935f5eee53b252dc8b0b8f30 · project check passed
+flags: proof failed, task 3; differs from the task, task 1; differs from the task, task 2
+
+## What was read and what the check flagged?
+I read the mechanical check, the plan (tasks 1 to 3, the Tests and Documentation sections, Decisions, Actions that need a yes), research #36, evidence entries 5, 6 and 7, and the whole diff 92b6148a6..6dd9405de of the three changed files: `move.mjs`, the test file and `SKILL.md`. I also read `govkit/bin/lib/git-store.mjs` `git()` to see how the trial merge's env is passed. The project check passed (230 s). All five proof commands ran.
+
+The check raised three flags. None is a real defect:
+- "proof failed, task 3": the proof is `grep -c "already in the default branch's history" …`, which should print 0. It did print `0`, but grep exits 1 when the count is 0. The proof as written is met; only its exit status trips the check (see the follow-up below).
+- "differs from the task, task 1" and "task 2": both evidence entries answer "Differs from the task" with "no." and then add a detail. Neither detail is a departure. Task 1: a `---` straight after a step line is read as before, which matches the plan's "every other line is read as before". Task 2: "merged" is the stored flag set from a successful count of zero, which is what the plan means by "fully merged".
+
+## Is each task delivered as planned?
+- **Task 1, the divider skip.** `readSpec` now returns early on `!part && l.trimEnd() === '---'`, and only in scenario mode. Subtask 1.2 asked for a line that is exactly `---` once its end spaces are trimmed. The code trims trailing spaces only, so a leading-space `   ---` is still refused. That is stricter than "end spaces", is harmless, and matches research #36: none of the 23 real dividers is indented. The comment above the reader says the line is skipped (1.3). The two planned reader cases exist. One checks that a spec with dividers (one of them with trailing spaces) gives no problem and is `deepEqual` to the spec without dividers. The other checks that an `- **OR**` line and prose after a blank line are still two problems. The proof ran with exit 0: 2 tests, then 3 together with "cannot rewrite".
+- **Task 2, the branch verdict.**
+  - **2.2:** the new `branchVerdict` works as planned.
+    - A count of 0 means merged.
+    - A count that fails or cannot be read (null) means work.
+    - Otherwise it runs `merge-tree --write-tree` with `GIT_OBJECT_DIRECTORY` set to a mkdtemp folder and the project's common-dir objects as an alternate. The folder is removed in `finally`.
+    - The branch holds nothing only when the first output line equals `<main>^{tree}`. A conflict (exit 1), any other failure, an unrelated history or an old git returns null through `tryGit` soft, which means work.
+    - `files` is counted from the merge base, and is null when there is no merge base.
+    - `git()` merges the given env over `process.env`, so PATH and HOME stay set.
+  - **2.3:** every use of the count that decides something now reads the verdict:
+    - in flight: `work`
+    - the old-kit collision check: `!merged`
+    - the ask's three lists: `merged`, `work`, and neither
+    - the parked follow-up: `work`
+    - delete or rename at the finish: only `merged` is deleted.
+    No decision reads `ahead` any more.
+  - **2.4:** the survey line gives one of three texts.
+  - **2.5:** the ask has a separate list for branches that hold nothing. Under "Left for you", the report lists them with their last commits, asks which to keep, and gives the two-week remark.
+  - **2.6:** both refusals for a change with a branch carry the size and the three ways out. A change in flight by its folder alone keeps today's message.
+  - **Proof:** exit 0, 4 tests.
+- **Task 3, the guide.** It is checked under "Were the planned tests and documents made?" below. The proof printed `0` and line 223 as asked.
+
+## Did anything unplanned change?
+No. The check lists no changed file that no step names, and no named file left unchanged. The diff stat also shows `plans/move-helper-fixes/ledger.md`, which holds the change's own records. Each hunk in the three files belongs to its task: imports, `tryGit` env, reader, verdict, survey line, refusals, ask, finish and report in `move.mjs`; the new and extended cases in the test file; the guide passages. `capabilities/distribution.md` is unchanged, as planned: it is written at acceptance.
+
+**Parts, ratings and other requirements.** Yes, on four checks:
+- **Parts.** Every changed file is in the plan's Parts affected: the skill folder and the test file.
+- **Ratings.** Reach stays low: only the helper, its test and its guide change, and nothing else in the kit imports `branchVerdict` or the reader. Risk stays as rated. The one path that deletes a branch is narrower than before: a failed count used to read as merged and be deleted, and now it is kept. Openness is unchanged.
+- **Other requirements of distribution.** I checked the R5 scenarios the item does not change: Specs become capabilities, regrouping, out-of-date specs, history kept, unfinished wants, the old kit replaced, places that call the old kit. No code serving them changed, except that the report gains lines, which fits "The report".
+- **Other capabilities.** The update requirement's "A leftover branch" (R3) concerns `update`, not the move, and its code is untouched. No other capability reads this helper.
+
+## Was every action taken covered by an approval?
+None was taken. I compared three sources:
+- the evidence entries 5, 6 and 7: each says "Actions that needed a yes: none";
+- each task's "Actions: none" line;
+- the plan's "Actions that need a yes: none".
+
+The diff touches only this branch. The tests build their repositories in temporary folders. Nothing was written into dagster-etl or adr-production.
+
+## Were the planned tests and documents made?
+**Tests.** All the planned tests are there:
+- **Two reader cases:** present, as described in task 1.
+- **The verdict case:** one temporary repository from the existing `oldProject` fixture, removed by the file's existing cleanup. Branches that hold nothing:
+  - merge-only;
+  - squashed;
+  - squashed and then main moved on (the plan's "merged and main moved on");
+  - the fixture's merged-one.
+
+  Branches that hold work:
+  - real;
+  - evil merge with a hand-made file;
+  - conflict;
+  - unrelated history, where the trial merge fails;
+  - the fixture's open-one.
+- **The "writes nothing" assertion:** the case lists the project's object files before and after the survey and finds them equal.
+- **The finish case:** it adds `change/empty-one`, a merge of main. Its checks: the ask lists it apart, it is renamed and not deleted, and the report question names it with its last commit. The assertions on merged-one and open-one stay.
+- **The refusal row:** one new row checks the count and each way out. The two existing rows still match.
+- **Case names:** they hold "divider" and "holds", as the proof lines need.
+
+One small gap. The merge-only branch in both cases is merged from main's current tip, so main has not moved after the merge. The plan's "main then moved on" case is covered only by the squashed branch. A merge-only branch with main moved on afterwards (research #36, case 1) is not pinned. Git decides that case, and the code path is the same, so this is a note.
+
+**Documents.** `SKILL.md` makes each planned point to the agent running a move, and each point is true of the code:
+- a new section "The `change/` branches" states the rule once, as a table of the three verdicts;
+- step 6 and the passage on what `finish` does point to that section, and the wrong "already in the default branch's history" wording is gone;
+- step 7 asks the owner which renamed empty branches to keep, and deletes the others only on their yes;
+- "Changes in flight" says what counts as in flight and gives the three ways out, with the survey run again afterwards;
+- the `unreadable-spec` row lists every problem the reader raises (I checked them against `readSpec`) and says a lone `---` after a scenario, with a blank line before it, is left out;
+- the `check-refused` row names the size and the three ways out;
+- it says git 2.38 or later is needed, and what happens with an older git;
+- the undo recipe covers a renamed empty branch that was deleted.
+
+## Is each scenario shown by evidence?
+- **Changes in flight (proof):** shown.
+  - The refusal table still refuses open-one when it is neither parked nor finished.
+  - The verdict case keeps live-one (folder) and the branches that hold work in flight.
+- **A branch that holds nothing (owner):** shown by tests.
+  - The verdict case: merge-only, squashed and moved-on are `work: false` and absent from the in-flight list. The survey line reads "1 commit(s), and a merge into main would change nothing".
+  - The finish case: empty-one is renamed, not deleted, and the report names it with its last commit and asks.
+
+  To check: run `node .agents/skills/move-from-old-kit/move.mjs survey /home/ubuntu/Dev/adr-production` from this worktree. You should see:
+  - "Changes in flight" without `glossary-file-name-matching`;
+  - the branch line `change/glossary-file-name-matching · 1 commit(s), and a merge into main would change nothing`.
+
+  The survey writes nothing in the project.
+- **A branch that holds work (owner):** shown by tests.
+  - The verdict case: real, evil, conflict, unrelated and open-one hold work, are in flight, and the survey shows commit and file counts.
+  - The refusal row: the size and all three ways are named.
+
+  To check: run `node .agents/skills/move-from-old-kit/move.mjs survey /home/ubuntu/Dev/dagster-etl`. You should see:
+  - `report-only-ci` and `naming-valuation-dashboard-release` still under "Changes in flight";
+  - their branch lines reading "1 commit(s) and 1 file(s) not on master" and "44 commit(s) and 359 file(s) not on master" (research #36 counts; the file count is taken from where each branch left master).
+- **Specs become capabilities, Specs that are better regrouped, A spec that looks out of date, History is kept, Unfinished wants, The old kit is replaced, Places that call the old kit (proof, unchanged):** no code serving them changed, and the project check passed.
+- **A divider line in a spec (owner):** shown by the two reader cases. A spec with dividers reads equal to the same spec without them. An OR line and loose prose are still problems beside dividers.
+
+  To check: in the same dagster-etl survey, the section "THE MOVE CANNOT REWRITE" should:
+  - no longer list dagster-cli-operations, dax-concurrent-extraction, dax-query-component or sync-parallelization;
+  - list one line for file-resolver-sharepoint, the `- **OR**` line;
+  - list canonical-publication-admission, optimize-etl-protocol and perf-optimization-log as before.
+- **The report (proof):** shown. The finish case asserts four things in the report:
+  - deleted: merged-one, with its last commit;
+  - renamed: 2;
+  - the question about empty-one, with its last commit and the two-week remark;
+  - the undo text.
+
+The plan's report row reads "as before (held nothing.": that is a truncated sentence in the plan, not a gap in the delivery.
+
+## What could be improved
+- The mechanical check marks a proof as failed when it is `grep -c` expecting 0, because grep exits 1 on a zero count even though the printed value is the one the proof asks for · why: it raises a false "proof failed" flag every reviewer has to explain away; a plan could write such proofs as `! grep -q …`, or the check could judge a proof by what it says it prints · seen: the mechanical check of this review, task 3 · for: review
+- `git-store.mjs` treats `merge-tree` as a call that may change refs, so each trial merge clears the git memo (the executor raised this too, in evidence 6) · why: a survey of a project with many branches repeats its read-only git calls · seen: govkit/bin/lib/git-store.mjs `afterCall`, the branch verdict's trial merge · for: new
+
+## Findings
+- [note] A parked change that is in flight by its folder, and whose `change/` branch holds nothing, gets a follow-up saying "It has no unmerged branch", while that branch is now kept as `old-kit/<name>` (before this change it was deleted). The sentence is accurate in spirit, because the branch holds nothing, but it does not name the kept branch. The report's empty-branch question does name it · evidence: `.agents/skills/move-from-old-kit/move.mjs` `finish`, the parked follow-up loop (line 636)
+- [note] The verdict tests pin a merge-only branch only where main has not moved after the merge. The case where main moves on after the merge (research #36, case 1) is shown only through a squashed branch. Git decides it, and the code path is the same · evidence: `tests/govkit/move-from-old-kit.test.mjs`, the verdict case and the finish case's `change/empty-one`
+- [note] The divider skip trims only trailing spaces (`trimEnd`), so an indented `---` is still refused. Subtask 1.2 says "end spaces". This is stricter and harmless: no real divider is indented (research #36) · evidence: `move.mjs` `readSpec`, the line `if (!part && l.trimEnd() === '---') return;`
