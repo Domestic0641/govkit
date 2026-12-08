@@ -143,3 +143,81 @@ meaning-unchanged: yes
 - [note] For the failing-finish case, the records worktree (and a `records` branch, if the scratch project has none) must exist before `check`/`apply` and be left in the proposal's "## Worktrees" with owner words. Otherwise `finish` refuses `check-refused` or `survey-changed` before its commit and never reaches the fault · evidence: move.mjs:238, :444-449, :616; git-store.mjs:376-377
 - [note] The push sentence in SKILL.md should speak of pushes the moving session makes (of `main` after the merge, of `records` after finish). It should not reach pushes the kit later makes in the moved project under its publishing setting, which capability authority does not put on the always-yes list · evidence: capabilities/authority.md:88-90; plan Documentation section
 - [note] The label `move-from-old-kit` is accepted by the code but is neither a plan nor "direct work" as the follow-up template words it; harmless for this change (nothing reads it to decide), offered as a follow-up above · evidence: govkit/records/follow-ups.md:40; follow-up.mjs:79-84
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: move-helper-small-faults
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: b0e9e09ee
+summary: A finish that fails after its commit now refuses finish-failed with what it did and how to undo it; its follow-ups are seen in move-from-old-kit
+task: 1
+outcome: done
+worker: tasks-20261208201249 · claude-bridge/claude-opus-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/move.mjs`: from the commit on the move's branch onwards, `finish` runs inside one try and notes each change as it makes it (the commit with its short id, the purposes committed on the records branch, each follow-up by id, each deleted branch with its last commit, each rename with both names, the worktree removal). On any throw, a new `finishFailed` builds one Refusal `finish-failed (stop): <first line of cause>`, then "Done before it failed:" with one `  - <step>` line each (or `  nothing`), then "To undo it:" with one line each: worktree remove (only when it is still there), `branch -D move-to-govkit` (when committed), `branch -m` back for each rename, `branch <name> <sha>` for each deleted branch, and the records paths to drop from the records branch; then "Then start the move again from apply." It does not say nothing was written and undoes nothing. Everything before the commit (checks, order, refusals, survey, state file) is untouched; a successful finish makes the same changes in the same order and prints the same report.
+- The `file` helper stores `seenIn: 'move-from-old-kit'` instead of `'direct work'`.
+- `tests/govkit/move-from-old-kit.test.mjs`: new case "a finish that fails part-way …": a `records` branch checked out in a second worktree, left in the proposal's "## Worktrees" on owner words, so the records commit refuses after the move's commit; it reads the code, the done lines and the undo lines as separate parts, checks main is unchanged and the commit exists; the second worktree is removed in a `finally`. The existing successful finish case gains one assertion that every filed follow-up's stored seen-in is `move-from-old-kit`.
+
+## Proof observed
+`node --test --test-name-pattern "fails part-way|commits the branch and the records|has changed since apply" tests/govkit/move-from-old-kit.test.mjs`: tests 3, pass 3, fail 0 (about 6 s; the cleanup guard in `after` raised nothing). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: move-helper-small-faults
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: b0e9e09ee
+summary: The move's guide now says a push needs the owner's own words each time, its table of refusals has every refusal the helper can give, and a test fails when one has no row.
+task: 2
+outcome: done
+worker: tasks-20261208201403 · claude-bridge/claude-fable-5-2
+
+## Done
+- `tests/govkit/move-from-old-kit.test.mjs`: one new case at the end of the file, "the guide's refusal table has a row for every refusal the helper can give". It reads `move.mjs` and `SKILL.md` in-process, collects every code given to `stop(` and every `…-failed (stop)` code built directly, and fails naming each code that does not stand in backticks in the first column of the table under "Refusals and what to do". It also fails if the source scan no longer finds `check-refused`, `apply-failed`, `finish-failed` or `unknown-step`, so it cannot pass by finding nothing.
+- `.agents/skills/move-from-old-kit/SKILL.md` (reader: the agent that runs a move; kind: for users). Points made, each once:
+  - near the top, a paragraph "A push needs the owner's own words, each time": the moving session pushes nothing the move made (the default branch after the merge, the records branch after `finish`) unless the owner's words name that push; neither the yes to the move nor the yes to the merge covers it. It speaks only of pushes by the moving session, as the plan review's note asked.
+  - step 8 (the merge) points to that paragraph and does not restate it.
+  - table of refusals: the `check-refused` row says the helper's message gives every problem and that the row's list is of examples, and adds a change called finished that the survey still shows in flight; a new row `unknown-step`; a new row `finish-failed` (read what was done, undo exactly that as the message says, start again from `apply`).
+  - "Undoing a move": one sentence saying the same for a finish that failed part-way.
+  No other passage of the guide changed. Checked against `move.mjs` as task 1 left it: `finishFailed` (the message's "Done before it failed" and "To undo it" parts, and "Then start the move again from apply"), `problemsOf` (the finished-but-in-flight problem), and the `unknown-step` stop.
+
+## Proof observed
+`node --test --test-name-pattern "refusal table" tests/govkit/move-from-old-kit.test.mjs`: before the guide was edited it failed, naming `finish-failed` and `unknown-step` as missing; after the edit, 1 passed, 0 failed. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The guide says a failed finish is undone "as it says", not "with the commands given", and says it fails "at its commit of the move's branch or at a later step": the helper's undo list can hold a line that is not a command ("drop from the records branch: …"), and a failure of the commit itself also gives `finish-failed`, with nothing listed as done · evidence: .agents/skills/move-from-old-kit/move.mjs `finishFailed` and the `try` in `finish`

@@ -603,6 +603,18 @@ const purposeText = (S, P, name, owner, base, env) => {
   const c = P.capabilities.get(name);
   return footText(`# ${name}\n\n## Purpose\n${PURPOSE_FIELDS.map(f => `- **${f}:** ${c.fields[f]}`).join('\n')}`, [['entry', '1'], ['kind', 'purpose'], ['record', 'capability'], ['action', 'move-from-old-kit'], ['route', 'none'], ['date', today()], ['session', env.GOVKIT_SESSION ?? env.PI_SESSION_ID ?? 'unknown'], ['authority', collapse(owner)], ['base', base], ['summary', collapse(c.fields['What it is'])]]);
 };
+// A finish that failed after its commit: what was done, one line each, and the commands that undo exactly that. It undoes nothing itself.
+function finishFailed(e, {top, W, done, undo}) {
+  const why = String(e?.message ?? e).trim().split('\n')[0];
+  const cmds = [];
+  if (!undo.worktreeRemoved && existsSync(W)) cmds.push(`git -C ${top} worktree remove --force ${W}`);
+  if (undo.committed) cmds.push(`git -C ${top} branch -D ${BRANCH}`);
+  for (const r of undo.renamed) cmds.push(`git -C ${top} branch -m ${r.to} ${r.from}`);
+  for (const d of undo.deleted) cmds.push(`git -C ${top} branch ${d.name} ${d.last.split(' ')[0]}`);
+  const records = [...undo.purposes, ...undo.filed.map(i => `follow-ups/${i}.md`)];
+  if (records.length) cmds.push(`drop from the ${RECORDS_BRANCH} branch: ${records.join(', ')}`);
+  return new Refusal(`finish-failed (stop): ${why}\nDone before it failed:\n${done.length ? done.map(d => `  - ${d}`).join('\n') : '  nothing'}\nTo undo it:\n${cmds.length ? cmds.map(c => `  ${c}`).join('\n') : '  nothing to undo'}\nThen start the move again from apply.\n`);
+}
 export function finish(folder, {owner, env = process.env} = {}) {
   if (!collapse(owner)) throw stop('needs-owner', 'finish takes the owner\'s own words, given to the ask that check printed: --owner "<their words>". Ask them, then run it again.');
   const first = survey(folder), W = worktreePath(first.top);
@@ -621,12 +633,19 @@ export function finish(folder, {owner, env = process.env} = {}) {
   const now = new Map((tryGit(W, ['ls-files', '-s', '--', 'history/']) ?? '').split('\n').filter(Boolean).map(l => { const [m, h] = l.split('\t')[0].split(' '); return [l.split('\t')[1], `${m} ${h}`]; }));
   const changed = [...was].filter(([f, v]) => now.get(f) !== v).map(([f]) => f);
   if (changed.length) throw stop('history-changed', `${changed.length} file(s) would not arrive under history/ unchanged (${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}), most likely through a line-ending rule. Nothing is committed; the worktree is as apply left it. Find the rule (git check-attr -a <file>), tell the owner, and start again.`, '');
+  // From the commit on, each change is noted as it is made, so that a failure part-way can say what was done and how to undo exactly that.
+  const done = [], undo = {committed: false, purposes: [], filed: [], deleted: [], renamed: [], worktreeRemoved: false};
+  const filed = [], renamed = [], deleted = [], empty = [];
+  let sha1;
+  try {
   git(W, ['commit', '-q', '-m', `Move this project from the old kit to govkit\n\nThe owner approved the move: "${words}"`]);
-  const sha1 = tryGit(W, ['rev-parse', '--short', 'HEAD'])?.trim();
+  sha1 = tryGit(W, ['rev-parse', '--short', 'HEAD'])?.trim();
+  undo.committed = true; done.push(`committed the move on the branch ${BRANCH} (${sha1})`);
   const ctx = {repo: top, kitRoot: KIT_ROOT, env};
+  const purposes = [...P.capabilities.keys()].map(purposeFile);
   commitRecords({repo: top, files: [...P.capabilities.keys()].map(n => ({path: purposeFile(n), content: purposeText(S, P, n, words, base, env)})), message: `purposes: ${[...P.capabilities.keys()].join(', ')} (moved from the old kit)`});
-  const filed = [];
-  const file = (target, summary, why, seen) => filed.push(commitFollowUp(ctx, {target: checkTarget(top, target), summary: collapse(summary).slice(0, 200), seenIn: 'direct work', owner: words, bodies: {why, seen, approach: 'none', notChecked: 'nothing'}}).id);
+  undo.purposes = purposes; done.push(`committed the purposes on the ${RECORDS_BRANCH} branch: ${purposes.join(', ')}`);
+  const file = (target, summary, why, seen) => { const id = commitFollowUp(ctx, {target: checkTarget(top, target), summary: collapse(summary).slice(0, 200), seenIn: 'move-from-old-kit', owner: words, bodies: {why, seen, approach: 'none', notChecked: 'nothing'}}).id; filed.push(id); undo.filed.push(id); done.push(`filed the follow-up ${id} on the ${RECORDS_BRANCH} branch`); };
   for (const w of kept) {
     if (w.key === 'new') { file(w.target, w.summary, 'Found during the move to govkit (by the architect review or the moving agent), and kept by the owner.', 'In the move\'s proposal; the move carried the requirements as they were.'); continue; }
     file(w.target, w.summary, 'The owner kept this unfinished want of the old kit when the project moved to govkit; it needs requirements written and approved before it is planned.', `In the old kit's ${w.key}; its place after the move is history/${[...S.roadmaps, ...S.proposals].find(u => u.key === w.key).file}.`);
@@ -634,12 +653,13 @@ export function finish(folder, {owner, env = process.env} = {}) {
   const code = S.paths.filter(x => x.kind === 'code');
   if (code.length) file('new', `Update the code and settings that still use the old folders' paths (${MOVED.map(m => `${m}/`).join(', ')})`, `The move put these folders under history/, so ${code.length} file(s) that use their paths may no longer work.`, `${code.slice(0, 20).map(n => `${n.file} (lines ${n.lines.map(x => x.n).slice(0, 8).join(', ')})`).join('; ')}${code.length > 20 ? `; and ${code.length - 20} more (the survey lists them)` : ''}.`);
   for (const c of parked) { const kept = S.branches.some(x => x.work && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
-  const renamed = [], deleted = [], empty = [];
   for (const b of S.branches) {
-    if (b.merged) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); }
-    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); if (!b.work) empty.push(`${to} · last commit ${lastCommit(top, to)}`); }
+    if (b.merged) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); undo.deleted.push({name: b.name, last}); done.push(`deleted the branch ${b.name} · last commit ${last}`); }
+    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); undo.renamed.push({from: b.name, to}); done.push(`renamed the branch ${b.name} → ${to}`); if (!b.work) empty.push(`${to} · last commit ${lastCommit(top, to)}`); }
   }
   git(top, ['worktree', 'remove', '--force', W]);
+  undo.worktreeRemoved = true; done.push(`removed the worktree ${W}`);
+  } catch (e) { throw finishFailed(e, {top, W, done, undo}); }
   const dropped = P.placements.filter(p => p.dropped), droppedWants = P.wants.filter(w => w.kind === 'drop');
   const L = [`The move of ${top} is committed on the branch ${BRANCH} (${sha1}). ${S.default} is where it was.`, ''];
   L.push('Moved:', ...S.specs.map(s => `  ${s.name} (${s.requirements.length} requirements) → ${[...new Set(P.placements.filter(p => p.key.startsWith(`${s.name}/`) && !p.dropped).map(p => `${p.target}`))].join(' + ') || 'nothing'}`), ...state.capabilities.map(c => `  capability ${c.name}: ${c.requirements} requirements, with its purpose on the records branch`));

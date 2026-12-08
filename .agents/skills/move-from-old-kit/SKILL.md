@@ -21,6 +21,12 @@ The project folder is the top of its git checkout. Nothing is merged or
 pushed by any step; the project's own checkout and default branch are never
 changed.
 
+**A push needs the owner's own words, each time.** The session that moves a
+project pushes nothing the move made (the project's default branch after the
+merge, or its records branch after `finish`) unless the owner's own words
+name that push. Their yes to the move does not cover it, and neither does
+their yes to the merge.
+
 ## The order
 
 1. **Survey** (`survey <project>`). Writes nothing. Lists the old kit's
@@ -82,7 +88,8 @@ changed.
    ones they name.
 8. **The merge is a separate yes.** Merging `move-to-govkit` into the
    default branch is ordinary git in the project, done only on the owner's own
-   yes. This helper never merges.
+   yes. This helper never merges. That yes covers no push: see "A push needs
+   the owner's own words" at the top.
 
 ## What the agent decides (the judgment)
 
@@ -233,11 +240,12 @@ a change in flight and stops the move until it is settled like one.
 
 | Refusal | What it means | What to do |
 |---|---|---|
+| `unknown-step` | the first word after `move.mjs` is not one of the five steps | give `survey`, `check`, `apply`, `finish` or `worker`, then the project folder |
 | `no-folder`, `not-a-checkout-top` | the folder is missing or not the top of a git checkout | give the project's top folder |
 | `no-old-kit` | no `.openspec-kit/` | the project is not on the old kit |
 | `unreadable-spec` | a spec has something the move cannot rewrite (the survey names each line): in a scenario, a list line that is not a bold WHEN, THEN, AND or GIVEN (a `- **OR**` line, say), or other text after a blank line; a scenario without a WHEN or a THEN, or whose AND comes first; a scenario outside any requirement; a requirement title used twice; a heading other than the spec's own kinds. A lone `---` line after a scenario, with a blank line before it, is a divider and does not stop the move: it is left out | deal with that spec (the owner's decision), then start again |
 | `no-proposal` | no `.govkit/move/proposal.md` | write it |
-| `check-refused` | the proposal lists problems: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want not accounted for; a change in flight neither parked nor finished (for one whose branch holds work, the refusal says how much it holds and names the three ways out, as "Changes in flight" above has them); a worktree neither removed nor left; no architect review; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
+| `check-refused` | the proposal has problems, and the helper's message gives every one. Examples: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want not accounted for; a change in flight neither parked nor finished (for one whose branch holds work, the refusal says how much it holds and names the three ways out, as "Changes in flight" above has them); a change called finished that the survey still shows in flight; a worktree neither removed nor left; no architect review; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
 | `agents-running` | Paseo shows an agent running in the project or a worktree of it | wait until it stops, or ask the owner to stop it |
 | `history-changed` | a moved file would not arrive unchanged, most likely through a line-ending rule the move did not rewrite; nothing was committed | find the rule (`git check-attr -a <file>`), tell the owner, remove the worktree and branch, start again |
 | `bad-role`, `bad-specs`, `bad-model`, `no-paseo`, `no-workspace` | `worker` was given a wrong option, or Paseo cannot start a visible session in the project | fix the option; without Paseo, ask the owner how to run the review |
@@ -248,6 +256,7 @@ a change in flight and stops the move until it is settled like one.
 | `needs-owner` | `finish` has no words from the owner | ask the owner, pass `--owner "<their words>"` |
 | `no-worktree`, `no-state` | `finish` was run without a prior `apply`, or twice | run `apply` first |
 | `proposal-changed`, `survey-changed` | the proposal or the project changed since `apply`, so the owner's yes no longer covers it | run `check`, ask again, remove the worktree and branch, apply again |
+| `finish-failed` | `finish` failed at its commit of the move's branch or at a later step; it undid nothing | read its list of what was done, undo exactly that as it says (git commands, and the records to drop from the records branch, if any), then start again from `apply` |
 
 ## Undoing a move
 
@@ -261,4 +270,6 @@ and dropping the purposes and
 follow-ups the move recorded on the project's records branch (the report lists
 them). After `apply` and before `finish`, only the worktree and the branch
 exist: `git worktree remove --force <worktree>` and `git branch -D
-move-to-govkit`.
+move-to-govkit`. A `finish` that failed part-way (`finish-failed`) lists what
+it had done and says how to undo exactly that: do so, then start again from
+`apply`.
