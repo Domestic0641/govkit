@@ -1105,3 +1105,86 @@ none
 - [corrected] The delivery review's own question for simple work still asks only about the listed parts, the ratings and requirements the item did not name: the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?" of `govkit/records/plan-ledger.md` (delivery-review) and its criteria say nothing of the item, so the record a reviewer fills in does not ask what the card's step now asks. The heading must equal the card's `Ask:` line (`govkit/bin/check-cards.mjs:23`), and it is pinned in `tests/govkit/deliver.test.mjs:377` and `tests/govkit/records.test.mjs:169` and copied in `govkit/docs/what-every-record-asks.md:558`; none is a file of task 7, so the card's Ask was left as it is. A task is needed that changes the heading or its criteria, the card's Ask with it, the two tests and the copy · evidence: govkit/cards/delivery-review.md, `stays-within-plan`; govkit/records/plan-ledger.md:272-277 · touches: tasks · why: task 11 has the criteria under the section ask about the item first; the heading stays, as the card's Ask and two tests pin it
 - [note] Only the reviewer's packet says that a plan is not yet approved (`govkit/bin/lib/hand.mjs:229-230, 272`); `govkit start plan-review` in the calling session was not seen to print it, so the card's `read-plan` names the packet · evidence: govkit/bin/lib/hand.mjs; govkit/bin/lib/inputs.mjs:452-460
 - [note] For task 8: `govkit/design.md:167` still says "Simple work has no separate planner", and `govkit/docs/action-command.md:351` describes the simple path's question; both are files of task 8 · evidence: the lines named
+
+---
+
+entry: 15
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 9c396a546
+summary: The seven documents say the four ways in place of the two paths: the reasons and what was rejected, each new route, mark and refusal, the planner of simple work, the two merges, and the setting that lists files safe to edit in place.
+task: 8
+outcome: done
+worker: tasks-20261208234341 · claude-bridge/claude-fable-5-2
+
+## Done
+Each document was checked against the code, cards and rules on the branch at 9c396a546 and against research entries 63 and 64.
+
+- `govkit/docs/ratings-policy.md` · whoever changes the policy later · policy and context. The summary table of two paths is now a table of the four ways (which work, the asks, who plans, the plan review, research, the record, who checks, the end), with "Work that outgrows its way moves up". Seven decisions were added, each with choice, why and rejected: "Four ways, not two paths"; "The lowest way is a list the kit checks" (the six schemes of entry 64: five of six use a closed list or a mechanical proof, none uses size, and what the finding rests on); "Work done in place is checked by its session and by the kit"; "The yes to simple work covers the item, not a plan" ($4.00 of $5.07 and $23.47 of $23.48 spent by the main session); "A plan of simple work outside its item comes back to the owner"; "A plan with no design choice is reviewed before the ask" (10 of 15 plans came back; $0.82 to $13.58 a review; how weak the evidence is); "The ask on a plan opens with the owner's decisions". Brought in line: "Who rates, and when", "What stops simple work for the owner", "A raise brings what it calls for", "A main session is not compared with the planner's profile", "The weakest place", "Not decided here".
+- `govkit/docs/action-command.md` · an agent or a person who meets a refusal · documentation for users. Two new sections: "The order of approval and review" (the two orders step by step, and what holds while a plan is reviewed and not approved) and "The four ways: the routes, the mark and the refusals" (the mark `in-place`, the routes `done in place` and `plan approved`, and a table of 18 refusals with what each means and what to do). Said anew: the simple path, a plan of simple work put to the owner, a raise, the change's place and its three readings, opening a change, and the rows of the verbs `route` and `level`.
+- `govkit/docs/hand-over.md` · the same reader · documentation for users. "The planner of a change" says that simple work gets a planner at the yes, what its first message adds, what happens where the place holds no yes, that work done in place has none, and what follows when the mark comes off. "The session that plans" names `plan approved` and why `plan written` is refused for a weaker session where it asks nothing. "Independent review" says that work done in place has no review, and how a plan is reviewed before the owner has approved it.
+- `govkit/docs/completion.md` · the same reader · documentation for users. "The end of simple work" says which yes the merge reads (the approval entry `approved: what is wanted` in the plan's own ledger), why it is read there, and the refusal for work raised off the path. New section "The end of work done in place": the six steps of the route `done in place`, its refusals, its report, the two ways on after a refusal, and why its refusals stand in for a review.
+- `govkit/docs/install-and-update.md` · a person who sets up a project · documentation for users. New section "Files safe to edit in place": the key `in_place`, its default, the patterns, what to put in it, what the list cannot open, and that it is read from the default branch.
+- `govkit/design.md` · a newcomer to the kit · policy and context. New section "The four ways", a few lines each. The definition "Simple path", the table of the actions and "Who owns a piece of work" no longer say that the ask holds the tasks or that the main session plans simple work.
+- `README.md` · a newcomer to the kit · policy and context. "How a change goes" gives the four ways in a few lines each, in place of the paragraph on the simple path.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs`, run after the last edit: it printed "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems" and exited 0. passed
+
+## Differs from the task
+- In each document the text around the planned point was also corrected where it stated the two paths and would otherwise have been untrue: tables, neighbouring sections and one-line mentions, all inside the seven files the task names.
+- `govkit/design.md`: the definition "Simple path" was changed, and the definitions bind. It said the owner is asked "with what is wanted and the tasks", which the item's requirement makes untrue. The plan's line for this file ("in place of the two paths") is read as covering it; the delivery review may judge otherwise.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] A main session that closes work done in place is renamed `done · <change>`, as if it were that change's planner. The route is taken from the change's folder, as its output and the card say, and the merge renames the calling session whenever it runs there. Read from the code, not run · evidence: `govkit/bin/lib/complete.mjs`, `isPlannerOf` (`within(process.cwd(), wt)`) and `finish`, called by `doneInPlaceRun`; `govkit/cards/planning.md`, step `edit-in-place` · touches: delivery
+- [note] A planner started for a simple item that was approved earlier (`govkit hand --unit planning --items`) is told by its first message to take `plan written` with no owner's words, though no yes is kept with its place, so the check prints an ask on the plan instead; the card's step `write-simple-tasks` sets it right, and `hand-over.md` now says so. Read from the code, not run · evidence: `govkit/bin/lib/hand.mjs`, `handPlannerFor` and `plannerBrief`
+- [note] `govkit/docs/ratings-policy.md` names `govkit/audit/four-ways-trial.md` as the log of the trial runs, in the past tense. Task 9 makes that file; if task 9 does not deliver it, the last paragraph before "Who runs on what" is to be taken out · evidence: `govkit/docs/ratings-policy.md`, the end of "The ask on a plan opens with the owner's decisions"
+- [note] The documents say nothing of how a main session is named after work done in place, because of the open finding above; "the planner of simple work is renamed like any other" is all they state · evidence: `govkit/docs/completion.md`, "The end of the change's place"; `govkit/docs/hand-over.md`, "When a session is closed"
+
+---
+
+entry: 16
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 9c396a546
+summary: The delivery review's section for simple work now asks first whether the result is what the approved item asks for and nothing more, then whether the planner's tasks and parts stayed inside the item, then the parts, ratings and requirements as before.
+task: 11
+outcome: done
+worker: tasks-20261208234341 · claude-bridge/claude-fable-5-2
+
+## Done
+- `govkit/records/plan-ledger.md`, entry kind delivery-review, the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?": the heading and its `When: simple` line are unchanged. The criteria now open by saying why the order matters (the owner approved the item and saw no parts and no tasks) and are three numbered points: (1) the result is what the item asks for and nothing more, and a result outside the item is a finding also where a task asked for it; (2) the planner's tasks and Parts affected stayed inside the item, and a task or part the item does not call for is a finding against the plan; (3) the parts, the ratings and the requirements, in the words they had. The reviewer says what was checked for each.
+- `govkit/docs/what-every-record-asks.md` · the same reader as the templates · documentation for users: the copy of that section, under "Entry: delivery-review", holds the same text, copied by hand.
+
+## Proof observed
+`node --test tests/govkit/records.test.mjs tests/govkit/framework.test.mjs`, run after both edits: 26 tests, 26 passed, 0 failed. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The hand-copied guide to the records has drifted from its templates beyond the section this task changed · why: under "Entry: delivery-review" it has no section "Was every action taken covered by an approval?", which the template holds; the file has no command that makes it, so each change to a template has to remember it · seen: `govkit/docs/what-every-record-asks.md` against `govkit/records/plan-ledger.md` · for: records
+
+## Findings
+none

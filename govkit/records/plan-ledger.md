@@ -271,10 +271,19 @@ reviewer: written by the command: "same context" or "independent", and the model
 
 ## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
 > When: simple
-> Every changed file is in the plan's Parts affected, the work is still as
-> its ratings say (nothing raised its risk, openness or reach), and it makes
-> untrue no requirement the item did not name. Say what you checked and what
-> it showed.
+> The owner approved the item and saw no parts and no tasks, so judge in this
+> order:
+> 1. The result is what the item asks for and nothing more: it does what the
+>    item says changes, and nothing the item lists as not included. A result
+>    outside the item is a finding, also where a task asked for it.
+> 2. The planner's tasks and its Parts affected stayed inside that item. A
+>    task or a listed part the item does not call for is a finding against
+>    the plan, whatever was built from it.
+> 3. Every changed file is in the plan's Parts affected, the work is still as
+>    its ratings say (nothing raised its risk, openness or reach), and it
+>    makes untrue no requirement the item did not name.
+>
+> Say what you checked for each and what it showed.
 
 ## Were the planned tests and documents made?
 > When: beyond

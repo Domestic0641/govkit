@@ -164,6 +164,49 @@ mistyped key is not passed over. The kit counts nothing: the number is a
 limit the session is told, not one a command enforces. An update leaves the
 setting alone.
 
+## Files safe to edit in place
+
+The smallest work, an edit to wording or to the value of a setting, is made
+by the session the owner is talking to, with no planner, worker or reviewer
+(`govkit/docs/ratings-policy.md`, "The lowest way is a list the kit
+checks"). Nobody else reads such an edit, so the kit lets it through only
+for files the project lists as safe. A project sets the list in its
+`govkit.yaml`:
+
+    in_place:
+      - README.md
+      - govkit.yaml
+      - "docs/**/*.md"
+
+- **The default.** With no `in_place` key the list is `README.md`,
+  `govkit.yaml`, and the `.md` and `.txt` files under `docs/`, at any
+  depth. A list of your own replaces the default whole, so repeat the lines
+  of it you want to keep. An empty list (`in_place: []`) means nothing is
+  done in place: every piece of work goes to a planner.
+- **The patterns.** One file pattern to a line, written from the project's
+  top folder. `*` stands for any run of characters within one name, `?` for
+  one character, and `**` for any run of folders, none included. Quote a
+  line that begins with `*`.
+- **What to put in it.** Files that hold only words for people, and that
+  nothing reads as code or as settings: guides, notes, a change log. Leave
+  out a folder that also holds scripts, a site's settings or generated
+  files, and name its text files by their ending instead, as the default
+  does for `docs/`. Leave out any file where a mistake would not show at
+  once.
+- **What the list cannot open.** Whatever it says, an edit is refused as
+  done in place when it touches a file under `capabilities/` or more than
+  two files, or when its item changes a requirement. `govkit.yaml` may be on the
+  list, for the small change of a setting; an edit that changes the list
+  itself, the project's check or the publishing setting is refused all the
+  same.
+- **The list is read from the default branch**, as it stood before the
+  edit. A change cannot widen the list it is checked against, so a new
+  line counts from the change after the one that added it, and adding one
+  is work for a planner.
+
+A value that is not a list of one-line patterns is refused when the file is
+read, naming the key. An update leaves the setting alone.
+
 ## Follow-ups for the kit
 
 A defect or improvement in the kit noticed in a project is filed in the kit:

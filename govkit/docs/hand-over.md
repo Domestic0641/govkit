@@ -25,10 +25,12 @@ Status: approved by the owner on 2026-12-04; built (step 7f).
 6. A change has one place and one owning session (the wanted item
    `work-has-one-place-and-owner`, 2026-12-08). The session the owner talks
    to in the main workspace is a main session: it takes the request and
-   shows the item. For work beyond simple the kit starts one planner at the
-   owner's yes to what is wanted, in the change's own workspace, and that
-   planner owns the change to its end ("The planner of a change", below).
-   Simple work stays with the main session.
+   shows the item. The kit starts one planner at the owner's yes to what is
+   wanted, in the change's own workspace, and that planner owns the change
+   to its end ("The planner of a change", below). Simple work stayed with
+   the main session at first; the wanted item
+   `simple-work-approved-by-its-item` (2026-12-08) gave it a planner too,
+   and left with the main session only work done in place, which has none.
 
 ## What the old kit had
 
@@ -103,10 +105,11 @@ spoke of items and capabilities); the title is the plan's name. `govkit
 start` makes none. The plan's one workspace is made with the change's place
 (its branch and its folder), on that folder, found by its folder and title
 before any is made, and every later `govkit hand` starts its session there.
-For work beyond simple the place is made at the owner's yes to what is
-wanted, so that the planner can be started in it ("The planner of a
-change"); for simple work, and where no planner could be started, `govkit
-open` makes it at the yes to the plan. Before the place exists a hand-over
+The place is made at the owner's yes to what is wanted, so that the planner
+can be started in it ("The planner of a change"), and for work done in
+place, so that the main session has a branch to make its edit on. Where the
+place could not be made then, `govkit open` makes it at the yes to the
+plan. Before the place exists a hand-over
 (the research a main session asks for) starts its session in the calling
 session's own workspace and makes none.
 
@@ -422,8 +425,8 @@ evidence.
     made in it.
 - **On acceptance the planner is renamed `done · <change>`.** Only the
   change's planner is: the session that runs the route in the change's
-  folder, or the one the planning hand-over names. A main session that
-  completes simple work keeps its name. A withdrawal renames nothing.
+  folder, or the one the planning hand-over names. The planner of simple
+  work is renamed like any other. A withdrawal renames nothing.
 - **The owner closes the planner and its workspace**, in one step in the
   host. Until then one empty folder and one listed workspace stay for each
   ended change. Tidying them was left out.
@@ -608,28 +611,34 @@ model made inside a session shows on the next command.
 
 `govkit start planning` says where the session stands against the project's
 intake profile, and stops nothing. What follows holds for the session that
-writes the plan: a change's planner, and a main session when the work is
-simple or no planner can be started. After the first look, and after every
-rating set with `govkit level`, the output names the profile the work calls
-for and where the session stands. From then on, while the session is weaker
-and no choice of planner the owner made for the change covers that profile,
-the routes that put something to the owner in planning (`intent approved`,
-`intent approved and planning`, `plan written`) are refused
-(`planner-weaker`), naming the three choices: change the session's model,
-hand the planning on, or carry on. The owner's answer is recorded with
+writes the plan: a change's planner, and a main session when it does the
+work in place or no planner can be started. After the first look, and after
+every rating set with `govkit level`, the output names the profile the work
+calls for and where the session stands. From then on, while the session is
+weaker and no choice of planner the owner made for the change covers that
+profile, the routes that put something to the owner in planning, or record
+a plan, are refused (`planner-weaker`): `intent approved`, `intent approved
+and planning`, `plan written` and `plan approved`. The refusal names the
+three choices: change the session's model, hand the planning on, or carry
+on. `plan written` is refused also where it asks nothing: the plan of
+simple work, and a plan with no design choice, are recorded with no ask
+before them, so this refusal is all that keeps either from being written
+on too weak a model. The owner's answer is recorded with
 `govkit models set <plan> planner … --owner "<their words>"`; it covers the
 profile called for when it was given and every weaker one. While the
 session is stronger, nothing is refused: the text the check prints for the
 owner ends with a block that offers the cheaper planner, until a choice of
 planner is recorded.
 
-A main session whose change goes to a planner is not compared with the
-planner's profile. Its first look names the profile the planner will start
-on, the ask about what is wanted has a line that names that profile, its
-model and effort and the ratings that picked it, and neither intent route
-refuses it as weaker or offers a cheaper planner
+A main session whose change goes to a planner, simple work included, is not
+compared with the planner's profile. Its first look names the profile the
+planner will start on, the ask about what is wanted has a line that names
+that profile, its model and effort and the ratings that picked it, and
+neither intent route refuses it as weaker or offers a cheaper planner
 (`docs/ratings-policy.md`, "A main session is not compared with the
-planner's profile").
+planner's profile"). A main session that marks work as done in place is
+compared: it makes the edit itself, so the command that sets the mark says
+where the session stands, and the ask carries no planner line.
 
 The kit does not change a session's model. The agent does it with the
 host's own tool where it has one (Paseo's tool for agents), or the owner
@@ -640,16 +649,18 @@ does; `govkit models <plan>` then says which profile the session is on.
 For whoever changes how a change starts or ends. `rules/always.md`, 6, says
 who owns what; this section says why it is built so.
 
-For work beyond simple, the owner's yes to what is wanted moves the work
-from the main session to one planner. The route `intent approved and
-planning` does it, in this order:
+The owner's yes to what is wanted moves the work from the main session to
+one planner, for simple work as for work beyond it. Only work done in place
+stays ("Work done in place has no planner", below). The route `intent
+approved and planning` does it, in this order:
 
 1. **It commits the intent on the records branch.** The yes is the owner's
    and is kept whatever the host then does. Starting the planner first was
    rejected: a failed start would lose the yes.
 2. **It makes the change's place:** the branch, the folder with the drafts
    moved into it, and the workspace (`action-command.md`, "The change's
-   place").
+   place"). For simple work the place also keeps the owner's words and the
+   ask as it was shown: the yes its plan will be recorded under.
 3. **It starts the planner there:** one session titled `planning ·
    <change>`, on the profile the ratings call for or the model the owner
    named for the planner, and records the hand-over as `handed-on` with the
@@ -669,23 +680,54 @@ planning` does it, in this order:
   to start with. A planner works from the approved records
   (`rules/always.md`, 2), and a brief written by the main session at every
   yes could drift from them.
+- **The planner of simple work** runs on the profile its ratings pick, the
+  normal planner. Its first message adds what its yes covers: the
+  owner's yes to the item covers the plan, so it writes the plan and its
+  tasks and takes `plan written` with no owner's words and no ask. Before
+  that it lists the parts, sets the ratings firm and compares the plan with
+  the item. A plan that goes outside the item, or ratings that no longer
+  fit the simple path, are put to the owner before anything is built. From
+  there it owns the change like any planner: it hands the tasks to a
+  worker, reviews the delivery in its own context unless a fresh session is
+  due, and takes the route that merges and reports.
+- **Where the place of simple work holds no yes,** `plan written --check`
+  prints the plan's ask to put to the owner instead of saying that the yes
+  covers it. That is the case for an item approved earlier with nothing
+  started, whose planner is started by the `--items` form below: the yes to
+  that item was not given for this start, and its words are not kept with
+  the place.
 - **An item that is already wanted** is started the same way by `govkit
   hand <name> --unit planning --items <id>[,<id>]`, from a main session
   that has started planning for the name and given the first look. The
   profile follows the first look, so without one the command refuses
   (`no-first-look`). It also refuses an item that is not wanted or not
-  ready, simple work (`simple-work`: the main session plans that), a host
-  that cannot start a session (`no-launcher`), and a planner that is there
-  or may have started (`planner-exists`, `planner-uncertain`).
+  ready, a host that cannot start a session (`no-launcher`), and a planner
+  that is there or may have started (`planner-exists`,
+  `planner-uncertain`). Simple work is started this way too.
 - **"Approve and stop"** (`intent approved`) starts nothing: no planner, no
-  folder, no workspace. The items stay wanted.
-- **Simple work has no planner.** A separate planner would ask simple work
-  twice, once for the item and once for the plan, which the approval
-  requirements forbid. Moving it to its own planner is the wanted item
-  `simple-work-approved-by-its-item`.
+  folder, no workspace. The items stay wanted. For simple work this is the
+  hold: the item is wanted and nothing is planned or built.
+- **Work done in place has no planner.** When the main session marked the
+  work as done in place at the first look (`govkit level <name> in-place
+  '<the look or command>'`), the route makes the place with the owner's yes
+  kept in it and starts nobody. Its output names the folder to make the
+  edit in and the route that closes the work (`completion.md`, "The end of
+  work done in place"). A planner, a worker and a reviewer would each cost
+  more than a two-line edit; the kit's own check of the edit stands in for
+  them.
+- **When work done in place turns out larger,** the main session puts its
+  edit back and takes the mark off (`govkit level <name> in-place off`). A
+  raise of any rating takes it off too. Before the yes nothing more
+  happens: the work goes to a planner at the yes. After the yes the command
+  starts the planner in the place that exists, as at a yes to simple work,
+  with the owner's words the place holds, and the main session writes
+  nothing more. Where no planner can be started the main session carries on
+  as the planner.
 - **A host that cannot start a session the owner can talk to** (only Paseo
-  can): the session that took the yes carries on as the planner, as before
-  this was built.
+  can): the session that took the yes carries on as the planner, in the
+  change's folder, as before this was built. For simple work it does so by
+  the planner's steps, with no second ask, and it is then compared with the
+  planner's profile.
 - **A planner that does not start.** When the start fails, or may have
   happened, the place stays, the hand-over is recorded as `failed` or
   `unknown`, and the output gives the two ways on: start it again with the
@@ -746,7 +788,21 @@ Who reviews follows the work's ratings (`rules/ratings.md`, "Who reviews").
 
 Simple work has no plan review: `plan written` goes to `execute`, and the
 tasks of simple work are handed to a worker with `govkit hand --unit tasks`
-like any others, so the worker's session is seen and its cost counted.
+like any others, so the worker's session is seen and its cost counted. Work
+done in place has no review at all and no worker: the route that closes it
+checks it (`completion.md`, "The end of work done in place"). That holds
+only for work whose plan says it was done in place and whose ledger has no
+evidence entry. A task that the planning session carried out itself is a
+task of a plan, and a fresh session still reviews its delivery.
+
+A plan with no design choice (beyond simple, openness low) is reviewed
+before the owner has approved it. `plan written`, taken with no owner's
+words, commits the plan and its ledger with no approval entry and starts
+the reviewer. The reviewer's packet opens with a section "Approval" that
+says the plan is not yet approved and that nothing in it is to be read as
+approved by the owner; the review is otherwise the same. The route `passed`
+then goes to `planning`, which puts the reviewed plan to the owner
+(`action-command.md`, "The order of approval and review").
 
 The first review of a plan with ratings is always a fresh reviewer's:
 `plan-review` takes the route `passed` or `findings` only with a returned
@@ -765,7 +821,8 @@ may be made in the planner's context, with `reviewer: same context`.
 A rating raised after the owner's yes brings its review with it. Simple work
 that no longer fits the simple path has the plan review as its next action,
 by a fresh reviewer, and `execute` is refused until it has passed
-(`plan-raised`). Openness raised to middle or high after the plan review
+(`plan-raised`) and then until the owner has approved the reviewed plan
+(`plan-not-approved`). Openness raised to middle or high after the plan review
 passed makes a re-check of the plan due on the two questions for an open
 problem, and `execute` is refused until it is recorded (`recheck-due`).
 
