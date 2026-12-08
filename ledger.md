@@ -2242,3 +2242,81 @@ Build sessions-run-themselves as the change session-orchestration, with the revi
 ## Follow-ups read
 As read at the first approval. The follow-up the reviewer offered (the-live-check-standard-asks-that-a-live-20261208) is put to the owner with this ask.
 
+
+---
+
+entry: 23
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: Yes
+base: 467f2aec0
+summary: The item is revised after the plan review: a branch that holds nothing is renamed and kept, and the move's report asks the owner which to keep
+concerns: move-helper-reads-dividers-and-empty-branches (distribution)
+checked: 2026-12-08T03:43:01.152Z
+recorded: 2026-12-08T03:45:43.418Z
+
+## Approved
+- item move-helper-reads-dividers-and-empty-branches
+
+## Shown to the owner
+### Item 1 of 1: The move reads specs with dividers and lets go of empty branches
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: the one-time move of a project from the old kit stops only for what the owner really has to decide, not for a divider line or a branch that holds nothing.
+- Objective: Owner's time: the owner is not asked to repair specs or to settle a branch before the move when nothing is at stake; Outcome: no branch with commits is deleted without the owner's yes.
+
+**Why**
+
+The move refuses a spec because of a `---` divider line between requirements, which stops five specs in dagster-etl. It also counts a branch that holds only a merge of the main branch as unfinished work, which stopped the move of adr-production with a message that names no way out.
+
+**What changes**
+
+- A `---` divider line standing on its own after a scenario no longer makes a spec unreadable. It is left out of the capability the move writes, and nothing else about the spec changes.
+- Every other line the move cannot read today is still refused: requirement text inside a scenario, an `- **OR**` line, headings that are not requirements or scenarios.
+- A branch counts as unfinished only when it holds work the main branch lacks. The test is a trial merge: if merging the branch into the main branch would change nothing, the branch holds nothing. Such a branch is not listed as in flight and does not stop the move. It is renamed and kept like a branch with work, and after the move the report asks the owner which of these to keep; the rest are deleted on that yes.
+- When the trial merge would change something, would conflict, or cannot be run, the branch counts as holding work and stays with the owner, as today.
+- The refusal for a branch that holds work says how much it holds and names every way out: finish it under the old kit, park it with the owner's words, or delete it on the owner's yes if they say nothing in it is wanted.
+
+**You will see**
+
+- The survey of dagster-etl no longer lists dagster-cli-operations, dax-concurrent-extraction, dax-query-component and sync-parallelization as unreadable, and lists only the `- **OR**` line for file-resolver-sharepoint. The other three unreadable specs are listed as before.
+- The survey of adr-production shows the branch `change/glossary-file-name-matching` as holding nothing the main branch lacks, and no longer as a change in flight.
+- The survey of dagster-etl still shows its two branches with real work (report-only-ci, naming-valuation-dashboard-release) as unfinished.
+
+**Not included**
+
+- Any other unreadable line: requirement text inside a scenario, an `- **OR**` line, other headings. They stay refusals, for the owner to decide in the project.
+- Other divider forms (`***`, `___`), and a `---` in the middle of a scenario's lines or of a requirement's text: none exists in the projects to move, and they are read as today.
+- Any edit in dagster-etl or adr-production, and running their moves: this changes the helper only.
+- The other open follow-ups about the move.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The move reads specs with dividers and lets go of empty branches (move-helper-reads-dividers-and-empty-branches).
+
+Recommended next step: Build this item now, as approved; it depends on nothing.
+## How it was worked out
+The plan review found that a branch deleted for holding nothing could be made again only until git prunes it (about two weeks). Offered: rename and keep such branches (recommended), state the limit, or keep the tips under hidden names. The owner answered: "2 rename then but also post upgrade ask user which to keep". The item now renames and keeps such branches, and the report asks which to keep.
+
+## Research relied on
+- 36: unchanged; the trial merge stays the test. The plan review (finding 2.2) supplied the pruning fact.
+
+## Capabilities and overlaps
+distribution, existing, as approved: only one scenario of the move requirement (R5) changes. None found beyond the first approval.
+
+## Why these items
+One item, as approved; the revision changes what happens to an empty branch, not the outcome.
+
+## What comes next
+Build this item now, as approved; it depends on nothing.
+
+## Follow-ups read
+- the-move-helper-treats-a-branch-holding-20261207: taken up by move-helper-reads-dividers-and-empty-branches, as before.

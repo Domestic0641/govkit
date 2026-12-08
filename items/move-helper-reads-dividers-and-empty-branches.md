@@ -5,12 +5,12 @@ The move refuses a spec because of a `---` divider line between requirements, wh
 
 ## Contributes to
 - distribution: the one-time move of a project from the old kit stops only for what the owner really has to decide, not for a divider line or a branch that holds nothing.
-- Objective: Owner's time: the owner is not asked to repair specs or to approve deleting a branch when nothing is at stake; Outcome: a branch with real work is still never deleted.
+- Objective: Owner's time: the owner is not asked to repair specs or to settle a branch before the move when nothing is at stake; Outcome: no branch with commits is deleted without the owner's yes.
 
 ## What changes
 - A `---` divider line standing on its own after a scenario no longer makes a spec unreadable. It is left out of the capability the move writes, and nothing else about the spec changes.
 - Every other line the move cannot read today is still refused: requirement text inside a scenario, an `- **OR**` line, headings that are not requirements or scenarios.
-- A branch counts as unfinished only when it holds work the main branch lacks. The test is a trial merge: if merging the branch into the main branch would change nothing, the branch holds nothing. Such a branch is treated like a merged one everywhere: not listed as in flight, deleted at the finish, its last commit given in the report so it can be made again.
+- A branch counts as unfinished only when it holds work the main branch lacks. The test is a trial merge: if merging the branch into the main branch would change nothing, the branch holds nothing. Such a branch is not listed as in flight and does not stop the move. It is renamed and kept like a branch with work, and after the move the report asks the owner which of these to keep; the rest are deleted on that yes.
 - When the trial merge would change something, would conflict, or cannot be run, the branch counts as holding work and stays with the owner, as today.
 - The refusal for a branch that holds work says how much it holds and names every way out: finish it under the old kit, park it with the owner's words, or delete it on the owner's yes if they say nothing in it is wanted.
 
@@ -45,7 +45,7 @@ A guided, one-time process moves a project from the old kit without losing what 
 ##### Scenario: A branch that holds nothing
 - WHEN a change's branch has commits the main branch lacks, and merging it into the main branch would change nothing
 - THEN the move does not count the branch as a change in flight
-- THEN it deletes the branch like a merged one and reports its last commit, so it can be made again
+- THEN it renames and keeps the branch, and the report lists it with its last commit and asks the owner whether to keep it
 
 ##### Scenario: A branch that holds work
 - WHEN merging a change's branch into the main branch would change something or would conflict, or the move cannot tell
@@ -100,7 +100,7 @@ A guided, one-time process moves a project from the old kit without losing what 
 - route: plan written
 - date: 2026-12-08
 - session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
-- authority: Approve
+- authority: Yes
 - base: 8bde219f476b0001935f5eee53b252dc8b0b8f30
 - summary: The move reads specs with dividers and lets go of empty branches
 - status: wanted
