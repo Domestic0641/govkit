@@ -60,7 +60,7 @@ export const openLine = (f, plan) => typeof f.entry === 'number'
 
 function context(ctx, name) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t);
-  if (stage !== 'open') throw refuse('not-open', 'stop', `findings are in the plan ledger of an open change, and there is no branch for ${t.label}.`, NOTHING_WRITTEN);
+  if (stage !== 'open') throw refuse('not-open', 'stop', `findings are in the plan ledger of an open change, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet, so it has no ledger` : `there is no branch for ${t.label}`}.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, stage);
   return {repo, t, dir: draftDir(repo, t, stage)};
 }

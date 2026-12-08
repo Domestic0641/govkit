@@ -325,6 +325,16 @@ export function sessionOpen(l, ref) {
   } catch (e) { return {state: 'unknown', detail: firstLine(e?.message)}; }
 }
 
+// Whether a session is there to be talked to: running or idle through the host. Closed, gone, failed, a host that cannot say, and a read that
+// fails all count as not there. Never throws.
+export function sessionThere(l, ref) {
+  try {
+    if (!l || !ref || !(l.kind === 'paseo' || String(ref).startsWith('pid:'))) return false;
+    const {state} = workerState(l, String(ref));
+    return state === 'running' || state === 'idle';
+  } catch { return false; }
+}
+
 // Closes (archives) one session. {ok: true, did} where did is false for a session already closed or gone; {ok: false, why} when it did not close; the
 // "cannot" answer on a host without it. A running session is interrupted first (archive --force).
 export function closeSession(l, ref) {

@@ -67,7 +67,7 @@ function rewriteRatings(text, form, reasonOf, words) {
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
-  const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, 'intent'), 'plan.md');
+  const {repo} = ctx, rel = planFile(t.name), file = stage === 'open' ? join(repo, rel) : join(draftDir(repo, t, stage), 'plan.md');
   const form = readForm(words);
   let text; try { text = readFileSync(file, 'utf8'); } catch { throw refuse('no-plan-draft', 'retry-safe', `the plan of ${t.label} has no draft to set a rating in: govkit draft ${t.name} plan --items <id>.`, NOTHING_WRITTEN); }
   if (stage === 'open') {
@@ -120,8 +120,8 @@ function finish(ctx, t, stage, file, rel, out, {head, note, said, after = []}) {
 }
 
 // The first look, when planning starts for a request and no plan is drafted: all three ratings with one reason, kept in the start record with the drafts.
-function setFirstLook(ctx, t, {words, owner, why}) {
-  const {repo} = ctx, dir = draftDir(repo, t, 'intent'), started = readStart(dir);
+function setFirstLook(ctx, t, stage, {words, owner, why}) {
+  const {repo} = ctx, dir = draftDir(repo, t, stage), started = readStart(dir);
   if (!started || started.action !== 'planning' || started.target !== t.label) throw refuse('not-started', 'retry-safe', `planning was not started for ${t.label}; run: govkit start planning ${t.name}.`, NOTHING_WRITTEN);
   const form = readForm(words);
   if (form.simple || form.changes.length !== 3) throw refuse('bad-form', 'retry-safe', 'the first look gives all three: risk, openness and reach, each low, middle or high.', NOTHING_WRITTEN);
@@ -136,16 +136,16 @@ function setFirstLook(ctx, t, {words, owner, why}) {
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).
 export function level(ctx, {name, level: want, words, owner, why}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t), given = words ?? (want === undefined ? [] : [want]);
-  if (stage === 'intent') {
-    let draft = null; try { draft = readFileSync(join(draftDir(repo, t, 'intent'), 'plan.md'), 'utf8'); } catch { /* absent */ }
-    if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'intent'); return setRatings(ctx, t, 'intent', {words: given, owner, why}); }
-    if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, 'intent'); return setFirstLook(ctx, t, {words: given, owner, why}); }
+  if (stage !== 'open') {   // intent or meaning: the plan draft, else the first look, in the drafts folder of that stage
+    let draft = null; try { draft = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'); } catch { /* absent */ }
+    if (draft !== null && parsePlan(draft).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, stage); return setRatings(ctx, t, stage, {words: given, owner, why}); }
+    if (draft === null) { checkout(repo, t, NOTHING_WRITTEN, stage); return setFirstLook(ctx, t, stage, {words: given, owner, why}); }
   } else {
     const text = (() => { try { return readFileSync(join(repo, planFile(t.name)), 'utf8'); } catch { return ''; } })();
     if (parsePlan(text).ratings.present) { checkout(repo, t, NOTHING_WRITTEN, 'open'); return setRatings(ctx, t, 'open', {words: given, owner, why}); }
   }
   want = given[0];
-  if (stage !== 'open') throw refuse('not-open', 'stop', `the level is on the plan of an open change, and there is no branch for ${t.label}; before it is open, the planner writes the Review line in the plan draft.`, NOTHING_WRITTEN);
+  if (stage !== 'open') throw refuse('not-open', 'stop', `the level is on the plan of an open change, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet` : `there is no branch for ${t.label}`}; before it is open, the planner writes the Review line in the plan draft.`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   if (!LEVELS.includes(want)) throw refuse('bad-level', 'retry-safe', `the level is one of ${LEVELS.join(', ')}, not "${want ?? ''}".`, NOTHING_WRITTEN);
   const rel = planFile(t.name), file = join(repo, rel), text = readFileSync(file, 'utf8'), head = readAt(repo, 'HEAD', rel);
@@ -178,7 +178,7 @@ export function holdOf(repo, t) {
 export const heldLine = (t, held) => `${t.label} is held by the owner (\"${held.words}\"): nothing is built until they say to go ahead; then run: govkit hold ${t.name} go --owner "<their words>".`;
 export function hold(ctx, {name, go = false, owner}) {
   const {repo} = ctx, t = targetOf(name), stage = stageOf(repo, t);
-  if (stage !== 'open') throw refuse('not-open', 'stop', `a hold is put on an open change, and there is no branch ${CHANGE_PREFIX}${t.name}; the owner's yes opens it (govkit open).`, NOTHING_WRITTEN);
+  if (stage !== 'open') throw refuse('not-open', 'stop', `a hold is put on an open change, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet (nothing is committed on ${CHANGE_PREFIX}${t.name} before it is)` : `there is no branch ${CHANGE_PREFIX}${t.name}`}; the owner's yes opens it (govkit open).`, NOTHING_WRITTEN);
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   if (owner === undefined) throw refuse('owner-needed', 'stop', `only the owner holds work or lets it go ahead; ask them, and give their words with --owner "<their words>".`, NOTHING_WRITTEN);
   const words = oneLine(owner, '--owner'), now = holdOf(repo, t);

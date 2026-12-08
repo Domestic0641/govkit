@@ -10,7 +10,8 @@ import {resolveModels, resolveProfiles, pickProfile, placeSession, intakeProfile
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
-import {git, inRepo, ctx, refused, kitRoot} from './fixtures.mjs';
+import {git, inRepo, ctx, refused, kitRoot, toMeaning} from './fixtures.mjs';
+import {ratingsOf} from '../../govkit/bin/lib/models.mjs';
 
 // Runs fn({repo, host, env}): a scratch repository on main and a scratch host folder, `env` pointing at it. `host(text)` writes the host file.
 function scratch(fn) {
@@ -198,4 +199,11 @@ test('profile: models <plan> ends with the session\'s line: its model and effort
   const e = {...env, PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-fable-5-2', PI_REASONING_LEVEL: 'medium'};
   const out = modelsList({...ctx(repo, e), env: e}, {plan: 'p1'}).output.trimEnd().split('\n').at(-1);
   assert.match(out, /^Session: claude-bridge\/claude-fable-5-2 · medium, which counts as at least the strong-architect; the work calls for the strong-planner \(no ratings yet: .*\): stronger\.$/);
+}));
+
+test('at the meaning stage ratingsOf and models set read the drafts in the change\'s folder', () => inRepo(repo => {
+  const wt = toMeaning(repo);
+  assert.deepEqual(ratingsOf(repo, 'p1'), ratingsOf(wt, 'p1'));
+  assert.equal(ratingsOf(wt, 'p1')?.risk, 'middle');
+  assert.match(modelsSet(ctx(wt), {plan: 'p1', role: 'worker', model: 'm', owner: 'ok'}).output, /m/);
 }));

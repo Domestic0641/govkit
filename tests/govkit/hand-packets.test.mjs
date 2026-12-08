@@ -8,11 +8,12 @@ import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {Refusal, start} from '../../govkit/bin/lib/action.mjs';
 import {changedFilesLines} from '../../govkit/bin/lib/inputs.mjs';
-import {hand, handWait, status} from '../../govkit/bin/lib/hand.mjs';
+import {hand, handWait, status, plannerHolds, refuseWhilePlanner} from '../../govkit/bin/lib/hand.mjs';
 import {load} from '../../govkit/bin/lib/framework.mjs';
 import {renderCard} from '../../govkit/bin/lib/render.mjs';
 import {newEntry, SEP} from '../../govkit/bin/lib/records.mjs';
-import {git, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG} from './fixtures.mjs';
+import {git, intentDir, researchDraft, fill as fillFile, seed, approveIntent, checked, kitRoot, openChange, route, NO_HOST_CONFIG, firstLook, writeItem, itemBody} from './fixtures.mjs';
+import {draft} from '../../govkit/bin/lib/items.mjs';
 import {draftsIn} from './flow.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
 import {fake, inRepo, ctx, refused, fillText, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, templates, cleanup, reviewDraft} from './hand-shared.mjs';
@@ -600,4 +601,134 @@ test('profile: planning is handed on from inside another action too, and with no
   assert.equal(handJson(wt, r.id).state, 'handed-on', 'from inside plan-review');
   assert.equal(calls().filter(c => c[0] === 'run').length, 2);
   assert.equal(startJson(wt).action, 'plan-review', 'the start record is left as it is');
+}));
+
+// ---- the planner started at the yes (the change's place and its one planner)
+// Work beyond simple taken to the yes to the item with `intent approved and planning`, the route run with `c` (a launcher, a session).
+function yesToPlan(repo, c, words = ['risk', 'middle', 'openness', 'low', 'reach', 'low']) {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', words);
+  const d = intentDir(repo);
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
+  route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
+  return route(c, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, plan it now'}).output;
+}
+const DETACH = {'agent detach': {out: {}}, 'agent update': {out: {}}};
+const handsIn = dir => { try { return readdirSync(join(dir, '.govkit', 'hand')); } catch { return []; } };
+
+test('planner: at the yes, work beyond simple gets one independent planner in the change\'s workspace, on the ratings\' profile, its first message from the records, the handing session recorded', () => inRepo(repo => {
+  const {l, calls} = fake(DETACH), env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  const out = yesToPlan(repo, ctx(repo, {launcher: l, env})), wt = join(repo, '.govkit', 'worktrees', 'p1');
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed on the branch');
+  const runs = calls().filter(c => c[0] === 'run');
+  assert.equal(runs.length, 1, 'one planner');
+  const run = runs[0], arg = k => run[run.indexOf(k) + 1];
+  assert.equal(arg('--title'), 'planning · p1'); assert.equal(arg('--cwd'), wt); assert.equal(arg('--workspace'), 'w1');
+  assert.ok(calls().some(c => c[0] === 'workspace' && c[1] === 'create' && c.includes(wt) && c.includes('p1')), 'the change\'s workspace, on its folder');
+  assert.ok(calls().some(c => c[0] === 'agent' && c[1] === 'detach' && c[2] === 'a1'), 'not a child of the caller: detached');
+  assert.match(run.at(-1), /planner of the change p1, for the item alpha/); assert.match(run.at(-1), /"yes, plan it now"/);
+  assert.match(run.at(-1), /risk middle, openness low, reach low/); assert.match(run.at(-1), /govkit start planning p1/);
+  assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed planning');
+  const [id] = handsIn(wt), h = handJson(wt, id);
+  assert.deepEqual([h.unit, h.state, h.ref, h.handedBy, h.workspace, h.profile], ['planning', 'handed-on', 'a1', 'me', 'w1', 'normal-planner']);
+  assert.deepEqual(JSON.parse(readFileSync(join(drafts(wt), '.start.json'), 'utf8')).planner, {hand: id, ref: 'a1', handedBy: 'me'});
+  assert.match(out, /^planner: planning · p1 \(session a1\), started for p1$/m);
+  assert.match(out, /^workspace: p1 \(w1\)$/m);
+  assert.match(out, /^This session writes nothing more for p1: its planner owns it from here/m);
+  assert.doesNotMatch(out, /Then: govkit draft p1 plan|## The meaning stage, now/, 'the caller does not carry on');
+}));
+
+test('planner: simple work, and a host that cannot start a session, carry on in the same session as today; intent approved starts nothing', () => inRepo(repo => {
+  const {l, calls} = fake(DETACH);
+  const out = yesToPlan(repo, ctx(repo, {launcher: l}), ['risk', 'low', 'openness', 'low', 'reach', 'low']);
+  assert.ok(!calls().some(c => c[0] === 'run'), 'simple work: no planner');
+  assert.match(out, /\nThen: govkit draft p1 plan --items alpha\n$/);
+  inRepo(r2 => {
+    const o2 = yesToPlan(r2, ctx(r2, {launcher: {kind: 'cli', cli: 'pi-not-called'}}));
+    assert.match(o2, /^planner: not started \(this host cannot start a session the owner can talk to\); this session carries on as the planner$/m);
+    assert.match(o2, /^Go on in the change's folder: cd /m); assert.match(o2, /\nThen: govkit draft p1 plan --items alpha\n$/);
+  });
+  inRepo(r3 => {
+    const {l: l3, calls: c3} = fake(DETACH);
+    seed(r3); approveIntent(r3, {env: {launcher: l3}});
+    assert.ok(!c3().some(c => c[0] === 'run'), 'intent approved starts nothing');
+  });
+}));
+
+test('planner: a failed or uncertain start leaves the place, records the hand-over as such and says how to go on', () => inRepo(repo => {
+  const {l} = fake({...DETACH, run: {err: 'no room', code: 1}});
+  const out = yesToPlan(repo, ctx(repo, {launcher: l})), wt = join(repo, '.govkit', 'worktrees', 'p1');
+  assert.ok(existsSync(wt) && git(repo, 'branch', '--list', 'change/p1').trim(), 'the place stays');
+  const [id] = handsIn(wt);
+  assert.equal(handJson(wt, id).state, 'failed');
+  assert.match(out, /^planner: not started \(.*no room.*\); recorded as failed in the hand-over planning-\d{14}; the change's place stays$/m);
+  assert.match(out, /^To go on: start it again \(govkit hand p1 --unit planning --items alpha\), or carry on as its planner in the change's folder: cd /m);
+  inRepo(r2 => {
+    const {l: l2} = fake({...DETACH, run: {out: {}}});
+    const o2 = yesToPlan(r2, ctx(r2, {launcher: l2})), wt2 = join(r2, '.govkit', 'worktrees', 'p1');
+    assert.equal(handJson(wt2, handsIn(wt2)[0]).state, 'unknown');
+    assert.match(o2, /recorded as unknown/);
+  });
+}));
+
+test('planner: hand --unit planning --items starts the planner of an item already wanted, as at a yes; refused without a first look', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0'});
+  const {l, calls} = fake(DETACH);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  refused('no-first-look', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'alpha'}), /govkit start planning p1/);
+  firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'high', 'reach', 'low']);
+  refused('no-such-item', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'nope'}));
+  refused('no-items-here', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'research', items: 'alpha'}));
+  const r = hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'alpha'}), wt = join(repo, '.govkit', 'worktrees', 'p1');
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
+  const run = calls().find(c => c[0] === 'run');
+  assert.equal(run[run.indexOf('--title') + 1], 'planning · p1'); assert.equal(run[run.indexOf('--cwd') + 1], wt);
+  assert.equal(handJson(wt, r.id).profile, 'strong-planner', 'openness high: the strong planner');
+  assert.equal(handJson(wt, r.id).state, 'handed-on');
+  assert.match(r.output, /^made: change\/p1/m); assert.match(r.output, /^planner: planning · p1/m);
+  refused('planner-exists', () => hand(ctx(repo, {launcher: l}), {...P, unit: 'planning', items: 'alpha'}), /talk to it/);
+}));
+
+// ---- the session that handed the change on is refused while the planner is there
+test('planner: the session that handed the change on is refused while the planner\'s session is there, and allowed once it is closed, gone, failed or unreadable; the planner and a third session are never held', () => inRepo(repo => {
+  const {l, set} = fake(DETACH), mine = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  yesToPlan(repo, ctx(repo, {launcher: l, env: mine}));
+  const as = (id, launcher = l) => ctx(repo, {launcher, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: id}});
+  refused('planner-holds', () => refuseWhilePlanner(as('me'), 'p1'), /planning · p1 \(session a1\).*workspace p1 \(w1\)/);
+  assert.equal(plannerHolds(as('me'), 'p1').ref, 'a1');
+  assert.equal(plannerHolds(as('a1'), 'p1'), null, 'the planner itself');
+  assert.equal(plannerHolds(as('other'), 'p1'), null, 'a third session');
+  assert.equal(plannerHolds(as('me'), 'p2'), null, 'another change');
+  assert.equal(plannerHolds(as('me'), '../x'), null);
+  set({...DETACH, inspect: {out: {Status: 'running'}}}); assert.ok(plannerHolds(as('me'), 'p1'), 'running counts as there');
+  for (const [what, inspect] of [['closed', {out: {Status: 'closed'}}], ['archived', {out: {Status: 'idle', Archived: true}}], ['gone', {err: 'agent not found', code: 1}], ['failed', {out: {Status: 'error'}}], ['unreadable', {err: 'boom', code: 1}], ['no status', {out: {}}]]) {
+    set({...DETACH, inspect}); assert.equal(plannerHolds(as('me'), 'p1'), null, what);
+  }
+  set(DETACH);
+  assert.equal(plannerHolds(as('me', null), 'p1'), null, 'no launcher: nothing can be read');
+  assert.equal(plannerHolds(ctx(repo, {launcher: l, env: {}}), 'p1'), null, 'a caller that cannot be named');
+}));
+
+test('planner: every command that writes for the change is refused from the session that handed it on, naming the planner; commands that only read are not', () => inRepo(repo => {
+  const {l, set, calls} = fake(DETACH);
+  yesToPlan(repo, ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'}}));
+  const head = git(repo, 'rev-parse', 'change/p1'), before = calls().length;
+  const KIT = join(kitRoot, 'bin', 'govkit.mjs');
+  const run = (id, ...a) => spawnSync('node', [KIT, ...a], {cwd: repo, encoding: 'utf8', env: {...process.env, PI_MODEL: '', GOVKIT_LAUNCHER: 'paseo', GOVKIT_PASEO_CLI: l.cli, PASEO_AGENT_ID: id, GOVKIT_SESSION: 's1', XDG_CONFIG_HOME: NO_HOST_CONFIG}});
+  const WRITES = [['route', 'planning', 'p1', 'plan written'], ['record', 'new', 'p1', 'plan'], ['record', 'submit', 'p1', 'plan'], ['open', 'p1', '--items', 'alpha', '--approved', 'yes'], ['draft', 'p1', 'plan', '--items', 'alpha'],
+    ['level', 'p1', 'risk', 'low', '--why', 'x'], ['hold', 'p1', '--owner', 'yes'], ['models', 'set', 'p1', 'worker', '--model', 'm', '--owner', 'yes'], ['finding', 'settle', 'p1', '1.1', 'corrected', '--touches', 'tasks', '--why', 'x'],
+    ['hand', 'p1', '--unit', 'research'], ['start', 'planning', 'p1']];
+  for (const w of WRITES) {
+    const r = run('me', ...w);
+    assert.match(r.stderr, /^planner-holds \(stop\): p1 is owned by its planner planning · p1 \(session a1\).*workspace p1 \(w1\)/, w.join(' '));
+    assert.notEqual(r.status, 0);
+  }
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), head, 'nothing committed');
+  assert.ok(!calls().slice(before).some(c => c[0] === 'run'), 'no worker started');
+  for (const r of [run('me', 'status'), run('me', 'next', 'p1'), run('me', 'finding', 'list', 'p1'), run('me', 'record', 'show', 'p1'), run('me', 'models', 'p1'), run('me', 'items')])
+    assert.doesNotMatch(r.stderr, /planner-holds/);
+  assert.doesNotMatch(run('a1', 'hold', 'p1', '--owner', 'yes').stderr, /planner-holds/, 'the planner');
+  assert.doesNotMatch(run('third', 'hold', 'p1', '--owner', 'yes').stderr, /planner-holds/, 'a third session');
+  set({...DETACH, inspect: {out: {Status: 'closed'}}});
+  assert.doesNotMatch(run('me', 'hold', 'p1', '--owner', 'yes').stderr, /planner-holds/, 'once the planner is closed');
 }));

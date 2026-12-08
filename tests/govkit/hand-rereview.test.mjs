@@ -11,7 +11,8 @@ import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook} from './fixtures.mjs';
+import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook, writeItem, itemBody} from './fixtures.mjs';
+import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
 import {made, fake, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
 
@@ -330,6 +331,22 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
   const bad = start(ctx(o.worktree, {launcher: {kind: 'cli', cli: 'pi'}, env}), {action: 'planning', name: 'p1'});
   assert.ok(!/^session: /m.test(bad.output));
 }); });
+
+test('C sessions at the yes: the caller is not renamed planning and is told the planner; the planner it started opens the change in its own folder and is not told it stays where it is', () => inRepo(repo => {
+  seed(repo);
+  const {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}}), me = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
+  const d = join(repo, '.govkit', 'drafts', 'plan-p1');
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fillFile(join(d, 'governance-ledger.approval.md'));
+  route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
+  const out = route(ctx(repo, {launcher: l, env: me}), {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes'}).output;
+  assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update' && c[2] === 'me'), 'the caller is not renamed');
+  assert.match(out, /^planner: planning · p1 \(session a1\)/m);
+  const wt = join(repo, '.govkit', 'worktrees', 'p1');
+  const o = openChange(ctx(wt, {launcher: l, env: {GOVKIT_SESSION: 's2', PASEO_AGENT_ID: 'a1'}}), {name: 'p1', items: 'alpha'});
+  assert.equal(o.worktree, wt);
+  assert.doesNotMatch(o.output, /stays where it is/, 'the planner already sits in the change\'s workspace');
+}));
 
 test('C after open a hand-over starts in the change\'s workspace, found and not made again; with the notice refused, the worker is detached as before and a failed detach is said', async () => { const svc = await service({status: 403, text: 'no'}); inRepo(repo => {
   const wt = planned(repo); passReview(wt);

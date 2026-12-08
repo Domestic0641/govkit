@@ -57,11 +57,17 @@ export function splitOf(a) {
   if (!at.length) return null;
   const cut = Math.min(...at);
   if (!a.routes.some(r => r.kind === 'end' && r.decided.some(d => a.steps.findIndex(s => s.label === d.label) < cut))) return null;
-  return {cut, settle: a.steps.map((s, i) => i).filter(i => i < cut && a.steps[i].ref.rules.includes('findings'))};
+  // The meaning stage (a change whose place is made and whose plan is not approved): every step up to the last that decides an end route,
+  // less each step before the cut that decides a route no later step decides (the ask for the item, answered at the yes; the settling of
+  // findings, which need the plan's ledger).
+  const decides = i => a.routes.filter(r => r.decided.some(d => d.label === a.steps[i].label)), lastEnd = Math.max(...a.steps.map((s, i) => decides(i).some(r => r.kind === 'end') ? i : -1));
+  const intentOnly = i => i < cut && decides(i).some(r => r.decided.every(d => a.steps.findIndex(s => s.label === d.label) < cut));
+  const meaning = a.steps.map((s, i) => i).filter(i => i <= Math.max(lastEnd, cut) && !intentOnly(i));
+  return {cut, settle: a.steps.map((s, i) => i).filter(i => i < cut && a.steps[i].ref.rules.includes('findings')), meaning};
 }
 const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 1][1] = n : r.push([n, n]), r), []).map(([x, y]) => x === y ? `${x}` : `${x}-${y}`).join(', ');
 
-// options: stage ('intent' | 'open': the steps of that stage, for an action that has two), level (the plan review's level: the steps of that level and below),
+// options: stage ('intent' | 'meaning' | 'open': the steps of that stage, for an action that has two), level (the plan review's level: the steps of that level and below),
 // follows (the result of plan.mjs `follows` for a plan with ratings: a step with a `When:` condition is printed only when it holds, and one line names those left out),
 // where ({'<record> › <entry>': where its draft is}),
 // standards (ids of the standards the command gave), notice (a line printed instead of the card), whole (the old form, below).
@@ -73,17 +79,18 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   for (const id of standards) if (!existsSync(join(kitRoot, 'standards', `${id}.md`))) throw new Error(`no standard ${id} (standards/${id}.md)`);
   if (options.notice) return `<!-- slot: inputs -->\n\n${options.notice}\n`;
   const returning = a.routes.length === 1 && a.routes[0].kind === 'return', split = options.stage ? splitOf(a) : null, f = a.fields;
-  const all = a.steps.map((s, i) => i), staged = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : [...split.settle, ...all.slice(split.cut)];
+  const all = a.steps.map((s, i) => i), staged = !split ? all : options.stage === 'intent' ? all.slice(0, split.cut) : options.stage === 'meaning' ? split.meaning : [...split.settle, ...all.slice(split.cut)];
   const atLevel = options.level ? staged.filter(i => inLevel(a.steps[i].label, options.level)) : staged;
   const holds = options.follows?.rated ? options.follows.holds : null, idx = holds ? atLevel.filter(i => isDue(a.steps[i].when?.trim(), holds)) : atLevel, notDue = atLevel.filter(i => !idx.includes(i));
   const steps = idx.map(i => a.steps[i]), labels = new Set(steps.map(s => s.label)), where = options.where ?? {};
   // On the intent stage a step that only settles findings does not decide a route: a route decided by such steps alone prints on the open stage.
-  const deciding = split && options.stage === 'intent' ? new Set(steps.filter((s, k) => !split.settle.includes(idx[k])).map(s => s.label)) : labels;
+  const deciding = split && options.stage !== 'open' ? new Set(steps.filter((s, k) => !split.settle.includes(idx[k])).map(s => s.label)) : labels;
   // A route decided only by steps that are not due is not printed; the default blocked and findings routes stand in for one of those names that was left out.
   const shownRoutes = a.routes.filter(r => !r.decided.length || r.decided.some(d => deciding.has(d.label)));
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
+    : options.stage === 'meaning' ? `Meaning stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The item was approved at the yes that made the change's place; the plan's Meaning is written and asked now, and the other steps print once the plan is approved.`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
   if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; ${options.follows.source === 'look' ? 'the first look put the work on' : "the plan's ratings put it on"} the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
   if (atLevel.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(atLevel.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');

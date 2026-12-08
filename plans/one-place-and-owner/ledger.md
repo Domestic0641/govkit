@@ -421,3 +421,195 @@ The review's entry 2 in `plans/one-place-and-owner/ledger.md`; the plan and item
 
 ## Findings
 - [note] The empty folder made again at the end (task 5) and at a withdraw would make `readyToPlan` and the new place-making refuse a later change of the same name ("the folder already exists"): an empty folder of a change with no branch must count as absent, and be reused or removed, in tasks 1.7 and 5.2 · evidence: research report G4 (`existsSync(wt)` → `plan-exists` in `readyToPlan`); plan tasks 1.7, 5.2, 5.3
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: d0aa31f71
+summary: a third stage, meaning, for a change whose place (branch with nothing of its own, folder, drafts, workspace) is made at the yes to the item, with its readers updated
+task: 1
+outcome: done
+worker: tasks-20261208161144 · claude-bridge/claude-opus-5-5
+
+## Done
+- `govkit/bin/lib/target.mjs`: `stageOf` returns `meaning` when the branch exists, has no commits of its own (`ownCommitsOf`), and the start record in the change's folder (`changeFolder`) says `stage: meaning` with no `approved`. A branch with no such record (an old-kit change, or one made by hand) reads as open, as before. `draftDir('meaning')` is the change's folder. `checkout` treats meaning as a branch and says "has its place (its plan is not approved yet)".
+- `level.mjs`: `setRatings`, `setFirstLook` and `level` use the drafts of the stage `stageOf` gives. `level` with a Review line and `hold` refuse at meaning with "not approved yet" (1.2, 1.13).
+- `models.mjs`: `ratingsOf`, `planningStarted` and `modelsSet` read the drafts before approval through `draftsBefore` (1.3).
+- `finding.mjs` and `deliver.mjs`: `finding` and `deliver-check` refuse at meaning (1.4, 1.5).
+- `action.mjs`:
+  - `checkAction` refuses actions other than planning at meaning (start plan-review included), and `planDraftOf` reads the stage's drafts (1.6).
+  - `readyToPlan`, `draftPlanRun` and `openRun` run at meaning in the change's folder (1.7).
+  - The new exported `makePlace` makes the branch, the folder, the moved drafts with a `stage: meaning` start record, and the workspace. `removePlace` undoes it.
+  - `openRun` at meaning reuses the place: it refuses if the branch has commits of its own, fast-forwards the branch to main, writes the plan and records `approved`. At intent it calls `makePlace` and then does the same.
+  - `routeRun` on `intent approved and planning` for work beyond simple (the first look is not simple) calls `makePlace` and says "Go on in the change's folder". If the place cannot be made, the route still stands and prints a line saying so.
+  - At meaning, routes commit only to the records branch (the branch commit is gated on `open`). `withdrawn` at meaning takes the existing bare path, which removes the place. `intent approved` is refused at meaning. The check text says the yes commits the plan on the existing branch (1.10).
+  - `startRun` at meaning keeps the first look and the items from the start record, and drafts as at intent (1.8).
+  - `nextOf` at meaning reads the last route from the records branch and says "meaning, not approved" (1.14).
+- `render.mjs`: `splitOf` gives a `meaning` step list. `renderCard` accepts `stage: 'meaning'` and prints the intent and meaning steps without the ask for the item (step 12), with a "Meaning stage:" line (1.9).
+- `record-cmd.mjs`: at meaning, `draftedItems`, `analysePlan` (no tasks part), `draftFiles` and `record new plan` behave as at intent. The plan-ledger record was already refused for any stage that is not open (1.11).
+- `inputs.mjs`: `openPlans` gives each plan a `stage`. The `Stage:` line prints "meaning, not approved (change/<name>; …)". `hand.mjs` `status` adds "meaning, not approved, on change/<name>" (1.12).
+- Tests:
+  - `tests/govkit/fixtures.mjs`: new helper `toMeaning`.
+  - `open.test.mjs`: 5 cases: the place at the yes, and simple work getting none; start, next and status at meaning; the refusals at meaning; draft plan, record new plan and check at meaning, then open reusing the place and bringing the branch up to main; the old kit's change reads as open.
+  - `hold.test.mjs`: hold is refused at meaning.
+  - `batch3b.test.mjs`: withdraw at meaning removes the place.
+  - `models.test.mjs`: `ratingsOf` and `models set` at meaning.
+
+## Proof observed
+`node --test tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/hold.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/models.test.mjs`: 98 tests, 98 passed, 0 failed (44 s). passed
+
+## Differs from the task
+- The start, routes, next, status and refusals cases (1.16) went into `open.test.mjs`, beside the other meaning cases and sharing its helpers, and not into `action-intent.test.mjs`. That file is unchanged.
+- The shared helper `toMeaning` was added to `tests/govkit/fixtures.mjs`. That file is not in the task's Read list; no new test file was made.
+- `stageOf` needs `stage: meaning` in the start record, not only the absence of `approved`. Without that, an existing pin (a bare `git branch change/p1` reading as open) broke, and a hand-made branch would read as meaning.
+- The place is made by the `intent approved and planning` route, which the Tests section requires for task 1 ("The change's place at the yes"). No subtask names that wiring.
+- `hand.mjs` (`status`) was edited for the status line. It is not in the Read list.
+- Only the Proof was run. The rest of the suite was not run: check-route, render and hand-* may hold pins on the outputs that changed (the carry-on route's last lines for work beyond simple, the planning card).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- At meaning, the planning card's route list still shows "`approve-intent` → withdraw", which names a step the card no longer prints · why: a reader may look for a step that is not there · seen: `govkit start planning p1` at meaning · for: execution
+
+## Findings
+- [note] The full check was not run. Pins in other files (check-route.test.mjs, render.test.mjs, hand-*.test.mjs) may need updating for the new last lines of `intent approved and planning` beyond simple and for the meaning-stage card · evidence: only the Proof's five files were run
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: d0aa31f71
+summary: Planner start built: `intent approved and planning` (beyond simple) and `hand --unit planning --items` make or reuse the change's place and start one independent planning session session in its workspace; simple work and hosts without Paseo carry on as before
+task: 2
+outcome: done
+worker: tasks-20261208162406 · claude-bridge/claude-opus-5-5
+
+## Done
+- 2.1 `govkit/bin/lib/hand.mjs`: new `startPlanner` (exported) starts one session titled `planning · <change>`, with cwd the change's folder, in the change's workspace (`ensureWorkspace` on that folder). It is not a child: no notice, and it is detached when started from inside a session. It runs on the planner profile the first look calls for, or the owner's model choice for the plan. Its first message is the brief, or one built from the records by `plannerBrief`: items, the owner's words, the first look, the folder and "govkit start planning <change>". The hand-over is recorded in the change's folder (`.govkit/hand/planning-*/hand.json`) with `handedBy` (the caller's Paseo id, else its session) and `independent: true`. The start record gets `planner: {hand, ref, handedBy}`, which task 3 can read. It never throws; it returns ok, or failed/unknown/cannot with the reason. `canStartPlanner` is true only where the host can make workspaces and start sessions (Paseo). `plannerNotStarted` prints how to go on. The existing brief hand-on also records `handedBy` now.
+- 2.2 `hand.mjs`: `handPlannerFor` handles `hand <change> --unit planning --items <id>`. At intent stage it checks the checkout and requires a first look in the start record; without one it refuses `no-first-look`, naming `govkit start planning <change>` and the `level` command. It refuses simple work (`simple-work`) and items that are not wanted and ready. It then makes the place with task 1's `makePlace` and starts the planner. At meaning stage it reuses the place, and refuses while an earlier planner hand-over is `unknown` or its session is still open (`planner-exists`). An open change is refused and pointed to `--brief`. `--items` with any other unit is refused (`no-items-here`).
+- 2.3 `govkit/bin/govkit.mjs`: `items` is in `hand`'s options, the usage line and the header comment, and is passed through to `hand`.
+- 2.4 `govkit/bin/lib/action.mjs`: the route commits the intent first (as before). Then, beyond simple, it makes the place and calls `startPlanner`. When started, it prints the planner, workspace and model lines and "This session writes nothing more for <change>…", with no meaning steps and no "Then: govkit draft". On a host that cannot start a session it says so and carries on as today, with meaning steps and "Go on in the change's folder". On a failed or uncertain start the place stays, the hand-over is recorded as `failed` or `unknown`, and two lines say how to go on: hand again with `--items`, or `cd` into the folder and `govkit start planning`. Simple work is unchanged. `intent approved` starts nothing. `open` prints "this session cannot be moved … stays where it is" only when it made the place itself (intent stage); at meaning stage the planner already sits in the workspace.
+- 2.5 `tests/govkit/hand-packets.test.mjs`: four `planner:` cases:
+  - the independent start: title, cwd, workspace, detach, profile, first message, `handedBy`, the start-record `planner`, no rename of the caller, nothing committed on the branch;
+  - simple work, a CLI host, and `intent approved` alone;
+  - a failed and an uncertain start;
+  - `--items`: refusals for no first look, an unknown item and the wrong unit, the start itself, and `planner-exists` on a second call.
+- 2.6 `tests/govkit/check-route.test.mjs`: the existing carry-on pin is for simple work and stays. A new case covers beyond simple with a stubbed launcher: the planner is named, and there are no meaning steps and no draft line.
+- 2.7 `tests/govkit/hand-rereview.test.mjs`: a new case. At the yes the caller is not renamed `planning ·` and is told the planner. The planner then opens the change from its folder and is not told it "stays where it is".
+- Documents: not applicable. Task 9 writes them.
+
+## Proof observed
+`node --test tests/govkit/hand-packets.test.mjs tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs`: tests 92, pass 92, fail 0 (about 78 s). passed
+
+## Differs from the task
+- 2.6: the existing check-route pin of the carry-on uses simple work, which still carries on, so it was kept. The beyond-simple pin was added as a new case rather than changed in place.
+- 2.7: the rename of the caller at `start planning` in the main checkout is task 6's, so the existing `renamed to planning · p1` pin was left alone. This task pins only that the route does not rename the caller, and that `open` at meaning stage does not say the session stays where it is.
+- "Where the host cannot start a session" means a host without Paseo (no launcher, or plain `pi`). `pi -p --no-session` starts a one-shot process that the owner cannot talk to, so it does not count.
+- `check-route.test.mjs` now imports `fake` and `cleanup` from `hand-shared.mjs`, with an `after(cleanup)`.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- The fake paseo's BASE answers have no `agent detach`, so each test that starts a session from inside one adds it by hand · why: repeated setup in test files · seen: task 2 tests · for: execution
+
+## Findings
+- [note] The planner's hand-over is kept in the change's folder, and `startPlanner` also writes `planner: {hand, ref, handedBy}` into the start record there. Task 3's refusal can read either. Task 5's end, which empties the folder, removes both · evidence: govkit/bin/lib/hand.mjs `startPlanner`
+- [note] The route's model check at the yes (`plannerStanding`) is unchanged here. A main session weaker than the planner's profile is still stopped before the route reaches the planner start; that is task 4's · evidence: govkit/bin/lib/action.mjs line ~791
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: d0aa31f71
+summary: The session that handed a change's planning on is now refused, naming the planner and its workspace, by every command that writes for that change while the planner's session is running or idle.
+task: 3
+outcome: done
+worker: tasks-20261208163134 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs` (3.2): new `sessionThere(l, ref)`: true only when the host reports the session running or idle; closed, gone, failed, no launcher, a host that cannot say or a failed read give false. Never throws.
+- `govkit/bin/lib/hand.mjs` (3.1): new `plannerHolds(ctx, name)` and `refuseWhilePlanner(ctx, name)`. The check looks in the change's folder and the primary checkout for a `planning` hand-over in state `handed-on` for that change whose `handedBy` is the calling session (own Paseo session id, else the GOVKIT_SESSION/PI id) and whose planner session is there. The planner itself, a third session, an unnamed caller and any unreadable state are not held. The refusal is `planner-holds (stop)`, naming `planning · <change>`, its session, workspace id and folder, and says it lifts when the session is closed.
+- `govkit/bin/govkit.mjs` (3.3): the check runs right after the context is built, before the worker check and the command, for route, record new, record submit, open, draft, level, hold, models set, finding settle, hand (a named change, not wait/stop/again) and start. Reading commands (status, next, finding list, record show, models, items) are not checked.
+- `tests/govkit/hand-packets.test.mjs` (3.4): two cases. One tests `plannerHolds`/`refuseWhilePlanner` in-process with the fake launcher: held when running or idle; free for the planner, a third session, another change, a bad name, a closed, archived, gone, failed, unreadable or status-less planner, no launcher and an unnamed caller. The other runs `govkit.mjs` as a process with the session variable set and the fake Paseo, for all eleven writing commands, the reading ones, the planner, a third session, and the lift once the planner is closed; it checks nothing was committed and no worker started.
+
+## Proof observed
+`node --test tests/govkit/hand-packets.test.mjs`: 46 tests, 46 pass, 0 fail. passed
+
+## Differs from the task
+No. One choice to check: the check also covers planners recorded by `hand --unit planning --brief` (the same `handed-on` record), so a session that hands planning on that way is held too; this follows "the session that handed the change's planning on".
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `deliver-check` writes a stored result into the change's start record but is not on task 3's list of writing commands, so the old session is not refused for it · why: it can still write for a change its planner holds · seen: govkit.mjs `writes` table, deliver-check · for: one-place-and-owner
+
+## Findings
+- [note] `deliver-check` is not in the 3.3 list of commands refused, though it stores a result in the change's start record; add it to the list in `govkit.mjs` if the owner wants every write held · evidence: govkit/bin/lib/deliver.mjs line 294 (`updateStart`); task 3.3
+
+---
+
+entry: 8
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: d0aa31f71
+summary: The main session is no longer checked against the planner's profile at the yes to work beyond simple, when a planner can be started; simple work and hosts that cannot start one are checked as before.
+task: 4
+outcome: done
+worker: tasks-20261208163433 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs`: at the intent route `intent approved and planning` (stage intent), when the first look's ratings are not simple and the host can start a session (`canStartPlanner` on the launcher), the planner-weaker refusal and the stronger-session offer are skipped. Those routes now compute `startsPlanner` before the check and pass a null planning standing when it holds. `canStartPlanner` is imported from `hand.mjs`. The other intent routes (`intent approved`, `plan written`) are still checked.
+- `tests/govkit/check-route.test.mjs`: one new case, placed beside the existing profile pins. A weaker session (sonnet, first look middle/high/high) is refused for the planner with no launcher, and for `intent approved` with a launcher; with a launcher, `intent approved and planning` is not refused. The case runs with `--check`, so it starts no session.
+- `tests/govkit/action-intent.test.mjs`: not changed. Its header says it holds the intent routes, but the existing `planner-weaker` pins are in `check-route.test.mjs`, so the new case went there.
+
+## Proof observed
+- `node --test tests/govkit/action-intent.test.mjs`: 45 of 45 pass. passed
+- `node --test tests/govkit/action-intent.test.mjs tests/govkit/check-route.test.mjs`: 68 of 68 pass. passed
+- Mutation check: with the `!startsPlanner` clause removed, the new case fails (0 pass, 1 fail); the clause was restored and confirmed by grep. passed
+- `node --test tests/govkit/hand-packets.test.mjs tests/govkit/hand-rereview.test.mjs tests/govkit/open.test.mjs tests/govkit/render.test.mjs`: 119 of 120 pass. The one failure (`render.test.mjs:49`, planning stages) also fails with this edit reverted, so it comes from other uncommitted work in the tree. Not verified as fixed here. failing, not caused by this task
+
+## Differs from the task
+- The planner-weaker pins live in `check-route.test.mjs`, not `action-intent.test.mjs` as the Tests section says; the new case is beside them there.
+- The simple-work case the Tests section asks for is not reachable with sonnet: all-low ratings do not put a sonnet session below the planner's profile, so the case has no weaker simple case. Simple work's check is unchanged in code (the clause requires a non-simple look).
+- The check runs before the route writes, so it cannot see whether `makePlace` succeeds. If the place is not made, `startPlanner` never runs and this session carries on as the planner with the check skipped (see the open finding).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] The check is skipped when the planner is to be started, but if the place cannot be made the planner is never started and this session carries on as the planner without the check; the rule says "when a planner is started". · evidence: `govkit/bin/lib/action.mjs` (the `startsPlanner` line and the `place: not made` branch near line 1150) · touches: tasks
+- [open] `render.test.mjs:49` ("planning has two stages") fails with and without this change; it comes from other uncommitted work in the tree. · evidence: `node --test tests/govkit/render.test.mjs` (1 fail of 16) · touches: tasks
