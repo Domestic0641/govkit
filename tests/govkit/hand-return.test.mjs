@@ -46,8 +46,8 @@ test('a hand-over returns at once: the worker has the notice, the wake-up starts
     assert.match(r.output, /^expected: 10 minutes \(the starting figure for research; none recorded, five are needed to measure it\)$/m);
     assert.match(r.output, /^notice: set; session me is told within seconds/m);
     assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes`, 'm'));
-    assert.match(r.output, /this session can end its turn now/);
-    assert.ok(!/Then: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
+    assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
+    assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
   });
 });
 
@@ -111,7 +111,7 @@ test('a notice that is refused still leaves the session free when the timer work
     begin(repo); asked(repo);
     const {l, calls} = fake(), r = hand(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}}), {name: 'p1', unit: 'research'});
     assert.match(r.output, /^notice: not set \(the service refused the call \(HTTP 403: no\)\)$/m);
-    assert.match(r.output, /^first check: /m); assert.match(r.output, /can end its turn now/);
+    assert.match(r.output, /^first check: /m); assert.match(r.output, /end this turn now/);
     assert.equal(heartbeats(calls).length, 7);
     assert.ok(calls().some(c => c[0] === 'agent' && c[1] === 'detach'), 'a worker without the notice is detached as before');
   });
@@ -320,6 +320,7 @@ test('the check from outside a session, or from another session while the owner 
     assert.match(took.output, /the session that made it \(me\) is closed or gone; this session \(other\) takes it over/); assert.match(took.output, new RegExp(`^${id}: returned$`, 'm'));
     const h = handJson(repo, id);
     assert.equal(h.state, 'returned'); assert.equal(h.session, 'other'); assert.equal(h.tookOver.from, 'me');
+    assert.equal(h.came, 'later', 'the notice went to the session that took the hand-over over, not to this one');
   });
 });
 

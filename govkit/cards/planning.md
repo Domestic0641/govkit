@@ -246,7 +246,10 @@ more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.
 
 A worker that is out: after a hand-over, made by your command or by a
-route, the worker runs on its own and this session does not wait for it.
+route, this session ends its turn and does not wait on the worker with a
+command (`govkit hand wait`, a sleep, a poll of its session), also when the
+owner asked it to see the work through, unless the hand-over's output names
+the wait.
 - Tell the owner the worker's name and the expected time the command
   printed, never an estimate of your own, and end the turn.
 - When the host tells you that the worker has ended, or wakes you at a set

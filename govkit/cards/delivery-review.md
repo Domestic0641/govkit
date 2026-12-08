@@ -73,7 +73,10 @@ by independent-review
 The command runs the mechanical check when this action starts, and the project's check with it, once for each state of the code (a start on unchanged code reuses it; `--fresh` runs it again). Who reviews: the start output says which case holds and what to do. When a fresh session is due, the route that recorded the delivery (`delivered`) starts it, so no hand-over command is run; only where the reviewer could not be started is the command the start names run (`govkit hand <name> --unit delivery-review`). When the review is back, judge it by its entry and take the route it supports. Run `govkit record new <plan> delivery-review` (the start makes the short `recheck` record when the planner re-reviews a correction); it makes one section for each question, each with its criteria, and writes Proofs run and Mechanical check itself (when it cannot run the check it names the command to run). Answer each, then `govkit record submit <plan>`. Who reviews: rule `ratings`. Notes alone allow `passed`.
 
 A worker that is out: after a hand-over, made by your command or by a
-route, the worker runs on its own and this session does not wait for it.
+route, this session ends its turn and does not wait on the worker with a
+command (`govkit hand wait`, a sleep, a poll of its session), also when the
+owner asked it to see the work through, unless the hand-over's output names
+the wait.
 - Tell the owner the worker's name and the expected time the command
   printed, never an estimate of your own, and end the turn.
 - When the host tells you that the worker has ended, or wakes you at a set

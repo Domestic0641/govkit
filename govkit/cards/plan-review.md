@@ -78,7 +78,10 @@ by independent-review
 Run `govkit record new <plan> plan-review`. It makes one section for each question that is due, each with its criteria; answer each, then `govkit record submit <plan>`. The first review of a plan is made by a worker handed the inputs of `read-plan`, the steps to do and the ratings; it gets the same record. The route that recorded the plan (`plan written`) starts that reviewer, so no hand-over command is run; only where the route says that it could not start one is the command it names run (`govkit hand <name> --unit plan-review`). When the review is back, judge it by its entry and take the route it supports. A plan with a Review line is reviewed at its level (`--level <the plan's level>`): a check here, a review or a challenge by a worker. Notes alone allow `passed`. When the owner asks for an independent review of a purpose or of wanted items, before any plan exists, the `challenge-research`, `review-risks` and `review-meaning` questions are answered on that text and the entry is written to the capability ledger.
 
 A worker that is out: after a hand-over, made by your command or by a
-route, the worker runs on its own and this session does not wait for it.
+route, this session ends its turn and does not wait on the worker with a
+command (`govkit hand wait`, a sleep, a poll of its session), also when the
+owner asked it to see the work through, unless the hand-over's output names
+the wait.
 - Tell the owner the worker's name and the expected time the command
   printed, never an estimate of your own, and end the turn.
 - When the host tells you that the worker has ended, or wakes you at a set

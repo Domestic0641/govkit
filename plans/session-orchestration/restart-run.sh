@@ -76,9 +76,15 @@ publication: manual
 check:
   none: "a small shell script with no tests yet"
 models:
-  worker: {model: $WORKER_MODEL, thinking: low}
-  plan-reviewer: {model: $WORKER_MODEL, thinking: low}
-  delivery-reviewer: {model: $WORKER_MODEL, thinking: low}
+  worker:
+    model: $WORKER_MODEL
+    thinking: low
+  plan-reviewer:
+    model: $WORKER_MODEL
+    thinking: low
+  delivery-reviewer:
+    model: $WORKER_MODEL
+    thinking: low
 YAML
 git -C "$PROJ" -c user.name=live -c user.email=live@example.invalid commit -qam "models" || fail_early "could not set the models"
 

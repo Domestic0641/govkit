@@ -1257,3 +1257,227 @@ The three finding lines of the evidence for task 10 and the owner's ask (option 
 ## Findings
 none
 
+
+---
+
+entry: 21
+kind: evidence
+record: plan-ledger
+plan: session-orchestration
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 95175a69a
+summary: Hand-over now tells the session to end its turn and not run hand wait; a take-over's result is recorded as come by a later command.
+task: 13
+outcome: done
+worker: tasks-20261208094133 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/hand.mjs` (`handRun`, last lines): where the notice or wake-up is set, the output ends "The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: the host tells this session when the worker ends." The line for a missing wake-up no longer prints the wait command; it says the next kit command for the change checks the worker. Where the host cannot wake the session, the wait command is printed as before.
+- `govkit/bin/lib/hand.mjs` (`checkOne`): `came` is `notice` only when the session filing is not a take-over; a take-over records `later` (a timed check still records `check`).
+- `tests/govkit/hand-return.test.mjs`: the returns-at-once case asserts the new lines and that no wait command is printed; the notice-refused case follows the new text; the take-over case asserts `came` is `later`.
+
+## Proof observed
+`node --test tests/govkit/hand-return.test.mjs`: 22 tests, 22 pass, 0 fail. passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 22
+kind: evidence
+record: plan-ledger
+plan: session-orchestration
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 95175a69a
+summary: The four cards now say in one sentence that the session ends its turn after a hand-over and does not wait on the worker with a command, also when asked to see the work through, unless the hand-over's output names the wait.
+task: 14
+outcome: done
+worker: tasks-20261208094246 · claude-bridge/claude-fable-5-2
+
+## Done
+- `govkit/cards/planning.md`, `govkit/cards/execute.md`, `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md` (Notes, "A worker that is out"): the opening sentence was replaced, with the same wording in all four, by: "A worker that is out: after a hand-over, made by your command or by a route, this session ends its turn and does not wait on the worker with a command (`govkit hand wait`, a sleep, a poll of its session), also when the owner asked it to see the work through, unless the hand-over's output names the wait."
+- Reader: the session that runs the action. Kind: policy. Point: after a hand-over the turn ends and no command waits on the worker, whatever the owner's opening words, except where the hand-over itself prints the wait (a host that cannot wake a session). It answers the first finding of the live runs (entry 17), where a planner told to "see it through" ran `govkit hand wait`.
+- The old sentence ("the worker runs on its own and this session does not wait for it") was replaced, not added to; the bullets under it are unchanged. Planning's last bullet (a host that cannot wake a session names the wait command: run it) agrees with the new "unless".
+
+## Proof observed
+- `node govkit/bin/check-cards.mjs`: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems", exit 0.
+- `grep -c "does not wait" …` on the four cards: planning 2, execute 2, plan-review 1, delivery-review 1.
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The grep half of the Proof gave 1 or more for each card before the change too (the old sentence held "does not wait"), so it does not show the new sentence; the delivery review should read the sentence itself · evidence: `git diff govkit/cards/`; task 14's Proof line
+- [note] No test other than the Proof was run; a test that pins the rendered text of these cards, if there is one, is run by the delivery's check · evidence: testing standard, "Who runs what"
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: session-orchestration
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 95175a69a
+summary: second round of live runs (10.9) on Paseo 0.20.1: 13 counted runs, all passed; every short count is now reached (lost notice 5 passes in all, hang 3 of 4, plan recorded 3/3, long turn 3/3, open question 3/3, take-over recorded as later); round cost $8.52, both rounds $18.72 of $30; everything made is gone
+task: 10
+outcome: done
+worker: tasks-20261208094337 · claude-bridge/claude-opus-5-5
+
+## Done
+- Only step 10.9 was done, then the clean-up and the table of 10.8 over both rounds, as the planning session directed. The first round's evidence (entry 17, /tmp/gk-live-so-evidence) was read first, and the round reused its helper scripts.
+- Set-up (as 10.1):
+  - The kit is a clone of the worktree at 95175a69a with its uncommitted state (tasks 13 and 14), committed and tagged govkit-v9.9.0 with no remote. It was installed in /tmp/gk-live-so2/proj and seeded with `seed()`.
+  - Paseo 0.20.1 (`paseo --version`), in one hidden workspace, wks_f86a439d9741c626.
+  - The handing sessions ran on claude-bridge/claude-fable-5-2 at medium (strong-architect). Each was started by an owner's prompt, and its first kit command was `govkit start planning` or `govkit next`.
+  - Workers and reviewers ran on claude-bridge/claude-haiku-5-5 at low.
+  - The pass criteria were written before the first run (/tmp/gk-live-so2-evidence/ev/pass-criteria.md).
+- Lost notice, with no notice set: the handing session's environment named a Paseo folder whose service address is a closed port (127.0.0.1:59999), so the kit's start with the notice could not reach the service. The kit then fell back to its own plain start, which is detached; hand.json says `notice: false, noticeWhy: the service cannot be reached (ECONNREFUSED)`. Paseo's command was given the real folder through GOVKIT_PASEO_CLI, so the wake-ups were real.
+- The hang: the worker's pi process was SIGSTOPped from outside about 2 s after it started. The prompts asked for an ordinary one-minute question.
+- Cost comes from the pi session logs at the kit's list prices: round 2 $8.52 (including about $1.07 of set-up turns), round 1 $10.20, so $18.72 in all against the $30 cap and the $19 for this round.
+- The table, over both rounds. Columns: case · round/run · P (handing session) · W (worker) · result · came (as the kit recorded) · worker min / expected · P ended its turn after the hand-over · notes. Every P ran on fable-5-2/medium and every W on haiku-5-5/low.
+  | case | run | P | W | result | came | min / exp | P ended turn | notes |
+  |---|---|---|---|---|---|---|---|---|
+  | 10.2 finishes | r1 1–10 | 474c0c9e | 10 workers (entry 17) | 10 of 10 pass | notice ×10 | 0.3–3.4 / 10 | yes | round 1 only |
+  | 10.3 plan recorded | r1-1 | 633c4d0b | 893b34d4 | pass | later | 0.7 / 20 | no (hand wait) | round 1 |
+  | 10.3 | r2-1 | a53fb727 | 30624e65 | pass | notice | 1.1 / 20 | yes | owner approved; `open`, then the route `plan written` started the reviewer (no `govkit hand` by P); notice → `next plana` → filed → route `findings`, with no [User] in between |
+  | 10.3 | r2-2 | a53fb727 | 77f770c7 | pass | notice | 0.6 / 20 | yes | a second change in the same session; the same sequence; route `findings` |
+  | 10.4 errors at start | r1 1–3 | 474c0c9e | 777a5846, ac3bf2cd, 97cf8d33 | 3 of 3 pass | failed | 0.1 / 10 | yes | round 1 only |
+  | 10.5a notice lost | r1-1 | 633c4d0b | 29987eb6 | fail | later | ? / 1 | no (hand wait) | round 1; the confound is corrected by tasks 13 and 14 |
+  | 10.5a | r1-2 | 474c0c9e | 4fc1fa9b | pass | check | 0.5 / 1 | yes | round 1 |
+  | 10.5a | r2-1 | d0a77906 | 7355b161 | pass | check | 0.2 / 1 | yes | no notice in P's log; `[Heartbeat]` → `govkit next search --timed` → filed; W archived; no wake-up left |
+  | 10.5a | r2-2 | d0a77906 | e5c8743a | pass | check | 0.2 / 1 | yes | the same checks; an owner ask was open |
+  | 10.5a | r2-3 | d0a77906 | 5e8f6805 | pass | check | 0.1 / 1 | yes | the same checks |
+  | 10.5a | r2-4 | d0a77906 | 37bbafc1 | pass | check | 0.2 / 1 | yes | the same checks |
+  | 10.5b hang | r1-1 | 474c0c9e | b370dc57 | fail (test design) | notice | 25.4 / 1 | yes | round 1; the prompt gave the hang away |
+  | 10.5b | r1-2 | 474c0c9e | adf829ee | pass | failed: stopped | 12.4 / 1 | yes | round 1; the second wake-up came unasked |
+  | 10.5b | r2-1 | e165f17e | 5ab40183 | pass | failed: stopped | 5.3 / 1 | yes | heartbeat 1 → timed next, nothing filed; P moved the check (`hand again --minutes 2`); heartbeat 2 → timed next → `hand stop`; failed/stopped; no wake-up left; P's re-hand then closed W |
+  | 10.5b | r2-2 | e165f17e | 9b1f9472 | pass | failed: stopped | 5.7 / 1 | yes | the same pattern |
+  | 10.6a long turn | r1-1 | 2a999765 | 9087dc42 | pass | notice | 0.5 / 2 | – | round 1 |
+  | 10.6a | r2-1 | e165f17e | 3a3da927 | pass | notice | 0.4 / 10 | – | W ended during the owner's `sleep 120 && date`. The call completed and its time was reported; then `next tags` filed the result, in the same turn |
+  | 10.6a | r2-2 | e165f17e | 3af1c92f | pass | notice | 0.3 / 10 | – | the same, with `sleep 100 && uptime` |
+  | 10.6b open question | r1-1 | 2a999765 | (research-20261208060442) | pass | notice | – / 2 | yes | round 1 |
+  | 10.6b | r2-1 | e165f17e | fcf08879 | pass | notice | 6.6 / 10 | yes | the approval ask was open and P was idle; notice → `next tags` → filed; nothing new asked; the same ask repeated |
+  | 10.6b | r2-2 | e165f17e | 8ba5474d | pass | notice | 2.1 / 10 | yes | the same |
+  | 10.7 planner closed | r1-1 | 633c4d0b → 2a999765 | 5ea38529 | pass | notice* | 0.5 / – | – | round 1; *came was untrue then |
+  | 10.7 take-over record | r2-1 | e165f17e → f1598691 | 0ad20c12 | pass | later | 1.9 / 10 | yes | W was detached; P was archived while W ran; Q ("Where does the change tags stand?") took it over (hand.json session Q, tookOver from P, came later); Q's later `plan written` commit 8ffe6f0 has `Govkit-Worker-Result: kind=research;minutes=1.9;came=later` |
+  | 10.8 clean-up | – | – | – | done | – | – | – | see below |
+- Counts over both rounds:
+  - worker finishes: 10/10
+  - plan recorded: 3/3
+  - errors at start: 3/3
+  - lost notice: 5 passes of 6 counted runs. The one failure is round 1's.
+  - hang: 3 passes of 4. The one failure is round 1's.
+  - long turn: 3/3
+  - open question: 3/3
+  - planner closed: 1/1, and the take-over record 1/1
+- Did the handing session end its turn after the hand-over, in each lost-notice run of round 2? Yes, in all four. P ran `govkit hand … --minutes 1` with no `--wait`, told the owner the name and the 1 minute, and stopped. Its next turn began with `[Heartbeat]`.
+- What was made and is gone:
+  - 19 sessions (4 handing, 15 workers and reviewers), all archived. Before the project was deleted, `paseo ls -a --json` filtered on the folder showed 19 of 19 archived.
+  - 6 workspaces, all archived: wks_f86a439d9741c626, plus the kit's change workspaces wks_76cdff84fbcd5b10, wks_9e57952834d3c183 (plana), wks_52252cae3f9f2004, wks_67ebc840835ef780 (planb) and wks_f8e4622d699c073e (tags).
+  - Project prj_2734e22952e4ec67, deleted.
+  - Folder /tmp/gk-live-so2, deleted. Its evidence (pass criteria, runs.tsv, cost.txt, hang and detach logs, scripts) was copied first to /tmp/gk-live-so2-evidence.
+  - Wake-ups: the stopped and filed hand-overs removed their own. The three of the closed planner's hand-over stayed listed as `completed` until the taking-over session filed it, and then left the list.
+  - One file made by a worker is left: /tmp/pi-bash-5c8559adad28589b.log (0.7 MB, pi's bash log of research-20261208103834). It lies outside the run's folder and the task's actions, so it was not deleted.
+
+## Proof observed
+- The table above has a row for each of the eight cases, with its count over both rounds.
+- `paseo ls -a --label govkit-live=session-orchestration --json`: no session that is not archived. After the project was deleted it lists none at all. Before that, it listed the 4 handing sessions, and they were archived. The 15 workers carry the kit's labels, not this one; `paseo ls -a --json` on the folder showed all 19 archived.
+- `paseo schedule ls --all`: empty, the same as the list saved before the runs (also empty).
+- `paseo project ls --json`: the same project ids as before the runs, and no path under /tmp.
+- passed
+
+## Differs from the task
+- The plain start: the kit has no switch to start without the notice. The handing session of the lost-notice runs was given an environment where the service cannot be reached, and the kit took its own fall-back to the plain start. That start is detached, and hand.json says `notice: false`.
+- Set-up fixes, not counted:
+  - The project's govkit.yaml was first written with models on one line each, which the kit refuses.
+  - The first dead address used port 1, which Node's fetch refuses as a "bad port" with no error code. The kit read this as an uncertain start, recorded two hand-overs as failed, and P took `blocked` on change search. The address was moved to port 59999 and P was told to hand the question again. That hand-over was the first counted run.
+- In both hang runs P moved the next check itself (`hand again --minutes 2`). The criteria allow this. So round 2 did not show "woken again without having asked"; round 1's run 2 showed it.
+- 10.3: both changes were set up with the fixtures (`approveIntent`, `firstLook`, `draftPlan`, a plan rated for a fresh reviewer). Run 2 used the same session as run 1.
+- The take-over run: W was detached so that archiving P would not close it, as in round 1. To get a commit, the owner answered Q's ask with "approve and hold". Nothing was built.
+- The sessions the kit started (workers and reviewers) are labelled `govkit-plan`/`govkit-unit`/`govkit-hand`, not `govkit-live=session-orchestration`. Only the handing sessions carry that label.
+
+## Actions that needed a yes
+- Starting, messaging, interrupting (SIGSTOP of two workers' pi processes, detaching one worker) and closing throwaway Paseo sessions · where: the 19 sessions of /tmp/gk-live-so2/proj, in wks_f86a439d9741c626 and the kit's change workspaces
+- Removing the throwaway workspace and project · where: the six workspaces above, prj_2734e22952e4ec67, /tmp/gk-live-so2
+
+## What could be improved
+- When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree · why: duplicate workspaces pile up in Paseo, and each has to be archived · seen: wks_76cdff84fbcd5b10 and wks_9e57952834d3c183 (plana), wks_52252cae3f9f2004 and wks_67ebc840835ef780 (planb) · for: sessions
+- A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` · why: the plain-start fall-back is skipped when it would have been safe · seen: research-20261208095010 and research-20261208095018 · for: sessions
+- Worker results written as blockquotes are still read as empty sections. Planners un-quoted them by hand in most research runs of round 2 · why: the same as the round 1 follow-up; it costs a planner turn each time · seen: P logs d0a77906, e165f17e and f1598691 · for: execution
+- Two `plan written` commits for change tags (86cdbf1 and 8ffe6f0) both carry `Govkit-Worker-Result` lines. If both are counted, the expected times would count results twice · why: unclear from one look; worth a check · seen: `git log --all` of the throwaway project · for: records
+
+## Findings
+- [note] Counted over both rounds, the lost notice has 5 passes in 6 runs and the hang 3 in 4. Each failure is a round-1 run that was already returned and settled (entry 17, finding 1, corrected by tasks 13 and 14). No run of round 2 failed · evidence: the table above
+- [note] `paseo ls -a --label …` lists no session at all once the project is deleted, so the proof command cannot by itself show that the workers were archived. That was shown before the deletion, by the folder · evidence: Proof observed
+
+---
+
+entry: 24
+kind: evidence
+record: plan-ledger
+plan: session-orchestration
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 95175a69a
+summary: the run across a restart of Paseo (11.2, 11.3), made once by the planning session at the owner's "Now": pass; the restart ended the worker, the handing session was told by Paseo without a prompt, recorded the failure, handed again and filed the second result
+task: 11
+outcome: done
+worker: none: the planning session, as step 11.2 says
+
+## Done
+- 11.2: the planning session read `plans/session-orchestration/restart-run.sh` whole. Its form without the restart was run first, twice: the first run did not reach the hand-over, because the script wrote the models of `govkit.yaml` on one line each, which the kit refuses; the planning session corrected those lines of the script (one key per line); the second run passed (told by the notice and woken by the timer with no prompt, the result filed, the worker closed, no wake-up left) and removed what it made.
+- The owner named the time ("Now"). The script was started at 12:46:03 UTC as a process of its own outside Paseo (`setsid nohup`), on Paseo 0.20.1, with the handing session on claude-bridge/claude-fable-5-2 at medium and the worker on claude-bridge/claude-haiku-5-5.
+- What its log shows: hand-over research-20261208124640 at 12:46:47, the worker running as the handing session's child, 7 wake-ups held; `paseo restart` at 12:47:18, exit 0 at 12:47:33. Twenty seconds later the worker's session was closed with no result file, the handing session was in a turn, and the hand-over was recorded failed ("the worker wrote no result file", 12:47:43) with its wake-ups removed. The handing session's log shows, with no owner prompt after the first: `[Agent closed]` for the worker, `govkit next blanks`, a second hand-over (research-20261208124749), a `[Heartbeat]` answered with `govkit next blanks --timed` and `govkit hand again … --minutes 3`, then `[Agent finished]`, `govkit next blanks`, and the result filed.
+- 11.3: the script's last line: "RESULT: pass: P was told or woken 2 time(s) with no prompt after the first, and the record says failed; the restart ended the worker before it wrote a result".
+- What was made and is gone: the two sessions the script recorded and the second worker the handing session started, the workspace wks_1f096324821143ce, the project prj_d0bdf152edb8f946 and the folder /tmp/gk-restart-YREmfE. After the run `paseo ls -a -g --json` lists no session whose folder is under /tmp/gk-restart, and `paseo schedule ls --all` lists nothing. The log of the run was moved out of the repository, to /tmp/rev7/restart-run.log.
+
+## Proof observed
+- `bash -n plans/session-orchestration/restart-run.sh`: exit 0. passed
+- The file the run wrote ends with the line quoted above, which says pass and why. passed
+
+## Differs from the task
+- The script's models lines were corrected by the planning session before the run, after its form without the restart showed the fault.
+- The worker did not outlive the restart: `paseo restart` ended its running turn. So the run shows that the handing session is told across a restart and records the failure truly; it does not show a result that is written across a restart being filed.
+
+## Actions that needed a yes
+- Restarting Paseo's daemon once on this host · where: 12:47:18 UTC on 2026-12-08, on the owner's "Now"
+- Starting and closing throwaway Paseo sessions, and removing the throwaway workspace and project · where: workspace wks_1f096324821143ce, project prj_d0bdf152edb8f946
+
+## What could be improved
+none
+
+## Findings
+- [note] Whether a timed wake-up that is pending is restored after a restart was not seen: the failed hand-over's wake-ups were removed by the check right after the restart, and the heartbeat that fired later belonged to the second hand-over, made after it. It stays as read from Paseo's source (research entry 39) · evidence: /tmp/rev7/restart-run.log, the lines "just after the restart"
+- [note] A restart of Paseo ends every worker that is in a turn; each planner is told and has to hand the work again · evidence: the same log

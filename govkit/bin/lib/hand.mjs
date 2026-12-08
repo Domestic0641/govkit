@@ -449,8 +449,8 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief, wai
   if (!wait && (noticeSet || timerSet)) {
     return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`,
       noticeSet ? `notice: set; session ${me.id} is told within seconds when the worker finishes, errors or is stopped` : `notice: not set (${record.noticeWhy ?? operationsOf(l).startNotify?.cannot ?? 'not asked for'})`,
-      timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; wake-ups: ${timer.ids.join(', ')}` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, run: govkit hand wait ${id}`,
-      'The worker is out; this session can end its turn now: tell the owner its name and the expected time above.'].join('\n') + '\n', id};
+      timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; wake-ups: ${timer.ids.join(', ')}` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, the next kit command for this change checks the worker`,
+      'The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: the host tells this session when the worker ends.'].join('\n') + '\n', id};
   }
   const why = wait ? null : me ? `no notice or wake-up could be set (${[record.noticeWhy, record.wakeupWhy].filter(Boolean).join('; ') || 'this host cannot'})`
     : l.kind !== 'paseo' ? `${operationsOf(l).wakeup.cannot}, so the wait is done in this command`
@@ -825,7 +825,8 @@ function checkOne(ctx, {repo, folder, id, timed}) {
     if (!mayAct) return noActing([`${id}: ${h.unit} ended${h.ref ? ` (${s.state})` : ' (no session)'}; its result is not filed yet`]);
     if (!h.ref) { const w = handWait(ctx, {id, timeout: 0}); return [w.output.trimEnd()]; }
     const notified = h.notice === true && (!h.wakeups?.first || now < Date.parse(h.wakeups.first));
-    const came = timed ? 'check' : notified ? 'notice' : 'later';
+    // A notice goes to the session that made the hand-over; a session that took it over finds the result by a later command.
+    const came = timed ? 'check' : notified && !takeover ? 'notice' : 'later';
     const r = withHandLock(folder, () => {
       const taken = takeIn(ctx, {repo, folder, file, id, s, came});
       if (takeover && (taken.state === 'returned' || taken.state === 'failed')) { const c = readJson(file); if (c) writeJson(file, {...c, session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}}); }
