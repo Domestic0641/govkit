@@ -1024,3 +1024,33 @@ Say yes to approve and begin.
 - tasks-that-write-cards-rules-the-constit-20261205 · Tasks that write cards, rules, the constitution or documents go once to a named strong model, with the related documentation in context. (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 17
+kind: plan-review
+record: plan-ledger
+plan: one-place-and-owner
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: b96a74c88
+summary: Re-check passed: task 8's two findings and the planner's model at the item ask are carried by steps 4.7-4.8, 5.6-5.8 and task 10, with rows and tests
+reviewer: same context · claude-opus-5-5
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Task 8's finding 1 (the first look still told a main session to stop): step 4.7 in `level.mjs`, test 4.8; the owner confirmed the first look is the assessment at the item stage, not a stop.
+- Task 8's finding 2 (a main session renamed done after simple work): step 5.6 in `complete.mjs`, test 5.7.
+- The emptied-folder test task 1 left out: step 5.8.
+- The owner's second answer: scenario "The planner at the item ask", a row in the scenario table, a decision, `plan.mjs` in Parts affected, and task 10 with its test.
+
+## Checked against
+Entry 14 of `plans/one-place-and-owner/ledger.md` (task 8's findings), the owner's words at a1acb2a9e, the item at ec472b013 on records; each new step names one file, each proof runs the files its steps touch, and the new row matches the new scenario.
+
+## Findings
+none
