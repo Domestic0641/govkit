@@ -353,14 +353,15 @@ test('the check before the ask stores the ratings: one changed in the draft afte
   writeFileSync(p, read(p).replace('Reach: middle: one file and its tests', 'Reach: low: one file'));
   assert.ok(open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, as shown'}).worktree, 'unchanged ratings: the change opens');
 }));
-test('simple work is asked once, with the ask about what is wanted: the item whole, the ratings and the actions, and no parts, no tasks and no file names; a plan beyond simple shows its ratings and "After your yes"', () => inRepo(repo => {
+test('a plan of simple work put to the owner is asked as the ask on a plan of other work, with the actions it names and no tasks; a plan beyond simple shows its ratings and "After your yes"', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
   const dir = draftChecked(ctx(repo), {plan: ratedPlan({simple: true})}), args = {action: 'planning', name: 'p1', route: 'plan written', check: true};
   const out = route(ctx(repo), args).output, ask = out.slice(out.indexOf('Put this to the owner:'), out.indexOf('Ask the owner, then'));
-  assert.equal(ask, `Put this to the owner:\n\n${LOOK}${ITEM_BLOCK('notes', 'alpha', 'existing', 'Notes can be searched')}\n\n${SIMPLE_END(['The wanted item is recorded: item 1, It works (alpha).'], '')}\n\n`);
-  for (const gone of ['### Parts affected', '### Tasks', 'Add search', 'the find command is described', 'README.md', 'search.txt', '### Wanted', '### How it will be built', '### Your choice', 'Executive summary']) assert.ok(!ask.includes(gone), `${gone} is not in the ask for simple work`);
-  assert.ok(!/\.md\b/.test(ask) && ask.split('### If you say yes').length === 2 && ask.includes('with no further ask'), ask);
+  // its one ask about what is wanted was given before; a plan put to the owner is asked as any other plan is
+  for (const kept of ['### How it will be built', '### Actions that need your yes', '### If you say yes', '### Your choice']) assert.ok(ask.includes(kept), `${kept} is in the ask on the plan`);
+  for (const gone of ['### Tasks', 'Add search', '### Item 1 of 1', 'How it goes: ']) assert.ok(!ask.includes(gone), `${gone} is not in the ask on the plan`);
+  assert.ok(ask.split('### If you say yes').length === 2, ask);
   // an action the plan names is known, and is shown
   const p = join(dir, 'plan.md');
   writeFileSync(p, read(p).replace('- none, because nothing here needs one.', '- Push the branch `change/p1` · where: origin · why: the owner reads it there'));
@@ -391,7 +392,7 @@ test('the check before the simple ask refuses a rating still marked as a first g
   const here = plain.replace('Where: a worker', 'Where: here');
   assert.match(said(check(here)), /task 1: Where is "here"; simple work is built by a worker the owner can see/);
   const out = check(plain)().output;
-  assert.ok(out.includes('Put this to the owner:\n\n' + LOOK + '### Item 1 of 1: It works') && !out.includes('Parts affected') && !out.includes('### Tasks') && !out.includes('used by: readers') && !out.includes('Add search'), out);
+  assert.ok(out.includes('Put this to the owner:\n\n### How it will be built') && !out.includes('Parts affected') && !out.includes('used by: readers') && !out.includes('### Item 1 of 1') && !out.includes('### Tasks') && !out.includes('Add search'), out);
 }));
 
 // ---- profiles: the stop while the session is weaker than the work calls for, and the offer while it is stronger

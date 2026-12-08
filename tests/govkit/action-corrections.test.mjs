@@ -477,18 +477,46 @@ test('simple work by the yes to its item: plan written asks no second yes, recor
   assert.equal(nextAction(wt).action, 'execute');
 }));
 
-test('simple work by the yes to its item: the owner\'s words are taken when given; a plan whose ratings no longer fit is refused', () => inRepo(repo => {
+test('simple work by the yes to its item: the owner\'s words are taken when given, on the ask on a plan as for other work; a plan whose ratings leave the path with a design choice is refused', () => inRepo(repo => {
   const w0 = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
   start(ctx(w0), {action: 'planning', name: 'p1'}); draftPlan(ctx(w0), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(w0), 'plan.md'), SIMPLE());
-  const wt = checked(ctx(w0), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan'}) && w0;   // a plan put to the owner: checked, then their words
-  assert.match(read(join(wt, 'plans/p1/ledger.md')), /^authority: yes, this plan$/m);
+  const asked = route(ctx(w0), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan', check: true}).output;
+  // a plan put to the owner is asked as the ask on a plan: how it will be built, its actions, the choice; not the ask about what is wanted again
+  assert.match(asked, /### How it will be built\n[\s\S]*### Actions that need your yes\n[\s\S]*### Your choice\n/, asked);
+  assert.doesNotMatch(asked, /### Item 1 of 1: |How it goes: /);
+  const wt = route(ctx(w0), {action: 'planning', name: 'p1', route: 'plan written', owner: 'yes, this plan'}) && w0;   // a plan put to the owner: checked, then their words
+  const ledger = read(join(wt, 'plans/p1/ledger.md')), shown = /## Shown to the owner\n([\s\S]*?)(?=\n## )/.exec(ledger)?.[1] ?? '';
+  assert.match(ledger, /^authority: yes, this plan$/m);
+  assert.match(shown, /### How it will be built\n[\s\S]*### Your choice\n/, 'the route records the ask as it was shown');
+  assert.doesNotMatch(shown, /### Item 1 of 1: /);
   inRepo(r2 => {
     const w2 = toMeaning(r2, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
     start(ctx(w2), {action: 'planning', name: 'p1'}); draftPlan(ctx(w2), {name: 'p1', items: 'alpha'});
-    writeFileSync(join(draftsIn(w2), 'plan.md'), SIMPLE().replace('Reach: low: one file', 'Reach: high: every project'));
+    writeFileSync(join(draftsIn(w2), 'plan.md'), RATED().replace('Openness: low: one clear way', 'Openness: middle: two ways'));
     refused('not-simple', () => route(ctx(w2), {action: 'planning', name: 'p1', route: 'plan written'}), 'owner-action');
     assert.equal(git(r2, 'rev-parse', 'change/p1'), git(r2, 'rev-parse', 'main'), 'nothing recorded');
   });
+}));
+
+test('simple work by the yes to its item whose plan leaves the path with openness low: recorded and reviewed with no owner\'s words, under that yes, then asked on the reviewed plan', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'});
+  writeFileSync(join(draftsIn(wt), 'plan.md'), RATED().replace('Reach: low: one file', 'Reach: high: every project'));
+  const out = route(ctx(wt), {action: 'planning', name: 'p1', route: 'plan written'}).output;
+  assert.match(out, /^opened: change\/p1$/m); assert.match(out, /no ask: the plan has no design choice/); assert.match(out, /^next: plan-review for plan p1$/m);
+  assert.equal(approvals(wt).length, 0, 'no approval entry: the yes to the item is not an approval of the plan');
+  independentFirst(wt); passPlanReview(wt);
+  const n = nextAction(wt);
+  assert.equal(n.action, 'planning'); assert.match(n.why, /govkit route planning p1 "plan approved"/);
+  refused('not-next', () => start(ctx(wt), {action: 'execute', name: 'p1'}), 'stop');
+}));
+
+test('simple work: plan written is refused for a session weaker than the planner\'s profile', () => inRepo(repo => {
+  const wt = toMeaning(repo, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+  start(ctx(wt), {action: 'planning', name: 'p1'}); draftPlan(ctx(wt), {name: 'p1', items: 'alpha'}); writeFileSync(join(draftsIn(wt), 'plan.md'), SIMPLE());
+  const weak = ctx(wt, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-haiku-5-5', PI_REASONING_LEVEL: 'low'});
+  refused('planner-weaker', () => route(weak, {action: 'planning', name: 'p1', route: 'plan written'}), 'retry-safe');
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing recorded');
 }));
 
 test('simple work by the yes to its item, raised off the path after its plan was recorded: reviewed, then put to the owner before the build; ratings stay raised', () => inRepo(repo => {

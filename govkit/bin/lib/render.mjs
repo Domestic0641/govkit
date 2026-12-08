@@ -65,6 +65,11 @@ export function splitOf(a) {
   const meaning = a.steps.map((s, i) => i).filter(i => i <= Math.max(lastEnd, cut) && !intentOnly(i));
   return {cut, settle: a.steps.map((s, i) => i).filter(i => i < cut && a.steps[i].ref.rules.includes('findings')), meaning};
 }
+// What the meaning stage does on the work's way: only where the plan has a design choice (or no ratings yet) is its Meaning asked now, before the rest.
+const meaningWay = fol => !fol?.rated || fol.way === 'ask-first' ? "the plan's Meaning is written and asked now, and the other steps print once the plan is approved."
+  : fol.way === 'in-place' ? 'the work is done in place by this session, with no plan written by hand and no further ask; the route done in place records and merges it.'
+  : fol.way === 'review-first' ? 'the plan has no design choice, so it is written whole and reviewed before the owner is asked once, on the reviewed plan; its steps are all printed here.'
+  : "the owner's yes to what is wanted covers the plan of simple work, so it is written and recorded with no ask unless it goes outside its item; its steps are all printed here.";
 const ranges = ns => ns.reduce((r, n, i) => (n === ns[i - 1] + 1 ? r[r.length - 1][1] = n : r.push([n, n]), r), []).map(([x, y]) => x === y ? `${x}` : `${x}-${y}`).join(', ');
 
 // options: stage ('intent' | 'meaning' | 'open': the steps of that stage, for an action that has two), level (the plan review's level: the steps of that level and below),
@@ -90,7 +95,7 @@ export function renderCard(doc, actionId, kitRoot, options = {}) {
   const out = ['<!-- slot: inputs -->', '', `# Action: ${a.id} · ${a.title}`, '', '## Purpose', '', f.Purpose, '',
     `Runs in: ${f.Context} · role: ${f.Profile}${f.Isolation ? ` · isolation: ${f.Isolation}` : ''}`, '', '# Procedure', ''];
   if (split) out.push(options.stage === 'intent' ? `Intent stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others print once the change is open.`
-    : options.stage === 'meaning' ? `Meaning stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The item was approved at the yes that made the change's place; the plan's Meaning is written and asked now, and the other steps print once the plan is approved.`
+    : options.stage === 'meaning' ? `Meaning stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The item was approved at the yes that made the change's place; ${meaningWay(options.follows)}`
     : `Open stage: steps ${ranges(idx.map(i => i + 1))} of ${a.steps.length}. The others belong to the intent stage.`, '');
   if (notDue.length) out.push(`Not due for this work, left out: ${notDue.map(i => `step ${i + 1} (When: ${a.steps[i].when.trim()})`).join(', ')}; ${options.follows.source === 'look' ? 'the first look put the work on' : "the plan's ratings put it on"} the ${options.follows.path} path${holds.open ? ', with an open problem' : ''}.`, '');
   if (atLevel.length < staged.length) out.push(`Level ${options.level}: steps ${ranges(atLevel.map(i => i + 1))} of ${a.steps.length}. The others belong to a deeper level.`, '');

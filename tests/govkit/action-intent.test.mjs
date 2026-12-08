@@ -9,13 +9,14 @@ import {tmpdir} from 'node:os';
 import {spawnSync, spawn} from 'node:child_process';
 import {Refusal, next, start, draftPlan, meaningUnchanged} from '../../govkit/bin/lib/action.mjs';
 import {level} from '../../govkit/bin/lib/level.mjs';
+import {load} from '../../govkit/bin/lib/framework.mjs';
 import {draft, items, itemShow, itemDrop} from '../../govkit/bin/lib/items.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {appendEntry, parseLedger} from '../../govkit/bin/lib/records.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {add as addFollowUp, set as setFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {rule, standard} from '../../govkit/bin/lib/session.mjs';
-import {KIT, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
+import {KIT, kitRoot, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, checked, researchDraft, submitDraft, PURPOSE, PURPOSE_BODY, writePurpose, openChange, route} from './fixtures.mjs';
 import {openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
@@ -64,7 +65,8 @@ test('start planning at the intent stage: the three drafts in the primary checko
 test('start planning at the intent stage prints the steps up to write-intent and the routes of that stage, no open-stage step; no template is printed', () => inRepo(repo => {
   seed(repo);
   const o = plan(repo).output;
-  assert.match(o, /^Intent stage: steps 1-12 of 17\./m);
+  const steps = load(kitRoot).actions.find(a => a.id === 'planning').steps, upTo = steps.findIndex(s => s.produces.some(p => p.id === 'plan'));   // the intent stage ends before the first step that writes the plan
+  assert.match(o, new RegExp(`^Intent stage: steps 1-${upTo} of ${steps.length}\\.`, 'm'), 'the count is the card\'s');
   const stepped = l => new RegExp(`^\\d+\\. \\w+ \`${l}\``, 'm').test(o);   // as a step; the unedited sentences and the withdrawn route still name them
   for (const l of ['read-context', 'understand', 'approve-intent', 'write-intent']) assert.ok(stepped(l), l);
   for (const l of ['develop-meaning', 'approve-meaning', 'write-meaning', 'write-tasks']) assert.ok(!stepped(l), l);
@@ -826,7 +828,7 @@ test('profile: planning\'s start names the intake profile and where the session 
   assert.match(read, /cannot be read.*Nothing is stopped/);
 }));
 
-test('first look, beyond simple on a host that can start a planner: it names the profile the planner starts on and stops nothing, for a weaker and a stronger session; with no launcher, or for simple work, it is as before', () => inRepo(repo => {
+test('first look on a host that can start a planner: it names the profile the planner starts on and stops nothing, for a weaker and a stronger session and for simple work; with no launcher it is as before', () => inRepo(repo => {
   seed(repo, {items: {alpha: {}}});
   const env = {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}, {l} = fake({'agent detach': {out: {}}});
   start(ctx(repo, env), {action: 'planning', name: 'p1'});
@@ -840,8 +842,8 @@ test('first look, beyond simple on a host that can start a planner: it names the
   assert.match(noLauncher, /Stop and ask the owner before anything else is put to them/, 'where no planner can be started, as before');
   assert.doesNotMatch(noLauncher, /planner starts on/);
   const simple = level({...ctx(repo, env), launcher: l}, {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'small'}).output;
-  assert.doesNotMatch(simple, /planner starts on/, 'simple work is as before');
-  assert.match(simple, /The work calls for the/);
+  assert.match(simple, /The planner starts on the normal-planner \(.*This session is not stopped for it/, 'simple work goes to a planner too, so this session is not held to its profile');
+  assert.doesNotMatch(simple, /Stop and ask the owner|offers the cheaper planner/);
 }));
 
 // The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
@@ -867,17 +869,23 @@ test('model check at the yes: a weaker session is stopped as before where the pl
   mkdirP(join(repo, worktreeDir('p1'), 'kept'), {recursive: true});   // a folder with something in it is taken; an empty one counts as absent
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
 }));
-test('model check at the yes: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+test('model check at the yes: a weaker session is not stopped for simple work where a planner can be started, and is stopped where it carries on as the planner (no launcher, or work done in place)', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
+  refused('planner-weaker', () => route(c, YES), 'retry-safe');
+  writeItem(join(intentDir(repo), 'item.alpha.md'), itemBody({noChange: true}));   // an item with no requirement text, so the work may be done in place
+  level(c, {name: 'p1', words: ['in-place', 'the read-me shows the line']});
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
+  level(c, {name: 'p1', words: ['in-place', 'off']});
+  assert.doesNotThrow(() => route({...c, launcher: l}, YES), 'the planner is started on its profile, so this session is not stopped for it');
 }));
 test('model check at approve-and-stop: a weaker session is not stopped for the planner when the work is beyond simple and the host can start one (the planner is started later)', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
   assert.doesNotThrow(() => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}));
 }));
-test('model check at approve-and-stop: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+test('model check at approve-and-stop: a weaker session is not stopped for simple work where a planner can be started, and is stopped where none can', () => inRepo(repo => {
   const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
-  refused('planner-weaker', () => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  refused('planner-weaker', () => route(c, {...YES, route: 'intent approved', owner: 'yes'}), 'retry-safe');
+  assert.doesNotThrow(() => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}));
 }));
 
 // ---- the mark of work done in place (govkit level <plan> in-place)

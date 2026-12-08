@@ -71,7 +71,7 @@ function rewriteRatings(text, form, reasonOf, words) {
 }
 // The profile the work calls for, the session's, and what follows; a session that cannot be placed is told and not stopped.
 const standingTextSafe = (ctx, plan, ratings) => { try { return standingText(ctx, plan, ratings); } catch (e) { return `The profile the work calls for could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
-// At the first look of work beyond simple, on a host that can start a planner: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
+// At the first look of work that goes to a planner at the yes (beyond simple, or simple work not done in place), on a host that can start one: the profile the planner will start on, and nothing put to this session (the planner is started at the yes, on that profile).
 const plannerStartsLine = (ctx, ratings) => { try { const st = standing(ctx, ratings), m = st.calledModel; return `The planner starts on the ${st.called} (${m.model} · ${m.thinking}): ${st.calledWhy}. This session is not stopped for it, and nothing is put to the owner from it.`; } catch (e) { return `The profile the planner will start on could not be worked out: ${String(e.message).split('\n')[0]}.`; } };
 // A plan with ratings: the plan draft before the change is open, the plan of the change after.
 function setRatings(ctx, t, stage, {words, owner, why}) {
@@ -146,7 +146,10 @@ function setFirstLook(ctx, t, stage, {words, owner, why}) {
   const allLow = FACTORS.every(f => look[f].rating === 'low'), unmark = Boolean(started.inPlace) && !allLow;
   updateStart(dir, cur => { const o = {...(cur ?? started), firstLook: look}; return unmark ? withoutMark(o) : o; });
   const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
-  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${[MARK_OFF, ...plannerAfterMark(ctx, t, stage)].join('\n')}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${!simple && canStartPlanner(ctx.launcher) ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
+  // Work that goes to a planner at the yes (beyond simple, or simple and not marked as done in place, before any yes) does not hold this session to the planner's profile;
+  // work done in place, and a session that is itself the planner (the meaning stage, or a host that cannot start one), is held to it.
+  const toPlanner = canStartPlanner(ctx.launcher) && (!simple || (stage === 'intent' && !(allLow && started.inPlace)));
+  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${[MARK_OFF, ...plannerAfterMark(ctx, t, stage)].join('\n')}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${toPlanner ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
 }
 
 // ---- the mark of work done in place
@@ -204,7 +207,8 @@ function markInPlace(ctx, t, stage, {words, owner, why}) {
     throw refuse('in-place-requirement', 'stop', `the item ${drafted.length ? `drafted (${drafted.join(', ')})` : `wanted (${wanted.join(', ')})`} for ${t.label} adds, changes or removes a requirement, so the work is not done in place; it goes to a planner.`, NOTHING_WRITTEN);
   if (started.inPlace?.check === check) return {output: `${t.label} is already marked as done in place, shown right by: ${check}.\n`};
   updateStart(dir, cur => ({...(cur ?? started), inPlace: {check}}));
-  return {output: `${t.label} is marked as done in place by this session, shown right by: ${check}. A raise of any rating takes the mark off; so does: govkit level ${t.name} in-place off\n`};
+  // The session makes the edit itself, with no planner: it is held to the planner's profile the ratings call for.
+  return {output: `${t.label} is marked as done in place by this session, shown right by: ${check}. A raise of any rating takes the mark off; so does: govkit level ${t.name} in-place off\n${canStartPlanner(ctx.launcher) ? `No planner is started for it, so this session is held to the planner's profile: ${standingTextSafe(ctx, t.name, plan?.ratings?.present ? plan.ratings : look)}\n` : ''}`};
 }
 
 // `words`: what follows the plan's name (`level` alone, for a plan with a Review line, is the one word).

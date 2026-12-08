@@ -46,7 +46,7 @@ export const withoutRouteLines = text => String(text).split(SEP).map(piece => {
 export const printOf = (file, text, shown) => sha1(/\.approval\.md$/.test(file) ? withoutRouteLines(text) + (file.startsWith('plan-ledger.') ? `\n${shown()}` : '') : text);
 // The "Shown to the owner" section of an entry, as written.
 // It ends at the next heading of the approval templates, so a `## ` line inside the summary stays in it.
-const AFTER_SHOWN = ['What changed', 'Follow-ups read', 'How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'What comes next'];
+const AFTER_SHOWN = ['Actions that need a yes', 'What it serves', 'What changed', 'Follow-ups read', 'How it was worked out', 'Research relied on', 'Capabilities and overlaps', 'Why these items', 'What comes next'];
 const shownOf = raw => new RegExp(`^## Shown to the owner\\n([\\s\\S]*?)(?=\\n## (?:${AFTER_SHOWN.join('|')})\\n|(?![\\s\\S]))`, 'm').exec(parseLedger(raw).entries[0].body)?.[1].trim() ?? '';
 // What the owner is shown of an approval entry: the summary, and a plan's re-check line under it.
 // How a revised Meaning is checked after the owner's yes, said to the owner in plain words with the planner's reason and the word that changes it.
@@ -248,7 +248,9 @@ export function nextOf(ctx, doc, t) {
   if (stage === 'meaning') {
     // The place is made and the plan not approved: nothing is committed on the branch, so the routes taken so far are on the records branch.
     const rb = branchTip(repo, RECORDS_BRANCH), rec = rb.ref ? trailersOf(repo, rb.ref, t.label) : null;
-    return {action: 'planning', last: rec, stage, why: `${t.label} is at meaning, not approved (${CHANGE_PREFIX}${t.name}, nothing committed on it yet)${rec ? `; the last route was ${rec.action}: ${rec.route}, on the records branch` : ''}.`};
+    // Work done in place: the owner's yes made its place, and the session that took it makes the edit and closes it by its route.
+    const st = readStart(draftDir(repo, t, stage)), inPlace = st?.target === t.label && inPlaceOf(st) && !!st.itemYes?.words;
+    return {action: 'planning', last: rec, stage, why: `${t.label} is at meaning, not approved (${CHANGE_PREFIX}${t.name}, nothing committed on it yet)${rec ? `; the last route was ${rec.action}: ${rec.route}, on the records branch` : ''}.${inPlace ? ` It is done in place: the session that took it makes the edit in ${changeFolder(repo, t.name)}, then closes it: govkit route planning ${t.name} "${DONE_IN_PLACE}".` : ''}`};
   }
   if (stage === 'open') last = trailersOf(repo, `refs/heads/${CHANGE_PREFIX}${t.name}`, t.label);
   else {
@@ -523,6 +525,8 @@ function startRun(ctx, opts) {
   // What the calling session has used so far (docs/completion.md, "Cost"); a restart of the same action keeps the first reading.
   const agent = ownSession(ctx.launcher, env)?.id;
   if (look) record.firstLook = look;
+  // The mark of work done in place stands on the first look, and is kept with it.
+  if (look && prior?.inPlace) record.inPlace = prior.inPlace;
   // The owner's yes to what is wanted, kept with the place of simple work: its plan is recorded under it (a fresh start keeps it too: it belongs to the place).
   if (stage === 'meaning' && action === 'planning' && prior?.itemYes && prior.target === t.label) record.itemYes = prior.itemYes;
   if (keep && prior.usage0) record.usage0 = prior.usage0;
@@ -555,7 +559,7 @@ function startRun(ctx, opts) {
   // Simple work is asked once, so its planning is one procedure: before its plan is drafted the card is not cut in two stages.
   const oneProcedure = action === 'planning' && stage === 'intent' && !planDrafted && fol?.path === 'simple';
   const lvl = action === 'plan-review' ? planLevel(planText(repo, t.name) ?? '') : undefined, cardStage = oneProcedure ? undefined : stage === 'meaning' ? (action === 'planning' ? 'meaning' : undefined) : planDrafted ? 'open' : stage, key = `${action}:${cardStage ?? 'whole'}${lvl ? ':' + lvl : ''}${fol ? ':' + fol.path + (fol.holds.open ? ':open' : '') : ''}`, hash = sha1(renderCard(doc, action, kitRoot, {stage: cardStage, level: lvl, follows: fol})), holds = !opts.full && heldBy(ctx).procedures?.[key] === hash;
-  const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' ? 'intent approved' : 'plan written') : ownerRoutes(a0, fol)[0];
+  const a0 = doc.actions.find(x => x.id === action), owned = action === 'planning' ? (cardStage === 'intent' || oneProcedure ? 'intent approved' : 'plan written') : ownerRoutes(a0, fol)[0];   // simple work's one ask is the ask about what is wanted
   const free = action === 'planning' && stage === 'open' ? correctable(repo, t) : null;
   let hint = '';
   let rounds = null; if (free && stage === 'open') { try { rounds = roundsSince(readLedger(repo, t.name)); } catch { /* the route refuses it */ } }
@@ -857,12 +861,17 @@ function routeRun(ctx, opts) {
   if (meaning && !existsSync(join(draftDir(repo, t, stage), 'plan.md')))
     throw refuse('no-plan-draft', 'retry-safe', `the plan is not drafted: govkit draft ${t.name} plan --items <id>[,<id>]; the change is opened only on the owner's yes.`);
   // Simple work whose place was made at the owner's yes to what is wanted: that yes covers the plan. plan written opens the change on it (or on the
-  // owner's words, for a plan put to them) and records the plan with no second ask. A plan whose ratings no longer fit the simple path is not covered.
+  // owner's words, for a plan put to them) and records the plan with no second ask. A plan whose ratings no longer fit the simple path is not covered:
+  // with openness low (no design choice) it is recorded and reviewed under that yes, with no owner's words, and then asked on the reviewed plan (reviewFirst below);
+  // with openness middle or high it is put to the owner before its review.
   if (meaning && !opts.check && stage === 'meaning') {
-    const st = readStart(draftDir(repo, t, stage)), draftText = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8');
-    if (st?.itemYes?.words && st.action === 'planning' && st.target === t.label) {
-      if (followsOf(draftText)?.path !== 'simple')
-        throw refuse('not-simple', 'owner-action', `the plan's ratings no longer fit the simple path, so the owner's yes to what is wanted ("${st.itemYes.words}") does not cover it: the plan is put to the owner before anything is built. Check it (govkit route planning ${t.name} "plan written" --check), ask the owner, then govkit open ${t.name} --items ${(st.items ?? []).join(',') || '<id>'} --approved "<their words>".`);
+    // Nothing is recorded from a session weaker than the planner's profile the plan's ratings call for, unless a recorded choice of planner covers it: checked before the change is opened.
+    const standingNow = plannerStanding(ctx, t);
+    if (standingNow?.st.state === 'weaker' && !standingNow.covered) throw weakerRefusal(standingNow, t, name);
+    const st = readStart(draftDir(repo, t, stage)), draftText = readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'), fol = followsOf(draftText);
+    if (st?.itemYes?.words && st.action === 'planning' && st.target === t.label && !(fol?.path !== 'simple' && fol?.way === 'review-first' && opts.owner === undefined)) {
+      if (fol?.path !== 'simple')
+        throw refuse('not-simple', 'owner-action', `the plan's ratings no longer fit the simple path, so the owner's yes to what is wanted ("${st.itemYes.words}") does not cover it: the plan has a design choice, so it is put to the owner before its review and before anything is built. Check it (govkit route planning ${t.name} "plan written" --check), ask the owner, then govkit open ${t.name} --items ${(st.items ?? []).join(',') || '<id>'} --approved "<their words>".`);
       const words = collapse(opts.owner);
       const opened = openRun(ctx, {name: t.name, items: (st.items ?? []).join(','), approved: words || st.itemYes.words}, {itemYes: words ? null : st.itemYes});
       const rest = routeRun(ctx, opts);
@@ -871,7 +880,8 @@ function routeRun(ctx, opts) {
   }
   // A plan beyond the simple path with openness low, its tasks written, is reviewed before the owner is asked: plan written needs no owner's words. It is checked whole
   // first; then the plan moves into the change's folder and is committed there with its ledger and no approval, and the fresh reviewer is started.
-  const reviewFirst = meaning && stage === 'meaning' && opts.owner === undefined && (() => { const st = readStart(draftDir(repo, t, stage)); return !st?.itemYes?.words; })()
+  // Simple work whose plan's ratings left the simple path for this way goes the same way, under the yes to its item that the start record holds.
+  const reviewFirst = meaning && stage === 'meaning' && opts.owner === undefined
     && followsOf(readFileSync(join(draftDir(repo, t, stage), 'plan.md'), 'utf8'))?.way === 'review-first';
   if (reviewFirst && !opts.check) {
     routeRun(ctx, {...opts, check: true});   // the whole plan, its tasks too, as the route on the branch will check it; nothing is written yet
@@ -1046,7 +1056,9 @@ function routeRun(ctx, opts) {
   if (action === 'planning' && name.startsWith('intent approved') && !wants)
     throw refuse('nothing-drafted', 'retry-safe', `intent approved records purposes and items, and no item or purpose draft was changed; draft them first: govkit draft ${t.name} item <id> or govkit draft ${t.name} purpose <capability>.`);
   // The actions needing a yes that are known at the ask about what is wanted: those a plan drafted beside the item names; none where no plan is drafted.
-  const knownActions = () => { try { const text = planNow(); return text ? parsePlan(text).actions : []; } catch { return []; } };
+  // The actions needing a yes that are known at the ask about what is wanted: those the approval draft lists, and those a plan drafted beside the item names.
+  const knownActions = raw => { let fromPlan = []; try { const text = planNow(); fromPlan = text ? parsePlan(text).actions : []; } catch { /* none */ }
+    return [...new Set([...knownOf(raw), ...fromPlan].map(collapse).filter(Boolean))]; };
   // Check each collected ledger draft.
   const parsed = [];
   for (const d of collected) {
@@ -1088,7 +1100,7 @@ function routeRun(ctx, opts) {
       raw = raw.replace(/(^## Approved\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${listed}\n`);   // written by the command, whatever the draft held
     }
     if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) raw = fillIntentApproval(raw, intent, openFor(repo, new Set([...intent.purposes.map(p => p.capability), ...intent.items.flatMap(x => x.item.parsed.capabilities.map(c => c.name))])));
-    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, started.firstLook, plannerLine(ctx, t, started.firstLook, Boolean(started.inPlace)), {inPlace: Boolean(started.inPlace), actions: knownActions()})); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
+    if (d.id === 'governance-ledger' && d.entry === 'approval' && wants) { const shown = intentShown(intentSpec(repo, intent, raw, started.firstLook, plannerLine(ctx, t, started.firstLook, Boolean(started.inPlace)), {inPlace: Boolean(started.inPlace), actions: knownActions(raw)})); raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`); }
     if (/^meaning-unchanged:.*\(written by the command\)/m.test(templateOf(kitRoot, d.id, d.entry)))
       raw = setHeader(raw, 'meaning-unchanged', stage === 'open' && meaningUnchanged(repo, t) ? (unchangedReasons(repo, t).length ? `wording: ${unchangedReasons(repo, t).join('; ')}` : 'yes') : 'no');
     if (d.entry === 'plan-review') raw = setHeader(raw, 'level', planLevel(planText(repo, t.name) ?? ''));
@@ -1131,8 +1143,8 @@ function routeRun(ctx, opts) {
   const wrote = action === 'planning' && (name === 'plan written' || corrects) ? checkPlanWritten(ctx, {t, started, intent, entries, text: planNow(), forAsk: meaning && !reviewFirst, partly: !!opts.check && stopped && !reviewFirst && followsOf(planNow())?.path !== 'simple'}) : null;
   const putToOwner0 = list => {
     const approvals = list.filter(x => x.d.entry === 'approval'), gov = approvals.find(x => x.d.id === 'governance-ledger'), pl = approvals.find(x => x.d.id === 'plan-ledger');
-    // Simple work is asked once: the item whole, the ratings, the known actions and the way it goes, composed from the item; no parts and no tasks.
-    if (pl && followsOf(planNow())?.path === 'simple') return ['Put this to the owner:', '', simpleAsk(repo, intent, parsePlan(planNow()), started) + (hv(parseLedger(pl.raw).entries[0], 're-check') ? `\n\n${recheckSaid(hv(parseLedger(pl.raw).entries[0], 're-check'))}` : '')].join('\n');
+    // A plan of simple work is put to the owner only when it goes outside its item or on their word (its one ask was the ask about what is wanted):
+    // it is then asked as the ask on a plan of any other work, composed below.
     // An intent approval and a plan approval put together are one text: the items, how it will be built, one "If you say yes".
     if (gov && pl && wants) {
       const rc = hv(parseLedger(pl.raw).entries[0], 're-check');
@@ -1312,7 +1324,7 @@ function routeRun(ctx, opts) {
     const itemYes = simpleYes && owner ? {words: owner, shown: gov ? shownBlock(gov.raw) : ''} : null;
     try {
       place = makePlace(ctx, t, {dir, started: readStart(dir), items: ids, ...(itemYes ? {record: {itemYes}} : {})});
-      spaces.push(`made: ${branch} (nothing committed on it until ${simpleYes ? "its plan is recorded, under the owner's yes to what is wanted" : "the owner's yes to the plan"})`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
+      spaces.push(`made: ${CHANGE_PREFIX}${t.name} (nothing committed on it until ${simpleYes ? "its plan is recorded, under the owner's yes to what is wanted" : "the owner's yes to the plan"})`, `made: ${place.wt}`, ...(place.ws ? [place.ws] : []));
     } catch (e) { spaces.push(`place: not made (${firstLine(e.message ?? e)}); the drafts stay in ${dir}, and govkit open makes it at the plan's yes`); }
     if (place) {
       planner = startPlanner(ctx, {t, wt: place.wt, items: ids, firstLook: started.firstLook, owner, simple: simpleYes});
@@ -1339,7 +1351,7 @@ function routeRun(ctx, opts) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name, leave: [worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))]}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
-  const out = [...gaveUp, ...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), `next: ${r.to} for ${t.label}`, ...(toAsk ? [`The plan is reviewed and the owner has not approved it: nothing is built before their yes; ${planYesLine(t)}.`] : [])];
+  const out = [...gaveUp, ...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), inPlaceMade ? `next: the route ${DONE_IN_PLACE} for ${t.label}, taken by this session once it has made the edit` : `next: ${r.to} for ${t.label}`, ...(toAsk ? [`The plan is reviewed and the owner has not approved it: nothing is built before their yes; ${planYesLine(t)}.`] : [])];
   // The reviewer that is due is started by the route that makes it due; otherwise the next command is printed.
   const review = !carryOn && stage === 'open' && !bare ? startReviewer(ctx, doc, t, {action, name, to: r.to}) : null;
   if (review) out.push(...review);
@@ -1450,8 +1462,13 @@ function changedParts(was, plan) {
 function fillIntentApproval(raw, intent, open) {
   const caps = x => x.item.parsed.capabilities.map(c => c.name).join(', ');
   raw = setHeader(raw, 'concerns', [...intent.items.map(x => `${x.id} (${caps(x)})`), ...intent.purposes.map(p => `purpose ${p.capability}`)].join('; '));
+  raw = raw.replace(/(^## Actions that need a yes\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none known\n` : all);   // left empty: none is known
   return open.length ? raw : raw.replace(/(^## Follow-ups read\n)([\s\S]*?)(?=\n## |(?![\s\S]))/m, (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}none open\n` : all);
 }
+// The actions an approval of what is wanted lists under "Actions that need a yes": one for each bullet; "none known" (or no section) is none.
+const knownOf = raw => { const m = /^## Actions that need a yes\n([\s\S]*?)(?=\n## |(?![\s\S]))/m.exec(raw ?? ''), out = [];
+  for (const l of (m?.[1] ?? '').split('\n').filter(x => !/^>/.test(x))) { if (/^- /.test(l)) out.push(l.slice(2)); else if (out.length && l.trim()) out[out.length - 1] += ` ${l.trim()}`; }
+  return out.map(collapse).filter(x => x && !/^none\b/i.test(x)); };
 // A plan's approval entry as the route completes it: `approved`, the summary line and the sections the command knows are written here,
 // "Shown to the owner" among them, from the plan (what the owner approves is the plan's own text, never a second summary). The agent writes
 // only, for a revised meaning, the `re-check` line and the finding behind "What changed", which are kept; the command writes the rest of it.
@@ -1473,7 +1490,7 @@ function fillApproval(ctx, raw, {t, d, text, intent, started = null, byItem = fa
   // A plan on the simple path has no Executive summary: its summary is the title of its item.
   const titleOf = collapse(((intent?.items ?? []).find(x => plan.items.includes(x.id))?.item.parsed ?? (NAME.test(plan.items[0] ?? '') ? readItem(readRecord(repo, itemFile(plan.items[0])))?.parsed : null))?.title ?? '').slice(0, 160);
   if (hv(e, 'summary') === '') raw = setHeader(raw, 'summary', collapse(firstLine(plan.meaning['Executive summary'] ?? '').replace(/^- /, '').replace(/[<>]/g, '')).slice(0, 160) || titleOf || `the Meaning of ${t.name}`);
-  const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {})) : followsOf(text)?.path === 'simple' ? simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {}) : planShown(plan);
+  const shown = reviewed ? reviewed.shown : byItem ? (started?.yesItem?.shown || simpleAsk(repo, intent ?? {items: [], purposes: []}, plan, started ?? {})) : planShown(plan);   // a simple plan put to the owner was shown the ask on a plan
   raw = raw.replace(/(^## Shown to the owner\n)([\s\S]*?)(?=\n?^## |(?![\s\S]))/m, (all, head) => `${head}${shown}`);
   for (const [h, to] of Object.entries(fills))
     raw = raw.replace(new RegExp(`(^## ${h}\\n)([\\s\\S]*?)(?=\\n## |(?![\\s\\S]))`, 'm'), (all, head, body) => answerOf(body.split('\n')) === '' ? `${head}${to}` : all);

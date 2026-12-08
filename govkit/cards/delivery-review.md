@@ -33,11 +33,11 @@ by independent-review
    - Of: `read-delivery`
    - Against: `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
-5. review `stays-within-plan` · Check that the work stayed within what the owner approved in the one ask.
+5. review `stays-within-plan` · The owner approved the item of simple work, and was shown no parts and no tasks: the planner wrote those after the yes, and no one reviewed them. Read the result against the item, then against the planner's tasks and Parts affected. Did the result stay within what the item says changes, and clear of what it lists as not included? A result that goes outside the item is a finding, also where a task asked for it.
    - When: simple
    - Ask: does the result stay within its listed parts, its ratings and every requirement the item did not name
    - Of: `read-delivery`
-   - Against: `plan` › tasks; `plan-ledger` › evidence
+   - Against: `items` › item; `plan` › tasks; `plan-ledger` › evidence
    - Produces: `plan-ledger` › delivery-review
 6. review `tests-and-documents` · Check the planned tests and documents.
    - When: beyond
@@ -70,7 +70,7 @@ by independent-review
     - `criteria-shown`
 
 **Notes:**
-The command runs the mechanical check when this action starts, and the project's check with it, once for each state of the code (a start on unchanged code reuses it; `--fresh` runs it again). Who reviews: the start output says which case holds and what to do. When a fresh session is due, the route that recorded the delivery (`delivered`) starts it, so no hand-over command is run; only where the reviewer could not be started is the command the start names run (`govkit hand <name> --unit delivery-review`). When the review is back, judge it by its entry and take the route it supports. Run `govkit record new <plan> delivery-review` (the start makes the short `recheck` record when the planner re-reviews a correction); it makes one section for each question, each with its criteria, and writes Proofs run and Mechanical check itself (when it cannot run the check it names the command to run). Answer each, then `govkit record submit <plan>`. Who reviews: rule `ratings`. Notes alone allow `passed`.
+The command runs the mechanical check when this action starts, and the project's check with it, once for each state of the code (a start on unchanged code reuses it; `--fresh` runs it again). Who reviews: the start output says which case holds and what to do. When a fresh session is due, the route that recorded the delivery (`delivered`) starts it, so no hand-over command is run; only where the reviewer could not be started is the command the start names run (`govkit hand <name> --unit delivery-review`). When the review is back, judge it by its entry and take the route it supports. Run `govkit record new <plan> delivery-review` (the start makes the short `recheck` record when the planner re-reviews a correction); it makes one section for each question, each with its criteria, and writes Proofs run and Mechanical check itself (when it cannot run the check it names the command to run). Answer each, then `govkit record submit <plan>`. Who reviews: rule `ratings`. Work done in place does not come here: it has no tasks, and the route that closes it checks it. Notes alone allow `passed`.
 
 A worker that is out: after a hand-over, made by your command or by a
 route, this session ends its turn and does not wait on the worker with a

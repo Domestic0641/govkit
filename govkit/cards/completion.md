@@ -41,8 +41,9 @@ planner
    - Mutates: the plan ledger's completion entry
    - Produces: `plan-ledger` › completion
 4. act `merge-on-yes` · Take the route `accepted` with no owner words: the
-   work is merged on the owner's yes to its one ask, and the owner is not
-   asked again. Show the owner the report the command prints, and run every
+   work is merged on the owner's yes to what is wanted, the one ask simple
+   work gets, and the owner is not asked again. Show the owner the report
+   the command prints, and run every
    later command from the main folder its last line names. When the
    command refuses because a finding is open, ask the owner.
    - When: simple
@@ -74,14 +75,18 @@ planner
 **Notes:**
 Every check runs before the owner is asked; after the owner's yes the route
 only applies and merges, and asks nothing more. Simple work has no ask here:
-its one yes was given at the plan. The route merges on it when the delivery
+its one yes was given to what is wanted, before its plan was written, and
+the plan's ledger records it; where the plan itself was put to the owner, the
+yes to the plan stands in its place. The route merges on it when the delivery
 review passed with no open finding and the project's check passed on the code
 being merged, and prints the report: what was done, what the check found, the
 ratings and any raise, the requirement text applied, the cost and any
 follow-up the work offered. Those follow-ups do not hold the merge; they are
 put to the owner at the next ask about what is wanted. The command, not the agent,
 applies the items' requirement changes. A completed plan is
-never reopened: a fix is a new wanted item.
+never reopened: a fix is a new wanted item. Work done in place does not come
+here: the route `done in place` of `planning` checks it, merges it and
+reports.
 The route command of `accepted` first runs the project's declared check, if
 it has one, on the tree the merge would produce, and refuses when it fails.
 It then merges the change's branch into the default branch, and writes the merge

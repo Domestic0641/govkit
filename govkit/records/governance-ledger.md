@@ -39,6 +39,13 @@ recorded: <time the route recorded the entry> (written by the command)
 > it; whatever is written here is replaced. The owner is shown this text, and
 > the check fingerprints its inputs.
 
+## Actions that need a yes
+> Optional. Each action that always needs the owner's yes (the always-on
+> rules, rule 1) that the work is already known to need, one bullet each:
+> what it is and where. Leave it empty when none is known: the command then
+> writes "none known" and nothing is asked here. The ask prints each one
+> listed; for simple work and work done in place its yes covers only these.
+
 ## What it serves
 > When: simple
 > The capability the item serves, in one line. Then each open follow-up for

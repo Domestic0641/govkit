@@ -938,13 +938,16 @@ export const WAY_SAID = {
 export const wayLine = (way, count = 1) => WAY_SAID[way] ? `${count > 1 ? 'How item 1 goes, the one to begin on' : 'How it goes'}: ${WAY_SAID[way]}` : '';
 // The actions needing the owner's yes that are known when what is wanted is asked: numbered, one line each, or one line saying none is known.
 export const NO_ACTIONS_KNOWN = 'None is known to be needed beyond this change\'s own branch and the project\'s publishing setting.';
+const KNOWN_LATER = 'You are asked about these again with the plan, and none is taken before that yes.';
 const knownActionsBlock = list => { const known = (list ?? []).map(a => collapse(String(a).replace(/`/g, ''))).filter(Boolean); return ['### Actions that need your yes', '', ...(known.length ? known.map((a, i) => `${i + 1}. ${a}`) : [NO_ACTIONS_KNOWN])].join('\n'); };
 // The ask about what is wanted. `spec` as intentParts takes it, and also `firstLook`, `inPlace` (the mark of work done in place) and `actions` (the actions needing a yes that are known).
 // It ends with the way the item to begin on goes. When that way is simple work or work done in place, this is the one ask the work gets: the item to begin on is shown whole, with the
 // first-look ratings and the known actions; it holds no plan, no parts and no tasks, and a yes covers only the actions listed.
 export function intentShown(spec = {}) {
   const way = wayOfLook(spec), once = way === 'simple' || way === 'in-place', p = intentParts({...spec, whole: once});
-  return [...lookBlock(spec), ...p.blocks, ...(once ? [knownActionsBlock(spec.actions)] : []), yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length))].join('\n\n');
+  // On a way whose plan is asked later, a known action is shown too, and asked again with the plan; none known shows nothing there.
+  const known = once ? [knownActionsBlock(spec.actions)] : (spec.actions ?? []).length ? [`${knownActionsBlock(spec.actions)}\n\n${KNOWN_LATER}`] : [];
+  return [...lookBlock(spec), ...p.blocks, ...known, yesBlock([...p.yes, ...(once ? [ACTIONS_ONLY] : [])], p.next, wayLine(way, (spec.items ?? []).length))].join('\n\n');
 }
 // One small item asked together with its plan: the item blocks, the decisions that are the owner's, how it will be built, then one "If you say yes" holding both parts' lines.
 export function askShown(spec, plan) {
