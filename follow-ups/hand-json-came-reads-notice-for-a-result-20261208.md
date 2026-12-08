@@ -29,5 +29,5 @@ none
 - for: records
 - seen-in: session-orchestration
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: Yes
