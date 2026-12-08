@@ -2819,3 +2819,91 @@ Work on this item now: it is small, it depends on nothing, and today a worker is
 - case-tests-pin-prose-headings-of-rules-t-20261207: left; about other tests, though this item adds none of that kind.
 - a-session-s-use-is-recorded-under-one-mo-20261207: left; about usage records.
 - follow-up-add-warns-about-similar-follow-20261206: left; about the follow-up command.
+
+---
+
+entry: 30
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: yes to all.
+base: b59c31deb
+summary: One item wanted: four small faults of the move helper put right (the push rule in its guide, the account a failed finish gives, the label of its follow-ups, the refusal table)
+concerns: move-helper-small-faults (distribution)
+checked: 2026-12-08T17:19:27.907Z
+recorded: 2026-12-08T20:09:53.121Z
+
+## Approved
+- item move-helper-small-faults
+
+## Shown to the owner
+First look (a first guess): risk high, openness low, reach low.
+
+### Item 1 of 1: Four small faults of the move helper put right
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: a move that breaks at its last step tells the owner where the project stands, so nothing the owner decided is lost or left to be worked out.
+- Objective: Owner's time: the owner does not have to watch a move or reconstruct what it did; and Outcome: a moving session does only what the owner's words cover.
+
+**Why**
+
+A move session once pushed without words naming the push, and the guide never said it must ask. When the finish step fails half-way it says nothing of what it already did, its follow-ups are labelled as if no one knew where they came from, and the guide's table of refusals has gaps.
+
+**What changes**
+
+- The move's guide says that pushing anything the move made (the project's main branch or its records) needs the owner's own words naming that push, each time.
+- When the finish step fails after it has changed something, it says which changes were made (the commit on the move's branch, the purposes, each follow-up, each branch deleted or renamed, the working folder removed) and how to undo them.
+- Follow-ups the move files say they were seen in the move, not in "direct work".
+- Every refusal the helper can give has a row in the guide's table, the refusal for a change called finished that is still in flight among them; a check keeps the table and the helper in step.
+- A move that has been applied and not yet finished goes on as before: the finish step makes the same checks and refuses nothing new.
+
+**You will see**
+
+- A finish step made to fail in a test, whose refusal lists what was done before it failed.
+- `govkit follow-up list` in a moved project showing the move's follow-ups as seen in the move.
+- The guide's table, with a row for every refusal, and its sentence on pushing.
+
+**Not included**
+
+- Running the finish step a second time to pick up where it stopped: after a failure the move is undone and started again, as after a failed apply.
+- Any push made by the helper itself: it still pushes nothing.
+- A row in the table for every single problem a refused proposal can list: the helper's own message lists them.
+- Relabelling follow-ups that earlier moves already filed.
+
+Planner: when you say yes, it starts on the normal-planner (claude-bridge/claude-opus-5-5 · low), picked by the ratings: openness low, reach low (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Four small faults of the move helper put right (move-helper-small-faults).
+
+Recommended next step: Build this item now: nothing depends on anything, and the move of dagster-etl will reach the finish step. For that move, once this is merged: the finish step checks the same things as today and refuses nothing new; its follow-ups will read "seen in move-from-old-kit", and if it fails part-way it will say what it did.
+## How it was worked out
+The request reached this session as a hand-over. It quotes the owner as saying "yes to all" to an ask that held "Start batches A and B now, each as its own planning session through the kit", batch B being described to the owner as: "The skill says a push needs your words. The finish step accounts for what it did when it fails. Its follow-ups are no longer labelled 'direct work'. The refusal table is completed." The four are open follow-ups. Proposed here and not yet seen by the owner: the label becomes the skill's name; a failed finish reports and stops, and is not made resumable; nothing new is checked at finish, so that a move in flight is not refused; the table gets every missing refusal code and a check, where the follow-up named one.
+
+## Research relied on
+- 53 and 54 (this change's question and its report): where each fault sits; that the helper never pushes; that the finish step re-runs every proposal check and compares the whole survey, which ruled out any new check or survey field; that the label is checked nowhere.
+- 36: read only for the refusal lines it names; its line numbers are stale.
+
+## Capabilities and overlaps
+One existing capability, distribution: its requirement for the move (R5) is where what a move guarantees the owner is stated, and the new scenario's THEN is a thing the move does. The push rule is already a requirement of authority (R5 there) and is not repeated as a requirement; the guide only says it. The label and the table change no requirement. Overlap with the open plan one-place-and-owner: none found; it changes neither the move skill nor its tests nor distribution, and this change edits nothing in the library folder it changes.
+
+## Why these items
+One item: the four faults are in one skill, each too small to accept on its own, and the owner asked for them as one batch.
+
+## What comes next
+Build this item now: nothing depends on anything, and the move of dagster-etl will reach the finish step. For that move, once this is merged: the finish step checks the same things as today and refuses nothing new; its follow-ups will read "seen in move-from-old-kit", and if it fails part-way it will say what it did.
+
+## Follow-ups read
+- a-move-session-pushed-twice-without-an-a-20261207: taken up by move-helper-small-faults
+- finish-gives-no-account-of-what-it-alrea-20261206: taken up by move-helper-small-faults
+- follow-ups-filed-by-the-move-are-labelle-20261207: taken up by move-helper-small-faults
+- the-skill-md-error-table-row-for-check-r-20261208: taken up by move-helper-small-faults
+- a-change-to-the-move-helper-landed-while-20261207: left; this change answers its last clause for itself (the move in flight is named in the ask) and nothing more of it
+- every other open follow-up: not applicable to this item

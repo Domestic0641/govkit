@@ -3776,3 +3776,241 @@ none needed: the repository answers the questions (ratings: openness middle, ris
 ## Supersedes
 
 none
+
+---
+
+entry: 55
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: b59c31deb
+summary: Which repository surfaces relate to the four small faults of the move helper (the push rule in its guide, the account finish gives when it fails, the label on its follow-ups, the refusal table), what does each do now, and what would a move in flight meet when they change?
+concerns: move-helper-small-faults
+status: open
+
+## Question
+Which repository surfaces relate to four small faults of the move helper, and what does each do now? The answer decides what the item's requirements say and which lines and tests the tasks name. Give file and line for each fact. Facts only, no recommendation. The files are `.agents/skills/move-from-old-kit/SKILL.md`, `.agents/skills/move-from-old-kit/move.mjs` and `tests/govkit/move-from-old-kit.test.mjs`; also say whether any other file in the repository (a capability requirement in `capabilities/`, a document, another test) states or pins any of the four.
+
+1. The push. Every place in SKILL.md that speaks of pushing, of merging the branch `move-to-govkit`, of the records branch being committed, or of an ask to the owner (the steps, with their numbers and lines, and the text of each ask the helper prints: find where `check` and `finish` compose it in move.mjs). Does move.mjs run any push, directly or through a function it calls (`commitRecords`, `commitFollowUp`: read what they do with the project's publication policy)? What does `govkit/audit/log-review-20261207-moves.md` say happened at the two pushes (which command pushed, on whose words)?
+2. The account at a failure. How `apply` keeps and prints its account when a step fails (about line 594: the list, the wording, the error kind, what the caller of the command sees and the exit code). In `finish` (about lines 606-650): each step that changes something, in order, with its line (the commit on the branch, the purposes on the records branch, each follow-up, each branch deleted or renamed, the worktree removed), which of them can throw, what the caller sees today when one throws, and what a second run of `finish` after such a failure would do at each step (refuse, repeat, file a follow-up twice). How errors are made and printed in move.mjs (`stop`, `refused`, the command-line wrapper).
+3. The label. Where `seenIn: 'direct work'` is passed (about line 629), what `commitFollowUp` does with `seenIn` (allowed values, any check on it, where it shows in `govkit follow-up list` and `show`), and what other callers pass for work that has a name. Which tests pin the label.
+4. The refusal table. The table of refusals in SKILL.md (about lines 230-245) row by row, against every refusal move.mjs can raise (each `stop(...)` kind and each problem `problemsOf` returns, with line): which refusals have no row or are missing from their row, the "called finished" refusal (about line 432) among them. Is there a test that compares the table with the code?
+5. A move in flight. From where a moving session runs the helper (this repository's checkout on `main`, a release, a copy), so whether a move that has run `apply` and not yet `finish` meets the changed `finish` once this merges. What `finish` checks about the state `apply` left (the state file, the fingerprints), and whether any of the four changes could make a move that is between `apply` and `finish` refuse, or change what it writes. What `git log -5 -- .agents/skills/move-from-old-kit/move.mjs` shows of the earlier change that moved the finish line for a move under way (the follow-up `a-change-to-the-move-helper-landed-while-20261207`: `bin/govkit follow-up show` it).
+6. The tests. In `tests/govkit/move-from-old-kit.test.mjs`: the tests that cover `finish`, the follow-ups it files and SKILL.md, with their names and lines; how a test makes a step of `apply` fail (the seam used), and whether the same seam exists for `finish`; how long the file takes to run.
+
+## Where to look
+The three files named, `govkit/bin/lib` for `commitRecords` and `commitFollowUp` (read only, another change is editing that folder), `capabilities/`, `govkit/audit/open-follow-ups-20261208-part-3.md` (rows 71 and 90), `-part-4.md` (item 5, #108), `-fullread.md` (row 6), `govkit/audit/log-review-20261207-moves.md`, and research report 36. Nothing beyond the repository. Read nothing in, and write nothing to, any other project.
+
+## Budget and stop
+One worker, about 30 minutes. Stop when each of the six parts has its facts with file and line; say plainly which part, if any, was read less closely. Do not run the whole test file more than once.
+
+## Handed to
+A worker: the facts are spread over a 900-line helper, its guide and its tests, and the planning session reads little code itself.
+
+---
+
+entry: 56
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: b59c31deb
+summary: The helper never pushes (no push code, nothing in commitRecords or commitFollowUp reads the publication policy); SKILL.md only says nothing is pushed (20-22) and names the merge as the one separate yes (83-85); finish has no try/catch and a second run cannot get past its branch commit; the label 'direct work' is one literal at move.mjs:629 pinned by no move test; the refusal table (SKILL.md 232-250) lacks `unknown-step`, the "called finished" refusal and about 30 other problem lines, and no test compares it with the code; finish re-runs problemsOf and compares the whole survey, so any new refusal or any change to the survey's shape refuses a move between apply and finish.
+concerns: move-helper-small-faults
+answers: 1
+outcome: answered
+
+## Answer
+
+All line numbers are at base b59c31deb. `M` = `.agents/skills/move-from-old-kit/move.mjs` (697 lines), `S` = `.agents/skills/move-from-old-kit/SKILL.md` (264 lines), `T` = `tests/govkit/move-from-old-kit.test.mjs` (511 lines). The packet's line numbers for the refusal table (230-245) and the apply catch (about 594) are close but not exact: the table is now S:232-250 and the apply catch is M:592-595. "Observed" = read in the file or run; "Inferred" = followed from the code, not run.
+
+### 1. The push
+
+**Observed, S (every place that speaks of pushing, merging, the records branch, or an ask):**
+- S:20-22: "The project folder is the top of its git checkout. Nothing is merged or pushed by any step; the project's own checkout and default branch are never changed." This is the only occurrence of the word "push" in S (grep). It says nothing about who may push after the move, or that a push needs the owner's words naming it.
+- S:63-65 (step 5, the owner's one ask): "Show the owner the ask `check` printed, whole, in the reply. It ends "Say yes to …". Their yes covers all of it. Nothing has been changed yet."
+- S:66-77 (step 6): `apply` makes the branch `move-to-govkit` in the worktree `<project>/.govkit/worktrees/move-to-govkit` and commits nothing; `finish --owner` "commits that branch with their words, records the purposes and follow-ups, deletes or renames each `change/` branch…, removes the worktree (keeping the branch) and prints the report".
+- S:78-82 (step 7): the owner looks at the committed branch; renamed branches that hold nothing are put to the owner; delete `old-kit/<name>` only on their yes naming them.
+- S:83-85 (step 8): "The merge is a separate yes. Merging `move-to-govkit` into the default branch is ordinary git in the project, done only on the owner's own yes. This helper never merges." Only the merge is named; a push is not.
+- S:203-212 (`finish` in "What the helper writes"): the records branch is committed locally: "on the project's records branch commits one purpose file for each capability, then one follow-up (status `open`, with the owner's words) for each want kept…".
+- S:260-262 (undo): "dropping the purposes and follow-ups the move recorded on the project's records branch (the report lists them)".
+
+**Observed, M (the texts the helper prints that speak to the owner):**
+- `check` prints the ask, built by `askText` (M:462-508), returned by `check` (M:510-514). Merge-related wording: M:464 "The move is made on a branch, move-to-govkit, and reaches the default branch (<default>) only on your own later yes." The last line, M:507, is "Say yes to the move exactly as proposed above, with every recommendation taken: the capabilities and their purposes, … the follow-ups filed, the merged branches deleted and the others renamed." The ask never mentions a push, the records branch, or the publication policy of the project beyond M:491 (the policy carried into govkit.yaml).
+- `apply` prints, at M:596, "Next: ask the owner, and on their yes run finish with their words."
+- `finish` composes no ask. Its report (M:644-654) puts two things to the owner: M:652 the question about renamed branches that hold nothing ("which do you want to keep? The others can then be deleted…"), and the last "Left for you" bullet "the merge of move-to-govkit into <default>, which needs your own yes". M:653 is the undo text. No report line mentions a push.
+
+**Observed, push in code:** M has no `push` call. `grep -n "'push'"` finds nothing; the only `push` hits are Array `.push(` calls. `finish` calls `commitRecords` (M:627) and, through `file` (M:629), `commitFollowUp`. `commitRecords` (`govkit/bin/lib/store.mjs:24-51`) calls `commitFiles` (`govkit/bin/lib/git-store.mjs:372-398`), which builds a commit with `commit-tree` and moves the local ref with `update-ref`; it reads `refs/remotes/origin/records` only as a ref (`branchTipRead`, git-store.mjs:341-355) and never pushes or fetches. `commitFollowUp` (`govkit/bin/lib/follow-up.mjs:128-148`) calls `commitRecords` and nothing else. Neither reads the publication policy (grep for `publication` in store.mjs, follow-up.mjs and git-store.mjs: none). The only push code in the lib is `publishBranch` (git-store.mjs:419-), and it is not called from M or from `commitRecords`/`commitFollowUp`.
+- So after `finish` the project's `records` branch holds the move's purposes and follow-ups only locally; the move's `finish` itself publishes nothing. Inferred from the code: the project's `publication:` setting that `apply` carries into govkit.yaml (M:565-571) is read by `complete.mjs` (policyOf, integrate.mjs:17), which is not run by the move.
+
+**Observed, `govkit/audit/log-review-20261207-moves.md`:**
+- Lines 99-101 ("Approvals recorded wider than the owner's words"): both pushes were commands typed by the planning session, not by the helper.
+  - 14:09:47: `git push -q origin main` after the planner committed the project's check. The owner's "Yes" answered "Say yes to the npm check"; the ask "did not mention a push"; the commit quotes "Owner, directly: "Yes" (to the npm check)", "which does not cover the push".
+  - 14:02:08: `git push -q origin records` with the 2 follow-ups just filed. The owner's "Yes to all" at 14:01:37 had answered "merge and push" of `main`; `records` was pushed in the same command at 14:01:53 "as part of that yes, which is a fair reading". "The second push, at 14:02:08, is not named by any words."
+- Line 15-16 (where the moves stand): paseo-remote-exec "Merged into main at 14:01:47 (2d1449d) and pushed", and the check set at 14:09:47 "and pushed". Lines 80-83: the planner asked "merge and push, including the owner's earlier unpushed commit c0fd8c0"; "The helper does not show the unpushed commit or the policy."
+- The open follow-up `a-move-session-pushed-twice-without-an-a-20261207` (for authority, open) says: "Possible approach: The move skill names each push in its ask, or the helper writes the check commit inside the one merge and push the ask covers". Audit row 90 in `govkit/audit/open-follow-ups-20261208-part-3.md:21`: STILL HOLDS, "`SKILL.md:20-22` says the helper pushes nothing, and step 8 (`:83-85`) names only the merge as a separate yes; neither says that pushing the records branch or `main` needs the owner's words naming it. The helper itself has no push code"; `-fullread.md:98` lists row 90 as "not checked … about one move session's past action | not a code fault".
+- Other repository text on pushing that a move touches: `capabilities/authority.md:74` (R5, "pushing or publishing" is on the list of actions that always need the owner's words) and `:88-90` (the scenario "The project's publishing setting": a merge and push the kit does as the setting says is not on the list, "a push outside the setting is"). `capabilities/distribution.md:60` is about the kit's update, not the move. No capability line says what the move's session may push.
+
+### 2. The account at a failure
+
+**Observed, `apply` (M:542-597):**
+- It keeps a list `done` (M:552) and appends a sentence after each of six steps: M:554 "made the worktree <W> on the new branch move-to-govkit", M:556 "removed N old-kit files", M:562 "removed the old block from AGENTS.md", M:564 "installed govkit from the kit repository's latest release", M:570 "carried the publication policy into govkit.yaml" (only when the policy is carried), M:579 "wrote N capability file(s)", M:584 "moved the old folders under history/". (`wrote`, `removed`, `moved` are separate lists for the success output.)
+- The whole body is in one `try` (M:553-591). The `catch` (M:592-595) takes the first line of the error message (`why`) and throws `new Refusal('apply-failed (stop): <why>\nDone before it failed: <done joined by "; " or "nothing">.\nTo undo it, run these two commands (the project's own checkout and <default> were never touched):\n  git -C <top> worktree remove --force <W>\n  git -C <top> branch -D move-to-govkit\n')`. It is built with `new Refusal(...)` directly, not through `stop()`, with the exit code 1 default.
+- The caller of the command sees (M:695-697): nothing on stdout, the message on stderr, exit code 1.
+- Anything that fails inside the `try`, including a `Refusal` from `install`, is wrapped in this one message with only its first line kept.
+
+**Observed, how errors are made and printed in M:**
+- `stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, tail)` (M:29). `refuse` (`govkit/bin/lib/refusal.mjs:5`) makes `new Refusal("<code> (<class>): <text> <tail>")`; `Refusal` has `exit = 1` (refusal.mjs:3). The default tail is "Nothing was written."; `history-changed` passes `''` (M:623) because the message says "Nothing is committed…" itself; `refused()` (M:460) takes a tail argument (always the default in M).
+- The command-line wrapper (M:695-697): `process.stdout.write(main(argv))`; on an error, `process.stderr.write(e instanceof Refusal ? e.message : e?.stack ?? e)` and `process.exit(e?.exit ?? 1)`. A non-Refusal error (a `GitError`, a `ConflictError`, a `TypeError`) therefore prints a stack trace and exits 1.
+
+**Observed, `finish` (M:606-655), each step that changes something, in order:**
+1. M:618 `git add -A` in the worktree (stages; can throw `GitError`).
+2. M:624 `git commit -q -m …` on `move-to-govkit` in the worktree (throws `GitError` if it fails; `git()` is not soft by default, git-store.mjs:51-65, message "git commit failed: <first stderr line>").
+3. M:627 `commitRecords` on the project's `records` branch: one commit holding one `capabilities/<name>/purpose.md` per capability. Can throw `GitError`, `ConflictError`, or `Error('a ledger may only be appended to…')` (store.mjs:35).
+4. M:629-636 follow-ups, one commit each on `records` through `commitFollowUp`, in this order: each kept want in proposal order (M:630-633; the `new` ones with the "Found during the move" text, M:631); then, if any code file uses the old paths, one follow-up (M:634-635); then one per parked change (M:636). `file` (M:629) also calls `checkTarget` (follow-up.mjs:71-76: refuses `no-capability` when the target has no purpose on the records branch). `commitFollowUp` can throw `Refusal` `bad-summary`, `draft-invalid`, `clash` (after 3 tries), or `ConflictError`/`GitError`.
+5. M:638-641 for each change branch in `S.branches` (sorted by name): merged → `git branch -D` (M:639); otherwise `git branch -m change/x old-kit/x` (M:640). Both can throw `GitError`.
+6. M:642 `git worktree remove --force <W>` (can throw `GitError`).
+7. M:643-654 builds the report from values already in hand; nothing else changes.
+- Nothing in `finish` is inside a `try`/`catch` (grep: the only `try` in M's `finish` span is none; the function's body is M:606-655). There is no `done` list in `finish`. Nothing in `finish` changes or removes the state file (`stateFile` is written only at M:591 and read at M:614).
+- **What the caller sees today when a step throws:** nothing on stdout; stderr holds the one-line Refusal text (for the `Refusal` cases in steps 4: it says "Nothing was written." in its tail even if the branch commit and the purposes were already made) or the stack trace (for `GitError`, `ConflictError`); exit 1. It says nothing of which of steps 2-6 had happened. The message for a `Refusal` from `commitFollowUp` carries its own tail (`NOTHING_WRITTEN` for `bad-summary`, `draft-invalid`; the `clash` Refusal in follow-up.mjs:146 uses the default `NOTHING_COMMITTED`).
+- **What a second run of `finish` does at each step** (inferred from the code; no test or run of a second `finish` after a failure exists — see part 6):
+  - Order of the checks on a second run: M:607 needs-owner, M:608-610 worktree and branch present, M:611-612 `loadMove` + `problemsOf` (so a `check-refused` is possible before anything), M:614 state file, M:615 proposal hash, M:616 survey fingerprint, then M:618 onwards.
+  - **Failed at step 1 or 2** (nothing committed): a second run reaches the same point and works as the first (the `history-changed` check at M:620-623 refuses before the commit and leaves the worktree "as apply left it", T:417-418 pins this).
+  - **Failed at step 3, 4 (after the branch commit)**: the branch commit exists; the branches are still `change/…`; the survey is unchanged, so `problemsOf`, the state file and the fingerprint all pass; M:618 `git add -A` stages nothing; M:624 `git commit` finds nothing to commit and exits 1, so `git()` throws a `GitError` ("git commit failed: …") from the second run. It never reaches M:627. So a second run **refuses with a raw git error at the branch commit**; it does not repeat the records commit or file a follow-up twice, because it never gets there. (A third-party that skipped M:624 would meet `commitFollowUp` file `stem`, then `stem-2` for the same text: follow-up.mjs:146 `while (readRecord(repo, followUpFile(id)) !== null) id = `${stem}-${++n}``, so a follow-up repeated is filed twice, with a `-2` suffix; `commitRecords` of an identical purpose file returns `unchanged: true` on the same day, but the `date` in its foot differs on another day and then `changes()` may refuse. These last two are about the lib, not reachable through `finish` today.)
+  - **Failed in step 5 after some branches were changed**: the survey now differs (`S.branches` lost the deleted/renamed ones). On a second run, `problemsOf` runs first (M:611-612): a parked change whose branch has just been renamed and has no folder is "the proposal names a change … that the survey does not show in flight" (M:438), a `check-refused`; otherwise (a merged branch deleted, or a "holds nothing" branch renamed) `problemsOf` passes and M:616 refuses `survey-changed`. Either way it refuses before M:618 and no follow-up is filed twice.
+  - **Failed at step 6** (worktree not removed): same as step 5's result, because the branches have all been changed: `check-refused` or `survey-changed`.
+  - **Failed at step 7 (report)** or after step 6: the worktree is gone, so a second run is `no-worktree` (M:610; T:454, T:494 pin this refusal for the normal second run).
+  - SKILL.md's refusal row for `no-worktree`, `no-state` (S:249) says "`finish` was run without a prior `apply`, or twice"; no row says what to do after a `finish` that failed halfway. The undo text (S:252-264) says "After `apply` and before `finish`, only the worktree and the branch exist"; it does not describe a half-finished `finish`. The report's own undo (M:653) is printed only on success.
+- The open follow-up `finish-gives-no-account-of-what-it-alrea-20261206` (for distribution, open, owner "Ok to all 3") and audit row #108 (`open-follow-ups-20261208-part-4.md:9`, item 5, size small) say the same: `apply` keeps a `done` list and prints it (M:594); `finish` (M:606-650 then) has no try/catch and no done list.
+
+### 3. The label
+
+**Observed:**
+- `seenIn: 'direct work'` is passed at M:629, inside the local `file` helper, as a literal. It is the only call of `commitFollowUp` in M (M:22 import, M:629 call). Every follow-up the move files (kept wants, found wants, the code-paths follow-up, parked changes) goes through it, so all of them get `seen-in: direct work`; they are filed `open` because `owner: words` is passed (follow-up.mjs:129 `status = owner ? 'open' : 'offered'`).
+- `commitFollowUp` (follow-up.mjs:128-148) takes `seenIn` and writes it into the foot as `'seen-in': seenIn` (line 135). It has no check on the value. The check that exists is in `seenInOf` (follow-up.mjs:79-84), used only by `add` and `record`: a value that is not `direct work` must match `NAME` (`/^[a-z0-9][a-z0-9-]*$/`, paths.mjs:7) or `bad-name`. `validateEntry` (follow-up.mjs:136) checks the entry's shape, and grep finds no other rule on `seen-in` in `govkit/bin/lib` (the template line is `govkit/records/follow-ups.md:40` `- seen-in: <plan, or "direct work">`; `govkit/docs/what-every-record-asks.md:647` the same). So any string `commitFollowUp` is given is stored.
+- Where it shows: `govkit follow-up list` prints `- <id> · <status> · for <target> · seen in <seenIn> · <summary>` (follow-up.mjs:226); `list --plan <name>` filters on `f.seenIn === plan` (follow-up.mjs:225); `follow-up show` prints the file, whose foot has `- seen-in: direct work`. (Run: `bin/govkit follow-up list --status open` shows 32 open follow-ups "seen in direct work".) Other readers of `seenIn`: `complete.mjs:197, 246` (follow-ups raised by a plan: `seenIn === plan name`), `inputs.mjs:409-411` (planning's intent stop lists `offered` follow-ups whose `seenIn` is not an open plan — direct work included; the move's are `open`, so they are not listed there), `deliver.mjs:230`.
+- Other callers of `commitFollowUp` and what they pass for work that has a name: `add` (follow-up.mjs:124) passes `seenInOf(repo, opts.seenIn)`: the given value, else the name of the current `change/` branch, else `direct work`; with `--project` it passes `'direct work'`; `fileImprovements` (follow-up.mjs:171-176) passes the plan's name when it is a valid name, else `direct work`; `deliver.mjs:232` passes the plan name; `record-cmd.mjs:342` passes `seenInOf(…)`. The rule `follow-ups` (govkit/rules/follow-ups.md) says: "`direct work` is the label a follow-up stores when it was noticed in work that had no plan: operational or read-only work, or a project's agent filing for the kit. It names no way of working". AGENTS.md rule 4 calls moving a project with an existing command operational work with no item and no plan, which fits that label. `govkit/docs/ratings-policy.md:322-326` says "a follow-up's stored label "direct work" stays" and rejects "renaming a label that every filed follow-up holds". `govkit/docs/install-and-update.md:155` says a follow-up filed in the kit from a project is "seen in direct work".
+- The open follow-up `follow-ups-filed-by-the-move-are-labelle-20261207` (for distribution): "Follow-ups filed by the move are labelled 'seen in direct work'"; why it matters: "follow-up list shows the move's kept wants as seen in direct work, which hides where they came from"; approach: "Label them as from the move (move-from-old-kit), or with the history/ path they point to". Audit row 71 (`open-follow-ups-20261208-part-3.md:9`): STILL HOLDS, M:629; `-fullread.md:79`: "not checked".
+- **Tests that pin the label:** none in T. T imports `followUpsOf` (T:13) and reads it at T:400, T:413, T:479; none of those reads `seenIn`. The deepEqual at T:480-482 compares only `[summary, for, status]`. Tests elsewhere that pin the label are for `add`, `--kit`, `--project` and `fileImprovements` (e.g. `tests/govkit/follow-up.test.mjs:72, 338, 346`; `record.test.mjs:193`; `action-corrections.test.mjs:358-364`), not for the move's filing. `seenIn` is a field of `followUpsOf` (follow-up.mjs:49), so a test can read it.
+
+### 4. The refusal table
+
+**Observed: the table is S:232-250 (header row 234, 15 rows).** Row by row, against M:
+
+| Row (S line) | Codes it names | Raised in M | Match |
+|---|---|---|---|
+| 236 | `no-folder`, `not-a-checkout-top` | M:180, 182 | yes |
+| 237 | `no-old-kit` | M:183 | yes |
+| 238 | `unreadable-spec` | M:376 (via `refuseUnreadable`, M:376; from `S.unreadable`, M:240-241) | partly: lists in-scenario non-bold lines, text after a blank line, a scenario without WHEN/THEN or with AND first, a scenario outside a requirement, a repeated requirement title, a heading other than the spec's kinds, and the `---` divider (matches `readSpec` M:41-92). Missing: the `AGENTS.md` problem "its old-kit block markers are not one BEGIN followed by one END" (M:137, pushed to `S.unreadable` at M:241, so `unreadable-spec` is raised for AGENTS.md too). |
+| 239 | `no-proposal` | M:381 (`loadMove`), M:674 (`worker`, role architect, a different text "for the architect to review") | yes (the worker variant is not distinguished) |
+| 240 | `check-refused` | M:460, problems from `problemsOf` (M:385-459) and `parseProposal`/`prepare` (M:307-354, 367-369) | partly: see the list below |
+| 241 | `agents-running` | M:545 | yes |
+| 242 | `history-changed` | M:623 | yes |
+| 243 | `bad-role`, `bad-specs`, `bad-model`, `no-paseo`, `no-workspace` | M:669, 673, 678, 676, 682 | yes, all five |
+| 244 | `not-on-default` | M:548 | yes |
+| 245 | `dirty-tree` | M:550 | yes |
+| 246 | `branch-exists` | M:551 | yes |
+| 247 | `apply-failed` | M:594 (a `Refusal`, text "apply-failed (stop)") | yes |
+| 248 | `needs-owner` | M:607 | yes |
+| 249 | `no-worktree`, `no-state` | M:610, 614 | yes ("run without a prior apply, or twice" fits `no-worktree`; `no-state` is "the state file is missing") |
+| 250 | `proposal-changed`, `survey-changed` | M:615, 616 | yes |
+
+**A code with no row:** `unknown-step` (M:692: "<step> is not a step. The steps are survey, check, apply, finish and worker…"). It is pinned by T:509 (`/unknown-step/`) but is in no row.
+
+**The `check-refused` row (S:240) against every problem `problemsOf` returns (M:385-459), plus `parseProposal` and `prepare` problems:**
+- In the row: requirement placed twice (M:408), nowhere (M:409) or dropped with no reason (M:400); a missing purpose part (M:391) or a name the kit does not accept (M:389); a want not accounted for (M:427); a change in flight neither parked nor finished (M:431, with the "three ways out" text M:430); a worktree neither removed nor left (M:446); no architect review (M:450); a `change/` branch held by a worktree (M:440); an `old-kit/<name>` that already exists (M:441).
+- **"Called finished" (M:432): not in the row.** The row says "a change in flight neither parked nor finished", which is M:431; M:432 is a change the proposal calls `finished` that the survey still shows in flight ("the change <name> is still in flight (<branch or folder>); it is not finished…"). SKILL.md:111-123 says in prose that a change cannot be "finished" while the survey still shows it, and the "Changes in flight" bullet "it is finished under the old kit first, and is then absent from the survey (a change cannot be "finished" while the survey still shows it)" (S:116-117). The follow-up `the-skill-md-error-table-row-for-check-r-20261208` (status open, seen in move-helper-fixes) names this; `open-follow-ups-20261208-fullread.md:14` (row 6): "FIXED, in part: SKILL.md:238 unreadable-spec row now lists the three cases (6dd9405de, move-helper-fixes); the check-refused row (SKILL.md:240) still lacks the "called finished" refusal of move.mjs:432". Its own text cites S lines 209 and 211, which are now 238 and 240.
+- **Problem lines in the code with no words in the row** (each is a `check-refused` problem): M:392 would overwrite the project's `capabilities/<name>.md`; M:393 a capability with no requirement placed in it; M:395 the project already has a `history/` folder; M:398 a placement of a key the survey does not list; M:403-405 a requirement merged into an unlisted one, into itself, or into one that is placed nowhere, dropped or itself merged; M:406 a requirement goes to a capability the proposal does not define; M:412-416 the out-of-date flags (key not listed, merged requirement flagged, "drop" but placed, "keep"/"correct" but dropped, "correct" with no text); M:420-425 wants (a `new` want that is not kept, a key that is not a live roadmap or open proposal, a kept want with no capability after "for:", no summary, a drop or close with no reason); M:432 a change called finished but still in flight; M:434-435 a parked change with no owner words or no capability; M:438 the proposal names a change the survey does not show; M:447 a worktree left with no owner words; M:449 a left worktree the survey does not show; M:451 the "## Architect review" section lacks its "by" line or a note; M:452 no "## Settings" section; M:455 the proposed check is not the one `.osgk/integration-check.yaml` sets; M:456 the project's `govkit.yaml` already sets a check; M:307-354 (`proposal line N: …`: not a section, a capability written twice, lines that do not match the form of each section, a check that is not a JSON list); M:367-369 (a whole spec not listed, placed more than once, or merged as a whole). The row is a summary and says so only by its wording ("the proposal lists problems: …"); it does not say it is a list of examples.
+- **Is there a test that compares the table with the code? No.** Nothing in `tests/` reads S (grep for `SKILL` in `tests/govkit/*.mjs` finds only the fixture file names at T:82, 92, 93, 184, 186, none the helper's SKILL.md). `tests/govkit/check-cards.test.mjs` and others do not read it. The only tests that name refusal codes are the `refuses(…)` calls in T (the codes in T: `unreadable-spec`, `dirty-tree`, `branch-exists`, `check-refused`, `apply-failed`, `no-worktree`, `needs-owner`, `proposal-changed`, `survey-changed`, `history-changed`, `unknown-step`, `not-a-checkout-top`, plus others in the `check` test at T:264-294); none checks that a code has a row.
+
+**Other files that state the four:** `capabilities/distribution.md` R5 (lines 109-161) is the only capability that governs the move. Its scenarios say nothing about a push (1), a failure account (2), a follow-up's label (3) or the refusal table (4). The scenario "The report" (distribution.md:159-161) says only: "WHEN a move has finished THEN it reports what was moved, what was kept as history, what was dropped and what is left for the owner". The scenario "A branch that holds work" (distribution.md:121-124) says "its refusal says how much the branch holds and names what the owner can decide". `capabilities/authority.md:74, 88-90` covers pushing in general (part 1). `govkit/trace.md:37` and `AGENTS.md` (the "What is where" section) name the skill and say no release holds it. The audit files `govkit/audit/open-follow-ups-20261208-part-3.md` (rows 71, 90), `-part-4.md` (item 5, #108), `-fullread.md` (rows 6, 71, 90, 95, 108) and `log-review-20261207-moves.md` are records, not rules.
+
+### 5. A move in flight
+
+**Observed, where the helper runs from:** S:14-17 says "Run every step from this repository: `node .agents/skills/move-from-old-kit/move.mjs <survey|check|apply|finish|worker> <project folder>`". The helper imports the kit's code by relative path from its own file (M:16-23, `../../../govkit/bin/lib/…`) and sets `KIT_REPO` and `KIT_ROOT` from its own location (M:25). So it runs the files that are on disk in whichever checkout of this repository the moving session started it from. It is not run through `bin/govkit` (AGENTS.md: `bin/govkit` runs the kit as committed on `main`, never the files being changed; that does not apply to `node …/move.mjs`). S:9-10 and AGENTS.md say no release holds the skill, so no project has a copy; `apply` installs govkit into the project from the kit's latest release tag (S:74-77), which is a different thing. Every step is a new `node` process, so each step uses the code on disk at the moment it runs. **Inferred:** a session that runs from this repository's main checkout (`/home/ubuntu/Dev/osgk-minimal`) meets the merged `finish` as soon as completion updates that checkout's files; a session that ran from a worktree or a copy meets whatever that copy holds (a second copy of the helper exists in the worktree `.govkit/worktrees/one-place-and-owner/.agents/skills/move-from-old-kit/`; not read). Whether completion's merge updates the main checkout's working tree was not tested here.
+
+**Observed, what `finish` checks about the state `apply` left (M:607-616):**
+- M:607 the owner's words (`needs-owner`).
+- M:608-610 a fresh `survey` (M:608), `refuseUnreadable` (M:609), and that the worktree folder exists and git lists it with the branch `move-to-govkit` (`no-worktree`).
+- M:611-612 `loadMove` (a fresh `survey` again, `refuseUnreadable`, the proposal must exist, `prepare(S, parseProposal(text))`) and **`problemsOf(S, P)` again: any problem is a `check-refused`**. So every problem that `check` could raise is raised again at `finish`.
+- M:614 `state.json` (`<project>/.govkit/move/state.json`) must be readable (`no-state`); it holds `proposal` (sha256 of the proposal text), `survey` (sha256 of `JSON.stringify(S)` — the whole survey object), `version`, `wrote`, `removed`, `moved`, `capabilities` (M:591).
+- M:615 `state.proposal !== sha(text)` → `proposal-changed`. M:616 `state.survey !== surveyFingerprint(S)` → `survey-changed`. `surveyFingerprint` (M:244) hashes the whole `S`; the running-agents field is excluded (it is defined non-enumerable, M:239), the rest is in.
+- Then it reads `state.capabilities`, `state.moved`, `state.removed` for the report (M:645-647).
+
+**Observed, the earlier change that moved the finish line for a move under way:** `git log -5 -- .agents/skills/move-from-old-kit/move.mjs` shows: `6dd9405de` 2026-12-08 03:53 "execute: delivered (plan move-helper-fixes)"; `9186ffdac` 2026-12-07 15:44 "Move helper: ready for large projects, live work and an architect review"; `22e2ec6d6` 2026-12-07 14:03 "Move helper: carry the publication policy from AGENTS.md into govkit.yaml"; `f4793de28` 2026-12-06 15:01 and `73d50266f` 2026-12-06 13:24 (both "execute: delivered (plan move-from-old-kit)").
+- `9186ffdac` added to `problemsOf` the two architect-review problems (now M:450-451) and the worktree and wants checks; `finish` runs `problemsOf` (M:611-612), so a move that had finished its `check` and its draft before this commit "will be refused until it has an architect review" (log-review line 123, 187-188; the owner "had to tell ADR to take the new helper", PRE 15:54:40). It also added keys to the survey (`S.worktrees`, `S.paths`, `S.running`, …), which enter `surveyFingerprint`; and the `apply` refusal while an agent runs (M:545).
+- `22e2ec6d6` added `S.publication` to the survey (M:201) and the policy carrying in `apply` (M:565-571), so the fingerprint changed again.
+- `6dd9405de` (plan `move-helper-fixes`) changed each `S.branches` entry (now `merged`, `work`, `files` instead of `ahead` alone, M:210-211, 246-266) and `S.inFlight` (`ahead`, `files`, M:213-214), and the refusals at M:430-432. The survey's shape changed, so a move that ran `apply` under the earlier helper holds an old fingerprint and would meet `survey-changed` at M:616 with the new helper (inferred from M:244, M:591, M:616; not run).
+- The follow-up `a-change-to-the-move-helper-landed-while-20261207` (for distribution, open; owner words "1"): "A change to the move helper landed while another project's move was in flight and changed what that move needs; improvements the owner approved were left out while the report said all were done"; why it matters: "adr-production's finished draft now needs an architect review that has never run live…"; approach: "Build or drop the two missing improvements with the owner; run the architect review once live on adr-production; a move in flight is named before the helper changes". (Its id is `…-20261207`, not `…-20261208` as the packet wrote.) `log-review-20261207-moves.md:189-191` lists "A helper change was pushed while a move was in flight, and it moved the finish line for that move. Medium. Covered by: none."
+
+**Could any of the four changes make a move between `apply` and `finish` refuse, or change what it writes? Inferred from the code:**
+- (1) **the push**: wording in S, or in the text `check` prints (M:462-508) or the report (M:644-654), does not enter the proposal hash (sha of the proposal file, M:615) or the survey fingerprint (M:244). A text change in `askText` or the report changes only what is printed. A change that adds a refusal to `problemsOf` would refuse an in-flight move at M:611-612 even though the owner's yes was given to a different ask. A change that adds a field to `S` (for example, whether the records branch has unpushed commits) changes the fingerprint and makes every move that applied earlier refuse `survey-changed`.
+- (2) **the account at a failure**: a `try`/`catch` around steps 2-6 that rewrites only the error does not change what a successful `finish` writes or what it checks. A change that adds a field to `state.json` (to resume) would be read by M:614; a move that applied before has no such field (reading it as missing). Anything that makes `finish` repeat or resume after a partial run would also have to deal with the order of checks at M:611-616 (a partial rename trips `check-refused` or `survey-changed` first).
+- (3) **the label**: changing the literal at M:629 changes only what `finish` writes into the foot of each follow-up (`seen-in:`) for any move whose `finish` runs after the merge; it is not read by M:607-616.
+- (4) **the refusal table**: a change to S alone has no effect on a move. Adding or re-wording a problem in `problemsOf` (for example the "called finished" text, M:432) has the effect described under (1).
+- Not checked: whether any project actually has a move between `apply` and `finish` now. The log review (line 21-22) says adr-production had only an untracked draft proposal on 2026-12-07 and "Nothing was applied"; the other project's repository is not read by this unit.
+
+### 6. The tests
+
+**Observed, `tests/govkit/move-from-old-kit.test.mjs`: 18 tests in 6 suites plus one top-level test; the whole file passed (18 pass, 0 fail) in 16.98 s wall (`node --test`, one run).**
+- Suites and tests (line of the `test(` call): `survey` (177, 210, 216, 220, 242), `check` (254, 264), `apply` (297, 332), `publication policy` (352, 360), `at scale, paths into the old folders, and live work` (390, 403, 420, 432), `finish` (448, 497), top level (505).
+- **Tests that cover `finish`:**
+  - T:448-495 "commits the branch and the records with the owner's words, deletes the merged change/ branch, renames the other, removes the worktree and prints the report": refusals `no-worktree` (454), `needs-owner` (457), `proposal-changed` (459), then a successful `finish` (461); asserts the branch commit and its message (463-467), the `change/` branches deleted and renamed (468-476), the purposes on `records` (478-482), the follow-ups' `[summary, for, status]` (483-488) and that one follow-up quotes the owner's words (489), that the moved branch runs govkit (491-493), the report lines (495-501), and a second `finish` refused with `no-worktree` (494).
+  - T:497-503 "refuses when the project has changed since apply": `survey-changed` and nothing done.
+  - T:249 `finish` refused with `unreadable-spec` among check/apply/finish.
+  - T:399 (`finish` in the whole-spec test: 5 follow-ups filed) and T:411-418 (`finish` in the paths test: the follow-up "Update the code and settings that still use the old folders", and `history-changed` with nothing committed, T:417-418).
+- **Tests of the follow-ups `finish` files:** T:400-401 (found want filed, 5 filed), T:413 (the code-paths follow-up), T:479-489 (the `[summary, for, status]` list and the owner's words in one file). None asserts the `seenIn` value (part 3).
+- **SKILL.md is covered by no test** (part 4). Nothing in T reads S.
+- **The seam that makes a step of `apply` fail:** T:343-344 passes `{kit: mk()}` where `mk()` is a fresh empty temporary folder, so `install({project: W, cwd: kit})` (M:564) fails after the worktree is made and the old-kit files are removed; the test then asserts the `apply-failed (stop)` text, the two undo commands, and that the `Done before it failed: made the worktree…removed N old-kit files` text is present, that `main` and the checkout are untouched (T:344-345), then removes the worktree and branch and applies again (T:346-347). The seam is the `kit` option of `apply` (M:542 `{kit = KIT_REPO, env}`).
+- **The same seam for `finish`: none.** `finish` takes only `{owner, env}` (M:606); `env` reaches `commitFollowUp` (`ctx.env`, M:626) and `purposeText` (session id), not any step that can fail on request. No test makes a step of `finish` throw after the branch commit (the only failing `finish` in T is `history-changed`, which refuses before the commit). Making one throw in a test would need a real fault (for example a `change/` branch whose rename fails, or a records branch checked out in a worktree, which `commitFiles` refuses with `GitError` at git-store.mjs:376-377), or a new option.
+- Helpers that tests use: `refuses(fn, re)` (T:22) asserts a message matching `re` and the pattern `(stop)`, `(retry-safe)` or `failed (stop)`; `withProposal`, `variant`, `GOOD` (T:121-157), `oldProject()` (T:~84-103), a fake Paseo (T:146-155).
+
+## Repository surfaces
+
+- `.agents/skills/move-from-old-kit/SKILL.md` · the guide: steps 1-8 (24-85), what the helper writes (187-212), the `change/` branches (214-230), the refusal table (232-250), undo (252-264); 264 lines · exists
+- `.agents/skills/move-from-old-kit/move.mjs` · the helper: errors (29, 592-595, 695-697), `problemsOf` (385-459), `askText` (462-508), `apply` (542-597), `finish` (606-655), `main` (688-694); 697 lines · exists
+- `tests/govkit/move-from-old-kit.test.mjs` · 18 tests, 16.98 s; `finish` at 447-503; the `apply` failure seam at 343-344; no test of SKILL.md, of the label, or of a failing `finish` · exists
+- `govkit/bin/lib/store.mjs` (`commitRecords`, 24-51) and `govkit/bin/lib/git-store.mjs` (`commitFiles`, 372-398; `branchTip`, 338-355; `publishBranch`, 419-) · local commits only, no push, no read of the publication policy · exists
+- `govkit/bin/lib/follow-up.mjs` (`commitFollowUp`, 128-148; `seenInOf`, 79-84; `checkTarget`, 71-76; `list`, 223-226; `fileImprovements`, 168-181) · stores any `seenIn` it is given; `-2` suffix for a repeated id (146) · exists
+- `govkit/bin/lib/refusal.mjs` · `Refusal`, `refuse`, the two tails · exists
+- `capabilities/distribution.md` R5 (109-161) · governs the move; says nothing of the four · exists
+- `capabilities/authority.md` R5 (74, 88-90) · pushing needs the owner's words; the publishing setting is not on the list · exists
+- `govkit/rules/follow-ups.md` (rule text printed with the entry) and `govkit/docs/ratings-policy.md:322-326`, `govkit/docs/install-and-update.md:155`, `govkit/records/follow-ups.md:40`, `govkit/docs/what-every-record-asks.md:647` · the meaning of `direct work`, and that the stored label stays · exists
+- `govkit/audit/log-review-20261207-moves.md` (lines 15-16, 80-83, 99-101, 122-123, 175, 185-191) · the two pushes, the in-flight helper change · exists
+- `govkit/audit/open-follow-ups-20261208-part-3.md` (rows 71 and 90, lines 9 and 21) and `-part-4.md` (item 5, #108, line 9) and `-fullread.md` (rows 6, 71, 90, 95, 108) · what still holds · exists
+- Follow-ups on the records branch: `follow-ups-filed-by-the-move-are-labelle-20261207`, `a-move-session-pushed-twice-without-an-a-20261207`, `finish-gives-no-account-of-what-it-alrea-20261206`, `the-skill-md-error-table-row-for-check-r-20261208`, `a-change-to-the-move-helper-landed-while-20261207` · all open · exists
+- Research report 36 (`research.md` on the records branch, entry 36; the helper's divider and branch-verdict question, read at its refusal lines) · its line numbers are those of the helper at 8bde219f4 and are stale; it already names the missing "neither finished nor parked" wording · exists
+- `.govkit/worktrees/one-place-and-owner/.agents/skills/move-from-old-kit/` · a second copy of the helper in another change's worktree; not read · exists but not used
+- Any test that compares the refusal table with the code, any test of the label in the move, any seam to make `finish` fail, any text in S or M that says a push needs the owner's words · missing
+
+## External sources
+
+none needed. The repository answers the question.
+
+## What this changes
+
+- **Requirements:** R5 of `capabilities/distribution.md` has no scenario on a push, a failure account, a follow-up label or the refusal table, so a change to the first three would be a new scenario or a changed one under R5 (the report scenario at 159-161 is the closest); the fourth is a guide change only (S), which no capability states. `capabilities/authority.md` R5 already says pushing needs the owner's words; the move's text does not repeat it.
+- **Lines the tasks would name:** push: S:20-22, S:83-85 (and the ask text M:464 and M:507, the report M:652 if the ask or report is to name it); account: M:606-655 (a `done` list and a catch as at M:552/592-595), with the second-run behaviour as in part 2; label: M:629 (the single literal), and no test pins it today; table: S:232-250 (rows 238, 240, a new row for `unknown-step`), and the "called finished" text at M:432.
+- **Tests the tasks would name:** T:447-503 (the `finish` suite) for the account and for the label; T:343-347 as the model for a failing step; there is no seam for `finish`. The file takes about 17 s to run once.
+- **Move in flight:** a text-only change (S, the ask wording, the report wording, the label) cannot make an in-flight move refuse, because the proposal hash and the survey fingerprint do not include them. A new `problemsOf` line or any new field in the survey object can: `finish` re-runs `problemsOf` (M:611-612) and compares the whole survey (M:616). The earlier change `9186ffdac` did this through `problemsOf`, and `6dd9405de` and `22e2ec6d6` through the survey's shape.
+
+## Not checked
+
+- Whether any project is between `apply` and `finish` now: no other project was read (the unit forbids it). The log review says adr-production had only a draft on 2026-12-07.
+- A second `finish` after a failure was followed from the code only; it was not run, and no test or seam makes `finish` fail after the branch commit.
+- Whether completion's merge updates the main checkout's working tree in place (assumed; not tested).
+- The helper copy in `.govkit/worktrees/one-place-and-owner/` was only found, not read.
+- Part 4 compared the table with every `stop(` kind and every `problemsOf` line by reading M:385-459 and the parse and prepare problems (M:307-369); the per-line list of missing problems was made by reading, not by a script.
+- Part 6 read T:22, 96-175, 325-349, 386-419 and 447-511 closely; T:177-324 and 350-385 and 420-446 were read by name only (the tests of `survey`, `check`, the publication policy and the worker).
+- The whole test file was run once; no other test was run.
+
+## Supersedes
+
+none
