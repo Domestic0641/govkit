@@ -1216,3 +1216,323 @@ none
 - [note] `node govkit/bin/render.mjs --stage meaning` is refused: the command line accepts only `intent` and `open`, though the library's stage option takes `meaning` (task 1.9), so the meaning-stage card can be printed only through `govkit start`. The document says only what the command takes · evidence: `govkit/bin/render.mjs` lines 2 and 16; `govkit/bin/lib/render.mjs`
 - [note] `govkit/docs/hand-over.md` on this branch still describes the timed wake-ups as they were before `one-readable-timer` was merged to `main` ("The timer", the launcher table). This task left those passages alone and wrote nothing beside them, so the merge with `main` should bring the newer text in without a conflict there · evidence: `git diff main -- govkit/docs/hand-over.md`
 - [note] The new rows of `govkit/trace.md` name four requirements that are not in `capabilities/` until this change is accepted, while the file's first paragraph says every live requirement has a row; the section's opening lines say when they are written · evidence: `govkit/trace.md`, "sessions" and "research"; `capabilities/sessions.md`
+
+---
+
+entry: 22
+kind: delivery-review
+record: plan-ledger
+plan: one-place-and-owner
+action: delivery-review
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 7b05f8c76
+summary: Not passed: nine tests fail in the project check (and in the proofs of tasks 1 to 3) because pins in six test files still expect the change folder removed, its workspace archived and the caller named planning at start; the branch also conflicts with main (one-readable-timer) in hand.mjs and launch.test.mjs; one document sentence is untrue. The code, cards and other documents do what the plan says.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test tests/govkit/open.test.mjs tests/govkit/action-intent.test.mjs tests/govkit/hold.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/models.test.mjs` · exit 1 · 50.2 s
+    not ok 53 - withdrawn on a change with no commits removes the branch, worktree and drafts, and the words go on the records branch
+      ---
+      duration_ms: 1360.068651
+      type: 'test'
+    not ok 58 - withdrawn at the meaning stage removes the place (branch, folder, drafts) and records the owner's words on the records branch
+      ---
+      duration_ms: 942.98656
+      type: 'test'
+    …
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 108 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1402.900837
+      type: 'test'
+      ...
+    1..108
+    # tests 108
+    # suites 0
+    # pass 106
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 50179.751489
+- task 2 · `node --test tests/govkit/hand-packets.test.mjs tests/govkit/check-route.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 1 · 81.1 s
+    not ok 41 - C withdrawn archives the plan's workspaces on the primary and the worktree, and keeps what fails
+      ---
+      duration_ms: 1257.788507
+      type: 'test'
+    not ok 86 - C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change's one workspace after open
+      ---
+      duration_ms: 785.621604
+      type: 'test'
+    …
+    # Subtest: route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first
+    ok 96 - route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first
+      ---
+      duration_ms: 2855.812975
+      type: 'test'
+      ...
+    1..96
+    # tests 96
+    # suites 0
+    # pass 94
+    # fail 2
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 81017.64929
+- task 3 · `node --test tests/govkit/hand-packets.test.mjs` · exit 1 · 79.1 s
+    not ok 17 - C withdrawn archives the plan's workspaces on the primary and the worktree, and keeps what fails
+      ---
+      duration_ms: 1251.911873
+      type: 'test'
+    …
+    # Subtest: planner: every command that writes for the change is refused from the session that handed it on, naming the planner; commands that only read are not
+    ok 46 - planner: every command that writes for the change is refused from the session that handed it on, naming the planner; commands that only read are not
+      ---
+      duration_ms: 3832.578824
+      type: 'test'
+      ...
+    1..46
+    # tests 46
+    # suites 0
+    # pass 45
+    # fail 1
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 79060.809014
+- task 4 · `node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs tests/govkit/check-route.test.mjs` · exit 0 · 47.3 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 92 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 19.400903
+      type: 'test'
+      ...
+    1..92
+    # tests 92
+    # suites 0
+    # pass 92
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 47279.934368
+- task 5 · `node --test tests/govkit/hand-end.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs` · exit 0 · 41 s
+    # Subtest: a later change of the same name is made in the emptied folder of an ended change
+    ok 71 - a later change of the same name is made in the emptied folder of an ended change
+      ---
+      duration_ms: 1168.785589
+      type: 'test'
+      ...
+    1..71
+    # tests 71
+    # suites 0
+    # pass 71
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 40919.629525
+- task 6 · `node --test tests/govkit/launch.test.mjs tests/govkit/convenience.test.mjs` · exit 0 · 4.5 s
+    # Subtest: setWakeup that fails part-way removes the ones it made
+    ok 35 - setWakeup that fails part-way removes the ones it made
+      ---
+      duration_ms: 35.997791
+      type: 'test'
+      ...
+    1..35
+    # tests 35
+    # suites 0
+    # pass 35
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 4462.497753
+- task 7 · `node --test tests/govkit/models.test.mjs` · exit 0 · 1.7 s
+    # Subtest: reading limit: the planning card's Profile block prints the number and where it came from
+    ok 14 - reading limit: the planning card's Profile block prints the number and where it came from
+      ---
+      duration_ms: 73.74263
+      type: 'test'
+      ...
+    1..14
+    # tests 14
+    # suites 0
+    # pass 14
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1630.489915
+- task 8 · `node govkit/bin/check-cards.mjs && node --test tests/govkit/render.test.mjs` · exit 0 · 0.6 s
+    # Subtest: a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+    ok 16 - a card step with a When condition is printed only when it holds, one line says which were left out, and a route decided only by steps not due is not printed
+      ---
+      duration_ms: 17.872174
+      type: 'test'
+      ...
+    1..16
+    # tests 16
+    # suites 0
+    # pass 16
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 397.091943
+- task 9 · `grep -l "done · " govkit/docs/hand-over.md govkit/docs/completion.md` · exit 0 · 0 s
+    govkit/docs/hand-over.md
+    govkit/docs/completion.md
+- task 10 · `node --test tests/govkit/check-route.test.mjs` · exit 0 · 28.5 s
+    # Subtest: the item ask names the planner's profile, model and the ratings that picked it: for work beyond simple where a planner can start; not for simple work or without one
+    ok 24 - the item ask names the planner's profile, model and the ratings that picked it: for work beyond simple where a planner can start; not for simple work or without one
+      ---
+      duration_ms: 477.481049
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 28504.245389
+
+## Mechanical check
+- Size: 17 files changed, +565 -88 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: govkit/bin/lib/target.mjs, govkit/bin/lib/models.mjs, govkit/bin/lib/finding.mjs, govkit/bin/lib/deliver.mjs, govkit/bin/lib/render.mjs, govkit/bin/lib/record-cmd.mjs, govkit/bin/lib/inputs.mjs, tests/govkit/hold.test.mjs, tests/govkit/batch3b.test.mjs, tests/govkit/models.test.mjs, govkit/bin/lib/hand.mjs, govkit/bin/govkit.mjs, tests/govkit/hand-packets.test.mjs, tests/govkit/hand-rereview.test.mjs, govkit/bin/lib/launch.mjs, tests/govkit/render.test.mjs, tests/govkit/launch.test.mjs, tests/govkit/convenience.test.mjs, govkit/bin/lib/config.mjs, govkit/cards/planning.md, govkit/cards/completion.md, govkit/rules/always.md, govkit/rules/ratings.md, govkit/rules/research.md
+- Evidence that differs from the task: task 1 (entry 5): - The start, routes, next, status and refusals cases (1.16) went into `open.test.mjs`, beside the other meaning cases and sharing its helpers, and not into `action-intent.test.mjs`. That file is unchanged. - The shared helper `toMeaning` was added to `tests/govkit/fixtures.mjs`. That file is not in the task's Read list; no new test file was made. - `stageOf` needs `stage: meaning` in the start record, not only the absence of `approved`. Without that, an existing pin (a bare `git branch change/p1` reading as open) broke, and a hand-made branch would read as meaning. - The place is made by the `intent approved and planning` route, which the Tests section requires for task 1 ("The change's place at the yes"). No subtask names that wiring. - `hand.mjs` (`status`) was edited for the status line. It is not in the Read list. - Only the Proof was run. The rest of the suite was not run: check-route, render and hand-* may hold pins on the outputs that changed (the carry-on route's last lines for work beyond simple, the planning card)., task 2 (entry 6): - 2.6: the existing check-route pin of the carry-on uses simple work, which still carries on, so it was kept. The beyond-simple pin was added as a new case rather than changed in place. - 2.7: the rename of the caller at `start planning` in the main checkout is task 6's, so the existing `renamed to planning · p1` pin was left alone. This task pins only that the route does not rename the caller, and that `open` at meaning stage does not say the session stays where it is. - "Where the host cannot start a session" means a host without Paseo (no launcher, or plain `pi`). `pi -p --no-session` starts a one-shot process that the owner cannot talk to, so it does not count. - `check-route.test.mjs` now imports `fake` and `cleanup` from `hand-shared.mjs`, with an `after(cleanup)`., task 3 (entry 7): No. One choice to check: the check also covers planners recorded by `hand --unit planning --brief` (the same `handed-on` record), so a session that hands planning on that way is held too; this follows "the session that handed the change's planning on"., task 4 (entry 18): Yes, in two ways. (1) 4.3's "folder is taken" case was changed to a non-empty folder, because an empty folder counts as absent (plan note on task 1.7). (2) 4.4, 4.5 and 4.6 needed no edit: the code and the pins already did what they describe, so only the first-look change (4.7) and its tests were new. No commits were made., task 5 (entry 19): Yes, slightly: the open.test.mjs "name taken" assertion changed (an empty folder now counts as free, per the plan review note on task 1.7/5.2), and the second change in the 5.8 test uses item `beta`, because re-drafting `alpha` after a withdraw is refused as "no draft changed"., task 7 (entry 13): Key name chosen: `planning.read_limit`, since the packet did not name one. Otherwise no., task 8 (entry 14): - `govkit/rules/ratings.md`, "Who rates, and when": the first-look line now reads "from what the records and the follow-ups show, without reading code" (it said "the repository, its history and its follow-ups"). The task names only "Who runs on what" in this file; the line would otherwise have contradicted the card and the requirement's scenario "The first look". - `govkit/rules/always.md` and `govkit/rules/research.md`: each rule's Summary line was changed with its text, so that the one-line form cards print stays true. - Otherwise no., task 9 (entry 21): - 9.7 names the hand-on, the refusal and `name`; rows were also added for the reading limit, the planner's profile line and the end of a change's place, and L8, L31 and L33 were changed, because each said something this change makes untrue or leaves out. - 9.1: a sixth line was added to "Decided by the owner" in `hand-over.md`, citing the item approved on 2026-12-08; the Documentation section names the points, not that list. - 9.2: the line `node govkit/bin/render.mjs <action> [--stage intent|open]` was left as it is, because that command still takes only those two (see the note). - Otherwise no.
+- Open or note findings in the evidence: 5.1 [note] The full check was not run. Pins in other files (check-route.test.mjs, render.test.mjs, hand-*.test.mjs) may need updating for the new last lines of `intent approved and planning` beyond simple and for the meaning-stage card · evidence: only the Proof's five files were run, 6.1 [note] The planner's hand-over is kept in the change's folder, and `startPlanner` also writes `planner: {hand, ref, handedBy}` into the start record there. Task 3's refusal can read either. Task 5's end, which empties the folder, removes both · evidence: govkit/bin/lib/hand.mjs `startPlanner`, 6.2 [note] The route's model check at the yes (`plannerStanding`) is unchanged here. A main session weaker than the planner's profile is still stopped before the route reaches the planner start; that is task 4's · evidence: govkit/bin/lib/action.mjs line ~791, 7.1 [note] `deliver-check` is not in the 3.3 list of commands refused, though it stores a result in the change's start record; add it to the list in `govkit.mjs` if the owner wants every write held · evidence: govkit/bin/lib/deliver.mjs line 294 (`updateStart`); task 3.3, 14.3 [note] The planning card's step `understand` now carries the start of a planner for an already-wanted item; that step is also printed on simple work's card, where its sentence says simple work goes on at `develop-meaning` · evidence: `govkit/cards/planning.md`, step 4, 21.1 [note] `node govkit/bin/render.mjs --stage meaning` is refused: the command line accepts only `intent` and `open`, though the library's stage option takes `meaning` (task 1.9), so the meaning-stage card can be printed only through `govkit start`. The document says only what the command takes · evidence: `govkit/bin/render.mjs` lines 2 and 16; `govkit/bin/lib/render.mjs`, 21.2 [note] `govkit/docs/hand-over.md` on this branch still describes the timed wake-ups as they were before `one-readable-timer` was merged to `main` ("The timer", the launcher table). This task left those passages alone and wrote nothing beside them, so the merge with `main` should bring the newer text in without a conflict there · evidence: `git diff main -- govkit/docs/hand-over.md`, 21.3 [note] The new rows of `govkit/trace.md` name four requirements that are not in `capabilities/` until this change is accepted, while the file's first paragraph says every live requirement has a row; the section's opening lines say when they are written · evidence: `govkit/trace.md`, "sessions" and "research"; `capabilities/sessions.md`
+- Project check: `node --test tests/govkit/*.test.mjs` failed (exit 1) · 261.4 s
+    not ok 74 - withdrawn on a change with no commits removes the branch, worktree and drafts, and the words go on the records branch
+      ---
+      duration_ms: 1341.965986
+      type: 'test'
+    not ok 79 - withdrawn at the meaning stage removes the place (branch, folder, drafts) and records the owner's words on the records branch
+      ---
+      duration_ms: 960.445006
+      type: 'test'
+    not ok 107 - a cut call in a clone (default through origin/HEAD, policy manual) is finished from the primary checkout
+      ---
+      duration_ms: 4403.139193
+      type: 'test'
+    not ok 121 - accepted, no remote: the merge with the requirement added and the completion entry; nothing on records; worktree and branch gone
+      ---
+      duration_ms: 3702.511324
+      type: 'test'
+    not ok 134 - a call cut after the default branch moved is finished by a second call from the primary checkout: publication and cleanup
+      ---
+      duration_ms: 3524.515819
+      type: 'test'
+    not ok 138 - simple work: the route merges on the yes recorded at the plan, asks nothing, applies the item's requirement text and prints the report
+      ---
+      duration_ms: 2983.950397
+      type: 'test'
+    not ok 143 - simple work: the report names the cost although the kit that is running lived in the worktree the merge removes
+      ---
+      duration_ms: 2834.955568
+      type: 'test'
+    not ok 264 - C withdrawn archives the plan's workspaces on the primary and the worktree, and keeps what fails
+      ---
+      duration_ms: 1190.526142
+      type: 'test'
+    not ok 309 - C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change's one workspace after open
+      ---
+      duration_ms: 880.31418
+      type: 'test'
+    …
+    # Subtest: usageLine: a model name with spaces, semicolons or other characters still parses back
+    ok 702 - usageLine: a model name with spaces, semicolons or other characters still parses back
+      ---
+      duration_ms: 0.893884
+      type: 'test'
+      ...
+    1..702
+    # tests 735
+    # suites 11
+    # pass 726
+    # fail 9
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 261313.333491
+- Proof lines: task 1 eb7e02e636d2; task 2 749725a9162f; task 3 48895d4496c6; task 4 d26234624ba9; task 5 a6c9a904e6bb; task 6 a856e22da45d; task 7 d9af808d98c5; task 8 8dde89e323ac; task 9 4f219f013bdf; task 10 fc0bccc3d0f1
+- Checked on: code da6aebe7d24edca87164791069d7e83134f98242 · default branch b59c31debe867419a2dd0142e19de1af40144fe1 · project check failed
+flags: proof failed, task 1; proof failed, task 2; proof failed, task 3; differs from the task, task 1; differs from the task, task 2; differs from the task, task 3; differs from the task, task 4; differs from the task, task 5; differs from the task, task 7; differs from the task, task 8; differs from the task, task 9; project check failed
+
+## What was read and what the check flagged?
+Read: the whole packet (purposes, the item `work-has-one-place-and-owner` with its requirement text, the requirements now, research #45 and #48, the plan with its Decisions, Tests, Documentation and ten tasks), evidence entries 5 to 14 and 18 to 21, the mechanical check and the list of changed files with their tasks. In the repository I read the change's diff from the merge base with main (6f2bd9a32..7b05f8c76; 44 files) for `target.mjs`, `govkit.mjs`, `launch.mjs`, `complete.mjs` (`removeChange`, `isPlannerOf`, `endLines`), `hand.mjs` (`plannerHolds`, `refuseWhilePlanner`), `config.mjs`, `models.mjs` (the reading-limit line), the planning card's Notes, the new parts of `action-command.md` and `install-and-update.md`, and the nine failing tests. I ran no test; I ran `git merge-tree --write-tree main HEAD` (read-only) to see whether the branch merges with main.
+
+The check flagged: the proofs of tasks 1, 2 and 3 failed (2, 2 and 1 tests); the project check failed (9 of 735); "differs from the task" for tasks 1, 2, 3, 4, 5, 7, 8 and 9; files named by a step and not changed since the plan review (they changed in earlier rounds, before 9770753f8, so this is the range, not a missing edit: the merge-base diff shows each of them changed); `tests/govkit/fixtures.mjs` changed with no task (task 1's evidence explains it: the shared helper `toMeaning`).
+
+## Is each task delivered as planned?
+No: three proofs fail, and the cause is one gap across tasks.
+
+- The nine failures are all pins that still describe the old end of a change or the old name, against behaviour the plan asks for:
+  - `batch3b.test.mjs` "withdrawn on a change with no commits…" and task 1's own new case "withdrawn at the meaning stage removes the place…" assert `!existsSync(wt)`; task 5's `removeChange` now makes the folder again, empty (`complete.mjs:387`).
+  - `complete-merge.test.mjs` lines 25, 241, 310 and 356 and `complete-clones-and-checks.test.mjs` line 60 assert `existsSync(wt) === false` after acceptance; same cause.
+  - `hand-packets.test.mjs:307` "C withdrawn archives the plan's workspaces on the primary and the worktree" expects `['wA', 'wB']` archived; `wB` is on the change's folder, which task 5.1 now leaves (`archiveWorkspaces` with `leave`).
+  - `hand-rereview.test.mjs:307` "C sessions…" expects `start planning` in the main checkout to rename the caller `planning · p1`; task 6.1 now names it `main · p1`. Task 2's evidence left this pin to task 6, and task 6's proof did not run that file.
+  - `complete-merge.test.mjs` and `complete-clones-and-checks.test.mjs` are named by no task's Read line and were never in a proof; task 5's Tests line names only `hand-end.test.mjs` and `launch.test.mjs`. Each worker ran only its own proof, so no one saw these.
+- Task 1 (meaning stage): the code does what 1.1 to 1.14 ask (`stageOf` with `stage: meaning` in the start record, `draftDir`, `checkout`); its cases went to `open.test.mjs` instead of `action-intent.test.mjs`, a reasonable placement. Its proof fails only on the two `batch3b` pins above.
+- Task 2 (planner started at the yes): `startPlanner`, `handPlannerFor`, `--items` and the route's planner start are delivered as evidence 6 says; its proof fails only on the two pins above (`hand-packets:307`, `hand-rereview:307`).
+- Task 3 (refusal): `plannerHolds`/`refuseWhilePlanner` and the `writes` table in `govkit.mjs` cover exactly the eleven commands of 3.3; its proof fails only on `hand-packets:307`.
+- Tasks 4, 6, 7, 8 and 10: proofs pass; the diffs match the steps. Task 4's last round (entry 18) added 4.7/4.8; 4.1, 4.3, 4.5 and 4.6 were done in earlier rounds (entries 9 and 10).
+- Task 5: proof passes; 5.6 renames only the change's planner (`isPlannerOf`). The task did not update the acceptance and withdraw pins outside its two test files (above).
+- Task 9: proof (a grep) passes; I read the documents (see "Were the planned tests and documents made?"); one sentence is untrue.
+
+## Did anything unplanned change?
+Nothing outside the plan's Parts affected. `tests/govkit/fixtures.mjs` (no task) holds task 1's helper `toMeaning`, inside "`tests/govkit/`" of Parts affected. `hand.mjs` `status` (task 1), `folderTaken`/`plannerCanStart` in `action.mjs` (task 5, which the plan review placed in 1.7/5.2), `rules/ratings.md` "Who rates, and when" and the two rule Summary lines (task 8), and the extra rows in `needs.md` (task 9) are each explained in their evidence and stay inside the item. What did not change and should have: the pins in `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`, `batch3b.test.mjs`, `hand-packets.test.mjs` and `hand-rereview.test.mjs` (findings).
+
+Parts, ratings and requirements the item did not name:
+- Parts: every changed file is in Parts affected (code files by name, tests under `tests/govkit/`, the cards, rules, documents and `AGENTS.md`).
+- Ratings: risk middle, openness middle, reach high still hold; nothing found raises them.
+- Requirements the item did not name: the change does not make one untrue in its own code. But the branch does not merge with main: `git merge-tree main HEAD` reports content conflicts in `govkit/bin/lib/hand.mjs` and `tests/govkit/launch.test.mjs` with `one-readable-timer` (merged to main as b96a74c88), whose requirement "A worker that is out can be seen (R6)" lives in that code. The plan's own risk line says "whichever merges second takes the other's code first", and its assumption says this change is put for acceptance only after `one-readable-timer` is merged; that merge has not been done on the branch, so the project check above did not run on the code that would be merged (finding).
+
+## Was every action taken covered by an approval?
+Compared: the "Actions that needed a yes" section of evidence entries 5 to 14 and 18 to 21 (all "none"), each task's "Actions: none", and the plan's "Actions that need a yes" ("none"). No action on the list was taken. None taken.
+
+## Were the planned tests and documents made?
+- Tests: each planned case was written (task 1 in `open.test.mjs`, `hold.test.mjs`, `batch3b.test.mjs`, `models.test.mjs`; task 2 four `planner:` cases and the check-route and hand-rereview cases; task 3 two cases; task 4 in `action-intent.test.mjs` and `check-route.test.mjs`; task 5 in `hand-end.test.mjs`, `launch.test.mjs`, `open.test.mjs` 5.8; task 6 in `launch.test.mjs`, `convenience.test.mjs`; task 7 in `models.test.mjs`; task 10 in `check-route.test.mjs`). They were run by the check; nine existing or new pins fail as said above. The plan's "no new file" holds.
+- Documents: `hand-over.md`, `completion.md`, `install-and-update.md`, `ratings-policy.md`, `design.md`, `needs.md`, `trace.md` and `AGENTS.md` make their planned points for their readers. `install-and-update.md` "How much a planning session reads itself" is true of `config.mjs:69-72` and `models.mjs:250-253` (key, default, 0, refusal, printed line). The planning card's Notes (lines 263-270) are true of the code: a no removes the branch, worktree and drafts, then makes the folder again empty and leaves the workspace.
+- `govkit/docs/action-command.md` lines 415-418 are not true of the code: "A withdrawal at "meaning" removes the place: the branch, the folder, the drafts and the workspace", while `removeChange` passes `leave: [wtPath]` and the workspace on the change's folder is kept (the same document then says an empty folder is put back, but not that the workspace stays) (finding).
+
+## Is each scenario shown by evidence?
+Shown by the code and its tests, apart from the failing pins:
+- A session is named by its role…: "A main session" (task 6, `plannerTitle`, `name`), "A session of a change" (`startPlanner` title, existing worker titles), "A finished change" (task 5.6, `hand-end` cases), "A host without session names" (`convenience.test.mjs` cli case).
+- A change's sessions sit in the change's own workspace: the planner (`hand-packets` planner case: cwd and workspace), a worker (unchanged `ensureWorkspace` after the place), research before the change exists and a host without workspaces (existing pins, unchanged).
+- One session owns a piece of work at a time: plan now (task 2 route case), approve and stop (task 2 case, nothing started), an item already wanted (`--items` case), simple work and a host that cannot start a session (task 2 carry-on cases), the session that handed the change on (task 3 two cases, refusal and lift).
+- A finished session is closed (R4): "A change ends" is shown by `hand-end.test.mjs`; the six pins listed above contradict it and fail.
+- The ratings pick each role's profile (R2): One planner and a weaker session (task 4 cases), the planner at the item ask (task 10 case); the rest unchanged.
+- Planning stops only where a decision is needed (R4) "Approve and plan now": task 2 route case.
+- A change's work is kept on its own branch (R5) "A planner is started before the plan is approved": `open.test.mjs` meaning cases (nothing committed on the branch, `open` reuses the place and fast-forwards). Its "a no removes them" is shown only by the failing `batch3b` meaning-withdraw case, whose expectation (folder gone) differs from what is built and from R4's "A change ends" (folder made again empty, workspace kept). The Delivered text should say what remains after a no.
+- A session that plans reads little of the repository itself: the limit (task 7 cases); the other four are card and rule text (task 8), checked by reading `planning.md` and `rules/research.md`.
+
+To check: in Paseo, after saying "approve and plan now" to an item beyond simple, the main session's reply names `planning · <change>` and its workspace, and a workspace named for the change holds that planner.
+To check: run `bin/govkit name review` in a main session; it is listed as `main · review`. After `start planning <change>` in the main folder it is `main · <change>`.
+To check: workers of a change (research, execution, review) appear in the change's workspace, each named by role then the change.
+To check: after accepting a change, its planner shows as `done · <change>` in the change's workspace, still answers a message, and the change's folder is empty.
+To check: the item ask for work beyond simple has a line "Planner: when you say yes, it starts on the <profile> (<model> · <effort>), picked by …" before "If you say yes".
+To check: "approve and plan now" produces no second ask to begin; the planner starts at once.
+To check: telling a main session to work on an already-wanted item runs `govkit hand <change> --unit planning --items <id>` and a planner appears as at a yes.
+To check: the main session writes nothing more after the hand-on; a write it tries is refused naming the planner.
+To check: `govkit start planning <name>` prints under Profile "A planning session reads at most 3 files itself before research (the default)." and the first-look step says to rate without reading code.
+
+## What could be improved
+- Each task's proof covers only its own files, so a behaviour change that breaks pins in files no task names (here `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`) is found only at the delivery review, after every task is done · why: a whole round of rework that one search for the changed output would have caught at planning · seen: this change, tasks 5 and 6 and the nine failures · for: planning
+- A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is · why: the mechanical check's "default branch" line suggests the merged code was checked when it was not mergeable · seen: `git merge-tree main HEAD` conflicts in `hand.mjs` and `launch.test.mjs` · for: review
+
+## Findings
+- [open] Nine tests fail (the project check, and the proofs of tasks 1, 2 and 3) because their pins still expect the old end of a change and the old name: `batch3b.test.mjs` lines 14 and 64 and `complete-merge.test.mjs` lines 25, 241, 310 and 356 and `complete-clones-and-checks.test.mjs` line 60 expect the change folder gone after withdraw or acceptance (it is now made again, empty); `hand-packets.test.mjs:307` expects the workspace on the change's folder archived (it is now left); `hand-rereview.test.mjs:307` expects `planning · p1` at `start planning` in the main checkout (it is now `main · p1`). The pins should be brought in line with what tasks 5 and 6 built (folder present and empty, change-folder workspace kept, `main · p1`), keeping each test's other assertions · evidence: the mechanical check's project check; `govkit/bin/lib/complete.mjs:381,387`; `govkit/bin/lib/action.mjs` `plannerTitle` · touches: delivery
+- [open] The branch does not merge with main: `git merge-tree --write-tree main HEAD` reports content conflicts in `govkit/bin/lib/hand.mjs` and `tests/govkit/launch.test.mjs` with `one-readable-timer` (b96a74c88). The plan's risk says the change that merges second takes the other's code first; main should be merged into `change/one-place-and-owner`, the conflicts resolved, and the check run on that code before acceptance · evidence: `git merge-tree --write-tree --name-only main HEAD`; plan "Risks and assumptions" · touches: delivery
+- [open] `govkit/docs/action-command.md` lines 415-418 say a withdrawal at "meaning" removes "the branch, the folder, the drafts and the workspace"; the code keeps the workspace on the change's folder (`removeChange`, `leave: [wtPath]`) and puts an empty folder back, as the planning card's Notes and `completion.md` say. The sentence should say the workspace stays with the emptied folder · evidence: `govkit/docs/action-command.md:415`; `govkit/bin/lib/complete.mjs:381` · touches: delivery
+- [note] The plan's Decision "When the folder and workspace are made" says a withdraw before the plan's yes removes "branch, folder, drafts and workspace", and the scenario row for "A planner is started before the plan is approved" says "a withdraw removes them"; what is built follows R4 "A change ends" (folder made again empty, workspace kept). The Delivered text and the owner's check for that scenario should say an empty folder and the workspace remain after a no · evidence: plan "Decisions"; `govkit/cards/planning.md` Notes lines 263-270
+- [note] `isPlannerOf` counts any session whose working folder is inside the change's folder as the planner, so a main session that completes simple work after `cd` into the change's folder is renamed `done · <change>`, which 5.6 meant to avoid; the 5.7 case runs from the main folder only · evidence: `govkit/bin/lib/complete.mjs:393-395`
+- [note] Carried from the evidence and still true: `deliver-check` writes into the change's start record and is not in the refused list (task 3.3 lists the commands, so this is within the plan); `node govkit/bin/render.mjs --stage meaning` is refused by the command line though the library takes `meaning` · evidence: `govkit/bin/govkit.mjs` `writes` table; `govkit/bin/render.mjs` lines 2 and 16
