@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: session-orchestration
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: Yes
