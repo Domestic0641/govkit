@@ -287,6 +287,133 @@ To check: under that planner there is one timer line `check · <kind> · <change
 - The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly · why: the item's aim is a visible worker under its planner · seen: entry 3 run 1 and its note · for: sessions
 
 ## Findings
-- [open] A timer whose first check falls in the last ten minutes of a clock hour carries one firing and expires ten minutes later, so a firing dropped in a running turn is never followed by another; this makes untrue "A check meets a running turn ... it comes again" (R2) and the item's "then every ten minutes, ending an hour after the first", and no test covers it. The plan's 1.2 prescribes the same-hour limit, so the tasks need a way past the hour boundary (for example a second line or a re-set at the hour) · evidence: `launch.mjs` `timerTimes`/`setWakeup`; probe of first 14:57 giving `57 14 8 12 *`, expiry 15:07; entry 3 listing `cron:57 14 8 12 *` · touches: tasks
-- [open] The live look made four Paseo sessions (P, W1, B, W2) where the approved action names "two or three"; the extra session was made directly through the local service. Everything was removed, but the count lies outside the owner's words and needs their yes after the fact · evidence: entry 3 "Differs from the task" (1) and "Actions that needed a yes"; plan "Actions that need a yes" · touches: delivery
+- [corrected] A timer whose first check falls in the last ten minutes of a clock hour carries one firing and expires ten minutes later, so a firing dropped in a running turn is never followed by another; this makes untrue "A check meets a running turn ... it comes again" (R2) and the item's "then every ten minutes, ending an hour after the first", and no test covers it. The plan's 1.2 prescribes the same-hour limit, so the tasks need a way past the hour boundary (for example a second line or a re-set at the hour) · evidence: `launch.mjs` `timerTimes`/`setWakeup`; probe of first 14:57 giving `57 14 8 12 *`, expiry 15:07; entry 3 listing `cron:57 14 8 12 *` · touches: tasks · why: 4.1: task 3 is added: the first timer always carries the first check and at least two later ten-minute times, also when the first check falls at the end of a clock hour, with tests at minute 57, minute 30 and across midnight; the note on rewake is taken in as step 3.2
+- [accepted] The live look made four Paseo sessions (P, W1, B, W2) where the approved action names "two or three"; the extra session was made directly through the local service. Everything was removed, but the count lies outside the owner's words and needs their yes after the fact · evidence: entry 3 "Differs from the task" (1) and "Actions that needed a yes"; plan "Actions that need a yes" · touches: delivery · why: 4.2: the owner accepts the four throwaway sessions after the fact (asked: accept the four, or record a breach; answer: "A"); all four were removed
 - [note] `rewake` removes several old ids, or a taken-over session's timer, without checking that the removal worked before it sets a new one, so "no path leaves two timers" rests on Paseo ending a closed session's heartbeat · evidence: `hand.mjs` `rewake`, the line with `removeWakeup(l, ids); id = null;`
+
+---
+
+entry: 5
+kind: approval
+record: plan-ledger
+plan: one-readable-timer
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Yes
+base: def09dcf4
+summary: One task is added after the delivery review: the single timer always carries the first check and at least two later times, also at the end of a clock hour, and a failed removal of an old timer is recorded
+approved: revised meaning
+re-check: in context: finding 4.1 of the delivery review (a timer near the end of an hour fires once); only a task is added
+checked: 2026-12-08T14:59:19.289Z
+recorded: 2026-12-08T15:01:18.135Z
+
+## Approved
+The Meaning part of plans/one-readable-timer/plan.md as checked (fingerprint 8bc7816a4080).
+## Shown to the owner
+### Wanted: A worker that is out shows as one worker and one timer
+
+**Why**
+
+While a worker is out, Paseo's app shows seven timers with names like `govkit-research-20261208140022-3` under its planner and does not show the worker at all, so you cannot see what is running.
+
+**What changes**
+
+- A running worker shows in Paseo's app under the planner that handed it the work, and leaves when its result is filed.
+- Each worker that is out has one timer line, not seven, named `check`, then the kind of work, then the change.
+- The timed check keeps its times: first at twice the expected time, then every ten minutes, ending an hour after the first.
+- Moving the next check, stopping a worker and ending a change leave no timer behind, as now.
+
+**Why this is the least that does it**
+
+One visible worker and one named timer is the least that tells you what is running. Paseo cannot hide a timer, so one line is the fewest there can be while the timed check stays.
+
+**Added requirement, in sessions**
+
+#### Requirement: A worker that is out can be seen
+While a worker is out, the host shows the worker and at most one timed check for it, each under a name a person can read.
+
+##### Scenario: A worker is running
+- WHEN a session has handed work to a worker on a host that lists a session's workers
+- THEN the worker is listed under that session by its role and the change, and is no longer listed once its result is filed
+
+##### Scenario: The timed check
+- WHEN a worker is out and its timed check is set
+- THEN the host lists one timer for it, named `check`, then the kind of work, then the change, and none once the result is filed, the worker is stopped or the change ends
+
+##### Scenario: The next check is moved
+- WHEN the session moves the next check of a worker that is out
+- THEN the host still lists one timer for that worker
+
+**Not included**
+
+- Hiding the timer: Paseo lists every active timer of a session, and nothing in its code leaves one out.
+- Any change to when a check comes or to what the planner does at one.
+- Workers started the old way, without the finish notice, on a host that cannot tell a session.
+
+### Parts affected
+
+- govkit/bin/lib/launch.mjs: a worker started with the finish notice is created without the background mark, so that the host lists it under the session that handed the work on; the timed wake-up of a session is one timer under a given name, which can be moved in place · used by: every hand-over
+- govkit/bin/lib/hand.mjs: a hand-over sets one timer named check, then the kind of work, then the change; the check, the move of the next check, the stop and the end of a change keep it to one and remove it; its printed lines name one timer · used by: planning, the reviews and execute
+- tests/govkit/: the cases that pin seven wake-ups and their names follow, and cases for the one timer, its name, its move in place and the creation without the background mark are added · used by: the project's check
+- govkit/docs/hand-over.md: "The timer" and the launcher's operations say one named timer and how it is moved, and that a worker shows under its planner · used by: whoever changes the launcher
+
+### Tasks
+
+1. One named timer for a worker that is out, and a worker the host lists
+   - a worker created with the finish notice is created without the background mark
+   - the timed wake-up of a session is ONE timer under the name it is given: first set for the first check and for the later ten-minute times that fall in the same hour, with no limit on its runs and an expiry ten minutes after the last check (an hour after the first); it can be moved in place to a new set of times, and where it cannot be moved (it has ended, or the new time lies past its expiry) it is removed and one new timer is set
+   - a hand-over sets that one timer, named `check`, then the kind of work, then the change, and its record holds the one id, the first check and the time the checks end
+   - a check that finds the worker still running moves the timer to every ten minutes until the checks end, so that a firing lost to a running turn is followed by the next; the move of the next check moves the same timer; a taken result, a stop and the end of a change remove it; no path leaves two timers for one hand-over
+   - the hand-over's printed lines name the one timer and the first check
+   - the wake-up cases follow: one timer, its name as given, its times and expiry, the move in place and the fall-back to remove and set; the request for a worker with the notice carries no background mark
+   - every case that counted seven wake-ups counts one, and cases are added for the name, for a check that moves the timer to every ten minutes, and for no second timer after a move
+   - "The timer" and the launcher's operations say what is now true: one named timer, how it is moved, when it ends, and that a worker shows under its planner
+2. One live look on this host
+   - in a throwaway repository under /tmp with this change's code, one throwaway session hands a one-line research question with the kit's command; while the worker is out, `paseo schedule ls --all` lists exactly one timer for that session, named `check · research ·` and the change, and `paseo ls -a --json` shows the worker with the handing session as its parent and without the background mark
+   - the next check is moved once with the kit's command and still one timer is listed; when the result is filed none is listed and the worker is archived
+   - everything made is removed (sessions archived, workspace archived, project deleted, folder deleted), and the evidence lists what was made and that it is gone, with the two listings quoted
+3. A timer near the end of an hour comes again too
+   - the one timer first set for a hand-over always carries the first check and at least two later ten-minute times, whatever minute of the hour the first check falls on, and no time before the first check; one way that keeps one line is to write the line in a time zone whose clock is half an hour off the host's when the first check falls in the second half of the hour, so that the first check and the times after it lie in one clock hour of that zone; its expiry stays ten minutes after the last check
+   - before a new timer is set in place of an old one, the removal of the old one is checked, and where it failed the hand-over's record keeps the old id and says so, so that no hand-over is left with two timers unknown to its record
+   - cases for a first check at minute 57, at minute 30 and across midnight: each line holds the first check and at least two later ten-minute times as real moments, and none earlier
+   - one case: a removal that fails leaves the old id in the record and sets no second timer
+
+### The ratings
+
+- Risk: low: The timed check keeps its times and a result still comes back by the notice or by any kit command; a fault shows at the first hand-over, and reverting undoes it
+- Openness: low: The owner chose one named timer and a visible worker; research tried the ways Paseo offers and one fits
+- Reach: low: Two functions of the launcher and the hand-over's use of them, their tests and one document
+
+After your yes: it is built by a worker, checked, merged and published as the project's policy says, and you get a report.
+
+### Actions that need your yes
+
+1. Starting and closing two or three throwaway sessions in Paseo on this host, with one timer, in one hidden workspace, and removing them and the workspace and project they make: Paseo is outside the change's branch, and one live look is the only proof that Paseo lists one timer under the new name and a worker without the background mark. On the cheapest model; nothing existing is touched.
+
+### If you say yes
+
+- The wanted item is recorded: A worker that is out shows as one worker and one timer (workers-out-are-visible).
+- It is built by a worker you can see, checked, merged and published as the project's policy says; no further ask is made.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): a worker builds it now, it is checked, merged and published as the project's policy says, and you get a report.
+2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+revised meaning; changed since the last approval: the tasks (task 3 added). Caused by finding 4.1 of the delivery review.
+
+## Follow-ups read
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-text-a-worker-that-is-out-is-the-sam-20261208 · The text "A worker that is out" is the same in four cards; by the placement guide text that two or more actions judge by belongs in one shared place (a rule, or the preamble every card shares) (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)

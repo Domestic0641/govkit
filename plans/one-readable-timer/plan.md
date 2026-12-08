@@ -41,3 +41,15 @@ Actions: Starting and closing two or three throwaway sessions in Paseo on this h
 - 2.3 (no file): everything made is removed (sessions archived, workspace archived, project deleted, folder deleted), and the evidence lists what was made and that it is gone, with the two listings quoted
 Proof: the evidence quotes the two listings of 2.1 with one timer line and the worker's `background: false`, and `paseo schedule ls --all` after 2.3 lists no timer the run made
 Where: a worker
+
+### 3. A timer near the end of an hour comes again too
+Realizes: A worker that is out can be seen
+Read: the ledger's delivery review entry (its first open finding and its note on `rewake`), `govkit/bin/lib/launch.mjs` (`timerTimes`, `setWakeup`, the move in place), `govkit/bin/lib/hand.mjs` (`rewake`), `tests/govkit/launch.test.mjs` (the wake-up cases), `tests/govkit/hand-return.test.mjs`, the research report of this plan in the research record on the records branch (section 2: a timer takes an IANA time zone, a cron line is a cross product of its fields and has no start time)
+Actions: none
+- 3.1 `govkit/bin/lib/launch.mjs`: the one timer first set for a hand-over always carries the first check and at least two later ten-minute times, whatever minute of the hour the first check falls on, and no time before the first check; one way that keeps one line is to write the line in a time zone whose clock is half an hour off the host's when the first check falls in the second half of the hour, so that the first check and the times after it lie in one clock hour of that zone; its expiry stays ten minutes after the last check
+- 3.2 `govkit/bin/lib/hand.mjs`: before a new timer is set in place of an old one, the removal of the old one is checked, and where it failed the hand-over's record keeps the old id and says so, so that no hand-over is left with two timers unknown to its record
+- 3.3 `tests/govkit/launch.test.mjs`: cases for a first check at minute 57, at minute 30 and across midnight: each line holds the first check and at least two later ten-minute times as real moments, and none earlier
+- 3.4 `tests/govkit/hand-return.test.mjs`: one case: a removal that fails leaves the old id in the record and sets no second timer
+Proof: `node --test tests/govkit/launch.test.mjs tests/govkit/hand-return.test.mjs` passes
+Where: a worker
+
