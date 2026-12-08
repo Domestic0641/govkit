@@ -1757,3 +1757,239 @@ Open follow-ups for records:
 - small-faults-in-what-the-commands-print-20261207: left; its first fault was not found in the kit (the notice prints once for each run), its other three are other work.
 - the-guide-what-every-record-asks-has-no-20261207, the-cost-measure-gives-a-change-s-own-sh-20261207, govkit-trace-md-and-govkit-needs-md-are-20261207, govkit-docs-example-agent-run-md-still-s-20261207, case-tests-pin-prose-headings-of-rules-t-20261207, a-session-s-use-is-recorded-under-one-mo-20261207, follow-up-add-warns-about-similar-follow-20261206: not applicable; other work.
 Left from other capabilities, named in the request: the-ratings-rule-gives-no-anchor-for-mid-20261207 and the-meaning-stage-steps-print-only-after-20261204; each needs a decision of the owner's.
+
+---
+
+entry: 19
+kind: approval
+record: governance-ledger
+action: planning
+route: intent approved and planning
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Appprbe
+base: 9a836be87
+summary: A new capability, sessions, and four wanted items: results that come back by themselves with finished sessions closed, scratch runs that leave nothing behind, one place and one owning session for each piece of work, and simple work approved by its item alone
+concerns: sessions-run-themselves (sessions); work-has-one-place-and-owner (sessions, model-selection, owner-approvals, execution, research); scratch-runs-leave-nothing (sessions); simple-work-approved-by-its-item (owner-approvals, proportion, review); purpose sessions
+checked: 2026-12-08T00:00:08.178Z
+recorded: 2026-12-08T00:01:47.842Z
+
+## Approved
+- purpose sessions
+- item sessions-run-themselves
+- item work-has-one-place-and-owner
+- item scratch-runs-leave-nothing
+- item simple-work-approved-by-its-item
+
+## Shown to the owner
+First look (a first guess): risk middle, openness high, reach high.
+
+### New capability: sessions
+
+Which sessions exist for a piece of work, where each sits and what it is called, how work passes from one to another and comes back, and when each is closed.
+
+### Item 1 of 4: A worker's result comes back by itself and its session is closed
+
+- Capability: sessions (new)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: work passes to a worker and comes back without anyone waiting or prompting, and a finished session is closed.
+- Objective: Owner's time: you can talk to the session that handed work on while the worker runs, and you never have to nudge it. Outcome: a result cannot be lost between a worker and the session that asked for it.
+
+**Why**
+
+Today the planner waits for each worker, so you wait too and see nothing, and every finished worker's session stays open: one change left about twenty. In the old kit, returns that depended on a session noticing a message came late or were missed.
+
+**What changes**
+
+- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs.
+- When a worker stops for any reason, its result is taken into the records by a program, with no model in the loop, and the session that handed the work on is told and carries on by itself. The notice waits behind your conversation and never interrupts it, and it is repeated until that session has picked the result up.
+- A result that cannot be delivered is kept and shown first by every kit command for that change.
+- Where only one thing can follow a step, that step starts it: the plan's review, and a fresh review of the delivery when one is due. Tasks are still handed by the planner's own command.
+- A finished worker's session is closed when its result is taken in; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
+- The kit reaches every host through one set of operations. A host that lacks one, such as sending a message to a session, keeps working as it does today.
+
+**You will see**
+
+- While a worker runs you can ask its planner a question and get an answer; when the worker ends the planner goes on without a word from you.
+- In a change's workspace, at most the planner and the one worker that is out are open.
+- Before you accept: counted live runs of a worker that crashes, one that is interrupted, a planner in conversation with you, a planner that is closed, and the host restarted.
+
+**Not included**
+
+- Several workers out for one change at the same time.
+- Tasks started by a route without the planner's command.
+- New adapters for other hosts; only the seam and a test that every adapter must pass.
+- An inbox and an escalation ladder beyond "a blocked worker wakes the session that handed it the work".
+
+### Item 2 of 4: A scratch run leaves nothing behind in the host's lists
+
+- Capability: sessions (new)
+- Depends on: item 1
+
+**Contributes to**
+
+- sessions: what the kit starts for a scratch run is hidden while it runs and gone when it ends.
+- Objective: Owner's time: you clear nothing up by hand after a live check or a trial.
+
+**Why**
+
+Live checks, trials and replays start agents in throwaway folders, and the host makes a project and a workspace for each. After the recent changes you deleted more than ten by hand.
+
+**What changes**
+
+- The kit has one way to start a scratch session in a throwaway folder. It is hidden from the host's lists of sessions and workspaces while it runs.
+- When the run ends, also when it fails, its sessions are closed and its project and workspace are removed; its log is kept with the change.
+- The rules for live checks and the instructions a worker gets say to use this way, and never to start an agent in a new folder by hand.
+
+**You will see**
+
+- After a change with live checks, the host's lists of projects and workspaces hold nothing the checks made.
+- The planner names a scratch run and says how to show it while it runs.
+
+**Not included**
+
+- Building the throwaway project itself with one command (the scratch-trial tool, an open follow-up).
+- Removing what earlier runs left behind.
+
+### Item 3 of 4: Every piece of work has one place and one owning session
+
+- Capability: sessions (new), model-selection (existing), owner-approvals (existing), execution (existing), research (existing)
+- Depends on: item 1
+
+**Contributes to**
+
+- sessions: each piece of work has one place and one session that owns it, named so that you can find it.
+- model-selection: the planner of a change is started on the profile its ratings call for, in place of a session being asked to switch.
+- owner-approvals: your yes to what is wanted is also the moment the work moves to its planner.
+- execution: a change has its own folder from the moment its planner starts.
+- research: a session that plans has the repository read by a research worker, within a set limit on what it reads itself.
+- Objective: Owner's time: you know where to go for each piece of work and do not have to watch sessions to keep them apart. Cost: the session you talk to stays small, and the plan is written on the cheapest profile that is safe for it.
+
+**Why**
+
+Today a change's planner sits in the main workspace while its workers sit in the change's, and nothing says which session owns what. You have to look for where to go to steer a piece of work.
+
+**What changes**
+
+- A session in the project's main workspace is a main session, for any purpose. It is named `main`, then a keyword for its topic, which changes as the topic changes; while it scopes a change the kit sets the keyword to that change.
+- A main session takes in a request, has a research worker gather the facts, and shows you the item: what is wanted. It does not write the plan.
+- At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for: a cheaper one for simple work. That planner owns the change to its end, you hear from it there, and the main session writes nothing more for it.
+- Only the smallest work, one bounded edit whose lines or files the request names, is done by the main session itself.
+- Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
+- An item and its plan are no longer approved in one stop.
+- Every session of a change sits in that change's workspace, named by its role and then the change.
+- A host without workspaces or session names works as it does today.
+
+**You will see**
+
+- In Paseo: your main session in the main workspace, and for each change one workspace named for it that holds `planning · <change>` and its workers.
+- After your yes to what is wanted, the main session says where the planner is and steps back.
+
+**Not included**
+
+- Deciding what to work on and in which order (the strategy capability); a main session is only where requests come in.
+- An inbox of what waits for you, and escalation from a planner to a main session: kept as the open follow-up, for the strategy work.
+- A limit on how many main sessions are open; two on the same topic carry the same name.
+- Moving a running session between workspaces.
+- A notice to the main session when a change is merged; you hear from the planner in the change's workspace.
+- Counting what a session read before it handed research on.
+
+### Item 4 of 4: Simple work is approved by its item alone
+
+- Capability: owner-approvals (existing), proportion (existing), review (existing)
+- Depends on: item 3
+
+**Contributes to**
+
+- owner-approvals: the one ask for simple work is the item, with everything a yes covers.
+- proportion: simple work keeps one ask, and its tasks are written after it.
+- review: the tasks of simple work are judged by the check of the delivery.
+- Objective: Owner's time: a shorter ask that holds only what you decide. Cost: the plan of simple work is written by the cheaper planner, not by the session you talk to.
+
+**Why**
+
+For simple work you are shown the item and its plan in one ask. You need the item to know what you are deciding; the task list adds length to a decision that has no design choice left in it, and it is the reason a strong session writes a plan a cheaper one could write.
+
+**What changes**
+
+- For simple work you are asked once, on the item: what is wanted, why it is the least, the exact wording of any requirement it adds, changes or removes, the parts it affects, the three ratings and any action that needs your yes.
+- The tasks are written after your yes by the change's planner and are not put to you.
+- The planner stays within the parts you were shown: before it changes any other part, the work stops and you are asked.
+- If writing the tasks shows a choice of design, or that the work is not simple, the rating is raised and the plan comes to you as for any other work.
+
+**You will see**
+
+- The ask for a small fix holds no task list.
+- The report at the end names the tasks that were done.
+
+**Not included**
+
+- Any change to what is asked for work beyond the simple path.
+- A review of the tasks of simple work before they are built: nobody sees them before the build, and the check of the delivery reads the result against the item and the tasks.
+
+### If you say yes
+
+- The wanted items are recorded, in this order: item 1, A worker's result comes back by itself and its session is closed (sessions-run-themselves); item 2, A scratch run leaves nothing behind in the host's lists (scratch-runs-leave-nothing); item 3, Every piece of work has one place and one owning session (work-has-one-place-and-owner); item 4, Simple work is approved by its item alone (simple-work-approved-by-its-item).
+- New capability recorded: sessions.
+
+Recommended next step: Plan all four items now, in one change named session-orchestration, built in this order: the return and closing first, then scratch runs, then places and owners, then the ask for simple work. One change, because they share the code that starts and closes sessions and one set of live trials, and four changes would ask you to approve and accept four times. work-has-one-place-and-owner and scratch-runs-leave-nothing each depend on sessions-run-themselves, which depends on nothing; simple-work-approved-by-its-item depends on work-has-one-place-and-owner. What the owner said matters most: a return that is mechanical and cannot be missed, proved by testing.
+## How it was worked out
+The request: the open follow-up on session orchestration, in the owner's words: "agree with doing session orchestration as a next follow on item."; "I don't like when you run a subagent but I am waiting the whole time and have no visibility."; "scratch sessions eg live checks should NOT clutter paseo as new workspaces. or if that is necessary they should be removed. after recent changes i had 10+ paseo projects/workspaces i had to manually delete."
+
+Settled in conversation on 2026-12-07:
+- Where a change's planner starts. Proposed: at the request, or at the first hand-over, or as today. The owner: "scoping the item(s) can happen in strategy. but once i give my yes to mvoe to planning it should shift to the planner."; "the moment i give a clear directon to work on a change it shuold move over. you decid e where that belongs."; and, relayed by the main session, "ideally the strategy session would dispatch a researcher to gather the info then present me the item or item/plan combo and upon my yes would either execute directly or start a planner to execute". Settled: the session that takes the request in writes what is wanted from a research worker's report; the move is at the owner's yes to what is wanted, or at once for an item already wanted. This changes two things approved with the change profiles: one planner writing both what is wanted and the plan, and carrying on in the same session after "approve and plan now".
+- Simple work. First settled as staying with the session that took it in ("2) A"). Then changed by the owner: "I still want to delegate to a cheaper planner. Unless you can prove to me that it's not wasteful."; "For simple work, the item approval is enough. And maybe there is no need for a plan approval."; "The main session can dispatch the planner to the branch session, the workspace, and then I can receive its messages from there. We don't need to have a message returned to the main session."; "it should be, there should be no design decisions that need to be resolved following that."; "this is a a stronger pattern than saying, oh, combine the pro pro the plan and the item and one stop. Like it that just seems messy." On seeing the real ask of the change intake-setting with and without its task list, the owner chose to drop the task list and bind the planner to the parts shown ("A"). Settled: simple work is approved by its item alone and moves to a cheaper planner at that yes; only the smallest bounded edit stays with the main session; an item and its plan are no longer approved in one stop.
+- Reading by the session that plans. The owner, relayed by the main session, on the follow-up about fact-finding: "I think that that rule is intended like if the planner already has read all the code, then of course don't do research, but that shouldn't be the case because it shouldn't be reading code usually on its own, right? it's like a very small amount." Settled: a set limit, three files unless the project sets another.
+- The return: a program takes the result in and tells the handing session ("A sounds good but will need testing to avoid issues... ideally it should be a mechanical return that is impossible to miss or break and rqureing no reasonign."). The owner asked that the plan's reviewer "focus on this design and what proof is needed it works adn what alternatives exist that shuold also be considered".
+- Escalation and an inbox are left out ("A - escalation would be to the strategy session i think. but we can address that later as part of the strategy layer.").
+- Scratch sessions are covered ("5) A").
+- Steps start the reviews that must follow them; tasks stay the planner's command ("please go with A").
+- Sessions in the main workspace are for any purpose and are named main with a keyword ("or just call it \"main\" ... so it is clear it is for any purpose whatever."; "maybe it can generate a keyword to track it with that can be updated as we move through difeent topics?"; "a").
+- One engine and one adapter per host: asked by the owner; taken as a requirement that every host is reached through the same operations, with no new adapters built.
+Ruled out by the owner: the strategy capability itself (deciding what to work on) is planned later.
+
+## Research relied on
+- Entry 30 (report, answers questions 27 to 29). It shaped the intent in five ways: the host gives no proof that a message was read, so a return is only safe when a program takes the result in and the notice is repeated until the handing session's next command; a message to a busy session waits for the turn to end, and to an idle one starts a turn; an interrupted worker looks finished to the host, so the result file decides; closing a session keeps its log and it can be revived, so closing at once is safe; deleting a project leaves running agents behind, so sessions are closed first. It also showed the old kit lost a return that was delivered between two turns, and that nothing in the kit today waits, notifies or closes by itself.
+- Entry 6 (report): a re-review can resume the earlier reviewer under Paseo; confirmed again by entry 30, so closing a reviewer does not prevent a second review.
+- Entry 24 (note): a fresh session matters more for a review than a different model; unchanged by this intent.
+Not tried in entry 30 and left to the plan's live proof: the host restarted, a person typing into the recipient's turn, a worker stopped at a permission question.
+
+## Capabilities and overlaps
+- sessions (new): which sessions exist, where and named what, how work passes between them and comes back, and when each is closed. It is a concern that holds at every stage (research, the reviews and the tasks all hand over), no existing purpose covers it, and its requirements share one vocabulary (session, workspace, hand-over, host). It leaves out which model a session runs on (model-selection) and what a worker returns (execution, "A worker returns its result and commits nothing", which stays where it is).
+- model-selection (existing): the scenario "One planner" of "The ratings pick each role's profile" changes, because it says who writes what on which profile.
+- owner-approvals (existing): in "Planning stops only where a decision is needed" the scenario "Approve and plan now" changes and "One small item" goes, because they say what follows the owner's yes; in "An approval is a plain summary" the scenario "Simple work to approve" changes, because it says what the ask holds.
+- proportion (existing): the scenario "Simple work" of "The ratings decide which steps are done" changes, because it says what the simple path consists of.
+- review (existing): the scenario "Tasks on the simple path" changes, because it said the owner sees the tasks.
+- execution (existing): "A change's work is kept on its own branch" gains a scenario, because the planner's folder exists before the plan is approved.
+- research (existing): one added requirement on how much of the repository a session that plans reads itself.
+Overlaps:
+- The open plan intake-setting (item this-repository-takes-requests-in-on-the-normal-architect) changes a setting of this repository and no requirement text these items change: kept apart; the boundary is that it sets which profile takes requests in, and these items say what that session does.
+- wanted-items-compatible and project-defined-processes: none found.
+- The strategy capability (follow-up a-capability-for-strategy-deciding-what-20261207): kept apart; a main session here is only where requests come in.
+
+## Why these items
+- sessions-run-themselves: the return, closing and the host operations. It is the part the owner cannot work around (waiting with no view, twenty open sessions) and everything else rests on it.
+- work-has-one-place-and-owner: where sessions sit, what they are called and who owns a change. The owner could accept it on its own; it is apart because it changes who writes what is wanted, which the owner approved differently on the same day.
+- scratch-runs-leave-nothing: scratch runs. It is apart because it concerns sessions outside any change's flow and can be accepted or refused without touching the other two.
+- simple-work-approved-by-its-item: what the one ask for simple work holds. It is apart because it changes what the owner is shown, which they could accept or refuse while keeping the rest.
+No two can be one: each is observed by different scenarios.
+
+## What comes next
+Plan all four items now, in one change named session-orchestration, built in this order: the return and closing first, then scratch runs, then places and owners, then the ask for simple work. One change, because they share the code that starts and closes sessions and one set of live trials, and four changes would ask you to approve and accept four times. work-has-one-place-and-owner and scratch-runs-leave-nothing each depend on sessions-run-themselves, which depends on nothing; simple-work-approved-by-its-item depends on work-has-one-place-and-owner. What the owner said matters most: a return that is mechanical and cannot be missed, proved by testing.
+
+## Follow-ups read
+- session-orchestration-one-strategy-sessi-20261207: taken up (all three items).
+- scratch-sessions-live-checks-scratch-tri-20261207: taken up (scratch-runs-leave-nothing).
+- when-the-session-that-takes-in-a-request-20261207: taken up (work-has-one-place-and-owner).
+- a-planner-hands-fact-finding-to-the-chea-20261207: taken up (work-has-one-place-and-owner).
+- the-one-ask-for-simple-work-is-long-for-20261207: left; the ask loses its task list, and what it says twice is not touched.
+- an-escalation-ladder-and-an-inbox-where-20261207: left, by the owner's word; a blocked worker waking the session that handed it the work is covered.
+- a-capability-for-strategy-deciding-what-20261207: left; planned later by the owner.
+- the-scratch-trial-becomes-a-tool-one-com-20261207: left; only starting and removing a scratch session is taken here.
+- hand-over-and-cost-recording-work-only-u-20261204: left; the one set of host operations makes another host an adapter, and none is built.
+- planning-can-be-handed-on-only-from-insi-20261207, the-planning-card-does-not-say-which-id-20261207, a-worker-s-result-with-one-blank-line-to-20261207, a-session-s-use-is-recorded-under-one-mo-20261207, the-cost-measure-gives-a-change-s-own-sh-20261207, a-long-wait-for-the-owner-s-acceptance-e-20261204: left; each touches the hand-over and is read again when the plan is written.
+- The other open follow-ups concern other capabilities: not applicable.
+

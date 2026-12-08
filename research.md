@@ -1595,3 +1595,209 @@ none needed: the repository answers the question. (Entry 21 holds the outside-to
 ## Supersedes
 
 none
+
+---
+
+entry: 27
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 02dc75492
+summary: Which repository surfaces start, name, place, wait for, take in and close sessions, and which would change so that orchestration rides on the routes and hand-overs with one engine and one adapter per host?
+concerns: session-orchestration
+status: open
+
+## Question
+Which repository surfaces relate to session orchestration: every place that starts a session, names it, makes or archives a workspace, waits for a worker, takes a result into the drafts, or closes anything; every card step, rule, document and requirement that tells an agent to hand over or wait (`--wait` included); and every test that pins them? For each, what it does today and how it relates.
+
+Decisions it serves: which requirements the item adds or changes and in which capability; whether the launcher (`govkit/bin/lib/launch.mjs`, two forms in one file) is already a clean seam for "one engine, one adapter per host" or what must move; which routes can start the hand-over that necessarily follows (the plan review by a fresh reviewer, a fresh delivery review, the move of planning to a new session at the owner's yes to what is wanted); where the change's branch, worktree and workspace are made today (`govkit open`) and what breaks if they are made at the first hand-over or at the start of planning instead (the rule that nothing is committed on the change's branch before the owner's first yes, and that a no removes everything); and whether a second process (a watcher) that runs `govkit hand wait` can collide with the planning session writing the same drafts or the start record (`updateStart`, the draft files, `hand.json`).
+
+Also say what the hand-on of planning (`handPlanningOn`, `govkit hand --unit planning`) already does and lacks for a move at the intent route, and how simple work hands its tasks today.
+
+## Where to look
+`govkit/bin/lib/hand.mjs`, `launch.mjs`, `action.mjs` (routes, `autoStart`, `open`, the withdrawn route's removals), `complete.mjs` (archiving at completion), `models.mjs`, `inputs.mjs`, `paths.mjs`, `govkit/bin/govkit.mjs`; `govkit/cards/`, `govkit/rules/`, `govkit/docs/hand-over.md`, `govkit/standards/live-check.md`; `capabilities/execution.md`, `planning.md`, `model-selection.md`, `authority.md`; `tests/govkit/` (launch, hand, usage, integrate tests); the commit cb5d4af64 (independent, role-first titles); the follow-ups merged into this work (`bin/govkit follow-up show` each id in `govkit/audit/follow-ups-sorted-20261207.md`, section D, first three lines) and the follow-up scratch-sessions-live-checks-scratch-tri-20261207. Nothing outside the repository.
+
+## Budget and stop
+About 40 minutes. Stop when every surface is listed with what it shows, and each decision above has the facts it needs. Do not design the change.
+
+## Handed to
+A worker: it is an inventory of many files, and the planning session keeps its context for the design.
+
+---
+
+entry: 28
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 02dc75492
+summary: What does Paseo 0.20.1 really do, tried live: start in a named workspace, a message that waits behind a running turn, archive and revive, a hidden (background) workspace, project delete, and what survives a daemon restart?
+concerns: session-orchestration
+status: open
+
+## Question
+Tried live on this host's Paseo (0.20.1), not read from its help: which of these work, exactly as the kit would call them from a plain process (no model in the loop) and from inside an agent session?
+
+1. `paseo run --background --workspace <id> --cwd <path>` starts a session in a named workspace; and whether a workspace can be made for a folder before any session exists in it.
+2. A plain process waits for an agent to stop (`paseo wait`, or polling `paseo inspect`): what it sees when the agent finishes, errors, is interrupted, is archived, or stops to ask a permission or a question; whether "idle" is ever reported in the middle of a turn.
+3. `paseo send <id> --behavior queue --no-wait` from a plain process to (a) an idle agent, (b) an agent in the middle of a turn, (c) an agent whose turn a person is typing into, (d) an archived agent, (e) an agent after `paseo restart` of the daemon: is the message delivered, when, in what order, does it start a turn by itself, and can the sender learn that it was delivered or read? Compare `steer` in case (b). Is a queued message lost if the recipient's turn is interrupted?
+4. `paseo archive <id>` on an idle worker: is its log still readable, does `paseo send` revive it (research entry 6 says yes; confirm on 0.20.1), and does it leave the workspace list?
+5. A hidden run: `paseo workspace create --background` and `paseo run` in it: is it absent from `paseo ls`, `paseo workspace ls` and `paseo project ls` (and from the desktop lists as far as the command line can tell), and how is it shown on request (`--background`, `-a`)?
+6. `paseo project delete <id>` and `paseo workspace archive <id>` for a throwaway folder under /tmp: do they remove the project and its workspaces from the lists, also while an agent is still in it, and is anything left behind? Does starting an agent with `--cwd` in a new /tmp folder always make a new project?
+7. Whether Paseo itself can notify a session when an agent it started stops (the MCP tool `create_agent` has `notifyOnFinish`): does the command line offer it, does it survive `paseo agent detach`, and how does the notice arrive?
+
+Decisions it serves: whether the return of a worker can be made mechanical (a watcher process that takes the result with `govkit hand wait` and then sends the planner one line), which send behaviour it uses, how it knows the planner picked up, and what the fallback is when delivery cannot be known; whether finished workers are archived at once; whether scratch sessions are hidden, removed, or both; whether the change's workspace can exist before its first session.
+
+## Where to look
+The live Paseo on this host. Use only throwaway agents on the cheapest model the host offers, with one-line prompts, each labelled `govkit-research=session-orchestration`, in one throwaway folder under /tmp. Touch no existing agent, workspace or project. Archive every agent and delete every project and workspace you made before you finish, and list in the report what you made and that it is gone (`paseo ls -a --label …`, `paseo project ls`). Do not restart the daemon while other agents are running a turn unless `paseo restart --help` or the docs say running agents survive it; if it cannot be tried safely, say so and give what the docs say. Paseo's own documentation and source, where installed, for what cannot be tried.
+
+## Budget and stop
+About 45 minutes and at most 15 throwaway agents. Stop when each of the seven has an observed answer or a stated reason it could not be tried.
+
+## Handed to
+A worker: the trials are mechanical and their output would crowd the planning session.
+
+---
+
+entry: 29
+kind: question
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 02dc75492
+summary: How do established agent orchestrators make a worker's return reach its coordinator without the coordinator polling or a model having to remember, and which failure cases do they test?
+concerns: session-orchestration
+status: open
+
+## Question
+In the old kit (`legacy/`), returns from workers came late or were missed. What was the mechanism there, and what do its records say went wrong? And outside this project: how do established tools make a background worker's result reach the session that asked for it, with no model having to remember anything (for example Claude Code's background tasks and subagents, Codex, LangGraph or Temporal-style durable completion signals, plain job queues with at-least-once delivery and acknowledgement)? Name two or three patterns, what each guarantees, and the failure cases each is tested against (worker crash, coordinator busy, coordinator gone, message lost, delivered twice).
+
+Decision it serves: the design of the return (a watcher that takes the result and sends until the planner's next command acknowledges it, against the worker sending its own message, against Paseo's own notice), and the proof the plan must ask for before the owner accepts it. The owner asked that the return be mechanical, impossible to miss or break, and need no reasoning; the plan's reviewer will judge this design, its proof and its alternatives.
+
+## Where to look
+`legacy/framework.md`, `legacy/bin/` and the old kit's records and roadmaps for returns, waits and their failures (`govkit/audit/` holds the inventories); this repository's follow-ups about workers returning. Outside: a short look at primary documentation only, each source with its locator and date.
+
+## Budget and stop
+About 30 minutes. Stop at three patterns with their guarantees and failure cases, or when the old kit's fault is identified and two outside patterns are described.
+
+## Handed to
+A worker: reading the old kit and outside documentation is cheap work apart from the design.
+
+---
+
+entry: 30
+kind: report
+record: research
+action: planning
+route: intent approved and planning
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 02dc75492
+summary: The launcher is already one seam (Paseo form and plain-command form with the same operations), but nothing in the kit waits, notifies or closes by itself; live Paseo 0.20.1 trials show queue sends are delivered after the turn but cannot be confirmed, archive is reversible by send, hidden workspaces work, project delete orphans agents, and Paseo has no command-line notify; the old kit's own tests lost a queued delivery.
+concerns: session-orchestration
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+### Question 1 — repository surfaces (observed by reading HEAD 02dc75492)
+
+Observed:
+- **One launcher, one seam.** `govkit/bin/lib/launch.mjs` (265 lines) has two forms with the same operations: Paseo when `paseo` is on PATH, else a plain command line (`pi -p`, detached, output to a file). Operations: `resolveRole`, `hasModel`, `ensureWorkspace`, `startWorker`, `workerState`, `lastWords`, `usageOf`, `renameSession`, `archiveWorkspaces`, `archiveNotes`, `launcherFor`. Every outside call is `spawnSync` with an argument array and a 60 s limit. Callers use only `ctx.launcher`, so a host adapter is already "another form of this module" (`govkit/docs/hand-over.md` says so). What is missing for "one engine, one adapter per host": the operations the new item needs (`send`/notify a session, wait-for-idle, archive one session, hide/remove a workspace) do not exist; `workerState` is the only waiting primitive and it reports state, it does not wake anyone. `child: !!env.PASEO_AGENT_ID` and the `PASEO_AGENT_ID` uses in `action.mjs` (455, 645, 1204, `renameLine`) read Paseo's environment outside the launcher: they must move behind it.
+- **Start.** `hand.mjs` calls `ensureWorkspace` and `startWorker` (about lines 345 and 389). Units: planning, research, tasks, plan-review, delivery-review. `handPlanningOn` (hand.mjs:370) starts a detached session titled `planning · <plan>` from a brief file (`--brief` required), resolves the model, labels it (`govkit-plan`, `govkit-unit`, `govkit-hand`), makes the plan's workspace only when the change is already `open`, writes `hand.json` with state `handed-on`, and says "Not waited for: the new session owns this change". It lacks: no check that the old planning session stops writing, no wake/notice to or from the new session, no route that calls it (the intent routes `intent approved` / `intent approved and planning` in `action.mjs` lines 36-37, 484, 718-733 do not start it), and no hand-back.
+- **Wait and take-in.** `handWait` (hand.mjs:446) polls the worker until it ends, parses `result.md` (`resultProblem`), and takes it into the drafts through `receive` from `record-cmd.mjs` (line 498); it notes the hand id with `updateStart` (line 478). A review whose branch moved since handing is failed. Stale hands are marked failed at line 309. `--wait` is an option of `hand`; `govkit hand wait <id> [--timeout]` is the second form. Nothing calls it for the planner except the card text.
+- **Name.** `renameLine`/`workspaceLine` in `action.mjs` (286, 295; called at 511 and 1331) rename the calling Paseo session `planning · <plan>` and print the workspace line. Titles are role-first since cb5d4af64.
+- **Make.** `govkit open` (`action.mjs` ~1284-1346, `openRun`) makes the change's branch, worktree and the plan's one workspace; it prints that the calling session cannot be moved into the workspace. `govkit start` makes none (test "C workspaces: start makes none").
+- **Close.** `complete.mjs` `removeChange` (~360-380, cleanup line 202) removes worktree, branch, drafts and, when `ctx.launcher` is set, calls `archiveWorkspaces` and `archiveNotes`; the same function runs on withdrawal. Finished worker sessions are never archived singly.
+- **Cards and rules that say hand over or wait.** `govkit/cards/execute.md` step 2 (`delegate hand-tasks`: `govkit hand <name> --unit tasks --tasks … ` then `govkit hand wait`); `planning.md` line 64 (research: `--unit research --wait`); `plan-review.md` line 78 (first review by a worker handed the inputs); `action.mjs` `handedWork` (~306) prints `govkit hand <n> --unit plan-review --wait` when a fresh reviewer is needed, `--unit delivery-review --wait` when `needsFresh`, and `--unit tasks --tasks … --wait` when every task names a worker in Where. Preamble `blocked-route.md` and `findings-route.md` hold the default routes. Rules `rules/ratings.md` (who runs on what).
+- **Routes.** planning: plan written → plan-review; corrected / delivery corrected → execute; intent approved → intent recorded (end); intent approved and planning → planning; withdrawn → end. plan-review: passed → execute, findings → planning. execute: delivered → delivery-review. delivery-review: passed → completion. completion: accepted → end, not accepted → planning. So the hand-overs that necessarily follow start from: `plan written` (plan review by a fresh reviewer), `delivered` (fresh delivery review when `needsFresh`), and `intent approved and planning` / owner's yes (move of planning to a new session). Today only the first two are printed as instructions to the agent; none is started by the route command.
+- **Where branch, worktree and workspace are made.** Only at `govkit open` (after the owner's first yes). Before it the drafts live under `.govkit/drafts` and a hand-over uses the planner's own workspace (`handPlanningOn` passes `ws.id` only when `open`). If they were made at the first hand-over or the start of planning, the "nothing committed on the change's branch before the first yes, a no removes everything" rule would need the removal path (`removeChange`, withdrawn route) to cover a branch and worktree that exist earlier; the workspace alone is cheap to make early (live trial: a workspace can exist with no session, see Q2.1), the branch and worktree are not. Inferred, not tested.
+- **Watcher collision (inferred from the code, not run).** `updateStart` writes `.start.json` under a `.start.lock` folder lock, stale after 10 s, so a second process calling `handWait` serialises with the planner on the start record. `hand.json` is rewritten with plain `writeJson` (no lock) by `handWait` and `hand`; the draft files are written by `receive`; the plan-review/delivery-review result drafts are written only by `handWait`. A watcher that runs `govkit hand wait` and the planner must not both call it for the same id; with a single watcher per hand the only shared writes are `.start.json` (locked) and the result draft (one writer). The earlier defect "two `draft` calls at once lose one" (audit/final-review-report.md, row 6) is the known precedent for unlocked draft writes.
+- **How simple work hands tasks.** The simple path builds through a worker: `handedWork` offers `--unit tasks --tasks … --wait` when every task names a worker; otherwise the tasks are done in the planner session.
+- **Capabilities.** `capabilities/execution.md` R1 (tasks go to a fresh worker unless small) and R6 (a worker returns its result and commits nothing; plan direct-20261205); `capabilities/authority.md` line 68 (session with no direction); `capabilities/distribution.md` lines 75, 129, 155, 161-163 (update refuses when Paseo shows an agent running in a change's worktree). No requirement says that a hand-over returns to the handing session, that the planner does not end its turn between hand-over and return, or that finished sessions are closed.
+- **Tests that pin these surfaces** (matching-line counts): `tests/govkit/hand-packets.test.mjs` 126 (incl. "C workspaces: start makes none; open prints the workspace line", "C withdrawn archives…", "profile: planning is handed on… not waited for", the wait tests, "fix 1: a review whose branch moved…"), `launch.test.mjs` 82 (resolveRole, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker detach / other-folder stop / uncertain start, renameSession), `hand-rereview` 38, `install` 25, `usage` 23, `move-from-old-kit` 15, `sweep` 9, `hand-shared` 6, `deliver` 6, `action-intent` 6, `follow-up` 4, `hold` 3, `fixtures` 3, `action-corrections` 3, `models` 2, `convenience` 2, single hits in integrate, git-store, flow, complete-merge, complete-clones-and-checks, check-route.
+- **Docs.** `govkit/docs/hand-over.md` (approved 2026-12-04; launcher, workspaces one per plan, models), `govkit/PLAN.md`, `front-half-proposal.md`, `action-command.md`, `ratings-policy.md`, `example-agent-run.md`, `install-and-update.md`, `govkit/standards/live-check.md`.
+- **Follow-ups merged into this item.** `session-orchestration-one-strategy-sessi-20261207` (owner: agree to do it as a next item): one strategy session per project, one planner session per change in its own workspace with all its sessions, a planner that hands on without blocking and is woken by the worker's return, finished worker sessions closed. `a-reviewer-or-a-worker-always-returns-to-20261207` (owner: any reviewer and worker must return to the planner automatically; every stop must follow the requirements; merged, status done); others read: `a-change-and-all-its-sessions-sit-in-one-20261206`, `a-change-s-workspace-is-made-at-its-firs-20261207`, `scratch-sessions-live-checks-scratch-tri-20261207`, `once-work-starts-on-a-change-the-plannin-20261205` (details only partly read).
+- No Paseo `send`, `wait` or `notifyOnFinish` call exists in `govkit/bin`, `docs`, `cards` or `rules`.
+
+### Question 2 — live trials on Paseo 0.20.1 (observed unless marked)
+
+Provider `pi`, model `claude-bridge/claude-haiku-5-5`, thinking low; about 14 throwaway agents, all labelled `govkit-research=session-orchestration`, in /tmp/gk-so-trial and /tmp/gk-so-trial2.
+
+1. **Named workspace; workspace before a session.** `paseo workspace create --isolation local --path <dir> --title T` made a workspace and its project with no agent present. `paseo run --no-wait --workspace <id> --cwd <dir> …` ran in it. Returned in about 5 s with the agent id. `--background` on `run` is deprecated (use `--no-wait`). **Hazard:** a plain `env -u PASEO_AGENT_ID` is not enough; `PASEO_WORKSPACE_ID` (and `PASEO_AGENT_CWD`) in the environment make `run` without `--workspace` use the caller's workspace and ignore `--cwd` (my first such run landed in the osgk-minimal workspace; I archived it). Plain-process starts must unset all three or always pass `--workspace`.
+2. **Plain-process wait.** `paseo wait <id> --timeout N --json` returned `idle` exactly when the turn ended (23:21:20 for a 15 s three-step turn); polling `paseo inspect` showed `running` for the whole turn with no mid-turn `idle`. Error (bad model) → status `error` with the message, wait rc 0 (the plain process must read the status, not the exit code). Interrupted (`paseo stop`) → `idle`, the wait returns at once (so interrupt looks like finish: result file missing is the only sign). Archived → `inspect` shows `Status: closed, Archived: true`; `wait` on it returned `idle` immediately. Permission/question stop: not tried (pi sessions in mode `default` showed no pending permission; `PendingPermissions` is a field of `inspect`).
+3. **Queue send from a plain process.** (a) idle agent: starts a turn at once ("The agent is idle, so your message starts a turn now"). (b) mid-turn: reply "Queued, not delivered yet"; the message was read after the turn ended and ran as a second turn (two cases, 20 s and 8 s turns), in order; the sender gets no read receipt: `send --no-wait` returns only `queued`; the only proof is the agent's log (`paseo logs`) showing the `[User]` line. `paseo wait` started before the queue send returned at the end of the first turn, not the second (a waiter can miss the queued turn). `steer` (b): joined the running turn and the final reply included it ("first steered"). Default send (no `--behavior`) from a plain process behaved as `steer`-like delivery (status `sent`); from inside an agent session the default was `steer` ("Steering the running turn"). (c) a person typing: not tried (no UI). (d) archived agent: send revived it (`Archived false`, it replied "revived"). (e) after daemon restart: not tried (see below). A queued message survived an interrupt of the running turn: queued "queued-survived" was answered together with the later follow-up after `stop` — but it did not start a turn by itself; it waited until the next send.
+4. **Archive.** `paseo archive <id>` on an idle agent: `Status closed`, absent from `paseo ls`, present in `ls -a`; `paseo logs` still readable; `send` revives it; the workspace stayed in the list.
+5. **Hidden run.** `workspace create --background` then `run --workspace`: the agent is absent from `paseo ls` (0 results), shown by `ls --background` and `ls -a` (1); the workspace is absent from `workspace ls` and shown by `workspace ls --background` (flag `background: true`); the project (`gk-so-trial`) appears in `project ls` regardless. Desktop lists: not observable from the command line.
+6. **Delete and archive.** `paseo workspace archive <ws>` with an agent running in it: archived the workspace and set its agent to `closed`; `removedDirectory: false`, the folder and its `.git` stayed. `paseo project delete <prj>` removed the project and its workspaces from the lists (`removedWorkspaceIds`), the folder stayed — but an agent still running in it survived as an **orphan**: `inspect`, `logs` and `send` still worked, and it ran a turn, yet it was in no `ls`/`ls -a` list. Archive each agent before deleting the project. Starting with `--cwd <new folder>` and no `--workspace` (plain process) made a project and a new workspace on the first run, and a **new workspace every run** in the same project (two runs, two workspaces).
+7. **Notify.** The command line has no notify option: `run`, `send` and `wait` have no `notifyOnFinish` flag. The MCP tools `create_agent` and `send_agent_prompt` have it; for an agent-scoped caller it defaults to true and the daemon (`finish-subscriptions`, read in the installed server source) enqueues a message to the caller when the child finishes, errors or needs permission, as `steer` (queued until turn end where steering is unsupported); the subscription is stored durably (`json-store`) and restored after a restart, requires that the child's parent label match the caller unless the child is created detached, and is dropped when a message from the child to the caller is enqueued first. `paseo run` from inside an agent set `ParentAgentId` on the child; during the trials no notice reached this session (observed: none; it was not the tool path). `paseo agent detach <id>` "makes a subagent independent without stopping or moving it": its effect on the subscription was not tried; the MCP source (`requireParentOwnership: !detached`) says a detached child needs no parent ownership.
+
+Restart: `paseo restart` "restarts the selected daemon worker, retaining its supervisor launch"; this session itself runs under the daemon, so it was not tried. Source (`agent-storage.js`): a record keeps `resumeOnStartup` when the agent was not idle or errored; terminals survive unless `--kill-terminals`. What happens to a queued message across a restart: not tried.
+
+Cleanup: all agents archived (labelled list: 0 not archived), both projects deleted (project list equals the baseline, 10), temporary folders removed. The 9 agents left in the lists were archived by id; agents orphaned by `project delete` no longer appear in any list (4538f86a was archived by id before the delete cleared the list). One workspace in osgk-minimal, `profiles` (wks_95d119f2098ede6d), was archived at 23:29:26, not by me (my stray agent was in a different workspace); it matches another session completing that plan.
+
+### Question 3 — returns in the old kit and outside
+
+Old kit (observed from `legacy/`): the return was a packet delivered to the receiving session when its turn ended: a kit extension handled `agent_settled` and started a separate process (`session.mjs settled`) that waited until the harness reported the session idle and then delivered through the adapter (`legacy/docs/harness-adapters.md`, "return, the notice"). Corrected by a test (design gap P3): a message sent from `agent_settled` can arrive between two turns, where Paseo's `wait` returns. Recorded failures (`legacy/docs/test-environment.md` lines 236-238): `paseo ls --all` left out archived agents so a closed worker went missing from step records; and "the driver missed a queued delivery: in S-4 the return reached A 3 s after its turn ended; the driver did not see it and sent 'Check the worker.' five minutes later" — mitigation: "Nothing yet; the scorer reads the session files". The framework's rule "When a worker session stops" (framework.md:824): the dispatching session reads the session record, because a reply can misstate what was done; a worker that stops without returning is a blocked return, with one fresh retry for a temporary cause. Also (framework.md:1927): sessions stay open after returning and are closed by the session that started them. In this repository the owner's follow-up says the reviewer did not return and the planner had to be prompted twice.
+
+Outside (primary documentation, fetched 2026-12-07, only the page text read):
+1. **At-least-once queue with acknowledgement** (Amazon SQS standard queues, https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html): messages are stored redundantly and delivered at least once; "Design your applications to be idempotent". Duplicates and redelivery are the stated failure case; receive/delete, visibility timeout and dead-letter queues are known SQS features but were not on the fetched page.
+2. **Durable event log and replay** (Temporal Event History, https://docs.temporal.io/encyclopedia/event-history): "a complete and durable log of everything that has happened"; on a worker crash the workflow replays the history and "resumes progress from the point of failure". It does not describe signal delivery guarantees on that page.
+3. **Completion notice into the parent's next turn** (Claude Code subagents, https://code.claude.com/docs/en/sub-agents): a background subagent's results "reach Claude as a completion notification in a later turn"; an API error marks it failed with the last output; transcripts persist (30 days default) and a finished subagent can be resumed. No guarantee against a busy or gone receiver is stated. Paseo's own notice (installed source and `skills/paseo/SKILL.md`) is the same pattern with durable, restart-restored subscriptions, suppressed when the caller is inactive or already reported, and one notice per outcome.
+Not fetched: Codex and LangGraph documentation; their claims are not given.
+
+## Repository surfaces
+
+- `govkit/bin/lib/launch.mjs` — the launcher, two forms, same operations; `exists` (the seam); no send, wait-for-idle, single-session archive, or hide operation: `missing`.
+- `govkit/bin/lib/hand.mjs` — `govkit hand`, `handWait`, `handPlanningOn`, the hand folder and `hand.json`; `exists`; no wake or notice to the planner: `missing`.
+- `govkit/bin/lib/action.mjs` — routes, `handedWork`, `open`/`openRun`, `renameLine`, `workspaceLine`, `PASEO_AGENT_ID` uses; `exists`; route-started hand-over: `missing`.
+- `govkit/bin/lib/complete.mjs` — `removeChange`, archive at completion and withdrawal; `exists`.
+- `govkit/bin/lib/target.mjs` — `.start.json` lock, `ensureExcluded`, `draftDir`; `exists`.
+- `govkit/bin/lib/record-cmd.mjs` (`receive`), `models.mjs`, `inputs.mjs` (`sessionOf`), `govkit/bin/govkit.mjs` (CLI, `GOVKIT_LAUNCHER=none`); `exists`.
+- `govkit/cards/execute.md`, `planning.md`, `plan-review.md`, `govkit/preamble/` (default routes); `exists`.
+- `govkit/docs/hand-over.md`, `govkit/standards/live-check.md`, `govkit/docs/placement.md`, other docs listed above; `exists`.
+- `capabilities/execution.md` (R1, R6), `authority.md`, `distribution.md`; `exists`; a requirement for automatic return, hand-over by route and closing finished sessions: `missing`.
+- `tests/govkit/launch.test.mjs`, `hand-packets.test.mjs`, `hand-rereview.test.mjs`, `hand-shared.test.mjs`, `usage.test.mjs`, `install.test.mjs`, and others listed under Question 1; `exists`.
+- `govkit/audit/follow-ups-sorted-20261207.md`, `govkit/audit/final-review-report.md`; `exists`.
+- `legacy/docs/harness-adapters.md`, `legacy/docs/test-environment.md`, `legacy/framework.md` (lines 824, 1927); `exists` (material only).
+- Installed Paseo 0.20.1 server source (`@getpaseo/cli/node_modules/@getpaseo/server/dist/server/server/agent/finish-subscriptions`, `tools/paseo-tools.js`, `skills/paseo/SKILL.md`); read, outside the repository.
+
+## External sources
+
+- Paseo 0.20.1, live on this host, 2026-12-07 (CLI help and trials) and its installed server source and bundled skill file.
+- https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html (fetched 2026-12-07).
+- https://docs.temporal.io/encyclopedia/event-history (fetched 2026-12-07).
+- https://code.claude.com/docs/en/sub-agents (fetched 2026-12-07).
+Options found for the return: (A) a watcher process runs `govkit hand wait` and sends the planner one line (queue send, re-sent until the planner's next command acknowledges it: the at-least-once pattern, needs an idempotent line); (B) the worker sends its own message at the end (the old kit's approach, lost a delivery in S-4); (C) Paseo's own notice (MCP tools only, durable, not reachable from the command line).
+
+## What this changes
+
+- The launcher needs new operations (send, wait-for-idle, archive one session, hide) and the `PASEO_*` environment reads must move behind it; the two-form structure is a usable seam.
+- A mechanical return cannot rely on `paseo send` being confirmed: queue send gives no read receipt, so the plan must define the acknowledgement as something the planner's next `govkit` command records (hand folder state), resend until then, and treat the line as idempotent. `paseo wait` can miss a queued second turn and reports an interrupt as `idle`, so the watcher must judge by `hand.json`/result file, not by status alone.
+- Paseo's own finish notice exists only through MCP tools (`notifyOnFinish`), not the command line; the kit's launcher cannot use it from a plain process.
+- Closing: archive is reversible (send revives) and keeps logs, so archiving a finished worker at once is safe; hidden (`--background`) workspaces give hidden sessions; project delete orphans agents, so archive agents first.
+- A new requirement is needed in `execution` (or `review`) for a hand-over that returns to the handing session without the owner; none exists. The routes that must start a hand-over are plan written, delivered and the owner's yes at the intent route.
+- Plain-process starts must not inherit `PASEO_WORKSPACE_ID`.
+
+## Not checked
+
+- Messages queued across `paseo restart` and the daemon restart itself (this session runs under the daemon).
+- A person typing into the recipient's turn; permission and question stops (no pi permission prompt arose); the effect of `paseo agent detach` on a finish subscription; desktop lists.
+- Codex, LangGraph, SQS acknowledgement/visibility timeout and Temporal signals in documentation; failure tests of the outside tools were not read.
+- Watcher collision was inferred from the code, not run; follow-ups other than the first two were read only in part.
+- Whether a worker's final turn is visible as finished while its result file is still being written (not tried).
+
+## Supersedes
+
+none
