@@ -236,3 +236,119 @@ none
 
 ## Findings
 - [note] A non-blank line indented under a step but dropped is noted only inside an open step; lines before the first step are still unnoticed by `check` (as the plan review noted) · evidence: `govkit/bin/lib/framework.mjs` parse, `step &&` guard
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: card-lines-kept
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: 94f7955fc
+summary: Both tasks are delivered as planned: the four lost lines print as opening text of their steps, the reader notes every step line it does not keep, the check refuses it naming card, step and line, and the two planned tests exist and pass; notes only.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node govkit/bin/render.mjs execute` · exit 0 · 0.2 s
+      "<reason>"`): the hand-over is recorded as failed and its session is
+      kept to look at. Then hand the work again or do it here. An hour past the
+      first check the command offers only to stop the worker or to tell the
+      owner.
+    - When a question to the owner is open: run the command all the same, so
+      that a result is filed, and do only what does not depend on their answer.
+      Put no new ask. Where the worker is still running, move the next check
+      out. Repeat the open question once, not again at each later check.
+    - On a host that cannot wake a session the hand-over says so (its line
+      `waiting:`) and names the command that waits for the worker: run it.
+    
+    # Rules
+    
+    - `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`
+    - `follow-ups` · Work noticed for another target is written as one follow-up file, offered to the owner once, and read by planning for its target. · `govkit rule follow-ups`
+- task 1 · `node govkit/bin/render.mjs worker` · exit 0 · 0.2 s
+        - drafts `plan-ledger`: › evidence: one entry per task handed over
+        - drafts `plan-ledger`: › plan-review: the review, when a plan review was handed over
+        - drafts `plan-ledger`: › delivery-review: the review, when a delivery review was handed over
+    
+    # Notes
+    
+    A worker commits nothing and returns no working detail. It runs formatters
+    and fixers only on the files its unit names, never on a folder. A unit it cannot
+    complete is returned with what was tried and what is needed.
+    
+    # Rules
+    
+    - `findings` · A finding is one line in the ledger entry of the action that raised it, settled once by whoever may settle it. · `govkit rule findings`
+    - `follow-ups` · Work noticed for another target is written as one follow-up file, offered to the owner once, and read by planning for its target. · `govkit rule follow-ups`
+    - `research` · Research starts from the decision it serves, always covers the repository and the project's own evidence completely, goes beyond them only as far as the work's ratings call for, and stops when the decision is settled. · `govkit rule research`
+- task 1 · `node govkit/bin/check-cards.mjs` · exit 0 · 0.6 s
+    6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems
+- task 2 · `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` · exit 0 · 1.6 s
+    # Subtest: every non-blank line of a card's Procedure source is on the card printed in full
+    ok 24 - every non-blank line of a card's Procedure source is on the card printed in full
+      ---
+      duration_ms: 31.975094
+      type: 'test'
+      ...
+    1..24
+    # tests 24
+    # suites 0
+    # pass 24
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1485.85425
+
+## Mechanical check
+- Size: 6 files changed, +35 -6 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 2 (entry 4): No. No other test needed correction. The task 1 card edits were already in the worktree (uncommitted), as the plan review noted.
+- Open or note findings in the evidence: 3.1 [note] The new row of `govkit/trace.md` describes the reader's note of unkept lines, the check's refusal and the two tests as task 2 will build them; none exists in the worktree yet, so the row is true only once task 2 is delivered. The delivery review should check the row against task 2's code, the function names `parse` and `check` included · evidence: `govkit/trace.md` section records, last row; `govkit/bin/lib/framework.mjs` `parse` (lines 151-158, a step line of no known field is dropped without a note), 3.2 [note] Each moved line is kept as one long line, not rewrapped to the cards' usual width, so that its wording and the "no other line changes" limit are plain in the diff · evidence: `git diff govkit/cards/execute.md govkit/cards/worker.md`, 4.1 [note] A non-blank line indented under a step but dropped is noted only inside an open step; lines before the first step are still unnoticed by `check` (as the plan review noted) · evidence: `govkit/bin/lib/framework.mjs` parse, `step &&` guard
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 427.2 s (expected 300 s)
+- Ran long: the project's check took 427.2 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 860a8c3f385d; task 2 0c339506e3ae
+- Checked on: code 9fdfad758226928bef78ec2e987ef9048a6c7670 · default branch d01ba68fb92fdcb3246d993bf5e32858ca8d0336 · project check passed
+flags: differs from the task, task 2
+
+## What was read and what the check flagged?
+Read: the mechanical check above, the plan (Tasks, Tests, Documentation, Parts affected, Actions that need a yes, How each scenario is shown), the item and its requirement, research report 54, evidence entries 3 and 4, and `git diff 527a572b6..94f7955fc` for every changed file. I also printed the execute and worker cards with `node govkit/bin/render.mjs` to see the scenario (no test run).
+
+The check flagged: all four proofs exit 0 (check-cards "no problems"; 24 of 24 pass in framework and render tests); the project check passed but ran long (427.2 s against 300 s; the command offers a follow-up); no file changed outside the tasks' step or Read lines, and none named but unchanged; task 2 flagged "differs from the task", but its evidence answers "No" and only adds that task 1's card edits were already in the worktree, so it does not differ; three notes in the evidence (3.1, 3.2, 4.1), settled below.
+
+## Is each task delivered as planned?
+- Task 1: delivered. 1.1 `govkit/cards/execute.md`: the line on a returned action not approved moved from under "Blocked if" into the opening text of `read-tasks`, above the field line, with no list marker and its wording unchanged; no other line changed. 1.2 `govkit/cards/worker.md`: the three lines of `do-unit` moved to the opening text, above `Ref:`, in their order, wording kept, no marker. 1.3 `govkit/trace.md`: the new row names `parse`, `check` and both test files. Proof: the printed cards hold the lines in step 1 and step 2 above the fields (seen in the check's run and in my print), and check-cards ends "no problems".
+- Task 2: delivered. 2.1: the new framework test edits a copy of the kit three ways (an unknown field `- Reminder:`, a `- ` line with no field form after `Blocked if`, a 5-space line under `Ref`) and expects a message naming `execute` and the step for each. It does not match the words of the cards' prose. 2.2: one test at the end of `render.test.mjs`, no other line of the file changed. 2.3: `parse` gives each step `unkept: []` and pushes any non-blank line in an open step that no branch keeps, including an unknown field line. `serialize` and `stepLines` are unchanged. 2.4: `check` gives one message per noted line in the form of the other step messages (card, step, first 60 characters). 2.5: no other test needed a change. Proof: 24 pass. The evidence says the new framework test fails with 2.3 reverted (6 pass, 1 fail); that is the worker's account, and it fits the code, since without `unkept` no message is given.
+
+## Did anything unplanned change?
+No. The six changed files are each named by a task. The seventh path in the diff stat, `plans/card-lines-kept/ledger.md`, is the plan's own ledger, written by the commands. Each hunk is within its task's sub-steps.
+
+Parts, ratings and other requirements: Every changed file is in Parts affected: framework.mjs, execute.md, worker.md, framework.test.mjs, render.test.mjs and trace.md. The planning card and `bin/lib/render.mjs` are untouched, as "Not included" says. The ratings still hold: the change adds one member to a step, one check and two tests, and removes no check (risk low). It is the chosen answer, the check refuses and the cards are rewritten (openness middle). It touches one shared part plus two cards (reach middle). No requirement the item did not name is made untrue. The records requirements R1-R4 are about ledger records, and the "A command checks a record's form" rule (R3) is kept in spirit because the new check goes by line form, not words. The project check passed on code 9fdfad758.
+
+## Was every action taken covered by an approval?
+none taken. Evidence entries 3 and 4 both say "none" under "Actions that needed a yes". Both tasks' "Actions:" lines say none, and so does the plan's "Actions that need a yes". The diff shows only edits to files on the change's branch.
+
+## Were the planned tests and documents made?
+- Test 1 (framework.test.mjs: an unknown field line, a line with no field form, and a continuation under a list field are each refused with the card and step named; the kit as it stands gives none): written and run (in the 24 that pass).
+- Test 2 (render.test.mjs: every non-blank Procedure source line of every card is on the card printed in full, compared by form): written and run. It would fail on the old cards. The worker lines start `   - A task:` and no printed line starts `- A task:`. The execute line has no field form and its trimmed text was not printed.
+- Document: the `govkit/trace.md` row for "A card reaches the agent whole" is for whoever checks the kit. It makes the planned point: the reader's note of unkept lines and the schema check serve the requirement. It is now true of the code, since `parse` notes the lines in `unkept` and `check` refuses them, which settles evidence note 3.1.
+
+## Is each scenario shown by evidence?
+- "A step line the reader does not know" (proof): shown. The framework test refuses all three kinds of line with the card (`execute`) and the step (`read-tasks` or `assess-returns`) named, and the message quotes the line's start. The proof passed in the mechanical check.
+- "The kit's own cards" (owner): shown. check-cards gives "no problems" on the kit, and the new render test passes for all six cards. The printed execute card has the line at step 1 and the printed worker card has the three lines at step 2. The worker's packet prints the same whole form: packet.2.md of this very review shows the worker card's step 2 *without* the three lines, because it was built by `bin/govkit` from `main`. It will hold them once this change is merged.
+To check: run `node govkit/bin/render.mjs execute` and look at step 1 `read-tasks`: the sentence "A returned action not approved (…) is a blocker for the planner: take `findings`. The executor never approves it." is printed above "- Blocked if:". Then run `node govkit/bin/render.mjs worker` and look at step 2 `do-unit`: the three sentences "A task: the actions on its "Actions:" line…", "A task: run its Proof…" and "A review: run no test…" are printed above "- Ref:".
+
+## What could be improved
+- The mechanical check flags a task as "differs from the task" whenever the evidence's answer is more than a bare "no", even when the answer starts "No." and only adds context · why: a false flag sends the reviewer to check a difference that is not there · seen: this review, task 2 (entry 4) · for: review
+- The delivery-review packet's "Result to fill" holds the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", but `bin/govkit record submit` refuses it as not one of the template's headings, so I folded that answer into "Did anything unplanned change?" · why: a packet and the submit check that disagree make every reviewer rewrite its result · seen: this review's submit · for: records
+
+## Findings
+- [note] The new framework test ends with `assert.deepEqual(check(load(kit)), [])`, which the existing test "the kit loads whole and passes the schema checks" already asserts; the repeat is harmless but proves nothing new · evidence: `tests/govkit/framework.test.mjs`, last line of the new test and the test at line 18
+- [note] The render test checks a known field line only by whether some printed line starts with "- <field>:". It would not catch a known field whose value was lost. No reader path loses a value today, and the reader's `unkept` check covers lines it drops · evidence: `tests/govkit/render.test.mjs`, the last test, the `field` branch
+- [note] Lines before a card's first step are still not noted (the `step &&` guard). Research 54 found none in the cards today, and the requirement's scenarios are about step lines, so this agrees with evidence note 4.1 · evidence: `govkit/bin/lib/framework.mjs` parse, the new line after the opening-text branch
+- [note] The four moved lines are single long lines, not wrapped to the cards' width. They print correctly, and the evidence chose this so the diff is easy to read (note 3.2) · evidence: `govkit/cards/execute.md:16`, `govkit/cards/worker.md:22-24`
