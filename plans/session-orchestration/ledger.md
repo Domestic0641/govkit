@@ -1228,3 +1228,32 @@ revised meaning; changed since the last approval: Executive summary (the line on
 ## Follow-ups read
 - ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+
+---
+
+entry: 20
+kind: plan-review
+record: plan-ledger
+plan: session-orchestration
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8fa81a181
+summary: Re-check in the planner's context: the two lines on the cap match the owner's choice, and tasks 13, 14 and step 10.9 answer the three findings of the live runs; no finding
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+
+## What was corrected
+- Finding 17.3 (the counts were not reached under the cap): the cap is 30 dollars in all and the timer case goes to five passes, in the Executive summary, Actions that need a yes and step 10.1; step 10.9 is the second round.
+- Finding 17.1 (a planner waited on its worker): tasks 13 and 14. Finding 17.2 was dropped on the owner's choice; the plan is unchanged for it.
+
+## Checked against
+The three finding lines of the evidence for task 10 and the owner's ask (option A of each decision, answered "Approve all"), against the plan at the commit of this route: the two changed lines of the Meaning, step 10.1, step 10.9 and tasks 13 and 14. The scenario table and the item are unchanged.
+
+## Findings
+none
+
