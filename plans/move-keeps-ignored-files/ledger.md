@@ -186,3 +186,73 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 3
+kind: delivery-review
+record: plan-ledger
+plan: move-keeps-ignored-files
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a253d9-deb3-7229-aeb3-acea6359ccb8
+authority: none needed
+base: b1dcc13b5
+summary: finish force-adds exactly the main-tracked old-folder files at their history/ paths; the test covers a top-level and a nested ignore rule; passed with two notes.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern="ignore" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 1.6 s
+        1..1
+    ok 1 - at scale, paths into the old folders, and live work
+      ---
+      duration_ms: 1202.232292
+      type: 'suite'
+      ...
+    1..1
+    # tests 1
+    # suites 1
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 1559.439665
+
+## Mechanical check
+- Size: 2 files changed, +25 -1 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 1 (entry 2): Yes, in one assertion. The packet says "the ignore files are unchanged". The kit's install appends `/.govkit/` to the project's top-level `.gitignore` on every apply (`IGNORE` in `govkit/bin/lib/install.mjs`). So the test asserts that the moved top-level `.gitignore` equals main's content plus that one `/.govkit/` line. The nested `history/openspec/changes/archive/.gitignore` is asserted byte-identical to main's. The planned wording would have failed on install's existing behaviour, which this task does not change.
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 283.5 s
+- Proof lines: task 1 98d48c3e39ad
+- Checked on: code a558c229efd52aa82a100af0cb5c9442758a18b7 · default branch cd68e245bf9dbf40ecaad9f9c2a3b3c7f59bbce5 · project check passed
+flags: differs from the task, task 1
+
+## What was read and what the check flagged?
+Read the mechanical check, the plan (one task, two parts), the item and its new scenario, the purpose, evidence entry 2, the changed-file list and the diff b53940043..b1dcc13b5 (move.mjs +5 -1, the test file +20, plus the ledger entry the execute route wrote). I also read `git()` in `govkit/bin/lib/git-store.mjs` and `IGNORE` / `withIgnore` in `govkit/bin/lib/install.mjs` to judge the deviation. The check flagged one thing: task 1 differs from the task in one assertion (the top-level `.gitignore` gains the kit's `/.govkit/` line). Proof and project check passed; no unnamed or unchanged files.
+
+## Is each task delivered as planned?
+Task 1, yes. 1.1: right after `git add -A`, `finish` lists with `ls-tree -r -z --name-only` what the default branch tracks under the old folders (`MOVED`), maps each to `history/…`, keeps those that exist in the worktree, and runs `git add -f --pathspec-from-file=- --pathspec-file-nul` with the paths on standard input and `GIT_LITERAL_PATHSPECS=1`. That is the exact set the plan names, read as literal paths, and it scales to thousands. `git()` passes `input` and merges `env` over `process.env`, so both arguments take effect. Untracked files are not in the list, so they stay out. The byte-for-byte comparison is unchanged, and its hint now names an ignore rule and `git check-ignore -v`. 1.2: the new test sets a top-level `history/` rule and a nested `*` rule with a file tracked by force. It puts an untracked ignored file into the worktree, finishes, and asserts every main-tracked `openspec/` blob arrives unchanged under `history/`, the untracked file is absent, the nested ignore file is byte-identical and the top-level one is main's content plus `/.govkit/`. The proof passed (1 test, exit 0, 1.6 s) and is small. The project check, `node --test tests/govkit/*.test.mjs`, also passed (283.5 s). The plan has no documents; the code comment and the refusal's hint match the new behaviour. The deviation is sound: `withIgnore` in install.mjs appends `/.govkit/` on every install, which R2 "Working files are ignored" requires. The project's own line is kept, so the scenario "the project's ignore rules are left as they are" holds. Not shown: that the test fails against the old code. Reading it, though, a top-level `history/` rule makes `git add -A` skip every moved file, so the old `finish` would have refused with history-changed.
+
+## Did anything unplanned change?
+No. Only the two planned files changed in code, plus the ledger entry the execute route commits. Every hunk is inside task 1.
+
+## Was every action taken covered by an approval?
+None taken. The evidence's "Actions that needed a yes" is none. The task's Actions line and the plan's section are both none. Nothing was pushed, installed or run on another project or a Windows host.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+Yes. Both files are in Parts affected. The ratings still hold: one helper that ships in no release, a guarded comparison before any commit, and two files. Only paths main already tracks under the old folders are forced, so no other file is taken in. The install's `/.govkit/` line is existing behaviour (R2), not a new change, and no other R5 scenario or other requirement is touched. Spec reading, grouping, branches and the line-ending check are unchanged.
+
+## Is each scenario shown by evidence?
+Scenario "Moved files a project's ignore rules match": shown. The test's top-level `history/` rule and nested `*` rule both hide tracked files, finish commits each with its blob unchanged, and the ignore rules keep their lines: the nested file is byte-identical, and the top-level one only gains the kit's own `/.govkit/` line from install. The scenario "History is kept" is still shown by the existing finish tests in the passing project check. The item's "You will see: the dagster-etl move finishes with all 4,376 history files" is not shown here. The plan says the redo of that move is a separate step after the merge, asked on its own.
+To check: after the merge, redo the dagster-etl move (separately approved); finish should commit, and the move branch should hold all 4,376 files under history/.
+
+## What could be improved
+- `finish` skips a moved path when `existsSync` is false, which follows symlinks, so a tracked dangling symlink in the old folders would not be force-added and the move would stop with history-changed instead of carrying it · why: the comparison then names an ignore or line-ending rule that is not the cause · seen: move.mjs finish, the `forced` filter · for: distribution
+
+## Findings
+- [note] The test asserts that the top-level ignore file is main's content plus `/.govkit/` rather than unchanged, because install adds that line (R2); the project's own rules are kept, which is what the scenario asks · evidence: evidence entry 2 "Differs from the task"; govkit/bin/lib/install.mjs `withIgnore`
+- [note] The dagster-etl move (item's "You will see") is not shown by this delivery; the plan leaves it to a separate step after the merge · evidence: plan "Actions that need a yes"
