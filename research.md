@@ -2377,3 +2377,287 @@ Notes on the cells:
 
 ## Supersedes
 none
+
+---
+
+entry: 37
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8bde219f4
+summary: Can Paseo's own heartbeat carry the repeat of a notice and the wake-up after a dead watcher or a restart, does a watcher process outlive the command and the turn that started it, and what does a send made with the recipient's own session variables do?
+concerns: session-orchestration
+status: open
+
+## Question
+The plan review of `plans/session-orchestration/plan.md` (ledger entry with route findings, findings 1, 2 and the notes; read them first in `plans/session-orchestration/ledger.md`) found that research entry 30 did not look at three things Paseo 0.20.1 offers. Tried live on this host, with throwaway sessions only, answer:
+
+1. Heartbeat (`paseo heartbeat create <prompt> --cron … --max-runs <n> --expires-in <d>`, `update`, `delete`; "Manage this agent's heartbeats"). Whose heartbeat is it: can a plain process or a command run inside session A create one for session A (by the session variables in its environment), and can it create one for another session B? What is the shortest cadence? When it fires: to an idle session (does it start a turn), to a session in the middle of a turn (does it wait, steer or interrupt; do firings pile up), to an archived session (does it revive it), and to a session that is waiting on a question it asked its user? Does `--max-runs` stop it, does `delete` stop it at once, can a process that is not the session delete it (by id), and how is it listed? What does each firing cost when the session only answers "ok" (tokens read from `paseo inspect`)? From the installed server source (the schedule and heartbeat code): is a heartbeat stored durably and restored after a daemon restart? Do not restart the daemon.
+2. A watcher process. From inside a throwaway session, have the agent run one shell command that starts a detached background process (as Node's `spawn` with `detached: true`, output to a file, `unref`, the way `startWorker`'s command-line form in `govkit/bin/lib/launch.mjs` does) which writes a line to a file every 5 s for 3 minutes. Does the command return at once; does the process outlive that tool call, the end of the turn, and `paseo archive` of the session; with the pi provider and, if the host offers another provider cheaply, one other. Report the process group and session id it ends up in (`ps -o pid,pgid,sid`).
+3. A send made "as" the recipient. From a process that has `PASEO_AGENT_ID` and `PASEO_WORKSPACE_ID` of session A in its environment (as a watcher started by A's command would), run `paseo send <A> --behavior queue --no-wait "…"` while A is idle and while A is in a turn: is it delivered as in entry 30 (starts a turn when idle, read after the turn when busy), refused, or treated differently? The same with those variables removed from the environment.
+4. `paseo wait <id> --timeout <s> --json` as the watcher's way to wait, in place of an `inspect` every few seconds: its exit code and output at the timeout and at the end of a turn, and what one `inspect` and one `wait` cost in time.
+5. `paseo terminal create` (read its help and try once): could a long-running command be hosted there, is it visible to the owner in a workspace, does it survive the end of the session that made it, and how is it removed?
+
+Decision it serves: the plan's decisions "How the handing session is told, and how the kit knows it picked up" and "When no watcher is alive": whether the repeat of the notice and the wake-up after a dead watcher or a restart are done by the host's heartbeat (made at the hand-over, deleted at pick-up) with the watcher keeping only the take-in, the close and the first notice; or by the watcher alone with a renewed liveness stamp and re-arming by the next kit command. Give the facts; do not choose.
+
+## Where to look
+The live Paseo on this host, and its installed server source for what cannot be tried. Use only throwaway sessions on the cheapest model the host offers, with one-line prompts, each labelled `govkit-research=session-orchestration`, in ONE workspace created with `paseo workspace create --background` for one throwaway folder under /tmp, always passing `--workspace` (entry 30: without it a run lands in the caller's workspace). Touch no existing agent, workspace, project, heartbeat or schedule. Do not restart the daemon. Before you finish: delete every heartbeat and terminal you made, archive every agent, delete the project and workspace, remove the folder and any background process, and list in the report what you made and that it is gone.
+
+## Budget and stop
+About 40 minutes and at most 10 throwaway sessions. Stop when each of the five points has an observed answer or a stated reason it could not be tried.
+
+## Handed to
+A worker: the trials are mechanical and their output would crowd the planning session.
+
+---
+
+entry: 38
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: b32e5d2cf
+summary: Which of three ways runs a fixed rule with no model when a Paseo worker session ends or overruns, and then wakes the session that handed the work on: Paseo's own finish notice, a waiter kept alive by the operating system, or a cheap throwaway session started by Paseo's schedule?
+concerns: session-orchestration
+status: open
+
+## Question
+The owner wants a worker's return to be "mechanical … impossible to miss or break and requiring no reasoning", with the worker still a normal Paseo session he can see, and said: "I don't want to settle for awkward work around". An independent review (`/tmp/rev7/cmp/report.md`, read sections 4 and 6 first) and research entries 30 and 34 (the report draft beside this question, and `research.md` on the `records` branch) leave one gap: Paseo's command line can only start a turn with a prompt; nothing runs a program when a session ends. Try three ways to fill it, live on this host (Paseo 0.20.1), each with a worker W and a handing session P, both throwaway. The "rule" in each trial is a stand-in shell script that appends one line with the time to a file under the throwaway folder and then runs `paseo send <P> --behavior queue --no-wait --prompt "worker <W> ended"`.
+
+1. Paseo's own finish notice (`notifyOnFinish`, entry 30: offered only by the agent tool that creates a session).
+   a. Find in the installed server source how the tool reaches the daemon (the MCP endpoint, its transport, address and authentication) and what `notifyOnFinish` does: who is notified, with what text, by which delivery (queued behind a turn or not), on which ends (finished, errored, interrupted, archived), whether it is stored and survives a daemon restart (read only; do not restart), and whether it fires when the notified session is busy, archived or gone.
+   b. Can a plain program with no agent, as the kit's command is, call that same endpoint to create a session with the notice (try it: a short script, node or curl)? Does the session so created land in a named workspace with a title, labels, provider, model and thinking as `paseo run` gives?
+   c. Can the notice be attached to a session already started with `paseo run`, or only at creation?
+   d. Observe it: W finishes a one-line task; W errors at its start; W is interrupted with `paseo stop`; each with P idle, and once with P in a long turn. What did P receive and when (seconds after W ended)?
+2. A waiter kept alive by the operating system. `systemd-run --user` with a transient unit (name it `govkit-trial-<n>`), `Restart=on-failure`, that runs a script: `paseo wait <W> --json` in a loop read by reported state (entry 34), then the rule. Observe: seconds from W's end to the rule's line; kill the waiter's process while W runs (does systemd restart it, and does the rule still run once, not twice); what `systemctl --user status` and `list-units 'govkit-trial-*'` show while it waits and after; whether the unit is gone by itself after the rule ran; is lingering on for this user (`loginctl show-user`), and from the documentation: would a transient unit survive a reboot, and what would make it (a unit file under `~/.config/systemd/user`, enabled)? Do not reboot. Also the same waiter with a deadline: when W is still running after 2 minutes, it sends P "worker <W> is still running after 2 minutes" instead, once, and goes on waiting.
+3. A cheap throwaway session started by Paseo's schedule (`paseo schedule create --help`; the review's section 6). A schedule that starts a new agent on the cheapest model with the prompt "run this one command: <the rule script>", at the next minute. Observe: does it fire, how many seconds late, does the new session run the command and nothing else, what one firing costs (`paseo inspect`), where the new session lands (workspace) and whether it is archived by itself, what is left in `paseo ls -a` and `paseo schedule ls`, does it fire when P is busy (it should not depend on P), and from the source: is it restored after a daemon restart and is a missed firing made up?
+
+For each of the three, give one table row: fires with no model (yes/no), seconds from W's end to P being told, what it needs from the worker, what dies with a daemon restart and with a reboot (observed or read from source, say which), what it leaves behind, what it costs per hand-over, whether it works when called by a kit command run inside a session and outside one, and what could not be tried. Give the facts; do not choose.
+
+Decision it serves: the plan's decisions "How a result comes back" and "What wakes the handing session for a check": which mechanism runs the kit's check when a worker ends or overruns.
+
+## Where to look
+The live Paseo on this host and its installed server source; `systemd-run`, `systemctl --user`, `loginctl` on this host. The owner approved, for this trial only: throwaway Paseo sessions, schedules and a temporary transient user service, all removed at the end. Use the cheapest model the host offers, one-line prompts, every session labelled `govkit-research=session-orchestration`, in ONE workspace created with `paseo workspace create --background` for one throwaway folder under /tmp, always passing `--workspace`. Touch no existing agent, workspace, project, heartbeat, schedule or service. Do not restart the daemon, do not reboot, install nothing, enable no unit and write no unit file. Before you finish: stop and reset every `govkit-trial-*` unit, delete every schedule and heartbeat you made, archive every agent, delete the project and workspace, remove the folder and any background process, and list in the report what you made and that it is gone (`systemctl --user list-units 'govkit-trial-*' --all`, `paseo schedule ls`, `paseo ls -a --label govkit-research=session-orchestration`).
+
+## Budget and stop
+About 25 minutes and at most 14 throwaway sessions. Stop when each of the three ways has its row, or a stated reason it could not be tried.
+
+## Handed to
+A worker: the trials are mechanical and their output would crowd the planning session.
+
+---
+
+entry: 39
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: b32e5d2cf
+summary: A heartbeat made by any process that carries a session's PASEO_AGENT_ID wakes that session when idle (one-minute floor) but is dropped, and still counted against --max-runs, when the session is mid-turn, and it ends itself when the session is archived; a detached watcher outlives the command, the turn and the archive of the session that started it; a send from a process holding the recipient's own session variables is delivered (idle: starts a turn; busy: read after the turn), not refused; `paseo wait` exits 0 with status idle or timeout; a terminal hosts a long command and outlives the sessions.
+concerns: session-orchestration
+answers: 1
+outcome: answered
+
+## Answer
+
+Tried live on Paseo 0.20.1, provider pi, model claude-bridge/claude-haiku-5-5, thinking low, 4 throwaway sessions (A, B, C, D, label govkit-research=session-orchestration) in one background workspace made for /tmp/gk-so-r1, always with `--workspace`. Everything below is observed unless marked "inferred" (read from the installed server source, `schedule/service.js`, `schedule/store.js`, and the CLI chunk `heartbeat-*.js`). The daemon was not restarted.
+
+### Point 1: heartbeat
+
+- **Whose it is; can a process create one.** The CLI takes the target from the environment: `paseo heartbeat create` reads `PASEO_AGENT_ID` and sends `target = that agent`. Without it: "Heartbeat commands must run inside a Paseo agent". So a plain process (a watcher, a command run by the session) creates a heartbeat for the session whose id is in its environment. Nothing authenticates the variable: from my own shell I created heartbeats for sessions D and for the archived session B by setting `PASEO_AGENT_ID` to theirs. So "for another session" works by setting the variable; there is no flag to name a target.
+- **Update and delete by another.** `heartbeat update` and `delete` check on the client that the heartbeat's target equals `PASEO_AGENT_ID` (A's variable deleting D's heartbeat: "does not belong to agent A"; no variable: refused). That check is not in the daemon: `paseo schedule delete <id>` from a plain shell with no heartbeat check deleted a heartbeat ("deleted"), and its file left `~/.paseo/schedules/` at once. A process that is not the session can therefore delete by id with `paseo schedule delete`, or with the session's variable and `heartbeat delete`.
+- **Listing.** The `heartbeat` command has no list. `paseo schedule ls --all` lists them (id, name, cadence, target, status, next run); plain `schedule ls` hides them ("Schedules targeting existing agents: 2 hidden"). `paseo schedule inspect <id>` answered "Schedule not found" for them. The id is the 8-character short id printed by create (`-q` prints it alone). A finished one stays listed as `completed` until deleted.
+- **Shortest cadence.** Five-field cron only; a six-field expression is refused ("Cron expressions must have 5 fields"). The floor is one minute (`* * * * *`). The daemon ticks every second; firings began about 0.5 s after the minute (00:52:00.563).
+- **Idle session.** Starts a turn. The log shows `[Heartbeat] Schedule "name" fired (id=…, run=…)` then the prompt; the session answered "ok" and the run was recorded as succeeded in 1.5 s. A session that had asked a question in plain text and was idle (C) was woken the same way.
+- **Session in the middle of a turn.** Not waited for, not steered, not queued: the firing is dropped. The run is recorded as failed within 3 ms with "Agent … already has an active run" (source: `executeSchedule` checks `hasInFlightRun`). Nothing piles up, and the prompt is never delivered later. The dropped firing still counts toward `--max-runs`: my heartbeat with `--max-runs 3` ran 00:52 (succeeded), 00:53 (failed, busy), 00:54 (failed, busy) and became `completed` with one delivered ping (source: `countCompletedRuns` counts every run that is not running).
+- **Archived session.** Not revived. Creating one for an already archived session is accepted; its first firing failed with "Agent … is archived" and the heartbeat became `completed`. Archiving a session that has an active heartbeat completes the heartbeat within 2 s (observed with C; source `completeForAgent`).
+- **Session waiting on a question it asked its user.** Could not be produced: pi sessions on this host have no ask-user tool (C said "I don't have an ask_user tool"), and `PendingPermissions` stayed empty. Observed only the plain-text question case (idle, woken). Inferred from the source: a session that is blocked on a permission or question is mid-turn (`lifecycle running`), so a firing would fail like the busy case; if the prompt is delivered and the session then stops for a permission, the run is recorded as failed with "waiting for permission". Not tried.
+- **Stopping.** `--max-runs n` stops it after n runs, failed ones included (observed). `--expires-in` is stored as `expiresAt` and ends it at a tick (stored; not waited out). `delete` removes the file at once; I deleted D's heartbeat in the middle of a minute and it was gone from the list and the folder; I did not wait to see a firing that should not come.
+- **Cost of one firing that only answers "ok".** Read from `inspect` `LastUsage`: A went from Input 2 / Output 4 / Cached 0 (first turn) to Input 4 / Output 8 / Cached 11906 after one heartbeat; D went from Input 2 / Output 4 / Cached 11481 to Input 4 / Output 8 / Cached 23380. Inferred: `LastUsage` is cumulative for the session, so one firing is about 2 input and 4 output tokens plus about 11.9k cached tokens read (the session's context, which grows with the session), shown as CostUsd $0.00 through the bridge. A firing on a busy session costs nothing (no turn).
+- **Durable and restored after a restart (from source, not tried).** Each heartbeat is one JSON file in `~/.paseo/schedules/<id>.json` (observed). At start the service reads them all, marks a run that was `running` as failed ("Daemon restarted before the scheduled run completed"), moves an overdue `nextRunAt` to the next slot without a catch-up firing, completes heartbeats whose agent is archived or gone (`sweepOrphanedSchedules`), and registers the rest as the agent's background work (`syncHeartbeat`). So a restart keeps a heartbeat for a live session and the next cron slot after the restart can fire it (`ensureAgentLoaded` loads the session); a firing missed while the daemon was down is not made up.
+
+### Point 2: a watcher process
+
+Started from session B with one bash command: Node `spawn(node, [watcher.mjs, out], {detached:true, stdio:["ignore",fd,fd]}).unref()`, the watcher writing a line every 5 s for 180 s.
+- The command returned at once: B's whole turn (prompt, tool call, answer "started") was over within 3 s of its start (00:52:44 to 00:52:47).
+- Process: `pid 2547402, pgid 2547402, sid 2547402` (its own group and session), parent 1 afterwards.
+- It outlived the tool call, the end of B's turn (00:52:47) and `paseo archive` of B (00:54:18, status closed): all 36 lines were written, the last "end" at 00:55:46 (t=180 s), then it exited.
+- It inherited `PASEO_AGENT_ID` and `PASEO_WORKSPACE_ID` of B (written in its first line).
+- Provider: pi only. The other providers on this host are unavailable or disabled (claude, codex, copilot, opencode, omp, muse), antigravity is in error, and `pi-reviewer` is the same pi, read-only. No second provider could be tried.
+- Not tried: `paseo stop` or `paseo delete` of the session, a daemon restart, a host that kills the process group.
+
+### Point 3: a send made as the recipient
+
+From a process with the recipient's `PASEO_AGENT_ID` and `PASEO_WORKSPACE_ID` (and `PASEO_AGENT_CWD`), `paseo send <A> --behavior queue --no-wait`:
+- **Idle:** delivered; "Queued. The agent is idle, so your message starts a turn in about 2 seconds." The turn started and answered; in the log the sender is the session itself (`[Message received] gk-r1-A`). The real watcher did the same: B's watcher at t=40 s sent to B (idle), rc 0, B ran a turn and answered "pong".
+- **Busy:** "Queued, not delivered yet … reads your message when its current turn ends." Re-run alone (no steer sent with it): read after the turn as a second turn ("q-env-only"). Not refused.
+- **Variables removed** (`env -u PASEO_AGENT_ID -u PASEO_WORKSPACE_ID -u PASEO_AGENT_CWD`): idle: "starts a turn now", shown as `[User]`; busy: queued and read after the turn as a second turn. Same delivery, no 2-second delay, and it appears as the user.
+- **Default behaviour with the variables:** `steer` ("Steering the running turn"); a steer sent while an earlier queued message was waiting carried the queued one into the running turn ("The follow-up carries this message ahead of it"), so one queue plus one steer are read together in the running turn (my first busy run, before the clean re-run).
+- Still no read receipt for a queued send; the only proof is the session's log.
+
+### Point 4: `paseo wait <id> --timeout <s> --json`
+
+- At the timeout: exit code 0, JSON `{"status":"timeout","message":"Agent did not finish within 5 seconds. Run `paseo wait <id>` again…"}` plus the last five activity items. The exit code does not tell timeout from idle; the JSON `status` does.
+- At the end of a turn: exit code 0, `status: "idle"`, `message` "Agent is idle." and the last five activity items. On an already idle session it returns in 0.14 s.
+- A wait started after a queued message had been accepted, while the session was busy, returned after the queued second turn (25 s; status idle with both turns in the last items), not after the first. Entry 30 saw the opposite when the wait started before the queue send; so the order of the two decides.
+- Cost: one `inspect` 0.14 s, one `wait` on an idle session 0.14 s (both a short Node start); a `wait` that waits holds one process, with no polling.
+
+### Point 5: `paseo terminal`
+
+- `paseo terminal create --workspace <id> --cwd <dir> --name <n>`; `ls --workspace <id>` or `--all`; `send-keys <id> "<text>" Enter`; `capture <id>`; `kill <id>`.
+- A command typed with `send-keys` (a background loop writing a line every 5 s) ran in a shell on a tty (`pts/0`). The terminal stayed listed and the loop kept writing after I archived all four sessions, so it does not depend on a session.
+- `paseo terminal kill` removed it from the list and the loop stopped (no process left, no later line). It is the only removal in the CLI.
+- Visible to the owner: it is listed under its workspace by the daemon (also `--all` showed the terminals of other workspaces, so it is host-wide). Whether the desktop app shows it in the workspace's terminal panel is inferred, not seen: the workspace was a hidden (`--background`) one. Entry 30 (from source) says terminals survive a daemon restart unless `--kill-terminals`; not tried again.
+- Limits: a command is typed as keys (quoting by the typer), there is no exit code, only what the command writes to a file; a workspace is needed.
+
+### Confidence and limits
+High for what is observed. The restart behaviour, the pending-question case and the app's display of a terminal are inferred or not tried, as marked. One slip: I first ran a heartbeat create without clearing my own `PASEO_AGENT_ID`, which made a heartbeat (prompt "x", id 30121007) on this worker's own session; I deleted it about 20 s later, before its first slot (00:52:00), and it never fired.
+
+### What I made, and that it is gone
+Made: 4 sessions (A, B, C, D), 6 heartbeats (a0dd151c, 7a17619e, a0873920, ecd90999, 36641fb8, c1d3d8a9) plus the stray 30121007, 1 terminal (9672c95e), 1 background watcher process (ended by itself at 180 s), the project `gk-so-r1` (prj_b47c9edc88079844) with workspace wks_879c7d61e6b2bea8, and folders and scripts under /tmp.
+Gone, checked: all four sessions archived (none unarchived with the label); all heartbeats deleted (`schedule ls --all` empty, `~/.paseo/schedules/` empty); the terminal killed (`terminal ls --all` shows none of mine); project deleted (`removedWorkspaceIds` listed the workspace; project list equals the list before); `/tmp/gk-so-r1` and the scripts removed; no `watcher.mjs` process left. Nothing existing was touched. No commit made.
+
+## Repository surfaces
+
+- `plans/session-orchestration/ledger.md` (plan-review entry, findings 1, 2, 6 and the notes on the environment and `paseo wait`): the questions asked here; exists.
+- `plans/session-orchestration/plan.md`: the decisions "How the handing session is told…" and "When no watcher is alive"; named by the packet, not re-read; exists.
+- Research entry 30 (branch `records`, `research.md`): trials on queue sends, wait, archive, hidden workspaces, notify; exists. This report adds the points it did not cover.
+- `govkit/bin/lib/launch.mjs` (`startWorker`'s command-line form): named as the pattern for the watcher spawn; not read here, the detached-spawn form was reproduced from the packet's description; exists.
+
+## External sources
+
+- Paseo 0.20.1 on this host, live trials of 2026-12-08, and its installed source under `~/.local/share/node-runtime/lib/node_modules/@getpaseo/cli/`: `node_modules/@getpaseo/server/dist/server/server/schedule/service.js` (`executeSchedule`, `claimDueRun`, `completeForAgent`, `sweepOrphanedSchedules`, `recoverInterruptedSchedule`, `syncHeartbeat`, tick 1000 ms), `schedule/store.js`, `schedule/cron.js`, `agent/agent-manager.js` (`hasInFlightRun`), `dist/chunks/heartbeat-QZWANUUO.js` (the CLI: variable use, client-side ownership check). `paseo heartbeat|schedule|terminal|wait|send --help`.
+
+## What this changes
+
+Facts for the two decisions (not a choice):
+- **Heartbeat as the repeat of the notice.** It wakes an idle session at the next minute slot and starts a turn, but each firing during a turn is lost and counts against `--max-runs`; the cadence cannot be below one minute; it cannot tell that the first notice was read, so it needs deleting at pick-up (by id with `paseo schedule delete`, or with the session's variable). A heartbeat made at the hand-over would be made by a process that holds the planner's `PASEO_AGENT_ID` (the hand-over command run in the planner session has it).
+- **Heartbeat as the wake-up after a dead watcher or a restart.** From source it is stored in a file, survives a restart for a live session, makes no catch-up firing, and ends itself if the session is archived or gone. Whether it fires into a session blocked on its own question is not known and is inferred to fail.
+- **The watcher alone.** A detached process survives the command, the turn and the archive; it is lost with a reboot or a daemon-independent kill, which nothing here tested. A send from it with the planner's own variables is delivered like any other (idle: a turn; busy: after the turn), so finding "the watcher sends as the recipient" (a note) is not a refusal case. `paseo wait` can replace polling with one waiting process, but it exits 0 for timeout and idle alike and must be read by its JSON status.
+- **A terminal** can host a long command independent of any session and is the one removable, listed host-level place; it adds no wake-up of its own.
+
+## Not checked
+
+- A daemon restart (forbidden here): heartbeat and terminal survival, a queued message across it. Taken from source only.
+- A session that is truly waiting on a question or permission: no pi tool on this host raises one. Inferred only.
+- A second provider for the watcher (none available cheaply), the watcher under `paseo stop` or `paseo delete` of its session, and a harness that kills the process group.
+- Whether a firing was ever made after `delete` (I removed the heartbeat in mid-minute and did not wait out the next slot to see it absent).
+- The desktop app's display of the terminal and of heartbeats (no UI from the command line).
+- Whether `paseo wait` covers a queued turn when started before the queue send (entry 30 says it can miss it; here it began after).
+
+## Supersedes
+
+none. It adds to entry 30 (heartbeat, a watcher process, the send with the recipient's own variables, `paseo wait`, `paseo terminal` were not covered there); where entry 30 found that a wait started before a queued send can return at the first turn's end, this report found a wait started after it covers both turns.
+
+---
+
+entry: 40
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: b32e5d2cf
+summary: Live on Paseo 0.20.1 (13 throwaway sessions): the finish notice can be requested by a plain program through the unauthenticated loopback endpoint (caller id is a URL parameter) and reached the handing session 1-2 s after the worker ended (also on error and on interrupt), but it only delivers a message and cannot run the rule, and it is not attachable to an existing session without a second prompt; a transient systemd waiter ran the rule 0.003-0.005 s after the worker ended, restarted once after its process was killed, sent the 2-minute notice once, and removed itself, but is lost on reboot; a schedule fired 0.5 s after its minute, ran the rule 6.2 s after the slot with a cheap model, did not depend on a busy handing session, archived itself, but starts only on the minute, has no label or workspace choice, and is not made up after a daemon restart.
+concerns: session-orchestration
+answers: 2
+outcome: answered
+
+## Answer
+
+Timings are from the host clock (epoch seconds, sub-second). "Observed" = seen live; "source" = read in the installed server (`@getpaseo/server` 0.20.1 under `~/.local/share/node-runtime/lib/node_modules/@getpaseo/cli/node_modules/`, `dist/server/server/…`). Sessions: provider `pi`, model `claude-bridge/claude-haiku-5-5`, thinking low, one workspace (`--background`) for `/tmp/gk-r2/dir`; 13 sessions made (P, P2, W1-W10, one schedule session), under the 14 cap. The stand-in rule was a shell script that appended a time line and ran `paseo send <P> --behavior queue --no-wait --prompt "worker <W> ended"`.
+
+### The table (one row per way)
+
+| | 1. Paseo's finish notice (`notifyOnFinish`) | 2. Waiter kept alive by systemd (transient user unit) | 3. Throwaway cheap session from a Paseo schedule |
+|---|---|---|---|
+| Runs the rule with no model | **No.** The daemon delivers a message with no model, but the message is text for P: P's own model has to run a turn to read it, and nothing runs a program (observed: the notice was only a log item in P; source: it is `messages().enqueue`). The stand-in script cannot run by this way | **Yes** (a bash loop; no model anywhere) | **No, one cheap model turn.** The new session's model runs the command; it ran the command and nothing else (observed) |
+| Seconds from W's end to P being told | Idle P: 1.2 s (error), about 1.5 s (finish, W1), 2.2 s (interrupt) - measured as P's log showing the notice, polled every 0.2-1 s, so the true figure is 0.5-2 s. P in a 50 s turn: notice in P's log 2.2 s after W4 ended, in the middle of P's tool call (steer); the model read it at its next step, when its turn ended about 40 s later | Rule line 0.003 s after W8 ended and 0.005 s after W9 ended (waiter returned on the same event as an independent `paseo wait`); W10: 0.006 s. P's log then showed it within the next second or so. One failed reading (state `error`, `idle` after stop) would be treated the same by the script | Schedule slot 03:20:00; run started 0.5 s later; the rule line 6.2 s after the slot; run ended 7.3 s after the slot. It is not "W's end": it can start only on a minute boundary, so from W's end the wait is 0-60 s plus 6 s. The cron form takes minutes, no seconds |
+| What it needs from the worker | Nothing from W, but W must be created through the agent tool (MCP `create_agent`) with the caller id of P, not by `paseo run`; the session gets Paseo's `ParentAgentId` = P (observed, `inspect`) | Nothing: W is a normal `paseo run` session. The waiter needs only W's id | Nothing from W. The rule script gets W's id in the prompt |
+| What dies with a daemon restart | Source: the subscription is stored in `~/.paseo/finish-subscriptions.json` (observed: record written at creation, `[]` after the notice) and is restored by `start()`; a notice is named after the outcome so a restart does not send it twice. Queued notices across a restart: not tried. | Nothing of the unit (separate process). While the daemon is down `paseo wait` fails and the script retries every 2 s (read from the script, not tried, daemon not restarted) | Source (`schedule/service.js`): the schedule is kept in `~/.paseo/schedules/<id>.json` and resumed (observed: file present). A firing missed while the daemon is down is **not made up**: `nextRunAt` is moved to the next future slot (lines 549-556). A run that was in progress is marked failed and its workspace archived. Not restarted |
+| What dies with a reboot | Source: the stored record survives, daemon restores it when it starts; the worker session is restored only if it was set to resume (not tried) | **The transient unit and its script are lost**: `Loaded: /run/user/1001/systemd/transient/…` is on tmpfs (observed). Linger is on for this user (`Linger=yes`), so a unit file would start at boot. To survive: a unit file under `~/.config/systemd/user/` (for example a template `govkit-wait@.service` taking W and P as the instance) enabled with `systemctl --user enable` (documentation: systemd.unit, systemd-run; not tried, nothing may be enabled). The unit would also have to re-read the state after boot | Same as a daemon restart (the file survives; the missed slot is lost) |
+| What it leaves behind | Subscription record (removed by itself after the notice, observed). The session W stays (not archived). Nothing for the archive case | Nothing: units that exit 0 are unloaded at once (`list-units 'govkit-trial-*' --all` showed 0 for units 1 and 2 after their rule, `status` said "could not be found"); the script's state files in its own folder. A unit that failed would stay as `failed` until `reset-failed` (man page) | One schedule record (status `completed` after the one run, stays in `paseo schedule ls` until deleted), one archived session (`closed`, in `paseo ls -a` only), one new **workspace per firing** (own workspace id, not the one named; archived by itself at the end), plus the project of that folder if new |
+| Cost per hand-over | No extra session. P pays one turn to read the notice (P's own model) | None on the Paseo side (one short Node process per 15 s of waiting; the `wait` holds one process with no polling). P pays one turn to read the rule's message, as in all three | One turn of the cheapest model per firing, about 11,500 cached input tokens and about 80 output (read from the comparable W1 session; the schedule session's own `inspect` shows `LastUsage: null` after archive); the bridge reported `$0.00`. Plus P's turn |
+| Inside a session / outside one | Inside P: `PASEO_AGENT_ID` is the caller id and the call works. **Outside any session** a plain program has no caller id: with none given, the session was created but **no subscription** was written and the guidance said "Creation acknowledged" (observed, W7). A plain program can pass any session id as the caller (it is a URL parameter, `?callerAgentId=`); with no daemon password set, as here, there is no check; with a password it needs that password as bearer token (source, `auth.js`; not tried) | Both: `systemd-run --user` does not depend on Paseo. The unit starts with its own environment (`systemctl --user show-environment` has no `PASEO_*`), so the `paseo` calls in it are plain-process calls. Run from this worker session, which is a session. Not run from a process with no session at all, but nothing in it needs one | Both. `paseo schedule create` was run from this session (with Paseo variables set, `--cwd` given); the created session has no parent (`ParentAgentId` null). Not run from outside any session |
+| What could not be tried | Restart of the daemon, a queued notice across a restart, a daemon password, a session with no resume, a permission stop (pi shows none), a notice to a P that was archived after being busy | Reboot, daemon restart, a kit command's own process as the starter of the unit, a waiter on a W that is archived (its `wait` returns idle at once, entry 30), two waiters for one W | Daemon restart, a schedule with a label or a named workspace (the command offers neither), a schedule that fires when the model cannot be reached, a second firing |
+
+### 1. Paseo's own finish notice
+
+(a) How the tool reaches the daemon (source + observed). The tool is the daemon's MCP endpoint **`POST http://127.0.0.1:6767/mcp/agents?callerAgentId=<id>`** (loopback, same port as the daemon's listener: `listen 127.0.0.1:6767` in `~/.paseo/config.json`), streamable HTTP in stateless mode (a fresh server per request; `bootstrap.js` ~1290-1380), JSON-RPC `tools/call`, headers `content-type: application/json` and `accept: application/json, text/event-stream`. Authentication (`auth.js`): the route is exempt from the daemon-password middleware and checks a per-run capability token or the daemon password **only when a password is set**; this host has none (`config.json` has no password entry), so the endpoint was open to any local process. The caller identity is taken from the URL parameter, not proved.
+
+What `notifyOnFinish` does (source: `paseo-tools.js` 1010-1080, 1338-1391; `create-agent/create.js` 40-60; `agent/finish-subscriptions/`):
+- **Who:** the caller (`callerAgentId`), i.e. P. It is registered only when the tool call has a caller id, the flag is true and an initial prompt exists. Default true for agent-scoped callers, false for top-level callers.
+- **Text:** `Agent <id> (<title>) finished.` (or `errored.`, `was canceled.`, `was closed.`, `needs permission.`) + `Server: <id>` + the worker's last reply in `<agent-response>` (truncated at 4000 chars). In P's log it shows as `[Agent finished] <title>` (a tool-like item `agent_finished`) or `[Agent errored] <title>`. Observed for finished, errored (title shown as errored, text "errored", the system error as the response) and interrupted (header "Agent errored", text "was canceled").
+- **Delivery:** `activeTurnBehavior: "steer"`; steers a running turn where the provider supports it, queues until turn end otherwise. Observed with pi: P in a `sleep 50` tool call got the notice in its log 2.2 s after W4 ended, in the middle of the turn, and the answer to it came at the end of that turn (P idle 52 s after the turn started; the reply mentioned W4). Nothing was lost in this single case.
+- **Ends covered:** finished (turn ended), errored, needs permission (a checkpoint; the watch goes on), closed/archived (`was closed`), canceled (`paseo stop`, observed as "was canceled"), host unreachable/removed (remote hosts). A child with queued work gets an interim notice naming it and a final one when it settles (source `following.js`; follow limit 24 h).
+- **Stored and across a restart:** `~/.paseo/finish-subscriptions.json` (observed while a subscription was pending: one record `{childAgentId, callerAgentId, messageId, id}`); restored on daemon start; a notice that is still queued is awaited again. Not restarted here.
+- **P busy / archived / gone:** busy: delivered (steered), observed. **Archived: suppressed** (`callerIsActive` = record exists and not archived or live); observed: P2 archived before W6 ended, nothing arrived in P2's log, the record was removed (`[]`). Gone (no record and not live): suppressed by the same test (source). Notices are also dropped if the child itself already messaged the caller first (source `ensureMessageSubscription`).
+
+(b) A plain program can call it: yes. `curl`/node `fetch` to the URL above with `?callerAgentId=<P>` and `create_agent` arguments created the session and the subscription (W1, W2, W3, W4, W6 observed). The session lands in the named workspace with title, labels, provider/model and thinking: `workspaceId` was honoured (cwd `/tmp/gk-r2/dir`), `title`, `labels` (shown in `paseo ls --label govkit-research=session-orchestration`), `provider: "pi/claude-bridge/claude-haiku-5-5"` and `settings.thinkingOptionId: "low"` (shown as `low` in `ls`). Differences from `paseo run`: the tool is `title` (<=60 chars, required), `provider` as `provider/model`, `initialPrompt`; the session gets `ParentAgentId = P` (and a parent label) so it is nested under P in Paseo's lists; `background` is an option; `--cwd`/`--env`/`--output-schema`/`--wait-timeout` of `paseo run` have no counterpart (cwd comes from the workspace). A caller must be a real session id; with none, no notice (observed, W7). The caller's mode ceiling is checked (`assertWithinCeiling`).
+
+(c) Attach to a session already started with `paseo run`: **only with a second prompt.** `send_agent_prompt` (same endpoint, `callerAgentId=P`, `activeTurnBehavior: queue`, `notifyOnFinish: true`) registered the subscription on W5 (record in the JSON file), but it also delivered a new prompt to W5, shown in its log as `[Message received] gk-r2 P` / `Reply with the word second.`; the notice arrived after that second turn ended, not after the first (observed, W5). There is no call that only subscribes. A worker already finished cannot be subscribed to without sending it another prompt.
+
+(d) Observed timings, all with `notifyOnFinish` on creation: finish (idle P) about 1.5 s after the worker's `wait` returned (W1: poll at 1.0 s granularity showed it by 1.28 s); error at start (model name does not exist, accepted at creation, the session errored) 1.17 s (W2); interrupt with `paseo stop` 2.17 s after the stop returned (W3; P was in a short reply turn to W2's notice); finish with P in a 50 s turn: notice in the log 2.2 s after W4 ended, read at the end of that turn (W4). The notice for the interrupted worker arrived once.
+
+### 2. A waiter kept alive by the operating system
+
+Setup: `systemd-run --user --unit=govkit-trial-N -p Restart=on-failure -p RestartSec=2 --setenv=PATH=… /tmp/gk-r2/waiter.sh <W> <P> 120`; the script loops `paseo wait <W> --timeout 15 --json`, reads `.status` with jq (`idle`, `error` and `permission` end the wait; `timeout` continues; anything else sleeps 2 s), then runs the rule and exits 0. Start time of the wait is kept in a file so a restart does not reset the 2-minute count.
+- W8 (20 s of work): rule line 0.003 s after W8's end (independent `paseo wait` return 809.7117; rule line 809.7143; unit gone by itself).
+- W9 (50 s; the waiter's main process killed with `kill -9` at 10 s): systemd restarted the unit after the 2 s `RestartSec` (`NRestarts=1`, new main pid, status active); the rule ran **once** at 843.185, 0.005 s after W9's end (843.180); `waiter.log` shows two starts and one done. A kill after the rule line but before exit was not tried (it would run the rule twice; the script has no marker for it).
+- W10 (150 s, deadline 120 s): the notice "worker <W> is still running after 2 minutes" was sent once at 121.3 s after the start (`late-<W>` marker file), the loop went on, and the rule ran 0.006 s after W10's end (946.839 end, 946.845 rule); P's log received exactly: one "still running" and one "ended" for W10, one "ended" for each of W8 and W9.
+- `systemctl --user status` while waiting: `active (running)`, `Transient: yes`, `Loaded: /run/user/1001/systemd/transient/govkit-trial-N.service`, cgroup listing the script, its subshell and `node paseo wait …`; `list-units 'govkit-trial-*'` listed the running units. After exit 0 the unit disappeared (transient units that finish successfully are unloaded at once; `--all` shows 0; `status` says "could not be found").
+- Lingering: `loginctl show-user ubuntu` -> `Linger=yes` (observed). Transient units live in `/run/user/<uid>/systemd/transient/` (tmpfs, observed in the `Loaded:` line), so they are lost at reboot. To survive a reboot a unit file under `~/.config/systemd/user/` that is enabled is needed; with linger it would start at boot (documentation; not done). The host already has such units (`ls ~/.config/systemd/user`: `filebrowser.service`, `osgk-framework.service`, …; not touched).
+
+### 3. Paseo's schedule
+
+`paseo schedule create "run this one command: /tmp/gk-r2/rule.sh <W> <P> sched" --cron "20 3 * * *" --timezone UTC --name govkit-trial-sched-1 --provider pi/claude-bridge/claude-haiku-5-5 --thinking low --cwd /tmp/gk-r2/dir --max-runs 1`:
+- **Fires:** yes, at the slot (03:20:00): run started 03:20:00.547, session created 03:20:04, rule line 03:20:06.24, run ended 03:20:07.88 (`schedule logs`: `succeeded`). The daemon's tick is 1 s (`SCHEDULE_TICK_INTERVAL_MS = 1000`, source), so the lateness before the run was under 1 s. Cadence is cron (minutes) or `--every`; no seconds.
+- **The new session ran the command and nothing else** (its log: `[User]` prompt, `[Shell] /tmp/gk-r2/rule.sh …`, one sentence of summary). The prompt must name the script by path; the model may add words after it but ran only that command.
+- **Cost:** `inspect` of the schedule's session shows `LastUsage: null` once archived; the comparable plain haiku session (W1) showed 2 input, 80 output, 11,481 cached tokens and `CostUsd $0.00` (the bridge's figure). One firing = one such turn.
+- **Where it lands:** a new workspace of its own (`wks_bbe5e3b01bb8616e`, the schedule's `createDirectoryWorkspace({cwd})`), not the named workspace; the schedule command has no `--workspace` and no `--label`; Paseo labels the session `paseo.schedule-id` and `paseo.schedule-run` only (so `ls --label govkit-research=…` does not show it). It was **archived by itself** (`ArchivedAt` 03:20:07.743, status `closed`, workspace archived) because `--archive-on-finish` is the default. In `paseo ls -a` it stays as `closed`; `paseo schedule ls` shows the schedule as `completed` with an empty next run until deleted.
+- **P busy:** P was in a 100 s turn when it fired. The rule's queued message waited behind P's turn and was in P's log after the turn (observed). The firing itself did not depend on P.
+- **Restart (source only):** the schedule is a file in `~/.paseo/schedules/`; start-up recovers it, marks an interrupted run failed and archives its workspace, and moves a missed `nextRunAt` forward to the next future slot, so a missed firing is **not made up**.
+- Heartbeats (`paseo heartbeat`) were not used or made.
+
+## Repository surfaces
+- `/tmp/rev7/cmp/report.md` (sections 4, 6): the review's holes 1, 6, 8 and its alternatives 1 and 2, the two ways tried here; exists.
+- Research entries 30 and 34 (`records` branch `research.md` for 30; the draft `.govkit/drafts/plan-session-orchestration/research.report.md` for 34): the notice, queue send and wait behaviours this builds on; exists. Entry 34's draft statement that a firing against a running turn is dropped was not re-tried (here the schedule starts a new session, so it does not apply).
+- `govkit/bin/lib/launch.mjs`, `govkit/bin/hand.mjs`: no `send`, `wait` or `notifyOnFinish` call in the kit (entry 30); unchanged by this work; exists.
+- Installed server source `@getpaseo/server` 0.20.1, files: `agent/finish-subscriptions/index.js` and `internal/{notification,following,observation,json-store}.js`, `agent/tools/paseo-tools.js` (1010-1080, 1338-1391), `agent/create-agent/create.js`, `agent/host-operations/index.js` (sendPrompt), `bootstrap.js` (~415, ~1155, ~1290-1380), `auth.js`, `loopback-agent-endpoint.js`, `agent/runtime-mcp-config.js`, `schedule/service.js`; exists, read.
+- `~/.paseo/finish-subscriptions.json`, `~/.paseo/schedules/<id>.json`, `~/.paseo/config.json`: the stored state; exists.
+
+## External sources
+- `systemd-run(1)` and `systemd.unit` documentation, systemd 255 on this host: transient units, `CollectMode` (units that ran successfully are unloaded at once); read in the man page. The statement about reboots and a unit file under `~/.config/systemd/user` enabled is from the same documentation and the observed `/run/user/1001/systemd/transient` path; not tried.
+- `paseo schedule create --help`, `paseo wait --help` (0.20.1).
+
+## What this changes
+- **Notice (way 1):** it cannot run the rule, only add a message in P's log, so it fills "wakes P" but not "runs the check with no model". Using it from the kit means a plain program creating W through the unauthenticated loopback endpoint with P's id as a URL parameter: it works on this host only because no daemon password is set; the same call would need a bearer token if one were. It cannot subscribe to a session started by `paseo run` without a second prompt, and it is silent for an archived P (no fallback).
+- **Waiter (way 2):** the only one of the three that ran the rule itself with no model and with a delay under 0.01 s of the worker's end, for a worker that is an ordinary `paseo run` session. The facts: restarts once after a kill with the rule run once; sends the 2-minute notice once; removes itself; lost on a reboot (to survive it needs an enabled unit file).
+- **Schedule (way 3):** needs one cheap model turn per firing and a minute boundary (0-60 s late plus 6 s); it lands in a new workspace and cannot be labelled; it did not depend on P being idle. Not made up after a daemon restart.
+- The plan's two decisions ("How a result comes back", "What wakes the handing session for a check") can be set against this table; this report does not choose.
+
+## Not checked
+- Daemon restart and reboot (the owner ruled them out): all restart and reboot cells are from source or from the stored files, marked in the table.
+- A daemon password: the notice's endpoint check and the bearer token are from source (`auth.js`).
+- A notice or a message queued across a daemon restart (entry 30 left it open; still open).
+- A human typing to P while the notice is pending; a permission stop on W; `needs permission` notice (pi sessions show none).
+- A rule that runs twice if the waiter is killed between the rule line and its exit (the script has no done-marker).
+- Schedule firing on a heavily loaded daemon; a schedule with `--every`; whether the harness's archive of the schedule session removes its usage figures for good (the figure shown was `null`).
+- No heartbeats made; no schedule firing a second time.
+
+Cleanup (all done and checked): 13 sessions archived (`paseo ls -a --label govkit-research=session-orchestration` -> 0 of mine; the schedule's own session `f60ad00` was archived by itself; all 13 `closed`); the one schedule `0b9c3530` deleted (`paseo schedule ls` empty); no heartbeat made; `systemctl --user list-units 'govkit-trial-*' --all` -> 0 loaded (units 1 and 2 left on their own after the rule; unit 3 too; `stop` and `reset-failed` run); workspace `wks_61d4a581bb97395b` archived and project `prj_c11174193c1dfaf9` deleted (project list identical to the list before); `/tmp/gk-r2` removed; no background process left; `~/.paseo/finish-subscriptions.json` is `[]`. The schedule's own workspace `wks_bbe5e3b01bb8616e` archived itself. No existing session, project, workspace, schedule or unit was touched; nothing was committed; the daemon was not restarted.
+
+## Supersedes
+none. (It adds to entry 30, point 7: `notifyOnFinish` is not only offered inside an agent's tools; a plain program can request it through the loopback endpoint when no daemon password is set.)

@@ -1,27 +1,30 @@
 # A worker's result comes back by itself and its session is closed
 
 ## Why
-Today the planner waits for each worker, so you wait too and see nothing, and every finished worker's session stays open: one change left about twenty. In the old kit, returns that depended on a session noticing a message came late or were missed.
+Today the planner waits for each worker, so you wait too and see nothing, and every finished worker's session stays open: one change left about twenty. The times a planner gives for a worker are guesses, often many times too long.
 
 ## Contributes to
 - sessions: work passes to a worker and comes back without anyone waiting or prompting, and a finished session is closed.
 - Objective: Owner's time: you can talk to the session that handed work on while the worker runs, and you never have to nudge it. Outcome: a result cannot be lost between a worker and the session that asked for it.
 
 ## What changes
-- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs.
-- When a worker stops for any reason, its result is taken into the records by a program, with no model in the loop, and the session that handed the work on is told and carries on by itself. The notice waits behind your conversation and never interrupts it, and it is repeated until that session has picked the result up.
-- A result that cannot be delivered is kept and shown first by every kit command for that change.
+- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs. The time is taken from how long earlier workers of that kind really took.
+- The normal way back is the host's own finish notice: when a worker finishes, fails or is stopped, the host tells the session that handed the work on, within seconds, and nothing is asked of the worker. That session then runs one command, which files the result, closes the worker's session and prints what the worker found.
+- If no result has been filed when the expected time has passed, the host wakes the handing session and it checks the worker with the same command: a finished result is filed, a worker that stopped without one is recorded as failed, and for one still running the session sees how long it has run and its last lines, and either says when to check again or stops it. A next check is always set, and after a set number of checks the only choices left are to stop the worker or to tell you.
+- A notice or a check that reaches a session while a question to you is open changes nothing in that question: the session files the result, asks nothing new and repeats its question.
+- A session cannot record the end of a step while a worker it handed for that step is out.
 - Where only one thing can follow a step, that step starts it: the plan's review, and a fresh review of the delivery when one is due. Tasks are still handed by the planner's own command.
-- A finished worker's session is closed when its result is taken in; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
-- The kit reaches every host through one set of operations. A host that lacks one, such as sending a message to a session, keeps working as it does today.
+- A finished worker's session is closed when its result is filed; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
+- The kit reaches every host through one set of operations. A host that lacks one, such as the finish notice, keeps working as it does today.
 
 ## Why this is the least
-Taking the result in by a program is the least that makes a return impossible to miss: any design in which a model has to notice a message repeats the old kit's fault. Closing sessions and starting the reviews use the same moment, the return, so leaving them out would mean building around it twice.
+The host's own finish notice and one timed check by the planner is the least that brings every result back: both are the host's, so no program of the kit's has to stay alive and nothing depends on the worker remembering a last step. The notice alone would miss a worker that hangs; the check alone would leave a finished result waiting.
 
 ## You will see
 - While a worker runs you can ask its planner a question and get an answer; when the worker ends the planner goes on without a word from you.
-- In a change's workspace, at most the planner and the one worker that is out are open.
-- Before you accept: counted live runs of a worker that crashes, one that is interrupted, a planner in conversation with you, a planner that is closed, and the host restarted.
+- The time a planner gives you for a worker is close to what it takes.
+- In a change's workspace a worker shows under the planner that started it, and at most the planner and the one worker that is out are open.
+- Before you accept: counted live runs of a worker that finishes, one that crashes, one whose notice is lost, one that hangs, a planner in conversation with you, a planner with a question to you open, a planner that is closed, and the host restarted.
 
 ## Not included
 - Several workers out for one change at the same time.
@@ -41,36 +44,60 @@ A session that hands work to a worker is free as soon as the worker has started.
 - WHEN a session hands work to a worker
 - THEN it tells the owner the worker's name and how long it should take, and its turn ends; the owner can talk to it while the worker runs
 
+##### Scenario: The expected time
+- WHEN work is handed to a worker
+- THEN the time the owner is told is taken from how long earlier workers of that kind really took in this project; a starting figure is used only until enough have been recorded, and the command says which it is
+
+##### Scenario: The session would move on while its worker is out
+- WHEN a session records the end of a step while a worker it handed for that step is out
+- THEN the step is refused and the worker is named
+
 ##### Scenario: A host that cannot wake a session
-- WHEN the host cannot send a message to a session
+- WHEN the host has no finish notice and cannot wake a session at a set time
 - THEN the session waits for the worker as it does today, and the command says so
 
-#### Requirement: A worker's result comes back without anyone acting
-When a worker stops, its result is taken into the records of the session that handed the work on, and that session goes on by itself.
+#### Requirement: A worker's result comes back without the owner acting
+When a worker stops, its result reaches the session that handed the work on, and that session goes on by itself.
 
 ##### Scenario: A worker finishes
-- WHEN a worker stops and has written its result
-- THEN the result is taken into the handing session's records by the kit, with no session having to act, and the handing session is told and carries on without the owner prompting it
+- WHEN a worker has written its result and its session ends its turn
+- THEN the host tells the handing session at once, with nothing asked of the worker, and the one command that session then runs files the result in its records, closes the worker's session and prints what the worker found, without the owner prompting it
 
-##### Scenario: A worker stops without a result
-- WHEN a worker fails, is interrupted or stops without writing its result
-- THEN the hand-over is recorded as failed with the worker's last words, and the handing session is told
+##### Scenario: A worker fails or is stopped
+- WHEN a worker's session errors or is interrupted before it has a result
+- THEN the host tells the handing session at once, and its command records the hand-over as failed with the worker's last words and leaves the worker's session open
+
+##### Scenario: No result by the expected time
+- WHEN the expected time has passed and no result has been filed
+- THEN the host wakes the handing session and it checks the worker with one command: a finished result is filed; a worker that stopped without a result is recorded as failed; for a worker still running the session is shown how long it has run and its last lines, and either says when to check again or stops it
+
+##### Scenario: The session does not say when to check again
+- WHEN a check finds the worker still running and the session sets no time
+- THEN the next check is already set by the command, and after a set number of checks the command offers only to stop the worker or to tell the owner
 
 ##### Scenario: The handing session is busy
 - WHEN the notice comes while the handing session is in a turn, with the owner or otherwise
-- THEN it is delivered after that turn ends and interrupts nothing
+- THEN the turn is not ended or restarted by it, and the session acts on the notice when what it was doing is done
 
-##### Scenario: The handing session does not pick up
-- WHEN the handing session has run no kit command for the change since the notice
-- THEN the notice is sent again, and it stops once a kit command of that session shows the result was picked up
+##### Scenario: A check meets a running turn
+- WHEN the host's wake-up falls while the handing session is in a turn
+- THEN it comes again, and any kit command the session runs for the change shows the worker's state first
+
+##### Scenario: An ask is open
+- WHEN a notice or a check reaches a session that has a question to the owner open
+- THEN the session files the result, does only what does not depend on the owner's answer, puts no new ask and repeats the open one
 
 ##### Scenario: The handing session cannot be reached
 - WHEN the handing session is closed or the host is down
-- THEN the result stays taken in, and every kit command for that change, and the status list, says first that it is waiting
+- THEN the result is kept, and the next kit command for that change files the result and says so first
 
 ##### Scenario: A notice arrives twice
-- WHEN the same notice is delivered more than once
-- THEN nothing is taken in or handed a second time
+- WHEN the notice and a check both arrive, or either arrives twice
+- THEN nothing is filed or handed a second time
+
+##### Scenario: How it came back is recorded
+- WHEN a worker's result is filed or its failure recorded
+- THEN the record says whether it came by the host's notice, by a timed check or by a later command, and how long the worker took
 
 #### Requirement: A step starts the hand-over that must follow it
 Where a step can be followed by only one hand-over, recording the step starts that hand-over.
@@ -98,8 +125,8 @@ Where a step can be followed by only one hand-over, recording the step starts th
 #### Requirement: A finished session is closed
 The kit closes each session it started when that session's work is done.
 
-##### Scenario: A result is taken in
-- WHEN a worker's result has been taken in
+##### Scenario: A result is filed
+- WHEN a worker's result has been filed
 - THEN the worker's session is closed, its log can still be read, and it can be brought back for a second review
 
 ##### Scenario: A failed worker
@@ -132,7 +159,7 @@ The kit starts, names, places, wakes and closes sessions through one set of oper
 - route: plan written
 - date: 2026-12-08
 - session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
-- authority: Yes
+- authority: Appprve
 - base: 8bde219f476b0001935f5eee53b252dc8b0b8f30
 - summary: A worker's result comes back by itself and its session is closed
 - status: wanted
