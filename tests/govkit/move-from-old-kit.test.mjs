@@ -481,6 +481,7 @@ describe('finish', () => {
       ['Add the retry step', 'remote-runner', 'open'], ['Finish the parked change live-one', 'remote-runner', 'open'],
       ['Finish the parked change open-one (branch old-kit/open-one)', 'new capability', 'open'], ['Idea of faster sync', 'new capability', 'open']], 'one for each kept want and parked change, none for the dropped want');
     assert.match(readRecord(p, `follow-ups/${ups[0].id}.md`), new RegExp(`"${words}"`));
+    assert.deepEqual([...new Set(ups.map(f => f.seenIn))], ['move-from-old-kit'], 'every follow-up the finish files is seen in the move');
     // the moved branch runs govkit
     const probe = join(mk(), 'probe'); git(p, 'worktree', 'add', '-q', probe, BRANCH);
     try { const v = spawnSync(process.execPath, [join(probe, 'govkit', 'bin', 'govkit.mjs'), 'version'], {cwd: probe, encoding: 'utf8'}); assert.equal(v.status, 0, v.stderr); assert.match(v.stdout, /^govkit-v0\.1\.0 /); assert.match(v.stdout, /match the release/); }
@@ -492,6 +493,26 @@ describe('finish', () => {
       new RegExp(`renamed branches that hold nothing main lacks \\(1\\); which do you want to keep\\? The others can then be deleted, and a deleted one can be made again from its last commit for about two weeks:\\n\\s+old-kit/empty-one · last commit ${emptyTip} `), /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
       /To undo the move before the merge: delete the branch \(git branch -D move-to-govkit\); rename the old-kit\/ branches back[\s\S]*git branch -m old-kit\/open-one change\/open-one[\s\S]*make each deleted branch again at its last commit \(git branch change\/merged-one [0-9a-f]{40}\)[\s\S]*drop the purposes and follow-ups/]) assert.match(r.output, re);
     refuses(() => finish(p, {owner: words, env}), /no-worktree/);
+  });
+
+  test('a finish that fails part-way says what it did and how to undo it, and leaves the default branch where it was', () => {
+    // A real fault: the records branch is checked out in a second worktree (left on the owner's words), so the records commit refuses.
+    const p = oldProject(), rw = join(mk(), 'records'), env = {...process.env, GOVKIT_SESSION: 'test'};
+    git(p, 'branch', 'records', 'main'); git(p, 'worktree', 'add', '-q', rw, 'records');
+    withProposal(p, GOOD.replace('## Architect review', `## Worktrees\n- \`${rw}\` · leave · owner: "leave the records"\n\n## Architect review`));
+    const tip = git(p, 'rev-parse', 'main'), W = join(p, '.govkit', 'worktrees', BRANCH);
+    apply(p, {kit});
+    let msg = '';
+    try { assert.throws(() => finish(p, {owner: 'yes', env}), e => { msg = e.message; return true; }); }
+    finally { git(p, 'worktree', 'remove', '--force', rw); }
+    assert.match(msg, /^finish-failed \(stop\): /);
+    const section = (head, next) => msg.split(`\n${head}\n`)[1].split(`\n${next}`)[0].split('\n').map(l => l.trim());
+    const done = section('Done before it failed:', 'To undo it:'), undo = section('To undo it:', 'Then start');
+    assert.equal(done.length, 1, msg); assert.match(done[0], new RegExp(`^- committed the move on the branch ${BRANCH} \\([0-9a-f]+\\)$`));
+    assert.deepEqual(undo, [`git -C ${p} worktree remove --force ${W}`, `git -C ${p} branch -D ${BRANCH}`]);
+    assert.ok(!/Nothing was written/.test(msg) && /start the move again from apply/.test(msg));
+    assert.equal(git(p, 'rev-parse', 'main'), tip, 'the default branch is where it was');
+    assert.equal(git(p, 'rev-list', '--count', `main..${BRANCH}`).trim(), '1', 'the commit the message names was made');
   });
 
   test('refuses when the project has changed since apply', () => {
@@ -508,4 +529,14 @@ test('the command line prints the survey and refuses a folder that is not an old
   const bad = spawnSync(process.execPath, [MOVE, 'survey', mk()], {encoding: 'utf8'});
   assert.equal(bad.status, 1); assert.match(bad.stderr, /not-a-checkout-top \(stop\)/);
   assert.match(spawnSync(process.execPath, [MOVE, 'nonsense', p], {encoding: 'utf8'}).stderr, /unknown-step/);
+});
+
+// The refusal codes are fixed tokens that agents match on: every one the helper can give has a row in the guide's table.
+test('the guide\'s refusal table has a row for every refusal the helper can give', () => {
+  const src = readFileSync(MOVE, 'utf8'), guide = readFileSync(join(dirname(MOVE), 'SKILL.md'), 'utf8');
+  const codes = new Set([...src.matchAll(/\bstop\('([a-z][a-z-]*)'/g), ...src.matchAll(/`([a-z][a-z-]*-failed) \(stop\)/g)].map(m => m[1]));
+  for (const c of ['check-refused', 'apply-failed', 'finish-failed', 'unknown-step']) assert.ok(codes.has(c), `the helper's source was read for its codes, but ${c} was not found in it`);
+  const rows = guide.split(/^## Refusals and what to do$/m)[1].split(/^## /m)[0].split('\n').filter(l => l.startsWith('|')).slice(2);
+  const listed = new Set(rows.flatMap(r => [...r.split('|')[1].matchAll(/`([^`]+)`/g)].map(m => m[1])));
+  assert.deepEqual([...codes].filter(c => !listed.has(c)).sort(), [], 'refusals the helper can give that have no row in the table of SKILL.md');
 });

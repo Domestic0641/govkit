@@ -160,7 +160,11 @@ A guided, one-time process moves a project from the old kit without losing what 
 - WHEN a move has finished
 - THEN it reports what was moved, what was kept as history, what was dropped and what is left for the owner
 
-(plan `move-helper-fixes`)
+#### Scenario: A finish that fails part-way
+- WHEN the step that commits the move fails after it has changed something in the project
+- THEN it says which of its changes were made before it failed, and how to undo them
+
+(plan `move-helper-small-faults`)
 
 ### Requirement: One command updates every project on this host (R6)
 Every project on this host that uses govkit is brought to the latest release by one command run in the kit's repository, and the owner gets one report.
