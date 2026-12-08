@@ -103,9 +103,10 @@ test('the request to the service is pinned: path, caller, headers and the fields
   assert.equal(req.headers['content-type'], 'application/json');
   assert.equal(req.headers.accept, 'application/json, text/event-stream');
   assert.deepEqual(JSON.parse(req.body), {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
-    title: 'T', provider: 'pi/a/m', initialPrompt: 'do it', labels: {'govkit-hand': 'h1'}, background: true, settings: {thinkingOptionId: 'low'}, notifyOnFinish: true, workspaceId: 'w1'}}});
+    title: 'T', provider: 'pi/a/m', initialPrompt: 'do it', labels: {'govkit-hand': 'h1'}, settings: {thinkingOptionId: 'low'}, notifyOnFinish: true, workspaceId: 'w1'}}});
   assert.deepEqual(calls(), [], 'no paseo command ran: not started twice, and not detached, which would cost the notice');
   assert.deepEqual(JSON.parse(req.body), createAgentRequest({workspace: 'w1', title: 'T', provider: 'pi', model: 'a/m', thinking: 'low', labels: {'govkit-hand': 'h1'}, prompt: 'do it'}));
+  assert.ok(!('background' in createAgentRequest(OPTS).params.arguments), 'no background mark: the worker shows under its planner');
   assert.equal(createAgentRequest({...OPTS, title: 'x'.repeat(80)}).params.arguments.title.length, 60);
   assert.ok(!('workspaceId' in createAgentRequest({...OPTS, workspace: null}).params.arguments), 'no workspace: the caller\'s own');
 });

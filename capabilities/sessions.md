@@ -130,3 +130,20 @@ The kit starts, names, places, wakes and closes sessions through one set of oper
 - THEN it is one adapter, and it passes the same test as every other adapter
 
 (plan `session-orchestration`)
+
+### Requirement: A worker that is out can be seen (R6)
+While a worker is out, the host shows the worker and at most one timed check for it, each under a name a person can read.
+
+#### Scenario: A worker is running
+- WHEN a session has handed work to a worker on a host that lists a session's workers
+- THEN the worker is listed under that session by its role and the change, and is no longer listed once its result is filed
+
+#### Scenario: The timed check
+- WHEN a worker is out and its timed check is set
+- THEN the host lists one timer for it, named `check`, then the kind of work, then the change, and none once the result is filed, the worker is stopped or the change ends
+
+#### Scenario: The next check is moved
+- WHEN the session moves the next check of a worker that is out
+- THEN the host still lists one timer for that worker
+
+(plan `one-readable-timer`)
