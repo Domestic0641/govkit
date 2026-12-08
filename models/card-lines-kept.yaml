@@ -1,0 +1,5 @@
+# The owner's model choices for the change card-lines-kept (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "claude-bridge/claude-opus-5-5"
+  thinking: "medium"
+  owner: "the model recommendation should be provide d along with the \"your choice\" so a single yes approves 1 and the recommended model unless i say \"yes ut keep this model\" . the automtaic behavour should be for the agent to swithc hte model itself."
