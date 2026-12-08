@@ -82,3 +82,64 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: move-helper-small-faults
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: c5c3da710
+summary: The plan carries the item's whole meaning with two bounded tasks whose proofs are named tests; the ratings (risk high, openness low, reach low) are right; no open finding, four notes for the executor (the research is cited by the wrong entry numbers, the failing-finish fault must be set up before apply, the push sentence must not reach pushes the kit makes under the publishing setting, the label stretches the template's wording)
+reviewer: independent · claude-bridge/claude-opus-5-5
+level: review
+meaning-unchanged: yes
+
+## Read
+- The packet whole: the distribution purpose, the item `move-helper-small-faults` with its R5 scenarios, distribution's requirements now, and the plan at c5c3da710. The packet's research #53 and #54 are about another change (card-lines-kept); this change's research is #55 (question) and #56 (report) on `records:research.md` (commit 91ba39730), read in full instead.
+- The repository at c5c3da710: `.agents/skills/move-from-old-kit/move.mjs` (`stop`, `refused` :460, `apply` :542-597, `finish` :606-655, `main` and the command-line wrapper :688-697, `survey` :195-245, `problemsOf` :436-452), `SKILL.md` (:1-30, steps 5-8 :63-85, the table and the undo :232-264), `tests/govkit/move-from-old-kit.test.mjs` (:1-40, the finish suite :447-511), `govkit/bin/lib/git-store.mjs` `commitFiles` (:372-398), `store.mjs` `commitRecords`, `follow-up.mjs` `commitFollowUp`/`seenInOf`, `launch.mjs` (what `worker` can throw), `govkit/records/follow-ups.md:40`, the plan ledger's approval entry, and `git diff b59c31deb c5c3da710` for the skill, its test and the lib files it calls (unchanged).
+
+## Do the tasks carry the whole meaning and nothing more?
+- Each of the five meaning points has a task: the push sentence (task 2, Documentation), the failure account (task 1.2-1.3), the label (task 1.5), every refusal with a row plus a check (task 2.1-2.2), and "a move applied and not finished goes on as before" (task 1.4, held by the existing finish cases in task 1's proof). The new scenario "A finish that fails part-way" is delivered by task 1 and shown by its new test; the twelve unchanged scenarios are held by the existing tests. Nothing in the tasks goes beyond the item: no push by the helper, no resume, no relabelling, no new proposal problem or survey field.
+- Parts affected lists every file the tasks change: SKILL.md, move.mjs, the move test, and `capabilities/distribution.md` (the scenario at acceptance). Nothing else is touched; `govkit/bin/lib/` is read only.
+- The files and lines named exist at c5c3da710 (the skill, its test and the lib files are unchanged since the research's base b59c31deb): `apply`'s `done` and catch at :552/:592-595, `finish` at :606-655, the label literal at :629, `unknown-step` at :692, the table at :232-250, the `kit` seam at T:343-344.
+- Proofs: task 1 runs three named tests of one file (the new case and the two existing finish cases); task 2 runs one named test. Both are short (the whole file is about 17 s). Each would show its claim: the failing case checks the code and the listed steps as machine-read lines; the table test compares fixed codes. Task 2's test is built after task 1, as its Read line says, so `finish-failed` is in both files when it runs.
+- Where and Profile: both tasks go to a worker; task 1 on the normal planner (an edit to code that changes another project's branches and records), task 2 on the strong architect (guide wording). Right for the risk.
+- The fault the failing test uses is real and fits (see note 2): `commitFiles` refuses a branch checked out in a worktree (git-store.mjs:376-377), and the purposes commit is the first step after the branch commit, so the case fails exactly after one change.
+
+## Are the Tests and Documentation sections sound?
+- Tests: each names the behaviour, the regression it guards, the method and the task. A bug fix is proven by tests that fail on the old code (no `finish-failed` today; no label assertion today; `unknown-step` and `finish-failed` have no row). The failing case uses a real fault, not a test-only option, and adds one worktree inside the existing scratch project, which the file's cleanup and guard already cover. The table check compares codes, not prose, which the standard allows for machine-matched tokens. The time budget (60 s alone, `tests/TESTING.md:30`) is named and kept.
+- Documentation: one document, `SKILL.md`, its reader (the agent that runs a move), its kind (for users) and its points (the push sentence near the top and from the merge step; the check-refused row naming "called finished" and saying it lists examples; rows for `unknown-step` and `finish-failed`; the undo section for a part-way finish). Each point is checkable against what is built. See note 3 on the push sentence's scope.
+
+## Are the stated risks true, and what was left out?
+- "The helper runs from this repository's files on disk": true. `move.mjs` imports the kit by relative path (:16-23) and SKILL.md:14-17 says to run it from this repository; each step is a new process.
+- "Text, the label and the failure message enter neither fingerprint": true. `finish` compares `sha(proposal text)` (:615) and `sha(JSON.stringify(S))` (:616); neither holds the label, the message or the guide. The label is written only into new follow-ups.
+- "A finish can be made to fail after its commit by a real fault": true, with a condition the plan does not state (note 2). A records worktree made after `apply` would be in `S.worktrees` (:238), so `finish` would refuse `check-refused` (:446) or `survey-changed` (:616) before its commit. The worktree must be made before `check`/`apply` and left in the proposal's "## Worktrees" with owner words.
+- "The new handling hides or changes an error": limited as claimed. Before the commit nothing changes (task 1.4), and the existing finish cases must pass unchanged. After the commit, refusals from `commitFollowUp`/`checkTarget` (`bad-summary`, `draft-invalid`, `no-capability`, `clash`) are folded into `finish-failed` with their first line kept. That is right: today they wrongly say "Nothing was written." after the branch commit and the purposes.
+- Left out: the push sentence's scope (note 3). Read as "every push of the records branch, each time, needs words", it would cover pushes the kit itself makes later in the moved project under its publishing setting. Capability authority treats those as not needing words (`capabilities/authority.md:88-90`). The sentence should speak of the moving session's own pushes. A second gap is small: a catch that keeps only the first line of a `GitError` drops its stack. `apply` does the same, and the message names the cause, so it is acceptable.
+- The research covers every surface the meaning touches. I checked it against the code above. The only gap is the worktree condition in note 2.
+
+## Can the tasks deliver the meaning and serve the purposes?
+- Yes. The account at a failure, the label and the table serve the distribution purpose: a move that breaks tells the owner where the project stands. The push sentence serves the Outcome objective and capability authority (R5: pushing needs the owner's words). The owner's time is served because nothing new is asked during a move.
+- Every requirement of distribution stays true. R5 gains one scenario, and the others are unchanged in behaviour. Task 1.4 keeps the checks before the commit and the success path the same, so a move between `apply` and `finish` is not refused anew. Capability authority's "publishing setting" scenario stays true if note 3 is followed.
+
+## Is the plan's level right?
+- Risk: high. Agreed. The finish step commits, writes records and deletes or renames branches in another project, and a move is named as in flight; a wrong catch or account would land there.
+- Openness: low. Agreed. Each fault has one answer that the follow-ups already name (apply's pattern for the account, the skill's name for the label, a code comparison for the table, one sentence for the push). Resume and an automatic undo are rightly left out.
+- Reach: low. Agreed. Only the skill, its test and one scenario change. No release holds the skill and no other part of the kit imports it.
+- The route follows: risk high gives the full path, with this plan review and a fresh delivery review. The review level `review` fits.
+
+## What could be improved
+- The record template's `seen-in` says "<plan, or "direct work">", but the move will store `move-from-old-kit`, which is neither in a moved project; the template (and `seenInOf`'s message) could name "or the process that filed it" · why: the stored label and the template's words disagree, so a reader cannot tell whether the label is valid · seen: govkit/records/follow-ups.md:40, follow-up.mjs:82 against the plan's label decision · for: records
+- The two existing follow-ups `the-packet-of-a-plan-review-prints-the-r-20261208` and `a-plan-s-research-relied-on-can-cite-an-20261207` happened again here: the plan cites #53/#54, which became card-lines-kept's entries when that plan was committed first, and the packet printed them. No new follow-up; this is a further case for those two.
+
+## Findings
+- [note] The plan's "Research relied on" cites `#53` and `#54`, which are card-lines-kept's question and report; this change's are `#55` and `#56` (records:research.md, commit 91ba39730). Correct the numbers when the plan is next touched; the tasks do not depend on them · evidence: plans/move-helper-small-faults/plan.md "Research relied on"; records:research.md entries 53-56
+- [note] For the failing-finish case, the records worktree (and a `records` branch, if the scratch project has none) must exist before `check`/`apply` and be left in the proposal's "## Worktrees" with owner words. Otherwise `finish` refuses `check-refused` or `survey-changed` before its commit and never reaches the fault · evidence: move.mjs:238, :444-449, :616; git-store.mjs:376-377
+- [note] The push sentence in SKILL.md should speak of pushes the moving session makes (of `main` after the merge, of `records` after finish). It should not reach pushes the kit later makes in the moved project under its publishing setting, which capability authority does not put on the always-yes list · evidence: capabilities/authority.md:88-90; plan Documentation section
+- [note] The label `move-from-old-kit` is accepted by the code but is neither a plan nor "direct work" as the follow-up template words it; harmless for this change (nothing reads it to decide), offered as a follow-up above · evidence: govkit/records/follow-ups.md:40; follow-up.mjs:79-84
