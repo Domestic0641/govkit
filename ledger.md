@@ -2320,3 +2320,88 @@ Build this item now, as approved; it depends on nothing.
 
 ## Follow-ups read
 - the-move-helper-treats-a-branch-holding-20261207: taken up by move-helper-reads-dividers-and-empty-branches, as before.
+
+---
+
+entry: 24
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Yes
+base: 8670f5417
+summary: The item sessions-run-themselves is revised after the second plan review: a step given up stops its worker, a next check always lies ahead and waiting ends by time, the session that takes a change over files its results, and the time the owner is told is the usual time
+concerns: sessions-run-themselves (sessions)
+checked: 2026-12-08T04:05:28.617Z
+recorded: 2026-12-08T04:05:34.293Z
+
+## Approved
+- item sessions-run-themselves
+
+## Shown to the owner
+### Item 1 of 1: A worker's result comes back by itself and its session is closed
+
+- Capability: sessions (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- sessions: work passes to a worker and comes back without anyone waiting or prompting, and a finished session is closed.
+- Objective: Owner's time: you can talk to the session that handed work on while the worker runs, and you never have to nudge it. Outcome: a result cannot be lost between a worker and the session that asked for it.
+
+**Why**
+
+Today the planner waits for each worker, so you wait too and see nothing, and every finished worker's session stays open: one change left about twenty. The times a planner gives for a worker are guesses, often many times too long.
+
+**What changes**
+
+- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs. The time is the usual time earlier workers of that kind really took.
+- The normal way back is the host's own finish notice: when a worker finishes, fails or is stopped, the host tells the session that handed the work on, within seconds, and nothing is asked of the worker. That session then runs one command, which files the result, closes the worker's session and prints what the worker found.
+- If no result has been filed when twice the expected time has passed, the host wakes the handing session and it checks the worker with the same command: a finished result is filed, a worker that stopped without one is recorded as failed, and for one still running the session sees how long it has run and its last lines, and either says when to check again or stops it. While a worker is out a next check always lies ahead, and when the worker has been out an hour past the first check the only choices left are to stop it or to tell you.
+- A notice or a check that reaches a session while a question to you is open changes nothing in that question: the session files the result, asks nothing new and repeats its question.
+- A session cannot record the end of a step while a worker it handed for that step is out. A step that is given up (blocked, findings to settle, or the work withdrawn) stops the worker first.
+- What to do when the host says a worker has ended is in the rules every session always has loaded: run the one command before anything else.
+- Where only one thing can follow a step, that step starts it: the plan's review, and a fresh review of the delivery when one is due. Tasks are still handed by the planner's own command.
+- A finished worker's session is closed when its result is filed; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
+- The kit reaches every host through one set of operations. A host that lacks one, such as the finish notice, keeps working as it does today.
+
+**You will see**
+
+- While a worker runs you can ask its planner a question and get an answer; when the worker ends the planner goes on without a word from you.
+- The time a planner gives you for a worker is close to what it takes.
+- In a change's workspace a worker shows under the planner that started it, and at most the planner and the one worker that is out are open.
+- Before you accept: counted live runs of a worker that finishes, one that crashes, one whose notice is lost, one that hangs, a planner in conversation with you, a planner with a question to you open, a planner that is closed, and the host restarted.
+
+**Not included**
+
+- Several workers out for one change at the same time.
+- Tasks started by a route without the planner's command.
+- New adapters for other hosts; only the seam and a test that every adapter must pass.
+- An inbox and an escalation ladder beyond "a blocked worker wakes the session that handed it the work".
+
+### If you say yes
+
+- The wanted item is recorded: item 1, A worker's result comes back by itself and its session is closed (sessions-run-themselves).
+
+Recommended next step: Build sessions-run-themselves as the change session-orchestration, with the corrected plan. The other three items stay wanted.
+## How it was worked out
+The plan review of 2026-12-08 on the plan approved with "Appprve" returned nine findings (plan ledger, the entry with route findings). Four touch the item: a next check was not always set and the limit counted commands (1); who may file was decided by the session's id alone (3); blocked, findings and withdrawn passed while a worker was out, against the item's own scenario (4); one number served as the time the owner is told and as the moment of the first check (5). On finding 2 (a worker started with the notice is its planner's child, which the kit avoids today) the owner decided: "Children are fine .", "Because I never have to interact w them". Research then showed that a detached worker gives no notice and what a wake-up of a planner costs. The item keeps its five requirements; scenarios are added (a step given up while its worker is out; a command from outside the handing session) and reworded (the expected time; no result by the expected time; the session does not say when to check again; a check meets a running turn; the handing session cannot be reached; how it came back is recorded).
+
+## Research relied on
+- The report on a worker as its planner's child and on what a wake-up costs (committed with this route): a worker detached after its start gives no notice; a child goes on when its planner is stopped or deleted; a wake-up of a planner of this project costs a median of 26 cents while its cache holds and a median of 2.77 dollars after about an hour idle. So workers stay children, and the first check is set later than the time the owner is told.
+- Entry 39: a heartbeat firing that meets a running turn is dropped and used up. So a next check is set whenever a check finds a worker out and none ahead.
+- Entry 40: the notice's text is Paseo's and names no command; a closed handing session gets none. So what to do on the notice goes into the always-on rules, and a session that takes a change over files.
+
+## Capabilities and overlaps
+sessions (existing since the first approval): the two added scenarios belong where they are because one says what a session may do while a worker is out ("A hand-over does not hold the session that makes it") and the other who may file a result ("A worker's result comes back without the owner acting"). No other capability changes. Overlaps: the always-on rule 6 ("One planning session owns a change", authority) already says a new session takes over from the records; the item's scenario for a closed handing session now agrees with it.
+
+## Why these items
+The same item; no item is added.
+
+## What comes next
+Build sessions-run-themselves as the change session-orchestration, with the corrected plan. The other three items stay wanted.
+
+## Follow-ups read
+As read at the first approval. Filed since and kept open by the owner ("Yes"): ask-paseo-s-makers-for-a-finish-notice-o-20261208, the-live-check-standard-says-the-real-ag-20261208, the-live-check-standard-asks-that-a-live-20261208, open-ended-exploration-needs-its-own-way-20261208. None is taken into this item.

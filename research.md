@@ -2661,3 +2661,182 @@ Cleanup (all done and checked): 13 sessions archived (`paseo ls -a --label govki
 
 ## Supersedes
 none. (It adds to entry 30, point 7: `notifyOnFinish` is not only offered inside an agent's tools; a plain program can request it through the loopback endpoint when no daemon password is set.)
+
+---
+
+entry: 41
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8bde219f4
+summary: How does a worker started with Paseo's finish notice show and behave as a child of its planner, can it be detached and still give the notice, and what does one wake-up turn cost a real planner?
+concerns: session-orchestration
+status: open
+
+## Question
+The plan review of `plans/session-orchestration/plan.md` (ledger, the entry with route findings of 2026-12-08, findings 2 and 5; read them first) asks two things to be answered before the plan is corrected.
+
+The need, for point 1: the owner must be able to see and open every worker's session in Paseo, a failed one included, and a worker must not be harmed by what happens to its planner; and the planner must be told by Paseo when the worker ends (research entry 40). Today the kit detaches every worker it starts (`govkit/bin/lib/launch.mjs` near line 150, `govkit/docs/hand-over.md` lines 50 to 52) because a subagent is "hidden in the GUI".
+
+1. A worker as a child of its planner. Live on this host, with throwaway sessions: create W through the local service with the caller P and the finish notice (entry 40, section 1).
+   a. How does W show: in `paseo ls`, `paseo ls -a`, `paseo inspect` (parent, labels, background), and in whatever the app reads (look in the server source for what the app's list filters on: is a child hidden, nested, or shown; say what the code does, since the app cannot be opened from here).
+   b. `paseo agent detach` (read its help): does W, detached right after its start while it still runs, still give P the notice when it ends? Can W be created already detached with the notice (the source read in entry 30 says a child "created detached" can be subscribed)? What does detach change in `inspect` and the lists?
+   c. What happens to a running child W when P is stopped (`paseo stop P`), archived, or deleted: does W go on, is it stopped, archived or deleted with it? And to an archived child when P is archived?
+   d. List every other way the service or the command line offers to have one session told when another ends, including ways the kit does not use today (options of `create_agent`, `send_agent_prompt`, `wait`, any "follow", "watch" or "subscribe" call), each with one line on what it does. Do not judge them.
+   e. Which Paseo version is installed and which is the newest published (`paseo --version`, `npm view @getpaseo/cli version`); do not update.
+2. What one wake-up turn costs a real planner. From this project's own session logs (how the kit reads them: `govkit/bin/lib/measure.mjs`, `govkit/bin/lib/usage.mjs`): for planner sessions of the strong profiles (Fable, Opus) of the last changes, take turns that began after the session had been idle for 5 minutes or more and for 60 minutes or more: tokens read from cache, tokens written to cache, fresh input, output, and the cost at list prices, each as median and largest, with the size of the conversation at that point. Say whether the provider's cache had lapsed in those turns (cache-write large, cache-read small) and after how many idle minutes that begins. Ten to twenty turns are enough; say how they were picked.
+
+Decision it serves: whether the kit keeps a worker as its planner's child or detaches it (finding 2), and when the first timed check should fire and how far apart checks should be (finding 5). Give the facts; do not choose.
+
+## Where to look
+The live Paseo on this host and its installed server source; the session logs the kit already reads. For point 1 use throwaway sessions on the cheapest model, one-line prompts, each labelled `govkit-research=session-orchestration`, in ONE workspace created with `paseo workspace create --background` for one throwaway folder under /tmp, always passing the workspace. Touch no existing agent, workspace, project, heartbeat or schedule; do not restart the daemon; install and update nothing. Before you finish: archive every agent, delete the project and workspace, remove the folder, and list in the report what you made and that it is gone.
+
+## Budget and stop
+About 20 minutes and at most 8 throwaway sessions. Stop when each lettered point has an observed answer or a stated reason it could not be tried.
+
+## Handed to
+A worker: the trials and the log reading are mechanical and their output would crowd the planning session.
+
+---
+
+entry: 42
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 8670f5417
+summary: Live on Paseo 0.20.1 (8 throwaway sessions, newest published is 0.20.2): a child made with the finish notice is nested under its planner (label and ParentAgentId), and in the app's code a child in the same workspace as its planner is not a workspace root (no tab opens for it, it does not count in the workspace's activity, it appears in the planner's subagent list); `paseo agent detach` after the start keeps the stored subscription but the notice is suppressed (none arrived), while a worker created through the unadvertised legacy `relationship: detached` shape is unparented and still gives the notice; stopping or deleting a planner leaves its running child going, archiving it archives the child (unless the child is in another workspace or has an app tab open); one wake-up turn of a strong-profile planner costs a median $0.26 (largest $4.22) after 5 to 60 idle minutes with the cache intact, and a median $2.77 (largest $4.66) after 60 minutes or more, when the cache had always lapsed (22 of 22), the first lapse seen between 53 and 65 idle minutes.
+concerns: session-orchestration
+answers: 1
+outcome: answered
+
+## Answer
+
+Observed = seen live or in the logs; source = read in the installed server (`@getpaseo/server` 0.20.1, `dist/server/server/…`) or in its installed web app bundle (minified); inferred = my reading. Sessions: provider `pi`, `claude-bridge/claude-haiku-5-5`, thinking low, label `govkit-research=session-orchestration`, one workspace made with `--background` for one folder under /tmp. Eight were made (P, W1 to W5, P2, P3) in that workspace. W1 to W5 were created by `POST http://127.0.0.1:6767/mcp/agents?callerAgentId=<P>` `create_agent` with the notice on (the way entry 40 section 1 found; the notice is on by default for a caller). Note: `paseo run --no-wait` made inside this worker session also gave P, P2 and P3 a parent label naming this worker's own session (observed): a `paseo run` from inside a session makes a child, which is why the kit detaches today.
+
+### 1a. How a child shows
+
+Observed:
+- `paseo ls --json`: the child W1 has labels `paseo.parent-agent-id=<P>` and `paseo.parent-server-id=<server>` (plus the one I set). `paseo inspect <W1>` shows `ParentAgentId <P>`. No other field differs; `background` was false because I passed it so (the tool says it is inherited from the caller when omitted).
+- Plain `paseo ls` did not list P or W1: not because they are children but because their workspace is a background one (`paseo ls --background`, `ls -a` list both; `ls -g` lists neither). The table has no parent column and shows no nesting; `ls -a` lists P and W1 as equals. So the command line shows a child only by the label in `--json` and `ParentAgentId` in `inspect`.
+- The finish record is stored while it runs: `~/.paseo/finish-subscriptions.json` held `{childAgentId, callerAgentId, requireParentOwnership: true, id}`; it was `[]` after the notice.
+- W1 ended after `sleep 45`; P's log showed `[Agent finished] r3 W1` with the worker's last reply ("done") within about 3 s.
+
+Source, what the app does (minified bundle `dist/server/web-ui/_expo/static/js/web/index-6387….js`; the app itself could not be opened from here, so this is code, not a screen):
+- The app takes a session's parent from the same label (`getParentAddressFromLabels`), as `parentAgentId`.
+- `isWorkspaceRootAgent(agent, parent)`: true if the agent has no parent, or if its workspace differs from its parent's workspace; false for a child in the same workspace as its parent.
+- A workspace tab opens by itself only for agents that are not archived, not background and a workspace root (`deriveWorkspaceAgentVisibility`). A same-workspace child is in the workspace's active set but gets no tab of its own.
+- The workspace activity index that feeds the sidebar's per-workspace state (running, needs attention, done) skips agents that are not roots (`buildWorkspaceAgentActivityIndex`): a same-workspace child's running or error state does not count there.
+- A child is listed in its parent's subagent track (rows of the agents whose parent label names the parent, not archived, not background, not hidden from the track), with per-row archive and detach actions; the bundle also has "archive finished subagents" and "detach subagent" hooks (`useArchiveSubagent`, `useDetachSubagent`, `useArchiveFinishedSubagents`; names read, behaviour not read).
+- Not hidden by deletion or filter: nothing in what I read removes a child from the app; it is nested or opened from the parent rather than listed as a workspace entry. Inferred: a failed child in the same workspace is reached through its parent's track, not through the workspace's own list; a child whose workspace differs from its parent's is a root and is listed like any session. I did not try two workspaces live (the packet asked for one). In the kit, after `govkit open` the planner stays in its old workspace and workers start in the plan's workspace, so then they differ; before `open` a hand-over starts in the planner's own workspace, so they are the same (hand-over.md lines 50 to 52, 56 to 59).
+
+### 1b. `paseo agent detach`, and a worker created detached
+
+`paseo agent detach <id>`: "Make a subagent independent without stopping or moving it"; one argument, `--json`; prints `{agentId, status: "detached"}`.
+
+Observed, W2 (child, started with the notice, detached about 1 s after its start while running `sleep 40`):
+- After detach: `ParentAgentId null`; labels lost `paseo.parent-agent-id` and kept `paseo.parent-server-id`; status unchanged (running); same workspace, same cwd. `ls -a` shows it as a plain session.
+- The subscription record stayed (`requireParentOwnership: true`).
+- At W2's end (idle) the record was removed and **no notice reached P**: P's log had no mention of W2 after more than 13 s of polling (W1's notice came in about 3 s). So detaching after the start loses the notice.
+- Source: `finish-subscriptions/index.js` `suppressed()`: with `requireParentOwnership` set, the notice is dropped unless the child's final labels still name the caller as parent.
+
+Observed, W3 (created detached): `create_agent` has no `detached` option in its advertised input (`tools/list` showed only `background, initialPrompt, labels, notifyOnFinish, provider, serverId, settings, title, workspaceId`). Source: a legacy shape is still accepted when a caller id is given: `relationship: {"kind":"detached"}` with `workspace: {"kind":"existing","workspaceId":"…"}` (`paseo-tools.js` ~1420 to 1445; comments `COMPAT(nestedCreateAgentPlacement)`, `COMPAT(detachedCreate)` say "remove after 2027-01-17"). Sent so, W3 was created with the title, labels, provider/model and thinking honoured; it had no parent label and `ParentAgentId null`; the record was written with `requireParentOwnership: false` (source `create.js` line 52); at W3's end the notice arrived in P's log (seen on the third 1-second poll) and the record was removed. So a worker can be created already detached and still give the notice, by the legacy shape; its life is then independent of P (see 1c: it was untouched when P was archived).
+
+`paseo run` has no detach or notice option (its flags are above; no `notify`).
+
+### 1c. What happens to a child when its planner is stopped, archived, deleted
+
+Observed:
+- **`paseo stop P2`** (P2 in a running turn, W4 running `sleep 150`): output `INTERRUPTED`; P2 went idle; W4 stayed `running`, not archived; the subscription record stayed.
+- **`paseo archive P2`** (idle, after the stop): W4 was archived at the same moment (same `ArchivedAt`, status `closed`), not completed; the record was removed and no notice was delivered (an archived caller is suppressed, as entry 40 found).
+- **`paseo delete P2`** (already archived): W4 stayed as it was (archived, `closed`), its `ParentAgentId` still naming the deleted session.
+- **`paseo delete P3`** (P3 in a running turn, W5 running `sleep 150`): output `DELETED`; W5 was not stopped, archived or deleted: it ran to its end (`idle`, last reply "done"); its record was removed at the end and nothing was delivered anywhere; its `ParentAgentId` still names the deleted session.
+- **Archived child, parent archived**: W1 was archived first, then P archived 8 s later: W1 unchanged (own `ArchivedAt`), still listed in `ls -a` as `closed`. W2 and W3 (detached) were also unchanged when P was archived.
+
+Source (`agent-manager.js` `cascadeArchiveChildren`, ~2350 to 2395): archiving a session archives every non-archived child that carries its parent label ("so subagent fleets don't outlive their orchestrator"); a child is instead detached (its parent label removed, not archived) when it is in a different workspace than the parent, or has an open-tab label (`paseo.open-agent-tab.<client>`, set when a client has the session open) (`shouldDetachFromArchivedParent`). Both exceptions need the app or two workspaces and were not tried. Stop and delete do not touch children (observed).
+
+### 1d. Every way offered to have one session told when another ends
+
+From the MCP tool list (`tools/list`, 46 tools), the CLI help, and the source:
+- `create_agent` with `notifyOnFinish` (default true for a caller that is an agent, false otherwise): the finish notice, stored in `~/.paseo/finish-subscriptions.json`; ends covered: finished, errored, needs permission, closed, canceled; a message steered into P's running turn or queued; dropped if P is archived or gone, and (unless created detached) if the child no longer has P as its parent; a child with queued work gets an interim notice and the watch follows it up to a 24 h limit (`following.js`).
+- `send_agent_prompt` with `notifyOnFinish` and `activeTurnBehavior` (`steer` or `queue`): the same notice for an existing session, but it also delivers a new prompt to it (entry 40, section 1 (c)); in the source the local registration for a sent prompt is made through `host-operations`; not read again here.
+- `paseo wait <id> [--timeout s]`: blocks the calling process until the session is idle; `--json` gives the status.
+- `paseo run` without `--no-wait` (with `--wait-timeout`) and `paseo send` without `--no-wait`: block until the session's turn ends.
+- `paseo logs <id> -f` and `paseo attach <id>`: stream the session's output until the command is stopped.
+- MCP `get_agent_status`, `get_agent_activity`, `list_agents` (`statuses`, `sinceHours`, `includeArchived`): read the state or recent activity; the caller polls.
+- `paseo heartbeat create` / MCP `create_heartbeat`, `delete_heartbeat`: a recurring prompt (cron, `--max-runs`, `--expires-in`) sent to the calling session.
+- `paseo schedule create` / MCP `create_schedule`, `run_schedule_once`, `pause/resume/update/delete/inspect_schedule`, `schedule_logs`: a prompt run in a new session on a cron or interval, one-off or limited (entry 40, section 3).
+- MCP `subscribe_change_request(url)` / `unsubscribe_change_request`: watches a pull or merge request for checks, comments, reviews and closure and sends updates to the caller; not a session's end.
+- `paseo hooks <agent> <event>`: "record agent hook activity" for a provider's hooks; not a way to be told (description only).
+- MCP `list_pending_permissions`, `respond_to_permission`, `cancel_agent`, `kill_agent`, `archive_agent`, `update_agent` (labels, name, settings): act on or read another session; none tells the caller of an end.
+- Outside Paseo's own: a program that waits and acts (entry 40, section 2: the `systemd` waiter).
+
+### 1e. Versions
+
+Observed: `paseo --version` gives 0.20.1; `npm view @getpaseo/cli version` gives 0.20.2 (newer; not updated).
+
+### 2. What one wake-up turn costs a real planner
+
+How picked (observed from the logs, read as `measure.mjs` reads them: pi session files under `~/.pi/agent/sessions`, `message.usage` of each assistant message, no deduplication was needed for pi): every session in a folder of this project (the primary checkout and the 17 change worktrees) whose model is `claude-fable-5-2` or `claude-opus-5-5`, with at least 8 owner messages, and whose first message is not a hand packet: 14 sessions, 2026-12-03 to 2026-12-08, 438 turns. A turn is a user message and the assistant calls that follow it up to the next user message; its idle time is the time from the previous message's timestamp to the user message. Not the 10 to 20 turns the packet said was enough: all of them were used so the idle bands could be compared (143 turns of 5 minutes or more, in 13 sessions; 22 of 60 minutes or more, in 6 sessions). Turns whose first call had a conversation under 20,000 tokens (one) were left out. Cost at the list prices of `govkit/config/prices.yaml` (dated 2026-11-30; it assumes 5-minute cache writes, so a one-hour write, if the bridge makes them, would cost more than shown). The bridge's own cost fields are 0 and were not used.
+
+Per turn, the first call is the one that meets the cache; the whole turn adds the tool loop that follows (median 3 calls, largest 43).
+
+| | idle 5 to 60 min (121 turns, 13 sessions) | idle 60 min or more (22 turns, 6 sessions) |
+|---|---|---|
+| conversation at the first call, tokens | median 181,137; largest 391,874 | median 208,879; largest 437,359 |
+| first call: cache read | median 178,085; largest 391,220 | median 0; largest 17,144 |
+| first call: cache write | median 1,522; largest 253,219 | median 208,875; largest 437,355 |
+| first call: fresh input | 4 | 4 |
+| first call: output | median 609; largest 9,017 | median 635; largest 5,309 |
+| first call: cost | median $0.08; largest $2.55 | median $2.11; largest $4.53 |
+| whole turn: cache read | median 478,358; largest 5,938,938 | median 454,037; largest 2,740,997 |
+| whole turn: cache write | median 5,935; largest 253,750 | median 217,827; largest 441,804 |
+| whole turn: fresh input | median 8; largest 88 | median 8; largest 30 |
+| whole turn: output | median 2,939; largest 48,240 | median 3,764; largest 31,472 |
+| whole turn: cost | median $0.26; largest $4.22 | median $2.77; largest $4.66 |
+| idle time | median 10 min; largest 53 min | median 119 min; largest 420 min |
+
+All 143 turns of 5 minutes or more together: whole turn median $0.35, largest $4.66. By model (first-call conversation, whole turn cost): Fable 5 to 60 min, 92 turns, 230,638 tokens, median $0.29, largest $4.22; Fable 60 min or more, 19 turns, 251,983 tokens, median $3.43, largest $4.66; Opus 5 to 60 min, 29 turns, 105,538 tokens, median $0.17, largest $1.13; Opus 60 min or more, only 3 turns, 133,182 tokens, median $1.05, largest $1.16 (too few to rely on).
+
+Did the cache lapse? Observed. First calls with a cache read under half the conversation, by idle time: under 1 min, 0 of 86; 1 to 2 min, 2 of 69; 2 to 3, 2 of 55; 3 to 4, 1 of 46; 4 to 5, 1 of 22; 5 to 10 min, 0 of 58; 10 to 15, 1 of 21; 15 to 20, 0 of 14; 20 to 30, 1 of 12; 30 to 45, 0 of 9; 45 to 60, 1 of 7; 60 to 120 min, 12 of 12; 120 min or more, 10 of 10. So up to the longest idle seen below an hour (53 minutes; kept calls at 45, 46, 48.7, 50, 52 and 53 min) the cache held in all but 9 of 399 turns, and those 9 occurred at every idle length from 1 to 51 minutes (an occasional miss, cause not looked into: possibly a model switch or a compaction). From 60 minutes (the shortest seen is 65) every one of the 22 turns had lapsed: cache read 0 to 17,144, the whole conversation written again. The cache lifetime on this host is therefore between 53 and 65 idle minutes, not 5 minutes. No turn was seen between 53 and 65 minutes, so where in that range it ends is unknown. A lapse costs about the conversation size times the cache-write price (about $2 at 209,000 tokens for Fable, $0.02 to $0.20 read when it holds).
+
+Confidence and limits: the idle time is from the previous message to the user message, so a message the owner took time to type counts as idle; the sessions are the planners of this project's own recent changes, mostly Fable. The turns are not a model of a timer prompt's turn: the tool loop a wake-up causes (it would run `govkit next`, then probably a few more commands) is within the "whole turn" range but was not tried live. One wake-up at a 200,000-token planner is about $0.1 to $0.4 with the cache held and about $2.1 to $4.5 when it lapsed.
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` (`startWorker`, ~line 150): runs `paseo run --background`, then `paseo agent detach` for a worker started from inside a session; exists.
+- `govkit/docs/hand-over.md` lines 50 to 52: the policy that every session the kit starts is detached so the GUI lists it in its workspace; exists.
+- `govkit/bin/lib/measure.mjs`, `govkit/bin/lib/usage.mjs`, `govkit/config/prices.yaml`: how session logs are read and priced (pi: `~/.pi/agent/sessions`; cache writes at the cache-write price; prices assume 5-minute writes); exists.
+- `plans/session-orchestration/ledger.md` (entry 4, open findings 2 and 5); `plans/session-orchestration/plan.md`; research entries 30, 34, 39 and 40 (this change's and the `records` branch's earlier reports, drafts under `.govkit/hand/research-2026120800*/result.md` and `.govkit/hand/research-20261208031100/result.md`): the earlier findings this adds to; exists.
+- `~/.pi/agent/sessions/--home-ubuntu-Dev-osgk-minimal-*/*.jsonl`: the planner logs read for point 2; exists.
+- `~/.paseo/finish-subscriptions.json`: the stored subscription record, seen with and without `requireParentOwnership`; exists.
+- Installed server source: `agent/finish-subscriptions/index.js` (`suppressed`), `agent/create-agent/create.js` (52), `agent/create-agent/intent.js`, `agent/tools/paseo-tools.js` (~480, 925 to 1040, 1338 to 1480, 1535 to 1545, 2292), `agent/agent-manager.js` (`cascadeArchiveChildren`, `shouldDetachFromArchivedParent`, `detachedAgentLabelPatch`), `@getpaseo/protocol/dist/agent-labels.js`; exists, read.
+- Installed web app bundle `dist/server/web-ui/_expo/static/js/web/index-63870089007725aef9b6d9fe8cc88c1f.js` (18 MB, minified): `isWorkspaceRootAgent`, `deriveWorkspaceAgentVisibility`, `buildWorkspaceAgentActivityIndex`, subagent track rows; exists, read in snippets only.
+- A test that pins the detach: not looked for in this unit (not asked).
+
+## External sources
+none needed: the installed Paseo (live and source) and the project's own logs answer the questions. `npm view @getpaseo/cli version` (read 2026-12-08) gave 0.20.2.
+
+## What this changes
+- Finding 2: the owner's wish that a worker is visible, openable and unharmed by its planner, plus the planner told at the end, is met by neither option as the kit stands. Facts for the choice: (a) a child in the planner's workspace gets no tab and does not count in the workspace's activity in the app, and archiving the planner archives it (stopping or deleting the planner does not touch it); (b) detaching after the start loses the notice; (c) a worker created through the legacy `relationship: detached` shape is independent, shows as a normal session, and still gives the notice, but that shape is marked for removal after 2027-01-17 and needs the endpoint with a caller id (entry 40). A child whose workspace differs from its planner's is a root in the app code (not tried).
+- Finding 5: a planner's turn after 5 to 60 idle minutes costs a median $0.26 (largest $4.22) and after 60 minutes or more a median $2.77 (largest $4.66), at the strong profiles' list prices; the cache lasted at least 53 minutes here, not 5, so timed checks every 5 to 10 minutes hold the cache and a gap of an hour or more costs about $2 to $4.5 more per turn than a check that finds the cache warm.
+
+## Not checked
+- The app on screen (no GUI here): the list behaviour of a child is from minified code; the per-row actions' effects were not read.
+- Two workspaces (a child in a workspace other than its planner's), and a child with an app tab open when its planner is archived: both need the app or a second workspace.
+- A child detached with its parent label put back (`update_agent` labels), and `send_agent_prompt` with the notice on an already detached child.
+- A kill of the daemon or a restart (not allowed); a daemon password.
+- The turn cost of a real timer prompt, and idle times between 53 and 65 minutes (no turns there), and the one-hour cache price (not in `prices.yaml`).
+- Why 9 of 399 first calls inside the cache lifetime still read little from the cache.
+
+Cleanup (done and checked):
+Made: the folder `/tmp/gk-r3/dir` (a git repository), one workspace `wks_4e039eff96100c27` (title govkit-r3) and its project `prj_bcdc0fa7484fbeb5`, and 8 sessions (P, W1 to W5, P2, P3). Gone: P2 and P3 deleted by the trials; P, W1 to W5 archived; the project deleted (`REMOVED WORKSPACES 1`) and with it the workspace and its sessions (none left in `paseo ls -a --label govkit-research=session-orchestration` with cwd `/tmp/gk-r3/dir`); the project list is identical to the list before (10, compared); `~/.paseo/finish-subscriptions.json` is `[]`; `/tmp/gk-r3` and my scratch folder removed. No existing agent, workspace, project, heartbeat or schedule was touched (a session `so trial N1 newcwd` in the same label belongs to another run and was left alone); the daemon was not restarted; nothing installed or updated; nothing committed.
+
+## Supersedes
+none. It adds to entry 30 (point 7) and entry 40 (section 1): the notice is suppressed for a worker detached after the start, and it survives creation with the legacy detached shape.

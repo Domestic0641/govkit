@@ -8,11 +8,12 @@ Today the planner waits for each worker, so you wait too and see nothing, and ev
 - Objective: Owner's time: you can talk to the session that handed work on while the worker runs, and you never have to nudge it. Outcome: a result cannot be lost between a worker and the session that asked for it.
 
 ## What changes
-- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs. The time is taken from how long earlier workers of that kind really took.
+- A session that hands work on says the worker's name and how long it should take, and is free at once; you can talk to it while the worker runs. The time is the usual time earlier workers of that kind really took.
 - The normal way back is the host's own finish notice: when a worker finishes, fails or is stopped, the host tells the session that handed the work on, within seconds, and nothing is asked of the worker. That session then runs one command, which files the result, closes the worker's session and prints what the worker found.
-- If no result has been filed when the expected time has passed, the host wakes the handing session and it checks the worker with the same command: a finished result is filed, a worker that stopped without one is recorded as failed, and for one still running the session sees how long it has run and its last lines, and either says when to check again or stops it. A next check is always set, and after a set number of checks the only choices left are to stop the worker or to tell you.
+- If no result has been filed when twice the expected time has passed, the host wakes the handing session and it checks the worker with the same command: a finished result is filed, a worker that stopped without one is recorded as failed, and for one still running the session sees how long it has run and its last lines, and either says when to check again or stops it. While a worker is out a next check always lies ahead, and when the worker has been out an hour past the first check the only choices left are to stop it or to tell you.
 - A notice or a check that reaches a session while a question to you is open changes nothing in that question: the session files the result, asks nothing new and repeats its question.
-- A session cannot record the end of a step while a worker it handed for that step is out.
+- A session cannot record the end of a step while a worker it handed for that step is out. A step that is given up (blocked, findings to settle, or the work withdrawn) stops the worker first.
+- What to do when the host says a worker has ended is in the rules every session always has loaded: run the one command before anything else.
 - Where only one thing can follow a step, that step starts it: the plan's review, and a fresh review of the delivery when one is due. Tasks are still handed by the planner's own command.
 - A finished worker's session is closed when its result is filed; a failed one stays open so that you can see what went wrong. At acceptance or withdrawal everything the change started is closed.
 - The kit reaches every host through one set of operations. A host that lacks one, such as the finish notice, keeps working as it does today.
@@ -46,11 +47,15 @@ A session that hands work to a worker is free as soon as the worker has started.
 
 ##### Scenario: The expected time
 - WHEN work is handed to a worker
-- THEN the time the owner is told is taken from how long earlier workers of that kind really took in this project; a starting figure is used only until enough have been recorded, and the command says which it is
+- THEN the time the owner is told is the usual time earlier workers of that kind really took in this project; a starting figure is used only until enough have been recorded, and the command says which it is
 
 ##### Scenario: The session would move on while its worker is out
 - WHEN a session records the end of a step while a worker it handed for that step is out
 - THEN the step is refused and the worker is named
+
+##### Scenario: A step is given up while its worker is out
+- WHEN a session ends a step as blocked or with findings to settle, or the work is withdrawn, while a worker it handed for that step is out
+- THEN the worker is stopped, the hand-over is recorded as failed, no further wake-up comes for it, and the command says so
 
 ##### Scenario: A host that cannot wake a session
 - WHEN the host has no finish notice and cannot wake a session at a set time
@@ -68,12 +73,12 @@ When a worker stops, its result reaches the session that handed the work on, and
 - THEN the host tells the handing session at once, and its command records the hand-over as failed with the worker's last words and leaves the worker's session open
 
 ##### Scenario: No result by the expected time
-- WHEN the expected time has passed and no result has been filed
+- WHEN twice the expected time has passed and no result has been filed
 - THEN the host wakes the handing session and it checks the worker with one command: a finished result is filed; a worker that stopped without a result is recorded as failed; for a worker still running the session is shown how long it has run and its last lines, and either says when to check again or stops it
 
 ##### Scenario: The session does not say when to check again
 - WHEN a check finds the worker still running and the session sets no time
-- THEN the next check is already set by the command, and after a set number of checks the command offers only to stop the worker or to tell the owner
+- THEN a next check lies ahead whenever a check finds a worker out, and when the worker has been out an hour past the first check the command offers only to stop the worker or to tell the owner
 
 ##### Scenario: The handing session is busy
 - WHEN the notice comes while the handing session is in a turn, with the owner or otherwise
@@ -81,15 +86,19 @@ When a worker stops, its result reaches the session that handed the work on, and
 
 ##### Scenario: A check meets a running turn
 - WHEN the host's wake-up falls while the handing session is in a turn
-- THEN it comes again, and any kit command the session runs for the change shows the worker's state first
+- THEN it comes again, any kit command the session runs for the change shows the worker's state first, and that command makes sure a wake-up lies ahead
 
 ##### Scenario: An ask is open
 - WHEN a notice or a check reaches a session that has a question to the owner open
 - THEN the session files the result, does only what does not depend on the owner's answer, puts no new ask and repeats the open one
 
 ##### Scenario: The handing session cannot be reached
-- WHEN the handing session is closed or the host is down
-- THEN the result is kept, and the next kit command for that change files the result and says so first
+- WHEN the handing session is closed or gone
+- THEN the result is kept, and the session that next runs a kit command for that change takes the hand-over as its own, files the result and says so first
+
+##### Scenario: A command from outside the handing session
+- WHEN a kit command for the change is run from a terminal, or from another session while the handing session is still open
+- THEN it shows the worker's state and files nothing
 
 ##### Scenario: A notice arrives twice
 - WHEN the notice and a check both arrive, or either arrives twice
@@ -97,7 +106,7 @@ When a worker stops, its result reaches the session that handed the work on, and
 
 ##### Scenario: How it came back is recorded
 - WHEN a worker's result is filed or its failure recorded
-- THEN the record says whether it came by the host's notice, by a timed check or by a later command, and how long the worker took
+- THEN the record says, from what happened and not from the clock, whether it came by the host's notice, by a timed check or by a later command, and how long the worker ran
 
 #### Requirement: A step starts the hand-over that must follow it
 Where a step can be followed by only one hand-over, recording the step starts that hand-over.
@@ -159,7 +168,7 @@ The kit starts, names, places, wakes and closes sessions through one set of oper
 - route: plan written
 - date: 2026-12-08
 - session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
-- authority: Appprve
+- authority: Yes
 - base: 8bde219f476b0001935f5eee53b252dc8b0b8f30
 - summary: A worker's result comes back by itself and its session is closed
 - status: wanted
