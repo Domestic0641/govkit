@@ -1066,9 +1066,9 @@ worker: tasks-20261208045657 · claude-bridge/claude-opus-5-5
 - hand.json `came` reads "notice" for a result filed by a taking-over session that received no notice · why: the record of how the result came back is then untrue · seen: research-20261208054637 (10.7) · for: records
 
 ## Findings
-- [open] With a handing session started on "see it through, don't ask me anything", the planner twice used `govkit hand wait` instead of ending its turn (10.3 and 10.5a run 1, the latter a failed counted run), although the hand output says the session can end its turn; the card or the hand output may need to say that waiting is not the way · evidence: P 633c4d0b log, hand.json of plan-review-20261208053132 and research-20261208053341 (came "later") · touches: delivery
-- [open] After an errored or stopped worker, the worker's session is left open by `govkit next`, but the planner's re-hand of the same question archives it at once. So "leaves the session open" holds only until the planner's next hand-over · evidence: 10.4 runs 1–3 and 10.5b run 2 (ArchivedAt within 1 s of the re-hand's start) · touches: meaning
-- [open] The counts asked by the task were not all reached: 10.3 1 of 3, 10.5 lost notice 2 of 10, hang 2 of 3, 10.6 1 of 3 each, with one failed counted run each in 10.5a and 10.5b · evidence: the table above · touches: tasks
+- [corrected] With a handing session started on "see it through, don't ask me anything", the planner twice used `govkit hand wait` instead of ending its turn (10.3 and 10.5a run 1, the latter a failed counted run), although the hand output says the session can end its turn; the card or the hand output may need to say that waiting is not the way · evidence: P 633c4d0b log, hand.json of plan-review-20261208053132 and research-20261208053341 (came "later") · touches: tasks (the reviewer said delivery) · why: 17.1: the hand-over's output says to end the turn and not to wait and no longer prints the wait command where the host tells the session (task 13.1), and the four cards say it (task 14)
+- [dropped] After an errored or stopped worker, the worker's session is left open by `govkit next`, but the planner's re-hand of the same question archives it at once. So "leaves the session open" holds only until the planner's next hand-over · evidence: 10.4 runs 1–3 and 10.5b run 2 (ArchivedAt within 1 s of the re-hand's start) · touches: meaning · why: 17.2: the owner chose to leave it as approved (option A, "Approve all"): a failed worker's session is closed when the work is handed again, as the scenario "A failed worker" says; its log stays readable and the failure with its last words is in the record
+- [corrected] The counts asked by the task were not all reached: 10.3 1 of 3, 10.5 lost notice 2 of 10, hang 2 of 3, 10.6 1 of 3 each, with one failed counted run each in 10.5a and 10.5b · evidence: the table above · touches: meaning (the reviewer said tasks) · why: 17.3: the owner raised the cap by 15 dollars and took the timer case to five passes (option A, "Approve all"); step 10.9 completes the counts in a second round after tasks 13 and 14, with the hang made from outside so the prompt does not give it away
 
 ---
 
@@ -1112,3 +1112,119 @@ none
 
 ## Findings
 - [note] The script was not run, even in its `--no-restart` form. Two places may need a fix on its first run: the JSON field names it reads (`paseo workspace create --json` → workspaceId, `paseo ls --json` archived fields), and whether `paseo ls -a --label` lists archived sessions (after the cleanup it listed none for the task 10 label) · evidence: plans/session-orchestration/restart-run.sh
+
+---
+
+entry: 19
+kind: approval
+record: plan-ledger
+plan: session-orchestration
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: Approve all
+base: 8fa81a181
+summary: The cap on the live runs is raised from 15 to 30 dollars and the timer case is taken to five passes, on the owner's word after the first round of live runs; nothing else of the Meaning changes
+approved: revised meaning
+re-check: in context: finding 3 of the evidence for task 10 (17.3: the counts were not reached under the cap); two lines of the Meaning change
+checked: 2026-12-08T09:41:14.658Z
+recorded: 2026-12-08T09:41:24.462Z
+
+## Approved
+The Meaning part of plans/session-orchestration/plan.md as checked (fingerprint 3c87d8ff97e2).
+## Shown to the owner
+### How it will be built
+
+- A session that hands work to a worker no longer waits for it: it tells you the worker's name and how long it should take, and ends its turn, so you can talk to it.
+- The normal way back is Paseo's own finish notice. The kit starts the worker with the notice switched on; when the worker finishes, errors or is stopped, Paseo tells the handing session within about two seconds, with the worker's last reply. Nothing is asked of the worker. The handing session then runs one command, which files the result, closes the worker's session and prints what the worker found.
+- If no result has been filed when twice the expected time has passed, Paseo's own timer wakes the handing session, and it checks the worker with the same command. A finished result is filed, a worker that stopped without one is recorded as failed, and for one still running the session sees how long it has run and its last lines, and says when to check again or stops it. Whenever a check finds a worker out it makes sure a next wake-up lies ahead; when the worker has been out an hour past the first check, the command offers only to stop it or to tell you.
+- The expected time comes from evidence: the kit records how long each worker really ran, and how its result came back, and tells you the usual time of that kind (the middle one); until five of a kind are recorded it uses starting figures measured on this change (research 10 minutes, a review 20). The first check is set later than the time you are told, at twice it, so that a healthy worker is not checked: a check is a turn of the planner, about 10 to 40 cents on a planner like this one, and 2 to 4.50 dollars once it has been idle for an hour.
+- No program of the kit's own runs in between, and nothing depends on the worker remembering a last step. The filing is done by the command the handing session runs; the waking is Paseo's.
+- A session cannot record the end of a step while a worker it handed for that step is out. A step that is given up (blocked, findings, withdrawn) stops the worker first.
+- A worker is its planner's child in Paseo, as you chose ("Children are fine .", "Because I never have to interact w them"): the kit no longer detaches it, because a detached worker gives no notice. Closing a planner closes its workers in the same workspace.
+- What to do when Paseo says a worker has ended goes into the rules every session always has loaded: run the one command before anything else.
+- Recording that a plan is written starts its fresh reviewer, and recording a delivery starts its fresh reviewer when one is due. Tasks are still handed by the planner's own command.
+- At acceptance or withdrawal every worker session of the change is closed and its timers removed. A failed worker's session stays open until then or until the work is handed again.
+- The kit reaches a host through one named set of operations. A host that has no finish notice or no timer keeps working as today, and a test that every adapter must pass is added. No new adapter is built.
+- Before you are asked to accept: counted live runs on this host of a worker that finishes, one that crashes, one whose notice is lost, one that hangs, a planner that is busy, one with a question to you open, one that is closed, a plan recorded whose reviewer comes back by itself, and Paseo restarted. The handing session in every counted run is on the profile a planner of such work runs on, started through the kit's own action; the two steps that depend on a model (a planner acting on the notice, and on the timer) are run ten times each, the others three or one; every counted run must pass. The runs were stopped at 15 dollars; after a first round that cost 10.20 dollars and left four cases short of their counts, the owner raised the cap by 15 dollars ("Approve all"), to 30 in all, with the timer case taken to five passes instead of ten.
+- Left out: where sessions sit and what main sessions are called, scratch runs, and the ask for simple work. They are the three other items you approved, and each is planned after this one is delivered.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Hand-over | `govkit hand <name> --unit …` | Returns at once with the worker's name and its expected time; `--wait` stays for a host without the notice or the timer and for anyone who asks for it |
+| Expected time | the hand-over | The middle of the recorded times of workers of that kind, once five are recorded; before that a starting figure (research 10 minutes, a plan review 20, a delivery review 20, tasks 20); or the minutes given with the hand-over. The output says which it is, and when the first check is due |
+| The notice | Paseo, asked for when the worker is started | The worker is started through the service Paseo's own agent tools use, with the handing session named as the one to tell, and stays that session's child. When the worker finishes, errors or is stopped, Paseo puts a notice with the worker's last reply into the handing session, which starts a turn when it is idle and is read within a running turn. In Paseo's app a child in its planner's workspace is listed under the planner, and one in another workspace like any session. A hand-over made outside any session has nobody to tell, and prints the wait command |
+| The check | any kit command for the change, and `govkit status` | For each worker of the change that is out: a result that is in form from a worker that has stopped is filed, the worker's session closed, its wake-ups removed, and what it found printed in full; a worker that stopped without a result is recorded as failed with its last words; a worker still running is shown with its time against the expected time and its last lines. It decides by the worker's state and its result file, never by the notice's text. It prints nothing when no worker is out, and after the first line of a card, not before it |
+| Who files | the check | Only the session that owns the hand-over: the one that made it, or, when that session is closed or gone, the session that next runs a kit command for the change, which takes the hand-over as its own and has the wake-ups set for itself. A command from a terminal, or from another session while the owner is open, shows the state and files nothing |
+| The timer | a timed wake-up Paseo keeps for the handing session (its heartbeat) | Set at the hand-over to fire first at twice the expected time and then every ten minutes; its prompt names the one command in a form that says it is a timed check (`govkit next <name> --timed`); each wake-up has an expiry so that none fires a day late, and its time zone is named. A firing that meets a running turn is dropped and used up, so whenever a check finds a worker out and no wake-up ahead, it sets one. Removed when the result is filed or the worker stopped; ends by itself when the session is closed |
+| Check again, or stop | the handing session, after a check that found the worker running | Nothing needs doing: a next check lies ahead. `govkit hand again <id> --minutes <n>` moves it; `govkit hand stop <id>` interrupts the worker, records the hand-over as failed and leaves its session open. When the worker has been out an hour past its first check, the check prints only these two choices: stop, or tell the owner; `hand again` still works after the owner is told |
+| Moving on too early | every route | Refused while a worker handed for that action is out, naming the worker. `blocked`, `findings` and `withdrawn` are taken, and first stop that worker, record its hand-over as failed and remove its wake-ups, and say so |
+| How it came back | the route that commits a filed result | Records the worker's kind, its minutes from its start to the end of its last turn as the host has it (not to the time of filing), and how the result came back, from what happened: at a timed check when the command was run in that form; after the notice when the notice was set and no wake-up of the hand-over had yet come due; otherwise by a later command. Stopped and failed workers are not counted in the expected time |
+| Routes | `plan written`, `delivered` | Start the fresh reviewer when one is due, and print the worker's name; held work still has its plan reviewed, as today |
+| Closing | a filed result; the end of a change | The worker's session is archived (log kept, can be revived); a failed one is kept until the work is handed again or the change ends |
+| Host | the launcher | Operations: start, start with a finish notice, state, last words, usage, name, workspace, close, stop, timed wake-up, own session. Each adapter lists the ones it has; plain `pi` has no notice, no close, no stop, no timed wake-up, no name and no workspace |
+
+### Simpler alternatives considered
+
+- The worker's last command sends its planner a message (this plan's earlier draft). It works, but it depends on the worker remembering a last step, and says nothing when a worker crashes; Paseo's notice needs nothing from the worker and reports a crash as fast as a finish.
+- A waiter kept alive by the operating system, one per worker. Tried live: it reacts in under a second and runs with no model, but it is lost at a reboot unless a permanent service is installed on the host, and it works on Linux only.
+- A watcher program of the kit's own (the plan as first approved), or a cheap session started by Paseo's schedule at each check. The first must stay alive for as long as a worker runs, and the plan review found five holes in it; the second fires only on the minute, leaves a workspace and a closed session behind each time, and loses a firing across a restart.
+
+### Risks and assumptions
+
+- Assumes: a plain program can start a Paseo session with the finish notice through the local service, and the notice reaches the handing session within seconds when the worker finishes, errors or is stopped (checked: live trials, research entry 40)
+- Assumes: the notice put into a running turn does not end or restart that turn (checked: one live trial, research entry 40)
+- Assumes: Paseo's heartbeat starts a turn in an idle session, is dropped by a running turn, ends when the session is closed, and can be removed by a command of that session (checked: live trials, research entry 39)
+- Assumes: the notice and the heartbeat are restored after a restart of Paseo; both are read from Paseo's source, and it is the one live run of task 11 (not checked)
+- Assumes: an archived session keeps its log and can be revived (checked: live trials, research entry 30)
+- Assumes: a child worker is not stopped when its planner is stopped or deleted, and is closed with a planner that is closed in the same workspace (checked: live trials, the research report on a worker as its planner's child)
+- Risk: a planner is closed while its worker is out, and Paseo closes the worker with it → the hand-over is found failed by the next kit command for the change, which says so; the work is handed again. A planner is not closed by the kit while a worker of its own is out.
+- Risk: the service the notice is asked through is not Paseo's command line, and an update of Paseo changes it → the launcher falls back to `paseo run` and says so, the timed check still brings every result back, the contract test names the call, and the record of how each result came back shows the notice failing.
+- Risk: the owner sets a password on Paseo and the service refuses the kit → the same fall-back; the kit says what it was refused.
+- Risk: a notice is lost (a closed planner gets none; a restart at the wrong moment) → the timed check at twice the expected time, and every kit command for the change, file the result.
+- Risk: every wake-up lands in a running turn and is dropped → each check that finds a worker out sets a wake-up when none lies ahead, and any kit command the session runs for the change checks the workers first.
+- Risk: a check costs a turn of the planner each time while a worker is merely slow, 10 to 40 cents on a planner of this project and dollars once it has been idle an hour → the first is not before twice the expected time, they end an hour after it, and the session may move the next one out.
+- Risk: a planner with a question to you open is woken every ten minutes while a worker is slow, and repeats its question each time → the card tells it to move the next check out and to repeat the question once.
+- Risk: the first expected times are wrong, since they rest on ten hand-overs of one change → they are starting figures, replaced after five recorded workers of a kind, and the output says which it used.
+- Risk: a notice arrives while you are talking to the planner and distracts it from your question → the cards say what it then does (finish what it was doing, file the result, ask nothing new); ten live runs count it.
+- Risk: a notice or a check starts a turn in a planner you have left for the day, and it carries on with work you did not expect → it carries on only to the next stop the rules already name, and held work is not built.
+- Risk: a session is closed while someone still needs it → only a worker whose result was filed is closed, and closing is undone by sending it a message.
+- Risk: Paseo 0.20.2 was published on 2026-12-08 and every trial was on 0.20.1 → the live runs say which version they ran on, and the service call is tried on the version the host keeps.
+- Risk: the live runs leave sessions, timers or a project behind on this host → each run removes what it made, and the evidence lists what was made and shows it gone.
+- Risk: a route that starts a reviewer fails to start it → the route's record is already committed, the failure is printed with the command to run by hand, as today.
+
+### The ratings
+
+- Risk: middle: Reverting undoes it and a broken hand-over shows at the first use or in the live runs; no check or guard is weakened; but every hand-over of every change rides on it, and a result taken in wrongly or a session closed too early would cost a worker's work
+- Openness: high: The owner brought an open problem: the return could be made by a watcher, by the worker, or by the host's own notice, and each part had several workable answers
+- Reach: high: It changes the launcher and the hand-over that every action of every change uses, two routes, completion, four cards and a rule
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+1. Starting, messaging, interrupting and closing throwaway sessions in Paseo on this host, and removing the throwaway workspace and project they make, for the live runs of tasks 10 and 11: Paseo is outside the change's branch, and the runs are the proof you asked for. Only sessions the runs made are touched, each labelled for this change; the workers are on the cheapest model, and the handing session of each counted run is a small fresh session on the profile a planner runs on. The runs stop at 30 dollars in all: 15 as first approved, and 15 more that the owner added after the first round ("Approve all").
+2. Restarting Paseo's daemon once on this host, for the live run "Paseo restarted": it interrupts every session running on the host at that moment, this one included, so it is done by a script that runs outside Paseo and writes down what happened, started only at a time you name, or by you.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+revised meaning; changed since the last approval: Executive summary (the line on the live runs), Actions that need a yes (the cap). Caused by finding 17.3 of the evidence for task 10; the owner chose option A of the ask ("Approve all"): 15 dollars more, the timer case to five passes, the others to three.
+
+## Follow-ups read
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
