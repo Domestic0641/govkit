@@ -7,7 +7,8 @@
 //   node .agents/skills/move-from-old-kit/move.mjs worker <project> --role architect|grouping [--specs a,b] [--part n] [--model p/m] [--thinking e]
 //                                                                                       starts a visible Paseo worker on the project, detached; writes only .govkit/move/
 // SKILL.md beside this file says how to use each step. The skill is in no release and goes once the fifth project has moved.
-import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync, rmdirSync, renameSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, rmSync, rmdirSync, renameSync, mkdtempSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join, resolve, dirname} from 'node:path';
 import {realpathSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -29,13 +30,14 @@ const stop = (code, text, tail = NOTHING_WRITTEN) => refuse(code, 'stop', text, 
 const collapse = s => String(s ?? '').replace(/\s+/g, ' ').trim();
 const real = p => { try { return realpathSync(p); } catch { return resolve(p); } };
 const sha = data => createHash('sha256').update(data).digest('hex');
-const tryGit = (repo, args) => git(repo, args, {soft: true});
+const tryGit = (repo, args, env) => git(repo, args, {soft: true, ...(env ? {env} : {})});
 const moveDir = top => join(top, '.govkit', 'move'), proposalFile = top => join(moveDir(top), 'proposal.md'), stateFile = top => join(moveDir(top), 'state.json');
 const worktreePath = top => join(top, WORKTREES, BRANCH);
 
 // ---------------------------------------------------------------- reading a spec
 // A spec is `## Purpose`, then `### Requirement: <title>` blocks with `#### Scenario: <name>` parts whose lines are bold WHEN, THEN, AND or GIVEN.
 // GIVEN is carried into the WHEN of its scenario, AND into the WHEN or THEN it follows; so that the kit, which reads WHEN and THEN only, loses no condition.
+// In a scenario, a line that is only `---` with no step open (after a blank line or a scenario heading) is a divider and is skipped.
 export function readSpec(name, text) {
   const lines = String(text).replace(/\r\n/g, '\n').split('\n'), problems = [], requirements = [], purpose = [];
   let mode = null, req = null, sc = null, part = null;
@@ -76,6 +78,7 @@ export function readSpec(name, text) {
     if (mode === 'req' && req) { req.prose.push(l); return; }
     if (mode === 'scen' && sc) {
       if (!l.trim()) { part = null; return; }
+      if (!part && l.trimEnd() === '---') return;
       const bm = /^\s*[-*]\s+\*\*(WHEN|THEN|AND|GIVEN)\*\*:?\s*(.*)$/.exec(l);
       if (bm) { part = {kind: bm[1], text: bm[2].trim()}; sc.parts.push(part); }
       else if (/^\s*[-*]\s/.test(l)) bad(no, `a scenario line that is not a bold WHEN, THEN, AND or GIVEN: "${collapse(l).slice(0, 80)}"`);
@@ -205,10 +208,10 @@ export function survey(folder, {env = process.env} = {}) {
   S.history = {changes: arch('openspec/changes'), roadmaps: arch('roadmaps'), improvements: arch('improvements')};
   const wts = worktrees(top);
   S.branches = (tryGit(top, ['for-each-ref', '--format=%(refname:short)', `refs/heads/${CHANGE_PREFIX}`]) ?? '').split('\n').filter(Boolean).sort().map(b => ({
-    name: b, ahead: Number(tryGit(top, ['rev-list', '--count', `${S.default}..${b}`])?.trim() || 0), worktree: wts.find(w => w.branch === b)?.path ?? null}));
+    name: b, ...branchVerdict(top, S.default, b), worktree: wts.find(w => w.branch === b)?.path ?? null}));
   const folders = existsSync(join(top, 'openspec', 'changes')) ? readdirSync(join(top, 'openspec', 'changes')).filter(n => n !== 'archive' && statSync(join(top, 'openspec', 'changes', n)).isDirectory()) : [];
-  const inFlight = new Map(folders.map(n => [n, {name: n, folder: `openspec/changes/${n}`, branch: null}]));
-  for (const b of S.branches.filter(x => x.ahead > 0)) { const n = b.name.slice(CHANGE_PREFIX.length); inFlight.set(n, {name: n, folder: inFlight.get(n)?.folder ?? null, branch: b.name}); }
+  const inFlight = new Map(folders.map(n => [n, {name: n, folder: `openspec/changes/${n}`, branch: null, ahead: null, files: null}]));
+  for (const b of S.branches.filter(x => x.work)) { const n = b.name.slice(CHANGE_PREFIX.length); inFlight.set(n, {name: n, folder: inFlight.get(n)?.folder ?? null, branch: b.name, ahead: b.ahead, files: b.files}); }
   S.inFlight = [...inFlight.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
   S.roadmaps = unitsOf(files, 'roadmaps', 'roadmap.md');
   S.proposals = unitsOf(files, 'improvements', 'improvement.md');
@@ -240,6 +243,29 @@ export function survey(folder, {env = process.env} = {}) {
 }
 export const surveyFingerprint = S => sha(JSON.stringify(S));
 
+// One verdict per change/ branch: does it hold work the main branch lacks? `merged`: no commit the main branch lacks (deleted at the finish).
+// Otherwise it holds none only when a trial merge into the main branch exits 0 with the main branch's own tree; a different tree, a conflict,
+// any failure (unrelated history included) and a failed count all count as work, so a doubt never leads to a deletion. The trial merge writes its
+// objects to a temporary store that reads the project's as an alternate, and is removed afterwards: the project's store gains nothing.
+// For a branch that holds work, `files` is how many files differ from where it left the main branch (null when that is unknown).
+function branchVerdict(top, main, b) {
+  const n = tryGit(top, ['rev-list', '--count', `${main}..${b}`])?.trim(), ahead = n && /^\d+$/.test(n) ? Number(n) : null;
+  if (ahead === 0) return {ahead, merged: true, work: false, files: null};
+  let work = true;
+  if (ahead !== null) {
+    const objects = resolve(top, tryGit(top, ['rev-parse', '--git-common-dir'])?.trim() || '.git', 'objects'), tmp = mkdtempSync(join(tmpdir(), 'govkit-trial-merge-'));
+    try {
+      const tree = tryGit(top, ['merge-tree', '--write-tree', main, b], {GIT_OBJECT_DIRECTORY: tmp, GIT_ALTERNATE_OBJECT_DIRECTORIES: objects})?.split('\n')[0].trim();
+      const mainTree = tryGit(top, ['rev-parse', `${main}^{tree}`])?.trim();
+      work = !(tree && mainTree && tree === mainTree);
+    } finally { rmSync(tmp, {recursive: true, force: true}); }
+  }
+  if (!work) return {ahead, merged: false, work: false, files: null};
+  const base = tryGit(top, ['merge-base', main, b])?.trim(), diff = base ? tryGit(top, ['diff', '--name-only', '-z', base, b]) : null;
+  return {ahead, merged: false, work: true, files: diff === null ? null : diff.split('\0').filter(Boolean).length};
+}
+const holdsText = (x, main) => `${x.ahead ?? 'an unknown number of'} commit(s) and ${x.files ?? 'an unknown number of'} file(s) not on ${main}`;
+
 export function surveyText(S) {
   const L = [`Survey of ${S.top} (nothing was written)`, '', `Old kit: version ${S.version}; the project's default branch is ${S.default}.`, ''];
   L.push(`Files the old kit's own list names (${S.listed.files.length}), from ${S.listed.patterns.map(p => `\`${p}\``).join(', ') || 'no list'}:`, ...S.listed.files.map(f => `  ${f}`));
@@ -257,7 +283,7 @@ export function surveyText(S) {
   if (S.unreadable.length) L.push('', 'THE MOVE CANNOT REWRITE these, and every later step refuses this project until they are dealt with:', ...S.unreadable.flatMap(u => [`  ${u.file}`, ...u.problems.map(p => `    ${p}`)]));
   L.push('', `History kept whole: ${S.history.changes.length} archived change(s) under openspec/changes/archive, ${S.history.roadmaps.length} under roadmaps/archive, ${S.history.improvements.length} under improvements/archive.`, '');
   L.push(`Changes in flight (${S.inFlight.length}):`, ...(S.inFlight.length ? S.inFlight.map(c => `  ${c.name}${c.folder ? ` · folder ${c.folder}` : ''}${c.branch ? ` · branch ${c.branch}` : ''}`) : ['  none']), '');
-  L.push(`Every ${CHANGE_PREFIX} branch (${S.branches.length}), merged or not:`, ...(S.branches.length ? S.branches.map(b => `  ${b.name} · ${b.ahead ? `${b.ahead} commit(s) not on ${S.default}` : `merged into ${S.default}`}${b.worktree ? ` · held by the worktree ${b.worktree}` : ''}`) : ['  none']), '');
+  L.push(`Every ${CHANGE_PREFIX} branch (${S.branches.length}), merged or not:`, ...(S.branches.length ? S.branches.map(b => `  ${b.name} · ${b.merged ? `merged into ${S.default}` : b.work ? holdsText(b, S.default) : `${b.ahead} commit(s), and a merge into ${S.default} would change nothing`}${b.worktree ? ` · held by the worktree ${b.worktree}` : ''}`) : ['  none']), '');
   L.push(`Live roadmaps (${S.roadmaps.length}):`, ...(S.roadmaps.length ? S.roadmaps.map(u => `  ${u.key}`) : ['  none']));
   L.push(`Open proposals (${S.proposals.length}):`, ...(S.proposals.length ? S.proposals.map(u => `  ${u.key}`) : ['  none']), '');
   L.push(`Places outside the old kit's own files and openspec/ that name it (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`);
@@ -401,8 +427,9 @@ export function problemsOf(S, P) {
   for (const k of units.keys()) if (!P.wants.some(w => w.key === k)) out.push(`the ${S.roadmaps.some(u => u.key === k) ? 'live roadmap' : 'open proposal'} ${k} is not accounted for (offered, dropped or closed with a reason)`);
   for (const c of S.inFlight) {
     const x = P.changes.find(y => y.name === c.name);
-    if (!x) out.push(`the change in flight ${c.name} is neither finished nor parked in the proposal`);
-    else if (x.state === 'finished') out.push(`the change ${c.name} is still in flight (${c.branch ?? c.folder}); it is not finished: park it with the owner's words, or finish it under the old kit first`);
+    const ways = c.branch ? `; the branch ${c.branch} holds ${holdsText(c, S.default)}. Three ways out: finish it under the old kit, park it with the owner's words, or, when the owner says nothing in it is wanted, delete the branch on their yes and run the survey again` : '';
+    if (!x) out.push(`the change in flight ${c.name} is neither finished nor parked in the proposal${ways}`);
+    else if (x.state === 'finished') out.push(c.branch ? `the change ${c.name} is still in flight (${c.branch}); it is not finished${ways}` : `the change ${c.name} is still in flight (${c.folder}); it is not finished: park it with the owner's words, or finish it under the old kit first`);
     else {
       if (!x.owner) out.push(`the change ${c.name} is parked with no owner words ("owner: \\"…\\"")`);
       if (!x.target || (x.target !== 'new' && !P.capabilities.has(x.target))) out.push(`the parked change ${c.name} names no capability of the proposal (or new) after "for:"`);
@@ -411,7 +438,7 @@ export function problemsOf(S, P) {
   for (const x of P.changes) if (!S.inFlight.some(c => c.name === x.name)) out.push(`the proposal names a change "${x.name}" that the survey does not show in flight`);
   for (const b of S.branches) {
     if (b.worktree) out.push(`the branch ${b.name} is checked out in the worktree ${b.worktree}: remove that worktree first (git worktree remove <path>), keeping the branch`);
-    if (b.ahead > 0 && tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
+    if (!b.merged && tryGit(S.top, ['show-ref', '--verify', '--quiet', `refs/heads/${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`]) !== null) out.push(`the branch ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)} already exists, so ${b.name} cannot be renamed to it`);
   }
   const left = new Map(P.leave.map(x => [real(x.path), x]));
   for (const w of S.worktrees) {
@@ -464,9 +491,11 @@ export function askText(S, P) {
   L.push(S.publication?.policy ? `The publication policy "${S.publication.policy}" is carried from AGENTS.md into govkit.yaml, and its section is removed from AGENTS.md.` : S.publication ? `AGENTS.md has a publication policy section govkit cannot read ("${S.publication.word ?? 'no Policy line'}"): it is left as it is, and govkit.yaml gets govkit's default, manual.` : 'AGENTS.md sets no publication policy: govkit.yaml gets govkit\'s default, manual.');
   L.push('', P.settings ? `Settings of .osgk/ proposed for govkit.yaml: a check before a merge, ${JSON.stringify(P.settings.command)}, timeout ${P.settings.timeout}.` : 'Settings of .osgk/ proposed for govkit.yaml: none.');
   L.push(S.osgk.length ? `.osgk/ is kept whole under history/ (${S.osgk.map(o => o.file).join(', ')}).` : 'The project has no .osgk/.');
-  const gone = S.branches.filter(b => b.ahead === 0).map(b => `${b.name} (last commit ${lastCommit(S.top, b.name)})`), branches = S.branches.filter(b => b.ahead > 0).map(b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`);
+  const to = b => `${b.name} → ${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`;
+  const gone = S.branches.filter(b => b.merged).map(b => `${b.name} (last commit ${lastCommit(S.top, b.name)})`), branches = S.branches.filter(b => b.work).map(to), empty = S.branches.filter(b => !b.merged && !b.work).map(to);
   L.push('', `Branches to be deleted (${gone.length}), already merged into ${S.default}, so they hold nothing it does not (the report gives each last commit, so it can be made again):`, ...(gone.length ? gone.map(b => `  ${b}`) : ['  none']));
   L.push('', `Branches to be renamed (${branches.length}), not merged into ${S.default}, kept unchanged so that govkit does not mistake them for its own changes:`, ...(branches.length ? branches.map(b => `  ${b}`) : ['  none']));
+  L.push('', `Branches to be renamed (${empty.length}) that hold nothing ${S.default} lacks (a merge would change nothing), kept until you say which to keep; the report asks:`, ...(empty.length ? empty.map(b => `  ${b}`) : ['  none']));
   L.push('', `Places that name the old kit (${S.names.length} file${S.names.length === 1 ? '' : 's'}); the move lists them and edits none:`, ...(S.names.length ? S.names.map(n => `  ${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`) : ['  none']));
   const pk = k => S.paths.filter(x => x.kind === k), lines = n => `${n.file} (${n.lines.length} line${n.lines.length === 1 ? '' : 's'})`;
   L.push('', `Rules rewritten so they still apply to the moved folders, each path given history/ in front: ${pk('patterns').map(lines).join(', ') || 'none'}.`);
@@ -604,11 +633,11 @@ export function finish(folder, {owner, env = process.env} = {}) {
   }
   const code = S.paths.filter(x => x.kind === 'code');
   if (code.length) file('new', `Update the code and settings that still use the old folders' paths (${MOVED.map(m => `${m}/`).join(', ')})`, `The move put these folders under history/, so ${code.length} file(s) that use their paths may no longer work.`, `${code.slice(0, 20).map(n => `${n.file} (lines ${n.lines.map(x => x.n).slice(0, 8).join(', ')})`).join('; ')}${code.length > 20 ? `; and ${code.length - 20} more (the survey lists them)` : ''}.`);
-  for (const c of parked) { const kept = S.branches.some(x => x.ahead > 0 && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
-  const renamed = [], deleted = [];
+  for (const c of parked) { const kept = S.branches.some(x => x.work && x.name === `${CHANGE_PREFIX}${c.name}`); file(c.target, `Finish the parked change ${c.name}${kept ? ` (branch ${OLD_PREFIX}${c.name})` : ''}`, `The owner parked this change of the old kit when the project moved to govkit: "${c.owner}".`, `${kept ? `Its work is unchanged on the branch ${OLD_PREFIX}${c.name} (formerly ${CHANGE_PREFIX}${c.name})` : 'It has no unmerged branch'}${c.name && S.inFlight.find(x => x.name === c.name)?.folder ? `; its folder is under history/${S.inFlight.find(x => x.name === c.name).folder}` : ''}.`); }
+  const renamed = [], deleted = [], empty = [];
   for (const b of S.branches) {
-    if (b.ahead === 0) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); }
-    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); }
+    if (b.merged) { const last = lastCommit(top, b.name); git(top, ['branch', '-D', b.name]); deleted.push({name: b.name, last}); }
+    else { const to = `${OLD_PREFIX}${b.name.slice(CHANGE_PREFIX.length)}`; git(top, ['branch', '-m', b.name, to]); renamed.push(`${b.name} → ${to}`); if (!b.work) empty.push(`${to} · last commit ${lastCommit(top, to)}`); }
   }
   git(top, ['worktree', 'remove', '--force', W]);
   const dropped = P.placements.filter(p => p.dropped), droppedWants = P.wants.filter(w => w.kind === 'drop');
@@ -619,9 +648,10 @@ export function finish(folder, {owner, env = process.env} = {}) {
   L.push('', `Dropped: ${dropped.length} requirement(s) and ${droppedWants.length} want(s):`, ...dropped.map(p => `  requirement ${p.key}: ${p.reason}`), ...droppedWants.map(w => `  want ${w.key}: ${w.reason}`));
   L.push('', `Branches deleted, already merged into ${S.default} (${deleted.length}):`, ...deleted.map(d => `  ${d.name} · last commit ${d.last}`), ...(deleted.length ? [] : ['  none']));
   L.push('', `Branches renamed (${renamed.length}):`, ...renamed.map(r => `  ${r}`), ...(renamed.length ? [] : ['  none']));
-  L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  code and settings that use the old folders' paths, not edited: ${S.paths.filter(x => x.kind === 'code').map(n => n.file).join(', ') || 'none'}`, ...(P.leave.length ? [`  worktrees left as they were: ${P.leave.map(x => x.path).join(', ')}`] : []), `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
+  L.push('', 'Left for you:', `  follow-ups kept (${filed.length}): ${filed.join(', ') || 'none'}`, `  changes parked: ${parked.map(c => c.name).join(', ') || 'none'}`, `  places that name the old kit, not edited: ${S.names.map(n => n.file).join(', ') || 'none'}`, `  code and settings that use the old folders' paths, not edited: ${S.paths.filter(x => x.kind === 'code').map(n => n.file).join(', ') || 'none'}`, ...(P.leave.length ? [`  worktrees left as they were: ${P.leave.map(x => x.path).join(', ')}`] : []),
+    ...(empty.length ? [`  renamed branches that hold nothing ${S.default} lacks (${empty.length}); which do you want to keep? The others can then be deleted, and a deleted one can be made again from its last commit for about two weeks:`, ...empty.map(e => `    ${e}`)] : []), `  the merge of ${BRANCH} into ${S.default}, which needs your own yes`);
   L.push('', `To undo the move before the merge: delete the branch (git branch -D ${BRANCH}); rename the ${OLD_PREFIX} branches back${renamed.length ? ` (${renamed.map(r => `git branch -m ${r.split(' → ')[1]} ${r.split(' → ')[0]}`).join('; ')})` : ''}${deleted.length ? `; make each deleted branch again at its last commit (${deleted.map(d => `git branch ${d.name} ${d.last.split(' ')[0]}`).join('; ')})` : ''}; and drop the purposes and follow-ups the move recorded on the ${RECORDS_BRANCH} branch (${[...P.capabilities.keys()].map(purposeFile).join(', ')}${filed.length ? `, ${filed.map(i => `follow-ups/${i}.md`).join(', ')}` : ''}).`);
-  return {output: L.join('\n') + '\n', filed, renamed, deleted};
+  return {output: L.join('\n') + '\n', filed, renamed, deleted, empty};
 }
 
 // ---------------------------------------------------------------- workers

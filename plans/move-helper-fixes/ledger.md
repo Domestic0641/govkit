@@ -297,3 +297,124 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: move-helper-fixes
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 92b6148a6
+summary: Task 1 done: a lone `---` line in a scenario with no step open is skipped by the spec reader; two new tests cover it.
+task: 1
+outcome: done
+worker: tasks-20261208034630 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/move.mjs` (`readSpec`): in a scenario, when no step is open, a line that is exactly `---` after trimming end spaces is skipped; all other lines are read as before. The comment above the reader now says so.
+- `tests/govkit/move-from-old-kit.test.mjs`: two new cases beside the existing reader case. "a divider line after a scenario is skipped, and the spec reads equal to the same spec without it" and "a divider does not hide an OR line or prose after a blank line".
+
+## Proof observed
+`node --test --test-name-pattern "cannot rewrite|divider" tests/govkit/move-from-old-kit.test.mjs`: 3 tests, 3 pass, 0 fail (the two new cases and the existing "cannot rewrite" case). passed
+
+## Differs from the task
+no. A `---` directly after a step line with no blank line between is still read as a continuation of that step, as before ("no step is open" is read as: after a blank line or a scenario heading).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: move-helper-fixes
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 92b6148a6
+summary: The move helper decides whether a change/ branch holds work by a trial merge into the main branch, and every use reads that verdict
+task: 2
+outcome: done
+worker: tasks-20261208034914 · claude-bridge/claude-opus-5-5
+
+## Done
+- `.agents/skills/move-from-old-kit/move.mjs`: new `branchVerdict` gives each change/ branch `{ahead, merged, work, files}`. `merged` means no commit the main branch lacks. Otherwise the branch holds nothing only when `git merge-tree --write-tree <main> <branch>` exits 0 and its tree is the main branch's tree. A different tree, a conflict, any failure (unrelated history included) and a failed or unreadable count all give work. The trial merge writes to a temporary object store (`GIT_OBJECT_DIRECTORY` = a mkdtemp folder, with the project's store as `GIT_ALTERNATE_OBJECT_DIRECTORIES`), which is removed in `finally`. `files` is the number of files changed from the merge base to the branch, or null when there is no merge base. `tryGit` now takes an optional env.
+- The changes in flight, the existing `old-kit/` branch check, the ask's lists, the parked follow-up's branch, and the delete-or-rename at the finish now read `merged` or `work`; no place decides from the count any more. Only `merged` branches are deleted; every other branch is renamed `old-kit/<name>`.
+- The survey's branch line now gives one of three readings: "merged into main"; "N commit(s), and a merge into main would change nothing"; or "N commit(s) and M file(s) not on main", where an unknown count reads "an unknown number of".
+- The ask adds a list, "Branches to be renamed (n) that hold nothing main lacks …, kept until you say which to keep". Under "Left for you", the report lists those renamed branches with their last commits. It asks which to keep, says the others can then be deleted, and says a deleted branch can be made again from its last commit for about two weeks. `finish` also returns `empty`.
+- The two refusals for a change in flight with a branch now give its commit and file counts and name the three ways out. The message for a change in flight with only a folder is unchanged.
+- `tests/govkit/move-from-old-kit.test.mjs`: one new survey case, "each change/ branch holds work or not by a trial merge …", with nine branches (merge-only, squashed, squashed then main moved on, already merged; real, evil merge, conflict, unrelated, the fixture's own). It checks each verdict, the in-flight list, the unknown file count, the branch lines, and that the project's object files are the same before and after. The refusal table gets one new row for the size and the three ways; the two existing rows still match. The finish case adds a merge-only branch `change/empty-one`: the ask lists it, it is renamed and not deleted, and the report's question names it with its last commit. The assertions on the two existing branches stay.
+
+## Proof observed
+`node --test --test-name-pattern "holds|refuses each broken rule|deletes the merged" tests/govkit/move-from-old-kit.test.mjs` gave tests 4, pass 4, fail 0 (about 5 s). The first run failed on the new refusal row: the in-flight entry stored the count under the wrong field name, so it read "an unknown number of commit(s)". After that fix the run above passed. passed
+
+## Differs from the task
+no. Detail: "fully merged" (deleted) is the stored `merged` flag, set in the survey from a successful count of zero. The decisions read that flag, not the count. The survey's "lists what an old-kit project holds" case is not covered by the Proof and was not run, as the testing standard says. Its assertions read only fields that still exist (`ahead`, and name/folder/branch of the in-flight entries).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- `git-store.mjs` treats `merge-tree` as a call that may change refs, so each trial merge clears the command's git memo · why: surveys of projects with many branches repeat their read-only git calls · seen: govkit/bin/lib/git-store.mjs askOnly/afterCall, while adding the trial merge · for: new
+
+## Findings
+- [note] The survey's `S.branches` entries gain `merged`, `work` and `files`, and the in-flight entries gain `ahead` and `files`, so the survey fingerprint changes. A move applied under the old helper would stop at finish with survey-changed (as plan review note 4 expects) · evidence: move.mjs surveyFingerprint, finish
+
+---
+
+entry: 7
+kind: evidence
+record: plan-ledger
+plan: move-helper-fixes
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 92b6148a6
+summary: The move guide now says what the helper does about dividers in specs and about branches: one rule for which branches are deleted and which renamed, the owner's three ways for a branch that holds work, and the question about renamed empty branches after the move.
+task: 3
+outcome: done
+worker: tasks-20261208035150 · claude-bridge/claude-fable-5-2
+
+## Done
+One file, `.agents/skills/move-from-old-kit/SKILL.md`; its reader is the agent that runs a move; it is documentation for users. Nothing else was touched.
+
+- New section "The `change/` branches": the one statement of the rule, as a table of the three verdicts the code gives (fully merged: deleted, last commit in the report; holds nothing, by the trial merge `git merge-tree --write-tree`: not in flight, renamed, listed apart in the ask, asked about in the report; holds work, when the trial merge would change something, conflict or cannot be run: in flight, renamed). It says a doubt counts as work, that the trial merge writes nothing into the project, that it needs git 2.38 or later, and that with an older git every branch not fully merged counts as holding work.
+- Step 6 and the passage on what `finish` does no longer state the rule; both point to that section. The survey's list of branches names the three verdicts and points to it.
+- Step 7: when the report lists renamed branches that hold nothing, the agent asks the owner which to keep and deletes the others only on their yes, and only those they name.
+- "Changes in flight": what counts as in flight (a folder, or a branch that holds work), and the owner's three ways for one: finish under the old kit, park, or delete the branch on their yes and run the survey again (a folder still keeps the change in flight). "Live work" points to it instead of repeating it.
+- Refusals table: `unreadable-spec` names every problem the reader raises and says a lone `---` after a scenario, with a blank line before it, is a divider that is left out; `check-refused` says the refusal for a branch that holds work gives how much it holds and the three ways out.
+- Undo recipe: a renamed empty branch deleted on the owner's answer is made again from the last commit the report gives.
+
+Each claim was checked against `move.mjs` as tasks 1 and 2 left it (`readSpec`, `branchVerdict`, `problemsOf`, `askText`, `finish`).
+
+## Proof observed
+`grep -c "already in the default branch's history" .agents/skills/move-from-old-kit/SKILL.md` printed 0, and `grep -n "merge-tree\|would change nothing" .agents/skills/move-from-old-kit/SKILL.md` printed one line (223, the "holds nothing" row). passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A `---` line directly under a step line, with no blank line between, is not skipped by the reader: it is joined to that step's text ("… ---") and raises no problem. The guide describes only the divider after a blank line, which is what the plan names · evidence: `.agents/skills/move-from-old-kit/move.mjs` `readSpec` (the divider skip applies only when no step is open; otherwise the continuation branch runs)
+- [note] The report's line on renamed empty branches says a deleted one can be made again "for about two weeks"; the guide does not repeat that figure, as it depends on the project's git settings · evidence: `move.mjs` `finish`, the "Left for you" lines

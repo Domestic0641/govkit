@@ -207,6 +207,38 @@ describe('survey', () => {
     const plain = mk(); git(plain, 'init', '-q', '-b', 'main'); refuses(() => survey(plain), /no-old-kit/);
   });
 
+  test('a divider line after a scenario is skipped, and the spec reads equal to the same spec without it', () => {
+    const base = '## Purpose\nx\n\n## Requirements\n\n### Requirement: A\nsentence\n\n#### Scenario: s\n- **WHEN** a\n- **THEN** c\n\n';
+    const plain = readSpec('d', base + '#### Scenario: t\n- **WHEN** b\n- **THEN** d\n');
+    const dived = readSpec('d', base + '---  \n\n#### Scenario: t\n- **WHEN** b\n- **THEN** d\n\n---\n');
+    assert.deepEqual(dived.problems, []); assert.deepEqual(dived, plain);
+  });
+  test('a divider does not hide an OR line or prose after a blank line', () => {
+    const r = readSpec('d', '## Purpose\nx\n\n### Requirement: A\ns\n\n#### Scenario: s\n- **WHEN** a\n- **OR** b\n- **THEN** c\n\n---\n\nloose prose\n');
+    assert.equal(r.problems.length, 2); assert.match(r.problems[0], /not a bold WHEN, THEN, AND or GIVEN/); assert.match(r.problems[1], /text in a scenario/);
+  });
+  test('each change/ branch holds work or not by a trial merge into main, and the survey writes nothing into the git store', () => {
+    const p = oldProject(), c = (msg, files) => { for (const [f, t] of Object.entries(files)) put(p, f, t); git(p, 'add', '-A'); git(p, 'commit', '-q', '-m', msg); };
+    const on = (b, fn) => { git(p, 'checkout', '-q', b); fn(); git(p, 'checkout', '-q', 'main'); };
+    for (const b of ['merge-only', 'squashed', 'moved-on', 'real', 'evil', 'conflict']) git(p, 'branch', `change/${b}`);
+    on('change/squashed', () => c('sq', {'src/sq.py': 'sq\n'})); on('change/moved-on', () => c('mo', {'src/mo.py': 'mo\n'}));
+    on('change/real', () => c('real', {'src/real.py': 'real\n'})); on('change/conflict', () => c('theirs', {'src/app.py': 'print(\'theirs\')\n'}));
+    c('main moves', {'src/app.py': 'print(\'main\')\n', 'src/sq.py': 'sq\n'}); c('main squashed mo', {'src/mo.py': 'mo\n'}); c('main moves on', {'src/later.py': 'later\n'});
+    on('change/merge-only', () => git(p, 'merge', '-q', '--no-ff', '-m', 'merge main', 'main'));
+    on('change/evil', () => { git(p, 'merge', '-q', '--no-ff', '--no-commit', 'main'); put(p, 'src/hand.py', 'hand\n'); git(p, 'add', '-A'); git(p, 'commit', '-q', '-m', 'merge with a hand-made file'); });
+    git(p, 'checkout', '-q', '--orphan', 'change/unrelated'); git(p, 'rm', '-rq', '--cached', '.'); put(p, 'other.txt', 'x\n'); git(p, 'add', 'other.txt'); git(p, 'commit', '-q', '-m', 'unrelated');
+    git(p, 'checkout', '-q', '-f', 'main'); git(p, 'clean', '-fdq');
+    const objects = () => execFileSync('find', [join(p, '.git', 'objects'), '-type', 'f'], {encoding: 'utf8'}).split('\n').sort().join('\n'), before = objects();
+    const S = survey(p), v = Object.fromEntries(S.branches.map(b => [b.name.slice(7), b.work]));
+    assert.equal(objects(), before, 'the trial merges wrote nothing into the project\'s store');
+    assert.deepEqual(v, {'merge-only': false, squashed: false, 'moved-on': false, 'merged-one': false, 'open-one': true, real: true, evil: true, conflict: true, unrelated: true});
+    const by = n => S.branches.find(b => b.name === `change/${n}`);
+    assert.equal(by('unrelated').files, null, 'unrelated history: the file count is unknown'); assert.equal(by('real').files, 1);
+    assert.deepEqual(S.inFlight.map(x => x.name), ['conflict', 'evil', 'live-one', 'open-one', 'real', 'unrelated'], 'a branch that holds nothing is not in flight');
+    const out = surveyText(S);
+    assert.match(out, /change\/merge-only · 1 commit\(s\), and a merge into main would change nothing/); assert.match(out, /change\/merged-one · merged into main/);
+    assert.match(out, /change\/real · 1 commit\(s\) and 1 file\(s\) not on main/); assert.match(out, /change\/unrelated · 1 commit\(s\) and an unknown number of file\(s\) not on main/);
+  });
   test('a spec the move cannot rewrite is named, and every later step refuses the project', () => {
     const r = readSpec('odd', '## Purpose\nx\n\n## Requirements\n\n### Requirement: A\nsentence\n\n#### Scenario: s\n- **WHEN** a\n- **MAYBE** b\n- **THEN** c\n\n#### Scenario: t\n- **WHEN** only a when\n');
     assert.equal(r.problems.length, 2); assert.match(r.problems[0], /not a bold WHEN, THEN, AND or GIVEN/); assert.match(r.problems[1], /no THEN/);
@@ -241,6 +273,7 @@ describe('check', () => {
       ['an open proposal not accounted for', variant('- `improvements/features/idea` · keep · for: new · Idea of faster sync\n', ''), /open proposal improvements\/features\/idea is not accounted for/],
       ['a kept want with no capability', variant('keep · for: new', 'keep'), /improvements\/features\/idea is kept but names no capability/],
       ['a change in flight neither finished nor parked', variant('- `open-one` · parked · for: new · owner: "park this too"\n', ''), /change in flight open-one is neither finished nor parked/],
+      ['a branch with work names its size and the three ways out', variant('- `open-one` · parked · for: new · owner: "park this too"\n', ''), /open-one[^\n]*holds 1 commit\(s\) and 1 file\(s\)[^\n]*finish it under the old kit[^\n]*park it[^\n]*delete the branch on their yes and run the survey again/],
       ['a change called finished that is still in flight', variant('`open-one` · parked · for: new · owner: "park this too"', '`open-one` · finished'), /change open-one is still in flight/],
       ['a parked change with no owner words', variant('owner: "park this too"', 'owner: '), /open-one is parked with no owner words/],
       ['an out-of-date drop that is placed', variant('- `reporting/Old thing` → dropped: the retired laptop no longer exists', '- `reporting/Old thing` → remote-runner'), /reporting\/Old thing is recommended "drop" but is placed in remote-runner/],
@@ -413,7 +446,11 @@ describe('at scale, paths into the old folders, and live work', () => {
 
 describe('finish', () => {
   test('commits the branch and the records with the owner\'s words, deletes the merged change/ branch, renames the other, removes the worktree and prints the report', () => {
-    const p = withProposal(oldProject()), tip = git(p, 'rev-parse', 'main'), W = join(p, '.govkit', 'worktrees', BRANCH), env = {...process.env, GOVKIT_SESSION: 'test'};
+    const p = withProposal(oldProject()), W = join(p, '.govkit', 'worktrees', BRANCH), env = {...process.env, GOVKIT_SESSION: 'test'};
+    git(p, 'branch', 'change/empty-one'); put(p, 'src/later.py', 'later\n'); git(p, 'add', 'src/later.py'); git(p, 'commit', '-q', '-m', 'main moves');
+    git(p, 'checkout', '-q', 'change/empty-one'); git(p, 'merge', '-q', '--no-ff', '-m', 'merge main', 'main'); git(p, 'checkout', '-q', 'main');
+    const tip = git(p, 'rev-parse', 'main'), emptyTip = git(p, 'rev-parse', 'change/empty-one').trim();
+    assert.match(check(p).output, /Branches to be renamed \(1\) that hold nothing main lacks[^\n]*\n\s+change\/empty-one → old-kit\/empty-one/);
     refuses(() => finish(p, {owner: 'yes', env}), /no-worktree/);
     const mergedTip = git(p, 'rev-parse', 'change/merged-one').trim(), openTip = git(p, 'rev-parse', 'change/open-one').trim();
     apply(p, {kit});
@@ -430,7 +467,7 @@ describe('finish', () => {
     // the change/ branches
     const names = git(p, 'branch', '--format=%(refname:short)').split('\n').filter(Boolean);
     const mergedLast = mergedTip;
-    assert.ok(!names.some(n => n.startsWith('change/')) && names.includes('old-kit/open-one') && !names.includes('old-kit/merged-one'), names.join(','));
+    assert.ok(!names.some(n => n.startsWith('change/')) && names.includes('old-kit/open-one') && names.includes('old-kit/empty-one') && !names.includes('old-kit/merged-one'), names.join(','));
     assert.equal(git(p, 'branch', '--list', 'change/merged-one').trim(), '', 'the merged branch is deleted');
     assert.equal(git(p, 'rev-parse', 'old-kit/open-one').trim(), openTip, 'the unmerged branch keeps its commits');
     assert.equal(git(p, 'rev-list', '--count', 'main..old-kit/open-one').trim(), '1', 'nothing in a renamed branch changed');
@@ -451,7 +488,8 @@ describe('finish', () => {
     // the report
     for (const re of [/^The move of .* is committed on the branch move-to-govkit/, /Moved:\n\s+reporting \(2 requirements\) → remote-runner/, /capability exit-codes: 1 requirements/, /Kept as history, unchanged:\n\s+openspec → history\/openspec/, /\.osgk → history\/\.osgk/,
       /Removed: \d+ item\(s\) of the old kit/, /AGENTS\.md \(the old block only\)/, /Dropped: 1 requirement\(s\) and 1 want\(s\)[\s\S]*requirement reporting\/Old thing: the retired laptop[\s\S]*want improvements\/features\/idea-b: overtaken/,
-      new RegExp(`Branches deleted, already merged into main \\(1\\):\\n\\s+change/merged-one · last commit ${mergedLast} `), /Branches renamed \(1\):\n\s+change\/open-one → old-kit\/open-one/, /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
+      new RegExp(`Branches deleted, already merged into main \\(1\\):\\n\\s+change/merged-one · last commit ${mergedLast} `), /Branches renamed \(2\):\n\s+change\/empty-one → old-kit\/empty-one\n\s+change\/open-one → old-kit\/open-one/,
+      new RegExp(`renamed branches that hold nothing main lacks \\(1\\); which do you want to keep\\? The others can then be deleted, and a deleted one can be made again from its last commit for about two weeks:\\n\\s+old-kit/empty-one · last commit ${emptyTip} `), /follow-ups kept \(4\)/, /changes parked: live-one, open-one/, /places that name the old kit, not edited: README\.md/, /the merge of move-to-govkit into main, which needs your own yes/,
       /To undo the move before the merge: delete the branch \(git branch -D move-to-govkit\); rename the old-kit\/ branches back[\s\S]*git branch -m old-kit\/open-one change\/open-one[\s\S]*make each deleted branch again at its last commit \(git branch change\/merged-one [0-9a-f]{40}\)[\s\S]*drop the purposes and follow-ups/]) assert.match(r.output, re);
     refuses(() => finish(p, {owner: words, env}), /no-worktree/);
   });
