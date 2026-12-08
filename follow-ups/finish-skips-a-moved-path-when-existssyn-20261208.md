@@ -29,5 +29,5 @@ none
 - for: distribution
 - seen-in: move-keeps-ignored-files
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: no
