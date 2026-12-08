@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: one-readable-timer
 - project: none
-- status: offered
-- note:
+- status: dropped
+- note: dropped: yes to all
