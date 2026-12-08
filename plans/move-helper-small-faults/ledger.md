@@ -221,3 +221,108 @@ none
 
 ## Findings
 - [note] The guide says a failed finish is undone "as it says", not "with the commands given", and says it fails "at its commit of the move's branch or at a later step": the helper's undo list can hold a line that is not a command ("drop from the records branch: …"), and a failure of the commit itself also gives `finish-failed`, with nothing listed as done · evidence: .agents/skills/move-from-old-kit/move.mjs `finishFailed` and the `try` in `finish`
+
+---
+
+entry: 5
+kind: delivery-review
+record: plan-ledger
+plan: move-helper-small-faults
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a256a3-4264-702e-be97-0c2f3f083619
+authority: none needed
+base: 657926145
+summary: Both tasks are delivered as planned and proven; the guide, helper and tests stay inside the parts listed; two notes (the plan cites the wrong research numbers, and a failed commit's undo list leaves out deleting the move's branch), no open finding
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 1 · `node --test --test-name-pattern "fails part-way|commits the branch and the records|has changed since apply" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 5.5 s
+        1..3
+    ok 1 - finish
+      ---
+      duration_ms: 4901.431084
+      type: 'suite'
+      ...
+    1..1
+    # tests 3
+    # suites 1
+    # pass 3
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 5443.672277
+- task 2 · `node --test --test-name-pattern "refusal table" tests/govkit/move-from-old-kit.test.mjs` · exit 0 · 0.3 s
+    # Subtest: the guide's refusal table has a row for every refusal the helper can give
+    ok 1 - the guide's refusal table has a row for every refusal the helper can give
+      ---
+      duration_ms: 3.026496
+      type: 'test'
+      ...
+    1..1
+    # tests 1
+    # suites 0
+    # pass 1
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 301.017194
+
+## Mechanical check
+- Size: 3 files changed, +71 -9 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: 4.1 [note] The guide says a failed finish is undone "as it says", not "with the commands given", and says it fails "at its commit of the move's branch or at a later step": the helper's undo list can hold a line that is not a command ("drop from the records branch: …"), and a failure of the commit itself also gives `finish-failed`, with nothing listed as done · evidence: .agents/skills/move-from-old-kit/move.mjs `finishFailed` and the `try` in `finish`
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 512.3 s (expected 300 s)
+- Ran long: the project's check took 512.3 s (expected 300 s); it passed, and a follow-up is offered
+- Proof lines: task 1 80d81ddcc93f; task 2 e0ea3b679ee0
+- Checked on: code 9e7aeab2c5176fb39c422ddbb69c90fec495712e · default branch d01ba68fb92fdcb3246d993bf5e32858ca8d0336 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+The mechanical check (both proofs exit 0; size 3 files, +71 -9; no file changed outside a step or Read line; no named file left unchanged; no evidence differing from its task; the project check passed in 512.3 s against 300 s expected, flagged as long with a follow-up offered; one note finding, 4.1), the plan, evidence entries 3 and 4, the changed-file list, and the diff b0e9e09ee..657926145 of `SKILL.md`, `move.mjs` and `tests/govkit/move-from-old-kit.test.mjs`. The packet's research entries #53 and #54 are about another change (card-lines-kept); this change's research is #55 and #56 on the records branch, which I read for parts 2, 4 and 5 (see Findings).
+
+## Is each task delivered as planned?
+- Task 1 (a failed finish says what it did; the follow-ups name the move): yes. In `finish`, everything from the commit on the move's branch through the worktree removal sits in one `try`. Each change is noted as it is made: the commit with its short id, the purposes, each follow-up id, each deleted branch with its last commit, each rename, and the worktree removal. The `catch` throws one `finish-failed (stop)` Refusal built by `finishFailed`. It gives the cause's first line, "Done before it failed:" with one line per step, then "To undo it:" and "Then start the move again from apply." It does not say "Nothing was written" and undoes nothing itself (1.2, 1.3). The checks before the commit are untouched, so their order and refusals are unchanged, and no field was added to the survey or the state file. The successful path does the same git and record calls in the same order (1.4). `file` now stores `seenIn: 'move-from-old-kit'` (1.5). The proof ran in the mechanical check (3 pass, 0 fail) and covers the new "fails part-way" case and the two existing finish cases.
+- Task 2 (the guide names the push; its table has every refusal): yes. The paragraph on pushing is near the top, and step 8 points to it. The table rows are as planned: `check-refused` widened, plus `unknown-step` and `finish-failed`. The undo section has its sentence. The "refusal table" test passed in the mechanical check (1 pass). The evidence says it failed before the guide was edited, naming the two missing codes.
+
+## Did anything unplanned change?
+Nothing. The diff stat also shows `plans/move-helper-small-faults/ledger.md`. That is this change's own ledger (evidence entries 3 and 4), a record and not a deliverable. Inside the three files, every hunk belongs to its task. The only other edit is the `let sha1` / hoisted `filed, renamed, deleted, empty` declarations, which the `try` needs so the report after it can read them.
+
+Scope:
+- Parts: every changed file is in Parts affected. The distribution scenario is planned for acceptance, and nothing under `govkit/bin/lib/` was touched.
+- Ratings: risk stays high, with no new behaviour on success. Openness is still low. Reach is still low: only the skill and its test.
+- Requirements the item did not name:
+  - The authority requirement on pushing: the guide's new paragraph agrees with it.
+  - The follow-ups rule on the "direct work" label: `move-from-old-kit` is a valid name, and the rule allows a named label for named work.
+  - A move between apply and finish: nothing feeds the proposal hash or the survey fingerprint (research #56, part 5). The added "called finished" words are guide text only; `problemsOf` is unchanged.
+  - No requirement is made untrue.
+
+## Was every action taken covered by an approval?
+Compared the evidence's "Actions that needed a yes" (entry 3: none; entry 4: none), the tasks' "Actions: none" lines, and the plan's "Actions that need a yes: none". None was taken. The diff writes into no other project, pushes nothing and installs nothing.
+
+## Were the planned tests and documents made?
+- Tests:
+  - Failing finish: made with a real fault and no test-only option on `finish`. The records branch is checked out in a second worktree, left on the owner's words. The test checks the code, the one done line, the exact undo lines, the absence of "Nothing was written", that main is unchanged and that the commit exists. It removes the second worktree in `finally`.
+  - Label: one `deepEqual` on the stored `seenIn` in the existing successful case.
+  - Existing finish cases: unchanged apart from that one planned assertion.
+  - Refusal table: compares the `stop('…')` codes and the `…-failed (stop)` codes with the backticked codes in the table's first column, and guards against an empty scan.
+  - All were run by the mechanical check.
+- The document (`SKILL.md`, for the agent running a move): makes each planned point once, and each is true of `move.mjs` as built. The `finish-failed` row's "undo exactly that as it says" covers the non-command line "drop from the records branch: …", as note 4.1 explains.
+
+## Is each scenario shown by evidence?
+- The twelve unchanged scenarios of the move requirement ("Changes in flight" through "The report"): shown by the project check passing on 9e7aeab2c. No existing test assertion changed except the planned label assertion.
+- "A finish that fails part-way": shown by the new test, which passed in task 1's proof. The message lists the branch commit as done and gives the commands that undo it, and the default branch stays where it was.
+To check: in the change's worktree, run `node --test --test-name-pattern "fails part-way" tests/govkit/move-from-old-kit.test.mjs`. It should pass. Then read the `finish-failed` row and the "A push needs the owner's own words" paragraph in `.agents/skills/move-from-old-kit/SKILL.md`.
+
+## What could be improved
+- The delivery-review packet gives the reviewer the research by the numbers the plan cites, so a wrong citation hands over another change's research with no warning · why: the reviewer reads the wrong evidence unless they check the records branch themselves · seen: this packet carried #53/#54 (card-lines-kept) for move-helper-small-faults, whose research is #55/#56 · for: research
+
+## Findings
+- [note] The plan's "Research relied on" cites `#53` and `#54`; this change's research is #55 (question) and #56 (report) on the records branch, and #53/#54 belong to card-lines-kept · evidence: plans/move-helper-small-faults/plan.md "Research relied on"; records:research.md entries 53-56
+- [note] When the commit on the move's branch itself fails (for example, a project commit hook), the undo list gives only the worktree removal and not `git branch -D move-to-govkit`, though task 1.3 lists deleting the move's branch. Starting again from apply then refuses `branch-exists`, which prints both commands, so the move recovers · evidence: .agents/skills/move-from-old-kit/move.mjs `finishFailed` (`if (undo.committed)`); `branch-exists` at move.mjs:551
+- [note] A deleted branch whose last commit could not be read (`lastCommit` returns `unknown`) would get the undo line `git branch <name> unknown` · evidence: .agents/skills/move-from-old-kit/move.mjs `lastCommit` (line 601) and `finishFailed`
