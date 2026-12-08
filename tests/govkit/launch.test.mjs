@@ -327,3 +327,21 @@ test('setWakeup that fails makes nothing', () => {
   const r = setWakeup(dir.l, {session: 's', first: new Date(Date.now() + 3_600_000), prompt: 'p', name: 'n'});
   assert.deepEqual(r, {ok: false, why: 'daemon down'});
 });
+
+test('a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier', () => {
+  for (const [at, zone] of [['2026-12-08T10:57:00Z', 'UTC'], ['2026-12-08T10:30:00Z', 'UTC'], ['2026-12-08T23:57:00Z', 'UTC'], ['2026-12-08T23:45:00Z', 'Europe/Berlin']]) {
+    const {l, calls} = fakePaseo({'heartbeat create': {out: {id: 'hb1'}}});
+    const first = new Date(at), now = new Date(first.getTime() - 60_000);
+    const r = setWakeup(l, {session: 's', first, prompt: 'p', name: 'n', timeZone: zone, now});
+    assert.equal(r.ok, true, at);
+    assert.equal(r.times[0].getTime(), first.getTime(), `${at}: the first check`);
+    assert.ok(r.times.length >= 3, `${at}: the first check and two later times`);
+    r.times.forEach((t, i) => { assert.ok(t >= first, `${at}: none earlier`); assert.equal(t.getTime(), first.getTime() + i * 600_000, `${at}: ten minutes apart`); });
+    assert.equal(r.expires.getTime(), r.times.at(-1).getTime() + 600_000);
+    // The line, read back in the zone it names, holds exactly those moments.
+    const c = calls()[0], cron = c[c.indexOf('--cron') + 1], tz = c[c.indexOf('--timezone') + 1];
+    const [mins, hour, day, month] = cron.split(' ');
+    assert.deepEqual(mins.split(',').map(Number), r.times.map(t => Number(cronAt(t, tz).split(' ')[0])), `${at}: the minutes`);
+    r.times.forEach(t => assert.deepEqual(cronAt(t, tz).split(' ').slice(1, 4), [hour, day, month], `${at}: one clock hour of ${tz}`));
+  }
+});

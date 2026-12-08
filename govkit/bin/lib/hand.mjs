@@ -780,7 +780,16 @@ function rewake(ctx, {file, h, session, at, within, was = h.session}) {
   // A record from before there was one timer may hold several: they are removed, and one is set.
   let id = ids[0] ?? null;
   // A timer of another session cannot be moved by this one (a take-over): it is removed, and one is set for this session.
-  if (ids.length > 1 || (id && (!h.wakeups?.expires || (was && was !== session)))) { removeWakeup(l, ids); id = null; }
+  if (ids.length > 1 || (id && (!h.wakeups?.expires || (was && was !== session)))) {
+    // The removal is checked: where it failed, the record keeps the old ids and says so, and no new timer is set.
+    const g = removeWakeup(l, ids);
+    if (!g.ok) {
+      const why = `the old timer could not be removed: ${g.failed.map(f => `${f.id}: ${f.why}`).join('; ')}`, now = readJson(file) ?? h;
+      writeJson(file, {...now, wakeups: {...(now.wakeups ?? {}), ids: g.failed.map(f => f.id)}, firstCheck: first, wakeupWhy: why});
+      return {ok: false, why, kept: true};
+    }
+    id = null;
+  }
   const r = moveWakeup(l, {session, id, expires: h.wakeups?.expires, at, every: 10, within, name: timerName(h), env: ctx.env, prompt});
   const now = readJson(file) ?? h;
   if (!r.ok) { writeJson(file, {...now, wakeups: r.kept ? now.wakeups : undefined, firstCheck: first, wakeupWhy: r.why}); return r; }

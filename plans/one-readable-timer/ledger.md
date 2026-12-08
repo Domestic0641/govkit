@@ -417,3 +417,41 @@ revised meaning; changed since the last approval: the tasks (task 3 added). Caus
 - ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
 - a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
 - a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+
+---
+
+entry: 6
+kind: evidence
+record: plan-ledger
+plan: one-readable-timer
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 489747480
+summary: The first timer now always holds the first check and at least two later times, and a failed removal keeps the old id.
+task: 3
+outcome: done
+worker: tasks-20261208150123 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs`: new `lineZone`; `setWakeup` writes the line in a zone whose clock is off by half an hour (Asia/Kolkata, else UTC, else Asia/Kathmandu) when the first check falls after minute 30 of the given zone's hour. The first check and the times after it then lie in one clock hour of that zone, with the expiry still ten minutes after the last check. The zone is returned and recorded as before.
+- `govkit/bin/lib/hand.mjs` `rewake`: the removal of old ids (several, or a taken-over session's) is checked. Where it failed, the record keeps the ids that could not be removed, `wakeupWhy` says so, no new timer is set, and `{ok: false, why, kept: true}` is returned.
+- `tests/govkit/launch.test.mjs`: one case for a first check at minute 57, at minute 30, across midnight, and 23:45 in Europe/Berlin; it checks the first check, at least two later ten-minute times, none earlier, and the cron line read back in its zone.
+- `tests/govkit/hand-return.test.mjs`: one case: a failing removal leaves the old ids in the record and sets no second timer.
+
+## Proof observed
+`node --test tests/govkit/launch.test.mjs tests/govkit/hand-return.test.mjs`: launch.test.mjs 55 pass, 0 fail; hand-return.test.mjs run alone 26 pass, 0 fail (the combined run's summary showed only the launch file's 55; each file run to its end passes). passed
+
+## Differs from the task
+No. `moveWakeup` (moves after the first set) is unchanged, so a moved timer still keeps to the host zone's clock hour; the task named only the first set.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A moved timer (`moveWakeup`) can still hold fewer than three times when the move falls late in an hour; it could use the same half-hour zone choice · why: the same late-hour shortfall as in the first set · seen: `moveWakeup` in launch.mjs · for: sessions
+
+## Findings
+none

@@ -374,11 +374,18 @@ function timerTimes({first, every, within, now, timeZone, until = null}) {
   const all = wakeTimes({first, every, within, now}), h = hourOf(all[0], timeZone);
   return all.filter(t => hourOf(t, timeZone) === h && (!until || t <= until));
 }
+// A cron line keeps one clock hour, so a first check in the second half of an hour would leave fewer than three times on it. In a zone whose clock is half an
+// hour off, the first check falls in the first half of that zone's hour, and the times after it stay in the same hour.
+function lineZone(first, timeZone) {
+  if (clockIn(first, timeZone).minute <= 30) return timeZone;
+  return ['Asia/Kolkata', 'UTC', 'Asia/Kathmandu'].find(z => clockIn(first, z).minute <= 30) ?? timeZone;
+}
 // Sets the timed wake-up of `session`: ONE heartbeat under `name` that fires at the first time and at the later ten-minute times of the same hour, with no limit on
 // its runs and an expiry ten minutes after its last time. {ok: true, ids: [id], times: [Date], timeZone, expires: Date} or {ok: false, why}, or the "cannot" answer.
 export function setWakeup(l, {session, first, every = 10, within = 60, prompt, name, timeZone = zoneOf(), now = new Date(), env = process.env}) {
   if (!has(l, 'wakeup')) return cannot('wakeup');
   if (!session) return {ok: false, why: 'no session to wake'};
+  timeZone = lineZone(wakeTimes({first, every, within, now})[0], timeZone);
   const times = timerTimes({first, every, within, now, timeZone}), expires = new Date(times.at(-1).getTime() + 10 * 60_000);
   const ttl = Math.max(1, Math.ceil((expires.getTime() - now.getTime()) / 60_000));
   try {

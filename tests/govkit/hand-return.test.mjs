@@ -436,3 +436,17 @@ test('the status says of each hand-over whether its worker is out and for how lo
     assert.match(status(x).output, new RegExp(`- ${id}: research for plan p1 · filed · session n1`));
   });
 });
+
+test('a removal of the old timer that fails leaves the old id in the record and sets no second timer', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, calls, set, id} = handedOut(repo, svc);
+    const made = heartbeats(calls).length;
+    set({...HOST, inspect: {out: RUNNING}, 'schedule delete': {err: 'locked', code: 1}});
+    rec(repo, id, {wakeups: {ids: ['a', 'b'], first: minutesAgo(30), times: [minutesAgo(30)], timeZone: 'UTC'}, firstCheck: minutesAgo(30)});
+    refused('wakeup-failed', () => handAgain(x, {id, minutes: 25}), /could not be moved/);
+    assert.equal(heartbeats(calls).length, made, 'no second timer');
+    const h = handJson(repo, id);
+    assert.deepEqual(h.wakeups.ids, ['a', 'b'], 'the old ids stay in the record'); assert.match(h.wakeupWhy, /could not be removed/);
+  });
+});
