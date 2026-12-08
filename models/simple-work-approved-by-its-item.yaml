@@ -1,0 +1,6 @@
+# The owner's model choices for the change simple-work-approved-by-its-item (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "claude-bridge/claude-fable-5-2"
+  thinking: "medium"
+  profile: "normal-planner"
+  owner: "yes please ... begin the next session (option 1: Fable 5.2 medium as the planner, default reviewer)"
