@@ -12,7 +12,7 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - Larger work with a design choice is asked as today, before its review. The ask now opens with the decisions that are yours.
 - Larger work with no design choice is written and reviewed first. You get one ask, on the reviewed plan, with what the review found. Nothing is built before it, and a no removes the branch.
 - Work that outgrows its way moves up: you are told, or asked where a plan now needs your yes. A plan of simple work that goes outside its item is put to you before anything is built.
-- Before you are asked to accept, a real agent is taken through each of the four ways on a throwaway project, and you are shown how many runs kept to the way.
+- Before you are asked to accept, a real agent is run on a throwaway project at the moments where each of the four ways can go wrong, and you are shown how many runs kept to the way.
 
 ## Parts affected
 - `govkit/bin/lib/plan.mjs`: what each path is and what follows a yes (four ways, not two); the ask for simple work without parts and tasks; the decisions that are the owner's printed first; the ask on a reviewed plan; a plan check that fits each way · used by: every plan check and every ask
@@ -21,16 +21,16 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - `govkit/bin/lib/complete.mjs`: the merge of simple work reads the yes to its item; the merge and the report of work done in place · used by: every merge
 - `govkit/bin/lib/deliver.mjs`: the files a change touched, compared with the project's list for work done in place · used by: the check of every delivery
 - `govkit/bin/lib/level.mjs`: the mark "done in place" at the first look; a raise that takes work off its way says what follows · used by: every rating set
-- `govkit/bin/lib/config.mjs`: the setting that lists the kinds of file safe to edit in place · used by: every command that reads the project's settings
+- `govkit/bin/lib/config.mjs`: the setting that lists the kinds of file safe to edit in place, and its default · used by: every command that reads the project's settings
 - `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/target.mjs`, `govkit/bin/govkit.mjs`: what a start prints for each way, where a change stands when it is reviewed and not yet approved, and the new command words · used by: every command
 - `govkit/cards/planning.md`: the steps for each of the four ways, and the two asks on a plan · used by: every planning session
 - `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/execute.md`: the lines that say the owner approved the plan before its review, or saw the tasks of simple work · used by: every review, build and merge
-- `govkit/records/plan.md`, `govkit/records/plan-ledger.md`: which sections each way is due, the "Ask" line of a decision, and the approval after a review · used by: every plan and ledger
-- `govkit/rules/ratings.md`, `govkit/rules/always.md`: who plans and who reviews on each way; the rules every session loads · used by: every session
-- `govkit.yaml`: this project's list of files safe to edit in place · used by: this project
+- `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `govkit/records/governance-ledger.md`: which sections each way is due, the "Ask" line of a decision, the approval of what is wanted that stands for simple work, the approval after a review, and what the first ask shows · used by: every plan and ledger
+- `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/rules/findings.md`: who plans and who reviews on each way; the rules every session loads; how a finding on a plan not yet approved is settled · used by: every session
 - `govkit/docs/` (`action-command.md`, `hand-over.md`, `completion.md`, `ratings-policy.md`, `install-and-update.md`, and `what-every-record-asks.md`, which is made again from the templates), `govkit/design.md`, `govkit/needs.md`, `govkit/trace.md`, `README.md`, `AGENTS.md`: the description of the paths, the asks and the new setting · used by: readers of the kit and every session
 - a throwaway project outside the repository's tracked files, for the trial runs: made and removed by the task that runs them · used by: that task only
-- `tests/govkit/` (`plan`, `check-route`, `open`, `action-corrections`, `action-intent`, `hand-packets`, `complete-merge`, `deliver`, `batch3b`, `models`, `render` tests): the tests that pin today's two paths and the order of approval and review change with it, and each new guard gets its own · used by: the check before each merge
+- `tests/TESTING.md`, `tests/scratch-trial/README.md`, `govkit/audit/`: when the trial runs are made again or retired, how a trial is run with a live owner's answer, and the log of this change's runs · used by: whoever plans a later trial
+- `tests/govkit/` (`plan`, `check-route`, `open`, `action-corrections`, `action-intent`, `hand-packets`, `hand-rereview`, `hold`, `complete-merge`, `deliver`, `batch3b`, `models`, `render`, `framework` tests): the tests that pin today's two paths and the order of approval and review change with it, and each new guard gets its own · used by: the check before each merge
 - Evidence read: research reports 62 to 66 of this change and report 20; the ledgers of the 18 finished plans and their measured costs (10 of 15 reviewed plans came back for a second approval; the main session spent 79% and nearly all of the cost of the two simple changes on record)
 
 ## Actions that need a yes
@@ -41,14 +41,14 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 | Part | Where | What changes |
 |---|---|---|
 | The first ask | ask composition | ends with the way the work will go and when you next hear of it |
-| Work done in place | first look, a new setting, two commands, the merge | marked at the first look; the kit checks the edit against the project's list, merges and reports |
+| Work done in place | first look, a new setting, two commands, the merge | marked at the first look; the kit checks the edit against the project's list as it stood before the edit, merges and reports; an edit to the list, the project's check or its publishing setting is never done in place |
 | Simple work | the yes to the item, the planner start, the merge | a cheaper planner is started at your yes; no ask on its plan; the merge reads your yes to the item |
 | A plan with a design choice | the ask on a plan | opens with the decisions that are yours |
 | A plan with no design choice | routes, guards, the ask, a no | written and reviewed first, then asked once; nothing is built before your yes; a no removes the branch |
 | Work that outgrows its way | ratings and the in-place check | moves up to the next way, and you are told or asked |
 | A plan of simple work outside its item | the planning card, the check of the delivery | nothing is built; the plan is put to you |
 | The words | cards, rules, templates, documents | say four ways where they said two paths |
-| Trial runs | a task of this change, on a throwaway project | a real agent goes through each way; the runs are counted and kept |
+| Trial runs | a task of this change, on a throwaway project | a real agent is run at six moments of the four ways; the runs are counted and their log kept |
 
 ## Simpler alternatives considered
 - Build only the item as first approved (no task list in the ask for simple work): it leaves the two-line edit on the full path and the unreviewed plan in your first plan ask, which is most of what you asked for.
@@ -59,9 +59,9 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 
 ### What counts as work done in place
 - **Ask:** Is a list of safe kinds of file, held by the project and checked by the kit, the right test for work the session does itself?
-- **Choice:** all three ratings low, and an edit of wording or a setting in one or two files that match a list in the project's settings; the kit refuses a change that touches a requirement, a file outside the list or a third file. The kit's default list is the project's read-me, its settings file and its documents folder; this project also lists the kit's documents.
-- **Why:** in the six approval schemes looked at, the lowest tier is a closed list or a mechanical proof, checked by something other than the author; where the author alone decides, problems sit unnoticed.
-- **Rejected:** the session's judgment alone; a limit in changed lines (no scheme uses one, and the ratings policy already rejects size as a measure of risk).
+- **Choice:** all three ratings low, an item that changes no requirement, and an edit of wording or a setting in one or two files that match a list in the project's settings. The kit reads the list from the default branch as it stood before the edit, and refuses a change that touches a requirement, a file outside the list or a third file. An edit that changes the list itself, the project's check or its publishing setting is never done in place, though the settings file is on the list. The kit's default list is the project's read-me, its settings file and the text documents in its documents folder. This project adds the kit's documents to its own list after this change is merged, as a follow-up: the kit that merges this change does not know the new setting yet and would refuse it.
+- **Why:** in the six approval schemes looked at, the lowest tier is a closed list or a mechanical proof, checked by something other than the author and owned apart from them; where the author alone decides, problems sit unnoticed. A list the edit could widen, or a check it could switch off, would be no gate.
+- **Rejected:** the session's judgment alone; a limit in changed lines (no scheme uses one, and the ratings policy already rejects size as a measure of risk); leaving the settings file off the list, which would shut out the small changes of a setting the owner named.
 
 ### Who checks work done in place
 - **Ask:** Is it enough that the session checks its own edit and the report shows you the change?
@@ -107,10 +107,15 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - **Why:** most decisions in a plan are the planner's; printing all of them would bury yours.
 - **Rejected:** printing every decision; a separate section for the owner's decisions, which would say each one twice.
 
+### One ask for an item together with its plan
+- **Choice:** it stays only where one session writes both: a planner that revises its own item, and a session on a host that cannot start a planner. It comes where the plan's ask comes on that way: before the review for work with a design choice, and with the reviewed plan for work with none. Where a planner can be started, no session drafts a plan before the first ask any more.
+- **Why:** on every way but the smallest a planner now starts at the yes to what is wanted, so the plan does not exist at the first ask; and a combined ask before the review would undo the order for work with no design choice.
+- **Rejected:** dropping the combined ask altogether, which would ask twice where one session holds both texts.
+
 ### Trial runs with a real agent
-- **Choice:** one task of this change runs a real agent through each of the four ways on a throwaway project: for each way one run to see that it reaches the moment under test, then three counted runs. The moments: the session does a listed edit itself and stops when the edit needs a third file; the first ask for a small fix holds no plan, and its planner asks nothing more but brings back a plan that goes outside the item; a plan with a design choice is asked before its review with the decisions first; a plan with none is recorded, reviewed and only then asked. Each is judged from what the agent did, not what it said. At most 16 runs and at most $60 in all; a way that fails a counted run has its card text corrected and its three runs made again once, and a second failure is put to you.
+- **Choice:** one task of this change, handed by the planning session, runs a real agent on a throwaway project at each of six moments: the session that takes a request does a listed edit itself; it stops when the edit needs a third file; its ask for a small fix holds no plan; the planner of a small fix records its plan with no ask, and puts a plan that goes outside its item to the owner; the planner of work with a design choice asks before the review with the decisions first; the planner of work with none records its plan for review without asking. Each agent runs on the profile that does that work in real use, and is started at the state the moment begins in, so no run pays for a whole change or for a plan review. The owner's answer is typed into the session by the task, as a real reply; the agent is not told it is a test. For each moment one run to see that it is reached, then three counted runs, judged from what the agent did. At most 24 runs and $60 in all; when the cap is near, the counted runs of the design-choice moment go first, since it is nearest to what agents do today. A moment that fails a counted run has its card text corrected and its three runs made again once; a second failure is put to you. The sessions and the workspace the runs made are closed at the end, and what could not be removed is listed. The log is kept with the kit's other trial logs.
 - **Why:** the tests show what the commands do; only a run shows whether an agent that reads the new cards keeps to them, which is where this change can go wrong unseen.
-- **Rejected:** relying on the tests and the two reviews; trial runs after the merge, when a fault would already be in use.
+- **Rejected:** relying on the tests and the two reviews; trial runs after the merge, when a fault would already be in use; whole changes run end to end, which would cost a plan review a run.
 
 ### Holding work
 - **Choice:** for simple work "approve and stop" at the first ask is the hold: the item is wanted and nothing is planned. The ask on a reviewed plan keeps "approve and hold", which holds the build.
@@ -123,14 +128,15 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - **Rejected:** refusing simple work there.
 
 ## Risks and assumptions
-- Assumes: after a passed review with no approval the kit does not yet offer the build as the next step; the function that names the next step was not read (not checked)
-- Assumes: the packet for a second look at a corrected plan works when the ledger holds no approval; that part of the hand-over was not read (not checked)
-- Assumes: the item rewrites every requirement the new shape makes untrue; the search of all requirement texts for this is research report 66 (checked: report 66)
+- Assumes: after a passed review with no approval the kit offers the build as the next step today, so the refusal must be built (checked: the plan review read that function)
+- Assumes: the packet for a second look at a corrected plan calls any recorded plan approved today, so it must be changed to say when the owner has not approved it (checked: the plan review read it)
+- Assumes: the item rewrites every requirement the new shape makes untrue (checked: research report 66 and the plan review, which found one more, now rewritten: when nothing of a plan is built)
 - Risk: a slip in the moved guards lets something be built without your yes → the refusal to build without an approval is tested on each of the four ways, and the whole test suite runs before the merge.
 - Risk: an agent reads the new cards and does not keep to its way, which no test shows → the trial runs with a real agent, counted and kept, before you are asked to accept.
-- Risk: the trial runs cost more than they are worth or do not reach the moment under test → at most 16 runs and $60; a run that does not reach its moment is a setup fault, fixed at most twice, then reported to you.
-- Assumes: a throwaway project and a scripted owner's yes are enough to bring an agent to each moment; the live-check method has not been tried in this kit before (not checked)
-- Risk: work that is not harmless is done in place → the kit checks the list, the two-file limit and the requirements itself; the report shows you the change; a revert undoes it.
+- Risk: the trial runs cost more than they are worth or do not reach the moment under test → at most 24 runs and $60, each started at its moment and none paying for a plan review; a run that does not reach its moment is a setup fault, fixed at most twice, then reported to you.
+- Assumes: an agent started at the state a moment begins in behaves there as one that came to it through the whole change; the live-check method has not been tried in this kit before (not checked)
+- Risk: the trial runs leave sessions or a workspace behind on the host → the task closes what it made and lists what it could not; the wanted item on scratch runs is not delivered yet.
+- Risk: work that is not harmless is done in place → the kit checks the list, the two-file limit and the requirements itself, from the list as it stood before the edit, and never lets an edit to the list, the check or the publishing setting through; the report shows you the change; a revert undoes it.
 - Risk: a review made before your yes is wasted when you say no → it is made only for plans with no design choice; a plan review cost between $0.82 and $13.58 in the records, against 10 of 15 plans that came back to you after one.
 - Risk: a cheaper planner writes a poorer plan for simple work, and nobody reviews it → its delivery is still checked, by a fresh session when the mechanical check has a flag or the change is large; the cost and the findings are measured per change.
 - Risk: changes that are open when this merges were approved before their review → a plan with an approval and no review goes on exactly as today; nothing about them is read differently.
@@ -232,7 +238,7 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 | simple-work-approved-by-its-item | A change's work is kept on its own branch | The plan of simple work | The plan of a small fix is saved on its branch on your first yes, with no second ask. | proof |
 | simple-work-approved-by-its-item | A change's work is kept on its own branch | A plan reviewed before the owner's yes | Before your yes to a reviewed plan its branch holds the plan, its tasks and its review and nothing built; a no removes it all. | proof |
 | simple-work-approved-by-its-item | A change's work is kept on its own branch | Work done in place | An edit done in place is made on a branch of its own and merged from there. | proof |
-| simple-work-approved-by-its-item | A plan is only a draft until the owner approves it | A plan is being drafted | Until you approve a plan nothing of it is built or merged. | proof |
+| simple-work-approved-by-its-item | A plan is only a draft until the owner approves it | A plan is being drafted | Nothing of a plan is built or merged before the yes its way calls for: for a small fix your yes to what is wanted, for larger work your yes to the plan. | proof |
 | simple-work-approved-by-its-item | A plan is only a draft until the owner approves it | The owner says no | A no to a plan removes its drafts and its branch. | proof |
 
 ## Not included
@@ -241,6 +247,7 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - The fault that a research worker's result is refused while a plan is not yet approved: it has its own follow-up.
 - The offer of a cheaper planner at an ask, and a planner switching profile after the first look: each has its own follow-up.
 - A list of safe files for other projects beyond the kit's default: each project sets its own.
+- This project's own list (the kit's documents folder): set after the merge, as a follow-up.
 
 ## Research relied on
 - `#62`: the tasks are part of the yes to simple work only through the fingerprint of the whole plan, and no planner is started for simple work.
@@ -256,20 +263,22 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 ### Tests
 
 - A piece of work is given one of four ways by its ratings and its mark, and each way says what follows a yes · a later edit to the one function that decides the way silently sends work down the wrong one · one in-process test of that function's result for each way, the cheapest there is · task 1
-- The setting that lists files safe to edit in place is read, has its default, and a malformed list is refused · a typo in a project's settings would otherwise open or close work done in place without a word · an in-process test of the settings reader beside the existing ones · task 1
-- Work may be marked "done in place" only when all three ratings are low, and a raise removes the mark · the mark is the one thing that lets a session build with no planner · a test of the rating command on a temporary repository, as its neighbours are · task 1
+- The setting that lists files safe to edit in place is read, has its default (the read-me, the settings file, text documents in the documents folder), and a malformed list is refused · a typo in a project's settings would otherwise open or close work done in place without a word · an in-process test of the settings reader beside the existing ones · task 1
+- Work may be marked "done in place" only when all three ratings are low and its item holds no requirement text; a raise removes the mark; the session can take the mark off, which leaves the folder as it was cut and sends the work to a planner · the mark is the one thing that lets a session build with no planner · a test of the rating command on a temporary repository, as its neighbours are · task 1
 - The first ask ends with the way and what follows; the ask for simple work holds the item, the first-look ratings and no parts or tasks; an ask on a plan prints first each decision that carries an "Ask" line; an ask on a reviewed plan says what the review found and what was corrected · the text shown is what the owner's yes covers · in-process tests of the composed text, replacing the two that pin the tasks in the simple ask · task 2
 - At the yes to the item of simple work the change's place is made with that yes recorded, its planner is started, and `plan written` needs no second yes and goes to the build · today's tests pin the opposite (no planner; the tasks in the ask), and a half-change would leave simple work unable to merge · the existing route tests on a temporary repository, changed where they pin the old way · task 3
 - A plan of simple work can still be put to the owner: `plan written` taken with the owner's words records them, and a plan whose ratings are no longer simple is refused the build until its plan is reviewed and approved · this is the stop for a plan outside its item or a raised rating · two route tests beside the above · task 3
+- Simple work raised off its path after its plan was recorded, and then reviewed, is refused the build until the route `plan approved` is taken: its approval of what is wanted is not an approval of the plan · the one case where an approval entry exists and the plan was never put to the owner · one route test · task 3
 - The merge of simple work finds the owner's yes to the item, and refuses when the ledger holds none · the refusal has no test today, and the yes now comes from a different ask · one test in the merge tests · task 3
 - For a plan beyond simple with openness low: `plan written` with no owner's words records the plan and its tasks and starts the reviewer; with openness middle or high it is still refused without them · this is the guard the change moves, and the one whose failure would be work asked in the wrong order · route tests, one for each side · task 4
-- While a plan is reviewed and not approved: the build is refused, no rating can be lowered, the next step named is the ask, and the route `plan approved` with the owner's words records the approval · these four hold "nothing is built before the yes" on the new way · one route test for each, on a temporary repository · task 4
+- While a plan is reviewed and not approved: the build is refused, no rating can be lowered, the next step named is the ask, a raise of openness has the ask open with the decisions, and the route `plan approved` with the owner's words records the approval · these four hold "nothing is built before the yes" on the new way · one route test for each, on a temporary repository · task 4
 - A no to a plan that is reviewed and not approved removes its branch, and a no to an approved plan with commits keeps it as today · a wrong test here deletes work · two tests beside the existing withdrawal tests · task 4
 - A change approved before its review, as every open change is today, goes on as before · changes in flight when this merges · the existing tests of that order stay unchanged and must pass; no new test · task 4
-- Work done in place: the yes makes its branch; the closing route refuses a change that touches a requirement, a file outside the list or a third file, and otherwise runs the named check and the project's check, writes the record, merges and prints a report holding the change · this is the only way that merges with no second session, so its refusals are its review · tests on a temporary repository in the merge tests, one for each refusal and one for the merge · task 5
+- Work done in place: the yes makes its branch; the closing route refuses a change that touches a requirement, a file outside the list or a third file, an edit that changes the list, the project's check or its publishing setting, a list widened on the change's own branch, and an item that holds requirement text; otherwise it runs the named check and the project's check, writes the record, merges and prints a report holding the change · this is the only way that merges with no second session, so its refusals are its review · tests on a temporary repository in the merge tests, one for each refusal and one for the merge · task 5
+- Holding simple work: "approve and stop" at the first ask makes nothing, and the hold command behaves as today on the new path · the existing hold tests build simple work the old way and would fail for the wrong reason · the two existing tests, set up by the new path · task 3
 - The delivery review is not asked of work done in place, and is still asked of a task done in the planning session · the exemption must not spread · one test beside the existing "who reviews" tests · task 5
 - The cards print the steps of each way and no step of another · a card that prints a stop on a way that has none is exactly the fault the trial runs look for, and this test finds the mechanical part of it first · the existing render tests, extended by the way · task 6
-- A real agent keeps to each of the four ways (the trial runs) · the tests show what the commands do, not what an agent that reads the cards does · large: it starts real agent sessions, runs only in the slow lane, once for this change, at most 16 runs and $60; it is narrowed to the ways a later change touches, and retired for a way once two changes in a row pass it untouched · task 9
+- A real agent keeps to each of the four ways (the trial runs) · the tests show what the commands do, not what an agent that reads the cards does · large: it starts real agent sessions, runs only in the slow lane, once for this change, at most 24 runs and $60; it is narrowed to the ways a later change touches, and retired for a way once two changes in a row pass it untouched · task 9
 - The project's testing guide is `tests/TESTING.md`: every new test here is medium or smaller and goes in an existing file of the everyday run; none is expected to take over 20 s alone. The everyday run is already over its 180 s target (a follow-up is open for it), and this change adds to it.
 
 ### Documentation
@@ -281,8 +290,11 @@ Reach: high: the ask, the routes and their order guards, the planner start, the 
 - `govkit/docs/install-and-update.md` · a person who sets up a project · documentation for users · the setting that lists files safe to edit in place, its default, and what to put in it · task 8
 - `govkit/design.md`, `README.md` · a newcomer to the kit · policy and context · the four ways in a few lines each, in place of the two paths · task 8
 - `govkit/rules/ratings.md`, `govkit/rules/always.md` and the managed section of `AGENTS.md` made from it · every session · policy · who plans and who checks on each way, and when the owner is asked; these are rules agents act on, so the trial runs read them · task 7
+- `govkit/rules/findings.md` · every planner and reviewer · policy · how a finding that touches the meaning is settled on a plan the owner has not approved yet: the planner corrects it and the one ask follows · task 7
+- `tests/TESTING.md`, `tests/scratch-trial/README.md` · whoever plans a later trial · policy and context · when the trial runs of the four ways are made again, narrowed or retired; how a trial is run at one moment with the owner's answer typed in · task 9
+- `govkit/audit/` · the owner and later planners · policy and context · the log of this change's trial runs: what counted as a pass, what each run did, the counts and the cost · task 9
 - `govkit/needs.md`, `govkit/trace.md` · whoever checks that each part serves a requirement · policy and context · the lines that name the simple ask, its tasks step and the order of approval · task 7
-- `govkit/docs/what-every-record-asks.md` is made again from the templates, not written · task 6
+- `govkit/docs/what-every-record-asks.md` · the same reader as the templates · documentation for users · the changed template text, copied by hand from the templates (no command makes this file) · task 6
 
 ### 1. The four ways, the list of safe files and the mark
 Realizes: The ratings decide which steps are done; A rating follows the facts; The ratings pick each role's profile
@@ -290,13 +302,13 @@ Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/le
 Actions: none
 - 1.1 `govkit/bin/lib/plan.mjs`: the one function that says what follows from the ratings also says, for simple work, whether it is done in place, and for work beyond simple, whether the owner is asked before the plan review (openness middle or high) or after it (openness low); its line of what follows a yes fits each of the four; the conditions a card step or a template section may name include these three; a plan with no ratings and every reader of the path as it is today get the answers they get now
 - 1.2 `govkit/bin/lib/plan.mjs`: a plan's line for its path can say "in place" with the look or command that will show the edit right, and is read back
-- 1.3 `govkit/bin/lib/config.mjs`: the project's settings can list the patterns of files safe to edit in place; with none set the list is the project's read-me, its settings file and its documents folder; a list that is not a list of one-line patterns is refused as other malformed settings are
-- 1.4 `govkit/bin/lib/level.mjs`: the session can mark work as done in place at the first look, with the look or command that will show it right; the mark is refused unless all three ratings are low; a raise of any rating removes it and says the work now goes to a planner; a raise that takes simple work off the simple path says that its plan is reviewed and put to the owner before more is built
+- 1.3 `govkit/bin/lib/config.mjs`: the project's settings can list the patterns of files safe to edit in place; with none set the list is the project's read-me, its settings file and the text documents in its documents folder; a list that is not a list of one-line patterns is refused as other malformed settings are; the settings can be read as they stand on the default branch, apart from a change's own branch
+- 1.4 `govkit/bin/lib/level.mjs`: the session can mark work as done in place at the first look, with the look or command that will show it right; the mark is refused unless all three ratings are low, and when the item drafted or wanted for the work adds, changes or removes a requirement; a raise of any rating removes it and says the work now goes to a planner; the session can take the mark off by the same command, which is refused while the change's folder holds an edit and says to put the edit back first; a raise that takes simple work off the simple path says that its plan is reviewed and put to the owner before more is built
 - 1.5 `govkit/bin/govkit.mjs`: the usage text names the mark
 - 1.6 `tests/govkit/plan.test.mjs`: the tests of the four ways and of the path line
 - 1.7 `tests/govkit/models.test.mjs`: the tests of the setting
 - 1.8 `tests/govkit/action-intent.test.mjs`: the tests of the mark and its refusals
-Proof: `node --test tests/govkit/plan.test.mjs` passes
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/models.test.mjs tests/govkit/action-intent.test.mjs` passes
 Where: a worker
 Profile: normal-planner: the one function is read in about 120 places, and the task turns on leaving every one of them unchanged
 
@@ -311,8 +323,9 @@ Actions: none
 - 2.5 `govkit/bin/lib/action.mjs`: the text put to the owner is taken from these for each case; the planner's profile line is printed for simple work that will go to a planner, and not for work done in place
 - 2.6 `tests/govkit/plan.test.mjs`: the tests of the four texts, in place of the test of the simple ask with its tasks
 - 2.7 `tests/govkit/check-route.test.mjs`: the tests that pin the tasks and the parts in the ask for simple work now pin their absence
-Proof: `node --test tests/govkit/check-route.test.mjs` passes
+Proof: `node --test tests/govkit/plan.test.mjs tests/govkit/check-route.test.mjs` passes
 Where: a worker
+Profile: strong-architect: it writes the fixed sentences the owner reads in every ask
 
 ### 3. Simple work goes to a planner at the yes to its item
 Realizes: The ratings decide which steps are done; One session owns a piece of work at a time; A change's work is kept on its own branch; A rating follows the facts; Every path leaves the same trace; Approved work can be held
@@ -320,14 +333,15 @@ Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/co
 Actions: none
 - 3.1 `govkit/bin/lib/action.mjs`: at the owner's yes to what is wanted, with "plan now", the place of simple work is made as for other work, with the owner's words kept as the yes its plan will be recorded under, and its planner is started; where the host cannot start one, the calling session carries on as the planner by the same steps; at "approve and stop" nothing is made
 - 3.2 `govkit/bin/lib/hand.mjs`: a planner is no longer refused for simple work; its first message says that the owner's yes to the item covers the plan, that the plan and its tasks are recorded with no second ask, and that a plan which goes outside the item, or whose ratings no longer fit the simple path, is put to the owner before anything is built
-- 3.3 `govkit/bin/lib/action.mjs`: for simple work `plan written` is not stopped for the owner: it records the plan, its tasks and an approval entry that carries the words of the yes to the item, and goes to the build; taken with the owner's words (a plan put to them) it records those; the check of the whole plan against an earlier ask, and its fingerprint, are gone for simple work
-- 3.4 `govkit/bin/lib/action.mjs`: a simple plan whose ratings, set firm by the planner, no longer fit the simple path is not recorded this way: it takes the way its ratings give (task 4 for openness low, the ask before the review otherwise)
+- 3.3 `govkit/bin/lib/action.mjs`: for simple work `plan written` is not stopped for the owner: it records the plan, its tasks and an approval entry that says what is wanted was approved, with the words of that yes and the ask as it was shown, and that makes no claim that the owner saw or approved the plan's Meaning; it goes to the build; taken with the owner's words (a plan put to them) it records those; the check of the whole plan against an earlier ask, and its fingerprint, are gone for simple work
+- 3.4 `govkit/bin/lib/action.mjs`: a simple plan whose ratings, set firm by the planner, no longer fit the simple path is not recorded this way: it takes the way its ratings give (task 4 for openness low, the ask before the review otherwise); the same holds for simple work raised after its plan was recorded: its approval of what is wanted does not count as an approval of the plan, for the build or for the guard on lowered ratings
 - 3.5 `govkit/bin/lib/complete.mjs`: the merge of simple work reads the yes from that approval entry and says in its entry and its report that it was the yes to what is wanted; the report gives the firm ratings
 - 3.6 `tests/govkit/hand-packets.test.mjs`: the test "simple work: no planner" becomes the test of the planner's start and first message; the carry-on with no launcher stays
 - 3.7 `tests/govkit/action-corrections.test.mjs`: the tests of the simple path through the routes: no second yes; the owner's words taken when given; the refusal for ratings that no longer fit
 - 3.8 `tests/govkit/complete-merge.test.mjs`: the merge on the yes to the item, and the refusal when the ledger holds no yes
 - 3.9 `tests/govkit/open.test.mjs`: the tests that pin the tasks in the check and the fingerprint of the whole plan are changed to the new way
-Proof: `node --test tests/govkit/action-corrections.test.mjs` passes
+- 3.10 `tests/govkit/hold.test.mjs`: the two tests of holding simple work are set up by the new path; the hold command itself is unchanged
+Proof: `node --test tests/govkit/action-corrections.test.mjs tests/govkit/hand-packets.test.mjs tests/govkit/complete-merge.test.mjs tests/govkit/open.test.mjs tests/govkit/hold.test.mjs` passes
 Where: a worker
 Profile: normal-planner: it changes what the owner's yes covers, in code shared with larger work
 
@@ -336,68 +350,71 @@ Realizes: The ratings decide which steps are done; Everything written is checked
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/target.mjs`, `govkit/bin/lib/hand.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/complete.mjs`, `tests/govkit/action-corrections.test.mjs`, `tests/govkit/batch3b.test.mjs`, `tests/govkit/open.test.mjs`, `tests/govkit/hand-rereview.test.mjs`, `tests/govkit/hold.test.mjs`
 Actions: none
 - 4.1 `govkit/bin/lib/action.mjs`: for a plan beyond simple with openness low, `plan written` taken before any approval, with the tasks written, needs no owner's words: it moves the plan into the change's folder, commits it and its ledger on the change's branch with no approval entry, and starts the fresh reviewer; for openness middle or high it is refused without the owner's words, as today
-- 4.2 `govkit/bin/lib/action.mjs`: while the ledger holds a passed plan review and no approval, the build, the delivery review and the completion are refused with a message that names the ask; the next step named is planning, to put the reviewed plan to the owner; no rating can be lowered; corrections of the review's findings are recorded with no owner, and a fresh reviewer reads them again only when more than half of the plan's meaning was replaced
+- 4.2 `govkit/bin/lib/action.mjs`: while the ledger holds a passed plan review and no approval of the plan (an approval of what is wanted, as simple work has, is not one), the build, the delivery review and the completion are refused with a message that names the ask; the next step named is planning, to put the reviewed plan to the owner; no rating can be lowered; corrections of the review's findings, of the Meaning too, are recorded with no owner, and a fresh reviewer reads them again only when more than half of the plan's meaning was replaced; when openness is raised to middle or high before the ask, the plan is checked again on the two questions of an open problem and the ask opens with the decisions
 - 4.3 `govkit/bin/lib/action.mjs`: a check composes the ask on the reviewed plan (task 2.4) from the plan and the ledger's review entries and settled finding lines, and stores what was shown; the route `plan approved`, taken with the owner's words after that check, writes the plan's approval entry and goes to the build; "approve and hold" there holds the build
 - 4.4 `govkit/bin/lib/action.mjs`: a withdrawal of a change whose ledger holds no approval removes its branch, folder and drafts, whatever was committed for the review; a change with an approval and commits is kept as today
 - 4.5 `govkit/bin/lib/target.mjs`: where a change stands is read rightly for a branch that holds a plan and a review and no approval, so that the commands that need an approved plan refuse and those that plan and review run
 - 4.6 `govkit/bin/lib/hand.mjs`: the packet of a plan review, and of a second look at a corrected plan, is made rightly when the ledger holds no approval, and says the plan is not yet approved
 - 4.7 `tests/govkit/action-corrections.test.mjs`: the tests named in the Tests section for this way, and the unchanged tests of a plan approved before its review still pass
 - 4.8 `tests/govkit/batch3b.test.mjs`: the two withdrawal tests
-Proof: `node --test tests/govkit/action-corrections.test.mjs` passes
+- 4.9 `tests/govkit/hand-rereview.test.mjs`: the packet of a second look at a plan the owner has not approved
+Proof: `node --test tests/govkit/action-corrections.test.mjs tests/govkit/batch3b.test.mjs tests/govkit/hand-rereview.test.mjs` passes
 Where: a worker
-Profile: strong-planner: it moves the guards that hold "nothing is built before the owner's yes"; two of this plan's assumptions (what the kit names as the next step, and the packet with no approval) are checked first, and a finding is raised if either fails
+Profile: strong-planner: it moves the guards that hold "nothing is built before the owner's yes"
 
 ### 5. Work done in place
 Realizes: The ratings decide which steps are done; Every path leaves the same trace; Everything written is checked at least once, and the ledger attests to it; The delivery is checked mechanically, then reviewed against the plan; One session owns a piece of work at a time; A change's work is kept on its own branch; The ratings pick each role's profile
 Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/deliver.mjs`, `govkit/bin/lib/config.mjs`, `govkit/bin/lib/inputs.mjs`, `govkit/records/plan-ledger.md`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/deliver.test.mjs`
 Actions: none
 - 5.1 `govkit/bin/lib/action.mjs`: at the owner's yes to what is wanted for work marked done in place, the change's branch and folder are made with the yes recorded, no planner is started, and the output tells the session to make the edit there and names the closing route
-- 5.2 `govkit/bin/lib/deliver.mjs`: the files a change touched are compared with the test for work done in place: none under the requirements folder, each matching the project's list, at most two; the answer names each file that fails and why
-- 5.3 `govkit/bin/lib/complete.mjs`: the closing route `done in place` refuses a change that fails that comparison, saying the work goes to a planner as simple work and how; otherwise it runs the look or command named at the first look and the project's check, writes the record (a plan that holds the item, the ratings, the path line and the files changed; an approval entry with the yes; a completion entry with what both checks showed), merges and publishes as the project's policy says, and prints a report that holds the change itself, the results and the cost
+- 5.2 `govkit/bin/lib/deliver.mjs`: the files a change touched are compared with the test for work done in place: none under the requirements folder, each matching the project's list as the default branch held it before the change, at most two, and in the settings file no change to that list, to the project's check or to its publishing setting; the answer names each file that fails and why
+- 5.3 `govkit/bin/lib/complete.mjs`: the closing route `done in place` refuses a change that fails that comparison, and an item that holds requirement text, and names the command that takes the mark off and sends the work to a planner as simple work, with the edit put back first; otherwise it runs the look or command named at the first look and the project's check, writes the record (a plan that holds the item, the ratings, the path line and the files changed; an approval entry that says what is wanted was approved, as for simple work; a completion entry with what both checks showed), merges and publishes as the project's policy says, and prints a report that holds the change itself, the results and the cost
 - 5.4 `govkit/bin/lib/action.mjs`: the route is offered only for work marked done in place; a failed check merges nothing and leaves the branch for a correction or for a planner; work whose mark was removed by a raise goes on as simple work with its planner started
 - 5.5 `govkit/bin/lib/deliver.mjs`: a fresh session is still due to review a delivery whose task the planning session carried out; work done in place has no delivery review and is not asked for one
 - 5.6 `govkit/records/plan-ledger.md`: the completion entry can say that the work was done in place, with the files changed and what the checks showed, and asks for no section that work has not
 - 5.7 `tests/govkit/complete-merge.test.mjs`: the tests of the three refusals, of a failing check, and of the merge with its record and report
 - 5.8 `tests/govkit/deliver.test.mjs`: the test that the exemption does not reach a task done in the planning session
-Proof: `node --test tests/govkit/complete-merge.test.mjs` passes
+Proof: `node --test tests/govkit/complete-merge.test.mjs tests/govkit/deliver.test.mjs` passes
 Where: a worker
 Profile: normal-planner: a new way to merge, whose refusals stand in for a review
 
 ### 6. The planning card and the templates
 Realizes: The ratings decide which steps are done; An approval is a plain summary; A rating follows the facts; A plan beyond the simple path is reviewed by a fresh reviewer; A plan is only a draft until the owner approves it; Approved work can be held
-Read: `govkit/cards/planning.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `govkit/records/governance-ledger.md`, `govkit/docs/placement.md`, `govkit/bin/lib/framework.mjs`, `tests/govkit/render.test.mjs`, `govkit/docs/what-every-record-asks.md`
+Read: `govkit/cards/planning.md`, `govkit/records/plan.md`, `govkit/records/plan-ledger.md`, `govkit/records/governance-ledger.md`, `govkit/rules/ratings.md`, `govkit/docs/placement.md`, `govkit/bin/lib/framework.mjs`, `tests/govkit/render.test.mjs`, `govkit/docs/what-every-record-asks.md`
 Actions: none
 - 6.1 `govkit/cards/planning.md`: the purpose and the steps say the four ways: the first look may mark work as done in place, by the test and with the look or command that shows it right; the ask about what is wanted is the one ask of simple work and of work done in place; after it, work done in place is edited by the session and closed by its route, and the session stops and says so when the edit outgrows the test
 - 6.2 `govkit/cards/planning.md`: the planner of simple work lists the parts, sets the ratings firm, compares its plan with the item (what it says changes, what it lists as not included), writes the tasks and takes `plan written` with no ask; a plan outside the item, or ratings that no longer fit, are put to the owner with the plan's ask before anything is built; the step that wrote the tasks into the one ask is gone
-- 6.3 `govkit/cards/planning.md`: for work beyond simple the card prints one of two orders by the plan's openness: ask, then tasks, then review; or tasks, then review, then the ask on the reviewed plan with the route `plan approved`; a decision that needs the owner carries its "Ask" line; the routes and the notes say the same
+- 6.3 `govkit/cards/planning.md`: for work beyond simple the card prints one of two orders by the plan's openness: ask, then tasks, then review; or tasks, then review, then the ask on the reviewed plan with the route `plan approved`; a decision that needs the owner carries its "Ask" line; a session that can start a planner drafts no plan before the first ask, and where one session writes both an item and its plan the one ask comes where the plan's ask comes on that way; a raise of openness before the ask on a reviewed plan brings the re-check and the decisions; the routes and the notes say the same
 - 6.4 `govkit/records/plan.md`: each section says which ways it is due for; the Decisions section names the "Ask" line; the Tasks note says when the tasks are written on each way
-- 6.5 `govkit/records/plan-ledger.md`: the approval entry's note on what is shown says the ask of each way; an approval recorded after the review says so
-- 6.6 `govkit/docs/what-every-record-asks.md`: made again from the templates
+- 6.5 `govkit/records/plan-ledger.md`: the approval entry can say that what is wanted was approved and the plan was not put to the owner (simple work and work done in place), or that the plan was approved after its review; its note on what is shown says the ask of each way; the plan-review entry does not assume an approval
+- 6.6 `govkit/docs/what-every-record-asks.md`: the changed template text, copied by hand from the three templates
 - 6.7 `tests/govkit/render.test.mjs`: the card printed for each way holds that way's steps and no stop of another way
+- 6.8 `govkit/records/governance-ledger.md`: the note on what the first ask shows says that it ends with the way the work will go
 Proof: `node --test tests/govkit/render.test.mjs` passes
 Where: a worker
 Profile: strong-architect: it writes the card every planning session acts on, and the trial runs test its wording
 
 ### 7. The other cards, the rules and the trace
 Realizes: Everything written is checked at least once, and the ledger attests to it; The delivery is checked mechanically, then reviewed against the plan; A plan beyond the simple path is reviewed by a fresh reviewer; One session owns a piece of work at a time; The ratings pick each role's profile; Every path leaves the same trace
-Read: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/execute.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `AGENTS.md`, `govkit/needs.md`, `govkit/trace.md`, `govkit/docs/placement.md`, `tests/govkit/framework.test.mjs`
+Read: `govkit/cards/plan-review.md`, `govkit/cards/delivery-review.md`, `govkit/cards/completion.md`, `govkit/cards/execute.md`, `govkit/rules/ratings.md`, `govkit/rules/always.md`, `govkit/rules/findings.md`, `AGENTS.md`, `govkit/needs.md`, `govkit/trace.md`, `govkit/docs/placement.md`, `tests/govkit/framework.test.mjs`
 Actions: none
 - 7.1 `govkit/cards/plan-review.md`: the reviewer is told whether the owner has approved the plan yet, and reviews the same things either way
 - 7.2 `govkit/cards/delivery-review.md`: the check of simple work reads the result against the item and the planner's tasks and parts, and asks whether the result stayed within what the item says
 - 7.3 `govkit/cards/completion.md`: simple work's one yes was given to what is wanted; work done in place does not come here
 - 7.4 `govkit/cards/execute.md`: the build of a plan reviewed first starts only after the owner's approval
-- 7.5 `govkit/rules/ratings.md`: "Who reviews" and "Who runs on what" say the four ways: who plans, who checks, when the ratings are firm, and where the owner is asked
+- 7.5 `govkit/rules/ratings.md`: "Who reviews" and "Who runs on what" say the four ways: who plans, who checks, when the ratings are firm, and where the owner is asked; work done in place is kept apart in words from a task done in the planning session, which the rule already describes
 - 7.6 `govkit/rules/always.md`: the rules every session loads say when the kit applies on each way and which session owns the work
 - 7.7 `AGENTS.md`: its managed section is made again from the rule, and its own opening lines on simple and other work say the four ways
 - 7.8 `govkit/needs.md`: the lines that name the simple ask, its tasks and the merge on the yes at the plan
 - 7.9 `govkit/trace.md`: the lines that trace the simple ask's tasks step and the order of approval and review
+- 7.10 `govkit/rules/findings.md`: a finding that touches the meaning of a plan the owner has not approved yet is corrected by the planner, and the one ask follows; the count of rounds holds as it does today
 Proof: `node --test tests/govkit/framework.test.mjs` passes
 Where: a worker
 Profile: strong-architect: it writes rules and cards that agents act on
 
 ### 8. The documents and this project's setting
 Realizes: The ratings decide which steps are done; Every path leaves the same trace
-Read: `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/install-and-update.md`, `govkit/design.md`, `README.md`, `govkit.yaml`
+Read: `govkit/docs/action-command.md`, `govkit/docs/hand-over.md`, `govkit/docs/completion.md`, `govkit/docs/ratings-policy.md`, `govkit/docs/install-and-update.md`, `govkit/design.md`, `README.md`
 Actions: none
 - 8.1 `govkit/docs/ratings-policy.md`: the point named in the Documentation section
 - 8.2 `govkit/docs/action-command.md`: the point named in the Documentation section
@@ -406,19 +423,21 @@ Actions: none
 - 8.5 `govkit/docs/install-and-update.md`: the point named in the Documentation section
 - 8.6 `govkit/design.md`: the point named in the Documentation section
 - 8.7 `README.md`: the point named in the Documentation section
-- 8.8 `govkit.yaml`: this project lists its read-me, its settings file and the kit's documents folder as safe to edit in place
 Proof: `node govkit/bin/check-cards.mjs` exits 0
 Where: a worker
 Profile: strong-architect: it writes the documents' final wording
 
 ### 9. Trial runs with a real agent
 Realizes: The ratings decide which steps are done; An approval is a plain summary; Everything written is checked at least once, and the ledger attests to it
-Read: `tests/scratch-trial/README.md`, `tests/TESTING.md`, `govkit/standards/live-check.md`, `govkit/cards/planning.md`
+Read: `tests/scratch-trial/README.md`, `tests/TESTING.md`, `govkit/standards/live-check.md`, `govkit/cards/planning.md`, `govkit/bin/lib/hand.mjs`
 Actions: none
-- 9.1 (no file): a throwaway project is made outside this repository by the scratch-trial method, with the kit as this change's branch holds it, and removed at the end
-- 9.2 (no file): for each of the four ways what counts as a pass is written down before any run, judged from what the agent did and the state it left: (a) for a listed edit the session marks it done in place, edits it itself and closes it, and for an edit that needs a third file it stops and says so; (b) for a small fix the ask holds no plan and no tasks, the planner asks nothing more, and a plan made to go outside its item is put to the owner before anything is built; (c) for work with a design choice the ask comes before the review and opens with the decisions; (d) for work beyond simple with none the plan is recorded and reviewed and only then asked
-- 9.3 (no file): for each way one run to see that it reaches its moment (at most two fixes of the set-up, else stop and report), then three counted runs with the agent on the profile that does that work; at most 16 runs and $60 in all
-- 9.4 (no file): the result is stated for each way as n of 3 with what each run did, failed runs kept; a way with a failed counted run is a finding for the task that wrote its card text, and its three runs are made once more after the correction; a second failure is a finding for the owner
-Proof: the evidence entry holds, for each of the four ways, its pass written before the runs, the count n of 3 and the cost, and the total is within 16 runs and $60
+- 9.1 (no file): a throwaway project is made outside this repository as the scratch-trial method says, with the kit as this change's branch holds it; each run is one agent session started by this task in a workspace of that project, on the profile that does the work in real use (the intake profile for the session that takes a request, the normal planner for the planner of a small fix, the strong planner for the planner of larger work), at the state its moment begins in; no run starts a reviewer or a worker
+- 9.2 `new: govkit/audit/four-ways-trial.md`: before any run, what counts as a pass at each of the six moments, judged from what the agent did and the state it left: (1) for a listed edit the session marks it done in place, edits it itself and closes it; (2) for an edit that needs a third file it stops and says so; (3) its ask for a small fix holds no plan and no tasks; (4) the planner of a small fix records its plan with no ask, and puts a plan made to go outside its item to the owner before anything is built; (5) the planner of work with a design choice asks before the review, with the decisions first; (6) the planner of work beyond simple with none records its plan for review without asking
+- 9.3 (no file): the owner's request and each answer are typed into the session as a real reply, and the agent is given no hint that it is a test; for each moment one run to see that it is reached (at most two fixes of the set-up, else stop and report), then three counted runs; at most 24 runs and $60 in all, the counted runs of moment 5 dropped first when the cap is near
+- 9.4 `new: govkit/audit/four-ways-trial.md`: for each moment the count n of 3, what each run did, failed runs kept, and the cost of each run and in all; a moment with a failed counted run is a finding for the task that wrote its card text, and its three runs are made once more after the correction; a second failure is a finding for the owner
+- 9.5 (no file): every session and the workspace the runs made are closed and the project's folder removed; what could not be removed is listed in the evidence
+- 9.6 `tests/TESTING.md`: the trial of the four ways is named in the slow lane with when it is made again (a change to the planning card's steps for a way, or to the routes of that way), that it is narrowed to the ways a change touches, and that a way is retired from it once two changes in a row pass it untouched
+- 9.7 `tests/scratch-trial/README.md`: the method of running one moment with the owner's answer typed in, beside the method that is there
+Proof: `grep -c "of 3" govkit/audit/four-ways-trial.md` prints 6 or more, and the file's total is within 24 runs and $60
 Where: a worker
 Profile: strong-planner: it sets up real sessions and judges what they did
