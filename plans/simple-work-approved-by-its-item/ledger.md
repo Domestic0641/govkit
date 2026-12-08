@@ -659,7 +659,7 @@ none
 none
 
 ## Findings
-- [open] Two tests in `tests/govkit/action-intent.test.mjs` (lines 870 and 879) still expect a weaker session to be stopped at the yes for simple work. Task 3 deliberately removed that exclusion from `startsPlanner` (simple work now gets a planner at the yes), so these tests fail. They need updating to the new behaviour by the task that owns that change; task 4 left them alone · evidence: full suite run, pass 761 fail 2; `git diff HEAD -- govkit/bin/lib/action.mjs` at the `startsPlanner` line · touches: tasks
+- [corrected] Two tests in `tests/govkit/action-intent.test.mjs` (lines 870 and 879) still expect a weaker session to be stopped at the yes for simple work. Task 3 deliberately removed that exclusion from `startsPlanner` (simple work now gets a planner at the yes), so these tests fail. They need updating to the new behaviour by the task that owns that change; task 4 left them alone · evidence: full suite run, pass 761 fail 2; `git diff HEAD -- govkit/bin/lib/action.mjs` at the `startsPlanner` line · touches: tasks · why: task 10.7 puts the two tests right: at the yes a weaker session is not stopped for simple work where a planner starts, and is stopped where it carries on as the planner
 
 ---
 
@@ -784,12 +784,194 @@ none
 - The messages of the mark show the look in double quotes, where a command in backticks would be run by the shell before the kit sees it · why: the closing route runs a command only when it is given in backticks, so the form the kit prints breaks the one case that is checked by a command · seen: `govkit/bin/lib/level.mjs`, the form and the confirmation line of `in-place`; the card says single quotes · for: planning
 
 ## Findings
-- [open] Three tests outside this task pin the old card and will fail; I did not run or change them. `tests/govkit/framework.test.mjs:22-23` expects 17 steps and a last step that produces the tasks (now 21 steps; the last is `approve-reviewed-plan`, which produces nothing, and `write-tasks-for-review` before it produces the tasks). `tests/govkit/action-intent.test.mjs:67` expects "Intent stage: steps 1-12 of 17" (now "steps 1-13 of 21"). `tests/govkit/record.test.mjs:318` expects the card of simple work to hold `approve-meaning` and not `approve-intent` (now the reverse). The first is the proof of task 7 · evidence: the three lines named; `govkit/cards/planning.md` · touches: tasks
-- [open] For simple work `start` still names `plan written --check` as the check before the ask. The ask of simple work is now the ask about what is wanted (`intent approved --check`), and `plan written --check` is refused there for want of a plan draft. `tests/govkit/record.test.mjs:319` pins the old line · evidence: `govkit/bin/lib/action.mjs:558` (`owned`) · touches: tasks
-- [open] `start` writes the start record anew and keeps the first look and the owner's yes, but not the mark of work done in place. Starting planning again after the mark drops it without a word; after the yes it makes the route `done in place` refuse the work as not marked. The card works round the first case by giving the mark after planning is started again · evidence: `govkit/bin/lib/action.mjs:488-527`; `govkit/bin/lib/complete.mjs:493-494` · touches: tasks
-- [open] Simple work whose planner sets ratings that leave the simple path with openness low, before its plan is recorded, is sent to an ask before the review: `plan written` refuses it (`not-simple`) and names the check, the ask and `govkit open`, because the review-first branch leaves out a start record that holds the yes to the item. The decision "Simple work that turns out bigger" and task 3.4 say its plan is reviewed and then asked · evidence: `govkit/bin/lib/action.mjs:861-866` and the `reviewFirst` line at 874 · touches: tasks
-- [open] The decision "One ask for an item together with its plan" puts that ask with the reviewed plan for work with no design choice. The code cannot do it on a host that cannot start a planner: at the intent stage `plan written` with no owner's words is refused (`not-open`), since the review-first branch needs the change's place. The card therefore asks such an item on its own and its plan after its review, two asks where the decision says one. Either the code follows the decision or the decision is narrowed · evidence: `govkit/bin/lib/action.mjs`, the `reviewFirst` line and the `not-open` refusal; `govkit/cards/planning.md`, `approve-intent` · touches: tasks
+- [corrected] Three tests outside this task pin the old card and will fail; I did not run or change them. `tests/govkit/framework.test.mjs:22-23` expects 17 steps and a last step that produces the tasks (now 21 steps; the last is `approve-reviewed-plan`, which produces nothing, and `write-tasks-for-review` before it produces the tasks). `tests/govkit/action-intent.test.mjs:67` expects "Intent stage: steps 1-12 of 17" (now "steps 1-13 of 21"). `tests/govkit/record.test.mjs:318` expects the card of simple work to hold `approve-meaning` and not `approve-intent` (now the reverse). The first is the proof of task 7 · evidence: the three lines named; `govkit/cards/planning.md` · touches: tasks · why: tasks 10.7, 10.9 and 10.10 put the three tests right; task 10 is handed before task 7, whose proof one of them is
+- [corrected] For simple work `start` still names `plan written --check` as the check before the ask. The ask of simple work is now the ask about what is wanted (`intent approved --check`), and `plan written --check` is refused there for want of a plan draft. `tests/govkit/record.test.mjs:319` pins the old line · evidence: `govkit/bin/lib/action.mjs:558` (`owned`) · touches: tasks · why: task 10.2 has the start name the check of the ask about what is wanted, and 10.10 tests it
+- [corrected] `start` writes the start record anew and keeps the first look and the owner's yes, but not the mark of work done in place. Starting planning again after the mark drops it without a word; after the yes it makes the route `done in place` refuse the work as not marked. The card works round the first case by giving the mark after planning is started again · evidence: `govkit/bin/lib/action.mjs:488-527`; `govkit/bin/lib/complete.mjs:493-494` · touches: tasks · why: task 10.2 has a new start of planning keep the mark
+- [corrected] Simple work whose planner sets ratings that leave the simple path with openness low, before its plan is recorded, is sent to an ask before the review: `plan written` refuses it (`not-simple`) and names the check, the ask and `govkit open`, because the review-first branch leaves out a start record that holds the yes to the item. The decision "Simple work that turns out bigger" and task 3.4 say its plan is reviewed and then asked · evidence: `govkit/bin/lib/action.mjs:861-866` and the `reviewFirst` line at 874 · touches: tasks · why: task 10.1 sends such work to the review first, under the yes to its item, with a test in 10.8
+- [corrected] The decision "One ask for an item together with its plan" puts that ask with the reviewed plan for work with no design choice. The code cannot do it on a host that cannot start a planner: at the intent stage `plan written` with no owner's words is refused (`not-open`), since the review-first branch needs the change's place. The card therefore asks such an item on its own and its plan after its review, two asks where the decision says one. Either the code follows the decision or the decision is narrowed · evidence: `govkit/bin/lib/action.mjs`, the `reviewFirst` line and the `not-open` refusal; `govkit/cards/planning.md`, `approve-intent` · touches: meaning (the reviewer said tasks) · why: the decision is narrowed: on a host that cannot start a planner, work with no design choice keeps two asks, since a plan is reviewed only in the change's place and no place is made before a yes; it touches the meaning, and is put to the owner
 - [note] No command composes the ask for a plan of simple work that goes outside its item: the check prints "no ask" or the item ask again. The card has the planner say in plain words what the plan needs beyond the item and pass the answer with `--owner` · evidence: `govkit/bin/lib/action.mjs`, `itemCovered` and `putToOwner0`
 - [note] The line that heads the planner's card ("the plan's Meaning is written and asked now, and the other steps print once the plan is approved") is untrue for simple work and for a plan with no design choice; that card now prints every plan step of its way · evidence: `govkit/bin/lib/render.mjs:93`
 - [note] After a first look that makes the work simple, the rating command still says where the session stands against the planner's profile, though a main session whose simple work goes to a planner is no longer held to it. The card says it is not held · evidence: `govkit/bin/lib/level.mjs:149`
 - [note] Tasks 7 and 8 write texts that name the card's steps. The new labels are `edit-in-place`, `compare-with-item`, `write-tasks-for-review` and `approve-reviewed-plan`; `write-meaning`, `approve-meaning` and `write-tasks` are now printed only for a plan with a design choice; `approve-intent` is printed on every way · evidence: `govkit/trace.md:44,58,59,63`; `govkit/needs.md:70`; `govkit/docs/hand-over.md:31`
+
+---
+
+entry: 11
+kind: approval
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: yes i agree there must always be approval of the item first (what is wanted) before a full plan and review happens.
+base: f0e1ee0c1
+summary: Every piece of work still starts with one ask about what is wanted. That ask now ends by saying which of four ways the work will go and when you next hear of it
+approved: revised meaning
+re-check: in context: finding 10.5; one decision is narrowed by a sentence and one file joins the parts, far under half of the meaning, and nothing beyond what the finding asked
+checked: 2026-12-08T23:11:46.870Z
+recorded: 2026-12-08T23:14:53.917Z
+
+## Approved
+The Meaning part of plans/simple-work-approved-by-its-item/plan.md as checked (fingerprint 92c6ce47fcf3).
+## Shown to the owner
+### How it will be built
+
+- Every piece of work still starts with one ask about what is wanted. That ask now ends by saying which of four ways the work will go and when you next hear of it.
+- An edit to wording or a setting, in one or two files of the kinds the project lists, is made by the session you talk to. One command makes its branch; a second checks the edit against the list, runs the project's check, merges it and prints a report that shows the change.
+- Other simple work goes, at your yes, to a planner on the cheaper profile. It writes the tasks, has them built, checks the result, merges and reports. You see no task list and get no second ask.
+- Larger work with a design choice is asked as today, before its review. The ask now opens with the decisions that are yours.
+- Larger work with no design choice is written and reviewed first. You get one ask, on the reviewed plan, with what the review found. Nothing is built before it, and a no removes the branch.
+- Work that outgrows its way moves up: you are told, or asked where a plan now needs your yes. A plan of simple work that goes outside its item is put to you before anything is built.
+- Before you are asked to accept, a real agent is run on a throwaway project at the moments where each of the four ways can go wrong, and you are shown how many runs kept to the way.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| The first ask | ask composition | ends with the way the work will go and when you next hear of it |
+| Work done in place | first look, a new setting, two commands, the merge | marked at the first look; the kit checks the edit against the project's list as it stood before the edit, merges and reports; an edit to the list, the project's check or its publishing setting is never done in place |
+| Simple work | the yes to the item, the planner start, the merge | a cheaper planner is started at your yes; no ask on its plan; the merge reads your yes to the item |
+| A plan with a design choice | the ask on a plan | opens with the decisions that are yours |
+| A plan with no design choice | routes, guards, the ask, a no | written and reviewed first, then asked once; nothing is built before your yes; a no removes the branch |
+| Work that outgrows its way | ratings and the in-place check | moves up to the next way, and you are told or asked |
+| A plan of simple work outside its item | the planning card, the check of the delivery | nothing is built; the plan is put to you |
+| The words | cards, rules, templates, documents | say four ways where they said two paths |
+| Trial runs | a task of this change, on a throwaway project | a real agent is run at six moments of the four ways; the runs are counted and their log kept |
+
+### Simpler alternatives considered
+
+- Build only the item as first approved (no task list in the ask for simple work): it leaves the two-line edit on the full path and the unreviewed plan in your first plan ask, which is most of what you asked for.
+- Let work done in place ride the whole simple path with its one task done in the session: no new command, but the session you talk to would run about a dozen commands and read three cards for a two-line edit, which costs more than the worker it saves.
+- Review a plan from its drafts so that nothing is saved before your yes: the review and every guard after it read what is saved on the change's branch (15 places), so this is a far larger change for the same result.
+
+### Risks and assumptions
+
+- Assumes: after a passed review with no approval the kit offers the build as the next step today, so the refusal must be built (checked: the plan review read that function)
+- Assumes: the packet for a second look at a corrected plan calls any recorded plan approved today, so it must be changed to say when the owner has not approved it (checked: the plan review read it)
+- Assumes: the item rewrites every requirement the new shape makes untrue (checked: research report 66 and the plan review, which found one more, now rewritten: when nothing of a plan is built)
+- Risk: a slip in the moved guards lets something be built without your yes → the refusal to build without an approval is tested on each of the four ways, and the whole test suite runs before the merge.
+- Risk: an agent reads the new cards and does not keep to its way, which no test shows → the trial runs with a real agent, counted and kept, before you are asked to accept.
+- Risk: the trial runs cost more than they are worth or do not reach the moment under test → at most 24 runs and $60, each started at its moment and none paying for a plan review; a run that does not reach its moment is a setup fault, fixed at most twice, then reported to you.
+- Assumes: an agent started at the state a moment begins in behaves there as one that came to it through the whole change; the live-check method has not been tried in this kit before (not checked)
+- Risk: the trial runs leave sessions or a workspace behind on the host → the task closes what it made and lists what it could not; the wanted item on scratch runs is not delivered yet.
+- Risk: work that is not harmless is done in place → the kit checks the list, the two-file limit and the requirements itself, from the list as it stood before the edit, and never lets an edit to the list, the check or the publishing setting through; the report shows you the change; a revert undoes it.
+- Risk: a review made before your yes is wasted when you say no → it is made only for plans with no design choice; a plan review cost between $0.82 and $13.58 in the records, against 10 of 15 plans that came back to you after one.
+- Risk: a cheaper planner writes a poorer plan for simple work, and nobody reviews it → its delivery is still checked, by a fresh session when the mechanical check has a flag or the change is large; the cost and the findings are measured per change.
+- Risk: changes that are open when this merges were approved before their review → a plan with an approval and no review goes on exactly as today; nothing about them is read differently.
+- Risk: the two changes now at their delivery review touch the same cards and tests → they merge first, and this change's tasks are written on the code as it then stands.
+
+### The ratings
+
+- Risk: high: a revert undoes the code, but a mistake would not be noticed at once: the tests show what the commands do, not that an agent reading the new cards keeps to them, and a fault would show later as work built without the owner's yes; the owner set it
+- Openness: high: the owner fixed the shape, but how to word the instructions so that agents keep to four ways allows many answers, and the problem grew three times while it was being planned; the owner set it
+- Reach: high: the ask, the routes and their order guards, the planner start, the merge, the settings, four cards, the ratings rule and the documents are all touched, and every piece of work passes through them
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked by a fresh session, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+The build of tasks 1 to 6 raised six findings (ledger entries 8 and 10); one touches the meaning and is corrected here:
+- Finding 10.5: the decision "One ask for an item together with its plan" is narrowed. On a host that cannot start a planner, work with no design choice keeps two asks, its item first and its plan after the review: a plan is reviewed only in the change's own place, and no place is made before a yes. The alternative, making the place before any yes there, is listed as rejected.
+- Parts affected gains the file that prints the line heading a planner's card, which a worker found untrue for two of the ways, and the record tests.
+A tenth task takes up the loose ends the workers found outside their own tasks. The four ways, the other decisions and the risks are as approved.
+
+## Follow-ups read
+- worker-results-written-as-blockquotes-be-20261208 · Worker results written as blockquotes ("> " before every line) are read as empty sections by the receipt (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- when-an-item-changes-a-requirement-the-t-20261208 · When an item changes a requirement, the text shown to the owner gives only the scenarios that are new or changed, not the whole requirement (open when the Meaning was checked)
+- the-text-a-worker-that-is-out-is-the-sam-20261208 · The text "A worker that is out" is the same in four cards; by the placement guide text that two or more actions judge by belongs in one shared place (a rule, or the preamble every card shares) (open when the Meaning was checked)
+- the-summary-of-a-proof-that-names-two-te-20261208 · The summary of a proof that names two test files counts only the first file's tests, so the record does not show the second file's result (open when the Meaning was checked)
+- the-project-s-check-ran-long-in-plan-mov-20261208 · the project's check ran long in plan move-helper-small-faults: 512.3 s, expected 300 s (open when the Meaning was checked)
+- the-project-s-check-ran-long-in-plan-car-20261208 · the project's check ran long in plan card-lines-kept: 427.2 s, expected 300 s (open when the Meaning was checked)
+- the-offer-of-a-cheaper-planner-is-put-as-20261208 · The offer of a cheaper planner is put as a second ask beside the kit's "Your choice": it should be part of that one ask, so a single yes approves the recommended choice and the recommended model unless the owner says to keep this model, and the agent then switches its own model itself (open when the Meaning was checked)
+- the-mechanical-check-s-size-and-named-by-20261208 · The mechanical check's "Size" and "Named by a step, and not changed" count only what changed since the last plan review, while its first line says "Tasks: all" (open when the Meaning was checked)
+- the-mechanical-check-runs-every-backtick-20261208 · The mechanical check runs every backticked text on an observation's Proof line as a command, so an observation proof that quotes a value (`background: false`) is flagged "proof failed" (open when the Meaning was checked)
+- the-mechanical-check-marks-a-proof-as-fa-20261208 · The mechanical check marks a proof as failed when it is `grep -c` expecting 0, because grep exits 1 on a zero count even though the printed value is the one the proof asks for (open when the Meaning was checked)
+- the-mechanical-check-flags-a-task-as-dif-20261208 · The mechanical check flags a task as "differs from the task" whenever the evidence's answer is more than a bare "no", even when the answer starts "No." and only adds context (open when the Meaning was checked)
+- the-mechanical-check-flags-a-proof-as-fa-20261208 · The mechanical check flags a Proof as failed when it is a `grep` that must print nothing and so exits 1 (open when the Meaning was checked)
+- the-live-check-standard-says-the-real-ag-20261208 · The live-check standard says "the real agent" but not which model a session under test runs on when the plan wants cheap runs; a plan can count ten runs on the cheapest model as proof of what a strong planner does (open when the Meaning was checked)
+- the-live-check-standard-asks-that-a-live-20261208 · The live-check standard asks that a live check be approved with its run count and a cost cap, but the plan's sections and the owner's ask have no place for either, so a plan can pass without them (open when the Meaning was checked)
+- the-kit-should-decide-the-re-check-of-a-20261208 · The kit should decide the re-check of a revised plan itself: work out the share of the Meaning replaced, default to the planner's own check, and accept 'fresh reviewer' only with one of the rule's two reasons or the owner's word (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- the-first-look-only-asks-whether-the-req-20261208 · The first look only asks whether the request is planning or strategy work and, if so, holds the session to at least the project's minimum model; the ratings and the model for each item, and for the planning that follows, are suggested after the first scoping and its research, not before (open when the Meaning was checked)
+- the-fake-paseo-s-base-answers-have-no-ag-20261208 · The fake paseo's BASE answers have no `agent detach`, so each test that starts a session from inside one adds it by hand (open when the Meaning was checked)
+- the-entry-a-delivery-review-packet-gives-20261208 · The entry a delivery-review packet gives its worker has the section "Does the result stay within its listed parts, its ratings and every requirement the item did not name?", and `govkit record submit` refuses that heading as not one of the template's (open when the Meaning was checked)
+- tasks-handed-one-after-another-lose-thei-20261208 · Tasks handed one after another lose their delivered status when a route is taken between them: a later task changes the shared code, so the earlier tasks' evidence no longer matches and execute lists them to be handed again (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- several-research-workers-can-be-out-for-20261208 · Several research workers can be out for one change at the same time, each on its own question, so that fact-finding for a plan runs side by side (open when the Meaning was checked)
+- record-submit-checks-a-plan-s-scenario-t-20261208 · record submit checks a plan's scenario table against the committed items, while the plan written check uses the drafted item revision, so one of the two always refuses a plan whose item is revised in the same change (open when the Meaning was checked)
+- proof-node-test-tests-govkit-test-mjs-of-20261208 · proof `node --test tests/govkit/*.test.mjs` of task 11 ran long in plan one-place-and-owner: 264.5 s, expected 120 s (open when the Meaning was checked)
+- planning-takes-one-of-two-paths-an-optio-20261208 · Planning takes one of two paths: an optional stop for the owner on design decisions that shape the solution, or, with none, the plan is written and reviewed first and the reviewed plan is shown for the yes (open when the Meaning was checked)
+- no-test-makes-a-workspace-s-archive-fail-20261208 · No test makes a workspace's archive fail on withdraw, so keeping and reporting a workspace that fails to archive is no longer covered (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- each-task-s-proof-covers-only-its-own-fi-20261208 · Each task's proof covers only its own files, so a behaviour change that breaks pins in files no task names (here `complete-merge.test.mjs`, `complete-clones-and-checks.test.mjs`) is found only at the delivery review, after every task is done (open when the Meaning was checked)
+- at-meaning-the-planning-card-s-route-lis-20261208 · At meaning, the planning card's route list still shows "`approve-intent` → withdraw", which names a step the card no longer prints (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- addition-to-the-first-look-follow-up-the-20261208 · Addition to the first-look follow-up (the-first-look-only-asks-whether-the-req-20261208): whether a request is planning or strategy work is inferred from what the owner asks about, and the owner is asked only when the agent truly cannot tell; both are planned as their own work right after the four ways are merged (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-research-worker-s-valid-result-is-refu-20261208 · A research worker's valid result is refused as not-started by govkit next after planning was started again (open when the Meaning was checked)
+- a-planner-whose-change-was-withdrawn-is-20261208 · A planner whose change was withdrawn is renamed too (for example `withdrawn (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- a-later-kit-command-closes-the-workspace-20261208 · A later kit command closes the workspace of a change whose planner is named done and whose turn is over, so the owner closes nothing by hand (open when the Meaning was checked)
+- a-change-that-the-plan-says-must-merge-a-20261208 · A change that the plan says must merge after another (here `one-readable-timer`) is not brought up to the default branch before the delivery check, so the check runs on code that would not be merged as is (open when the Meaning was checked)
+- when-risk-is-rated-high-the-plan-s-revie-20261207 · When risk is rated high, the plan's reviewer moves one profile up (open when the Meaning was checked)
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-testing-standard-is-distilled-what-t-20261207 · The testing standard is distilled: what the kit measures or enforces, what stays guidance, and plan fields for a test's size and lane (open when the Meaning was checked)
+- the-ratings-rule-gives-no-anchor-for-mid-20261207 · The ratings rule gives no anchor for "middle" and "high" on each risk question beyond the two floors (open when the Meaning was checked)
+- the-planning-card-does-not-say-which-id-20261207 · The planning card does not say which id the launcher's tool takes when an agent changes its own session's model: the Paseo agent id, not the session id the kit prints (open when the Meaning was checked)
+- the-planner-is-shown-for-each-file-a-tas-20261207 · The planner is shown, for each file a task changes, the test files that pin it (open when the Meaning was checked)
+- the-plan-check-in-record-submit-record-c-20261207 · The plan check in `record submit` (`record-cmd.mjs`, `dueOf`) still asks a raised short plan for the sections of the new path; only the route's check was relaxed (open when the Meaning was checked)
+- the-one-ask-for-simple-work-is-long-for-20261207 · The one ask for simple work is long for a small fix and says some things twice (open when the Meaning was checked)
+- the-first-look-takes-one-reason-for-all-20261207 · The first look takes one reason for all three ratings, and the plan draft copies it to each line, so the simple ask can show the same reason three times (open when the Meaning was checked)
+- the-everyday-test-run-was-over-its-180-s-20261207 · The everyday test run was over its 180 s target twice in a row (193 s, then 231 s) after the profiles change added cases (open when the Meaning was checked)
+- the-delivery-check-skips-or-narrows-the-20261207 · The delivery check skips or narrows the project's check when a change touches only settings or documents that no test reads (open when the Meaning was checked)
+- the-capability-table-in-govkit-design-md-20261207 · The capability table in `govkit/design.md` has no row for `model-selection` (it has `project-processes`, which has no file in `capabilities/`), and `AGENTS.md` says there are ten capabilities where the folder holds eleven (open when the Meaning was checked)
+- test-the-profile-rules-by-replaying-fini-20261207 · Test the profile rules by replaying finished plans and deliveries on two profiles and comparing what each finds, inside one rating cell (open when the Meaning was checked)
+- stale-texts-after-levels-the-where-here-20261207 · Stale texts after levels: the Where here line of the plan template, the capability count in AGENTS.md, the reviewer-model line in the ratings rule, and at any level in review R2 (open when the Meaning was checked)
+- setting-a-model-for-one-task-takes-the-p-20261207 · Setting a model for one task takes the planner's own reason, so that --owner holds only the owner's words (open when the Meaning was checked)
+- restarting-an-action-on-an-open-change-d-20261207 · Restarting an action on an open change drops the owner's recorded yes, so the owner is asked to approve the same plan again (open when the Meaning was checked)
+- on-the-simple-path-the-plan-draft-s-task-20261207 · On the simple path the plan draft's task Where line could say `a worker` instead of the template's two-way placeholder, since `here` is refused there (open when the Meaning was checked)
+- make-the-record-check-s-rows-plangap-ana-20261207 · Make the record check's rows (`planGap`, `analysePlan` in record-cmd.mjs) name the Risk, Openness and Reach lines for a plan with ratings (open when the Meaning was checked)
+- govkit-models-and-the-session-reading-de-20261207 · `govkit models` and the session reading depend on the real `paseo inspect` JSON keys (`Model`, `Thinking`); a contract test against Paseo's output would catch a rename (open when the Meaning was checked)
+- for-simple-work-of-a-few-lines-with-a-co-20261207 · For simple work of a few lines with a command-run proof, the planner may carry out the task and review its own delivery without asking the owner (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- an-escalation-ladder-and-an-inbox-where-20261207 · An escalation ladder and an inbox: where a blocked worker or session turns, and one place the owner sees what waits for them (open when the Meaning was checked)
+- after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
+- after-the-first-look-two-outputs-still-n-20261207 · After the first look, two outputs still name the wrong profile called for: start planning on re-entry names the intake profile though the plan has ratings, and govkit models for a change says no ratings yet after the intent route (open when the Meaning was checked)
+- a-worker-s-result-with-one-blank-line-to-20261207 · A worker's result with one blank line too many between entries fails to parse, and a failed hand-over cannot be taken again after the file is corrected (open when the Meaning was checked)
+- a-way-for-a-scratch-project-to-be-given-20261207 · A way for a scratch project to be given a purpose for an existing capability without a plan (the first change in a fresh install always needs the owner to approve a purpose text too) (open when the Meaning was checked)
+- a-wanted-item-is-the-first-section-of-it-20261207 · A wanted item is the first section of its plan for all work, not a separate record: a wanted thing not yet planned is a plan with only that section written (open when the Meaning was checked)
+- a-planning-hand-over-can-open-with-a-ver-20261207 · A planning hand-over can open with a very large chat summary that the new session misreads (open when the Meaning was checked)
+- a-plan-s-scenario-table-needs-a-row-for-20261207 · A plan's scenario table needs a row for every unchanged scenario of a requirement the item changes (open when the Meaning was checked)
+- a-plan-has-no-command-to-add-or-revise-o-20261207 · A plan has no command to add or revise one task, so the planner types whole task blocks into the plan by script (open when the Meaning was checked)
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
+- a-follow-up-can-be-merged-into-another-i-20261207 · A follow-up can be merged into another: it gets a disposition saying where it went, and the kept one carries what it added (open when the Meaning was checked)
+- a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
+- work-whose-result-a-person-reads-or-uses-20261206 · Work whose result a person reads or uses is planned and proved for what that person expects: a sample before it is built, the real output shown as proof (open when the Meaning was checked)
+- the-packet-for-a-plan-review-prints-a-re-20261206 · The packet for a plan review prints a research entry by the number the plan cites without checking that the entry concerns the plan (open when the Meaning was checked)
+- the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
+- execute-says-nothing-is-left-to-hand-whe-20261206 · Execute says nothing is left to hand when a delivery-review finding was settled corrected (open when the Meaning was checked)
+- a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
+- a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
+- a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+- a-follow-up-filed-from-a-project-the-lis-20261206 · A follow-up filed from a project: the list line does not name the project, and the message says it is asked at acceptance, though it is put at the kit's next planning (open when the Meaning was checked)
+- show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
+- a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+- a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
