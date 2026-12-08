@@ -2992,3 +2992,403 @@ Only 1 to 3 give one line; all three show as one active line in the app while ac
 
 ## Supersedes
 none
+
+---
+
+entry: 45
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 6f2bd9a32
+summary: What do this repository and Paseo offer today for giving each piece of work one place and one owning session: where sessions are started, named and placed, how planning passes from the session that takes a request to a planner, and what limits or records what a planner reads?
+concerns: one-place-and-owner
+status: open
+
+## Question
+The need (read the wanted item first: `bin/govkit item show work-has-one-place-and-owner`): the owner wants to know where to go for each piece of work. A main session takes in a request, has a research worker gather facts and shows the item; at the owner's yes one planner is started by the kit in a workspace named for the change, on the profile the ratings call for, and owns the change to its end; every session carries a name of its role and what it works on; a session that plans reads at most a small set amount of the repository itself. The change session-orchestration was merged today (6f2bd9a32): workers are now started with Paseo's finish notice as children of the session that hands the work on, and results come back by themselves. Answer from the code as it is now.
+
+1. What the repository does today, with files, functions and line numbers, and the tests that pin each: (a) every place a session is started, named or renamed, and where it is placed (workspace, folder), from the first `start planning` to completion; (b) `govkit hand --unit planning --brief` and `handPlanningOn`: what it starts, where, on which profile, what it records, what the old session may still do, and how the new session finds the records; (c) `govkit open`: what it makes, when, and what would have to hold for a change's branch, worktree and workspace to exist from the owner's yes to what is wanted, before any plan is approved, with a no removing them (the withdrawn route today); (d) the routes `intent approved` and `intent approved and planning`, the "one small item approved in one stop" path, and what the cards and rules (`govkit/cards/planning.md`, `govkit/rules/always.md` rule 6, `govkit/rules/ratings.md` "Who runs on what") say about who writes the intent and who writes the plan; (e) how the first look and the profile comparison work (`govkit level`, `govkit models`), and where the intake profile is set; (f) anything that today counts, limits or records what a planning session reads.
+2. What Paseo offers for this need, including ways the kit does not use today, each tried live where it can be tried with throwaway sessions and otherwise read from its help or installed source, and said which: moving an existing session to another workspace or folder (the item says the host cannot: test that claim; look at `paseo agent` and the service's tools such as `update_agent`); renaming a session from outside it and from inside it; starting a session in a named workspace on a worktree that was just made; whether a child session (started with the finish notice, entry 42) can sit in a different workspace than its parent and how the app's code then lists it; how a session that is the planner in a change's workspace sees notices from its own children in that same workspace; and what the app's lists show for a workspace that holds a planner and its children (entry 42, section 1a, already has part of this: build on it, do not repeat it). Installed version and newest published version.
+3. From this project's own records, as evidence for the limits the item sets: for the last ten changes, how many files the planning session read itself before its first research hand-over or before the first ask (from the session logs, as `govkit/bin/lib/measure.mjs` reads them), and what that reading cost against what the research workers of the same change cost. Say how the sessions were picked.
+4. How two or three established agent orchestration tools separate an intake or lead session from the session that plans and owns one piece of work, how ownership is handed over (what the new owner is given), and how they name sessions so a person can find them. Only what is documented; name the source for each claim. Keep it to half a page.
+
+Decision it serves: the plan's Meaning for the item work-has-one-place-and-owner: how the planner is started and given the change, when the change's folder and workspace are made, how names are set, and how the limit on a planner's own reading is said and checked. Give the facts; do not choose. Where something "cannot" be done, say whether that was tried, read from source, or assumed.
+
+## Where to look
+The repository at main (`govkit/bin/lib/`, `govkit/cards/`, `govkit/rules/`, `govkit/docs/hand-over.md`, `tests/govkit/`), research entries 30, 40 and 42 on the `records` branch (`research.md`), the live Paseo on this host and its installed server and app source, the pi session logs of this project's planners, and the public documentation of the outside tools. For point 2 use only throwaway sessions on the cheapest model, one-line prompts, each labelled `govkit-research=one-place-and-owner`, in ONE workspace created with `paseo workspace create --background` for one throwaway folder under /tmp (a second such workspace only for the two-workspace trials), always passing the workspace. Touch no existing agent, workspace, project, heartbeat or schedule; do not restart the daemon; install and update nothing. Before you finish: archive every agent, archive the workspaces, delete the project, remove the folder, and list in the report what you made and that it is gone.
+
+## Budget and stop
+About 30 minutes and at most 8 throwaway sessions. Stop when each numbered point has its answer or a stated reason it could not be answered. If time runs short, points 1 and 2 come first.
+
+## Handed to
+A worker: fact-finding in the code, the logs and the live host is mechanical, and this session reads little of the repository itself.
+
+---
+
+entry: 46
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 6f2bd9a32
+summary: When a change's planner sits in the change's own workspace on the change's folder, what happens to it when the kit archives that workspace and removes that folder at acceptance or withdraw, and what would keep it readable, renamed done?
+concerns: one-place-and-owner
+status: open
+
+## Question
+The need: in this change the planner of a change will sit in the change's own Paseo workspace, on the change's worktree (`.govkit/worktrees/<name>`), and it is the session that runs the acceptance (`govkit route completion …`) and the withdraw route. Today those routes remove the worktree and archive every workspace titled with the change (`removeChange`, `govkit/bin/lib/complete.mjs:369-382`; `archiveWorkspaces`, `govkit/bin/lib/launch.mjs`), which was safe because the planner sat in the main workspace. The approved requirement (sessions R4, "A change ends") says the workers are closed and the workspace archived, while "the planner's session is kept for the owner to read and close"; the new item says the planner is then named `done · <change>`.
+
+Answer, tried live where it can be tried, and say for each whether tried, read from source or assumed:
+1. What `paseo workspace archive <id>` (and the service's equivalent the kit uses) does to sessions in that workspace: an idle one, one in a turn (the planner itself runs the command that archives its own workspace), and one already archived. Is the archived workspace and its sessions still listed, readable (`paseo agent logs`, `inspect`) and revivable by `send`?
+2. What a Paseo session does whose working folder is removed while it is idle, and while it is in a turn: does its next turn start, do tool calls fail, can it still be renamed and read?
+3. What Paseo offers for leaving a session readable while its workspace's folder is gone (for example archiving the workspace after the session, or a workspace on another folder), and the order of steps that would leave the planner readable as `done · <change>` while its workers are closed, the folder removed and the branch merged or deleted. List the ways; do not choose.
+4. In the kit's code: which commands the planner would run after the folder is removed (the end of `route completion`, its report), and whether any of them needs the folder.
+
+Decision it serves: how this plan handles the end of a change whose planner sits in the change's workspace: the order of rename, close, folder removal and workspace archive, and whether sessions R4's "planner's session is kept" holds as written or needs a wording change put to the owner.
+
+## Where to look
+The kit's code at main (`govkit/bin/lib/complete.mjs`, `launch.mjs`, `action.mjs` withdraw path), research entries 30, 40 and 42 and the research report drafted for this change (`.govkit/drafts/plan-one-place-and-owner/research.report.md`, section 2) so as not to repeat them, Paseo's help and installed source (`@getpaseo/server`), and live throwaway trials. For the trials use only throwaway sessions on the cheapest model, one-line prompts, each labelled `govkit-research=one-place-and-owner-end`, in throwaway workspaces created with `paseo workspace create --background` on throwaway folders under /tmp (one git repository and one worktree of it), always passing the workspace. Touch no existing agent, workspace, project, heartbeat or schedule; do not restart the daemon; install and update nothing. Before you finish: archive every agent, archive the workspaces, delete the project, remove the folders, and list in the report what you made and that it is gone.
+
+## Budget and stop
+About 20 minutes and at most 5 throwaway sessions. Stop when each point has its answer or a stated reason it could not be answered; points 1 and 2 come first.
+
+## Handed to
+A worker: these are host facts best found by trying, which this session does not read or run itself.
+
+---
+
+entry: 47
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 6f2bd9a32
+summary: For each part the approved plan one-place-and-owner changes, the exact functions and lines, what each does now, and the tests and texts that pin today's behaviour
+concerns: one-place-and-owner
+status: open
+
+## Question
+The plan's Meaning is approved: read `plans/one-place-and-owner/plan.md` in this worktree (Executive summary, Parts affected, What changes where, Decisions) and the item `.govkit/drafts/plan-one-place-and-owner/item.work-has-one-place-and-owner.md`. The reports already drafted (`research.report.md` in the same folder, two entries) hold the first map of the code; build on them, do not repeat them. The planner will write the tasks from your answer, so give facts at the current commit with file and line, for each of:
+
+1. Starting the planner at the yes: `handPlanningOn` and its dispatch (`hand.mjs`), `carryOn` and the routes `intent approved` / `intent approved and planning` (`action.mjs`), `openRun`: what a function would take to make branch, worktree and workspace before a plan exists (what of `openRun` can be split out), where the start record and drafts would need to live, and how the kit's first message to the planner could be composed from the records (what text `handPlanningOn` writes today).
+2. Stage: `stageOf` and `draftDir` (`target.mjs`) and every caller that decides "intent" vs "open" by the branch existing (list them: `not-at-intent`, `readyToPlan`, `next`, `status`, `start`); what each would do with a branch that exists with no own commits and no plan approval.
+3. The old session: where a route, `record submit`, `open` and `hand` learn the calling session (`ownSession`, `PASEO_AGENT_ID`, pi's environment), and the single place a refusal "this change was handed on to <planner>" would sit; where `hand.json` of a `handed-on` hand-over is found from the primary checkout and from the worktree.
+4. The one-stop path for one small item: every text and code path that implements it (card step 12 Ask, `plan written` recording both approvals, `check-route` behaviour, tests such as `action-corrections.test.mjs:414`, `check-route.test.mjs:334`).
+5. The end of a change: `finish`, `removeChange`, `archiveWorkspaces`, `endHands`, the `withdrawn` path: what to change so that workers are closed, the folder removed, the planner's workspace left unarchived and the planner renamed `done · <change>` on acceptance; how the kit can know which session is the planner (`hand.json` `ref`, the calling session).
+6. Names: `renameSession`, `renameLine`, `startWorker` titles; where `start planning` decides it runs in the main checkout; what a `govkit name <keyword>` command needs (the command table in `govkit/bin/govkit.mjs`, `help` text, the commands list in AGENTS.md and `govkit/docs`).
+7. The reading limit setting: how `config.mjs` reads and refuses keys, how `intake` was added (as the pattern), and where the planning card prints the Profile block so a line with the number can go beside it.
+8. Texts: every line in `govkit/cards/planning.md`, `govkit/cards/completion.md`, `govkit/rules/*.md`, `govkit/docs/hand-over.md`, `govkit/design.md`, `govkit/needs.md`, `govkit/trace.md` and the AGENTS.md static block (and how it is rendered: `render.mjs --static`) that says the same session writes intent and plan, the one-stop path, the planner sits in the main workspace, the workspace is archived at the end, or nothing about a reading limit where the research step is described.
+9. Tests: for each of 1-7, the test files and test names that pin today's behaviour and would change, and the nearest existing test to copy for new behaviour; and the project's check from `govkit.yaml` (which test files it runs, how long).
+
+Decision it serves: the plan's Tasks: which files each task changes, in what order, and which test proves it. Give the facts; do not choose.
+
+## Where to look
+The repository in this worktree (the change branch, at main's code): `govkit/bin/`, `govkit/cards/`, `govkit/rules/`, `govkit/docs/`, `govkit/*.md`, `AGENTS.md`, `govkit.yaml`, `tests/govkit/`. Repository only; no live Paseo trials, no outside sources.
+
+## Budget and stop
+About 25 minutes. Stop when each point has its facts with lines; points 1, 2, 3 and 5 first.
+
+## Handed to
+A worker: mechanical reading of code and tests; the planning session reads little of the repository itself.
+
+---
+
+entry: 48
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 6f2bd9a32
+summary: Today a session is named and placed by the kit in only three ways: `start planning` and `open` rename the calling session "planning", then the change's name (never `main`, never `done`), `hand` starts workers in the change's workspace once `open` has made it (before that, in the caller's own workspace), and `hand --unit planning --brief` starts one detached planner on the profile the ratings call for, with the brief as its first message, in the primary checkout's workspace before `open` and the change's after it; nothing counts what a planner reads. Live on Paseo 0.20.1 (newest 0.20.2; 4 throwaway sessions): no command or tool moves a session to another workspace (`update_agent` takes only name and labels; an extra `workspaceId` is accepted and ignored), a session is renamed from outside and from inside, a child can be started in another workspace than its parent (own cwd, parent label kept, finish notice delivered to an idle parent), and archiving the parent archives its same-workspace child but only unparents a child in another workspace. In the last ten changes the planning session read a median of 18 repository files (range 1 to 37; 7 of 9 above three) before its first reply or research hand-over, at $0.7 to $5.0 a session; only 5 of the 10 used research workers ($0.6 to $6.0).
+concerns: one-place-and-owner
+answers: 1
+outcome: answered
+
+## Answer
+
+Marks: **observed** = seen live or run here; **source** = read in the repository or in the installed Paseo code; **inferred** = my reading. Line numbers are at main, 6f2bd9a32.
+
+### 1. What the repository does today
+
+**(a) Where a session is started, named, renamed and placed**
+
+1. `govkit start planning <name>` (`govkit/bin/lib/action.mjs:515`, `renameLine` at 296): if the caller runs under Paseo (`ownSession`, `launch.mjs:310`, reads `PASEO_AGENT_ID`), it is renamed `planning · <name>` once with `paseo agent update <id> --name …` (`renameSession`, `launch.mjs:115`; it first runs `paseo inspect` and leaves a session already so named, or one titled with a worker role, alone). It also renames at the first `start` of any action of an open plan (`stage === 'open'`, same line). It starts no session and makes no workspace or folder: `start` makes none (`hand-over.md` 92-99). The drafts live in `.govkit/drafts/<name>` of the primary checkout until `open` (`target.mjs:56`). Pinned by `hand-rereview.test.mjs:306`, `launch.test.mjs:122`.
+2. `govkit hand <name> --unit research|tasks|plan-review|delivery-review` (`hand.mjs:400-410`): title `<unit words> · <name>` (e.g. `research · <name>`, `execution · tasks 1,2 · <name>`; 60 characters at most, `launch.mjs:419`). Before `open` (`stageOf` = no change branch) no workspace is made and the worker starts in the caller's own workspace; after `open` `ensureWorkspace` (`launch.mjs:86`) finds or makes the workspace titled with the change's name on the worktree (found by folder and title, made with `paseo workspace create --isolation local --path <worktree> --project <id> --title <name>`) and the worker starts there. With a launcher that has `startNotify` and no `--wait`, the worker is created through the local service as a child of the handing session with the finish notice (`createWithNotice`, `launch.mjs:424`; request shape `createAgentRequest`, `launch.mjs:417`, workspace optional: `launch-contract.test.mjs:108-110`) and is **not** detached; otherwise `paseo run --background --workspace <id>|none --cwd … --label govkit-plan/unit/hand=…` and `paseo agent detach` when started from inside a session (`launch.mjs:137-170`; `launch.test.mjs:111`, `launch-contract.test.mjs:122`). Labels: `govkit-plan`, `govkit-unit`, `govkit-hand`. Pinned by `hand-packets.test.mjs:29, 295, 318`, `hand-rereview.test.mjs:306, 334`, `hand-return.test.mjs:24`.
+3. `govkit open <name> --items … --approved "<words>"` (`openRun`, `action.mjs:1347-1396`): creates the branch `change/<name>` and its worktree (`.govkit/worktrees/<name>`, `paths.mjs:27`) from the default branch, moves the plan draft and drafts there, then `workspaceLine` (`action.mjs:287`) makes the change's workspace and `renameLine` renames the caller. The output says the caller "cannot be moved into it and stays where it is" (1393-1396). Pinned by `hand-packets.test.mjs:295, 318`, `open.test.mjs:152` (a failure after the worktree is made removes branch and worktree).
+4. `govkit hand <name> --unit planning --brief <file>`: see (b).
+5. End of the change: `completion › accepted` removes the worktree and archives every workspace titled with the change on the primary checkout and the worktree (`removeChange`, `complete.mjs:369-382`; `archiveWorkspaces`, `launch.mjs:~268`); the route `withdrawn` does the same (`action.mjs:1146-1152`). Pinned by `hand-packets.test.mjs:306`, `launch.test.mjs:75`, `hand-end.test.mjs:59, 76, 88`. The change's planner is not renamed at the end: no `done · <name>` exists in the code (searched `govkit/bin`, cards, rules). No `main · <topic>` name exists either (same search): a session that has not started planning is never named by the kit.
+6. Nothing in the kit sets a session's name from outside except as above; `startWorker` passes `title` at creation.
+
+**(b) `hand --unit planning --brief` (`handPlanningOn`, `hand.mjs:463-497`; dispatch at 323-331 and 344)**
+- Refuses without a launcher (`no-launcher`), without a readable non-empty brief (`no-brief`), or while a worker of the change is out (`worker-out`, because the notice and wake-ups go to the handing session). Allowed from inside any action or none ("Planning is handed on at any point", 323).
+- Profile: `resolveRole(kitRoot, WORKFLOW.planning = 'planner', {ratings, plan, choice})` (`models.mjs:26`): the ratings pick it (openness and reach only: normal planner when both low, or one middle and one low; strong architect when both high; strong planner otherwise: `rules/ratings.md` "Who runs on what", 146-170); a model the owner named wins; no ratings: strong planner. `hasModel` refuses a model the host does not offer.
+- Starts one session titled `planning · <name>`, labels `govkit-plan`, `govkit-unit=planning`, `govkit-hand=<id>`, first message = the brief text, cwd = the caller's checkout (`ctx.repo`: the worktree once open). Workspace: `open ? ensureWorkspace(primary, repo, name) : none` (480), so **before `open` it starts in the caller's own workspace** (the output says "the planning session's own"), and after `open` in the change's. It is started without the notice (`notify` not passed) from inside a session, so `startWorker` detaches it (`launch.mjs:167`): it is an independent session, not a child.
+- Records `.govkit/hand/<id>/hand.json` in the checkout: `{unit: 'planning', action, target, plan, head, role, profile, profileWhy, provider, model, thinking, launcher, ref, workspace, state: 'handed-on', started, logFile}`; it does not record the handing session. Nothing is waited for; no wake-up, no notice.
+- The new session finds the records from its brief and from the repository: the first look stays in the start record (`.govkit/drafts/<name>/.start.json`), the drafts stay, and the brief tells it to run `govkit next <name>` (output text, 495-497). Pinned by `hand-packets.test.mjs:571` (title, workspace, profile, brief as first message, recorded, not waited for) and `:592` (from inside another action, and with no action started; the start record is left as it is).
+- What the old session may still do: **nothing in the code stops it.** Rule 6 (`rules/always.md`) and `hand-over.md` 575-583 say "the first session writes nothing more for it"; no command refuses a route taken by the old session. I did not find a check, and no test pins one (inferred from reading `routeRun`; not tried).
+
+**(c) `govkit open` and what would have to hold for the branch, worktree and workspace to exist at the owner's yes to what is wanted**
+- `open` makes the branch and worktree only after: the owner's words (`--approved`), a plan draft that parses and is for the named items, a `plan written --check` whose fingerprint still matches the draft (`changed-since-check`, 1357-1368), and drafts that parse. It is called at the stop for the **Meaning**, not at the intent stop; at the intent stop (`intent approved`) nothing but records is committed on the records branch, and the route refuses once the branch exists (`not-at-intent`, `action.mjs:766-767`).
+- Today the branch, worktree and workspace do not exist before that yes; the card says "No branch or worktree exists until the owner says yes", and a no "removes everything: the route removes the branch, worktree, drafts and workspaces" (`planning.md` Notes). In code this is `withdrawn` with `bare = ownCommits(repo) === 0` (`action.mjs:953`) → `removeChange(…, {force: true})` (1136-1141) and the governance-ledger `withdrawn` entry (`withdrawnEntry`, 671-681); if the branch holds commits it is kept and the route prints how to remove it. Pinned by `batch3b.test.mjs:14, 26`, `open.test.mjs:237, 405`, `hand-end.test.mjs:59, 76`.
+- So for "folder and workspace from the owner's yes to what is wanted": the pieces exist (`worktree add` at `action.mjs:1379`, `ensureWorkspace`, `removeChange` with `force`), but `openRun` requires a checked plan draft and takes `--items`; there is no entry point that makes the branch/worktree/workspace at the intent stop, and the `withdrawn` removal is written for "nothing committed on the branch". At the intent stop commits go to the records branch, not the change branch, so a bare-removal path would still hold (inferred from reading; not run). `readyToPlan` (called at 1351) is the gate that an item must be approved and ready; not read in full.
+
+**(d) The two intent routes, the one-stop path and who writes what**
+- `planning.md` routes: `intent approved` → end ("intent recorded"; also prints "What can be planned now"); `intent approved and planning` → `planning` (`carryOn`, `action.mjs:1132`: the drafts committed are removed but the start record is kept, so `open` and `plan written` follow **in the same session**; card steps 12-13). Both share one check (`CHECKED_ROUTES`, 37-38, `checkGroup` 74). Both are refused while the first look is missing (`no-first-look`, 776) and when the session is on a weaker profile than the ratings call for and no recorded choice covers it (`planner-weaker`, 781-785; options listed: change the session's model, hand planning on, carry on).
+- One small item in one stop: step 12's Ask text and step 16; the plan is drafted and its Meaning written before the stop, `plan written --check` is the single check, one answer goes to `govkit open … --approved`, and `plan written` records both approvals. Pinned by `action-corrections.test.mjs:414`, `check-route.test.mjs:334` (simple work asked once).
+- Who writes what: the planning card is one context from first look to tasks ("Context: same"; profile `planner`). The same session writes the intent (purposes, items), the plan's Meaning and tasks (steps 11, 13-17); research goes to a worker (step 6); rule 6: "The session that starts `planning` for a change owns it to the end", may hand it on with `govkit hand <name> --unit planning`, and workers "commit nothing". The card's last note: "When more than half of an approved meaning is replaced, hand planning to a fresh context". The item's "main session shows the item, a planner writes the plan" split does not exist today: one session does both unless the owner takes the `planner-weaker` option 2 or the kit offers a cheaper planner at the last ask (`ratings.md` 178-190).
+
+**(e) First look, profile comparison, intake**
+- First look: `start planning` with no look prints a "## First look" block asking for the three ratings before anything is drafted (`action.mjs:392-393`); `govkit level <name> risk … openness … reach … --why …` stores it (`setFirstLook`, `level.mjs:123`, in the start record); it gives the profile called for and says how far research goes (`firstLookLine`, `researchLine`, `plan.mjs`). It is "an educated guess from the owner's intent and from what the repository, its history and its follow-ups show": the card step 1 does not forbid reading code, and nothing limits it. Pinned by `action-intent.test.mjs:800, 811`.
+- Profile comparison: `govkit models <plan>` (`modelsList`, `models.mjs:261`) and `standing`/`standingAt` (222-231) compare the session's model and effort with the profile called for; the model comes from Paseo's `inspect` (`sessionNow`, `launch.mjs:216`) or pi's environment, else "cannot be read: not stopped". `placeSession` (212) maps a session to a profile. Pinned by `check-route.test.mjs:385-401`, `models.test.mjs`.
+- Intake profile: `intake: normal-architect` in `govkit.yaml:7` (this repository), read by `intakeProfile` (`models.mjs:153`; default strong planner), validated in `config.mjs:60-63`; `start planning` prints under "## Profile" the intake profile and where the session stands (`intakeText`, `models.mjs:244`; `action.mjs:391`). It stops nothing. Pinned by `models.test.mjs:167, 177`, `action-intent.test.mjs:811`.
+
+**(f) What counts, limits or records a planning session's reading today**
+- Nothing counts or limits it. `govkit measure <plan>` (`measure.mjs`, tested at `convenience.test.mjs:57`) reads the hosts' session logs after the fact and reports sessions, tokens, cost by role, elapsed time, owner messages and review entries, **not files read**. `rules/research.md` says "How deeply each is read is proportional to the decision" and the card (step 6) says the planner may answer a repository fact itself "when you have already read the code"; no number appears. `grep` of `govkit/` for a limit on files read found none.
+- `usage.mjs`/`usageTrailers` (`action.mjs:647`) put the session's token use on route commits; this is per session, not per file.
+
+[note] `measure` counts a whole planning session under each change it served, so two pairs of changes share one cost: `levels` and `move-from-old-kit` (session 01a242a3, $122.57, 921 turns, started 2026-12-04) and `profiles` and `intake-setting` (session 01a251ed, $23.47). Their per-change totals overlap. · evidence: `bin/govkit measure <plan> --json` for those four.
+
+### 2. What Paseo offers (installed 0.20.1; `npm view @getpaseo/cli version` gives **0.20.2**; nothing updated)
+
+Live trial, 4 throwaway sessions (cheapest model `claude-bridge/claude-haiku-5-5`, thinking low, provider `pi`, label `govkit-research=one-place-and-owner`), in two background workspaces of one throwaway project: WA on `/tmp/gk-r4/dirA` (a git repository), WB on `/tmp/gk-r4/wtB` (a worktree made with `git worktree add -b wtb`, which Paseo reported as `isolation: worktree` when I made the workspace with `--isolation local --path`).
+
+- **Move a session to another workspace or folder.** *Observed:* no command does it. `paseo agent` has `ls, run, import, attach, logs, open, stop, delete, send, inspect, wait, mode, archive, reload, detach, update`; `agent update` takes `--name`, `--thinking`, `--label` only; `paseo workspace` has `setup, create, ls, rename, archive`. The service's `tools/list` (39 tools without a caller id; entry 42 saw 46 with one) has `update_agent` with `agentId, name, labels, settings`. I called `update_agent` with an extra `workspaceId` for the main session: it returned `{"success": true}` and the session stayed in WA, cwd unchanged (checked with `inspect` and `ls --json`); a label `paseo.workspace=<WB>` was stored as a plain label and moved nothing. *Source:* the server's handler `handleUpdateAgentRequest(agentId, name, labels, requestId)` (`@getpaseo/server dist/server/server/session.js:2388, 3016`) takes only name and labels; no `move`/`reassign` function exists in the installed server source (searched). So "the host cannot move a running session" is **tried** (CLI help, live service call) and **read from source**. Not tried: `paseo agent import`, `reload`; the desktop app on screen.
+- **Rename from outside.** *Observed:* `paseo agent update <id> --name "main · renamed-outside"` and MCP `update_agent` `name` both changed the name at once (also while idle). **From inside.** *Observed:* a session told to run `paseo agent update $PASEO_AGENT_ID --name '…'` renamed itself (this is what `renameLine` does). `paseo workspace rename <id> <title>` and MCP `rename_workspace` / `update_workspace` (title and metadata) also exist; `paseo workspace rename` changed WB's title (observed). A rename does not change the notice, the parent label or the workspace.
+- **Start a session in a named workspace on a worktree just made.** *Observed:* create_agent with `workspaceId` = WB (through `POST http://127.0.0.1:6767/mcp/agents?callerAgentId=<parent>`, the kit's way) returned `cwd: /tmp/gk-r4/wtB`, `workspaceId: WB`; `paseo workspace create` accepted the plain `git worktree add` folder. Top-level `create_agent` without `workspaceId` makes a new local workspace (tool description, *source*, not tried). `paseo workspace create --isolation worktree` (a Paseo-managed worktree: `--mode branch-off|checkout-branch|checkout-pr`, `--new-branch`, `--base`, `--worktree-slug`) is in the help; not tried (it would make a branch and folder under Paseo's home).
+- **A child in a different workspace than its parent.** *Observed:* yes. Parent P (main session, in WA, detached, idle) created C1 in WB and C2 in WA with the notice. `inspect` and `ls --json` show C1: workspace WB, cwd `/tmp/gk-r4/wtB`, `ParentAgentId = P`, labels `paseo.parent-agent-id` and `paseo.parent-server-id`; C2 the same with WA. Both finish notices (`[Agent finished] <title> … <agent-response>done</agent-response>`) reached P's log within about 30 s; the idle P started a model turn for each and replied (two turns for two notices). The CLI shows no nesting (`paseo ls` has no parent column; only the labels and `inspect` do).
+- **A planner that is in a change's workspace and sees notices from its own children in that same workspace.** *Observed:* C2 (child of P in P's workspace WA) and D (a child of C1 in WB, C1's own workspace) both delivered their notice to their parent as a message in its log. *Source (entry 42, not repeated):* a same-workspace child is not a workspace root, gets no tab and does not count in the workspace's activity; a child whose workspace differs from its parent's is a root, so in the app code it is listed like any session. I did not open the app: the screen is not tested.
+- **What happens when the parent ends.** *Observed:* `paseo archive P` (the main session in WA): C2 (same workspace) was archived at the same instant (`closed`, same `ArchivedAt`); C1 (WB) was **not** archived: it stayed `idle`, its `paseo.parent-agent-id` label was removed and only `paseo.parent-server-id` stayed (it is now unparented). Archiving C1 then archived its same-workspace child D (which was still running a 60-second command; `paseo archive D` directly was refused `AGENT_RUNNING` without `--force`). This confirms, live, entry 42's source reading of `shouldDetachFromArchivedParent`. After it, C1 would no longer have P as parent and a notice to P would be dropped (entry 42 source: the notice is suppressed once the parent label no longer names the caller; a parent archived anyway drops it).
+- **Cost of a notice to a planner (observed here, cheap model, not representative):** each notice starts a turn in the idle parent. Entry 42, section 2, gives the figures for a strong planner (median $0.26 after 5 to 60 idle minutes; median $2.77 after 60 or more).
+- **Not in Paseo today (from help and tool list):** a command to list a workspace's sessions grouped, a move, or a "pin a session to a workspace" option; `create_agent` fields are `title, provider, labels, settings, initialPrompt, background, workspaceId, notifyOnFinish, serverId`.
+
+Cleanup (done): see the end of this report.
+
+### 3. This project's own records: reading before the first hand-over or ask, last ten changes
+
+**How picked.** The last ten changes accepted on main (`git log main --grep "completion: accepted"`): session-orchestration, move-helper-fixes, card-faults, intake-setting, profiles, risky-effects-and-hold, levels, projects-stay-current, model-selection, move-from-old-kit (2026-12-05 to 12-08). For each, the planning session(s) listed by `bin/govkit measure <plan> --json` (session ids in the plan's ledger), read from pi's logs in `~/.pi/agent/sessions/--home-ubuntu-Dev-osgk-minimal*--/`. I took the **first** planning session of each change; where two worked on it the second is noted. For each session, in order: **cut** = the first bash call that is a research hand-over (`--unit research`) or the first assistant message with text and no tool call (a reply or ask to the owner). **Files read** = distinct paths named in `read` tool calls and in the operands of `cat`, `sed`, `head`, `tail`, `nl`, `less`, `awk`, `jq` in bash calls before the cut; grep/rg calls are counted apart as searches (they show lines but name no file). Repository = a relative path or one under `/home/ubuntu/Dev/osgk-minimal`; the rest ("outside") are `/tmp` hand-off files, session tool-result files. This is a regex reading of the logs, not `measure.mjs` (which reads no files read); the count has small noise (a few sed expressions counted as paths; reads through other commands or by `govkit` itself are not counted). Cost before the cut = the assistant turns before it, priced with `govkit/config/prices.yaml` and not de-duplicated (about 25% above `measure` for one session: 5.47 vs 4.35 for 01a253b0).
+
+| change | planning session | cut | repo files read | outside files | grep/rg calls | assistant turns | cost before cut | research workers of the change (`measure`) |
+|---|---|---|---|---|---|---|---|---|
+| session-orchestration | 01a252ac | first reply | 3 | 4 | 3 | 19 | $1.44 | 5 workers, $6.00 |
+| move-helper-fixes | 01a253b0 | research hand-over | 1 | 4 | 2 | 12 | $0.75 | 1 worker, $0.62 |
+| card-faults | 01a252d7 | first reply | 16 | 6 | 51 | 41 | $3.04 | none |
+| intake-setting | 01a251ed (a continuation of the `profiles` planner, started at a hand-over) | first reply | 0 | 0 | 0 | 1 | $0.10 | none |
+| profiles | 01a251a3 (then 01a251ed) | first reply | 20 | 1 | 13 | 20 | $3.18 | 1 worker, $0.79 |
+| risky-effects-and-hold | 01a251d8 | first reply | 37 (3 by the read tool) | 33 | 87 | 100 | $4.96 | 1 worker, $1.06 |
+| levels | 01a242a3 (a session of 921 turns from 12-04; also the first planner of move-from-old-kit) | first reply of the session | 26 | 14 | 21 | 26 | $3.70 | 1 worker, $1.14 |
+| projects-stay-current | 01a24b90-4433 | first reply | 12 | 0 | 7 | 17 | $0.68 | none |
+| model-selection | 01a24b90-2d6f | first reply | 18 | 0 | 19 | 23 | $1.15 | none |
+| move-from-old-kit | 01a242a3 (shared) and 01a249f4 | first reply (01a249f4) | 20 (01a249f4) | 2 | 15 | 44 | $2.14 | none |
+
+- Excluding intake-setting (a continuation, nothing to count): repository files read before the cut: 1, 3, 12, 16, 18, 20, 20, 26, 37; **median 18**; 7 of 9 above three. Cost before the cut: $0.68 to $4.96 (median $2.14).
+- Whole-session planning cost (`measure`): $4.35 (move-helper-fixes) to $31.91 (session-orchestration), with the two shared sessions at $122.57 and $23.47.
+- Research workers were used by 5 of the 10 changes (session-orchestration, move-helper-fixes, profiles, risky-effects-and-hold, levels), costing $0.62 to $6.00 each change (sonnet-5-5, executor profile); for the other 5, the planner read the repository by itself and handed nothing to research. Where research workers were used, the planner had still read 1 to 37 repository files first (median of those five: 20).
+- Limits: the cut at "first reply" is the first assistant text without a tool call, which can be a status line, not an ask; for `levels` and `move-from-old-kit` the first session started days before the change, so "before the first reply" is the session's, not the change's; one session (the `profiles` second half) began mid-change. The count does not say whether the reading was needed. Cost per file read is not separable from the turn's cost.
+
+### 4. How other orchestration tools separate intake from planning and ownership (documented only)
+
+- **Claude Code agent teams** (`https://docs.claude.com/en/docs/claude-code/agent-teams`, read 2026-12-08, experimental): "One session acts as the team lead, coordinating work, assigning tasks, and synthesizing results. Teammates work independently, each in its own context window". A teammate "receives the spawn prompt from the lead. The lead's conversation history does not carry over"; it loads the project's CLAUDE.md, MCP servers and skills. Hand-over of ownership = the spawn prompt (text the lead writes) plus a shared task list; a finished teammate "automatically notifies the lead and includes its final answer". Names: the lead names teammates in its spawn prompt; with the feature on Claude "can give a subagent a name by passing a `name` parameter", which makes it addressable and resumable by name (subagents page, "Subagent names"); the app shows teammates as rows in an agent panel.
+- **OpenAI Agents SDK handoffs** (`https://openai.github.io/openai-agents-python/handoffs/`): a triage agent hands to a specialist as a tool call (`transfer_to_<agent_name>`); "it's as though the new agent takes over the conversation, and gets to see the entire previous conversation history" unless an `input_filter` or nested-history setting changes it; structured data can pass as `input_type`. Naming: the `Agent(name=…)` is the identity; the tool name is derived from it. Ownership passes inside one run; there is no separate workspace.
+- **LangGraph supervisor** (`https://github.com/langchain-ai/langgraph-supervisor-py` README, read 2026-12-08; the README now recommends the supervisor pattern directly via tools): a supervisor "controls all communication flow and task delegation"; the default handoff tool "passes **full** message history … as well as a tool message", customisable with a task description argument; agents are named at creation (`name="math_expert"`, `supervisor_name=…`), which also names the handoff tools. Hierarchies of supervisors are allowed.
+- What none of these documents: a separate folder or workspace made for each unit of work, or a limit on how much the lead reads before handing on. (Not found in the three pages; other tools not checked.)
+
+## Repository surfaces
+- `govkit/bin/lib/launch.mjs` (`ensureWorkspace` 86, `renameSession` 115, `startWorker` 137, `ownSession` 310, `archiveWorkspaces` ~268, `createAgentRequest` 417, `createWithNotice` 424): where a session is started, named and placed; exists. Tests `tests/govkit/launch.test.mjs`, `launch-contract.test.mjs`.
+- `govkit/bin/lib/hand.mjs` (dispatch 323-344, research and other units 360-455, `handPlanningOn` 463-497): exists. Tests `tests/govkit/hand-packets.test.mjs:571, 592`, `hand-rereview.test.mjs`, `hand-return.test.mjs`.
+- `govkit/bin/lib/action.mjs` (`workspaceLine` 287, `renameLine` 296, start rename 515, `plannerStanding` 575, `withdrawnEntry` 671, `routeRun` 742 with `planner-weaker` 781, `carryOn` 1132, `openRun` 1347): exists. Tests `action-intent.test.mjs`, `action-corrections.test.mjs`, `check-route.test.mjs`, `open.test.mjs`, `batch3b.test.mjs`.
+- `govkit/bin/lib/complete.mjs` (`removeChange` 369) and `govkit/bin/lib/target.mjs` (`stageOf` 31, `draftDir` 56): end of change, stage and drafts; exists.
+- `govkit/bin/lib/models.mjs`, `config.mjs`, `govkit.yaml`: profiles, standing, intake; exists. Tests `models.test.mjs`.
+- `govkit/bin/lib/level.mjs` (`setFirstLook` 123), `plan.mjs` (`firstLookLine`, `researchLine`): first look; exists.
+- `govkit/bin/lib/measure.mjs`: reads costs from session logs; **does not read files read**; exists but not used for reading counts (the count in point 3 was made apart). Test `convenience.test.mjs:57`.
+- `govkit/cards/planning.md`, `govkit/rules/always.md` rule 6, `govkit/rules/ratings.md` "Who runs on what", `govkit/rules/research.md`, `govkit/docs/hand-over.md` (Workspaces 92-130, Handing planning on 570-583): the text; exists. A limit on a planner's reading: **missing**. A name `main · <topic>` and `done · <change>`: **missing**. A change's folder and workspace before the plan's Meaning is approved: **missing** (`open` is the only maker).
+- `records` branch `research.md`, entries 30, 40, 42 (the finish notice, children, archive cascade, cost of a wake-up): exists; this entry builds on 42 and does not repeat it.
+- `~/.pi/agent/sessions/--home-ubuntu-Dev-osgk-minimal*--/*.jsonl`: the planner logs read for point 3; exists.
+- Installed Paseo: `@getpaseo/cli` 0.20.1 and its `@getpaseo/server` `dist/server/server/session.js` (update handler 2388, 3016); exists.
+
+## External sources
+- Paseo 0.20.1 installed (`paseo --version`); newest published `@getpaseo/cli` 0.20.2 (`npm view`, 2026-12-08); `paseo agent update --help`, `paseo workspace --help`, `paseo workspace create --help`, `paseo run --help`; service `tools/list` at `http://127.0.0.1:6767/mcp/agents` (39 tools).
+- Claude Code agent teams: `https://docs.claude.com/en/docs/claude-code/agent-teams` (45,087 characters read in part: the opening, "Context and communication", "Give teammates enough context") and the subagents page, section "Subagent names", fetched 2026-12-08.
+- OpenAI Agents SDK, Handoffs: `https://openai.github.io/openai-agents-python/handoffs/`, fetched 2026-12-08.
+- LangGraph supervisor README: `https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/README.md`, fetched 2026-12-08.
+
+## What this changes
+- **Starting the planner.** `hand --unit planning --brief` already starts one detached session on the ratings' profile with the brief as first message, records it `handed-on`, and refuses while a worker is out; what it does not do is make the change's workspace before `open`, give the old session any restriction, or name the old session. A planner started "at the owner's yes to what is wanted" would today start in the **caller's own workspace** (before `open`), and the item's "workspace named for the change" would need that workspace (and the change's worktree) to be made earlier than `open` does.
+- **Folder and workspace at the yes to what is wanted.** `ensureWorkspace` needs a folder; `worktree add` is in `openRun` only. Making them earlier is a new call order, not a new capability; the no-removal path (`withdrawn` with `bare`) exists and is tested for "nothing committed on the branch".
+- **Moving a session.** The item's claim holds (tried and read from source): no move; so the planner has to be created where it belongs, as the item says. A child can be placed in another workspace than its parent (observed) and keeps its parent label; archiving the parent archives only same-workspace children (observed), so a planner in its own workspace survives the main session being archived, but is then unparented and no longer gives notices to it.
+- **Naming.** Rename works from outside and inside (observed), at creation by `title`; today only `planning ·` is set by the kit and `main ·` and `done ·` are not set by it anywhere. A name for a main session, and one set at the end, would be new.
+- **The limit on reading.** Nothing counts files read. The logs can be read for it after the fact (point 3 did, by regex), `measure.mjs` does not; the item's "Counting what a session read before it handed research on" is listed under Not included. In the last ten changes the planner read 1 to 37 repository files (median 18) before its first reply or research hand-over, against the item's three; 7 of 9 counted exceeded it; the reading cost $0.7 to $5.0 and half the changes used no research worker.
+
+## Not checked
+- The Paseo app on screen: lists, tabs and the "subagent" rows were read from code in entry 42; here only the CLI and the service were used (no GUI on this host).
+- A planner in its own workspace with a running worker when the main session is archived; a child with an app tab open when the parent is archived; `paseo workspace create --isolation worktree`; `paseo agent import` and `reload`; starting with `--cwd` that disagrees with `--workspace` (the kit's `checkWhere` guards it; not tried here).
+- Whether anything stops the old session from taking a route after `hand --unit planning` (read, not run).
+- `readyToPlan` (the gate at the top of `openRun`) in full.
+- Reads by commands other than `cat/sed/head/tail/nl/less/awk/jq` and the `read` tool (for example `git show`, `wc`, `ls`) were not counted in point 3; the three sessions of 12-04 and 12-05 were not examined; the claude-bridge logs of the same sessions in `~/.claude/projects` were not read.
+- Other orchestration tools (Cursor, Devin, OpenHands, CrewAI, AutoGen) and any documentation of workspace-per-task: not searched, to keep to half a page.
+
+Cleanup (done and checked): Made: the folder `/tmp/gk-r4/dirA` (a git repository) with one worktree `/tmp/gk-r4/wtB` (branch `wtb`), one project `prj_30aec0ea0a6200e7`, two background workspaces (`gk-r4 main` `wks_2bb1b88c98febad6`, `gk-r4 change` `wks_f526cb733d7a7cbf`, renamed `change · renamed`), and 4 sessions (main session P `f3e19627…`, C1 `62ec116b…`, C2 `e8609116…`, D `f1a79211…`), plus scratch files in `/tmp/gk-r4*` and a script folder `/tmp/gk-r4-scripts`. Gone: P archived by the trial; C2 archived with it; C1 archived by me, which archived D; both workspaces archived (`paseo workspace archive`); the project deleted (`paseo project delete`, 0 further workspaces removed); the worktree removed and `/tmp/gk-r4` deleted; the project list is identical to the list taken before (diff empty); `paseo ls -a --label govkit-research=one-place-and-owner` lists none. No existing agent, workspace, project, heartbeat or schedule was touched; `~/.paseo/finish-subscriptions.json` holds one record that is not mine (the planning session's own worker); the daemon was not restarted; nothing installed or updated; nothing committed.
+
+## Supersedes
+none.
+
+---
+
+entry: 49
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 6f2bd9a32
+summary: Archiving a workspace (CLI and the kit's call are the same) closes every session in it at once, idle or in a turn, and a turn is cut off without a reply, but the sessions stay listed (`ls -a`), readable (`logs`, `inspect`), renameable and revivable by `send`; a session whose folder is removed stays open, readable and renameable but its next turn fails (it starts again when the folder is back); so a planner in the change's workspace is kept readable as "done", then the change only if the workspace holding it is not archived, or it is archived and the planner is then revived, and nothing needs the folder after acceptance except that the planner's shell must leave it before `govkit` is run.
+concerns: one-place-and-owner
+answers: 2
+outcome: answered
+
+## Answer
+
+Marks: **tried** = seen live on Paseo 0.20.1 (5 throwaway sessions, cheapest model `claude-bridge/claude-haiku-5-5`, thinking low, label `govkit-research=one-place-and-owner-end`; five background workspaces on five plain `git worktree add` folders of one throwaway repository under `/tmp/gk-r5`); **source** = read in the repository or the installed `@getpaseo/server` (`dist/server/server/session.js`, `workspace-archive-service.js`); **inferred** = my reading, not run.
+
+### 1. What archiving a workspace does to its sessions
+
+- **An idle session (tried).** `paseo workspace archive <id>` on a workspace holding one idle session A1: the command answered `status: archived, removedDirectory: false`; the session went to `Status: closed, Archived: true` at the same instant (same `ArchivedAt`). The workspace left `paseo workspace ls`. The folder, a plain git worktree, stayed. The session left the default `paseo ls` (it was a background session, so the default list does not show it at all; `ls -a` and `--json` show it).
+- **Still listed and readable (tried).** `paseo ls -a` still lists it as `closed`; `paseo inspect` answers (Name, Status, Cwd, ArchivedAt); `paseo logs --tail` returns its whole log.
+- **Already archived (tried).** Archiving the same workspace again returned the same answer with the same `archivedAt`: no error, nothing changed. Archiving a session already closed is handled by the kit (`closeSession`, `launch.mjs:330-339`: reads the state first, treats closed as done).
+- **Renamed after archiving (tried).** `paseo agent update <id> --name "done · t1"` on the closed session changed the name; the status stayed `closed`.
+- **Revived by `send` (tried).** `paseo send <id> "…"` on the closed session started a turn and it answered; afterwards `Status: idle, Archived: false, ArchivedAt: null`, same cwd. But its **workspace stayed archived**: it is absent from `workspace ls`, so the revived session sits in an archived workspace (a session with no listed workspace). Whether the app shows it was not looked at (no screen on this host). (The server has an undo for an archive, `workspace.archive.undo.request`, `session.js:2659`, and a recovery service that unarchives a workspace record; neither was tried.)
+- **A session in a turn, archived from outside (tried).** A2 was running `sleep 100`; `paseo workspace archive` without `--force` was accepted at once. A2 went to `closed` at the archive time, and the `sleep` process was gone (`ps` showed none); no reply was written. So the archive interrupts a turn; it does not wait and does not refuse.
+- **The planner archives its own workspace (tried).** A3 was told to run `paseo workspace archive <its workspace> --json`, then `sleep 5; pwd`, then reply. Its log shows the archive command, then the second command started, then `[System Error] Pi RPC process exited with code 0`; no `pwd` output and no reply. A3 ended `closed, Archived: true`. So a planner that runs the archive of its own workspace is closed in the middle of its turn: whatever it meant to do after the command did not complete. (Whether the archive command's own answer reached it was not shown in the log.)
+- **Source.** `archiveWorkspaceContents` (`workspace-archive-service.js:427-457`) archives every live agent and every stored, un-archived agent whose `workspaceId` is the workspace, and kills the workspace's terminals; it does not look at parent or child. A directory is removed only when Paseo can prove it owns the worktree (`maybeRemoveDirectory`, `:294-310`: "Never delete an unproven directory"); my plain `git worktree add` folders were left in place, which matches `removedDirectory: false`. A workspace made with `paseo workspace create --isolation worktree` (a Paseo-managed worktree) would have its folder removed by the archive, and `workspace archive --force` removes it even with uncommitted changes (help text); **not tried**. The kit makes its change workspaces with `--isolation local` on the kit's own worktree (`ensureWorkspace`, `launch.mjs:98`), so that does not apply; Paseo called these workspaces `isolation: worktree` in its answer anyway, but removed nothing.
+
+### 2. A session whose folder is removed
+
+- **Idle (tried).** A4 idle in a workspace on `/tmp/gk-r5/wt4`; the folder was removed with `git worktree remove --force`. The session stayed `idle, Archived: false`, cwd unchanged in the record, and the workspace was still listed. It could be **renamed** (`agent update --name "done · t4"`) and **read** (`logs`) with no error.
+- **Its next turn (tried).** `paseo send` a prompt: the turn failed at once, `Status: error`, with a misleading message (the Claude Code native binary "exists but failed to launch … libc"). The log shows the message received and then `[System Error]`; no tool ran. I read this as the bridge's spawn failing because the session's working folder does not exist (**inferred**: the same session worked with the same binary before and after). With the folder made again (`mkdir`, empty), the next `send` was answered normally and the session went back to `idle`: the error does not stick.
+- **In a turn (tried).** A5 was running `sleep 45; pwd; ls -a; echo end-marker`; 15 s in, its folder was removed and it was renamed (`done · t5 (mid-turn)`, accepted at once while `running`). The command finished, printed the old path and an empty listing, and the session replied `done`; the status went to `idle`. So a turn already in progress is not cut by removing its folder; a running shell keeps working in the deleted directory (a bash with a deleted cwd still runs; `pwd` printed the old path). The next turn would then start like A4's (inferred, not sent).
+- **Archived workspace whose folder is already gone (tried).** `paseo workspace archive` on A4's workspace worked the same way: `removedDirectory: false`, the session closed, still listed in `ls -a`, `inspect` and `logs` readable.
+- **Tools that need the folder (read, observed for node).** A process whose own directory was deleted: `node -e 'process.cwd()'` throws `ENOENT` (observed), and `govkit.mjs:116` calls `process.cwd()` first, without a guard, so `bin/govkit …` run from a shell standing in the removed folder fails until the shell is moved to the primary checkout. `removeChange` already does `process.chdir(primary)` for its own process (`complete.mjs:373`), but a planner's shell is another process.
+
+### 3. Ways to leave the planner readable as `done · <change>` (listed, not chosen)
+
+Facts used: archiving a workspace closes every session in it, planner included, mid-turn; a closed session is still listed (`ls -a`), readable, renameable and revivable; a revived session in an archived workspace is not listed with its workspace; a session whose folder is gone stays open and readable and renameable but cannot run a turn until the folder exists again; the kit's `endHands` skips a planning hand-over (`hand.mjs:693`, `h.unit === 'planning'`), so today the kit never closes a handed-on planner.
+
+- **A. Do not archive the planner's workspace.** The kit archives the workers' sessions one by one (`endHands`, already done), renames the planner `done · <change>`, removes the folder and the branch, and leaves the workspace unarchived. The planner stays open (idle) and readable; the workspace stays listed with a folder that no longer exists. The owner closes the planner (and with it the workspace stays until they archive it). Costs: a workspace on a folder that is gone stays in the app's list; `archiveWorkspaces` would need to leave the planner's workspace out.
+- **B. Archive the workspace last and from a session that is not in it.** Workers are closed, the folder removed, the workspace archived by a command outside it, then the planner (now `closed`) is renamed `done · <change>` and stays readable with `ls -a`, `logs`, `inspect`. The requirement's "kept for the owner to read and close" then holds as "closed, readable, revivable by a message" rather than "open". Needs another session or a process outside the planner to run the archive; the planner cannot be the one that does it (its turn is cut: A3).
+- **C. The planner renames itself, then the archive is the last thing it does.** Order: rename to `done · <change>`, close workers, remove the folder, archive the workspace, all in one command or script that does not depend on the planner replying afterwards; the planner ends `closed`, readable as in B. Anything the planner wants to say to the owner (the report of the route) has to be printed and shown before the archive step, or written to a file, because its turn ends at the archive.
+- **D. Archive, then revive.** After B or C, a `send` to the planner starts it again with the same name; it is `idle` in an archived workspace (not listed with the workspace). It can then be read, but is in a workspace the app does not list, and its next turn works only if its folder exists. (Tried up to the revival; the app's view not seen.)
+- **E. Put the planner's workspace on a folder that stays.** A workspace titled for the change on the primary checkout (as `ensureWorkspace` does today with `path: primary`, found by folder and title, `launch.mjs:98-104`), and only the change's worktree removed: the planner's folder never goes. The item wants "the change's own folder" for the planner; this keeps the workspace name but not the folder. Not tried with a planner; `ensureWorkspace` and `archiveWorkspaces` already handle two workspaces of one title on two folders.
+- **F. Make the folder removal the last step and keep the folder until the owner closes the planner.** The worktree is kept (as `withdrawn` already does when the branch holds commits: "kept: … they hold commits", `action.mjs:1142`), removed by the owner or a later sweep. The planner stays able to run turns. Costs the clean-up at acceptance.
+- Orders that fail: archiving the workspace from inside the planner and then doing anything (A3, cut off); removing the folder and then asking the planner to run a turn that needs a shell (A4, failed turn); expecting a revived session to reappear with its workspace (A1, it did not).
+
+### 4. In the kit's code: what the planner runs after the folder is removed
+
+- `route completion accepted` ends in `finish` (`complete.mjs:~395`): publication, then the cost line, then `removeChange` (`:369-382`: chdir to the primary checkout if the process stands in the worktree; `endHands` closes the workers and removes their wake-ups; `cleanup` removes the worktree and branch; `archiveWorkspaces` archives every workspace titled with the change on the primary checkout and the worktree; drafts removed), then it prints `removed: …` and `This folder was removed; go to <primary>` (`:386-387`), the Report for simple work, "Now ready" (`itemLines(projectItems(primary, defTip))`: reads the primary checkout) and the cost, and ends `next: integrated for <label>`. All of these read the primary checkout, not the worktree. The `withdrawn` route does the same removal (`action.mjs:1136-1152`).
+- After it, `completion › accepted` has route `integrated` (an end): the card (`completion.md`) names no later command. The commands a planner would still run: show the owner the report (text already printed), rename itself (`paseo agent update`, needs no folder: A4), read follow-ups/`govkit next` or `govkit status` (need a shell standing in a folder that exists: `govkit.mjs:116`).
+- Nothing in these needs the removed folder, provided the planner's own shell leaves it first (`cd <primary>`); the route says so in its last lines, but a shell left in the deleted folder fails any `bin/govkit` call (observed for `process.cwd()`, read for `govkit.mjs:116`).
+- The kit never closes or renames the planner session: `endHands` skips `unit === 'planning'` (`hand.mjs:693`); `renameLine` (`action.mjs:296`) is called by `start` and `open` only; no code sets `done · <change>`. Archiving the change's workspace today would close the planner if it sat in it (`archiveWorkspaces`, `launch.mjs:268-282`, matches by title and folder; the planner's session is not named in it); a `handed-on` planner is detached from its parent and sits in the change's workspace once `open` has made it (`handPlanningOn`, `hand.mjs:481`), so on today's code a handed-on planner **is** closed with its workspace at acceptance, mid-turn, and the report the route prints would reach a closed session (inferred from reading and from A3; the route was not run).
+
+## Repository surfaces
+- `govkit/bin/lib/complete.mjs` (`finish` ~385-415, `removeChange` 369-382): the end of a change; exists.
+- `govkit/bin/lib/launch.mjs` (`archiveWorkspaces` 268-282, `closeSession` 330-339, `ensureWorkspace` 86-109, `renameSession` 115-124): exists. Tests `tests/govkit/launch.test.mjs:75`, `hand-end.test.mjs:59, 76, 88`.
+- `govkit/bin/lib/hand.mjs` (`endHands` 688-723 skips `planning`; `handPlanningOn` 463-497): exists.
+- `govkit/bin/lib/action.mjs` (`withdrawn` path 1136-1152, `renameLine` 296): exists. No `done · <change>` anywhere: **missing**.
+- `govkit/bin/govkit.mjs:116` (`process.cwd()` unguarded): exists.
+- `govkit/cards/completion.md`: names no command after the merge; exists.
+- Installed `@getpaseo/server` `dist/server/server/session.js:2659, 6681-6745`, `workspace-archive-service.js:294-310, 427-457`: exists.
+
+## External sources
+- Paseo 0.20.1 installed: `paseo workspace archive --help` ("Archive a workspace and keep any worktree with uncommitted changes"; `--force` removes the worktree), `paseo ls --help` (default excludes archived and background agents; `-a` includes them), `paseo run --help`; the live trials above. No web sources needed.
+
+## What this changes
+- The requirement "the planner's session is kept for the owner to read and close" **does not hold as written** for a planner that sits in the change's workspace and is closed with it: it holds as "kept, closed, readable and revivable by a message" (ways B, C), or as written only if the workspace is not archived (A) or the folder is kept (E, F). The wording either says "kept for the owner to read" (not "close") or the kit leaves the planner's workspace unarchived.
+- The planner cannot be the one that archives its own workspace and then finish its work: the turn is cut at the archive. Whatever the route prints or the owner is told has to come first.
+- The order that leaves a planner readable as `done · <change>` is: tell the owner, rename, close the workers, remove the folder (its shell moved to the primary checkout first), archive the workspace last or not at all (the rename also works after the archive, tried).
+- Removing the folder does not by itself close or break the planner: it stays open and readable; only its next turn fails until the folder exists again.
+- Today's `archiveWorkspaces` matches by change title and folder and has no exception for a session; with the planner in the change's workspace it would close the planner, and `endHands` would not rename it.
+
+## Not checked
+- The app on screen (how an archived workspace's closed session, or a revived session in an archived workspace, is shown), no GUI on this host.
+- A Paseo-managed worktree workspace (`--isolation worktree`): its archive removes the folder (source); not tried.
+- The undo of an archive and the recovery service's unarchive; `paseo agent import` and `reload`.
+- A real `route completion accepted` run from a handed-on planner in a change workspace (read, not run: it needs a real change); in-turn folder removal followed by another turn (A5's next turn was not sent; A4 showed the idle case).
+- Whether the archive command's own output reached the self-archiving session before it was cut (the log shows the call, not its output).
+- Parent and child effects of the archive (entry 42 and the report for Question 1 hold them): no child sessions were made here.
+
+Cleanup (done and checked): Made: the folder `/tmp/gk-r5` (a git repository with five plain worktrees `wt1`-`wt5`, branches `w1`-`w5`), one project `prj_d855f03ed7a6d419`, five background workspaces (`t1`-`t5`), five sessions (A1 to A5; each started from this session, so each carried this session as its parent label), and scratch files in `/tmp/gk-r5`, plus one empty folder `/tmp/gk-r5x` (a node cwd test, removed in the trial). Gone: all five sessions archived and `closed`; the five workspaces archived (W1 to W4 by the trials, W5 at the end); the project deleted (`paseo project delete`, 0 further workspaces removed); `/tmp/gk-r5` and `/tmp/gk-r5-projects-before.json` removed; `paseo project ls` lists no `gk-r5` project, `paseo workspace ls` none, and `paseo ls -a --label govkit-research=one-place-and-owner-end` lists no session. No existing agent, workspace, project, heartbeat or schedule was touched; the daemon was not restarted; nothing was installed or updated; nothing was committed.
+
+## Supersedes
+none.
+
+---
+
+entry: 50
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 6f2bd9a32
+summary: Where the approved plan one-place-and-owner changes today's code, with file and line, what each part does now, and the tests and texts that pin it; the later items were read less closely than the first
+concerns: one-place-and-owner
+answers: 3
+outcome: answered
+
+## Answer
+Observed at commit 6f2bd9a32 (not repeating research.report.md).
+
+Item 1, starting the planner at the yes:
+- `openRun` (`govkit/bin/lib/action.mjs:1347-1396`) is the one place that makes branch `change/<name>`, worktree `.govkit/worktrees/<name>` (`paths.mjs:27`) and the workspace. It moves the plan draft and drafts there, calls `workspaceLine` (`action.mjs:287`, which uses `ensureWorkspace`, `launch.mjs:86`) and `renameLine` (`action.mjs:296`, `renameSession`, `launch.mjs:115`), then prints that the caller "cannot be moved and stays where it is" (1393-1396). It needs a plan and the approved meaning, because `readyToPlan` (about 1299-1340) refuses with `plan-exists` if the branch exists and `not-started` unless the start record has `action === 'planning'`.
+- Split point: lines 1347-1385 (branch, worktree, move of drafts) and the workspace call do not depend on the plan text. The plan check, the approval entry (1339) and the `plan written` commit do. So a function "make branch, worktree, workspace" can be cut out of `openRun` and run at the intent yes. The intent stage today has no branch, so `stageOf`/`hasBranch`/`draftDir` (`target.mjs`) put the start record and drafts under the primary checkout at `.govkit/drafts/plan-<name>` (`paths.mjs draftsDir`); `govkit.mjs:120-121` picks the checkout by `planCheckout`. After the split the stage would be `open` from the yes, so the drafts would live in the worktree, and `checkout(repo, t, ..., 'intent')` calls at `action.mjs:1299`, `level.mjs:141-142`, `items.mjs:27`, `finding.mjs:64`, `record-cmd.mjs:49` and `action.mjs:357,749` assume the stage.
+- The routes: `intent approved` and `intent approved and planning` are in `CHECKED_ROUTES` (`action.mjs:38`), share one check group (`checkGroup`, 74), and `intentRoute` (859) commits items and the approval on `records`. `carryStart` (1263-1272) keeps the start record, sets `carriedOn`, clears `hands`, `check`, `usage0`, so the same session goes on to the meaning. Today nothing starts a new session here.
+- `handPlanningOn` (`hand.mjs:463-497`, dispatch 323-331 and 344): refuses `no-launcher`, `no-brief`, `worker-out`; allowed from any action or none; profile from `resolveRole(kitRoot,'planner')` (`models.mjs:26`); folder `planning-<stamp>` under `HAND`; it calls `ensureWorkspace` only when the stage is open (481), titles the session `planning · <name>` (476), first message is the brief file. This is the existing machinery for "start one planner"; the plan's change would call it from the route instead of the owner/agent choosing.
+- First message from records: today a brief file the caller writes (`--brief`). The kit already composes inputs for a card (`inputs.mjs` ~385-436, `intakeText` for the intent stage "Profile" and "First look") and a worker packet (`hand.mjs:386-398`: card plus inputs plus result template). A first message could reuse that, from the item, the first-look block and the start record.
+
+Naming and ending: no `main · <topic>` or `done · <name>` exists anywhere in `govkit/bin`, cards or rules. `renameLine` always gives `planning · <name>`. `WORKER_ROLES` (`launch.mjs:114`) names the worker titles. `removeChange` (`complete.mjs:369-382`) calls `endHands`, `cleanup`, `archiveWorkspaces` (`launch.mjs:268`) and `archiveNotes`, then removes drafts; `withdrawn` does the same (`action.mjs:1140-1152`, `withdrawnEntry` 671). The planner's own session is not closed or renamed at the end.
+
+Approvals: the item and plan asks are combined or separate by the route: `putToOwner0` (`action.mjs:978-990`) composes simple (`simpleShown`, `plan.mjs:880`), combined intent+plan (`askShown`, `plan.mjs:872`) or separate blocks. `plan.mjs:835-836` has the closing choices "Approve and begin" / "Approve and hold". "Approve and stop" does not exist.
+
+Other plan parts (read lightly): the settings are `config.mjs` (`parseConfig`, tested `models.test.mjs:168-171`, `integrate.test.mjs:69-71`); command help and verbs are `govkit.mjs` (`USAGE` 50, `VERBS` 77, `EXAMPLE` 60, `NOTE` 66), tested by `convenience.test.mjs:29-44` and `hand-packets.test.mjs:350`.
+
+Inferred: the split is feasible because the branch work is independent of the plan text; the risk is the stage assumptions listed above.
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs` (`openRun` 1347-1396, `readyToPlan` ~1299, `carryStart` 1263, `CHECKED_ROUTES` 38, `startRun` ~355-520, `renameLine` 296, `workspaceLine` 287): exists.
+- `govkit/bin/lib/hand.mjs` (`handPlanningOn` 463-497): exists.
+- `govkit/bin/lib/launch.mjs` (`ensureWorkspace` 86, `renameSession` 115, `startWorker` 137, `archiveWorkspaces` 268, `closeSession` 330, `WORKER_ROLES` 114): exists.
+- `govkit/bin/lib/complete.mjs` (`removeChange` 369-382), `target.mjs`, `paths.mjs`, `govkit.mjs`, `models.mjs`, `inputs.mjs`, `plan.mjs`: exist.
+- Tests: `tests/govkit/hand-packets.test.mjs` (295, 306, 318, 350, 571, 592), `open.test.mjs` (152, 211, 405), `action-intent.test.mjs` (35, 61, 184, 220, 250, 284, 303, 800, 811), `check-route.test.mjs` (239-262, 334, 345, 387), `hand-return.test.mjs` (394-399), `hand-end.test.mjs` (59, 76, 88), `launch.test.mjs` (75), `batch3b.test.mjs` (14, 26), `models.test.mjs` (167, 177), `render.test.mjs` (132): exist and pin today's behaviour (caller renamed `planning · p1`, caller "stays where it is", no workspace before open, `carriedOn` set, planning refused while a worker is out).
+- Texts: `govkit/cards/planning.md`, `cards/completion.md`, `rules/always.md:102-109` (rule 6), `rules/ratings.md:41-44, 66-80, 132, 169-180`, `docs/hand-over.md`, `design.md`, `trace.md:45`, `needs.md:80` (L33), `AGENTS.md` static block: exist.
+- Anything named `main · ` or `done · `: missing.
+
+## External sources
+none needed
+
+## What this changes
+- Item 1 can be built by cutting the branch/worktree/workspace part out of `openRun` and calling it, with `handPlanningOn`, at the intent yes. The stage logic (`stageOf`, where drafts live) is the main thing to change.
+- Rule 6 text, `AGENTS.md`'s static block (rendered from `rules/always.md`, so `render.test.mjs:132` and the check that the block is current must be updated together) and `needs.md` L33 / `trace.md:45` all say the planner is handed on by choice and the caller keeps the change; they must change with the code.
+- The tests listed above that assert the caller is renamed and stays where it is will need to change.
+
+## Not checked
+- The later plan items (settings, completion, cards, docs) were read only as file and line locations, not in full; the packet's truncated text for them was not seen.
+- Nothing was run; no test was executed.
+- Exact line numbers for `readyToPlan` and `startRun` are approximate ("~").
+
+## Supersedes
+none

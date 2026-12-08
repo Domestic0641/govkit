@@ -19,6 +19,7 @@ Today a change's planner sits in the main workspace while its workers sit in the
 - Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
 - An item and its plan are no longer approved in one stop.
 - Every session of a change sits in that change's workspace, named by its role and then the change.
+- When a change ends, its workers are closed and its folder removed; its planner and its workspace stay for you to read and close, since closing the workspace would cut the planner off mid-reply.
 - A host without workspaces or session names works as it does today.
 
 ## Why this is the least
@@ -96,7 +97,7 @@ The session that takes in a request owns it until the owner directs work on a ch
 
 ##### Scenario: Simple work
 - WHEN the owner approves the item of simple work
-- THEN its planner is started in the same way, on the profile its ratings call for, and carries it to its end with no further ask
+- THEN its planner is started in the same way, on the profile its ratings call for, and carries it to its end with the asks of the simple path
 
 ##### Scenario: The smallest work
 - WHEN the work is one small, bounded, low-risk edit whose lines or files the request names
@@ -105,6 +106,22 @@ The session that takes in a request owns it until the owner directs work on a ch
 ##### Scenario: A host that cannot start a session
 - WHEN the host cannot start a session
 - THEN the session that took in the request carries on as the planner, as today
+
+### Changed requirements
+#### Requirement: A finished session is closed (R4)
+The kit closes each session it started when that session's work is done.
+
+##### Scenario: A result is filed
+- WHEN a worker's result has been filed
+- THEN the worker's session is closed, its log can still be read, and it can be brought back for a second review
+
+##### Scenario: A failed worker
+- WHEN a hand-over failed
+- THEN the worker's session stays open until the work is handed again or the change ends
+
+##### Scenario: A change ends
+- WHEN the owner accepts a change or withdraws it
+- THEN every worker session of the change is closed and the change's folder is removed; the planner's session and the change's workspace are kept for the owner to read and close
 
 ## Capability: model-selection
 ### Changed requirements
@@ -222,18 +239,18 @@ A session that takes in a request or plans a change hands fact-finding to a rese
 ## Follow-ups taken up
 - session-orchestration-one-strategy-sessi-20261207
 - when-the-session-that-takes-in-a-request-20261207
-- a-planner-hands-fact-finding-to-the-chea-20261207
+- a-planner-reads-only-a-very-small-amount-20261208
 
 ## Record
 - entry: 1
 - kind: item
 - record: items
 - action: planning
-- route: intent approved and planning
+- route: plan written
 - date: 2026-12-08
-- session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
-- authority: Appprbe
-- base: 8bde219f476b0001935f5eee53b252dc8b0b8f30
+- session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+- authority: Approve
+- base: 6f2bd9a3267c5f2b09642225a231fc53b8b0395e
 - summary: Every piece of work has one place and one owning session
 - status: wanted
 - note:

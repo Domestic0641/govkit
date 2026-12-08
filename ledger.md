@@ -2465,3 +2465,92 @@ While a worker is out, Paseo's app shows seven timers with names like `govkit-re
 - The wanted item is recorded: item 1, A worker that is out shows as one worker and one timer (workers-out-are-visible).
 ## What it serves
 sessions: what the host shows for a worker that is out. Open follow-ups for sessions, read: none is taken up; when-govkit-open-and-the-route-that-star-20261208, status-shows-whole-minutes-only-a-hand-o-20261208, the-text-a-worker-that-is-out-is-the-sam-20261208, govkit-design-md-what-the-kit-does-not-g-20261208, ask-paseo-s-makers-for-a-finish-notice-o-20261208 and a-service-call-that-fails-with-no-error-20261208 are left: none concerns the timers or the listing of a worker.
+
+---
+
+entry: 26
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: Approve
+base: 6f2bd9a32
+summary: The item work-has-one-place-and-owner is corrected: simple work keeps the simple path's asks, the swapped follow-up is named, and the end of a change keeps the planner and its workspace
+concerns: work-has-one-place-and-owner (sessions, model-selection, owner-approvals, execution, research)
+checked: 2026-12-08T14:45:20.585Z
+recorded: 2026-12-08T14:45:25.428Z
+
+## Approved
+- item work-has-one-place-and-owner
+
+## Shown to the owner
+First look (a first guess): risk middle, openness middle, reach high.
+
+### Item 1 of 1: Every piece of work has one place and one owning session
+
+- Capability: sessions (existing), model-selection (existing), owner-approvals (existing), execution (existing), research (existing)
+- Depends on: sessions-run-themselves
+
+**Contributes to**
+
+- sessions: each piece of work has one place and one session that owns it, named so that you can find it.
+- model-selection: the planner of a change is started on the profile its ratings call for, in place of a session being asked to switch.
+- owner-approvals: your yes to what is wanted is also the moment the work moves to its planner.
+- execution: a change has its own folder from the moment its planner starts.
+- research: a session that plans has the repository read by a research worker, within a set limit on what it reads itself.
+- Objective: Owner's time: you know where to go for each piece of work and do not have to watch sessions to keep them apart. Cost: the session you talk to stays small, and the plan is written on the cheapest profile that is safe for it.
+
+**Why**
+
+Today a change's planner sits in the main workspace while its workers sit in the change's, and nothing says which session owns what. You have to look for where to go to steer a piece of work.
+
+**What changes**
+
+- A session in the project's main workspace is a main session, for any purpose. It is named `main`, then a keyword for its topic, which changes as the topic changes; while it scopes a change the kit sets the keyword to that change.
+- A main session takes in a request, has a research worker gather the facts, and shows you the item: what is wanted. It does not write the plan.
+- At your yes the work moves to one planner session, started by the kit in a workspace named for the change, on the profile the ratings call for: a cheaper one for simple work. That planner owns the change to its end, you hear from it there, and the main session writes nothing more for it.
+- Only the smallest work, one bounded edit whose lines or files the request names, is done by the main session itself.
+- Any session that plans reads only a small, set amount of the repository by itself (three files unless the project sets another number) and hands the rest to a research worker, unless the question needs judgment or is too small to be worth handing on. The first look is given without reading code.
+- An item and its plan are no longer approved in one stop.
+- Every session of a change sits in that change's workspace, named by its role and then the change.
+- When a change ends, its workers are closed and its folder removed; its planner and its workspace stay for you to read and close, since closing the workspace would cut the planner off mid-reply.
+- A host without workspaces or session names works as it does today.
+
+**You will see**
+
+- In Paseo: your main session in the main workspace, and for each change one workspace named for it that holds `planning · <change>` and its workers.
+- After your yes to what is wanted, the main session says where the planner is and steps back.
+
+**Not included**
+
+- Deciding what to work on and in which order (the strategy capability); a main session is only where requests come in.
+- An inbox of what waits for you, and escalation from a planner to a main session: kept as the open follow-up, for the strategy work.
+- A limit on how many main sessions are open; two on the same topic carry the same name.
+- Moving a running session between workspaces.
+- A notice to the main session when a change is merged; you hear from the planner in the change's workspace.
+- Counting what a session read before it handed research on.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, Every piece of work has one place and one owning session (work-has-one-place-and-owner).
+
+Recommended next step: Plan this item now; then simple-work-approved-by-its-item, which depends on it.
+## How it was worked out
+The owner approved the item ("Appprbe") and said "Yes start it" to plan it next. While the plan was drafted three corrections came up: the Simple work scenario said "no further ask", which only the later item simple-work-approved-by-its-item makes true; the item's follow-up list still named the follow-up the owner swapped out ("Swap it"); and research showed that closing a change's workspace closes the planner sitting in it mid-reply, so the existing requirement on closing finished sessions is reworded to keep the planner and its workspace for the owner.
+
+## Research relied on
+- #46: closing a workspace closes every session in it at once, mid-turn too; a removed folder leaves its session open and readable.
+
+## Capabilities and overlaps
+All three corrections stay in capabilities the item already touches (sessions, owner-approvals through the simple path). The overlap with simple-work-approved-by-its-item is kept apart: that item removes the simple path's plan ask; this one leaves it.
+
+## Why these items
+One item, already approved; it is corrected, not split.
+
+## What comes next
+Plan this item now; then simple-work-approved-by-its-item, which depends on it.
+
+## Follow-ups read
+a-planner-reads-only-a-very-small-amount-20261208: taken up by work-has-one-place-and-owner (replaces a-planner-hands-fact-finding-to-the-chea-20261207). Others for sessions and research: left.
