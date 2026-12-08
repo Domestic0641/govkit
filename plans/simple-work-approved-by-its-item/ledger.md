@@ -975,3 +975,31 @@ A tenth task takes up the loose ends the workers found outside their own tasks. 
 - show-the-wanted-items-as-one-dependency-20261205 · Show the wanted items as one dependency graph (open when the Meaning was checked)
 - a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
 - a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)
+
+---
+
+entry: 12
+kind: plan-review
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: 7338fd9a8
+summary: The corrections for the six findings of the build of tasks 1 to 6 are in the plan as the owner approved them; no open finding, two notes
+reviewer: same context · claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+## What was corrected
+For finding 10.5, which touched the meaning and which the owner approved as a revised meaning: the decision "One ask for an item together with its plan" now says that on a host that cannot start a planner, work with no design choice is asked for its item first and for its plan after the review; making the place before any yes is listed as rejected. Parts affected gains `govkit/bin/lib/render.mjs` and the record tests.
+For the five that touched the tasks (8.1, 10.1, 10.2, 10.3, 10.4): a tenth task. 10.1 sends simple work raised by its planner before its plan is recorded to the way its ratings give; 10.2 keeps the mark over a new start of planning, names the right check for simple work, and puts right two lines of output; 10.3 composes the ask for a plan of simple work put to the owner and gives the known actions a place at the first ask; 10.4 to 10.6 the card's heading line, the rating command's word on the profile, and the template; 10.7 to 10.10 the tests, among them the refusal of `plan written` for a weaker session on simple work, which task 3 left untested.
+
+## Checked against
+The plan at 7338fd9a8: the decision at its Choice and Rejected lines, Parts affected, the Tests section and task 10, against the finding lines of ledger entries 8 and 10 and the notes of entries 6, 7, 9 and 10. Each finding has a step that answers it; each file task 10 changes is in Parts affected; its proof runs the four test files it changes. The four ways, the other decisions and the risks read as they did at the approval before.
+
+## Findings
+- [note] Task 10 is handed before task 7: its step 10.9 puts right the test that is task 7's proof · evidence: plans/simple-work-approved-by-its-item/plan.md, tasks 7 and 10
+- [note] The owner's words at this approval say an item is always approved before a full plan and its review. One case in the plan still shows an item with a drafted plan in one ask, before any review: a session that writes both, with a design choice. It is as approved; the owner is told of it · evidence: plans/simple-work-approved-by-its-item/plan.md, the decision "One ask for an item together with its plan"
