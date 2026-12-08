@@ -455,3 +455,82 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 7
+kind: delivery-review
+record: plan-ledger
+plan: one-readable-timer
+action: delivery-review
+route: findings
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 23bc88e4e
+summary: The first timer now holds at least three checks and a failed removal is caught, but a moved timer late in an hour can still hold one check, so a dropped firing there is not followed.
+reviewer: independent · claude-bridge/claude-opus-5-5
+
+## Proofs run
+- task 3 · `node --test tests/govkit/launch.test.mjs tests/govkit/hand-return.test.mjs` · exit 0 · 35.4 s
+    # Subtest: a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+    ok 55 - a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier
+      ---
+      duration_ms: 156.210381
+      type: 'test'
+      ...
+    1..55
+    # tests 55
+    # suites 0
+    # pass 55
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 35380.648354
+
+## Mechanical check
+- Size: 4 files changed, +49 -1 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: task 3 (entry 6): No. `moveWakeup` (moves after the first set) is unchanged, so a moved timer still keeps to the host zone's clock hour; the task named only the first set.
+- Open or note findings in the evidence: none
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 228 s
+- Proof lines: task 3 0f4d790ca00d
+- Checked on: code e4f9419c36d25bb58deee0c93237102bab1eeb0c · default branch 6f2bd9a3267c5f2b09642225a231fc53b8b0395e · project check passed
+flags: differs from the task, task 3
+
+## What was read and what the check flagged?
+Read the packet whole: the earlier findings and their settlements (entry 4), the diff dc6c04e8a..23bc88e4e, evidence entry 6, the plan at HEAD (task 3 is new; tasks 1 and 2 unchanged), the item `workers-out-are-visible` on the records branch, `capabilities/sessions.md` on main (the scenario "A check meets a running turn"), and `govkit/bin/lib/launch.mjs` (`clockIn`, `wakeTimes`, `cronOfHour`, `timerTimes`, `lineZone`, `setWakeup`, `moveWakeup`, `removeWakeup`), `govkit/bin/lib/hand.mjs` (`handAgain`, `rewake`, the running branch of `checkOne`) and `govkit/docs/hand-over.md` ("The timer") as they now stand. The check flags one thing: task 3's evidence differs from the task only in saying `moveWakeup` is unchanged, so a moved timer still keeps to the host zone's clock hour. Size 4 files, +49 -1; no changed file outside a step, no named file unchanged; the proof and the project check passed.
+
+## Is each task delivered as planned?
+- Tasks 1 and 2: unchanged since entry 4.
+- Task 3, 3.1: delivered. `lineZone` keeps the host zone when the first check falls at minute 30 or earlier, and otherwise picks Asia/Kolkata, UTC or Asia/Kathmandu, whichever puts it at minute 30 or earlier. Since UTC and Kolkata differ by half an hour, one of them always does, so the line holds the first check and at least two later ten-minute times (minute ≤ 30 gives ≤30, ≤40, ≤50). Nothing comes before the first check: the hour, day and month fields are those of the first check in the chosen zone. The expiry is still ten minutes after the last time, and the zone is returned and recorded. A probe with a stub CLI (no test run) for a first check at 14:57 UTC gave `27,37,47,57 20 8 12 * --timezone Asia/Kolkata`, which is 14:57, 15:07, 15:17 and 15:27 UTC, with expiry 15:37.
+- 3.2: delivered. `rewake` now checks `removeWakeup` before it sets a timer in place of several old ones or a taken-over one. On failure it writes the ids that failed and `wakeupWhy` into the record, returns `{ok: false, kept: true}`, and sets nothing. This settles the note in entry 4 about `rewake`.
+- 3.3: delivered. One test covers minute 57, minute 30 and 23:57 across midnight, plus 23:45 Europe/Berlin. It checks the first check, at least three times ten minutes apart, none earlier, the expiry, and the line read back in its zone (minutes, hour, day and month).
+- 3.4: delivered. A failing `schedule delete` leaves `['a','b']` in the record, makes no new heartbeat, and `wakeupWhy` says the old timer could not be removed.
+- Proof: exit 0. The recorded summary counts 55 tests, which is the launch file alone, so the proof's output does not show the hand-return file's count. The project check (`tests/govkit/*.test.mjs`, which includes `hand-return.test.mjs`) passed, and that covers 3.4.
+- Planned tests and documents:
+  - Task 3's tests: 3.3 and 3.4 were written and run (see above). Task 3 plans no document.
+  - `govkit/docs/hand-over.md` "The timer" still says the times run "while they fall in that hour". It does not say that a first timer set late in an hour is written in a zone half an hour off. The sentence is still true of the line's own zone, so this is a note.
+  - The tests and documents of tasks 1 and 2 are unchanged since entry 4.
+
+## Did anything unplanned change?
+No. All four changed files are named by task 3's steps, and each change falls inside its step. `moveWakeup` was left alone, as the evidence says.
+
+## Was every action taken covered by an approval?
+Task 3's "Actions:" line is "none" and entry 6's "Actions that needed a yes" is "none", so no action was taken. The live-look actions of task 2 are unchanged since entry 4, where the owner accepted the four sessions after the fact.
+
+## Does the result stay within its listed parts, its ratings and every requirement the item did not name?
+- Parts and ratings: the changed files are all among the plan's Parts affected (`launch.mjs`, `hand.mjs`, `tests/govkit/`). Writing the line in another IANA zone uses the existing `--timezone` option, so risk, openness and reach stay low.
+- The sessions scenario "A check meets a running turn" (THEN it comes again) still fails on the move path. `moveWakeup` keeps the line to the host zone's clock hour. A move late in an hour, either a check that finds the worker running at minute 49 or later and moves to now plus ten, or `govkit hand again`, therefore puts a single time on the timer, even when the expiry left by the first set allows more. Probe with a stub CLI: first set at 14:57 UTC (expiry 15:37), then a move to 14:59, gave `heartbeat update hb1 --cron 59 14 8 12 * --timezone UTC` with times `[14:59]`, although 15:09, 15:19 and 15:29 lie before the expiry. If that one firing falls in a running turn it is dropped and no other follows. This is the same defect entry 4 raised, now on the move path rather than the first set. Task 3 was scoped to the first set, and the worker named this as an improvement. See the findings.
+
+## Is each scenario shown by evidence?
+The item's three scenarios (a worker is running, the timed check, the next check is moved) are unchanged since entry 4. Task 3 keeps one heartbeat per hand-over: it still makes one `heartbeat create` with one name, and the new failure path sets none. So "one timer for it" and "still lists one timer" still hold. The sessions scenario "A check meets a running turn" now holds for the first set but not for a late-hour move (see the section above and the findings).
+
+## What could be improved
+- The summary of a proof that names two test files counts only the first file's tests, so the record does not show the second file's result · why: a reader cannot tell from the proof alone that `hand-return.test.mjs` ran and passed · seen: the mechanical check's task 3 proof shows "# tests 55" for a two-file run; entry 6 notes the same · for: execution
+
+## Findings
+- [open] A moved timer is still kept to the host zone's clock hour, so a move late in an hour leaves one check on the timer even when its expiry allows more; if that firing falls in a running turn it is dropped and no other follows, which leaves "A check meets a running turn ... THEN it comes again" untrue on the move path, as entry 4's first finding was for the first set. A way past it: `moveWakeup` uses the same half-hour zone choice as `setWakeup` (`lineZone`), so that a move keeps at least two times wherever the expiry allows, with a test for a move at minute 59 · evidence: `launch.mjs` `moveWakeup` (`timerTimes` in the host zone); stub-CLI probe: first set 14:57 UTC giving expiry 15:37, then a move to 14:59 giving `--cron 59 14 8 12 * --timezone UTC` with times `[14:59]`; `hand.mjs` `checkOne` moves to now + 10 minutes; entry 6 "Differs from the task" and "What could be improved" · touches: tasks
+- [note] "The timer" in `govkit/docs/hand-over.md` does not say that a first timer whose check falls after minute 30 is written in a zone half an hour off (Asia/Kolkata or UTC) · evidence: `hand-over.md` "When."; `launch.mjs` `lineZone`
