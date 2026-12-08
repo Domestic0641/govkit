@@ -29,5 +29,5 @@ none
 - for: execution
 - seen-in: one-readable-timer
 - project: none
-- status: offered
-- note:
+- status: open
+- note: open: yes to all
