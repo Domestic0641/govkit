@@ -15,7 +15,7 @@ Today simple work is put to you with a task list you do not need, and larger wor
 
 ## What changes
 - **Every piece of work starts with one ask about what is wanted**: the item or items, their order, and for the one to begin on, which of the four ways below its ratings give and when you will next hear of it.
-- **Work small enough to do in place** (all three ratings low; it changes only wording in a document or the value of a setting, in one or two files of the kinds the project lists as safe to edit in place; it changes no requirement and no code; one look or one command shows it is right): after your yes the session you are talking to makes the edit itself, checks it, merges it and reports, showing you the change itself. No planner, no tasks, no worker, no reviewer.
+- **Work small enough to do in place** (all three ratings low; it changes only wording in a document or the value of a setting, in one or two files of the kinds the project lists as safe to edit in place; it changes no requirement and no code, and not the list itself, the project's check or its publishing setting; one look or one command shows it is right): after your yes the session you are talking to makes the edit itself, checks it, merges it and reports, showing you the change itself. No planner, no tasks, no worker, no reviewer.
 - **Other simple work** (risk and openness low, reach low or middle): at your yes the kit starts a planner on the cheaper profile. It lists the parts affected, sets the ratings firm, writes the tasks, hands them to a worker, checks the delivery itself, merges and reports. You are not shown the tasks and not asked again unless the work is blocked.
 - **Work beyond simple that has a design choice** (openness middle or high): the planner asks you before the plan is reviewed, and the ask starts with the decisions that are yours, each with its options and a recommendation. After your yes the plan is reviewed and built, and you are asked again only if the review changes what you approved, and to accept the change at the end.
 - **Work beyond simple with no design choice** (openness low; its risk or reach is what puts it beyond simple): the planner writes the plan and its tasks and a fresh reviewer reviews it first. You are asked once, on the reviewed plan, and told what the review found and what was corrected. You accept the change at the end.
@@ -100,7 +100,7 @@ Which steps a piece of work goes through, who plans and checks it, how far its r
 
 ##### Scenario: The kit checks what was done in place
 - WHEN work done in place is to be merged
-- THEN the kit compares the change with the test, and refuses to merge as done in place a change that touches a requirement, a file outside the project's list, or more than two files
+- THEN the kit compares the change with the test, reading the project's list as it stood before the change, and refuses to merge as done in place a change that touches a requirement, a file outside that list or more than two files, or that changes the list itself, the project's check or its publishing setting
 
 ##### Scenario: A plan of simple work outside its item
 - WHEN the plan of simple work would do something its item does not say, or something the item lists as not included
@@ -459,10 +459,10 @@ A change's work is kept on a branch of its own until it is merged, and nothing i
 ## Capability: planning
 ### Changed requirements
 #### Requirement: A plan is only a draft until the owner approves it (R8)
-Until the owner approves a plan nothing of it is built or merged, so a no costs nothing to undo.
+Until the owner's yes that the work's path calls for, nothing of a plan is built or merged, so a no costs nothing to undo.
 
 ##### Scenario: A plan is being drafted
-- WHEN a plan is being drafted and the owner has not yet approved it
+- WHEN a plan is being drafted and the owner has not yet given the yes its path calls for: for simple work the yes to what is wanted, beyond it the yes to the plan
 - THEN nothing is built and nothing is merged; what exists is the plan's draft and, where the kit has made the change's place, its branch, which holds nothing but what the plan's path has committed for its review
 
 ##### Scenario: The owner says no
