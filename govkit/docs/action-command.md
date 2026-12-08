@@ -412,10 +412,10 @@ moments:
   branch stays as it was cut. A route taken at "meaning" commits on the
   records branch only, and `next` reads the last route from there. `hold`
   is refused for the same reason: it would commit on the branch.
-- **A withdrawal at "meaning" removes the place:** the branch, the folder,
-  the drafts and the workspace, and the owner's words are recorded on the
-  records branch. An empty folder is then put back for the planner
-  (`completion.md`, "The end of the change's place").
+- **A withdrawal at "meaning" removes the branch and the drafts:** the
+  owner's words are recorded on the records branch. The folder is made
+  again empty, and the workspace on it is left, so the planner can still
+  answer (`completion.md`, "The end of the change's place").
 - **The carry-on in the same session is kept for two cases only.** After
   `intent approved and planning` the calling session goes on to the
   meaning itself, and is given those steps at once, for simple work and on

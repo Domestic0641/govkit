@@ -3,7 +3,7 @@
 // This file: clones and remotes, items changed after a review, the policy read at the merge base, record new, and the project check.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync} from 'node:fs';
+import {writeFileSync, existsSync, readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -71,7 +71,7 @@ test('a cut call in a clone (default through origin/HEAD, policy manual) is fini
   const out = finish(repo).output;
   assert.match(out, /by an earlier call/);
   assert.match(out, /\nnot pushed: the policy is manual\n {2}to publish: git push origin main records && git push origin --delete change\/p1\n/);
-  assert.equal(existsSync(wt), false);
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   // The local main holds everything origin/main does, so it is the one read: delivery shows at once (beta, which depends on the delivered alpha, is ready), before any publishing.
   assert.match(itemsView(ctx(repo)).output, /^- beta: .* — ready/);
 });

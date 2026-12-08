@@ -3,7 +3,7 @@
 // This file: the merge route, its refusals, the default branch moving, the publication policy and a bare origin.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {writeFileSync, existsSync, cpSync} from 'node:fs';
+import {writeFileSync, existsSync, readdirSync, cpSync} from 'node:fs';
 import {join} from 'node:path';
 import {recordSubmit} from '../../govkit/bin/lib/record-cmd.mjs';
 import {start, next, draftPlan as openPlan} from '../../govkit/bin/lib/action.mjs';
@@ -35,13 +35,13 @@ test('accepted, no remote: the merge with the requirement added and the completi
   assert.match(c.body, /## Integrated\n- Merged: [0-9a-f]+ \(change\/p1\) into main\n- notes: added R2 · Notes can be searched\n- Items delivered: alpha\n*$/);
   assert.match(git(repo, 'log', '-1', '--format=%B', 'main'), /Govkit-Action: completion\nGovkit-Route: accepted\nGovkit-Target: plan p1\nGovkit-To: integrated\n/);
   assert.equal(tipOf(repo, 'records'), records, 'completion writes nothing on the records branch');
-  assert.equal(existsSync(wt), false);
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
   assert.match(next(ctx(repo), {name: 'p1'}).output, /^nothing: the plan ended with accepted/);
   assert.match(out, /\nnot pushed: the policy is manual\n/);
   assert.match(out, /\nproject check: no check named\nrequirement: notes: added R2 · Notes can be searched\nitems delivered: alpha\n/);
   assert.match(out, /## Now ready\n\n- beta: outcome of beta — ready · touches notes · depends on alpha\n/);
-  assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n$/);
+  assert.match(out, /\ncost so far: not recorded\nnext: integrated for plan p1\n\nkept: the folder [^\n]+, empty, and the workspace p1[^\n]*\nRun later commands from the main folder: [^\n]+\.\n$/);
   // Delivery is derived: alpha is delivered, beta is ready.
   assert.equal(itemsView(ctx(repo)).output, '- beta: outcome of beta — ready · touches notes · depends on alpha\n');
   assert.match(itemsView(ctx(repo), {all: true}).output, /\n- alpha: outcome of alpha — delivered · touches notes · depends on nothing\n$/);
@@ -247,7 +247,7 @@ test('a call cut after the default branch moved is finished by a second call fro
   assert.match(itemsView(ctx(repo), {all: true}).output, /- alpha: outcome of alpha — delivered/, 'delivered as soon as the merge is on main');
   const out = finish(repo).output;
   assert.match(out, /^merged: [0-9a-f]+ into main \(by an earlier call\)\nnot pushed: the policy is manual\nremoved: .*p1, change\/p1\n/);
-  assert.equal(existsSync(wt), false);
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.equal(git(repo, 'branch', '--list', 'change/p1').trim(), '');
   assert.equal(tipOf(repo, 'records'), records);
 }));
@@ -326,7 +326,7 @@ test('simple work: the route merges on the yes recorded at the plan, asks nothin
   assert.match(rep, /Cost:\n- cost so far: (not recorded|about \$)/, 'the report names the cost although the merge removed the worktree');
   assert.doesNotMatch(rep, /cost so far: unknown \(/, 'the cost is not reported as failed');
   assert.match(rep, /Follow-ups the work offered:\n- [a-z0-9-]+ · for notes · Index the notes \(offered; /, 'an offered follow-up is listed and does not hold the merge');
-  assert.equal(existsSync(wt), false);
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
 }));
 
 for (const [label, summary] of [['the summary starts with it', 'task 1: Add search'], ['the summary does not', 'Add search']]) {
@@ -357,7 +357,7 @@ test('simple work: the report names the cost although the kit that is running li
   const wt = simpleToCompletion(repo), live = join(wt, '.govkit', 'kit-in-worktree');
   cpSync(kitRoot, live, {recursive: true});
   const out = merge(wt, {kitRoot: live}).output;
-  assert.equal(existsSync(wt), false);
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.match(reportOf(out), /Cost:\n- cost so far: (not recorded|about \$)/);
   assert.doesNotMatch(out, /cost so far: unknown \(/);
 }));

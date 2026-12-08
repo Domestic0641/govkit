@@ -304,16 +304,16 @@ test('C workspaces: start makes none; open prints the workspace line on the work
   assert.ok(existsSync(o.worktree));
 }));
 
-test('C withdrawn archives the plan\'s workspaces on the primary and the worktree, and keeps what fails', () => inRepo(repo => {
+test('C withdrawn archives the plan\'s workspace on the primary and leaves the one on the change\'s folder', () => inRepo(repo => {
   begin(repo);
   const o = openChange(ctx(repo), {name: 'p1', items: 'alpha'}), wt = o.worktree;
   const list = [{workspaceId: 'wA', name: 'p1', cwd: repo}, {workspaceId: 'wB', name: 'p1', cwd: wt}, {workspaceId: 'wC', name: 'other', cwd: repo}, {workspaceId: 'wD', name: 'p1', cwd: '/elsewhere'}];
   const {l, calls} = fake({'project ls': {out: [{projectId: 'p1', path: repo}]}, 'workspace ls': {out: list}, 'workspace archive': {out: ''}, 'workspace archive wB': {err: 'busy', code: 1}});
   start(ctx(wt), {action: 'planning', name: 'p1'});
   const out = route(ctx(wt, {launcher: l}), {action: 'planning', name: 'p1', route: 'withdrawn', owner: 'drop this plan'}).output;
-  assert.deepEqual(calls().filter(c => c[1] === 'archive').map(c => c[2]), ['wA', 'wB']);
+  assert.deepEqual(calls().filter(c => c[1] === 'archive').map(c => c[2]), ['wA']);
   assert.match(out, /^removed: workspace p1 \(wA, archived\)$/m);
-  assert.match(out, /^kept: workspace wB \(busy\)$/m);
+  assert.doesNotMatch(out, /wB/, 'the workspace on the change\'s folder is left, not archived');
 }));
 
 test('C open with a launcher names the plan workspace on the worktree; status lists capabilities, wanted items, open plans and workers', () => inRepo(repo => {

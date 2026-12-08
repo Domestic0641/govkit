@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
 import {inRepo, seed, approveIntent} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
-import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
+import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, moveWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
 
@@ -312,22 +312,81 @@ test('wakeTimes: the first time and then every interval until the end of the win
   assert.equal(cronAt(new Date('2026-12-09T00:01:00Z'), 'America/New_York'), '1 19 8 12 *', 'the line is in the named zone');
 });
 
-test('setWakeup makes one expiring one-shot heartbeat per time, as the session named, in the zone; removeWakeup deletes by id and counts a gone one as removed', () => {
+test('setWakeup makes ONE heartbeat under the name given: the first time and the later ten-minute times of its hour, no run limit, an expiry ten minutes after the last; removeWakeup deletes by id and counts a gone one as removed', () => {
   const {l, calls, envs} = fakePaseo({'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, 'schedule delete hbx': {err: 'Schedule not found', code: 1}, 'schedule delete hby': {err: 'locked', code: 1}});
   const now = new Date('2026-12-08T23:20:00Z');
-  const r = setWakeup(l, {session: 'planner', first: new Date('2026-12-08T23:50:00Z'), every: 10, within: 20, prompt: 'run govkit next p --timed', name: 'govkit-p', timeZone: 'UTC', now});
-  assert.equal(r.ok, true); assert.deepEqual(r.ids, ['hb1', 'hb1', 'hb1']); assert.equal(r.times.length, 3);
-  assert.deepEqual(calls()[0], ['heartbeat', 'create', 'run govkit next p --timed', '--cron', '50 23 8 12 *', '--timezone', 'UTC', '--name', 'govkit-p-1', '--max-runs', '1', '--expires-in', '40m', '--json']);
-  assert.equal(calls()[1][4], '0 0 9 12 *'); assert.equal(calls()[2][4], '10 0 9 12 *');
-  assert.deepEqual(envs(), ['planner', 'planner', 'planner'], 'made as the session it wakes');
+  const r = setWakeup(l, {session: 'planner', first: new Date('2026-12-08T23:23:00Z'), every: 10, within: 60, prompt: 'run govkit next p --timed', name: 'check · tasks · p', timeZone: 'UTC', now});
+  assert.equal(r.ok, true); assert.deepEqual(r.ids, ['hb1']); assert.deepEqual(r.times.map(d => d.toISOString()), ['2026-12-08T23:23:00.000Z', '2026-12-08T23:33:00.000Z', '2026-12-08T23:43:00.000Z', '2026-12-08T23:53:00.000Z'], 'only the times of the first one\'s hour');
+  assert.equal(r.expires.toISOString(), '2026-12-09T00:03:00.000Z', 'ten minutes after the last check');
+  assert.equal(calls().length, 1, 'one heartbeat');
+  assert.deepEqual(calls()[0], ['heartbeat', 'create', 'run govkit next p --timed', '--cron', '23,33,43,53 23 8 12 *', '--timezone', 'UTC', '--name', 'check · tasks · p', '--expires-in', '43m', '--json']);
+  assert.ok(!calls()[0].includes('--max-runs'), 'no limit on its runs');
+  assert.deepEqual(envs(), ['planner'], 'made as the session it wakes');
   assert.deepEqual(removeWakeup(l, ['hb1', 'hbx']), {ok: true, removed: ['hb1', 'hbx'], failed: []});
   assert.deepEqual(removeWakeup(l, ['hby']), {ok: false, removed: [], failed: [{id: 'hby', why: 'locked'}]});
   assert.equal(setWakeup(CLI, {session: 's', first: now, prompt: 'p', name: 'n'}).cannot, true);
   assert.equal(removeWakeup(CLI, ['x']).cannot, true);
 });
 
-test('setWakeup that fails part-way removes the ones it made', () => {
+test('moveWakeup moves the one timer in place with heartbeat update, as the session; where it cannot, it removes it and sets one new timer', () => {
+  const now = new Date('2026-12-08T23:20:00Z'), expires = new Date('2026-12-09T00:03:00Z');
+  const args = {session: 'planner', id: 'hb1', expires, prompt: 'p', name: 'check · tasks · p', timeZone: 'UTC', now};
+  // In place: the same id, no create, no delete; the new times stay inside the expiry.
+  let f = fakePaseo({'heartbeat update': {out: {}}});
+  let r = moveWakeup(f.l, {...args, at: new Date('2026-12-08T23:30:00Z')});
+  assert.equal(r.ok, true); assert.equal(r.moved, true); assert.deepEqual(r.ids, ['hb1']); assert.equal(r.expires.toISOString(), expires.toISOString());
+  assert.deepEqual(r.times.map(d => d.toISOString()), ['2026-12-08T23:30:00.000Z', '2026-12-08T23:40:00.000Z', '2026-12-08T23:50:00.000Z']);
+  assert.deepEqual(f.calls(), [['heartbeat', 'update', 'hb1', '--cron', '30,40,50 23 8 12 *', '--timezone', 'UTC', '--json']]); assert.deepEqual(f.envs(), ['planner']);
+  // It has ended (the update fails): removed, and one new timer is set.
+  f = fakePaseo({'heartbeat update': {err: 'Heartbeat not found', code: 1}, 'schedule delete': {out: {}}, 'heartbeat create': {out: {id: 'hb2'}}});
+  r = moveWakeup(f.l, {...args, at: new Date('2026-12-08T23:30:00Z')});
+  assert.equal(r.ok, true); assert.deepEqual(r.ids, ['hb2']); assert.ok(!r.moved);
+  assert.deepEqual(f.calls().map(c => c.slice(0, 2).join(' ')), ['heartbeat update', 'schedule delete', 'heartbeat create']);
+  assert.equal(f.calls()[2][f.calls()[2].indexOf('--name') + 1], 'check · tasks · p');
+  // The new time lies past its expiry: no update is tried.
+  f = fakePaseo({'schedule delete': {out: {}}, 'heartbeat create': {out: {id: 'hb3'}}});
+  r = moveWakeup(f.l, {...args, at: new Date('2026-12-09T00:10:00Z')});
+  assert.deepEqual(r.ids, ['hb3']); assert.deepEqual(f.calls().map(c => c.slice(0, 2).join(' ')), ['schedule delete', 'heartbeat create']);
+  // An old timer that cannot be removed is kept and no second one is made.
+  f = fakePaseo({'schedule delete': {err: 'locked', code: 1}, 'heartbeat create': {out: {id: 'hb4'}}});
+  r = moveWakeup(f.l, {...args, at: new Date('2026-12-09T00:10:00Z')});
+  assert.equal(r.ok, false); assert.equal(r.kept, true); assert.ok(!f.calls().some(c => c[1] === 'create'));
+  assert.equal(moveWakeup(CLI, {...args, at: now}).cannot, true);
+});
+
+test('a move late in an hour or across midnight keeps at least two later ten-minute times where the expiry allows, none before the moved time', () => {
+  for (const [nowAt, at, expiresAt, cron, zone] of [
+    ['2026-12-08T14:57:00Z', '2026-12-08T14:59:00Z', '2026-12-08T15:37:00Z', '29,39,49,59 20 8 12 *', 'Asia/Kolkata'],
+    ['2026-12-08T23:55:00Z', '2026-12-08T23:59:00Z', '2026-12-09T00:37:00Z', '29,39,49,59 5 9 12 *', 'Asia/Kolkata']]) {
+    const f = fakePaseo({'heartbeat update': {out: {}}});
+    const r = moveWakeup(f.l, {session: 'planner', id: 'hb1', expires: new Date(expiresAt), at: new Date(at), prompt: 'p', name: 'n', timeZone: 'UTC', now: new Date(nowAt)});
+    assert.equal(r.ok, true); assert.equal(r.moved, true);
+    assert.ok(r.times.length >= 3, 'the moved time and at least two later');
+    assert.equal(r.times[0].getTime(), new Date(at).getTime()); assert.ok(r.times.every(t => t >= new Date(at) && t <= new Date(expiresAt)));
+    assert.deepEqual(f.calls(), [['heartbeat', 'update', 'hb1', '--cron', cron, '--timezone', zone, '--json']]);
+  }
+});
+
+test('setWakeup that fails makes nothing', () => {
   const dir = fakePaseo({'heartbeat create': {err: 'daemon down', code: 1}, 'schedule delete': {out: {}}});
   const r = setWakeup(dir.l, {session: 's', first: new Date(Date.now() + 3_600_000), prompt: 'p', name: 'n'});
   assert.deepEqual(r, {ok: false, why: 'daemon down'});
+});
+
+test('a first check at minute 57, at minute 30 and across midnight gives a line with the first check and at least two later ten-minute times, none earlier', () => {
+  for (const [at, zone] of [['2026-12-08T10:57:00Z', 'UTC'], ['2026-12-08T10:30:00Z', 'UTC'], ['2026-12-08T23:57:00Z', 'UTC'], ['2026-12-08T23:45:00Z', 'Europe/Berlin']]) {
+    const {l, calls} = fakePaseo({'heartbeat create': {out: {id: 'hb1'}}});
+    const first = new Date(at), now = new Date(first.getTime() - 60_000);
+    const r = setWakeup(l, {session: 's', first, prompt: 'p', name: 'n', timeZone: zone, now});
+    assert.equal(r.ok, true, at);
+    assert.equal(r.times[0].getTime(), first.getTime(), `${at}: the first check`);
+    assert.ok(r.times.length >= 3, `${at}: the first check and two later times`);
+    r.times.forEach((t, i) => { assert.ok(t >= first, `${at}: none earlier`); assert.equal(t.getTime(), first.getTime() + i * 600_000, `${at}: ten minutes apart`); });
+    assert.equal(r.expires.getTime(), r.times.at(-1).getTime() + 600_000);
+    // The line, read back in the zone it names, holds exactly those moments.
+    const c = calls()[0], cron = c[c.indexOf('--cron') + 1], tz = c[c.indexOf('--timezone') + 1];
+    const [mins, hour, day, month] = cron.split(' ');
+    assert.deepEqual(mins.split(',').map(Number), r.times.map(t => Number(cronAt(t, tz).split(' ')[0])), `${at}: the minutes`);
+    r.times.forEach(t => assert.deepEqual(cronAt(t, tz).split(' ').slice(1, 4), [hour, day, month], `${at}: one clock hour of ${tz}`));
+  }
 });

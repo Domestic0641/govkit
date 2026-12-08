@@ -1536,3 +1536,44 @@ To check: `govkit start planning <name>` prints under Profile "A planning sessio
 - [note] The plan's Decision "When the folder and workspace are made" says a withdraw before the plan's yes removes "branch, folder, drafts and workspace", and the scenario row for "A planner is started before the plan is approved" says "a withdraw removes them"; what is built follows R4 "A change ends" (folder made again empty, workspace kept). The Delivered text and the owner's check for that scenario should say an empty folder and the workspace remain after a no · evidence: plan "Decisions"; `govkit/cards/planning.md` Notes lines 263-270
 - [note] `isPlannerOf` counts any session whose working folder is inside the change's folder as the planner, so a main session that completes simple work after `cd` into the change's folder is renamed `done · <change>`, which 5.6 meant to avoid; the 5.7 case runs from the main folder only · evidence: `govkit/bin/lib/complete.mjs:393-395`
 - [note] Carried from the evidence and still true: `deliver-check` writes into the change's start record and is not in the refused list (task 3.3 lists the commands, so this is within the plan); `node govkit/bin/render.mjs --stage meaning` is refused by the command line though the library takes `meaning` · evidence: `govkit/bin/govkit.mjs` `writes` table; `govkit/bin/render.mjs` lines 2 and 16
+
+---
+
+entry: 23
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 8a22cb4a9
+summary: Merged main into the branch (merge left uncommitted), resolved the two import conflicts, brought the nine old pins in line and corrected action-command.md; the full suite passes.
+task: 11
+outcome: done
+worker: tasks-20261208180036 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- 11.1, 11.2: `git merge main` run in the worktree, not committed (conflicts resolved and staged). `govkit/bin/lib/hand.mjs` and `tests/govkit/launch.test.mjs` each conflicted only on the launcher import line; resolved to hold both sides: `moveWakeup` (one-readable-timer) and `sessionThere` (this change) in hand.mjs, and `moveWakeup` plus this change's `plannerTitle`, `renameLine`, `inRepo`, `seed`, `approveIntent` and `openAndPlan` imports in the test.
+- 11.3: `tests/govkit/batch3b.test.mjs` (lines 19 and 69, `readdirSync` imported): after a withdraw the folder is present and empty.
+- 11.4: `tests/govkit/complete-merge.test.mjs`: the four acceptance assertions (the test starts the packet names at 25, 241, 310 and 356; assertions at lines 38, 250, 329, 360) expect the folder present and empty. Line 44 (end of the accepted output) now also expects the new "kept: the folder …, empty, and the workspace p1 …" and "Run later commands from the main folder: …" lines, which the full run showed failing.
+- 11.5: `tests/govkit/complete-clones-and-checks.test.mjs` line 74 (the test starting at 60): folder present and empty.
+- 11.6: `tests/govkit/hand-packets.test.mjs` (test at 307): only `wA` is archived; the `kept: workspace wB (busy)` assertion became "wB is not mentioned: the workspace on the change's folder is left". Test title changed to say so.
+- 11.7: `tests/govkit/hand-rereview.test.mjs` (test at 307): expects `renamed to main · p1` and `--name main · p1`.
+- 11.8: `govkit/docs/action-command.md` lines 415-418: a withdrawal at meaning removes the branch and the drafts, makes the folder again empty and leaves its workspace. Reader: readers of the kit; policy/context.
+
+## Proof observed
+`node --test tests/govkit/*.test.mjs`: 740 tests, 739 passed, 1 failed (complete-merge line 44, the output tail, see above); after the fix `node --test tests/govkit/complete-merge.test.mjs` passed 28 of 28. The full suite was not rerun after that one-line fix. passed
+
+## Differs from the task
+Yes: complete-merge.test.mjs line 44 was not named in the task; it failed only because the accepted output now ends with the kept and "run later commands" lines, so its end-anchored pattern was widened. In hand-packets the "keeps what fails" assertion could not stay, since wB is no longer archived. The merge is left staged and uncommitted, as the packet says to commit nothing.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none

@@ -1,7 +1,7 @@
 // Batch 3 piece B: a withdrawal of a change with no commits, a drafted item read from the drafts folder, the research note, a restart's changed inputs.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {validateEntry, parseLedger, newEntry} from '../../govkit/bin/lib/records.mjs';
@@ -16,7 +16,7 @@ test('withdrawn on a change with no commits removes the branch, worktree and dra
   assert.match(route(ctx(wt), {...args, check: true}).output, /would remove: the branch change\/p1/);
   const out = route(ctx(wt), args).output;
   assert.match(out, /removed: change\/p1/);
-  assert.ok(!existsSync(wt));
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
   const entry = parseLedger(git(repo, 'show', 'records:ledger.md')).entries.at(-1);
   assert.match(JSON.stringify(entry), /"withdrawn"/);
@@ -66,7 +66,7 @@ test('withdrawn at the meaning stage removes the place (branch, folder, drafts) 
   start(ctx(wt), {action: 'planning', name: 'p1'});
   assert.match(route(ctx(wt), {...args, check: true}).output, /would remove: the branch change\/p1/);
   assert.match(route(ctx(wt), args).output, /removed: change\/p1/);
-  assert.ok(!existsSync(wt));
+  assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
   assert.equal(git(repo, 'branch', '--list', 'change/*').trim(), '');
   assert.ok(git(repo, 'show', 'records:ledger.md').includes('authority: No, not now'));
 }));

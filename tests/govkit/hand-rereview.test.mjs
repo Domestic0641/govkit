@@ -308,8 +308,8 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
   seed(repo); approveIntent(repo, {name: 'p0'});
   const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}});
   const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
-  assert.match(s.output, /^session: renamed to planning · p1$/m);
-  assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'update'), ['agent', 'update', 'me', '--name', 'planning · p1']);
+  assert.match(s.output, /^session: renamed to main · p1$/m);
+  assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'update'), ['agent', 'update', 'me', '--name', 'main · p1']);
   writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research'});
   // Started from inside a session without --wait, the worker is started with the notice to that session and is not detached: a detached one gives no notice.

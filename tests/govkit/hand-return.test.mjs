@@ -21,7 +21,7 @@ const recorded = (repo, kind, minutes, i = 0) => git(repo, 'commit', '--allow-em
 const zoneOf = args => args[args.indexOf('--timezone') + 1];
 const heartbeats = calls => calls().filter(c => c[0] === 'heartbeat' && c[1] === 'create');
 
-test('a hand-over returns at once: the worker has the notice, the wake-up starts at twice the expected time and repeats every ten minutes, and the output says so', async () => {
+test('a hand-over returns at once: the worker has the notice, one timer named for the check starts at twice the expected time and repeats every ten minutes of its hour, and the output says so', async () => {
   const svc = await service();
   inRepo(repo => {
     begin(repo); asked(repo);
@@ -33,19 +33,20 @@ test('a hand-over returns at once: the worker has the notice, the wake-up starts
     assert.ok(!calls().some(c => c[0] === 'run' || (c[0] === 'agent' && c[1] === 'detach')));
     // 10 minutes expected for research (the starting figure), so the first check is 20 minutes after the hand-over; then every ten minutes for an hour.
     const hb = heartbeats(calls), zone = zoneOf(hb[0]);
-    assert.equal(hb.length, 7);
-    const firsts = new Set([before, after].map(t => cronAt(new Date(Math.ceil((t + 20 * 60_000) / 60_000) * 60_000), zone)));
-    assert.ok(firsts.has(hb[0][hb[0].indexOf('--cron') + 1]), `the first check is at twice the expected time: ${hb[0].join(' ')}`);
-    for (const c of hb) { assert.equal(c[c.indexOf('--max-runs') + 1], '1'); assert.match(c[c.indexOf('--expires-in') + 1], /^\d+m$/); assert.match(c[2], /govkit next p1 --timed/); assert.match(c[c.indexOf('--name') + 1], /^govkit-research-\d+-\d$/); }
+    assert.equal(hb.length, 1, 'one timer');
+    const firstMinute = t => cronAt(new Date(Math.ceil((t + 20 * 60_000) / 60_000) * 60_000), zone).split(' ')[0];
+    assert.ok([before, after].some(t => hb[0][hb[0].indexOf('--cron') + 1].split(' ')[0].split(',')[0] === firstMinute(t)), `the first check is at twice the expected time: ${hb[0].join(' ')}`);
+    assert.ok(!hb[0].includes('--max-runs'), 'no limit on its runs'); assert.match(hb[0][hb[0].indexOf('--expires-in') + 1], /^\d+m$/); assert.match(hb[0][2], /govkit next p1 --timed/);
+    assert.equal(hb[0][hb[0].indexOf('--name') + 1], 'check · research · p1');
     const h = handJson(repo, r.id);
     assert.equal(h.session, 'me'); assert.equal(h.notice, true);
     assert.deepEqual(h.expected, {minutes: STARTING_MINUTES.research, source: 'starting figure', n: 0});
-    assert.equal(h.wakeups.ids.length, 7); assert.equal(h.wakeups.timeZone, zone); assert.ok(Date.parse(h.wakeups.first) >= before + 19 * 60_000);
+    assert.deepEqual(h.wakeups.ids, ['hb1']); assert.equal(h.wakeups.timeZone, zone); assert.ok(Date.parse(h.wakeups.first) >= before + 19 * 60_000); assert.ok(Date.parse(h.wakeups.expires) >= Date.parse(h.wakeups.times.at(-1)) + 9 * 60_000);
     // What the session is told.
     assert.match(r.output, /^worker: research · p1$/m);
     assert.match(r.output, /^expected: 10 minutes \(the starting figure for research; none recorded, five are needed to measure it\)$/m);
     assert.match(r.output, /^notice: set; session me is told within seconds/m);
-    assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes`, 'm'));
+    assert.match(r.output, new RegExp(`^first check: \\d\\d:\\d\\d ${zone} \\(twice the expected time\\), then every 10 minutes; the one timer: check · research · p1 \\(hb1\\)`, 'm'));
     assert.match(r.output, /end this turn now\. Do not run govkit hand wait: the host tells this session when the worker ends/);
     assert.ok(!/Then: govkit hand wait/.test(r.output) && !/run: govkit hand wait/.test(r.output), 'no wait command: the session does not wait');
   });
@@ -112,7 +113,7 @@ test('a notice that is refused still leaves the session free when the timer work
     const {l, calls} = fake(), r = hand(ctx(repo, {launcher: l, env: {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}}), {name: 'p1', unit: 'research'});
     assert.match(r.output, /^notice: not set \(the service refused the call \(HTTP 403: no\)\)$/m);
     assert.match(r.output, /^first check: /m); assert.match(r.output, /end this turn now/);
-    assert.equal(heartbeats(calls).length, 7);
+    assert.equal(heartbeats(calls).length, 1);
     assert.ok(calls().some(c => c[0] === 'agent' && c[1] === 'detach'), 'a worker without the notice is detached as before');
   });
 });
@@ -163,7 +164,7 @@ test('stopping a worker interrupts it, records the hand-over as failed with the 
     assert.equal(r.state, 'failed');
     assert.equal(named(calls, 'stop', 'n1').length, 1, 'the session was interrupted');
     assert.equal(named(calls, 'archive').length, 0, 'and not closed');
-    assert.equal(named(calls, 'schedule', 'delete').length, 7, 'the seven wake-ups are removed');
+    assert.equal(named(calls, 'schedule', 'delete').length, 1, 'the one timer is removed');
     const h = handJson(repo, id);
     assert.equal(h.state, 'failed'); assert.equal(h.why, 'stopped: it is stuck on a question'); assert.equal(h.wakeups, undefined); assert.ok(h.ended);
     assert.match(r.output, /stopped and recorded as failed: it is stuck on a question/); assert.match(r.output, /its session n1 is left open/); assert.match(r.output, /the last words/);
@@ -180,27 +181,42 @@ test('stopping a worker that cannot be stopped changes nothing, and another sess
     refused('not-owner', () => handStop({...x, env: {...x.env, PASEO_AGENT_ID: 'other'}}, {id}), /belongs to session me/);
     set({...HOST, stop: {err: 'busy', code: 1}, inspect: {out: RUNNING}});
     refused('stop-failed', () => handStop(x, {id}), /not stopped: busy/);
-    assert.equal(handJson(repo, id).state, 'running'); assert.equal(handJson(repo, id).wakeups.ids.length, 7);
+    assert.equal(handJson(repo, id).state, 'running'); assert.equal(handJson(repo, id).wakeups.ids.length, 1);
   });
 });
 
-test('moving the next check replaces the wake-ups with ones from the new time that repeat every ten minutes', async () => {
+test('moving the next check moves the one timer in place, to the new time and every ten minutes after it, and no second timer is made', async () => {
   const svc = await service();
   inRepo(repo => {
     const {x, calls, id} = handedOut(repo, svc);
+    rec(repo, id, {wakeups: {...handJson(repo, id).wakeups, expires: new Date(Date.now() + 3 * 3_600_000).toISOString()}});
     const before = Date.now(), r = handAgain(x, {id, minutes: 25}), after = Date.now();
-    assert.equal(named(calls, 'schedule', 'delete').length, 7, 'the old wake-ups are removed');
-    const made = heartbeats(calls).slice(7);
-    assert.equal(made.length, 7, 'and seven new ones set');
-    const zone = zoneOf(made[0]), at = t => cronAt(new Date(Math.ceil(t / 60_000) * 60_000), zone), cron = c => c[c.indexOf('--cron') + 1];
-    assert.ok([before, after].some(t => cron(made[0]) === at(t + 25 * 60_000)), 'the first is 25 minutes from now');
-    assert.ok([before, after].some(t => cron(made[1]) === at(t + 35 * 60_000)), 'the next ten minutes after');
+    assert.equal(named(calls, 'schedule', 'delete').length, 0, 'nothing is removed'); assert.equal(heartbeats(calls).length, 1, 'and no second timer is made');
+    const up = named(calls, 'heartbeat', 'update'); assert.equal(up.length, 1); assert.equal(up[0][2], 'hb1', 'the same timer');
+    const zone = zoneOf(up[0]), at = t => cronAt(new Date(Math.ceil(t / 60_000) * 60_000), zone).split(' ')[0];
+    assert.ok([before, after].some(t => up[0][up[0].indexOf('--cron') + 1].split(' ')[0].split(',')[0] === at(t + 25 * 60_000)), 'the first is 25 minutes from now');
     const h = handJson(repo, id);
-    assert.equal(h.wakeups.ids.length, 7); assert.ok(Date.parse(h.wakeups.first) >= before + 24 * 60_000); assert.equal(h.wakeups.times.length, 7);
-    assert.match(r.output, /next check at \d\d:\d\d .* \(in 25 minutes\), then every 10 minutes/);
+    assert.deepEqual(h.wakeups.ids, ['hb1']); assert.ok(Date.parse(h.wakeups.first) >= before + 24 * 60_000); assert.ok(h.wakeups.times.length >= 1);
+    assert.match(r.output, /next check at \d\d:\d\d .* \(in 25 minutes\), then every 10 minutes; the one timer: check · research · p1 \(hb1\)/);
+    // A timer past its expiry is removed and one new timer is set, under the same name.
+    rec(repo, id, {wakeups: {...h.wakeups, expires: minutesAgo(1)}});
+    handAgain(x, {id, minutes: 25});
+    assert.equal(named(calls, 'schedule', 'delete').length, 1); assert.equal(heartbeats(calls).length, 2); assert.equal(heartbeats(calls)[1][heartbeats(calls)[1].indexOf('--name') + 1], 'check · research · p1');
     refused('bad-minutes', () => handAgain(x, {id, minutes: 0}), /--minutes/);
     handStop(x, {id});
     refused('not-out', () => handAgain(x, {id, minutes: 5}), /not out/);
+  });
+});
+
+test('a check that finds the worker running moves the timer to every ten minutes from the timer\'s own firing, even with times ahead, and it is the same timer', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, calls, id} = handedOut(repo, svc);
+    rec(repo, id, {started: minutesAgo(12), firstCheck: minutesAgo(1), wakeups: {...handJson(repo, id).wakeups, times: [new Date(Date.now() + 5 * 60_000).toISOString()], expires: new Date(Date.now() + 3 * 3_600_000).toISOString()}});
+    const r = handCheck(x, {name: 'p1', timed: true});
+    assert.match(r.output, /; next check at \d\d:\d\d /);
+    assert.equal(named(calls, 'heartbeat', 'update').length, 1); assert.equal(named(calls, 'heartbeat', 'update')[0][2], 'hb1');
+    assert.equal(heartbeats(calls).length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 0); assert.deepEqual(handJson(repo, id).wakeups.ids, ['hb1']);
   });
 });
 
@@ -223,7 +239,7 @@ test('the check files a result once: its session is closed, its wake-ups removed
     const r = handCheck(x, {name: 'p1', verb: 'next'});
     assert.match(r.output, new RegExp(`^${id}: returned$`, 'm')); assert.match(r.output, /^findings: none$/m); assert.match(r.output, /Read the draft; then go on with planning\./);
     assert.equal(named(calls, 'archive', 'n1').length, 1, 'its session is closed'); assert.match(r.output, /session n1 closed/);
-    assert.equal(named(calls, 'schedule', 'delete').length, 7);
+    assert.equal(named(calls, 'schedule', 'delete').length, 1);
     const h = handJson(repo, id);
     assert.equal(h.state, 'returned'); assert.equal(h.came, 'notice', 'the notice was set and the first check was not yet due'); assert.equal(h.minutes, 12.5); assert.equal(h.wakeups, undefined); assert.equal(h.closed, true);
     // A second check, or the wait, files nothing again.
@@ -241,7 +257,7 @@ test('a result filed by the wait leaves its worker\'s session closed and no wake
     set({...HOST, inspect: {out: IDLE}}); writeResult(repo, id, {outcome: 'answered'});
     const r = handWait(x, {id});
     assert.equal(r.state, 'returned'); assert.match(r.output, /session n1 closed/);
-    assert.equal(named(calls, 'archive', 'n1').length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 7);
+    assert.equal(named(calls, 'archive', 'n1').length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 1);
     const h = handJson(repo, id); assert.equal(h.closed, true); assert.equal(h.wakeups, undefined);
   });
 });
@@ -292,7 +308,7 @@ test('the check records a worker that stopped without a result as failed with it
     const r = handCheck(x, {name: 'p1'});
     assert.match(r.output, new RegExp(`^${id}: failed: the worker wrote no result file$`, 'm')); assert.match(r.output, /the last words/);
     assert.equal(handJson(repo, id).state, 'failed'); assert.equal(handJson(repo, id).wakeups, undefined);
-    assert.equal(named(calls, 'schedule', 'delete').length, 7); assert.equal(named(calls, 'archive').length, 0);
+    assert.equal(named(calls, 'schedule', 'delete').length, 1); assert.equal(named(calls, 'archive').length, 0);
     assert.match(status(x).output, new RegExp(`${id}: research for plan p1 · failed: the worker wrote no result file`));
   });
 });
@@ -310,7 +326,7 @@ test('the check shows a running worker in one line with its minutes against the 
     const t0 = Date.now();
     rec(repo, id, {wakeups: {ids: ['a', 'b'], first: minutesAgo(30), times: [minutesAgo(30), minutesAgo(20)], timeZone: 'UTC'}, firstCheck: minutesAgo(30)});
     const r2 = handCheck(x, {name: 'p1'}), added = heartbeats(calls).slice(made);
-    assert.equal(added.length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 2);
+    assert.equal(added.length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 2, 'an old record of two is removed and one timer set');
     const h = handJson(repo, id), first = Date.parse(h.wakeups.first);
     assert.ok(first >= t0 + 9 * 60_000 && first <= Date.now() + 11 * 60_000, 'ten minutes on'); assert.equal(h.wakeups.ids.length, 1); assert.equal(h.firstCheck.length > 0, true);
     assert.match(r2.output, /; next check at \d\d:\d\d /);
@@ -358,7 +374,7 @@ test('the check of a running worker whose owner is closed sets the wake-ups for 
     set({...HOST, 'inspect n1': {out: RUNNING}, 'inspect me': {out: {Status: 'closed'}}});
     const made = heartbeats(calls).length, r = handCheck({...x, env: {...x.env, PASEO_AGENT_ID: 'other'}}, {name: 'p1'});
     assert.match(r.output, /this session \(other\) takes it over/); assert.match(r.output, /next check at/);
-    assert.equal(heartbeats(calls).length, made + 1); assert.equal(handJson(repo, id).session, 'other');
+    assert.equal(heartbeats(calls).length, made + 1); assert.equal(named(calls, 'schedule', 'delete').length, 1, 'the closed session timer is removed'); assert.equal(handJson(repo, id).session, 'other');
   });
 });
 
@@ -418,5 +434,19 @@ test('the status says of each hand-over whether its worker is out and for how lo
     assert.match(status(x).output, /ended \(idle\), not filed; run: govkit next p1/);
     handCheck(x, {name: 'p1'});
     assert.match(status(x).output, new RegExp(`- ${id}: research for plan p1 · filed · session n1`));
+  });
+});
+
+test('a removal of the old timer that fails leaves the old id in the record and sets no second timer', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, calls, set, id} = handedOut(repo, svc);
+    const made = heartbeats(calls).length;
+    set({...HOST, inspect: {out: RUNNING}, 'schedule delete': {err: 'locked', code: 1}});
+    rec(repo, id, {wakeups: {ids: ['a', 'b'], first: minutesAgo(30), times: [minutesAgo(30)], timeZone: 'UTC'}, firstCheck: minutesAgo(30)});
+    refused('wakeup-failed', () => handAgain(x, {id, minutes: 25}), /could not be moved/);
+    assert.equal(heartbeats(calls).length, made, 'no second timer');
+    const h = handJson(repo, id);
+    assert.deepEqual(h.wakeups.ids, ['a', 'b'], 'the old ids stay in the record'); assert.match(h.wakeupWhy, /could not be removed/);
   });
 });
