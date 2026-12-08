@@ -1862,3 +1862,83 @@ none
 
 ## Findings
 - [note] The `not-started` refusal chooses the check on `operationsOf(l).wakeup === true` (the host can wake a session). No test pins its text, and none existed for it before. · evidence: `govkit/bin/lib/hand.mjs` `takeIn`
+
+---
+
+entry: 27
+kind: delivery-review
+record: plan-ledger
+plan: session-orchestration
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: fc17835d2
+summary: Re-review of task 15: the three corrected findings are corrected in the code, the document and the tests, the proof and the project check passed, and nothing else changed; two notes, no open finding.
+reviewer: independent · claude-bridge/claude-fable-5-2
+
+## Proofs run
+- task 15 · `node --test tests/govkit/hand-return.test.mjs tests/govkit/hand-rereview.test.mjs` · exit 0 · 57.8 s
+    # Subtest: the status says of each hand-over whether its worker is out and for how long, was filed or failed
+    ok 49 - the status says of each hand-over whether its worker is out and for how long, was filed or failed
+      ---
+      duration_ms: 1762.026471
+      type: 'test'
+      ...
+    1..49
+    # tests 49
+    # suites 0
+    # pass 49
+    # fail 0
+    # cancelled 0
+    # skipped 0
+    # todo 0
+    # duration_ms 57764.743396
+
+## Mechanical check
+- Size: 8 files changed, +68 -14 lines
+- Changed, and no step or Read line names it: none
+- Named by a step, and not changed: none
+- Evidence that differs from the task: none
+- Open or note findings in the evidence: 26.1 [note] The `not-started` refusal chooses the check on `operationsOf(l).wakeup === true` (the host can wake a session). No test pins its text, and none existed for it before. · evidence: `govkit/bin/lib/hand.mjs` `takeIn`
+- Project check: `node --test tests/govkit/*.test.mjs` passed · 223.1 s
+- Proof lines: task 15 1e2ce50a372c
+- Checked on: code 2bfb26e76d96d2dc8daf680358e6936b8a0561f9 · default branch 8fa81a1815c5bebc993fee6f672b628addfda4e2 · project check passed
+flags: none
+
+## What was read and what the check flagged?
+The packet whole: the settlements of entry 25, the diff a56ad8a2d..fc17835d2, evidence entry 26, the mechanical check and the list of changed files. In the repository at fc17835d2: task 15 and the Tests, Documentation and "How each scenario is shown" sections of the plan; `govkit/bin/lib/hand.mjs` (`handRun`'s end, `takeIn`, `rewake`, `firstCheckOf`, `checkOne`); `ownSession` in `govkit/bin/lib/launch.mjs`; the new cases in `tests/govkit/hand-return.test.mjs` and `tests/govkit/hand-rereview.test.mjs`; `govkit/docs/hand-over.md` ("Who owns a hand-over", "How it came back", "A host that cannot tell or wake a session"). The check flagged nothing (`flags: none`); it lists the one note of the evidence (26.1). No test was run.
+
+## Is each task delivered as planned?
+Tasks 1 to 14: unchanged since entry 25. Task 15, against its diff and its proof (49 of 49 pass, exit 0):
+- 15.1 delivered. In `checkOne` a session whose id is the hand-over's `ref` gets a reason before any branch that sets `mayAct` or `takeover`, so it reaches neither the take-in nor `rewake`, also when the hand-over records no handing session. It is shown the state with "shown only: this session is the worker of this hand-over".
+- 15.2 delivered, three parts. "After the notice" is judged by `h.firstCheck ?? h.wakeups?.first`; `rewake` writes `firstCheck` from the record as it was before the move, so `hand again` does not shift it. The `not-started` refusal names `govkit next <plan>` where the host can wake a session and `govkit hand wait <id>` otherwise. The hand-over's last line says "the host tells this session" only when the notice is set, else "this session is woken at the first check"; that branch is reached only with the notice or the timer set, so each wording is true where it prints.
+- 15.3 delivered: the bullet quotes the line the hand-over prints and names no wait.
+- 15.4 delivered: two cases. Each fails on the code of a56ad8a2d by reading (the worker would take over; the moved check would give `notice`), which the worker did not observe and says so.
+- 15.5 delivered: the case named "route starts the reviewer for held work" holds the work, takes `plan written` with a launcher, and sees one reviewer started and one hand-over, of unit `plan-review`.
+
+## Did anything unplanned change?
+No. Since a56ad8a2d the code, document and test changes are in the four files task 15 names (`hand.mjs`, `hand-over.md`, the two test files); the other two changed files are the plan and its ledger. The mechanical check lists no file changed without a step naming it and none named and unchanged. Each hunk is inside one of 15.1 to 15.5. The result stays within its listed parts, its ratings and every requirement the item did not name: The four files changed by task 15 are all in the plan's Parts affected. The corrections narrow who may act on a hand-over and correct printed text; they add no command, no host operation and no action on the always-ask list, so nothing raises the risk, openness or reach. The Meaning is unchanged since its approval (the packet says so), and no requirement outside the item's is touched: the changes lie in the check, the take-in's refusal text and the hand-over's last line, all parts of the `sessions` requirements this item adds.
+
+## Was every action taken covered by an approval?
+None taken. Evidence entry 26 says "none" under "Actions that needed a yes"; task 15 has no action on the always-ask list and its diff shows none (no push, install, Windows host or write outside the change's branch). For tasks 1 to 14: unchanged since entry 25.
+
+## Were the planned tests and documents made?
+- Tests: the three cases task 15 plans are written and were run in the proof and in the project check (passed, 223.1 s). The case entry 25 found missing, "held work still has its plan reviewed", now exists. The other planned tests: unchanged since entry 25.
+- Documents: the bullet of `govkit/docs/hand-over.md` is corrected and true of what the hand-over prints. "How it came back" in the same document already says "no wake-up of the hand-over had come due", which the code now follows. One sentence is no longer complete, see the first note. The other documents: unchanged since entry 25.
+
+## Is each scenario shown by evidence?
+Three scenarios depend on the corrections; all three are confirmed by proof in the plan, so no line for the owner is added:
+- "The handing session cannot be reached": shown. The earlier case shows another session taking the hand-over over and filing; the new case shows that the hand-over's own worker does not, running and ended with a result, with `hand.json` byte-identical, no wake-up set, nothing archived. The untruth entry 25 found is gone.
+- "Held work": shown by the new case for the route's start, with `tests/govkit/hold.test.mjs` for nothing being built.
+- "How it came back is recorded": shown, now also after a moved check (recorded as `later`).
+Every other scenario, each `To check:` line for the scenarios the owner confirms, and the Delivered text: unchanged since entry 25.
+
+## What could be improved
+- The everyday test run is over its target: 223.1 s and 232.2 s against 180 s · why: the plan said a run over the target is reported and offered as a follow-up, and no budget is raised by this plan · seen: the mechanical check, "Project check", here and in entry 25; `tests/TESTING.md` · for: new
+
+## Findings
+- [note] `govkit/docs/hand-over.md` ("Who owns a hand-over", lines 277 to 281) and `govkit/docs/action-command.md` (line 49) say that when the handing session is closed or gone "the session that next runs a kit command for the change takes it over", and do not say that the hand-over's own worker is excepted, as the code now does · evidence: `govkit/bin/lib/hand.mjs`, `checkOne` (`own.id === h.ref`); those lines
+- [note] The exception for the own worker rests on the worker's session id (`PASEO_AGENT_ID`) being the hand-over's `ref`. The stub shows it; no live run was made after the correction, and none was planned for task 15 · evidence: `govkit/bin/lib/launch.mjs`, `ownSession`; `tests/govkit/hand-return.test.mjs`, the own-worker case
+- [note] The three corrected lines of entry 25 (25.1, 25.2, 25.3) are corrected as their settlements say; the notes of entry 25 on "after the notice", the `not-started` refusal and the hand-over's last line are met by 15.2 · evidence: the diff a56ad8a2d..fc17835d2
