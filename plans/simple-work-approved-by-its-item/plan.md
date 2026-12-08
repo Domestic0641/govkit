@@ -471,3 +471,15 @@ Actions: none
 Proof: `node --test tests/govkit/records.test.mjs tests/govkit/framework.test.mjs` passes
 Where: a worker
 Profile: strong-architect: it writes the criteria a reviewer judges simple work by
+
+### 12. The session's name after work done in place, and two tests
+Realizes: One session owns a piece of work at a time; The ratings decide which steps are done
+Read: `govkit/bin/lib/complete.mjs`, `govkit/bin/lib/action.mjs`, `tests/govkit/complete-merge.test.mjs`, `tests/govkit/action-intent.test.mjs`, `govkit/docs/completion.md`
+Actions: none
+- 12.1 `govkit/bin/lib/complete.mjs`: closing work done in place does not rename the calling session as a change's planner that is done; a main session keeps its name
+- 12.2 `tests/govkit/complete-merge.test.mjs`: the test of 12.1
+- 12.3 `tests/govkit/action-intent.test.mjs`: starting planning again after the first look keeps the mark of work done in place; after the yes to work done in place, what is named as next is its closing route
+- 12.4 `govkit/docs/completion.md`: one sentence under "The end of the change's place" says how the session is named after work done in place
+Proof: `node --test tests/govkit/complete-merge.test.mjs tests/govkit/action-intent.test.mjs` passes
+Where: a worker
+Profile: normal-planner: one guard in the merge and three tests
