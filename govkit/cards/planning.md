@@ -61,7 +61,13 @@ planner
 6. delegate `conduct-research` · Have each question answered. When you have
    already read the code and the answer is a fact about the repository,
    answer it here in one short note, and write no question entry for it.
-   Otherwise ask a worker (`govkit hand --unit research --wait`).
+   Otherwise hand the questions to a worker: `govkit hand <name> --unit
+   research`. The command does not wait for the worker: tell the owner the
+   worker's name and the expected time it printed, never an estimate of
+   your own, and end the turn. The report comes back by itself. Notes, "A
+   worker that is out", says what to do when the host tells you the worker
+   has ended or wakes you to check it, how a worker that is still running
+   is judged, and what holds while a question to the owner is open.
    - When: beyond
    - Invokes: worker
    - Passes: the questions, each with its decision, budget and stop condition
@@ -238,6 +244,38 @@ goes to `execute`, since no plan review is due. A report that stopped at its bud
 support an intent or a meaning unless the owner has seen that it did. When
 more than half of an approved meaning is replaced, hand planning to a fresh
 context; the plan is new, and its review is a first review, by a fresh worker.
+
+A worker that is out: after a hand-over, made by your command or by a
+route, the worker runs on its own and this session does not wait for it.
+- Tell the owner the worker's name and the expected time the command
+  printed, never an estimate of your own, and end the turn.
+- When the host tells you that the worker has ended, or wakes you at a set
+  time: run `govkit next <name>`, in the form the message gives when it
+  names one, and nothing before it. It files a result into the drafts,
+  closes the worker's session and prints what the worker found; a worker
+  that stopped without a result it records as failed, with its last words.
+  Act on what the command prints, never on the words of the notice.
+- When the notice comes while a turn is running: finish what the turn was
+  doing first, then run the command.
+- A worker that stopped for a permission, or that messaged this session
+  itself, gives no notice that it ended. It is found at the timed check,
+  which first comes at twice the expected time.
+- A worker still running at a check is shown with its minutes against the
+  expected time and its last lines; judge it by them. Where the lines show
+  it moving on, leave the next check as set, or move it to when the worker
+  should be done (`govkit hand again <id> --minutes <n>`). Where they show
+  it stuck (nothing new since the last check, one step repeated, a wait for
+  something that will not come), stop it (`govkit hand stop <id> --why
+  "<reason>"`): the hand-over is recorded as failed and its session is
+  kept to look at. Then hand the work again or do it here. An hour past the
+  first check the command offers only to stop the worker or to tell the
+  owner.
+- When a question to the owner is open: run the command all the same, so
+  that a result is filed, and do only what does not depend on their answer.
+  Put no new ask. Where the worker is still running, move the next check
+  out. Repeat the open question once, not again at each later check.
+- On a host that cannot wake a session the hand-over says so (its line
+  `waiting:`) and names the command that waits for the worker: run it.
 
 The session's profile: `govkit level` names the profile the work calls for
 (`govkit rule ratings`, "Who runs on what") after the first look and whenever a

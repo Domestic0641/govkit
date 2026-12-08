@@ -234,6 +234,18 @@ test('the check files a result once: its session is closed, its wake-ups removed
   });
 });
 
+test('a result filed by the wait leaves its worker\'s session closed and no wake-up, as the check does', async () => {
+  const svc = await service();
+  inRepo(repo => {
+    const {x, calls, id, set} = handedOut(repo, svc);
+    set({...HOST, inspect: {out: IDLE}}); writeResult(repo, id, {outcome: 'answered'});
+    const r = handWait(x, {id});
+    assert.equal(r.state, 'returned'); assert.match(r.output, /session n1 closed/);
+    assert.equal(named(calls, 'archive', 'n1').length, 1); assert.equal(named(calls, 'schedule', 'delete').length, 7);
+    const h = handJson(repo, id); assert.equal(h.closed, true); assert.equal(h.wakeups, undefined);
+  });
+});
+
 test('the check records a result as come back at a timed check, or by a later command, from what happened', async () => {
   const svc = await service();
   for (const [name, timed, patch, want] of [['timed', true, {}, 'check'], ['notice', false, {}, 'notice'], ['later', false, {wakeups: {ids: ['hb1'], first: minutesAgo(5), times: [minutesAgo(5)], timeZone: 'UTC'}}, 'later'], ['no notice set', false, {notice: false}, 'later']])

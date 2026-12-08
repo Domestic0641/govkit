@@ -348,11 +348,12 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief, wai
   for (const d of handDirs(repo)) {
     const h = readJson(join(d, 'hand.json'));
     if (!h || h.target !== t.label || !['running', 'unknown'].includes(h.state)) continue;
-    if (h.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run govkit hand wait ${h.id}.`, NOTHING_WRITTEN);
+    const settle = operationsOf(l).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`;
+    if (h.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} may have started; look in Paseo for a session labelled govkit-hand=${h.id}, then run ${settle}.`, NOTHING_WRITTEN);
     const s = workerState(l, h.ref);
-    if (s.state === 'running') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) is still out for ${t.label}; wait for it: govkit hand wait ${h.id}.`, NOTHING_WRITTEN);
-    if (s.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} may still be out: its state is unknown (${s.detail}); wait for it: govkit hand wait ${h.id}.`, NOTHING_WRITTEN);
-    if (existsSync(join(d, 'result.md'))) throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} has ended; its result is waiting: run govkit hand wait ${h.id} first.`, NOTHING_WRITTEN);
+    if (s.state === 'running') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) is still out for ${t.label}; ${operationsOf(l).wakeup === true ? `check it: ${settle}` : `wait for it: ${settle}`}.`, NOTHING_WRITTEN);
+    if (s.state === 'unknown') throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} may still be out: its state is unknown (${s.detail}); ${operationsOf(l).wakeup === true ? `check it: ${settle}` : `wait for it: ${settle}`}.`, NOTHING_WRITTEN);
+    if (existsSync(join(d, 'result.md'))) throw refuse('worker-out', 'stop', `the worker ${h.id} (${h.unit}) for ${t.label} has ended; its result is waiting: run ${settle} first.`, NOTHING_WRITTEN);
     stale.push({d, h, s});
   }
   if (['tasks', 'delivery-review'].includes(unit)) checkReviewedPlan(repo, t, NOTHING_WRITTEN);
@@ -584,7 +585,21 @@ export function handWait(ctx, {id, timeout = 540}) {
       : {output: `${id}: still running after ${timeout} s (session ${h.ref}); wait again: govkit hand wait ${id}\n`, state: 'running'};
     sleep(Math.min(pollMs, until - Date.now()));
   }
-  return withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s}));
+  const r = withHandLock(folder, () => takeIn(ctx, {repo, folder, file, id, s}));
+  if (r.state === 'returned' || r.state === 'failed') r.output += afterTakeIn(ctx, {file, ref: h.ref, filed: r.filed}).map(x => x + '\n').join('');
+  return r;
+}
+
+// What follows a take-in, as the check does it and the wait now does: the timed wake-ups are removed and, for a result that was filed, the worker's session is
+// closed. Returns the lines to say.
+function afterTakeIn(ctx, {file, ref, filed}) {
+  const l = ctx.launcher, out = [...dropWakeups(ctx, file)];
+  if (filed && ref) {
+    const c = closeSession(l, ref);
+    if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${ref} closed; its log can still be opened`); }
+    else if (!c.cannot) out.push(`session ${ref} was not closed: ${c.why}`);
+  }
+  return out;
 }
 
 // The take-in of a result: the one place a worker's result is filed or its hand-over failed, run under the lock of the hand-over by the wait and by the
@@ -818,12 +833,7 @@ function checkOne(ctx, {repo, folder, id, timed}) {
     });
     const out = [...(takeover ? [`${id}: the session that made it (${h.session ?? 'none'}) is closed or gone; this session (${own.id}) takes it over`] : []), r.output.trimEnd()];
     if (r.state === 'returned' || r.state === 'failed') {
-      out.push(...dropWakeups(ctx, file));
-      if (r.filed) {
-        const c = closeSession(l, h.ref);
-        if (c.ok) { const cur = readJson(file); if (cur) writeJson(file, {...cur, closed: true}); out.push(`session ${h.ref} closed; its log can still be opened`); }
-        else if (!c.cannot) out.push(`session ${h.ref} was not closed: ${c.why}`);
-      }
+      out.push(...afterTakeIn(ctx, {file, ref: h.ref, filed: r.filed}));
     }
     return out;
   }
@@ -885,7 +895,7 @@ export function status(ctx) {
     if (!h) continue;
     let state = h.state;
     const out = `out for ${Math.round((Date.now() - Date.parse(h.started)) / 60_000)} minutes`;
-    if (state === 'unknown') state = `unknown (the start was uncertain); run: govkit hand wait ${h.id}`;
+    if (state === 'unknown') state = `unknown (the start was uncertain); run: ${ctx.launcher && operationsOf(ctx.launcher).wakeup === true ? `govkit next ${h.plan}` : `govkit hand wait ${h.id}`}`;
     else if (state === 'running') {
       state = out;
       if (ctx.launcher) {

@@ -405,7 +405,7 @@ test('fix 4: an uncertain start keeps the hand in state unknown, refuses launch-
     e => e instanceof Refusal && e.message.startsWith('launch-uncertain (stop)') && Boolean(id = /govkit-hand=(\S+?) before/.exec(e.message)?.[1]));
   const h = handJson(repo, id); assert.equal(h.state, 'unknown'); assert.equal('ref' in h, false);
   set({});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(`govkit hand wait ${id}`));
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(`then run govkit next p1`));
   assert.match(status(ctx(repo, {launcher: l})).output, new RegExp(`${id}: .*unknown`));
   assert.equal(handWait(ctx(repo, {launcher: l}), {id}).state, 'failed');
   assert.equal(handJson(repo, id).state, 'failed');
@@ -431,7 +431,7 @@ test('fix 6: an ended worker whose result is waiting blocks a new hand; it is no
   writeFileSync(join(dir, 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'});
   writeResult(repo, r.id, {summary: 'WAITING'});
-  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), new RegExp(`result is waiting: run govkit hand wait ${r.id} first`));
+  refused('worker-out', () => hand(ctx(repo, {launcher: l}), {name: 'p1', unit: 'research'}), /result is waiting: run govkit next p1 first/);
   assert.equal(handJson(repo, r.id).state, 'running');
 }));
 
