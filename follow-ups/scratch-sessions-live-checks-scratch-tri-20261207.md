@@ -29,5 +29,5 @@ Whether Paseo can remove a project by command, and whether a run outside Paseo i
 - for: execution
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: scratch-runs-leave-nothing (the owner said: Appprbe)
