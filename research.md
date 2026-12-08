@@ -4014,3 +4014,859 @@ none needed. The repository answers the question.
 ## Supersedes
 
 none
+
+---
+
+entry: 57
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: Which repository surfaces make simple work ask the owner with its tasks today, and what must change so the ask holds the item alone and the tasks are written after the yes?
+concerns: simple-work-approved-by-its-item
+status: open
+
+## Question
+Which repository surfaces relate to this work, and for each, what does it do today at the current commit (file, function, line) and what would change so that:
+1. simple work is asked once on the item alone (what is wanted, why it is the least, exact text of any requirement added/changed/removed, parts affected, the three ratings, actions that need a yes), with no task list in the ask or its fingerprint;
+2. the `--check` before the simple ask no longer demands tasks, and `govkit open` / the route after the yes lets a planner write the tasks afterwards without a second stop and without a plan review;
+3. tasks written after the yes that touch a part not listed in "Parts affected" stop the work and ask the owner (where such a guard already exists, say so);
+4. writing the tasks that shows a design choice or a raised rating moves the work off the simple path (plan review, owner told) — what exists today for a raised rating on the simple path;
+5. the delivery check of simple work reads the result against the item and the tasks, and completion's report names the tasks done.
+Also: which tests and card/rule/template texts pin today's "tasks in the simple ask" behaviour (planning card step 14 `write-simple-tasks`, the plan template's Tasks note, putToOwner / shown functions, checkPlan), and how the work-has-one-place-and-owner change (just merged, d01ba68fb) starts the planner for simple work, if at all.
+Decision served: the plan's Parts affected list, the three firm ratings, and whether the tasks can be written by a planner started at the yes or must stay with the main session.
+
+## Where to look
+The repository only: `govkit/bin/` (plan.mjs, action.mjs, route/open/hand code, complete/deliver), `govkit/cards/`, `govkit/records/` templates, `govkit/rules/ratings.md`, `capabilities/` (owner-approvals, proportion, review), `tests/govkit/`, and reports 20, 26, 48, 50 and 52 where they still hold. Openness is low, so no outside reading.
+
+## Budget and stop
+About 40 minutes of reading. Stop when every surface above has file, function and line with today's behaviour and the change it needs, and the pinning tests are listed. Cite earlier reports instead of re-deriving where the code has not moved.
+
+## Handed to
+A research worker on the executor: it is an inventory of code a command can check, and this session may read only three files itself.
+
+---
+
+entry: 58
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: For the widened shape (smallest work done in the main session, simple work planned by a planner after the yes to its item, a plan with no design choice approved after its review), what does the code do today at each point, what would have to change, and what do the project's own records show about how often each case occurs and what it costs?
+concerns: simple-work-approved-by-its-item
+status: open
+
+## Question
+The owner widened the item. The wanted shape is: (a) every piece of work starts with one ask about what is wanted (the item or items and their order); (b) the smallest work (one or two small edits to text or a setting, all three ratings low, no requirement and no running code changed) is then done by the main session itself, checked, merged and reported; (c) simple work goes, at that same yes, to a planner the kit starts, which lists the parts, writes the tasks, has no plan review, hands the tasks to a worker, reviews the delivery in its own context, merges and reports, with no further stop unless blocked; (d) work beyond simple whose openness is middle or high is asked before the plan review, with the design decisions put to the owner; (e) work beyond simple whose openness is low has its tasks written and its plan reviewed first, and the owner is asked once on the reviewed plan; acceptance at the end stays for (d) and (e).
+
+The draft report in this folder (`research.report.md`, the answer to question 1) already covers the simple ask, its check, its fingerprint, the parts guard and the raised-rating handling. Cite it; do not redo it. Answer these five points, each with file, function and line at the current commit, what it does today, and what would have to change:
+
+1. Simple work started by the yes to its item alone. What does the route `intent approved and planning` do today when the first-look ratings are simple (the carry-on in the same session, `action.mjs` near :1187) and what does the intent ask print for it (the first-look line, "If you say yes")? What refuses a planner for simple work (`hand.mjs` near :994) and what else assumes "simple work has no place until `open`" (`stageOf` in `target.mjs`, `open`, `level`'s advice to start planning again, `hold`)? `open` needs `--approved` words and a stored check of the Meaning: what would a planner of simple work have to pass to get from the intent yes to `execute` with no second ask, and which fingerprints (`yesFor`, `yesWhole`, `wholeKey`) stand in the way? Where does completion read "the owner's yes to the one ask" for the merge of simple work (`complete.mjs`), and would the intent approval on the records branch serve?
+2. The smallest work, done in the main session. List the whole chain of commands, records and commits a main session runs today for simple work whose single task is `Where: here`, from the yes to the merge and the report (count them). What forces a fresh delivery reviewer when the evidence says "this session" (the rule text and the code that enforces it)? Where is the path worked out (`follows` in `plan.mjs`), and how many places in how many files branch on the path being simple, so that a third path or a flag on the simple path can be judged? What is left in the code and records of the earlier "direct work" (plans named `direct-2026…`, the label `direct work` on follow-ups): how was it recorded, and why was it replaced? Can a merge into the default branch be made today with no change branch? What would the least set of records be that still gives: the owner's words, the item, what was changed, the check's result and the cost?
+3. A plan reviewed before the owner approves it. List each guard that fixes the order "owner approves the meaning, then tasks, then plan review" (research report 20 counted about 14; re-find them at this commit). What does the plan reviewer read and from where (a commit on the change's branch, or the drafts)? What starts it (`plan written`)? What exists today for a meaning revised after a review (the `re-check` line, the second `plan written`)? What would have to change so that, for work beyond simple with openness low, the tasks are written and the plan review runs before the owner's yes, with nothing committed on the change's branch before that yes (or, if that cannot hold, what exactly would be committed), and so that the ask after the review says what the review found and what was corrected? Which tests pin today's order?
+4. The design decisions in the ask before the review. How is the meaning ask composed today (the function, the plan sections it prints)? Is the plan's Decisions section shown to the owner? What would it take to put each decision that needs the owner (its options and the recommendation) at the head of that ask?
+5. Texts that state today's shape. Every line in `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/standards/`, `govkit/docs/`, `govkit/design.md`, `README.md`, `AGENTS.md` and `capabilities/` that says any of: simple work has one ask that holds the tasks; the main session plans simple work and no planner is started for it; the owner approves the plan before its review; a fresh reviewer is due when the planning session carried out the tasks itself. Give file and line for each, grouped by which of the four it says.
+
+And from the project's own evidence (the records branch, plan ledgers on the default branch, `govkit measure`): for the plans finished so far, how many took the simple path and how many went beyond; for the simple ones, the cost and how much of it was the main session writing the plan; for those beyond simple, in how many did the plan review lead to a second ask to the owner about a revised meaning, and what the plan review cost.
+
+Decision served: which of the five parts can reuse what exists and which need new code; the plan's Parts affected; whether the smallest work can ride on the simple path's records or needs its own lighter record; and whether the review-before-approval order is worth its cost.
+
+## Where to look
+The repository only: `govkit/bin/lib/` (`action.mjs`, `plan.mjs`, `hand.mjs`, `target.mjs`, `level.mjs`, `deliver.mjs`, `complete.mjs`, `inputs.mjs`), `govkit/cards/`, `govkit/rules/ratings.md`, `govkit/records/`, `govkit/docs/` (`action-command.md`, `hand-over.md`, `completion.md`, `ratings-policy.md`), `capabilities/`, `tests/govkit/`, the records branch (`research.md` reports 20, 48, 50 and 52, the items, the governance ledger) and the ledgers under `plans/`. Outside reading is the next question's.
+
+## Budget and stop
+About 60 minutes of reading. Stop when each of the five points has its files, functions and lines with today's behaviour and the change needed, the pinning tests are named, and the counts from the records are given or said to be not recoverable. Read function bodies where the draft report only read callers (`simpleShown`, `approvedMeaning`, `correctable`, `checkPlan`'s `partly` mode). Run no tests. Say plainly what was read closely and what only skimmed.
+
+## Handed to
+A research worker on the executor: an inventory of code and records that a command can check, well past the three files this session may read itself.
+
+---
+
+entry: 59
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: What is the established practice for letting the size and risk of a change decide how much approval and review it gets, how do such schemes tell the smallest tier from the next, who checks the smallest tier, and how do they guard against work being put in too low a tier?
+concerns: simple-work-approved-by-its-item
+status: open
+
+## Question
+Established practice for tiered approval of changes, in a short look. For each scheme found: the tiers, the test that puts a change in each tier (above all the test for the lowest tier), who approves and who checks at each tier, whether the approval comes before or after an independent review, and how the scheme guards against a change being put in too low a tier (lists of pre-approved change types, checks after the fact, mechanical limits such as files or lines touched, automatic promotion to a higher tier). Also: is there an established practice for asking a decision-maker either before a design is reviewed (when choices are open) or after it (when none are), and what reason is given for each order?
+
+Decision served: the test that separates the smallest work, done by the session the owner talks to with no second pair of eyes, from simple work; which guards the kit should apply mechanically at the merge; and whether a plan with no open design choice should be reviewed before the owner is asked.
+
+## Where to look
+The repository and its records hold nothing on this beyond the ratings policy (`govkit/docs/ratings-policy.md`): read it first and say what it already settles. Then a short look outside, since the work's openness and risk are both rated middle: IT change management (ITIL's standard, normal and emergency changes, and what makes a change "standard"); "Ship / Show / Ask" (Rouan Wilsenach, martinfowler.com); commit-then-review against review-then-commit (the Apache Software Foundation's glossary and project bylaws); the thresholds open-source projects set for when a design document or request for comments is needed (Rust RFCs "when you need to follow this process", Kubernetes enhancement proposals, Python PEP 1); trivial-change exemptions in large projects (for example Chromium's rules on changes without review, or the Linux kernel's trivial patches). Prefer the primary source of each; record its locator and its date or version.
+
+## Budget and stop
+About 20 minutes and five or six sources. Stop when the lowest-tier tests and the guards against under-rating are named for at least four schemes, or when more looking stops changing the answer. This is a short look for the established practice, not a comparison of every scheme.
+
+## Handed to
+A research worker on the executor: outside reading that needs no judgment of this session's.
+
+---
+
+entry: 60
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: What exactly do the function bodies do that the second report only counted (the meaning ask, the approval a review needs, the simple plan's checks, the planner's start and brief, the settings reader), and which tests pin each, so that the plan's parts and tasks for the four ways through can be written?
+concerns: simple-work-approved-by-its-item
+status: open
+
+## Question
+The second report in this folder (`research.report.md`, the entry with `answers: 2`) stopped at its budget. Cite it and the first one; do not redo what they read closely. Read the bodies named here in full and say what each does, with file, function and line at the current commit. Four groups, each serving one of the ways through that the item `item.simple-work-approved-by-its-item.md` in this folder describes (read its "What changes" first).
+
+A. The ask on a plan. `planShown` and `askShown` (`plan.mjs` near :841), `simpleShown` (:881), `planSpec` (`action.mjs:68`), `putToOwner`/`putToOwner0` (near :1029): which plan sections are printed, in which order; is the Decisions section printed, whole or in part; `parseDecisions` (:506) and its check (:709). What is the least change that prints, first in the ask, each decision that needs the owner with its options and the one recommended?
+
+B. A plan reviewed before the owner's yes. `approvedMeaning`, `correctable`, `hasApproval`, `approvalCommit`, `reviewedPlan`, `checkReviewedPlan`, `recheckDue`, the `plan written` route (what it commits on which branch, what it starts), the `withdrawn` route for a branch that holds commits (`action.mjs` near :739), the start of plan-review (`start plan-review`, its inputs in `inputs.mjs`, the hand-over packet in `hand.mjs` near :365), and the plan-review card and its record template. For each of the guard sites the second report lists: would it refuse, as the code stands, a `plan written` taken with no owner approval yet (tasks written, review due), and a plan review started on it? Name the smallest set of changes under which: `plan written` for a plan with openness low commits the plan and its tasks on the change's branch marked as not yet approved and starts the reviewer; findings are settled; then a check composes the ask (the meaning ask plus what the review found and what was corrected, read from the ledger's review entry and its finding lines), and the owner's yes is recorded as the plan's approval; a no removes the branch. Which existing state or record field could carry "reviewed, not yet approved" (the start record's fields, the ledger's entries)?
+
+C. Simple work planned by a planner at the yes to its item, and work done in place. `carryOn` and the lines around `action.mjs:1180-1200`, `startsPlanner` (:827), `plannerLine` (:619), `startPlanner`, `makePlace` and `plannerBrief` (`hand.mjs` near :930-1054): what the planner is told and what state it starts in. `checkPlan` (`plan.mjs:690`) in full: which sections a simple plan must hold (the `When:` lines of `govkit/records/plan.md`), the rule near :800 that refuses `Where: here` for simple work and its reason (find the plan or commit that added it). `needsFresh` (`deliver.mjs:252-267`). `complete.mjs:240-300`: `no-yes`, `simpleEntry`, what the simple report prints. How the kit reads `govkit.yaml` (file, function, which keys exist, how a list-valued key would be read) and how `deliver.mjs` lists the files a change touched. For the intent approval: what the route `intent approved and planning` writes into the governance ledger and the start record (`started.approved`?), and how completion could find the owner's words for simple work when no plan approval was asked.
+
+D. Tests. For every function and refusal code named in A to C, the test files and test titles that pin today's behaviour (`grep` by refusal code and by function name in `tests/govkit/`), one line each.
+
+Decision served: the plan's Parts affected and its tasks; whether "reviewed, not yet approved" can be a state of the existing records or needs a new one; whether work done in place can ride on the simple plan with a task done in the session.
+
+## Where to look
+The repository only: `govkit/bin/lib/` (`plan.mjs`, `action.mjs`, `hand.mjs`, `inputs.mjs`, `deliver.mjs`, `complete.mjs`, `target.mjs`, the settings reader), `govkit/cards/plan-review.md`, `govkit/records/` (`plan.md`, the plan-review and approval templates), `tests/govkit/`, and `git log -S` for the `Where: here` rule. The records branch for research reports 20 and 52.
+
+## Budget and stop
+About 60 minutes. Stop when each function named has its behaviour stated from its body, each guard site has a yes or no for the unapproved plan, and group D lists the tests. If the budget runs out, finish B and C first and say what of A and D is left. Run no tests.
+
+## Handed to
+A research worker on the executor: function bodies and tests that a command can check, far past the three files this session may read.
+
+---
+
+entry: 61
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: Which lines of the kit's cards, rules, templates, documents and agent rules state today's shape (simple work asked with its tasks, planned by the main session; a plan approved before its review; a fresh reviewer when the planning session did the tasks), so that every one is changed with the item?
+concerns: simple-work-approved-by-its-item
+status: open
+
+## Question
+List every line, with file and line number and the sentence itself, in `govkit/cards/`, `govkit/rules/`, `govkit/records/`, `govkit/preamble/`, `govkit/standards/`, `govkit/docs/`, `govkit/design.md`, `govkit/needs.md`, `govkit/trace.md`, `README.md`, `AGENTS.md` (and the source its managed section is rendered from: `node govkit/bin/render.mjs --static`) and `capabilities/` that states any of:
+1. simple work has one ask that holds the tasks, or the owner sees the tasks of simple work;
+2. the main session plans simple work, or no planner is started for simple work;
+3. the owner approves the plan (its meaning) before the plan review, or the tasks are written after the owner's yes for work beyond simple, or nothing is committed before the owner approves the plan;
+4. a fresh session reviews the delivery when the planning session carried out the tasks itself, or a task may be done in the planning session;
+5. there are two paths ("either path", "on either path", "the other path"), which a third way through would make untrue.
+Group the lines by these five. For each line say in a few words whether the item in this folder (`item.simple-work-approved-by-its-item.md`, read "What changes" and its requirement blocks first) makes it untrue, leaves it true, or already rewrites it (the item rewrites requirements in `capabilities/proportion.md`, `owner-approvals.md`, `review.md`, `sessions.md`, `model-selection.md`, `execution.md` and `planning.md`). Above all name any requirement in `capabilities/` that the item makes untrue and does not rewrite.
+
+Decision served: the plan's list of texts to change, and whether the item must rewrite a requirement it does not yet name.
+
+## Where to look
+The repository only, the folders and files named above; `legacy/` is left out. Read each hit in its paragraph, not only the matching line.
+
+## Budget and stop
+About 40 minutes. Stop when the five groups are listed for every folder named, or say which folders were not reached. Run no tests.
+
+## Handed to
+A research worker on the executor: a search of texts that needs no judgment of this session's beyond the three marks.
+
+---
+
+entry: 62
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25741-ddf8-715c-a642-ad1ae48ae104
+authority: none needed
+base: d01ba68fb
+summary: Today the simple ask, its check and its fingerprint all hold the tasks; the planner is never started for simple work. Seven code surfaces, four texts and about nine tests pin it; guards for parts and raised ratings exist, a guard on tasks written after the yes does not.
+concerns: simple-work-approved-by-its-item
+answers: 1
+outcome: answered
+
+## Answer
+Observed (read at d01ba68fb, line numbers approximate to a few lines):
+
+1. Ask on the item alone. Today `planSpec` (action.mjs:68) and `simpleShown` (plan.mjs:881) compose the ask from the item, its parts, the tasks (`taskLines`, plan.mjs:889), the ratings and `SIMPLE_YES` (plan.mjs:812). `putToOwner0` (action.mjs:1029-1035) calls it with the parsed plan. Change: drop the Tasks block from `simpleShown`/`taskLines`; keep item, why-least, requirement ops, Parts affected, ratings, actions needing a yes. Change `SIMPLE_YES` to say the tasks are written after the yes and the owner is asked again only if they go outside the parts shown or raise the rating. The fingerprint of the ask is `wholeOf(plan text)` (action.mjs:356) stored under `wholeKey` (:358) at :1061, compared at :583 (`whole = path !== 'simple' || wholeOf(text) === wholeOf(written plan)`) and :1431, and recorded as `yesFor`/`yesWhole` at :890 and :1452. Change: on the simple path fingerprint only the part of the plan that is shown (Meaning-side lines: ratings, Parts affected, items) instead of the whole text, so tasks added later do not differ. The comment at :575-585 ("the tasks are part of what the owner approved") becomes untrue and is rewritten.
+2. Check and open. `checkPlanWritten` (action.mjs:1291-1314) calls `checkPlan` (plan.mjs:690), which fails with "the plan has no task" (~:774) and requires Realizes/Proof/Where per task; `partly` (:1027, `path !== 'simple'`) is the only mode that tolerates unwritten tasks, and it is not used for simple. Change: for simple work at the ask stage, run `checkPlan` with the tasks part treated as not due (as `partly` does, filtered at :1296), keeping the ratings-firm and Parts-affected checks (plan.mjs:923-927). `openRun` (:1416) and the carry-on at :1462 already print "write the tasks (the step write-tasks), then route plan written": so the yes already opens the branch and lets the caller write tasks afterwards. The simple route target is already `execute` with no plan review (:864). Missing: the second `plan written` must be accepted with the tasks new, with no new owner stop; today it is refused as "needs-owner" when the whole-plan fingerprint differs (tested at action-corrections.test.mjs:469). That refusal is what a whole-fingerprint change fixes. The planner for simple work: `lookFollows(started.firstLook)?.path !== 'simple'` (action.mjs:1187) and `hand.mjs:994-995` (`simple-work` refusal) mean simple work never gets a planner; the main session writes the tasks (the card's step `write-simple-tasks`). The just-merged one-place change did not alter that: hand-packets.test.mjs:641 pins "simple work: no planner". The wanted item says the tasks are written by "the change's planner", but no planner exists for simple work; the decision is open (see What this changes).
+3. Tasks outside Parts affected. Guard exists: `checkPlanRefs` plan.mjs:923-927 pushes "task N: step n.m names <file>, which lies outside every part listed in Parts affected" using `inParts` (plan.mjs:559), for rated plans. It runs at plan check time and blocks `plan written`. Today it only stops the agent; it does not ask the owner. Also deliver.mjs:177-179 flags `unplanned file` for changed files no task names (a different test: files vs tasks, not vs parts). Change: on the simple path, a task step outside the parts must refuse with an owner-action stop that asks the owner (new Parts affected = new ask), reusing the `needs-owner` refusal that already exists for changed simple plans. Today's message tells the agent to fix the list, not to ask.
+4. Raised rating / design choice. Exists for a raised rating: `level.mjs` (:95-125) lets an agent raise only; on the open stage it prints "This takes the work off the simple path: the plan review is next, by a fresh reviewer, before more is built. Tell the owner now; they accept at the end."; `reviewedPlan`/`simpleOnBranch` (action.mjs:114-117) stop treating the `plan written` commit as reviewed once off simple; `plan.mjs` `follows` (:607) decides the path from ratings; checkPlan's `raised` option (:690) drops simple-only checks. Tests: action-corrections.test.mjs:436 and action-intent.test.mjs:738. Missing: nothing in the tasks-writing step detects "a design choice" — it is a judgment the card must state; there is no command that records it except `govkit level` raising openness. Change: card text at `write-simple-tasks` says "a choice between ways found while writing the tasks raises openness (govkit level … openness middle)"; no code beyond that is needed, since the raise already moves the work to plan review.
+5. Delivery check and report. `deliver.mjs` (header, :172-185) reads the result against `reviewedPlan(...).commit`, runs each task's Proof, compares changed files with those the tasks name; on simple the base is the `plan written` commit, which will now be the one written after the yes with the tasks in it, so it reads tasks as today. The item itself is read by the delivery-review card (delivery-review.md:16, 73) and `itemsHoldText` (inputs.mjs:28). `complete.mjs:112-160` writes the simple report from the evidence entries and names task numbers (complete-merge.test.mjs:333, 347). No change needed for 5 beyond confirming that the base commit is the post-yes one.
+
+Inferred: the minimal change is in `simpleShown`, `checkPlanWritten`'s mode for simple, the fingerprint (`wholeOf` for simple), the planning card and plan template texts, and the docs. Confidence: medium-high for lines; medium that no other place re-checks the tasks against the ask (`approvedMeaning`, :575-585, and `correctable` are the ones to test).
+
+## Repository surfaces
+- `govkit/bin/lib/plan.mjs`: `simpleShown` (:881), `taskLines` (:889), `SIMPLE_YES` (:812), `checkPlan` (:690, tasks required ~:774, simple Where check), `checkPlanRefs` (:913-927, parts guard), `inParts` (:559), `follows` (:607). exists, must change (shown text, check mode).
+- `govkit/bin/lib/action.mjs`: `planSpec` (:68), `simpleOnBranch`/`reviewedPlan` (:114-117), `wholeOf`/`wholeKey` (:356-358), `approvedMeaning` and `whole` (:575-585), route to execute with no plan review (:864), `yesFor`/`yesWhole` (:890, :1452), `putToOwner0` (:1029-1035), fingerprint store (:1061), `carryOn`/planner start (:1187), `checkPlanWritten` (:1291), `openRun` (:1416), next-step line (:1462). exists, must change (fingerprint, check mode, texts).
+- `govkit/bin/lib/level.mjs`: raise handling and the off-simple message (:95-125). exists, no change.
+- `govkit/bin/lib/deliver.mjs`: base commit, proofs, unplanned files (:172-185). exists, no change expected.
+- `govkit/bin/lib/complete.mjs` (:112-160): simple report and merge on the yes. exists, no change expected.
+- `govkit/bin/lib/hand.mjs` (:994-995 refusal `simple-work`; :930-1054 planner start). exists; changes only if the owner chooses a planner for simple work.
+- `govkit/bin/lib/inputs.mjs` (:28, :346-355): item text and plan parts given to actions. exists, no change.
+- `govkit/cards/planning.md`: step `write-simple-tasks` (placed before the ask; also step 14 in the numbered view), purpose text on simple work. exists, must change.
+- `govkit/records/plan.md`: `When:` lines (simple: ratings, Parts affected, tasks) and the Tasks note. exists, must change so tasks are due after the yes.
+- `govkit/rules/ratings.md` "Who reviews": "The owner sees its tasks in the one ask". exists, must change.
+- `capabilities/owner-approvals.md` (:24-26 "Simple work to approve" lists the tasks), `capabilities/proportion.md` (:78-80, :98-100, :107-110, :119), `capabilities/review.md` (:14, :16-17 "Tasks on the simple path"). exist; owner-approvals and proportion R3 text say "holds what is wanted and the tasks" and need the owner's edit through the item.
+- `govkit/docs/action-command.md` (:243, :342, :421, :444, :467), `govkit/docs/hand-over.md` (:682-686, :748), `govkit/docs/completion.md` (:103), `README.md` (:44-56), `govkit/design.md` (:62-66). exist; text of the ask and "no planner" to update.
+- `govkit/needs.md`, `govkit/trace.md`: mention `write-simple-tasks`. exist, update.
+- Item `records:items/simple-work-approved-by-its-item.md`: states the wanted change (depends on the one-place item, merged). exists.
+- Tests that pin today's behaviour (change with it): `tests/govkit/plan.test.mjs:949` (simpleShown includes Tasks and the "no further ask" end), :856 (simple Where check), :811-821 ratings; `tests/govkit/check-route.test.mjs:351` (ask shows "### Tasks"), :362, :368-381 (check refuses a bad task Where); `tests/govkit/open.test.mjs:577-596` (check requires tasks, `(whole)` fingerprint, changed task refused `changed-since-check`); `tests/govkit/action-corrections.test.mjs:400, 414, 436, 469` (simple path through the routes; changed tasks need the owner); `tests/govkit/action-intent.test.mjs:738-744, 803, 870, 878`; `tests/govkit/complete-merge.test.mjs:294-397` (simple merge and report); `tests/govkit/deliver.test.mjs:367-412`; `tests/govkit/hold.test.mjs:15, 71`; `tests/govkit/hand-packets.test.mjs:641` (no planner for simple); `tests/govkit/render.test.mjs:57, 58, 74, 87` (card step list incl. `write-simple-tasks`). exist.
+- Earlier reports: 20 (plan level read in ~30 places; order approve, tasks, review fixed by about 14 guards), 3, 4, 6, 7, 8 (asks and approvals) in `records:research.md`. Cited, not re-derived; I did not re-read 26, 48, 50, 52 in this pass.
+
+## External sources
+none needed: the repository answers the question.
+
+## What this changes
+- The ask can shrink to the item alone with a small change in `simpleShown`, but the real work is the fingerprint: today's whole-plan fingerprint is what makes tasks part of the approval. Changing it to the shown part is the key edit, and `wholeOf` is shared with work beyond simple, so it must be conditioned on the simple path.
+- No planner is started for simple work today (action.mjs:1187, hand.mjs:994). Decision for the owner/plan: keep the main session writing the tasks after the yes (the cheapest; the item's wording "the change's planner" then means this session), or start a planner (needs the refusal at hand.mjs:994 and the test at hand-packets:641 reversed). Recommendation from the evidence: keep the main session.
+- Parts guard (3) exists but only tells the agent to fix; to "stop and ask the owner" it needs the needs-owner refusal on the simple path.
+- A design choice found while writing tasks has no detector; it is a card instruction that ends in the existing `govkit level` raise (4).
+- Delivery check and report (5) need no code change.
+- Three capability requirements and the rule text name the tasks in the ask and need owner-approved edits; about nine test files change.
+
+## Not checked
+- Exact bodies of `simpleShown` (plan.mjs:881-911) and `approvedMeaning`/`correctable`: only their callers and tests were read, so whether the fingerprint change alone lets `plan written` pass the second time is inferred, not run.
+- Whether `plan.mjs` `parsePlan` tolerates an absent Tasks part for a simple plan in every consumer (inputs, deliver, complete). Not run.
+- Reports 26, 48, 50, 52 not re-read; no test was executed.
+
+## Supersedes
+none
+
+---
+
+entry: 63
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: d01ba68fb
+summary: Simple work is kept out of the planner at three places (the carry-on in action.mjs:1186, startsPlanner at :827, and the hand.mjs:994 refusal); the order "approve, tasks, review" is held by the reviewed-plan guards and the not-open guards, which need a branch; of 18 finished plans only 3 carry the new ratings (2 simple, 1 beyond) and 15 went through a plan review, 13 of those with a findings round and 7 of them with a second approval; the evidence for points 1-5 below is partly read and partly only counted, as stated under Not checked.
+concerns: simple-work-approved-by-its-item
+answers: 2
+outcome: stopped at the budget
+
+## Answer
+
+Question 1's draft report (`research.report.md`, answers: 1) is cited, not redone. Read closely: the lines named below. Only skimmed or counted: the test lists, the docs, and points 3 to 5 in part (full function bodies of `approvedMeaning`, `correctable`, `checkPlan` `partly` mode were not re-read here; research entry 20 on the records branch read them at fd81684ec and is cited for the order guards).
+
+### Point 1: simple work started by the yes to its item alone
+
+Observed
+- The carry-on: `govkit/bin/lib/action.mjs:1180` `carryOn` is true for `intent approved and planning`; `carryStart` (:1181) keeps the start record in the same session. The branch, folder and planner are made only `if (carryOn && stage === 'intent' && lookFollows(started.firstLook)?.path !== 'simple')` (:1187). So for simple work nothing is made at the yes: no branch, no folder, no planner; the main session carries on, drafts the plan, checks it (`plan written --check`) and `open` makes the branch at the second yes.
+- The planner start for beyond-simple work is `startPlanner` (called :1195, defined in `hand.mjs` near :960-1054); its guard `hand.mjs:994-995` refuses simple work with `no('simple-work', "...simple work, which this session plans itself, with no planner...")`. Also `startsPlanner` (`action.mjs:827`) is true only for beyond-simple work, and `plannerLine` (:619, per earlier reading) is empty for simple work.
+- What assumes "simple work has no place until `open`": `target.mjs` `hasBranch` (:32) and `stageOf` (stage `open` iff the branch exists; before that `intent` or `meaning`); `checkAction` refuses every action but planning with `not-open` (`action.mjs:198,200`); `level.mjs:152` (`govkit level` needs an open change) and `:185` (a hold needs an open change); `finding.mjs:63` and `record-cmd.mjs:217` (the plan ledger exists once open); `deliver.mjs:289` (the delivery check needs stage open). Message texts at those lines tell the agent to "start planning again".
+- `open` (`action.mjs:1420-1435`) needs `--approved` words (:1420), a stored check of group `plan written` (:1428) and the fingerprints equal (:1435, `changed-since-check`). `yesFor` and `yesWhole`/`wholeKey` (stored by `open` in the start record, compared at :583-ish and `putToOwner`; see report 1) are what carries the owner's words from `open` to the first `plan written`.
+- Completion reads the yes of simple work from the approval entry in the plan ledger: `complete.mjs:257` (`no-yes`: "the ledger holds no approval entry with the owner's words"), `simpleEntry` (~:290) writes the entry using it; `complete.mjs:249` skips the `follow-ups-offered` refusal for simple work; `:244` needs the last route `delivery-review: passed`.
+
+Inferred (not run)
+- A planner for simple work at the item's yes would have to: be started at :1187 (drop the `!== 'simple'` condition, or branch on it), get its branch and folder then (`makePlace`), and be told in `plannerBrief` that the yes already covers the shown parts. Then it would write the tasks (`write-simple-tasks`), run `plan written` and go to `execute`. It needs no `open --approved` call if `open` is replaced by the `makePlace` already done at the yes; but the plan ledger's approval entry (which completion's `no-yes` and `simpleEntry` read) is written today by `plan written` with the words from `open`. The planner would need the words of the intent yes recorded in that entry: the intent approval is in the governance ledger, a different file, so `complete.mjs:257` would read the wrong ledger unless changed or the entry is written at the first `plan written` from `started.approved`.
+- Fingerprints: the intent check (`CHECKED_ROUTES`, :38) fingerprints what the intent ask showed; if the ask no longer shows tasks (report 1, the item), `wholeKey` at plan-written must be the parts and ratings, not the tasks, or `changed-since-check` fires when the planner writes tasks. Report 1 lists the surfaces (`wholeOf` :356, compare at :583 and :1431).
+
+### Point 2: the smallest work, in the main session
+
+Observed
+- Chain today for simple work with one task `Where: here`... The plan rule at plan.mjs ~:800 refuses `Where: here` for simple work ("write 'Where: a worker'"), so today there is no such path: simple tasks must name a worker. The commands from the yes to the merge: `start planning` -> `draft` (item, plan, plan ledger approval) -> `route planning "intent approved and planning" --check` -> owner's yes -> `route ... "intent approved and planning"` (commits the item and the intent approval) -> `draft plan` -> `route planning "plan written" --check` -> `open --approved` (branch, folder) -> write the tasks -> `route planning "plan written"` (commits plan + approval entry) -> `start execute` -> `hand --unit tasks` (worker) -> `route execute` -> `start delivery-review` -> `deliver-check` -> evidence entries -> delivery-review entry -> `route delivery-review passed` -> `start completion` -> `route completion accepted` (merge, report). That is about 14 commands and, on the branch, about 6 commits (item, plan, tasks, evidence, delivery review, completion); counted from reading, not from a run.
+- Fresh reviewer forced by "this session" evidence: `deliver.mjs:252-267` `needsFresh` reads the newest evidence of each task and, if it starts with `this session`, adds "the planning session carried out the task(s) itself" to the reasons for a fresh review; rule text at `govkit/rules/ratings.md` (the planning session reviews in its own context unless risk is high, it did the tasks itself, the check has a flag, or the change is large). Enforced at `action.mjs:680` (`needs-independent`) with `reviewBase` (`deliver.mjs:24`).
+- Where the path is worked out: `plan.mjs:607` `follows()`. Branching on simple: `grep -c simple` gives action.mjs 50, plan.mjs 32, level.mjs 19, complete.mjs 16, hand.mjs 2, deliver.mjs 1, framework.mjs 1: 7 files, 121 lines (a count of the word, which includes comments and messages, not only branches). A third path or a flag is judged against those lines; `follows()` is the one decision point, the rest read its result.
+- Direct work remnants: `capabilities/*.md` cite `plan direct-20261205` 29 times and `direct-20261206` twice (source lines, history); no `plans/direct-*` exists on main, so those were never recorded as plans (direct work had no record, per `govkit/docs/ratings-policy.md`, "Direct work becomes the simple path, inside the kit": the mistakes came from its briefs). The label `direct work` stays on follow-ups (`govkit/rules/follow-ups.md:42,45`, `govkit/records/follow-ups.md:40`, `govkit/records/capability.md:42`); `govkit/design.md` defines "small, bounded, low-risk edit ... may be done in the planner's own context".
+- A merge with no change branch: not found. `complete.mjs` merges `change/<name>` (`:244` reads the branch's last route); `accepted` needs a branch and a passed delivery review.
+
+Inferred
+- The least records for the smallest work, all committed: the item (the owner's words and what was wanted, on the records branch), one line of ratings, the diff itself, the check result, and the report. This could ride on the simple path's records by letting `Where: here` be allowed when the plan has one or two tasks and a flag; the cost is a fourth place where `follows()`'s result is branched on. A lighter record would need a way to merge without a branch (`complete.mjs` has none), so riding on the simple path with a branch is the smaller change.
+
+### Point 3: a plan reviewed before the owner approves it
+
+Observed (research entry 20, part 2, re-found at this commit by grep of the refusal codes)
+- Guards fixing the order, now: `checkAction` `not-open` (`action.mjs:198,200`); `plan written` before the branch refuses `not-open` unless `--check` (:810); `open` needs the check and fingerprints (:1420-1435); `checkReviewedPlan` (:166-187, `plan-moved`) called at start (:397), at route (:833), from `deliver.mjs:291` and `hand.mjs:365`; `reviewBase` = `reviewedPlan(...).commit` (`deliver.mjs:24`, used at `action.mjs:345,441,666,772`); `needs-independent` (:680,684); `use-corrected` (:851), `meaning-changed` (:856), `unchanged-refused` (:869-882), `needs-owner` (:894), the round stop at :901; `not-next` (:394; `complete.mjs:244`); `recheckDue` (:147, :173, :236); `no-check`/`changed-since-check` (:1068-1071). That is 15 sites by this count (entry 20 counted about 14 at fd81684ec).
+- The reviewer reads a commit on the change's branch: `reviewedPlan` is the newest `plan-review: passed` commit; the review starts from the route `plan written`, which commits the plan and the approval entry on the branch. For a Meaning revised after a review: the second approval entry `approved: revised meaning`, optionally `re-check: in context`; the second `plan written`. In the records, 7 of 18 plans have such a second approval (counts below).
+- Tests pinning the order: `open.test.mjs` (:58-:210 before the yes only the drafts hold the plan, :225 a no deletes the drafts), `check-route.test.mjs`, `action-corrections.test.mjs` (:66,101,185,278-331), `complete-clones-and-checks.test.mjs:98,119`, `action-intent.test.mjs:24,284,303` (titles only, from entry 20).
+
+Inferred (not run)
+- To review before the yes with nothing committed on the branch, the review has to run on the drafts folder: no branch, no ledger, no trailers, no `reviewedPlan`. The least that would have to be committed before the yes is the branch with the plan and tasks (`plan written`) and the review entry; that breaks "nothing exists before the yes" (`open.test.mjs:166,225`, `withdrawn` at `action.mjs:739-741`), unless a withdrawn change is allowed to delete its branch. After the review, the ask would show the review's findings: no function does that today; `planShown`/`askShown` (`plan.mjs:841`) compose from the plan only.
+
+### Point 4: the design decisions in the ask
+
+Observed
+- The Meaning ask is composed by `plan.mjs` `planShown` (:841) for the plan and `simpleShown` (:881) for simple work, via `planSpec` (`action.mjs:68`) and `putToOwner`. The plan's Decisions section is parsed by `parseDecisions` (`plan.mjs:506`: title, Choice, Why, Rejected) and checked (:709-710); `MEANING_LABELS` (:10) includes Decisions; `REALIZABLE` (:12) lists it. Whether `planShown` prints Decisions whole was not confirmed in this pass; the earlier summary says only that the meaning labels are shown through `MEANING_LABELS`.
+- No field carries "needs the owner" nor options and a recommendation: Choice/Why/Rejected is all.
+
+Inferred
+- Putting each owner decision at the head of the ask needs a new field on a decision (for example `Owner: yes`, with `Options:` and `Recommended:`), `parseDecisions` and `checkPlan` to read it, and `planShown` to print those first. About one function in `plan.mjs`, one template line in `govkit/records/plan.md` and its test.
+
+### Point 5: texts that state today's shape (found by grep; each line should be re-read before editing)
+
+- Simple work has one ask that holds the tasks: `govkit/cards/planning.md:11`, `:165`; `govkit/cards/delivery-review.md:36`; `govkit/cards/completion.md:44`; `govkit/rules/ratings.md:75`; `govkit/docs/ratings-policy.md:62,189,292`; `capabilities/completion.md:6,18`; `capabilities/review.md:18`; `capabilities/authority.md:98`; `capabilities/proportion.md:80`.
+- The main session plans simple work and no planner is started: `govkit/cards/planning.md:11` ("Simple work stays with the main session"); `govkit/docs/ratings-policy.md:99`; `capabilities/sessions.md:202,210`; `hand.mjs:995` message; `AGENTS.md` (project, "Simple work ... is asked once, then it is built by a worker").
+- The owner approves the plan before its review: `govkit/cards/planning.md:101-114,138` (approve-meaning, "Stop: always"), `govkit/docs/action-command.md:140-190,290-302` (from entry 20), `capabilities/owner-approvals.md` R4/R8 (entry 20). Not re-grepped line by line here.
+- A fresh reviewer is due when the planning session carried out the tasks itself: `govkit/rules/ratings.md` (delivery review paragraph), `govkit/cards/delivery-review.md` (ref), `deliver.mjs:252-267`, `deliver.test.mjs:134-172`.
+- Not searched this pass: `README.md`, `govkit/design.md`, `govkit/preamble/`, `govkit/standards/` for these four (entry 20 found `design.md:51-54,109` and `README.md:22-37` on the review and the stops).
+
+### The project's records (counted from `main:plans/*/ledger.md` and `bin/govkit measure`)
+
+- 18 finished plans. Only 3 hold the new ratings: card-faults (low/low/middle, simple), intake-setting (low/low/low, simple), move-helper-fixes (high/middle/low, beyond). The other 15 carry the old `Review:` line or none. So the old record cannot say "simple or beyond" for 15; as a proxy, plans with no plan review are card-faults, intake-setting and one-readable-timer (which has no plan-review entry either, but a revised meaning after a delivery review).
+- Simple (2 by ratings): card-faults $5.07 total (main planning session $4.00 of it, 79%; task worker $0.63; delivery review $0.44); intake-setting $23.48 total, all but ~$0.00 main planning ($23.47), 3h34m and 16 owner messages (far above card-faults' 24m and 3).
+- Beyond: 15 plans went through plan review (every plan except card-faults, intake-setting, one-readable-timer). In 13 the first plan review returned findings; in 7 the owner approved the meaning a second time (revised meaning): levels, move-helper-fixes, observed-proofs, one-place-and-owner, profiles, projects-stay-current, risky-effects-and-hold, session-orchestration and stale-item-in-lists show a `revised meaning` approval (9 by the ledger sequences; one-readable-timer's second approval came after a delivery review, not a plan review; move-from-old-kit has 3). Counted as: plans whose ledger has an approval after a plan review with findings = 10 of the 15 (levels, move-from-old-kit, move-helper-fixes, observed-proofs, one-place-and-owner, owner-facing-approvals, profiles, projects-stay-current, risky-effects-and-hold, session-orchestration; stale-item-in-lists had a pass first). Findings touching the Meaning, in plan-review entries: levels 8, move-from-old-kit 4, move-helper-fixes 1, observed-proofs 1, one-place-and-owner 6, profiles 11, projects-stay-current 3, risky-effects-and-hold 4, session-orchestration 14; none for correction-rounds-stop, install-and-upgrade, model-selection, owner-facing-approvals (tasks only).
+- Cost of the plan review (the `plan-review/reviews` sessions): correction-rounds-stop $2.14, install-and-upgrade $1.83, levels $9.00, model-selection $1.73, move-from-old-kit $4.07, move-helper-fixes $0.82, observed-proofs $8.85, one-place-and-owner $3.96, owner-facing-approvals $13.58, profiles $5.38, projects-stay-current $2.45, risky-effects-and-hold $2.00, session-orchestration $6.92, intent-ask-from-items none separate. Range $0.82-$13.58; the whole sum is about $62, against planning sessions that run from $2.79 to $131.84.
+- "Openness low" is not in 15 of the plans, so how many beyond-simple plans were openness low (point (e)) is not recoverable from the records; move-helper-fixes (the only one rated beyond with the new ratings) is openness middle.
+
+## Repository surfaces
+- `govkit/bin/lib/action.mjs` (:38, 68, 147, 166-187, 198-200, 394-397, 619, 680-684, 810, 827, 833-901, 1068-1071, 1180-1195, 1420-1435): the route, guards, carry-on, `open`; exists.
+- `govkit/bin/lib/hand.mjs` (:365, 960-1054, 994-995): planner start and its simple-work refusal; exists.
+- `govkit/bin/lib/plan.mjs` (:10-12, 506, 607, 655, 709, 841, 881, 950): ratings path, Decisions parse, shown texts; exists.
+- `govkit/bin/lib/complete.mjs` (:244-290): no-yes, simpleEntry, follow-ups skipped for simple; exists.
+- `govkit/bin/lib/deliver.mjs` (:24, 252-267, 289-291): fresh-review decision, review base; exists.
+- `govkit/bin/lib/target.mjs` (:32), `level.mjs` (:152, 185), `finding.mjs:63`, `record-cmd.mjs:217`: not-open guards; exist.
+- `govkit/cards/planning.md`, `delivery-review.md`, `completion.md`, `govkit/rules/ratings.md`, `govkit/docs/ratings-policy.md`, `capabilities/{completion,review,authority,proportion,sessions}.md`: texts in point 5; exist.
+- `records:research.md` entry 20 (read at its summary and full text here), entries 48, 50, 52 (summaries only); exist.
+- `main:plans/*/ledger.md` (18 plans) and `bin/govkit measure`; exist.
+- A plan or code for a main-session smallest-work path, a no-branch merge, a decision "needs the owner" field, a review shown in the ask: missing.
+
+## External sources
+none needed; the packet limits this to the repository.
+
+## What this changes
+- Reuse: the carry-on, the planner start, `makePlace` and the planner brief exist and are reused for simple work by removing the `!== 'simple'` condition (action.mjs:1187) and the refusal at hand.mjs:994-995; new code is needed for where the intent yes is recorded for completion's `no-yes` and for the parts-only fingerprint.
+- Smallest work: riding on the simple path needs `Where: here` allowed for it and a check that the "this session" rule (deliver.mjs:265) is not forced; a no-branch merge does not exist and would be new code, so the smaller change is the branch kept.
+- Review before approval is the largest change: 15 guard sites assume a branch and an approval before the review. The records show 10 of 15 reviewed plans came back to the owner after findings, and the review cost $0.82-$13.58 per plan; the order change pays only if most of those second asks would disappear, which the records cannot show because they were all approved before the review.
+
+## Not checked
+- No test or command was run for this answer (measure, git and grep only).
+- Not read closely: `approvedMeaning`, `correctable` and `checkPlan`'s `partly` mode bodies; `planShown`'s output for Decisions; `inputs.mjs`; the test files (titles from entry 20 only); `README.md`, `design.md`, `preamble/` and `standards/` for point 5.
+- The numbers in the chain count of point 2 are from reading, not from a run.
+- Records: old plans lack ratings, so simple vs beyond and openness are not recoverable for 15 of 18; the second-approval counts come from ledger entry order and may count approvals made for other reasons. One count above (7 versus 9 versus 10 plans with a second approval) is stated three ways because it was counted by three queries; the 10-of-15 figure (approval after a plan review with findings) is the one to use.
+
+## Supersedes
+none
+
+---
+
+entry: 64
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: d01ba68fb
+summary: Six schemes read (ITIL 4, Ship/Show/Ask, Apache CTR/RTC, Rust RFCs with Kubernetes KEPs and PEP 1, Chromium review rules, Linux kernel trivial patches). The lowest tier is set by a named list of change types or a mechanical proof of harmlessness, not by a judgment of size. The guards are a list owned by someone else, an after-the-fact review of failures, and a bot that can prove the change benign. None found sets a line count. Nothing found settles the order of owner ask and design review.
+concerns: simple-work-approved-by-its-item
+answers: 3
+outcome: answered
+
+## Answer
+
+**What the repository already settles (observed).** `govkit/docs/ratings-policy.md` sets simple work as risk low, openness low, reach low or middle, or the owner's word for a named scope. It already rejects size in lines as a measure of risk and counts reach in parts listed in the plan. It says an agent may only raise a rating after the yes, and that a fresh session reviews the delivery when risk is high, when the planning session did the tasks, when the mechanical check has a flag, or when the change is too large. It says plan review for simple work is none and the planner checks the result itself. It records the planner's own low-effort check as "the weakest place". It holds nothing on the case with no second pair of eyes at all, and nothing on the order of the owner's ask and a plan review. It cites an earlier outside look (entry 18) that read ITIL 4, Ship/Show/Ask and DORA; I did not re-read entry 18, only the policy's account of it.
+
+**Schemes, each with tiers, the lowest-tier test, who approves and checks, and guards (observed from the primary text unless marked).**
+
+1. *ITIL 4 change enablement* (AXELOS practice guide, 22 Nov 2019).
+   - Tiers: standard, normal (assessed and authorised by a change authority whose level follows risk), emergency (expedited, same testing "as far as possible").
+   - Lowest-tier test: "a low-risk, pre-authorized change that is well understood and fully documented, and which can be implemented without needing additional authorization". Examples: service-request fulfilment, routine software updates, maintenance.
+   - Who approves: the procedure is authorised once, with a full risk assessment, and that assessment "does not need to be repeated for every change", only when the procedure changes. Individual changes are not authorised.
+   - Who checks the lowest tier: nobody per change. Review "is not performed for individual changes unless they are unsuccessful"; changes close automatically after pre-agreed tests confirm success.
+   - Guards: (a) a catalogue of pre-approved procedures, each risk-assessed and owned; (b) review triggered by failure; (c) a periodic review of failed changes for improvements to models and standard procedures, which can also standardise new change types; (d) the tests that close the change. A change with no matching procedure falls to normal.
+   - Order: approval of the procedure comes before any change; independent review of the single change is after, and only on failure.
+
+2. *Ship / Show / Ask* (Rouan Wilsenach, martinfowler.com, 8 Sep 2021).
+   - Tiers: Ship (merge to mainline, no review), Show (open a pull request, merge at once, reviewers comment afterwards), Ask (open a pull request and wait).
+   - Lowest-tier test: the author's choice, by examples: "added a feature using an established pattern", "fixed an unremarkable bug", "updated documentation", "improved my code based on your feedback". It is said to depend on trust and shared standards, and on whether the pattern is new.
+   - Approver: none required; "Code review, or 'Approval', should not be a requirement for a Pull Request to be merged"; authors merge their own.
+   - Guards: automated checks (tests, coverage, preview environments, feature toggles) before merging; short-lived branches; the author wording of Show keeps a feedback channel open. The article names the failure of the lowest tier: in a mostly-ship team "problematic changes are only noticed weeks after they're made", when details have gone fuzzy. It offers Show as the remedy. No mechanical limit, no promotion.
+   - Order: Show is merge then review; Ask is review then merge.
+
+3. *Apache Software Foundation* (glossary, current page, fetched 2026-12-08; the project bylaws were not read).
+   - Two policies: Commit-Then-Review (changes "at will, with the possibility of a change being retroactively vetoed", an application of lazy consensus) and Review-Then-Commit (all changes need consensus approval before commit).
+   - The glossary says CTR suits "rapid-prototyping environments" but "may let more bugs through in daily practice" than RTC because review is not mandatory.
+   - Guard for CTR: the retroactive veto, and the fact that only committers (people with commit access) may use it. No tier test inside the glossary; the choice is made per project.
+
+4. *Chromium* (`docs/code_reviews.md` and `docs/code_review_owners.md`, main branch, fetched 2026-12-08).
+   - The top rule: "All change lists (CLs) must be reviewed", and an owner of each touched directory must approve (the OWNERS files).
+   - The only reviewless tier is a bot: "Rubber Stamper" votes on CLs that meet "strict criteria": translation files, clean reverts, clean cherry-picks, directories with no code. The page gives the principle: "if we can programmatically prove that the CL is benign, then we should allow a bot to rubber-stamp it". The list of file types is Google-internal.
+   - Guard: the bot "never provides OWNERS approval, by design", because if it did, "anyone who can create a revert or cherry-pick" could land it with no other person involved, "e.g. the silent revert of security patches". The change must be finalised before the bot is added, because its vote does not carry to a new patchset. Documentation updates still need review.
+
+5. *Rust RFCs* (`rust-lang/rfcs` README, master, fetched 2026-12-08), with *Kubernetes KEPs* (`kubernetes/enhancements` `keps/README.md`, fetched 2026-12-08) and *PEP 1* (Python, status Active, fetched 2026-12-08). These decide whether a written design is needed, not whether the change is reviewed.
+   - Rust: a process is needed for "substantial" changes, which "is evolving based on community norms and varies depending on what part of the ecosystem you are proposing to change". Exempt: changes that "change shape" but not meaning (rephrasing, refactoring), additions that "strictly improve objective, numerical quality criteria", additions "only likely to be noticed by other developers-of-rust, invisible to users-of-rust", and minor `std` additions (which go through a lighter proposal). Each sub-team decides what counts as minor. Guard: a pull request that implements a feature without an RFC "may be closed with a polite request to submit an RFC first". That is a check after the fact, with a tier-up.
+   - Kubernetes: a KEP is required for "anything that may be controversial", "most new features (except the very smallest)", "major changes to existing features", and changes "wide ranging or impact most of the project". Each sub-group decides beyond that; the stated aim is that KEPs are "the default position".
+   - PEP 1: "Most enhancements and bug fixes don't need a PEP and can be submitted directly to the Python issue tracker." One must first test whether the idea is PEP-able, by posting it publicly.
+
+6. *Linux kernel* (`docs/kernel.org` process/submitting-patches, version 5.10 page fetched; the current page was fetched too but the section was not located in it). A closed list of eight "trivial patch" kinds, sent to a maintainer who collects them: spelling fixes in documentation, spelling fixes that could break `grep`, warning fixes, compilation fixes "only if they are actually correct", runtime fixes "only if they actually fix things", removing deprecated uses, contact details and documentation fixes, non-portable code made portable, and "any fix by the author/maintainer of the file". Trivial patches still go to a maintainer; nobody merges their own. So the list is the test, and a person who is not the author is the check.
+
+**The test for the lowest tier, across the schemes (inferred from the above).** Five of six use a closed list of named change kinds or a mechanical proof that the change is harmless; none uses size. Where a person decides (Ship/Show/Ask), the guard is trust plus automated checks plus review after the fact. In ITIL the list is itself risk-assessed and owned by someone other than the person making the change. Chromium's reviewless tier is applied by a bot that can see the diff, not by the author. The author's own judgment alone, with no list, no check and no later review, is found only in Ship/Show/Ask, where the article itself warns it lets problems sit for weeks.
+
+**Guards against under-rating, by kind (observed).**
+- A list of pre-approved types, owned and risk-assessed separately: ITIL, Linux (closed list), Chromium (bot criteria), Rust (named exemptions).
+- A mechanical proof of harmlessness, run by something other than the author: Chromium's bot; ITIL's pre-agreed tests that close the change.
+- A check after the fact: ITIL's review of failed changes; ASF's retroactive veto; Rust closing a pull request with "submit an RFC first"; Ship/Show/Ask's Show, which lets reviewers comment after merge.
+- Mechanical limits on files or lines: none found in any of the six. Chromium's limit is on type (no code in the directory) and Linux's is on kind. Rust and Kubernetes say the opposite of a limit: the line is left to each sub-team.
+- Automatic promotion to a higher tier: found only in the form of a refusal when work is noticed to be in the wrong tier (Rust closing a pull request; ITIL falling to normal when no standard procedure matches). No scheme found promotes by count of files or lines.
+- Separation of powers: Chromium's bot cannot also give owner approval, to stop one actor from both proposing and approving.
+
+**The order of asking a decision-maker and reviewing a design (partly observed, partly inferred).**
+- Where choices are open, the sources put discussion before or alongside the design: PEP 1 has the author post the idea publicly to test whether it is worth a PEP before writing one, "to save the potential author time"; Rust and Kubernetes put the design review before implementation; Ship/Show/Ask says that when people "decide on an approach without discussing it" reviewers are "influenced by the selected solution and find it harder to suggest alternative approaches", so "talk to your team before you start". The reasons given are saved rework and the anchoring of reviewers on a chosen solution. The kernel guide (`5.Posting`, from the search snippet only, not read in full) says that for complex work "there is a lot to be gained by getting feedback ... before the work is complete" while for simple patches it is not a problem to wait.
+- Where no choice is open, the nearest practice is commit-then-review and Show: act, then let review follow, because review adds delay and little to a change that is routine. This is the reason ASF and Wilsenach give, not a statement about asking a decision-maker.
+- I found no source that states, for a decision-maker (as distinct from reviewers), "ask after the review when there is no open choice". It is an inference, not established practice, that a plan with no open choice may be reviewed first so that the decision-maker sees a plan that has already been checked. The nearest support is ITIL, where authorisation of the procedure comes first and review is by exception, which points the other way (decide first, review later only when something fails). So the sources, read honestly, do not settle the order for the third decision.
+
+**Confidence and limits.** High for what each text says. Medium for the generalisation: six schemes, all about human teams and software or IT, none about an agent working for one owner. No scheme found gives evidence on how often each guard catches under-rating; the sources describe the rule, not its record. ITIL was read from an AXELOS practice guide copy hosted by a third party (see Not checked).
+
+## Repository surfaces
+
+- `govkit/docs/ratings-policy.md`: sets the three ratings, the simple-path test, the delivery-check triggers, the "weakest place" and the rejection of lines as a measure; relates to the question as the existing settlement; exists.
+- `capabilities/proportion.md`, `capabilities/review.md`, `capabilities/owner-approvals.md`: named by the policy as the requirements that hold the ratings and the reviews; not read in full (see Not checked); exist.
+- `.govkit/drafts/plan-simple-work-approved-by-its-item/research.question.md`: the question draft this report answers; exists.
+- A research record with entries 18 and 20, cited by the policy: not found as a file in this worktree by `grep -rl "Ship / Show"` (matches were the policy, the question draft and this packet only); the entries the policy cites are not read here; missing in this worktree (it may be on another branch).
+- Searched: `govkit/`, `capabilities/`, `.govkit/` for "Ship / Show"; outside `legacy/`.
+
+## External sources
+
+- ITIL 4, *Change Enablement* practice guide, AXELOS, 22 Nov 2019, copy at https://www.mafranci.com/itil4/cds/new/1%2020191122_Practice_Change%20enablement.pdf (fetched 2026-12-08; third-party copy marked "View Only - Not for Redistribution"). Definition of standard change; procedure authorised once with a full risk assessment; change review not performed for individual changes unless unsuccessful; closure by pre-agreed tests; change optimisation reviews failed changes.
+- Rouan Wilsenach, "Ship / Show / Ask", martinfowler.com, 8 Sep 2021, https://martinfowler.com/articles/ship-show-ask.html (fetched 2026-12-08). The three tiers, examples, rules, and the "mostly ship" failure.
+- Apache Software Foundation glossary, https://www.apache.org/foundation/glossary.html (fetched 2026-12-08, no version date): Commit-Then-Review, Review-Then-Commit, Lazy consensus.
+- Chromium, `docs/code_reviews.md` and `docs/code_review_owners.md`, https://chromium.googlesource.com/chromium/src/+/main/docs/ (main branch, fetched 2026-12-08; the code-review-owners change launched 24 Mar 2021). Mandatory review, OWNERS, Rubber Stamper criteria and its limit.
+- Rust RFCs README, https://github.com/rust-lang/rfcs (master, fetched 2026-12-08), "When you need to follow this process".
+- Kubernetes enhancements `keps/README.md`, https://github.com/kubernetes/enhancements/blob/master/keps/README.md (master, fetched 2026-12-08), "Do I have to use the KEP process?".
+- PEP 1, https://peps.python.org/pep-0001/ (status Active; created 13 Jun 2000; fetched 2026-12-08), "Start with an idea for Python".
+- Linux kernel, "Submitting patches", https://docs.kernel.org/5.10/process/submitting-patches.html (version 5.10 page; fetched 2026-12-08), trivial patch list; and https://docs.kernel.org/6.14/process/5.Posting.html (search snippet only), "When to post".
+
+Options found for the lowest tier (for the decision): (a) a closed list of change kinds, owned apart from the author (ITIL, Linux, Rust, Chromium); (b) a mechanical proof of harmlessness run by a bot (Chromium); (c) the author's choice by examples with checks and after-the-fact review (Ship/Show/Ask, ASF CTR).
+
+## What this changes
+
+- **The test that separates the smallest work from simple work.** The outside practice points to a closed, owner-held list of change kinds or a mechanical proof of harmlessness, not to the rater's judgment of size. It rules out size in lines as the line (matches the policy). A test of the form "a listed kind, or a diff a command can show is only of that kind" has support from four schemes; a test that is only the planner's own judgment has support only from Ship/Show/Ask and its own article names the failure.
+- **Mechanical guards at the merge.** Supported: compare the diff with the plan's list of parts (already the policy's guard); a check that the diff matches the kind the item named (Chromium's bot criteria, Linux's list); a refusal and move up when it does not match (Rust closing a pull request); review of failures after the fact (ITIL). Not supported by anything found: a line or file count as the tier line. Also supported: the one who proposes must not be the one who approves (Chromium's bot cannot give owner approval).
+- **Order of owner ask and plan review for a plan with no open choice.** Not settled by what was found; see the last paragraph of the answer. The sources do support asking before design review when choices are open (anchoring, rework).
+
+## Not checked
+
+- The ASF project bylaws (only the glossary was read); the Chromium page on "no TBR"; the kernel's current process pages in full; ITIL's own (non-third-party) source and ITIL 4's exact wording on how a standard-change list is kept; Kubernetes KEP-0000 (only the README); DORA's finding on external approval (already cited in the policy, not re-read).
+- `capabilities/*.md` and the research record entries 18 and 20, because the question asks what is outside; the policy's account of them is what is cited above.
+- Nothing was tested; no scheme's record of how often under-rating happens was sought.
+
+## Supersedes
+
+none
+
+---
+
+entry: 65
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: d01ba68fb
+summary: The ask never prints Decisions; an unapproved plan is refused at plan written (needs-owner) but passes every review guard; "reviewed, not yet approved" is already derivable from the ledger; completion and the planner brief assume a plan approval and a plan-time start.
+concerns: simple-work-approved-by-its-item
+answers: 4
+outcome: answered
+
+## Answer
+All line numbers are at `d01ba68fb`. "Observed" = read in the body; "inferred" = reasoned from it. The first and second reports are cited, not redone: the simple ask's composition and its fingerprint (report 1, `answers: 1`: `planSpec` action.mjs:68, `simpleShown` plan.mjs:881, `SIMPLE_YES` plan.mjs:812, `wholeOf` action.mjs:356, `wholeKey` :358, checked at :583, :1061, :1431, recorded at :890 and :1452), and the seven code surfaces / four texts / nine tests it counted.
+
+### A. The ask on a plan
+Observed:
+- `planHow` (plan.mjs:820) is what every plan ask prints about the plan: `### How it will be built` = Executive summary, then What changes where, Simpler alternatives considered, Risks and assumptions (each only if present, via `planPartOf` plan.mjs:807), then the ratings block (`ratingsShown`, :815-819, with `follows(plan).afterYes`) or, with no ratings, `How it is reviewed: …`. **Decisions is not printed anywhere.** `planShown` (:841) = `planHow`, then `asksEnd` (:838: Actions that need your yes, If you say yes, Your choice). `askShown` (:873) = first-look line, the item blocks (`intentParts`, :850), `planHow`, `asksEnd`. Order in `askShown`: first look, items, planner line, How it will be built, actions, If you say yes, Your choice.
+- `simpleShown` (:881) does not use `planHow`: per item Wanted/Why/What changes/Why this is the least/exact requirement text/Not included; `### Parts affected` (whole bullets, last bullet dropped); `### Tasks` (`taskLines`); ratings; `asksEnd`. It prints no Decisions either.
+- `planSpec` (action.mjs:68) builds the item spec from the drafts of this intent (`intentSpec` :62) or from the items recorded on the records branch (`specItem` :60). `putToOwner0` (:1028) picks the text: a plan-ledger approval on the simple path -> `simpleShown(planSpec(...), plan)` (+ re-check line); a governance approval together with a plan approval and `wants` -> `askShown(intentSpec(...), plan)`; otherwise the `## Shown to the owner` block of each approval entry. `putToOwner` (:1040) appends the cheaper-planner offer. The text is written to `owner-text.md` by `askFile` (:1038).
+- `parseDecisions` (plan.mjs:506) splits the Decisions section by `###` and reads three bullets per decision: `Choice`, `Why`, `Rejected` (`byLabel`). The check at plan.mjs:709 only refuses a decision with an empty Choice, Why or Rejected, and only when the section is due. There is no options field and no marker for "needs the owner" or "recommended".
+- Which sections are due: `checkPlan` (:690) with `due` from `dueOf(kitRoot, plan)`; for a rated plan with no `due` list it requires `MEANING_LABELS` minus Review plus Parts affected (:703-704).
+- What the owner's yes fingerprints: the Meaning (`approvedOf`, plan.mjs:42, covers Decisions) and, per check, `printOf(file, text, () => planShown(plan))` for plan-ledger drafts (action.mjs:1056).
+
+Inferred, the least change that shows each decision first with its options and the recommendation: add one block, "Decisions for you", at the top of `planHow` (plan.mjs:820) built from `plan.decisions` (`parsePlan` already returns it): title, Choice as the recommended option, Rejected as the other options, Why as the reason. `planShown` and `askShown` both go through `planHow`, so both gain it, and `simpleShown` needs the same block added. Nothing new is parsed. The text is in the Meaning, so the approval fingerprint already covers it; the printed-text fingerprint (`printOf` at :1056) changes by itself because it hashes `planShown`. A rule that a Decisions bullet must mean "needs the owner" would need a marker (a new bullet label in `parseDecisions` and the check at :709); without one the block would list every decision. Confidence: high on what is printed, medium on the marker.
+
+### B. A plan reviewed before the owner's yes
+Observed, what `plan written` does at the open stage (a branch with commits of its own, `stageOf` target.mjs:38): `routeRun` (action.mjs:~750) checks, collects the plan-ledger approval draft (the command writes it, :915-918, filled by `fillApproval` :1271 and :982), commits the plan and ledger on `change/<name>` (:1081-1180), and, for a route whose target is `plan-review`, `startReviewer` (:751) starts the fresh reviewer through `hand` when a launcher and a session exist and `handedWork` says it is due. For simple work `r.to` is forced to `execute` at :846.
+
+Guard sites, each asked about a `plan written` taken with **no owner approval yet** (tasks written, review due), then a plan review started on it:
+
+| Site | Today, for the unapproved plan | Refusal / note |
+|---|---|---|
+| `plan written` itself, openness low | **Refuses.** `stopped` (:886, from `ownerRoutes` :207, the plan-written route is decided by the stop step `approve-meaning`) is true; `yes` (:889) needs `started.approved`, which `makePlace` deletes (:1486) and only `open` sets (:1452); so :893 `needs-owner`. Under `--check` it passes and stores fingerprints. | `needs-owner`; at meaning stage `not-open` (:810) |
+| `approvedMeaning` (:578) | Null without an approval entry (`hasApproval` :577) | so `free` (:849), `correctable` (:592) are null |
+| `corrected` route | Refused: `meaning-changed` (:856) | |
+| `plan written --unchanged` | Refused: `unchanged-refused` (:879), wording needs `hasApproval` (:877) | |
+| `reviewedPlan` (:115), `standingPlan` (:120), `checkReviewedPlan` (:166) | **Do not refuse**: they read passed plan-review trailers only; none asks for an approval | `plan-moved`, `recheck-due`, `plan-raised` come from commits, not from approval |
+| `recheckDue` (:147) | No refusal for lack of approval (reads `Govkit-Level` trailers) | |
+| `checkRatingsHeld` (:627) | Returns at once when there is no approval commit (`approvalCommit` :594) -> **no guard** on lowered ratings before the approval | would need the first review's commit as the anchor |
+| `planNeedsFresh` (:652) / `checkIndependent` (:660) | No refusal; `ap` = -1 so `fresh` false; first review is fresh because the plan is rated | |
+| `start plan-review` (`checkAction` :192-200) | **Allowed**: it refuses only `meaning` and `intent` stages; a branch with commits is `open` | |
+| `reviewInputs` (hand.mjs:216) | No approval needed; "Against the Meaning the owner last approved" diff (hand.mjs:282) is added only in the re-review case; behaviour with no approval was not traced | see Not checked |
+| `execute` / `delivery-review` / `completion` (`REVIEWED_ACTIONS` :107, used :822) | The guard is `checkReviewedPlan`: passes after a passed review, approval or not. Whether `nextOf` (:210) offers `execute` before an approval was not read. Simple work is stopped at the merge by `no-yes` (complete.mjs, `acceptedRun`). | |
+| `withdrawn` (:715, `bare` :1001) | `bare` only when stage is meaning or no own commits; a branch with commits is **kept** and "To remove them later: git worktree remove … && git branch -D …" is printed (:1196-1198) | batch3b.test.mjs:26 pins keeping |
+
+Smallest set of changes (inferred), for "openness low: plan written commits plan and tasks on the branch as not yet approved and starts the reviewer; findings settled; a check composes the ask; the yes is the approval; a no removes the branch":
+1. `ownerRoutes` / `stopped` (:207, :886): do not stop `plan written` when openness is low (the `stop` step's `When:` in `govkit/cards/planning.md` step 16, or a rule in `ownerRoutes`), so no `needs-owner`. Without it nothing else here lets it pass.
+2. A new route or command that appends the plan-ledger approval entry with the owner's words after the review (the entry is written only at `plan written`, :915-918, and `open` records `started.approved` :1452, which does not apply when the branch already holds commits). `hasApproval`, `approvedMeaning`, `checkRatingsHeld` and the guards then work from that entry as they do today.
+3. The ask composed after the review: a new `putToOwner0` branch (:1028) that prints the meaning ask plus the review entry's summary and its finding lines (read from the ledger as `findingsBlock` does, inputs.mjs:326) and what was corrected (`correctedAt` :114 trailers).
+4. A no: `bare` (:1001) true when the ledger holds no approval entry, so `removeChange(..., {force: true})` (complete.mjs:370, deletes the unmerged branch) runs; the reword of the two requirements about "nothing is committed before the owner approves a plan" is in the item.
+5. Guards that must still hold before the approval: `execute` must not start (a check in `nextOf` or `checkReviewedPlan` for `!hasApproval`), and `checkRatingsHeld` anchored on the first plan-review when there is no approval.
+
+Carrier for "reviewed, not yet approved": no new field is needed. It is derivable from state that exists: the plan ledger holds a `plan-review` entry with route `passed` (and trailer `Govkit-Action: plan-review`/`Govkit-Route: passed` on the branch, read by `reviewedPlan`) and holds no `approval` entry (`hasApproval(repo, t)` false), and the start record has no `approved` field. A start-record flag would be a second source of truth beside the ledger.
+
+### C. Simple work with its own planner, and work done in place
+Observed:
+- The yes to the item: the route `intent approved and planning` (`carryOn` :1180) writes the governance-ledger approval entry (authority = the owner's words, :969; shown text :989), commits purposes and items to the records branch, and `carryStart` (:1328) keeps the start record. For work beyond simple only (`lookFollows(started.firstLook)?.path !== 'simple'`, :1187) it calls `makePlace` (:1475: the branch from the default branch with no commits, the folder with drafts moved in, start record `stage: 'meaning'`, `approved` deleted) and `startPlanner` (hand.mjs:950). `startsPlanner` (:827) is the same test (stage intent, intent routes, not simple, `plannerCanStart` :615). `plannerLine` (:620) prints the planner's profile only for non-simple. `handPlannerFor` (hand.mjs:985) refuses simple work with `simple-work` (its first-look test) and an open change with `plan-exists`.
+- What the planner is told: `plannerBrief` (hand.mjs:940): it is the planner of the change, the owner's words at the yes, the first-look ratings, "work only in its folder; **nothing is committed on change/<name> until the owner's yes to the plan**", start with `govkit start planning <name>`. State it starts in: the meaning stage (branch with no commits, drafts in its folder, no `approved`). `startPlanner` resolves the role from the ratings (`resolveRole`), starts a detached session titled `planning · <name>`, records `hand.json` and `planner` in the start record. For simple work both the brief text and the "no commit before the plan's yes" statement would be untrue (the plan is committed at the yes to the item).
+- `checkPlan` (plan.mjs:690) is in full: name/items, placeholders, Meaning labels due, Decisions fields (:709), How each scenario is shown rows (:711-731), Risks, tasks (steps numbered `n.m`, a file or `(no file)`, "does not say what becomes true", :795-798), then the Where rule at :800: for the simple path (`simplePath && !raised`) `Where: here` is refused with "simple work is built by a worker the owner can see, so write Where: a worker". Reason, from the commit that added it (`git log -S`, f7c62d3fe "execute: findings (plan levels)", with f3ce59993 "planning: corrected (plan levels)"): the worker is the one the owner can see; the code comment says the same. Which sections are due on the simple path: those without `> When: beyond` in `govkit/records/plan.md` (that marker is on lines 38, 66, 77, 84, 94, 102, 115, 121, 143, 157; I did not map each to its section name). At least one task is required (the "the plan has no task" check, ~:774); the simple plan therefore holds the tasks.
+- `needsFresh` (deliver.mjs:252-267): the delivery review needs a fresh session when the plan rates risk high, evidence says the worker was "this session", the mechanical check flagged something, or changed lines exceed `review.fresh_delivery_over_lines` (default 400; read by `readConfig(repo,'HEAD').review.fresh_delivery_over_lines`); after a fresh review the planner reviews only changes since. So a task done in the session (work in place) asks for a fresh reviewer unless the owner says the planner may review it (deliver.test.mjs:135). With `Where: here` also refused on simple plans, work in place cannot ride on the simple plan as the code stands: both would change, and `planNotes` (plan.mjs:~898) says a here-task needs a fresh reviewer or the owner's word.
+- complete.mjs: `yesOf` (:117) = the `authority` of the last `approval` entry **in the plan's ledger**; `acceptedRun` (:~290) refuses `no-yes` when none; `simpleEntry` (:~120) writes the completion entry with `authority: yes` and summary "accepted on the owner's yes at the plan"; `simpleReport` (:~140) prints done tasks (evidence entries), actions that needed a yes, the delivery review result and notes, the project check, ratings and any raise, offered follow-ups, and the yes. Also `ratingLines` (:102).
+- The settings reader: `govkit/bin/lib/config.mjs`, `parseConfig(text, where)` (:20ff) reached through `readConfig(repo, ref)` (git at a ref, never a working tree). The keys are the `TOP` list: `publication, check, review, actions, models, profiles, intake, planning`; an unknown key is refused (`"k" is not a setting`). Lists exist only as `check.command` (list of strings), `actions.<action>.rules` and `.read` (checked by the `lines` helper, :22: non-empty one-line strings). A list-valued key for the kinds of file work in place may touch would need: a new name in `TOP`, a branch in `parseConfig` using `lines`, a default in `out`, and a header comment line; a malformed file refuses the call (`ConfigError`, `configOf` action.mjs:76). Block form is required for maps (`inlineMapAt`); a plain list under a key is read by `parseReadableYaml` (yaml.mjs). The checked-in `govkit.yaml` has `publication`, `check`, `intake`.
+- Files a change touched: `ownFiles` / `git diff --name-only` of `codeTree(base)` against `codeTree(head)` in deliver.mjs:129 (and :175 and `filesSince` :270-274), with `plans/<name>/` excluded; `changedFilesLines` (inputs.mjs:358) gives the same list with the tasks that name each file.
+- The words for completion when no plan approval was asked: `started.approved` is set only by `open` (action.mjs:1452). The governance-ledger approval entry written at `intent approved and planning` holds the owner's words as `authority`, but `yesOf` (complete.mjs:117) reads only the plan ledger. So a simple change whose only ask was the item reaches `no-yes`. Inferred fix: write the same words into the plan ledger's approval entry when the change is made (or let `yesOf` fall back to the governance entry that names the same items).
+
+### D. Tests that pin today's behaviour (tests/govkit/)
+No test names `planSpec`, `askShown`, `parseDecisions`, `checkReviewedPlan`, `recheckDue`, `startPlanner`, `plannerBrief`, `wholeOf`, `SIMPLE_YES`, `simpleEntry` or `simpleReport` directly; they are pinned through the route and the output.
+- plan.test.mjs:788 planShown and meaningOf (what the owner is put); :941 planShown with ratings and "After your yes"; :949 simpleShown (item, least, requirement text, parts, tasks, ratings, yes, no file names); :1022 the actions block before "If you say yes"; :779 intentShown; :856 checkPlan refuses `Where: here` on the simple path (not beyond, not raised, not a Review line); :931 checkPlan sections due by ratings; :960 task blocks due by the template's conditions; :999 actions section refused for the ask; :674 planNotes (a task done here); :890 follows.
+- check-route.test.mjs:351 the ask shows ratings and "After your yes"; simple work asked once; :362 approval of a simple plan takes its summary from the item title; :368 check before the simple ask refuses a first-guess rating and a `Where: here`, parts shown as whole lines; :316/:341 first-look refusal and stored ratings; :273 approve and plan now beyond simple starts the planner; :396, :420, :438 `planner-weaker` and the planner line; `no-check` and `changed-since-check` also here.
+- open.test.mjs:577 simple work: check requires the tasks and fingerprints the whole plan; open and plan written take the one yes; :486 the yes at open stands for the first plan written; :172 before the yes only the drafts folder holds the plan; :231 a no before the yes deletes the drafts; :603 the place at the yes beyond simple; :617 meaning stage; :661 old-kit open; :531 draft for simple work has `Where: a worker`; :507, :473 plan checks; :410 withdrawn plan holds no item; `changed-since-check`, `plan-moved`, `use-corrected`, `not-open` appear here too.
+- action-corrections.test.mjs:25 `--unchanged` records reason; :71 and :106 `corrected`; :190 re-check in context; :400 simple path: plan written goes to execute with no review; :414 an item and plan drafted together; :436 a raise off simple (`plan-raised`); :450 `recheck-due`; :469 on the simple path changed tasks are a new ask (`unchanged-refused`, `meaning-changed`).
+- action-intent.test.mjs:187 and :223 intent approved; :306 refused on an open change (`not-at-intent`); :547 delivery corrected; :582 re-review in context; :603 and :620 `needs-independent` by level; :642-:750 govkit level (the approval stands, `rating-lowered`); :803, :829, :857-:878 first look and `planner-weaker` at the yes.
+- hand-packets.test.mjs:73 plan-review packet; :507 first plan review by a fresh reviewer, packet names the ratings; :564 profile picked by ratings; :572 planning handed on; :619 planner at the yes beyond simple; :641 simple work and no-launcher carry on; :658 failed start; :674 `hand --unit planning --items`; :693 and :712 `planner-holds`. hand-rereview.test.mjs:59, :121, :132, :143 re-review packets (Meaning diff, `--unchanged` reason).
+- batch3b.test.mjs:14 withdrawn on a change with no commits removes branch, worktree, drafts; :26 withdrawn with commits keeps the branch; :64 withdrawn at the meaning stage removes the place. hand-end.test.mjs:36-:143 workers and workspaces on withdrawal and acceptance.
+- complete-merge.test.mjs:310 simple work merges on the yes at the plan; :333 report line holds the task number once; :347, :351 actions in the report; :356 cost; :365 item with no requirement; :372 a raise that keeps it simple is named; :378 open finding blocks the merge; :390 failing check; :397 work beyond simple still asks. (`no-yes` has no test of its own.)
+- deliver.test.mjs:135, :161, :173, :379 who reviews (`needsFresh`, `fresh_delivery_over_lines`, "this session" evidence, risk high); :197 re-check of a delivery; deliver.test.mjs:70 own files.
+- models.test.mjs:168 govkit.yaml `intake` and `profiles`; :178 intake; :223 `planning.read_limit`. integrate.test.mjs:36 `policyOf`; :46 `projectCheck`; :65 `check.none`. No test pins an unknown top-level key or a list-valued setting beyond `check.command` by name.
+
+## Repository surfaces
+- `govkit/bin/lib/plan.mjs` - exists: `parseDecisions` :506, `checkPlan` :690, `follows` :607, `planHow` :820, `planShown` :841, `askShown` :873, `simpleShown` :881, `SIMPLE_YES` :812, `planNotes`, `checkPlanRefs` :913.
+- `govkit/bin/lib/action.mjs` - exists: `planSpec` :68, `reviewedPlan` :115, `recheckDue` :147, `checkReviewedPlan` :166, `ownerRoutes` :207, `approvedMeaning` :578, `correctable` :592, `approvalCommit` :594, `checkRatingsHeld` :627, `planNeedsFresh` :652, `checkIndependent` :660, `withdrawnEntry` :715, `startReviewer` :751, `routeRun` :~750-1230, `putToOwner0` :1028, `checkPlanWritten` :1291, `carryStart` :1328, `openRun` :1416, `makePlace` :1475.
+- `govkit/bin/lib/hand.mjs` - exists: `reviewInputs` :216, `handRun` :316, `plannerBrief` :940, `startPlanner` :950, `handPlannerFor` :985, `plannerNotStarted` :1027.
+- `govkit/bin/lib/inputs.mjs` - exists: `planBlock` :347, `changedFilesLines` :358, `inputsBlock` :394, `findingsBlock` :326.
+- `govkit/bin/lib/complete.mjs` - exists: `yesOf` :117, `simpleEntry`, `simpleReport`, `acceptedRun`, `removeChange` :370.
+- `govkit/bin/lib/deliver.mjs` - exists: `needsFresh` :252, `filesSince` :270, `ownFiles` :129.
+- `govkit/bin/lib/config.mjs` - exists: `parseConfig`, `TOP`, the settings.
+- `govkit/bin/lib/target.mjs` - exists: `stageOf` :38 (meaning stage = branch with no own commits and no `approved`).
+- `govkit/records/plan.md`, `govkit/cards/planning.md`, `govkit/cards/plan-review.md`, `govkit/records/plan-ledger.md` - exist; read in part.
+- Decisions "options" and "needs the owner" marker, an approval route after a review, `yesOf` from the governance ledger, a list setting for work done in place - missing.
+
+## External sources
+None needed: the repository answers the question.
+
+## What this changes
+- Parts affected for the ask: `plan.mjs` (`planHow`, `simpleShown`, perhaps `parseDecisions` and its check) and the tests at plan.test.mjs:788, :941, :949, :1022 and check-route.test.mjs:351.
+- Plan reviewed before the yes: no new record or field is needed, only a derived state; but four code places must change together: the stop of `plan written` (`ownerRoutes`/the card's `When:`), an approval route that appends the entry after the review, a post-review ask in `putToOwner0`, and `bare` withdrawal for a branch with no approval; plus guards that stop `execute` and the lowering of ratings before the approval, which no existing guard covers.
+- Simple work planned at the item's yes: the brief (`plannerBrief`) and the `startsPlanner`/`carryOn` tests (:827, :1187) name "not simple" and would change; the words of the yes must reach the plan ledger (or `yesOf` must read the governance ledger) or completion refuses `no-yes`.
+- Work in place cannot ride on the simple plan today: `Where: here` is refused for simple plans (plan.mjs:800) and a task done in the session asks for a fresh delivery review (`needsFresh`); the plan must decide whether in-place work has its own route or these two rules are relaxed for it. A list of file kinds fits `config.mjs` with one new `TOP` key.
+
+## Not checked
+- `nextOf` (action.mjs:210): whether `execute` is offered after `plan written` on an unapproved reviewed plan.
+- `hand.mjs:282` and `unchangedReasons`/`approvedOf` (hand.mjs:~198): how the re-review packet behaves when no approval entry exists.
+- Which sections of `govkit/records/plan.md` carry each `> When: beyond` line; the plan-review card and record template were read only in part.
+- `fillApproval` (:1271) body, `recheckSaid`, and the exact lines of `simpleEntry`, `simpleReport` and the `no-yes` refusal (cited by name with approximate lines).
+- Tests: found by function name, refusal code and test titles only; no test bodies were read and no test was run. The records branch reports 20 and 52 were not read.
+
+## Supersedes
+none
+
+---
+
+entry: 66
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: d01ba68fb
+summary: Every text that states today's shape, grouped by the five marks, with file, line and a verdict against the item. Seven requirements the item makes untrue or doubtful without rewriting them (owner-approvals R8; completion R1 and R2; review R2 and R4; model-selection R2 "check of the delivery" as an unchanged scenario; research R3), and about 60 texts in cards, rules, records, docs, design.md, needs.md, trace.md, README and AGENTS.md to change with the item.
+concerns: simple-work-approved-by-its-item
+answers: 5
+outcome: answered
+
+## Answer
+
+Verdict marks: **U** = the item makes it untrue; **T** = stays true; **R** = the item already rewrites it (the item's changed-requirement block names it). Line numbers are of the worktree at base d01ba68fb. "Idx" = the item's `item.simple-work-approved-by-its-item.md` (in `.govkit/drafts/plan-simple-work-approved-by-its-item/`).
+
+### A. Requirements in `capabilities/` that the item makes untrue and does NOT rewrite (the main answer)
+
+1. **`capabilities/owner-approvals.md` R8, heading and body (lines 124-125, 131-133).** "A change stops for the owner to approve what is wanted, to approve the plan and to accept the change, simple work stops once…" and scenario "A change with nothing unusual: WHEN work beyond the simple path runs from request to merge… THEN the owner is asked at those three points only, or at two when one small item is approved together with its plan". Under the item, beyond-simple work with no design choice has the plan reviewed *before* the owner is asked, so what is wanted and the plan are asked in a different order and the owner sees a reviewed plan once; work done in place is asked once and has no plan. The count "three points" and "approve the plan" before review are no longer the rule. **U, not rewritten** (the item rewrites R1 and R10 of owner-approvals only). Scenario "Simple work" (127-129: "asked once, before anything is built, and given a report") stays **T**.
+2. **`capabilities/completion.md` R1 "Simple work is finished" (16-18) and "Simple work with a finding left" (20-22), and R2 body (27) "for simple work the check of the delivery judges them".** They say simple work is merged when "the check of the delivery has no open finding". The item's work done in place has "no planner, no tasks, no worker, no reviewer" and is checked by the session that did it, then merged. No check of the delivery runs, so the scenario is untrue for in-place work. **U, not rewritten** (the item does not name completion). Lines 6 and 45-47 stay **T**.
+3. **`capabilities/review.md` R4 "Who reviews the delivery" (93-95) and "The mechanical check" (65-67).** "WHEN a delivery is to be reviewed THEN the planning session reviews it in its own context; a fresh session… when the planning session carried out the tasks itself…" and "a command runs each task's proof once…". In-place work has no tasks and no delivery review; the item sets its check in R1 "Work done in place" instead. Doubtful: true for every delivery that has tasks, silent on in-place work. Not rewritten (the item rewrites R1 only). Mark **T for work with tasks; gap for in-place work**.
+4. **`capabilities/review.md` R2 "A revised meaning" (49-51) and "The ask for a revised meaning" (53-55), and "What every plan review reads" (39: "the approved meaning and the tasks").** They assume the owner already approved the meaning when the review revises it. For beyond-simple work with no design choice the plan is reviewed first and the owner approves the reviewed plan once, so there is no earlier approved meaning to revise. **U for that path, not rewritten.** Related: `capabilities/review.md` R7 "A correction within the meaning" (148-150) uses "protected meaning", which is the approved meaning; before the single ask nothing is approved. Same mark.
+5. **`capabilities/model-selection.md` R2 "The check of the delivery" (88-90): "the check runs on the planner's profile, whether in the planner's own context or in a fresh session".** The item rewrites this requirement, but this scenario is not in its text and is not stated to be kept; for in-place work the checker is the main session on the intake profile, not a planner. Also "The planner" (55-57: "an executor profile never plans"; picked by openness and reach) is carried into the item's rewrite, but the item's text only shows the change to "One planner"/"The planner at the item ask"; check that the planner's profile for simple work is the normal planner by that rule. **Doubtful, inside a requirement the item already rewrites; the rewrite must carry the scenario.**
+6. **`capabilities/research.md` R3 "The parts affected" (39-40: "every part… listed before the tasks are written") and "Simple work" (46-48: "the list of affected parts… is all the research it records").** In-place work has no tasks and no parts list (its record holds "the files changed"). Not rewritten. **Doubtful (gap for in-place).**
+7. **`capabilities/sessions.md` R3 "A plan that needs a fresh reviewer" (82-84) and "Held work" (94-96).** "WHEN a plan is recorded as written and its review is due by a fresh reviewer THEN the reviewer is started by that step." For beyond-simple work with a design choice the item moves the review after the owner's yes; the step that starts it changes (the plan is "written" before the yes, the review starts after it). **Doubtful; stays true in words, but the step it names moves.**
+
+Requirements checked and left **T** (not needing a rewrite): `authority.md` R2 (23-27), R4 (55-61), R5 (76-98; "named in the one ask" at 96-98 still holds because the ask lists the known actions); `execution.md` R1 (5-14: a task may be done in the planning session; the item's simple-work planner still hands tasks to a worker and in-place work has no task); `execution.md` R6; `planning.md` R2, R10, R11, R12 (all about tasks or plans, which in-place work has none of, but none says in-place work has them); `research.md` R3 "Beyond the repository"; `owner-approvals.md` R3, R4 (75-77), R6, R7; `proportion.md` R1 (6).
+
+### B. Group 1: simple work has one ask that holds the tasks, or the owner sees the tasks
+
+Capabilities
+- `capabilities/proportion.md:80`, "one ask that holds what is wanted and the tasks, no review of the plan…". **R** (Idx R3 "Simple work").
+- `capabilities/proportion.md:109`, "its plan lists the parts affected and the tasks". **R** (Idx R4 "The record of simple work" keeps it; true).
+- `capabilities/review.md:18`, "the owner sees them in the one ask, and the check of the delivery reads the result against them". **R** (Idx review R1 "Tasks on the simple path").
+- `capabilities/owner-approvals.md:26`, "the ask gives the item…, the parts affected, the tasks, the three ratings…". **R** (Idx "Simple work to approve").
+- `capabilities/sessions.md:210`, "asks the owner once for the item and its plan together". **R** (Idx sessions R9 "Simple work").
+- `capabilities/execution.md` has no such line in its base; the item adds "The plan of simple work".
+
+Cards
+- `govkit/cards/planning.md:164-170` (`write-simple-tasks`): "Write the tasks now, in the plan draft… the one ask covers them… The work is asked once, at `approve-meaning`: after the owner's yes and `govkit open`, take `plan written` with their words". **U**.
+- `govkit/cards/planning.md:178-179`: "For simple work it checks the whole plan, tasks included; for other work it runs before the tasks are written". **U**.
+- `govkit/cards/planning.md:199-204`: "Simple work has no stop before this one: put each follow-up… in this same ask". **U** (the ask is now at what is wanted, `approve-intent`).
+- `govkit/cards/planning.md:271-273`: "`plan written` is for a changed Meaning and the first tasks; for simple work it goes to `execute`, since no plan review is due". **T** for the route; wording tied to the plan-ask must follow.
+- `govkit/cards/delivery-review.md:36`, "Check that the work stayed within what the owner approved in the one ask". **T** (ask is still one; the tasks are no longer in it, so "its listed parts" at line 38 is now the planner's list).
+- `govkit/cards/completion.md:43-45`, "merged on the owner's yes to its one ask". **T**.
+- `govkit/cards/completion.md:75-77`, "Simple work has no ask here: its one yes was given at the plan". **U** ("at the plan" becomes "at what is wanted").
+
+Rules
+- `govkit/rules/ratings.md:4` (summary), "firm when the owner is asked". **U** for simple work (ratings are firm after the yes).
+- `govkit/rules/ratings.md:48-51`, "At the ask the ratings are firm… The owner sees the three ratings, a line of reason for each". **U** for simple work (Idx R2 "Simple work after the yes").
+- `govkit/rules/ratings.md:74-80`, "simple work… one ask, no review of the plan, a review of the delivery, and a report… The owner sees its tasks in the one ask". **U**.
+- `govkit/rules/follow-ups.md:60-62`, "Simple work is asked once and does not stop again". **T**.
+- `govkit/rules/research.md:26-28`, "For simple work that list is all the research it records". **T**.
+- `govkit/rules/always.md:69-72` (and AGENTS.md 185-188), "The owner may name the simple path… for the scope the owner names". **T** (but see group 5).
+- `govkit/rules/always.md:13-14` is in AGENTS.md prose, not the managed block: see below.
+
+Records
+- `govkit/records/plan.md:7-10`, "For simple work… its tasks are written before the ask, so that the one yes covers the whole plan". **U**.
+- `govkit/records/plan.md:132-133`, "For simple work the tasks are written before the ask, with no Tests or Documentation block". **U** (they are written after the yes).
+- `govkit/records/plan-ledger.md:31-37` (Shown to the owner), "For simple work it is the one ask: the item, why it is the least, the exact text…, the parts affected, the tasks, the ratings and what a yes does". **U**.
+- `govkit/records/plan-ledger.md:255` ("Does the result stay within…" `When: simple`) **T**. `govkit/records/governance-ledger.md:9-10, 37` (`When: simple` sections) **T**.
+
+Docs
+- `govkit/docs/ratings-policy.md:60` (table row "The asks": "one: the item…, the parts affected, the tasks, the ratings, and what a yes does"); `:62` ("Review of the plan: none: the owner sees the tasks in the one ask"). **U**.
+- `govkit/docs/ratings-policy.md:182-190` (the choice "Direct work becomes the simple path": "the one ask now shows the owner the tasks"); `:290-299` ("Simple work is merged on its one yes… the one ask says that a yes has the work built"); `:668` ("The owner sees the tasks in the one ask", in "The weakest place", about line 662-666). Decision records of past choices. **U in words (they state the old shape); a decision record, not a rule**: add a dated note rather than rewrite.
+- `govkit/docs/action-command.md:29, 243, 341-355, 444`: "for simple work the Meaning drafted in the drafts folder"; "refused on the simple path, where the tasks are part of what the owner approved: more than was approved is a new ask"; "The simple path… the tasks are written in the plan draft before the ask, and the check runs on the whole plan… The one ask shows the item…, the parts affected, the tasks…"; "for simple work the tasks are already in the draft that `open` moves in". **U**.
+- `govkit/docs/action-command.md:467`, "for simple work the ratings, Parts affected and the tasks". **T**.
+- `govkit/docs/completion.md:11-12, 103`, "For simple work the yes is the one given at the plan"; "Simple work… is asked once, at the plan". **U** (at what is wanted).
+- `govkit/docs/what-every-record-asks.md:375, 423` (generated from `records/plan.md` and `plan-ledger.md`): the two sentences above. **U**; regenerate, do not edit by hand.
+- `govkit/docs/hand-over.md:106-109`, "for simple work, and where no planner could be started, `govkit open` makes it at the yes to the plan". **U**.
+- `govkit/docs/hand-over.md:747-749`, "tasks of simple work are handed to a worker with `govkit hand --unit tasks`". **T**.
+
+Design, needs, trace, README, AGENTS
+- `govkit/design.md:61-67` (Simple path: "The owner is asked once, with what is wanted and the tasks."). **U**.
+- `govkit/design.md:132` (table Planning: "simple work is asked once, with what is wanted and its tasks"). **U**. `:136` ("none for simple work, which is merged on its one yes and reported"). **T**.
+- `govkit/needs.md:70` (L28): "For simple work the whole plan, tasks included, is checked and fingerprinted before the one ask, which shows the item, the parts affected, the tasks, the ratings and what a yes does". **U**. `:139` (C12): "merge on the yes recorded at the plan". **U** in "at the plan".
+- `govkit/trace.md:22` ("the merge on the yes recorded at the plan"), `:63` ("`write-simple-tasks` puts the tasks into the one ask"). **U**.
+- `README.md:47-51`: "The owner is asked once, with what is wanted, the parts affected and the tasks." **U**. `README.md:7` ("at three points, or at one for simple work") **T**.
+- `AGENTS.md:13-16` (not in the managed block): "the owner is asked once, then it is built by a worker, checked, merged and reported". **T** (no tasks mentioned; "built by a worker" is untrue for in-place work, see group 5).
+
+### C. Group 2: the main session plans simple work, or no planner for simple work
+
+Capabilities
+- `capabilities/sessions.md:208-210` ("no planner is started: the session that took in the request plans it… as today"). **R**.
+- `capabilities/model-selection.md:61` ("simple work has no separate planner and is planned by the session that took it in"). **R**. `:64` ("work beyond simple, on a host that can start a planner"). **R**.
+- `capabilities/owner-approvals.md:75-77` ("by the change's planner, which the kit starts at that yes, or in the same session where the host cannot start one"). **T**.
+
+Cards
+- `govkit/cards/planning.md:7-12`: "For work beyond simple the kit starts the change's planner at that yes… Simple work stays with the main session and its one ask". **U**.
+- `govkit/cards/planning.md:36-38`: "A main session whose work is beyond simple, on a host that can start a session, will not write the plan". **U** (now also simple work).
+- `govkit/cards/planning.md:64-69`: "A main session told to work on a wanted item that is beyond simple starts its planner as at a yes… Simple work, the planner itself, and a session on a host that cannot start one go on at `develop-meaning`". **U**.
+- `govkit/cards/planning.md:122-134` (`approve-intent`): "On 'approve and plan now' for work beyond simple, the route starts the change's planner… On 'approve and stop' nothing is started". **U**.
+- `govkit/cards/planning.md:135-140`: "When the intent is one small item, the plan is drafted and its Meaning written before this stop, and one check… The intent and the meaning are then put as one decision in one ask". **U** (in-place and simple work are asked at what is wanted without a plan). Possibly **T** for beyond-simple small items; the item's R1 "One small item with its plan" keeps it.
+- `govkit/cards/planning.md:150-153`: "For simple work no branch or worktree exists until the owner says yes; a planner writes in the change's folder, where nothing is committed until that yes". **U** (the planner starts at the yes to what is wanted and the plan is committed on that yes, Idx execution).
+- `govkit/cards/planning.md:316-318`: "the main session when the work is simple or the host cannot start a session". **U**.
+- `govkit/cards/planning.md:264-266` ("Before the owner's yes to the plan nothing is committed on the change's branch"). see group 3.
+- `govkit/cards/completion.md:75-77` see group 1.
+
+Rules
+- `govkit/rules/always.md:109-113` (rendered at `AGENTS.md:225-229`): "From that yes, one planner owns a change beyond simple to its end… Simple work has no separate planner: the main session plans it and owns it to its end, as it does any work where the host cannot start a session." **U**. This is the source of the managed block in AGENTS.md, which `node govkit/bin/render.mjs --static` regenerates; AGENTS.md lines 93-247 match its output byte for byte (checked with diff). `govkit/rules/always.md:4` (summary "a main session owns a request and one planner owns a change") **T**. `govkit/rules/always.md:104-108` ("A session… owns a request until the owner's yes to what is wanted") **T**.
+- `govkit/rules/ratings.md:154-160`: "For work beyond simple the kit starts it on this profile at the owner's yes to what is wanted… the main session that took the request writes what is wanted, and plans only simple work." **U**.
+- `govkit/rules/ratings.md:176-180`: "a main session from the first look on when the work is simple or the host cannot start a session. A main session whose change goes to a planner is not compared with the planner's profile". **U** (for simple work).
+- `govkit/rules/ratings.md:157-160, 172-174` ("research before the first look runs on fixed profiles") **T**.
+
+Docs
+- `govkit/docs/hand-over.md:25-31` ("Simple work stays with the main session"); `:104-109` ("for simple work… `govkit open` makes it at the yes to the plan"); `:609-613` ("a main session when the work is simple or no planner can be started"); `:643` ("For work beyond simple, the owner's yes… moves the work from the main session to one planner"); `:675-677` (refusal `simple-work`: "the main session plans that"); `:682-685` ("Simple work has no planner. A separate planner would ask simple work twice… Moving it to its own planner is the wanted item `simple-work-approved-by-its-item`." **already names this item; becomes true history once delivered**). **U** (except 682-685).
+- `govkit/docs/ratings-policy.md:98-102, 596-626` ("A main session is not compared with the planner's profile": "a main session when the work is simple"; "leaving the planner's model out of the ask until simple work has its own planner"), `:659-672` ("The weakest place: Simple work is planned at low effort (the normal planner)… checked by its own planner, in its own context"; "a second session for each piece is the cost the simple path exists to remove"). **U**; `:659-672` is partly **T** (the planner on the normal planner still checks its own delivery) but its "second session… the cost" argument is the one the item overturns.
+- `govkit/docs/action-command.md:319-330` ("A main session whose change goes to a planner… for work beyond simple"), `:379-385` ("For work beyond simple, at the owner's yes to what is wanted… Otherwise… for simple work, on a host that cannot start a session"), `:418-423` ("The carry-on in the same session is kept for two cases only… for simple work and on a host that cannot start a session"). **U**.
+- `govkit/docs/completion.md:87-88` ("A main session that completes simple work keeps its name"). **U** (the planner of simple work is renamed `done · <change>`, the main session only for work done in place).
+- `govkit/docs/hand-over.md:425-426` same sentence. **U**.
+
+Design, needs, trace, README, AGENTS
+- `govkit/design.md:151-159` ("For work beyond the simple path the kit starts the planner at that yes"), `:167-168` ("Simple work has no separate planner: the main session plans it and owns it to its end. A second session would mean a second ask."), `:153-156`. **U**.
+- `govkit/needs.md:63` (L8), `:81` (L35: "For simple work, and on a host that cannot start a session, the calling session carries on"), `:82` (L36), `:78` (L31), `:85` (L39). **U**.
+- `govkit/trace.md:142` ("the carry-on for simple work and a host that cannot start a session"), `:93` ("a worker of simple work is started through the kit") **T**. `:142` **U**.
+- `AGENTS.md:225-229` (rendered from `rules/always.md:109-113`). **U**. `AGENTS.md:13-15` ("it is built by a worker") **U for in-place work**.
+- `README.md` has no planner sentence for simple work. **T**.
+
+### D. Group 3: the owner approves the plan before its review; tasks written after the yes; nothing committed before the owner approves the plan
+
+Capabilities (all inside rewritten requirements unless stated)
+- `capabilities/proportion.md:84` (Other work: "the owner approves what is wanted and its plan, a fresh reviewer reviews the plan before any task is carried out"), `:92` ("nothing is built before the owner's yes to what is wanted and to how it will be built"). **R** (Idx R3 "Other work", "Nothing is built before a yes").
+- `capabilities/review.md:9` ("WHEN the plan of work beyond the simple path is approved and its tasks are written THEN the plan is reviewed"). **R**.
+- `capabilities/owner-approvals.md:16-18` ("A meaning to approve"), `:171` (R10 "tasks are written and the plan is reviewed"). **R** (R1 and R10 rewritten). R8 body (125, 131-133): **U, not rewritten** (see A.1).
+- `capabilities/execution.md:36-42` ("The owner approves the plan… nothing is committed there before the owner approves the plan"). **R**.
+- `capabilities/planning.md:133-141` (R8 "nothing is committed and no branch exists… only drafts are deleted"). **R**.
+- `capabilities/review.md:49-55` ("A revised meaning… owner approves the revision"), `:39`, `:148-150`: **U, not rewritten** (see A.4).
+- `capabilities/authority.md:23-27` ("the planner revises the meaning as a whole, the owner approves it once, and the tasks are then brought in line"). **T**.
+
+Cards
+- `govkit/cards/planning.md:3-6` (Purpose: "have the owner approve the plan's meaning and write its tasks"). **U**.
+- `govkit/cards/planning.md:148-153` (`develop-meaning`: "For simple work no branch or worktree exists until the owner says yes"). **U**.
+- `govkit/cards/planning.md:174-181` (`write-meaning`: "for other work it runs before the tasks are written, and says so"). **U** for the no-design-choice path (tasks come first).
+- `govkit/cards/planning.md:182-204` (`approve-meaning`: "Stop: always… The plan is still written and reviewed… nothing is built until the owner says go ahead"). **U** (stop is before review only for design-choice work; for no-design-choice it follows the review).
+- `govkit/cards/planning.md:205-211` (`write-tasks`, `When: beyond`: "In the worktree, write the plan's Tests and Documentation sections, then the tasks"). **U** (order differs by path).
+- `govkit/cards/planning.md:225-230` (route `plan written` → plan-review, decided by `approve-meaning`, `write-simple-tasks`, `write-tasks`). **U**.
+- `govkit/cards/planning.md:261-266` ("Before the owner's yes to the plan nothing is committed on the change's branch, and a no removes everything"). **U** (Idx execution: the plan of simple work and a plan reviewed first are committed before their yes).
+- `govkit/cards/planning.md:270-276` (`corrected`/`plan written` route notes: "`plan written` is for a changed Meaning and the first tasks"; "hand planning to a fresh context… first review"). **T/U**: the route set changes.
+- `govkit/cards/plan-review.md:18, 21` ("The command says whether the Meaning is unchanged since its approval… Blocked if… the Meaning has changed since its approval"). **U** for a plan reviewed before approval.
+- `govkit/cards/plan-review.md:3-6` ("Check the whole plan before anything is built"). **T**.
+- `govkit/cards/execute.md` has no approval sentence. **T**.
+
+Rules
+- `govkit/rules/findings.md:26-37` ("purpose, wanted items or meaning: protected meaning… a meaning change stops for the owner"). **T**; `:56-62` (counting "since the last approval, completion or owner-answer entry") **T** but the count anchors on an approval entry the reviewed-first path writes after the review.
+- `govkit/rules/ratings.md:55` ("Before the owner's yes the planner sets each rating"), `:86-91` ("After a revised meaning the owner approved, the planner checks the revision in its own context"). **U** for reviewed-first plans (see A.4).
+- `govkit/rules/ratings.md:81-83`, `:92-98` ("work that no longer fits the simple path has its plan reviewed by a fresh reviewer"). **T**.
+- `govkit/rules/always.md:31-33` ("The plan names each such action the work needs, and the owner's yes covers those"). **T**.
+- `govkit/rules/follow-ups.md:71-74` ("At the completion of work beyond the simple path the order is…"). **T**.
+
+Records
+- `govkit/records/plan.md:131` ("Written after the approval: the tests, the documentation, then the tasks."). **U** (reviewed-first plans write the tasks before the approval).
+- `govkit/records/plan-ledger.md:18` (`re-check:` line for a revised meaning), `:32` (Shown to the owner). **U** for the same reason.
+- `govkit/records/plan-ledger.md:50-60` (plan-review entry `meaning-unchanged`). **U**.
+- `govkit/records/governance-ledger.md:28-33` (Shown to the owner: "'If you say yes' last"). **T**; the item's R1 adds the path to it.
+
+Docs
+- `govkit/docs/action-command.md:29-31` ("before the plan is approved (the meaning stage)"), `:243`, `:442-445` ("The tasks are written in the worktree after it, and `plan written --owner` is taken there"), `:486-497` ("From `plan-review: passed` on… After a revised Meaning, a plan review may be made in context only when the newest approval entry's `re-check:` line says…"). **U**.
+- `govkit/docs/ratings-policy.md:62` (table row "Review of the plan… by a fresh reviewer, before any task is carried out"); `:305-313` ("work raised off the simple path has its plan reviewed… before more is built and ends with the owner's acceptance"). **T**.
+- `govkit/docs/completion.md:132-133` ("acceptance ask of work beyond the simple path"). **T**.
+- `govkit/docs/hand-over.md:747-770` ("Who reviews follows the work's ratings"; "A rating raised after the owner's yes brings its review with it"). **T**.
+
+Design, needs, trace, README, AGENTS
+- `govkit/design.md:52-58` (A plan beyond the simple path is reviewed by a fresh reviewer), `:65-67` ("the owner approves what is wanted and the plan, a fresh reviewer reviews the plan, and the owner accepts the change"). **U**: order and the owner's asks change by path.
+- `govkit/design.md:132, 141` ("approves what is wanted, then the plan's meaning"; "Simple work has no plan review: planning's route goes to execute"). **U** / **T**.
+- `govkit/needs.md:63` (L8: "nothing committed on the branch until the yes to the plan, when the branch is first brought up to the default branch; otherwise at the yes to the plan"). **U**. `:70` (L28), `:71` (L29). see group 1.
+- `govkit/trace.md:63`, `:117-118`. **U/T**: the stops listed change.
+- `README.md:36-45` ("1. planning… 2. plan review: a fresh reviewer checks the plan before it is built… The owner is asked at three stops: what is wanted, the plan's meaning, and the final acceptance."). **U**.
+- `AGENTS.md:17-18` (outside the managed block): "**All other work** is approved, planned, reviewed by a fresh reviewer, built, reviewed and accepted by the owner." **U** (order differs by path).
+
+### E. Group 4: a fresh session reviews the delivery when the planning session carried out the tasks, or a task may be done in the planning session
+
+Capabilities
+- `capabilities/execution.md:6, 12-14` ("unless it is a small, bounded, low-risk edit that is cheaper to do in the planning session… the planning session may do it in its own context"). **T**.
+- `capabilities/review.md:93-95` ("a fresh session reviews it instead when… the planning session carried out the tasks itself"). **T for work with tasks; gap for in-place work** (see A.3). Not rewritten by the item.
+- `capabilities/model-selection.md:88-90` (check of the delivery on the planner's profile). see A.5.
+
+Cards
+- `govkit/cards/execute.md:30-33` ("A task whose Where line says why it is small enough to do here is done here"), `:34-37` (planner makes a fix itself when small), `:66-67` ("The planner may run this action here or hand it whole to an executor"). **T**.
+- `govkit/cards/delivery-review.md:73` ("Who reviews: the start output says which case holds… When a fresh session is due, the route that recorded the delivery starts it"). **T**.
+- `govkit/cards/delivery-review.md:9-13` (Profile planner; Isolation: by independent-review). **T**.
+
+Rules
+- `govkit/rules/ratings.md:100-112` ("The delivery review is made by the planning session in its own context. A fresh session makes it when… the planning session carried out the tasks itself (the evidence says 'this session')…"). **T for work with tasks**; says nothing of in-place work.
+- `govkit/rules/ratings.md:117-124` ("A task is done by a fresh worker by default. It is done in the planning session only when it is such an edit and cheaper to do in place."; the term "in place" is already used here for a task, not for a whole piece of work: **name clash with the item's "done in place"**). **T**, but rename or distinguish.
+- `govkit/rules/always.md:119-121` ("Research, the tasks and the reviews may go to workers in fresh contexts"). **T**.
+
+Records
+- `govkit/records/plan.md:179-184` ("Where: `a worker` is the default, and simple work is always done by a worker. Say `here` only for other work… A task done here means a fresh…"). **T**: in-place work has no tasks, so "simple work is always done by a worker" holds for planned simple work.
+- `govkit/records/plan-ledger.md`: the evidence and delivery-review sections ("this session") **T**.
+
+Docs
+- `govkit/docs/ratings-policy.md:68-71` ("On either path a fresh session reviews the delivery in place of the planning session when risk is rated high, when the planning session carried out the tasks itself…"), `:65` (row "Who checks the result: the planning session"), `:208-215` (the choice "high risk is a fourth reason for a fresh review…"). **T** for planned work; group 5 for "either path"; `:65` and `:659-672` carry the weakest-place argument. 
+- `govkit/docs/hand-over.md:772-782` ("A fresh reviewer is needed when… the planning session carried out a task itself… This holds on the simple path too"). **T**.
+- `govkit/docs/action-command.md:299-304`, `:350-352` ("The delivery review holds the simple path's own question"). **T**.
+
+Design, needs, trace, README, AGENTS
+- `govkit/design.md:55-58` ("by a fresh reviewer when… the planning session carried out the tasks itself"). **T**.
+- `govkit/trace.md:122` ("`needsFresh` and `whoReviews` in `bin/lib/deliver.mjs`"). **T**.
+- `README.md`: no sentence. `AGENTS.md`: no sentence. `govkit/needs.md`: no row states it (the review rows are in the C series; not read in full, see "Not checked").
+
+### F. Group 5: "either path", "the other path", or a count of two paths that a third way (in place) would make untrue
+
+Capabilities
+- `capabilities/proportion.md:86-87` ("An item on either path… on either path"), `:91` ("work is on either path"), `:105` ("On either path the records hold…"), `:121` ("as on the other path"). Item rewrites them to "any path" and "Every path"; **R**. But the item's own R4 text still reads "as on the other path" in the scenario "A worker on the simple path" (line `#### Scenario: A worker on the simple path` in the item). **That one line stays untrue after the rewrite; change it to "as for any other work".**
+- `capabilities/proportion.md:104` (R4 heading: "Every path leaves the same trace"). **R/T**.
+- `capabilities/research.md:39` ("on any path"). **T**.
+- `capabilities/owner-approvals.md:125, 132` ("approve what is wanted, to approve the plan and to accept the change, simple work stops once"; "at those three points only, or at two"). Counts of the ways through (simple one stop, other work three). **U, not rewritten** (A.1).
+- `capabilities/authority.md:55-57` ("The owner names the path… the simple path"). **T**.
+
+Cards, rules, records
+- `govkit/cards/planning.md:28-29` ("The ratings decide which path the work takes: do not ask the owner which path to take. When they make it simple work…"). **T**; add the four-way choice.
+- `govkit/rules/ratings.md:74-77` ("All other work is beyond the simple path."), `:92-98`. **U/T**: "beyond" now splits into two.
+- `govkit/rules/always.md:56-72` (rule 4: "Simple work… the owner may name the simple path"), `AGENTS.md` copy at 172-190. **T**.
+- `govkit/records/governance-ledger.md:9-10` ("`> When: simple`… `> When: beyond`… only for work beyond it"), `govkit/records/plan.md:7-8`. **T** for the two `When:` flags, but they have only two values; the item's four ways and the "in place" path need a flag or a decision that in-place work uses no plan at all (it has no plan).
+- `govkit/records/items.md`, `govkit/records/README.md`: no sentence on paths. **T**.
+
+Docs
+- `govkit/docs/ratings-policy.md:54-57` ("is simple work and takes the simple path… All other work is beyond the simple path"), `:59-66` (a two-column table, "Simple work | Work beyond the simple path"), `:68` ("On either path a fresh session reviews the delivery…"), `:282` ("work on either path has a wanted item"), `:305-313`. **U** (two columns, "either path").
+- `govkit/docs/ratings-policy.md:271-278` ("Rejected: a second, shorter card and record for simple work"). **T** as history.
+- `govkit/docs/action-command.md:341-357`, `:467`. **T/U**.
+- `govkit/docs/what-every-record-asks.md:217-253, 302-387, 555-567` (every "Due only when the work is on the simple path" / "beyond the simple path"). Generated from the `When:` lines; **U** only if a `When:` flag is added or changed.
+- `govkit/docs/hand-over.md:747-770`. **T**.
+
+Design, needs, trace, README, AGENTS
+- `govkit/design.md:61-67` ("All other work is beyond the simple path"), `:132-141` (action table). **U**.
+- `govkit/trace.md:92` ("the simple path's routes and the raise off it"), `:93` ("Every path leaves the same trace"). **T/U**.
+- `README.md:47-51` ("**Simple work**… takes the simple path"); `README.md:7` ("three points, or at one for simple work"). **U**: README names two ways.
+- `AGENTS.md:13-18` ("**Simple work**… **All other work**…" and "There is one way to work here"). **U**: lists two ways; in-place work and the two beyond-simple ways are not named. Also `AGENTS.md:19-21` (operational and read-only work) **T**.
+
+## Repository surfaces
+- `.govkit/drafts/plan-simple-work-approved-by-its-item/item.simple-work-approved-by-its-item.md`: the item, read first (What changes and all seven requirement blocks). exists.
+- `capabilities/proportion.md`, `owner-approvals.md`, `review.md`, `sessions.md`, `model-selection.md`, `execution.md`, `planning.md`: the seven the item rewrites. exists.
+- `capabilities/authority.md`, `completion.md`, `research.md`, `records.md`, `distribution.md`: not rewritten; `authority.md` and `research.md` mostly T; `completion.md` has two untrue scenarios. exists.
+- `govkit/cards/planning.md` (350 lines, read whole), `execute.md`, `delivery-review.md`, `completion.md`, `plan-review.md`, `worker.md` (all read). exists.
+- `govkit/rules/ratings.md` (196 lines, whole), `always.md`, `findings.md`, `follow-ups.md`, `research.md` (the hit passages). exists.
+- `govkit/records/plan.md`, `plan-ledger.md`, `governance-ledger.md` (the passages around each hit); `items.md`, `capability.md`, `README.md`, `header.md`, `follow-ups.md`, `research.md` (grep, no hit). exists.
+- `govkit/preamble/*.md`, `govkit/standards/*.md`: grepped, no hit. exists.
+- `govkit/docs/*.md`: read at each hit; `placement.md`, `install-and-update.md`, `front-half-proposal.md` have no hit (`front-half-proposal.md` is a dated proposal, not a statement of the shape); `example-agent-run.md` hits are all "Simpler alternatives" or "plan review" in a recorded example run. exists.
+- `govkit/design.md`, `needs.md`, `trace.md`, `README.md`, `AGENTS.md`. exists.
+- `AGENTS.md:93-247` equals `node govkit/bin/render.mjs --static` (diff empty); the source is `govkit/rules/always.md` plus the preambles. exists.
+
+## External sources
+none needed: the repository answers the question.
+
+## What this changes
+- **The item must rewrite requirements it does not yet name:** owner-approvals R8 (heading, body and "A change with nothing unusual"); completion R1 ("Simple work is finished", "Simple work with a finding left") and R2 (the body's "for simple work the check of the delivery judges them"); review R2 ("A revised meaning", "The ask for a revised meaning"), review R7 ("A correction within the meaning") and review R4 ("Who reviews the delivery" and "The mechanical check", for in-place work). Doubtful and worth a sentence each: research R3 ("The parts affected", "Simple work"), sessions R3 ("A plan that needs a fresh reviewer"), model-selection R2 "The check of the delivery" (carry it in the rewrite). Without these, authority R1's "simple work would make untrue a requirement its item did not name" would stop the work.
+- One line of the item's own text stays untrue after its rewrite: proportion R4, scenario "A worker on the simple path" says "as on the other path".
+- The plan's list of texts to change: `govkit/cards/planning.md` (lines 3-12, 36-38, 64-69, 122-153, 164-211, 225-230, 261-276, 316-318), `govkit/cards/plan-review.md:18, 21`, `govkit/cards/completion.md:75-77`, `govkit/rules/always.md:109-113` (then re-render AGENTS.md), `govkit/rules/ratings.md` (4, 48-51, 74-83, 154-160, 176-180), `govkit/records/plan.md` (7-10, 131-133), `govkit/records/plan-ledger.md` (18, 31-37, 50-60), `govkit/docs/{ratings-policy,action-command,completion,hand-over}.md` at the lines above, `govkit/docs/what-every-record-asks.md` (regenerate), `govkit/design.md` (61-67, 132, 151-168), `govkit/needs.md` (L8, L28, L31, L35, L36, L39, C12), `govkit/trace.md` (22, 63, 142), `README.md` (7, 36-51), the unmanaged prose of `AGENTS.md` (13-18).
+- The rule "A task done in the planning session" (`govkit/rules/ratings.md:117-124`) uses "in place" for a task; the item's "done in place" is a whole piece of work. One of them needs another name.
+
+## Not checked
+- The code under `govkit/bin/` and `tests/govkit/` (outside the folders named) and `legacy/` (left out as instructed); the kit's behaviour (refusals `simple-work`, `plan-raised`, `no-yes`; `simpleOnBranch`, `plan written` for simple work) will have to change with the texts, but only the texts were listed.
+- `govkit/needs.md` rows other than those quoted (the lines are keyed C and L; I read L8, L26, L28, L29, L31, L35, L36, L39, C5, C12, not every row).
+- `govkit/docs/example-agent-run.md` (1696 lines): only grepped; its hits are a recorded example run and state no rule. `govkit/docs/hand-over.md` and `ratings-policy.md` were read at their hits, not whole. Line numbers in docs are of the worktree at the base and will drift as the item edits them.
+- `capabilities/distribution.md` and `records.md`: grepped for approval and review words; no hit.
+- No tests were run.
+
+## Supersedes
+none
+
+---
+
+entry: 67
+kind: note
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: cfa6b6118
+summary: With risk and openness set high by the owner, the further evidence the plan needs is how a real agent behaves on each of the four ways; it can only be gathered once the new cards exist, so it is a task of the change (trial runs), and no further outside reading would change the design
+concerns: simple-work-approved-by-its-item
+
+## Question
+The owner set risk and openness to high after the research was done. What more research does that call for (alternatives compared from outside, or new evidence), before the plan is put to them? Only this session can judge it, since it turns on what the design still leaves uncertain.
+
+## What was read
+The five research reports drafted for this change (in `.govkit/drafts/plan-simple-work-approved-by-its-item/research.report.md`) and the kit's live-check standard (`govkit/standards/live-check.md`).
+
+## Answer
+The alternatives are already compared from outside sources for the one choice outside practice bears on (the lowest tier: six schemes, the third report). What stays uncertain is not a design choice but behaviour: whether agents that read the new cards keep to the four ways. No reading settles that; runs do, and they need the cards to exist. So the evidence is gathered as one task of the change, by the live-check standard, before acceptance. Fairly sure; the standard itself is untried here.

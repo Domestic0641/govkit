@@ -2907,3 +2907,129 @@ Build this item now: nothing depends on anything, and the move of dagster-etl wi
 - the-skill-md-error-table-row-for-check-r-20261208: taken up by move-helper-small-faults
 - a-change-to-the-move-helper-landed-while-20261207: left; this change answers its last clause for itself (the move in flight is named in the ask) and nothing more of it
 - every other open follow-up: not applicable to this item
+
+---
+
+entry: 31
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: approve.
+base: d01ba68fb
+summary: The item on simple work is widened into one item on the whole shape: one first ask for all work, then four ways through by the ratings (done in place, simple with its own planner, a plan asked before its review when it has a design choice, a plan asked after its review when it has none)
+concerns: simple-work-approved-by-its-item (proportion, owner-approvals, review, sessions, model-selection, execution, planning)
+checked: 2026-12-08T21:18:55.169Z
+recorded: 2026-12-08T21:24:54.962Z
+
+## Approved
+- item simple-work-approved-by-its-item
+
+## Shown to the owner
+First look (a first guess): risk middle, openness low, reach middle.
+
+### Item 1 of 1: The ratings decide where you are asked and who plans the work
+
+- Capability: proportion (existing), owner-approvals (existing), review (existing), sessions (existing), model-selection (existing), execution (existing), planning (existing)
+- Depends on: work-has-one-place-and-owner
+
+**Contributes to**
+
+- proportion: the ratings give one of four ways through, each with its own stops, planner and check.
+- owner-approvals: the first ask says which way the work will go and what follows your yes; an ask on a plan leads with the decisions that are yours.
+- review: tasks of simple work are judged by the check of the delivery; work done in place is checked by the session that did it and by the kit; a plan with no design choice is reviewed before you see it.
+- sessions: simple work gets a planner of its own, and only work done in place stays with the session you talk to.
+- model-selection: the planner of simple work runs on the cheaper profile its ratings pick.
+- execution: the plan of simple work is committed on your yes to what is wanted, and a plan reviewed before your yes is committed for its review.
+- planning: a no to a plan removes everything written for it, its branch included.
+- Objective: Owner's time: one stop for simple work and no second look at a plan the review then changes. Cost: the cheaper planner plans simple work, and the smallest work starts no other session at all.
+
+**Why**
+
+Today simple work is put to you with a task list you do not need, and larger work with a plan no reviewer has read, which the review then often changes. The session you talk to, the costliest one, plans all simple work, and even a two-line edit goes through a plan, a worker and a review.
+
+**What changes**
+
+- **Every piece of work starts with one ask about what is wanted**: the item or items, their order, and for the one to begin on, which of the four ways below its ratings give and when you will next hear of it.
+- **Work small enough to do in place** (all three ratings low; it changes only wording in a document or the value of a setting, in one or two files of the kinds the project lists as safe to edit in place; it changes no requirement and no code; one look or one command shows it is right): after your yes the session you are talking to makes the edit itself, checks it, merges it and reports, showing you the change itself. No planner, no tasks, no worker, no reviewer.
+- **Other simple work** (risk and openness low, reach low or middle): at your yes the kit starts a planner on the cheaper profile. It lists the parts affected, sets the ratings firm, writes the tasks, hands them to a worker, checks the delivery itself, merges and reports. You are not shown the tasks and not asked again unless the work is blocked.
+- **Work beyond simple that has a design choice** (openness middle or high): the planner asks you before the plan is reviewed, and the ask starts with the decisions that are yours, each with its options and a recommendation. After your yes the plan is reviewed and built, and you are asked again only if the review changes what you approved, and to accept the change at the end.
+- **Work beyond simple with no design choice** (openness low; its risk or reach is what puts it beyond simple): the planner writes the plan and its tasks and a fresh reviewer reviews it first. You are asked once, on the reviewed plan, and told what the review found and what was corrected. You accept the change at the end.
+- **A plan of simple work that goes outside its item comes back to you**: if the planner finds the work needs something the item does not say, or something it lists as not included, nothing is built and the plan is put to you for approval.
+- **Work that turns out bigger than it was rated** moves up: work in place that needs a third file, code or a requirement goes to a planner as simple work, and you are told; simple work whose ratings rise takes the way its new ratings give, so you are asked about its plan before anything more is built.
+- The kit itself checks the edit before it merges it as "done in place": a change that touches a requirement, a file outside the project's list, or more than two files is refused and goes to a planner.
+
+**You will see**
+
+- The first ask names the way the work will go ("done here", "planned and built with no further ask", "you are asked about its design before the review", "you are asked once on the reviewed plan").
+- For a small fix: no task list in the ask, and a report at the end that names the tasks done.
+- For a two-line edit: the report shows the change itself and the result of its check.
+- For larger work with no design choice: one ask on a plan that says what the review found.
+
+**Not included**
+
+- Any change to the acceptance at the end of work beyond simple.
+- Any change to how work is rated, or to the three ratings themselves.
+- A list of the parts affected in the ask for simple work: the planner lists them after your yes, and the ratings and what the item says are what bound the work.
+- A second pair of eyes on work done in place: its narrow test and the report that shows the change stand in for one.
+- Skipping the item for the smallest work: it still has one, so every change can be traced to your yes.
+
+Planner: when you say yes, it starts on the normal-planner (claude-bridge/claude-fable-5-2 · medium), picked by the ratings: openness low, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The ratings decide where you are asked and who plans the work (simple-work-approved-by-its-item).
+
+Recommended next step: Plan this item now, in this session, which the owner named as its planner. It depends on work-has-one-place-and-owner, which is delivered. It is rated high for risk, openness and reach, so its plan is put to the owner before its review, here in the same ask as the item, because the change already has its place. The owner said what matters most: the fewest stops, each at the level of detail the work needs.
+## How it was worked out
+The owner was asked to approve the plan for the item as first approved (simple work asked on its item alone) and chose to revise instead. Their words: "can you confirm the overall shape and how the decisions are made using the three factors. main session: identifies wanted item(s) and their order, asks for approval to record them and to begin planning the next one. (approval 1). extremely simple work (1-2 small doc or setting updates): done in context within main session. simple work: goes right to a planner, who writes the plan, skips review, and dispatches worker, and then planner reviews the work in its own context and provides a report of completion. (no more stops unless blocked). other work: opens a new planner; if there are design decisions that the user needs to weigh into, then it asks the owner for decisions / direction on those decisions before review, after which there is no further stop unless review changes protected meaning; if there are no substantial design decisions (low openness), the plan goes right to review and then the owner approves the reviewed plan. this ensures the user approves the plan at the level of detail required in the fewest possible stops based on criteria of openness, reach and risk." Then: "extremely simple work - i am saying it should happen in main context. who reviews it - that's what i meant [the planner reviews simple work in its own context]. yes acceptance at the end stays [for other work]. how does the agent decide what's extremely simple vs simple. ... i'd rather plan this change as part of this larger requirement."
+
+Settled by those words: the smallest work is done by the session the owner talks to; simple work goes to a planner at the yes to what is wanted and that planner checks the delivery in its own context; acceptance at the end stays for work beyond simple; the stop on a plan falls before its review when openness is middle or high and after it when openness is low; the whole shape is planned as one change.
+
+Proposed here and put to the owner in this ask, not yet answered:
+- The test for work done in place. The owner asked how the agent tells it from simple work. Proposed: all three ratings low; only wording in a document or the value of a setting, in one or two files of kinds the project lists; no requirement and no code; one look or one command shows it right. The kit checks the change against that test before it merges it. The earlier planner had proposed a test by the session's judgment alone; the outside look (below) is why a list and a check by the kit were added.
+- Who checks work done in place: the session that did it, with the project's check, and the report shows the owner the change itself. No second session.
+- The ask for simple work no longer lists the parts affected, which the item as first approved had in it: the planner lists them after the yes, since the main session reads no code. The ratings and what the item says bound the work instead.
+- Simple work whose ratings rise is asked about its plan before more is built (today the owner is only told and accepts at the end), because the owner has not approved a plan for it.
+- A plan reviewed before the yes is committed on the change's branch for its review, and a no removes the branch. Two requirements that say nothing is committed before the owner approves a plan are reworded for it.
+
+Ruled out by the owner: dropping the acceptance at the end; keeping this item narrow and planning the rest apart.
+
+## Research relied on
+- Report 62 (the simple ask, its check and its fingerprint): the tasks are part of what the yes covers today only through the whole-plan fingerprint, and no planner is started for simple work; both can change without touching larger work.
+- Report 63 (the widened shape in the code and the project's records; it stopped at its budget: the first three points were read closely, the ask's composition, the tests and the texts only counted; reports 65 and 66 then read those): a merge with no change branch does not exist, so work done in place keeps a branch; reviewing a plan before the yes means committing the plan and its review before the yes, which is why the execution and planning requirements are reworded; of 15 plans that had a plan review, 10 came back to the owner for a second approval after its findings, and the main session spent 79% and nearly 100% of the cost of the two simple changes on record. The owner was told that this report stopped at its budget.
+- Report 66 (the texts that state today's shape): three more requirements had to be rewritten so that none is left untrue: who reviews a delivery, what a plan review reads, and the profile of the check of a delivery.
+- Report 64 (established practice, a short look at six schemes): the lowest tier is set by a closed list of kinds of change or a mechanical proof that the change is harmless, checked by something other than the author, and never by size alone; where the author alone decides, problems sit unnoticed. That shaped the test for work done in place (a list the project holds, checked by the kit, and a report that shows the change). The sources support asking before a design review when choices are open; they do not settle asking after the review when none is open, which rests on the owner's proposal and the 10 of 15 above.
+
+## Capabilities and overlaps
+All seven capabilities exist; none is new.
+- proportion: which path the ratings give, when the ratings are firm and what each path records are its question ("how much process does this work get").
+- owner-approvals: what each ask holds, and what holding means for simple work.
+- review: what is checked on each path and by whom.
+- sessions: which session owns simple work and work done in place.
+- model-selection: which work gets a planner and so a profile.
+- execution: what may be committed on the change's branch before the owner's yes.
+- planning: what a no to a plan removes.
+The path itself is said once, in proportion; the others name it.
+
+Overlaps:
+- The follow-up on asking either before or after the plan review (planning-takes-one-of-two-paths-an-optio-20261208): taken in.
+- The open plans card-lines-kept and move-helper-small-faults: kept apart. They change the card reader, two cards' lines and the move helper; this item changes no requirement they touch. Both are at their delivery review and will merge first; this change's plan is written on the code as it then stands.
+- The wanted item wanted-items-compatible (planning): kept apart; it adds a check on the set of items and touches none of these requirements.
+- The follow-up on the offer of a cheaper planner being a second ask (model-selection) and the one on a planner switching to the cheaper profile after the first look (sessions): left; they concern the offer, not the path.
+
+## Why these items
+One item. The owner described one outcome: they approve each piece of work at the level of detail it needs, in the fewest stops its ratings allow. The four ways through are cases of one rule in one requirement (the ratings decide which steps are done), and three items would each have to rewrite that same requirement. The owner also said to plan it as one change. The item keeps its name, since the change is named for it; its title and text are replaced.
+
+## What comes next
+Plan this item now, in this session, which the owner named as its planner. It depends on work-has-one-place-and-owner, which is delivered. It is rated high for risk, openness and reach, so its plan is put to the owner before its review, here in the same ask as the item, because the change already has its place. The owner said what matters most: the fewest stops, each at the level of detail the work needs.
+
+## Follow-ups read
+- planning-takes-one-of-two-paths-an-optio-20261208 (owner-approvals): taken up by this item.
+- the-offer-of-a-cheaper-planner-is-put-as-20261208 (model-selection): left; it is about the offer at an ask, not the path.
+- a-planner-on-a-stronger-profile-than-the-20261208 (sessions): left, for the same reason.
+- record-submit-checks-a-plan-s-scenario-t-20261208 (planning): left; it is a fault this change's own planning will meet, not part of what is wanted.
+- a-research-worker-s-valid-result-is-refu-20261208 (sessions): left; met twice more here. The cause was seen: at the stage before the plan is approved, the take-in looks for the planning session's start in the main folder and not in the change's folder.
+- each-task-s-proof-covers-only-its-own-fi-20261208, the-live-check-standard-asks-that-a-live-20261208 (planning) and the other open follow-ups for these capabilities: not applicable to what is wanted here.
