@@ -226,6 +226,11 @@ Loaded in every session, inside an action or not.
 - Research, the tasks and the reviews may go to workers in fresh contexts.
   Every worker returns to the planning session, and commits nothing. A
   worker that is blocked gets its direction from the planning session.
+- When the host tells this session that a worker has ended, or wakes it at
+  a set time, run `govkit next <name>` before anything else, in the form
+  the message gives when it names one. A turn that is running finishes what
+  it was doing first. The command files the result or says how the worker
+  stands; nothing is decided from the words of the notice.
 - Judge each return when it comes in, by its entry: was the proof observed,
   and does the result match what was asked? Do not re-read the worker's
   work in full; the delivery review does that.
@@ -263,7 +268,7 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
   will see it (`--whole`: with every template, rule and standard in full).
   `node govkit/bin/govkit.mjs help` shows the commands: `next`, `start`,
   `rule` and `standard` (each prints one text whole), `route`, `draft`, `open`,
-  `items`, `item show` and `item drop`, `hand` and `hand wait`, `hold`, `models`, `follow-up`,
+  `items`, `item show` and `item drop`, `hand`, `hand wait`, `hand stop` and `hand again`, `hold`, `models`, `follow-up`,
   `install`, `update`, `version`, `release`, `status`, `help`.
 - `govkit/docs/install-and-update.md`: how to cut a release, install it in
   a project, update it and read the version; which files are the kit's and
@@ -273,7 +278,7 @@ own for an action, and the profile that takes in new requests (`intake`: the nor
   Read `govkit/rules/capabilities.md` before writing a requirement. That rule is the same for every project. For the kit's own
   capabilities, the stages are `planning`, `execution`, `review` and
   `completion`, and the concerns that hold at every stage are `authority`,
-  `model-selection`, `owner-approvals`, `records` and `research`.
+  `model-selection`, `owner-approvals`, `records`, `research` and `sessions`.
 - `govkit/audit/`: the inventories of the old kit and the
   recommendations made from them.
 - `govkit/needs.md`: what the cards ask of commands. `govkit/trace.md`:

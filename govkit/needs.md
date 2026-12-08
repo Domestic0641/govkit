@@ -28,6 +28,10 @@ command starts another context).
 | A9 | input | List a ledger's entries by header summary; print an entry by number | `records/README.md` |
 | A13 | input | Only the steps of a card and the sections of a record whose `When:` condition holds for the plan's ratings, with a line on the card naming the steps left out and why; a plan with a `Review:` line is given all of them | the `When:` lines of the cards and of `records/plan.md` and `records/plan-ledger.md` |
 | A14 | check | A record is complete when every section due for the plan's ratings is answered; a route decided only by steps that are not due is not offered | the same `When:` lines |
+| A15 | dispatch | A hand-over that does not wait: the worker is started so that the host tells this session when it ends and wakes it at twice the expected time; the command prints the worker's name, the expected time and where that figure comes from, and when the first check is due | `conduct-research`, `hand-tasks`; Notes "A worker that is out" of the four cards that hand work |
+| A16 | write | One command (`govkit next <name>`) for the notice and for a timed wake-up: a stopped worker's result in form is filed into the drafts, its session closed and its wake-ups removed, and what it found printed; one that stopped without a result is recorded as failed with its last words; one still running is shown with its minutes against the expected time and its last lines, and a next check lies ahead | `rules/always.md` 6; Notes "A worker that is out" |
+| A17 | write | Move the next check of a worker that is out; stop a worker, which records its hand-over as failed and keeps its session; an hour past the first check only stopping or telling the owner is offered | Notes "A worker that is out" |
+| A18 | input | On a host that cannot tell or wake a session, and outside any session: the hand-over says so and names the command that waits for the worker | Notes "A worker that is out"; `rules/ratings.md`, "What independent means" |
 
 ## purpose
 
@@ -83,7 +87,7 @@ command starts another context).
 | R1 | input | At the plan's commit: the Purpose, the wanted item, the research entries the plan cites, the Meaning and the Tasks | `read-plan` |
 | R2 | write | The commit reviewed, each input supplied, the reviewer and model | `records/plan-ledger.md, plan-review` |
 | R3 | check | The Meaning is unchanged since its approval entry; write the result | `read-plan` |
-| R4 | dispatch | For the first review of a plan with ratings, and for a plan whose Review line says review or challenge: a worker in a fresh context that gets R1, the template and the ratings with their reasons, and nothing from the planner | `rules/ratings.md`, "Who reviews" and "What independent means"; card Notes |
+| R4 | dispatch | For the first review of a plan with ratings, and for a plan whose Review line says review or challenge: a worker in a fresh context that gets R1, the template and the ratings with their reasons, and nothing from the planner; started by the route `plan written`, which names the command where it could not start one; the review comes back as A16 says | `rules/ratings.md`, "Who reviews" and "What independent means"; card Notes |
 | R5 | check | When R4 holds, the entry's reviewer is `independent` | `rules/ratings.md` |
 | R6 | check | When openness is raised to middle or high after the plan review passed, `execute` is refused until the plan is checked again on the two questions for an open problem | `rules/ratings.md`, "Who reviews" |
 
@@ -93,7 +97,7 @@ command starts another context).
 |---|---|---|---|
 | E1 | input | The Tasks and, for each, the Meaning lines it realizes | `read-tasks` |
 | E2 | dispatch | An executor in a fresh context for the whole action, when the planner hands it over | card Notes |
-| E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else, started on the profile the tasks call for (the executor, or their `Profile:` line); tasks of different profiles are refused in one hand, naming which go together | `hand-tasks` |
+| E3 | dispatch | A worker for a task or a group of tasks, with E1 for those tasks and nothing else, started on the profile the tasks call for (the executor, or their `Profile:` line); tasks of different profiles are refused in one hand, naming which go together; handed by the planner's own command and never by a route, without a wait (A15) | `hand-tasks` |
 | E4 | write | The commit and the task number on each evidence entry | `records/plan-ledger.md, evidence` |
 | E5 | check | Every task has an evidence entry with a proof observed | card Records |
 | E6 | input | The model and reasoning level for each role: the owner's choice at the hand-over, the change, the project or the host, the narrowest winning; else the profile the ratings pick, with its model and effort from the project's, the host's or the kit's `profiles` | `config/model-roles.yaml`; `bin/lib/models.mjs`; `bin/lib/profiles.mjs` |
@@ -105,7 +109,7 @@ command starts another context).
 | D1 | input | The plan, the diff from the branch's start and the evidence entries | `read-delivery` |
 | D2 | write | Every changed file with the task that names it, or "no task" | `read-delivery` |
 | D3 | write | The commits reviewed, the reviewer and model | `records/plan-ledger.md, delivery-review` |
-| D4 | dispatch | When the work's risk is rated high, the planning session carried out a task itself, the mechanical check (D7) has a flag or the change is over the size set in `govkit.yaml`, and the review is the first or substantially new: a worker in a fresh context that gets D1, D2 and D7, and nothing from the planner or executor | `rules/ratings.md`, "Who reviews"; card Notes |
+| D4 | dispatch | When the work's risk is rated high, the planning session carried out a task itself, the mechanical check (D7) has a flag or the change is over the size set in `govkit.yaml`, and the review is the first or substantially new: a worker in a fresh context that gets D1, D2 and D7, and nothing from the planner or executor; started by the route `delivered`, after the mechanical check (D7) has run; the review comes back as A16 says | `rules/ratings.md`, "Who reviews"; card Notes |
 | D5 | check | When D4 holds, the entry's reviewer is `independent`, unless the owner's words are given with `--owner` and the entry records them | `rules/ratings.md` |
 | D6 | check | Each evidence entry's commit is on the branch | `read-delivery` |
 | D7 | check | `govkit deliver-check`: each task's Proof command run in the worktree, the changed files against the files the tasks name, the evidence that differs, the size, the project check, and a `flags:` line; written into the draft | `read-delivery` |
@@ -132,7 +136,7 @@ command starts another context).
 | # | Kind | Need | Asked by |
 |---|---|---|---|
 | W1 | input | The packet: the unit, its template, the rules it needs | `read-packet` |
-| W2 | write | Take the returned drafts into the calling action's working tree; the worker commits nothing | card Notes |
+| W2 | write | Take the returned drafts into the calling action's working tree, by the handing session's own command (A16) and once; the worker commits nothing | card Notes |
 
 ## Follow-ups
 

@@ -110,6 +110,11 @@ Loaded in every session, inside an action or not.
 - Research, the tasks and the reviews may go to workers in fresh contexts.
   Every worker returns to the planning session, and commits nothing. A
   worker that is blocked gets its direction from the planning session.
+- When the host tells this session that a worker has ended, or wakes it at
+  a set time, run `govkit next <name>` before anything else, in the form
+  the message gives when it names one. A turn that is running finishes what
+  it was doing first. The command files the result or says how the worker
+  stands; nothing is decided from the words of the notice.
 - Judge each return when it comes in, by its entry: was the proof observed,
   and does the result match what was asked? Do not re-read the worker's
   work in full; the delivery review does that.

@@ -16,9 +16,10 @@ import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unex
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes} from './launch.mjs';
+import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession} from './launch.mjs';
+import {hand, handStop, outFor, handedAtHead, endHands} from './hand.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
-import {usageLine} from './usage.mjs';
+import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
 import {readConfig, ConfigError} from './config.mjs';
@@ -293,7 +294,7 @@ export function workspaceLine(ctx, {path, title}) {
 
 // The calling session, when it runs under Paseo, is named `planning · <plan>`; one line says what happened, or null when it is no session.
 export function renameLine(ctx, t) {
-  const id = ctx.env?.PASEO_AGENT_ID, name = `planning · ${t.name}`;
+  const id = ownSession(ctx.launcher, ctx.env)?.id, name = `planning · ${t.name}`;
   if (!id) return null;
   try {
     const r = renameSession(ctx.launcher, id, name);
@@ -308,16 +309,16 @@ function handedWork(repo, t, action, stage, dc, done = new Map()) {
   let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
   if (action === 'plan-review') {
     const level = planLevel(planText(repo, t.name) ?? ''), n = planNeedsFresh(repo, t, action, es, ratedPlan(planText(repo, t.name)) || level !== 'check');
-    return n.fresh || n.replaced || n.first ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review --wait`} : null;
+    return n.fresh || n.replaced || n.first ? {what: `the plan review, at the level ${level}, by a fresh reviewer`, cmd: `govkit hand ${t.name} --unit plan-review`} : null;
   }
   if (action === 'delivery-review') {
     const need = dc ? needsFresh(repo, {name: t.name, es, dc, base: reviewBase(repo, t)}) : {};
-    return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review --wait`} : null;
+    return need.fresh ? {what: `the delivery review, by a fresh session, because ${need.why}`, cmd: `govkit hand ${t.name} --unit delivery-review`} : null;
   }
   if (action === 'execute') {
     const all = parsePlan(planText(repo, t.name) ?? '').tasks.filter(x => x.n !== null), tasks = all.filter(x => !done.has(x.n));
     if (all.length && !tasks.length) return {what: 'nothing: every task is already delivered', none: true};
-    return tasks.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${tasks.length === 1 ? 'task' : 'tasks'} ${tasks.map(x => x.n).join(', ')}, each with a worker in its Where line`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${tasks.map(x => x.n).join(',')} --wait`} : null;
+    return tasks.length && tasks.every(x => !/^here\b/i.test(x.where.trim())) ? {what: `${tasks.length === 1 ? 'task' : 'tasks'} ${tasks.map(x => x.n).join(', ')}, each with a worker in its Where line`, cmd: `govkit hand ${t.name} --unit tasks --tasks ${tasks.map(x => x.n).join(',')}`} : null;
   }
   return null;
 }
@@ -452,7 +453,7 @@ function startRun(ctx, opts) {
   // The receipts of the drafts a restart keeps as they were.
   if (keep && prior.receipts) record.receipts = Object.fromEntries(Object.entries(prior.receipts).filter(([f]) => record.drafts[f] && !toWrite.some(w => w.path === record.drafts[f].path)));
   // What the calling session has used so far (docs/completion.md, "Cost"); a restart of the same action keeps the first reading.
-  const agent = env?.PASEO_AGENT_ID;
+  const agent = ownSession(ctx.launcher, env)?.id;
   if (look) record.firstLook = look;
   if (keep && prior.usage0) record.usage0 = prior.usage0;
   else if (ctx.launcher?.kind === 'paseo' && agent) { const u = usageOf(ctx.launcher, agent); if (u) record.usage0 = {ref: agent, ...u}; }
@@ -471,7 +472,10 @@ function startRun(ctx, opts) {
   const given = Object.entries(heldBy(ctx).starts ?? {}).filter(([k, v]) => k.startsWith(`${t.name}:`) && v.sections).map(([, v]) => v.sections);
   const parts = splitInputs(inputs), hashes = Object.fromEntries(parts.sections.map(x => [x.title, sha1(x.text)]));
   // Work that will be handed gets a short start: the target, the findings, what is handed and how, what to do on its return, the routes. `--full` prints everything.
-  const handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done);
+  let handed = opts.auto || opts.full ? null : handedWork(repo, t, action, stage, dc, done);
+  // A reviewer a route (or an earlier hand) already started for this commit is not handed again: the text says so and names no command.
+  const reviewUnit = handed && handed.cmd ? (action === 'plan-review' ? 'plan-review' : action === 'delivery-review' ? 'delivery-review' : null) : null, was = reviewUnit ? handedAtHead(ctx, {target: t.label, unit: reviewUnit}) : null;
+  if (was) handed = {what: `${handed.what} was already handed for this commit (${was.id}, ${was.state}); it returns by itself, and no hand command is run`, started: true};
   remember(ctx, 'starts', startKey, {head: record.head, date: today(), sections: opts.auto || handed ? before?.sections : hashes});   // an auto start prints nothing, and a short one prints no section, so they add nothing to what the session was given
   if (opts.auto) return {output: '', drafts: paths, dir, records: startRecords(ctx, t, dir, record)};
   // The card: whole the first time this session is given it, a line after that (unless `--full`). It is held by the kit's own text of the stage.
@@ -494,7 +498,7 @@ function startRun(ctx, opts) {
     const found = parts.sections.find(x => x.title === 'Open findings')?.text ?? '## Open findings\n\nnone';
     full = [`# Start (short, the work is handed): ${action} for ${t.label}`, '', parts.head.replace(/^# .*\n+/, '').trimEnd(), '', found, '',
       ...(done.size ? ['## Already delivered', '', ...[...done].map(([n, e]) => `- task ${n}: evidence entry ${e}; neither its text in the plan nor the code changed since`), ''] : []),
-      '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : [`- Hand it and wait for it: ${handed.cmd}`, '',
+      '## What will be handed', '', `- ${handed.what}`, ...(handed.none ? [`- Take the route, which needs no new evidence entry: govkit route ${action} ${t.name} delivered`, ''] : handed.started ? [''] : [`- Hand it: ${handed.cmd}`, '',
       '## When it returns', '', `- Judge the return by its entry: the summary, the findings and the cost the command prints. Do not do the work again.`, `- Submit the drafts: govkit record submit ${t.name}`, `- Take a route: ${routesOf(a0, fol)}`, '']),
       `To print the plan, the items, the requirements, the standards and the card: govkit start ${action} ${t.name} --full`].join('\n') + '\n' + `\nThe drafts are in ${shownPath(ctx, dir)}.\n` + hint;
   } else {
@@ -642,7 +646,7 @@ function checkIndependent(repo, t, action, dir, started, name, owner) {
 // The usage trailers of a route (docs/completion.md, "Cost"): the calling session's use since the start, and each worker taken.
 export function usageTrailers(ctx, started) {
   const out = [], u0 = started?.usage0, l = ctx.launcher;
-  if (u0?.ref && l?.kind === 'paseo' && ctx.env?.PASEO_AGENT_ID === u0.ref) {
+  if (u0?.ref && l?.kind === 'paseo' && ownSession(l, ctx.env)?.id === u0.ref) {
     const now = usageOf(l, u0.ref);
     if (now) out.push(`Govkit-Usage: ${usageLine({model: now.model, input: Math.max(0, now.input - (u0.input ?? 0)), output: Math.max(0, now.output - (u0.output ?? 0)), cached: Math.max(0, now.cached - (u0.cached ?? 0))})}`);
   }
@@ -650,6 +654,8 @@ export function usageTrailers(ctx, started) {
     for (const top of [...new Set([ctx.repo, primaryTop(ctx.repo)])]) {
       let h = null; try { h = JSON.parse(readFileSync(join(top, '.govkit', 'hand', String(id), 'hand.json'), 'utf8')); } catch { continue; }
       if (h?.usage?.model) out.push(`Govkit-Worker-Usage: ${usageLine(h.usage)}`);
+      // A result that came back: its kind, the minutes it ran and how it came back, for the expected time of the next of its kind.
+      if (h?.state === 'returned' && typeof h.minutes === 'number' && h.minutes >= 0) out.push(`Govkit-Worker-Result: ${resultLine({kind: h.unit, minutes: h.minutes, came: h.came ?? 'later'})}`);
       break;
     }
   }
@@ -694,6 +700,44 @@ export function autoStart(ctx, t, actions, {any = false} = {}) {
   const r = start(ctx, {action, name: t.name, auto: true});
   return [readStart(draftDir(ctx.repo, t)), `started ${action} for ${t.label} again: this session started it before and it is the next action. Its card is as printed earlier (govkit start ${action} ${t.name} --full prints it).`, r.records];
 }
+// The reviewer a route makes due, started as `govkit hand` would: after `plan written` a plan review that needs a fresh reviewer, after `delivered` a delivery
+// review that does (its start runs the mechanical check). Returns the lines to print in place of the next command, or null when nothing is due or nothing
+// is to be started from here (simple work, a review in the planner's own context). A route never hands tasks. With no launcher or outside a session, or when the
+// start fails or is uncertain, the route stands and the lines name what failed and the command to run by hand. Never throws.
+function startReviewer(ctx, doc, t, {action, name, to}) {
+  const unit = action === 'planning' && name === 'plan written' && to === 'plan-review' ? 'plan-review' : action === 'execute' && name === 'delivered' && to === 'delivery-review' ? 'delivery-review' : null;
+  if (!unit) return null;
+  const {repo} = ctx, l = ctx.launcher, by = `govkit hand ${t.name} --unit ${unit}`;
+  const what = unit === 'plan-review' ? 'the plan review, by a fresh reviewer' : 'the delivery review, by a fresh reviewer';
+  try {
+    let cmd = by;
+    if (unit === 'plan-review') {
+      const due = handedWork(repo, t, 'plan-review', 'open', null);
+      if (!due) return null;
+      cmd = due.cmd;
+    }
+    const was = handedAtHead(ctx, {target: t.label, unit});
+    if (was) return [`${what} was already handed for this commit (${was.id}, ${was.state}); no second reviewer is started`];
+    const why = !l ? 'this call has no launcher' : !ownSession(l, ctx.env) ? 'this call is not inside a session the host can tell when the review is back' : null;
+    if (why) return unit === 'plan-review' ? [`${what} is due, and it is not started from here (${why}); run: ${cmd}`] : [`a fresh reviewer, if one is due, is not started from here (${why}); the start of the review says who reviews: ${runLine(to, t)}`];
+    if (unit === 'delivery-review') {
+      // The hand-over's own start runs the mechanical check; it is started here to know whether a fresh reviewer is due, and hands the review only when it is.
+      const auto = autoStart(ctx, t, ['delivery-review'], {any: true});
+      if (!auto) return null;
+      let es = []; try { es = parseLedger(readAt(repo, 'HEAD', planLedger(t.name)) ?? '').entries; } catch { /* none */ }
+      const need = needsFresh(repo, {name: t.name, es, dc: auto[0].deliverCheck, base: reviewBase(repo, t)});
+      if (!need.fresh) return null;
+    }
+    const made = hand(ctx, {name: t.name, unit});
+    const lines = made.output.split('\n').filter(x => x && !/^started \S+ for .* again: this session started it before/.test(x));
+    const a = doc.actions.find(x => x.id === unit);
+    return [`${what} was handed:`, ...lines,
+      `When the review is back (the host tells this session, or a timed check does): run govkit next ${t.name}, judge the review by its entry, then take one of its routes: ${routesOf(a, followsOf(planText(repo, t.name)))}.`,
+      `This session was not shown the review's card; to print it: govkit start ${unit} ${t.name} --full`];
+  } catch (e) {
+    return [`${what} was not started: ${firstLine(e).replace(/^[a-z-]+ \([a-z-]+\): /, '')}; the route stands; run: ${by}`];
+  }
+}
 export const route = (...a) => inCommand(() => routeRun(...a));
 function routeRun(ctx, opts) {
   const {repo, kitRoot, env} = ctx, {action, route: name} = opts, doc = load(kitRoot);
@@ -709,6 +753,10 @@ function routeRun(ctx, opts) {
   const routes = [...a.routes, ...defaults.filter(d => !a.routes.some(r => r.name === d.name))], names = routes.map(r => r.name);
   let r = routes.find(x => x.name === name);
   if (!r) throw refuse('no-such-route', 'retry-safe', `"${name}" is not a route of ${action}; the routes are: ${names.join(', ')}${didYouMean(name, names)}.`);
+  // A step cannot be recorded as done while a worker handed for it is out; the three routes that give a step up stop that worker instead (below, before they commit).
+  const givingUp = ['blocked', 'findings', 'withdrawn'].includes(name), outNow = outFor(ctx, {target: t.label, action});
+  if (outNow.length && !givingUp)
+    throw refuse('worker-out', 'stop', `${name} is refused: the worker ${outNow[0].id} (${outNow[0].unit}) handed for ${action} is still out. Look at it: govkit next ${t.name}; or stop it: govkit hand stop ${outNow[0].id} --why "<reason>". The routes blocked, findings and withdrawn stop it themselves.`);
   // The plan is drafted in the drafts folder and checked there; the change is opened only on the owner's yes (`govkit open --approved`).
   const meaning = action === 'planning' && stage === 'intent' && name === 'plan written';
   if (meaning && !existsSync(join(draftDir(repo, t, stage), 'plan.md')))
@@ -1017,7 +1065,12 @@ function routeRun(ctx, opts) {
   };
   if (action === 'completion' && name === 'accepted') return accepted(ctx, {t, r, entries, dir, started, message, branch, report: opts.check ? report : null});
   if (opts.check) return report([], kept ? [kept] : []);
-  const lines = [];
+  const lines = [], gaveUp = [];
+  // A step given up stops the worker handed for it first, through the hand-over's stop; its session is left open and its record says it failed.
+  if (givingUp) for (const w of outNow) {
+    try { gaveUp.push(`stopped the worker ${w.id} (${w.unit}) handed for ${action}: ${handStop(ctx, {id: w.id, why: `the step ${action} was given up by the route ${name}`}).output.split('\n')[0]}`); }
+    catch (e) { gaveUp.push(`the worker ${w.id} (${w.unit}) handed for ${action} could not be stopped: ${firstLine(e).replace(/^[a-z-]+ \([a-z-]+\): /, '')}; it may still be running: govkit hand stop ${w.id}`); }
+  }
   if (earlier) lines.push(`commit: ${shortOf(repo, earlier)} on ${RECORDS_BRANCH}: ${pathsOf(repo, earlier)} (made by an earlier try)`);
   else if (onRecords.length || artifacts.length) {
     let done = null;
@@ -1088,12 +1141,20 @@ function routeRun(ctx, opts) {
     const wt = worktreeOf(repo, branch) ?? join(primaryTop(repo), worktreeDir(t.name));
     spaces.push(`kept: ${branch} and its worktree: they hold commits. To remove them later: git worktree remove ${wt} && git branch -D ${branch}`);
   }
+  if (!bare && name === 'withdrawn') {
+    // The workers of the change are closed and their wake-ups removed, beside the archiving of its workspaces; a failure stops nothing.
+    const e = endHands(ctx, {name: t.name});
+    spaces.push(...e.ended.map(x => `removed: ${x.replace(/^closed: /, '')}`), ...e.failed.map(x => `kept: ${x}`));
+  }
   if (!bare && name === 'withdrawn' && ctx.launcher) {
     const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
-  const out = [...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), `next: ${r.to} for ${t.label}`];
-  if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t));
+  const out = [...gaveUp, ...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), `next: ${r.to} for ${t.label}`];
+  // The reviewer that is due is started by the route that makes it due; otherwise the next command is printed.
+  const review = !carryOn && stage === 'open' && !bare ? startReviewer(ctx, doc, t, {action, name, to: r.to}) : null;
+  if (review) out.push(...review);
+  else if (ACTIONS.includes(r.to) && !carryOn) out.push(runLine(r.to, t));
   if (action === 'planning' && name === 'intent approved')
     out.push('', '## What can be planned now', '', ...readyLines(repo), '', 'Run: govkit start planning <a name>', `Then: govkit draft <a name> plan --items <id>`);
   if (carryOn) out.push(...meaningSteps(doc, kitRoot), '', `Then: govkit draft ${t.name} plan --items ${intent.items.map(x => x.id).join(',') || '<id>'}`);
@@ -1201,7 +1262,7 @@ function checkPlanWritten(ctx, {t, started, intent, entries, text, partly = fals
 // The start record after approve and plan now: the committed drafts are gone, nothing is marked checked, no hand or usage is counted twice.
 function carryStart(ctx, {dir, started, gone, name}) {
   for (const f of gone) rmSync(join(dir, f), {force: true});
-  const agent = ctx.env?.PASEO_AGENT_ID, reading = ctx.launcher?.kind === 'paseo' && agent ? usageOf(ctx.launcher, agent) : null;
+  const agent = ownSession(ctx.launcher, ctx.env)?.id, reading = ctx.launcher?.kind === 'paseo' && agent ? usageOf(ctx.launcher, agent) : null;
   updateStart(dir, cur => {
     const o = {...(cur ?? started), carriedOn: name, hands: [], drafts: Object.fromEntries(Object.entries((cur ?? started).drafts ?? {}).filter(([f]) => !gone.includes(f)))};
     for (const k of ['check', 'recordsCommit', 'recordsRoute', 'recordsDrafts', 'independent', 'usage0']) delete o[k];
@@ -1331,7 +1392,7 @@ function openRun(ctx, opts) {
     rmSync(dir, {recursive: true, force: true});
     const paths = Object.values(record.drafts).map(d => d.path), ws = workspaceLine(ctx, {path: wt, title: t.name}), named = renameLine(ctx, t);
     return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
-      ...(ctx.env?.PASEO_AGENT_ID ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named planning · ' + t.name}.`] : []),
+      ...(ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named planning · ' + t.name}.`] : []),
       `Go on in the worktree: cd ${wt}`, `Then: write the tasks (the step write-tasks), then govkit route planning ${t.name} "plan written"`, YES_RECORDED].join('\n') + '\n', worktree: wt, branch, drafts: paths};
   } catch (e) {
     if (ok) throw e;

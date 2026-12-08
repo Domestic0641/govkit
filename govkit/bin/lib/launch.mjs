@@ -68,16 +68,16 @@ export function paseoProjectFolders(env = process.env) {
 }
 
 // Runs the launcher's command. {ok, out, why}: never throws, so each caller decides whether a failure is fatal.
-function run(l, args) {
-  const r = spawnSync(l.cli, args, {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26});
+function run(l, args, env) {
+  const r = spawnSync(l.cli, args, {encoding: 'utf8', timeout: LIMIT_MS, ...(env ? {env} : {}), stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26});
   readsChanged();
   if (r.error) return {ok: false, timedOut: r.error.code === 'ETIMEDOUT', why: firstLine(r.error.code === 'ETIMEDOUT' ? `${l.cli} ${args[0]} timed out` : r.error.message)};
   if (r.status !== 0) return {ok: false, out: r.stdout, why: firstLine(r.stderr) || firstLine(r.stdout) || `${l.cli} ${args[0]} exited ${r.status}`};
   return {ok: true, out: r.stdout};
 }
 // Runs a command whose answer is JSON. {ok, json, why}.
-function runJson(l, args) {
-  const r = run(l, args);
+function runJson(l, args, env) {
+  const r = run(l, args, env);
   if (!r.ok) return r;
   try { return {ok: true, json: JSON.parse(r.out)}; } catch { return {ok: false, exitedZero: true, why: `${l.cli} ${args[0]} gave no JSON: ${firstLine(r.out)}`}; }
 }
@@ -130,8 +130,28 @@ export function hasModel(l, {provider, model}) {
   return r.json.some(m => (typeof m === 'string' ? m : m?.id ?? m?.model) === model);
 }
 
-export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile, child = false}) {
+// `notify` is the id of the session to tell when the worker ends (hand-over.md, "The launcher"). On Paseo the worker is then created through the
+// local service, as a child of that session and not detached, because a detached worker gives no notice; the answer says `notice: true`. When the
+// service refuses or cannot be reached, the plain start is used and the answer says `notice: false` and why. Without `notify` nothing changes:
+// a worker started from inside a session (`child`) is detached as before.
+export function startWorker(l, {workspace, cwd, title, provider, model, thinking, labels = {}, prompt, logFile, child = false, notify = null, env = process.env}) {
   if (l.kind === 'paseo') {
+    // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
+    const uncertain = why => Object.assign(new Error(why), {uncertain: true});
+    // The session must be in the folder asked for. If Paseo says otherwise, stop it: it would work on the wrong files.
+    const checkWhere = (ref, where) => {
+      if (where && resolve(where) !== resolve(cwd)) {
+        runJson(l, ['archive', ref, '--force', '--json']);
+        throw new Error(`paseo started the session in ${where}, not in ${cwd}; it was stopped and archived`);
+      }
+    };
+    let noticeWhy = null;
+    if (notify) {
+      const made = createWithNotice({env, caller: notify, workspace, title, provider, model, thinking, labels, prompt});
+      if (made.uncertain) throw uncertain(made.why);
+      if (made.ref) { checkWhere(made.ref, made.cwd); return {ref: made.ref, kind: 'paseo', notice: true}; }
+      noticeWhy = made.why;
+    }
     const args = ['run', '--background', '--json'];
     // Called from inside a session, Paseo runs in the CALLER's workspace and ignores --cwd unless told otherwise
     // (seen 2026-12-04: a worker started in another repository). So: a named workspace, or none, which is the caller's own.
@@ -139,21 +159,14 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
     args.push('--cwd', cwd, '--title', title, '--provider', provider, '--model', model, '--thinking', thinking);
     for (const [k, v] of Object.entries(labels ?? {})) args.push('--label', `${k}=${v}`);
     args.push(prompt);
-    // A run that timed out, or exited 0 without a readable id, may have started the agent: the error says so.
-    const uncertain = why => Object.assign(new Error(why), {uncertain: true});
     const r = runJson(l, args);
     if (!r.ok) throw r.timedOut || r.exitedZero ? uncertain(r.why) : new Error(r.why);
     const ref = idOf(r.json, ['id', 'agentId', 'Id']);
     if (!ref) throw uncertain('paseo run gave no agent id');
-    // The session must be in the folder asked for. If Paseo says otherwise, stop it: it would work on the wrong files.
-    const where = r.json?.cwd ?? r.json?.Cwd;
-    if (where && resolve(where) !== resolve(cwd)) {
-      runJson(l, ['archive', ref, '--force', '--json']);
-      throw new Error(`paseo started the session in ${where}, not in ${cwd}; it was stopped and archived`);
-    }
+    checkWhere(ref, r.json?.cwd ?? r.json?.Cwd);
     // Started from inside a session it is that session's subagent, hidden in the GUI: detach it so it stands on its own.
-    const det = child ? run(l, ['agent', 'detach', ref]) : {ok: true};
-    return {ref, kind: 'paseo', ...(det.ok ? {} : {detachFailed: det.why})};
+    const det = child || notify ? run(l, ['agent', 'detach', ref]) : {ok: true};
+    return {ref, kind: 'paseo', ...(notify ? {notice: false, noticeWhy} : {}), ...(det.ok ? {} : {detachFailed: det.why})};
   }
   // Command line: a session of its own, so it outlives this process; its output goes to the log for lastWords.
   const fd = openSync(logFile, 'a');
@@ -162,7 +175,7 @@ export function startWorker(l, {workspace, cwd, title, provider, model, thinking
     child.on('error', () => {}); // a missing command shows as no pid below, not as a crash later
     if (!child.pid) throw new Error(`could not start ${l.cli}`);
     child.unref(); readsChanged();
-    return {ref: `pid:${child.pid}`, kind: 'cli'};
+    return {ref: `pid:${child.pid}`, kind: 'cli', ...(notify ? {notice: false, noticeWhy: NO_NOTICE} : {})};
   } finally {
     closeSync(fd);
   }
@@ -241,6 +254,15 @@ export function usageOf(l, ref) {
   } catch { return null; }
 }
 
+// When a Paseo session was created and when the host last had it change (the end of its last turn once it is idle): {created, updated} as Dates, or null.
+export function workerTimes(l, ref) {
+  try {
+    if (!l || l.kind !== 'paseo' || !ref || String(ref).startsWith('pid:')) return null;
+    const r = runJson(l, ['inspect', String(ref), '--json']), c = Date.parse(r.json?.CreatedAt), u = Date.parse(r.json?.UpdatedAt);
+    return r.ok && Number.isFinite(c) && Number.isFinite(u) && u >= c ? {created: new Date(c), updated: new Date(u)} : null;
+  } catch { return null; }
+}
+
 // Archives every workspace titled `title` whose folder is one of `paths` (a plan's workspaces: the primary checkout and the
 // change's worktree). {archived: [id], kept: [{id, why}]}; never throws. Nothing to archive is neither.
 export function archiveWorkspaces(l, {repo, paths, title}) {
@@ -263,3 +285,158 @@ export function archiveWorkspaces(l, {repo, paths, title}) {
 }
 // The lines of an archive: `removed` entries and `kept` entries, as the completion and the withdrawn route print them.
 export const archiveNotes = (r, title) => ({removed: r.archived.map(id => `workspace ${title} (${id}, archived)`), kept: r.kept.map(k => `workspace ${k.id ?? title} (${k.why})`)});
+
+// ---- The host's operations (hand-over.md, "The launcher"). Every adapter answers the same set; an operation a host lacks answers
+// {ok: false, cannot: true, why: 'this host cannot …'} and never throws, so the caller goes on as it did before the operation existed.
+export const OPERATIONS = ['start', 'startNotify', 'state', 'lastWords', 'usage', 'name', 'workspace', 'close', 'stop', 'wakeup', 'ownSession'];
+const NO_NOTICE = 'this host cannot tell a session when a worker ends';
+const CANNOT = {
+  startNotify: NO_NOTICE, usage: 'this host cannot read what a session used', name: 'this host cannot name a session', workspace: 'this host cannot make workspaces',
+  close: 'this host cannot close a session', stop: 'this host cannot interrupt a session', wakeup: 'this host cannot wake a session at a set time', ownSession: 'this host cannot name the session a command runs in',
+};
+// {<operation>: true | {cannot: <why>}} for the adapter `l` (null: the host has no launcher).
+export function operationsOf(l) {
+  const out = {};
+  for (const op of OPERATIONS) {
+    const has = l?.kind === 'paseo' || (l?.kind === 'cli' && ['start', 'state', 'lastWords'].includes(op));
+    out[op] = has ? true : {cannot: CANNOT[op] ?? `this host cannot ${op}`};
+  }
+  return out;
+}
+const cannot = op => ({ok: false, cannot: true, why: CANNOT[op]});
+const has = (l, op) => operationsOf(l)[op] === true;
+
+// The session a command runs in, or null: the only place that reads the host's own environment for it. {id} on Paseo inside a session.
+export function ownSession(l, env = process.env) {
+  if (!has(l, 'ownSession')) return null;
+  const id = String(env?.PASEO_AGENT_ID ?? '').trim();
+  return id ? {id} : null;
+}
+
+// Whether a named session is open, closed or gone: {state: 'open' | 'closed' | 'gone' | 'unknown', detail}. Never throws.
+export function sessionOpen(l, ref) {
+  try {
+    if (!has(l, 'close') || !ref || String(ref).startsWith('pid:')) return {state: 'unknown', detail: CANNOT.close};
+    const r = runJson(l, ['inspect', String(ref), '--json']);
+    if (!r.ok) return /not found|unknown|no such|does not exist/i.test(r.why ?? '') ? {state: 'gone', detail: r.why} : {state: 'unknown', detail: r.why};
+    const o = r.json ?? {}, status = String(o.Status ?? '').toLowerCase();
+    if (o.Archived === true || o.ArchivedAt || status === 'closed' || status === 'archived') return {state: 'closed', detail: o.Status ?? 'archived'};
+    return {state: 'open', detail: o.Status ?? ''};
+  } catch (e) { return {state: 'unknown', detail: firstLine(e?.message)}; }
+}
+
+// Closes (archives) one session. {ok: true, did} where did is false for a session already closed or gone; {ok: false, why} when it did not close; the
+// "cannot" answer on a host without it. A running session is interrupted first (archive --force).
+export function closeSession(l, ref) {
+  if (!has(l, 'close')) return cannot('close');
+  try {
+    const was = sessionOpen(l, ref);
+    if (was.state === 'closed' || was.state === 'gone') return {ok: true, did: false, state: was.state};
+    const r = run(l, ['archive', String(ref), '--force', '--json']);
+    if (r.ok) return {ok: true, did: true};
+    return /not found|unknown|no such|does not exist|already (archived|closed)/i.test(r.why ?? '') ? {ok: true, did: false, state: 'gone'} : {ok: false, why: r.why};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+// Interrupts a running session and leaves it open. {ok: true} (also for an idle one), {ok: false, why}, or the "cannot" answer.
+export function stopSession(l, ref) {
+  if (!has(l, 'stop')) return cannot('stop');
+  try {
+    const r = run(l, ['stop', String(ref), '--json']);
+    return r.ok ? {ok: true} : {ok: false, why: r.why};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+
+// ---- Timed wake-ups of a session: Paseo's heartbeats. A heartbeat is made for the session in PASEO_AGENT_ID of the process that makes it, takes a
+// five-field cron line (the minute is the finest step) and is dropped, and used up, when it falls in a running turn. So each time is its own
+// one-shot heartbeat at a fixed date and minute: it is exact, crosses midnight without a grid, and a dropped firing costs nothing else.
+const zoneOf = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } };
+// {minute, hour, day, month} of a moment in a time zone.
+function clockIn(date, timeZone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'}).formatToParts(date).map(x => [x.type, Number(x.value)]));
+  return {minute: p.minute, hour: p.hour, day: p.day, month: p.month};
+}
+// The one-shot cron line for a moment: the date and minute, in the zone.
+export const cronAt = (date, timeZone) => { const c = clockIn(date, timeZone); return `${c.minute} ${c.hour} ${c.day} ${c.month} *`; };
+// The moments of a series: `first`, then every `every` minutes while no later than `within` minutes after the first. Each moves up to the next whole minute.
+export function wakeTimes({first, every = 10, within = 60, now = new Date()}) {
+  const minute = 60_000, up = d => new Date(Math.ceil(d.getTime() / minute) * minute), floor = up(new Date(now.getTime() + 1));
+  let t = up(first); if (t < floor) t = floor;
+  const out = [];
+  for (let at = t.getTime(); at <= t.getTime() + within * minute; at += every * minute) out.push(new Date(at));
+  return out;
+}
+// Sets the wake-ups of `session`: {ok: true, ids, times: [Date], timeZone} or {ok: false, why} (those already made are removed again), or the "cannot" answer.
+// Each carries an expiry (its own time plus ten minutes, so none fires a day late) and the time zone.
+export function setWakeup(l, {session, first, every = 10, within = 60, prompt, name, timeZone = zoneOf(), now = new Date(), env = process.env}) {
+  if (!has(l, 'wakeup')) return cannot('wakeup');
+  if (!session) return {ok: false, why: 'no session to wake'};
+  const times = wakeTimes({first, every, within, now}), ids = [];
+  const environment = {...env, PASEO_AGENT_ID: String(session)};
+  try {
+    for (const [k, at] of times.entries()) {
+      const ttl = Math.max(1, Math.ceil((at.getTime() - now.getTime()) / 60_000) + 10);
+      const r = runJson(l, ['heartbeat', 'create', prompt, '--cron', cronAt(at, timeZone), '--timezone', timeZone, '--name', `${name}-${k + 1}`, '--max-runs', '1', '--expires-in', `${ttl}m`, '--json'], environment);
+      const id = r.ok ? idOf(r.json, ['id', 'scheduleId', 'Id']) : null;
+      if (!id) { removeWakeup(l, ids); return {ok: false, why: r.ok ? 'paseo heartbeat create gave no id' : r.why}; }
+      ids.push(id);
+    }
+  } catch (e) { removeWakeup(l, ids); return {ok: false, why: firstLine(e?.message)}; }
+  return {ok: true, ids, times, timeZone};
+}
+// Removes wake-ups by id, from any session's command. One already gone counts as removed. {ok, removed: [id], failed: [{id, why}]}.
+export function removeWakeup(l, ids) {
+  if (!has(l, 'wakeup')) return cannot('wakeup');
+  const out = {ok: true, removed: [], failed: []};
+  for (const id of ids ?? []) {
+    let r; try { r = run(l, ['schedule', 'delete', String(id), '--json']); } catch (e) { r = {ok: false, why: firstLine(e?.message)}; }
+    if (r.ok || /not found|unknown|no such|does not exist/i.test(r.why ?? '')) out.removed.push(id);
+    else { out.ok = false; out.failed.push({id, why: r.why}); }
+  }
+  return out;
+}
+
+// ---- The local service, for a start with the finish notice. Paseo's command line cannot ask for the notice (0.20.2 has no option for it), so a worker that
+// is to give one is created through the daemon's agent endpoint, with the handing session as the caller (research entry 40, section 1). The
+// address is read from where Paseo keeps it (`daemon.listen` in <home>/config.json), never written into the kit.
+// Paseo's folder is named by the environment given (PASEO_HOME, else HOME); an environment that names neither has no service to call, so a test
+// or a process with a bare environment never reaches the real daemon.
+const homeOfPaseo = env => env?.PASEO_HOME || (env?.HOME ? join(env.HOME, '.paseo') : null);
+export function serviceAddress(env = process.env) {
+  if (!homeOfPaseo(env)) return {ok: false, why: "Paseo's folder is not named in the environment (PASEO_HOME or HOME)"};
+  let cfg; try { cfg = JSON.parse(readFileSync(join(homeOfPaseo(env), 'config.json'), 'utf8')); } catch (e) { return {ok: false, why: `Paseo's settings cannot be read (${firstLine(e.code ?? e.message)})`}; }
+  const listen = String(cfg?.daemon?.listen ?? ''), m = /^(\[[^\]]+\]|[^:]+):(\d+)$/.exec(listen);
+  return m ? {ok: true, url: `http://${m[1]}:${m[2]}/mcp/agents`} : {ok: false, why: `Paseo listens on "${listen}", which is not an address the kit can call`};
+}
+// The one call, made by a child process so that the launcher stays synchronous. Prints {status, text} or {error, code}.
+const CALL = `const [url, body] = process.argv.slice(1);
+fetch(url, {method: 'POST', headers: {'content-type': 'application/json', accept: 'application/json, text/event-stream'}, body, signal: AbortSignal.timeout(45000)})
+  .then(async r => process.stdout.write(JSON.stringify({status: r.status, text: await r.text()})))
+  .catch(e => process.stdout.write(JSON.stringify({error: String(e?.message ?? e), code: e?.cause?.code ?? e?.code ?? null})));`;
+const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EADDRNOTAVAIL'];
+// The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
+export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
+  return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
+    title: String(title).slice(0, 60), provider: `${provider}/${model}`, initialPrompt: prompt, labels: labels ?? {}, background: true,
+    settings: {thinkingOptionId: thinking}, notifyOnFinish: notify, ...(workspace ? {workspaceId: workspace} : {})}}};
+}
+// {ref, cwd} when the session was made with the notice; {why} when nothing was made (the caller falls back to the plain start); {uncertain: true, why}
+// when a session may have been made, so nothing is started twice.
+function createWithNotice({env, caller, workspace, title, provider, model, thinking, labels, prompt}) {
+  const at = serviceAddress(env);
+  if (!at.ok) return {why: at.why};
+  const body = JSON.stringify(createAgentRequest({workspace, title, provider, model, thinking, labels, prompt}));
+  const r = spawnSync(process.execPath, ['-e', CALL, `${at.url}?callerAgentId=${encodeURIComponent(caller)}`, body], {encoding: 'utf8', timeout: LIMIT_MS, stdio: ['ignore', 'pipe', 'pipe']});
+  readsChanged();
+  if (r.error) return r.error.code === 'ETIMEDOUT' ? {uncertain: true, why: 'the service did not answer in time'} : {why: `the service call could not be made (${firstLine(r.error.message)})`};
+  let got; try { got = JSON.parse(r.stdout); } catch { return {why: `the service call gave no answer (${firstLine(r.stderr) || 'exit ' + r.status})`}; }
+  if (got.error) return NOT_SENT.includes(got.code) ? {why: `the service cannot be reached (${got.code})`} : {uncertain: true, why: `the service call broke off (${firstLine(got.error)})`};
+  if (got.status >= 500) return {uncertain: true, why: `the service failed (HTTP ${got.status})`};
+  if (got.status < 200 || got.status >= 300) return {why: `the service refused the call (HTTP ${got.status}: ${firstLine(got.text)})`};
+  let msg = null;
+  try { msg = JSON.parse(got.text); } catch { const d = String(got.text).split('\n').filter(x => x.startsWith('data:')).at(-1); try { msg = JSON.parse(String(d ?? '').slice(5)); } catch { /* unreadable */ } }
+  if (!msg) return {uncertain: true, why: 'the service answered, but the answer cannot be read'};
+  const text = msg.result?.content?.map?.(c => c?.text).filter(Boolean).join(' ') ?? '';
+  if (msg.error || msg.result?.isError) return {why: `the service refused the call (${firstLine(msg.error?.message ?? text) || 'no reason given'})`};
+  const sc = msg.result?.structuredContent ?? {}, ref = idOf(sc, ['agentId', 'id']);
+  return ref ? {ref, cwd: sc.cwd} : {uncertain: true, why: 'the service answered without a session id'};
+}

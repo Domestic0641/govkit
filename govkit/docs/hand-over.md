@@ -14,6 +14,14 @@ Status: approved by the owner on 2026-12-04; built (step 7f).
    is needed.
 4. Session labels as rules, the per-target lock and messages between
    sessions are not carried. A worker's session carries a readable name.
+5. A worker's result comes back by itself: by the host's finish notice, and
+   by a check of the handing session when no result is filed in time ("the
+   worker returns a message to the planner as the normal route. If that
+   doesn't happen for whatever reason within a specific time period, then
+   the planner should check on it", 2026-12-08). A worker is its planner's
+   child ("Children are fine .", "Because I never have to interact w
+   them"). The time the owner is told is taken from evidence ("the
+   estimated time should be realistic and based on evidence").
 
 ## What the old kit had
 
@@ -24,17 +32,62 @@ held a lock per target; sessions returned results to each other by packets.
 
 ## The launcher
 
-One module knows how a session is started (`bin/lib/launch.mjs`). It has
-two forms with the same four operations: make sure a workspace exists,
-start a worker, read a worker's state, read its last words.
+For whoever changes the launcher or adds a host.
 
-- **Paseo.** `paseo workspace create` on a folder with a title; `paseo run
-  --background` in that workspace with a title, labels, the provider, model
-  and reasoning level; `paseo inspect` for the state. Used when the `paseo`
-  command is present.
-- **Command line.** `pi -p`, detached, its output to a file. No workspace.
+One module speaks to a host (`bin/lib/launch.mjs`), and nothing else in the
+kit does. It has one adapter for each host, and every adapter answers the
+same operations. They are described here and nowhere else.
 
-Another host is another form of this module, and nothing else changes.
+| Operation | What the kit uses it for | Paseo | Plain `pi` |
+|---|---|---|---|
+| start | start a worker on a model and an effort, with its first message | yes | yes: `pi -p`, detached, its output to a file |
+| start with a finish notice | start the worker so that the host tells the handing session when it ends | yes | no |
+| state | whether a worker is running, has stopped, has failed or is gone | yes | yes |
+| last words | the last lines a worker wrote | yes | yes |
+| usage | what a session has used, for the cost of a change | yes | no |
+| name | name a session | yes | no |
+| workspace | make sure the plan's workspace exists, and archive it | yes | no |
+| close | archive a session, and say whether a named session is still open | yes | no |
+| stop | interrupt a running session and leave it open | yes | no |
+| timed wake-up | wake a session at a set time; set it and remove it | yes | no |
+| own session | name the session a command runs in | yes | no |
+
+- **Three are needed and the rest are optional.** A host must start a
+  worker, read its state and read its last words. Each adapter lists the
+  operations it has. The kit asks that list before it uses an optional one,
+  and an operation a host lacks answers "this host cannot …" with the
+  reason and never throws. The kit then goes on as it did before that
+  operation existed, and says so.
+- **Paseo** is used when the `paseo` command is present, the command line
+  otherwise.
+- **Another host is another adapter in this module**, and nothing else
+  changes. Every adapter must pass the same contract test
+  (`tests/govkit/launch-contract.test.mjs`), which runs the same cases over
+  each: every operation is done or declared missing, and none throws.
+  A file for each adapter was not made: two adapters do not need it.
+
+### How the finish notice is asked for
+
+Paseo's command line cannot ask for the notice, and the notice cannot be
+added to a session that is already running without sending it a second
+prompt (research entry 40). So a worker that is to give one is created
+through the local service that Paseo's own agent tools use, with the
+handing session named as the one to tell. The address is read from Paseo's
+own settings and is never written into the kit.
+
+- **When the service refuses or cannot be reached** (a password on Paseo
+  that the kit was not given, or an update of Paseo that changed the call),
+  the worker is started with `paseo run` as before. The hand-over says
+  `notice: not set` with the reason, and the timed check alone brings the
+  result back.
+- **When the call may have started a session** (no answer in time, or an
+  answer that cannot be read), nothing is started a second time: the hand
+  is kept in the state `unknown`, as for any uncertain start.
+- The request the service takes is pinned by the contract test, so a change
+  of the call shows there first. The record of how each result came back
+  ("The expected time") shows the notice failing in use.
+- **Rejected:** having the planner's agent start the worker with its own
+  tool. The start would then rest on the agent doing it right.
 
 ## Workspaces
 
@@ -47,9 +100,23 @@ starts its session in the planning session's own workspace and makes none.
 A running session cannot be moved, so at `open` the planning session
 stays where it is; the output says so.
 
-Every session the kit starts is independent: it is detached from the
-session that started it (a failed detach is printed), so the GUI lists it
-in its workspace. Titles start with the role: `research · <plan>`, `plan
+A worker started with the finish notice is the child of the session that
+handed the work on, and the kit does not detach it. A worker detached after
+its start gives no notice (tried live, research entry 42), and the owner
+does not need workers listed apart (decision 5 above). What follows from it:
+
+- In Paseo's lists a child in its planner's workspace shows under the
+  planner, and a child in another workspace shows like any session.
+- Stopping or deleting a planner leaves its worker running. Closing a
+  planner closes its workers in the same workspace, so the kit closes no
+  planner while a worker of its own is out. A planner the owner closes
+  takes its worker with it: the next kit command for the change finds the
+  hand-over failed and says so, and the work is handed again.
+- A session started without the notice is detached as before, and a failed
+  detach is printed: planning handed on, a worker handed with `--wait`, and
+  a worker whose notice the host refused.
+
+Titles start with the role: `research · <plan>`, `plan
 review · <plan>`, `execution · tasks 1,2 · <plan>`, `delivery review ·
 <plan>`. A session under Paseo that starts `planning` or `open`s a plan, or
 is the first to `start` an action of an open plan, is renamed `planning ·
@@ -126,11 +193,16 @@ none ("Handing planning on", below).
   own.
 - **The result** is the entry the unit's template asks for, written by the
   worker to a file the packet names. The worker commits nothing.
-- `govkit hand wait <id>`, or `govkit hand … --wait` in the same call as the
-  hand, waits and reports `running`, `returned` or `failed`
-  (the session ended with no valid result). A returned worker's cost is
+- **The hand-over does not wait.** It prints the worker's name, the
+  expected time and when the first check is due, and the session ends its
+  turn ("How a result comes back"). `--wait`, or `govkit hand wait <id>`
+  afterwards, waits in the command instead: it is what a host that cannot
+  wake a session does, and anyone may ask for it.
+- **Filing a result** is the same whichever command does it, the check or
+  the wait. The state becomes `returned`, or `failed` when the session ended
+  with no valid result. A returned worker's cost is
   printed when the launcher reports one; a cost of 0 is "not reported by the
-  launcher". On `returned` it also prints the result's open and noted findings
+  launcher". On `returned` the command also prints the result's open and noted findings
   (or `findings: none`) and the first lines of what it did, so the result need
   not be read by hand. It puts the entry
   into the calling action's drafts, once: in the worktree once the change
@@ -146,6 +218,171 @@ none ("Handing planning on", below).
   until it is settled; the session can be found in Paseo by its
   `govkit-hand` label. A finished worker's result that has not been taken
   also blocks another hand, so that paid work is not thrown away.
+
+## How a result comes back
+
+For agents handing work on, and for whoever changes this part. The cards
+say what a session does at each point (`cards/planning.md` and the three
+others, Notes, "A worker that is out"); this section says why it is built
+so.
+
+A session that hands work on is free as soon as the worker has started.
+The result comes back in two ways, both the host's own, in this order:
+
+1. **The finish notice.** When the worker finishes, errors or is stopped,
+   the host puts a notice into the handing session within about two
+   seconds. It starts a turn in an idle session and is read inside a running
+   one, without ending that turn. Nothing is asked of the worker.
+2. **The timed check.** If no result is filed by twice the expected time,
+   the host wakes the handing session, and it checks the worker.
+
+- **Why two.** The notice alone would miss a worker that hangs, and a
+  notice can be lost: a closed session gets none, a worker stopped for a
+  permission gives none that it ended, and the host drops the notice of a
+  worker that messaged its planner itself. The check alone would leave a
+  finished result waiting for up to twice the expected time.
+- **Why the host's own.** No program of the kit's has to stay alive while a
+  worker runs, and nothing depends on the worker remembering a last step.
+  Three other ways were tried or planned and rejected: a message sent by
+  the worker's last command (silent when a worker crashes), a waiter kept
+  by the operating system (lost at a reboot, Linux only) and a watcher or a
+  scheduled cheap session (research entry 40; the plan
+  `session-orchestration`, "Simpler alternatives considered").
+- **On the notice or the wake-up the session runs one command**, `govkit
+  next <name>` (`rules/always.md`, 6). The rule is always loaded because
+  the notice's words are the host's and name no command, and a card is read
+  once and is lost when a session's context is compacted.
+
+### The check
+
+Every kit command that is run for a change by its name (`next`, `start`,
+`route`, `hand`, `record`, `finding`, `level`, `hold`, `draft`, `open`,
+`deliver-check`, `measure`), and `govkit status`, first checks the
+change's workers that are out, and prints what it did before its own
+output (`govkit start` prints it after the card's first line, which says
+how long the card is). It prints nothing when no worker is out.
+
+- **It decides by the worker's state and its result file, never by the
+  text of a notice.** A worker that has stopped with a result in form has
+  it filed, its session closed and its wake-ups removed. One that stopped
+  without a result is recorded as failed, with its last words, and its
+  session is left open. One still running is shown with its minutes against
+  the expected time and its last lines, and nothing is written.
+- **The handing session's own command files the result, and nothing else
+  does.** Filing needs no judgment, so the session decides nothing. And
+  because only its own commands file, nothing writes its drafts behind its
+  back and no result is filed that it has not seen: a watcher or a worker
+  that filed would be a second writer on those drafts.
+- **Who owns a hand-over that is out:** the session that made it. When
+  that session is closed or gone, which the host can tell, the session that
+  next runs a kit command for the change takes the hand-over as its own,
+  files the result, has the wake-ups set for itself and says so first. A
+  command run from a terminal, or from another session while the owner is
+  open, shows the worker's state and files nothing. The always-on rules let
+  a new session take a change over from the records, so it must be able to
+  file; a terminal that filed would write the planner's drafts while the
+  planner may be writing them.
+- **Twice changes nothing.** The take-in runs under a lock of the
+  hand-over, so the notice and a check, or two checks at one moment, file
+  once.
+- **A session cannot move on past a worker.** A route is refused while a
+  worker handed for its action is out, because the route would remove the
+  drafts the result is filed into. `blocked`, `findings` and `withdrawn`
+  are always taken, since a blocked session must be able to say so; they
+  stop that worker first. Planning is not handed on while a worker is out,
+  since its notice is addressed to the session that handed it.
+
+### The timer
+
+The timed check is a wake-up the host keeps for the handing session
+(Paseo's heartbeat). The host keeps it in a file across a restart and ends
+it when the session is closed (research entry 39).
+
+- **When.** First at twice the expected time, then every ten minutes for an
+  hour. Each wake-up is a single firing at a clock time with its time zone
+  named, and expires ten minutes after its time, so that none fires a day
+  late. Its message names the command in the form that says it is a timed
+  check (`govkit next <name> --timed`).
+- **A wake-up that falls in a running turn is dropped and used up.** So
+  whenever a check finds a worker out and no wake-up ahead, it sets one ten
+  minutes on. Wake-ups set once could all be spent while the session talks
+  with the owner.
+- **A worker still running at a check** is judged by the session, since a
+  program cannot tell a slow worker from a stuck one: it leaves the next
+  check as set, moves it (`govkit hand again <id> --minutes <n>`) or stops
+  the worker (`govkit hand stop <id> --why "<reason>"`), which records the
+  hand-over as failed and leaves its session open. A hand-over is not
+  failed at a fixed limit: a slow worker's good result would be thrown
+  away.
+- **Waiting has an end, counted in time.** When the worker has been out an
+  hour past its first check, the check offers only to stop it or to tell
+  the owner. A count of commands would end the waiting for a worker that is
+  five minutes late.
+- **Removed** when the result is filed, when the worker is stopped and at
+  the end of the change.
+
+### The expected time
+
+The time the owner is told is what workers of that kind really took in
+this project, not the planner's estimate, which ran many times too long.
+
+- **Where it comes from.** Each route that commits a filed result records
+  the worker's kind, its minutes and how the result came back, in the
+  commit (`Govkit-Worker-Result`). Once five of a kind are recorded, the
+  expected time is the middle one. Until then it is a starting figure:
+  research 10 minutes, a plan review 20 (both measured on the change that
+  built this, where nine research workers took 2 to 20 minutes and a plan
+  review 18), a delivery review and tasks 20, not yet measured.
+  `--minutes <n>` gives it for one hand-over. The output says which of the
+  three it used.
+- **The minutes** run from the worker's start to the end of its last turn,
+  as the host has them, not to the time of filing: a result filed hours
+  later by a later command must not spoil the figure.
+- **It leans low.** Only results that came back are recorded. Stopped and
+  failed workers are not, and the slow ones are among them.
+- **The first check is at twice the expected time**, not at it. One number
+  cannot be both the usual time and the moment of a paid check: a check is
+  a turn of the planner, and set at the usual time it would wake the
+  planner for every second healthy worker. A wake-up of a planner of this
+  project cost a median of 26 cents while its cache held and 2.77 dollars
+  once it had lapsed, after about an hour idle (research entry 42).
+- **How it came back** is recorded from what happened, not from the clock:
+  at a timed check when the command was run in that form; after the notice
+  when the notice was set and no wake-up of the hand-over had come due;
+  otherwise by a later command. The record is what shows a notice that has
+  stopped working.
+
+### When a session is closed
+
+Closing a session is archiving it on the host. Its log stays readable and a
+message brings it back, so closing loses nothing and can be undone
+(research entries 6 and 30). Deleting was rejected: a worker's log is
+evidence.
+
+- **A worker whose result was filed** is closed at once.
+- **A failed worker** stays open to be looked at, until the same work is
+  handed again or the change ends.
+- **At acceptance or withdrawal** every worker session the change's
+  hand-overs name is closed and its wake-ups are removed, before the
+  workspace is archived. A close that fails is reported and stops nothing.
+- **A planner's session is never closed by the kit.** It is kept for the
+  owner to read and close.
+
+### A host that cannot tell or wake a session
+
+- **Neither the notice nor a timed wake-up** (plain `pi`): the hand-over
+  says so (`waiting: this host cannot wake a session at a set time …`) and
+  names `govkit hand wait <id>`; the session waits in that command, as
+  before.
+- **Outside any session** (a terminal): there is no session to tell or
+  wake, so the same holds.
+- **The notice only is missing**, or was refused: the timed check brings
+  the result back.
+- **The timed wake-up only is missing:** the notice brings it back. The
+  hand-over says "if the notice is lost, the next kit command for this
+  change checks the worker", and names no wait.
+- **No close or no stop:** a filed worker's session stays as it is, and
+  `govkit hand stop` is refused and changes nothing.
 
 ## Models
 
@@ -381,7 +618,11 @@ a task itself (the evidence says "this session"), the check has a flag, or
 the change is over `review.fresh_delivery_over_lines` changed lines
 (`govkit.yaml`, default 400); how the plan was reviewed does not decide. This
 holds on the simple path too, where the planning session otherwise reviews
-the delivery itself. When a fresh reviewer is needed, the route is refused
+the delivery itself. Where only one hand-over can follow a step, recording
+the step starts it: `plan written` starts the plan's fresh reviewer and
+`delivered` starts the delivery's when one is due, since there is nothing
+to decide in either place. Tasks are never started by a route: the planner
+decides which go together. When a fresh reviewer is needed, the route is refused
 (`needs-independent`) without a returned review, unless the owner's words
 are given with `--owner`; the entry's reviewer line then ends `· the owner
 said: <words>`. The delivery review packet carries the check. A fresh
@@ -397,12 +638,15 @@ written on every route, whatever the plan says. A reviewer line that says
 
 One screen: each capability with its number of live requirements; the
 wanted items, with their state; each open plan, its items, what is next and
-its cost; each worker handed out, its unit and state.
+its cost; each worker handed out, its unit and state. It runs the check
+first, for every change.
 
 ## Not carried
 
-- Holding, labelling, verifying and closing sessions; packets between
+- Holding, labelling and verifying sessions; packets between
   sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
+- Several workers out for one change at the same time, and tasks started by
+  a route.
 - Starting a whole action in a fresh session by command, except planning
   handed on ("Handing planning on"). Every action can be started in any
   session, since its state is in git and its drafts; the owner opens the

@@ -7,11 +7,13 @@ import {mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync, readdirSyn
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
+import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, fill as fillFile, seed, approveIntent, checked, openChange, route} from './fixtures.mjs';
-import {made, fake, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, skeleton, writeResult, cleanup, reviewDraft} from './hand-shared.mjs';
+import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook} from './fixtures.mjs';
+import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
+import {made, fake, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
 
 after(cleanup);
 
@@ -29,7 +31,12 @@ function sendBack(wt, edit, meaning = false, unchanged) {
   fillFile(join(drafts(wt), 'plan-ledger.approval.md'), {extra: {approved: 'revised meaning'}});
   return checked(ctx(wt), {action: 'planning', ...P, route: 'plan written', owner: 'the revision, yes'});
 }
-const handed = (wt, unit, extra = {}) => packetOf(wt, hand(ctx(wt, {launcher: fake().l}), {...P, unit, ...extra}).id);
+// The packet of a hand-over. The worker is not run, so its hand-over is recorded as ended (failed) at once: a route is refused while a worker handed for its action is out.
+const handed = (wt, unit, extra = {}) => {
+  const id = hand(ctx(wt, {launcher: fake().l}), {...P, unit, ...extra}).id, file = join(wt, '.govkit', 'hand', id, 'hand.json');
+  writeFileSync(file, JSON.stringify({...JSON.parse(readFileSync(file, 'utf8')), state: 'failed', why: 'not run in this test'}));
+  return packetOf(wt, id);
+};
 const fixTask = t => t.replace('TASK-TWO-MARK', 'TASK-TWO-FIXED'), fixMeaning = t => t.replace('- **Choice:** plain grep.', '- **Choice:** plain grep and an index.');
 const count = (text, re) => (text.match(re) ?? []).length;
 // The plan delivered, its delivery review returned findings, the plan corrected and passed again, and the correction delivered, with the
@@ -268,7 +275,7 @@ test('start: an execute whose tasks all name a worker is short, with the exact h
   const wt = planned(repo, 'check', false, HPLAN().replace(/^Where: here$/gm, 'Where: a worker'));
   passReview(wt);
   const short = start(ctx(wt), {action: 'execute', ...P}).output;
-  assert.match(short, /## What will be handed\n\n- tasks 1, 2, each with a worker in its Where line\n- Hand it and wait for it: govkit hand p1 --unit tasks --tasks 1,2 --wait\n/);
+  assert.match(short, /## What will be handed\n\n- tasks 1, 2, each with a worker in its Where line\n- Hand it: govkit hand p1 --unit tasks --tasks 1,2\n/);
   assert.match(short, /## When it returns[\s\S]*Take a route: /);
   assert.ok(!short.includes('## The plan as it stands') && !short.includes('## Requirements now'));
   assert.ok(start(ctx(wt), {action: 'execute', ...P, full: true}).output.includes('## The plan as it stands'));
@@ -296,15 +303,22 @@ test('a taken worker result files its improvements as offered follow-ups, once, 
   assert.equal(followUpsOf(repo).length, 1, 'taking the result again files nothing more');
 }));
 
-test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', () => inRepo(repo => {
+test('C sessions: planning and open rename the calling session; a hand-over is independent, titled by role, and runs in the change\'s one workspace after open', async () => { const svc = await service(); inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
-  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'}, {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}});
+  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env}, {l, calls} = fake({'agent update': {out: {}}, 'agent detach': {out: {}}});
   const s = start(ctx(repo, {launcher: l, env}), {action: 'planning', name: 'p1'});
   assert.match(s.output, /^session: renamed to planning · p1$/m);
   assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'update'), ['agent', 'update', 'me', '--name', 'planning · p1']);
   writeFileSync(join(drafts(repo), 'research.question.md'), question(1, 'Q1'));
   const r = hand(ctx(repo, {launcher: l, env}), {name: 'p1', unit: 'research'});
-  assert.deepEqual(calls().find(c => c[0] === 'agent' && c[1] === 'detach'), ['agent', 'detach', 'a1']);
+  // Started from inside a session without --wait, the worker is started with the notice to that session and is not detached: a detached one gives no notice.
+  assert.equal(svc.requests().length, 1);
+  assert.match(svc.requests()[0].url, /callerAgentId=me$/);
+  assert.equal(JSON.parse(svc.requests()[0].body).params.arguments.notifyOnFinish, true);
+  assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'detach'), 'not detached');
+  assert.ok(!calls().some(c => c[0] === 'run'), 'not started a second time by the plain start');
+  assert.match(r.output, /^session: n1$/m);
+  assert.equal(handJson(repo, r.id).notice, true);
   assert.ok(!calls().some(c => c[0] === 'workspace'), 'no workspace before open');
   assert.match(r.output, /^workspace: the planning session's own$/m);
   const none = start(ctx(repo, {launcher: fake().l}), {action: 'planning', name: 'p1'});
@@ -312,18 +326,159 @@ test('C sessions: planning and open rename the calling session; a hand-over is i
   const o = openChange(ctx(repo, {launcher: l, env}), {name: 'p1', items: 'alpha'});
   assert.match(o.output, /^workspace: p1 \(w1\)$/m);
   assert.match(o.output, /^The change's workspace is p1; this session cannot be moved into it and stays where it is/m);
+  // A host that cannot name the session a command runs in (plain pi) has no session to rename, whatever its environment holds.
   const bad = start(ctx(o.worktree, {launcher: {kind: 'cli', cli: 'pi'}, env}), {action: 'planning', name: 'p1'});
-  assert.match(bad.output, /^session: not renamed \(/m);
-}));
+  assert.ok(!/^session: /m.test(bad.output));
+}); });
 
-test('C after open a hand-over starts in the change\'s workspace, found and not made again; a failed detach is said', () => inRepo(repo => {
+test('C after open a hand-over starts in the change\'s workspace, found and not made again; with the notice refused, the worker is detached as before and a failed detach is said', async () => { const svc = await service({status: 403, text: 'no'}); inRepo(repo => {
   const wt = planned(repo); passReview(wt);
   start(ctx(wt), {action: 'execute', ...P});
-  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+  const env = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me', ...svc.env};
   const {l, calls} = fake({'workspace ls': {out: [{workspaceId: 'wX', name: 'p1', cwd: wt}]}, 'agent detach': {err: 'nope', code: 1}});
   const r = hand(ctx(wt, {launcher: l, env}), {...P, unit: 'tasks', tasks: '1'});
   const run = calls().find(c => c[0] === 'run');
   assert.equal(run[run.indexOf('--workspace') + 1], 'wX');
   assert.ok(!calls().some(c => c[0] === 'workspace' && c[1] === 'create'));
   assert.match(r.output, /^not detached: .*\(nope\)$/m);
+  assert.equal(handJson(wt, r.id).notice, false, 'the refusal is recorded');
+  assert.match(handJson(wt, r.id).noticeWhy, /refused the call \(HTTP 403/);
+}); });
+
+// ---- the routes start the reviewer that is due, and refuse a step whose worker is out (task 5 of session-orchestration)
+const ME = {GOVKIT_SESSION: 's1', PASEO_AGENT_ID: 'me'};
+const runs = calls => calls().filter(c => c[0] === 'run');
+// The plan opened and written up to its `plan written` route, which is taken by the caller. Returns the worktree.
+function readyToWrite(repo, review) {
+  begin(repo); start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1');
+  return openChange(ctx(repo), {name: 'p1', items: 'alpha', plan: HPLAN(review)}).worktree;
+}
+const planWritten = (wt, extra) => checked(ctx(wt, extra), {action: 'planning', ...P, route: 'plan written', owner: 'the meaning, yes'});
+const handDirs = wt => { try { return readdirSync(join(wt, '.govkit', 'hand')); } catch { return []; } };
+
+test('route starts the plan review when a fresh reviewer is due, and says what to do when it is back', () => inRepo(repo => {
+  const wt = readyToWrite(repo, 'review'), {l, calls} = fake();
+  const out = planWritten(wt, {launcher: l, env: ME}).output;
+  assert.equal(runs(calls).length, 1, 'one reviewer started');
+  const [id] = handDirs(wt), h = handJson(wt, id);
+  assert.equal(h.unit, 'plan-review'); assert.equal(h.session, 'me'); assert.equal(h.state, 'running');
+  assert.match(out, /^the plan review, by a fresh reviewer was handed:$/m);
+  assert.ok(out.includes(`handed: ${id}`));
+  assert.match(out, /When the review is back .*run govkit next p1.*routes: passed/);
+  assert.ok(!/Its card is as printed earlier|started plan-review for .* again/.test(out), 'the session is not said to have been shown the review card');
+  assert.match(out, /was not shown the review's card/);
+  assert.ok(!out.includes('Run: govkit start plan-review'), 'the next command is replaced by what the route started');
+}));
+
+test('route starts the reviewer for held work', () => inRepo(repo => {
+  const wt = readyToWrite(repo, 'review'), {l, calls} = fake();
+  hold(ctx(wt), {name: 'p1', owner: 'yes, but hold it'});
+  planWritten(wt, {launcher: l, env: ME});
+  assert.equal(runs(calls).length, 1, 'one reviewer started');
+  const dirs = handDirs(wt); assert.equal(dirs.length, 1, 'no task is handed');
+  assert.equal(handJson(wt, dirs[0]).unit, 'plan-review');
+}));
+
+test('route starts nothing for a plan review the planner makes in its own context, and prints the next command', () => inRepo(repo => {
+  const wt = readyToWrite(repo, 'check'), {l, calls} = fake();
+  const out = planWritten(wt, {launcher: l, env: ME}).output;
+  assert.equal(runs(calls).length, 0); assert.deepEqual(handDirs(wt), []);
+  assert.match(out, /govkit start plan-review p1/);
+}));
+
+test('route starts nothing, and names the command, with no launcher, outside a session, or when the start fails; the route stands', () => {
+  inRepo(repo => {
+    const wt = readyToWrite(repo, 'review');
+    const out = planWritten(wt, {env: ME}).output;
+    assert.match(out, /^commit: /m);
+    assert.match(out, /is due, and it is not started from here \(this call has no launcher\); run: govkit hand p1 --unit plan-review/);
+    assert.deepEqual(handDirs(wt), []);
+  });
+  inRepo(repo => {
+    const wt = readyToWrite(repo, 'review'), {l, calls} = fake();
+    const out = planWritten(wt, {launcher: l, env: {GOVKIT_SESSION: 's1'}}).output;
+    assert.match(out, /not inside a session/); assert.match(out, /run: govkit hand p1 --unit plan-review/);
+    assert.equal(runs(calls).length, 0);
+  });
+  inRepo(repo => {
+    const wt = readyToWrite(repo, 'review'), {l, calls} = fake({run: {err: 'no room', code: 1}});
+    const out = planWritten(wt, {launcher: l, env: ME}).output;
+    assert.match(out, /^commit: /m);
+    assert.match(out, /was not started: .*could not be started.*; the route stands; run: govkit hand p1 --unit plan-review/);
+    assert.ok(runs(calls).length >= 1); assert.deepEqual(handDirs(wt), [], 'no hand-over is left behind');
+    assert.match(git(wt, 'log', '-1', '--format=%s').trim(), /^planning: plan written/);
+  });
+});
+
+test('route starts no second reviewer when it is taken again after it was cut short, and a route that is no longer next is refused', () => inRepo(repo => {
+  const wt = readyToWrite(repo, 'review'), {l, calls} = fake(), c = {launcher: l, env: ME};
+  assert.throws(() => planWritten(wt, {...c, beforeBranchCommit() { throw new Error('cut short'); }}), e => /^commit-failed/.test(e.message));
+  assert.equal(runs(calls).length, 0, 'nothing is started before the commit on the branch');
+  const out = planWritten(wt, c).output;
+  assert.match(out, /was handed:/); assert.equal(runs(calls).length, 1);
+  assert.throws(() => planWritten(wt, c), e => /not-started|not-next|no-such|earlier/.test(e.message));
+  assert.equal(runs(calls).length, 1, 'still one reviewer');
+}));
+
+// The plan written and passed on the fixture plan (its proof is real), the work done in the worktree and the execute action started with its evidence filled in;
+// `worker` is the evidence's worker ("this session" makes a fresh delivery review due).
+function deliverable(repo, worker) {
+  seed(repo); approveIntent(repo);
+  const wt = openAndPlan(repo); passPlanReview(wt);
+  start(ctx(wt), {action: 'execute', ...P});
+  writeFileSync(join(wt, 'search.txt'), 'DELIVERED-FILE\n');
+  const file = join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md');
+  fillFile(file, {extra: {summary: 'EVIDENCE-MARK', outcome: 'done', task: '1', worker}});
+  writeFileSync(file, readFileSync(file, 'utf8').replace('## Differs from the task\nFilled in.', '## Differs from the task\nno'));
+  return wt;
+}
+test('route starts the delivery review, after its mechanical check, when a fresh session is due, and otherwise prints the next command', () => {
+  inRepo(repo => {
+    const wt = deliverable(repo, 'this session'), {l, calls} = fake();
+    const out = route(ctx(wt, {launcher: l, env: ME}), {action: 'execute', ...P, route: 'delivered'}).output;
+    assert.equal(runs(calls).length, 1);
+    const [id] = handDirs(wt), h = handJson(wt, id);
+    assert.equal(h.unit, 'delivery-review'); assert.equal(h.session, 'me');
+    assert.match(out, /^the delivery review, by a fresh reviewer was handed:$/m);
+    assert.match(out, /When the review is back .*routes: passed/); assert.match(out, /was not shown the review's card/);
+    assert.ok(!out.includes('Run: govkit start delivery-review'));
+  });
+  inRepo(repo => {
+    const wt = deliverable(repo, 'w1 · test'), {l, calls} = fake();
+    const out = route(ctx(wt, {launcher: l, env: ME}), {action: 'execute', ...P, route: 'delivered'}).output;
+    assert.equal(runs(calls).length, 0, out); assert.deepEqual(handDirs(wt), []);
+    assert.match(out, /govkit start delivery-review p1/);
+  });
+  inRepo(repo => {
+    const wt = deliverable(repo, 'this session');
+    const out = route(ctx(wt), {action: 'execute', ...P, route: 'delivered'}).output;
+    assert.match(out, /^commit: /m); assert.match(out, /a fresh reviewer, if one is due, is not started from here \(this call has no launcher\)/);
+    assert.deepEqual(handDirs(wt), []);
+  });
+});
+
+test('route never hands tasks: after the plan review passes, no worker starts and the next command is printed', () => inRepo(repo => {
+  const wt = planned(repo, 'review'), {l, calls} = fake();
+  start(ctx(wt, {launcher: l, env: ME}), {action: 'plan-review', ...P});
+  fill(join(drafts(wt), 'plan-ledger.plan-review.md'), {reviewer: 'same context · model unknown'});
+  let out; try { out = route(ctx(wt, {launcher: l, env: ME}), {action: 'plan-review', ...P, route: 'passed', owner: 'test: the planner reviews it'}).output; } catch (e) { out = e.message; }
+  assert.equal(runs(calls).length, 0); assert.deepEqual(handDirs(wt), []);
+  assert.ok(!/execute .*handed|tasks-/.test(out));
+}));
+
+test('route refused while a worker handed for its action is out; blocked, findings and withdrawn stop that worker first', () => inRepo(repo => {
+  const wt = deliverable(repo, 'w1 · test'), {l, calls} = fake({stop: {out: {}}}), c = ctx(wt, {launcher: l, env: ME});
+  const t = hand(c, {...P, unit: 'tasks', tasks: '1'});
+  assert.equal(handJson(wt, t.id).state, 'running');
+  const before = git(wt, 'rev-parse', 'HEAD').trim();
+  assert.throws(() => route(c, {action: 'execute', ...P, route: 'delivered'}), e => /^worker-out \(stop\): delivered is refused: the worker tasks-\S+ \(tasks\) handed for execute is still out/.test(e.message));
+  assert.equal(git(wt, 'rev-parse', 'HEAD').trim(), before, 'nothing was committed');
+  assert.ok(existsSync(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md')), 'the draft is still there');
+  fillFile(join(draftsIn(wt, 'p1'), 'plan-ledger.evidence.md'), {open: true});
+  const out = route(c, {action: 'execute', ...P, route: 'findings', owner: 'test: the planner gives the step up'}).output;
+  assert.match(out, /^stopped the worker tasks-\S+ \(tasks\) handed for execute: /m);
+  assert.ok(calls().some(x => x[0] === 'stop'), 'the worker was interrupted');
+  const h = handJson(wt, t.id);
+  assert.equal(h.state, 'failed'); assert.match(h.why, /^stopped: /); assert.ok(h.ref);
+  assert.ok(!calls().some(x => x[0] === 'agent' && x[1] === 'archive'), 'its session is left open');
 }));

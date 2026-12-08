@@ -277,7 +277,7 @@ export function filesSince(repo, name, since) {
 export function whoReviews(repo, name, need) {
   if (need.missing) return `Who reviews: not known until the mechanical check is made for this commit: govkit deliver-check ${name}.`;
   if (need.recheck) return `Who reviews: you, the planning session, in a short re-check of what changed since the fresh review: ${need.why}.`;
-  return need.fresh ? `Who reviews: a fresh session, because ${need.why}. Run: govkit hand ${name} --unit delivery-review --wait`
+  return need.fresh ? `Who reviews: a fresh session, because ${need.why}. Run: govkit hand ${name} --unit delivery-review`
     : 'Who reviews: you, the planning session, in your own context: no task of yours was done here, no flag, and the change is not large.';
 }
 

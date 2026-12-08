@@ -126,11 +126,14 @@ wasteful. A task kept here says why it is small enough on its Where line.
 ## What independent means
 
 The review is made in a fresh context that receives the work and its
-evidence, and no summary from whoever produced them. The review action
-hands it over with `govkit hand --unit plan-review` or `--unit
-delivery-review` with `--wait`, which brings the reviewer's entry back. It
-is committed as the reviewer wrote it; the action decides the route from
-it. A plan reviewer is told the ratings with their reasons.
+evidence, and no summary from whoever produced them. It is handed over to
+a fresh session (`govkit hand --unit plan-review` or `--unit
+delivery-review`; the route that makes a fresh review due starts it), and
+the reviewer's entry comes back by itself: the session that handed it over
+does not wait for it, and files the entry when the host says the reviewer
+has ended. Only on a host that cannot wake a session is it waited for (`--wait`).
+The entry is committed as the reviewer wrote it; the action decides the
+route from it. A plan reviewer is told the ratings with their reasons.
 
 ## A plan from before the ratings
 
