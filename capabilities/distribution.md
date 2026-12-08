@@ -113,9 +113,24 @@ A guided, one-time process moves a project from the old kit without losing what 
 - WHEN a project has a change in flight under the old kit
 - THEN the move lists it and does not start until it is finished, or the owner says to park it
 
+#### Scenario: A branch that holds nothing
+- WHEN a change's branch has commits the main branch lacks, and merging it into the main branch would change nothing
+- THEN the move does not count the branch as a change in flight
+- THEN it renames and keeps the branch, and the report lists it with its last commit and asks the owner whether to keep it
+
+#### Scenario: A branch that holds work
+- WHEN merging a change's branch into the main branch would change something or would conflict, or the move cannot tell
+- THEN the move keeps the branch and counts it as a change in flight
+- THEN its refusal says how much the branch holds and names what the owner can decide: finish it under the old kit, park it, or have it deleted on their yes
+
 #### Scenario: Specs become capabilities
 - WHEN a project's specs are moved
 - THEN each requirement and its scenarios go to a capability, the grouping into capabilities is proposed by the kit's rule for capability boundaries, and the owner approves the capabilities and their purposes
+
+#### Scenario: A divider line in a spec
+- WHEN a spec has a `---` divider line standing on its own after a scenario
+- THEN the move reads the spec as if the line were not there
+- THEN any other line it cannot read still stops the move for that spec, and the survey names it
 
 #### Scenario: Specs that are better regrouped
 - WHEN a project's specs overlap, or split one subject across several
@@ -145,7 +160,7 @@ A guided, one-time process moves a project from the old kit without losing what 
 - WHEN a move has finished
 - THEN it reports what was moved, what was kept as history, what was dropped and what is left for the owner
 
-(plan `move-from-old-kit`)
+(plan `move-helper-fixes`)
 
 ### Requirement: One command updates every project on this host (R6)
 Every project on this host that uses govkit is brought to the latest release by one command run in the kit's repository, and the owner gets one report.

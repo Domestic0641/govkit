@@ -30,7 +30,8 @@ changed.
    `.agents/skills/.openspec-target`), the settings under `.osgk/`, whether
    `AGENTS.md` holds the old block and which publication policy it sets, each spec with each requirement by its
    key (`<spec>/<requirement title>`) and its count of scenarios, the
-   history, each change in flight, every `change/` branch (merged or not,
+   history, each change in flight, every `change/` branch (fully merged,
+   holding nothing or holding work, as "The `change/` branches" below says,
    and any worktree that holds one), each live roadmap and open proposal, and
    every other tracked file that names `osgk` or `openspec-kit`; then every
    tracked file that uses a path into `openspec/`, `roadmaps/`,
@@ -67,15 +68,18 @@ changed.
    `move-to-govkit` in its own worktree at
    `<project>/.govkit/worktrees/move-to-govkit` and commits nothing.
    Then `finish <project> --owner "<their words>"` commits that branch with
-   their words, records the purposes and follow-ups, deletes each `change/`
-   branch already merged into the default branch (the report gives its last
-   commit), renames every other one to `old-kit/<name>`, removes the worktree (keeping the branch) and
-   prints the report. `apply` installs govkit from the kit repository's latest
+   their words, records the purposes and follow-ups, deletes or renames each
+   `change/` branch (the rule is under "The `change/` branches" below),
+   removes the worktree (keeping the branch) and prints the report. `apply`
+   installs govkit from the kit repository's latest
    release (a tag `govkit-v<major>.<minor>.<patch>`; the kit repository
    defaults to this one; cut a release with `bin/govkit release minor` first
    if it has none).
 7. **The owner looks at the committed branch** `move-to-govkit`, with the
-   report in hand.
+   report in hand. When the report lists renamed branches that hold nothing,
+   put its question to the owner: which do they want to keep? Delete the
+   others (`git branch -D old-kit/<name>`) only on their yes, and only the
+   ones they name.
 8. **The merge is a separate yes.** Merging `move-to-govkit` into the
    default branch is ordinary git in the project, done only on the owner's own
    yes. This helper never merges.
@@ -101,13 +105,22 @@ changed.
   place under `history/`) or drop (with a reason). The rest are closed with a
   reason. Do not write wanted items for them.
 - **Live work.** Do not move a project while work goes on in it. A change
-  in flight is parked with the owner's words or finished under the old kit
-  first. Every other worktree is removed once its work is safe, or left with
+  in flight is settled first (the next point). Every other worktree is removed once its work is safe, or left with
   the owner's words under `## Worktrees`. `apply` refuses while Paseo shows
   an agent running in the project or its worktrees.
-- **Changes in flight.** One is parked with the owner's own words (and a
-  capability or `new` for its follow-up), or it has finished and is absent.
-  A change cannot be "finished" while the survey still shows it.
+- **Changes in flight.** A change is in flight when it has a folder under
+  `openspec/changes/` outside `archive`, or a `change/` branch that holds
+  work ("The `change/` branches" below; a branch that holds nothing is not
+  one). The owner decides which of three ways each one goes; the survey
+  gives how many commits and files its branch holds, to decide by:
+  - it is finished under the old kit first, and is then absent from the
+    survey (a change cannot be "finished" while the survey still shows it);
+  - it is parked with the owner's own words (and a capability or `new` for
+    its follow-up), and its branch is kept, renamed;
+  - when the owner says nothing on its branch is wanted, the branch is
+    deleted on their yes naming it (`git branch -D change/<name>`). Run the
+    survey again afterwards: the change is gone from it unless it also has
+    a folder, which keeps it in flight.
 - **Settings.** Carry from `.osgk/` only what the owner approves; the helper
   accepts a check before a merge taken from `.osgk/integration-check.yaml`.
   `.osgk/` itself is kept whole under `history/`.
@@ -193,12 +206,28 @@ commits everything in the worktree on `move-to-govkit` with the
 owner's words in the message; on the project's records branch commits one
 purpose file for each capability, then one follow-up (status `open`, with
 the owner's words) for each want kept (found wants included) and each parked change, and one
-for the code and settings that still use the old folders' paths, if any; deletes each
-`change/<name>` branch whose tip is already in the default branch's history
-(the report gives its last commit) and renames every other one to
-`old-kit/<name>`, unchanged; removes the worktree and keeps the
-branch; and prints the report. Places that name the old kit are listed,
-never edited.
+for the code and settings that still use the old folders' paths, if any;
+deletes or renames each `change/<name>` branch, as the next section says;
+removes the worktree and keeps the branch; and prints the report. Places
+that name the old kit are listed, never edited.
+
+## The `change/` branches
+
+The survey gives each `change/<name>` branch one of three verdicts, and
+`finish` acts on it. Only a fully merged branch is ever deleted by the
+helper.
+
+| Verdict | How it is decided | In flight? | At `finish` |
+|---|---|---|---|
+| fully merged | it has no commit the default branch lacks | no | deleted; the report gives its last commit, so it can be made again |
+| holds nothing | it has such commits, but a trial merge into the default branch (`git merge-tree --write-tree`) would change nothing: the result is the default branch's own files | no | renamed to `old-kit/<name>`, unchanged; the ask lists it apart, and the report asks the owner which to keep (step 7) |
+| holds work | the trial merge would change something, would conflict, or could not be run | yes | renamed to `old-kit/<name>`, unchanged |
+
+A doubt counts as work, so it never leads to a deletion. The trial merge
+writes nothing into the project. It needs git 2.38 or later. With an older
+git it cannot be run, so every branch that is not fully merged counts as
+holding work: nothing is lost, but a branch that holds nothing then shows as
+a change in flight and stops the move until it is settled like one.
 
 ## Refusals and what to do
 
@@ -206,9 +235,9 @@ never edited.
 |---|---|---|
 | `no-folder`, `not-a-checkout-top` | the folder is missing or not the top of a git checkout | give the project's top folder |
 | `no-old-kit` | no `.openspec-kit/` | the project is not on the old kit |
-| `unreadable-spec` | a spec has a scenario line other than bold WHEN, THEN, AND or GIVEN, or a scenario without a WHEN or a THEN (the survey names each) | deal with that spec (the owner's decision), then start again |
+| `unreadable-spec` | a spec has something the move cannot rewrite (the survey names each line): in a scenario, a list line that is not a bold WHEN, THEN, AND or GIVEN (a `- **OR**` line, say), or other text after a blank line; a scenario without a WHEN or a THEN, or whose AND comes first; a scenario outside any requirement; a requirement title used twice; a heading other than the spec's own kinds. A lone `---` line after a scenario, with a blank line before it, is a divider and does not stop the move: it is left out | deal with that spec (the owner's decision), then start again |
 | `no-proposal` | no `.govkit/move/proposal.md` | write it |
-| `check-refused` | the proposal lists problems: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want or change not accounted for; a worktree neither removed nor left; no architect review; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
+| `check-refused` | the proposal lists problems: a requirement placed twice, nowhere or dropped with no reason; a missing purpose part or a name the kit does not accept; a want not accounted for; a change in flight neither parked nor finished (for one whose branch holds work, the refusal says how much it holds and names the three ways out, as "Changes in flight" above has them); a worktree neither removed nor left; no architect review; a `change/` branch held by a worktree (remove the worktree with `git worktree remove`, keeping the branch); an `old-kit/<name>` branch that already exists | fix each line named, run `check` again |
 | `agents-running` | Paseo shows an agent running in the project or a worktree of it | wait until it stops, or ask the owner to stop it |
 | `history-changed` | a moved file would not arrive unchanged, most likely through a line-ending rule the move did not rewrite; nothing was committed | find the rule (`git check-attr -a <file>`), tell the owner, remove the worktree and branch, start again |
 | `bad-role`, `bad-specs`, `bad-model`, `no-paseo`, `no-workspace` | `worker` was given a wrong option, or Paseo cannot start a visible session in the project | fix the option; without Paseo, ask the owner how to run the review |
@@ -225,7 +254,9 @@ never edited.
 Before the merge, the move is undone by: deleting the branch
 (`git branch -D move-to-govkit`); renaming the `old-kit/` branches back
 (`git branch -m old-kit/<name> change/<name>`); making each deleted branch
-again at the last commit the report gave (`git branch change/<name> <commit>`);
+again at the last commit the report gave (`git branch change/<name> <commit>`;
+the same for a renamed branch deleted on the owner's answer at step 7, whose
+last commit the report also gives);
 and dropping the purposes and
 follow-ups the move recorded on the project's records branch (the report lists
 them). After `apply` and before `finish`, only the worktree and the branch
