@@ -13,8 +13,8 @@ executor
 1. observe `read-tasks` · Read the plan's Tasks and, for each task, the
    lines of the Meaning it realizes. On re-entry by `delivery corrected`,
    correct only what the settled delivery findings name.
+   A returned action not approved (a worker stopped before an action on the always-yes list that no "Actions:" line names) is a blocker for the planner: take `findings`. The executor never approves it.
    - Blocked if: a task cannot be done as written
-   - A returned action not approved (a worker stopped before an action on the always-yes list that no "Actions:" line names) is a blocker for the planner: take `findings`. The executor never approves it.
 2. delegate `hand-tasks` · Use the fewest workers. Hand the tasks by the
    profile each calls for: the executor, or the profile its `Profile:` line
    names. By default hand all the tasks of one profile to one worker in one

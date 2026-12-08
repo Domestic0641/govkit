@@ -187,3 +187,18 @@ test('a card step with a When condition is printed only when it holds, one line 
     assert.ok(!renderCard(load(kit), 'execute', kit, {follows: simple}).includes('Not due'), 'a card with no condition is printed as today');
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
+
+// Compared by form: a step opener by its label, a field line by its field name, any other line by its text with the indent removed.
+test('every non-blank line of a card\'s Procedure source is on the card printed in full', () => {
+  for (const a of doc.actions) {
+    const src = readFileSync(join(kit, 'cards', a.id + '.md'), 'utf8'), from = src.indexOf('**Procedure:**'), rest = src.slice(from + 14), end = rest.search(/^\*\*[A-Za-z ]+:\*\*\s*$/m);
+    const printed = renderCard(doc, a.id, kit, {whole: true}), printedLines = printed.split('\n').map(l => l.trim());
+    assert.ok(from >= 0, a.id);
+    for (const line of (end < 0 ? rest : rest.slice(0, end)).split('\n').filter(l => l.trim())) {
+      const opener = line.match(/^\d+\. \w+ `([^`]+)`/), field = line.match(/^ {3}- ([A-Za-z ]+?):/);
+      if (opener) assert.ok(printed.includes('`' + opener[1] + '`'), `${a.id}: step ${opener[1]} is not printed`);
+      else if (field) assert.ok(printedLines.some(l => l.startsWith('- ' + field[1] + ':')), `${a.id}: field ${field[1]} is not printed`);
+      else assert.ok(printed.includes(line.trim()), `${a.id}: line not printed: ${line.trim()}`);
+    }
+  }
+});

@@ -100,6 +100,7 @@ has a row. No agent loads it; it is for checking the kit.
 | A complete record is what lets an action go on | every card's Records section; the templates; `bin/lib/record-cmd.mjs`; `preamble/blocked-route.md` |
 | A command checks a record's form, and a reader judges its content | `bin/lib/records.mjs`; `bin/lib/record-cmd.mjs` |
 | Records are safe to keep | `rules/always.md` 2; the line in `records/README.md` |
+| A card reaches the agent whole | `bin/lib/framework.mjs`: the card reader (`parse`), which notes each step line it does not keep, and the schema check (`check`), which refuses a card with such a line and names the card, the step and the line; `tests/govkit/framework.test.mjs` (a card with such a line is refused) and `tests/govkit/render.test.mjs` (every step line of every card's source is on the printed card) |
 
 ## research
 
