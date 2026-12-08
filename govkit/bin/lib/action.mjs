@@ -10,13 +10,13 @@ import {footEntry} from './foot.mjs';
 import {readRecord, commitRecords} from './store.mjs';
 import {git, inCommand, readsChanged, ConflictError, branchTip, readAt, listAt, defaultRef, commitOf} from './git-store.mjs';
 import {NAME, ACTIONS, draftsDir, CHANGE_PREFIX, RECORDS_BRANCH, GOVERNANCE_LEDGER, RESEARCH_FILE, itemFile, purposeFile, planLedger, planFile, worktreeDir, requirementsFile} from './paths.mjs';
-import {intakeText, standing, standingLine, choiceCovers, kitRoles, ratingsOf} from './models.mjs';
+import {intakeText, standing, standingLine, choiceCovers, kitRoles, ratingsOf, UNIT_WORKFLOW, ratingWords} from './models.mjs';
 import {follows, holdsOf, isDue, RATINGS, FACTORS, firstLookLine, realizableNames, planLevel, approvedOf, withoutLevel, lineDiff, parsePlan, checkPlan, checkPlanRefs, planNotes, protectedChanges, planShown, askShown, simpleShown, ratingLinesOf, intentShown, orderOf, meaningDraft, scenariosOf, tasksPartProblem, placeholderIn, taskSummary} from './plan.mjs';
 import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unexplained} from './finding.mjs';
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession} from './launch.mjs';
+import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner} from './hand.mjs';
 import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
@@ -589,6 +589,11 @@ function plannerStanding(ctx, t) {
     return {st, covered: choiceCovers(ctx.repo, t.name, st.called, kitRoles(ctx.kitRoot))};
   } catch { return null; }
 }
+// Whether the planner can be started at the yes that makes the place: the branch and folder are free (the refusals makePlace makes), the host can start a session, and the planner's profile resolves (the first steps of startPlanner). Checked before the route writes, so that when it cannot, this session is compared with the planner's profile as before.
+function plannerCanStart(ctx, t, look) {
+  if (!canStartPlanner(ctx.launcher) || hasBranch(ctx.repo, t.name) || existsSync(join(primaryTop(ctx.repo), worktreeDir(t.name)))) return false;
+  try { resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look) ?? ratingsOf(ctx.repo, t.name), choice: null}); return true; } catch { return false; }
+}
 export function checkRatingsHeld(repo, t, tail) {
   const approval = approvalCommit(repo, t); if (!approval) return;
   const then = parsePlan(readAt(repo, approval, planFile(t.name)) ?? '').ratings; if (!then.present) return;
@@ -789,7 +794,7 @@ function routeRun(ctx, opts) {
     throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
   // Once the work has ratings, nothing is put to the owner from a session weaker than the planner's profile those ratings call for, unless a recorded choice of planner covers it.
   // Not where this route starts the planner (work beyond simple, at the yes to the intent, on a host that can start a session): the planner is started on its profile.
-  const startsPlanner = action === 'planning' && stage === 'intent' && name === 'intent approved and planning' && lookFollows(started.firstLook)?.path !== 'simple' && canStartPlanner(ctx.launcher);
+  const startsPlanner = action === 'planning' && stage === 'intent' && name === 'intent approved and planning' && lookFollows(started.firstLook)?.path !== 'simple' && plannerCanStart(ctx, t, started.firstLook);
   const planning = action === 'planning' && !startsPlanner && ['intent approved', 'intent approved and planning', 'plan written'].includes(name) ? plannerStanding(ctx, t) : null;
   if (planning?.st.state === 'weaker' && !planning.covered) {
     const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;

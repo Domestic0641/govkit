@@ -19,6 +19,9 @@ import {KIT, NOLAUNCH, firstLook, draftChecked, git, inRepo, ctx, refused, inten
 import {openAndPlan, passPlanReview, execute, draftsIn, add} from './flow.mjs';
 import {PLAN} from './fixtures.mjs';
 import {plan, take, draftItem, records, config, findingsOnDelivery} from './action-shared.mjs';
+import {fake} from './hand-shared.mjs';
+import {mkdirSync as mkdirP} from 'node:fs';
+import {worktreeDir} from '../../govkit/bin/lib/paths.mjs';
 
 // ---- next
 test('next: with no name the project view and how to start; with a name, planning until a change is open', () => inRepo(repo => {
@@ -821,4 +824,32 @@ test('profile: planning\'s start names the intake profile and where the session 
   assert.match(low, /The work calls for the normal-planner: .*stronger\. .*your next ask to the owner offers the cheaper planner/);
   const read = level(ctx(repo, {GOVKIT_SESSION: 's1'}), {name: 'p1', words: ['risk', 'low', 'openness', 'low', 'reach', 'low'], why: 'a small change'}).output;
   assert.match(read, /cannot be read.*Nothing is stopped/);
+}));
+
+// The model check at the yes: a session weaker than the planner's profile is not stopped when the yes starts the planner, and is stopped as before for simple work and where no planner can start.
+const weakAtYes = (repo, look) => {
+  const c = ctx(repo, {GOVKIT_SESSION: 's1', PI_PROVIDER: 'claude-bridge', PI_MODEL: 'claude-sonnet-5-5', PI_REASONING_LEVEL: 'medium'}), dir = intentDir(repo);
+  seed(repo); start(c, {action: 'planning', name: 'p1'});
+  draft(c, {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  firstLook(c, 'p1', look);
+  return c;
+};
+const YES = {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, plan it now', check: true};
+test('model check at the yes: a weaker session is not stopped when the yes starts the planner (the host can start one, and the place is free)', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
+  assert.doesNotThrow(() => route({...c, launcher: l}, YES), 'the planner is started on its profile, so this session is not stopped for it');
+}));
+test('model check at the yes: a weaker session is stopped as before where the host cannot start a planner', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']);
+  refused('planner-weaker', () => route(c, YES), 'retry-safe');
+}));
+test('model check at the yes: a weaker session is stopped as before where the place cannot be made (the folder is taken)', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
+  mkdirP(join(repo, worktreeDir('p1')), {recursive: true});
+  refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
+}));
+test('model check at the yes: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
+  refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
 }));

@@ -613,3 +613,45 @@ none
 ## Findings
 - [accepted] The check is skipped when the planner is to be started, but if the place cannot be made the planner is never started and this session carries on as the planner without the check; the rule says "when a planner is started". · evidence: `govkit/bin/lib/action.mjs` (the `startsPlanner` line and the `place: not made` branch near line 1150) · touches: tasks · why: step 4.3 added: where the planner is not started the session is compared as today
 - [accepted] `render.test.mjs:49` ("planning has two stages") fails with and without this change; it comes from other uncommitted work in the tree. · evidence: `node --test tests/govkit/render.test.mjs` (1 fail of 16) · touches: tasks · why: it comes from task 1's meaning stage in render.mjs, not other work; step 4.4 updates the pin and task 4's proof runs render.test
+
+---
+
+entry: 9
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: f495d5619
+summary: Task 4 done: the yes that starts the planner is no longer checked against the planner's profile when the place is free and a planner can start; the check stays for simple work and where none can start. Render pin updated for the meaning stage. Tests pass.
+task: 4
+outcome: done
+worker: tasks-20261208164124 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs`: added `plannerCanStart` (the host can start a session, the branch and the change's folder are free as `makePlace` checks them, and the planner's profile resolves as `startPlanner` resolves it first). The carry-on route `intent approved and planning` now skips the planner-profile check only when `plannerCanStart` holds. Otherwise the check runs before any write, as before. `intent approved` and `plan written` are unchanged.
+- `tests/govkit/action-intent.test.mjs`: four cases added at the end, under "model check at the yes": not stopped when a planner starts; stopped where the host cannot start one; stopped where the folder is taken; stopped for simple work with a planner available.
+- `tests/govkit/render.test.mjs`: the planning-stages pin now includes the `meaning` split (cut 12, settle [2], meaning [0,1,3,4,5,6,7,8,9,10,12,13,14,15]) and checks the meaning stage's steps and routes. The test name now says "three stages". It failed before this change, because task 1's meaning stage was not in the pin.
+
+## Proof observed
+- `node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs`: 65 of 65 pass. Before the change, 60 of 61 passed, and the failing one was the stages pin.
+- `node --test tests/govkit/check-route.test.mjs` (run because the route check changed): 23 of 23 pass.
+- Result: passed
+
+## Differs from the task
+- 4.1 is partly in place already: the carry-on route already skipped the check when the work was beyond simple and a launcher existed. Task 4 added the place and profile preflight that 4.3 needs.
+- The packet says the existing `planner-weaker` pins are in `action-intent.test.mjs`. They are in `check-route.test.mjs` (lines 402–425). I put the new cases in `action-intent.test.mjs` as the packet asked and left those pins alone.
+- I did not apply 4.1 to the `intent approved` route (approve and stop). That route starts no planner, and the pin at `check-route.test.mjs:425` expects it to stay refused. See the open finding below.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] 4.3 says the check should also run where the planner cannot be started. The preflight covers the host, the place and the profile. A launch failure after the place is made (`startPlanner` returning `failed` or `uncertain`) still happens after the route has committed, so no check runs for it. The planner needs to decide whether that gap is accepted or the start must move before the commit. · evidence: `govkit/bin/lib/action.mjs` `plannerCanStart` and the carry-on block near line 1152; `govkit/bin/lib/hand.mjs` `startPlanner` · touches: tasks
+- [open] 4.1 can be read as also covering `intent approved` (approve and stop) when a planner could start later. I kept that route's check, because `check-route.test.mjs:425` pins it and the packet says "when a planner is started", which that route does not do. The planner should confirm this reading. · evidence: `tests/govkit/check-route.test.mjs:425`; `govkit/bin/lib/action.mjs` `planning` const near line 793 · touches: tasks
