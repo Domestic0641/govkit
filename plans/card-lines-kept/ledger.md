@@ -158,3 +158,81 @@ All three agree with my own rating, and so does the route (beyond simple, a fres
 - [note] Task 2 can pass its proof only after task 1's card edits are in the worktree (2.1 expects no message for the kit as it stands, and 2.2 fails on the four lines); the plan gives the order only by the task numbers, and the two tasks go to different workers because their profiles differ, so hand task 1 first and task 2 when it is back · evidence: plan tasks 1 and 2; `govkit/cards/execute.md` step `hand-tasks` ("Hand the next group when the last one is back")
 - [note] A non-blank line in a Procedure before its first step is in no open step, so 2.3 does not note it and the check does not refuse it; only test 2.2 would show it, and only for the kit's own cards. It is outside the item's first scenario ("a step of a card holds a line"), so nothing need change · evidence: `govkit/bin/lib/framework.mjs` parse, lines 157 and 163 (`step &&`)
 - [note] Alternative not listed: a free note line of a step, kept and printed in its place. Not better: it needs ordered mixed lines in the step, the printer and `serialize`, for four lines that read well as opening text · evidence: `govkit/bin/lib/framework.mjs` `stepLines` lines 201-212 (fields printed in fixed order)
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: card-lines-kept
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: 527a572b6
+summary: The four lost step lines now print: one on the execute card and three on the worker card are opening text of their steps; trace.md has the row for "A card reaches the agent whole".
+task: 1
+outcome: done
+worker: tasks-20261208201249 · claude-bridge/claude-fable-5-2
+
+## Done
+- 1.1 `govkit/cards/execute.md`, step `read-tasks`: the line on a returned action not approved moved from under "Blocked if" (old line 17) to the end of the step's opening text (now line 16), above the field line; its list marker removed, wording kept. No other line changed.
+- 1.2 `govkit/cards/worker.md`, step `do-unit`: the three lines (a task's actions, a task's proof, a review runs no test) moved from between "Ref" and "Mutates" to the end of the step's opening text (now lines 22-24), above "Ref", in their order; list markers removed, wording kept. No other line changed.
+- 1.3 `govkit/trace.md`, section records: a new last row "A card reaches the agent whole". Reader: whoever checks the kit. Kind: policy that shaped the code. Point: the requirement is served by the card reader (`parse`), which notes each step line it does not keep, and the schema check (`check`) in `bin/lib/framework.mjs`, with the tests in `tests/govkit/framework.test.mjs` and `tests/govkit/render.test.mjs`.
+
+## Proof observed
+- `node govkit/bin/render.mjs execute`: step 1 (`read-tasks`) prints "A returned action not approved (…) is a blocker for the planner: take `findings`. The executor never approves it." above "- Blocked if:".
+- `node govkit/bin/render.mjs worker`: step 2 (`do-unit`) prints the three lines ("A task: the actions on its "Actions:" line…", "A task: run its Proof…", "A review: run no test…") in that order above "- Ref:" and "- Mutates:".
+- `node govkit/bin/check-cards.mjs`: ends "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems".
+passed
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] The new row of `govkit/trace.md` describes the reader's note of unkept lines, the check's refusal and the two tests as task 2 will build them; none exists in the worktree yet, so the row is true only once task 2 is delivered. The delivery review should check the row against task 2's code, the function names `parse` and `check` included · evidence: `govkit/trace.md` section records, last row; `govkit/bin/lib/framework.mjs` `parse` (lines 151-158, a step line of no known field is dropped without a note)
+- [note] Each moved line is kept as one long line, not rewrapped to the cards' usual width, so that its wording and the "no other line changes" limit are plain in the diff · evidence: `git diff govkit/cards/execute.md govkit/cards/worker.md`
+
+---
+
+entry: 4
+kind: evidence
+record: plan-ledger
+plan: card-lines-kept
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: 527a572b6
+summary: The reader now notes each step line it does not keep, the check refuses it naming the card, step and line start, and a new test shows every card's Procedure lines print.
+task: 2
+outcome: done
+worker: tasks-20261208201335 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `tests/govkit/framework.test.mjs` (2.1, written first): one test that edits a copy of execute.md three ways (unknown 3-space field, 3-space "- " line with no field form after a field line, 5-space line under Ref) and expects a message naming card and step; and `check` on the kit as it stands returns none.
+- `tests/govkit/render.test.mjs` (2.2): one test added at the end; for each card, every non-blank source line from `**Procedure:**` to the next bold field heading (so worker.md, which has no Records heading, ends at Routes) is on the card printed in full, by form (opener by label, field line by field name, other lines by trimmed text).
+- `govkit/bin/lib/framework.mjs` (2.3, 2.4): `parse` gives each step `unkept: []` and pushes the trimmed text of any non-blank line in an open step that is dropped (unknown field name, or no other branch takes it); `check` gives one message per noted line: `<card>: step \`<label>\` has a line the reader does not keep: "<first 60 chars>"`. `serialize` and the printer are unchanged.
+
+## Proof observed
+`node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs`: 24 pass, 0 fail. With the framework.mjs change reverted, the new framework test fails (6 pass, 1 fail); restored afterwards. Also `tests/govkit/plan.test.mjs`, `records.test.mjs` (184 pass) and `node govkit/bin/check-cards.mjs` (no problems). The full suite was not run (it exceeds 2 minutes here). passed
+
+## Differs from the task
+No. No other test needed correction. The task 1 card edits were already in the worktree (uncommitted), as the plan review noted.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] A non-blank line indented under a step but dropped is noted only inside an open step; lines before the first step are still unnoticed by `check` (as the plan review noted) · evidence: `govkit/bin/lib/framework.mjs` parse, `step &&` guard
