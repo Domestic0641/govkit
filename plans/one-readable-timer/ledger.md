@@ -572,3 +572,30 @@ none
 
 ## Findings
 none
+
+---
+
+entry: 9
+kind: delivery-review
+record: plan-ledger
+plan: one-readable-timer
+action: delivery-review
+route: passed
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 3617132fb
+summary: Re-check in the planner's context of the correction for finding 7.1: a moved timer now chooses its zone as the first set does and keeps at least two later times; the proofs and the project check passed; two notes, no open finding
+reviewer: same context · claude-fable-5-2
+
+
+## What was corrected
+Finding 7.1 (a moved timer late in an hour held one check): `moveWakeup` in `govkit/bin/lib/launch.mjs` takes the line's zone from `lineZone`, as the first set does, and writes the cron line and the `--timezone` of the update in that zone; a test moves a timer at 14:59 and at 23:59 UTC and finds the moved time and three later ten-minute times; the note on `hand-over.md` is met by the added sentence in "The timer".
+
+## Checked against
+The finding line 7.1 and its note, the diff 489747480..3617132fb of the three files (21 lines added, 4 removed, nothing else changed), and the two test cases worked through by hand: 14:59 UTC is 20:29 in Asia/Kolkata and the line `29,39,49,59 20 8 12 *` gives 14:59, 15:09, 15:19 and 15:29 UTC, inside the expiry of 15:37; 23:59 UTC is 05:29 on the next day there. Run here: `tests/govkit/launch.test.mjs` 30 passed, `launch-contract` 7, `hand-return` 26, `hand-end` 5; the mechanical check's proof and the project check passed at the delivered route.
+
+## Findings
+- [note] `paseo heartbeat update` with a `--timezone` that differs from the one the timer was made with has not been tried on a real Paseo; research tried the update of the cron line only. A fault would show as a check that comes at a wrong time, and any kit command for the change checks the worker all the same · evidence: research report of this plan, section 2; `launch.mjs` `moveWakeup`
+- [note] The live look of task 2 was made before tasks 3 and this correction; it did not see a timer written in the half-hour zone · evidence: ledger, evidence of task 2
+
