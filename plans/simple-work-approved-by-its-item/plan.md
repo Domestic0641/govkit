@@ -461,3 +461,13 @@ Actions: none
 Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/action-corrections.test.mjs tests/govkit/framework.test.mjs tests/govkit/record.test.mjs` passes
 Where: a worker
 Profile: strong-planner: nine small corrections across the routes, each of which a later task or the trial runs rest on
+
+### 11. The delivery review's question for simple work
+Realizes: The delivery is checked mechanically, then reviewed against the plan
+Read: `govkit/records/plan-ledger.md`, `govkit/cards/delivery-review.md`, `govkit/docs/what-every-record-asks.md`
+Actions: none
+- 11.1 `govkit/records/plan-ledger.md`: under the delivery review's section for simple work, the criteria ask first whether the result is what the item the owner approved asks for and nothing more, then whether the planner's tasks and listed parts stayed inside that item, then the parts, the ratings and the requirements as now; the heading is unchanged, since the card's Ask line and two tests pin it
+- 11.2 `govkit/docs/what-every-record-asks.md`: the copy of that section is brought in line by hand
+Proof: `node --test tests/govkit/records.test.mjs tests/govkit/framework.test.mjs` passes
+Where: a worker
+Profile: strong-architect: it writes the criteria a reviewer judges simple work by
