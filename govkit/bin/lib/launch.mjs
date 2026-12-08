@@ -118,6 +118,8 @@ export function renameSession(l, ref, name) {
   const has = [now.Name, now.Title, now.name, now.title].filter(x => typeof x === 'string');
   // A session the kit started for a role keeps that role's name: only the planning session is renamed.
   if (has.includes(name) || has.some(x => WORKER_ROLES.some(r => x.startsWith(`${r} · `)))) return {ok: true, same: true};
+  // A main session's name never replaces a planner's or a finished change's title: those stay as the kit named them.
+  if (name.startsWith('main · ') && has.some(x => /^(planning|done) · /.test(x))) return {ok: true, same: true, kept: true};
   const r = run(l, ['agent', 'update', String(ref), '--name', name]);
   return r.ok ? {ok: true} : {ok: false, why: r.why};
 }
@@ -264,8 +266,9 @@ export function workerTimes(l, ref) {
 }
 
 // Archives every workspace titled `title` whose folder is one of `paths` (a plan's workspaces: the primary checkout and the
-// change's worktree). {archived: [id], kept: [{id, why}]}; never throws. Nothing to archive is neither.
-export function archiveWorkspaces(l, {repo, paths, title}) {
+// change's worktree). A workspace on a folder of `leave` (the change's folder) is left out: the planner still answers there after the change ends.
+// {archived: [id], kept: [{id, why}]}; never throws. Nothing to archive is neither.
+export function archiveWorkspaces(l, {repo, paths, title, leave = []}) {
   const out = {archived: [], kept: []};
   try {
     if (!l || l.kind !== 'paseo') return out;
@@ -275,7 +278,7 @@ export function archiveWorkspaces(l, {repo, paths, title}) {
     const spaces = runJson(l, ['workspace', 'ls', '--json']);
     if (!spaces.ok) { out.kept.push({id: null, why: spaces.why}); return out; }
     for (const w of Array.isArray(spaces.json) ? spaces.json : []) {
-      const id = w?.name === title && paths.includes(w?.cwd) ? idOf(w, ['workspaceId', 'id']) : null;
+      const id = w?.name === title && paths.includes(w?.cwd) && !leave.includes(w?.cwd) ? idOf(w, ['workspaceId', 'id']) : null;
       if (!id) continue;
       const r = run(l, ['workspace', 'archive', id]);
       if (r.ok) out.archived.push(id); else out.kept.push({id, why: r.why});

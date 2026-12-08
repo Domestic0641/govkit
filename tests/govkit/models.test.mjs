@@ -6,7 +6,7 @@ import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
-import {resolveModels, resolveProfiles, pickProfile, placeSession, intakeProfile, hostFile, modelsList, modelsSet} from '../../govkit/bin/lib/models.mjs';
+import {resolveModels, resolveProfiles, pickProfile, placeSession, intakeProfile, hostFile, modelsList, modelsSet, readingLimitLine} from '../../govkit/bin/lib/models.mjs';
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
 import {parseConfig} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
@@ -206,4 +206,23 @@ test('at the meaning stage ratingsOf and models set read the drafts in the chang
   assert.deepEqual(ratingsOf(repo, 'p1'), ratingsOf(wt, 'p1'));
   assert.equal(ratingsOf(wt, 'p1')?.risk, 'middle');
   assert.match(modelsSet(ctx(wt), {plan: 'p1', role: 'worker', model: 'm', owner: 'ok'}).output, /m/);
+}));
+
+// ---- the reading limit: a project setting, printed on the planning card's Profile block
+test('reading limit: the default is three; a set whole number is read, zero included; a bad value or key is refused', () => {
+  assert.deepEqual(parseConfig('').planning, {readLimit: 3, from: 'default'}, 'no govkit.yaml: the default');
+  assert.deepEqual(parseConfig('publication: manual\n').planning, {readLimit: 3, from: 'default'}, 'a file without the key: the default');
+  assert.deepEqual(parseConfig('planning:\n  read_limit: 5\n').planning, {readLimit: 5, from: 'govkit.yaml'}, 'a set value');
+  assert.deepEqual(parseConfig('planning:\n  read_limit: 0\n').planning, {readLimit: 0, from: 'govkit.yaml'}, 'zero is a whole number at least zero');
+  for (const bad of ['planning:\n  read_limit: -1\n', 'planning:\n  read_limit: two\n', 'planning:\n  read_limit: 1.5\n', 'planning:\n  read_limit: "3"\n'])
+    assert.throws(() => parseConfig(bad), /planning\.read_limit is not a whole number, at least 0/, bad);
+  assert.throws(() => parseConfig('planning:\n  reads: 2\n'), /planning\.reads is not a setting; planning has read_limit/, 'a typo in the key is refused, not ignored');
+  assert.throws(() => parseConfig('planning: 3\n'), /planning is not a mapping/);
+});
+
+test('reading limit: the planning card\'s Profile block prints the number and where it came from', () => scratch(({repo}) => {
+  assert.equal(readingLimitLine(null), 'A planning session reads at most 3 files itself before research (the default).');
+  assert.equal(readingLimitLine(repo), 'A planning session reads at most 3 files itself before research (the default).');
+  project(repo, 'planning:\n  read_limit: 1\n');
+  assert.equal(readingLimitLine(repo), 'A planning session reads at most 1 file itself before research (set in govkit.yaml, planning.read_limit).');
 }));

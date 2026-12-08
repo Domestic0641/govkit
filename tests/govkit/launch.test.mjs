@@ -5,6 +5,9 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, existsSync, rmSync}
 import {join, dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
+import {plannerTitle, renameLine} from '../../govkit/bin/lib/action.mjs';
+import {inRepo, seed, approveIntent} from './fixtures.mjs';
+import {openAndPlan} from './flow.mjs';
 import {resolveRole, sessionNow, launcherFor, ensureWorkspace, archiveWorkspaces, hasModel, startWorker, renameSession, workerState, lastWords, operationsOf, OPERATIONS, ownSession, sessionOpen, closeSession, stopSession, setWakeup, removeWakeup, wakeTimes, cronAt} from '../../govkit/bin/lib/launch.mjs';
 
 const kitRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'govkit');
@@ -80,6 +83,13 @@ test('archiveWorkspaces archives each workspace of the title on the given folder
   assert.deepEqual(archiveWorkspaces({kind: 'cli', cli: 'pi'}, {repo: '/r', paths: ['/r'], title: 'p'}), {archived: [], kept: []});
 });
 
+test('archiveWorkspaces leaves out every workspace on the change\'s folder, so the planner there can still answer', () => {
+  const spaces = [{workspaceId: 'w1', name: 'p', cwd: '/r'}, {workspaceId: 'w2', name: 'p', cwd: '/r/wt'}, {workspaceId: 'w5', name: 'p', cwd: '/r/wt'}];
+  const {l, calls} = fakePaseo({'project ls': {out: PROJECTS}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}});
+  assert.deepEqual(archiveWorkspaces(l, {repo: '/r', paths: ['/r', '/r/wt'], title: 'p', leave: ['/r/wt']}), {archived: ['w1'], kept: []});
+  assert.deepEqual(calls().filter(c => c[1] === 'archive').map(c => c[2]), ['w1']);
+});
+
 test('ensureWorkspace gives {id: null} when a command fails, and without Paseo', () => {
   const {l} = fakePaseo({'project ls': {err: 'daemon down\nmore', code: 1}});
   assert.deepEqual(ensureWorkspace(l, {repo: '/r', path: '/r/wt', title: 'x'}), {id: null, why: 'daemon down'});
@@ -127,6 +137,28 @@ test('renameSession names a session once, and says why when it cannot', () => {
   assert.deepEqual(renameSession(fakePaseo({inspect: {out: {}}, 'agent update': {err: 'no', code: 1}}).l, 'ag1', 'x'), {ok: false, why: 'no'});
   assert.equal(renameSession(null, 'ag1', 'x').ok, false);
 });
+
+test('renameSession leaves a worker, planner or finished change alone when a main session would take its name', () => {
+  for (const cur of ['research · c', 'planning · c', 'done · c']) {
+    const f = fakePaseo({inspect: {out: {Name: cur}}, 'agent update': {out: {}}});
+    const r = renameSession(f.l, 'ag1', 'main · c');
+    assert.equal(r.ok && r.same, true, cur);
+    assert.ok(!f.calls().some(c => c[0] === 'agent'), `${cur} is not renamed`);
+  }
+  const g = fakePaseo({inspect: {out: {Name: 'main · old'}}, 'agent update': {out: {}}});
+  assert.deepEqual(renameSession(g.l, 'ag1', 'main · c'), {ok: true});
+  assert.deepEqual(g.calls()[1], ['agent', 'update', 'ag1', '--name', 'main · c']);
+});
+
+test('a planning route names its session planning in the change\'s folder, and main anywhere else', () => inRepo(repo => {
+  seed(repo); approveIntent(repo, {name: 'p0', items: {alpha: {}}});
+  const wt = openAndPlan(repo), env = {PASEO_AGENT_ID: 'ag1'};
+  assert.equal(plannerTitle({repo, cwd: wt, env}, {name: 'p1'}), 'planning · p1');
+  assert.equal(plannerTitle({repo, cwd: repo, env}, {name: 'p1'}), 'main · p1');
+  const f = fakePaseo({inspect: {out: {Name: 'old'}}, 'agent update': {out: {}}});
+  assert.equal(renameLine({repo, cwd: repo, env, launcher: f.l}, {name: 'p1'}), 'session: renamed to main · p1');
+  assert.deepEqual(f.calls()[1], ['agent', 'update', 'ag1', '--name', 'main · p1']);
+}));
 
 test('startWorker stops a session Paseo started in another folder', () => {
   const {l, calls} = fakePaseo({'run': {out: {agentId: 'ag9', cwd: '/somewhere/else'}}, 'archive': {out: {}}});

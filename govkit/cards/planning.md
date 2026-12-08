@@ -3,7 +3,13 @@
 **Purpose:**
 Work out with the owner what is wanted (the intent: capability purposes and
 wanted items), then, for the items to be built now, have the owner approve
-the plan's meaning and write its tasks, in one context.
+the plan's meaning and write its tasks. A main session takes the request,
+has the research done, writes the intent and asks it. For work beyond simple
+the kit starts the change's planner at that yes: the main session writes
+nothing more for the change, and the planner does the rest, to the change's
+end, from the records the start prints and not from the main session's
+conversation. Simple work stays with the main session and its one ask, as
+does all work on a host that cannot start a session.
 
 **Context:**
 same
@@ -14,20 +20,22 @@ planner
 **Procedure:**
 1. act `first-look` · When the start asks for it, give the first look at
    the work: rate it for risk, openness and reach, each low, middle or high,
-   as an educated guess from the owner's intent and from what the repository,
-   its history and its follow-ups show (`govkit rule ratings` says how each
-   is rated): `govkit level <name> risk <rating> openness <rating> reach
-   <rating> --why "<one line>"`. Tell the owner the line the command prints,
+   as an educated guess from the owner's request, the records and the
+   follow-ups the start printed, without reading code (`govkit rule ratings`
+   says how each is rated): `govkit level <name> risk <rating> openness
+   <rating> reach <rating> --why "<one line>"`. Tell the owner the line the command prints,
    which marks it as a first guess. The command also says how far research
    goes. The ratings decide which path the work takes: do not ask the owner
    which path to take. When they make it simple work (risk low, openness
    low, reach low or middle), start planning again (`govkit start planning
    <name>`): the card and the drafts then hold only what simple work is due.
    The command ends with the profile the work calls for and where this
-   session stands against it. On a weaker profile, stop and ask the owner
-   before anything else is put to them; on a stronger one, carry on and
-   offer the cheaper planner in your next ask (Notes, "The session's
-   profile").
+   session stands against it. That binds the session that will write the
+   plan: on a weaker profile, stop and ask the owner before anything else is
+   put to them; on a stronger one, carry on and offer the cheaper planner in
+   your next ask. A main session whose work is beyond simple, on a host that
+   can start a session, will not write the plan and does neither (Notes,
+   "The session's profile").
    - Mutates: the start record
 2. observe `read-context` · Read what the command printed: the owner's
    request in their words when there is one; every capability's purpose and
@@ -36,7 +44,8 @@ planner
    summaries (those older than their sources are flagged); the open plans;
    the project's own rules for this action; under "Profile", the profile
    this project takes requests in on and where this session stands against
-   it, which stops nothing. On re-entry also the plan as it
+   it, which stops nothing, and the number of files a planning session reads
+   itself before research. On re-entry also the plan as it
    stands and the open findings in its ledger. Read the research entries
    the summaries show to be relevant.
 3. judge `settle-findings` · On re-entry: list the findings (`govkit finding
@@ -51,18 +60,26 @@ planner
    - Ref: rules `findings`
 4. judge `understand` · Runs only when the request is unclear: ask only
    what is unclear, and go on when the owner has answered. A clear request
-   goes straight on. With no request, the work starts at `develop-meaning`
-   for items that exist.
+   goes straight on. With no request, the work is for items that exist.
+   A main session told to work on a wanted item that is beyond simple starts
+   its planner as at a yes: `govkit hand <name> --unit planning --items
+   <id>[,<id>]`; it tells the owner the planner's name and workspace the
+   command printed and writes nothing more for the change. Simple work, the
+   planner itself, and a session on a host that cannot start one go on at
+   `develop-meaning`.
 5. judge `plan-research` · Write the questions that the intent and the
    meaning depend on, after the owner has said what is wanted.
    - When: beyond
    - Ref: rules `research`
    - Produces: `research` › question
-6. delegate `conduct-research` · Have each question answered. When you have
-   already read the code and the answer is a fact about the repository,
-   answer it here in one short note, and write no question entry for it.
-   Otherwise hand the questions to a worker: `govkit hand <name> --unit
-   research`. The command does not wait for the worker: tell the owner the
+6. delegate `conduct-research` · Have each question answered by a research
+   worker, and work from its report: `govkit hand <name> --unit research`.
+   Before the report, this session reads only what the request and the
+   records name, and no more files than the number the start printed under
+   "Profile". Two exceptions, each answered here in one short note with no
+   question entry: a question that only this session can judge, where the
+   note says why; and reading within the limit that is cheaper than a
+   hand-over. The command does not wait for the worker: tell the owner the
    worker's name and the expected time it printed, never an estimate of
    your own, and end the turn. The report comes back by itself. Notes, "A
    worker that is out", says what to do when the host tells you the worker
@@ -110,7 +127,12 @@ planner
      approved" --check`. Show the text the check printed under "Put this to
      the owner", unchanged, and ask; show the full text only when the owner asks. "What
      comes next" holds the recommendation, and the route taken records the
-     owner's choice. When the intent is one small item, the plan is drafted
+     owner's choice. On "approve and plan now" for work beyond simple, the
+     route starts the change's planner: tell the owner the planner's name
+     and workspace the route printed, and write nothing more for that change
+     (rule 6). Where the route says it started none, do what it prints. On
+     "approve and stop" nothing is started.
+     When the intent is one small item, the plan is drafted
      and its Meaning written before this stop, and one check, `plan written
      --check`, is run in place of this one. The intent and the meaning are
      then put as one decision in one ask. The owner's one answer is passed to
@@ -126,8 +148,10 @@ planner
 13. judge `develop-meaning` · For the item or items to build now, each with
    its dependencies delivered, draft the plan: `govkit record new <plan name> plan
    --items <id>[,<id>]`; write its Meaning part and check it with `govkit record
-   submit <plan name> plan`. No branch or worktree exists until the owner says
-   yes. List the parts affected, then make the three ratings firm, each with
+   submit <plan name> plan`. For simple work no branch or worktree exists until
+   the owner says yes; a planner writes in the change's folder, where nothing
+   is committed until that yes.
+   List the parts affected, then make the three ratings firm, each with
    its reason: reach from that list, risk from the way chosen (`govkit level
    <plan name> risk|openness|reach <rating> --why "<reason>"`). Each call
    says again which profile the work calls for; act on it as at the first
@@ -163,13 +187,16 @@ planner
      with the choice: approve and begin (recommended), approve and hold,
      revise, withdraw. On yes, open the change with the owner's words: `govkit open <plan name>
      --items <id>[,<id>] --approved "<their words>"`. It makes the branch
-     and worktree and moves the plan draft and the drafts there. On approve
+     and worktree and moves the plan draft and the drafts there; where they
+     were made for the planner at the yes to what is wanted, it uses them and
+     first brings the branch up to the default branch. On approve
      and hold, run `govkit hold <plan name> --owner "<their words>"` as the
      very next step after the yes is recorded, at whichever stop it was
      given; the plan is still written and reviewed, and nothing is built
      until the owner says go ahead (`govkit hold <plan name> go --owner
      "<their words>"`). On no,
-     the drafts are deleted and nothing else exists. Simple work has no
+     the drafts are deleted and nothing else exists but what the route leaves
+     a planner to answer from (Notes). Simple work has no
      stop before this one: put each follow-up the inputs list under "Offered
      follow-ups to put to the owner" in this same ask, with a
      recommendation: keep it (`govkit follow-up set <id> open --owner
@@ -234,9 +261,12 @@ right?" Stop when another round would not change what is recorded.
 The purposes, the items, their approval and the research are committed on
 the records branch; the plan and its ledger on the change's branch. The
 owner may withdraw a plan at any stop; the items stay wanted. Before the
-owner's first yes nothing is committed on the change's branch, and a no
-removes everything: the route removes the branch, worktree, drafts and
-workspaces, and records their words on the records branch. A branch that
+owner's yes to the plan nothing is committed on the change's branch, and a no
+removes everything: the route closes the change's workers, removes the branch,
+worktree and drafts, and records their words on the records branch. Where a
+planner had its own folder, the route makes it again, empty, and leaves its
+workspace, so that the planner can still answer the owner; it then runs every
+later command from the main folder, which the route names. A branch that
 holds commits is kept, and the route says how to remove it on their release. A correction that leaves the Meaning as approved goes by
 `corrected`: no owner, no new review. The command names the target. `plan
 written` is for a changed Meaning and the first tasks; for simple work it
@@ -283,6 +313,11 @@ the wait.
 The session's profile: `govkit level` names the profile the work calls for
 (`govkit rule ratings`, "Who runs on what") after the first look and whenever a
 rating is set, and says where this session stands against it.
+- This binds the session that writes the plan: the change's planner, and
+  the main session when the work is simple or the host cannot start a
+  session. A main session whose change goes to a planner is not held to the
+  planner's profile and puts none of this to the owner: the kit starts the
+  planner on that profile, and no check refuses the main session for it.
 - On a weaker profile, stop and ask the owner before anything else is put
   to them. Three choices, the first recommended: change this session's
   model, which keeps what the session has learned; hand the planning to a

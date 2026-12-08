@@ -422,7 +422,7 @@ test('profile: at the yes to work beyond simple, a weaker session is not refused
   look();
   const withLauncher = {...c, launcher: fake().l}, planAt = {...args, route: 'intent approved and planning', check: true};
   refused('planner-weaker', () => route(c, planAt), 'retry-safe');   // no launcher: the host cannot start a planner, so this session is checked as before
-  refused('planner-weaker', () => route(withLauncher, {...args, check: true}), 'retry-safe');   // the route 'intent approved' starts none
+  assert.doesNotThrow(() => route(withLauncher, {...args, check: true}), 'the route \'intent approved\' stops at the approval and the planner is started later on its profile, so this session is not refused for it');
   assert.doesNotThrow(() => route(withLauncher, planAt), 'the planner is started on its profile, so this session is not refused for it');
 }));
 test('profile: while the session is stronger than called for the text to the owner ends with one block offering the cheaper planner; nothing is refused, and a recorded answer drops it', () => inRepo(repo => {

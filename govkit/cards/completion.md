@@ -42,13 +42,15 @@ planner
    - Produces: `plan-ledger` › completion
 4. act `merge-on-yes` · Take the route `accepted` with no owner words: the
    work is merged on the owner's yes to its one ask, and the owner is not
-   asked again. Show the owner the report the command prints. When the
+   asked again. Show the owner the report the command prints, and run every
+   later command from the main folder its last line names. When the
    command refuses because a finding is open, ask the owner.
    - When: simple
    - Ref: rules `follow-ups`
 5. act `apply-delivered` · Take the route `accepted`. The command applies
    the items' requirement changes, merges and publishes; nothing is applied by
-   hand.
+   hand. Run every later command from the main folder the route's last line
+   names, and close nothing yourself: this session stays for the owner.
    - Mutates: the capability's Delivered file
    - Produces: `capability` › requirements
 
@@ -84,5 +86,10 @@ The route command of `accepted` first runs the project's declared check, if
 it has one, on the tree the merge would produce, and refuses when it fails.
 It then merges the change's branch into the default branch, and writes the merge
 commit into the completion entry. It then names
-the wanted items whose dependencies are now delivered. On "not accepted",
+the wanted items whose dependencies are now delivered. Last it ends the
+change's place: it closes the change's workers and removes the branch and the
+folder, then makes the folder again, empty, and leaves the change's workspace.
+The session that ran the route, the change's planner, is named `done ·
+<change>` and stays there for the owner to read, talk to and close; closing
+the workspace would cut it off mid-reply. On "not accepted",
 the owner's reasons are written as findings.

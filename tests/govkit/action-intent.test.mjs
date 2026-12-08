@@ -853,3 +853,11 @@ test('model check at the yes: a weaker session is stopped as before for simple w
   const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
   refused('planner-weaker', () => route({...c, launcher: l}, YES), 'retry-safe');
 }));
+test('model check at approve-and-stop: a weaker session is not stopped for the planner when the work is beyond simple and the host can start one (the planner is started later)', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'middle', 'openness', 'high', 'reach', 'high']), {l} = fake({'agent detach': {out: {}}});
+  assert.doesNotThrow(() => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}));
+}));
+test('model check at approve-and-stop: a weaker session is stopped as before for simple work, even where a planner could start', () => inRepo(repo => {
+  const c = weakAtYes(repo, ['risk', 'low', 'openness', 'low', 'reach', 'low']), {l} = fake({'agent detach': {out: {}}});
+  refused('planner-weaker', () => route({...c, launcher: l}, {...YES, route: 'intent approved', owner: 'yes'}), 'retry-safe');
+}));

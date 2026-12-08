@@ -2,7 +2,7 @@
 // and `measure` read from fake pi session logs in a scratch home folder.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, writeFileSync, chmodSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {mkdtempSync} from 'node:fs';
@@ -35,6 +35,24 @@ test('help <verb> prints that verb\'s usage and one example; a mistyped option p
   assert.ok(bad.stderr.startsWith('unknown option --nope') && bad.stderr.includes('usage: govkit hand') && !bad.stderr.includes('govkit rule'), bad.stderr);
   assert.equal(spawnSync('node', [KIT, 'help', 'nope'], {encoding: 'utf8'}).status, 2);
 });
+
+test('name names the calling session main · <keyword>; a host that cannot name sessions says so and names nothing', () => inRepo(repo => {
+  const cliHost = spawnSync('node', [KIT, 'name', 'review'], {cwd: repo, env: {...NOLAUNCH, GOVKIT_LAUNCHER: 'cli'}, encoding: 'utf8'});
+  assert.equal(cliHost.status, 0, cliHost.stderr);
+  assert.ok(cliHost.stdout.includes('cannot name sessions') && cliHost.stdout.includes('main · review'), cliHost.stdout);
+  const dir = mkdtempSync(join(tmpdir(), 'kit-name-paseo-'));
+  const fake = join(dir, 'paseo');
+  writeFileSync(fake, '#!/bin/sh\nexit 0\n'); chmodSync(fake, 0o755);
+  const paseo = {...NOLAUNCH, GOVKIT_LAUNCHER: 'paseo', GOVKIT_PASEO_CLI: fake};
+  const inside = spawnSync('node', [KIT, 'name', 'review'], {cwd: repo, env: {...paseo, PASEO_AGENT_ID: 'ag1'}, encoding: 'utf8'});
+  assert.equal(inside.status, 0, inside.stderr);
+  assert.equal(inside.stdout, 'session: renamed to main · review\n');
+  const outside = spawnSync('node', [KIT, 'name', 'review'], {cwd: repo, env: paseo, encoding: 'utf8'});
+  assert.ok(outside.stdout.includes('not run inside a session') && outside.stdout.includes('main · review'), outside.stdout);
+  assert.equal(spawnSync('node', [KIT, 'name'], {cwd: repo, encoding: 'utf8'}).status, 2);
+  assert.ok(spawnSync('node', [KIT, 'help', 'name'], {encoding: 'utf8'}).stdout.includes('govkit name <keyword>'));
+  rmSync(dir, {recursive: true, force: true});
+}));
 
 test('follow-up add says offered; set takes several ids, or --plan, in one commit', () => inRepo(repo => {
   seed(repo);

@@ -7,13 +7,14 @@
 //   models: {<role>: {model: <id>, thinking: <effort>}}      (block form; the project's choice of model per role, either key alone is fine)
 //   profiles: {<profile>: {model: <id>, thinking: <effort>}}      (block form; changes a kit profile's model and/or effort; names only the six profiles)
 //   intake: <profile>      (the profile that takes in new requests; a planner or architect profile; default strong-planner)
+//   planning: {read_limit: <whole number, at least 0, default 3>}      (how many files a planning session reads itself before research)
 import {readAt} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {PROFILES, canTakeIn} from './profiles.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
-const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake', 'planning'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -23,7 +24,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null};
+  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null, planning: {readLimit: 3, from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -61,6 +62,15 @@ export function parseConfig(text, where = CONFIG_FILE) {
     if (typeof doc.intake !== 'string' || !PROFILES.includes(doc.intake)) throw bad(`intake is "${doc.intake}"; it is one of ${PROFILES.filter(canTakeIn).join(', ')}`);
     if (!canTakeIn(doc.intake)) throw bad(`intake is "${doc.intake}", an executor profile; a request is taken in on ${PROFILES.filter(canTakeIn).join(', ')}`);
     out.intake = doc.intake;
+  }
+  if ('planning' in doc) {
+    const p = doc.planning;
+    if (!isMap(p)) throw bad('planning is not a mapping');
+    for (const k of Object.keys(p)) if (k !== 'read_limit') throw bad(`planning.${k} is not a setting; planning has read_limit`);
+    if ('read_limit' in p) {
+      if (!Number.isInteger(p.read_limit) || p.read_limit < 0) throw bad('planning.read_limit is not a whole number, at least 0');
+      out.planning = {readLimit: p.read_limit, from: 'govkit.yaml'};
+    }
   }
   if ('publication' in doc) {
     if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);

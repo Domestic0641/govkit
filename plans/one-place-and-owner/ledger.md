@@ -655,3 +655,225 @@ none
 ## Findings
 - [accepted] 4.3 says the check should also run where the planner cannot be started. The preflight covers the host, the place and the profile. A launch failure after the place is made (`startPlanner` returning `failed` or `uncertain`) still happens after the route has committed, so no check runs for it. The planner needs to decide whether that gap is accepted or the start must move before the commit. · evidence: `govkit/bin/lib/action.mjs` `plannerCanStart` and the carry-on block near line 1152; `govkit/bin/lib/hand.mjs` `startPlanner` · touches: tasks · why: gap accepted as is: after a failed start the session does not plan by itself; the route offers hand again, which starts on the planner's profile, and a carry-on runs start planning, whose profile block says the profile called for
 - [accepted] 4.1 can be read as also covering `intent approved` (approve and stop) when a planner could start later. I kept that route's check, because `check-route.test.mjs:425` pins it and the packet says "when a planner is started", which that route does not do. The planner should confirm this reading. · evidence: `tests/govkit/check-route.test.mjs:425`; `govkit/bin/lib/action.mjs` `planning` const near line 793 · touches: tasks · why: the item says the session that took in the request is not compared with the planner's profile; steps 4.5 and 4.6 extend it to intent approved for work beyond simple
+
+---
+
+entry: 10
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 2b7a0b6ff
+summary: Task 4 done: the planner-profile check at the yes is skipped for 'intent approved' as well as 'intent approved and planning' on work beyond simple, when a planner can start; simple work and hosts that cannot start one are still checked. Three test files pass, 90 of 90.
+task: 4
+outcome: done
+worker: tasks-20261208164641 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/action.mjs` (around line 797): `startsPlanner` now covers the route `intent approved` as well as `intent approved and planning`, at the intent stage, for work beyond simple, when `plannerCanStart` holds. Its comment says so. The planner-profile check (`plannerStanding`, `planner-weaker`) is therefore skipped at the approval for those routes; for simple work, or where no planner can start, it runs as before.
+- `tests/govkit/check-route.test.mjs` (the test "at the yes to work beyond simple..."): the pin that refused `intent approved` with a launcher is changed to assert it is not refused, matching the new rule.
+- `tests/govkit/action-intent.test.mjs`: two cases appended after the existing `planner-weaker` pins: `intent approved` beyond simple with a launcher is not refused; `intent approved` for simple work with a launcher is still refused.
+- 4.4 needed no edit: `tests/govkit/render.test.mjs` already pins the planning card's stages including `meaning` (its title reads "three stages"; no "two stages" pin exists).
+- Nothing committed; the change is in the worktree only.
+
+## Proof observed
+`node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs tests/govkit/check-route.test.mjs`: `# tests 90`, `# pass 90`, `# fail 0` (the baseline before the edits was 88 of 88). Result: `passed`.
+
+## Differs from the task
+Yes, in one detail. For `intent approved` (4.5) the skip also needs `plannerCanStart`, not only "the host can start a session": the folder and branch are not yet made at that route, so `plannerCanStart` reports true unless the folder or branch is taken or the profile does not resolve. This follows 4.3, where a planner that cannot be started keeps the check. The task's "two stages" wording for the render pin is stale; the existing pin already covers `meaning`, so it was left as it is.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 11
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 2b7a0b6ff
+summary: task 5: the end of a change leaves the folder (empty) and its workspace, renames the planner done · the change on acceptance, and says to run later commands from the main folder
+task: 5
+outcome: done
+worker: tasks-20261208164944 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs` (5.1): `archiveWorkspaces` takes `leave`, a list of folders; a workspace on one of them is not archived.
+- `govkit/bin/lib/complete.mjs` (5.2): `removeChange` (used by acceptance and by a bare withdraw) still closes the workers (`endHands`), removes the worktree and the branch, and archives the workspaces on the main checkout, but leaves the workspace on the change's folder (`leave: [wtPath]`) and makes that folder again, empty. It returns `emptied`. New `endLines(t, primary, emptied)`: "kept: the folder …, empty, and the workspace <change> …" and "Run later commands from the main folder: <primary>." The old "This folder was removed; go to …" line is gone. `finish` renames the calling session (`ownSession`) `done · <change>` through `renameSession` (a failure is said as "session: not renamed (…)" and stops nothing) before the removal, and ends the output with `endLines`, after the report and the `next:` line.
+- `govkit/bin/lib/action.mjs` (5.3): a withdraw uses `endLines` instead of the "folder was removed" line and, on the branch-kept path, archives the workspaces with `leave` set to the change's folder; no rename. Also, as the plan-review note on task 5 asks (in this file, with 5.2/5.3): `folderTaken` now counts an empty folder as free (so the folder made again at the end does not make `readyToPlan` or the place-making refuse "the folder already exists"), and `plannerCanStart` uses it too.
+- `tests/govkit/hand-end.test.mjs` (5.4): the acceptance and bare-withdraw cases now expect the folder to exist and be empty; new cases: a withdraw leaves the workspace on the change's folder, archives the main-checkout one and does not rename; an acceptance leaves every workspace on the change's folder, closes neither the planner's session nor the caller, renames the caller `done · p1`, says "session: renamed to done · p1" and ends with "Run later commands from the main folder".
+- `tests/govkit/launch.test.mjs` (5.5): `archiveWorkspaces` with `leave` leaves out the workspaces on the change's folder.
+
+## Proof observed
+`node --test tests/govkit/hand-end.test.mjs tests/govkit/launch.test.mjs`: 35 tests, 35 passed, 0 failed. passed
+
+## Differs from the task
+- `govkit/bin/lib/action.mjs` also changed `folderTaken` and `plannerCanStart` (empty folder counts as free), which the plan review's note on task 5 placed in tasks 1.7 and 5.2. Task 1.7 had not done it in the working tree; if task 1 does it differently, the two edits meet in `folderTaken`.
+- The rename comes from `finish` before `removeChange`; "after the report" is met by the closing lines, which come last in the output.
+- Nothing else; no wording of cards or documents was touched (task 9).
+
+## Actions that needed a yes
+none
+
+## What could be improved
+- A test for the empty-folder rule itself (a later change of the same name opens in the emptied folder) · why: the end of a change now leaves an empty folder and only reading shows `readyToPlan` accepts it · seen: task 5, `folderTaken` in `action.mjs` · for: work-has-one-place-and-owner
+
+## Findings
+- [note] The end-of-change tests of task 5 do not open a second change of the same name in the emptied folder; the `folderTaken` change is covered only by the existing place-making tests staying green on the files I ran, not by a case of its own. Task 1's tests (open.test.mjs, batch3b.test.mjs) are the natural place · evidence: `govkit/bin/lib/action.mjs` `folderTaken`; `tests/govkit/hand-end.test.mjs`
+
+---
+
+entry: 12
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 2b7a0b6ff
+summary: Topic names built: start planning in the main checkout names the caller main plus the change, a new govkit name command names a main session by keyword, and the rename leaves planner, worker and done titles alone.
+task: 6
+outcome: done
+worker: tasks-20261208165254 · claude-bridge/claude-haiku-5-5
+
+## Done
+- govkit/bin/lib/action.mjs: plannerTitle(ctx, t) gives planning · <change> inside the change's folder and main · <change> anywhere else; nameLine and renameLine name the calling session through it; nameCommand backs the new command; the "cannot be moved" line names the session with plannerTitle.
+- govkit/bin/govkit.mjs: the new command `govkit name <keyword>` is in the usage, the help (with a note), the example list, the verb list, the option and argument rules, and the dispatch. It names the calling session main · <keyword>, and says so on a host that cannot name sessions or outside a session.
+- govkit/bin/lib/launch.mjs: renameSession leaves a session titled worker, planning or done alone when the new name starts with main · (it returns kept: true for planning and done).
+- tests/govkit/launch.test.mjs: the rename guard for worker, planning and done titles, and the planning-route names (planning in the change's folder, main elsewhere), using a fake Paseo and a scratch repository.
+- tests/govkit/convenience.test.mjs: the name command on a cli host (says it cannot name sessions), on a Paseo host inside and outside a session, its usage refusal and its help line. The temporary folder is removed at the end.
+- Nothing committed. Other uncommitted edits already in these files (tasks 1 to 5) were left as they were.
+
+## Proof observed
+`node --test tests/govkit/launch.test.mjs tests/govkit/convenience.test.mjs`: 35 tests, 35 pass, 0 fail, exit 0. Passed.
+
+## Differs from the task
+no
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 13
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 2b7a0b6ff
+summary: Reading limit added as govkit.yaml planning.read_limit (default 3, whole number at least 0, other values and keys refused); the planning Profile block prints it with its source; 3 new tests pass in models.test.mjs.
+task: 7
+outcome: done
+worker: tasks-20261208165519 · claude-bridge/claude-haiku-5-5
+
+## Done
+- `govkit/bin/lib/config.mjs`: new top-level setting `planning`, with one key `read_limit` (whole number, at least 0, default 3). Any other key under `planning`, a non-integer, a negative number, or a non-mapping `planning` is refused as a ConfigError. The parsed value is `planning: {readLimit, from}`, where `from` is `default` or `govkit.yaml`. The header comment lists the new key.
+- `govkit/bin/lib/models.mjs`: `intakeText` (the source of the planning card's `## Profile` block, via `action.mjs`) now ends with a new line from `readingLimitLine(repo)`, for example "A planning session reads at most 3 files itself before research (the default)." or "... (set in govkit.yaml, planning.read_limit)." The line is read from the project's govkit.yaml at the default ref.
+- `tests/govkit/models.test.mjs`: two new tests. One covers the default, a set value, zero, the refused values (-1, "two", 1.5, "3") and a typo key. The other covers the printed line with no project file and with a set value.
+- Choice made by me, not in the task: the key is `planning.read_limit`, the name the packet left open. The packet's test list did not name a key.
+- Not run: `action-intent.test.mjs` also checks the Profile block; its one pin at line 818 matches a prefix and is unaffected by the added line, but I did not run that file.
+- Nothing committed.
+
+## Proof observed
+`node --test tests/govkit/models.test.mjs`: 14 of 14 tests pass, 0 fail (including the 2 new ones).
+passed
+
+## Differs from the task
+Key name chosen: `planning.read_limit`, since the packet did not name one. Otherwise no.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+none
+
+---
+
+entry: 14
+kind: evidence
+record: plan-ledger
+plan: one-place-and-owner
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: none needed
+base: 2b7a0b6ff
+summary: The planning and completion cards, rule 6, the ratings and research rules and the static block of AGENTS.md now say main session, one planner started at the yes, and the reading limit; the proof passed; two open findings on what the commands of tasks 4 to 6 print and name.
+task: 8
+outcome: done
+worker: tasks-20261208165618 · claude-bridge/claude-fable-5-2
+
+## Done
+- `govkit/cards/planning.md` (reader: the session that runs planning). Purpose: a main session takes the request, has research done, writes and asks the intent; for work beyond simple the kit starts the planner at that yes, the main session writes nothing more, and the planner works from the records; simple work, and all work on a host that cannot start a session, stays with the main session. Step `first-look`: given from the request, the records and the follow-ups, without reading code; the profile comparison binds only the session that will write the plan. Step `read-context`: the Profile block also gives the reading limit. Step `understand`: a main session told to work on a wanted item beyond simple starts its planner with `govkit hand <name> --unit planning --items …`. Step `conduct-research`: research goes to a worker; before the report the session reads only what the request and records name, up to the number printed under "Profile", with the two exceptions (only this session can judge, note says why; reading within the limit cheaper than a hand-over). Step `approve-intent`: on "approve and plan now" for work beyond simple, tell the owner the planner's name and workspace and write nothing more; "approve and stop" starts nothing. Steps `develop-meaning` and `approve-meaning`: the planner's folder exists before the plan's yes with nothing committed, and `open` uses it and brings the branch up to the default branch. Notes: a no before the plan's yes leaves the planner its empty folder and workspace; "The session's profile" says whom it binds. The 17 steps and their labels are unchanged.
+- `govkit/cards/completion.md` (reader: the session that runs completion). Steps `merge-on-yes` and `apply-delivered`: later commands run from the main folder the route names, and the session closes nothing itself. Notes: the route closes the workers, removes branch and folder, makes the folder again empty, leaves the workspace, and names the planner `done · <change>`, which stays for the owner to read, talk to and close.
+- `govkit/rules/always.md`: rule 6 is now "One session owns a piece of work": a main session owns a request until the yes and names itself with `govkit name <keyword>`, again when its topic changes; one planner owns a change beyond simple from the yes; simple work and hosts that cannot start a session stay with the main session; workers return to the session that handed them the work. The rule's Summary line says the same.
+- `govkit/rules/ratings.md`, "Who runs on what": one planner, started at the yes on the planner's profile, writes the plan; the session that writes the plan is compared with that profile, and a main session whose change goes to a planner is not.
+- `govkit/rules/research.md`: new section "The session that plans reads little itself" (three files unless the project sets another number, the two exceptions), and one clause in the Summary.
+- `AGENTS.md`: the static block replaced by the output of `node govkit/bin/render.mjs --static`; compared equal afterwards.
+
+## Proof observed
+`node govkit/bin/check-cards.mjs && node --test tests/govkit/render.test.mjs`, run once after the last edit: "6 actions, 6 rules, 7 records, 2 topics, 9 profiles: no problems"; 16 tests, 16 pass, 0 fail. passed
+
+## Differs from the task
+- `govkit/rules/ratings.md`, "Who rates, and when": the first-look line now reads "from what the records and the follow-ups show, without reading code" (it said "the repository, its history and its follow-ups"). The task names only "Who runs on what" in this file; the line would otherwise have contradicted the card and the requirement's scenario "The first look".
+- `govkit/rules/always.md` and `govkit/rules/research.md`: each rule's Summary line was changed with its text, so that the one-line form cards print stays true.
+- Otherwise no.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [open] At the first look `govkit level` still tells a main session that is weaker than the planner's profile to "Stop and ask the owner before anything else is put to them", and a stronger one to offer the cheaper planner, for work beyond simple on a host that can start a planner too; the card and the ratings rule now say such a main session is not compared, so the command's line and the card disagree. Read in the code, not run · evidence: `govkit/bin/lib/level.mjs` `setFirstLook` (the last line of its output, `standingTextSafe`), `govkit/bin/lib/models.mjs` `standingText`; task 4 changed only the intent routes · touches: tasks
+- [open] The route `accepted` renames the calling session `done · <change>` whoever it is, so a main session that completes simple work is named `done · <change>`; after that `govkit name <keyword>` and `start planning` leave it so, because a `main · …` name never replaces a `done · …` title. A main session would keep the finished change's name. Read in the code, not run · evidence: `govkit/bin/lib/complete.mjs` `finish` (the rename of `own`), `govkit/bin/lib/launch.mjs` `renameSession` (the `kept` line) · touches: tasks
+- [note] The planning card's step `understand` now carries the start of a planner for an already-wanted item; that step is also printed on simple work's card, where its sentence says simple work goes on at `develop-meaning` · evidence: `govkit/cards/planning.md`, step 4
+
+---
+
+entry: 15
+kind: owner-answer
+record: plan-ledger
+plan: one-place-and-owner
+action: planning
+route: findings
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: a and a
+base: 2b7a0b6ff
+summary: the owner's words on the route findings, which needed none
+
+## Rounds answered
+- none: the route needed no owner, so no round is answered

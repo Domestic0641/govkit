@@ -14,7 +14,7 @@ import {parsePlan, scenariosOf, shownFor, applyRequirements, FACTORS, RATINGS} f
 import {primaryTop, defaultOrHead, worktreeOf, projectItems, itemLines, readItem, deliveredIds, staleOf, itemBlobs, today, sessionOf, shortRef} from './inputs.mjs';
 import {policyOf, noCheckLine, buildMerge, advance, publish, cleanup} from './integrate.mjs';
 import {readConfig} from './config.mjs';
-import {archiveWorkspaces, archiveNotes} from './launch.mjs';
+import {archiveWorkspaces, archiveNotes, renameSession, ownSession} from './launch.mjs';
 import {endHands} from './hand.mjs';
 import {loadPrices, costOf, usageOfTarget, costLine} from './usage.mjs';
 import {refuse, trailersWhere, trailersOf, hv, reviewedPlan, itemsMoved, itemsDropped, droppedRefusal, checkDiverged, followsOf, writtenPlan} from './action.mjs';
@@ -366,8 +366,10 @@ export function publishAlways(repo, branches) {
 
 // The change's worktree, branch, drafts and workspaces removed, from the primary checkout (the caller may stand in the worktree being removed).
 // With `force` a worktree holding uncommitted files goes too, and the branch is deleted though unmerged: the withdrawal of a change nothing was committed on.
+// The change's folder is made again, empty, and its workspace is left: the planner that is working there can still answer the owner (docs/completion.md).
 export function removeChange(ctx, t, {force = false} = {}) {
   const {repo} = ctx, primary = primaryTop(repo), branch = `${CHANGE_PREFIX}${t.name}`, removed = [], kept = [];
+  let emptied = null;
   const wt = worktreeOf(repo, branch), wtPath = wt ?? join(primary, worktreeDir(t.name));
   try {
     if (wt && within(process.cwd(), wt)) process.chdir(primary);
@@ -376,14 +378,19 @@ export function removeChange(ctx, t, {force = false} = {}) {
     const cl = cleanup({repo: primary, plan: t.name, force});
     removed.push(...cl.removed); kept.push(...cl.kept.map(k => `${k.what} (${k.why})`));
     if (ctx.launcher) {
-      const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name}), t.name);
+      const w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, wtPath], title: t.name, leave: [wtPath]}), t.name);
       removed.push(...w.removed); kept.push(...w.kept);
     }
     const drafts = join(wtPath, '.govkit', 'drafts', `plan-${t.name}`);
     if (existsSync(drafts)) { rmSync(drafts, {recursive: true, force: true}); removed.push(drafts); }
+    // The folder goes with the worktree; it is made again, empty, so the session working in it still has somewhere to stand.
+    if (cl.removed.includes(wtPath) && !existsSync(wtPath)) { mkdirSync(wtPath, {recursive: true}); emptied = wtPath; }
   } catch (e) { kept.push(`${branch} (${firstLine(e)})`); }
-  return {removed, kept, primary};
+  return {removed, kept, primary, emptied};
 }
+
+// The last lines of a route that ends a change: what stays, and where later commands run.
+export const endLines = (t, primary, emptied) => [...(emptied ? [`kept: the folder ${emptied}, empty, and the workspace ${t.name}: the planner stays there for the owner to read, talk to and close`] : []), `Run later commands from the main folder: ${primary}.`];
 
 // Publication and cleanup: none refuses; each says what it did or left. The finishing call does what an earlier call left.
 function finish(ctx, t, info) {
@@ -401,10 +408,15 @@ function finish(ctx, t, info) {
   } catch (e) { L.push(`not pushed: ${firstLine(e)}`); }
   // The cost is worked out first: the running kit (its price list) may live in the worktree that is about to be removed.
   const costed = (() => { try { return planCostLine({...ctx, repo: primary}, t); } catch (e) { return `cost so far: unknown (${firstLine(e)})`; } })();
-  const {removed, kept} = removeChange(ctx, t);
+  // The calling session is renamed `done · <change>` while its folder is still there to name it from; it is not closed.
+  const own = (() => { try { return ownSession(ctx.launcher, ctx.env)?.id ?? null; } catch { return null; } })();
+  const {removed, kept, emptied} = removeChange(ctx, t);
   if (removed.length) changed = true;
   L.push(`removed: ${removed.length ? removed.join(', ') : 'nothing'}`, ...kept.map(k => `kept: ${k}`));
-  if (removed.some(p => within(ctx.cwd ?? repo, p) || within(repo, p))) L.push(`This folder was removed; go to ${primary}.`);
+  if (own) {
+    try { const r = renameSession(ctx.launcher, own, `done · ${t.name}`); if (!r.ok) L.push(`session: not renamed (${r.why ?? 'failed'})`); else if (!r.same) L.push(`session: renamed to done · ${t.name}`); }
+    catch (e) { L.push(`session: not renamed (${firstLine(e)})`); }
+  }
   if (info.already && !changed) L.push('Nothing was changed: the completion was already finished.');
   // What is now ready, the cost, and the end.
   // Simple work: the report in place of an ask (the yes was given at the plan).
@@ -422,5 +434,6 @@ function finish(ctx, t, info) {
   L.push('');
   L.push(costed);
   L.push(`next: integrated for ${t.label}`);
+  L.push('', ...endLines(t, primary, emptied));
   return {output: L.join('\n') + '\n', to: 'integrated', merge: info.merge};
 }

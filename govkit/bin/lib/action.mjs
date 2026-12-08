@@ -1,7 +1,7 @@
 // The action command's logic: `next`, `start`, `route` and `open`. Everything specific to an action comes from its card, so a new
 // or changed card needs no code here. Each function takes {repo, cwd, env, kitRoot, ...} and returns {output, ...} or throws
 // Refusal. Every call names one plan; before `open` it is at the intent stage (target.mjs).
-import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, readdirSync, statSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {load, BLOCKED_TARGET, FINDINGS_TARGET} from './framework.mjs';
 import {renderCard, templateOf, splitOf} from './render.mjs';
@@ -16,9 +16,9 @@ import {findingsOf, readLedger, openLine, draftFindings, idOf, roundsSince, unex
 import {set as setFollowUp, openFor, followUpsOf} from './follow-up.mjs';
 import {splitInputs, changedInputs, NAMED_INPUTS, levelText, holdsFor, itemsHoldText, today, sessionOf, primaryTop, worktreeOf, defaultOrHead, shortRef, fullRef, openPlans, planText, standardsFor, inputsBlock, templatePlaceholders, projectItems, capabilityNames, itemLines, staleOf, itemBlobs, readItem, itemsTrailer, parseItemsTrailer, defaultDiverged} from './inputs.mjs';
 import {didYouMean} from './suggest.mjs';
-import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole} from './launch.mjs';
+import {ensureWorkspace, renameSession, usageOf, archiveWorkspaces, archiveNotes, ownSession, resolveRole, operationsOf} from './launch.mjs';
 import {hand, handStop, outFor, handedAtHead, endHands, startPlanner, plannerNotStarted, canStartPlanner} from './hand.mjs';
-import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, within} from './complete.mjs';
+import {completionBlocks, costBlock, finishedCompletion, accepted, publishAlways, completionEntry, requirementChanges, removeChange, endLines, within} from './complete.mjs';
 import {usageLine, resultLine} from './usage.mjs';
 import {checkFor, fillDelivery, reviewBase, needsFresh, whoReviews, deliveredTasks, worktreeTree, filesSince} from './deliver.mjs';
 import {heldBy, remember} from './session.mjs';
@@ -300,14 +300,36 @@ export function workspaceLine(ctx, {path, title}) {
   } catch (e) { return `workspace: not made (${firstLine(e)})`; }
 }
 
-// The calling session, when it runs under Paseo, is named `planning · <plan>`; one line says what happened, or null when it is no session.
-export function renameLine(ctx, t) {
-  const id = ownSession(ctx.launcher, ctx.env)?.id, name = `planning · ${t.name}`;
+// The name of the session a planning route is called from: `planning · <change>` in the change's folder, `main · <change>` anywhere else
+// (the main checkout, or a session outside the change's folder).
+export function plannerTitle(ctx, t) {
+  const wt = ctx.repo ? worktreeOf(ctx.repo, CHANGE_PREFIX + t.name) : null;
+  const inFolder = !!wt && !!ctx.cwd && (ctx.cwd === wt || ctx.cwd.startsWith(wt + '/'));
+  return `${inFolder ? 'planning' : 'main'} · ${t.name}`;
+}
+
+// Names the calling session `name` when it runs under Paseo: one line says what happened, or null when it is no session or is already so named.
+export function nameLine(ctx, name) {
+  const id = ownSession(ctx.launcher, ctx.env)?.id;
   if (!id) return null;
   try {
     const r = renameSession(ctx.launcher, id, name);
+    if (r.ok && r.kept) return 'session: not renamed (it keeps its own name)';
     return r.ok ? (r.same ? null : `session: renamed to ${name}`) : `session: not renamed (${r.why ?? 'failed'})`;
   } catch (e) { return `session: not renamed (${firstLine(e)})`; }
+}
+
+// The calling session, named for a planning route (plannerTitle).
+export function renameLine(ctx, t) { return nameLine(ctx, plannerTitle(ctx, t)); }
+
+// `govkit name <keyword>`: names the calling session `main · <keyword>`. A host that cannot name sessions says so and names nothing.
+export function nameCommand(ctx, {keyword}) {
+  const words = String(keyword ?? '').trim();
+  if (!words) throw refuse('no-name', 'retry-safe', 'name takes a keyword: govkit name <keyword>.', NOTHING_WRITTEN);
+  const title = `main · ${words}`, ops = operationsOf(ctx.launcher);
+  if (ops.name !== true || ops.ownSession !== true) return {output: `session: not named: this host cannot name sessions, so ${title} was not set.\n`};
+  if (!ownSession(ctx.launcher, ctx.env)) return {output: `session: not named: this command is not run inside a session, so ${title} was not set.\n`};
+  return {output: `${nameLine(ctx, title) ?? `session: already named ${title}`}\n`};
 }
 
 // The work of a started action that goes to a worker, as {what, cmd}, or null when the planning session does it itself: a first plan review at the level review
@@ -591,7 +613,7 @@ function plannerStanding(ctx, t) {
 }
 // Whether the planner can be started at the yes that makes the place: the branch and folder are free (the refusals makePlace makes), the host can start a session, and the planner's profile resolves (the first steps of startPlanner). Checked before the route writes, so that when it cannot, this session is compared with the planner's profile as before.
 function plannerCanStart(ctx, t, look) {
-  if (!canStartPlanner(ctx.launcher) || hasBranch(ctx.repo, t.name) || existsSync(join(primaryTop(ctx.repo), worktreeDir(t.name)))) return false;
+  if (!canStartPlanner(ctx.launcher) || hasBranch(ctx.repo, t.name) || folderTaken(join(primaryTop(ctx.repo), worktreeDir(t.name)))) return false;
   try { resolveRole(ctx.kitRoot, UNIT_WORKFLOW.planning, {repo: ctx.repo, env: ctx.env, plan: t.name, ratings: ratingWords(look) ?? ratingsOf(ctx.repo, t.name), choice: null}); return true; } catch { return false; }
 }
 export function checkRatingsHeld(repo, t, tail) {
@@ -793,8 +815,8 @@ function routeRun(ctx, opts) {
   if (!started || started.action !== action || started.target !== t.label)
     throw refuse('not-started', 'retry-safe', `${action} was not started for ${t.label}; run: govkit start ${action} ${t.name}.`);
   // Once the work has ratings, nothing is put to the owner from a session weaker than the planner's profile those ratings call for, unless a recorded choice of planner covers it.
-  // Not where this route starts the planner (work beyond simple, at the yes to the intent, on a host that can start a session): the planner is started on its profile.
-  const startsPlanner = action === 'planning' && stage === 'intent' && name === 'intent approved and planning' && lookFollows(started.firstLook)?.path !== 'simple' && plannerCanStart(ctx, t, started.firstLook);
+  // Not where a planner is or will be started on its profile: at the yes to the intent for work beyond simple, on a host that can start a session ('intent approved and planning' starts it now; 'intent approved' stops there, and the planner is started later).
+  const startsPlanner = action === 'planning' && stage === 'intent' && ['intent approved', 'intent approved and planning'].includes(name) && lookFollows(started.firstLook)?.path !== 'simple' && plannerCanStart(ctx, t, started.firstLook);
   const planning = action === 'planning' && !startsPlanner && ['intent approved', 'intent approved and planning', 'plan written'].includes(name) ? plannerStanding(ctx, t) : null;
   if (planning?.st.state === 'weaker' && !planning.covered) {
     const m = planning.st.calledModel, call = `${m.model} · ${m.thinking}`;
@@ -1171,7 +1193,7 @@ function routeRun(ctx, opts) {
   if (bare) {
     const gone = removeChange(ctx, t, {force: true});
     spaces.push(`removed: ${dir} (the drafts)`, ...gone.removed.map(x => `removed: ${x}`), ...gone.kept.map(x => `kept: ${x}`));
-    if (gone.removed.some(p => within(ctx.cwd ?? repo, p) || within(repo, p))) spaces.push(`This folder was removed; go to ${gone.primary}.`);
+    spaces.push(...endLines(t, gone.primary, gone.emptied));
   } else if (name === 'withdrawn' && stage === 'open') {
     const wt = worktreeOf(repo, branch) ?? join(primaryTop(repo), worktreeDir(t.name));
     spaces.push(`kept: ${branch} and its worktree: they hold commits. To remove them later: git worktree remove ${wt} && git branch -D ${branch}`);
@@ -1182,7 +1204,7 @@ function routeRun(ctx, opts) {
     spaces.push(...e.ended.map(x => `removed: ${x.replace(/^closed: /, '')}`), ...e.failed.map(x => `kept: ${x}`));
   }
   if (!bare && name === 'withdrawn' && ctx.launcher) {
-    const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name}), t.name);
+    const primary = primaryTop(repo), w = archiveNotes(archiveWorkspaces(ctx.launcher, {repo: primary, paths: [primary, worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))], title: t.name, leave: [worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primary, worktreeDir(t.name))]}), t.name);
     spaces.push(...w.removed.map(x => `removed: ${x}`), ...w.kept.map(x => `kept: ${x}`));
   }
   const out = [...gaveUp, ...lines, ...spaces, ...(kept ? [kept] : []), ...(spare ? [`the owner's words are recorded as an owner-answer entry in the plan's ledger; the route needed none, so the count of rounds is not restarted`] : []), `next: ${r.to} for ${t.label}`];
@@ -1331,7 +1353,8 @@ function itemsOf(opts) {
 // What both calls need before they write: the change is not open, planning was started, the items are ready. Returns what they use.
 // At the intent stage the drafts are in the primary checkout and the change's folder must not exist; at the meaning stage they are in the
 // change's folder, which `open` then uses.
-const folderTaken = wt => existsSync(wt);
+// An empty folder (the one the end of a change leaves for its planner) is not taken: the worktree is made in it.
+const folderTaken = wt => existsSync(wt) && !(statSync(wt).isDirectory() && readdirSync(wt).length === 0);
 function readyToPlan(ctx, t, wanted) {
   const {repo, kitRoot} = ctx, stage = stageOf(repo, t), branch = CHANGE_PREFIX + t.name;
   if (stage === 'open') throw refuse('plan-exists', 'stop', `the branch ${branch} already exists.`, NOTHING_WRITTEN);
@@ -1427,7 +1450,7 @@ function openRun(ctx, opts) {
   }
   const planPath = join(where.wt, planFile(t.name)), paths = Object.values(readStart(where.newDir).drafts).map(d => d.path), ws = made ? made.ws : null, named = renameLine(ctx, t);
   return {output: [`opened: ${branch}`, `items: ${wanted.join(', ')}`, `worktree: ${where.wt}`, `plan file: ${planPath}`, 'drafts:', ...paths.map(p => `- ${p}`), ...(ws ? [ws] : []),
-    ...(made && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named planning · ' + t.name}.`] : []),
+    ...(made && ownSession(ctx.launcher, ctx.env) ? [`The change's workspace is ${t.name}; this session cannot be moved into it and stays where it is${named ? `: ${named.replace(/^session: /, '')}` : ', named ' + plannerTitle(ctx, t)}.`] : []),
     `Go on in the worktree: cd ${where.wt}`, `Then: write the tasks (the step write-tasks), then govkit route planning ${t.name} "plan written"`, YES_RECORDED].join('\n') + '\n', worktree: where.wt, branch, drafts: paths};
 }
 

@@ -43,7 +43,7 @@ for a part that everything uses. Removing what nothing uses adds no reach.
   a finding.
 - **The first look** is made when planning starts for a request. It is an
   educated guess, from the owner's intent as far as it can be surmised and
-  from what the repository, its history and its follow-ups show. It is
+  from what the records and the follow-ups show, without reading code. It is
   marked as a first guess, and the owner is told it in one line.
 - **At the ask the ratings are firm.** The parts the work affects have been
   listed, reach is rated from that list and risk from the way chosen. The
@@ -154,6 +154,10 @@ happens to be on. A model the owner names for a role wins over the pick.
 - **The planner** follows openness and reach only: the normal planner when
   both are low, or one is middle and the other low; the strong architect
   when both are high; the strong planner otherwise. Risk does not move it.
+  One planner writes the plan. For work beyond simple the kit starts it on
+  this profile at the owner's yes to what is wanted, and it owns the change
+  from then on; the main session that took the request writes what is
+  wanted, and plans only simple work.
 - **The plan's reviewer** is the strong planner for a normal planner's
   plan and the strong architect for every other plan. No plan is reviewed
   at low effort.
@@ -169,8 +173,12 @@ happens to be on. A model the owner names for a role wins over the pick.
   first look) runs on fixed profiles: the strong planner, the strong
   architect for the plan review, the executor.
 
-**The session that plans** is compared with the planner's profile from the
-first look on. It counts as at least a profile when it runs that profile's
+**The session that writes the plan** is compared with the planner's
+profile: a planner from its start, and a main session from the first look on
+when the work is simple or the host cannot start a session. A main session
+whose change goes to a planner is not compared with the planner's profile, at
+the yes to what is wanted or before it.
+A session counts as at least a profile when it runs that profile's
 model at that profile's effort or a higher one; a session whose model no
 profile names counts as weaker, and one whose model cannot be read is told
 the profile called for and is not stopped.

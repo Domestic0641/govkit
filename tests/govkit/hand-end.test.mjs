@@ -3,7 +3,7 @@
 // OS temp folder; the real `paseo` and `pi` are never called.
 import {test, after} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdirSync, writeFileSync, readFileSync, existsSync} from 'node:fs';
+import {mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {start} from '../../govkit/bin/lib/action.mjs';
 import {endHands} from '../../govkit/bin/lib/hand.mjs';
@@ -81,7 +81,24 @@ test('end: a withdrawal that removes the change closes the workers before the wo
     const out = route(ctx(wt, {launcher: l}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'}).output;
     assert.deepEqual(archived(calls).sort(), ['wr1', 'wt1']); assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
     assert.match(out, /^removed: .*session wr1 of research-20261208010101/m);
-    assert.ok(!existsSync(wt));
+    assert.ok(existsSync(wt) && readdirSync(wt).length === 0, 'the folder is made again, empty');
+    assert.match(out, /^Run later commands from the main folder: /m);
+    assert.match(out, /^kept: the folder .*, empty, and the workspace p1/m);
+  });
+});
+
+test('end: a withdrawal leaves the change\'s workspace on its folder and archives the one on the main checkout, with no rename', () => {
+  inRepo(repo => {
+    begin(repo);
+    const wt = openChange(ctx(repo), {name: 'p1', items: 'alpha'}).worktree;
+    const spaces = [{workspaceId: 'wsMain', name: 'p1', cwd: repo}, {workspaceId: 'wsWt', name: 'p1', cwd: wt}];
+    const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}});
+    start(ctx(wt), {action: 'planning', ...P});
+    const out = route(ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}}), {action: 'planning', ...P, route: 'withdrawn', owner: 'drop this plan'}).output;
+    assert.deepEqual(calls().filter(c => c[0] === 'workspace' && c[1] === 'archive').map(c => c[2]), ['wsMain']);
+    assert.ok(!calls().some(c => c[0] === 'agent' && c[1] === 'update'), 'a withdrawal does not rename the session');
+    assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
+    assert.match(out, /^Run later commands from the main folder: /m);
   });
 });
 
@@ -97,6 +114,28 @@ test('end: an acceptance closes the workers and removes the wake-ups before the 
     assert.deepEqual(archived(calls).filter(x => x !== 'w1').sort(), ['wr1', 'wt1']);
     assert.deepEqual(deleted(calls), ['hb1', 'hb2', 'hb3']);
     assert.match(out, /^removed: .*session wt1 of tasks-20261208020202/m);
-    assert.ok(!existsSync(wt));
+    assert.ok(existsSync(wt) && readdirSync(wt).length === 0, 'the folder is made again, empty');
+    assert.ok(!existsSync(join(wt, '.git')));
+  });
+});
+
+test('end: an acceptance leaves every workspace on the change\'s folder, closes no planner, renames the calling session done · <change>, and says where to run later commands', () => {
+  inRepo(repo => {
+    seed(repo); approveIntent(repo);
+    const wt = toCompletion(repo);
+    const spaces = [{workspaceId: 'wsMain', name: 'p1', cwd: repo}, {workspaceId: 'wsWt', name: 'p1', cwd: wt}];
+    const {l, calls} = fake({...ANSWERS, 'project ls': {out: [{projectId: 'pr', path: repo}]}, 'workspace ls': {out: spaces}, 'workspace archive': {out: ''}, 'agent update': {out: {}}});
+    records(repo, wt);
+    const c = ctx(wt, {launcher: l, env: {PASEO_AGENT_ID: 'me1'}});
+    readyCompletion(wt, 'p1', c);
+    route(c, {action: 'completion', ...P, route: 'accepted', check: true});
+    const out = route(c, {action: 'completion', ...P, route: 'accepted', owner: OWNER}).output;
+    assert.deepEqual(calls().filter(c => c[0] === 'workspace' && c[1] === 'archive').map(c => c[2]), ['wsMain']);
+    assert.ok(!archived(calls).includes('pl1') && !archived(calls).includes('me1'), 'neither the planner of the change nor the calling session is closed');
+    assert.deepEqual(calls().filter(c => c[0] === 'agent' && c[1] === 'update').at(-1), ['agent', 'update', 'me1', '--name', 'done · p1']);
+    assert.ok(existsSync(wt) && readdirSync(wt).length === 0);
+    const lines = out.trimEnd().split('\n');
+    assert.match(lines.at(-1), /^Run later commands from the main folder: /);
+    assert.match(out, /^session: renamed to done · p1$/m);
   });
 });

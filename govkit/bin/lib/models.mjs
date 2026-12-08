@@ -245,7 +245,12 @@ export function choiceCovers(repo, plan, called, roles) {
 // The start of planning, before any rating: the profile the project takes requests in on and where the session stands against it. Stops nothing.
 export function intakeText(ctx) {
   const name = intakeProfile(ctx.repo), st = standingAt(ctx, {profile: name, why: name === 'strong-planner' ? 'the profile this project takes requests in on, the kit\'s default' : 'the profile this project takes requests in on'});
-  return standingLine(st);
+  return `${standingLine(st)}\n${readingLimitLine(ctx.repo)}`;
+}
+// The number of files a planning session reads itself before research, and where the number came from (govkit.yaml's planning.read_limit, else the default).
+export function readingLimitLine(repo) {
+  const {readLimit, from} = repo ? readConfig(repo, defaultOrHead(repo)).planning : {readLimit: 3, from: 'default'};
+  return `A planning session reads at most ${readLimit} ${readLimit === 1 ? 'file' : 'files'} itself before research (${from === 'default' ? 'the default' : 'set in govkit.yaml, planning.read_limit'}).`;
 }
 // What to tell the agent after the first look or a changed rating: the profile called for, the session's, and what follows.
 export function standingText(ctx, plan, ratings, roles = kitRoles(ctx.kitRoot)) {
