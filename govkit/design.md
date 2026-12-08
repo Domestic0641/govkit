@@ -143,6 +143,47 @@ of a card and each section of a record says when it is due, and an agent is
 shown only what the work's ratings call for (`rules/ratings.md`;
 `docs/ratings-policy.md` gives the reasons).
 
+## Who owns a piece of work
+
+Each piece of work has one session that owns it and one place where the
+owner finds it. The requirements are in `capabilities/sessions.md`, the
+rule an agent follows is `rules/always.md`, 6, and the reasons for how it
+is built are in `docs/hand-over.md`, "The planner of a change".
+
+- **A main session** is a session in the project's main workspace. It
+  takes in a request, has the facts gathered by a research worker, and
+  shows the owner the item: what is wanted. It owns the request until the
+  owner's yes to it.
+- **One planner for each change.** For work beyond the simple path the
+  kit starts the planner at that yes, in a workspace of the change's own,
+  on the profile the ratings call for. The planner writes the plan and owns
+  the change to its end, and the owner hears from it there. The main
+  session writes nothing more for the change.
+- **Why two sessions and not one.** The session the owner talks to stays
+  small and free for the next request, the plan is written on the profile
+  the work calls for without a session being asked to switch, and the owner
+  knows where to go for each change. A running session cannot be moved to
+  another workspace, so the planner is started where it belongs.
+- **Simple work has no separate planner:** the main session plans it and
+  owns it to its end. A second session would mean a second ask.
+- **A session is named for what it is:** `main · <topic>`, `<role> ·
+  <change>`, and `done · <change>` for the planner of an accepted change.
+
+**A session that plans reads little of the repository itself**
+(`capabilities/research.md`; `rules/research.md`). It hands fact-finding
+to a research worker and works from the report; before that it reads at
+most three files, or the number the project sets (`planning.read_limit`),
+and it gives the first look without reading code. Planners read a median
+of 18 files before research (research entry 48), and each one stays in the
+session's context for every later turn of a long change.
+
+The limit is stated and not counted. No command counts what a session
+reads: the kit sees its own commands, not the host's reading tool, and
+the owner left counting out of the item. So this is guidance, on the
+planning card and in the research rule, with the number printed at the
+start of planning; a command enforces nothing here, and a plan's research
+shows afterwards what was handed on.
+
 ## How guidance is delivered
 
 A policy has no place of its own. A guarantee, which the owner would want

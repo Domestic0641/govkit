@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {start, next} from '../../govkit/bin/lib/action.mjs';
 import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, status} from '../../govkit/bin/lib/hand.mjs';
-import {git, firstLook, openChange, checked} from './fixtures.mjs';
+import {git, firstLook, openChange, checked, toMeaning} from './fixtures.mjs';
 import {openAndPlan} from './flow.mjs';
 import {fake, inRepo, ctx, refused, HPLAN, begin, passReview, cleanup, P} from './hand-shared.mjs';
 
@@ -77,4 +77,10 @@ test('hold on the simple path: a plan written and then held waits; next says hel
   refused('held', () => start(ctx(wt), {action: 'execute', ...P}));
   hold(ctx(wt), {name: 'p1', go: true, owner: 'go'});
   assert.match(nextOf(wt), /^next: execute for plan p1\n/);
+}));
+
+test('hold is refused at the meaning stage, as at intent: nothing is committed on the branch before the plan\'s yes', () => inRepo(repo => {
+  const wt = toMeaning(repo);
+  refused('not-open', () => hold(ctx(wt), {name: 'p1', owner: 'wait'}), /not approved yet/);
+  assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'));
 }));

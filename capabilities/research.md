@@ -52,3 +52,28 @@ The repository and the evidence the project already holds are always covered in 
 - THEN research reports the established practice or the options it found, with its sources, and what each new piece of evidence showed
 
 (plan `levels`)
+
+### Requirement: A session that plans reads little of the repository itself (R4)
+A session that takes in a request or plans a change hands fact-finding to a research worker and works from the report, and reads by itself only a small, set amount.
+
+#### Scenario: Facts are needed
+- WHEN a session that plans needs facts from the repository beyond the limit
+- THEN it hands the questions to a research worker and works from the report
+
+#### Scenario: The limit
+- WHEN a session that plans reads the repository itself before it hands research on
+- THEN it reads only what the request and the records name, up to three files unless the project sets another number
+
+#### Scenario: The first look
+- WHEN a session gives the first-look ratings
+- THEN it gives them from the request, the records and the follow-ups, without reading code
+
+#### Scenario: Research that needs judgment
+- WHEN a question can only be answered with the judgment of the session that plans
+- THEN that session answers it itself and says why in its note
+
+#### Scenario: Too small to hand on
+- WHEN the reading is within the limit and a hand-over would cost more than the reading
+- THEN the session reads it itself and no worker is started
+
+(plan `one-place-and-owner`)

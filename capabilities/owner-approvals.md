@@ -74,13 +74,9 @@ Planning stops for the owner only to settle something unclear or to approve, and
 
 #### Scenario: Approve and plan now
 - WHEN the owner chooses "approve and plan now"
-- THEN the intent is recorded and planning carries on to the meaning in the same session, with no second start
+- THEN the intent is recorded and the plan's meaning is worked out next with no second ask to begin: by the change's planner, which the kit starts at that yes, or in the same session where the host cannot start one
 
-#### Scenario: One small item
-- WHEN the intent is one small item
-- THEN the intent and the meaning are approved in one stop
-
-(plan `owner-facing-approvals`)
+(plan `one-place-and-owner`)
 
 ### Requirement: The meaning is measured by what the owner will observe (R5) (removed)
 Moved to `planning`, "The meaning is measured by what the owner will observe".

@@ -13,6 +13,9 @@ import {firstLook, draftChecked, git, inRepo, ctx, intentDir, read, fill, seed, 
 import {toCompletion, readyCompletion, accept, draftsIn, wtOf, openAndPlan} from './flow.mjs';
 import {add as addFollowUp} from '../../govkit/bin/lib/follow-up.mjs';
 import {modelsSet} from '../../govkit/bin/lib/models.mjs';
+import {fake, cleanup} from './hand-shared.mjs';
+import {after} from 'node:test';
+after(cleanup);
 
 // ---- a snapshot: refs, status, worktrees, every drafts folder's files
 // A check stores its fingerprints in the start record, so a snapshot leaves that key out (and the lock folder).
@@ -267,6 +270,20 @@ test('approve and plan now records the intent and goes on to the meaning', () =>
   assert.match(git(repo, 'log', '--format=%B', '-1', 'records'), /Govkit-Route: intent approved and planning\nGovkit-Target: plan p1\nGovkit-To: planning/);
 }));
 
+test('approve and plan now, beyond simple: the caller does not carry on; the change\'s planner is started and named', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'}); firstLook(ctx(repo), 'p1', ['risk', 'middle', 'openness', 'low', 'reach', 'low']);
+  const dir = intentDir(repo), {l} = fake({'agent detach': {out: {}}});
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  route(ctx(repo), {action: 'planning', name: 'p1', route: 'intent approved', check: true});
+  const out = route({...ctx(repo), launcher: l}, {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes, plan it now'}).output;
+  assert.match(out, /^planner: planning · p1 \(session a1\), started for p1$/m);
+  assert.match(out, /^This session writes nothing more for p1/m);
+  for (const label of ['develop-meaning', 'write-meaning']) assert.ok(!out.includes(`\`${label}\``), label);
+  assert.doesNotMatch(out, /Then: govkit draft p1 plan/);
+}));
+
 test('the summary may hold a ### line; the route writes recorded beside checked, approved and the sections it knows; a revised meaning prints its re-check line', () => inRepo(repo => {
   seed(repo); approveIntent(repo);
   const wt = planAt(repo), d = draftsIn(wt), plan = join(wt, 'plans/p1/plan.md'), approval = join(d, 'plan-ledger.approval.md'), args = {action: 'planning', name: 'p1', route: 'plan written'};
@@ -400,6 +417,14 @@ test('profile: a recorded choice of planner covers no stronger profile than the 
   firstLook(c, 'p1', ['risk', 'low', 'openness', 'middle', 'reach', 'high']);   // the work now calls for the strong planner
   refused('planner-weaker', () => route(c, {...args, check: true}), 'retry-safe');
 }));
+test('profile: at the yes to work beyond simple, a weaker session is not refused for the planner when the host can start one (the planner is started on its profile); the intent route that starts none, and a host that cannot, are still refused', () => inRepo(repo => {
+  const {c, args, look} = prepared(repo, 'claude-sonnet-5-5', ['risk', 'middle', 'openness', 'high', 'reach', 'high']);
+  look();
+  const withLauncher = {...c, launcher: fake().l}, planAt = {...args, route: 'intent approved and planning', check: true};
+  refused('planner-weaker', () => route(c, planAt), 'retry-safe');   // no launcher: the host cannot start a planner, so this session is checked as before
+  assert.doesNotThrow(() => route(withLauncher, {...args, check: true}), 'the route \'intent approved\' stops at the approval and the planner is started later on its profile, so this session is not refused for it');
+  assert.doesNotThrow(() => route(withLauncher, planAt), 'the planner is started on its profile, so this session is not refused for it');
+}));
 test('profile: while the session is stronger than called for the text to the owner ends with one block offering the cheaper planner; nothing is refused, and a recorded answer drops it', () => inRepo(repo => {
   const {c, args, look} = prepared(repo, 'claude-fable-5-2', ['risk', 'low', 'openness', 'low', 'reach', 'low']);
   look();
@@ -408,4 +433,18 @@ test('profile: while the session is stronger than called for the text to the own
   assert.match(text, /stronger than the work calls for \(the normal-planner: claude-bridge\/claude-opus-5-5 · low\).*Change this session's model.*govkit hand p1 --unit planning --brief <file>.*Say yes to changing the model\./s);
   modelsSet(c, {plan: 'p1', role: 'planner', model: 'claude-bridge/claude-fable-5-2', thinking: 'medium', owner: 'carry on'});
   assert.ok(!route(c, {...args, check: true}).output.includes('Cheaper planner'), 'the block is no longer added');
+}));
+
+test('the item ask names the planner\'s profile, model and the ratings that picked it: for work beyond simple where a planner can start; not for simple work or without one', () => inRepo(repo => {
+  seed(repo);
+  start(ctx(repo), {action: 'planning', name: 'p1'});
+  const dir = intentDir(repo), args = {action: 'planning', name: 'p1', route: 'intent approved', check: true}, withLauncher = {...ctx(repo), launcher: fake().l};
+  draft(ctx(repo), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  const ask = (c, look) => { firstLook(ctx(repo), 'p1', look); const o = route(c, args).output; return o.slice(o.indexOf('Put this to the owner:'), o.indexOf('Ask the owner, then')); };
+  const beyond = ['risk', 'middle', 'openness', 'low', 'reach', 'low'];
+  const line = ask(withLauncher, beyond);
+  assert.match(line, /\nPlanner: when you say yes, it starts on the normal-planner \(\S+ · \w+\), picked by the ratings: openness low, reach low[^\n]*\n\n### If you say yes/);
+  assert.ok(!ask(ctx(repo), beyond).includes('Planner:'), 'no planner can start: no line');
+  assert.ok(!ask(withLauncher, ['risk', 'low', 'openness', 'low', 'reach', 'low']).includes('Planner:'), 'simple work: no line');
 }));

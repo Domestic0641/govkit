@@ -114,9 +114,9 @@ The kit closes each session it started when that session's work is done.
 
 #### Scenario: A change ends
 - WHEN the owner accepts a change or withdraws it
-- THEN every worker session of the change is closed and its workspace is archived; the planner's session is kept for the owner to read and close
+- THEN every worker session of the change is closed and the change's folder is removed, then made again empty so that the planner's session can still take a turn; the planner's session and the change's workspace are kept for the owner to read, talk to and close
 
-(plan `session-orchestration`)
+(plan `one-place-and-owner`)
 
 ### Requirement: Every host is reached through the same operations (R5)
 The kit starts, names, places, wakes and closes sessions through one set of operations, and each host says which of them it lacks.
@@ -147,3 +147,74 @@ While a worker is out, the host shows the worker and at most one timed check for
 - THEN the host still lists one timer for that worker
 
 (plan `one-readable-timer`)
+
+### Requirement: A session is named by its role and what it works on (R7)
+Every session the kit starts or runs in carries a name that begins with its role and then says what it works on.
+
+#### Scenario: A main session
+- WHEN a session on the default branch, outside any change, first runs the kit
+- THEN it is named `main`, then a keyword for its topic; while it scopes a change the kit sets the keyword to that change, and otherwise the agent sets it and updates it when the topic changes
+
+#### Scenario: A session of a change
+- WHEN the kit starts a session for a change
+- THEN its name is its role (planning, research, plan review, execution, delivery review), then the change
+
+#### Scenario: A finished change
+- WHEN the owner has accepted a change
+- THEN its planner session is named `done`, then the change
+
+#### Scenario: A host without session names
+- WHEN the host cannot name a session
+- THEN nothing is named and the work goes on
+
+(plan `one-place-and-owner`)
+
+### Requirement: A change's sessions sit in the change's own workspace (R8)
+The planner of a change and every worker of that change are started in one workspace named for the change.
+
+#### Scenario: The planner of a change
+- WHEN the kit starts a change's planner
+- THEN the planner runs in a workspace named for the change, in the change's own folder
+
+#### Scenario: A worker of a change
+- WHEN work is handed to a worker for a change that has a workspace
+- THEN the worker's session is started in that workspace
+
+#### Scenario: Research before the change exists
+- WHEN a main session hands research on a request before the owner has directed work on a change
+- THEN the research worker's session sits beside the main session, and no workspace is made for it
+
+#### Scenario: A host without workspaces
+- WHEN the host has no workspaces
+- THEN sessions are started as they are today, and the command says no workspace was made
+
+(plan `one-place-and-owner`)
+
+### Requirement: One session owns a piece of work at a time (R9)
+The session that takes in a request owns it until the owner directs work on a change; from then on one session owns the change to its end.
+
+#### Scenario: The owner approves what is wanted and says to plan now
+- WHEN the owner approves what is wanted and says to go on
+- THEN the kit starts the change's planner at that yes, the planner works from the approved records, and the main session says where the planner is and writes nothing more for that change
+
+#### Scenario: The owner approves and stops
+- WHEN the owner approves what is wanted and says to stop there
+- THEN no planner is started and the items stay wanted
+
+#### Scenario: An item that is already wanted
+- WHEN the owner tells a main session to work on an item that is already wanted
+- THEN the planner for it is started at once, as at a yes to what is wanted
+
+#### Scenario: Simple work
+- WHEN the ratings put the work on the simple path, the smallest edits included
+- THEN no planner is started: the session that took in the request plans it, asks the owner once for the item and its plan together, and owns it to its end, as today
+
+#### Scenario: The session that handed the change on
+- WHEN the session that took in the request tries to write for a change whose planner it handed it to
+- THEN the kit refuses it and names the planner, while the planner's session is there; once that session is closed, gone or never came up, the refusal lifts
+
+#### Scenario: A host that cannot start a session
+- WHEN the host cannot start a session
+- THEN the session that took in the request carries on as the planner, as today
+
+(plan `one-place-and-owner`)

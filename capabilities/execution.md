@@ -37,7 +37,11 @@ From the owner's approval of the plan until the owner accepts the change, its wo
 - WHEN the owner approves a plan's meaning
 - THEN the change gets its own branch, and its work, its plan and the plan's ledger are committed there
 
-(plan `direct-20261205`)
+#### Scenario: A planner is started before the plan is approved
+- WHEN a change's planner is started at the owner's yes to what is wanted
+- THEN the change has its own branch and folder from that moment, nothing is committed there before the owner approves the plan, and a no removes them
+
+(plan `one-place-and-owner`)
 
 ### Requirement: A worker returns its result and commits nothing (R6)
 Whoever is handed a piece of work, whether tasks, research or a review, gives it back to the planning session.

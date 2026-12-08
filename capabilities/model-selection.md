@@ -58,7 +58,11 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 
 #### Scenario: One planner
 - WHEN a piece of work is planned
-- THEN one planner writes what is wanted and the plan; when the ratings call for the profile the intake session is on, that session carries on as the planner
+- THEN the session that took in the request writes what is wanted, and one planner, started on the profile the ratings call for, writes the plan and owns the change from then on; the session that took in the request is not compared with the planner's profile; simple work has no separate planner and is planned by the session that took it in
+
+#### Scenario: The planner at the item ask
+- WHEN the owner is asked to approve what is wanted for work beyond simple, on a host that can start a planner
+- THEN the ask names the profile the planner will be started on, the model and effort it names, and the ratings that picked it, beside the choice whether to begin planning
 
 #### Scenario: A session on a weaker profile
 - WHEN the session at work is on a weaker profile than the ratings call for
@@ -97,4 +101,4 @@ Each role in a piece of work runs on one of six named profiles, picked by the wo
 - WHEN the owner asks which models a change uses
 - THEN the kit names each role's profile, the model and effort it names, and the rating or the choice that picked it
 
-(plan `profiles`)
+(plan `one-place-and-owner`)

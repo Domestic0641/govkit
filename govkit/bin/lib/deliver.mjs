@@ -286,7 +286,7 @@ export function whoReviews(repo, name, need) {
 export const deliverCheckCommand = (...a) => inCommand(() => deliverCheckCommandRun(...a));
 function deliverCheckCommandRun(ctx, {name, tasks, limit, project = true, fresh = false}) {
   const {repo} = ctx, t = targetOf(name, NOTHING_WRITTEN);
-  if (stageOf(repo, t) !== 'open') throw refuse('not-open', 'stop', `the check is of an open change's delivery, and there is no branch for ${t.label}.`, NOTHING_WRITTEN);
+  { const stage = stageOf(repo, t); if (stage !== 'open') throw refuse('not-open', 'stop', `the check is of an open change's delivery, and ${stage === 'meaning' ? `the plan of ${t.label} is not approved yet` : `there is no branch for ${t.label}`}.`, NOTHING_WRITTEN); }
   checkout(repo, t, NOTHING_WRITTEN, 'open');
   checkReviewedPlan(repo, t, NOTHING_WRITTEN);
   const dir = draftDir(repo, t, 'open'), st = readStart(dir), stored = st?.action === 'delivery-review' && st.target === t.label;

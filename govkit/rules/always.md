@@ -1,7 +1,7 @@
 # Always-on rules
 
 Applies: always
-Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes the project is rated and goes through the kit, and operational and read-only work is done on the owner's word; speak to the owner in plain everyday words and answer their questions first; one planning session owns a change; six kinds of action always need the owner's words naming them, whatever the ratings.
+Summary: Only the owner decides; read from the repository; noticed work is a follow-up; work that changes the project is rated and goes through the kit, and operational and read-only work is done on the owner's word; speak to the owner in plain everyday words and answer their questions first; a main session owns a request and one planner owns a change; six kinds of action always need the owner's words naming them, whatever the ratings.
 
 Loaded in every session, inside an action or not.
 
@@ -99,17 +99,26 @@ Loaded in every session, inside an action or not.
   stop. Answer the question first, then ask whether to go on with the
   direction. Do not act first and answer afterwards.
 
-## 6. One planning session owns a change
+## 6. One session owns a piece of work
 
-- The session that starts `planning` for a change owns it to the end, with
-  one exception: it may hand the planning on with the kit's command
-  (`govkit hand <name> --unit planning`), and the new session then owns the
-  change. The session that owns a change runs each action in turn and holds
-  the whole change in view: what was approved, what was found, what is
-  left.
+- A session in the project's main workspace is a main session. It owns a
+  request until the owner's yes to what is wanted: it takes the request, has
+  the research done, and asks. It names itself by its topic with `govkit
+  name <keyword>`, and again when its topic changes; while it scopes a
+  change, the kit names it for that change.
+- From that yes, one planner owns a change beyond simple to its end. The
+  kit starts it in the change's own workspace; the main session tells the
+  owner where it is and writes nothing more for that change. Simple work has
+  no separate planner: the main session plans it and owns it to its end, as
+  it does any work where the host cannot start a session.
+- The session that owns a change may hand the planning on with the kit's
+  command (`govkit hand <name> --unit planning`), and the new session then
+  owns the change. The session that owns a change runs each action in turn
+  and holds the whole change in view: what was approved, what was found,
+  what is left.
 - Research, the tasks and the reviews may go to workers in fresh contexts.
-  Every worker returns to the planning session, and commits nothing. A
-  worker that is blocked gets its direction from the planning session.
+  Every worker returns to the session that handed it the work, and commits
+  nothing. A worker that is blocked gets its direction from that session.
 - When the host tells this session that a worker has ended, or wakes it at
   a set time, run `govkit next <name>` before anything else, in the form
   the message gives when it names one. A turn that is running finishes what

@@ -842,9 +842,9 @@ export function planShown(plan) { return [planHow(plan), '', ...asksEnd(plan, [y
 
 // The text an intent approval shows the owner, composed from the drafted items and purposes (never written by the agent).
 // `items`: [{id, title, capabilities: [names], dependsOn, contributesText, why, whatChanges, see, notIncluded}] (an older item has no contributesText or see: those parts are left out), in the order they are recorded; `newCapabilities`:
-// [{name, whatItIs}] explained once, before the items; `existing`: the capability names that already exist; `next`: the recommendation.
+// [{name, whatItIs}] explained once, before the items; `existing`: the capability names that already exist; `next`: the recommendation; `planner`: an optional line naming the planner's profile, model and effort and the ratings that picked it, shown after the items.
 // Returns {blocks, yes, next}: the blocks (to be followed by "If you say yes") and the lines a yes sets going.
-export function intentParts({items = [], newCapabilities = [], existing = [], next = ''} = {}) {
+export function intentParts({items = [], newCapabilities = [], existing = [], next = '', planner = ''} = {}) {
   const number = new Map(items.map((it, i) => [it.id, i + 1])), fresh = new Set(newCapabilities.map(c => c.name)), old = new Set(existing), blocks = [];
   const mark = n => `${n} (${old.has(n) || !fresh.has(n) ? 'existing' : 'new'})`, text = s => String(s ?? '').trim();
   for (const c of newCapabilities.filter(c => !old.has(c.name))) blocks.push(['### New capability: ' + c.name, '', text(c.whatItIs)].join('\n'));
@@ -854,6 +854,7 @@ export function intentParts({items = [], newCapabilities = [], existing = [], ne
     blocks.push([`### Item ${i + 1} of ${items.length}: ${text(it.title)}`, '', `- Capability: ${(it.capabilities ?? []).map(mark).join(', ')}`, `- Depends on: ${deps.length ? deps.join(', ') : 'nothing'}`,
       ...part('Contributes to', it.contributesText), ...part('Why', it.why), ...part('What changes', it.whatChanges), ...part('You will see', it.see), ...part('Not included', it.notIncluded)].join('\n'));
   });
+  if (text(planner)) blocks.push(text(planner));   // the planner's profile, model and effort, and the ratings that picked it (work beyond simple, where a planner can start)
   const created = newCapabilities.filter(c => !old.has(c.name)).map(c => c.name);
   const yes = [`The wanted ${items.length === 1 ? 'item is' : 'items are'} recorded${items.length > 1 ? ', in this order' : ''}: ${items.map((it, i) => `item ${i + 1}, ${text(it.title)} (${it.id})`).join('; ')}.`,
     ...(created.length ? [`New ${created.length === 1 ? 'capability' : 'capabilities'} recorded: ${created.join(', ')}.`] : [])];

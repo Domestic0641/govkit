@@ -1,7 +1,7 @@
 # Research
 
 Applies: pasted
-Summary: Research starts from the decision it serves, always covers the repository and the project's own evidence completely, goes beyond them only as far as the work's ratings call for, and stops when the decision is settled.
+Summary: Research starts from the decision it serves, always covers the repository and the project's own evidence completely, goes beyond them only as far as the work's ratings call for, and stops when the decision is settled. A session that plans reads little of the repository itself and hands the rest to a research worker.
 
 Shared by `planning`, the plan review and any worker that answers
 a question.
@@ -27,6 +27,19 @@ Every plan lists the parts the work affects, and the evidence that was
 read, before its tasks are written. For simple work that list is all the
 research it records. For other work the report also lists each surface
 with what it shows and how it relates.
+
+## The session that plans reads little itself
+
+A session that takes in a request or plans a change hands fact-finding to a
+research worker and works from the report. Before it hands research on, it
+reads by itself only what the request and the records name, up to three
+files unless the project sets another number; the start of planning says the
+number. Two exceptions:
+
+- A question that only the planner can judge is answered by the planner, in
+  a note that says why.
+- Reading within the limit that is cheaper than a hand-over is done without
+  a worker.
 
 ## Beyond them, as the ratings call for
 

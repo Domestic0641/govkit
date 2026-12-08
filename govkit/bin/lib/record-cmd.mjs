@@ -511,17 +511,17 @@ function followUpsStatus(ctx, dir, stage) {
   const open = openFor(ctx.repo, intentCapabilities(dir, stage));
   return open.length ? `missing: ${open.length} open follow-up${open.length > 1 ? 's' : ''} to answer: ${open.map(f => f.id).join(', ')}` : 'ok';
 }
-// The items drafted in this action (`item.<id>.md`) at the intent stage, as the route check reads them: {id: item}.
+// The items drafted in this action (`item.<id>.md`) before the plan is approved (intent or meaning), as the route check reads them: {id: item}.
 function draftedItems(dir, stage) {
   const out = {};
-  if (stage !== 'intent' || !dir) return out;
+  if (stage === 'open' || !dir) return out;   // intent or meaning: the drafts folder holds them
   let files = []; try { files = readdirSync(dir); } catch { /* none */ }
   for (const f of files) { const id = /^item\.(.+)\.md$/.exec(f)?.[1], it = id && readItem(readFileSync(join(dir, f), 'utf8')); if (it) out[id] = it; }
   return out;
 }
 function analysePlan(ctx, {t, stage, text, dir}) {
   const {repo, kitRoot} = ctx, plan = parsePlan(text), ref = defaultOrHead(repo), view = projectItems(repo, ref, {overlay: draftedItems(dir, stage), except: t.name}), items = Object.fromEntries(plan.items.filter(id => view.wanted[id] ?? view.all[id]).map(id => [id, view.wanted[id] ?? view.all[id]]));
-  const due = dueOf(kitRoot, plan), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage !== 'intent';
+  const due = dueOf(kitRoot, plan), bad = checkPlan(plan, {items, researchCount: 0, placeholders: templatePlaceholders(kitRoot, 'plan'), due, blocks: dueBlocksOf(kitRoot, plan)}).filter(m => !/Research relied on: #/.test(m)), tasksStage = stage === 'open';
   // A plan with ratings is asked for the sections its template makes due, read from the template; one with a Review line for the sections it always had.
   const sections = due ?? ['Executive summary', 'Simpler alternatives considered', 'Decisions', 'Risks and assumptions', 'How each scenario is shown', 'Not included', 'Research relied on'];
   const rows = [{name: 'Items', field: true, key: 'Items', status: plan.items.length ? 'ok' : 'missing'}, ...(due ? [] : [{name: 'Review', field: true, key: 'Review', status: 'ok'}, {name: 'Why', field: true, key: 'Why', status: 'ok'}]),
@@ -551,7 +551,7 @@ function submitAll(ctx, o) {
 // The draft files the started action made and still has: the ledger drafts, the items and purposes, the plan at the intent stage.
 function draftFiles(started, dir, stage) {
   const files = Object.keys(started.drafts ?? {}).filter(f => kindOfFile(f) && existsSync(join(dir, f)));
-  if (stage === 'intent' && existsSync(join(dir, 'plan.md')) && !files.includes('plan.md')) files.push('plan.md');
+  if (stage !== 'open' && existsSync(join(dir, 'plan.md')) && !files.includes('plan.md')) files.push('plan.md');
   return files;
 }
 

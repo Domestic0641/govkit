@@ -22,6 +22,13 @@ Status: approved by the owner on 2026-12-04; built (step 7f).
    child ("Children are fine .", "Because I never have to interact w
    them"). The time the owner is told is taken from evidence ("the
    estimated time should be realistic and based on evidence").
+6. A change has one place and one owning session (the wanted item
+   `work-has-one-place-and-owner`, 2026-12-08). The session the owner talks
+   to in the main workspace is a main session: it takes the request and
+   shows the item. For work beyond simple the kit starts one planner at the
+   owner's yes to what is wanted, in the change's own workspace, and that
+   planner owns the change to its end ("The planner of a change", below).
+   Simple work stays with the main session.
 
 ## What the old kit had
 
@@ -93,12 +100,20 @@ own settings and is never written into the kit.
 
 Targets are plans now, so a workspace is one per plan (decision 2 above
 spoke of items and capabilities); the title is the plan's name. `govkit
-start` makes none. `govkit open` makes the plan's one workspace on the new
-worktree, found by its folder and title before any is made, and every
-later `govkit hand` starts its session there. Before `open` a hand-over
-starts its session in the planning session's own workspace and makes none.
-A running session cannot be moved, so at `open` the planning session
-stays where it is; the output says so.
+start` makes none. The plan's one workspace is made with the change's place
+(its branch and its folder), on that folder, found by its folder and title
+before any is made, and every later `govkit hand` starts its session there.
+For work beyond simple the place is made at the owner's yes to what is
+wanted, so that the planner can be started in it ("The planner of a
+change"); for simple work, and where no planner could be started, `govkit
+open` makes it at the yes to the plan. Before the place exists a hand-over
+(the research a main session asks for) starts its session in the calling
+session's own workspace and makes none.
+
+A running session cannot be moved to another workspace (tried live and
+read from Paseo's source, research entry 48). That is why the planner is
+started where it belongs and is not the main session carried over, and why
+a session that opens a change itself stays where it is; the output says so.
 
 A worker started with the finish notice is the child of the session that
 handed the work on, and the kit does not detach it. A worker detached after
@@ -116,16 +131,31 @@ does not need workers listed apart (decision 5 above). What follows from it:
   detach is printed: planning handed on, a worker handed with `--wait`, and
   a worker whose notice the host refused.
 
-Titles start with the role: `research · <plan>`, `plan
-review · <plan>`, `execution · tasks 1,2 · <plan>`, `delivery review ·
-<plan>`. A session under Paseo that starts `planning` or `open`s a plan, or
-is the first to `start` an action of an open plan, is renamed `planning ·
-<plan>` once; with no Paseo, or if the rename fails, one line says so.
+Titles start with the role, then what the session works on: `research ·
+<plan>`, `plan review · <plan>`, `execution · tasks 1,2 · <plan>`,
+`delivery review · <plan>`, `planning · <plan>` for a change's planner,
+`main · <topic>` for a main session and `done · <plan>` for the planner of
+an accepted change.
 
-When the plan ends, by `accepted` or by the route `withdrawn`, every
-workspace titled with the plan's name on the primary checkout or on the
-worktree is archived. No workspace step fails a call: the output says what
-was not made or kept, and the work goes on.
+- **A session the kit starts** is titled at its start.
+- **A session that runs a command** is named by where it runs: a session
+  that starts `planning`, `open`s a plan or starts an action of an open
+  plan is named `planning · <plan>` when it runs in the change's folder and
+  `main · <plan>` anywhere else. So a main session that scopes a change
+  carries that change's name while it does.
+- **A main session on any other topic** names itself with `govkit name
+  <keyword>` (`rules/always.md`, 6). It is a kit command and not the host's
+  own rename, so that the rule reads the same on every host.
+- **A `main ·` name never replaces `planning ·` or `done ·`**: those say
+  who owns a change, or that it ended.
+- With no Paseo nothing is named, and a rename that fails is said in one
+  line. Neither stops the work.
+
+When the plan ends, by `accepted` or by the route `withdrawn`, a workspace
+titled with the plan's name on the primary checkout is archived, and the one
+on the change's folder is left for its planner ("When a session is
+closed"). No workspace step fails a call: the output says what was not made
+or kept, and the work goes on.
 
 ## `govkit hand`
 
@@ -177,8 +207,8 @@ none ("Handing planning on", below).
   reading tool stops at 50 KB). The part files are removed when the hand is taken or has failed. The research rule is carried whole for
   research and for a first plan review; every other packet names it with
   `govkit rule research`.
-- **The worker** runs in the plan's workspace (before `open`, the
-  planning session's), titled by its role (see Workspaces), on the model
+- **The worker** runs in the plan's workspace (before the change's place
+  is made, the calling session's), titled by its role (see Workspaces), on the model
   and effort of the profile the ratings pick for its role, or on the model
   the owner named for that role (see "Models" below). The output names the
   model, the profile and what picked it. A model the host does not offer is
@@ -376,10 +406,29 @@ evidence.
 - **A failed worker** stays open to be looked at, until the same work is
   handed again or the change ends.
 - **At acceptance or withdrawal** every worker session the change's
-  hand-overs name is closed and its wake-ups are removed, before the
-  workspace is archived. A close that fails is reported and stops nothing.
-- **A planner's session is never closed by the kit.** It is kept for the
-  owner to read and close.
+  hand-overs name is closed and its wake-ups are removed. A close that
+  fails is reported and stops nothing.
+- **A planner's session is never closed by the kit**, and it must still be
+  able to answer after its change ends: the owner talks to it then, and it
+  offers the follow-ups. Two things follow, both tried live (research
+  entry 49):
+  - **The change's workspace is left open.** Closing a workspace closes
+    every session in it at once, in the middle of a turn too, so the
+    planner would be cut off in the reply that reports the end.
+  - **The change's folder is removed with its branch, then made again,
+    empty.** A session whose folder is gone can still be read and cannot
+    take another turn; with the folder made again its next turn works. The
+    empty folder is ignored by git, and a later change of the same name is
+    made in it.
+- **On acceptance the planner is renamed `done · <change>`.** Only the
+  change's planner is: the session that runs the route in the change's
+  folder, or the one the planning hand-over names. A main session that
+  completes simple work keeps its name. A withdrawal renames nothing.
+- **The owner closes the planner and its workspace**, in one step in the
+  host. Until then one empty folder and one listed workspace stay for each
+  ended change. Tidying them was left out.
+- **After the end the main folder is the only checkout**, so the planner
+  runs every later command from there; the route's last lines name it.
 
 ### A host that cannot tell or wake a session
 
@@ -558,7 +607,9 @@ model made inside a session shows on the next command.
   for, and is not stopped.
 
 `govkit start planning` says where the session stands against the project's
-intake profile, and stops nothing. After the first look, and after every
+intake profile, and stops nothing. What follows holds for the session that
+writes the plan: a change's planner, and a main session when the work is
+simple or no planner can be started. After the first look, and after every
 rating set with `govkit level`, the output names the profile the work calls
 for and where the session stands. From then on, while the session is weaker
 and no choice of planner the owner made for the change covers that profile,
@@ -572,27 +623,122 @@ session is stronger, nothing is refused: the text the check prints for the
 owner ends with a block that offers the cheaper planner, until a choice of
 planner is recorded.
 
+A main session whose change goes to a planner is not compared with the
+planner's profile. Its first look names the profile the planner will start
+on, the ask about what is wanted has a line that names that profile, its
+model and effort and the ratings that picked it, and neither intent route
+refuses it as weaker or offers a cheaper planner
+(`docs/ratings-policy.md`, "A main session is not compared with the
+planner's profile").
+
 The kit does not change a session's model. The agent does it with the
 host's own tool where it has one (Paseo's tool for agents), or the owner
 does; `govkit models <plan>` then says which profile the session is on.
 
+### The planner of a change
+
+For whoever changes how a change starts or ends. `rules/always.md`, 6, says
+who owns what; this section says why it is built so.
+
+For work beyond simple, the owner's yes to what is wanted moves the work
+from the main session to one planner. The route `intent approved and
+planning` does it, in this order:
+
+1. **It commits the intent on the records branch.** The yes is the owner's
+   and is kept whatever the host then does. Starting the planner first was
+   rejected: a failed start would lose the yes.
+2. **It makes the change's place:** the branch, the folder with the drafts
+   moved into it, and the workspace (`action-command.md`, "The change's
+   place").
+3. **It starts the planner there:** one session titled `planning ·
+   <change>`, on the profile the ratings call for or the model the owner
+   named for the planner, and records the hand-over as `handed-on` with the
+   session that handed it on. The output names the planner and its
+   workspace, and the main session tells the owner.
+
+- **Why at this yes.** The item wants one place for a change, and a session
+  can only be started where it belongs, since none can be moved. A planner
+  started in the main workspace would never sit with its workers.
+- **Its own session, not a child of the main session.** A child's finish
+  notice goes to the session that started it, which no longer owns the
+  change, and the planner reports to the owner. Its workers are its
+  children, in the same workspace. Workers are shown in the host's list of
+  what is running by the change `one-readable-timer`, not by this.
+- **Its first message is written by the kit from the records:** the change,
+  the items, the owner's words, the first look, the folder, and the command
+  to start with. A planner works from the approved records
+  (`rules/always.md`, 2), and a brief written by the main session at every
+  yes could drift from them.
+- **An item that is already wanted** is started the same way by `govkit
+  hand <name> --unit planning --items <id>[,<id>]`, from a main session
+  that has started planning for the name and given the first look. The
+  profile follows the first look, so without one the command refuses
+  (`no-first-look`). It also refuses an item that is not wanted or not
+  ready, simple work (`simple-work`: the main session plans that), a host
+  that cannot start a session (`no-launcher`), and a planner that is there
+  or may have started (`planner-exists`, `planner-uncertain`).
+- **"Approve and stop"** (`intent approved`) starts nothing: no planner, no
+  folder, no workspace. The items stay wanted.
+- **Simple work has no planner.** A separate planner would ask simple work
+  twice, once for the item and once for the plan, which the approval
+  requirements forbid. Moving it to its own planner is the wanted item
+  `simple-work-approved-by-its-item`.
+- **A host that cannot start a session the owner can talk to** (only Paseo
+  can): the session that took the yes carries on as the planner, as before
+  this was built.
+- **A planner that does not start.** When the start fails, or may have
+  happened, the place stays, the hand-over is recorded as `failed` or
+  `unknown`, and the output gives the two ways on: start it again with the
+  `--items` form, or carry on as the planner in the change's folder. When
+  the place itself cannot be made, the drafts stay where they were and
+  `govkit open` makes it at the yes to the plan.
+
+**The session that handed a change on is refused.** While the planner's
+session is there, every command of that session that writes for the change
+is refused (`planner-holds`): a route, `record new` and `record submit`,
+`open`, `draft`, `level`, `hold`, `models set`, `finding settle`, `hand`
+and `start`. The refusal names the planner, its workspace and its folder.
+Commands that only read are not refused.
+
+- **Why a refusal.** Before it, only the rule's text held the first session
+  back, and nothing stopped one that forgot. Two sessions writing one
+  change overwrite each other's drafts.
+- **Why it lifts.** "There" means the host says the planner's session is
+  running or idle. A planner that is closed, gone, failed or never came up
+  does not hold the change, and neither does a state that cannot be read.
+  A fixed refusal would lock the owner's own session out when the planner
+  fails, so the worst case of a wrong reading is what held before the
+  refusal existed.
+- **Who is not held:** the planner itself, and any third session. So a new
+  session can take a lost planner's change over from the records.
+- **What it does not stop:** a session that edits files by hand. The
+  refusal names the planner, and the delivery review sees edits outside
+  the plan.
+
+Left out, by the item: a notice to the main session when a change ends,
+escalation from a planner to a main session, and a limit on how many main
+sessions are open.
+
 ### Handing planning on
 
 `govkit hand <name> --unit planning --brief <file>`, called in a started
-`planning`, starts one session on the planner's profile (or on the model
-the owner named for the planner; `--model` and `--thinking` apply to it as
-to any hand-over). The session is titled `planning · <name>`, runs in the
-plan's workspace (before `open`, the planning session's own) and gets the
-brief as its first message. The cards say what a brief holds
+`planning`, hands a change on in the middle of its planning. It starts one
+session on the planner's profile (or on the model the owner named for the
+planner; `--model` and `--thinking` apply to it as to any hand-over). The
+session is titled `planning · <name>`, runs in the plan's workspace (before
+the change's place is made, the calling session's own) and gets the brief
+as its first message. The cards say what a brief holds
 (`cards/planning.md`, Notes).
 
 Nothing is waited for and nothing returns: the hand is recorded as
-`handed-on`, the new session owns the change to its end (`rules/always.md`,
-6), and the first session writes nothing more for it. The first look and
-the drafts stay where they are for the new session, which runs `govkit
-next <name>` to see which action is next. The command refuses without a brief, or
-with one that is empty or cannot be read (`no-brief`); `--brief` with
-another unit is refused (`no-brief-here`).
+`handed-on` with the session that made it, the new session owns the change
+to its end (`rules/always.md`, 6), and the first session writes nothing
+more for it: it is refused as above while the new session is there. The
+first look and the drafts stay where they are for the new session, which
+runs `govkit next <name>` to see which action is next. Without `--items`
+the command refuses without a brief, or with one that is empty or cannot
+be read (`no-brief`); `--brief` with another unit is refused
+(`no-brief-here`), and so is `--items` (`no-items-here`).
 
 ## Independent review
 
@@ -660,8 +806,9 @@ first, for every change.
   sessions (`return`, `send`, `wait`, `branch`); the per-target lock.
 - Several workers out for one change at the same time, and tasks started by
   a route.
-- Starting a whole action in a fresh session by command, except planning
-  handed on ("Handing planning on"). Every action can be started in any
-  session, since its state is in git and its drafts; the owner opens the
-  session in the plan's workspace.
+- Starting a whole action in a fresh session by command, except the
+  planner of a change ("The planner of a change") and planning handed on
+  ("Handing planning on"). Every action can be started in any session,
+  since its state is in git and its drafts; the owner opens the session in
+  the plan's workspace.
 - The check that the owner took a turn after a question.

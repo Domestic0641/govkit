@@ -279,3 +279,15 @@ export function openChange(c, {name = 'p1', items = 'alpha', plan, approved = 'y
   draftChecked(c, {name, items, plan});
   return open(c, {name, items, approved});
 }
+// Work beyond simple taken to the meaning stage: the item alpha approved with `intent approved and planning`, which makes the change's place
+// (its branch with nothing committed on it, its folder with the drafts). Returns the folder.
+export function toMeaning(repo, {name = 'p1', words = ['risk', 'middle', 'openness', 'low', 'reach', 'low'], seeded = false} = {}) {
+  if (!seeded) seed(repo);
+  const c = ctx(repo);
+  start(c, {action: 'planning', name}); firstLook(c, name, words);
+  const dir = intentDir(repo, name);
+  draft(c, {name, kind: 'item', id: 'alpha'}); writeItem(join(dir, 'item.alpha.md'), itemBody());
+  fill(join(dir, 'governance-ledger.approval.md'));
+  checked(c, {action: 'planning', name, route: 'intent approved and planning', owner: 'yes, plan it now'});
+  return join(repo, '.govkit', 'worktrees', name);
+}

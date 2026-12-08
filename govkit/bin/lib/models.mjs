@@ -10,7 +10,9 @@ import {isAbsolute, join} from 'node:path';
 import {parseReadableYaml, renderReadableYaml, inlineMapAt} from './yaml.mjs';
 import {readConfig} from './config.mjs';
 import {defaultOrHead} from './inputs.mjs';
-import {hasBranch, draftDir, readStart} from './target.mjs';
+import {hasBranch, stageOf, draftDir, readStart} from './target.mjs';
+// The drafts folder of a plan before its approval: the change's folder at the meaning stage, else the primary checkout's.
+const draftsBefore = (repo, t) => draftDir(repo, t, stageOf(repo, t) === 'meaning' ? 'meaning' : 'intent');
 import {readRecord, commitRecords} from './store.mjs';
 import {ConflictError, readAt} from './git-store.mjs';
 import {NAME, RECORDS_BRANCH, CHANGE_PREFIX, modelsFile, planFile} from './paths.mjs';
@@ -196,7 +198,7 @@ export function ratingsOf(repo, plan) {
   const committed = readAt(repo, `refs/heads/${CHANGE_PREFIX}${plan}`, planFile(plan));
   if (committed !== null) { const k = ratingWords(parsePlan(committed).ratings); if (k) return k; }
   try {
-    const dir = draftDir(repo, t, 'intent');
+    const dir = draftsBefore(repo, t);
     let draft = null; try { draft = readFileSync(join(dir, 'plan.md'), 'utf8'); } catch { /* none */ }
     if (draft !== null) { const k = ratingWords(parsePlan(draft).ratings); if (k) return k; }
     const started = readStart(dir);
@@ -243,7 +245,12 @@ export function choiceCovers(repo, plan, called, roles) {
 // The start of planning, before any rating: the profile the project takes requests in on and where the session stands against it. Stops nothing.
 export function intakeText(ctx) {
   const name = intakeProfile(ctx.repo), st = standingAt(ctx, {profile: name, why: name === 'strong-planner' ? 'the profile this project takes requests in on, the kit\'s default' : 'the profile this project takes requests in on'});
-  return standingLine(st);
+  return `${standingLine(st)}\n${readingLimitLine(ctx.repo)}`;
+}
+// The number of files a planning session reads itself before research, and where the number came from (govkit.yaml's planning.read_limit, else the default).
+export function readingLimitLine(repo) {
+  const {readLimit, from} = repo ? readConfig(repo, defaultOrHead(repo)).planning : {readLimit: 3, from: 'default'};
+  return `A planning session reads at most ${readLimit} ${readLimit === 1 ? 'file' : 'files'} itself before research (${from === 'default' ? 'the default' : 'set in govkit.yaml, planning.read_limit'}).`;
 }
 // What to tell the agent after the first look or a changed rating: the profile called for, the session's, and what follows.
 export function standingText(ctx, plan, ratings, roles = kitRoles(ctx.kitRoot)) {
@@ -273,14 +280,14 @@ export function modelsList(ctx, {plan} = {}) {
 
 // Whether planning has started for the plan (its start record names it), before a plan is drafted.
 function planningStarted(repo, plan) {
-  try { const st = readStart(draftDir(repo, {name: plan, kind: 'plan', label: `plan ${plan}`}, 'intent')); return st?.action === 'planning' && st.target === `plan ${plan}`; } catch { return false; }
+  try { const st = readStart(draftsBefore(repo, {name: plan, kind: 'plan', label: `plan ${plan}`})); return st?.action === 'planning' && st.target === `plan ${plan}`; } catch { return false; }
 }
 // `govkit models set <plan> <role> [--model <id>] [--thinking <effort>] --owner "<their words>"`: one commit on the records branch.
 // The role's entry in models/<plan>.yaml is replaced whole, with the owner's words beside the choice. Refuses, committing nothing, otherwise.
 export function modelsSet(ctx, {plan, role, model, thinking, owner}) {
   const {repo} = ctx, no = (code, why, cls = 'retry-safe') => refuse(code, cls, why, NOTHING_COMMITTED);
   if (typeof plan !== 'string' || !NAME.test(plan)) throw no('bad-name', `"${plan}" is not a valid plan name (lower-case letters, digits and hyphens).`);
-  if (!hasBranch(repo, plan) && !existsSync(join(draftDir(repo, {name: plan}, 'intent'), 'plan.md')) && !planningStarted(repo, plan))
+  if (!hasBranch(repo, plan) && !existsSync(join(draftsBefore(repo, {name: plan}), 'plan.md')) && !planningStarted(repo, plan))
     throw no('no-such-plan', `there is no plan "${plan}": it is neither an open plan nor a drafted one (govkit draft ${plan} plan --items <id>), and no planning has started for it.`);
   const words = String(owner ?? '').trim();
   if (!words) throw no('no-owner-words', 'a model choice for a change is recorded on the owner\'s words: give --owner "<their words>".');

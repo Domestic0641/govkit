@@ -1,12 +1,14 @@
 // The target of a call (one plan, by name), its stage, the checkout rule, and the drafts folder with its start record.
-// Before `govkit open` a plan is at the intent stage: no branch, calls in the primary checkout, drafts in
-// <primary>/.govkit/drafts/plan-<name>/. After it, change/<name> exists and every call runs in its worktree.
+// Before the change's place is made a plan is at the intent stage: no branch, calls in the primary checkout, drafts in
+// <primary>/.govkit/drafts/plan-<name>/. At the meaning stage the place exists (change/<name>, its worktree, its drafts there)
+// but the plan is not approved: nothing is committed on the branch and the start record carries no approval; every call runs in
+// the worktree and otherwise acts as at the intent stage. Once the plan is approved (`govkit open`) the change is open.
 import {readFileSync, writeFileSync, mkdirSync, appendFileSync, renameSync, rmSync, rmdirSync, statSync} from 'node:fs';
 import {join, resolve, isAbsolute, relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {git, branchTip, branchNow, commitOf, commonDir} from './git-store.mjs';
 import {NAME, CHANGE_PREFIX, RECORDS_BRANCH, draftsDir, worktreeDir} from './paths.mjs';
-import {primaryTop, worktreeOf} from './inputs.mjs';
+import {primaryTop, worktreeOf, defaultOrHead} from './inputs.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 
 export const sha1 = text => createHash('sha1').update(text).digest('hex');
@@ -28,7 +30,19 @@ export function targetOf(name, tail = NOTHING_WRITTEN) {
 }
 export const branchOf = branchNow;
 export const hasBranch = (repo, name) => commitOf(repo, `refs/heads/${CHANGE_PREFIX}${name}`) !== null;
-export const stageOf = (repo, t) => hasBranch(repo, t.name) ? 'open' : 'intent';
+// The commits on change/<name> beyond the default branch; null when that cannot be read.
+export const ownCommitsOf = (repo, name) => { const n = git(repo, ['rev-list', '--count', `${defaultOrHead(repo)}..refs/heads/${CHANGE_PREFIX}${name}`], {soft: true}); return n === null ? null : Number(n.trim()); };
+// The worktree of a change's branch, where it is checked out, else where the kit makes it.
+export const changeFolder = (repo, name) => worktreeOf(repo, CHANGE_PREFIX + name) ?? join(primaryTop(repo), worktreeDir(name));
+// 'intent' (no branch), 'meaning' (a branch with no commits of its own whose start record, made with the place, carries no approval), or 'open'.
+// A change the old kit opened (`open` before the plan was written) has the approval in its start record and reads as open.
+export function stageOf(repo, t) {
+  if (!hasBranch(repo, t.name)) return 'intent';
+  if (ownCommitsOf(repo, t.name) !== 0) return 'open';
+  const st = readStart(join(changeFolder(repo, t.name), draftsDir(t.name)));
+  // A branch with no start record in its folder (made by hand, or a folder already gone) is not a place the kit made: it reads as open, as before.
+  return st && !st.approved && st.stage === 'meaning' ? 'meaning' : 'open';
+}
 // The folder where a call for plan `name` runs, whichever checkout it was typed in: the plan's worktree once its change is open,
 // else the primary checkout (an intent-stage call typed in another plan's worktree still belongs there).
 export function planCheckout(repo, name) {
@@ -44,16 +58,16 @@ export function shownPath(ctx, p) {
 // The checkout rule; returns the branch the call runs on.
 export function checkout(repo, t, tail, stage = stageOf(repo, t)) {
   const b = branchOf(repo);
-  if (stage === 'open' && b !== CHANGE_PREFIX + t.name) {
-    const wt = worktreeOf(repo, CHANGE_PREFIX + t.name) ?? join(primaryTop(repo), worktreeDir(t.name));
-    throw refuse('wrong-checkout', 'stop', `the change ${CHANGE_PREFIX}${t.name} is open, so a call for ${t.label} runs in its worktree (${wt}), but this checkout is on ${b ?? 'a detached HEAD'}.`, tail);
+  if (stage !== 'intent' && b !== CHANGE_PREFIX + t.name) {
+    const wt = changeFolder(repo, t.name);
+    throw refuse('wrong-checkout', 'stop', `the change ${CHANGE_PREFIX}${t.name} ${stage === 'open' ? 'is open' : 'has its place (its plan is not approved yet)'}, so a call for ${t.label} runs in its worktree (${wt}), but this checkout is on ${b ?? 'a detached HEAD'}.`, tail);
   }
   if (stage === 'intent' && b?.startsWith(CHANGE_PREFIX))
     throw refuse('wrong-checkout', 'stop', `${t.label} has no change open, so its calls run in the primary checkout, and this checkout is on ${b}.`, tail);
   return b;
 }
-// The drafts folder of the plan's actions: in the primary checkout at the intent stage, in the worktree after `open`.
-export const draftDir = (repo, t, stage = stageOf(repo, t)) => join(stage === 'open' ? repo : primaryTop(repo), draftsDir(t.name));
+// The drafts folder of the plan's actions: in the primary checkout at the intent stage, in the change's worktree after.
+export const draftDir = (repo, t, stage = stageOf(repo, t)) => join(stage === 'open' ? repo : stage === 'meaning' ? changeFolder(repo, t.name) : primaryTop(repo), draftsDir(t.name));
 export const readStart = dir => { try { return JSON.parse(readFileSync(join(dir, '.start.json'), 'utf8')); } catch { return null; } };
 // Changes `.start.json` under a lock (a folder `.start.lock`, stale after 10 s): reads the file inside the lock, gives it to
 // `fn` (null when absent), writes what `fn` returns to a temp file and renames it over, so no reader sees half a file.

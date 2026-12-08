@@ -154,9 +154,13 @@ export function openPlans(repo) {
     let text = readAt(repo, ref, planFile(plan)), committed = text !== null;
     if (text === null && wt) text = planText(wt, plan);
     const parsed = parsePlan(text ?? '');
+    const start = wt ? readJson(join(wt, draftsDir(plan), '.start.json')) : null;
     let items = parsed.items;
-    if (!items.length && wt) items = readJson(join(wt, draftsDir(plan), '.start.json'))?.items ?? [];
-    out.push({plan, items, text, parsed, committed, worktree: wt, ended: endedOn(repo, ref, plan)});
+    if (!items.length && start) items = start.items ?? [];
+    // At the meaning stage the place is made and the plan not approved: nothing of its own on the branch, and no approval in its start record.
+    const own = git(repo, ['rev-list', '--count', `${defaultOrHead(repo)}..${ref}`], {soft: true});
+    const stage = !committed && own !== null && Number(own.trim()) === 0 && start && !start.approved && start.stage === 'meaning' ? 'meaning' : 'open';
+    out.push({plan, items, text, parsed, committed, worktree: wt, stage, ended: endedOn(repo, ref, plan)});
   }
   return out;
 }
@@ -386,9 +390,9 @@ export function changedInputs(parts, known, hash, {action, name}) {
   return out.join('\n').replace(/\n+$/, '') + '\n';
 }
 
-// The inputs of `start`. `o`: {stage: 'intent' | 'open', items: the plan's items, config}.
+// The inputs of `start`. `o`: {stage: 'intent' | 'meaning' | 'open', items: the plan's items, config}.
 export function inputsBlock(ctx, t, action, n, request, o = {}) {
-  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.plan ? 'meaning, drafted and not approved (no change is open yet; only the drafts folder exists)' : o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
+  const {repo} = ctx, L = ['# Inputs', '', `- Target: ${t.label}`, `- Stage: ${o.stage === 'meaning' ? `meaning, not approved (${CHANGE_PREFIX}${t.name}; nothing is committed on it until the owner's yes to the plan)` : o.plan ? 'meaning, drafted and not approved (no change is open yet; only the drafts folder exists)' : o.stage === 'intent' ? 'intent (no change is open yet)' : `open (${CHANGE_PREFIX}${t.name})`}`,
     `- Date: ${today()}`, `- Session: ${sessionOf(ctx.env)}`, `- Next for the target: ${n.action ? `${n.action} (${n.why})` : `nothing (${n.why})`}`, ''];
   if (request !== null && request !== undefined) L.push("## The owner's request", '', request, '');
   const ref = defaultOrHead(repo), cache = new Map(), ids = o.items ?? [];

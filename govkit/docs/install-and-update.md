@@ -147,6 +147,23 @@ with no check command says `no check: <the reason>` or `no check named`, and
 merges as before. The settings are in `govkit/docs/completion.md`, "The
 project's check".
 
+## How much a planning session reads itself
+
+A session that takes in a request or plans a change hands fact-finding to a
+research worker. Before it does, it reads by itself at most three files. A
+project sets another number in its `govkit.yaml`:
+
+    planning:
+      read_limit: 5
+
+The number is a whole number, 0 or more; 0 means every fact goes to
+research. `govkit start planning` prints the number in its Profile section,
+with where it came from. Anything else under `planning`, or a value that is
+not such a number, is refused when the file is read, naming the key, so a
+mistyped key is not passed over. The kit counts nothing: the number is a
+limit the session is told, not one a command enforces. An update leaves the
+setting alone.
+
 ## Follow-ups for the kit
 
 A defect or improvement in the kit noticed in a project is filed in the kit:
