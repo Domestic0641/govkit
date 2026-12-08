@@ -19,7 +19,7 @@ import {git, readAt} from './git-store.mjs';
 import {sessionOf} from './inputs.mjs';
 import {standingText} from './models.mjs';
 import {standing} from './models.mjs';
-import {canStartPlanner} from './hand.mjs';
+import {canStartPlanner, startPlanner, plannerNotStarted} from './hand.mjs';
 import {refuse, NOTHING_WRITTEN} from './refusal.mjs';
 import {targetOf, stageOf, checkout, collapse, draftDir, readStart, updateStart, hasBranch, changeFolder} from './target.mjs';
 
@@ -146,10 +146,22 @@ function setFirstLook(ctx, t, stage, {words, owner, why}) {
   const allLow = FACTORS.every(f => look[f].rating === 'low'), unmark = Boolean(started.inPlace) && !allLow;
   updateStart(dir, cur => { const o = {...(cur ?? started), firstLook: look}; return unmark ? withoutMark(o) : o; });
   const simple = follows({risk: look.risk.rating, openness: look.openness.rating, reach: look.reach.rating}).path === 'simple';
-  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${MARK_OFF}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${!simple && canStartPlanner(ctx.launcher) ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
+  return {output: `First look kept in the start record of ${t.label}.\n${unmark ? `${[MARK_OFF, ...plannerAfterMark(ctx, t, stage)].join('\n')}\n` : ''}Tell the owner, in one line: ${firstLookLine(look)}\n${researchLine(look)}\n${simple ? `This is simple work: start planning again, so that the card and the drafts hold only what it is due: govkit start planning ${t.name}\n` : ''}${!simple && canStartPlanner(ctx.launcher) ? plannerStartsLine(ctx, look) : standingTextSafe(ctx, t.name, look)}\n`};
 }
 
 // ---- the mark of work done in place
+// When the mark comes off work whose place the owner's yes made with no planner (the meaning stage, its yes to what is wanted recorded), the work goes on as
+// simple work, or beyond it after a raise: its planner is started in the change's folder now, as at a yes to work that is not done in place.
+function plannerAfterMark(ctx, t, stage) {
+  const {repo} = ctx, started = readStart(draftDir(repo, t, stage));
+  if (stage !== 'meaning' || !hasBranch(repo, t.name) || !started?.itemYes?.words || started.inPlace) return [];
+  const look = started.firstLook, wt = changeFolder(repo, t.name), items = started.items ?? [];
+  const simple = !!look && follows({risk: look.risk?.rating, openness: look.openness?.rating, reach: look.reach?.rating}).path === 'simple';
+  let p; try { p = startPlanner(ctx, {t, wt, items, firstLook: look, owner: started.itemYes.words, simple}); } catch (e) { p = {ok: false, state: 'failed', why: String(e?.message ?? e).split('\n')[0]}; }
+  if (p.ok) return [...p.lines, `This session writes nothing more for ${t.name}: its planner owns it from here.`];
+  if (p.state === 'cannot') return [`planner: not started (${p.why}); this session carries on as the planner of ${simple ? 'simple work' : 'the work'}: cd ${wt}, then govkit start planning ${t.name}`];
+  return plannerNotStarted(t, wt, items, p);
+}
 const MARK_OFF = 'The mark of work done in place is taken off: the work now goes to a planner, who writes its tasks.';
 const withoutMark = o => { const x = {...(o ?? {})}; delete x.inPlace; return x; };
 // The plan text without its Path line (and the indented lines that run on from it).
@@ -177,7 +189,7 @@ function markInPlace(ctx, t, stage, {words, owner, why}) {
       if (edits.length) throw refuse('edit-in-folder', 'stop', `the folder of ${t.label} (${folder}) holds an edit (${edits.join(', ')}); put the edit back first (git restore, and remove a new file), so the folder is as it was cut, then take the mark off.`, NOTHING_WRITTEN);
     }
     updateStart(dir, cur => withoutMark(cur ?? started));
-    return {output: `${MARK_OFF.replace('taken off', `taken off ${t.label}`)}\n`};
+    return {output: [MARK_OFF.replace('taken off', `taken off ${t.label}`), ...plannerAfterMark(ctx, t, stage)].map(l => `${l}\n`).join('')};
   }
   const check = collapse(words.join(' '));
   if (!check || /[\r\n]/.test(words.join(' ')) || /[<>]/.test(check)) throw refuse('bad-form', 'retry-safe', `the mark names the look or command that will show the edit right, in one line of plain words with no "<" or ">"; give ${form}.`, NOTHING_WRITTEN);

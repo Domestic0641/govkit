@@ -4,7 +4,7 @@ import {readFileSync, writeFileSync, cpSync, mkdtempSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {dueBlocksOf} from '../../govkit/bin/lib/records.mjs';
-import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, simpleShown, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
+import {itemNotes, PLACEHOLDER, placeholdersOf, placeholderIn, parseRequirements, applyRequirements, parseItem, checkItem, checkItems, itemStates, orderOf, scenariosOf, parsePlan, checkPlan, checkPlanRefs, protectedChanges, scenarioLines, shownFor, renumberSteps, planNotes, planShown, reviewedShown, reviewShown, decisionsShown, askShown, wayOfLook, wayLine, WAY_SAID, NO_ACTIONS_KNOWN, REVIEWED_YES, ASKED_LABEL, intentShown, meaningOf, planPart, meaningDraft, planLevel, approvedOf, inLevel, follows, CONDITIONS, withoutLevel, PLAN_YES, pathsIn, PATH, ACTIONS_ONLY, NO_ACTIONS, taskSummary} from '../../govkit/bin/lib/plan.mjs';
 
 const read = f => readFileSync(new URL(`../../govkit/records/${f}`, import.meta.url), 'utf8');
 const PH_PLAN = placeholdersOf(read('plan.md'));
@@ -493,7 +493,7 @@ test('parsePlan on a sound example: two items', () => {
   assert.equal(p.shown.rows.length, 5);
   assert.deepEqual(p.shown.rows[0], {item: 'item-a', requirement: 'Notes can be searched', scenario: 'A word finds a note', text: 'a test finds milk', confirmedBy: 'owner', raw: '| item-a | Notes can be searched | A word finds a note | a test finds milk | owner |'});
   assert.equal(p.shown.rows[1].scenario, 2);
-  assert.deepEqual(p.decisions, [{title: 'How to search', choice: 'plain grep over the file.', why: 'it is enough.', rejected: 'an index, as too big.'}]);
+  assert.deepEqual(p.decisions, [{title: 'How to search', choice: 'plain grep over the file.', why: 'it is enough.', rejected: 'an index, as too big.', ask: '', hasAsk: false}]);
   assert.deepEqual([p.review.level, p.review.why, p.review.legacy], ['review', "a sample plan, reviewed in the test's own context", '']);
   assert.deepEqual(p.alternatives, ['Reading the file by hand: slower, and no better.']);
   assert.deepEqual([p.risks.assumptions, p.risks.risks], [[{text: 'the notes file stays small', checked: true, how: 'read the sample'}], [{text: 'a long file is slow to search', limit: 'the search stops at the first match'}]]);
@@ -975,15 +975,67 @@ test('planShown for a plan with ratings shows them, a reason each and "After you
   assert.ok(beyond.includes('After your yes: the plan\'s tasks are written, a fresh reviewer reviews it and looks for a better way') && beyond.endsWith(`- ${PLAN_YES}\n- ${ACTIONS_ONLY}\n\n${CHOICE_BEYOND}`), beyond);
   assert.ok(planShown(parsePlan(PLAN)).includes('How it is reviewed: ') && !planShown(parsePlan(PLAN)).includes('The ratings'), 'a Review line is shown as today');
 });
-test('simpleShown: the item, why it is the least, the exact requirement text, the parts, the tasks, the ratings and what a yes does, with no file or section names', () => {
-  const item = parseItem(ITEM_A), plan = parsePlan(rated().replace(/## Executive summary\n[\s\S]*?\n## /, '## '));
-  const spec = {items: [{id: 'item-a', title: item.title, why: item.why, whatChanges: item.whatChanges, least: 'It is the least: one command.', notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops}))}]};
-  const shown = simpleShown(spec, plan), op = item.capabilities.flatMap(c => c.ops)[0];
-  assert.ok(shown.startsWith(`### Wanted: ${item.title}`) && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && op && shown.includes(op.raw), shown);
-  assert.ok(shown.includes('### Parts affected\n\n- govkit/bin/lib/: the find command · used by: the shell\n- new: tests/x.test.mjs: a print test · used by: the check\n\n### Tasks\n\n1. ') && !shown.includes('Evidence read') && shown.includes('### Tasks\n\n1. ') && shown.includes('### The ratings') && shown.includes('After your yes: a planner writes the tasks'), shown);
-  assert.ok(!shown.slice(shown.indexOf('### Parts affected'), shown.indexOf('### Tasks')).includes('`') && !/\.mjs|\.md\b|\.txt|Executive summary/.test(shown.slice(shown.indexOf('### Tasks'))), shown.slice(shown.indexOf('### Tasks')));
-  assert.ok(shown.endsWith(`no further ask is made.\n- ${ACTIONS_ONLY}\n\n${CHOICE_SIMPLE}`), shown);
-  assert.ok(shown.indexOf('### The ratings') < shown.indexOf('### Actions that need your yes') && shown.indexOf('### Actions that need your yes') < shown.indexOf('### If you say yes'), 'the block comes before the yes');
+// ---- the four texts the owner is asked on: what is wanted (which is the one ask of simple work), a plan, a plan with decisions that are the owner's, and a plan reviewed first
+const LOOKED = (risk = 'low', openness = 'low', reach = 'low') => ({risk: {rating: risk, reason: 'r'}, openness: {rating: openness, reason: 'o'}, reach: {rating: reach, reason: 'x'}});
+const wanted = (extra = {}) => { const item = parseItem(ITEM_A); return {id: 'item-a', title: item.title, capabilities: item.capabilities.map(c => c.name), dependsOn: [], why: item.why, whatChanges: item.whatChanges, least: 'It is the least: one command.', notIncluded: item.notIncluded, capabilityOps: item.capabilities.map(c => ({name: c.name, ops: c.ops})), ...extra}; };
+test('the ask about what is wanted ends with the way the item to begin on goes and when the owner is next asked or told, one text for each of the four ways', () => {
+  const ask = (look, more = {}) => intentShown({items: [wanted()], next: 'Begin.', firstLook: look, ...more}), plain = wanted({capabilityOps: []});
+  const ways = {simple: ask(LOOKED()), 'ask-first': ask(LOOKED('middle', 'middle')), 'review-first': ask(LOOKED('high')), 'in-place': intentShown({items: [plain], next: 'Begin.', firstLook: LOOKED(), inPlace: true})};
+  for (const [way, shown] of Object.entries(ways)) assert.ok(shown.endsWith(`\n\nRecommended next step: Begin.\n\nHow it goes: ${WAY_SAID[way]}`), `${way}: ${shown.slice(-400)}`);
+  assert.deepEqual([wayOfLook({firstLook: LOOKED(), items: [plain], inPlace: true}), wayOfLook({firstLook: LOOKED(), items: [wanted()], inPlace: true}), wayOfLook({firstLook: LOOKED('low', 'low', 'middle'), items: [plain], inPlace: true}), wayOfLook({items: [plain]}), wayOfLook({firstLook: {risk: {rating: 'low'}}, items: [plain]})],
+    ['in-place', 'simple', 'simple', null, null], 'in place needs the mark, three low ratings and an item with no requirement text; no way without a whole first look');
+  assert.match(WAY_SAID['in-place'], /This session makes the edit itself.*with no further ask.*next told when it is merged, in a report that shows the change/);
+  assert.match(WAY_SAID.simple, /planned, built, checked, merged and published as the project's policy says, with no further ask, and reported.*next told when it is merged/);
+  assert.match(WAY_SAID['ask-first'], /next asked on that plan, before its review, with the decisions that are yours first\. Nothing is built before that yes/);
+  assert.match(WAY_SAID['review-first'], /a fresh reviewer reviews it\. You are next asked once, on the reviewed plan, with what the review found\. Nothing is built before that yes/);
+  const two = intentShown({items: [wanted(), wanted({id: 'item-b'})], firstLook: LOOKED('high', 'high')});
+  assert.ok(two.endsWith(`How item 1 goes, the one to begin on: ${WAY_SAID['ask-first']}`) && wayLine('nowhere') === '', two.slice(-300));
+  assert.ok(!intentShown({items: [wanted()], next: 'Begin.'}).includes('How it goes'), 'no first look: no way is said');
+  assert.ok(intentShown({items: [wanted()], firstLook: LOOKED('high', 'high', 'high'), way: 'simple'}).endsWith(`How it goes: ${WAY_SAID.simple}`), 'a caller that knows the way (the owner named the simple path) says it');
+});
+test('the ask for simple work is the ask about what is wanted: the item whole, the first-look ratings and the known actions, with no parts, no tasks and no plan', () => {
+  const op = wanted().capabilityOps.flatMap(c => c.ops)[0], shown = intentShown({items: [wanted()], next: 'Begin.', firstLook: LOOKED(), actions: ['Push the branch `change/p1` · where: origin · why: the owner reads it there']});
+  assert.ok(shown.startsWith('First look (a first guess): risk low, openness low, reach low.\n\n### Item 1 of 1: Notes are kept and searched\n'), shown);
+  assert.ok(op && shown.includes('**Why this is the least that does it**\n\nIt is the least: one command.') && shown.includes(`**Added requirement, in ${wanted().capabilityOps[0].name}**\n\n${op.raw.trim()}`) && shown.includes('**Not included**'), shown);
+  assert.ok(shown.includes(`### Actions that need your yes\n\n1. Push the branch change/p1 · where: origin · why: the owner reads it there\n\n### If you say yes\n\n- The wanted item is recorded: item 1, Notes are kept and searched (item-a).\n- ${ACTIONS_ONLY}\n\nRecommended next step: Begin.\n\nHow it goes: as simple work.`), shown);
+  for (const gone of ['### Parts affected', '### Tasks', '### How it will be built', '### Your choice', '### The ratings', 'Executive summary']) assert.ok(!shown.includes(gone), `${gone} is not in the ask for simple work`);
+  assert.ok(intentShown({items: [wanted()], firstLook: LOOKED()}).includes(`### Actions that need your yes\n\n${NO_ACTIONS_KNOWN}\n\n### If you say yes`), 'no action known: one line says so');
+  // only the item to begin on is shown whole, and work beyond simple is asked as before: no least, no requirement text, no actions block
+  const second = intentShown({items: [wanted({capabilityOps: []}), wanted({id: 'item-b'})], firstLook: LOOKED()});
+  assert.equal(second.split('**Why this is the least that does it**').length, 2, second);
+  assert.ok(!second.includes('requirement, in '), 'the second item\'s requirement text is not printed');
+  const beyond = intentShown({items: [wanted()], next: 'Begin.', firstLook: LOOKED('middle')});
+  assert.ok(!beyond.includes('Why this is the least') && !beyond.includes('### Actions that need your yes') && !beyond.includes('requirement, in ') && !beyond.includes(ACTIONS_ONLY), beyond);
+});
+const ASKED = '- **Choice:** plain grep over the file.', WITH_ASK = (ask = 'Should search read `the notes file` each time?') => mutate(PLAN, ASKED, `- **Ask:** ${ask}\n${ASKED}`);
+test('a decision may carry an "Ask" line: the ask on a plan prints those decisions first, each with its question, the choice recommended, the options rejected and the reason; a plan with none prints as before', () => {
+  assert.ok(PLAN.includes(ASKED), 'the fixture holds the decision');
+  const d = parsePlan(PLAN).decisions.find(x => x.title === 'How to search'), plan = parsePlan(WITH_ASK()), shown = planShown(plan);
+  assert.deepEqual([parsePlan(PLAN).decisions.map(x => x.ask).join(''), decisionsShown(parsePlan(PLAN))], ['', []]);
+  assert.ok(planShown(parsePlan(PLAN)).startsWith('### How it will be built\n\n') && !planShown(parsePlan(PLAN)).includes('Decisions for you'), 'no Ask line: as before');
+  assert.ok(shown.startsWith(`### Decisions for you\n\nA yes to the plan takes the recommended choice of each; say which you want otherwise.\n\n**1. Should search read the notes file each time?**\n\n- Recommended: ${d.choice}\n- Other options, not recommended: ${d.rejected}\n- Why: ${d.why}\n\n### How it will be built\n\n`), shown);
+  assert.equal(shown.slice(shown.indexOf('### How it will be built')), planShown(parsePlan(PLAN)), 'the rest of the ask is unchanged');
+  assert.equal(shown.split('**1. ').length, 2, 'a decision with no Ask line stays in the plan');
+  assert.deepEqual(checkPlan(plan, planCtx()), []);
+  assert.deepEqual(checkPlan(parsePlan(WITH_ASK('')), planCtx()), ['Decisions: "How to search" has an empty Ask; write the question in the owner\'s words, or leave the line out']);
+  assert.deepEqual([protectedChanges(PLAN, WITH_ASK()), protectedChanges(WITH_ASK(), WITH_ASK().replace('plain grep over the file.', 'an index.')), protectedChanges(WITH_ASK(), WITH_ASK()), protectedChanges(PLAN, PLAN.replace('plain grep over the file.', 'an index.'))], [[ASKED_LABEL], [ASKED_LABEL], [], []], 'a decision put to the owner is not changed as wording; one that was not may be, as before');
+  const both = askShown({items: [wanted()], next: 'Begin.'}, plan);
+  assert.ok(both.indexOf('### Item 1 of 1') < both.indexOf('### Decisions for you') && both.indexOf('### Decisions for you') < both.indexOf('### How it will be built') && both.split('### If you say yes').length === 2, 'asked with its item: the item, the decisions, then how it will be built');
+});
+test('the ask on a plan that was reviewed first is the ask on a plan, with what the review found and what was corrected before the choice; a yes sets the build going', () => {
+  const plan = parsePlan(rated(RATED.replace('Risk: low', 'Risk: high'))), found = [
+    {status: 'corrected', text: 'The plan leaves the index out · evidence: `plans/p1/plan.md`, task 2 · touches: tasks · why: task 2 now builds it'},
+    {status: 'rejected', text: 'It is too large · evidence: the tasks · touches: meaning · why: the owner asked for all of it'}, {status: 'note', text: 'A step could be shorter · evidence: task 1'}];
+  const shown = reviewedShown(plan, {findings: found}), block = reviewShown({findings: found});
+  assert.equal(block, '### What the review found\n\nA fresh reviewer reviewed this plan before you were asked. It raised 2 points; what was done about each is below, and the plan above is the plan as it now stands.\n\n1. Found: The plan leaves the index out\n   Corrected: task 2 now builds it\n2. Found: It is too large\n   Not taken up: the owner asked for all of it\n\nIt also left one note for the build, which changes nothing you are asked to approve.');
+  assert.ok(!/plan\.md|evidence:|touches:/.test(block), 'where the evidence lies stays in the ledger');
+  assert.equal(reviewShown({findings: []}), '### What the review found\n\nA fresh reviewer reviewed this plan before you were asked. It found nothing to put right.');
+  const order = ['### How it will be built', '### The ratings', '### What the review found', '### Actions that need your yes', '### If you say yes', '### Your choice'].map(h => shown.indexOf(h));
+  assert.ok(order.every((at, i) => at >= 0 && (i === 0 || at > order[i - 1])), `the review comes after the plan and before the choice: ${order}`);
+  assert.ok(shown.includes('After your yes: it is built and checked by a fresh session, and you are asked to accept it. The plan is written and was reviewed before this ask.') && !shown.includes(follows(plan).afterYes) && !shown.includes(PLAN_YES), shown);
+  assert.ok(shown.endsWith(`### If you say yes\n\n- ${REVIEWED_YES}\n- ${ACTIONS_ONLY}\n\n### Your choice\n\n1. Approve and begin (recommended): it is built now, then checked, and you are asked to accept it.\n2. Approve and hold: your yes is recorded and nothing is built until you say to go ahead.\n3. Revise: nothing is recorded; tell me what to change.\n4. Withdraw: the change is dropped, and its plan and its review with it.\n\nSay yes to approve and begin.`), shown);
+  assert.equal(shown.replace(`${block}\n\n`, '').slice(0, shown.indexOf('After your yes: ')), planShown(plan).slice(0, planShown(plan).indexOf('After your yes: ')), 'up to what follows the yes it is the ask on a plan');
+  assert.ok(reviewedShown(parsePlan(WITH_ASK()), {findings: []}).startsWith('### Decisions for you\n\n'), 'the decisions that are the owner\'s still come first');
 });
 
 test('checkPlan: the blocks of the tasks part that are due are read from the template\'s conditions, not from the path', () => {

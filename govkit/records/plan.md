@@ -4,15 +4,25 @@ One file per change, on the change's branch: `plans/<plan>/plan.md`. Its
 approvals, reviews, evidence and completion are in the plan ledger beside
 it; earlier versions are in the history.
 
-A section that carries `> When: beyond` is due only for work beyond the simple
-path (rule `ratings`). For simple work it is not drafted, asked for or required:
-such a plan holds the ratings, Parts affected and the tasks, and its tasks are
-written before the ask, so that the one yes covers the whole plan.
+Which sections are due follows the way the work goes (rule `ratings`):
 
-The Meaning is the part the owner approves: everything from the Items line
-down to the end of Research relied on. The owner approves the Executive
-summary; the rest of the Meaning is what it rests on. The Tasks are written
-after the approval.
+- **Work done in place** has no plan to write. The route that closes it
+  writes one: the item, the ratings, the path line and the files changed.
+- **Simple work** holds the Items and rating lines, Parts affected, Actions
+  that need a yes, and the tasks. Its planner writes them after the owner's
+  yes to what is wanted, and they are recorded with no second ask.
+- **Work beyond simple**, with a design choice or with none, holds every
+  section. A section that carries `> When: beyond` is due only for this work;
+  for simple work it is not drafted, asked for or required.
+
+The Meaning is everything from the Items line down to the end of Research
+relied on. For work beyond simple it is the part the owner approves: they
+approve the Executive summary, and the rest of the Meaning is what it rests
+on. With a design choice (openness middle or high) they approve it before
+the tasks are written and the plan is reviewed. With none (openness low) the
+tasks are written and the plan is reviewed first, and they approve the
+reviewed plan. The plan of simple work is put to the owner only when it goes
+outside its item.
 
 ## Entry kind: meaning
 
@@ -22,9 +32,10 @@ after the approval.
 > delivered apart.
 > Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each
 > `low`, `middle` or `high`, with one line of reason. `(first guess)` stays
-> after a rating until it is made firm, which is due before the ask. They
-> decide the path, the plan review, how far research goes and who checks the
-> result. The owner sees them and may change one with a word (`govkit level`).
+> after a rating until it is made firm, which is due before the plan is
+> recorded or put to the owner. They decide the way the work goes, the plan
+> review, how far research goes and who checks the result. Due for simple
+> work and for work beyond it. The owner sees them and may change one with a word (`govkit level`).
 > Risk: can it be undone, would a mistake show at once, how much do the
 > objectives stand to gain or lose; the worst answer. Openness: how many
 > workable answers the problem allows, as the owner brought it. Reach: how many
@@ -38,12 +49,14 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 > When: beyond
 > Short bullets, one plain sentence each: what will be built, what each item
 > adds, what it does in practice, what is left out. It is what the owner
-> reviews and approves; the rest of the Meaning is what it rests on.
+> reviews and approves, before the plan review or after it as the way the
+> work goes gives; the rest of the Meaning is what it rests on.
 > Any section may be answered "not applicable: <why>".
 - <what the owner reviews and approves, one plain sentence>
 
 ## Parts affected
-> Written before the tasks. One bullet for each part of the repository the work
+> Due for simple work and for work beyond it, and written before the tasks.
+> One bullet for each part of the repository the work
 > affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for
 > a part the work creates), what changes there, and what uses it. The last
 > bullet names the project's own evidence that was read (logs, measurements,
@@ -53,7 +66,7 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 - Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>
 
 ## Actions that need a yes
-> Due on every path. One bullet for each action on the list that always needs
+> Due for simple work and for work beyond it. One bullet for each action on the list that always needs
 > the owner's words (rule `always`, rule 1; `govkit rule always`, plus any the
 > project adds under "Actions that always need a yes" in its own agent rules)
 > that the work needs: what it is, where it happens and why the work needs it.
@@ -83,7 +96,11 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 ## Decisions
 > When: beyond
 > Each decision that shapes how it is built, with its choice, its reason and
-> what was rejected.
+> what was rejected. A decision that is the owner's to make carries one more
+> line, first: `- **Ask:** <the question, in the owner's words>`. The ask on
+> the plan opens with each decision that has it: the question, the choice
+> recommended, what was rejected and the reason. Leave the line out of a
+> decision that is the planner's; such a decision stays in the plan.
 
 ### <decision>
 - **Choice:** <what was chosen>
@@ -128,9 +145,14 @@ Reach: <low | middle | high> (first guess): <one line: why it is rated so>
 
 ```
 ## Tasks
-> Written after the approval: the tests, the documentation, then the tasks.
-> For simple work the tasks are written before the ask, with no Tests or
-> Documentation block: a test or a document it needs is a step of a task.
+> The tests, the documentation, then the tasks. When they are written
+> follows the way the work goes. For work with a design choice (openness
+> middle or high): after the owner's approval of the Meaning, before the plan
+> review. For work with no design choice (openness low): before the plan
+> review, which comes before the owner is asked. For simple work: after the
+> owner's yes to what is wanted, with no Tests or Documentation block (a test
+> or a document it needs is a step of a task), and nothing in them goes
+> outside the item.
 > Read the code each task changes, at the current commit, before writing it.
 > Hand a task whose feasibility is unclear to a research worker (`govkit hand
 > --unit research`). Add no decision about the meaning and omit none.

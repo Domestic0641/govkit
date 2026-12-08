@@ -11,7 +11,8 @@ import {hold} from '../../govkit/bin/lib/level.mjs';
 import {hand, handWait, status, sizeOf, splitPacket} from '../../govkit/bin/lib/hand.mjs';
 import {findingsOf, readLedger, settle} from '../../govkit/bin/lib/finding.mjs';
 import {followUpsOf} from '../../govkit/bin/lib/follow-up.mjs';
-import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook, writeItem, itemBody} from './fixtures.mjs';
+import {git, fill as fillFile, seed, approveIntent, checked, openChange, route, firstLook, writeItem, itemBody, toMeaning, PLAN} from './fixtures.mjs';
+import {draftPlan} from '../../govkit/bin/lib/action.mjs';
 import {draft} from '../../govkit/bin/lib/items.mjs';
 import {openAndPlan, passPlanReview, draftsIn} from './flow.mjs';
 import {made, fake, inRepo, ctx, fill, HPLAN, begin, question, planned, P, drafts, passReview, delivered, packetOf, handJson, skeleton, writeResult, cleanup, reviewDraft, service} from './hand-shared.mjs';
@@ -498,4 +499,16 @@ test('route refused while a worker handed for its action is out; blocked, findin
   const h = handJson(wt, t.id);
   assert.equal(h.state, 'failed'); assert.match(h.why, /^stopped: /); assert.ok(h.ref);
   assert.ok(!calls().some(x => x[0] === 'agent' && x[1] === 'archive'), 'its session is left open');
+}));
+
+test('re-review: a plan reviewed before the owner is asked: the packet says it is not yet approved, and reads nothing in it as approved', () => inRepo(repo => {
+  const wt = toMeaning(repo);
+  start(ctx(wt), {action: 'planning', ...P}); draftPlan(ctx(wt), {...P, items: 'alpha'});
+  writeFileSync(join(draftsIn(wt), 'plan.md'), PLAN().replace(/^Review: .*\nWhy: .*/m, 'Risk: middle: it changes a file others read\nOpenness: low: one clear way\nReach: low: one file')
+    .replaceAll('Where: here', 'Where: a worker').replace('## Simpler alternatives considered', '## Parts affected\n\n- `README.md`: the find command is described · used by: readers\n- `new: search.txt`: the search file · used by: the find command\n- Evidence read: none bears on this work\n\n## Actions that need a yes\n\n- none, because nothing here needs one.\n\n## Simpler alternatives considered'));
+  route(ctx(wt), {action: 'planning', ...P, route: 'plan written'});
+  start(ctx(wt), {action: 'plan-review', ...P, fresh: true});
+  const p = handed(wt, 'plan-review');
+  assert.match(p, /Not yet approved: this plan is reviewed before the owner is asked/);
+  assert.doesNotMatch(p, /Unchanged since its approval: yes/);
 }));

@@ -11,7 +11,7 @@ import {status} from '../../govkit/bin/lib/hand.mjs';
 import {settle} from '../../govkit/bin/lib/finding.mjs';
 import {readRecord, commitRecords} from '../../govkit/bin/lib/store.mjs';
 import {body, add, change, remove, planFor} from './flow.mjs';
-import {firstLook, git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft, toMeaning} from './fixtures.mjs';
+import {checked, firstLook, git, inRepo, ctx, openChange, draftChecked, refused, intentDir, read, edit, fill, seed, itemBody, itemRecord, writeItem, approveIntent, PLAN, PURPOSE, withBody, route, researchDraft, toMeaning} from './fixtures.mjs';
 import {stageOf, targetOf} from '../../govkit/bin/lib/target.mjs';
 import {list as findingList} from '../../govkit/bin/lib/finding.mjs';
 import {deliverCheckCommand} from '../../govkit/bin/lib/deliver.mjs';
@@ -574,7 +574,7 @@ Read: \`README.md\`
 Proof: \`test -f README.md\` shows the file
 Where: a worker
 `;
-test('simple work: the check before the ask requires the tasks and fingerprints the whole plan; open and plan written take the one yes', () => inRepo(repo => {
+test('simple work: the check requires the tasks, with no fingerprint of the whole plan; open and plan written take the one yes', () => inRepo(repo => {
   seed(repo); approveIntent(repo, {name: 'p0'});
   const dir = begin(repo), file = join(dir, 'plan.md');
   draftPlan(ctx(repo), {name: 'p1', items: 'alpha'});
@@ -585,11 +585,7 @@ test('simple work: the check before the ask requires the tasks and fingerprints 
   const out = route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true}).output;
   assert.match(out, /^check passed/);
   const stored = JSON.parse(read(join(dir, '.start.json'))).check.drafts;
-  assert.ok(Object.keys(stored).some(k => k.endsWith('(whole)')), 'the whole plan is fingerprinted');
-  // a change to a task after the check is refused
-  writeFileSync(file, SIMPLE('p1', ' (changed)'));
-  refused('changed-since-check', () => open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes'}), 'stop');
-  writeFileSync(file, SIMPLE());
+  assert.ok(!Object.keys(stored).some(k => k.endsWith('(whole)')), 'no fingerprint of the whole simple plan');
   route(ctx(repo), {action: 'planning', name: 'p1', route: 'plan written', check: true});
   const wt = open(ctx(repo), {name: 'p1', items: 'alpha', approved: 'yes, go'}).worktree;
   assert.equal(read(join(wt, 'plans/p1/plan.md')), SIMPLE());
@@ -600,18 +596,21 @@ test('simple work: the check before the ask requires the tasks and fingerprints 
 
 // ---- the meaning stage: the change's place is made at the yes to the item, and nothing is committed on its branch before the yes to the plan
 const T = {name: 'p1', kind: 'plan', label: 'plan p1'};
-test('the place at the yes: intent approved and planning, beyond simple, makes the branch, the folder and the drafts; nothing is committed on the branch', () => inRepo(repo => {
+test('the place at the yes: intent approved and planning makes the branch, the folder and the drafts; nothing is committed on the branch', () => inRepo(repo => {
   const wt = toMeaning(repo);
   assert.equal(git(repo, 'rev-parse', 'change/p1'), git(repo, 'rev-parse', 'main'), 'nothing committed on the branch');
   assert.ok(existsSync(wt) && !existsSync(intentDir(repo)), 'the drafts moved to the change\'s folder');
   const s = JSON.parse(read(join(draftsIn(wt), '.start.json')));
   assert.equal(s.stage, 'meaning'); assert.equal(s.approved, undefined); assert.deepEqual(s.items, ['alpha']); assert.ok(s.firstLook);
   assert.equal(stageOf(repo, T), 'meaning'); assert.equal(stageOf(wt, T), 'meaning');
-  // simple work keeps today's way: no place before the plan's yes
-  inRepo(r2 => { seed(r2); start(ctx(r2), {action: 'planning', name: 'p1'}); firstLook(ctx(r2), 'p1'); const d = intentDir(r2);
-    draft(ctx(r2), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fill(join(d, 'governance-ledger.approval.md'));
-    route(ctx(r2), {action: 'planning', name: 'p1', route: 'intent approved', check: true}); route(ctx(r2), {action: 'planning', name: 'p1', route: 'intent approved and planning', owner: 'yes'});
-    assert.equal(git(r2, 'branch', '--list', 'change/*').trim(), ''); assert.equal(stageOf(r2, T), 'intent'); });
+  // simple work now gets its place too, with the owner's words kept as the yes its plan is recorded under; approve and stop makes nothing
+  inRepo(r2 => { const w2 = toMeaning(r2, {words: ['risk', 'low', 'openness', 'low', 'reach', 'low']});
+    assert.equal(git(r2, 'rev-parse', 'change/p1'), git(r2, 'rev-parse', 'main')); assert.equal(stageOf(r2, T), 'meaning');
+    assert.equal(JSON.parse(read(join(draftsIn(w2), '.start.json'))).itemYes.words, 'yes, plan it now'); });
+  inRepo(r3 => { seed(r3); start(ctx(r3), {action: 'planning', name: 'p1'}); firstLook(ctx(r3), 'p1', ['risk', 'low', 'openness', 'low', 'reach', 'low']); const d = intentDir(r3);
+    draft(ctx(r3), {name: 'p1', kind: 'item', id: 'alpha'}); writeItem(join(d, 'item.alpha.md'), itemBody()); fill(join(d, 'governance-ledger.approval.md'));
+    checked(ctx(r3), {action: 'planning', name: 'p1', route: 'intent approved', owner: 'yes'});
+    assert.equal(git(r3, 'branch', '--list', 'change/*').trim(), ''); });
 }));
 
 test('at meaning: start planning keeps the first look and prints the meaning steps; next and status say meaning, not approved', () => inRepo(repo => {

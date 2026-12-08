@@ -36,6 +36,9 @@ export const ownCommitsOf = (repo, name) => { const n = git(repo, ['rev-list', '
 export const changeFolder = (repo, name) => worktreeOf(repo, CHANGE_PREFIX + name) ?? join(primaryTop(repo), worktreeDir(name));
 // 'intent' (no branch), 'meaning' (a branch with no commits of its own whose start record, made with the place, carries no approval), or 'open'.
 // A change the old kit opened (`open` before the plan was written) has the approval in its start record and reads as open.
+// A branch that holds a plan and its review and no approval (a plan with no design choice, reviewed before the owner is asked) reads as open, so that planning
+// and the plan review run on it; the commands that need an approved plan refuse it by its ledger (`checkReviewedPlan`, action.mjs), not by its stage.
+// Its start record, made when its plan was committed with no ask, says `reviewFirst` and carries no approval: it reads as open from then on, also before its first commit.
 export function stageOf(repo, t) {
   if (!hasBranch(repo, t.name)) return 'intent';
   if (ownCommitsOf(repo, t.name) !== 0) return 'open';

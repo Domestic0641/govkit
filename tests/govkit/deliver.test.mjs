@@ -420,3 +420,16 @@ test('the delivery review of work beyond the simple path holds the question on t
   const draft = read(draftOf(wt));
   assert.ok(draft.includes(TESTS) && draft.includes(SCENARIOS) && !draft.includes(QUESTION), draft);
 }));
+
+test('needsFresh: work done in place is not asked for a delivery review; a plan marked so that holds a task the planning session carried out still is, by a fresh session', () => inRepo(repo => {
+  const start0 = git(repo, 'rev-parse', 'HEAD').trim();
+  mkdirSync(join(repo, 'plans/p1'), {recursive: true});
+  writeFileSync(join(repo, 'plans/p1/plan.md'), '# Plan: p1\n\nItems: alpha\nRisk: low: one line\nOpenness: low: one way\nReach: low: the read-me\nPath: in place: the read-me reads right\n');
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'in place');
+  const dc = {head: git(repo, 'rev-parse', 'HEAD').trim(), flags: []};
+  const none = needsFresh(repo, {name: 'p1', es: [], dc, base: start0});
+  assert.equal(none.none, true); assert.equal(none.fresh, false);
+  assert.match(whoReviews(repo, 'p1', none), /^Who reviews: nobody: the work was done in place/);
+  const own = needsFresh(repo, {name: 'p1', es: [{header: [{key: 'kind', value: 'evidence'}, {key: 'task', value: '1'}, {key: 'worker', value: 'this session'}]}], dc, base: start0});
+  assert.equal(own.none, undefined); assert.equal(own.fresh, true); assert.match(own.why, /carried out task 1 itself/);
+}));

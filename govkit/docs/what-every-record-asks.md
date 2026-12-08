@@ -210,7 +210,7 @@ Template: `govkit/records/governance-ledger.md`
 
 **Shown to the owner**
 
-(written by the command) Written by the command from the items and purposes and the "What comes next" section: each item as a block, a new capability explained once, and "If you say yes" last. Leave it as the template gives it; whatever is written here is replaced. The owner is shown this text, and the check fingerprints its inputs.
+(written by the command) Written by the command from the items and purposes and the "What comes next" section: the first-look ratings in one line, each item as a block, a new capability explained once, and "If you say yes". It ends with the way the work will go, for the item to begin on, and when the owner is next asked or told: done in place by this session, simple work, or work beyond simple that is asked on its plan before the review (a design choice) or after it (none). For simple work and work done in place it is the one ask the work gets: the item to begin on is shown whole, with each known action that needs a yes, and no plan and no tasks. Leave it as the template gives it; whatever is written here is replaced. The owner is shown this text, and the check fingerprints its inputs.
 
 **What it serves**
 
@@ -291,7 +291,7 @@ Template: `govkit/records/plan.md`
 
 ### Entry: meaning
 
-Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each `low`, `middle` or `high`, with one line of reason. `(first guess)` stays after a rating until it is made firm, which is due before the ask. They decide the path, the plan review, how far research goes and who checks the result. The owner sees them and may change one with a word (`govkit level`). Risk: can it be undone, would a mistake show at once, how much do the objectives stand to gain or lose; the worst answer. Openness: how many workable answers the problem allows, as the owner brought it. Reach: how many parts in use, depending on each other, the work touches.
+Items: the ids of the items this plan delivers, written by the command. One item is the default; several only when the owner says so or they cannot be delivered apart. Risk, Openness, Reach: the three ratings of the work (rule `ratings`), each `low`, `middle` or `high`, with one line of reason. `(first guess)` stays after a rating until it is made firm, which is due before the plan is recorded or put to the owner. They decide the way the work goes, the plan review, how far research goes and who checks the result. Due for simple work and for work beyond it. The owner sees them and may change one with a word (`govkit level`). Risk: can it be undone, would a mistake show at once, how much do the objectives stand to gain or lose; the worst answer. Openness: how many workable answers the problem allows, as the owner brought it. Reach: how many parts in use, depending on each other, the work touches.
 
 - `Items: <item id>[, <item id>]`
 - `Risk: <low | middle | high> (first guess): <one line: why it is rated so>`
@@ -301,15 +301,20 @@ Items: the ids of the items this plan delivers, written by the command. One item
 
 Due only when the work is beyond the simple path.
 
-Short bullets, one plain sentence each: what will be built, what each item adds, what it does in practice, what is left out. It is what the owner reviews and approves; the rest of the Meaning is what it rests on. Any section may be answered "not applicable: <why>".
+Short bullets, one plain sentence each: what will be built, what each item adds, what it does in practice, what is left out. It is what the owner reviews and approves, before the plan review or after it as the way the work goes gives; the rest of the Meaning is what it rests on. Any section may be answered "not applicable: <why>".
 
 - `- <what the owner reviews and approves, one plain sentence>`
 **Parts affected**
 
-Written before the tasks. One bullet for each part of the repository the work affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for a part the work creates), what changes there, and what uses it. The last bullet names the project's own evidence that was read (logs, measurements, check results, records), or says that none bears on the work. A task may touch only a file inside a listed part. Reach is rated from this list.
+Due for simple work and for work beyond it, and written before the tasks. One bullet for each part of the repository the work affects: its path in backticks (a folder ends in `/`; `new: dir/file.ext` for a part the work creates), what changes there, and what uses it. The last bullet names the project's own evidence that was read (logs, measurements, check results, records), or says that none bears on the work. A task may touch only a file inside a listed part. Reach is rated from this list.
 
 - `- `<path>`: <what changes there> · used by: <what uses it>`
 - `- Evidence read: <the project's own evidence that was read, or "none bears on this work", with the reason>`
+**Actions that need a yes**
+
+Due for simple work and for work beyond it. One bullet for each action on the list that always needs the owner's words (rule `always`, rule 1; `govkit rule always`, plus any the project adds under "Actions that always need a yes" in its own agent rules) that the work needs: what it is, where it happens and why the work needs it. Or `- none`, with the reason. The merge and push under the project's publishing setting are not listed. It is part of what the owner approves, so a change to it needs their yes again; a task takes only the actions listed here.
+
+- `- <the action: what it is, where it happens, why the work needs it>`
 **What changes where**
 
 Due only when the work is beyond the simple path.
@@ -330,7 +335,7 @@ One to three bullets, each a simpler way that was weighed and why it was not cho
 
 Due only when the work is beyond the simple path.
 
-Each decision that shapes how it is built, with its choice, its reason and what was rejected.
+Each decision that shapes how it is built, with its choice, its reason and what was rejected. A decision that is the owner's to make carries one more line, first: `- **Ask:** <the question, in the owner's words>`. The ask on the plan opens with each decision that has it: the question, the choice recommended, what was rejected and the reason. Leave the line out of a decision that is the planner's; such a decision stays in the plan.
 
 **<decision>**
 
@@ -372,7 +377,7 @@ The research entries the Meaning rests on, as `#n` each with the one thing it se
 
 **Tasks**
 
-Written after the approval: the tests, the documentation, then the tasks. For simple work the tasks are written before the ask, with no Tests or Documentation block: a test or a document it needs is a step of a task. Read the code each task changes, at the current commit, before writing it. Hand a task whose feasibility is unclear to a research worker (`govkit hand --unit research`). Add no decision about the meaning and omit none. A task states outcomes. Each step names one file and says what becomes true there; a step with no file says `(no file)`. Do not prescribe wording: the task writes it. A task of more than about eight steps is two tasks. Each task traces to a requirement of the items.
+The tests, the documentation, then the tasks. When they are written follows the way the work goes. For work with a design choice (openness middle or high): after the owner's approval of the Meaning, before the plan review. For work with no design choice (openness low): before the plan review, which comes before the owner is asked. For simple work: after the owner's yes to what is wanted, with no Tests or Documentation block (a test or a document it needs is a step of a task), and nothing in them goes outside the item. Read the code each task changes, at the current commit, before writing it. Hand a task whose feasibility is unclear to a research worker (`govkit hand --unit research`). Add no decision about the meaning and omit none. A task states outcomes. Each step names one file and says what becomes true there; a step with no file says `(no file)`. Do not prescribe wording: the task writes it. A task of more than about eight steps is two tasks. Each task traces to a requirement of the items.
 
 **Tests**
 
@@ -410,17 +415,17 @@ Template: `govkit/records/plan-ledger.md`
 - `route. For a first approval write nothing else: the command fills the entry`
 - `from the plan>`
 - `summary: <the first bullet of the Executive summary> (written by the command)`
-- `approved: <meaning | revised meaning> (written by the command)`
+- `approved: <meaning | revised meaning | what is wanted> (written by the command)`
 - `re-check: <for a revised meaning only: "in context: " and the findings the revision answers (the default); or "fresh reviewer: " and why (over half the meaning replaced, or the revision goes beyond what the findings asked). The owner is shown it and may change it>`
 - `checked: <time of the check> (written by the command)`
 - `recorded: <time the route recorded the entry> (written by the command)`
 **Approved**
 
-(written by the command) The Meaning part of the plan at this commit, for the items it names. The text is not repeated here. The command fills it.
+(written by the command) What the owner approved, as the `approved:` line names it. The text is not repeated here. The command fills it. `meaning` or `revised meaning`: the Meaning part of the plan at this commit, for the items it names. For a plan with no design choice it is the plan as reviewed, approved after its review. `what is wanted`: the items, as the ask about what is wanted showed them. It stands for simple work and for work done in place. The owner was not shown the plan, and the entry is no approval of its Meaning or its tasks.
 
 **Shown to the owner**
 
-(written by the command) Written by the command from the plan: how it will be built (the summary bullets), the What changes where table when it has one, the three ratings with a line of reason each and "After your yes: …" (a plan with a Review line shows how it is reviewed instead), and "If you say yes". For simple work it is the one ask: the item, why it is the least, the exact text of any requirement it changes, the parts affected, the tasks, the ratings and what a yes does (built, checked, merged and published, with no further ask). The owner is shown this text, and the check fingerprints it, the ratings too.
+(written by the command) Written by the command: the ask as the owner saw it, which differs by the way the work goes. A plan with a design choice, asked before its review: the decisions that are the owner's, when the plan has any; how it will be built (the summary bullets); the What changes where table when it has one; the three ratings with a line of reason each and "After your yes: …" (a plan with a Review line shows how it is reviewed instead); and "If you say yes". A plan with no design choice, asked after its review: the same, and before the choice what the review found and what was done about each point. Simple work and work done in place: the ask about what is wanted. It holds the item whole (why it is the least, and the exact text of any requirement it changes), the first-look ratings, each known action that needs a yes, and the way the work goes; it holds no parts and no tasks. The owner is shown this text, and the check fingerprints it, the ratings too.
 
 **What changed**
 
@@ -436,10 +441,10 @@ The command writes it: "first approval", or for a revised meaning the parts of t
 - `command>`
 - `reviewer: written by the command: "same context" or "independent", and the model (do not type it; the command overwrites it)`
 - `level: <check | review | challenge>`
-- `meaning-unchanged: <yes, no, or "wording: " and the reason> (written by the command)`
+- `meaning-unchanged: <yes, no, or "wording: " and the reason: whether the Meaning is as the route plan written last recorded it, approved by the owner or not yet> (written by the command)`
 **Read**
 
-What was read, in one or two lines: the commit, and the capabilities the change touches with their requirements, the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. Any section may be answered "not applicable: <why>".
+What was read, in one or two lines: the commit, and the capabilities the change touches with their requirements, the purposes, items, research, Meaning and Tasks the review relied on. The command wrote the commit and the inputs it printed; add what else you read. A plan with no design choice is reviewed before the owner has approved it, and the inputs say so: read the same things and judge it the same way, and read nothing in it as approved. Any section may be answered "not applicable: <why>".
 
 **Do the tasks carry the whole meaning and nothing more?**
 
@@ -590,11 +595,11 @@ One line each, or "none": `- [open] <the claim> · evidence: <where> · touches:
 
 - `<header, as `header.md`; `authority` is written by the command from the`
 - `route>`
-- `summary: <accepted or not accepted, and the Executive summary's first bullet> (written by the command)`
+- `summary: <accepted or not accepted, and the Executive summary's first bullet; for work done in place, "accepted, done in place" and the plan's name> (written by the command)`
 - `outcome: <accepted | not accepted> (written by the command)`
 **Scenarios**
 
-The command wrote one line for each scenario of each requirement the items add or change, with who confirms it. After `observed:` on an `owner` row, write what the owner said they saw, in their words; or, if they accepted without looking, `not observed: <the owner's words accepting>`. A `proof` row already names the proof the plan gives for it (`accepted on the proof: <the proof>`); change it if another test or check showed it. The check lists the rows. Any section may be answered "not applicable: <why>".
+The command wrote one line for each scenario of each requirement the items add or change, with who confirms it. After `observed:` on an `owner` row, write what the owner said they saw, in their words; or, if they accepted without looking, `not observed: <the owner's words accepting>`. A `proof` row already names the proof the plan gives for it (`accepted on the proof: <the proof>`); change it if another test or check showed it. The check lists the rows. Work done in place changes no requirement: the command writes "not applicable", and asks nothing here or in the sections below. Any section may be answered "not applicable: <why>".
 
 **Waived**
 
@@ -610,7 +615,7 @@ The owner's reasons, one line each: `- [open] <the claim> · evidence: <where> �
 
 **Integrated**
 
-(written by the command) Written by the command: the commit merged, the requirements added, changed and removed in each capability, and the items delivered. The entry arrives on the default branch in the merge commit itself.
+(written by the command) Written by the command: the commit merged, the requirements added, changed and removed in each capability, and the items delivered. For work done in place it says so, with the files changed and what the look named at the first look, the kit's check of the files and the project's check showed. The entry arrives on the default branch in the merge commit itself.
 
 ## Follow-up
 
