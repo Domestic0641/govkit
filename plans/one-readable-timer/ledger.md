@@ -113,3 +113,96 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: evidence
+record: plan-ledger
+plan: one-readable-timer
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 627f1eeb4
+summary: A hand-over now has one named timer (check · kind · change) that is set once, moved in place with heartbeat update, and removed as one; a worker is created without the background mark. The four named test files pass (65 of 65).
+task: 1
+outcome: done
+worker: tasks-20261208142647 · claude-bridge/claude-sonnet-5-5
+
+## Done
+- `govkit/bin/lib/launch.mjs` (1.1): `createAgentRequest` no longer sends `background: true`, so a worker made with the finish notice shows under its planner.
+- `govkit/bin/lib/launch.mjs` (1.2): `setWakeup` makes ONE heartbeat under the given name: cron `m1,m2,… H D M *` for the first check and the later ten-minute times that fall in the same hour, no `--max-runs`, `--expires-in` up to ten minutes after the last check. It returns `ids: [id]` and `expires`. New `moveWakeup` moves it in place with `paseo heartbeat update <id> --cron --timezone` (as the session; times from the new time to the expiry, within that hour). Where the update fails, or the new time is at or past the expiry, it removes the timer and sets one new one; a timer that cannot be removed is kept (`{ok: false, kept: true}`), so there are never two. `cronOfHour` is exported; `cronAt` and `wakeTimes` are kept.
+- `govkit/bin/lib/hand.mjs` (1.3, 1.5): the hand-over sets one timer named `check · <unit> · <plan>`; `hand.json` `wakeups` holds `ids` (one), `first`, `times`, `timeZone` and the new `expires`; the printed line says "first check: … then every 10 minutes; the one timer: <name> (<id>)".
+- `govkit/bin/lib/hand.mjs` (1.4): `rewake` now moves the one timer (`moveWakeup`); a check that finds the worker running moves it to ten minutes on and every ten minutes after, when it is the timer's own firing (`timed`) or no time lies ahead; `hand again` moves it likewise. A record from before (several ids, or no expiry) or a take-over by another session has its old timer removed and one set. Taken result, stop and end of a change still remove the ids (now one).
+- `tests/govkit/launch.test.mjs` (1.6): the wake-up cases now pin one create (name as given, cron list, no `--max-runs`, `--expires-in`), the move in place, the fall-back (update fails; past expiry) and the kept timer that cannot be removed. `tests/govkit/launch-contract.test.mjs`: the request has no `background` key.
+- `tests/govkit/hand-return.test.mjs` (1.7): every case that counted seven counts one; added cases for the name, the move in place, the fall-back past expiry, a firing's check moving the same timer with times ahead, and no second timer; the take-over case also checks the closed session's timer is removed. `tests/govkit/hand-shared.mjs`: the fake Paseo answers `heartbeat update`.
+- `govkit/docs/hand-over.md` (1.8): the operations table rows and "The timer" now say one named timer, how it is moved and when it ends, and that a worker shows under its planner.
+
+## Proof observed
+`node --test tests/govkit/launch.test.mjs tests/govkit/launch-contract.test.mjs tests/govkit/hand-return.test.mjs tests/govkit/hand-end.test.mjs`: 65 tests, 65 passed, 0 failed (fake Paseo only). passed
+
+## Differs from the task
+- The planned live trial in Paseo was not run: the proof is the test command, and the cron list, `heartbeat update` and the expiry rest on the research report (observed there), not on a new live run here. Not verified live by this task.
+- A check moves the timer only from the timer's own firing or when no time lies ahead (not at every check by any command), to keep the existing rule that a plain check by another command writes nothing while a time lies ahead.
+- `hand-shared.mjs` was edited (one answer added to the fake Paseo); it is not on the task's file list.
+- In the first set and in each move, the timer's times are kept to one hour (the research found no start time); the expiry is therefore at most about an hour after the first check, and a later check moves it on or falls back to a new timer.
+
+## Actions that needed a yes
+none (the approved Paseo throwaway sessions were not needed and not taken)
+
+## What could be improved
+- A live check of `heartbeat update` with a minute list, and of the expiry ending the timer, against Paseo 0.20.1 · why: the tests use a fake Paseo, so those behaviours rest on the research report · seen: this task, Differs from the task · for: new
+
+## Findings
+none
+
+---
+
+entry: 3
+kind: evidence
+record: plan-ledger
+plan: one-readable-timer
+action: execute
+route: delivered
+date: 2026-12-08
+session: 01a252ac-c4bb-7392-9eac-72904b9b9b1e
+authority: none needed
+base: 627f1eeb4
+summary: One live look on this host: a hand-over lists one timer named `check · research · p1` for its session, the worker is a child of that session with `background: false`, a move keeps one timer, and a taken result removes it. Everything made is gone.
+task: 2
+outcome: done
+worker: tasks-20261208143404 · claude-bridge/claude-sonnet-5-5
+
+## Done
+No file changed. A throwaway repository /tmp/govkit-rt2 was built with the test helpers (`begin`, `question`) and run with this change's uncommitted code (`node govkit/bin/govkit.mjs` of the worktree, cwd = the throwaway repository). One hidden workspace (`paseo workspace create --isolation local --background`) and these sessions were made in it: P (`paseo run`, haiku, background by inheritance of the hidden workspace), W1 (P's worker), B (a handing session made through the local service with `background: false`, haiku) and W2 (B's worker). One timer was made by the kit; none by hand.
+
+## Proof observed
+Run 1, handing session P (hidden workspace, so P itself is `background: true`): `govkit hand p1 --unit research` listed `efc6e878  check · research · p1  cron:56 14 8 12 * (UTC)  agent:b73b811  active`, one timer for P. The worker W1 showed `"background":true` with `paseo.parent-agent-id` = P. So here the worker inherited P's mark. I stopped that hand-over (`hand stop`: timer gone, 0 lines named `check ·`).
+
+Run 2, handing session B (`background: false`, same hidden workspace):
+- 2.1 hand: `govkit hand p1 --unit research --questions 1` printed `first check: 14:57 UTC (twice the expected time), then every 10 minutes; the one timer: check · research · p1 (b4b4faef)`.
+- Listing 1, `paseo schedule ls --all | grep -E "^ID|check ·"` (the planner's own seven `govkit-tasks-20261208143404-*` lines were also in the full listing and are not this run's):
+  `ID          NAME                           CADENCE                  TARGET                STATUS        NEXT RUN`
+  `b4b4faef    check · research · p1          cron:57 14 8 12 * (UTC)  agent:44663db         active        2026-12-08T14:57:00.000Z`
+- Listing 2, `paseo ls -a --json` filtered to the children of B:
+  `{"id":"cec694d5-4fc8-4de6-99e0-21ada5b9ecd8","name":"research · p1","status":"running","background":false,"labels":{"govkit-plan":"p1","govkit-unit":"research","govkit-hand":"research-20261208143629","paseo.parent-server-id":"srv_Qh7297QbTPy5","paseo.parent-agent-id":"44663dbe-37db-4104-9809-a5a13475a8a2"}}`
+  (B's id is 44663dbe-…: the handing session is the parent, `background: false`.)
+- 2.2 move: `govkit hand again research-20261208143629 --minutes 3` printed `next check at 14:40 UTC (in 3 minutes), then every 10 minutes; the one timer: check · research · p1 (b4b4faef)`. Listing after: `b4b4faef    check · research · p1          cron:40,50 14 8 12 * (UTC)  agent:44663db         active        2026-12-08T14:40:00.000Z`: the same id, one timer.
+- 2.2 result: `govkit next p1` from B printed `research-20261208143629: returned`, `findings: none`, `receipt: complete`, `session cec694d5-… closed`. Afterwards `paseo schedule ls --all | grep "check ·"` printed nothing, and `paseo ls -a --json` showed cec694d5 `closed`, archivedAt 2026-12-08T14:37:31Z.
+- 2.3 removal: `paseo archive` of P, B, W1 (30cf1ef6) and W2 (cec694d5) (P and B archived at 14:37:40Z; W1 closed at 14:36:33Z by the kit when the second hand-over was made; W2 at 14:37:31Z); `paseo workspace archive wks_2eafc42022b05c10` (status archived); `paseo project delete prj_563fe143a8f49241`; `rm -rf /tmp/govkit-rt2`. After: 0 projects, 0 workspaces and 0 sessions named rt2/govkit-rt2, `/tmp/govkit-rt2` gone, and `paseo schedule ls --all` lists only the seven `govkit-tasks-20261208143404-1…7` lines of the planner (agent:87e5260), none that this run made. The scratch scripts are in /tmp/rt-scripts (not in the repository).
+passed
+
+## Differs from the task
+Yes, in two ways. (1) Four sessions were made, not two or three: the first handing session P gave `background: true` to its worker (it inherits the caller's mark, and a session in a hidden workspace has `background: true`), which could not show `background: false`; so a second handing session B was made with `background: false` explicitly through the local service (`create_agent` with `background: false`, the kit's own request builder otherwise) and the hand-over was repeated. The first hand-over was stopped and its timer removed first, so there were never two timers for one hand-over. (2) 2.2's "the worker is archived" was seen as `closed` with an archivedAt time (the kit's own close), and the other sessions were archived by `paseo archive`.
+
+## Actions that needed a yes
+- Starting and closing two or three throwaway sessions in Paseo on this host, with one timer, in one hidden workspace, and removing them and the workspace and project they make · where: one hidden workspace `wks_2eafc42022b05c10` (project `prj_563fe143a8f49241`, folder /tmp/govkit-rt2) with four sessions (see "Differs"), all archived, workspace archived, project deleted, folder removed
+
+## What could be improved
+- A worker's `background` mark follows its handing session's, so a planner that runs in a hidden (background) workspace gets workers that do not show under it; the kit omits the mark and does not say so to the planner · why: the plan's aim is a visible worker under its planner, and run 1 showed `background: true` for a worker of a session in a hidden workspace · seen: this run, listing of W1 · for: new
+- The first `hand` of a repository run from the worktree shows no sign when the handing session is in a hidden workspace, so the owner can think workers are listed when they are not · why: same cause · seen: this run · for: new
+
+## Findings
+- [note] A worker is `background: false` only when its handing session is; a planner made in a hidden workspace shows its workers as background (observed: W1 `background: true` under P) · evidence: Proof observed, run 1; research report section 4 (`inheritAgentBackground`)

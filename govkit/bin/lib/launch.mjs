@@ -346,9 +346,9 @@ export function stopSession(l, ref) {
   } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
 }
 
-// ---- Timed wake-ups of a session: Paseo's heartbeats. A heartbeat is made for the session in PASEO_AGENT_ID of the process that makes it, takes a
-// five-field cron line (the minute is the finest step) and is dropped, and used up, when it falls in a running turn. So each time is its own
-// one-shot heartbeat at a fixed date and minute: it is exact, crosses midnight without a grid, and a dropped firing costs nothing else.
+// ---- The timed wake-up of a session: ONE Paseo heartbeat. A heartbeat is made for the session in PASEO_AGENT_ID of the process that makes it, takes a
+// five-field cron line (a list of minutes is the finest it takes; it has no start time) and is dropped when it falls in a running turn. So one timer carries the
+// first check and the later ten-minute times of its hour, ends by its own expiry, and is moved in place (`heartbeat update`) to the next times at each check.
 const zoneOf = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } };
 // {minute, hour, day, month} of a moment in a time zone.
 function clockIn(date, timeZone) {
@@ -365,23 +365,46 @@ export function wakeTimes({first, every = 10, within = 60, now = new Date()}) {
   for (let at = t.getTime(); at <= t.getTime() + within * minute; at += every * minute) out.push(new Date(at));
   return out;
 }
-// Sets the wake-ups of `session`: {ok: true, ids, times: [Date], timeZone} or {ok: false, why} (those already made are removed again), or the "cannot" answer.
-// Each carries an expiry (its own time plus ten minutes, so none fires a day late) and the time zone.
+// The cron line of moments that fall in one hour of one day: their minutes as a list, then that hour, day and month. Paseo takes a list of minutes but no start time,
+// so the hour, day and month fields are what keep the line from firing before the first moment.
+export function cronOfHour(times, timeZone) { const c = clockIn(times[0], timeZone); return `${times.map(t => clockIn(t, timeZone).minute).join(',')} ${c.hour} ${c.day} ${c.month} *`; }
+const hourOf = (d, timeZone) => { const c = clockIn(d, timeZone); return `${c.month}-${c.day}-${c.hour}`; };
+// The moments of one timer: `first`, then every `every` minutes while within `within` minutes of it, kept to the hour of the first. `until` (a Date) drops later ones.
+function timerTimes({first, every, within, now, timeZone, until = null}) {
+  const all = wakeTimes({first, every, within, now}), h = hourOf(all[0], timeZone);
+  return all.filter(t => hourOf(t, timeZone) === h && (!until || t <= until));
+}
+// Sets the timed wake-up of `session`: ONE heartbeat under `name` that fires at the first time and at the later ten-minute times of the same hour, with no limit on
+// its runs and an expiry ten minutes after its last time. {ok: true, ids: [id], times: [Date], timeZone, expires: Date} or {ok: false, why}, or the "cannot" answer.
 export function setWakeup(l, {session, first, every = 10, within = 60, prompt, name, timeZone = zoneOf(), now = new Date(), env = process.env}) {
   if (!has(l, 'wakeup')) return cannot('wakeup');
   if (!session) return {ok: false, why: 'no session to wake'};
-  const times = wakeTimes({first, every, within, now}), ids = [];
-  const environment = {...env, PASEO_AGENT_ID: String(session)};
+  const times = timerTimes({first, every, within, now, timeZone}), expires = new Date(times.at(-1).getTime() + 10 * 60_000);
+  const ttl = Math.max(1, Math.ceil((expires.getTime() - now.getTime()) / 60_000));
   try {
-    for (const [k, at] of times.entries()) {
-      const ttl = Math.max(1, Math.ceil((at.getTime() - now.getTime()) / 60_000) + 10);
-      const r = runJson(l, ['heartbeat', 'create', prompt, '--cron', cronAt(at, timeZone), '--timezone', timeZone, '--name', `${name}-${k + 1}`, '--max-runs', '1', '--expires-in', `${ttl}m`, '--json'], environment);
-      const id = r.ok ? idOf(r.json, ['id', 'scheduleId', 'Id']) : null;
-      if (!id) { removeWakeup(l, ids); return {ok: false, why: r.ok ? 'paseo heartbeat create gave no id' : r.why}; }
-      ids.push(id);
+    const r = runJson(l, ['heartbeat', 'create', prompt, '--cron', cronOfHour(times, timeZone), '--timezone', timeZone, '--name', name, '--expires-in', `${ttl}m`, '--json'], {...env, PASEO_AGENT_ID: String(session)});
+    const id = r.ok ? idOf(r.json, ['id', 'scheduleId', 'Id']) : null;
+    return id ? {ok: true, ids: [id], times, timeZone, expires} : {ok: false, why: r.ok ? 'paseo heartbeat create gave no id' : r.why};
+  } catch (e) { return {ok: false, why: firstLine(e?.message)}; }
+}
+// Moves the timer `id` of `session` to `at` and every ten minutes after it (its own hour, none past its expiry), in place: same heartbeat, same name, same expiry.
+// Where it cannot be moved (it has ended, or `at` lies at or past its expiry) it is removed and one new timer is set. Never two: a timer that cannot be removed
+// is kept and the answer is {ok: false, why, kept: true}. Same answer as setWakeup, with `moved: true` for a move in place.
+export function moveWakeup(l, {session, id, expires, at, every = 10, within = 60, prompt, name, timeZone = zoneOf(), now = new Date(), env = process.env}) {
+  if (!has(l, 'wakeup')) return cannot('wakeup');
+  if (!session) return {ok: false, why: 'no session to wake'};
+  const end = expires ? new Date(expires) : null;
+  if (id && end && Number.isFinite(end.getTime()) && at.getTime() < end.getTime()) {
+    const times = timerTimes({first: at, every, within, now, timeZone, until: end});
+    if (times.length) {
+      try {
+        const r = run(l, ['heartbeat', 'update', String(id), '--cron', cronOfHour(times, timeZone), '--timezone', timeZone, '--json'], {...env, PASEO_AGENT_ID: String(session)});
+        if (r.ok) return {ok: true, ids: [String(id)], times, timeZone, expires: end, moved: true};
+      } catch { /* not moved: removed and set again below */ }
     }
-  } catch (e) { removeWakeup(l, ids); return {ok: false, why: firstLine(e?.message)}; }
-  return {ok: true, ids, times, timeZone};
+  }
+  if (id) { const g = removeWakeup(l, [id]); if (!g.ok) return {ok: false, why: `the timer ${id} could not be moved or removed: ${g.failed[0]?.why}`, kept: true}; }
+  return setWakeup(l, {session, first: at, every, within, prompt, name, timeZone, now, env});
 }
 // Removes wake-ups by id, from any session's command. One already gone counts as removed. {ok, removed: [id], failed: [{id, why}]}.
 export function removeWakeup(l, ids) {
@@ -416,7 +439,7 @@ const NOT_SENT = ['ECONNREFUSED', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'E
 // The request body the service takes (pinned by tests/govkit/launch-contract.test.mjs): MCP `tools/call` of `create_agent`.
 export function createAgentRequest({workspace, title, provider, model, thinking, labels, prompt, notify = true}) {
   return {jsonrpc: '2.0', id: 1, method: 'tools/call', params: {name: 'create_agent', arguments: {
-    title: String(title).slice(0, 60), provider: `${provider}/${model}`, initialPrompt: prompt, labels: labels ?? {}, background: true,
+    title: String(title).slice(0, 60), provider: `${provider}/${model}`, initialPrompt: prompt, labels: labels ?? {},
     settings: {thinkingOptionId: thinking}, notifyOnFinish: notify, ...(workspace ? {workspaceId: workspace} : {})}}};
 }
 // {ref, cwd} when the session was made with the notice; {why} when nothing was made (the caller falls back to the plain start); {uncertain: true, why}

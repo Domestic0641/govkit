@@ -33,7 +33,7 @@ process.stderr.write('fake paseo: no answer for ' + argv.join(' ') + '\\n'); pro
 `;
 export const MODELS = ['claude-bridge/claude-haiku-5-5', 'claude-bridge/claude-sonnet-5-5', 'claude-bridge/claude-opus-5-5', 'claude-bridge/claude-fable-5-2'];
 export const BASE = {'project ls': {out: []}, 'project create': {out: {projectId: 'p1'}}, 'workspace ls': {out: []}, 'workspace create': {out: {id: 'w1'}},
-  'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, 'heartbeat create': {out: {id: 'hb1'}}, 'schedule delete': {out: {}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
+  'provider models pi': {out: MODELS}, run: {out: {id: 'a1'}}, 'heartbeat create': {out: {id: 'hb1'}}, 'heartbeat update': {out: {}}, 'schedule delete': {out: {}}, inspect: {out: {Status: 'idle', LastUsage: {CostUsd: 0.25}}}, logs: {out: 'the last words\n'}};
 export function fake(over = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'kit-fake-paseo-')); made.push(dir);
   const cli = join(dir, 'paseo');

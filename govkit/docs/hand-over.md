@@ -41,7 +41,7 @@ same operations. They are described here and nowhere else.
 | Operation | What the kit uses it for | Paseo | Plain `pi` |
 |---|---|---|---|
 | start | start a worker on a model and an effort, with its first message | yes | yes: `pi -p`, detached, its output to a file |
-| start with a finish notice | start the worker so that the host tells the handing session when it ends | yes | no |
+| start with a finish notice | start the worker so that the host tells the handing session when it ends; the worker is made without the background mark, so it shows under its planner | yes | no |
 | state | whether a worker is running, has stopped, has failed or is gone | yes | yes |
 | last words | the last lines a worker wrote | yes | yes |
 | usage | what a session has used, for the cost of a change | yes | no |
@@ -49,7 +49,7 @@ same operations. They are described here and nowhere else.
 | workspace | make sure the plan's workspace exists, and archive it | yes | no |
 | close | archive a session, and say whether a named session is still open | yes | no |
 | stop | interrupt a running session and leave it open | yes | no |
-| timed wake-up | wake a session at a set time; set it and remove it | yes | no |
+| timed wake-up | wake a session at set times: one named timer; set it, move it in place and remove it | yes | no |
 | own session | name the session a command runs in | yes | no |
 
 - **Three are needed and the rest are optional.** A host must start a
@@ -264,10 +264,10 @@ how long the card is). It prints nothing when no worker is out.
 
 - **It decides by the worker's state and its result file, never by the
   text of a notice.** A worker that has stopped with a result in form has
-  it filed, its session closed and its wake-ups removed. One that stopped
+  it filed, its session closed and its timer removed. One that stopped
   without a result is recorded as failed, with its last words, and its
   session is left open. One still running is shown with its minutes against
-  the expected time and its last lines, and nothing is written.
+  the expected time and its last lines; only the timer is moved, as below.
 - **The handing session's own command files the result, and nothing else
   does.** Filing needs no judgment, so the session decides nothing. And
   because only its own commands file, nothing writes its drafts behind its
@@ -298,15 +298,25 @@ The timed check is a wake-up the host keeps for the handing session
 (Paseo's heartbeat). The host keeps it in a file across a restart and ends
 it when the session is closed (research entry 39).
 
-- **When.** First at twice the expected time, then every ten minutes for an
-  hour. Each wake-up is a single firing at a clock time with its time zone
-  named, and expires ten minutes after its time, so that none fires a day
-  late. Its message names the command in the form that says it is a timed
-  check (`govkit next <name> --timed`).
-- **A wake-up that falls in a running turn is dropped and used up.** So
-  whenever a check finds a worker out and no wake-up ahead, it sets one ten
-  minutes on. Wake-ups set once could all be spent while the session talks
-  with the owner.
+- **One timer, with a name.** A hand-over has one timer, named for what
+  the owner sees in the host: `check · <kind of work> · <change>`, for
+  example `check · tasks · one-readable-timer`. Its record holds the one id,
+  the first check and the time its checks end. It has no limit on its runs.
+- **When.** First at twice the expected time, then every ten minutes while
+  they fall in that hour (Paseo takes a list of minutes and no start time,
+  so the hour, day and month are part of the line). The timer expires ten
+  minutes after its last check, so it ends by itself and does not fire a
+  day late. Its message names the command in the form that says it is a
+  timed check (`govkit next <name> --timed`).
+- **A firing that falls in a running turn is dropped.** So a check that
+  finds the worker still running moves the same timer to ten minutes on and
+  every ten minutes after, to the end of its hour and no later than its
+  expiry (`heartbeat update`, in place: same id, same name, same expiry).
+  A move is also made by `govkit hand again`. Where the timer cannot be
+  moved (it has ended, it belongs to a session that has closed, or the new
+  time lies at or past its expiry) it is removed and one new timer is set.
+  A timer that cannot be removed is kept and nothing new is set, so no path
+  leaves two. A taken result, a stop and the end of a change remove it.
 - **A worker still running at a check** is judged by the session, since a
   program cannot tell a slow worker from a stuck one: it leaves the next
   check as set, moves it (`govkit hand again <id> --minutes <n>`) or stops

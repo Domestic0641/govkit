@@ -13,7 +13,7 @@ import {parsePlan, planLevel, approvedOf, lineDiff, follows, FACTORS} from './pl
 import {levelText, itemsHoldText, today, sessionOf, primaryTop, openPlans, planText, standardsFor, defaultOrHead, readItem, touches, worktreeOf, capabilityNames, requirementsAt, projectItems, itemLines, changedFilesLines} from './inputs.mjs';
 import {workerFromLog} from './measure.mjs';
 import {UNIT_WORKFLOW, ratingsOf, ratingWords} from './models.mjs';
-import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen} from './launch.mjs';
+import {resolveRole, hasModel, ensureWorkspace, startWorker, workerState, lastWords, usageOf, ownSession, operationsOf, setWakeup, moveWakeup, removeWakeup, workerTimes, stopSession, closeSession, sessionOpen} from './launch.mjs';
 import {workerResultsIn} from './usage.mjs';
 import {planCostLine} from './complete.mjs';
 import {findingsOf} from './finding.mjs';
@@ -129,6 +129,10 @@ function withHandLock(folder, fn) {
   }
   try { return fn(); } finally { try { if (readFileSync(lock, 'utf8') === mine) rmSync(lock, {force: true}); } catch { /* gone */ } }
 }
+// The name of the one timer of a hand-over, as the app shows it: the check, the kind of work, the change.
+const timerName = h => `check · ${h.unit} · ${h.plan}`;
+// What a hand-over records of its timer.
+const timerRecord = r => ({ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone, expires: r.expires.toISOString()});
 // The message a timed wake-up gives the handing session.
 const wakePrompt = (id, plan) => `The worker ${id} for ${plan} has not come back by twice its expected time. Run govkit next ${plan} --timed and do what it says.`;
 const MINUTE = 60_000;
@@ -428,9 +432,9 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief, wai
   let timer = null, firstAt = null;
   if (!wait && me && operationsOf(l).wakeup === true) {
     firstAt = new Date(Date.now() + 2 * expected.minutes * 60_000);
-    timer = setWakeup(l, {session: me.id, first: firstAt, every: 10, within: 60, name: `govkit-${id}`, env,
+    timer = setWakeup(l, {session: me.id, first: firstAt, every: 10, within: 60, name: timerName({unit, plan: t.name}), env,
       prompt: wakePrompt(id, t.name)});
-    if (timer.ok) { record.wakeups = {ids: timer.ids, first: timer.times[0].toISOString(), times: timer.times.map(x => x.toISOString()), timeZone: timer.timeZone}; firstAt = timer.times[0]; } else record.wakeupWhy = timer.why;
+    if (timer.ok) { record.wakeups = timerRecord(timer); firstAt = timer.times[0]; } else record.wakeupWhy = timer.why;
   }
   writeJson(join(folder, 'hand.json'), record);
   // A failed worker's session stays open to be looked at until the same work is handed again.
@@ -449,7 +453,7 @@ function handRun(ctx, {name, unit, questions, tasks, model, thinking, brief, wai
   if (!wait && (noticeSet || timerSet)) {
     return {output: [...common, `expected: ${expected.minutes} minutes (${expectedWords(unit, expected)})`,
       noticeSet ? `notice: set; session ${me.id} is told within seconds when the worker finishes, errors or is stopped` : `notice: not set (${record.noticeWhy ?? operationsOf(l).startNotify?.cannot ?? 'not asked for'})`,
-      timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; wake-ups: ${timer.ids.join(', ')}` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, the next kit command for this change checks the worker`,
+      timerSet ? `first check: ${clock(firstAt, timer.timeZone)} ${timer.timeZone} (twice the expected time), then every 10 minutes; the one timer: ${timerName({unit, plan: t.name})} (${timer.ids[0]})` : `no wake-up set (${record.wakeupWhy ?? operationsOf(l).wakeup?.cannot ?? 'not asked for'}); if the notice is lost, the next kit command for this change checks the worker`,
       `The worker is out: tell the owner its name and the expected time above, and end this turn now. Do not run govkit hand wait: ${noticeSet ? 'the host tells this session when the worker ends' : 'this session is woken at the first check'}.`].join('\n') + '\n', id};
   }
   const why = wait ? null : me ? `no notice or wake-up could be set (${[record.noticeWhy, record.wakeupWhy].filter(Boolean).join('; ') || 'this host cannot'})`
@@ -752,7 +756,7 @@ export function handStop(ctx, {id, why}) {
   });
 }
 
-// `govkit hand again <id> --minutes <n>`: the next check of a worker that is out moves to <n> minutes from now: the wake-ups are replaced by ones from that time, repeating every ten minutes.
+// `govkit hand again <id> --minutes <n>`: the next check of a worker that is out moves to <n> minutes from now: the one timer is moved to that time and every ten minutes after it.
 export function handAgain(ctx, {id, minutes}) {
   const l = ctx.launcher, {folder, file, h: h0} = locateHand(ctx, id);
   if (!(Number(minutes) > 0)) throw refuse('bad-minutes', 'retry-safe', `--minutes takes a number of minutes above zero, not "${minutes}".`, NOTHING_WRITTEN);
@@ -765,19 +769,22 @@ export function handAgain(ctx, {id, minutes}) {
     const h = readJson(file);
     if (!isOut(h)) return {output: `${id}: ${h?.state ?? 'gone'} (nothing moved: it was no longer out)\n`, state: h?.state};
     const set = rewake(ctx, {file, h, session: h.session, at: new Date(Date.now() + Number(minutes) * MINUTE), within: 60});
-    if (!set.ok) throw refuse('wakeup-failed', 'stop', `the wake-ups were removed but new ones could not be set: ${set.why}. Run: govkit hand again ${id} --minutes ${minutes}.`, `The old wake-ups of ${id} were removed.`);
-    return {output: `${id}: next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone} (in ${minutes} minutes), then every 10 minutes; wake-ups: ${set.ids.join(', ')}\n`, state: h.state};
+    if (!set.ok) throw refuse('wakeup-failed', 'stop', `the timer could not be moved: ${set.why}. Run: govkit hand again ${id} --minutes ${minutes}.`, `The timer of ${id} was not moved.`);
+    return {output: `${id}: next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone} (in ${minutes} minutes), then every 10 minutes; the one timer: ${timerName(h)} (${set.ids[0]})\n`, state: h.state};
   });
 }
-// Replaces the wake-ups of a hand-over by ones for `session`, the first at `at`, then every ten minutes while within `within` minutes of it. Records them
+// Moves the one timer of a hand-over for `session` to `at` and every ten minutes after it (in place; or removed and set again, never two). Records it
 // (and the first check of the hand-over, which stays the first). {ok, ids, times, timeZone} or {ok: false, why}.
-function rewake(ctx, {file, h, session, at, within}) {
-  const l = ctx.launcher, prompt = wakePrompt(h.id, h.plan), first = firstCheckOf(h);
-  if (h.wakeups?.ids?.length) removeWakeup(l, h.wakeups.ids);
-  const r = setWakeup(l, {session, first: at, every: 10, within, name: `govkit-${h.id}-${Date.now().toString(36)}`, env: ctx.env, prompt});
+function rewake(ctx, {file, h, session, at, within, was = h.session}) {
+  const l = ctx.launcher, prompt = wakePrompt(h.id, h.plan), first = firstCheckOf(h), ids = h.wakeups?.ids ?? [];
+  // A record from before there was one timer may hold several: they are removed, and one is set.
+  let id = ids[0] ?? null;
+  // A timer of another session cannot be moved by this one (a take-over): it is removed, and one is set for this session.
+  if (ids.length > 1 || (id && (!h.wakeups?.expires || (was && was !== session)))) { removeWakeup(l, ids); id = null; }
+  const r = moveWakeup(l, {session, id, expires: h.wakeups?.expires, at, every: 10, within, name: timerName(h), env: ctx.env, prompt});
   const now = readJson(file) ?? h;
-  if (!r.ok) { writeJson(file, {...now, wakeups: undefined, firstCheck: first, wakeupWhy: r.why}); return r; }
-  writeJson(file, {...now, wakeups: {ids: r.ids, first: r.times[0].toISOString(), times: r.times.map(x => x.toISOString()), timeZone: r.timeZone}, firstCheck: first, wakeupWhy: undefined});
+  if (!r.ok) { writeJson(file, {...now, wakeups: r.kept ? now.wakeups : undefined, firstCheck: first, wakeupWhy: r.why}); return r; }
+  writeJson(file, {...now, wakeups: timerRecord(r), firstCheck: first, wakeupWhy: undefined});
   return r;
 }
 
@@ -842,7 +849,7 @@ function checkOne(ctx, {repo, folder, id, timed}) {
   }
   // The state cannot be read: nothing is said about the worker and nothing is written.
   if (s.state === 'unknown') return [`${id}: ${h.unit} state unknown (${s.detail}); nothing was written`];
-  // A worker still running: one line, a wake-up when none lies ahead, and after an hour past the first check, the two choices.
+  // A worker still running: one line, the timer moved to every ten minutes (from the timer's own firing, or when no time lies ahead), and after an hour past the first check, the two choices.
   const pastHour = (now - Date.parse(firstCheckOf(h))) / MINUTE, over = Math.round(pastHour);
   if (pastHour >= 60)
     return noActing([`${id}: ${h.unit} still running after ${ran} minutes (${expected} expected), ${over} minutes past its first check. Two choices: stop it: govkit hand stop ${id} --why "<reason>"; or tell the owner that it is still running.`]);
@@ -850,14 +857,14 @@ function checkOne(ctx, {repo, folder, id, timed}) {
   let next = '';
   if (mayAct && operationsOf(l).wakeup === true) {
     const ahead = !takeover && wakeTimesOf(h).some(x => x > now);
-    if (!ahead) {
+    if (timed || !ahead) {
       const session = takeover ? own.id : h.session;
       if (session) {
         const set = withHandLock(folder, () => {
           const cur = readJson(file);
           if (!isOut(cur)) return null;
           if (takeover) writeJson(file, {...cur, session: own.id, tookOver: {from: h.session ?? null, at: new Date().toISOString()}});
-          return rewake(ctx, {file, h: readJson(file), session, at: new Date(now + 10 * MINUTE), within: 0});
+          return rewake(ctx, {file, h: readJson(file), session, at: new Date(now + 10 * MINUTE), within: 60, was: cur.session});
         });
         next = set?.ok ? `; next check at ${clockOf(set.times[0], set.timeZone)} ${set.timeZone}` : set ? `; no wake-up could be set (${set.why})` : '';
       }
