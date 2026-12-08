@@ -1,0 +1,6 @@
+# The owner's model choices for the change move-helper-fixes (govkit models set). Each role's entry is replaced whole.
+planner:
+  model: "claude-bridge/claude-opus-5-5"
+  thinking: "low"
+  profile: "normal-planner"
+  owner: "And follow up for session orchestration - I would have preferred you switched to the lower model before writing the whole plan at the first stop ."
