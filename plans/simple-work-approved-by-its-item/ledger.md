@@ -420,3 +420,55 @@ The plan at ad3ce97d8, read whole in its Decisions, Risks, Parts affected, Tests
 ## Findings
 - [note] The title of task 8 still says "and this project's setting" though its step for the setting was taken out; the steps are right and the title misleads nobody who reads them · evidence: plans/simple-work-approved-by-its-item/plan.md, task 8
 - [note] The reviewer's note 16 stands as the order of the hand-overs: tasks 1 to 5 one after another, task 6 before 7 and 8, task 9 last · evidence: ledger entry 2, note 16
+
+---
+
+entry: 5
+kind: evidence
+record: plan-ledger
+plan: simple-work-approved-by-its-item
+action: execute
+route: findings
+date: 2026-12-08
+session: 01a25756-7c01-70fb-9e9e-8d0016f3cda1
+authority: none needed
+base: de8d0dad3
+summary: the four ways in follows(), the in-place Path line, the in_place setting read from the default branch, and the in-place mark with its refusals, all tested
+task: 1
+outcome: done
+worker: tasks-20261208213923 · claude-bridge/claude-opus-5-5
+
+## Done
+- 1.1 `govkit/bin/lib/plan.mjs`: `follows()` now also returns `way` (one of the new `WAYS`: `in-place`, `simple`, `ask-first`, `review-first`), `inPlace` and `askFirst` (true: owner asked before the plan review, openness middle or high; false: after it, openness low; null on the simple path). Work is in place only when it is marked (input `inPlace`, a path word "in place", or a parsed plan's Path line), all three ratings are low and `requirementText` is not set. `afterYes` has one line for each way. In-place: this session edits on its own branch, the kit checks the edit against the safe files, runs the check, merges and reports with the change shown. Simple: a planner writes the tasks, a worker builds them, then check, merge, report, and no further ask unless the plan goes outside the item. Ask-first: as today. Review-first: plan written and reviewed, then one ask on the reviewed plan with what the review found, and nothing built before it. The existing keys (`rated`, `path`, `planReview`, `research`, `freshDelivery`, and the four old `holds`) give the same answers as before for every input. A plan with no ratings gives `way: 'ask-first'`, `askFirst: true` and `PLAN_YES`, as today. `CONDITIONS` gains `in-place`, `ask-first` and `review-first`, and `holds` carries all three.
+- 1.2 `govkit/bin/lib/plan.mjs`: `parsePath` reads `Path: in place: <the look or command>` as `{inPlace: true, check, simple: false}`. `checkPlan` accepts it and names a missing look or command. The old message for an odd Path line now also names "in place". The ratings shown to the owner add the line "Path: done in place, shown right by: …".
+- 1.3 `govkit/bin/lib/config.mjs`: new setting `in_place: [<pattern>]`, parsed into `inPlace: {patterns, from}`. The default (`IN_PLACE_DEFAULT`) is `README.md`, `govkit.yaml`, `docs/**/*.md` and `docs/**/*.txt`, so only text documents count (reviewer note 17). A value that is not a list of one-line strings is refused as malformed. `readDefaultConfig(repo)` reads the settings at the default branch (via `defaultResolution`), whatever the change's branch says.
+- 1.4 `govkit/bin/lib/level.mjs`:
+  - `govkit level <plan> in-place "<look or command>"` keeps `inPlace: {check}` in the start record of the drafts folder.
+  - It refuses with `no-first-look` when there is no first look, `in-place-not-low` unless all three ratings are low (the plan draft's ratings if it has them, else the first look's), `in-place-requirement` when a drafted item, or an item wanted by the start record or plan draft, adds, changes or removes a requirement, and `bad-form` for an empty or bad look or command, or for `--owner`/`--why`.
+  - `govkit level <plan> in-place off` takes the mark off. It refuses with `edit-in-folder`, naming the files and saying to put the edit back first, while the change's folder holds an uncommitted edit outside `.govkit/`.
+  - A raise of any rating, at the first look or on a plan, takes the mark off (start record and any in-place Path line) and says the work now goes to a planner.
+  - A raise off the simple path now says the plan review is next and the reviewed plan is put to the owner before more is built.
+- 1.5 `govkit/bin/govkit.mjs`: the header comment, USAGE and the `level` note name `in-place "<the look or command>"` and `in-place off`.
+- 1.6 `tests/govkit/plan.test.mjs`: the 27-ratings test now checks `way`, `inPlace`, `askFirst` and the new holds. New test of the four ways and their afterYes lines. New test of the in-place Path line. Two asserts updated to the new simple afterYes wording.
+- 1.7 `tests/govkit/models.test.mjs`: tests of the default, a set list, an empty list, four malformed lists, and the list read from the default branch while a change's worktree widens it.
+- 1.8 `tests/govkit/action-intent.test.mjs`: one test of the mark (each refusal, kept, already marked, removed by a raise, taken off, not marked) and one of `off` refused while the folder holds an edit, then allowed once the edit is removed. The raise-message assert is updated.
+
+## Proof observed
+`node --test tests/govkit/plan.test.mjs tests/govkit/models.test.mjs tests/govkit/action-intent.test.mjs`: tests 236, pass 236, fail 0 (about 46 s). passed
+
+## Differs from the task
+- The mark lives in the start record (`inPlace: {check}`), not in a plan's Path line: at the first look there is no plan draft. The Path line (1.2) is parsed, checked and read by `follows`, and a raise removes it, but nothing writes it yet. Whichever later task drafts a plan or makes the branch for in-place work (task 5) should copy the mark from the start record or read it there.
+- The new afterYes line for review-first describes the order task 4 builds. Until task 4 lands, the plan ask for an openness-low plan still comes before the review and shows that line.
+- For the folder test, the branch and worktree are cut by hand, because the yes that makes them is task 5.
+
+## Actions that needed a yes
+none
+
+## What could be improved
+none
+
+## Findings
+- [note] `tests/govkit/check-route.test.mjs:357` pins the old simple afterYes line ("it is built by a worker, checked, merged…"), so it will fail until task 2 replaces the tests that pin the tasks in the simple ask. I did not run or change it because it is outside this task's proof · evidence: grep of tests/ for the old wording
+- [note] `checkRatingsHeld` (`govkit/bin/lib/action.mjs:640`) refuses any Path line the approved plan did not have unless a `simple` level commit owns it, so an in-place Path line written by hand would be refused. Task 5 should write it through a route or exempt it · evidence: action.mjs:640
+- [note] `nextOf` still says a raise off the simple path is "reviewed next … the owner is to be told and accepts at the end" (`action.mjs:235`, pinned by `tests/govkit/action-corrections.test.mjs:441`). The level command now says the reviewed plan is put to the owner. Task 3 or 4 should line them up · evidence: action.mjs:235, level.mjs raise message
+- [open] The planner's own, raised after the owner asked whether a plan is always written by the right model: on the two new ways no ask comes before the plan is written, so the refusal of `plan written` for a session weaker than the planner's profile is the only guard, and no task tests it there; and tasks 3 and 5 do not yet take up this worker's two notes (the text of what is next after a raise off the simple path; the path line of work done in place against the guard on rating lines) · evidence: plans/simple-work-approved-by-its-item/plan.md, tasks 3, 4 and 5; capabilities/model-selection.md R2 "A session on a weaker profile" · touches: tasks

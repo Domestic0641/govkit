@@ -8,13 +8,16 @@
 //   profiles: {<profile>: {model: <id>, thinking: <effort>}}      (block form; changes a kit profile's model and/or effort; names only the six profiles)
 //   intake: <profile>      (the profile that takes in new requests; a planner or architect profile; default strong-planner)
 //   planning: {read_limit: <whole number, at least 0, default 3>}      (how many files a planning session reads itself before research)
-import {readAt} from './git-store.mjs';
+//   in_place: [<a pattern of files safe to edit in place, one line each>]      (default IN_PLACE_DEFAULT: the read-me, this file and the text documents in docs/)
+import {readAt, defaultResolution} from './git-store.mjs';
 import {parseReadableYaml, inlineMapAt} from './yaml.mjs';
 import {PROFILES, canTakeIn} from './profiles.mjs';
 
 export const POLICIES = ['manual', 'balanced', 'always'];
 export const CONFIG_FILE = 'govkit.yaml';
-const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake', 'planning'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
+// The files a session may edit in place when the project lists none: its read-me, its settings file and the text documents in its documents folder (no code, no site settings).
+export const IN_PLACE_DEFAULT = ['README.md', CONFIG_FILE, 'docs/**/*.md', 'docs/**/*.txt'];
+const TOP = ['publication', 'check', 'review', 'actions', 'models', 'profiles', 'intake', 'planning', 'in_place'], ACTION_KEYS = ['rules', 'read'], MODEL_KEYS = ['model', 'thinking'];
 export class ConfigError extends Error {
   constructor(message) { super(message); this.name = 'ConfigError'; }
 }
@@ -24,7 +27,7 @@ const lines = v => Array.isArray(v) && v.every(x => typeof x === 'string' && x.t
 // The settings in a file's text; `where` names it in a message. Throws ConfigError when it is malformed.
 export function parseConfig(text, where = CONFIG_FILE) {
   const bad = why => new ConfigError(`${where} is malformed: ${why}`);
-  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null, planning: {readLimit: 3, from: 'default'}};
+  const out = {publication: 'manual', check: null, noCheck: null, review: {fresh_delivery_over_lines: 400}, actions: {}, models: {}, profiles: {}, intake: null, planning: {readLimit: 3, from: 'default'}, inPlace: {patterns: [...IN_PLACE_DEFAULT], from: 'default'}};
   if (text === null || text === undefined) return out;
   let doc;
   try { doc = parseReadableYaml(String(text)); } catch (e) {
@@ -71,6 +74,10 @@ export function parseConfig(text, where = CONFIG_FILE) {
       if (!Number.isInteger(p.read_limit) || p.read_limit < 0) throw bad('planning.read_limit is not a whole number, at least 0');
       out.planning = {readLimit: p.read_limit, from: 'govkit.yaml'};
     }
+  }
+  if ('in_place' in doc) {
+    if (!lines(doc.in_place)) throw bad('in_place is not a list of one-line patterns (one file pattern to a line, such as "docs/**/*.md")');
+    out.inPlace = {patterns: doc.in_place.map(x => x.trim()), from: 'govkit.yaml'};
   }
   if ('publication' in doc) {
     if (!POLICIES.includes(doc.publication)) throw bad(`publication is "${doc.publication}"; it is one of ${POLICIES.join(', ')}`);
@@ -119,3 +126,5 @@ export function readConfig(repo, ref) {
   const text = readAt(repo, ref, CONFIG_FILE);
   return parseConfig(text, `${CONFIG_FILE} (at ${String(ref).replace(/^refs\/heads\//, '')})`);
 }
+// The settings as they stand on the default branch, whatever a change's own branch says (a change cannot widen what it is checked against).
+export const readDefaultConfig = repo => readConfig(repo, defaultResolution(repo).ref);

@@ -583,44 +583,59 @@ function parseRating(head, label) {
   const line = collapse(m[1]), r = /^([^\s:·;,()]*)[ \t]*(\(first guess\))?[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
   return {line, rating: r[1].toLowerCase(), reason: r[3].trim(), guess: Boolean(r[2])};
 }
-// The Path line: {line, simple, words}; `Path: simple: <the owner's words>` is the owner's word that the work takes the simple path.
+// The Path line: {line, simple, words, inPlace, check}; `Path: simple: <the owner's words>` is the owner's word that the work takes the simple path;
+// `Path: in place: <the look or command that will show the edit right>` is the mark of simple work done in place by the session the owner talks to.
 function parsePath(head) {
-  const line = collapse(/^Path:[ \t]*([^\n]*(?:\n[ \t]+\S[^\n]*)*)/m.exec(head)?.[1] ?? ''), m = /^([a-z]+)\b[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
-  return {line, simple: m?.[1].toLowerCase() === 'simple', words: m ? m[2].trim() : ''};
+  const line = collapse(/^Path:[ \t]*([^\n]*(?:\n[ \t]+\S[^\n]*)*)/m.exec(head)?.[1] ?? '');
+  const place = /^in[ \t-]+place\b[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
+  if (place) return {line, simple: false, words: '', inPlace: true, check: place[1].trim()};
+  const m = /^([a-z]+)\b[ \t]*(?:[:·;,—–-][ \t]*)?(.*)$/i.exec(line);
+  return {line, simple: m?.[1].toLowerCase() === 'simple', words: m ? m[2].trim() : '', inPlace: false, check: ''};
 }
 // The ratings of a plan, from the lines above the Meaning's first heading; `present` when any of the three lines is there.
 function parseRatings(head) {
   const out = {risk: parseRating(head, 'Risk'), openness: parseRating(head, 'Openness'), reach: parseRating(head, 'Reach'), path: parsePath(head)};
   return {...out, present: FACTORS.some(f => out[f].line !== '')};
 }
-export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text'];
+// `in-place`: simple work done in place; `ask-first`: work beyond simple whose owner is asked before the plan review (openness middle or high, or no ratings);
+// `review-first`: work beyond simple with openness low, whose plan is reviewed before the owner is asked.
+export const CONDITIONS = ['simple', 'beyond', 'open', 'requirement-text', 'in-place', 'ask-first', 'review-first'];
+// The four ways a piece of work goes, from its ratings and its mark: the first two are the simple path, the last two beyond it.
+export const WAYS = ['in-place', 'simple', 'ask-first', 'review-first'];
 // Whether a step or a template section with this `When:` condition is due: it has none, the plan has no ratings (holds is null), or the condition holds.
 // A condition may name two with `or` ("beyond or requirement-text"): the step or section is due when either holds.
 export const isDue = (when, holds) => !when || !holds || String(when).split(/\s+or\s+/).some(w => holds[w.trim()] === true);
 export const conditionOk = when => String(when ?? '').split(/\s+or\s+/).every(w => CONDITIONS.includes(w.trim()));
 const LOWER = (a, b) => RATINGS[Math.min(RATINGS.indexOf(a), RATINGS.indexOf(b))];
 // What follows from the ratings: the one place that says which steps are done. Takes a parsed plan, or {risk, openness, reach, path, level, requirementText}
-// (each rating a word or {rating}; path `'simple'`, true or {simple}; level the old review level; requirementText: whether the item holds requirement text).
-// Returns {rated, path: 'simple' | 'beyond', planReview: {due, level: 'review' | 'challenge' | null}, research: 'repository' | 'practice' | 'alternatives' | 'as-today',
-// freshDelivery, afterYes, holds: {simple, beyond, open, 'requirement-text'}}. A rating that is missing or not low, middle or high is read as high, so no review is dropped by mistake.
-// A plan with a Review line and no ratings gives what its level means today: never the simple path, a review at its level (review when it sets none).
+// (each rating a word or {rating}; path `'simple'`, true or {simple}, or `'in place'` or {inPlace}; inPlace: the mark of work done in place; level the old review level;
+// requirementText: whether the item holds requirement text).
+// Returns {rated, path: 'simple' | 'beyond', way: one of WAYS, inPlace, askFirst, planReview: {due, level: 'review' | 'challenge' | null}, research: 'repository' | 'practice' | 'alternatives' | 'as-today',
+// freshDelivery, afterYes, holds: {simple, beyond, open, 'requirement-text', 'in-place', 'ask-first', 'review-first'}}. A rating that is missing or not low, middle or high is read as high,
+// so no review is dropped by mistake. Work is done in place only when it is marked, all three ratings are low and its item holds no requirement text; askFirst is null on the simple path.
+// A plan with a Review line and no ratings gives what its level means today: never the simple path, a review at its level (review when it sets none), the owner asked first.
 export function follows(input) {
   const x = input ?? {}, isPlan = x.ratings !== undefined || x.review !== undefined, src = isPlan ? (x.ratings ?? {}) : x;
   const word = v => String(typeof v === 'object' && v !== null ? v.rating : v ?? '').toLowerCase(), rate = f => RATINGS.includes(word(src[f])) ? word(src[f]) : 'high';
   const pathLine = src.path, said = pathLine === true || (typeof pathLine === 'string' ? /^simple\b/i.test(pathLine) : Boolean(pathLine?.simple));
+  const marked = Boolean(src.inPlace ?? x.inPlace) || (typeof pathLine === 'string' ? /^in[ \t-]+place\b/i.test(pathLine) : Boolean(pathLine?.inPlace));
   const requirementText = Boolean(x.requirementText), hasRatings = isPlan ? Boolean(src.present) : FACTORS.some(f => src[f] !== undefined && src[f] !== '' && src[f] !== null) || said;
   if (!hasRatings) {
     const level = (isPlan ? x.review?.level : x.level) || 'review', open = level === 'challenge';
-    return {rated: false, path: 'beyond', planReview: {due: true, level}, research: 'as-today', freshDelivery: false, afterYes: PLAN_YES,
-      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText}};
+    return {rated: false, path: 'beyond', way: 'ask-first', inPlace: false, askFirst: true, planReview: {due: true, level}, research: 'as-today', freshDelivery: false, afterYes: PLAN_YES,
+      holds: {simple: false, beyond: true, open, 'requirement-text': requirementText, 'in-place': false, 'ask-first': true, 'review-first': false}};
   }
   const [risk, openness, reach] = FACTORS.map(rate), simple = said || (risk === 'low' && openness === 'low' && reach !== 'high'), open = openness !== 'low';
   const research = {low: 'repository', middle: 'practice', high: 'alternatives'}[LOWER(openness, risk)], freshDelivery = risk === 'high';
-  const afterYes = simple
-    ? 'After your yes: it is built by a worker, checked, merged and published as the project\'s policy says, and you get a report.'
-    : `After your yes: the plan's tasks are written, a fresh reviewer ${open ? 'reviews it and looks for a better way' : 'reviews it'}, then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`;
-  return {rated: true, path: simple ? 'simple' : 'beyond', planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
-    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText}};
+  const inPlace = marked && simple && [risk, openness, reach].every(r => r === 'low') && !requirementText, way = inPlace ? 'in-place' : simple ? 'simple' : open ? 'ask-first' : 'review-first';
+  const afterYes = {
+    'in-place': 'After your yes: this session makes the edit on a branch of its own; the kit checks it against the files safe to edit in place and runs the project\'s check, then it is merged and published as the project\'s policy says, and you get a report that shows the change.',
+    simple: 'After your yes: a planner writes the tasks and has them built by a worker; the result is checked, merged and published as the project\'s policy says, and you get a report. You are not asked again unless the plan needs something you did not approve.',
+    'ask-first': `After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
+    'review-first': `After your yes: the plan is written and a fresh reviewer reviews it; then you are asked once, on the reviewed plan, with what the review found. Nothing is built before that yes; then it is built and checked${freshDelivery ? ' by a fresh session' : ''}, and you are asked to accept it.`,
+  }[way];
+  return {rated: true, path: simple ? 'simple' : 'beyond', way, inPlace, askFirst: simple ? null : open, planReview: simple ? {due: false, level: null} : {due: true, level: open ? 'challenge' : 'review'}, research, freshDelivery, afterYes,
+    holds: {simple, beyond: !simple, open, 'requirement-text': requirementText, 'in-place': inPlace, 'ask-first': !simple && open, 'review-first': !simple && !open}};
 }
 // The conditions that hold for a plan text with ratings (the `holds` of `follows`); null for a plan with none, so that every step and section is due.
 export const holdsOf = text => { const p = parsePlan(text ?? ''); return p.ratings?.present ? follows(p).holds : null; };
@@ -735,7 +750,8 @@ export function checkPlan(plan, {items = {}, researchCount = 0, placeholders = [
       if (forAsk && r.guess) out.push(`${L}: still marked as a first guess; make it firm before the ask`);
     }
     if (p.review?.line) out.push('Review: the plan holds both ratings and a "Review:" line; keep the ratings, or the Review line');
-    if (k.path.line && !k.path.simple) out.push(`Path: "${quote(k.path.line)}" is not "simple"; write "Path: simple: <the owner's words>"`);
+    if (k.path.inPlace) { if (!k.path.check) out.push('Path: the look or command that will show the edit right is missing; write "Path: in place: <the look or command>"'); }
+    else if (k.path.line && !k.path.simple) out.push(`Path: "${quote(k.path.line)}" is not "simple" or "in place"; write "Path: simple: <the owner's words>" or "Path: in place: <the look or command>"`);
     else if (k.path.simple && !k.path.words) out.push('Path: the owner\'s words are missing; write "Path: simple: <the owner\'s words>"');
   } else if (present.has('Review')) {
     const r = p.review ?? {};
@@ -815,7 +831,7 @@ export const yesOf = plan => plan?.ratings?.present && follows(plan).path === 's
 // The three ratings, a line of reason each, and what follows after the yes: what the owner is shown where a plan with a Review line shows how it is reviewed.
 const ratingsShown = plan => {
   const k = plan.ratings, cap = f => f[0].toUpperCase() + f.slice(1);
-  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), '', follows(plan).afterYes];
+  return ['### The ratings', '', ...FACTORS.map(f => `- ${cap(f)}: ${k[f].rating || 'missing'}${k[f].reason ? `: ${k[f].reason}` : ''}`), ...(k.path.simple ? [`- Path: simple, on your word${k.path.words ? `: ${k.path.words}` : ''}`] : []), ...(k.path.inPlace ? [`- Path: done in place, shown right by: ${k.path.check}`] : []), '', follows(plan).afterYes];
 };
 export function planHow(plan) {
   const part = (head, label) => { const t = planPartOf(plan, label); return t ? ['', `### ${head}`, '', t] : []; };

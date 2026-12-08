@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
 import {resolveModels, resolveProfiles, pickProfile, placeSession, intakeProfile, hostFile, modelsList, modelsSet, readingLimitLine} from '../../govkit/bin/lib/models.mjs';
 import {resolveRole} from '../../govkit/bin/lib/launch.mjs';
-import {parseConfig} from '../../govkit/bin/lib/config.mjs';
+import {parseConfig, readConfig, readDefaultConfig, IN_PLACE_DEFAULT} from '../../govkit/bin/lib/config.mjs';
 import {readRecord} from '../../govkit/bin/lib/store.mjs';
 import {git, inRepo, ctx, refused, kitRoot, toMeaning} from './fixtures.mjs';
 import {ratingsOf} from '../../govkit/bin/lib/models.mjs';
@@ -225,4 +225,23 @@ test('reading limit: the planning card\'s Profile block prints the number and wh
   assert.equal(readingLimitLine(repo), 'A planning session reads at most 3 files itself before research (the default).');
   project(repo, 'planning:\n  read_limit: 1\n');
   assert.equal(readingLimitLine(repo), 'A planning session reads at most 1 file itself before research (set in govkit.yaml, planning.read_limit).');
+}));
+
+// ---- the files safe to edit in place: a project setting, read as it stands on the default branch
+test('files safe to edit in place: the default is the read-me, the settings file and the text documents in docs/; a set list is read; a list that is not of one-line patterns is refused', () => {
+  assert.deepEqual(IN_PLACE_DEFAULT, ['README.md', 'govkit.yaml', 'docs/**/*.md', 'docs/**/*.txt']);
+  assert.deepEqual(parseConfig('').inPlace, {patterns: IN_PLACE_DEFAULT, from: 'default'}, 'no govkit.yaml: the default');
+  assert.deepEqual(parseConfig('publication: manual\n').inPlace, {patterns: IN_PLACE_DEFAULT, from: 'default'}, 'a file without the key: the default');
+  assert.deepEqual(parseConfig('in_place:\n  - README.md\n  - notes/*.txt\n').inPlace, {patterns: ['README.md', 'notes/*.txt'], from: 'govkit.yaml'});
+  assert.deepEqual(parseConfig('in_place: []\n').inPlace, {patterns: [], from: 'govkit.yaml'}, 'an empty list: nothing is done in place');
+  for (const bad of ['in_place: README.md\n', 'in_place:\n  - 3\n', 'in_place:\n  - ""\n', 'in_place:\n  a: b\n'])
+    assert.throws(() => parseConfig(bad), /in_place is not a list of one-line patterns/, bad);
+});
+test('files safe to edit in place: read from the default branch, not from a change\'s own branch', () => scratch(({repo}) => {
+  project(repo, 'in_place:\n  - README.md\n');
+  const wt = join(repo, '.wide'); git(repo, 'worktree', 'add', '-q', '-b', 'change/wide', wt);   // the change's own worktree; the primary checkout stays on the default branch
+  writeFileSync(join(wt, 'govkit.yaml'), 'in_place:\n  - "**"\n'); git(wt, 'commit', '-q', '-am', 'widen');
+  assert.deepEqual(readConfig(wt, 'HEAD').inPlace.patterns, ['**'], 'the branch says more');
+  assert.deepEqual(readDefaultConfig(wt).inPlace.patterns, ['README.md'], 'read from the change\'s worktree too');
+  assert.deepEqual(readDefaultConfig(repo).inPlace.patterns, ['README.md'], 'the default branch stands');
 }));
