@@ -2729,3 +2729,93 @@ Finish this change: tasks 4, 5 and 10, then the documents, then the delivery che
 
 ## Follow-ups read
 session-orchestration-one-strategy-sessi-20261207, when-the-session-that-takes-in-a-request-20261207, a-planner-reads-only-a-very-small-amount-20261208: taken up by work-has-one-place-and-owner, as before. Others for sessions, model-selection, owner-approvals, execution and research: left.
+
+---
+
+entry: 29
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: approve and begin.
+base: b59c31deb
+summary: One item wanted: no line of a card is lost before the agent, with one added requirement in records
+concerns: card-lines-kept (records)
+checked: 2026-12-08T17:19:27.827Z
+recorded: 2026-12-08T20:09:15.146Z
+
+## Approved
+- item card-lines-kept
+
+## Shown to the owner
+First look (a first guess): risk low, openness middle, reach middle.
+
+### Item 1 of 1: No line of a card is lost before the agent
+
+- Capability: records (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- records: the command gives an action its card whole, so what the kit's text says is what the agent is told.
+- Objective: Outcome ("the agent builds what the owner wants, only that"): a rule written in a card governs the agent only if the agent is shown it.
+
+**Why**
+
+Four lines written in two cards never reach an agent, and nothing reports it. The worker is not told to stop before an action that needs the owner's yes, how to run a task's proof, or to run no test in a review; the executor is not told that a returned action not approved goes back to the planner.
+
+**What changes**
+
+- Every line written in a card's step is shown to the agent on the printed card and in a worker's packet.
+- The check of the cards refuses a card with a step line it would not show, and names the card, the step and the line.
+- The four lines lost today (one on the execute card, three on the worker card) reach the agent, with their wording kept.
+- The check goes by the form of a line, never by its words.
+
+**You will see**
+
+- The printed execute card holds the line on a returned action not approved, and the printed worker card and a worker's packet hold the three lines on actions, proofs and reviews.
+- A card given a step line that is not a known field is refused by the check of the cards, with the step named.
+
+**Not included**
+
+- The planning card's "Also at this stop:" line: it was repaired on 2026-12-07 and prints whole; this item does not touch the planning card.
+- Lines of the Records and Routes sections of a card: none is lost today, and the request is about step lines.
+- Cards already installed in other projects: they get the repair with their next update.
+
+Planner: when you say yes, it starts on the strong-planner (claude-bridge/claude-opus-5-5 · medium), picked by the ratings: openness middle, reach middle (the planner follows these two only).
+
+### If you say yes
+
+- The wanted item is recorded: item 1, No line of a card is lost before the agent (card-lines-kept).
+
+Recommended next step: Work on this item now: it is small, it depends on nothing, and today a worker is not told to stop before an action that needs the owner's yes. The owner called it the most harmful of the open faults.
+## How it was worked out
+The owner's request, as handed to this session: "Start batches A and B now, each as its own planning session through the kit.", batch A being "the dropped card lines. It is the most harmful and it is small." Wanted: no card line can be lost silently (the cards' check refuses a step line that is not a known field, or the reader keeps it), and the lost lines reach the agent as written; checks are structural, never matching of prose words. The research (report 54) changed two points of the request as it was handed over: the planning card's "Also at this stop:" line was already repaired on 2026-12-07 and is left out, and three more lines are lost on the worker card, which are taken in. Proposed to the owner in the one ask: one item with one added requirement. Nothing has been ruled out by the owner yet.
+
+## Research relied on
+- 54: exactly four step lines are lost today (execute.md:17, worker.md:23-25) and nothing reports them; the check sees only what the reader kept, so a guarantee needs the reader to note what it does not keep. It ruled the planning card out of the item (its line prints whole).
+
+## Capabilities and overlaps
+- records (existing): the new requirement "A card reaches the agent whole" is about what the command gives an action when it begins, which is where records already says the command gives an action its inputs from the repository and prints what each record asks (R1, R2). It holds at every stage, so it is a concern and not a stage; its THEN is about what is printed and what is refused. No other capability speaks of the cards, and no scenario elsewhere has the same WHEN (searched `capabilities/` for "card": none). A new capability for one requirement is not justified.
+- Overlap with the open plan one-place-and-owner: kept apart. The boundary: this item changes the card reader and its check, the execute card, the worker card, their tests and one row of the trace table; it does not touch the planning card, the completion card or the card printer, which that plan edits. In the one shared test file its test is added at the end, away from the lines that plan changes.
+- Overlap with other wanted items: none found.
+
+## Why these items
+One item: the check that refuses a lost line and the repair of the four lines lost today cannot be delivered apart, since the check alone would refuse the kit as it stands, and the repair alone leaves the fault open. It is one outcome the owner would accept on its own: no line of a card is lost before the agent.
+
+## What comes next
+Work on this item now: it is small, it depends on nothing, and today a worker is not told to stop before an action that needs the owner's yes. The owner called it the most harmful of the open faults.
+
+## Follow-ups read
+- a-line-of-a-card-s-step-that-starts-with-20261208: taken up by card-lines-kept.
+- two-plan-written-commits-for-change-tags-20261208: left; about counting worker results, not cards.
+- the-guide-what-every-record-asks-has-no-20261207: left; about a generator for a guide.
+- the-cost-measure-gives-a-change-s-own-sh-20261207: left; about the cost measure.
+- small-faults-in-what-the-commands-print-20261207: left; about command messages.
+- govkit-trace-md-and-govkit-needs-md-are-20261207: left; a check of the trace table is its own work, and this item only adds its one row by hand.
+- govkit-docs-example-agent-run-md-still-s-20261207: left; a captured run.
+- case-tests-pin-prose-headings-of-rules-t-20261207: left; about other tests, though this item adds none of that kind.
+- a-session-s-use-is-recorded-under-one-mo-20261207: left; about usage records.
+- follow-up-add-warns-about-similar-follow-20261206: left; about the follow-up command.

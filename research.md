@@ -3591,3 +3591,188 @@ For the decision "how task 1 (the new stage reading) is bounded":
 ## Supersedes
 
 none
+
+---
+
+entry: 53
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: b59c31deb
+summary: Which repository surfaces read, check and print the lines of a card's step, which card lines are lost or run together today, and what would each of the two repairs (the check refuses the line; the reader keeps it) change?
+concerns: card-lines-kept
+status: open
+
+## Question
+Which repository surfaces relate to a card step's lines being lost, and what do they do now? The decision it serves: whether the repair is "the cards' check refuses a step line that is not a known field", "the reader keeps the line and the printed card shows it", or both; which files the plan names; and how each of the known lines is rewritten or kept so that it reaches the agent as written.
+
+Answer each part with file and line, as facts, at the commit named in this entry's `base`:
+
+1. The reader: in `govkit/bin/lib/framework.mjs` (about lines 150 to 162), exactly which shapes of line inside a step are (a) taken as a known field, (b) appended to a field's text, (c) appended to the step's opening text, (d) dropped with nothing said. Give the list of known step fields (`STEP_PARTS`) and say which are single-line and which carry on over following lines. Say the same for the other sections the same reader reads (Records, Routes, Notes, the catalogue entries): can a line there be dropped silently?
+2. The printer: which function prints a step and its fields on the card an agent sees (`govkit/bin/render.mjs`, `govkit/bin/lib/render.mjs` or where it is), and whether it could print a line the reader kept that is not a known field.
+3. The check: what `govkit/bin/check-cards.mjs` (and what it calls) checks about a step's lines today, how a check there reports a refusal, and where a structural check "every line of a step's source is a known field, a continuation of one, or the opening text" would sit.
+4. Every lost or run-together line today, in every file under `govkit/cards/` (and any other file this reader reads, the preamble included): a complete list, found by a mechanical comparison of the source lines with what the reader keeps (write a throwaway script outside the repository; do not rely on reading by eye), each with file, line, the line's text, and what happens to it (dropped, or joined to which text). The two known cases are `govkit/cards/execute.md` line 17 ("A returned action not approved …") and the "Also at this stop:" line of the planning card: confirm or correct what happens to each, and say for each "Also at this stop:" line which step it is under and where it prints.
+5. The tests: which tests under `tests/govkit/` cover the reader, the printer and the cards' check, how each would be extended with a structural test (no matching of prose words), and the one command that runs only them.
+6. The other open change: on the branch `change/one-place-and-owner` (worktree `.govkit/worktrees/one-place-and-owner`), which of the files named in parts 1 to 5 does it change against `main` (`git diff --stat main...change/one-place-and-owner -- <files>`), and at which lines, so that this change can stay clear of it. Read only; change nothing there.
+7. For each of the two repairs, the lines of code and of card text it would change, and anything that would then break (a card that would start to be refused, a printed card whose text would change).
+
+## Where to look
+The repository only, at the commit in `base`: `govkit/bin/lib/framework.mjs`, `govkit/bin/render.mjs`, `govkit/bin/lib/render.mjs`, `govkit/bin/check-cards.mjs`, `govkit/cards/`, `govkit/preamble/`, `tests/govkit/`, `govkit/audit/open-follow-ups-20261208-fullread.md` (section 1 item 1, rows 29 and 40), the follow-up `a-line-of-a-card-s-step-that-starts-with-20261208` (`bin/govkit follow-up show <id>`), and `git log` for the reader's lines. Nothing beyond the repository: the ratings (risk low, openness middle) call for none.
+
+## Budget and stop
+About 30 minutes. Stop when parts 1 to 7 are each answered with file and line, or say which part was not reached. Change no file in the repository and run no full test suite; a single test file may be run once to learn its command.
+
+## Handed to
+A research worker (`govkit hand card-lines-kept --unit research`): the answer is facts about the code, and the planning session is to read little code itself.
+
+---
+
+entry: 54
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: b59c31deb
+summary: Four card lines are lost today and no check sees them: execute.md:17 and worker.md:23-25 (all `   - ` lines that are not a known field). "Also at this stop:" is already fixed (it is part of the Ask, prints whole). The reader drops them at framework.mjs:158 and :162-163 (nothing says so); a check needs the parser to record them, as `check` (:288) only sees the parsed document. The other open change touches none of the reader, check, cards execute/worker, but edits planning.md step 12's Ask and lib/render.mjs lines 60-93.
+concerns: card-lines-kept
+answers: 1
+outcome: answered
+
+## Answer
+
+All line numbers are at base b59c31deb unless noted. Observed = read in code or produced by a throwaway script (/tmp/cl/scan.mjs, outside the repository). Inferred = marked.
+
+### 1. The reader (`govkit/bin/lib/framework.mjs`, `parse`, lines 123-190; step branch 154-163)
+
+Known step fields, `STEP_PARTS` (line 54-59), in file order: When, Options, Ref, Stop, Ask, Produces, Mutates, Blocked if, Invokes, Passes, Expects, Then, Of, Against.
+- Carry on over following lines (the value is a string, so a 5-space line is appended): When, Options, Stop, Ask, Mutates, Blocked if, Then (line 161 tests `typeof step[sfield] === 'string'`). Invokes is also a string but is normalised by removing backticks (line 160) and is in practice one line.
+- Single-line only (the value is parsed into a list at once, so a following 5-space line is not kept): Ref, Produces, Passes, Expects, Of, Against.
+
+A line inside a Procedure (field `Procedure`, line 154), in the order the code tests it:
+- (a) taken as a known field: `^ {3}- <letters and spaces>: <text>` where the name is in `STEP_PARTS` and a step is open (157-160). It sets `sfield`.
+- Step opener `N. <type> `label` · text` (155-156): starts a step; its text after `·` is the opening text.
+- (b) appended to a field's text: `^ {5}\S` while `sfield` is set and that field is a string field (161). The text is kept with the 5 spaces removed.
+- (c) appended to the step's opening text: `^ {3,}\S` while `sfield` is null (162-163), i.e. before the first field of a step, or after an unknown `- X:` line (which resets `sfield` to null). Kept with 3 spaces removed.
+- (d) dropped with nothing said (line 164 `continue`; 158 for the line itself):
+  1. `   - Name: text` where `Name` is letters and spaces and is not in `STEP_PARTS` (line 158: `sfield = null; continue`). The line is dropped. Its own 5-space continuation lines go to the opening text (c), not to the dropped line.
+  2. A `^ {3,}\S` line (or a 3-space `- ...` line that does not match the field shape, for instance one with a "(" before the first ":") while `sfield` is set: neither (b) nor (c) holds. Dropped. This is execute.md:17 (sfield is `blocked`).
+  3. A 5-space line after an array-valued field (Ref, Produces, Passes, Expects, Of, Against): `typeof` is not string, and `sfield` is set, so (c) fails. Dropped.
+  4. A line with 4 spaces, or 1-2 spaces, after a known field; any line with less than 3 spaces before the first step. Dropped.
+  5. Any line while no step is open (before step 1).
+  Blank lines are dropped on purpose.
+- A `**Name:**` line is a field of the card only when `Name` is in `FIELDS` plus Procedure/Records/Routes (145-146). Any other `**X:**` line is not a field and falls to the next rule (below).
+
+Other sections the same reader reads:
+- Card top-level fields (Purpose, Context, Profile, Isolation, Notes): `if (field && item.fields[field]) push(unesc(line))` (line 186). Every line is kept, including `**X:**` lines that are not known fields (they become part of the previous field's text). A line before the first field of a card (between `## id` and `**Workflow:**`) is dropped: `field` is null (line 186). None exists in the cards today (observed).
+- Records (164-168): a line is kept only if it matches `- `id` › entry [— steps] [· when: ...]`; any other line (including a wrapped one) is dropped silently (168 `continue`). A scan of all six cards found none (observed).
+- Routes (169-185): kept only if it is a route line `- **name** → target`, `Decided by:`, `Information:`, a `    - ` item under one of those, `Command:`, `Effects:` (kept so the checker can report it) or `Kind:`. Anything else is dropped (185 `continue`), and a line before the first route (`!route`, 171) is dropped. None today (observed).
+- Catalogue Entries (147-153, information records): kept only if `- **name**` or `  - Write|Template|Properties:`; others dropped (153). Not applicable to the cards: these entries are generated from `govkit/records/README.md` by `recordSections` (:449-457), so there are no source lines of this kind to lose (inferred from `assemble`, :466-470).
+- Catalogue fields (rules, profiles): rules are built by `ruleSection` (:442-452) with the whole body under Statement; nothing is dropped. Preamble (`govkit/preamble/*.md`): lines go to `pre` and, under a `**Status|Summary|Statement|Kit source:**` field, to that field. A preamble line outside such a field after `## id` is dropped (line 135-136 `else if (topic && tfield)`): both preamble files are generated into a `**Statement:**` field by `assemble` (:467), so every line is kept (observed: both topics' fields are non-empty and `assemble` puts all text under Statement).
+
+### 2. The printer
+
+- `stepLines(s, i, opts)` in `govkit/bin/lib/framework.mjs:201-212` prints a step: the opener `N. type `label` · first line of text`, the rest of the text with 3 spaces, then each `STEP_PARTS` field that has a value as `   - Name: first line` and `     continuation` (204-210). It is called by `serialize` (:228) and by the card printer `renderCard` (`govkit/bin/lib/render.mjs:90`, with `noWhen`) and the whole form (`:121`). `govkit/bin/render.mjs` only loads and calls `renderCard`.
+- Could it print a kept line that is not a known field? Today, no: it prints only the step's `text` and the fourteen fields. A kept opening-text line (c) prints in the text block, above the fields, with 3 spaces, whatever its first characters (so an unknown `- X:` line kept in the text prints before When/Options/Ref and not in its source position). An unknown field is not an object member, so nothing can print it as a field. (Observed from the code; the cards printed with `node govkit/bin/render.mjs <card>`.)
+
+### 3. The check
+
+- `govkit/bin/check-cards.mjs` (28 lines): loads the kit (`load(root)`), calls `check(doc)` from `framework.mjs:288`, adds three of its own checks (a template section has an instruction; a template `When:` is in the list; a review card's Ask has its template section), prints each message on its own line and `N actions, ... : no problems | N problems`, exits 1 if there is any.
+- What `check(doc)` checks about a step (:293-318): label present, unique, not cut off; `When:` is a known condition (:296); type is known; a field that the step's type may not carry is reported (:301, from `STEP_PARTS` types); cited rules/facts/helpers/steps exist; produces names an entry that exists and is in the action's Records; Options without route/Stop/produces; Stop without Ask; review and delegate step rules. It sees only the parsed object, so it never sees a line the reader dropped.
+- A refusal is a string pushed to `out` in the form `<action id>: step `<label>` <what is wrong>`; `framework.test.mjs:18` asserts `check(doc)` is empty on the real kit, and `check-cards.mjs` exits 1.
+- Where a structural check would sit: two ways. (A) In `parse`: record each dropped step line (for example `step.lost = [{line, text}]` pushed at 158, and at the dropping `continue` of :164 and for the non-string continuation) and add a `newStep` member (:103) and one check in `check()` next to :301 ("<action>: step `<label>` has a line that is not a known field, nor a continuation of one, nor opening text: `<first 60 chars>`"). (B) A scan of the card source in `check-cards.mjs` beside the three it has (it already gets `root`); it needs the cards' raw text, which `load` does not return, so it would repeat the reader's rules. (A) is the structural check; (B) duplicates the reader. Inferred.
+
+### 4. Every lost or run-together line today (mechanical)
+
+Method: `/tmp/cl/scan.mjs` re-applies, line by line, the exact tests of :154-164 (and of Records and Routes) to every file under `govkit/cards/` using the real `STEP_PARTS`/`STEP_TYPES`, and prints any line that is not taken as a field, a continuation of a string field, or opening text; a second script (`/tmp/cl/oracle.mjs`) compared the source with the parsed document and agreed. Result: exactly four lines are lost; no line is run together into the wrong text; `govkit/preamble/` and `govkit/rules/` lose none (see part 1). The proof also printed every opening-text continuation line (about 190, all plain wrapped sentences of steps, which is intended) and found no 3-space `- ` line joined to opening text.
+
+| File:line | Text | What happens |
+|---|---|---|
+| `govkit/cards/execute.md:17` | `   - A returned action not approved (a worker stopped before an action on the always-yes list that no "Actions:" line names) is a blocker for the planner: take `findings`. The executor never approves it.` | Dropped. It sits under step 1 `read-tasks` after `- Blocked if:`; it does not match the field shape (a "(" before any ":") and `sfield` is `blocked`, so neither continuation test holds (:161, :162). `node govkit/bin/render.mjs execute` does not print it (grep of the printed card: none). Confirmed. |
+| `govkit/cards/worker.md:23` | `   - A task: the actions on its "Actions:" line are approved work, and a task without the line has none. Before any other action on the always-yes list (rule `always`, rule 1) stop and return it as an open finding; never take it. Write each action taken in the evidence's section "Actions that needed a yes".` | Dropped (unknown field "A task", :158). Step 2 `do-unit`. Not on the printed worker card (grep: none). **New: not in the follow-up.** |
+| `govkit/cards/worker.md:24` | `   - A task: run its Proof, and run it again only after you change something it covers; run no other test file and not the suite. A proof that fails for a reason outside your change is not yours to fix: return the unit and say why.` | Dropped (same). |
+| `govkit/cards/worker.md:25` | `   - A review: run no test. Judge a proof's size by reading it; the mechanical check is the proof of record.` | Dropped (unknown field "A review"). |
+
+Consequence worth the plan's attention: the packet that carried this unit has the worker card's step 2 without those three lines (observed: the packet text for `do-unit` goes from the `Ref:` line to `Mutates:`). So today a worker is not told the rules on actions that need a yes, the proof rule for tasks, or "run no test" for a review.
+
+"Also at this stop:" (planning card): confirmed corrected, not lost. The only occurrence is `govkit/cards/planning.md:119`, a 5-space line inside the Ask of step 12 `approve-intent` (the Ask starts at :109). It is a continuation of Ask (b), so it is kept and printed whole in the Ask, after the sentence ending "approvals." (printed card line 119-125, 5-space indent, the same as the rest of the Ask). It was fixed by plan card-faults (commit 8fd25d704, 2026-12-07), which also added the test at `tests/govkit/render.test.mjs:154-160`. The follow-up `the-planning-card-s-also-at-this-stop-li-20261207` (status open) describes the state before that fix (it says the line was a `- Also at this stop:` line); it is out of date. (observed from the card, the printed card, the git log, and the follow-up text; the follow-up's status was not changed.)
+
+### 5. The tests
+
+- Reader: `tests/govkit/framework.test.mjs` (`load`, `check`): `the kit loads whole and passes the schema checks` (:18-30, with `assert.deepEqual(check(doc), [])`) and the `withEdit` helper (:11-16, copies the kit's cards/rules/records/preamble/config to a temp folder, makes one edit, returns `check(load(dir))`), used by the tests at :32, :37, :42, :47, :52.
+- Printer: `tests/govkit/render.test.mjs` (`renderCard`, `load`; 11 tests from :16 to :185). Relevant: the test at :154-160, "every field line the card source gives a step of the planning card is one the parser knows" (planning card only; its regex `^ {3}- ([A-Za-z ]+?):` matches `worker.md:23-25` but would not match execute.md:17, which has a "(" before any ":").
+- The cards' check: `tests/govkit/framework.test.mjs:30` runs `check`; no test runs `check-cards.mjs` itself (grep `check-cards` in `tests/govkit/`: none). Other tests that load the cards: `action-corrections.test.mjs`, `hand-packets.test.mjs` (the worker packet).
+- Extending, with no matching of prose words:
+  - Repair A: in `framework.test.mjs`, one test with `withEdit('cards/execute.md', '   - Blocked if: a task cannot be done as written\n', '   - Blocked if: a task cannot be done as written\n   - Not a field: some text\n')` that asserts `check` returns one message naming `read-tasks`; one with a 5-space line under a `Ref:` line; one with a clean edit that returns none. The existing `check(doc)` equal to `[]` on the real kit then fails until the four lines are repaired.
+  - Repair B: in `render.test.mjs`, a test that for every card, every non-blank source line between `**Procedure:**` and `**Records:**` is, after trimming, found in the printed `--whole` card (the printer's text) or is a known field line; structural, no word matching. Extend the :154 test from planning to every card.
+- The one command that runs only them: `node --test tests/govkit/framework.test.mjs tests/govkit/render.test.mjs` (the project's own check is `node --test tests/govkit/*.test.mjs`, `govkit.yaml`). Not run: the packet says not to run suites; only `node govkit/bin/render.mjs` was run.
+
+### 6. The other open change: `change/one-place-and-owner` (tip 9770753f8, worktree `.govkit/worktrees/one-place-and-owner`; merge base with main 6f2bd9a32; main is b59c31deb)
+
+`git diff --stat main...change/one-place-and-owner`: 35 files. Of the files this change would touch:
+- Not changed by it: `govkit/bin/lib/framework.mjs`, `govkit/bin/check-cards.mjs`, `govkit/bin/render.mjs`, `govkit/cards/execute.md`, `govkit/cards/worker.md`, `govkit/cards/delivery-review.md`, `govkit/cards/plan-review.md`, `tests/govkit/framework.test.mjs`, `tests/govkit/action-corrections.test.mjs`. (Empty `--stat` for them, observed.)
+- `govkit/bin/lib/render.mjs`: hunks at old lines 60 (`splitOf`: adds a `meaning` stage list, 7 lines), 64 (the `options:` comment), 76 (`staged`), 81 (`deciding`) and an added line near 86 (a "Meaning stage:" notice). It does not touch `stepLines` calls at :90 and :121.
+- `govkit/cards/planning.md`: 12 hunks across the whole card, including the Ask of step 12 `approve-intent` (the hunk at old line 113 adds 6 lines to the Ask before "When the intent is one small item", new lines about 130-135) and the hunks for steps 1-11 and 13-17. The Ask of step 12 holds "Also at this stop:" (main :119).
+- `govkit/cards/completion.md`: 3 hunks (old lines 45, 51, 87).
+- `tests/govkit/render.test.mjs`: old lines 49, 51 (the splitOf test now expects `meaning: [...]`), and 2 lines added after 55.
+- Stay clear: do not edit `planning.md` (any step) or `lib/render.mjs` lines 60-93 or `completion.md`; a change to `execute.md`, `worker.md`, `framework.mjs`, `check-cards.mjs`, `framework.test.mjs` does not collide. A test added at the end of `render.test.mjs` or in `framework.test.mjs` is safe; editing the :49-55 test is not.
+
+### 7. What each repair changes and breaks
+
+**Repair A: the check refuses the line** (inferred from the code; not built).
+- Code: `framework.mjs` `newStep` (:103: a `lost` array), the reader at :158 (push the line), at :164 (the final `continue` of the step branch; push the line when a step is open) and the non-string continuation at :161-162 (push); one rule in `check()` after :301 (about 3 lines). About 8 changed lines. `serialize`/`stepLines` need no change. Anything that compares a whole step object with `deepEqual` would see a new member; I did not search the tests for that (not checked).
+- Card text: the four lines must be rewritten so that each is a known field, a continuation, or opening text, or the real kit would fail `check` (`framework.test.mjs:29` and `check-cards.mjs`). Printed cards then change: `execute` step 1 and `worker` step 2 (see B).
+- What breaks: the real kit is refused until `execute.md:17` and `worker.md:23-25` are repaired in the same change. No other card is refused (the mechanical scan found no other line). Cards that other projects installed are checked by their own copy of the kit: not examined.
+
+**Repair B: the reader keeps the line and the printed card shows it** (inferred).
+- Option B1 (append to the step's opening text): in the reader at :158 (instead of dropping an unknown `   - Name:` line, append it to `step.text`, `sfield = null`) and at :162 (the dropped 3-space line while `sfield` is set: append to the text, or to the current string field), about 3 lines. `stepLines` is unchanged: the line prints in the text block, above the field lines, so its place on the card moves (execute step 1: before `Blocked if:`; worker step 2: before `Ref:`). It prints as `   - A task: ...`, which looks like a field line but is not.
+- Option B2 (append to the open field's text): for execute.md:17 the line would join `Blocked if:` as a continuation (printed with the 5-space indent) which matches its meaning (a blocker). Needs the line to be indented 5 spaces in the source, so it is a card text edit and not a reader change; in that case the reader is not changed and nothing else breaks.
+- Card text: none for B1; for B2 four lines re-indented or reworded (the worker lines are not blockers, so they would be part of the opening text: B2 does not fit them).
+- What breaks: the printed `execute` and `worker` cards (and the worker's packet, which prints the whole form) gain the four lines, so any test that compares those cards' text or counts their lines would change (not searched). A kept unknown line has no check, so the next unknown line is kept as text and is never reported; B does not stop it from being unintended text.
+
+**Both**: B1 or the line rewrites make the four lines reach the agent; A makes the next one refused when it is written. The two do not conflict: A turns the refusal on for lines the reader does not keep; with B1 the reader keeps every `   - ` line and there is nothing left for A to refuse except lines under 4 and 5 above (the 1-2 space and the array continuation lines). Inferred: A alone with the four lines rewritten as known fields (for example folded into the step text or the `Blocked if` text) is the smaller change and leaves the printer untouched.
+
+## Repository surfaces
+
+- `govkit/bin/lib/framework.mjs` (`parse` :123-190, `STEP_PARTS` :54, `newStep` :103, `stepLines` :201-212, `serialize` :222, `check` :288-, `assemble` :466, `load` :471): the reader, its field list, the printer of a step and the schema check. exists
+- `govkit/bin/lib/render.mjs` (`renderCard` :73-, `splitOf` :55-61, whole form :121): prints a card through `stepLines`. exists
+- `govkit/bin/render.mjs`: command that loads and prints a card. exists
+- `govkit/bin/check-cards.mjs`: runs `check` plus three card checks; exits 1 on any message. exists
+- `govkit/cards/execute.md` (:17), `govkit/cards/worker.md` (:23-25): the four lost lines. exists
+- `govkit/cards/planning.md` (:109-125): step 12 Ask holding "Also at this stop:" (kept). exists
+- `govkit/cards/completion.md`, `delivery-review.md`, `plan-review.md`: scanned, no lost line. exists
+- `govkit/preamble/blocked-route.md`, `findings-route.md`; `govkit/rules/*.md`: read through `assemble`; nothing lost. exists
+- `tests/govkit/framework.test.mjs` (:18 load-and-check, `withEdit` :11), `tests/govkit/render.test.mjs` (:154 field-line test, planning only): the tests to extend. exists
+- `tests/govkit/action-corrections.test.mjs`, `hand-packets.test.mjs`: load the cards; would show a changed worker packet. exists
+- `govkit/audit/open-follow-ups-20261208-fullread.md` (section 1 item 1, rows 29 and 40); the follow-up `a-line-of-a-card-s-step-that-starts-with-20261208` (open; execute.md:17, "no agent is shown"); the follow-up `the-planning-card-s-also-at-this-stop-li-20261207` (open, out of date, fixed by 8fd25d704). exist
+- Branch `change/one-place-and-owner` (see part 6). exists
+- A test of `check-cards.mjs` itself: missing.
+
+## External sources
+
+none needed: the repository answers the questions (ratings: openness middle, risk low).
+
+## What this changes
+
+- The follow-up for execute.md:17 is right, but narrower than the fault: three more lines are lost in `worker.md` (23-25), so the worker is not told the actions-that-need-a-yes rule, the proof rule or the review rule; the plan's scope is four lines in two cards.
+- "Also at this stop:" is not part of this change: already fixed (8fd25d704); the follow-up for it is overtaken (the planner may set it `done`).
+- The fault is the reader's rule at :158 and :161-164, not a card writing mistake alone. Which lines the plan names: `framework.mjs` (reader and check, if A), `execute.md`, `worker.md`, `framework.test.mjs`, optionally `render.test.mjs` (extend :154 to all cards). None of these overlap with `change/one-place-and-owner`.
+- The choice A, B, or both is open for the planner: A is smaller and has a single place to look; B alone leaves later mistakes unreported.
+
+## Not checked
+
+- Whether any test compares printed card text for execute, worker or the worker packet (not searched).
+- Cards installed in other projects (outside the repository).
+- Whether a step object with a new member breaks a `deepEqual` in a test.
+- No test was run (the packet said not to run suites).
+- `legacy/` was not read.
+
+## Supersedes
+
+none
