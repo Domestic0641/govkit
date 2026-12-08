@@ -82,3 +82,79 @@ Say yes to approve and begin.
 first approval
 ## Follow-ups read
 none open
+
+---
+
+entry: 2
+kind: plan-review
+record: plan-ledger
+plan: card-lines-kept
+action: plan-review
+route: passed
+date: 2026-12-08
+session: 01a256a3-306d-75a2-8824-1aecb8c8d934
+authority: none needed
+base: 1e048b7d6
+summary: The plan holds: at base 1e048b7d6 exactly four step lines are still lost (execute.md:17, worker.md:23-25), the two tasks deliver both scenarios, and the three ratings are right. No open finding; five notes, the main ones that the worker card has no Records heading for the new test's boundary and that the plan still calls one-place-and-owner an open change although it merged before this base.
+reviewer: independent · claude-bridge/claude-fable-5-2
+level: challenge
+meaning-unchanged: yes
+
+## Read
+The packet whole (purpose and requirements of records, item card-lines-kept, research report 54, the plan, the worker card, rules and standards). In the repository at 1e048b7d6: `govkit/bin/lib/framework.mjs` (`STEP_PARTS`, `newStep`, `parse`, `stepLines`, `serialize`, `check`), `govkit/bin/lib/render.mjs` (`renderCard`, `wholeCard`), `govkit/bin/check-cards.mjs`, `govkit/cards/execute.md` and `worker.md`, `tests/govkit/framework.test.mjs`, `tests/govkit/render.test.mjs`, `govkit/trace.md` (section records), `govkit/rules/ratings.md`, `govkit/records/plan.md` (the task template), `govkit/docs/placement.md` (start), the git log. No test was run. One throwaway script outside the repository (`/tmp/clr/scan.mjs`) re-applied the reader's step tests to the six cards and compared each card's Procedure source with the card printed in full.
+
+## Do the tasks carry the whole meaning and nothing more?
+Yes.
+- Scenario "A step line the reader does not know": task 2 (2.1 the three refusals, 2.3 the note, 2.4 the message). Scenario "The kit's own cards": task 1 (the four lines) and 2.2 (the comparison of source with printed card). Nothing in the tasks goes beyond the meaning.
+- Parts affected lists every file a task changes: `framework.mjs`, `execute.md`, `worker.md`, `trace.md`, `framework.test.mjs`, `render.test.mjs`. Step 2.5 may change one more test, but only if one fails; I searched `tests/govkit/` for the text of the four lines, of the two steps and for `newStep`/`serialize` of a card and found no test that compares those cards' text or a whole step object, so none is expected.
+- The files and places named exist: `execute.md:17` under `read-tasks`, `worker.md:23-25` under `do-unit`, the step branch of `parse` (now lines 154-163), `newStep` (103), the per-step checks in `check` (from 293), the helper `withEdit` in `framework.test.mjs`, the section records in `trace.md` (line 95). One named heading does not exist: see note 1.
+- Each task can be done from the repository as written. Task 1 as opening text works with the reader as it is: a 3-space line with no "- " before the first field is appended to the step's text and printed above the fields. Task 2's proof needs task 1 done first: see note 3.
+- Proofs: task 1 is two prints and the cards' check, short. Task 2 is two test files of 66 and 189 lines, in-process; short, and its "fail when 2.3 is taken out" clause shows what it claims.
+- Both tasks go to a worker; no Where line keeps one here. The strong architect for task 1 is right by the project's rule for card wording.
+
+## Are the Tests and Documentation sections sound?
+Yes, with note 1.
+- Tests: each of the two tests names one behaviour, its regression risk and why its method is the cheapest; both are small and in-process and use the helper already in the file; neither matches prose words. The plan says the project has no testing guide. The first is written before the code (2.1 "written first"). The second is not redundant with the check: it alone catches a printer that leaves out a kept line and a line written before the first step, which the reader's note does not cover.
+- I ran the comparison of 2.2 as a script: apart from the four lost lines, the only source lines not on the printed card letter for letter are field lines the printer re-forms (`Invokes`, `Passes`, `Expects` on the execute and planning cards). The plan's "for a field line, its field as printed" covers them, so the test can be written by form.
+- Documentation: `govkit/trace.md`, reader "whoever checks the kit", kind policy, point stated; the file and its section exist and the table there has no row for the new requirement. Sound.
+
+## Are the stated risks true, and what was left out?
+- "Exactly four lines are lost": true, and rechecked at this base, which matters because the research was done at b59c31deb and one-place-and-owner has merged since with many hunks in `planning.md` and `completion.md`. The script found the same four lines and no other, and no "- " line joined to opening text.
+- "one-place-and-owner changes none of these files": overtaken. That change is merged (d01ba68fb is the parent of this plan's base), so there is no collision left to avoid. The plan's risk "when it merges, it brings a line now refused" has not come true: its merged cards hold no such line. See note 2.
+- "No test compares the whole printed text of the execute or worker card or a packet" (the plan says not checked): I checked by search and found none; the existing edits in `framework.test.mjs` and `render.test.mjs` that use the execute card rely on the `Blocked if:` and `Invokes:` lines, which task 1 leaves as they are.
+- "A project's own cards are refused after an update": the damage is limited as claimed. `check` is called only by `check-cards.mjs` and the tests, not by `start`, `route` or `hand`, so a refused card stops a check and no running work.
+- Left out by the plan: task 2 depends on task 1 (note 3), and a line written in a Procedure before its first step stays dropped with nothing said by the check (note 4). Neither changes the outcome.
+- Research against the repository: the reader, printer and check are as report 54 describes them; I found no surface it missed.
+
+## Can the tasks deliver the meaning and serve the purposes?
+Yes. The reader's three silent drops inside a step (an unknown field name, a line that fits neither continuation rule, a carried-on line under a list field) are the three cases 2.1 tests and 2.3 notes, so the check will refuse what the item's first scenario describes, and name card, step and line in the form the other step messages have. With the four lines as opening text, the printed execute and worker cards and the worker's packet (which prints the card in full through the same `stepLines`) show them. The item's "You will see" lines are met. The purpose of records is served in the sense the owner approved in the item (what the kit's text says is what the agent is told), and the check goes by form, as requirement R3 of records asks of commands. Requirements R1 to R4 of records stay true: nothing in the work touches how a record is committed, completed, checked or kept safe. The requirement "Some actions always need the owner's yes" (authority) names `cards/worker.md` and `cards/execute.md` in the trace as serving it; today those lines do not reach the agent, so this work makes that row true and weakens nothing.
+
+## Is the research enough to judge the approach?
+Yes. Report 54 rests on the code read line by line and on two scripts, and it sets out the three ways (the check refuses, the reader keeps, both) with what each changes and breaks; every decision in the meaning traces to it. Its three "not checked" items that bear on the plan (a test comparing card text, a `deepEqual` on a step, the state of the other change) I checked myself, above, and none overturns it. Its only weakness is its age: it predates the merge of one-place-and-owner, and the plan did not re-run the scan at its own base. The re-run shows the same result, so no question is left to answer first. Looking outside the repository would add nothing: the question is about this reader alone.
+
+## Is there a better way the plan did not list?
+No better way found.
+- The three listed alternatives are rejected for true reasons: lines alone leaves the fault open; keeping unknown lines as text prints them above the fields (the printer has no place for them) and hides a mistyped field name; a scan outside the reader repeats `parse`'s rules.
+- Not listed: have the printer keep such a line in its place as a free "note" line of the step. It needs an ordered list of mixed lines in the step, where the printer now prints fourteen fields in fixed order; more code in reader, printer and `serialize` for four lines. Not better. (note 5)
+- Not listed: note dropped lines for the whole card (before the first step, Records, Routes) in one list on the document. About the same code and a wider guarantee, but the item leaves Records and Routes out by the owner's approval, and test 2.2 already covers the Procedure before step 1 for the kit's cards. Offered as a follow-up below.
+- Not listed: keep the "- " marker on the four lines. It cannot work for the worker lines: "- A task:" has the form of a field and would be refused. The plan's choice is the only form that keeps the wording.
+- What would make the approach fail: a reader path inside an open step that still drops a line without noting it. Step 2.3 is worded by exclusion ("every non-blank line ... that is not taken as ..."), which closes that, and 2.2 would show it for the kit's cards.
+
+## Is the plan's level right?
+All three agree with my own rating, and so does the route (beyond simple, a fresh plan review, the owner accepts).
+- Risk low: agree. Reverting undoes all of it; a mistake shows at once in the kit's card tests and on the printed cards; the work adds a check and weakens none, so no floor applies. What rides on it is that workers are at last shown the stop before an action that needs a yes; the wording is already approved text and is kept. `check` does not run inside `start`, `route` or `hand`, so a too-strict check cannot stop work under way here or in another project.
+- Openness middle: agree. The request allows a few answers, as the research sets out.
+- Reach middle: agree. I weighed high, since the card reader is loaded by every command that prints a card; but the reader's change adds a note and leaves what it gives the printer unchanged, and the parts whose behaviour changes are the check and two cards. Middle or high, the path and the profiles would be the same.
+
+## What could be improved
+- The planning-only test "every field line the card source gives a step of the planning card is one the parser knows" (`tests/govkit/render.test.mjs:154`) proves nothing of its first half once the check refuses an unknown field on every card; remove that half or the test · why: a test is kept only while no other proves its behaviour · seen: plan review of card-lines-kept · for: records
+- The reader drops, with nothing said, a line before a Procedure's first step and any line of a card's Records or Routes section that has no known form; none exists today, and no check would report one · why: the same fault as the step lines, one section over · seen: plan review of card-lines-kept, `framework.mjs` parse lines 164-185 · for: records
+- The follow-up `the-planning-card-s-also-at-this-stop-li-20261207` is still open though the line was repaired on 2026-12-07 (report 54 says so); set it done with the owner's word · why: an open follow-up that is already done is read again at each planning · seen: research report 54 · for: planning
+- A plan written after another change merged still relied on research from before that merge without a re-check; planning could re-run a report's mechanical scan when the base has moved · why: here the result held, but nothing made the planner look · seen: plan review of card-lines-kept · for: research
+
+## Findings
+- [note] Step 2.2 bounds the source "between its Procedure and Records headings", but `govkit/cards/worker.md` has no Records heading (Procedure is followed by Routes), and it is the card holding three of the four lines; the test must end at the next card heading, whichever it is · evidence: `govkit/cards/worker.md` lines 13-30; the same slice in the existing test at `tests/govkit/render.test.mjs:155` would run to the end of the file for this card
+- [note] The plan calls one-place-and-owner an open change (Risks and assumptions, Not included, and the limit in 2.2 to add at the end of the file and change no other line), but it merged before this plan's base; the statements are out of date and the limits are no longer needed, though keeping them harms nothing · evidence: `git log`: d01ba68fb "completion: accepted (plan one-place-and-owner)" is the parent of 1e048b7d6
+- [note] Task 2 can pass its proof only after task 1's card edits are in the worktree (2.1 expects no message for the kit as it stands, and 2.2 fails on the four lines); the plan gives the order only by the task numbers, and the two tasks go to different workers because their profiles differ, so hand task 1 first and task 2 when it is back · evidence: plan tasks 1 and 2; `govkit/cards/execute.md` step `hand-tasks` ("Hand the next group when the last one is back")
+- [note] A non-blank line in a Procedure before its first step is in no open step, so 2.3 does not note it and the check does not refuse it; only test 2.2 would show it, and only for the kit's own cards. It is outside the item's first scenario ("a step of a card holds a line"), so nothing need change · evidence: `govkit/bin/lib/framework.mjs` parse, lines 157 and 163 (`step &&`)
+- [note] Alternative not listed: a free note line of a step, kept and printed in its place. Not better: it needs ordered mixed lines in the step, the printer and `serialize`, for four lines that read well as opening text · evidence: `govkit/bin/lib/framework.mjs` `stepLines` lines 201-212 (fields printed in fixed order)
