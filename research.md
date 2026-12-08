@@ -2058,3 +2058,322 @@ Facts the tasks can rely on (no recommendation made):
 
 ## Supersedes
 none
+
+---
+
+entry: 33
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 8bde219f4
+summary: Which repository surfaces relate to the move helper's reading of a spec's scenario lines and to its test of whether a change branch holds unfinished work, and what do they do now?
+concerns: move-helper-fixes
+status: open
+
+## Question
+Which repository surfaces relate to this work, and what does each do now? The work is two fixes to the move helper (`.agents/skills/move-from-old-kit/move.mjs`, tests `tests/govkit/move-from-old-kit.test.mjs`).
+
+(a) Dividers. The survey calls a spec unreadable when a `---` line sits inside a scenario ("text in a scenario that is not a bold WHEN, THEN, AND or GIVEN line"). Find the function that reads a spec, with lines: which lines it accepts inside a scenario, inside a requirement and between them; where the problem is raised; what the rewrite does with each accepted line (is a blank line kept or dropped, so what would become of a skipped `---`); every test that pins this; every text (SKILL.md, `capabilities/distribution.md` requirement R5 and its scenarios, `govkit/docs/`) that says what the move refuses in a spec.
+
+(b) Branches. A change branch (`change/…`) with commits not on the default branch counts as in flight (`ahead`, about line 208), and one with none is deleted at the finish (about line 610). List every read of `ahead` with what it decides (in-flight list, the survey's line, rename to the old prefix, deletion, parked follow-ups, any refusal), the exact refusal text or texts that a branch counted as unfinished leads to and what each tells the owner to do, every test that pins these, and every text that describes them. Read the follow-up `bin/govkit follow-up show the-move-helper-treats-a-branch-holding-20261207` and `govkit/audit/log-review-20261207-moves.md` for what happened in adr-production.
+
+The decisions served: what the item says the helper does with a divider (and whether anything but the reader must change), and which reads of "unfinished" must change together so that a branch is never both counted as finished and holding work.
+
+## Where to look
+The repository at the present commit: the helper, its tests, the skill's SKILL.md, `capabilities/distribution.md`, `govkit/docs/`, `govkit/audit/`, the follow-ups, and `git log` of the helper for why the branch test and the scenario reader are as they are. Nothing outside the repository.
+
+## Budget and stop
+About 20 minutes. Stop when each of (a) and (b) is answered with function names and line numbers and the tests and texts are listed. Do not propose a design.
+
+## Handed to
+A worker: it is fact-finding across one long file, its tests and several texts, more than a glance.
+
+---
+
+entry: 34
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 8bde219f4
+summary: In dagster-etl and adr-production, what exactly would change if the helper skipped divider lines and tested a branch by its content: which specs clear, what stays refused, and what the stopped branch holds?
+concerns: move-helper-fixes
+status: open
+
+## Question
+What do the two real projects show? Read-only: write nothing in `/home/ubuntu/Dev/dagster-etl` or `/home/ubuntu/Dev/adr-production` (an agent is at work in dagster-etl); the helper's `survey` writes nothing and may be run.
+
+(a) dagster-etl. The saved survey is `/tmp/rev7/survey-dagster.txt`, section "THE MOVE CANNOT REWRITE". For each spec listed there: how many problem lines are a `---` divider and how many are something else, and so which specs would be readable if dividers were skipped and which lines would remain (expected: dagster-cli-operations, dax-concurrent-extraction, dax-query-component and sync-parallelization clear; file-resolver-sharepoint keeps a few). For the dividers, open the spec files and say where each kind sits: after a scenario's last line and before the next `###` or `####` heading, between requirements, or in the middle of a scenario's steps or of a requirement's text. Note any other form of divider line (`***`, `___`, more than three dashes, trailing spaces) and any `---` that is not a divider (front matter at the top of a file, a table row).
+
+(b) adr-production. Which `change/…` branch stopped the move, what commits it has that the default branch lacks (`git log --oneline <default>..<branch>`), whether its content differs from the default branch (`git diff --stat <default>...<branch>` and `git diff --stat <default> <branch>`), and whether a merge of it into the default branch would change anything (`git merge-tree`). Say the same for every other `change/…` branch in both projects that the survey counts as unmerged, so we know how many real cases each candidate test would treat differently.
+
+The decisions served: whether skipping dividers is enough for the five specs, where a divider may be skipped safely, and which branches a content test would release.
+
+## Where to look
+The two projects' checkouts and `/tmp/rev7/survey-dagster.txt`; `govkit/audit/log-review-20261207-moves.md` in this repository. Nothing outside.
+
+## Budget and stop
+About 20 minutes. Stop when each spec and each unmerged branch has its line in a table.
+
+## Handed to
+A worker: it is counting and running read-only git commands in two other projects.
+
+---
+
+entry: 35
+kind: question
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 8bde219f4
+summary: What are the established ways in git to tell that a branch holds no work the default branch lacks, and where does each give a wrong answer?
+concerns: move-helper-fixes
+status: open
+
+## Question
+What are the established ways in git to decide that a branch holds nothing the default branch lacks, when counting commits (`git rev-list --count default..branch`) says it does? Candidates to compare: counting only non-merge commits (`--no-merges`); `git cherry` / `git log --cherry-pick --right-only` (patch equivalence); an empty three-dot diff (`git diff default...branch`); a trial merge that changes nothing (`git merge-tree --write-tree` giving the default branch's own tree); comparing trees directly. For each: what it says for (1) a branch holding only a merge commit of the default branch, (2) a branch that was squash-merged, (3) a branch that was rebased and merged, (4) a branch whose only commit was later reverted on the default branch, (5) a branch with real unmerged work, (6) a merge commit that carries hand-made changes (an "evil merge"); and the git version each needs.
+
+The decision served: the helper deletes a branch it counts as merged, in another project, so the test chosen must never say "nothing" for a branch with real work (cases 5 and 6). The answer picks the test and tells us which cases must stay with the owner.
+
+## Where to look
+Git's own documentation (git-cherry, git-merge-tree, git-diff, git-rev-list, git-branch `--merged`), and how one or two established tools decide a branch is safe to delete after a squash merge (for example `git branch -d`'s own rule, and a known branch-cleanup tool). A short look: name the practice with its source and date. The git version on this host (`git --version`).
+
+## Budget and stop
+About 20 minutes. Stop when the table of tests against the six cases is filled, each cell from the documentation or tried in a throwaway repository under `/tmp`.
+
+## Handed to
+A worker: it is outside reading and small trials, and needs no judgment of the plan.
+
+---
+
+entry: 36
+kind: report
+record: research
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: none needed
+base: 8bde219f4
+summary: A divider is raised only by the spec reader's scenario branch (move.mjs line 83) and the reader alone needs to change; "unfinished" is read in seven places off one number (`ahead`, line 208), a merge-only branch is the single real case, and merge-tree against the default branch's tree is the one test that never says "nothing" for real work.
+concerns: move-helper-fixes
+answers: 1, 2, 3
+outcome: answered
+
+## Answer
+
+All line numbers are in `.agents/skills/move-from-old-kit/move.mjs` at 8bde219f4 (667 lines). The follow-up and the log review quote line 170 and line 314; those are the same code, now at 208 and 405.
+
+### Question 1 (a): dividers
+
+**Observed**
+- `readSpec(name, text)` (lines 39-89) is the reader. It splits on `\n` after turning `\r\n` into `\n`, and runs a mode machine: `purpose`, `req`, `scen`.
+- Line order of the tests inside the loop (lines 59-84):
+  - `## Purpose` and any other `##` heading close the scenario and set the mode. A `# ` title is ignored (58-60).
+  - `### Requirement:` opens a requirement and sets mode `req` (61-67). A duplicate title is a problem (65).
+  - `#### Scenario:` opens a scenario and sets mode `scen` (69-73). A scenario outside a requirement is a problem (71).
+  - Any other heading `#`..`######` is a problem: "the heading … is not one the move reads" (74).
+  - Mode `purpose`: every line is kept in `purpose` (75). A `---` here would be kept as text in the purpose.
+  - Mode `req`: every line, blank or not, goes to `req.prose` (76). It becomes the requirement's sentence, with leading and trailing blank lines trimmed (86). A `---` here would be kept inside the sentence.
+  - Mode `scen` (77-83):
+    - A blank line only sets `part = null` (78).
+    - A bold `- **WHEN|THEN|AND|GIVEN**` line starts a part (79-80).
+    - Any other bullet line is a problem: "a scenario line that is not a bold WHEN, THEN, AND or GIVEN" (81).
+    - A non-bullet line while `part` is set is appended to that part's text (82).
+    - A non-bullet line while `part` is null is the divider problem (83): "text in a scenario that is not a bold WHEN, THEN, AND or GIVEN line".
+- `closeScenario` (42-56) raises three more problems: an AND before any WHEN, THEN or GIVEN (50), no WHEN (53), no THEN (54).
+- Why a `---` is refused: in a spec the scenario's last bold line is followed by a blank line, which sets `part = null` (78), and then the `---`. The mode stays `scen` until the next `###` heading. The `---` therefore reaches line 83.
+- The problems come back from `readSpec` into `S.specs[].problems` (line 206), then `S.unreadable` (237). The survey prints them under "THE MOVE CANNOT REWRITE …" (257). `refuseUnreadable` (350) throws the stop `unreadable-spec`: "the move cannot rewrite <file> (<first problem>). Deal with it (the survey lists every problem), then run this again." The tests (213-217) show `check`, `apply` and `finish` each refuse with it.
+- What the rewrite does with a line: `readSpec` keeps only `when`/`then` (`closeScenario` 44-52). `capabilityText` (509) writes only `- WHEN …` and `- THEN …` per scenario, and the requirement's `sentence`.
+  - A blank line in a scenario is dropped (78 sets `part = null`, nothing is stored).
+  - A skipped `---` would add nothing to the output, as long as it is skipped in mode `scen` after a blank line.
+  - Consequence: skipping in mode `scen` alone changes no output. Skipping in mode `req` or `purpose` would not be a skip unless the reader said so, because those modes store every line.
+- Where a `---` would NOT be refused today, and so is silently kept (observed from the code, not a case in the two projects):
+  - after a bold line with no blank line between (82 appends "---" to that part's text; in Markdown that pair is also a setext heading);
+  - in a requirement's prose or the purpose (76, 75).
+- Only `readSpec` has to change for the reader fix. The survey (206, 237, 257), `refuseUnreadable` (350) and `capabilityText` (509) are fed by it and need no change.
+
+**Tests that pin the reader** (`tests/govkit/move-from-old-kit.test.mjs`, 473 lines):
+- Line 211-212: `readSpec('odd', …)` with `- **MAYBE** b` and a scenario without THEN. Two problems; the first matches `/not a bold WHEN, THEN, AND or GIVEN/`.
+- Lines 213-217: a project with an odd spec (AND before any WHEN). The survey lists it under "THE MOVE CANNOT REWRITE …"; `check`, `apply` and `finish` all refuse with `unreadable-spec`.
+- No test has a `---`, a `***`, or a blank-then-prose line inside a scenario. The test fixtures (lines 24-80) hold no divider.
+- The main fixture specs are read in the survey tests (about 190-200), the proposal tests and the apply tests, but none pins the scenario-line rule beyond 211-217.
+
+**Texts that say what the move refuses in a spec**
+- `.agents/skills/move-from-old-kit/SKILL.md` line 209, the error table row `unreadable-spec`: "a spec has a scenario line other than bold WHEN, THEN, AND or GIVEN, or a scenario without a WHEN or a THEN (the survey names each) | deal with that spec (the owner's decision), then start again". This is the only text that says it in words. It does not say that headings other than Requirement and Scenario, a repeated requirement title or a scenario outside a requirement are also refused (lines 59-74, 65, 71); the row is already incomplete.
+- SKILL.md lines 183-184 say GIVEN and AND lines are carried into WHEN or THEN, every scenario kept.
+- `capabilities/distribution.md`, requirement R5 "A project on the old kit can be moved to govkit (R5)" (line 109). Its eight scenarios (Changes in flight, Specs become capabilities, Specs that are better regrouped, A spec that looks out of date, History is kept, Unfinished wants, The old kit is replaced, Places that call the old kit, plus The report) say nothing about what a spec must look like to be read. No requirement text needs to change for the divider fix.
+- `govkit/docs/` (all files), `govkit/design.md`, `govkit/trace.md`, `README.md`: nothing about the spec format or the unreadable refusal. `govkit/trace.md` line 37 only lists the skill as serving R5.
+- Source comment, line 37-38 of the helper: "whose lines are bold WHEN, THEN, AND or GIVEN" and the GIVEN/AND carrying rule.
+
+### Question 1 (b): branches
+
+**Observed: every read of `ahead`** (set once, line 208: `Number(rev-list --count <default>..<branch>)`, 0 on a git failure, so a failed git call counts as merged):
+
+| Line | What it decides |
+|---|---|
+| 208 | sets `ahead` for each `change/*` branch. It also sets `worktree`. |
+| 211 | `S.inFlight`: a branch with `ahead > 0` is a change in flight (name = the part after `change/`). A change folder under `openspec/changes/` (not archive) is in flight on its own (210); the branch only adds `branch`. |
+| 260 | survey line per branch: `<n> commit(s) not on <default>` or `merged into <default>` (+ worktree). |
+| 414 | check: for a branch with `ahead > 0`, refuse if `old-kit/<name>` already exists: "the branch old-kit/<name> already exists, so change/<name> cannot be renamed to it". |
+| 467-468 | the ask text. `gone` (ahead 0) is printed "Branches to be deleted (N), already merged into <default>, so they hold nothing it does not (the report gives each last commit, so it can be made again)"; `branches` (ahead > 0) "Branches to be renamed (N), not merged into <default>, kept unchanged so that govkit does not mistake them for its own changes". |
+| 607 | parked follow-ups (`finish`): `kept = branches.some(ahead > 0 && name === change/<c.name>)`. Kept: summary gets " (branch old-kit/<name>)" and the body says "Its work is unchanged on the branch old-kit/<name> (formerly change/<name>)". Not kept: "It has no unmerged branch". |
+| 609-611 | `finish` loop: `ahead === 0` runs `git branch -D <branch>` and logs the last commit (line 572 `lastCommit`); otherwise `git branch -m change/<n> old-kit/<n>`. This is the deletion. |
+
+The report's line (620) says "Branches deleted, already merged into <default>"; the undo text (621) says to make each deleted branch again at its last commit. Line 621 is what lets a deletion be undone.
+
+**Refusal texts a branch counted as unfinished leads to** (all `check-refused`, built in `problemsOf`, lines 402-415; they are lines the owner reads in the stop):
+1. Line 403: "the change in flight <name> is neither finished nor parked in the proposal" (no line for it in "## Changes in flight"). The only exit is a parked line (below), because "finished" is refused.
+2. Line 405: "the change <name> is still in flight (<branch or folder>); it is not finished: park it with the owner's words, or finish it under the old kit first". This is the text that tells the owner what to do, and it names no way for a branch that only holds a merge commit.
+3. Line 406: "the change <name> is parked with no owner words (\"owner: \\"…\\"\")".
+4. Line 407: "the parked change <name> names no capability of the proposal (or new) after \"for:\"".
+5. Line 411 (the reverse): "the proposal names a change \"<name>\" that the survey does not show in flight". A proposal that parks a merge-only branch would pass today and would be refused here if the reader of `ahead` changed alone.
+6. Line 414: the old-kit rename collision (above).
+7. Line 415 (not about `ahead`): a `change/` branch held by a worktree: "remove that worktree first (git worktree remove <path>)". This holds regardless of `ahead`.
+The follow-up's word "a refusal that names no way out" matches 2 above: it says park or finish, and a parked merge-only branch files a follow-up "Finish the parked change" for work that is not there (607).
+
+**One reading must not split.** A branch with `ahead === 0` is both deleted (610) and, if its change folder is still under `openspec/changes/`, still in flight by folder (210), so it would be asked as "neither finished nor parked" while `finish` would delete its branch. A branch with `ahead > 0` is renamed (610), counted in flight (211), blocks the proposal until parked (403/405), and a parked one gets "(branch old-kit/…)" (607). Moving the test of "holds work" must therefore move lines 211, 260, 414, 467-468, 607 and 610 together; as written all seven read `ahead` or its inverse independently, so a new field (say `holdsWork`) set at 208 and read at those seven is the single change.
+
+**Tests that pin these** (`tests/govkit/move-from-old-kit.test.mjs`):
+- Fixture (lines 98-103): `change/merged-one` made with `git branch` (a plain pointer at main, ahead 0) and `change/open-one` with one real commit adding `src/more.py` (ahead 1). No merge-commit-only branch exists in any fixture.
+- 196-197: `S.inFlight` is `[live-one (folder), open-one (branch)]`, and `S.branches` is `[[merged-one, 0, null], [open-one, 1, null]]`.
+- 202 and 257-258: a branch held by a worktree is refused.
+- 228: the ask text has "Branches to be deleted (1) … change/merged-one (last commit <40 hex> " and "Branches to be renamed (1) … change/open-one → old-kit/open-one".
+- 243-245: the refusals "change in flight open-one is neither finished nor parked", "change open-one is still in flight", "open-one is parked with no owner words".
+- 330, 354, 382: `git branch -f change/merged-one main` to keep the fixture's merged branch merged.
+- 415-436: `finish` deletes the merged branch, renames the open one, the open one keeps its commit and `main..old-kit/open-one` count stays 1.
+- 445: the parked follow-up "Finish the parked change open-one (branch old-kit/open-one)".
+- 454-455: the report lines "Branches deleted, already merged into main (1)", "Branches renamed (1)", and the undo text (`git branch -m old-kit/open-one change/open-one`; making each deleted branch again at its last commit).
+- 463: after a refused finish "nothing was done" (the branches are intact).
+- Nothing pins the refusal wording for a merge-only branch, because none exists in the tests.
+
+**Texts that describe them**
+- `.agents/skills/move-from-old-kit/SKILL.md`:
+  - line 33-34: survey lists "every `change/` branch (merged or not, and any worktree that holds one)";
+  - lines 70-72: `finish` "deletes each `change/` branch already merged into the default branch (the report gives its last commit), renames every other one to `old-kit/<name>`";
+  - lines 103-105 and 108-109: a change in flight is parked or finished under the old kit; "A change cannot be 'finished' while the survey still shows it";
+  - lines 196-199: `finish` "deletes each `change/<name>` branch whose tip is already in the default branch's history" and renames every other. This differs from line 70 and from the code: a merge commit of the default branch is not "in the default branch's history", so this wording is true of the code and the follow-up's case is exactly its edge;
+  - line 211: the `check-refused` row names the branch held by a worktree and an existing `old-kit/<name>`; it does not name the "neither finished nor parked" refusals;
+  - lines 226-227: the undo recipe (rename back; make each deleted branch again).
+- `capabilities/distribution.md` R5 scenario "Changes in flight" (line 112-114): "WHEN a project has a change in flight under the old kit; THEN the move lists it and does not start until it is finished, or the owner says to park it". The scenario does not define "in flight". The R2/R3 scenarios "A leftover branch" (line 82) concern update, not the move.
+- The helper's own ask text (468-469), quoted above, and its report text (620, 621).
+- The follow-up (`bin/govkit follow-up show the-move-helper-treats-a-branch-holding-20261207`; status open, owner's words "1"): "the helper counts commits ... line 170 (ahead > 0)"; approach "Compare content against the default branch instead of counting commits; say in the refusal what the owner can decide".
+- `govkit/audit/log-review-20261207-moves.md`, lines 30, 122, 189-191 and 249: adr-production, 13:42:24, `check-refused`: "the change in flight glossary-file-name-matching is neither finished nor parked". The branch is "one commit ahead" and the commit is only a merge of main with no file difference; the planner found the reason by reading the helper (13:40:33) and needed the owner's yes to a deletion; the log says the message does not tell the owner a no-difference branch can never be "finished", and the other message (now 405) says "park it or finish it under the old kit", which fits neither. Fix noted: "compare content (tree difference against main)". The log's Not-filed list (line 185) says the refusal itself has no follow-up of its own.
+- Git history: `git log` on the helper shows four commits (`9186ffdac`, `22e2ec6d6`, `f4793de28`, `73d50266f`); `git log -S` on both the `rev-list --count` read and the "not a bold WHEN, THEN, AND or GIVEN line" message points to `73d50266f` only. So both behaviours are original, not a later decision with a recorded reason. I found no text that says why commits were counted rather than content.
+
+### Question 2: the two real projects
+
+**Observed (dagster-etl).** I ran the helper's `survey` on `/home/ubuntu/Dev/dagster-etl` now and compared it with `/tmp/rev7/survey-dagster.txt`: the "THE MOVE CANNOT REWRITE" section is identical. dagster-etl has 72 specs; 5 contain a divider-form line and every one of those is in the list. No other spec holds one. (A `git status` there showed nothing to report in the specs; I wrote nothing.)
+
+| Spec | Problem lines | `---` dividers | Other problems | Readable with dividers skipped? | What remains |
+|---|---|---|---|---|---|
+| `dagster-cli-operations` | 2 | 2 (59, 84) | 0 | yes | |
+| `dax-concurrent-extraction` | 6 | 6 (32, 50, 64, 75, 110, 135) | 0 | yes | |
+| `dax-query-component` | 6 | 6 (24, 38, 52, 70, 85, 104) | 0 | yes | |
+| `sync-parallelization` | 2 | 2 (29, 46) | 0 | yes | |
+| `file-resolver-sharepoint` | 8 | 7 (23, 40, 173, 309, 326, 339, 360) | 1 | no | line 434 (427 once the dividers are removed): `- **OR** the runtime uses the log's UTC heartbeat …` in scenario "Correlated run-log freshness is observed", a bullet that is not WHEN/THEN/AND/GIVEN |
+| `canonical-publication-admission` | 10 | 0 | 10 (lines 90-99) | no | one paragraph of requirement text ("The selected-work/output/materialization model SHALL define …") that follows the last scenario's bullets after a blank line, so the reader still sits in the scenario |
+| `optimize-etl-protocol` | 8 | 0 | 8 | no | `### H-0` … `### H-7` headings |
+| `perf-optimization-log` | 1 | 0 | 1 | no | `### Entry schema` heading |
+
+The totals: 23 divider lines in 5 specs, 1 other problem line in one of those 5, and 19 problem lines in 3 specs the divider fix does not touch.
+
+I tested this by running `readSpec` (read only) on each spec with its `---` lines filtered out of the text: the four specs give 0 problems; `file-resolver-sharepoint` gives 1 (the OR line); the other three give the same 10, 8 and 1. The requirements, sentences and scenarios of the specs that were already readable are identical with and without the filter, so a skip does not change anything for them (script `/tmp/q2work/strip.mjs`).
+
+**Where the dividers sit** (script `/tmp/q2work/dividers.mjs`): all 23 are the plain three-dash line `---` with a blank line before and after, placed after the last bullet (or the last continuation line of a bullet; two in `dax-concurrent-extraction` follow tab-indented continuation lines, 110 and 135) of the last scenario of one requirement and before the next `### Requirement:` heading. None is in the middle of a scenario's steps, none is in a requirement's text, none sits before a `####` heading, none follows a bullet without a blank line. No `***`, `___`, longer dash line, indented or trailing-space divider exists in any dagster-etl spec (searched all 72), no front matter at line 1 and no table row `|---|` in the five specs (the grep for lines starting with `|` is 0 in each).
+
+**Observed (adr-production).** Its survey now lists nothing under "THE MOVE CANNOT REWRITE": no spec is unreadable. The move stopped on a branch, not a spec.
+
+**Branches** (`<default>` is `master` in dagster-etl, `main` in adr-production; `merge-tree` is `git merge-tree --write-tree <default> <branch>`, "same" means its tree is the default branch's tree; git 2.43.0):
+
+| Project · branch | ahead | non-merge commits | Content vs default (3-dot / 2-dot) | Merge would change anything? | Real work? |
+|---|---|---|---|---|---|
+| adr · `change/glossary-file-name-matching` (survey: 1 commit not on main; the stopper) | 1 | 0 (one merge commit `4230fb0`, parents `d8efbee` and `4635986` = main's tip: "merge main: OSGK v2.5.8 upgrade") | 3-dot empty; 2-dot empty; branch tree = main tree | no (same tree) | none |
+| adr · the other 5 `change/*` (cover-letter-dates-and-postscripts, glossary-names-and-validation-search-detail, package-assembly-qa-filing, recipient-list-template-fidelity, single-batch-utility) | 0 | 0 | 3-dot empty; 2-dot differs only because main moved on (93-202 files) | no (same tree) | none; survey already says merged |
+| dagster · `change/report-only-ci` (1 commit not on master) | 1 | 1 (`c398161e4` "complete: record first master run for report-only-ci (task 6.4)") | 3-dot: 1 file, +23 lines (`…/2026-11-18-report-only-ci/evidence/ci-run.md`); 2-dot: 10777 files (the branch is 3248 commits behind) | yes (tree differs from master's) | yes: one evidence file; `git cherry` says `+` |
+| dagster · `change/naming-valuation-dashboard-release` (44 commits not on master, held by the worktree `/home/ubuntu/.paseo/worktrees/2hj0i1kf/naming-valuation-dashboard-release`) | 44 | 44 | 3-dot: 359 files, +21835/-266 | yes | yes; `git cherry` gives 43 `+` and 1 `-` |
+| dagster · the other 13 `change/*` | 0 | 0 | not examined branch by branch; the survey counts them as merged and `ahead` is 0 | n/a | n/a |
+
+I did not run merge-tree etc. for the 13 dagster branches counted as merged: they are already merged under both tests (ahead 0 means every commit is in master, so each content test also says nothing).
+
+Three branches in the two projects are counted as unmerged: adr 1 (the merge-only branch) and dagster 2 (report-only-ci, naming-valuation-dashboard-release). A content test (3-dot diff, tree compare against the default's tree, or merge-tree) releases exactly 1, the adr merge-only branch; the two dagster branches keep their rename or park under every candidate test.
+
+
+### Question 3: how to tell a branch holds nothing the default branch lacks
+
+**Trial.** One throwaway repository, `/tmp/q3repo`, built by `/tmp/q3work/trial.sh` on git 2.43.0 (the host's version). Each cell below is from that run, plus the two extra checks marked (x). "Says nothing" = the test reports that the branch holds nothing the default branch lacks. The cases: (1) merge-only branch (the default branch moved on after the merge); (2) two commits squash-merged; (3) one commit cherry-picked (rebased) onto the default branch, which then moved on; (4a) one commit squash-merged then reverted on the default branch; (4b) one commit merged with a merge commit, then reverted on the default branch; (5) one real unmerged commit; (6) a merge of the default branch that carries a hand-made file (`evil.txt`).
+
+| Test | 1 merge-only | 2 squash | 3 rebased | 4a squash, reverted | 4b merged, reverted | 5 real work | 6 evil merge |
+|---|---|---|---|---|---|---|---|
+| `rev-list --count D..B` (the helper now) | 1: work (wrong) | 2: work (wrong) | 1: work (wrong) | 1: work | 0: nothing | 1: work | 1: work |
+| `rev-list --count --no-merges D..B` | 0: nothing (right) | 2: work (wrong) | 1: work (wrong) | 1: work | 0: nothing | 1: work | **0: nothing (WRONG, hides the hand-made file)** |
+| `git cherry D B` / `log --cherry-pick --right-only` (per-commit patch equivalence; counts `+`) | 0: nothing (right) | 2 `+`: work (wrong; squash is not matched commit by commit) | 0: nothing (right) | **0: nothing (WRONG, the patch is in D's history although reverted)** | 0: nothing | 1 `+`: work | **0: nothing (WRONG: merge commits are skipped)** |
+| `git diff --quiet D...B` (3-dot, branch against the merge base) | empty: nothing (right) | CHANGES: work (wrong) | CHANGES: work (wrong) | CHANGES: work (right to be careful) | empty: nothing | CHANGES: work | CHANGES: work (right) |
+| `git merge-tree --write-tree D B` first line equals `D^{tree}` | same: nothing (right) | same: nothing (right) | same: nothing (right) | DIFFERS: work (right: a merge would bring it back) | same: nothing | DIFFERS: work | DIFFERS: work (right; x: still DIFFERS after the default branch moved on) |
+| `B^{tree}` equals `D^{tree}` (tree compare) | differ: work | differ: work | differ: work | differ: work | differ: work | differ: work | differ: work |
+| synthetic squash plus `git cherry` (git-trim / git-delete-squashed: `git cherry D $(git commit-tree B^{tree} -p $(git merge-base D B) -m _)`) | `+` (empty patch counts as `+`, so it keeps a merge-only branch) | `-`: nothing (right) | `-`: nothing (right) | **`-`: nothing (WRONG, same reason as cherry)** | `+` | `+`: work | `+`: work (right) |
+
+Notes on the cells:
+- The tree compare is true only when the branch tip's tree equals the default's tip tree: it says "nothing" only when the default branch has not moved, so it releases the adr case only because main had not moved after the merge (adr: the branch tree equals main's tree, observed). In every case here where the default branch had moved on after the branch (cases 1, 3), it says "work".
+- `merge-tree`: exit status 0 is a clean merge, 1 is conflicts; with conflicts the first line is still a tree oid, followed by the conflicted file entries (x: squash of a line, then the default branch edited the same line later: exit 1, output lists `f.txt` at stages 1 and 2). A test must therefore require exit 0 AND tree equality, and an exit 1 is "work or owner decides", never "nothing". It does not touch the index or working tree and writes only objects.
+- 4a and 4b are the only cases where a patch-equivalence test and a merge test disagree. In 4a a revert on the default branch is a deliberate choice that the owner may have wanted, but a merge would bring the work back, and the helper deletes the only copy; that is why it must stay with the owner.
+- `git branch -d` (git's own rule, observed in the trial): refused for 1, 2 and 3 ("the branch 'c1' is not fully merged"); it accepts only a branch whose tip is reachable from upstream or HEAD, so it frees 4b only. `git branch --merged D` lists the same set (ahead 0).
+
+**Git versions**: `git merge-tree --write-tree` needs 2.38 (commit `1f0c3a29`, "merge-tree: implement real merges"); `git cherry`, `git diff A...B`, `git rev-list --no-merges`, `git commit-tree` and `git cherry --cherry-pick` are old (long before 2.30). The host's git is 2.43.0.
+
+**Observed practice:** the two branch-cleanup tools found use "in `git branch --merged`" first and, for a squash merge, the synthetic-commit-plus-`git cherry` test. See External sources.
+
+**Inferred, not tried:** nothing found says a test of "tree difference" has a case where the 6 cases hide real work other than the ones in the table. The only way I can see merge-tree reporting "same tree" for real work is work whose every change the default branch already has in identical form (cases 2 and 3), which is not work the branch lacks.
+
+**What must stay with the owner (from the trial):** any exit 1 from merge-tree; any DIFFERS; and any case where the answer rests on `git cherry` alone (4a, 6), because patch equivalence calls reverted work and a hand-made merge change "nothing". Cases 2 and 3 are the only ones merge-tree releases that the commit count does not, besides 1, and each of them also needs the owner to see the last commit (the report already gives it).
+
+**Confidence and limits:** the table is from one repository with one instance of each case (a small repo, not a corpus); git 2.43.0 only; the two projects add one real instance of case 1 (adr) and two of case 5 (dagster).
+
+## Repository surfaces
+- `.agents/skills/move-from-old-kit/move.mjs` (667 lines): exists. `readSpec` 39-89 (scenario branch 77-83, closeScenario 42-56); `ahead` set 208; read at 211, 260, 414, 467-468, 607, 610; refusals 402-415; `refuseUnreadable` 350; survey text 257, 260; ask text 468-469; report text 620-621; `capabilityText` 509; `lastCommit` 572.
+- `tests/govkit/move-from-old-kit.test.mjs` (473 lines): exists. Reader tests 211-217; branch tests listed above (196-197, 228, 243-245, 415-463).
+- `.agents/skills/move-from-old-kit/SKILL.md`: exists. Lines 33-34, 70-72, 103-109, 183-184, 196-199, 209 (`unreadable-spec` row), 211 (`check-refused` row), 226-227.
+- `capabilities/distribution.md`: exists. R5 at line 109; scenario "Changes in flight" 112-114; "A leftover branch" 82-84 (update, not the move).
+- `govkit/docs/`, `govkit/design.md`, `govkit/PLAN.md`, `govkit/needs.md`, `README.md`: exists; no text on the spec format or the in-flight test. `govkit/trace.md` line 37: lists the skill as serving R5.
+- `govkit/audit/log-review-20261207-moves.md`: exists; the adr-production story (lines 30, 122, 185, 189-191, 249).
+- Follow-up `the-move-helper-treats-a-branch-holding-20261207` (open, for distribution): exists.
+- `/tmp/rev7/survey-dagster.txt`: exists; the dagster survey the question names (unchanged against a fresh survey run).
+- `/home/ubuntu/Dev/dagster-etl/openspec/specs/{dagster-cli-operations,dax-concurrent-extraction,dax-query-component,sync-parallelization,file-resolver-sharepoint,canonical-publication-admission,optimize-etl-protocol,perf-optimization-log}/spec.md`: exists (read only).
+- `/home/ubuntu/Dev/adr-production` branches (`change/*`, six) and `/home/ubuntu/Dev/dagster-etl` branches (fifteen): exists (read only).
+- Scratch files, not part of the repository: `/tmp/q2work/dividers.mjs`, `/tmp/q2work/strip.mjs`, `/tmp/q2-survey-dagster.txt`, `/tmp/q3work/trial.sh`, `/tmp/q3repo`.
+
+## External sources
+- git-merge-tree documentation, https://git-scm.com/docs/git-merge-tree (as fetched 2026-12-08, current docs): `--write-tree` performs a merge without touching index or working tree and prints the resulting tree; exit 0 clean, 1 conflicts. Commit `1f0c3a29da3515d88537902cd267cc726020eea5` "merge-tree: implement real merges" (git 2.38): "exit status of 0 (clean), 1 (conflicts present), anything else (merge could not …)".
+- git-delete-squashed, https://github.com/not-an-aardvark/git-delete-squashed/ (page as read 2026-12-08; its date is not shown in what I read): deletes squash-merged branches with a synthetic commit of the branch's tree on its merge base and `git cherry`. The same method answers the Stack Overflow question https://stackoverflow.com/questions/43489303/ ("How can I delete all git branches which have been 'Squash and Merge' via GitHub?", the answer by Clay scored 149 in what I saw). Its open issue #12 (2020-06-16) says the `git cherry` test fails when commits were applied in more than one merge (stacked branches).
+- git-trim (cpetersen/git-trim, https://github.com/cpetersen/git-trim, README as read): trims a branch when it is in `git branch --merged` (deleted with `git branch -d`), or by the same synthetic-commit-plus-`git cherry` test, or by a merged GitHub PR. Its date is not shown.
+- Stack Overflow https://stackoverflow.com/questions/41946475/ "git: why can't I delete my branch after a squash merge?": `git branch -d` refuses a squash-merged branch; I confirmed that in the trial (`error: the branch 'c2' is not fully merged`).
+- The git manual's own rule for `git branch -d` is not quoted from the documentation by me; I observed the behaviour in the trial only.
+
+## What this changes
+- **The decision on dividers.** For dagster-etl, skipping a `---` line is enough for four of the five specs (dagster-cli-operations, dax-concurrent-extraction, dax-query-component, sync-parallelization) and not for file-resolver-sharepoint (one `- **OR**` bullet) nor for the other three unreadable specs (a prose paragraph, eight `###` headings, one `###` heading). Every divider in the project sits between a requirement's last scenario and the next `###` heading with a blank line either side, so skipping only a bare `---` line (after blank-trimming) in scenario mode loses nothing and changes no output. Only `readSpec` has to change (a skip at about line 83, or before 78); the survey, the refusal and the rewrite need no change. Two edges the item may want to state: a `---` with no blank line before it is today absorbed into the bullet above it (82), and a `---` in a requirement's text or the purpose is today kept as text (75-76); the item says what it does with those.
+- **Text to change with it:** only the `unreadable-spec` row of SKILL.md (line 209), which should say a divider line is not refused; and tests: one new `readSpec` case with a divider. R5 needs no new wording unless the owner wants the reading rule written down.
+- **The decision on branches.** `ahead` is the one value behind seven reads (211, 260, 414, 467-468, 607, 610). A branch cannot be both counted finished and holding work unless these change together; a field such as "holds work" set at 208 and read at those places does that. SKILL.md lines 70-72 and 196-199 already describe two different rules ("already merged" and "whose tip is already in the default branch's history") and should be made one. The refusal at 405 should say what the owner can decide for a branch counted as unfinished (the log review and the follow-up ask for this); a branch that holds nothing needs none.
+- **Which test.** Of the five tests tried, only the merge-tree test (exit 0 and the resulting tree equal to the default branch's tree) never said "nothing" for real work (cases 5 and 6) in the trial and also releases the squash and rebase cases (2, 3); `--no-merges` and `git cherry` both wrongly say "nothing" for the evil merge (6), and `git cherry` also for a reverted squash (4a). The cost: it needs git 2.38 or later and an exit-1 or differing tree must go to the owner.
+- **Effect in the two real projects.** One branch (adr-production `change/glossary-file-name-matching`) would be released by any content test (3-dot, tree compare, merge-tree, or `--no-merges`); the two real dagster branches stay in flight or renamed; the other 18 `change/*` branches (5 in adr-production, 13 in dagster-etl) are already merged under the commit count.
+
+## Not checked
+- I did not read every call site of `refuseUnreadable` (350); I took the flow from the tests (213-217).
+- I did not run the helper's test suite and did not change any file in this repository other than this result file.
+- The 13 dagster `change/*` branches counted as merged: only the survey's status was used; the five merged adr branches were examined.
+- I did not read the full text of the other 64 dagster specs for forms other than the divider-form line (my search covered `---`, `***`, `___`, longer dash runs and front matter only); the survey is the evidence that nothing else beyond the 8 listed specs is unreadable.
+- Case 4 was tried with a single commit and a revert on the default branch only; a partial revert was not tried. The evil merge was tried with one added file only (not a change to an existing file's lines).
+- I did not read git's `git-branch` or `git-cherry` manual pages for the cells; the behaviour was observed in the trial. Dates of the third-party tools were not shown in what I read.
+- The `<default>` for the survey in dagster-etl is `master`; I took it as the helper does (`S.default`) and did not check how the helper chooses it.
+
+## Supersedes
+none

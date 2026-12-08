@@ -2075,3 +2075,84 @@ Build sessions-run-themselves now, as the change session-orchestration. The othe
 ## Follow-ups read
 As read at the first approval; nothing new bears on the correction.
 
+
+---
+
+entry: 21
+kind: approval
+record: governance-ledger
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: Approve
+base: 8bde219f4
+summary: One item wanted: the move reads specs with divider lines and lets go of branches that hold nothing, changing the move requirement of distribution
+concerns: move-helper-reads-dividers-and-empty-branches (distribution)
+checked: 2026-12-08T03:35:49.946Z
+recorded: 2026-12-08T03:35:58.586Z
+
+## Approved
+- item move-helper-reads-dividers-and-empty-branches
+
+## Shown to the owner
+First look (a first guess): risk high, openness middle, reach low.
+
+### Item 1 of 1: The move reads specs with dividers and lets go of empty branches
+
+- Capability: distribution (existing)
+- Depends on: nothing
+
+**Contributes to**
+
+- distribution: the one-time move of a project from the old kit stops only for what the owner really has to decide, not for a divider line or a branch that holds nothing.
+- Objective: Owner's time: the owner is not asked to repair specs or to approve deleting a branch when nothing is at stake; Outcome: a branch with real work is still never deleted.
+
+**Why**
+
+The move refuses a spec because of a `---` divider line between requirements, which stops five specs in dagster-etl. It also counts a branch that holds only a merge of the main branch as unfinished work, which stopped the move of adr-production with a message that names no way out.
+
+**What changes**
+
+- A `---` divider line standing on its own after a scenario no longer makes a spec unreadable. It is left out of the capability the move writes, and nothing else about the spec changes.
+- Every other line the move cannot read today is still refused: requirement text inside a scenario, an `- **OR**` line, headings that are not requirements or scenarios.
+- A branch counts as unfinished only when it holds work the main branch lacks. The test is a trial merge: if merging the branch into the main branch would change nothing, the branch holds nothing. Such a branch is treated like a merged one everywhere: not listed as in flight, deleted at the finish, its last commit given in the report so it can be made again.
+- When the trial merge would change something, would conflict, or cannot be run, the branch counts as holding work and stays with the owner, as today.
+- The refusal for a branch that holds work says how much it holds and names every way out: finish it under the old kit, park it with the owner's words, or delete it on the owner's yes if they say nothing in it is wanted.
+
+**You will see**
+
+- The survey of dagster-etl no longer lists dagster-cli-operations, dax-concurrent-extraction, dax-query-component and sync-parallelization as unreadable, and lists only the `- **OR**` line for file-resolver-sharepoint. The other three unreadable specs are listed as before.
+- The survey of adr-production shows the branch `change/glossary-file-name-matching` as holding nothing the main branch lacks, and no longer as a change in flight.
+- The survey of dagster-etl still shows its two branches with real work (report-only-ci, naming-valuation-dashboard-release) as unfinished.
+
+**Not included**
+
+- Any other unreadable line: requirement text inside a scenario, an `- **OR**` line, other headings. They stay refusals, for the owner to decide in the project.
+- Other divider forms (`***`, `___`), and a `---` in the middle of a scenario's lines or of a requirement's text: none exists in the projects to move, and they are read as today.
+- Any edit in dagster-etl or adr-production, and running their moves: this changes the helper only.
+- The other open follow-ups about the move.
+
+### If you say yes
+
+- The wanted item is recorded: item 1, The move reads specs with dividers and lets go of empty branches (move-helper-reads-dividers-and-empty-branches).
+
+Recommended next step: Build this item now: two moves wait on it (dagster-etl and adr-production). It depends on nothing, and nothing depends on it.
+## How it was worked out
+The owner approved ("Approve") this ask: "Teach the helper to skip `---` dividers, which clears five specs without touching the project. … plan the helper fix through the kit, together with the merge-only branch fault." Two faults of the move helper were named: a `---` divider inside a scenario makes a spec unreadable, and the open follow-up on a branch holding only a merge commit. The request ruled out the other unreadable lines and the move's other follow-ups. Proposed from the research and not yet discussed with the owner: the divider is skipped only where it stands alone after a scenario; a branch holds nothing when a trial merge would change nothing, which also frees squash-merged and rebased branches; a doubt counts as work; the refusal names three ways out. The research showed that skipping dividers clears four of the five specs, the fifth keeping one `- **OR**` line; the ask says so.
+
+## Research relied on
+- 36: the divider fault sits in one place and a skip there changes nothing written; four specs clear and file-resolver-sharepoint keeps one line; the trial merge is the only test tried that never called real work "nothing", and it frees exactly the adr-production branch in the two projects.
+
+## Capabilities and overlaps
+distribution, existing: its purpose names the one-time move from the old kit, and the move requirement (R5) is where what the move stops for is said; the three new scenarios state what the move does with a branch and a spec, which is that requirement's subject, and no other capability has the same WHEN. No new capability. Overlaps: none found with a wanted item; the open plan session-orchestration changes no file of the move.
+
+## Why these items
+One item: both faults stop a real move today, sit in the same helper and requirement, and are checked by the same surveys; apart they would be two rounds of the same files. It is one outcome: the move stops only for what the owner has to decide.
+
+## What comes next
+Build this item now: two moves wait on it (dagster-etl and adr-production). It depends on nothing, and nothing depends on it.
+
+## Follow-ups read
+- the-move-helper-treats-a-branch-holding-20261207: taken up by move-helper-reads-dividers-and-empty-branches.
+- every other open follow-up for distribution (a-change-to-the-move-helper-landed-while-20261207, follow-ups-filed-by-the-move-are-labelle-20261207, the-move-s-survey-could-list-every-place-20261206, the-move-from-the-old-kit-carries-a-proj-20261206, finish-gives-no-account-of-what-it-alrea-20261206, when-the-fifth-project-has-moved-from-th-20261206, windows-change-approval-does-not-recogni-20261207, project-check-runs-without-installed-dep-20261207, a-project-updated-to-a-release-that-know-20261207, git-store-mjs-and-install-mjs-now-import-20261206, the-project-settings-reader-has-no-test-20261206, an-update-skips-a-project-whose-main-che-20261206): left; the owner said nothing else from the move's open follow-ups joins this change, and the rest are not about the move.
