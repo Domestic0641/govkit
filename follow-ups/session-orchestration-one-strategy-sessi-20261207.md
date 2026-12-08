@@ -29,5 +29,5 @@ none
 - for: new capability
 - seen-in: profiles
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: sessions-run-themselves (the owner said: Appprbe)
