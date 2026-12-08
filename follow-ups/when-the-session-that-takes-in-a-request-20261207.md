@@ -29,5 +29,5 @@ none
 - for: planning
 - seen-in: direct work
 - project: none
-- status: open
-- note:
+- status: taken
+- note: taken: work-has-one-place-and-owner (the owner said: Appprbe)
