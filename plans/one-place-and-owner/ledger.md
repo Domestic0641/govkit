@@ -857,8 +857,8 @@ none
 none
 
 ## Findings
-- [open] At the first look `govkit level` still tells a main session that is weaker than the planner's profile to "Stop and ask the owner before anything else is put to them", and a stronger one to offer the cheaper planner, for work beyond simple on a host that can start a planner too; the card and the ratings rule now say such a main session is not compared, so the command's line and the card disagree. Read in the code, not run · evidence: `govkit/bin/lib/level.mjs` `setFirstLook` (the last line of its output, `standingTextSafe`), `govkit/bin/lib/models.mjs` `standingText`; task 4 changed only the intent routes · touches: tasks
-- [open] The route `accepted` renames the calling session `done · <change>` whoever it is, so a main session that completes simple work is named `done · <change>`; after that `govkit name <keyword>` and `start planning` leave it so, because a `main · …` name never replaces a `done · …` title. A main session would keep the finished change's name. Read in the code, not run · evidence: `govkit/bin/lib/complete.mjs` `finish` (the rename of `own`), `govkit/bin/lib/launch.mjs` `renameSession` (the `kept` line) · touches: tasks
+- [accepted] At the first look `govkit level` still tells a main session that is weaker than the planner's profile to "Stop and ask the owner before anything else is put to them", and a stronger one to offer the cheaper planner, for work beyond simple on a host that can start a planner too; the card and the ratings rule now say such a main session is not compared, so the command's line and the card disagree. Read in the code, not run · evidence: `govkit/bin/lib/level.mjs` `setFirstLook` (the last line of its output, `standingTextSafe`), `govkit/bin/lib/models.mjs` `standingText`; task 4 changed only the intent routes · touches: tasks · why: owner a and a: steps 4.7 and 4.8, the first look gives no stop or switch for work beyond simple where a planner can start
+- [accepted] The route `accepted` renames the calling session `done · <change>` whoever it is, so a main session that completes simple work is named `done · <change>`; after that `govkit name <keyword>` and `start planning` leave it so, because a `main · …` name never replaces a `done · …` title. A main session would keep the finished change's name. Read in the code, not run · evidence: `govkit/bin/lib/complete.mjs` `finish` (the rename of `own`), `govkit/bin/lib/launch.mjs` `renameSession` (the `kept` line) · touches: tasks · why: owner a and a: steps 5.6 and 5.7, only the change's planner is renamed done; 5.8 adds the emptied-folder test task 1 left out
 - [note] The planning card's step `understand` now carries the start of a planner for an already-wanted item; that step is also printed on simple work's card, where its sentence says simple work goes on at `develop-meaning` · evidence: `govkit/cards/planning.md`, step 4
 
 ---
@@ -877,3 +877,150 @@ summary: the owner's words on the route findings, which needed none
 
 ## Rounds answered
 - none: the route needed no owner, so no round is answered
+
+---
+
+entry: 16
+kind: approval
+record: plan-ledger
+plan: one-place-and-owner
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a25600-6c05-71c4-9bb5-e1ca42fba8c7
+authority: i think first look is just the asessement at the item stage. its not different. approve and begin
+base: 97855b5a1
+summary: The item ask names the planner's model and why, and the first look is never a stop of its own
+approved: revised meaning
+re-check: in context: the owner's answer "a and a" to task 8's two findings and to the model at the item ask; one new scenario and one new task, well under half the Meaning
+checked: 2026-12-08T17:07:47.598Z
+recorded: 2026-12-08T17:08:41.850Z
+
+## Approved
+The Meaning part of plans/one-place-and-owner/plan.md as checked (fingerprint ca36ee185549).
+## Shown to the owner
+### How it will be built
+
+- The session you talk to in the main workspace is a main session, named `main · <topic>`. It takes your request, has a research worker gather the facts and shows you the item.
+- For work beyond simple, at your yes to what is wanted the kit makes the change's branch, folder and workspace and starts one planner there, named `planning · <change>`, on the profile the ratings call for. That planner owns the change to its end, and you hear from it in that workspace. While the planner's session is there, the kit refuses the main session's writes for that change and names the planner; once it is closed or never came up, the main session may act again.
+- Telling a main session to work on an item that is already wanted starts the planner the same way. "Approve and stop" starts nothing.
+- Simple work, one-line fixes included, stays as today: the main session plans it with one ask for the item and its plan together. Moving it to its own planner is the next item.
+- The item ask names the model the planner will start on and the ratings that picked it, beside the choice whether to begin planning. The first look is part of working out the item and never a stop of its own.
+- The main session is no longer stopped at the first look or at your yes over the planner's model; the planner is started on the right one, and only the session that writes the plan is compared with the plan's profile.
+- The planner is its own session, not a child of the main session, so its asks do not ping the main session. Its workers stay its children in the change's workspace.
+- When a change ends, its workers are closed, its folder is removed and made again empty, so the planner can still answer you; it is renamed `done · <change>` on acceptance and stays, with its workspace, for you to read, talk to and close.
+- At your yes to the plan, the change's branch is first brought up to date with `main`, so the planner and its workers work on current code.
+- A session that plans reads at most three files itself before research (a project may set another number) and gives the first look without reading code. Nothing counts this; the card states the limit.
+- Left out: a strategy role, an inbox, escalation, moving a running session, counting what a session read, a notice to the main session when a change ends, and your idea of a review before the plan's yes (offered as a follow-up).
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Intake | main session | takes the request, has research done, shows the item, asks; for work beyond simple the kit starts the planner at the yes and the main session steps back; simple work stays with it, as today |
+| Folder and workspace | the yes to what is wanted | made then for work beyond simple (today: at the plan's yes); a withdraw removes them while nothing is saved there; the branch is brought up to `main` at the plan's yes |
+| Planner | change's workspace | its own session, named `planning · <change>`, on the ratings' profile, first message from the records |
+| Old session | after the hand-on | every command that writes for that change is refused, naming the planner, while the planner's session is there |
+| Model check | at the first look and the yes to what is wanted | the main session is not compared with the planner's profile when a planner is started; the item ask names the planner's model and why |
+| Names | main checkout; change; acceptance | `main · <topic>` (kit while scoping, else the agent with `govkit name`); `<role> · <change>`; `done · <change>` |
+| End | acceptance, withdraw | workers closed, folder removed and made again empty, planner and workspace kept |
+| Reading | planning card, research rule | at most three files (project setting) before research; first look without code |
+
+### Simpler alternatives considered
+
+- Keep the hand-on as today, started by hand with a brief: the planner would still sit in the main workspace until the plan's yes, so a change would keep two places.
+- Say "the old session writes nothing more" only in the rules, as today: nothing stops a session that forgets.
+- Make the change's folder only at the plan's yes and start the planner in the main workspace: the planner cannot be moved later (tried live), so it would never sit with its workers.
+
+### Risks and assumptions
+
+- Assumes: Paseo cannot move a running session to another workspace (checked: tried live and read from its source, research on this change).
+- Assumes: a session can be started in a workspace made on a fresh worktree, and named from inside and outside (checked: tried live, research on this change).
+- Assumes: closing a workspace closes every session in it at once, mid-turn too; a session whose folder was removed and made again takes its next turn (checked: tried live, entry 49).
+- Assumes: the change `one-readable-timer` makes workers show in the app's list of what is running; this plan relies on it and does not do it; this change is put to you for acceptance only after `one-readable-timer` is merged (not checked)
+- Risk: an empty folder stays for each finished change → it is harmless and ignored by git; tidying old ones can be a follow-up.
+- Risk: a closed change's workspace stays listed until you close it → it is named `done · <change>`, one click closes both.
+- Risk: a place that reads where a change stands is missed, so a change is treated as open too early or a branch is left behind → the places are listed from the research and each kind has a test; the withdraw path that removes a bare branch is reused and tested.
+- Risk: the main session ignores the refusal and edits files by hand → the refusal names the planner, and the delivery review sees edits outside the plan.
+- Risk: the check of whether the planner's session is there reads it wrongly → when it cannot be read the refusal lifts, so the worst case is today's behaviour.
+- Risk: this change and `one-readable-timer` both change the hand-over code → whichever merges second takes the other's code first.
+- Risk: tasks 1 to 6 change the same files → they are handed one after another in that order, not side by side.
+
+### The ratings
+
+- Risk: middle: every change beyond simple work will start through the new hand-on at the yes and end through the new end of a change; faults in the refusal, the withdraw, the host fallback and the end show only when those paths run, so each path has its own test; a revert undoes it, and a no still removes a bare branch
+- Openness: middle: the item fixes what is wanted; the start, the stop on the old session and the end of a change each had a few workable ways, now chosen
+- Reach: high: over a dozen parts change: the reading of where a change stands in ten command files, the hand-on, launch, completion, settings, the command, two cards, three rules and six documents, used by every session
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+- New scenario "The planner at the item ask" and task 10: the item ask names the planner's profile, model and effort and the ratings that picked it (owner: a and a, second a).
+- The first look gives no stop or switch for work beyond simple where a planner can start (task 8's finding 1; step 4.7).
+- Only the change's planner is renamed done at acceptance (task 8's finding 2; step 5.6); the emptied-folder test added (5.8).
+
+## Follow-ups read
+- worker-results-written-as-blockquotes-be-20261208 · Worker results written as blockquotes ("> " before every line) are read as empty sections by the receipt (open when the Meaning was checked)
+- when-govkit-open-and-the-route-that-star-20261208 · When `govkit open` and the route that starts the plan reviewer run for one change, Paseo ends up with two workspaces for the change's worktree (open when the Meaning was checked)
+- the-text-a-worker-that-is-out-is-the-sam-20261208 · The text "A worker that is out" is the same in four cards; by the placement guide text that two or more actions judge by belongs in one shared place (a rule, or the preamble every card shares) (open when the Meaning was checked)
+- the-summary-of-a-proof-that-names-two-te-20261208 · The summary of a proof that names two test files counts only the first file's tests, so the record does not show the second file's result (open when the Meaning was checked)
+- the-planner-sets-a-research-scope-in-pro-20261208 · The planner sets a research scope in proportion to the problem and sends as many workers as full coverage needs; a research report that comes back incomplete is assessed and a new researcher is sent for what is missing (open when the Meaning was checked)
+- the-kit-omits-the-background-mark-so-a-w-20261208 · The kit omits the background mark, so a worker inherits it from its planner and is hidden when the planner runs in a hidden workspace; the kit could say so at the hand-over or set the mark explicitly (open when the Meaning was checked)
+- the-capability-table-of-govkit-design-md-20261208 · The capability table of `govkit/design.md` has no row for `model-selection`, though `capabilities/model-selection.md` exists and `AGENTS.md` names it among the concerns (open when the Meaning was checked)
+- status-shows-whole-minutes-only-a-hand-o-20261208 · Status shows whole minutes only; a hand-over filed by another session's takeover is not marked in the status list (open when the Meaning was checked)
+- several-research-workers-can-be-out-for-20261208 · Several research workers can be out for one change at the same time, each on its own question, so that fact-finding for a plan runs side by side (open when the Meaning was checked)
+- open-ended-exploration-needs-its-own-way-20261208 · Open-ended exploration needs its own way of working: the first research question states the need and asks what the host or the code already offers for it, and an option is not rejected as 'cannot be done' until it has been tried or is marked untried (open when the Meaning was checked)
+- high-priority-the-owner-s-ranking-superf-20261208 · HIGH PRIORITY (the owner's ranking): superficial and incomplete research is allowed through. Nothing between a research worker's return and the plan checks that the report covers the scope asked or goes deep enough (open when the Meaning was checked)
+- govkit-design-md-what-the-kit-does-not-g-20261208 · `govkit/design.md`, "What the kit does not guarantee", still says "The mechanics of sessions … Commands own them" beside a new capability named `sessions`; the line is true of the mechanics, but a reader may take it to mean that nothing about sessions is guaranteed (open when the Meaning was checked)
+- ask-paseo-s-makers-for-a-finish-notice-o-20261208 · Ask Paseo's makers for a finish-notice option on `paseo run` (tell a named session when this one ends), so the kit need not call the service behind the agent tools (open when the Meaning was checked)
+- a-service-call-that-fails-with-no-error-20261208 · A service call that fails with no error code (Node's "bad port") is read as an uncertain start, not as "nothing was made", so the hand-over is recorded failed and the planner went to `blocked` (open when the Meaning was checked)
+- a-planner-on-a-stronger-profile-than-the-20261208 · A planner on a stronger profile than the work calls for switches to the cheaper planner right after the first look, before it researches and writes the plan, not at its first ask (open when the Meaning was checked)
+- when-risk-is-rated-high-the-plan-s-revie-20261207 · When risk is rated high, the plan's reviewer moves one profile up (open when the Meaning was checked)
+- what-the-agent-says-to-the-owner-at-the-20261207 · What the agent says to the owner at the simple ask is not compared with the composed text the approval records as shown (open when the Meaning was checked)
+- the-testing-standard-is-distilled-what-t-20261207 · The testing standard is distilled: what the kit measures or enforces, what stays guidance, and plan fields for a test's size and lane (open when the Meaning was checked)
+- the-re-check-line-of-a-revised-meaning-n-20261207 · The re-check line of a revised meaning names what the revision adds beyond the review's findings (open when the Meaning was checked)
+- the-planning-card-does-not-say-which-id-20261207 · The planning card does not say which id the launcher's tool takes when an agent changes its own session's model: the Paseo agent id, not the session id the kit prints (open when the Meaning was checked)
+- the-one-ask-for-simple-work-is-long-for-20261207 · The one ask for simple work is long for a small fix and says some things twice (open when the Meaning was checked)
+- the-everyday-test-run-was-over-its-180-s-20261207 · The everyday test run was over its 180 s target twice in a row (193 s, then 231 s) after the profiles change added cases (open when the Meaning was checked)
+- the-capability-table-in-govkit-design-md-20261207 · The capability table in `govkit/design.md` has no row for `model-selection` (it has `project-processes`, which has no file in `capabilities/`), and `AGENTS.md` says there are ten capabilities where the folder holds eleven (open when the Meaning was checked)
+- test-the-profile-rules-by-replaying-fini-20261207 · Test the profile rules by replaying finished plans and deliveries on two profiles and comparing what each finds, inside one rating cell (open when the Meaning was checked)
+- setting-a-model-for-one-task-takes-the-p-20261207 · Setting a model for one task takes the planner's own reason, so that --owner holds only the owner's words (open when the Meaning was checked)
+- restarting-an-action-on-an-open-change-d-20261207 · Restarting an action on an open change drops the owner's recorded yes, so the owner is asked to approve the same plan again (open when the Meaning was checked)
+- planning-can-be-handed-on-only-from-insi-20261207 · Planning can be handed on only from inside a started planning: after the plan's route the hand is refused, and on the simple path the offer of a cheaper planner comes at the last planning ask (open when the Meaning was checked)
+- paseo-inspect-json-keys-model-thinking-a-20261207 · `paseo inspect` JSON keys `Model`/`Thinking` are read with no contract test (already raised in entry 11; only to be filed once) (open when the Meaning was checked)
+- govkit-models-and-the-session-reading-de-20261207 · `govkit models` and the session reading depend on the real `paseo inspect` JSON keys (`Model`, `Thinking`); a contract test against Paseo's output would catch a rename (open when the Meaning was checked)
+- count-how-often-a-plan-review-sends-an-a-20261207 · Count how often a plan review sends an approved plan back to the owner for a second yes (open when the Meaning was checked)
+- an-escalation-ladder-and-an-inbox-where-20261207 · An escalation ladder and an inbox: where a blocked worker or session turns, and one place the owner sees what waits for them (open when the Meaning was checked)
+- after-the-owner-s-feedback-on-an-ask-the-20261207 · After the owner's feedback on an ask, the next ask shows only what changed, and asks to approve the text shown before with the changes described; the full text is shown once (open when the Meaning was checked)
+- after-the-first-look-two-outputs-still-n-20261207 · After the first look, two outputs still name the wrong profile called for: start planning on re-entry names the intake profile though the plan has ratings, and govkit models for a change says no ratings yet after the intent route (open when the Meaning was checked)
+- a-worker-s-result-with-one-blank-line-to-20261207 · A worker's result with one blank line too many between entries fails to parse, and a failed hand-over cannot be taken again after the file is corrected (open when the Meaning was checked)
+- a-worker-s-packet-says-to-run-only-the-n-20261207 · A worker's packet says to run only the named tests of its own task, never the full suite (open when the Meaning was checked)
+- a-one-word-yes-is-recorded-with-a-long-a-20261207 · A one-word yes is recorded with a long agent-written '[to: ...]' and, at completion, as the owner's confirmation of scenarios the owner was never shown (open when the Meaning was checked)
+- a-delivered-task-is-handed-again-wheneve-20261207 · A delivered task is handed again whenever a later task changes a file it reads, though its own steps and code are untouched (open when the Meaning was checked)
+- the-live-check-has-no-fixed-default-mode-20261206 · The live check has no fixed default model; its model is chosen from what is being tested and the model that has been or will be used for that behaviour (open when the Meaning was checked)
+- research-entries-are-numbered-when-writt-20261206 · Research entries are numbered when written, so two changes drafting at once can take each other's numbers before a plan cites them (open when the Meaning was checked)
+- execute-says-nothing-is-left-to-hand-whe-20261206 · Execute says nothing is left to hand when a delivery-review finding was settled corrected (open when the Meaning was checked)
+- a-research-report-does-not-close-the-que-20261206 · A research report does not close the questions it answers, and a packet can carry the question without its report (open when the Meaning was checked)
+- a-relative-xdg-config-home-is-silently-i-20261206 · A relative `XDG_CONFIG_HOME` is silently ignored for `$HOME` (as the task says); `govkit models` does not say which host file it read or that none was found (open when the Meaning was checked)
+- a-project-s-slow-lane-runs-apart-from-th-20261206 · A project's slow lane runs apart from the loop, on the home laptop through remote-test, each run recorded and a failure filed as a follow-up (open when the Meaning was checked)
+- a-model-named-for-one-hand-over-is-recor-20261206 · A model named for one hand-over is recorded without the owner's words (open when the Meaning was checked)
+- tasks-that-write-cards-rules-the-constit-20261205 · Tasks that write cards, rules, the constitution or documents go once to a named strong model, with the related documentation in context. (open when the Meaning was checked)
+- a-change-to-the-constitution-that-the-re-20261205 · A change to the constitution that the request did not name is its own line in the ask, and what the owner proposes is filed with their words, not offered back. (open when the Meaning was checked)
+- a-later-item-on-model-selection-and-cont-20261204 · A later item on model selection and context management: research the criteria for what stays in the planning session's context and what goes to a fresh worker, and which model each role uses. (open when the Meaning was checked)

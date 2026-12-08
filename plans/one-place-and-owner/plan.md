@@ -10,7 +10,8 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 - For work beyond simple, at your yes to what is wanted the kit makes the change's branch, folder and workspace and starts one planner there, named `planning · <change>`, on the profile the ratings call for. That planner owns the change to its end, and you hear from it in that workspace. While the planner's session is there, the kit refuses the main session's writes for that change and names the planner; once it is closed or never came up, the main session may act again.
 - Telling a main session to work on an item that is already wanted starts the planner the same way. "Approve and stop" starts nothing.
 - Simple work, one-line fixes included, stays as today: the main session plans it with one ask for the item and its plan together. Moving it to its own planner is the next item.
-- The main session is no longer stopped at your yes over the planner's model; the planner is started on the right one, and only the session that writes the plan is compared with the plan's profile.
+- The item ask names the model the planner will start on and the ratings that picked it, beside the choice whether to begin planning. The first look is part of working out the item and never a stop of its own.
+- The main session is no longer stopped at the first look or at your yes over the planner's model; the planner is started on the right one, and only the session that writes the plan is compared with the plan's profile.
 - The planner is its own session, not a child of the main session, so its asks do not ping the main session. Its workers stay its children in the change's workspace.
 - When a change ends, its workers are closed, its folder is removed and made again empty, so the planner can still answer you; it is renamed `done · <change>` on acceptance and stays, with its workspace, for you to read, talk to and close.
 - At your yes to the plan, the change's branch is first brought up to date with `main`, so the planner and its workers work on current code.
@@ -23,6 +24,7 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 - `govkit/bin/lib/hand.mjs`: the planning hand-on makes the change's place when it is missing, starts the planner there as its own session with a first message written from the records, and records which session handed it on; one check refuses that session's writes while the planner's session is there · used by: the intent route, a main session's start of a wanted item, a mid-change hand-on, every command that writes for a change.
 - `govkit/bin/lib/launch.mjs`: the names `main · …` and `done · …`; starting the planner as an independent session in the change's workspace; reading whether a session is there · used by: hand, start, completion.
 - `govkit/bin/lib/complete.mjs`: acceptance and withdraw close the workers, remove the folder and make it again empty, leave every workspace on the change's folder unarchived, and on acceptance rename the calling planner `done · <change>` · used by: completion and the `withdrawn` route.
+- `govkit/bin/lib/plan.mjs`: the composed item ask names the planner's profile, model and effort and the ratings that picked it · used by: the intent check and its ask.
 - `govkit/bin/lib/config.mjs`: a project setting for the number of files a planning session reads itself (default three), printed on the planning card · used by: start planning.
 - `govkit/bin/govkit.mjs`: `govkit name <keyword>`, with which an agent names its main session by topic, host-neutral; `--items` on `hand` in the option list and usage · used by: main sessions.
 - `govkit/cards/planning.md`, `govkit/cards/completion.md`: who does what (main session: request, research, item, simple work; planner: the plan to the end), the yes that starts the planner, the reading limit and a first look without code, commands run from the main folder after the change's folder is removed · used by: every planning and completion session.
@@ -42,7 +44,7 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 | Folder and workspace | the yes to what is wanted | made then for work beyond simple (today: at the plan's yes); a withdraw removes them while nothing is saved there; the branch is brought up to `main` at the plan's yes |
 | Planner | change's workspace | its own session, named `planning · <change>`, on the ratings' profile, first message from the records |
 | Old session | after the hand-on | every command that writes for that change is refused, naming the planner, while the planner's session is there |
-| Model check | at the yes to what is wanted | the main session is not compared with the planner's profile when a planner is started |
+| Model check | at the first look and the yes to what is wanted | the main session is not compared with the planner's profile when a planner is started; the item ask names the planner's model and why |
 | Names | main checkout; change; acceptance | `main · <topic>` (kit while scoping, else the agent with `govkit name`); `<role> · <change>`; `done · <change>` |
 | End | acceptance, withdraw | workers closed, folder removed and made again empty, planner and workspace kept |
 | Reading | planning card, research rule | at most three files (project setting) before research; first look without code |
@@ -93,6 +95,11 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 - **Choice:** when a planner is started at the yes, the main session is not compared with the planner's profile and is not stopped for it; the session that writes the plan is compared, as today. For simple work, or where the host cannot start a session, the main session plans and is compared as today.
 - **Why:** the planner is started on the right profile anyway, so the stop asked a question whose answer was already given (your answer 4 A).
 - **Rejected:** keeping today's check at the yes.
+
+### The planner's model at the item ask
+- **Choice:** for work beyond simple on a host that can start a planner, the item ask the kit composes has a line naming the profile the planner will start on, its model and effort, and the ratings that picked it; the first look gives no stop of its own.
+- **Why:** your answer (2 A, after task 8): item definition is the main session's step, and it comes with a recommended model and the ask whether to begin planning.
+- **Rejected:** leaving it to the next item, which reworks the same ask.
 
 ### The reading limit
 - **Choice:** stated on the planning card and in the research rule, with the number printed from a project setting (default three); the first look is given without reading code. Nothing counts it.
@@ -147,6 +154,7 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 | work-has-one-place-and-owner | The ratings pick each role's profile | Intake | Unchanged: the session that takes a request is told the intake profile and gives the first look | proof |
 | work-has-one-place-and-owner | The ratings pick each role's profile | The planner | Unchanged: the planner's profile follows the ratings | proof |
 | work-has-one-place-and-owner | The ratings pick each role's profile | One planner | The main session writes the item; the plan is written by the one planner started for the change, which owns it to the end; simple work stays with the main session | owner |
+| work-has-one-place-and-owner | The ratings pick each role's profile | The planner at the item ask | When you are asked to approve what is wanted, the ask says which model the planner will start on and why | owner |
 | work-has-one-place-and-owner | The ratings pick each role's profile | A session on a weaker profile | Unchanged for the session that writes the plan; the main session is no longer stopped at your yes over the planner's profile, since the planner is started on it | proof |
 | work-has-one-place-and-owner | The ratings pick each role's profile | Where a session stands | Unchanged | proof |
 | work-has-one-place-and-owner | The ratings pick each role's profile | Changing the session's model | Unchanged | proof |
@@ -195,6 +203,8 @@ Reach: high: over a dozen parts change: the reading of where a change stands in 
 - The model check at the yes: a main session weaker than the planner's profile is not stopped when a planner is started, and is stopped as today for simple work and where no session can be started · the stop could stay or vanish for the wrong case · `action-intent.test.mjs` beside the existing `planner-weaker` pins · task 4.
 - The end of a change: on acceptance and withdraw the workers are closed, the folder removed and made again empty, every workspace on the change's folder left unarchived, and on acceptance the calling planner renamed `done · <change>`; the route's last lines say to run later commands from the main folder · the planner could be closed or left unable to answer · `hand-end.test.mjs`, `launch.test.mjs` · task 5.
 - Names: `start planning` in the main checkout names the caller `main · <change>`; `govkit name <keyword>` names it `main · <keyword>` and says so on a host without names · a regression would name the main session `planning ·` again · `launch.test.mjs`, `convenience.test.mjs` · task 6.
+- The first look and the item ask: for work beyond simple where a planner can start, the first look gives no stop or switch and the item ask names the planner's profile, model and why; for simple work and where none can start, as today · a stop could survive at the first look, or the line show where no planner starts · `action-intent.test.mjs` beside the first-look tests, and `check-route.test.mjs` · tasks 4 and 10.
+- The `done` name only for the planner: a main session completing simple work keeps its name; a later change of the same name opens in an emptied folder · a main session could be named after a finished change, or a name be blocked by an empty folder · `hand-end.test.mjs`, `open.test.mjs` · task 5.
 - The reading limit: the setting is read with a default of three, a bad value is refused, and the planning card prints the number · a typo in the key would be silently ignored · `models.test.mjs` · task 7.
 - No test for the texts of cards, rules and documents: their wording is checked by the reviews; the rendered static block of `AGENTS.md` is pinned by `render.test.mjs`, which task 8 keeps current. Simple work's one procedure (`render.test.mjs`) is unchanged.
 - The project's check (`node --test tests/govkit/*.test.mjs`, about 230 s, over its 180 s target): the new cases go into existing files and replace the cases they change; no new file.
@@ -264,7 +274,7 @@ Where: a worker
 
 ### 4. The main session is not compared with the planner's profile at the yes
 Realizes: The ratings pick each role's profile
-Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/render.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/check-route.test.mjs`
+Read: `govkit/bin/lib/action.mjs`, `govkit/bin/lib/models.mjs`, `govkit/bin/lib/level.mjs`, `govkit/bin/lib/render.mjs`, `tests/govkit/action-intent.test.mjs`, `tests/govkit/render.test.mjs`, `tests/govkit/check-route.test.mjs`
 Actions: none
 - 4.1 `govkit/bin/lib/action.mjs`: the intent routes compare the session with the planner's profile (`plannerStanding`, `planner-weaker`) only when the work is simple or the host cannot start a session; when a planner is started, they do not, and the ask does not offer to switch for the planner.
 - 4.2 `tests/govkit/action-intent.test.mjs`: the cases of the Tests section for this task.
@@ -272,6 +282,8 @@ Actions: none
 - 4.4 `tests/govkit/render.test.mjs`: the pin of the planning card's stages ("planning has two stages") includes the `meaning` stage task 1 added.
 - 4.5 `govkit/bin/lib/action.mjs`: `intent approved` (approve and stop) does not compare the session with the planner's profile either, for work beyond simple where the host can start a session: the plan will be written by a planner started later.
 - 4.6 `tests/govkit/check-route.test.mjs`: the pin of that comparison at `intent approved` is changed to match 4.5, kept for simple work.
+- 4.7 `govkit/bin/lib/level.mjs`: at the first look, for work beyond simple on a host that can start a planner, `setFirstLook` prints the profile the planner will start on and does not tell the session to stop or to offer a switch; for simple work, or where no planner can be started, as today.
+- 4.8 `tests/govkit/action-intent.test.mjs`: a case for each branch of 4.7 beside the first-look tests.
 Proof: `node --test tests/govkit/action-intent.test.mjs tests/govkit/render.test.mjs tests/govkit/check-route.test.mjs` passes.
 Where: a worker
 Profile: cheap-executor: a bounded change whose proof a command runs.
@@ -285,7 +297,10 @@ Actions: none
 - 5.3 `govkit/bin/lib/action.mjs`: withdraw does the same without the rename.
 - 5.4 `tests/govkit/hand-end.test.mjs`: the cases of the Tests section for this task.
 - 5.5 `tests/govkit/launch.test.mjs`: workspaces on the change's folder are left out of the archive.
-Proof: `node --test tests/govkit/hand-end.test.mjs tests/govkit/launch.test.mjs` passes.
+- 5.6 `govkit/bin/lib/complete.mjs`: acceptance renames the calling session `done · <change>` only when it is the change's planner (it runs in the change's folder, or the planner's hand-over names it); a main session that completed simple work keeps its name.
+- 5.7 `tests/govkit/hand-end.test.mjs`: a main session completing simple work is not renamed.
+- 5.8 `tests/govkit/open.test.mjs`: a later change of the same name is made in the emptied folder of an ended change.
+Proof: `node --test tests/govkit/hand-end.test.mjs tests/govkit/launch.test.mjs tests/govkit/open.test.mjs` passes.
 Where: a worker
 
 ### 6. Main sessions are named by topic
@@ -342,3 +357,13 @@ Actions: none
 Proof: `grep -l "done · " govkit/docs/hand-over.md govkit/docs/completion.md` names both files; the delivery review reads the rest of what was written.
 Where: a worker
 Profile: strong-architect: it writes the kit's documents.
+
+### 10. The item ask names the planner's model
+Realizes: The ratings pick each role's profile
+Read: `govkit/bin/lib/plan.mjs`, `govkit/bin/lib/action.mjs`, `govkit/bin/lib/models.mjs`, `tests/govkit/check-route.test.mjs`
+Actions: none
+- 10.1 `govkit/bin/lib/plan.mjs`: `intentParts` takes an optional planner line and prints it in the item ask, before "If you say yes": the profile, its model and effort, and the ratings that picked it.
+- 10.2 `govkit/bin/lib/action.mjs`: the intent check passes that line for work beyond simple when the host can start a planner, read from the first look; none otherwise.
+- 10.3 `tests/govkit/check-route.test.mjs`: the line is in the ask for work beyond simple and absent for simple work and where no planner can start.
+Proof: `node --test tests/govkit/check-route.test.mjs` passes.
+Where: a worker
