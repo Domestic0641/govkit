@@ -148,9 +148,105 @@ Yes. Research #36 reads every surface the meaning touches (reader, the seven rea
 - The SKILL.md error-table row for `check-refused` does not list the "neither finished nor parked" and "called finished" refusals, and the `unreadable-spec` row omits headings, repeated titles and scenarios outside a requirement · why: an agent reading the guide cannot tell every reason the move stops · seen: SKILL.md lines 209 and 211, research #36 · for: distribution
 
 ## Findings
-- [open] The trial merge writes objects into the surveyed project: `git merge-tree --write-tree` added one object to a throwaway repository's store, so the survey is no longer read-only and the acceptance surveys of dagster-etl and adr-production would write into those projects, while the plan says the test "touches no file", the surveys "only read those projects" and no action needs a yes. Either run it against a temporary object directory (tried: the project's store did not change) and have the verdict test assert the store is unchanged, or name the write as an action needing the owner's yes · evidence: this review's trial, git 2.43.0; plan sections "Decisions › How holds nothing is decided" and "Actions that need a yes" · touches: tasks
-- [open] A branch deleted for holding nothing can be made again from its last commit only until git prunes it: under the change such a branch may hold commits no other ref reaches, deleting the branch deletes its reflog, and `git gc` may prune them after `gc.pruneExpire` (two weeks by default). The plan's mitigation for a wrong verdict and the item's "so it can be made again" rest on that undo. Settle by keeping such branches' tips under a ref (or renaming them as the others), or by saying the time limit in the report, the undo text, the guide and the risk · evidence: move.mjs 609-611 and 621; SKILL.md 226-227; plan "Risks and assumptions" · touches: meaning
+- [corrected] The trial merge writes objects into the surveyed project: `git merge-tree --write-tree` added one object to a throwaway repository's store, so the survey is no longer read-only and the acceptance surveys of dagster-etl and adr-production would write into those projects, while the plan says the test "touches no file", the surveys "only read those projects" and no action needs a yes. Either run it against a temporary object directory (tried: the project's store did not change) and have the verdict test assert the store is unchanged, or name the write as an action needing the owner's yes · evidence: this review's trial, git 2.43.0; plan sections "Decisions › How holds nothing is decided" and "Actions that need a yes" · touches: tasks · why: Owner: "1 agree": the trial merge writes to a temporary store, and a test checks the project's store is unchanged
+- [corrected] A branch deleted for holding nothing can be made again from its last commit only until git prunes it: under the change such a branch may hold commits no other ref reaches, deleting the branch deletes its reflog, and `git gc` may prune them after `gc.pruneExpire` (two weeks by default). The plan's mitigation for a wrong verdict and the item's "so it can be made again" rest on that undo. Settle by keeping such branches' tips under a ref (or renaming them as the others), or by saying the time limit in the report, the undo text, the guide and the risk · evidence: move.mjs 609-611 and 621; SKILL.md 226-227; plan "Risks and assumptions" · touches: meaning · why: Owner: "2 rename then but also post upgrade ask user which to keep": empty branches are renamed, and the report asks which to keep
 - [note] Task 2.6 changes the text of two refusals that the existing table matches by regex (`change in flight open-one is neither finished nor parked`, `change open-one is still in flight`); the added counts must not break those rows, or the rows are updated with the plan's new case · evidence: test file 242-243
 - [note] The task proofs match by test name ("divider", "holds"); tasks 1.1 and 2.1 should name the new cases with those words, or the proof runs nothing new · evidence: plan tasks 1 and 2, Proof lines
 - [note] A failing trial merge for the verdict test can be made with a branch of unrelated history, which `merge-tree --write-tree` refuses without `--allow-unrelated-histories`; the survey line for such a branch must cope with an unknown file count · evidence: git-merge-tree documentation; plan task 2.4
 - [note] The survey's fingerprint gains the new fields, so a move applied under the old helper stops at finish with `survey-changed`; it fails safe and no project is known to be mid-move · evidence: move.mjs `surveyFingerprint`, `finish`
+
+---
+
+entry: 3
+kind: approval
+record: plan-ledger
+plan: move-helper-fixes
+action: planning
+route: plan written
+date: 2026-12-08
+session: 01a253b0-1fe7-72a8-ae47-a0ae198a2f32
+authority: Yes
+base: 467f2aec0
+summary: The move helper stops calling a spec unreadable because of a `---` divider line standing on its own after a scenario; the line is left out and nothing else abou
+approved: revised meaning
+re-check: in context: plan review findings 2.1 and 2.2
+checked: 2026-12-08T03:43:01.152Z
+recorded: 2026-12-08T03:45:44.549Z
+
+## Approved
+The Meaning part of plans/move-helper-fixes/plan.md as checked (fingerprint feac3e80a9f2).
+## Shown to the owner
+### How it will be built
+
+- The move helper stops calling a spec unreadable because of a `---` divider line standing on its own after a scenario; the line is left out and nothing else about reading a spec changes.
+- The helper decides whether a branch is unfinished by a trial merge instead of by counting commits: a branch whose merge into the main branch would change nothing holds nothing, and no longer counts as a change in flight anywhere.
+- A branch counts as holding work whenever the trial merge would change something, would conflict or cannot be run, so a doubt never leads to a deletion. Today a failed check counts as merged; that is closed too.
+- A branch that holds nothing is not deleted: it is renamed `old-kit/<name>` like a branch with work, so nothing can be lost, and the move's report lists these branches and asks the owner which to keep; the others are deleted only on that yes. Only branches already fully merged are deleted, as today.
+- The refusal for a branch that holds work says how much it holds and names the three ways out: finish it under the old kit, park it, or have it deleted on the owner's yes.
+- In practice: four dagster-etl specs become readable and a fifth keeps one line to decide; adr-production's stopped branch is let go. Nothing is written in either project, and no move is run.
+
+### What changes where
+
+| Part | Where | What changes |
+|---|---|---|
+| Reading a spec | the helper's spec reader, in a scenario, when no step is open | a line that is exactly `---` is skipped; every other line is read as today |
+| "Holds work" | set once in the survey for each `change/` branch | true unless a trial merge into the main branch is clean and gives the main branch's own content; false only then |
+| Every use of the commit count to decide something | changes in flight, the survey's branch line, the rename check, the ask's two branch lists, the parked follow-up, the delete-or-rename at the finish | each reads "holds work" instead, so a branch is never both deleted and counted as unfinished |
+| The survey's branch line | one line per branch | three kinds: merged; holds nothing the main branch lacks (with its commit count); holds work (commits and files changed) |
+| The refusal for an unfinished change with a branch | the check's message | adds how much the branch holds and the third way out: delete it on the owner's yes, then survey again |
+| The guide | the error table and the two passages on which branches the finish deletes | one rule, the same as the code; a divider is named as not refused |
+
+### Simpler alternatives considered
+
+- Leave merge commits out of the count: not chosen, because a merge commit can carry hand-made changes, and the trial showed this test then calls real work "nothing".
+- Compare the branch with the point where it left the main branch: it frees the adr-production branch and needs no recent git, but it answers a different question from "would merging change anything" and picks one of several starting points when branches were merged back and forth. Not chosen for a test that leads to a deletion.
+- Change only the refusal's wording: not chosen, because the owner would still be asked to approve deleting a branch that holds nothing.
+
+### Risks and assumptions
+
+- Assumes: the projects to move run git 2.38 or later (checked: this host has 2.43.0; an older git makes every unmerged branch count as work, as today).
+- Assumes: a clean trial merge that gives the main branch's own content means the branch holds nothing the main branch lacks (checked: seven cases tried in research #36, one instance each; a partial revert was not tried).
+- Risk: the test wrongly says "nothing" for a branch with work → the branch is renamed, never deleted by the move, and the owner decides after the move whether to delete it; a branch deleted later can be made again from its last commit only until git prunes it (about two weeks), which the report says.
+- Risk: a divider is skipped where it mattered → it is skipped only where a blank line is already dropped, and the specs that were readable before read the same with and without their dividers (checked in research #36).
+
+### The ratings
+
+- Risk: high: the move decides, in another project, which branches count as holding nothing, so a wrong test could hide unfinished work there; both fixes also relax a refusal.
+- Openness: middle: the divider fix has one answer, but there were a few ways to decide that a branch holds nothing and what the refusal should offer.
+- Reach: low: one part, the move helper with its tests and guide, which no other part of the kit depends on.
+
+After your yes: the plan's tasks are written, a fresh reviewer reviews it and looks for a better way, then it is built and checked by a fresh session, and you are asked to accept it.
+
+### Actions that need your yes
+
+None are needed beyond this change's own branch and the project's publishing setting.
+
+### If you say yes
+
+- The plan's tasks are written next, then reviewed, then built.
+- Only the actions listed above are taken; any other stops the work and is asked about alone.
+
+### Your choice
+
+1. Approve and begin (recommended): the plan's tasks are written next, then reviewed, then built, and you are asked to accept it.
+2. Approve and hold: your yes is recorded and the tasks are written and reviewed, and then nothing is built until you say to go ahead.
+3. Revise: nothing is recorded; tell me what to change.
+4. Withdraw: the change is dropped and nothing is recorded.
+
+Say yes to approve and begin.
+## What changed
+revised meaning; changed since the last approval: Risk, Executive summary, Parts affected, Actions that need a yes, Decisions, Risks and assumptions, How each scenario is shown
+## Follow-ups read
+- windows-change-approval-does-not-recogni-20261207 · Windows change approval does not recognise govkit changes (open when the Meaning was checked)
+- the-move-helper-treats-a-branch-holding-20261207 · The move helper treats a branch holding only a merge commit as unfinished work and blocks the move, and its refusal names no way out (open when the Meaning was checked)
+- project-check-runs-without-installed-dep-20261207 · Project check runs without installed dependencies; say so (open when the Meaning was checked)
+- follow-ups-filed-by-the-move-are-labelle-20261207 · Follow-ups filed by the move are labelled 'seen in direct work' (open when the Meaning was checked)
+- a-project-updated-to-a-release-that-know-20261207 · A project updated to a release that knows `intake` and `profiles` cannot be read by an older kit; the same holds for any new key in `govkit.yaml`, because the reader refuses unknown keys (open when the Meaning was checked)
+- a-change-to-the-move-helper-landed-while-20261207 · A change to the move helper landed while another project's move was in flight and changed what that move needs; improvements the owner approved were left out while the report said all were done (open when the Meaning was checked)
+- when-the-fifth-project-has-moved-from-th-20261206 · When the fifth project has moved from the old kit, remove the move skill's folder, its tests and the requirement that describes the move (open when the Meaning was checked)
+- the-project-settings-reader-has-no-test-20261206 · The project settings reader has no test of its own (open when the Meaning was checked)
+- the-move-s-survey-could-list-every-place-20261206 · The move's survey could list every place that names a path under `openspec/`, `roadmaps/` or `improvements/`, and names of the old kit in capitals (open when the Meaning was checked)
+- the-move-from-the-old-kit-carries-a-proj-20261206 · The move from the old kit carries a project's old model choices into its govkit settings (open when the Meaning was checked)
+- git-store-mjs-and-install-mjs-now-import-20261206 · git-store.mjs and install.mjs now import each other (open when the Meaning was checked)
+- finish-gives-no-account-of-what-it-alrea-20261206 · `finish` gives no account of what it already did when a later step fails (after the branch commit, the records or some renames), unlike `apply` (open when the Meaning was checked)
+- an-update-skips-a-project-whose-main-che-20261206 · An update skips a project whose main checkout has a running agent, not only a change with one (open when the Meaning was checked)

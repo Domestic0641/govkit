@@ -1,25 +1,26 @@
 # Plan: move-helper-fixes
 
 Items: move-helper-reads-dividers-and-empty-branches
-Risk: high: the move deletes, in another project, each branch it counts as holding nothing, so a wrong test could delete unfinished work there; both fixes also relax a refusal.
+Risk: high: the move decides, in another project, which branches count as holding nothing, so a wrong test could hide unfinished work there; both fixes also relax a refusal.
 Openness: middle: the divider fix has one answer, but there were a few ways to decide that a branch holds nothing and what the refusal should offer.
 Reach: low: one part, the move helper with its tests and guide, which no other part of the kit depends on.
 
 ## Executive summary
 - The move helper stops calling a spec unreadable because of a `---` divider line standing on its own after a scenario; the line is left out and nothing else about reading a spec changes.
-- The helper decides whether a branch is unfinished by a trial merge instead of by counting commits: a branch whose merge into the main branch would change nothing holds nothing, and is treated like a merged branch everywhere.
+- The helper decides whether a branch is unfinished by a trial merge instead of by counting commits: a branch whose merge into the main branch would change nothing holds nothing, and no longer counts as a change in flight anywhere.
 - A branch counts as holding work whenever the trial merge would change something, would conflict or cannot be run, so a doubt never leads to a deletion. Today a failed check counts as merged; that is closed too.
+- A branch that holds nothing is not deleted: it is renamed `old-kit/<name>` like a branch with work, so nothing can be lost, and the move's report lists these branches and asks the owner which to keep; the others are deleted only on that yes. Only branches already fully merged are deleted, as today.
 - The refusal for a branch that holds work says how much it holds and names the three ways out: finish it under the old kit, park it, or have it deleted on the owner's yes.
 - In practice: four dagster-etl specs become readable and a fifth keeps one line to decide; adr-production's stopped branch is let go. Nothing is written in either project, and no move is run.
 
 ## Parts affected
-- `.agents/skills/move-from-old-kit/`: the helper reads a divider line and tests a branch by a trial merge; its guide says the same in the places that describe what is refused and which branches are deleted · used by: an agent moving a project from the old kit, on the owner's word; no other part of the kit calls it and no release holds it
+- `.agents/skills/move-from-old-kit/`: the helper reads a divider line and tests a branch by a trial merge; its guide says the same in the places that describe what is refused and which branches are deleted, renamed or offered for deletion after the move · used by: an agent moving a project from the old kit, on the owner's word; no other part of the kit calls it and no release holds it
 - `tests/govkit/move-from-old-kit.test.mjs`: new cases for a divider and for branches that hold nothing or hold work in different ways · used by: the kit's test run
 - `capabilities/distribution.md`: the move requirement gains three scenarios, written at acceptance by the kit · used by: readers of the requirements
 - Evidence read: the saved survey of dagster-etl and a fresh one, the branches of adr-production and dagster-etl, the log review of the moves of 2026-12-07 (`govkit/audit/log-review-20261207-moves.md`), the follow-up taken up, and a trial of seven branch cases in a throwaway repository (research #36)
 
 ## Actions that need a yes
-- none: every task writes only on this change's own branch. The surveys of dagster-etl and adr-production that show the result only read those projects.
+- none: every task writes only on this change's own branch. The surveys of dagster-etl and adr-production that show the result only read those projects: the trial merge writes its objects to a temporary store that is removed afterwards, never to the project's. Deleting a renamed empty branch after the move is not part of this change; the report only asks.
 
 ## What changes where
 
@@ -45,7 +46,7 @@ Reach: low: one part, the move helper with its tests and guide, which no other p
 - **Rejected:** other divider forms and other places, and removing every `---` line before reading; no project to move needs them, and each would change what is written.
 
 ### How "holds nothing" is decided
-- **Choice:** a trial merge of the branch into the main branch (`git merge-tree --write-tree`), which touches no file: clean, and the result equal to the main branch's content, means the branch holds nothing. Everything else means it holds work: a different result, a conflict, a failed command, or a git older than 2.38.
+- **Choice:** a trial merge of the branch into the main branch (`git merge-tree --write-tree`), run with its objects written to a temporary store and the project's own store only read, so it changes nothing in the project: clean, and the result equal to the main branch's content, means the branch holds nothing. Everything else means it holds work: a different result, a conflict, a failed command, or a git older than 2.38.
 - **Why:** of the five tests tried on seven cases it is the only one that never said "nothing" for real work, including a merge with hand-made changes and work that was merged and later reverted (research #36). It also frees a branch whose work reached the main branch by a squash or a rebase, which is the same fact.
 - **Rejected:** counting non-merge commits and patch comparison (`git cherry`), which both called real work "nothing" in the trial.
 
@@ -54,15 +55,20 @@ Reach: low: one part, the move helper with its tests and guide, which no other p
 - **Why:** seven places read the count independently; changing some would let a branch be deleted and still be asked about.
 - **Rejected:** changing the count itself to zero for an empty branch, which would make the survey say "merged" of a branch that is not.
 
+### A branch that holds nothing is kept until the owner says
+- **Choice:** it is renamed `old-kit/<name>`, not deleted; the report lists these and asks the owner which to keep; the rest are deleted on that yes, after the move.
+- **Why:** the owner's words: "rename then but also post upgrade ask user which to keep"; a deleted branch with commits nothing else reaches can be pruned by git after about two weeks (plan review finding 2.2).
+- **Rejected:** deleting it at the finish with its last commit in the report, which is safe for two weeks only.
+
 ### A doubt counts as work
 - **Choice:** when the trial merge cannot be run, the branch holds work. Today a failed count reads as zero, so as merged.
-- **Why:** the deletion is the only step here that can lose something.
+- **Why:** a wrong verdict must never lose work.
 - **Rejected:** refusing the whole move on a failed check; the owner can still park or finish the change.
 
 ## Risks and assumptions
 - Assumes: the projects to move run git 2.38 or later (checked: this host has 2.43.0; an older git makes every unmerged branch count as work, as today).
 - Assumes: a clean trial merge that gives the main branch's own content means the branch holds nothing the main branch lacks (checked: seven cases tried in research #36, one instance each; a partial revert was not tried).
-- Risk: the test wrongly says "nothing" and the finish deletes a branch with work → the report gives each deleted branch's last commit and how to make it again, the ask lists every branch to be deleted before the owner's yes, and the tests cover a real commit, a merge with hand-made changes and a conflict.
+- Risk: the test wrongly says "nothing" for a branch with work → the branch is renamed, never deleted by the move, and the owner decides after the move whether to delete it; a branch deleted later can be made again from its last commit only until git prunes it (about two weeks), which the report says.
 - Risk: a divider is skipped where it mattered → it is skipped only where a blank line is already dropped, and the specs that were readable before read the same with and without their dividers (checked in research #36).
 
 ## How each scenario is shown
@@ -80,7 +86,7 @@ Reach: low: one part, the move helper with its tests and guide, which no other p
 | move-helper-reads-dividers-and-empty-branches | A project on the old kit can be moved to govkit | Unfinished wants | Unchanged. | proof |
 | move-helper-reads-dividers-and-empty-branches | A project on the old kit can be moved to govkit | The old kit is replaced | Unchanged. | proof |
 | move-helper-reads-dividers-and-empty-branches | A project on the old kit can be moved to govkit | Places that call the old kit | Unchanged. | proof |
-| move-helper-reads-dividers-and-empty-branches | A project on the old kit can be moved to govkit | The report | Unchanged: a deleted branch is reported with its last commit, also when it was deleted because it held nothing. | proof |
+| move-helper-reads-dividers-and-empty-branches | A project on the old kit can be moved to govkit | The report | The report lists the renamed branches that hold nothing, with their last commits, and asks which to keep; the deleted ones are only those fully merged, as before (held nothing. | proof |
 
 ## Not included
 - Other unreadable lines (requirement text inside a scenario, an `- **OR**` line, other headings): they stay refusals.
@@ -98,13 +104,15 @@ Reach: low: one part, the move helper with its tests and guide, which no other p
 
 - A spec whose scenarios are followed by a `---` line, with blank lines round it, reads with no problem and gives the same requirements and scenarios as the same spec without the line; and a `- **OR**` line and prose after a blank line in a scenario are still problems in a spec that also has dividers · a later change to the reader refuses dividers again, or the skip swallows a line that should stop the move · two direct calls of the spec reader on inline text, in-process, beside the existing reader case in `tests/govkit/move-from-old-kit.test.mjs` · task 1
 - Each kind of branch gets the right verdict in a survey: a branch holding only a merge of the main branch, a branch whose commit was squashed into the main branch, and a branch whose work was merged and whose main branch then moved on, hold nothing; a branch with a real commit, a branch whose merge commit carries a hand-made file, a branch whose merge would conflict, and a branch for which the trial merge fails, hold work · the deletion of a branch with real work in another project, the one loss this change could cause · one new case that builds one temporary repository with these branches and reads the survey; a temporary repository is needed because the verdict is git's own (the existing fixture of this file is the same kind), and it is removed by the file's existing cleanup · task 2
-- A branch that holds nothing is not a change in flight, is listed in the ask among the branches to be deleted with its last commit, is deleted at the finish and reported with its last commit; a branch that holds work is still renamed and its parked follow-up still names it · a use of the old count left behind, so that a branch is deleted and still asked about · the merge-only branch added to the existing fixture's finish case, whose assertions on the two existing branches stay · task 2
+- A branch that holds nothing is not a change in flight, is listed in the ask among the branches to be renamed as holding nothing, is renamed at the finish (not deleted) and named in the report's question which to keep, with its last commit; a fully merged branch is still deleted; a branch that holds work is still renamed and its parked follow-up still names it · a use of the old count left behind, so that a branch is deleted and still asked about · the merge-only branch added to the existing fixture's finish case, whose assertions on the two existing branches stay · task 2
 - The refusal for an unfinished change with a branch says how many commits and files the branch holds and names the three ways out · the owner is again stopped with no way out · one row in the existing table of refusals, matching the three ways as machine-read parts of the message are not available, so the row checks the count and the word for each way and no full sentence · task 2
+- The survey writes nothing into the project's git store: the verdict case counts the store's objects before and after the survey and finds them equal · the trial merge leaking objects into another project (plan review finding 2.1) · the same temporary repository, one more assertion · task 2
+- The case names hold the words the Proof lines select ("divider", "holds"), and the two refusal rows of the existing table are kept matching after the added counts (plan review notes 2.3, 2.4) · tasks 1 and 2
 - No testing guide names a size or budget for this file beyond `tests/TESTING.md` (60 s for a file alone); the new cases add one temporary repository and a handful of git calls, a few seconds. The surveys of dagster-etl and adr-production are shown to the owner at acceptance and are not tests.
 
 ### Documentation
 
-- `.agents/skills/move-from-old-kit/SKILL.md` · the agent that runs a move · users · which lines in a spec stop the move and that a lone `---` after a scenario does not; one rule, said once and pointed to from the other passage, for which branches the finish deletes (those a merge into the main branch would not change) and which it renames; what the owner can decide for a branch that holds work, the deletion on their yes included, and that the survey is run again after it; that the test needs git 2.38 or later and what happens without it · task 3
+- `.agents/skills/move-from-old-kit/SKILL.md` · the agent that runs a move · users · which lines in a spec stop the move and that a lone `---` after a scenario does not; one rule, said once and pointed to from the other passage, for which branches the finish deletes (fully merged only) and which it renames (every other, those that hold nothing included); that after the move the agent asks the owner which renamed empty branches to keep and deletes the rest on their yes; what the owner can decide for a branch that holds work, the deletion on their yes included, and that the survey is run again after it; that the test needs git 2.38 or later and what happens without it · task 3
 
 ### 1. A divider line after a scenario is skipped
 Realizes: A project on the old kit can be moved to govkit
@@ -121,14 +129,14 @@ Realizes: A project on the old kit can be moved to govkit
 Read: `.agents/skills/move-from-old-kit/move.mjs` (`survey` where the branches and the changes in flight are set, `surveyText`'s branch line, `problemsOf`'s loops over the changes in flight and the branches, the ask's two branch lists, `finish`'s parked follow-ups, its delete-or-rename loop and its report lines, `tryGit`, `lastCommit`), `tests/govkit/move-from-old-kit.test.mjs` (`oldProject`, the survey case, "refuses each broken rule, naming what is wrong", the finish case)
 Actions: none
 - 2.1 `tests/govkit/move-from-old-kit.test.mjs`: the cases of the Tests section for the verdicts, for the uses of the verdict, and for the refusal
-- 2.2 `.agents/skills/move-from-old-kit/move.mjs`: the survey gives each `change/` branch one verdict, holds work or not. A branch with no commit the main branch lacks holds none. Otherwise it holds none only when `git merge-tree --write-tree <main> <branch>` exits 0 and its tree is the main branch's tree; a different tree, a conflict, any other exit, a failed command and a failed commit count all give "holds work". For a branch that holds work the survey also keeps how many files differ from the point where it left the main branch
-- 2.3 `.agents/skills/move-from-old-kit/move.mjs`: every place that compares the commit count with zero to decide something reads the verdict instead: the changes in flight, the check for an existing `old-kit/` branch, the ask's lists of branches to delete and to rename, the parked follow-up's branch, and the delete-or-rename at the finish. No place decides from the count
+- 2.2 `.agents/skills/move-from-old-kit/move.mjs`: the survey gives each `change/` branch one verdict, holds work or not. A branch with no commit the main branch lacks holds none. Otherwise it holds none only when `git merge-tree --write-tree <main> <branch>` exits 0 and its tree is the main branch's tree; a different tree, a conflict, any other exit, a failed command and a failed commit count all give "holds work". For a branch that holds work the survey also keeps how many files differ from the point where it left the main branch. The trial merge writes its objects to a temporary store (the project's own store read as an alternate) that is removed afterwards; the project's store gains nothing. A branch with unrelated history, which the trial merge refuses, holds work, and its file count may be shown as unknown
+- 2.3 `.agents/skills/move-from-old-kit/move.mjs`: every place that compares the commit count with zero to decide something reads the verdict instead: the changes in flight, the check for an existing `old-kit/` branch, the ask's lists of branches to delete and to rename, the parked follow-up's branch, and the delete-or-rename at the finish: a fully merged branch is deleted, every other is renamed `old-kit/<name>`. No place decides from the count
 - 2.4 `.agents/skills/move-from-old-kit/move.mjs`: the survey's branch line says one of three things: merged into the main branch; so many commits, and a merge into the main branch would change nothing; so many commits and files not on the main branch
-- 2.5 `.agents/skills/move-from-old-kit/move.mjs`: the ask's heading for the branches to be deleted and the report's heading for the deleted ones are true of both kinds (merged, or a merge would change nothing), and still say the last commit is given so that a branch can be made again
+- 2.5 `.agents/skills/move-from-old-kit/move.mjs`: the ask lists the branches that hold nothing apart, as to be renamed and kept until the owner says; the report lists them with their last commits under "Left for you" and asks which to keep, saying that the others can then be deleted and that a deleted one can be made again from its last commit for about two weeks
 - 2.6 `.agents/skills/move-from-old-kit/move.mjs`: the two refusals for a change in flight that has a branch (neither finished nor parked; called finished while in flight) say how many commits and files the branch holds and name the three ways out: finish it under the old kit, park it with the owner's words, or, when the owner says nothing in it is wanted, delete the branch on their yes and run the survey again. A change in flight by its folder alone keeps today's message
 Proof: `node --test --test-name-pattern "holds|refuses each broken rule|deletes the merged" tests/govkit/move-from-old-kit.test.mjs` passes: the new verdict case, the refusal table and the finish case
 Where: a worker
-Profile: normal-planner: a wrong verdict deletes a branch in another project, and the refusal's wording is what the owner reads
+Profile: normal-planner: a wrong verdict hides work in another project, and the refusal's wording is what the owner reads
 
 ### 3. The guide says the same as the code
 Realizes: A project on the old kit can be moved to govkit
